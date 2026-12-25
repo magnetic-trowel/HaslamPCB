@@ -154,3 +154,42 @@ def test_an_unrouted_cap_under_a_bga_costs_at_least_the_routed_one(plane):
     assert v_open >= v_routed * (1 - 1e-9)
     assert any('JLCPCB' in a for a in rbs[False].assumed)    # no via on the board: the drill is assumed, and said so
     assert not rbs[True].assumed
+
+
+@pytest.mark.parametrize("w,g1,g2", [(1.0, 0.15, 0.15), (0.25, 0.2, 0.2), (1.0, 5.0, 5.0)])
+def test_coplanar_height_carries_the_textbook_inductance(w, g1, g2):
+    """L' of a strip between two return half-planes in its own layer: (mu0 / 4) K(k') / K(k), k = w / (w + 2 g)."""
+    from scipy.special import ellipk
+
+    from haslam.physics.kernels import lprime_hj
+    k2 = (w / (w + 2 * g1)) ** 2
+    want = 0.1 * math.pi * ellipk(1 - k2) / ellipk(k2)                      # nH/mm
+    assert lprime_hj(w, CR.coplanar_h(w, g1, g2)) == pytest.approx(want, rel=1e-6)
+    one = CR.coplanar_h(w, g1, math.inf)                                    # return copper on one side only: more
+    assert CR.coplanar_h(w, g1, g2) < one < math.inf
+    assert CR.coplanar_h(w, math.inf, math.inf) == math.inf
+
+
+@pytest.mark.parametrize("x_cap", [35.0, 45.0])
+def test_a_rail_track_in_the_plane_layer_is_not_the_planes_image(x_cap):
+    """The rail joins a through-hole capacitor on B.Cu, the layer of the ground pour. That track was dropped as the
+    plane's image current, so a hop of any length cost nothing (matthewataylor, starts-16: 3.16 nH for an 11 mm
+    hop, 13 nH for the same hop on F.Cu). It is the rail's own copper: longer costs more."""
+    u1 = _tht('U1', 'Package_DIP:DIP-14_W7.62mm', [('1', '3V3', 0.0, 0.0), ('2', 'S1', 0.0, 7.62)], 15.0, 20.0)
+    c1 = _tht('C1', 'Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm', [('1', '3V3', -1.25, 0.0), ('2', 'GND', 1.25, 0.0)],
+              x_cap, 20.0, '100nF')
+    b = board([u1, c1], size=(60.0, 40.0), planes=(('GND', 'B.Cu'),))
+    ln = x_cap - 1.25 - 15.0
+    vals = {}
+    for layer in ('F.Cu', 'B.Cu'):
+        b.tracks = [Track(uuid='t', net='3V3', layer=layer, width=0.5, start=(15.0, 20.0), end=(15.0 + ln, 20.0))]
+        fills = _fills(b, ('B.Cu',))
+        if layer == 'B.Cu':
+            slot = box(15.0, 20.0 - 0.45, 15.0 + ln, 20.0 + 0.45)           # the track and 0.2 mm either side
+            fills = {'GND': {'B.Cu': [g.difference(slot) for g in fills['GND']['B.Cu']]}}
+        rb = CR.RoutedBoard(b, fills=fills, brief=dict(nets=NETS, parts={}))
+        vals[layer], opens = CR.pair_loop(rb, 'uuid-U1', ['1'], 'uuid-C1', '3V3', 'GND', [])
+        assert opens == 0
+    # between coplanar ground edges 0.2 mm away: 0.35 nH/mm; over the plane 1.5 mm down more
+    assert vals['B.Cu'] > 0.3 * ln
+    assert vals['B.Cu'] < vals['F.Cu']
