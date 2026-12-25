@@ -1,0 +1,347 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLVH431BILPR",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "TLVH431BILPR: 1.24 V adjustable shunt reference to 18 V and 70 mA, 0.5 %, -40 to 85 C, TO-92 (LP0003A).",
+ "family": "Texas Instruments TLVH431, adjustable shunt reference",
+ "variants": [
+  {
+   "mpn": "TLVH431IDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431QDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431AQDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431BIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431BQDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH432IDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH432AIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH432AQDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH432BIDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH432BQDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431IDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431AIDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431BIDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431BQDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431AIDCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431BIDCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431BQDCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431AILPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLVH431BILPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlvh431.pdf",
+   "revision": "SLVS555N - NOVEMBER 2004 - REVISED JUNE 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "2952a17eb58893ff0253e70b5973562ef1f841c439cf3ac9d30055155f36df50"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (LP0003A)",
+  "body_mm": [
+   4.83,
+   3.68,
+   5.34
+  ],
+  "pins": {
+   "1": "CATHODE",
+   "2": "ANODE",
+   "3": "REF"
+  },
+  "src": "ds",
+  "loc": "p. 49 package outline LP0003A"
+ },
+ "params": {
+  "reference_V": {
+   "min": 1.234,
+   "typ": 1.24,
+   "max": 1.246,
+   "cond": "VKA = Vref, 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.484,
+   "cond": "of the limits at 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 140.0,
+   "cond": "LP, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "cathode_max_V": {
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cathode_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "cathode_max_mA": {
+   "max": 70.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cathode_abs_max_mA": {
+   "max": 80.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "reference_full_V": {
+   "min": 1.224,
+   "max": 1.259,
+   "cond": "VKA = Vref, 10 mA, over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_deviation_mV": {
+   "typ": 6.0,
+   "max": 20.0,
+   "cond": "largest less smallest value over -40 to 85 C, 10 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_input_deviation_uA": {
+   "typ": 0.1,
+   "max": 0.4,
+   "cond": "over -40 to 85 C, 10 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "cathode_min_mA": {
+   "typ": 0.06,
+   "max": 0.1,
+   "cond": "VKA = Vref",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_vs_cathode_mV_V": {
+   "min": -2.7,
+   "typ": -1.5,
+   "cond": "cathode from Vref to 18 V, 10 mA; min is the largest magnitude",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_input_uA": {
+   "typ": 0.1,
+   "max": 0.5,
+   "cond": "10 mA, R1 10 kohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "off_current_uA": {
+   "typ": 0.02,
+   "max": 0.1,
+   "cond": "VKA 18 V, Vref 0",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "dynamic_impedance_ohm": {
+   "typ": 0.25,
+   "max": 0.4,
+   "cond": "0.1 to 70 mA, up to 1 kHz",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 55.0,
+   "cond": "LP",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "curves": {
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -43.25,
+     1.24
+    ],
+    [
+     -28.25,
+     1.241
+    ],
+    [
+     -6.902,
+     1.242
+    ],
+    [
+     -3.599,
+     1.242
+    ],
+    [
+     6.058,
+     1.243
+    ],
+    [
+     11.14,
+     1.243
+    ],
+    [
+     21.05,
+     1.244
+    ],
+    [
+     33.76,
+     1.244
+    ],
+    [
+     50.03,
+     1.245
+    ],
+    [
+     54.6,
+     1.245
+    ],
+    [
+     70.11,
+     1.246
+    ],
+    [
+     76.71,
+     1.246
+    ],
+    [
+     109.0,
+     1.246
+    ],
+    [
+     115.6,
+     1.246
+    ],
+    [
+     127.3,
+     1.246
+    ],
+    [
+     149.9,
+     1.246
+    ]
+   ],
+   "cond": "cathode at Vref, 10 mA; x = junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 5-1",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "VKA = Vref*(1 + R1/R2) + Iref*R1, R1 from the cathode to REF, R2 from REF to the anode",
+   "src": "ds",
+   "loc": "p. 12 Figure 6-2",
+   "method": "text",
+   "check": "R1 = R2 = 10 kohm: 2*1.24 + 0.1 uA * 10 kohm = 2.481 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "load_capacitance_uF",
+   "reason": "The sheet draws the phase margin against capacitance for six cathode currents (Figures 5-15 to 5-17) as small pictures and names no limit."
+  },
+  {
+   "key": "gain_vs_frequency",
+   "reason": "Figure 5-11 is a picture, not a vector drawing."
+  },
+  {
+   "key": "phase_vs_frequency",
+   "reason": "Figure 5-11 is a picture, not a vector drawing."
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "The sheet has no figure of the impedance against frequency."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: p. 50 gives the hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

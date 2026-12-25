@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC27524ADGNR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC27524ADGNR: dual 5 A non-inverting low-side gate driver with enable, inputs that stand -5 V, 4.5 to 18 V, HVSSOP-8 with pad (DGN0008).",
+ "family": "Texas Instruments UCC2752x, dual low-side driver",
+ "variants": [
+  {
+   "mpn": "UCC27524ADGNR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC27524ADR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27524a.pdf",
+   "revision": "SLUSBP4C - AUGUST 2013 - REVISED JUNE 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "34474a6543d4b91d6d5fa6b8e6c9f437fbcb0eac34b0cbcfeac1b547cde8dfeb"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-8 with pad (DGN0008)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "ENA",
+   "2": "INA",
+   "3": "GND",
+   "4": "INB",
+   "5": "OUTB",
+   "6": "VDD",
+   "7": "OUTA",
+   "8": "ENB",
+   "9": "thermal pad"
+  },
+  "src": "ds",
+  "loc": "p. 40 DGN0008[DGH] land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "outputs OUTA and OUTB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.1,
+   "max": 4.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.5,
+   "typ": 3.8,
+   "max": 4.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 5.0,
+   "cond": "peak, VDD 12 V, 0.1 uF, 1 kHz; not tested in production",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 5.0,
+   "cond": "peak, VDD 12 V, 0.1 uF, 1 kHz; not tested in production",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 5.0,
+   "max": 8.5,
+   "cond": "50 mA; P-channel part of the pull-up",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.6,
+   "max": 1.1,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 17.0,
+   "max": 27.0,
+   "cond": "1.8 nF, input threshold to 10 % of the output, TJ 125 C, to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 17.0,
+   "max": 27.0,
+   "cond": "1.8 nF, input threshold to 90 % of the output, TJ 125 C, to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "1.8 nF, 20 to 80 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 10.0,
+   "max": 14.0,
+   "cond": "1.8 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 700.0,
+   "max": 1000.0,
+   "cond": "both inputs 0 V, enabled; 0.6 typ with the inputs high",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 140.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.9,
+   "cond": "DGN, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "input_abs_max_V": {
+   "min": -5.0,
+   "max": 20.0,
+   "cond": "INA, INB, ENA, ENB; not limited by VDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "startup_uA": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "VDD 3.4 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "INA and INB tied",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "1.8 nF, output above 1.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 71.8,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.3,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM510",
+   "kind": "spice",
+   "note": "UCC27524 Unencrypted PSpice Transient Model; plain text netlist; in ngspice at 12 V with 1.8 nF the output has moved 10 % after 12.2 ns (rising) and 12.6 ns (falling)"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "uvlo_rising_V",
+    "source_current_A",
+    "rise_time_ns",
+    "propagation_delay_on_ns"
+   ],
+   "says": "The sheet gives different values for the D and the DGN package: the packages hold different dies.",
+   "used": "the values of the package of this part"
+  }
+ ],
+ "notes": [
+  "rout_high_ohm is the P-channel transistor of the pull-up alone; an N-channel transistor beside it helps during the edge, which the peak current and the rise time show."
+ ]
+}

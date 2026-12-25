@@ -1,0 +1,369 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS2069CDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS2069CDBVR: 4.5 to 5.5 V, 1.5 A power switch with fixed current limit, enabled by a high level, output discharge, SOT-23-5 (DBV0005A).",
+ "family": "Texas Instruments TPS20xxC, USB power switch",
+ "variants": [
+  {
+   "mpn": "TPS2041CDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2051CDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2061CDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2061CDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2065CDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2065CDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2065CDBVR-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2065CDGNR-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2068CDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2069CDBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS2069CDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2069CDGNR-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2000CDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2000CDGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2001CDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2001CDGKR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2051c.pdf",
+   "revision": "SLVSAU6I - JUNE 2011 - REVISED MAY 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "734f3265de6d4c489488e5c93f7d7203481c60c1892df0f835929ec97835d078"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "FLT",
+   "4": "EN",
+   "5": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 46 DBV0005A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN, OUT, EN, FLT; -6 to 6 V from IN to OUT",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "recommended continuous current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 76.0,
+   "max": 91.0,
+   "cond": "VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 70.0,
+   "cond": "VIN 5 V, no load, 25 C; 90 max to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "VIN 5 V, no load, 25 C; 10 max to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.7,
+   "typ": 2.15,
+   "max": 2.5,
+   "cond": "VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 500.0,
+   "typ": 700.0,
+   "max": 1000.0,
+   "cond": "VIN 5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "min": 400.0,
+   "typ": 470.0,
+   "max": 600.0,
+   "cond": "VIN and VOUT 5 V, disabled, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "into the output, VOUT 5 V, VIN 0 V, 25 C; 20 max to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.4,
+   "cond": "DBV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 2.0,
+   "cond": "VIN 5 V, 50 mOhm short; reference only",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.5,
+   "typ": 3.75,
+   "max": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.14,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 6.0,
+   "typ": 9.0,
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 155.0,
+   "cond": "not in current limit",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_limit_C": {
+   "min": 135.0,
+   "cond": "in current limit",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 121.0,
+   "cond": "VIN 4.5 to 5.5 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "turn_on_us": {
+   "min": 1200.0,
+   "typ": 1700.0,
+   "max": 2200.0,
+   "cond": "VIN 5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 89.7,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 46.9,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     53.61
+    ],
+    [
+     -0.0009786,
+     62.8
+    ],
+    [
+     25.0,
+     69.44
+    ],
+    [
+     85.0,
+     86.24
+    ],
+    [
+     125.0,
+     98.58
+    ]
+   ],
+   "cond": "typical, VIN 5 V, the 1.5 A and 2 A devices; x = junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 Figure 6-18",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table and the figures give no resistance against the input voltage; the range is 4.5 to 5.5 V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

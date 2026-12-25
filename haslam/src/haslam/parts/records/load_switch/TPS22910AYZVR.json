@@ -1,0 +1,289 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22910AYZVR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22910AYZVR: 1.4 to 5.5 V, 2 A, 60 mOhm load switch with reverse protection and lockout, 1 us rise, enabled by a low level, DSBGA-4 (YZV).",
+ "family": "Texas Instruments TPS229xx, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22910AYZVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS22912CYZVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22913BYZVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22913CYZVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22913.pdf",
+   "revision": "SLVSB49F - NOVEMBER 2011 - REVISED JANUARY 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "e4a052bec3b3c2fee243b3a9182a8711efc31b331b0bb325f8b36cd15d958c7f"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-4 (YZV)",
+  "body_mm": [
+   0.888,
+   0.888,
+   0.5
+  ],
+  "pins": {
+   "A1": "VOUT",
+   "A2": "VIN",
+   "B1": "GND",
+   "B2": "ON"
+  },
+  "src": "ds",
+  "loc": "p. 36 YZV outline (drawing)"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.4,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, VON",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "absolute maximum continuous current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 60.0,
+   "max": 80.0,
+   "cond": "VIN 5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "VIN 5.25 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1.2,
+   "max": 10.0,
+   "cond": "VIN 5.25 V, output at ground, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1.0,
+   "cond": "VIN 5 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.3,
+   "cond": "after a reverse current event, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 189.1,
+   "cond": "YZV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 2.5,
+   "cond": "below 300 us, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 1.4 to 3.6 V; 0.6 max above",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 110.0,
+   "cond": "VIN 5 V, 200 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 74.2,
+   "max": 100.0,
+   "cond": "VIN 1.8 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "max": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_response_us": {
+   "typ": 10.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.9,
+   "cond": "YZV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 36.8,
+   "cond": "YZV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 44.0,
+   "cond": "VOUT - VIN that turns the switch off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 2.0,
+   "cond": "VIN 5 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     45.85
+    ],
+    [
+     85.0,
+     69.02
+    ]
+   ],
+   "cond": "typical, VIN 3.3 V; the curves from 4.2 V up lie within 1 mOhm",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 6",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.5,
+     83.9
+    ],
+    [
+     1.8,
+     74.2
+    ],
+    [
+     2.5,
+     63.4
+    ],
+    [
+     3.3,
+     60.7
+    ],
+    [
+     4.2,
+     60.0
+    ],
+    [
+     5.0,
+     60.0
+    ],
+    [
+     5.25,
+     60.0
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 5 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "The switch is on while ON is low: en_low_V enables it and en_high_V disables it."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "This version has no output discharge."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the ball pitch, 0.5 mm, and no lands"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

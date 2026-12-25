@@ -1,0 +1,308 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DGD2190MS8-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "DGD2190MS8-13: 4.5 A source / 4.5 A sink half-bridge driver, two independent inputs, 600 V, for an external bootstrap diode, SOIC-8 (SO-8 Type TH).",
+ "family": "Diodes DGD2190M, 600 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "DGD2190MS8-13",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/DGD2190M.pdf",
+   "revision": "DS39672 Rev. 4 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "d525729d511579fc38245ddf8b52d4eb0623187c5f74257e60bf9ce4f22006c9"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (SO-8 Type TH)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "2",
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "3",
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "4",
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "5",
+    2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "6",
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "7",
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "8",
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "HIN",
+   "2": "LIN",
+   "3": "COM",
+   "4": "LO",
+   "5": "VCC",
+   "6": "VS",
+   "7": "HO",
+   "8": "VB"
+  },
+  "src": "ds",
+  "loc": "p. 10 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "the outputs LO and HO of the pin table, counted",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.6,
+   "typ": 8.4,
+   "max": 9.8,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.9,
+   "typ": 7.8,
+   "max": 9.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 3.5,
+   "typ": 4.5,
+   "cond": "peak, output at 0 V, pulse of 10 ms as printed",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 3.5,
+   "typ": 4.5,
+   "cond": "peak, output at 15 V, pulse of 10 ms as printed",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 140.0,
+   "max": 200.0,
+   "cond": "1 nF, bridge at 0 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 140.0,
+   "max": 200.0,
+   "cond": "1 nF, bridge at 0 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 25.0,
+   "max": 50.0,
+   "cond": "1 nF; the sheet draws the span of the edge in its timing figure",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "1 nF; the sheet draws the span of the edge in its timing figure",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC and boot to bridge of the tables",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 75.0,
+   "max": 200.0,
+   "cond": "VCC, inputs at 0 V or high",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "SO-8, two-layer JEDEC board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 24.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "boot_supply_V": {
+   "min": 10.0,
+   "max": 20.0,
+   "cond": "boot to bridge, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -5.0,
+   "max": 600.0,
+   "cond": "bridge pin, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on the bridge pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 7.6,
+   "typ": 8.4,
+   "max": 9.8,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 6.9,
+   "typ": 7.8,
+   "max": 9.0,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 45.0,
+   "max": 80.0,
+   "cond": "boot to bridge, inputs at 0 V or high",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 50.0,
+   "cond": "boot and bridge at 600 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 50.0,
+   "cond": "between the high and the low side",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives the output drops at no load, from which no resistance follows; the peak currents are given."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives the output drops at no load, from which no resistance follows; the peak currents are given."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C among the ratings and an operating range for the ambient only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

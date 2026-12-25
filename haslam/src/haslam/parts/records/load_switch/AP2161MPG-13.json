@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2161MPG-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP2161MPG-13: 2.7 to 5.5 V, 1 A, 95 mOhm power switch with fixed current limit, enabled by a low level, MSOP-8 with pad (MSOP-8EP).",
+ "family": "Diodes AP21x1, USB power switch",
+ "variants": [
+  {
+   "mpn": "AP2161WG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2161SG-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2161MPG-13",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2171WG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2171SG-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2171MPG-13",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP2161.pdf",
+   "revision": "DS31564 Rev. 8 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "f855a1f4de7097ec2febe6e47c81557fc4862f26fef14a6924650a9a718245a6"
+  }
+ ],
+ "package": {
+  "name": "MSOP-8 with pad (MSOP-8EP)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.975,
+    -0.975,
+    1.35,
+    0.45
+   ],
+   [
+    "2",
+    -1.975,
+    -0.325,
+    1.35,
+    0.45
+   ],
+   [
+    "3",
+    -1.975,
+    0.325,
+    1.35,
+    0.45
+   ],
+   [
+    "4",
+    -1.975,
+    0.975,
+    1.35,
+    0.45
+   ],
+   [
+    "5",
+    1.975,
+    0.975,
+    1.35,
+    0.45
+   ],
+   [
+    "6",
+    1.975,
+    0.325,
+    1.35,
+    0.45
+   ],
+   [
+    "7",
+    1.975,
+    -0.325,
+    1.35,
+    0.45
+   ],
+   [
+    "8",
+    1.975,
+    -0.975,
+    1.35,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.7,
+    2
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "IN",
+   "4": "EN",
+   "5": "FLG",
+   "6": "OUT",
+   "7": "OUT",
+   "8": "NC",
+   "9": "thermal pad"
+  },
+  "src": "ds",
+  "loc": "p. 14 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended output current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 95.0,
+   "max": 115.0,
+   "cond": "VIN 5 V, 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 45.0,
+   "max": 70.0,
+   "cond": "VIN 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "VIN 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "typ": 1.5,
+   "max": 1.9,
+   "cond": "VIN 5 V, VOUT 4.6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 600.0,
+   "max": 1500.0,
+   "cond": "VIN 5 V, 1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 1.0,
+   "cond": "at IN, VOUT 5 V, VIN 0 V, disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "MSOP-8EP, 2 x 2 inch FR-4 board with 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 140.0,
+   "cond": "VIN 5 V, 1 A, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 1.2,
+   "cond": "enabled into a short",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_trigger_A": {
+   "typ": 2.0,
+   "cond": "slowly rising load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 50.0,
+   "cond": "delay, VIN 5 V, 1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 4.0,
+   "typ": 7.0,
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 1.6,
+   "typ": 1.9,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.3,
+     120.0
+    ],
+    [
+     5.0,
+     95.0
+    ]
+   ],
+   "cond": "typical, 1 A, 25 C",
+   "method": "table",
+   "loc": "p. 4 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "The switch is on while EN is low: en_low_V enables it and en_high_V disables it.",
+  "The sheet prints the order codes as AP21X1."
+ ],
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Page 8 draws it, but the scale of its temperature axis is not read reliably."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

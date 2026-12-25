@@ -1,0 +1,297 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5110-3M/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "LM5110-3M/NOPB: dual 3 A source / 5 A sink inverting (A) and non-inverting (B) low-side gate driver with shutdown and a separate input reference, 3.5 to 14 V, SOIC-8 (D0008A).",
+ "family": "Texas Instruments LM511x, low-side driver",
+ "variants": [
+  {
+   "mpn": "LM5110-1M/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5110-2M/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5110-3M/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5110.pdf",
+   "revision": "SNVS255B - MAY 2004 - REVISED SEPTEMBER 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "f2d830f044d8ab8677e50f28dd25032c0a9211d440ea4b7a37ee78ca4959456f"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "IN_REF",
+   "2": "IN_A",
+   "3": "VEE",
+   "4": "IN_B",
+   "5": "OUT_B",
+   "6": "VCC",
+   "7": "OUT_A",
+   "8": "SHDN"
+  },
+  "src": "ds",
+  "loc": "p. 30 D0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "outputs OUT_A and OUT_B",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 3.5,
+   "max": 14.0,
+   "cond": "VCC to VEE, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.3,
+   "typ": 2.9,
+   "max": 3.5,
+   "cond": "VCC to IN_REF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.67,
+   "cond": "VDD rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "source_current_A": {
+   "typ": 3.0,
+   "cond": "peak, output at half the supply, 200 ns",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 5.0,
+   "cond": "peak, output at half the supply, 200 ns",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "10 mA; the MOS part of the output alone",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.4,
+   "max": 2.5,
+   "cond": "10 mA; the MOS part of the output alone",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "2 nF, to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "2 nF, to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 14.0,
+   "max": 25.0,
+   "cond": "2 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 12.0,
+   "max": 25.0,
+   "cond": "2 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 2.0,
+   "cond": "load of the rise, fall and delay times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VCC of the switching times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 2000.0,
+   "cond": "IN_A at VCC, IN_B 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 126.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 114.0,
+   "cond": "D, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 15.0,
+   "cond": "VCC to VEE",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.23,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_high_V": {
+   "max": 2.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 18.0,
+   "max": 25.0,
+   "cond": "nSHDN 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 56.6,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 55.2,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAD1",
+   "kind": "spice",
+   "note": "LM5110_3M Unencrypted PSpice Transient Model; plain text netlist; in ngspice at 12 V with 2 nF the output has moved 10 % after 25.1 ns (rising) and 23.7 ns (falling)"
+  }
+ ],
+ "notes": [
+  "The output is a MOS pair in parallel with a bipolar pair: rout_high_ohm and rout_low_ohm hold near the rails, the bipolar pair gives the peak current."
+ ],
+ "gaps": [
+  {
+   "key": "delay_matching_ns",
+   "reason": "Not stated."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

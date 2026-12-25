@@ -1,0 +1,387 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5104SD/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "LM5104SD/NOPB: 1.6 A source / 1.8 A sink half-bridge driver with one input and an adaptive dead time, 118 V boot, 8 V lockout version, on-chip bootstrap diode, WSON-10 (DPR0010A).",
+ "family": "Texas Instruments LM51xx, half-bridge driver",
+ "variants": [
+  {
+   "mpn": "LM5104M/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5104SD/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5104.pdf",
+   "revision": "SNVS269D - JANUARY 2004 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "f4ee5041adff8cf259592a2cac380c3043ad3047461db7c1d20f19a2ca29eb15"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DPR0010A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    -1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.6,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "HB",
+   "3": "HO",
+   "4": "HS",
+   "5": "NC",
+   "6": "NC",
+   "7": "RT",
+   "8": "IN",
+   "9": "VSS",
+   "10": "LO",
+   "11": "thermal pad, connected to VSS"
+  },
+  "src": "ds",
+  "loc": "p. 22 DPR0010A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "low side and high side",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "supply_V": {
+   "min": 9.0,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 6.0,
+   "typ": 6.9,
+   "max": 7.4,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 6.4,
+   "cond": "VDD rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "source_current_A": {
+   "typ": 1.6,
+   "cond": "peak, output at 0 V, 12 V supply",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.8,
+   "cond": "peak, output at 12 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 3.5,
+   "max": 5.5,
+   "cond": "LO and HO, drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 2.5,
+   "max": 4.0,
+   "cond": "LO and HO, drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 25.0,
+   "max": 56.0,
+   "cond": "no load, to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 15.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 15.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "VDD and HB to HS of the switching times, from the heading of the table",
+   "src": "ds",
+   "loc": "switching characteristics heading",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 600.0,
+   "cond": "VDD, inputs low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 37.9,
+   "cond": "DPR, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 5.7,
+   "typ": 6.6,
+   "max": 7.1,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_hysteresis_V": {
+   "typ": 0.4,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 60.0,
+   "max": 200.0,
+   "cond": "HB to HS, inputs low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 0.05,
+   "max": 10.0,
+   "cond": "HB to VSS, HS and HB at 100 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -1.0,
+   "max": 100.0,
+   "cond": "HS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -1.0,
+   "max": 100.0,
+   "cond": "HS",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_abs_max_V": {
+   "max": 118.0,
+   "cond": "HB to VSS",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_supply_V": {
+   "min": 8.0,
+   "max": 14.0,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "highest slew rate allowed on HS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_diode_vf_V": {
+   "typ": 0.85,
+   "max": 1.1,
+   "cond": "on-chip bootstrap diode, 100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_diode_ohm": {
+   "typ": 0.8,
+   "max": 1.5,
+   "cond": "on-chip bootstrap diode, dynamic, 100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 58.0,
+   "typ": 90.0,
+   "max": 130.0,
+   "cond": "delay timer after the other output has fallen, RT 10 k; 200 typ at 100 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 38.1,
+   "cond": "DPR",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 14.9,
+   "cond": "DPR",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 4.4,
+   "cond": "DPR",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "typ": 6.2,
+   "cond": "HB to HS rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAC6",
+   "kind": "spice",
+   "note": "LM5104 Unencrypted PSpice Transient Model; plain text netlist; in ngspice at 12 V with 1 nF the falling output has moved 10 % after 26.3 ns"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "delay_matching_ns",
+   "reason": "Not stated."
+  },
+  {
+   "key": "propagation_delay_on_ns",
+   "reason": "The sheet gives no turn-on delay from the input: it is the turn-off delay plus the dead time."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

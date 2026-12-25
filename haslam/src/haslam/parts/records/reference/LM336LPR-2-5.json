@@ -1,0 +1,209 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM336LPR-2-5",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "LM336LPR-2-5: 2.49 V shunt reference from 0.4 to 10 mA with a trim pin, 4 %, 0 to 70 C, TO-92 (LP0003A).",
+ "family": "Texas Instruments LM336, shunt reference with trim pin",
+ "variants": [
+  {
+   "mpn": "LM236DR-2-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM336DR-2-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM336BDR-2-5",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM336LPR-2-5",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM336BLPR-2-5",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm336-2.5.pdf",
+   "revision": "SLVS063E - NOVEMBER 1988 - REVISED OCTOBER 2003",
+   "retrieved": "2026-12-24",
+   "sha256": "137f4e8524e60fba986c16c85b8228162ba7c0f2d6a4c28f761b7d87944a0e32"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (LP0003A)",
+  "body_mm": [
+   4.83,
+   3.68,
+   5.34
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "ADJ"
+  },
+  "src": "ds",
+  "loc": "p. 14 package outline LP0003A"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.39,
+   "typ": 2.49,
+   "max": 2.59,
+   "cond": "1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 4.016,
+   "cond": "of the limits at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 140.0,
+   "cond": "LP, JESD 51-7",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "cathode_min_mA": {
+   "max": 0.4,
+   "cond": "lower end of the operating current, features",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cathode_max_mA": {
+   "max": 10.0,
+   "cond": "upper end of the operating current, features",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cathode_abs_max_mA": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "reference_deviation_mV": {
+   "typ": 1.8,
+   "max": 6.0,
+   "cond": "change over 0 to 70 C, 1 mA, adjusted to 2.490 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_regulation_high_mV": {
+   "typ": 2.6,
+   "max": 10.0,
+   "cond": "change from 0.4 to 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_regulation_high_hot_mV": {
+   "typ": 3.0,
+   "max": 12.0,
+   "cond": "the same over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dynamic_impedance_ohm": {
+   "typ": 0.2,
+   "max": 1.0,
+   "cond": "1 mA, 1 kHz, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dynamic_impedance_hot_ohm": {
+   "typ": 0.4,
+   "max": 1.4,
+   "cond": "the same over 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     182.2,
+     0.285
+    ],
+    [
+     1736.0,
+     0.4153
+    ],
+    [
+     14030.0,
+     1.338
+    ],
+    [
+     21500.0,
+     1.934
+    ],
+    [
+     31730.0,
+     2.856
+    ],
+    [
+     45050.0,
+     4.304
+    ],
+    [
+     61430.0,
+     6.608
+    ],
+    [
+     80320.0,
+     10.32
+    ],
+    [
+     100600.0,
+     16.35
+    ]
+   ],
+   "cond": "typical, 1 mA, -55 to 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "load_capacitance_uF",
+   "reason": "The sheet does not say with which capacitance the part is stable."
+  },
+  {
+   "key": "reference_vs_temperature",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: p. 15 gives the hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

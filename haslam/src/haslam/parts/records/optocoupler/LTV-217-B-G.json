@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTV-217-B-G",
+ "manufacturer": "Lite-On Technology",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "LTV-217-B-G: optocoupler with phototransistor, 3 kV, 70 V, half-pitch package, current transfer ratio 130 to 260 %, SSOP-4 (1.27 mm pitch).",
+ "family": "Lite-On LTV-217, phototransistor optocoupler",
+ "variants": [
+  {
+   "mpn": "LTV-217-A-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTV-217-B-G",
+   "note": "this record"
+  },
+  {
+   "mpn": "LTV-217-C-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTV-217-D-G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ac19b80a57eb3e7b1a9d9449eed6b45.pdf?productCode=C115450",
+   "revision": "Rev.-, July 16, 2012",
+   "retrieved": "2026-12-24",
+   "sha256": "0835fef99d4a44e4ea0f8e8256d3a31aec111cb982915bef6982b6bbc5488488",
+   "note": "copy of the maker's sheet kept by LCSC under C115450"
+  }
+ ],
+ "package": {
+  "name": "SSOP-4 (1.27 mm pitch)",
+  "body_mm": [
+   2.6,
+   4.4,
+   2.1
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "EMITTER",
+   "4": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 3 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "IF 20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "isolation_kV": {
+   "typ": 3.0,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.6,
+   "max": 1.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -55.0,
+   "max": 110.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 70.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "max": 250.0,
+   "cond": "1 kHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 2.0,
+   "max": 18.0,
+   "cond": "VCE 10 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_us": {
+   "typ": 3.0,
+   "max": 18.0,
+   "cond": "VCE 10 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 130.0,
+   "max": 260.0,
+   "cond": "IF 5 mA, VCE 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "IF 8 mA, IC 2.4 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE 50 V, no input current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ctr_vs_temperature": {
+   "x": "temperature_C",
+   "y": "ctr_pct",
+   "points": [
+    [
+     -25.0,
+     87.08
+    ],
+    [
+     -0.005412,
+     116.5
+    ],
+    [
+     9.372,
+     122.8
+    ],
+    [
+     21.85,
+     125.4
+    ],
+    [
+     28.11,
+     124.5
+    ],
+    [
+     49.99,
+     111.4
+    ],
+    [
+     74.98,
+     102.1
+    ],
+    [
+     99.98,
+     86.06
+    ]
+   ],
+   "cond": "collector current at IF 5 mA over 5 mA, one typical part",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10 Figure 14",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The breakdown voltage of the collector is 80 V at 0.1 mA in the table; the rating is 70 V."
+ ],
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "bandwidth_kHz",
+   "reason": "Figure 17, the frequency response (p. 10), could not be read from the page."
+  },
+  {
+   "key": "ctr_vs_current",
+   "reason": "Figure 12 (p. 9) could be read from the page up to 2.5 mA only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -46,8 +46,10 @@ def rows(pdf):
             m = re.search(r'［Ω］（±(\d+)％）',line)
             if m:
                 dcr = int(m[1])
-            m = re.match(r'\s*(NR[SHV]?) ?(\d{4})T ([0-9A-Z]{4}(?: ?[A-Z]{2,3})?)\s+RoHS\s+(.*)$',line)
+            m = re.match(r'\s*(NR[SHV]?) ?(\d{4})T ([0-9A-Z]{4}(?: ?[A-Z]{1,3})?(?: \d)?)\s+RoHS\s+(.*)$',line)
             if not m:
+                if 'RoHS' in line and re.search(r'\bNR[SHV]? ?\d{4}T',line):
+                    print(f'ROW NOT READ: p. {i}: {line.strip()}',file=sys.stderr)
                 continue
             f = m[4].replace(',','').split()
             L,tol,srf,r,now = float(f[0]),int(re.search(r'\d+',f[1])[0]),f[2],float(f[3]),[float(x) for x in f[4:]]
@@ -58,7 +60,13 @@ def rows(pdf):
     return out
 
 
-def record(mpn,r,source):
+def headings(pdf):
+    """{series+size: heading text after the name}: the catalogue's own word for the construction ("Shielded type"), '' where the text layer lost it."""
+    text = subprocess.run(['pdftotext','-layout',str(pdf),'-'],check=True,capture_output=True).stdout.decode('utf-8','replace')
+    return {m[1]+m[2]:(m[3] or '').strip() for m in re.finditer(r'●(NR[SHV]?) ?(\d{4}) +((?:Shielded )?)type',text)}
+
+
+def record(mpn,r,source,heading=''):
     side,a,pitch,c,lpage = BODY[r['size'][:2]]
     h = height(r['size'],r['L'])
     loc = f"p. {r['page']} table {r['series']} {r['size']}, row {mpn}"
@@ -93,10 +101,10 @@ def record(mpn,r,source):
     x = sig(pitch/2)
     sat,heat = r['sat'][0]/1e3,r['heat'][0]/1e3
     return dict(schema=partlib.SCHEMA,mpn=mpn,manufacturer='Taiyo Yuden',**{'class':'inductor'},status='research record',
-        summary=f"{r['L']:g} µH ±{r['tol']} % wire-wound power inductor, {side:g} x {side:g} x {h:g} mm, DCR {sig(r['dcr']*1e3):g} mΩ ±{r['dcr_tol']} %, rated {sat:g} A at 30 % inductance drop and {heat:g} A at 40 °C rise. Table values only.",
-        family=r['series']+r['size'],variants=[f'The catalogue prints the name with spaces ({r["series"]} {r["size"]}T ...)','T: taping'],sources=[source],
-        package=dict(name=f"{r['series']}{r['size']}",body_mm=[side,side,h],pins={'1':'winding terminal (no polarity; pin numbering is this record\'s convention)','2':'winding terminal'},
-            lands_mm=[[1,-x,0,a,c],[2,x,0,a,c]],src='cat',loc=f'p. {lpage} Recommended Land Patterns A {a:g}, B {pitch:g} (pitch), C {c:g} mm; body L, W, H (maximum) from the table on the same page'),
+        summary=f"{r['L']:g} µH ±{r['tol']} % power inductor, {side:g} x {side:g} x {h:g} mm, DCR {sig(r['dcr']*1e3):g} mΩ ±{r['dcr_tol']} %, rated {sat:g} A at 30 % inductance drop and {heat:g} A at 40 °C rise. Table values only.",
+        family=f"Taiyo Yuden {r['series']}{r['size']}"+(f", {heading.lower()} (catalogue heading '{heading} type')" if heading else ', power inductor (catalogue heading names no construction)'),variants=[f'The catalogue prints the name with spaces ({r["series"]} {r["size"]}T ...)','T: taping'],sources=[source],
+        package=dict(name=f"{r['size']} ({side:g} x {side:g} mm, {r['series']}{r['size']})",body_mm=[side,side,h],pins={'1':'winding terminal (no polarity; pin numbering is this record\'s convention)','2':'winding terminal'},
+            lands_mm=[[1,-x,0,a,c],[2,x,0,a,c]],src='cat',loc=f'p. {lpage} Recommended Land Patterns A {a:g}, B {pitch:g} (pitch), C {c:g} mm; body_mm: L and W nominal, H maximum, from the table on the same page'),
         params=P,curves=C,models=[],gaps=gaps,
         notes=['The catalogue warns that it holds typical specifications only and refers to the product specification sheet.',
                'Nothing is published beyond the 30 % saturation point: do not extrapolate past it.'])
@@ -107,8 +115,12 @@ def main(argv=None):
     ap.add_argument('pdf')
     ap.add_argument('parts',nargs='*',help='none: list the names in the catalogue')
     ap.add_argument('--out',default=str(partlib.ROOT/'inductor'))
+    ap.add_argument('--again',action='store_true',help='rewrite records that exist already')
     a = ap.parse_args(argv)
     table = rows(a.pdf)
+    head = headings(a.pdf)
+    if a.parts==['all']:
+        a.parts = [m for m in table if a.again or not (Path(a.out)/partlib.filename(m)).exists()]
     if not a.parts:
         print(' '.join(table))
         return 0
@@ -118,11 +130,13 @@ def main(argv=None):
     failed = 0
     for mpn in a.parts:
         path = Path(a.out)/partlib.filename(mpn)
-        if mpn not in table or path.exists():
+        if a.again and path.exists() and not partlib.load(path)['family'].startswith('Taiyo Yuden'):
+            continue                                 # an older record in other words: left as it is
+        if mpn not in table or (path.exists() and not a.again):
             print(mpn,'FAILED:','record exists' if path.exists() else 'not in the catalogue')
             failed += 1
             continue
-        rec = json.loads(json.dumps(record(mpn,table[mpn],source)))
+        rec = json.loads(json.dumps(record(mpn,table[mpn],source,head.get(table[mpn]['series']+table[mpn]['size'],''))))
         bad = partlib.check(partlib.annotate(rec))+partlib.missing(rec)
         if bad:
             print(mpn,'FAILED:','; '.join(bad))

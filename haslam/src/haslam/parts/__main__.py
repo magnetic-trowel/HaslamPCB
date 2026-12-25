@@ -40,7 +40,7 @@ def compare():
             if not re.match(re.sub(r'^\(\?i\)','',b['match']),mpn,re.I):
                 continue
             other = library.load(path)
-            if other['class']!=b['class']:
+            if other['class']!=b['class'] and (b['class'],other['class'])!=('driver','gate_driver'):
                 continue
             said = {k for a in b.get('ambiguities',[]) for k in a['keys']}
             for k,p in b['params'].items():

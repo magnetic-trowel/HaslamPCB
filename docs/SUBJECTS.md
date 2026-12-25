@@ -1378,7 +1378,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - decision search: [architecture/hybrid-architecture-options#comparison](topics/architecture/hybrid-architecture-options.md#comparison)
 - decision-quality calibration: [ideas/physics-first/simulation](ideas/physics-first/simulation.md)
 - decisions: [research/physics-advisor-protocol#p2-options-compared](research/physics-advisor-protocol.md#p2-options-compared)
-- declared rows: [workflow/adding-parts](topics/workflow/adding-parts.md)
+- declared rows: [workflow/adding-parts#generators](topics/workflow/adding-parts.md#generators)
 - decoupling: [rules/decoupling-pdn#decoupling-and-pdn-rules](topics/rules/decoupling-pdn.md#decoupling-and-pdn-rules); [verification/checklist-full-power-ground-hs-rf-emc#checklist-items](topics/verification/checklist-full-power-ground-hs-rf-emc.md#checklist-items); [llm/function-to-recipe-mapping#draft-recipe-table](topics/llm/function-to-recipe-mapping.md#draft-recipe-table); [routing/critical-net-routing#what-is-routed](topics/routing/critical-net-routing.md#what-is-routed); [ideas/inventory-rules-power#switching-converters-hot-loops-and-buckboost](ideas/inventory-rules-power.md#switching-converters-hot-loops-and-buckboost)
 - decoupling prior: [data/measured-priors](topics/data/measured-priors.md)
 - DEE: [placement/packing-and-graph-drawing-transplants#methods-and-results](topics/placement/packing-and-graph-drawing-transplants.md#methods-and-results); [ideas/cross-domain-transplants#composite-architecture-and-gaps](ideas/cross-domain-transplants.md#composite-architecture-and-gaps); [placement/legalization#legalizers](topics/placement/legalization.md#legalizers)
