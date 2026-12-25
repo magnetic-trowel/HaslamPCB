@@ -429,6 +429,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         uncomputed.append(name)
         open_cells[name] = f"DRC unconnected: {where}"
     pairs = []
+    open_obs = {}            # an observer -> why its pattern does not close in the copper, or None
+    closes = _circuit_closes(bd, lumped)
     ref_of_ = {u: p.get("ref") for u, p in (brief.get("parts") or {}).items()}
     cell_parts = {}
     for st_ in brief.get("structures") or []:
@@ -469,6 +471,18 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 continue
             if own_input_pin(o, s, cell_parts):
                 continue
+            if o.kind != "overshoot" and any(v is not None for _, v in res.values()):
+                # an observer whose own pattern does not close in the copper (its net is unrouted): the pickup would
+                # be read across two pieces whose potentials share no reference, a number the open sets, not the
+                # layout. (A cell's own loop is the aggressor's pattern, checked above.)
+                if o.name not in open_obs:
+                    Js = [opats[(o.name, f)] for f, _ in res.values()]
+                    open_obs[o.name] = _open_observer(net, Js, miss, bd.net_of) if all(closes(J) for J in Js) else None
+                    if open_obs[o.name]:
+                        notes.append(f"{o.name}: its copper is open: {open_obs[o.name]}: its harms are not computed")
+                        uncomputed.append(f"observer:{o.name}")
+                if open_obs[o.name]:
+                    continue
             z, tr = {}, {}
             for band, (f, v) in res.items():
                 if v is None:
@@ -1008,6 +1022,44 @@ def _solver_line(r):
     f = "DC" if r["f_Hz"] == 0 else f"{r['f_Hz'] / 1e6:g} MHz"
     return (f"{r['band']} {f}: {r['rhs']} rhs, COCG iterations {r['iters_min']}/{r['iters_med']}/{r['iters_max']} "
             f"(min/median/max), factor {r['t_factor_s']} s, total {r['t_total_s']} s")
+
+
+def _circuit_closes(bd, lumped):
+    """closes(pattern): whether an observer's pattern balances on every group of nets the circuit's parts join, i.e.
+    would with every net routed. One that does not (a common-mode pair across an isolation barrier, the supply of a
+    regulator without a ground pin) is open in every layout of the board, so it says nothing about this one's copper."""
+    up = {}
+
+    def root(n):
+        while up.get(n, n) != n:
+            n = up[n]
+        return n
+    for e in bd.circuit.elems if lumped else ():
+        if e.pa and e.pb:
+            up[root(bd.net_of.get(e.pa))] = root(bd.net_of.get(e.pb))
+
+    def closes(J):
+        bal = {}
+        for p, j in J.items():
+            r = root(bd.net_of.get(p))
+            bal[r] = bal.get(r, 0) + j
+        return all(abs(b) <= CELL_LEAK * max(map(abs, J.values())) for b in bal.values())
+    return closes
+
+
+def _open_observer(net, patterns, missing, net_of):
+    """Why an observer's adjoint pattern(s) cannot be read against a copper solve, or None: a pad outside the
+    copper model, or a piece of copper its unit current enters with no way out (haslam.em.solve.open_pattern). A
+    circuit's own leak (a divider or a small capacitor carrying under CELL_LEAK of it to another net) is no open."""
+    from haslam.em import solve as ES
+    for J in patterns:
+        out = sorted(p for p, j in J.items() if p in missing and abs(j) > CELL_LEAK * max(map(abs, J.values())))
+        if out:
+            return f"pads outside the copper model ({', '.join(out[:6])})"
+        info = ES.open_pattern(net, {p: j for p, j in J.items() if p in net.term_node}, CELL_LEAK)
+        if info["unbalanced"]:
+            return open_note(info, net_of)
+    return None
 
 
 def open_note(info, net_of=None):
