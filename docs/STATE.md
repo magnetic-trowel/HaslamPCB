@@ -7,7 +7,7 @@ Keys: state at HEAD, current state, default flow, what is on by default, main sw
 
 | What | Value | Where |
 |---|---|---|
-| Task spec | task spec 13: the input's pads carry the schematic's pin types and names | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
+| Task spec | task spec 14: artwork stays where the designer drew it in place and place-fixed … | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
 | Score version | score v18: two kinds of input errors 16 missed are inherited: a footprint … | [bench/src/haslambench/score.py](../bench/src/haslambench/score.py) |
 | Headline task kind | `joint-fixed` | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
 | Freerouting fork (the freerouting pin) | `2f6c369` | [bench/freerouting.ref](../bench/freerouting.ref) |
