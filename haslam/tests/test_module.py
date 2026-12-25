@@ -5,13 +5,15 @@ import math
 from types import SimpleNamespace as NS
 
 import pytest
+from shapely.geometry import LineString, Point
 
 from haslam import module as M
 from haslam.board import transform as T
 
 
 def pad(num, net, lx, ly, w=0.5, h=0.5):
-    return NS(number=num, net=net, lx=lx, ly=ly, size=(w, h), lrot=0.0)
+    return NS(number=num, net=net, lx=lx, ly=ly, size=(w, h), lrot=0.0,
+              kind="smd", shape="rect", offset=None, rratio=0.0, drill=None)
 
 
 def fp(ref, pads, x=0.0, y=0.0, rot=0.0, side="F"):
@@ -317,8 +319,134 @@ def test_a_net_the_lanes_before_it_strand_is_laid_first():
     pour = dict(layer="F.Cu", net="GND", outline=[[10, 9], [26, 9], [26, 17], [10, 17]],
                 holes=[[[19.5, 14.6], [21.5, 14.6], [21.5, 15.4], [19.5, 15.4]]])
     # where a lane may run: round the pins, one corridor up between them (room for one lane), one left from A
-    inside = unary_union([box(19.4, 14.7, 21.6, 15.3), box(20.4, 7.0, 20.6, 15.0), box(8.0, 14.7, 19.6, 15.3)])
+    inside = unary_union([box(19.4, 14.7, 21.6, 15.3), box(20.3, 7.0, 20.7, 15.0), box(8.0, 14.7, 19.6, 15.3)])
     _cut, exits = _exits(b, [pour], moves, held_pads, inside)
     assert sorted(e["net"] for e in exits) == ["A", "B"]
     a = next(e for e in exits if e["net"] == "A")
     assert min(x for x, _y in a["path"]) < 15.0                                  # A takes the way left
+
+
+def _boxed(layers=2, planes=(), kind="smd", pads=(("1", "VIN", -2.0, 0.0, 0.5, 0.5), ("2", "FB", 0.0, 0.0, 0.5, 0.5))):
+    from place_terms_fixtures import board, fp
+    u1 = fp("U1", "IC", list(pads), 20.0, 15.0)
+    r1 = fp("R1", "R", [("1", "FB", 0.0, 0.0, 0.5, 0.5)], 35.0, 15.0)
+    b = board([u1, r1], size=(40.0, 30.0), layers=layers, planes=planes)
+    if kind == "thru_hole":
+        for q in u1.pads:
+            q.kind, q.drill, q.layers = kind, 0.3, list(b.stackup.copper)
+    return b
+
+
+def _pour(layer, net="VIN"):
+    return dict(layer=layer, net=net, outline=[[-4, -4], [4, -4], [4, 4], [-4, 4]])
+
+
+def _mod(copper, vias=(), pins=None):
+    return dict(schema="haslam.module/1", source=dict(cell="c"), anchor=dict(ref="U1", pins=pins or {"1": "VIN"}),
+                slots=[], vias=list(vias), copper=copper)
+
+
+def test_a_through_hole_pad_free_on_another_layer_gets_no_lane():
+    """The layers without held copper were left out before looking for a way, so the free layer was never seen and the
+    pour on the other one was cut."""
+    from haslam.module import plan
+    b = _boxed(kind="thru_hole")
+    assert plan(b, _mod([_pour("F.Cu")]), "U1")["exits"] == []
+    assert [e["net"] for e in plan(b, _mod([_pour("F.Cu"), _pour("B.Cu")]), "U1")["exits"]] == ["FB"]   # boxed on both
+    # an inner layer that is another net's plane is no way out; one no zone covers is
+    both = _mod([_pour("F.Cu"), _pour("B.Cu")])
+    planes = (("GND", "In1.Cu"), ("GND", "In2.Cu"))
+    assert len(plan(_boxed(4, planes, "thru_hole"), both, "U1")["exits"]) == 1
+    assert plan(_boxed(4, planes[:1], "thru_hole"), both, "U1")["exits"] == []
+
+
+def test_a_net_between_a_boxed_pad_and_a_through_hole_pad_still_gets_its_lane():
+    """Only held parts carry BST: its through-hole pad is free on the back, its SMD pad is boxed in, so the pair still
+    needs the lane, whichever pad comes first."""
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    for flip in (False, True):
+        u1 = fp("U1", "IC", [("1", "BST", 0.0, 0.0, 0.3, 0.3)], 18.0, 15.0)
+        c1 = fp("C1", "C", [("1", "BST", 0.0, 0.0, 0.5, 0.5)], 22.0, 15.0)
+        c1.pads[0].kind, c1.pads[0].drill, c1.pads[0].layers = "thru_hole", 0.3, ["F.Cu", "B.Cu"]
+        b = board([c1, u1] if flip else [u1, c1], size=(40.0, 30.0), layers=2, planes=())
+        moves = {"uuid-U1": (18.0, 15.0, 0.0, "F"), "uuid-C1": (22.0, 15.0, 0.0, "F")}
+        pour = [dict(layer="F.Cu", net="VIN", outline=[[16, 11], [24, 11], [24, 19], [16, 19]], holes=[])]
+        held = [("BST", Point(18.0, 15.0).buffer(0.15)), ("BST", Point(22.0, 15.0).buffer(0.25))]
+        assert [(e["net"], e["layer"]) for e in _exits(b, pour, moves, held, None)[1]] == [("BST", "F.Cu")]
+
+
+def _ringed(layers, planes, vias, ring_back=False):
+    pads = (("1", "GND", 0.0, 0.0, 0.5, 0.5), ("2", "VIN", 2.5, 0.0, 0.5, 0.5))
+    from place_terms_fixtures import board, fp
+    b = board([fp("U1", "IC", list(pads), 20.0, 15.0),
+               fp("J1", "J", [("1", "GND", 0, 0, 1, 1), ("2", "VIN", 0, 3, 1, 1)], 35.0, 15.0)],
+              size=(40.0, 30.0), layers=layers, planes=planes)
+    sq = [[-1.2, -1.2], [1.2, -1.2], [1.2, 1.2], [-1.2, 1.2]]
+    hole = [[-1.4, -1.4], [1.4, -1.4], [1.4, 1.4], [-1.4, 1.4]]
+    cu = [dict(layer="F.Cu", net="GND", outline=sq), dict(_pour("F.Cu"), holes=[hole])]
+    if ring_back:
+        cu.append(dict(_pour("B.Cu"), holes=[hole]))
+    return b, _mod(cu, vias, pins={"1": "GND", "2": "VIN"})
+
+
+def test_a_pour_its_own_via_joins_to_the_plane_gets_no_lane():
+    """The usual four-layer converter: the ground pour inside the input pour reaches the ground plane through the module's
+    own vias. A lane cut the input pour, hot-loop copper, for a way it already had."""
+    from haslam.module import plan
+    via = [dict(net="GND", x=0.0, y=0.8, size=0.5, drill=0.3)]
+    gnd = (("GND", "In1.Cu"),)
+    p = plan(*_ringed(4, gnd, via), "U1")
+    assert p["exits"] == [] and len(p["vias"]) == 1
+    assert len([z for z in p["zones"] if z["net"] == "VIN"]) == 1
+    assert plan(*_ringed(2, (), via), "U1")["exits"] == []                # the back is open: the router goes on from there
+    assert [e["net"] for e in plan(*_ringed(4, gnd, ()), "U1")["exits"]] == ["GND"]       # no via: boxed in
+    assert [e["net"] for e in plan(*_ringed(2, (), via, ring_back=True), "U1")["exits"]] == ["GND"]   # no way there either
+
+
+def test_a_lane_goes_round_the_modules_vias_and_drops_one_only_without_another_way():
+    """A via the lane's shortest way would cross is hot-loop copper: the lane goes round it. Only a pad with no other way
+    out takes the via's place."""
+    from haslam.module import plan
+    b = _boxed()
+    m = _mod([_pour("F.Cu")])
+    e = plan(b, m, "U1")
+    path = [t for t in e["tracks"] if t["net"] == "FB"]
+    (x, y) = path[-1]["b"]
+    mid = ((x + 20.0) / 2, (y + 15.0) / 2)
+    via = dict(net="VIN", x=T.to_local(*mid, 20.0, 15.0, 0.0, "F")[0], y=T.to_local(*mid, 20.0, 15.0, 0.0, "F")[1],
+               size=0.5, drill=0.3)
+    p = plan(b, _mod([_pour("F.Cu")], [via]), "U1")
+    assert len(p["vias"]) == 1 and [x["net"] for x in p["exits"]] == ["FB"]
+    r = 0.25 + 0.15 + 0.15 / 2                                             # via radius + clearance + half the track
+    assert all(LineString([t["a"], t["b"]]).distance(Point(mid)) >= r - 1e-3 for t in p["tracks"] if t["net"] == "FB")
+    fence = [dict(net="VIN", x=1.1 * math.cos(k * math.pi / 6), y=1.1 * math.sin(k * math.pi / 6), size=0.5, drill=0.3)
+             for k in range(12)]
+    p = plan(b, _mod([_pour("F.Cu")], fence), "U1")
+    assert [x["net"] for x in p["exits"]] == ["FB"] and 0 < p["vias_dropped"] < 4
+
+
+def test_module_pads_are_taken_in_their_real_shape():
+    """A module via over a custom pad's copper beyond its anchor size was held on it."""
+    from shapely.geometry import box
+    from haslam.module import plan
+    b = _boxed()
+    fb = b.footprints[0].pads[1]
+    via = [dict(net="VIN", x=1.2, y=0.0, size=0.5, drill=0.3)]
+    assert plan(b, _mod([_pour("F.Cu")], via), "U1")["vias_dropped"] == 0
+    fb.shape, fb.outline = "custom", box(-0.25, -0.25, 1.2, 0.25)
+    assert plan(b, _mod([_pour("F.Cu")], via), "U1")["vias"] == []
+
+
+def test_a_lane_keeps_clear_of_the_modules_own_tracks():
+    """Only pads and other lanes blocked a lane: it ran across a held module track of another net on its layer."""
+    from haslam.module import plan
+    b, m = _boxed(), _mod([_pour("F.Cu")])
+    fb = [t for t in plan(b, m, "U1")["tracks"] if t["net"] == "FB"]
+    x, y = fb[-1]["b"]                                    # the way out is straight up or down: a track across it
+    _u, v = T.to_local((x + 20.0) / 2, (y + 15.0) / 2, 20.0, 15.0, 0.0, "F")
+    across = dict(net="VIN", layer="F.Cu", width=0.3, a=[-0.6, v], b=[0.6, v])
+    p = plan(b, dict(m, tracks=[across]), "U1")
+    held = [LineString([t["a"], t["b"]]) for t in p["tracks"] if t["net"] == "VIN"]
+    lane = [LineString([t["a"], t["b"]]) for t in p["tracks"] if t["net"] == "FB"]
+    assert lane and min(g.distance(h) for g in lane for h in held) >= 0.15 + 0.15 + 0.15 / 2 - 1e-3
