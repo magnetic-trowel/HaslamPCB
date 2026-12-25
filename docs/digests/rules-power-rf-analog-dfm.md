@@ -5,7 +5,7 @@ Keys: hot loop, loop inductance nH, buck order, CIN distance, hard vs soft rule,
 
 ## Hot loops and converters
 - Every source ranks the switching hot loop first; topology fixes its membership. → [hot-loop rules](../topics/rules/power/hot-loops.md#hot-loop-rules-all-topologies), [membership](../topics/rules/power/hot-loops.md#hot-loop-membership-by-topology)
-- Score loops in nH, not mm: real loops 2 mm² vertical <0.5 nH vs 20 mm² lateral >1 nH (SNVA803); AN-139 (187 vs 13 nH) gives only the plane-distance trend; no primary pass/fail loop area. → [loop thresholds](../topics/rules/power/hot-loops.md#loop-area-thresholds), [plane distance](../topics/rules/power/hot-loops.md#measured-loop-inductance-vs-plane-distance)
+- Score loops in nH, not mm: 2 mm² vertical <0.5 nH vs 20 mm² lateral >1 nH (SNVA803, no method given); AN-139 (187 vs 13 nH) gives only the plane-distance trend; no primary pass/fail loop area. → [loop thresholds](../topics/rules/power/hot-loops.md#loop-area-thresholds), [plane distance](../topics/rules/power/hot-loops.md#measured-loop-inductance-vs-plane-distance)
 - Loop geometry physics: height × squares, via clusters. → [commutation loops](../topics/physics/pdn-and-commutation.md#1-commutation-loop-geometry)
 - Buck order IC → CIN → L/SW → COUT/VOS → small-signal → single ground tie; MPS "<2 mm" is the only numeric primary CIN distance; no vendor gives a numeric SW-to-FB clearance. → [buck order](../topics/rules/power/buck.md#buck-order-and-cin), [feedback](../topics/rules/power/buck.md#buck-feedback), [boost](../topics/rules/power/boost.md#boost-rules)
 - Classify power copper by waveform before sizing it. → [classification](../topics/physics/power-copper.md#1-node-and-branch-classification-the-decision-procedure)

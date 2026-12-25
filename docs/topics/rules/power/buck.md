@@ -16,7 +16,7 @@ Keys: buck, synchronous buck, CIN, CBYPASS, SW node, inductor dot, VOS, FB, Kelv
 
 | Item | Value | Source |
 |---|---|---|
-| HF input cap to IC | **<2 mm** (VCC cap also <2 mm, same layer, no via) | [MPS AN065](https://media.monolithicpower.com/document/PCB_Layout_Design_Guidelines_for_NB67xSeries.pdf) [P] |
+| HF input cap to IC | **<2 mm** (VCC cap also <2 mm, same layer, no via); written for MPS's integrated NB67x parts, a proxy for loop nH elsewhere | [MPS AN065](https://media.monolithicpower.com/document/PCB_Layout_Design_Guidelines_for_NB67xSeries.pdf) [P] |
 | Power vias | 10 mil drill / 20 mil pad; 1–2 per VIN/PGND pin (NB670/1), ≥3 (NB675); >20 between the input caps; ≥1 per A (TI) | MPS AN065; [TI SLYT614](https://www.ti.com/lit/an/slyt614/slyt614.pdf) [P] |
 | Bulk CIN | may sit ~2 cm from CBYPASS (0.1–0.47 µF) | [Rohm 60AN066E](https://fscdn.rohm.com/en/products/databook/applinote/ic/power/switching_regulator/converter_pcb_layout_appli-e.pdf) [P] |
 | CIN vs COUT ground | Rohm: **1–2 cm apart**. TI/MPS: short common return. **CONTESTED** | Rohm, [TI SNVA803](https://www.ti.com/lit/pdf/snva803), MPS [P] |

@@ -44,7 +44,7 @@ Split grounds (VERIFIED+CTX), 20-H and guard traces (both in the selector table 
 |---|---|---|---|
 | 20-H | Shim & Hubing, LearnEMC: no | Montrose: yes, on high-density multi-plane boards | Board density and plane count |
 | Perimeter stitching | Ott: periphery cage (G/S/S/G) | Hubing: distribute to avoid a cavity | Use the largest-unstitched-region metric ([checkers-si-emi.md](checkers-si-emi.md) G) |
-| HS pairs: microstrip vs stripline | TI SPRAAR7J: no stripline | Ott (bury HS); TI SNLA426 and Efinix (coupled stripline at Gen4–5) | Via-stub strategy, data rate, fab |
+| HS pairs: microstrip vs stripline | TI SPRAAR7J: no stripline | Ott (bury HS); TI SNLA426 and Efinix (coupled stripline at Gen4–5); TI SPRADP5A recommends stripline for eMMC, and SPRACP4A § 2.6 prints both "does not recommend stripline" and "Stripline routing is recommended" in one bullet, so TI holds no single position | Via-stub strategy, data rate, fab |
 | Termination threshold | LearnEMC, ADI: t_r/2 | Johnson: simulate above t_r/6 | Use both: "review" vs "must" |
 | Guard traces | Never in microstrip | Stripline, end-shorted, length-matched | Only for a specific known problem plus 3-D simulation |
 | Copper under inductors | TI: top-layer keep-out only, L2 GND kept | Rohm: no ground directly under (eddy-current loss) | Datasheet ([power/buck.md](power/buck.md)) |

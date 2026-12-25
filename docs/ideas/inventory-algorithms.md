@@ -1,7 +1,7 @@
 # Idea inventory: algorithms (placement, routing, solvers, cross-domain)
 
 Scope: one line per algorithm, formulation or recommendation from the algorithms notes; detail in the linked topic doc. Ranked transplants: [cross-domain-transplants](cross-domain-transplants.md).
-Keys: placer families, analytical, SA, legalization, analog constraints, ML/RL, LLM-guided, routing families, PathFinder, topological, escape, length matching, diff pair, layer assignment, net ordering, Freerouting, PNS, CP-SAT, QD, solvers
+Keys: placer families, analytical, SA, legalization, analog constraints, ML/RL, LLM-guided, routing families, PathFinder, topological, escape, length matching, diff pair, layer assignment, net ordering, Freerouting, PNS, CP-SAT, QD, solvers, prior art December 2026, exact bus planning, partition crossover, big valley, chaos in tools, equivalent inputs, doomed runs, MAPF-LNS2, GRADPlace, CADET, DiffRouter, PCBRouteAgent, HELIX, EvoPart, pcbflow
 Source tags: **PA** placement_algorithms, **RA** routing_algorithms, **RC** routing_classics_supplement, **CD** cross_domain_ideas, **ST** solver_toolbox, **VP** verification_papers (wins conflicts); notes in [research_notes](../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/). Link labels `P-` placement, `R-` routing, `S-` solvers topic docs (defined at the end).
 
 ## A. Placement algorithm families
@@ -297,7 +297,7 @@ Source tags: **PA** placement_algorithms, **RA** routing_algorithms, **RC** rout
 254. Headless PNS log replay (`qa/tools/pns`) for regression tests. RA [R-PNS]
 
 ## T. Freerouting
-255. Freerouting pinned to v2.5.0 (2.6.x is RC-only) as bulk router, fallback and routability judge, re-scored with KiCad DRC. RA, ST [R-Freerouting]
+255. Freerouting pinned to a tested build as bulk router, fallback and routability judge, re-scored with KiCad DRC. RA, ST [R-Freerouting]
 256. Use Freerouting fidelity knobs (-mp, -mt 0, improvement threshold) inside loops; final runs -mt 1. ST [R-Freerouting]
 257. Freerouting REST/MCP/CLI/Docker/Python-client integration paths. RA, ST [R-Freerouting]
 258. Improve Freerouting's fanout congestion and rip-up schedule (GPL-3 contribution). RA [R-Freerouting]
@@ -347,6 +347,27 @@ Tn = rank in [cross-domain-transplants](cross-domain-transplants.md).
 297. PIBT/LaCAM fast first routing for dense fan-out with spread guidance. T27, CD [R-xdomain]
 298. LLM as PUCT prior (LLM-MCTS, LLM-First Search, Scattered Forest Search). T7, CD [R-xdomain]
 299. MCTS over coarse placement decisions with LLM prior. CD [T26](cross-domain-transplants.md)
+
+## Y. Prior art added December 2026
+Source status in brackets: [text] full text or code read, [abstract], [page] repository or product page. Results are the authors' own; none was reproduced here. Tools: [open-source-routers](../topics/landscape/open-source-routers.md#router-table).
+
+300. Exact plan of a two-BGA bus: CP-SAT over crossings, crossing order and layer changes, LP lanes, violated constraints as cuts; 51 nets on Allwinner H3–DDR3, 80 vias vs the designer's 88; no length matching; MIT code in KiCadRoutingTools `awx/route_bus.py`. [2610.35601](https://arxiv.org/abs/2610.35601) [text] [R-length]
+301. Predict KiCad's pour fill, cut-off pour pieces and thermal spokes inside the negotiation (Trouting, MIT) [text] [R-PathFinder]
+302. Triangulated layers with wires as ordered gate crossings, gate-capacity negotiation, gates narrowed from DRC (RubberRouter, GPL-3.0) [text] [R-topo]
+303. Complete routability test of a layer's topology as the oracle inside negotiation, then a construction that draws it (rubberband, AGPL-3.0-only: reimplement from Leiserson–Maley and Maley, never copy) [text] [R-topo]
+304. Any-direction length matching: extend traces inside assigned regions around obstacles; pairs by multi-scale time warping. [2407.19195](https://arxiv.org/abs/2407.19195) [abstract] [R-length]
+305. Placement gradients from movable route segments (GRADPlace, ISPD 2015 chips, no code seen). [2611.27287](https://arxiv.org/abs/2611.27287) [abstract]
+306. Boards generated routable by construction, as tests with known answers (CADET; 67.2 % clean at one try vs Freerouting 65.6 %, two layers, ≤ 100 pads). [2611.16913](https://arxiv.org/abs/2611.16913) [abstract] [R-ML]
+307. Differentiable GPU global routing (DiffRouter): speed on fixed tile capacities, not PCB geometry. [2610.33510](https://arxiv.org/abs/2610.33510) [part]
+308. LLM planner over a router with LLM revisions (PCBRouteAgent, BSD-3): D3-A/B/C 0.949 / 1.00 / 0.40, 0.535 / 0.00 / 0.00 without the revisions; no rule-based replanner as control. [2611.08175](https://arxiv.org/html/2611.08175v2) [text] [R-ML]
+309. Small-budget evolution of classical code: HELIX (~120 candidates), EvoPart (200 iterations) [S-evolved] [text]
+310. Structured failure reports instead of pictures for an LLM reviewer: recall 0.82 vs 0.03 from SVG in one student project (pcbflow, Apache-2.0) [page]
+311. Large-neighbourhood repair that may pass through worse states, neighbourhoods picked by past success (MAPF-LNS2, [AAAI 2022](https://par.nsf.gov/servlets/purl/10350621)); a re-evaluation finds tuned simple neighbourhoods as good ([2407.09451](https://arxiv.org/html/2407.09451v2)) [text]
+312. Combine two finished solutions on their independent parts (partition crossover, [GPX2](https://dspace.stir.ac.uk/handle/1893/28894)) [abstract]
+313. Adaptive multi-start: start new descents from the average of good local minima, which pays only if minima cluster ("big valley", [Boese, Kahng, Muddu 1994](https://vlsicad.ucsd.edu/Publications/Journals/j15_a.pdf)) [excerpts]
+314. Detailed routing by queued clips with a cost-doubling rip-up schedule ([TritonRoute](https://vlsicad.ucsd.edu/Publications/Journals/j133.pdf)) [method and conclusion read] [R-PathFinder]
+315. Stop runs predicted to fail from their early DRC counts ([ICCAD 2021](https://gtcad.gatech.edu/www/papers/iccad21-1.pdf)) [excerpts]
+316. Equivalent inputs (renaming, reordering, tiny shifts) move results by up to 7–16 % while seeds may do little ([Kahng–Mantik](https://vlsicad.ucsd.edu/Publications/Conferences/131/c131.pdf), [Chan–Kahng–Woo](https://vlsicad.ucsd.edu/Publications/Conferences/380/c380.pdf), [Jeong–Kahng](https://vlsicad.ucsd.edu/Publications/Conferences/267/c267.pdf)); best of 10 equivalent runs looks like a gain of up to 5.1 % ([2612.09567](https://arxiv.org/abs/2612.09567)): perturb inputs and include a control-against-control arm [excerpts, abstract]
 300. Numberlink/Factorio SAT and ZDD window solving with LLM-chosen topology. T17, CD [R-xdomain]
 301. Zachtronics post-solve metric histograms. T28, CD [R-xdomain]
 302. Photonics curvy/bend-aware A*; harness bundling Pareto; package bump assignment; tensor-field directions. T20, CD [R-xdomain]

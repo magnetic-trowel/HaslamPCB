@@ -62,7 +62,7 @@ Replace each schematic net with a graph: pins → trace segments → vias → pl
 |---|---|---|
 | trace R | ρℓ/(w·t), with IPC-2152 heating | measurement |
 | partial L of a trace over a plane | per-length L = Z0·√ε_eff / c, or μ0·h·ℓ/w for wide strips | FastHenry/PEEC |
-| loop L | area plus plane depth, anchored on AN-139, SNVA803 and EPC data ([hot-loops](../rules/power/hot-loops.md)) | FastHenry, openEMS |
+| loop L | area plus plane depth, compared with AN-139, SNVA803 and EPC values ([hot-loops](../rules/power/hot-loops.md)) | FastHenry, openEMS |
 | via L | Johnson: 5.08·h·[ln(4h/d)+1] nH (h, d in inches) | 3-D solver |
 | loop-to-loop M | Neumann integral with plane images ([dr_coupling_oracles.py](../../../tools/research/physics/dr_coupling_oracles.py)) | FastHenry |
 | C to plane, mutual C | ε·A/h; K = 1/(1+(s/h)²) times self capacitance | 2-D field solver |

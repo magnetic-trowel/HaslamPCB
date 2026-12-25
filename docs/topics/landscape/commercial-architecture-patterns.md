@@ -4,7 +4,7 @@ Scope: the architecture shared by credible commercial layout tools, and the stag
 Keys: division of labour, LLM configures engines construct, no vendor lets an LLM lay copper, comprehension and setup, floorplan anchors, placement × router candidate matrix, X.Y, PRC, physics rule checks, lexicographic ranking, correct by construction, staged engines, input contract, setup failure, envelopes, Stage 0–6
 
 ## Shared division of labour
-1. LLM or heuristics understand and configure; engines construct; checkers judge; humans approve. **No vendor lets an LLM lay copper** (Cooper, Fuse, JITX, the EasyEDA skill, and Astra in practice) [P/I].
+1. LLM or heuristics understand and configure; engines construct; checkers judge; humans approve. **No vendor discloses an LLM laying copper** (Cooper, Fuse, JITX, the EasyEDA skill, and Astra in practice) [P/I].
 2. **Setup is the main failure mode.** DeepPCB: "Autorouters don't fail at routing. Nobody configures them". Quilter's commonest mistake: no floorplan or pre-placement [V].
 3. **Placement quality decides routing cost; cheap proxies cannot rank near-equal candidates** → route the top-k [P].
 4. **Input contract** (shared): fixed outline, pre-placed connectors, locked critical copper, net classes and named planes, auto-detected physics constraints confirmed by a human. Quilter detects planes by layer name; DeepPCB asks users to retype layers as power; both keep pre-placed parts and pre-routed critical nets [P/I].

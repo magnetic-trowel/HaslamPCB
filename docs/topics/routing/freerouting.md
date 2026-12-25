@@ -1,7 +1,7 @@
 # Freerouting: internals, interfaces and current performance
 
 Scope: Freerouting lineage, search internals, defaults, interfaces, self-reported and external benchmarks. Not here: how haslam translates KiCad rules into DSN and relies on 2.5.0 behaviour -> [constraint bridge](freerouting-constraint-bridge.md); integration pitfalls -> [specctra-freerouting-integration](../kicad/specctra-freerouting-integration.md).
-Keys: Freerouting, Specctra DSN, SES, expansion room, ExpansionDoor, DestinationDistance, MazeRipupResolver, MazeTraceShover, ItemSelectionStrategy, fanout, via_costs, start_ripup_costs, max_passes, -mp, -mt, improvement_threshold, -drc, -inc, REST API, MCP server, freerouting-client, nightly benchmark, tiers A–D, v2.5.0, 2.6.0-RC3, 2.6.0-RC4, #925, Issue 558
+Keys: Freerouting, Specctra DSN, SES, expansion room, ExpansionDoor, DestinationDistance, MazeRipupResolver, MazeTraceShover, ItemSelectionStrategy, fanout, via_costs, start_ripup_costs, max_passes, -mp, -mt, improvement_threshold, -drc, -inc, REST API, MCP server, freerouting-client, nightly benchmark, tiers A–D, v2.5.0, v2.6.0, Freerouting 2.6.0 release, 2.6.0-RC3, 2.6.0-RC4, #925, Issue 558
 
 **Results**
 1. GPL-3.0 Java router, Specctra DSN → SES; pipeline fanout → batch A* over convex expansion rooms with escalating rip-up → keep-or-undo optimizer.
@@ -12,7 +12,7 @@ Keys: Freerouting, Specctra DSN, SES, expansion room, ExpansionDoor, Destination
 
 ## Lineage and releases
 
-Alfons Wirtz (2004; GitHub 2014); v1.9.0 developers Andras Fuchs, Michael Hoffer, Andrey Belomutskiy, Alfons Wirtz; Eagle ULP credits an earlier design by Thomas Kaeubler; master ports 260 commits from Erik Gavriluk's C# "freerouting.net"; v2.4.1 (2026-09-03), v2.5.0 (2026-10-05), 2.6.0-RC4 nightly ([repo](https://github.com/freerouting/freerouting) [P]).
+Alfons Wirtz (2004; GitHub 2014); v1.9.0 developers Andras Fuchs, Michael Hoffer, Andrey Belomutskiy, Alfons Wirtz; Eagle ULP credits an earlier design by Thomas Kaeubler; master ports 260 commits from Erik Gavriluk's C# "freerouting.net"; v2.4.1 (2026-09-03), v2.5.0 (2026-10-05), **v2.6.0 (2026-11-25)**: `.kicad_dru` rules, plane bridging, BGA escape fanout, rip-up memory, net ties, pair recognition ([release](https://github.com/freerouting/freerouting/releases/tag/v2.6.0) [P]).
 
 ## Internals
 
@@ -51,6 +51,7 @@ PCBench suite, 1,157 boards, v2.4.1 → v2.5.0 ([release](https://github.com/fre
 
 - RC4 has no Tier C/D rows (979 = 452 + 527); tiers A+B alone: 2.5.0 80.4%, RC3 92.0%.
 - **These fixtures had no zones.** Upstream restored zones and keepouts to the 1,142 fixtures on 2026-11-19: clean 2.5.0 63.5% (725), 2.6.0-RC16 58.8% (671) with 16 timeouts and 2.6× the run time ([PR 1184](https://github.com/freerouting/freerouting/pull/1184)) [P]. The rise to 87.7% does not hold on boards with pours.
+- **2.6.0 final on the same 1,142 fixtures with zones**, 360 min budget ([release](https://github.com/freerouting/freerouting/releases/tag/v2.6.0)) [P, self-reported]: clean 63.5% (725, 2.5.0) → 90.0% (1,028), fully routed 90.2%, 14 timeouts, total time 6,457 → 13,463 s; without planes 75.3% → 93.2%. RC16's loss was not in the final release. Same caveat: its own check, not KiCad DRC.
 - Job time budgets: 360 min (1.9.0), 1–30 min (2.4.1), 5–45 min (2.5.0, RC1), 360–480 min (RC2–RC4).
 - Tiers: A (452 two-layer canaries) 100% clean from RC1; B (527, 2–4 layers) 86.0% at RC4; C (141 dense/6+ layers) 69.5% at RC3 (49.6% → 69.5% when the budget grew to 360 min); D (22 stress boards) 13.6–18.2% (RC2/RC3; 2.5.0: 9.1%).
 - Fixtures: PCBench-derived DSNs (the 2026-10-20 report lists all 1,142 under its PCBench group); notes also name DAC2020 bm01–bm11 and KiCad 10 demos.
@@ -65,7 +66,7 @@ PCBench suite, 1,157 boards, v2.4.1 → v2.5.0 ([release](https://github.com/fre
 
 ## Use in haslam
 
-- Pin a tested build as bulk router, fallback and routability judge; haslam's control is the pinned fork ([RC10 vs fork](../../research/routing/freerouting-rc10-vs-fork-2611.md)). Do not wait for 2.6.0: on zoned fixtures RC16 is worse than 2.5.0 and slower ([PR 1184](https://github.com/freerouting/freerouting/pull/1184)) [P]; re-score outputs with KiCad DRC; record version/flags in every benchmark [I].
+- Pin a tested build as bulk router, fallback and routability judge; haslam's control is the pinned fork ([RC10 vs fork](../../research/routing/freerouting-rc10-vs-fork-2611.md)). The comparison behind that choice used an RC10-era nightly; the 2.6.0 release has not been compared with the fork under KiCad DRC (checked 2026-12-24); re-score outputs with KiCad DRC; record version/flags in every benchmark [I].
 - Final runs `-mt 1`: every run prints "Multi-threaded route optimization is broken and it is known to generate clearance violations" (POA sets `num_threads = 1`; KMS forces `-mt 1` in best-of-N → [integration pitfalls](../kicad/specctra-freerouting-integration.md#pitfalls-documented-by-the-four-mcp-codebases)) [P]. Fidelity knobs (`-mp`, `-mt 0` = optimizer off, improvement threshold) for fast probes only; budget minutes–hours on large boards; run as a JVM process [I].
 - Freerouting is deterministic in DSN item order: the same DSN gives the same result; diversity comes from permuting item order (`--seed`) → [restart portfolio](../../research/routing/haslam-restart-portfolio.md).
 - Pre-route and lock SI-critical classes (pairs, matched groups, escape) before bulk; compensate weaknesses with LLM-set order hints, via costs, layer directions [I].
@@ -73,6 +74,7 @@ PCBench suite, 1,157 boards, v2.4.1 → v2.5.0 ([release](https://github.com/fre
 
 ## Open questions
 
+- 2.6.0 final against the pinned fork, paired, scored with KiCad DRC.
 - No independent KiCad-DRC re-scoring of 2.5/2.6 on PCBWorld-Bench; the C# improvements' algorithmic content not reviewed.
 - Release-note suite (1,157 boards) and nightly suite (1,142 fixtures) disagree on Tier D (50% vs 9.1% for 2.5.0) → [release-note benchmark](#release-note-benchmark-v250).
 - Nightly fixtures and PCBWorld D3 both derive from PCBench, so newer versions may have been tuned on boards overlapping D3 [I].
