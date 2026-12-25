@@ -15,7 +15,7 @@ is estimated from the parts, never a bare constant:
 
 - a rail's volts: through the structure it feeds or is fed by (a power path does not change voltage; a linear regulator
   only steps down, on its output's side of ground, so its input is at least |V_out| and has its sign; a converter's
-  bus takes the converter's input prior, capped by its switch's rating, haslam.physics.priors.cell_v_in), else the
+  bus takes the converter's input prior, capped by its switch's rating, `_cell_v_prior`), else the
   interval the board bounds it to (the lowest capacitor rating on it, a battery of unknown chemistry,
   haslam.circuit.roles._rail_voltage), else the span of the board's own stated rails, else the low-voltage range
   [VOLTS_FLOOR, VOLTS_SELV]; the typical of an interval is its geometric mean (haslam.intent.facts.interval);

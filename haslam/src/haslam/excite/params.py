@@ -101,7 +101,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         out["V"] = _p(L, sid, "V_V", v, *va_["interval"], "V", "prior", f"bus voltage unknown: {va_['basis']}")
     else:
         # no rail voltage: the class prior, capped at V_abs / RATING_MARGIN when the switch's rating is known (the
-        # facts' or the part table's), the rule haslam.physics.priors.cell_v_in applies for the placer: a part is not
+        # facts' or the part table's), the rule haslam.circuit.resolve applies in the brief: a part is not
         # run above its rating and E5 rates parts one step above 1.25 x their bus. Uncapped, a 20-25.5 V part had a
         # 48 V corner, past its own rating, where the overshoot headroom 0.85 V_abs - V was negative (u ~ 1e3,
         # docs/research/physics/component-priors.md#overshoot)

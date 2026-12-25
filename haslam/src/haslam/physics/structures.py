@@ -271,7 +271,7 @@ class DecapLoop:
     pairs tried in the order given), the current spreads in those pours: the loop is the
     capacitor's mounting and the IC's mounting down to the nearer of the two layers plus the
     spreading between them, (mu0 d / 2 pi) ln(D^2 / r^2) with d = |z(Lr) - z(Lg)|, D the
-    IC pin to capacitor distance (r = 0.3 mm). Otherwise it is the straight-hop loop
+    IC pin to capacitor distance (r = r_eff, 0.15 mm: priors' pour_r_eff). Otherwise it is the straight-hop loop
     (LoopComp, with its expected detours)."""
 
     def __init__(self, bv, loop, pairs, rail, gnd_nets, mount_cap, mount_ic, r_eff=0.15):

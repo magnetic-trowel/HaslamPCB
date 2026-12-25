@@ -17,6 +17,13 @@ The correction scales a layer's copper resistance by k_n(f) = F / F_n. It assume
 what a conductor facing its return across a dielectric has; on two-sided crowding (go and return side by side
 with no plane, a stripline between two planes) it under-corrects. Measured against nsub = 8 solves of a decap
 loop, a buck hot loop and a plane pair: docs/research/physics/field-solver-accuracy.md.
+
+Limit, narrow tracks from about 30 MHz: a slab has no side edges, and those solves share one lateral raster, so none of
+them shows what a track's edges do. Against 2-D filaments (35 um copper 0.15-1 mm wide, 0.1-0.2 mm over a perfect
+plane, the track's own R), the slab ratio F alone reads 32-68 % high at 30 MHz (4-25 % at 10 MHz), while two uniform
+filaments per 0.25 mm column times F / F_2 read 19-37 % low at 30 MHz and 21-47 % low at 100 MHz (9-21 % at 10 MHz):
+the current crowds to the edges, which neither has. F alone is used by haslam.physics.copper_sheet; the corrected form
+at 30 MHz and above by haslam.excite.wideband, where ring Q and AC copper loss inherit it.
 """
 from __future__ import annotations
 
