@@ -610,14 +610,37 @@ def find_run(bid, method_id, attempt=0, task_id=None):
 # the job stored them under), and test_task_identity fails if a second one appears.
 def task_recipe(board_sha256, task_spec, row, override, kind, kicad):
     """The recipe of a task: the board file (sha256 of the board.kicad_pcb prepared), the harness's TASK_SPEC, the task
-    kind, KiCad, the corpus row's rules repair (dru_fixes.py: another task) and the rule changes it runs under
-    (override_of: dict with the change set's sha256, or None: another task)."""
+    kind, KiCad, the corpus row's rules repair (dru_fixes.py: another task) and pin facts (task_row), and the rule
+    changes it runs under (override_of: dict with the change set's sha256, or None: another task)."""
     recipe = dict(board_sha256=board_sha256, task_spec=task_spec, kind=kind, kicad=kicad)
     if (row or {}).get("dru_fix"):
         recipe["dru_fix"] = row["dru_fix"]["sha256_after"] or "removed"
+    if (row or {}).get("pintypes"):
+        recipe["pintypes"] = row["pintypes"]
     if override:
         recipe["constraint_override"] = override["sha256"]
     return recipe
+
+
+PINS_SPEC = 13   # haslambench writes the schematic's pin types on the task's pads from this task spec on
+
+
+def task_row(bid, row, task_spec):
+    """The corpus row as task_recipe reads it, with the sha256 of the board's pintypes.json (`pintypes`) when a harness
+    of this task spec writes it into the task: pin facts recovered later, or anew, make another task."""
+    p = board_dir(bid) / "pintypes.json"
+    if (task_spec or 0) < PINS_SPEC or not p.exists():
+        return row
+    return dict(row or {}, pintypes=sha256_file(p))
+
+
+def link_board_files(bid, row, src):
+    """Links of the corpus's files of a board, and of the pin facts of its schematic, in the folder prepare-dir reads."""
+    src.mkdir(parents=True, exist_ok=True)
+    pins = board_dir(bid) / "pintypes.json"
+    for p in [*(CORPUS / row["path"]).iterdir(), *([pins] if pins.exists() else [])]:
+        if (p.name.startswith("board.") or p.name in ("row.json", "pintypes.json")) and not (src / p.name).exists():
+            os.symlink(p, src / p.name)
 
 
 def task_id_of(board_sha256, task_spec, row, override, kind, kicad):
@@ -1137,7 +1160,7 @@ def _exp_task_args(e, bid, kind):
     sha = corpus_board_sha(bid)
     if spec is None or sha is None:
         return None
-    return (sha, spec, corpus_rows().get(bid) or {}, override_of(e, bid), kind, e["kicad"])
+    return (sha, spec, task_row(bid, corpus_rows().get(bid) or {}, spec), override_of(e, bid), kind, e["kicad"])
 
 
 def corpus_board_sha(bid):
@@ -1175,7 +1198,7 @@ def submit_task_mismatches(e, bid, method_list, human=None):
         spec, sha = harness_task_spec(phc), corpus_board_sha(bid)
         if spec is None or sha is None:
             continue
-        args = prepared_task_args(dict(pcb_sha256=sha, task_spec=spec), corpus_rows().get(bid) or {},
+        args = prepared_task_args(dict(pcb_sha256=sha, task_spec=spec), task_row(bid, corpus_rows().get(bid) or {}, spec),
                                   override_of(e, bid), kind, kicad_version() or e["kicad"])
         why = task_mismatch(e, bid, phc, args)
         if why:
@@ -1788,10 +1811,7 @@ def cmd_job(a):
     print(f"{bid}: pid {os.getpid()} job {os.environ.get('HASLAMQ_JOB')} methods {[m for m, _ in todo]}", flush=True)
     ws = Path(os.environ.get("HASLAMQ_SCRATCH") or tempfile.mkdtemp(prefix="haslamres-", dir="/var/tmp"))
     src = ws / "src" / bid
-    src.mkdir(parents=True, exist_ok=True)
-    for p in (CORPUS / row["path"]).iterdir():
-        if (p.name.startswith("board.") or p.name == "row.json") and not (src / p.name).exists():
-            os.symlink(p, src / p.name)
+    link_board_files(bid, row, src)
     ov = override_of(e, bid)
     _OVERRIDE.clear()
     if ov:
@@ -2090,7 +2110,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         lost += [(m["id"], att, "prepare failed") for m, att in items]
         return []
     record = json.loads(tj.read_text())
-    args = {kind: prepared_task_args(record, row, _OVERRIDE, kind, kicad) for kind in kinds}
+    args = {kind: prepared_task_args(record, task_row(bid, row, record.get("task_spec")), _OVERRIDE, kind, kicad) for kind in kinds}
     if e is not None:
         bad = [m for m in (task_mismatch(e, bid, phc, args[kind]) for kind in kinds) if m]
         if bad:
@@ -3947,10 +3967,7 @@ def cmd_rescore_job(a):
         return 0
     ws = Path(os.environ.get("HASLAMQ_SCRATCH") or tempfile.mkdtemp(prefix="haslamres-", dir="/var/tmp"))
     src = ws / "src" / bid
-    src.mkdir(parents=True, exist_ok=True)
-    for p in (CORPUS / row["path"]).iterdir():
-        if (p.name.startswith("board.") or p.name == "row.json") and not (src / p.name).exists():
-            os.symlink(p, src / p.name)
+    link_board_files(bid, row, src)
     size = board_size_mb(row)
     env = dict(os.environ)
     env.update({k: v for k, v in env_sh().items() if k not in env})
@@ -4001,7 +4018,7 @@ def cmd_rescore_job(a):
         scored_on = None
         if tid is None:   # the human runs' group
             rec = read_json(task / "task.json") or {}
-            scored_on = task_id_of(rec.get("pcb_sha256"), rec.get("task_spec"), row, ov, "route", kicad_version())
+            scored_on = task_id_of(rec.get("pcb_sha256"), rec.get("task_spec"), task_row(bid, row, rec.get("task_spec")), ov, "route", kicad_version())
             keep = []
             for d, r in items:
                 sha = ((task_meta(bid, r["task_id"]) or {}).get("recipe") or {}).get("board_sha256")

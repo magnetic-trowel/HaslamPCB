@@ -206,6 +206,9 @@ def _local_boards(root, pattern, only):
             fetched["kicad_pro"] = str(pro)
         if dru.exists():
             fetched["kicad_dru"] = str(dru)
+        pins = d / "pintypes.json"   # the schematic's pin types and names (tools/haslamres/pintypes.py)
+        if pins.exists():
+            fetched.update(pintypes=str(pins), pintypes_sha256=fetch.sha256(pins))
         entry = dict(id=d.name, repo=f"local:{root}", commit=None, pcb_path=str(pcb.relative_to(root)),
                      license="unknown (local)", license_tier=None, tags=[])
         row = d / "row.json"
