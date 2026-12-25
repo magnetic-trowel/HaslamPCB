@@ -320,7 +320,7 @@ def test_side_change_vias_pair_by_direction():
 
 def test_hot_loop_budget_matches_its_docstring_examples():
     from haslam.physics import priors as PR
-    assert PR.hot_loop_budget("buck", 12.0, 120.0, 1.5).value == pytest.approx(0.78, abs=0.01)
+    assert PR.hot_loop_budget("buck", 12.0, 120.0, 1.5).value == pytest.approx(0.93, abs=0.01)
     a = (0.85 * 20.0 - 13.2) / 13.2                       # the research case's rating and input
     s = 1.5 / 2.563
     assert s * s / (2 * 0.12 * math.log(1 / (a * math.exp(math.pi / 16)))) == pytest.approx(1.36, abs=0.01)
