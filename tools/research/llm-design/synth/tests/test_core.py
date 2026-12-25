@@ -568,7 +568,7 @@ def test_correlation_frac_tracks_the_reference():
     assert lo == pytest.approx(-24.2) and hi == pytest.approx(25 * 8.2 / 12.9 + 0.2)
     lo, hi = ck.vdiff(d.nets["PV_G"], d.nets["PV_IN"])         # Vgs: -0.364 x PV_IN, still -9.1 V at 25 V
     assert lo == pytest.approx(-25 * 4.7 / 12.9 - 0.2) and hi == pytest.approx(0.2)
-    assert not checks(run(d))
+    assert checks(run(d)) == ["circuit.shorted_part"]       # this fixture ties both ends of its resistors to one net
 
 
 def test_correlation_abs_envelope_bounds_differences():
@@ -620,7 +620,7 @@ def test_correlation_tracks_cancels_shared_bootstrap():
     # BOOT2 against its own switch node is still the tracked bootstrap (0..5 V) plus the mismatch
     lo, hi = Checker(tight).vdiff(tight.nets["BOOT2"], tight.nets["SW2"])
     assert (lo, hi) == pytest.approx((-0.3, 5.3))
-    assert not checks(run(tight))
+    assert checks(run(tight)) == ["circuit.shorted_part"]       # this fixture ties both ends of its resistors to one net
 
 
 def test_correlation_tightens_generated_rules():

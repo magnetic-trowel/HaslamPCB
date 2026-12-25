@@ -27,7 +27,8 @@ def build():
              source={"pins": "AP2112 DS, SOT-25 pin description table", "ratings": "abs max: VIN 6.5 V"})
 
     pwr = d.block("power", title="USB input and 3.3 V LDO")
-    j = pwr.add(Conn(2, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", i_max=3, v_max=50), ref="J1")
+    j = pwr.add(Conn(2, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", i_max=3, v_max=50,
+                     pin_names={"1": "+", "2": "-"}), ref="J1")
     f = pwr.add(Fuse(0.5, 6, "Fuse:Fuse_0805_2012Metric", ptc=True, mpn="0805L050SLWR", manufacturer="Littelfuse"))
     u = pwr.add(ldo)
     cin = pwr.add(C("1u", 16, "0603"))
