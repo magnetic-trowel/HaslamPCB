@@ -17,6 +17,12 @@ radiator copper (tuned geometry; kicad_scripts/antenna_rules.py), and copper wit
 net are stripped from every task input (pcbnew_ops._given_copper): the method makes its own
 planes, and the scorer charges it for everything it builds.
 
+The design rules are the design's own (task spec 13, correct_rules): a board imported from Eagle or Altium has the
+rules its source file states, not the KiCad defaults the import leaves it with, and a board with recorded changes
+(design-rules.json, task data) has those. task.json lists every change with its basis: "source" (the source states it)
+or "human_copper" (no file of the design states the rule; its human copper keeps the value). `--rules original`
+prepares the task under the rules as imported.
+
 Task kinds (the inputs prepare builds; joint kinds run on a place input):
   joint-fixed  the headline task: from the circuit, the outline and the fixed mechanical
          interface, place and route (the place-fixed input)
@@ -27,12 +33,13 @@ Task kinds (the inputs prepare builds; joint kinds run on a place input):
   place-fixed  like place, but the board's mechanical interface (connectors, mounting holes,
          user controls; kicad_scripts/mech_rules.py) also stays at the human pose, locked
 """
+import hashlib
 import json
 import shutil
 from pathlib import Path
 
-from . import score, tools
-from .boardfiles import STEM, board_path, install_rules, unconnected_ignored
+from . import design_rules, score, tools
+from .boardfiles import STEM, board_path, copper_layers, install_rules, unconnected_ignored
 from .kicad_scripts import layer_plan
 
 TASK_KINDS = ("route", "place", "place-fixed")
@@ -82,7 +89,10 @@ TASK_KINDS = ("route", "place", "place-fixed")
 #    and the pin facts recovered from their schematics (pintypes.json beside the board file) went to the physics
 #    evaluator only, so it scored modules a method could not see in its input (a buck whose switch pin is known by name
 #    alone). They are written on the task's board, on the pads that carry neither, before anything is stripped. A board
-#    without such a file, or whose pads are annotated, gives the same files as under spec 12 (haslamres aliases its runs)
+#    without such a file, or whose pads are annotated, gives the same files as under spec 12 (haslamres aliases its runs).
+#    And the design rules are the design's own (correct_rules): the finer rules an Eagle or Altium source states, which
+#    the import drops, and recorded changes (design-rules.json beside the board). Before, such a board was judged by
+#    KiCad's defaults, which its human copper breaks in hundreds of places. Boards without either keep their files
 TASK_SPEC = 13
 # Oldest spec each task kind is still valid under.
 MIN_TASK_SPEC = {"route": 13, "place": 13, "joint": 13, "place-fixed": 13, "joint-fixed": 13}
@@ -178,6 +188,44 @@ def restrict_layers(ref, drc=None):
     return plan
 
 
+RULES = ("design", "original")
+
+
+def correct_rules(ref, fetched):
+    """Give the project in `ref` the design's own rules, in place: the recorded changes of the board (fetched
+    `design_rules`: a change set, haslam.feasibility.overrides, each change with its `basis`), else the finer rules its
+    imported source states (fetched `source_pcb`; design_rules.source_changes). Returns the record for task.json
+    (origin, changes with their edits [key, before, after], the source's stricter rules, which are not applied), or
+    None: rules untouched, nothing to say."""
+    if fetched.get("rules") == "original":
+        return None
+    p = ref / f"{STEM}.kicad_pro"
+    stricter = {}
+    if fetched.get("design_rules"):
+        path = Path(fetched["design_rules"])
+        spec = json.loads(path.read_text())
+        if spec.get("rules") == "original":   # haslamres link_board_files: the original task was asked for
+            return None
+        changes = spec["changes"]
+        rec = dict(origin="recorded", sha256=hashlib.sha256(path.read_bytes()).hexdigest(), note=spec.get("note"))
+    else:
+        src = design_rules.read_source(fetched["source_pcb"]) if fetched.get("source_pcb") else None
+        if src is None:
+            return None
+        changes, stricter = design_rules.source_changes(src, json.loads(p.read_text()), copper_layers(board_path(ref)))
+        rec = dict(origin="source", source=src["file"], format=src["format"])
+    pro, done = json.loads(p.read_text()), []
+    for ch in changes:
+        dru = []
+        edits = design_rules.change(pro, dru, ch)
+        if dru:
+            raise ValueError("a recorded design rule is a project value, not a custom rule (dru)")
+        done.append(dict(ch, edits=edits or []))
+    if any(c["edits"] for c in done):
+        p.write_text(json.dumps(pro, indent=2) + "\n")
+    return dict(rec, changes=done, stricter=stricter) if done or stricter else None
+
+
 def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False, force=False,
                   fixed_overrides=None):
     """Create tasks_dir/<id>/{reference,route,place,place-fixed}/ and task.json. Returns the task
@@ -185,7 +233,9 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
     tdir = Path(tasks_dir) / entry["id"]
     task_json = tdir / "task.json"
     if task_json.exists() and not force:
-        return json.loads(task_json.read_text())
+        old = json.loads(task_json.read_text())
+        if old.get("rules", "design") == fetched.get("rules", "design") or old.get("task_spec", 1) < TASK_SPEC:
+            return old
     if tdir.exists():
         shutil.rmtree(tdir)
     ref = tdir / "reference"
@@ -199,7 +249,11 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
     ref_stats = tools.run_ops("stats", board_path(ref))
     ref_drc = _drc(board_path(ref), ref / "drc.json")
     layers = restrict_layers(ref, ref_drc)
-    if layers:  # the task's board is the restricted one
+    rules = correct_rules(ref, fetched)
+    changed = bool(rules) and any(c["edits"] for c in rules["changes"])
+    if changed:
+        rules["original_drc"] = {k: ref_drc[k] for k in ("unconnected", "errors")}   # the human layout before
+    if layers or changed:  # the task's board is the restricted one, judged by the design's rules
         ref_stats = tools.run_ops("stats", board_path(ref))
         ref_drc = _drc(board_path(ref), ref / "drc.json")
     human_clean = ref_drc["unconnected"] == 0 and ref_drc["errors"] == 0
@@ -218,6 +272,10 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
     )
     if pins:
         record["schematic_pins"] = dict({k: pins[k] for k in ("pads", "unmatched")}, sha256=fetched.get("pintypes_sha256"))
+    if rules:
+        record["design_rules"] = rules
+    if fetched.get("rules", "design") != "design":
+        record["rules"] = fetched["rules"]
     if layers:
         record["layer_restriction"] = layers
     for kind in kinds:

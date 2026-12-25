@@ -82,7 +82,7 @@ the same lists. Rebuild monthly, with a new seed for the random part.
 
 | suite | boards | 4+ layers | footprints, median (range) | CPU-h per method-run of all | boards with own history |
 |---|---|---|---|---|---|
-| `sprint-frontier` | 60 | 22 | 61 (14-257) | 14 | 60 |
+| `sprint-frontier` | 59 | 22 | 61 (14-257) | 14 | 59 |
 | `sprint-quality` | 80 | 40 | 64 (17-149) | 26 | 24 |
 | `ladder` | 300 | 154 | 80 (5-400) | 198 | 94 |
 | `canary` | 28 | 20 | 476 (195-2056) | 30 | 22 |
@@ -93,7 +93,10 @@ the same lists. Rebuild monthly, with a new seed for the random part.
 - `sprint-frontier`: 48 boards that responded in past two-arm A/Bs (open connections differed in at least a third of
   3+ board-seed pairs; mean 0.73), ranked by response per CPU-hour, at most 0.5 CPU-h per run and 400 footprints, a
   quarter with 4+ layers; plus 12 boards drawn at random from the same cost and footprint range. All have run as
-  route and place tasks.
+  route and place tasks. Built with 60; `acmo0-pedalboard-power-supply-diy-alim10o` was dropped on 2026-12-25 (from
+  `merit-500.txt` and `sprint-manifest.csv` too): it has no board outline, in the board file, its archive, an earlier
+  revision or its drawings, so every layout has KiCad's `invalid_outline` error and any outline would be invented. A
+  rebuild that draws it again must leave it out (feasibility finding `no_board_outline`).
 - `sprint-quality`: human-clean, 15-150 footprints, 2 or 4 layers, drawn evenly over the tags `pw_dcdc`,
   `pw_cell_buck`, `dec_rich`, `an_crystal` × layer count.
 - `ladder`: human-clean, drawn evenly over six footprint bands (5-20, 21-50, 51-100, 101-150, 151-250, 251-400) ×
@@ -204,8 +207,29 @@ A method can't read the human layout it is scored against, download it, or touch
   - v17: added zones judged by their filled copper (outlines past the edge, across a no-pour keepout or over another zone at equal priority are legal; unique uuids still required); copper graphics on a task net are routing. With task spec 12 the human reference's pours and power polygons reach the scorer as added copper and must pass these rules for the board to qualify.
   - v18: a placement may move and turn the visible Reference and Value labels of the parts it places; the rebuilt board carries them where the method put them, so silkscreen checks judge that. An output that leaves its labels alone scores as in v17.
 
-  Every task kind needs task spec 13 (`TASK_SPEC`, `MIN_TASK_SPEC` in `prepare.py`; the per-spec changes are listed there): the pads of every input carry the pin types and names of the board's schematic (`pintypes.json` beside the board file, from [pintypes.py](../tools/haslamres/pintypes.py)) where the board file has none, as the physics evaluator reads them; and (spec 12) every task starts from the circuit and the outline, so the copper pours and copper graphics on a net are stripped from every input with the routing; rule areas, keepouts, copper without a net or on a net no pad carries, footprint copper and antenna radiator copper (`kicad_scripts/antenna_rules.py`; never a ground or supply rail) are given and kept. Earlier specs: 11 (tasks limited to the copper layers the board uses, `kicad_scripts/layer_plan.py`), 5 (locked footprints and footprints carrying Edge.Cuts stay in place, teardrops are stripped, repeated footprint uuids are made unique, the human layout must pass the round trip), 7-9 (place-fixed and joint-fixed; classifier `RULES_VERSION` 5 since spec 9), 10 (deterministic preparation). `run` and `rescore` stop with an error on tasks of an older spec: re-run `prepare --force` on those task folders.
+  Every task kind needs task spec 13 (`TASK_SPEC`, `MIN_TASK_SPEC` in `prepare.py`; the per-spec changes are listed there): the pads of every input carry the pin types and names of the board's schematic (`pintypes.json` beside the board file, from [pintypes.py](../tools/haslamres/pintypes.py)) where the board file has none, as the physics evaluator reads them; the design rules are the design's own ([below](#design-rules)); and (spec 12) every task starts from the circuit and the outline, so the copper pours and copper graphics on a net are stripped from every input with the routing; rule areas, keepouts, copper without a net or on a net no pad carries, footprint copper and antenna radiator copper (`kicad_scripts/antenna_rules.py`; never a ground or supply rail) are given and kept. Earlier specs: 11 (tasks limited to the copper layers the board uses, `kicad_scripts/layer_plan.py`), 5 (locked footprints and footprints carrying Edge.Cuts stay in place, teardrops are stripped, repeated footprint uuids are made unique, the human layout must pass the round trip), 7-9 (place-fixed and joint-fixed; classifier `RULES_VERSION` 5 since spec 9), 10 (deterministic preparation). `run` and `rescore` stop with an error on tasks of an older spec: re-run `prepare --force` on those task folders.
 - **Red-team tests.** `bench/tests/test_redteam.py` runs cheating methods (move parts, delete a keepout, grow the outline, add a layer, shrink pads, swap nets, ship own rules, read or overwrite the reference, use the network) and requires each to be invalid, blocked or ineffective. Add a case for every new cheat found.
+
+## Design rules
+
+A task is judged by the design's own rules (task spec 13). `kicad-cli pcb import` writes no project, so before, a board
+imported from Eagle or Altium, or published without its project, ran under KiCad's defaults (0.2 mm clearance and track,
+0.5/0.3 mm via, 0.5 mm copper to edge) that nobody chose. `prepare.correct_rules` writes into every folder of the task:
+
+| `origin` | Rules from | `basis` of a change |
+|---|---|---|
+| `source` | the Eagle (`.brd`) or Altium (`.PcbDoc`) file the board was imported from: `source_pcb` of a fetched board, `source.*` in a corpus folder | `source` |
+| `recorded` | the board's `design-rules.json` (a change set, [feasibility check](../docs/topics/architecture/feasibility-check.md#rules-that-are-not-the-designs-haslamfeasibilitymismatch-stated)), where a value had to be inferred; it replaces the reading of the source | `source`, `human_copper` (no file of the design states the rule; its human copper keeps the value) or both joined by `+` |
+
+- Only loosens, never below the fab's finest. `task.json` `design_rules` lists each change with basis, reason and edits
+  (key, before, after), the source's stricter rules (`stricter`: Eagle and Altium state several values where KiCad has
+  one; not applied) and the human layout's DRC counts before (`original_drc`).
+- A source states minimums; the net class's track width and via stay as imported unless a recorded change sets them.
+- `design-rules.json` is task data, not in this repository: beside the board for `prepare-dir`; `prepare` looks in
+  `--board-facts DIR` (`DIR/<id>/`, default `$HASLAM_RESULTS/boards`, `~/haslam-baselines/boards`), for `pintypes.json` too.
+- `--rules original` (`prepare`, `prepare-dir`) gives the task as imported.
+- Not read: PADS, Cadstar and Allegro sources, binary Eagle files (version 5 and older), a KiCad 5 `.pro` of a board that
+  has one.
 
 ## Manifests
 

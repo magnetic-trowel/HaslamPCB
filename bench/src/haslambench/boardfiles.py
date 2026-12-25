@@ -15,6 +15,13 @@ def board_path(d):
     return Path(d) / f"{STEM}.kicad_pcb"
 
 
+def copper_layers(board):
+    """The number of copper layers a board file declares."""
+    text = Path(board).read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"^\s*\(layers\s*\n(.*?)^\s*\)\s*$", text, re.M | re.S)
+    return len(re.findall(r'^\s*\(\d+ "?[^"\s]+\.Cu"? ', m.group(1), re.M)) if m else 0
+
+
 def unconnected_ignored(board):
     """True when the project beside `board` sets the unconnected_items check to "ignore". KiCad's
     DRC then reports no unconnected items at all, even with --severity-all (DRC_ENGINE::RunTests

@@ -110,6 +110,8 @@ def test_exp_create_checks_the_tier_and_records_it(monkeypatch, store, capsys):
     assert not (store / "experiments").exists()
     assert _create(monkeypatch, store, boards="cheap")["tier"] == "sprint"
     assert _create(monkeypatch, store, name="y", tier="ladder")["tier"] == "ladder"
+    assert "rules" not in _create(monkeypatch, store, name="z", boards="cheap", rules="design")
+    assert _create(monkeypatch, store, name="w", boards="cheap", rules="original")["rules"] == "original"
 
 
 def test_exp_submit_checks_what_is_left_to_run_and_can_change_the_tier(monkeypatch, store):
@@ -254,6 +256,11 @@ def test_sprint_control_is_main_now_and_the_arm_is_main_plus_the_change(monkeypa
     assert e.boards.split(",") == boards
     assert s.prio == 5 and s.tier is None and not s.dry_run
     assert "verdict, once the jobs are done:\n  haslamres exp report x\n" in capsys.readouterr().out
+
+
+def test_sprint_passes_the_rules_choice_to_the_experiment(monkeypatch, store):
+    assert _sprint(monkeypatch, store, set=["k=v"])["create"].rules is None        # the designs' own
+    assert _sprint(monkeypatch, store, set=["k=v"], rules="original")["create"].rules == "original"
 
 
 def test_control_template_at_dfbd333_is_the_stored_control_w48_command():

@@ -27,8 +27,10 @@ other; never two pads of one footprint (the package's pitch: finding pad_spacing
 board edge (connectors and castellations: fixed parts).
 
 `correction` turns the mismatches into a change set for haslam.feasibility.overrides: the source's value, else the
-value the human copper keeps, never finer than the board's fab builds, each with its reason, provenance and fab
-class. It only loosens: a source rule stricter than the task's is listed in the note.
+value the human copper keeps, never finer than the board's fab builds, each with its reason, provenance, fab
+class and `basis` (BASES). It only loosens: a source rule stricter than the task's is listed in the note.
+`task_changes` leaves out what overrules a rule the design states: the rest are the design's own rules, which
+haslambench prepare gives the benchmark task.
 """
 from __future__ import annotations
 
@@ -43,15 +45,16 @@ from shapely.geometry import Point
 from haslam.board import kicad_file as K
 
 from .core import TOL, _item, _kicad_skips, pad_copper, track_copper
+from .design_rules import DEFAULTS, DIMS, EDGE_FLOOR, HOLE_FLOOR, read_source
 from .rules import BoardRules
-from .stated import DEFAULTS, DIMS, read_source, stated_dims
+from .stated import stated_dims
 
-# smallest copper-to-edge (routed outline) and hole-to-hole distances of the fabs haslam.route.fab lists, mm:
-# docs/topics/rules/dfm-fab-limits.md, "Copper to routed edge" and "Hole to hole" (via holes)
-EDGE_FLOOR, HOLE_FLOOR = 0.2, 0.2
 CHECK = dict(clearance="clearance", track_width="track_width", via_diameter="via_diameter",
              via_drill="drill_out_of_range", annular="annular_width", edge_clearance="copper_edge_clearance",
              hole_clearance="hole_clearance", hole_to_hole="hole_to_hole")          # the KiCad check that counts each rule
+# where a change's value comes from: the source file states it; no file of the design states the rule and the human
+# copper keeps the value; the design states another value, which its copper does not keep
+BASES = ("source", "human_copper", "human_copper_over_stated")
 MISMATCH = ("source_looser", "unstated_default", "stated_not_used")
 
 
@@ -270,7 +273,7 @@ def correction(rep, task_board, provenance, decided_by, also=(), class_sizes=Fal
     the predefined sizes their copper uses."""
     br = BoardRules(K.load(task_board), task_board, fab=fab)
     dims = [d for d in DIMS if d in rep["mismatch"] or d in also]
-    val, why = {}, {}
+    val, why, basis = {}, {}, {}
     for d in dims:
         x = rep["rules"][d]
         use, src = x["human"], x["verdict"] == "source_looser"
@@ -284,33 +287,35 @@ def correction(rep, task_board, provenance, decided_by, also=(), class_sizes=Fal
         how = f"the source states {x['source_text']} ({provenance})" if src else \
             (f"no file of the design states this rule: {x['task']:g} mm is KiCad's default" if not x["stated_by"]
              else f"{x['stated_by']} states {x['task']:g} mm but the design's copper does not keep it")
+        basis[d] = BASES[0 if src else 2 if x["stated_by"] else 1]
         why[d] = how + (f"; the human copper is finer on {use['below']} of {use['users']} (tightest {use['min']:g}, "
                         f"most often {use['kept_among_below']:g} mm)" if use["below"] else
                         "; the human copper happens to keep the task's value") + clip
     out = []
 
-    def add(rule, value, param, reason, **kw):
-        out.append(dict(rule=rule, value=value, **kw, reason=reason, finding="rule_mismatch",
+    def add(rule, value, param, reason, basis, **kw):
+        out.append(dict(rule=rule, value=value, **kw, basis=basis, reason=reason, finding="rule_mismatch",
                         **(br.label(param, tuple(value) if isinstance(value, list) else value) if param else
                            dict(fab=br.prof["name"], fab_class="standard", fab_cost="no surcharge")),
                         decided_by=decided_by))
     if "clearance" in val:
-        add("clearance", val["clearance"], "space", why["clearance"])
+        add("clearance", val["clearance"], "space", why["clearance"], basis["clearance"])
     if "track_width" in val:
         w = val["track_width"]
-        add("track_width", w, "track", why["track_width"], scope="board")
+        add("track_width", w, "track", why["track_width"], basis["track_width"], scope="board")
         kept = rep["rules"]["track_width"]["human"]["kept"]
         cw = max(kept or 0.0, w)
         if any((c.track_width or 0) > cw + 1e-6 for c in (br.board.rules.netclasses or {}).values()) and \
                 not rep["rules"]["track_width"]["stated_by"]:
             add("track_width", cw, "track", "the net-class width is KiCad's default too; most nets of the human "
-                                            f"copper are drawn {kept:g} mm wide")
+                                            f"copper are drawn {kept:g} mm wide", BASES[1])
     if {"via_diameter", "via_drill", "annular"} & set(val):
         r = rep["rules"]
         D, d = (val.get(k, r[k]["task"]) for k in ("via_diameter", "via_drill"))
         ring = val.get("annular", r["annular"]["task"])
         add("via", [round(max(D, d + 2 * ring), 4), d], "via",
-            "; ".join(f"{k}: {why[k]}" for k in ("via_diameter", "via_drill", "annular") if k in val))
+            "; ".join(f"{k}: {why[k]}" for k in ("via_diameter", "via_drill", "annular") if k in val),
+            "+".join(b for b in BASES if b in {basis[k] for k in ("via_diameter", "via_drill", "annular") if k in val}))
         # the change above lowers the net classes' via to the new minimum; the via the design lays may be larger
         # (and cheaper to drill)
         least, cls = out[-1]["value"], (br.board.rules.netclasses or {}).get("Default")
@@ -319,17 +324,18 @@ def correction(rep, task_board, provenance, decided_by, also=(), class_sizes=Fal
             v = [max(a, min(b, c)) for a, b, c in zip(least, kept, (cls.via_diameter, cls.via_drill))]
             if v != least:
                 add("netclass_via", v, "via", f"the rule above is the minimum; most nets of the human copper use "
-                                              f"{kept[0]:g}/{kept[1]:g} mm vias", scope="netclass:Default")
+                                              f"{kept[0]:g}/{kept[1]:g} mm vias", BASES[1],
+                    scope="netclass:Default")
     for d in ("edge_clearance", "hole_clearance", "hole_to_hole"):
         if d in val:
-            add(d, val[d], None, why[d])
+            add(d, val[d], None, why[d], basis[d])
     for c in rep["class_sizes"] if class_sizes else ():
         if c["predefined"]:
             v = c["kept"]
             add("track_width" if c["what"] == "track_width" else "netclass_via", v if c["what"] == "track_width" else
                 list(v), "track" if c["what"] == "track_width" else "via",
                 f"the net class says {c['class_value']}, but {c['nets']} of the class's {c['of']} routed nets use "
-                f"{v}, a size the project itself predefines ({provenance})", scope=f"netclass:{c['netclass']}")
+                f"{v}, a size the project itself predefines ({provenance})", BASES[2], scope=f"netclass:{c['netclass']}")
     if not out:
         return None
     strict = [f"{d}: source {x['source']:g} against the task's {x['task']:g} ({x['source_text']})"
@@ -337,3 +343,11 @@ def correction(rep, task_board, provenance, decided_by, also=(), class_sizes=Fal
     return dict(changes=out, note="task rules corrected to the design's own (haslam.feasibility.mismatch). "
                 + ("Source rules stricter than the task's, not applied: " + "; ".join(strict) if strict else
                    "No source rule is stricter than the task's."))
+
+
+def task_changes(cs):
+    """The part of a change set (`correction`) that is the benchmark task's rules by default: what the source states and
+    what no file of the design states. A change that overrules a rule the design states (basis
+    human_copper_over_stated) stays a choice (haslamres exp create --overrides). None when nothing is left."""
+    keep = [c for c in cs["changes"] if BASES[2] not in c["basis"].split("+")]
+    return dict(cs, changes=keep) if keep else None

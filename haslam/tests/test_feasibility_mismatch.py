@@ -4,12 +4,15 @@
 ordinary mistakes of a human layout."""
 import json
 import struct
+from pathlib import Path
 
 import pytest
 
+from haslam.board.kicad_file import RULE_DEFAULTS
 from haslam.feasibility import check as feasibility
+from haslam.feasibility import design_rules
 from haslam.feasibility import stated as S
-from haslam.feasibility.mismatch import check, correction
+from haslam.feasibility.mismatch import check, correction, task_changes
 from haslam.feasibility.overrides import apply
 
 from test_feasibility import _pro, write_board
@@ -153,7 +156,7 @@ def test_altium_takes_the_enabled_board_wide_rule_of_the_highest_priority(tmp_pa
             "|RULEKIND=Clearance|SCOPE1EXPRESSION=All|SCOPE2EXPRESSION=All|ENABLED=TRUE|PRIORITY=3|GAP=5mil",
             "|RULEKIND=Clearance|SCOPE1EXPRESSION=All|SCOPE2EXPRESSION=All|ENABLED=FALSE|PRIORITY=2|GAP=1mil"]
     data = b"".join(struct.pack("<HI", 0, len(r) + 1) + r.encode() + b"\0" for r in recs)
-    monkeypatch.setattr(S, "cfb_stream", lambda _d, _p: data)
+    monkeypatch.setattr(design_rules, "cfb_stream", lambda _d, _p: data)
     p = tmp_path / "source.pcbdoc"
     p.write_bytes(b"")
     assert S.read_source(p)["values"] == dict(clearance=0.127)
@@ -172,3 +175,50 @@ def test_a_board_without_an_outline_is_reported_as_defective_input(tmp_path):
     rep = feasibility(b)
     f = next(f for f in rep["findings"] if f["code"] == "no_board_outline")
     assert f["severity"] == "warn" and f["needs_decision"] and not rep["blocked"]
+
+
+# ------------------------------------------------------------------ the rules haslambench gives a task
+def test_the_benchs_copy_of_the_rules_module_is_haslams():
+    bench = Path(__file__).resolve().parents[2] / "bench" / "src" / "haslambench" / "design_rules.py"
+    if not bench.exists():
+        pytest.skip("no bench/ checkout beside haslam")
+    assert bench.read_text() == Path(design_rules.__file__).read_text(), \
+        "haslam/src/haslam/feasibility/design_rules.py differs from bench/src/haslambench/design_rules.py: copy it over"
+
+
+def test_the_rules_modules_defaults_and_fab_floors_are_kicads_and_the_fabs():
+    from haslam.route import fab
+    prof = fab.profile("jlcpcb")
+    for n, f in design_rules.FINEST.items():
+        assert f == dict(track=fab.floor(prof, n, "track"), space=fab.floor(prof, n, "space"), via=fab.floor(prof, n, "via"))
+    assert design_rules.DEFAULTS == dict({d: RULE_DEFAULTS[k] for d, k in design_rules._PRO_KEYS.items()}, clearance=0.2)
+
+
+def test_each_change_says_what_it_rests_on(tmp_path):
+    pro = _pro()
+    pro["board"]["design_settings"]["rules"]["min_track_width"] = 0.2
+    b = _board(tmp_path, [0.127] * 4 + [0.3], pro)
+    src = tmp_path / "x.brd"
+    src.write_text(EAGLE)
+    author = _author(b, tmp_path)
+    cs = correction(check(b, b, author=author, source=src), b, "x.brd", "t")
+    basis = {(c["rule"], c.get("scope")): c["basis"] for c in cs["changes"]}
+    assert basis["edge_clearance", None] == "source" and basis["track_width", "board"] == "source"
+    assert basis["track_width", None] == "human_copper"      # the class width: what the copper uses
+    assert task_changes(cs) == cs
+    cs = correction(check(b, b, author=author), b, "x", "t")
+    assert {c["basis"] for c in cs["changes"]} == {"human_copper"}
+    # the project states 0.2 mm and the copper does not keep it: a choice, not the design's own rule
+    cs = correction(check(b, b), b, "x", "t")
+    assert cs["changes"][0]["basis"] == "human_copper_over_stated" and task_changes(dict(cs, changes=cs["changes"][:1])) is None
+
+
+def test_source_changes_only_loosen_and_name_what_is_stricter(tmp_path):
+    p = tmp_path / "x.brd"
+    p.write_text(EAGLE.replace('"mdCopperDimension" value="10mil"', '"mdCopperDimension" value="2mil"'))
+    ch, stricter = design_rules.source_changes(S.read_source(p), {}, 2)
+    got = {c["rule"]: c for c in ch}
+    assert got["clearance"]["value"] == 0.1524 and got["track_width"]["value"] == 0.15
+    assert got["edge_clearance"]["value"] == design_rules.EDGE_FLOOR and "raised from 0.0508" in got["edge_clearance"]["reason"]
+    assert {c["basis"] for c in ch} == {"source"} and "via" not in got
+    assert set(stricter) == {"via_diameter", "annular"}      # rings of 0.1016 mm, KiCad's default 0.1

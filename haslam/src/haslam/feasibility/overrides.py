@@ -43,104 +43,12 @@ import json
 import shutil
 from pathlib import Path
 
-from haslam.board.kicad_file import RULE_DEFAULTS
-
 from .core import OVERRIDES
-
-APPLIED = ("clearance", "track_width", "via", "netclass_via", "microvia", "hole_clearance", "hole_to_hole",
-           "edge_clearance", "dru", "facts")
-RECORDED = ("stackup", "note")
+from .design_rules import change
 
 
 def _sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-
-
-def _classes(pro, scope):
-    cls = (pro.get("net_settings") or {}).get("classes") or []
-    if scope in (None, "", "all"):
-        return cls
-    if scope == "board":
-        return []        # the board minimum only
-    name = scope.split(":", 1)[1] if scope.startswith("netclass:") else scope
-    out = [c for c in cls if c.get("name") == name]
-    if not out:
-        raise ValueError(f"no net class {name!r} in the project")
-    return out
-
-
-def _lower(obj, key, v, log):
-    old = obj.get(key)
-    if old is None or old > v + 1e-9:
-        obj[key] = v
-        log.append([key if "name" not in obj else f"{obj['name']}.{key}", old, v])
-
-
-def _floor(obj, key, v, log):
-    """Board minimums: lowered to v where above it (a minimum of 0 stays: it imposes nothing)."""
-    old = obj.get(key)
-    if old is not None and old > v + 1e-9:
-        obj[key] = v
-        log.append([key, old, v])
-
-
-def change(pro, dru_lines, ch):
-    """Apply one change to the project dict / custom-rule lines; -> [[what, before, after]] (None: recorded only)."""
-    r = ch.get("rule")
-    rules = pro.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {})
-    scope = ch.get("scope", "all")
-    log = []
-    if r == "clearance":
-        v = float(ch["value"])
-        for c in _classes(pro, scope):
-            _lower(c, "clearance", v, log)
-        _floor(rules, "min_clearance", v, log)
-    elif r == "track_width":
-        v = float(ch["value"])
-        for c in _classes(pro, scope):
-            _lower(c, "track_width", v, log)
-        _floor(rules, "min_track_width", v, log)
-    elif r == "netclass_via":
-        D, d = (float(x) for x in ch["value"])
-        if not d < D:
-            raise ValueError("a via's drill must be smaller than its diameter")
-        for c in _classes(pro, scope):
-            for key, v in (("via_diameter", D), ("via_drill", d)):
-                if c.get(key) != v:
-                    log.append([f"{c.get('name')}.{key}", c.get(key), v])
-                    c[key] = v
-    elif r in ("via", "microvia"):
-        D, d = (float(x) for x in ch["value"])
-        pre = "microvia_" if r == "microvia" else "via_"
-        for c in _classes(pro, scope):
-            _lower(c, pre + "diameter", D, log)
-            _lower(c, pre + "drill", d, log)
-        if r == "via":
-            _floor(rules, "min_via_diameter", D, log)
-            _floor(rules, "min_through_hole_diameter", d, log)
-            _floor(rules, "min_via_annular_width", round((D - d) / 2, 6), log)
-        else:
-            _floor(rules, "min_microvia_diameter", D, log)
-            _floor(rules, "min_microvia_drill", d, log)
-    elif r == "hole_clearance":
-        _floor(rules, "min_hole_clearance", float(ch["value"]), log)
-    elif r == "hole_to_hole":
-        _floor(rules, "min_hole_to_hole", float(ch["value"]), log)
-    elif r == "edge_clearance":
-        # KiCad's own default (0.5 mm) binds where the project leaves the key out
-        rules.setdefault("min_copper_edge_clearance", RULE_DEFAULTS["min_copper_edge_clearance"])
-        _floor(rules, "min_copper_edge_clearance", float(ch["value"]), log)
-    elif r == "dru":
-        text = str(ch["text"]).strip()
-        if not text.startswith("(rule"):
-            raise ValueError("a dru change is one (rule ...) expression")
-        dru_lines.append(text)
-        log.append(["kicad_dru", None, text])
-    elif r in RECORDED:
-        return None
-    else:
-        raise ValueError(f"unknown rule change {r!r} (known: {', '.join(APPLIED + RECORDED)})")
-    return log
 
 
 def apply(board, spec, outdir, now=None):

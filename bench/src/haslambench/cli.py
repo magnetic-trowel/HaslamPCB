@@ -159,6 +159,24 @@ def cmd_fetch(a):
                      a.jobs, "fetch")
 
 
+def _facts_dir(a):
+    """Where `prepare` finds the recorded facts of a board, DIR/<id>/{design-rules.json,pintypes.json}: --board-facts, else
+    the results store's boards ($HASLAM_RESULTS, default ~/haslam-baselines); None when there is none."""
+    d = Path(a.board_facts or Path(os.environ.get("HASLAM_RESULTS") or "~/haslam-baselines") / "boards").expanduser()
+    if a.board_facts and not d.is_dir():
+        raise SystemExit(f"--board-facts {d}: no such directory")
+    return d if d.is_dir() else None
+
+
+def _add_facts(fetched, d):
+    """The recorded facts of a board that folder d holds, beside its files (prepare_board reads them)."""
+    pins, rules = d / "pintypes.json", d / "design-rules.json"
+    if pins.exists():   # the schematic's pin types and names (tools/haslamres/pintypes.py)
+        fetched.update(pintypes=str(pins), pintypes_sha256=fetch.sha256(pins))
+    if rules.exists():  # recorded rule changes (prepare.correct_rules)
+        fetched["design_rules"] = str(rules)
+
+
 def _overrides(a):
     """--fixed-overrides FILE: {board id: {"fix": [refs], "free": [refs]}} for place-fixed tasks."""
     return json.loads(Path(a.fixed_overrides).read_text()) if a.fixed_overrides else {}
@@ -167,10 +185,15 @@ def _overrides(a):
 def cmd_prepare(a):
     cache, tasks, _ = _dirs(a)
     kinds = _split(a.kinds) or list(prepare.TASK_KINDS)
-    overrides = _overrides(a)
+    overrides, facts = _overrides(a), _facts_dir(a)
+    if facts is None:
+        print("note: no recorded board facts here (--board-facts): pin types, and design rules no source file states, "
+              "are missing from the tasks", file=sys.stderr)
 
     def one(e):
-        f = fetch.fetch(e, cache)
+        f = dict(fetch.fetch(e, cache), rules=a.rules)
+        if facts:
+            _add_facts(f, facts / e["id"])
         r = prepare.prepare_board(e, f, tasks, kinds=kinds, keep_locked=a.keep_locked, force=a.force,
                                   fixed_overrides=overrides.get(e["id"]))
         rd = r["reference"]["drc"]
@@ -206,9 +229,10 @@ def _local_boards(root, pattern, only):
             fetched["kicad_pro"] = str(pro)
         if dru.exists():
             fetched["kicad_dru"] = str(dru)
-        pins = d / "pintypes.json"   # the schematic's pin types and names (tools/haslamres/pintypes.py)
-        if pins.exists():
-            fetched.update(pintypes=str(pins), pintypes_sha256=fetch.sha256(pins))
+        source = next((p for p in sorted(d.glob("source.*")) if manifest.import_format(p)), None)
+        if source:   # the file the corpus imported the board from: its design rules
+            fetched["source_pcb"] = str(source)
+        _add_facts(fetched, d)
         entry = dict(id=d.name, repo=f"local:{root}", commit=None, pcb_path=str(pcb.relative_to(root)),
                      license="unknown (local)", license_tier=None, tags=[])
         row = d / "row.json"
@@ -230,7 +254,7 @@ def cmd_prepare_dir(a):
     overrides = _overrides(a)
 
     def one(e):
-        r = prepare.prepare_board(e, by_id[e["id"]], tasks, kinds=kinds, keep_locked=a.keep_locked,
+        r = prepare.prepare_board(e, dict(by_id[e["id"]], rules=a.rules), tasks, kinds=kinds, keep_locked=a.keep_locked,
                                   force=a.force, fixed_overrides=overrides.get(e["id"]))
         rd = r["reference"]["drc"]
         return (f"split={r['split']} pads={r['reference']['stats']['pads']} qualified={r['qualified']}"
@@ -423,8 +447,13 @@ def main(argv=None):
 
     fixed_help = ("JSON {board id: {\"fix\": [refs], \"free\": [refs]}}: parts to fix or free in "
                   "place-fixed tasks on top of the classifier's choice")
+    rules_help = ("design (default): the rules the design states or was drawn to, where the import or a missing project "
+                  "left KiCad's defaults; original: the rules as imported")
     sp = sub.add_parser("prepare", help="convert, qualify and build route/place tasks")
     board_filters(sp)
+    sp.add_argument("--rules", choices=prepare.RULES, default="design", help=rules_help)
+    sp.add_argument("--board-facts", metavar="DIR", help="recorded facts per board, DIR/<id>/{design-rules,pintypes}.json "
+                    "(default: the results store's boards, $HASLAM_RESULTS or ~/haslam-baselines)")
     sp.add_argument("--kinds", default=",".join(prepare.TASK_KINDS))
     sp.add_argument("--fixed-overrides", metavar="FILE", help=fixed_help)
     sp.add_argument("--keep-locked", action="store_true",
@@ -433,6 +462,7 @@ def main(argv=None):
 
     sp = sub.add_parser("prepare-dir", help="build tasks from local board folders (e.g. PCBWorld output)")
     sp.add_argument("--dir", required=True, help="directory with one board per subfolder")
+    sp.add_argument("--rules", choices=prepare.RULES, default="design", help=rules_help)
     sp.add_argument("--board-glob", default="*.kicad_pcb",
                     help="board file inside each folder, e.g. processed_v9_guide_v3.kicad_pcb")
     sp.add_argument("--only", help="comma-separated folder names, or @FILE")

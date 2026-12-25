@@ -3,7 +3,7 @@
 # Feasibility check: stop a board that cannot be built under its rules, before placing or routing it
 
 Scope: `haslam.feasibility`: the checks, the report and its stop, the rule-change record the commanding LLM writes, and how the benchmark treats a stopped board. Not here: the hazard contract -> [hazards](hazards.md); the mid-route escape LP -> [routing-infeasibility-certificates](../routing/routing-infeasibility-certificates.md); the fab table -> [dfm-fab-limits](../rules/dfm-fab-limits.md).
-Keys: feasibility, infeasible, haslam.feasibility, feasibility.json, haslam-overrides.json, constraint override, rule mismatch, true-rules, no_board_outline, edge_clearance, pad_spacing_below_clearance, footprint_pads_overlap, input_short, ball_grid_cannot_escape, reference_below_clearance, courtyards_exceed_board, via-in-pad, microvia-in-pad, dog-bone, walled in, constraints_changed, --overrides
+Keys: design-rules.json, design rules of a task, --rules original, feasibility, infeasible, haslam.feasibility, feasibility.json, haslam-overrides.json, constraint override, rule mismatch, true-rules, no_board_outline, edge_clearance, pad_spacing_below_clearance, footprint_pads_overlap, input_short, ball_grid_cannot_escape, reference_below_clearance, courtyards_exceed_board, via-in-pad, microvia-in-pad, dog-bone, walled in, constraints_changed, --overrides
 
 ## What runs, when
 
@@ -64,7 +64,8 @@ python -m haslam.feasibility apply BOARD CHANGES.json OUTDIR
 ## In the benchmark
 
 - A stopped method writes no board and `feasibility.json`: haslambench records the attempt as `status: "infeasible"` (not `no_output`), keeps the findings with the attempt; it scores as not clean. The CPU saved is the run's whole budget less the check's seconds.
-- Recorded rule changes per board live in the results store as task data: `~/haslam-baselines/boards/<id>/overrides/<name>.json` (a change set). `haslamres exp create ... --overrides <name>` runs each board that has that file under it: the job applies it to its copy of the board's project files with the experiment's haslam, the task recipe gains `constraint_override` (its sha256), so the task id differs and the original task stays for comparison; `run.json` records `constraint_override` (name, sha256, changes). Boards without the file run their original task.
+- Recorded rule changes to try on a board live in the results store as task data: `~/haslam-baselines/boards/<id>/overrides/<name>.json` (a change set). `haslamres exp create ... --overrides <name>` runs each board that has that file under it: the job applies it to its copy of the board's project files with the experiment's haslam, the task recipe gains `constraint_override` (its sha256), so the task id differs and the original task stays for comparison; `run.json` records `constraint_override` (name, sha256, changes). Boards without the file run their usual task.
+- A task's default rules are the design's own since task spec 13 ([bench/README](../../../bench/README.md#design-rules)): read from the Eagle or Altium source at preparation, or recorded in `~/haslam-baselines/boards/<id>/design-rules.json`. `--overrides` changes come on top of them. `haslamres exp create|sprint --rules original` runs the rules as imported.
 - `tools/feasibility/scan.py` checks the prepared task inputs of the whole benchmark (route input with the reference; joint-fixed input) and lists the flagged boards with their relaxations and the stored runs' CPU.
 
 ## Rules that are not the design's (`haslam.feasibility.mismatch`, `stated`)
@@ -79,7 +80,7 @@ python -m haslam.feasibility apply BOARD CHANGES.json OUTDIR
 | `stated_exception`, `mistakes` | a few places break a rule the design states: the rule stays |
 | `not_counted` | the project ignores that check, or KiCad's own DRC counts none |
 
-A mismatch is not a proof of infeasibility: measure the board under both rule sets. `mismatch.correction` writes the change set (only loosens; provenance, fab class and cost per change; stricter source rules are listed in its note). `tools/feasibility/scan.py rules` runs it on many boards. The change sets are stored as `overrides/true-rules.json`.
+A mismatch is not a proof of infeasibility: measure the board under both rule sets. `mismatch.correction` writes the change set (only loosens; provenance, fab class and cost per change; stricter source rules are listed in its note). `tools/feasibility/scan.py rules` runs it on many boards. Every change has a `basis`: `source`, `human_copper` (no file states the rule) or `human_copper_over_stated`. `mismatch.task_changes` drops the last kind, which overrules a rule the design states; what is left is stored as the board's `design-rules.json` when a value was inferred. (`overrides/true-rules.json`: the full sets of the 2026-12 A/B.) The reading of sources and the writing of changes is `haslam.feasibility.design_rules`, of which haslambench has a copy.
 
 Limits: Eagle states a spacing per kind of copper and KiCad's class has one, so the loosest is taken. KiCad ignores a `.kicad_pro` beside a KiCad 4/5 board file: apply a change set to the prepared task (haslambench converts the format), not to the published file.
 
