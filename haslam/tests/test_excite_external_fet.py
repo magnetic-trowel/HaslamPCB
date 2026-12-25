@@ -10,7 +10,7 @@ from haslam.excite import dc as DC
 from haslam.excite import evaluate as EV
 from haslam.excite import heat as H
 from haslam.excite import params as PA
-from haslam.excite.beliefs import lookup
+from haslam.excite.beliefs import Ledger, Param, lookup
 from haslam.parts import board, commutation
 
 HI, LO = "AO3400A", "AON7410"
@@ -149,7 +149,11 @@ def test_an_assumed_bus_takes_its_range_from_the_board_and_the_rating_only_as_a_
 def test_an_assumed_bus_is_the_first_question():
     from haslam.intent import advise, objective
     V, q = _assumed()
-    row = q["cell:c", "V_V"]
+    row = q["c", "V_V"]
+    ledger = Ledger()
+    for name, unit in (("I_A", "A"), ("V_V", "V")):
+        ledger.add(Param("c", name, 1.0, 1.0, 2.0, unit, "prior", ""))
+    assert [x.get("kind") for x in EV._questions(ledger, None, q)] == ["assumed_bus", None]
     assert row["field"] == "nets.VIN.V_V" and row["band_V"] == [3.3, 30.0] and "13.5 V at 12 V" in row["ask"] and "Q1 and Q2" in row["ask"]
     load = dict(kind="assumed_load", cell="c", rail="VOUT", ask="?", field="nets.VOUT.I_A", also="x", assumed_A=1.0, basis="b")
     qs = objective._questions(dict(questions=[load, row]), {}, [], [])

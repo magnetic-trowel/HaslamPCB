@@ -235,7 +235,7 @@ def bus_known(P):
 
 
 def assumed_bus_questions(P, brief, bd):
-    """{(source, "V_V"): fields} of each converter with external switches whose bus voltage is assumed (haslam.excite.evaluate adds them to
+    """{(cell, "V_V"): fields} of each converter with external switches whose bus voltage is assumed (haslam.excite.evaluate adds them to
     `questions`, first): how far the switches are from their rating follows from the bus alone, before any layout."""
     out = {}
     for st in brief.get("structures") or []:
@@ -252,7 +252,7 @@ def assumed_bus_questions(P, brief, bd):
             ok = [CR.overshoot_limits(v, top.lo)[0] for v in (V.typ, V.hi)]
             ask += (f" It decides what overshoot the {top.lo:g} V rating of {' and '.join(f[0] for f in fets.values())} allows: {ok[0]:.3g} V at "
                     f"{V.typ:.3g} V, {ok[1]:.2g} V at {V.hi:.3g} V.")
-        out[(src, "V_V")] = dict(kind="assumed_bus", cell=sid, rail=net, assumed_V=round(V.typ, 4), band_V=[round(V.lo, 4), round(V.hi, 4)],
+        out[(sid, "V_V")] = dict(kind="assumed_bus", cell=sid, rail=net, assumed_V=round(V.typ, 4), band_V=[round(V.lo, 4), round(V.hi, 4)],
                                  basis=V.basis, field=field, priority="high", ask=ask + f" State {field}.")
     return out
 
