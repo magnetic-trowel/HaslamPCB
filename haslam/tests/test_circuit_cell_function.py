@@ -113,6 +113,9 @@ def test_unnamed_pin_sem_by_topology():
     load = IC('U2', 'STM32G031K8', 'Package_QFP:LQFP-32_7x7mm_P0.8mm', [('1', 'VDD', '+3V3', 'power_in'),
                                                                         ('2', 'VSS', 'GND', 'power_in')])
     parts, ren = _strip(buck_board() + [load])
+    r = infer_roles(nl := Netlist.from_board(board(parts)))
+    assert {p.number: r.sem(p) for p in nl.parts['U1'].active_pins()}['3'] == 'supply'   # the TPS54202's record: VIN
+    parts[0].value = 'SY8088AAC'            # a regulator the parts library has no record of
     nl = Netlist.from_board(board(parts))
     r = infer_roles(nl)
     u1 = nl.parts['U1']
@@ -140,11 +143,11 @@ def test_fixed_output_buck_boost_pads_only_takes_the_fed_rail_as_output():
     assert cells.get('cell:buck:U1', {}).get('rail') == 'VBAT', cells
 
 
-def _sy8089(fed=True):
+def _sy8089(fed=True, value='SY8089AAAC'):
     """SY8089-style SOT23-5 buck, pad numbers only: 1 EN and 4 IN on the input net with ONE cap, 3 LX, 5 FB on a divider.
     The input is fed through a power-path FET and a Schottky (olimex esp32-devkit-lipo); a soft-start-like pin net
     holding only the controller and one cap stands beside it."""
-    u = IC('U1', 'SY8089AAAC', 'Package_TO_SOT_SMD:SOT-23-5', [
+    u = IC('U1', value, 'Package_TO_SOT_SMD:SOT-23-5', [
         ('1', '', 'NIN', ''), ('2', '', 'GND', ''), ('3', '', 'NLX', ''), ('4', '', 'NIN', ''), ('5', '', 'NFB', '')])
     parts = [u, L('L1', '2.2uH', 'NLX', '+3V3'), C('C1', '22uF', 'NIN', 'GND'), C('C2', '22uF', '+3V3', 'GND'),
              R('R1', '470k', '+3V3', 'NFB'), R('R2', '100k', 'NFB', 'GND'),
@@ -163,7 +166,8 @@ def test_input_with_one_cap_counts_when_a_power_part_feeds_it():
     # without the FET/diode, _vin_pins still finds no input; the buck finder of #184 then takes the controller's
     # non-inductor pin by the part-number table, so a cell exists either way
     from haslam.circuit import structures as S
-    nl = Netlist.from_board(board(_sy8089(fed=False))); r = infer_roles(nl)
+    nl = Netlist.from_board(board(_sy8089(fed=False, value='SY8088AAC')))      # (no library record of its pins)
+    r = infer_roles(nl)
     u = [k for k, p in nl.parts.items() if p.refdes == 'U1'][0]
     assert S._vin_pins(S._B(nl, r), u, set(r.switch_nodes)) == []
 
