@@ -13,7 +13,7 @@ Keys: return path, return via, rise time, t_r/6, via stub, crosstalk K, common m
 - One return-path EMF metric replaces about a dozen plane rules. → [fields](../topics/physics/fields-si-emi.md#3-the-one-metric-return-path-emf), [EMI budget](../topics/physics/fields-emi-budget.md#1-the-chain), [genealogy](../topics/physics/rule-genealogy-si-emi-rf.md)
 
 ## Stackup and differential pairs
-- Choose the stackup before placement: Ott's five objectives, a candidate library, an 8-step scorer [I]. → [stackup](../topics/rules/stackup.md#stackup-selection-algorithm)
+- Choose the stackup before placement: Ott's five objectives, a candidate library, a scorer [I]. → [stackup](../topics/rules/stackup.md#stackup-selection-algorithm)
 - Expert disagreements (common 6-layer; stripline for HS pairs) are warnings with a selector, not rejections. → [library](../topics/rules/stackup.md#candidate-library)
 - Pairs are not self-returning; 20% skew (of t_r) gives 10% common mode: budget min(spec, 0.1·t_r) with running-skew compensation. → [pair rules](../topics/rules/diff-pairs.md#diff-pair-design-rules)
 - Coupling tighter than ~0.5 mm buys no EMI benefit; rounded corners do not remove skew. → [pair physics](../topics/rules/diff-pairs.md#diff-pair-physics)
@@ -24,7 +24,7 @@ Keys: return path, return via, rise time, t_r/6, via stub, crosstalk K, common m
 - Unknown vendor: tightest [P] value plus `info` (policy under review); windows intersect, empty asks. → [requirements](../topics/rules/rule-pack-format.md#rule-pack-requirements)
 - Loss budgets over length limits; chain connector → ESD → (CMC) → AC cap → PHY is a hard intent. → [shared rules](../topics/rules/interfaces/common.md#chain-order-and-ac-caps)
 - PCIe: TI SNLA426 loss budgets; 220 nF AC caps fit TI and Qualcomm for Gen3+. → [PCIe](../topics/rules/interfaces/pcie.md#pcie-rules-table)
-- DDR: one `fromTo()` rule per SDRAM; byte-lane-only matching; TI matches to <20% of each limit. → [DDR](../topics/rules/interfaces/ddr.md#ddr-policy)
+- DDR: one `fromTo()` rule per SDRAM; byte-lane-only matching; TI LPDDR4 matching aims at <20% of each skew limit. → [DDR](../topics/rules/interfaces/ddr.md#ddr-policy)
 - Packs: [USB2](../topics/rules/interfaces/usb2.md#usb2-rules-table), [USB3/Type-C](../topics/rules/interfaces/usb3-usb4-typec.md#usb3-policy), [Ethernet](../topics/rules/interfaces/ethernet.md#ethernet-rules-table), [HDMI/DP](../topics/rules/interfaces/hdmi-dp.md#hdmi-vs-displayport-rules-table), [MIPI](../topics/rules/interfaces/mipi.md#qualcomm-d-phy-length-vs-rate-and-cable-loss) (cable-loss input), [SATA/UFS/SD](../topics/rules/interfaces/sata-ufs-sd.md#sata-rules), [CAN/RS-485](../topics/rules/interfaces/can-rs485.md#can-rules), [I2C/SPI](../topics/rules/interfaces/i2c-spi-qspi.md#i2c-rise-time-and-bus-capacitance-limits).
 - Crystals: annulus from a vendor minimum (Espressif ≥2.0–2.7 mm) to 12 mm; score parasitic capacitance; can grounding and guard tie are vendor switches. → [crystals](../topics/rules/crystals-clocks.md#crystal-placement-and-scoring-rules)
 

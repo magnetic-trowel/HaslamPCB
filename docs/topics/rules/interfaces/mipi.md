@@ -13,7 +13,7 @@ Source: [Qualcomm MIPI CSI D-PHY routing](https://docs.qualcomm.com/doc/80-PV086
 | Max trace, better cable (e.g. IL ≥ −0.5 dB) | 260 mm | 210 mm | 200 mm | 145 mm | 170 mm | 210 mm |
 | Max trace, worse cable (IL −0.5 to −1.0 dB) | 190 mm | 155 mm | 125 mm | 60 mm | 90 mm | 150 mm |
 
-Not monotonic in rate: each rate is paired with an example flex-cable length (3 in or 6 in). Without cable data fall back to TI's 254 mm.
+Not monotonic in rate: each rate is paired with an example flex-cable length (3 in or 6 in). Without cable data use the worse-cable row at the lane rate, or the SoC vendor's own limit; TI's 254 mm is for AM62x and exceeds most of this table.
 
 ## D-PHY rules by vendor
 | Param | Qualcomm | TI AM62x ([SPRAAR7J](https://www.ti.com/lit/pdf/spraar7) [P]) |

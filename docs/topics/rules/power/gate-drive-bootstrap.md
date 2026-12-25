@@ -7,7 +7,7 @@ Keys: gate drive, gate driver, bootstrap, C_boot, C_VDD, Kelvin source, common-s
 - BOM: `C_boot ≥ 10 × C_g`, `C_VDD ≥ 10 × C_boot` (CORRECTED: minimums, not "about 10×") with FET Q_g/C_g from datasheets (LLM extraction, code compare). Cap order at driver pins: GaN smaller VDD cap nearest (SLUAAM3), else by mounting inductance ([../decoupling-pdn.md](../decoupling-pdn.md)).
 - Gate + return as a pseudo differential pair (coupled routing); Kelvin source pin used when the FET has one (top priority: common-source inductance → false turn-on, ringing).
 - INTVCC/VDD decoupling loop as a second `loop_area`, ranked after the main hot loop.
-- EPC bound `L_G ≤ ¼·(R_G + R_Source)²·C_GS` from extracted R_G, C_GS vs estimated trace inductance.
+- EPC bound `L_G ≤ ¼·(R_G + R_Source)²·C_GS` from extracted R_G, C_GS vs estimated trace inductance. It binds for GaN (2 Ω, 1 nF: 1 nH), rarely for Si FETs (10 Ω, 2 nF: 50 nH) [I].
 
 ## Gate-drive evidence by source
 - **EPC WP008** ([PDF](https://epc-co.com/epc/Portals/0/epc/documents/papers/eGaN%20FET%20Drivers%20and%20Layout%20Considerations.pdf)) [P], VERIFIED + formula:

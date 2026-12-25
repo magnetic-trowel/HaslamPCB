@@ -55,8 +55,8 @@ Source: ([TI AN-241](https://www.ti.com/lit/an/snoa664/snoa664.pdf)) [P]:
 
 ## Op-amp nodes and thermal EMF
 - The inverting summing node is the most parasitic-sensitive ([Op Amps for Everyone](https://web.mit.edu/6.101/www/reference/op_amps_everyone.pdf)) [P].
-- Williams AN47 ([mirror](https://www.mit.edu/~6.331/an47fa.pdf)) [P]: 1 pF across 1 kΩ caused severe peaking; "Minimize trace area and stray capacitance at critical nodes. Consider layout as an integral part of the circuit"; ground planes exist to minimise inductance (10 nH at 100 MHz = 6 Ω).
-- Thermal EMF ~200 nV/°C at dissimilar-metal junctions; use symmetric layouts so paired junctions share a temperature ([Electronics360](https://electronics360.globalspec.com/article/9981/pcb-layout-for-precision-operational-amplifiers)) [V].
+- Williams AN47 ([mirror](https://www.mit.edu/~6.331/an47fa.pdf)) [P]: 1 pF across 1 kΩ caused severe peaking (corner 159 MHz: a concern for amplifiers of that speed, not for 1 MHz op-amps [I]); "Minimize trace area and stray capacitance at critical nodes. Consider layout as an integral part of the circuit"; ground planes exist to minimise inductance (10 nH at 100 MHz = 6 Ω).
+- Thermal EMF: ~200 nV/°C matches clean copper–copper [S]; copper to tin-lead solder is 3 µV/°C ([Keithley AN 1132](https://xdevs.com/doc/Keithley/Appnotes/1132_Low_Voltage_AN.pdf) [P]), so use the larger for soldered joints; use symmetric layouts so paired junctions share a temperature ([Electronics360](https://electronics360.globalspec.com/article/9981/pcb-layout-for-precision-operational-amplifiers)) [V].
 
 - Crystals -> [crystals-clocks.md](crystals-clocks.md). AMS-08 heuristic: crystal ≤~5 mm, symmetric caps, guarded (no primary mm value; ST AN2867 gives none). [I] ST's dedicated oscillator ground island sits uneasily with Hubing's "islands are a bad idea".
 

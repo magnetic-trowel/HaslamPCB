@@ -5,7 +5,7 @@ Keys: class-D, audio amplifier, TAS2xxx, SLAA896, TPA3110D2, loop inductance bud
 
 ## Class-D checks to emit
 - Detector: pins OUT±/SW/BST/PVDD/VBST/Vsense → AUD-01…03.
-- SLAA896 pH budgets (750–1150 pH per supply loop) are calibration targets for the [loop-inductance estimator](../checkers-power.md).
+- SLAA896 pH budgets (750–1150 pH per supply loop) are budgets to compare the [loop estimate](../checkers-power.md) with, not calibration data: TI does not say how it got them, and each assumes a 500 pH capacitor.
 - Below ~100 kHz returns do not hug the trace: plan returns, star at the power entry (AUD-05).
 
 ## Class-D evidence by source
