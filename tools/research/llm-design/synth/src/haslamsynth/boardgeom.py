@@ -139,7 +139,8 @@ def board_json(design, board=None, notes=None):
     if spec is None or not (spec.width_mm and spec.height_mm):
         return {}, problems
     W, H = float(spec.width_mm), float(spec.height_mm)
-    out = {"outline": [W, H]}
+    # sch_to_board makes a 2-layer board when board.json does not say: a design's layers=4 was dropped here
+    out = {"outline": [W, H], "layers": int(spec.layers or 2)}
     if spec.holes:
         out["holes"] = [[h.x, h.y] for h in spec.holes]
         odd = [h for h in spec.holes if abs(h.drill_mm - 3.2) > 1e-6]
@@ -147,6 +148,11 @@ def board_json(design, board=None, notes=None):
             notes.append(f"sch_to_board places M3 holes (3.2 mm) only; holes {[(h.x, h.y) for h in odd]} ask for "
                          f"{sorted({h.drill_mm for h in odd})} mm: change those footprints on the board by hand")
     slots = [list(s) for s in (spec.slots or [])]
+    from .layout import _board_spec
+    try:
+        copper = _board_spec().copper_layers(out["layers"])
+    except ValueError as e:
+        return {}, problems + [f"d.board: {e}"]
     keepouts = []
     for k in spec.keepouts or []:
         if rule_area(k):
@@ -156,9 +162,9 @@ def board_json(design, board=None, notes=None):
                          f"(no rect [x0, y0, x1, y1] with layers [...]): not written to board.json; draw it on the board")
     for cut in spec.cuts or []:
         slots += [list(s) for s in cut.slots(W, H)]
-        keepouts += cut.keepouts(W, H)
+        keepouts += [dict(k, layers=list(copper)) for k in cut.keepouts(W, H)]     # the inner layers too
     for name, rect in (spec.areas or {}).items():
-        keepouts.append({"rect": list(rect), "layers": ["F.Cu", "B.Cu"], "no": [], "name": name,
+        keepouts.append({"rect": list(rect), "layers": list(copper), "no": [], "name": name,
                          "note": "named rule area (no restrictions)"})
     if slots:
         out["slots"] = slots
