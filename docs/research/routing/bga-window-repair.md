@@ -7,8 +7,8 @@ Keys: BGA window repair, haslam.route.region, close-bga-region, route-bga-next, 
 
 **Status:** did not work. One early run looked like −20 % open connections; three later A/Bs with both
 arms side by side found no gain, and given every chance (6× the budget, no caps on windows or rounds)
-it left 26 % more open connections than the same router without it. Not merged; the code stays on
-branch `route-bga-next`.
+it left 26 % more open connections than the same router without it. Not merged; the code stays at
+tag `archive/route-bga-next`.
 **First published:** 2026-11-08. Code: `close-bga-region` (30eef20), merged into `route-bga-next` with a
 time reserve and settings ([edabfb6](https://github.com/magnetic-trowel/HaslamPCB/commit/edabfb6dc09814214397d13b0fc8eb6ec491c500));
 recipe `region-complete-ab.sh` ([a6e0897](https://github.com/magnetic-trowel/HaslamPCB/commit/a6e0897208dc6a47638640c4a30c83367c1f5e7c)).

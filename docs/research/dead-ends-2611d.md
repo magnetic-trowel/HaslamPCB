@@ -150,7 +150,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
   - Audit before the A/B: the staged placer already matches human served distances, sides and orientation for decaps, pull-ups, series R and LED resistors. The gaps were feedback dividers (5.1 vs 2.5 mm), inductors, ferrites, bulk caps and series terminations ([passive-priors-2611](placement/passive-priors-2611.md)).
 - **Why dead:** springs on every non-macro passive fight the place terms' nearest-load charging of decaps and bulk caps, and crowd IC perimeters. The parts with a real gap are a small share of the springs.
 - **Reopen if:** a spring limited to feedback dividers (and possibly inductors) at their FB / switch pins, or a prior that says which side of the IC a passive goes. The passive tier's share of pose-transplant (g_P 0.33) is not in served distance.
-- **Code:** branch `passive-priors` (tag `archive/passive-priors`); writeup `docs/research/placement/passive-priors-2611.md`; data `~/haslam-baselines/experiments/passive-priors/`.
+- **Code:** tag `archive/passive-priors`; writeup `docs/research/placement/passive-priors-2611.md`; data `~/haslam-baselines/experiments/passive-priors/`.
 
 ## 15. Served-pin springs for feedback dividers only (fb-springs)
 
@@ -164,7 +164,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
   - FB pickup (place terms `victim:feedback:*`) ×1.16 [1.07, 1.27] over the control. The control was already ×0.2 the human's (1.9 vs 13.6 mV median).
 - **Why dead:** the "far" dividers are the coupling term keeping the FB node away from the switch node, not a missing pull. Closing the distance raises pickup and costs opens where dividers exist.
 - **Reopen if:** a divider pull that is also priced by pickup (FB pin side away from SW), or boards where the FB trace length itself is a stated budget.
-- **Code:** branch `passive-priors` (same code as §14; `tools/research/layout-data/fb_pickup.py`); data `~/haslam-baselines/experiments/fb-springs/`.
+- **Code:** tag `archive/passive-priors` (same code as §14; `tools/research/layout-data/fb_pickup.py`); data `~/haslam-baselines/experiments/fb-springs/`.
 
 ## 16. Re-widening necked power traces inside the router (neck_rewiden, neck_steps)
 
@@ -195,7 +195,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 - **Tried:** bridge `neck_floor="class"` (branch `gfix-route-width`): `neck_width_um` at least the narrowest routing-class width.
 - **Evidence** [C]: obd-solar route-only VBAT too-narrow 96 mm (start_necked off alone 70, with pin neck 17).
 - **Why dead:** a wider neck fails more pad entries, so more connections fall back and spread the neck.
-- **Code:** branch `gfix-route-width` (58954886); tag `archive/width-power-trunk`.
+- **Code:** on main as the bridge option `neck_floor` (default `min`); original commit 58954886, tag `archive/width-power-trunk`.
 
 ## 19. The necking policy limited to the current-sized classes (neckdown_net_classes, start_necked_exempt_classes)
 

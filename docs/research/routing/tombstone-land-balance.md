@@ -8,7 +8,7 @@ heuristic is wrong, and the neck that balances a routed track at its land (`hasl
 bench result. Not here: the torque table and the plane/heavy-part lumped model ->
 [hv-and-manufacturing-physics § solder-joint physics](../../topics/physics/hv-and-manufacturing-physics.md#solder-joint-physics);
 power copper's land necks and selective necks -> [power-net-track-width W10](power-net-track-width.md); the width
-verdict -> `tools/research/llm-design/synth/scripts/width_check.py` (branch `width/physics-verdict`).
+verdict -> `haslam.physics.width_check` ([power-net-track-width W11](power-net-track-width.md#w11-physics-verdict-for-the-width-gate)).
 Keys: plan_remedy, widen the light land, same-net patch, patch_candidates, patch_path, ENTRY_OFFSET_MM, MARGIN 0.75, model variants, low_k_variant,
 thick_variant, HASLAM_REFLOW_RAMP, HASLAM_REFLOW_PASTY_K, reflow_ramp_k_s, declared_process, tombstone land balance, land balance, reflow balance, land_unbalanced, pad_balance, balance neck, tombstone
 physics judge, judge_physics, judge_by, plan_neck, wetting time difference, quasi-steady ramp, land lag, tau_b, fin
@@ -232,5 +232,5 @@ stackup (1.6 mm from the board setup). Defaults: margin 0.75 with the low-k body
 - [C] Torque ratio and lumped plane model: [hv-and-manufacturing-physics](../../topics/physics/hv-and-manufacturing-physics.md#solder-joint-physics),
   `tools/research/physics/tm_solder_reflow.py`; relief audit D7: [rule-genealogy R25](../../topics/physics/rule-genealogy-routing-style-dfm.md).
 - [C] Fin and sheet formulas: standard extended-surface conduction (Incropera, fins of uniform cross-section; 2-D
-  radial fin K0/K1); width verdict film: `width_check.py` `film_g` (branch `width/physics-verdict`).
+  radial fin K0/K1); width verdict film: `film_g` of the width verdict.
 - J-STD-020 (ramp-up ≤ 3 K/s): the undeclared-ramp default (the conservative end; EFD advises ~1 K/s).
