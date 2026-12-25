@@ -179,3 +179,32 @@ def test_a_sepic_cells_input_counts_its_efficiency_once():
     from haslam.physics import converter as CV
     D = CV.duty("sepic", 12.0, 5.0, 0.9)
     assert DC._cell_in({"cls": "sepic", "top": "sepic", "eta": 0.9}, 1.0, D) == pytest.approx(5.0 / (12.0 * 0.9))
+
+
+BUCK = [("1", "VIN", "power_in", "VIN"), ("2", "SW", "passive", "SW"), ("3", "GND", "power_in", "GND"), ("4", "GND", "power_in", "FB2"),
+        ("5", "FB", "input", "FB"), ("6", "3V3", "input", "VOS"), ("8", "VIN", "input", "EN"), ("11", "GND", "input", "VSEL")]
+
+
+def test_a_converters_current_enters_and_returns_at_its_power_pins_not_at_its_straps():
+    """A synchronous buck with EN strapped to its input and FB2 (typed power_in by its library) and VSEL to ground: half
+    the input current went into EN and two thirds of the return left at FB2 and VSEL."""
+    pads = {"J1": CONN, "U1": BUCK, "L1": [("1", "SW", "passive", ""), ("2", "3V3", "passive", "")],
+            "U2": [("1", "3V3", "power_in", "VDD"), ("2", "GND", "power_in", "VSS"), ("3", "GND", "input", "A0"),
+                   ("4", "GND", "power_in", "BOOT_SEL")]}
+    kind = {"J1": ("connector", "power"), "U1": ("ic", "regulator_switching"), "L1": ("inductor", None), "U2": ("ic", "mcu")}
+    nets = {"VIN": dict(role="rail", volts=12.0, source={"part": "uJ1"}), "3V3": dict(role="rail", volts=3.3, source={"part": "uL1"}),
+            "SW": dict(role="switch_node"), "GND": GND}
+    cell = dict(id="cell:buck:U1", rail="VIN", vin="VIN", vout="3V3", sw="SW", controller="uU1", inductor="uL1", **{"class": "buck"})
+    pl, P = build(pads, kind, nets, structures=[cell], facts={"parts": {"U2": {"I_A": 1.0}}})
+    inj = DC.injections(pl, corner(pl, P, {"cell:cell:buck:U1": 0.3}))
+    assert {t for t in inj if t.startswith("U1.")} == {"U1.1", "U1.2", "U1.3"}
+    assert inj["U1.1"] == pytest.approx(-0.3 / 0.9) and inj["U1.3"] == pytest.approx(0.3 / 0.9 - 1.0)
+    # the load's return leaves at its ground pin, not at the address pin tied to it
+    assert inj["U2.2"] == pytest.approx(1.0) and "U2.3" not in inj
+
+
+def test_current_pins_fall_back_to_every_pad_of_a_part_whose_pins_say_nothing():
+    bare = [("1", "VIN", "", ""), ("3", "VIN", "", ""), ("2", "GND", "", "")]
+    assert DC.current_pins(bare, "VIN", "supply") == ["1", "3"] and DC.current_pins(bare, "GND", "ground") == ["2"]
+    assert DC.current_pins([("4", "VIN", "input", "EN")], "VIN", "supply") == ["4"]        # only a strap is there
+    assert not DC.draws_from([("4", "VIN", "power_in", "EN"), ("5", "3V3", "power_in", "VDD")], "VIN", {"VIN", "3V3"})

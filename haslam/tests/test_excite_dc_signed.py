@@ -119,7 +119,7 @@ def test_an_inverting_converter_feeds_its_negative_rail_and_balances(tmp_path):
     assert inj["J2.1"] == pytest.approx(I_out) and inj["J2.2"] == pytest.approx(-I_out)
     assert inj["U1.4"] == pytest.approx(-I_out)                               # its GND pin on -5V takes it back
     assert inj["U1.5"] == pytest.approx(I_in + I_out)                          # out of the switch pin, into L1
-    assert inj["U1.2"] + inj["U1.3"] == pytest.approx(-I_in)                   # drawn from +12V
+    assert inj["U1.3"] == pytest.approx(-I_in) and "U1.2" not in inj           # drawn from +12V at VIN, not at EN
     assert inj["J1.1"] == pytest.approx(I_in) and inj["J1.2"] == pytest.approx(-I_in)
     assert all(abs(v) < 1e-12 for v in _piece_sums(pl, inj).values())
 
