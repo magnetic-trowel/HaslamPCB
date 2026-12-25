@@ -2,7 +2,12 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # The physics set's coverage: what the fast evaluator can score, and why some boards have nothing
 
-**TL;DR**
+Scope: what `haslam.excite.evaluate` could score on the 213-board physics set in 2026-11, the evaluator fixes that followed, raster-shift noise, boards with nothing to score. Not here: how a hot loop is measured -> [hot-loop-evaluation](hot-loop-evaluation.md); converter equations -> [converter-currents](converter-currents.md).
+Keys: physics set, 213 boards, coverage, pintypes, pin facts, shifted raster, raster shift, FLOOR, file order, drop.rail sign, boost current
+
+Status: dated record (2026-11); the counts are not re-measured on later evaluators, which also judge pickup by receiver class ([victim-pickup](victim-pickup.md), #207) and resolve unstated values in the brief (#226), so `pickup.peak` numbers here do not compare with current ones.
+
+**Results:**
 - **The 213-board physics set** (route-finish-ab) is scored by `haslam.excite.evaluate` (the fast field evaluator) under intents compiled from model-written board specs (`tools/research/physics/intent_from_spec.py`). An audit before stage 2 of the A/B found that a board's lack of physics was often a bug, not an empty board (§1).
 - **Evaluator and intent bugs were fixed** (§2), all from the human layouts and synthetic boards, blind to the A/B arms: the evaluator never saw the schematic's pin facts the intent was compiled from; parts that supply and consume were never loads; a self-powered module had no heat band; split footprints, fuses and net ties broke the DC flow; the field window cut off copper beyond the outermost pad; radio modules had no EMI observer or aggressor.
 - **Human-layout coverage (§3):** 158 of 213 boards scored (28 of 41 before on stage 1's boards, now 34), 25 of 32 radio boards with EMI observations (19 with cable emission). J2032, USB armory and PolarFire have no result yet.
@@ -68,7 +73,7 @@ The before column is the old code on the human layouts of stage 1, and routed ar
 **Decision: no local refinement and no per-board convergence solve.**
 - The snapping spread is larger than the systematic bias on every field observation and is what limits an A/B. Refining a hot loop locally (or halving the pitch, 4× the cells) moves the bias, not the spread's cause: copper still snaps at the finer scale.
 - The A/B's noise handling (route-finish-ab PLAN.md: the shifted-raster evaluations) is the per-board convergence check that matters. A field difference between arms inside the board's shift spread is noise; the board objective is stable to about 1% (90% of boards within 6%).
-- **Against the human layout** the same holds, with one caveat: human copper is wider and poured more often than a router's, and the bias depends on width over height, so a human-vs-router loop comparison carries a few percent of extra bias (reading the router's narrower loops relatively higher). Rankings of large differences stand; differences under about 5% of a loop's L do not.
+- **Against the human layout** the same holds, with one caveat: human copper is wider and poured more often than a router's, and the bias depends on width over height, so a human-vs-router loop comparison carries a few percent of extra bias (reading the router's narrower loops relatively higher). Rankings of large differences stand; differences under about 5% of a loop's L do not, and where the layouts' tracks differ in angle or are under 3 cells wide the line is about 30% ([known limits](hot-loop-evaluation.md#3-the-window-solve)).
 - One case is not noise: a board whose objective jumps between offsets (sparkfunx smol-esp32, ×4) has copper that opens or closes at the cell scale (fine-pitch pads or thermal spokes narrower than a cell). Such a board needs its connectivity fixed, not averaging.
 
 **Same copper, same numbers [M].** Until 2026-11-12 the evaluator was not a function of the copper alone:
@@ -101,7 +106,7 @@ Capacitive pickup is not in the fast evaluator's `pickup.peak` (only `haslam.exc
 
 ### 7. Boost cells were priced at their output current [M]
 
-The 213 set's intents gave every converter cell `I_A` = the spec's I_out. A boost's switch and hot loop carry its input current, I_out·V_out/(V_in·η) ([converter-currents](converter-currents.md#1-equations-ccm-steady-state)), so 5 of its 6 boost cells were low by the factor below, their ½·L·I²·f by its square. Fixed on branch `converter-currents` (`haslam.physics.converter`). Recompiled: the 6 boards below into `intent-213/compiled-51eaed9` (summaries `summaries-9867d0b`; other boards copied; the base commit reproduces `compiled-9867d0b` byte for byte).
+The 213 set's intents gave every converter cell `I_A` = the spec's I_out. A boost's switch and hot loop carry its input current, I_out·V_out/(V_in·η) ([converter-currents](converter-currents.md#1-equations-ccm-steady-state)), so 5 of its 6 boost cells were low by the factor below, their ½·L·I²·f by its square. Fixed in `haslam.physics.converter` (merged). Recompiled: the 6 boards below into `intent-213/compiled-51eaed9` (summaries `summaries-9867d0b`; other boards copied; the base commit reproduces `compiled-9867d0b` byte for byte).
 
 | Board, cell | V_in → V_out, I_out | I_sw ÷ I_out (typ, η 0.8–0.95) | Effect, human layout, base 37c5307 → 51eaed9 |
 |---|---|---|---|

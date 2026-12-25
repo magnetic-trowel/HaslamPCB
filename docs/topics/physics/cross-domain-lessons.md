@@ -140,7 +140,7 @@ Keys: stream function ψ, slit cost (π/4)R_s(Δψ/I)², bfieldtools, REGCOIL, M
 
 ## Use in haslam
 
-Status at HEAD (2026-12-03): no L1–L12 mechanism is built as listed: no stream-function, Murray-law, transfer-length or screening-length code in `haslam/src/haslam/`. Nearest code: return-via arrays at commutation cells (`route/hotloop.py`, `hotloop_vias`, off by default), thermal vias (`route/thermal_vias.py`), DC current per copper bar (`excite/dc.py`). Prototypes: [`xd_*.py`](../../../tools/research/physics/).
+Status at 2026-12-25: no L1–L12 mechanism is built as listed: no stream-function, Murray-law, transfer-length or screening-length code in `haslam/src/haslam/`. Nearest code: return-via arrays at commutation cells (`route/hotloop.py`, `hotloop_vias`, off by default), thermal vias (`route/thermal_vias.py`), DC current per copper bar (`excite/dc.py`). Prototypes: [`xd_*.py`](../../../tools/research/physics/).
 
 - **Critics** ([physics-critics-catalog](physics-critics-catalog.md)): Δψ² slit cost; per-via share; N-1 via and neck; I²t coordination; step voltage; paralleled-layer AC share; decap within λ_pdn; multipole buffer distance; dipole orientation.
 - **IR fields** ([physics-ir](physics-ir.md)): `sizing: loss | worst_drop | heating`; `feed: reverse_return | h_tree | comb`; zones where "no noisy streamline crosses"; `mirror_loops`; per-net `fill: maximize | minimize` from dV/dt.
@@ -152,7 +152,7 @@ Status at HEAD (2026-12-03): no L1–L12 mechanism is built as listed: no stream
 - **Via counts.** [high-current](../rules/power/high-current.md) counts vias as I divided by per-via ampacity, which assumes even sharing. Current arriving from the side is not shared evenly. Exposed-pad thermal arrays ([thermal](../rules/thermal.md) TH-01) are unaffected.
 - **Decap placement.** [decoupling-pdn](../rules/decoupling-pdn.md) quotes "as close as possible" (MT-101). L4 supports the contested view with a formula that is not yet validated against a PDN tool with plane capacitance.
 - **IPC sizing.** IPC widths are a heating limit, not an optimum. The +35% worst drop (135% row, L2) comes from one synthetic tree.
-- **Slit law validity.** The Δψ² law is for spread-out sheet current (pours, plane pairs). A narrow return stream under a trace crossing a slot is a different regime: there Δψ = I, and the cost grows roughly as ℓ·ln ℓ, which matches the Ott-slot fit in [physics-critics-validation](physics-critics-validation.md). Interior slits came out 12–19% under the formula in a finite strip; the edge factor of about 2 is empirical.
+- **Slit law validity.** The Δψ² law is for spread-out sheet current (pours, plane pairs). A narrow return stream under a trace crossing a slot is a different regime: there Δψ = I, and the cost grows roughly as ℓ·ln ℓ, which matches the Ott-slot fit in [physics-critics-validation](physics-critics-validation.md). Interior slits came out 12–19% under the formula in a finite strip; the edge factor is exactly 2 for zero-width cuts, by mirror symmetry ([lens-ct](lens-ct.md) D1), and the shortfall is the finite-strip ln sec term plus the cell-wide cut.
 - **Thermal λ.** It depends on assumptions: in-plane FR-4 k = 0.3 and h = 10 W/m²K per side. Cross-check with [thermal-physics](thermal-physics.md).
 - **Star vs trunk.** The result depends on the clearance-overhead model.
 - **Unverified.** Peeren (2003) details; the KQCircuits and Qiskit Metal licences ([S]); characteristic-mode analysis applied to PCB grounds (only the heatsink precedent found).

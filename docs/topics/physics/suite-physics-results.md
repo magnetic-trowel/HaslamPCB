@@ -168,7 +168,7 @@ Router-introduced faults that DRC does not see [C]: thin power tracks (PWR-TRACE
 - **Calibration.** No number is calibrated. The HF model over-estimates narrow strips (×1.5 at w/h = 5); DC grids coarsen to 0.47–0.63 mm on the largest boards, under-resolving thin tracks.
 - **Currents.** Per-ampere metrics cannot say which findings matter.
 - **Role errors.** Counts inherit the errors of §6, and the screening thresholds are defaults, not budgets.
-- **Router audit scope.** One run on small 2-layer boards; split C, where plane perforation was predicted, is pending.
+- **Router audit scope.** One run on small 2-layer boards; split C, where plane perforation was predicted, was never run with these critics (no stored result as of 2026-12-25).
 - **Critic roles.** Edge-critical roles in the critics still come from names.
 
 ## Sources

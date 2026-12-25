@@ -27,7 +27,7 @@ Keys: S01-S55, return path, reference continuity, 3W, return via distance, stitc
 | S09 | Terminate beyond λ/4; series R above 1 V/ns; Z ≥ Z0/4 | Hb | **Z**: wrong variable | X | t_r-based [SP] |
 | S10 | Slow edges first; series R by default | Ph | spectrum knee 0.5/t_r; **Vcm** | R | slew vs timing budget [SP] |
 | S11 | Minimise every high-speed length | Sp | **Z**, **Vcm**: delay/loss yes; emissions follow Vcm, not length | M | loss dB + Vcm [CF] |
-| S12 | Stubs < min(15 mil, 0.3/Gbps) | Ph | **Res**: f=c/(4l√εe); 1.27 mm → 28 GHz [C §R] | R; C at low rates | S-parameters [FW/CF] |
+| S12 | Stubs < min(15 mil, 0.3/Gbps) | Ph | **Res**: f=c/(4l√εe); 1.27 mm → 28 GHz at εr 4.3 [C §R], about 24 GHz at the barrel's effective Dk ([rf-geometry](rf-geometry.md)) | R; C at low rates | S-parameters [FW/CF] |
 | S13 | Via-count limits (≤2; 0 on some SoCs) | Sp | **Z**, **Res**, **L**: via = Z step + stub + return transition | M: count is a proxy; a backdrilled via with GND vias is cheap | per-via RL/loss budget [FW] |
 | S14 | Avoid power-pin corner ICs; paired P/G pins (Hartley) | Ph | **L** of package return | R | package L from IBIS [LU] |
 

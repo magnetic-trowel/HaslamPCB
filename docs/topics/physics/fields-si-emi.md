@@ -45,13 +45,13 @@ It has two projections:
 | Rule of thumb | Term of the metric it approximates |
 |---|---|
 | Don't cross splits or slots; merge antipads into voids | ΔL_slot with l = slot or antipad-cluster length |
-| Return via within 200 mil, scaled by data rate | (μ0t/π)·ln(s/r) and cavity launch 1 − J0(ks) |
+| Return via within 200 mil, scaled by data rate | (μ0t/π)·ln(s/r) and cavity launch 1 − J0(ks), for single-ended vias. A differential pair needs little return via; place them symmetrically or not at all, since one lopsided via raises mode conversion ([Archambeault and Connor 2011](https://ewh.ieee.org/soc/emcs/acstrial/newsletters/winter11/DesignTips.html) [P]) |
 | Stitching caps ≤ 1 µF at unavoidable crossings | A shunt across ΔZ_slot: ~10 dB above its SRF (EMI case C) |
 | Avoid power-plane references and P↔G changes | Decap path plus cavity term |
 | ≥ 2h / 3h / 90 mil from plane edges | Edge enhancement of L_net (smooth, ~1/√d) |
 | No fast circuitry between connectors; cabled connectors on one edge | κ_ab: 43–63 dB less plane voltage between cable points on one edge (PEEC); the board-vs-cable mode limits the benefit to 6–48 dB by orientation ([fields-emi-budget](fields-emi-budget.md)) |
 | Ott's layer-change order 1→4 | Ranking of ΔZ by transition type |
-| No ground fill on multilayer boards | No term: fill adds no return path beside a plane |
+| No ground fill on multilayer boards | No term: beside a plane fill adds no return path. It can resonate and raise emission (Pan et al., IEEE EMC 2008, abstract only [S]), so leave it out or stitch it |
 | Slow edges first; series termination | I_n(f) |
 | Bury fast nets in stripline (for EMI) | L_net between cable points ≈ 0 ("stripline induces nothing", LearnEMC [P]) |
 | "Minimise loop area" | Replaced: LearnEMC notes radiation is not proportional to loop area ([P](https://learnemc.com/the-most-important-emc-design-guidelines)); the voltage between antenna parts matters |

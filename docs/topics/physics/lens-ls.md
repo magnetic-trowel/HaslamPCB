@@ -166,7 +166,7 @@ A conductor's job depends on the frequency and on the length scale of the questi
 
 ## Use in haslam
 
-Status at HEAD (2026-12-03): not built. The field core (`em/solve.py`) meshes planes on the raster instead of using complex images; no regime classifier, wire-medium module, ℓ–f regime plane or causal stackup model in `haslam/src/haslam/`; prototypes [ls_thin_sheet.py](../../../tools/research/physics/ls_thin_sheet.py), [ls_post_lattice.py](../../../tools/research/physics/ls_post_lattice.py), [ls_regime_map.py](../../../tools/research/physics/ls_regime_map.py); no coupon built.
+Status at 2026-12-25: not built. The field core (`em/solve.py`) meshes planes on the raster instead of using complex images; no regime classifier, wire-medium module, ℓ–f regime plane or causal stackup model in `haslam/src/haslam/`; prototypes [ls_thin_sheet.py](../../../tools/research/physics/ls_thin_sheet.py), [ls_post_lattice.py](../../../tools/research/physics/ls_post_lattice.py), [ls_regime_map.py](../../../tools/research/physics/ls_regime_map.py); no coupon built.
 
 1. Give each structure θ, Z/Z0, ε_L, ε_C per band; switch to co-simulation or modes when the edit's (or back-annotation's) Woodbury radius r reaches 1; ε·Q ≥ 1 is its modal estimate (LS5, LS15; [physics-core-v2](physics-core-v2.md) §4).
 2. Put 4–6 complex images into the PEEC core (SIM16, SIM46); mesh only slots and edges (LS1–LS4).

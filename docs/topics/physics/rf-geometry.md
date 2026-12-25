@@ -77,7 +77,7 @@ A 0.5 mm wide pad on a 50 Ω line, with L2 at h = 0.1 mm and L3 0.235 mm below L
 - The same method sizes antipads under connector pins, BGA balls and AC caps: choose the cut-out so the local Z equals the line Z, then check that the hole does not form a slot for neighbouring nets ([fields-si-emi](fields-si-emi.md) §2).
 
 ## 5. Via transitions and stubs [C fe_geometry C]
-- **Quarter-wave frequency** f_qw = c/(4L√εr): stubs of 0.25 / 0.5 / 1.0 / 1.4 / 2.4 mm resonate at 145 / 72 / 36 / 26 / 15 GHz (εr 4.3; pads and non-functional pads lower it).
+- **Quarter-wave frequency** f_qw = c/(4L√εr): stubs of 0.25 / 0.5 / 1.0 / 1.4 / 2.4 mm resonate at 145 / 72 / 36 / 26 / 15 GHz with the laminate's εr 4.3. These are upper bounds: barrel-to-antipad capacitance raises the effective Dk to 6.1–6.4 on measured and simulated differential vias (Simonovich [S]), which gives about 121 / 60 / 30 / 22 / 13 GHz (f ≈ 1.19/L, GHz and inches) [C].
 - **Reflection budget:**
 
   | Data rate (NRZ) | Longest stub, \|S11\| ≤ 0.1 at Nyquist | Telian 0.3/Gbps in |

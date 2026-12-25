@@ -122,6 +122,8 @@ Plain joint SA is the right inner loop and honest baseline, but pays an A* per m
 
 ## 8. Build order and kill criteria
 
+Status at 2026-12-25: steps 1–4 were not built in this form. The joint flow (`haslam.joint`) repairs windows with part moves and the bridge's router after a sequential start; `haslam.elastic` (opt-in, no A/B verdict here) holds a topological state: bands over a per-layer mesh, relaxed with the bodies under band tension.
+
 1. **Joint LNS and SA in Rust on grid windows**, as refinement after a fast sequential placement, with delayed acceptance; reject illegal moves before routing; admissible-pose masks and channel-width legalizer in the loop (JPR37, JPR14). Kill if it does not beat the equal-CPU sequential portfolio (JPR46) on PCBWorld D3 and the Cypress small suite.
 2. **Price coupling** of PathFinder history into the Cypress-style placer (supersedes P1). Kill if completion does not beat RUDY at equal CPU.
 3. **Topological state for 2-layer boards** (CDT + kinetic bands, from Topola or toporouter code) + channel-width legalizer. Kill if band length does not out-predict HPWL for routed length.
@@ -133,7 +135,7 @@ Plain joint SA is the right inner loop and honest baseline, but pays an A* per m
 - **Quilter** presents P&R as one coupled search [V]; what it discloses is a ranked placement × router matrix (X.Y): a portfolio ([quilter](../landscape/quilter.md)) [I].
 - **The 85% gate** ([expert-state-machine](../workflow/expert-state-machine.md)) becomes a continuous objective signal in a joint flow, not a stage gate.
 - **Patents:** keep search deterministic over placement-level decisions; per-board online surrogates only, never a pretrained routability fitness (Cadence) or NN-guided particle look-ahead over net orders (DeepPCB) ([patents-watchlist](../landscape/patents-watchlist.md)).
-- **Unverified:** PROXI and Independence numbers from citing papers; IPR, SimPLR, Starfish from abstracts. Kinetic bands with multi-layer vias unstudied; band-tension forces untested.
+- **Unverified:** PROXI and Independence numbers from citing papers; IPR, SimPLR, Starfish from abstracts. Kinetic bands with multi-layer vias unstudied; band-tension forces are implemented in `haslam.elastic`, no verdict yet.
 
 ## Sources
 

@@ -25,7 +25,7 @@ Tags: [P] primary, [S] secondary, [V] vendor, [I] inference, [C] [pc_budget_calc
 | Sparse stitching between GND layers | no rule | first cavity mode 0.7 GHz at 100 mm spacing, 7 GHz at 10 mm (εr 4.5) [C] | CAVITY, SPECTRUM |
 | EEVblog "bird's nest" that "would pass unnoticed by the AI, the simulator and the router alike" ([field-failure-modes](../ux/field-failure-modes.md)) [S] | legal geometry | loop area, coupling, return detours | RET-RPQF, XTALK, LOOP-RAD |
 
-Rarely a finding: 90° corners below multi-GHz, except ESD and RF paths ([myths](../rules/myths-and-contested.md)); via stubs on a 1.6 mm board resonate ≥ 26 GHz, mattering only around PCIe Gen5 rates [C].
+Rarely a finding: 90° corners below multi-GHz, except ESD and RF paths ([myths](../rules/myths-and-contested.md)); via stubs on a 1.6 mm board resonate at about 22 GHz or higher (effective Dk about 6.2, [rf-geometry](rf-geometry.md)), mattering only around PCIe Gen5 rates [C].
 
 ## 2. Suite architecture
 
@@ -69,10 +69,10 @@ Unbudgeted quantities show "unbudgeted" rather than invented limits (many budget
 
 ## 4. Fitting it into haslambench without touching the score
 
-Status at HEAD (2026-12-03): not built (since 2026-12-04 one critic is: §7). There is no critic suite, BPM, `ledger.json`, `scorecard.json`, `haslambench physics`, `physics-report` or mutation benchmark (§5) in `haslam/src`, `bench/src` or `tools/haslamres`; the code is the prototype `pc_refplane.py` and the suite runner `suite_physics.py` under `tools/research/physics/`. Physics beside the score is reported by `tools/haslamres/physics_board.py` (routed module total) and, outside haslamres, `haslam.excite.evaluate` + `haslam.intent` ([functional-evaluation](functional-evaluation.md#1-the-current-evaluator-m)). Critic-by-critic status: [catalog](physics-critics-catalog.md).
+Status at 2026-12-25: one critic is built (§7); the suite is not. There is no critic suite, BPM, `ledger.json`, `scorecard.json`, `haslambench physics`, `physics-report` or mutation benchmark (§5) in `haslam/src`, `bench/src` or `tools/haslamres`; the code is the prototype `pc_refplane.py` and the suite runner `suite_physics.py` under `tools/research/physics/`. Physics beside the score is reported by `tools/haslamres/physics_board.py` (routed module total) and, outside haslamres, `haslam.excite.evaluate` + `haslam.intent` ([functional-evaluation](functional-evaluation.md#1-the-current-evaluator-m)). Critic-by-critic status: [catalog](physics-critics-catalog.md).
 
 Physics never enters `score.py`, `potential()` or cp1/cpk (CLAUDE.md).
-- **Separate tool first** (later `haslambench physics`, own commit): walks `haslam-work/results/<run>/<adapter>/<kind>/<id>/attempt-N/`, reads `attempt.json` (skipping invalid attempts) and `output/board.kicad_pcb`; copies the board with the reference `.kicad_pro`/`.kicad_dru` into `attempt-N/physics/`, refills and saves zones there, runs critics, writes `ledger.json` (observed values, spend, markers) and `scorecard.json` (critic version, BPM hash, coverage).
+- **Separate tool first** (plan) (later `haslambench physics`, own commit): walks `haslam-work/results/<run>/<adapter>/<kind>/<id>/attempt-N/`, reads `attempt.json` (skipping invalid attempts) and `output/board.kicad_pcb`; copies the board with the reference `.kicad_pro`/`.kicad_dru` into `attempt-N/physics/`, refills and saves zones there, runs critics, writes `ledger.json` (observed values, spend, markers) and `scorecard.json` (critic version, BPM hash, coverage).
 - **Must refill itself:** route tasks start with zones unfilled and the scorer refills inside `kicad-cli` without saving; neither `output/` nor `score/` holds the fills ([harness](../verification/harness.md)).
 - **Roles and budgets per task:** `haslam-work/tasks/<id>/physics/intent.yaml`, generated from reference board, schematic, datasheets; human-confirmed; frozen.
 - **Human reference:** the `reference` adapter scored once per task and cached, so reports show regressions vs human copper.
@@ -177,8 +177,8 @@ covers half the via's land on both reference layers (so the refill joins it). A 
 
 1. Finish part `return_vias`, last; gate=False, one journal entry per signal via, so finish's DRC gate reverts single
    vias. Standalone (`python -m haslam.route.return_vias IN OUT`) it gates itself, all or nothing.
-2. Off by default: setting `finish_return_vias` (HASLAM_FINISH_RETURN_VIAS=1 as a project text variable or in the
-   environment), or `return_vias` in finish's `parts`. Adopt only after a sprint A/B on completion, DRC and the §7 score.
+2. Part of the default finish of the bridge and of the joint flow's kept board ([STATE](../../STATE.md)); the setting
+   `finish_return_vias` matters only when a caller names `parts` without it.
 3. Check on can485 (2026-12-04), the GND via 0.88 mm from a 485A layer change deleted, both RS-485 lines given an
    intent edge of 0.8 ns: the pass put a GND via back 0.85 mm from the signal via; the 485B change, in the crowded
    transceiver corner, had no legal spot within 2.0 mm (`unfixed`). The standalone gate dropped the via: rejoining

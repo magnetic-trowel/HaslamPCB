@@ -21,6 +21,7 @@ brief = build(load('board.kicad_pcb'))   # JSON-ready dict, schema 'haslam.brief
 | `nets` | name → role (ground, rail, switch_node, clock, high_speed, analog, rf, reset, boot, signal, no_connect), subrole, `volts` + `volts_belief`, `source` {kind, `part` uuid, `ref`, `path`}, evidence |
 | `parts` | footprint uuid → `ref`, kind, subtype, role, `external`, `P_W`, confidence, evidence |
 | `structures` | `id`, `kind`, `confidence`, `evidence`, `priority`; members by footprint uuid, `members_ref` maps back |
+| `assumptions` | every value a stage reads that board and facts do not state: value, interval, source (part_table, derived, prior), the fact key that answers it (#226; [brief-assumptions](../architecture/brief-assumptions.md)) |
 | `diff_pairs`, `placement_order`, `summary` | pairs with a Zdiff budget, `kicad_pair` and a `_P`/`_N` `rename_proposal`; structure ids by priority; counts, runtime |
 
 | Structure kind | Fields a placer/router reads |
@@ -75,7 +76,7 @@ IC subtype, in order ([roles.py](../../../haslam/src/haslam/circuit/roles.py) `i
 | Analog, reset, boot | amplifier/AFE inputs; charger PROG pins; ADC, sense, reference names (alone where no IC pin is named); RST, BOOT pins; an analog name on an MCU pin the vendor table lists as an ADC input (`haslam.circuit.mcu_pins`: ESP32 family, ATmega328/32U4/2560, ATtiny85, STM32 PA0–7/PB0–1/PC0–5) | a bare name beside named pins; control or bus suffixes (`ADC_CS`); `Net-(FB1-Pad1)`; logic and bridge-driver pins; BST nets; an ADC-capable pin alone |
 
 - **Rail source**, first match: battery, module 3V3 pin, jack supply pin, IC internal output, rectifier, regulator or load-switch output, inductor, series path (fuse, bead, ≤ 1 Ω, closed jumper, diode, shunt), any connector, unknown. A low-side switch's drain diode is a clamp, not a source. Of fused rails naming each other, the connector side wins.
-- **Voltage**, in order: name, regulator part number, USB/battery defaults, core-regulator table, inheritance through series parts (−0.4 V per diode); else the lowest capacitor rating bounds it (no value).
+- **Voltage**, in order: name, regulator part number, USB/battery defaults, core-regulator table, inheritance through series parts (−0.4 V per diode); else `circuit.resolve` estimates it and marks it assumed: a converter input 12 V (3.3–48 V, capped at the switch rating / 1.25), a rail the geometric mean of what bounds it (lowest capacitor rating, stated rails, 0.8–60 V).
 
 ### 3.2 Commutation cells
 
@@ -139,7 +140,7 @@ Weak labels from the human placement on 112 boards, manual audit (10 dev + 3 hel
 | # | Failure | Placer action |
 |---|---|---|
 | 1 | Ownership among unlike loads on one rail is a guess: 63% without sheet names; 5 bucks sharing 6 caps are indistinguishable from the netlist | keep p < 0.7 soft; treat `caps_p` < 0.5 as unowned |
-| 2 | Unnamed rails have no voltage: excitation V null without name, part number or rating | treat null as "unknown, possibly high", not 0; send upward to the LLM layer as a question ([design-understanding-pipeline](../llm/design-understanding-pipeline.md)) |
+| 2 | Unnamed rails have only an assumed voltage (null before #226) | read `volts_assumed`; the `assumptions` list is the question to the LLM layer |
 | 3 | Power-path currents are upper bounds: a load-switch rating (24 A for NCP45560) or package class beats a 50 mV shunt estimate | use `I_belief.interval`, not the point, for thermal margins |
 | 4 | Discrete paths need recognisable parts: small-signal FET families skipped unless both ends are rails; FET across a regulated rail = crowbar | — |
 | 5 | Unparsed names (`VBUS-In`) and pins whose direction only the type gives (charger VBAT) still depend on library types | — |

@@ -64,7 +64,7 @@ Now (`evaluate.open_cell_observations`), an open cell has explicit observations 
 
 **Corpus check (F54, 27 sprint boards):** a far part with an injection pad stays (e4fd6d79). Without that, the own-parts window changed 1 of 9 modelled cells, the wrong way: jin-neuron-turtlepico's DRV8833 lost module U2, where its current enters, 51 % of the injection fell outside the window, L_loop -6 %, R_loop at 5 f_sw -31 %. With it, opt-in and default agree on all 10 cells of the sample ([neutrality-ab](../verification/neutrality-ab.md#2026-11-27-bme280-array-fixes-f54)).
 
-**Run time and a reverted window cap:** windows take a median 104 s per board, 49 % of an evaluation; `--cell-pitch 0.125` cuts that about 4× at up to 11 % L error, `--no-cells` skips it; a window on the loop's own pads moved L_loop up to 16 % and was reverted ([hot-loop-evaluation-runs § 1](../../research/physics/hot-loop-evaluation-runs.md#1-window-run-time-and-the-reverted-window-cap)).
+**Run time and a reverted window cap:** windows take a median 104 s per board, 49 % of an evaluation; `--cell-pitch 0.125` cuts that about 4× at up to 11 % L error, `--no-cells` skips it; peak memory fell 22–64 % and the pitch became deterministic in #266 (2026-12-14), values unchanged; a window on the loop's own pads moved L_loop up to 16 % and was reverted ([hot-loop-evaluation-runs § 1](../../research/physics/hot-loop-evaluation-runs.md#1-window-run-time-and-the-reverted-window-cap)).
 
 **Scope `losses`** (`--scope losses`, `evaluate(scope="losses")`) solves only what the loss terms need: the cells' own bands (f_sw and the edge band) with their overshoot observers, the switch-node capacitance, the DC and heat bands (the heat band's copper temperatures scale the DC loss, TCR) and the cell windows. Every other source and observer is still set up, so the mesh, terminals and network are the full evaluation's and the values computed are bit-identical to it.
 
@@ -74,9 +74,11 @@ Now (`evaluate.open_cell_observations`), an open cell has explicit observations 
 
 This evaluator has no board-level AC copper loss outside the cells (ripple in caps, inductor ripple in rails): `loss.copper` is the DC band's; only `haslam.excite.wideband` adds switching harmonics to it. haslam.intent marks terms on dropped kinds incomplete (`scope losses: …`), never zero. Kept observations are bit-identical to the full evaluation on five boards; the saving is on boards with many sources (librewave-ecp5 6,192 → 1,140 s) ([hot-loop-evaluation-runs § 1](../../research/physics/hot-loop-evaluation-runs.md#1-window-run-time-and-the-reverted-window-cap)).
 
+**Known limits** (audit, 2026-12-24) [C]: a track narrower than about 3 cells reads an L that depends on its angle (25–40% low at 45°, so a longer diagonal can read below a shorter straight run); wide diagonals read up to 33% high in DC resistance; slots of ≤ 1.5 cells can vanish; the capacitance and heat sheets ignore track width below 3 cells. Treat L differences under about 30% between layouts whose tracks differ in angle or width as undecided. The kernels themselves are sound: 27 measured planar coils read 2–9% above measurement where the raster resolves the gaps (no plane, no vias). No measured hot loop exists to compare with ([validation-coupons](validation-coupons.md#2-the-panel-ranked)).
+
 ## 4. Validation on human layouts
 
-Window and board solve order two layouts of a cell alike in 81 of 82 pairs; human L_loop of integrated converters 0.24–2.35 nH (median 1.2), inside TI SNVA803's and EPC's ranges [C, P]; counting open cells moves arm C from 1.10× to 1.38× human L_loop. Tables, the harmonic sum's effect on `loss.loop_ac` and the human-layout runs: [hot-loop-evaluation-runs § 2](../../research/physics/hot-loop-evaluation-runs.md#2-validation-on-human-layouts-2026-11-14).
+Window and board solve order two layouts of a cell alike in 81 of 82 pairs; human L_loop of integrated converters 0.24–2.35 nH (median 1.2), inside the ranges TI SNVA803 (no method given) and EPC (simulated) quote [C, V]; counting open cells moves arm C from 1.10× to 1.38× human L_loop. Tables, the harmonic sum's effect on `loss.loop_ac` and the human-layout runs: [hot-loop-evaluation-runs § 2](../../research/physics/hot-loop-evaluation-runs.md#2-validation-on-human-layouts-2026-11-14).
 
 ## 5. Capacitor bodies: not modelled, and why
 
