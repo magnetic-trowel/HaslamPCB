@@ -842,7 +842,7 @@ def route_info(board, probes=True):
                 except Exception:  # odd items (images, tables)
                     continue
                 if polys:
-                    masks.append(dict(layer=name, owner=owner, cls=item.GetClass(), polys=polys))
+                    masks.append(dict(layer=name, owner=owner, cls=item.GetClass(), uuid=item.m_Uuid.AsString(), polys=polys))
 
     for d in board.GetDrawings():
         mask_recs(d, "")
