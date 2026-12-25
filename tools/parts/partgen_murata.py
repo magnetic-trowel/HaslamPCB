@@ -389,9 +389,9 @@ def record(part,cache,use=''):
         why = f'the Murata netlist holds from {floor/1e6:g} MHz (its own Frequency Range) and the measured curves start there'
         P['netlist_frequency_min_MHz'] = dict(min=floor/1e6,cond='lowest frequency the netlist, esr_vs_frequency and impedance_vs_frequency hold for',src='net_dc0',loc='header "Frequency Range"')
     metric,inch = re.match(r'(\d+)M?/(\d+)',row['LWSize_mm_inch']).groups()
-    package = dict(name=f'{inch} ({metric} metric)',body_mm=[L[1],W[1],T[1]],
+    package = dict(name=f'{inch} ({metric} metric)',body_mm=[L[1],W[1],T[2]],
                    lands_mm=[[1,-sig((a+b)/2),0,sig(b),sig(c)],[2,sig((a+b)/2),0,sig(b),sig(c)]],src='spec',
-                   loc=f'p. {page} "2. Land Dimensions" Table 2 Reflow Soldering Method, row {label}: a {rng[0][0]} to {rng[0][1]}, b {rng[1][0]} to {rng[1][1]}, c {rng[2][0]} to {rng[2][1]} mm; mid values; a = gap between lands, b = land length along L, c = land width; centre x = (a + b)/2')
+                   loc=f'p. {page} "2. Land Dimensions" Table 2 Reflow Soldering Method, row {label}: a {rng[0][0]} to {rng[0][1]}, b {rng[1][0]} to {rng[1][1]}, c {rng[2][0]} to {rng[2][1]} mm; mid values; a = gap between lands, b = land length along L, c = land width; centre x = (a + b)/2; body height: the maximum')
 
     gaps = []
     if floor:
