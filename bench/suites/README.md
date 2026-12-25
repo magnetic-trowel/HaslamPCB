@@ -35,6 +35,19 @@ operating facts, counted-work budget 900 s × sqrt(footprints/40)): `--base brid
 weekly control `control-w48` (`288a499c28d9`, `85993b60a886`); experiments made against `control-w48` or `control-w47`
 keep their stored results.
 
+## Router test set: fixed placements for comparing routers
+
+`router-set.csv` has 45 placed, unrouted boards on which the pinned Freerouting fork left opens: 11 human placements and
+34 placements from the 16 starts of `starts-16`, one a board, each with its time budget, pad and layer count and the
+hash of the board file. Use it to compare routers alone, with nothing else changed. Boards whose opens no router could
+close (a pad no track can reach, a net tie walled off by its own copper, task rules tighter than the source design) are
+left out. The rows were chosen because a stored fork run failed on them, so a second fork seed is the null and rates
+are not corpus rates. It is a table, not a `--suite` list for `haslamres`.
+
+The boards are other people's designs, so only their hashes are in the repo. `tools/research/routing/external/make_suite.py`
+rebuilds the placements from the results store, and `--check` compares a folder with the table; the built folder is
+`$HASLAM_RESULTS/experiments/router-trial/placements`.
+
 ## BGA and fine-pitch baseline: the CPU-limited TraceMaker hybrid
 
 Experiments on ball grids or fine-pitch escape (`mech/bga*.txt`, `mech/fine-pitch.txt`) compare against the
