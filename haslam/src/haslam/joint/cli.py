@@ -187,6 +187,14 @@ def run(a):
                 f.unlink(missing_ok=True)       # the comparison is in the report; only the delivered board stays
     # what the run did over KiCad's own values because a setting said so (haslam.settings.notice)
     rep.setdefault("hazards", []).extend(S.notices())
+    if out.exists() and rep.get("status") in ("ok", "partial"):
+        # last, on the delivered board: the labels of the placed parts off pads, silk and the edge (no copper changes)
+        from haslam.board import ref_labels
+        try:
+            rep["labels"] = ref_labels.tidy(out, project=a.input, log=_log)
+        except Exception as e:      # noqa: BLE001 - labels never cost a run its board
+            rep["labels"] = dict(error=f"{type(e).__name__}: {e}"[:200])
+            _log(f"labels: left as they are ({rep['labels']['error']})")
     from haslam.board_hazards import finish
     finish(rep, str(out), a.input, kind="joint", mode=a.recheck, deadline=t0 + float(a.time), log=_log)
     from haslam.budget import clock
