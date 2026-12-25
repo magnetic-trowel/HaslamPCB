@@ -126,6 +126,7 @@ Classes: those of the full records and `driver` (any chip that drives motors or 
 | `c_sw_F` | `coss_pF` | same |
 | `cj_F` | `cj_pF` of a diode and its `cj_vs_vr` from 1 V | same |
 | `v_sw_max_V` | `sw_abs_max_V` | the upper limit |
+| `v_ds_max_V` | `vds_max_V` of a MOSFET | max, else typ, else min |
 | `I_out_max_A`, `I_d_max_A`, `I_f_max_A` | `iout_max_A`, `id_A`, `if_avg_A` | typ, else max, else min |
 | `I_sw_max_A` | `current_limit_A` of a converter with its switch inside; only where no output current is rated | min, else typ, else max. It bounds the inductor current; the output current follows by the topology's duty |
 | `I_supply_A` | `supply_A`, `supply_max_A` | [typ/3, typ, max]; 3 typ where max is absent or above 10 typ |

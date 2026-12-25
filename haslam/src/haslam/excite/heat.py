@@ -226,7 +226,8 @@ def params(bd, dcp, P, intent=None):
         # a cell's inductor heats by its winding's DC loss (lumped_heat): its R_jp is a prior like any part's (it
         # took the 2-pin class value at its typical point only, never sampled and never asked for)
         # (and the cell's external switch FETs, which take its switch losses: switch_parts)
-        hot |= {f["cell"]["ctrl"], f["cell"]["rect"], f["cell"].get("ind")} | set(switch_param(f["cell"])) \
+        hot |= {f["cell"]["ctrl"], f["cell"]["rect"], f["cell"].get("ind")} | set(switch_param(f["cell"])) | \
+            {q for refs in (f["cell"].get("beside") or {}).values() for q in refs} \
             if f["kind"] == "cell" else \
             ({f["ref"]} if f["kind"] in ("linear", "switching") else set())
     for ref in sorted(r for r in hot if r):
@@ -244,13 +245,17 @@ def params(bd, dcp, P, intent=None):
             out.append(Param(f"heat:{c['rect']}", "V_f_V", V_F[1], V_F[0], V_F[2], "V", "prior",
                              "rectifier forward drop (small Schottky class range)"))
         for ref, src, name in switch_sources(c):
-            ron = (P.get(src) or {}).get(name)
+            if (f"heat:{ref}", "R_on_ohm") in {(p.subject, p.name) for p in out}:
+                continue                # one part in two positions (a dual package), or in two cells: one resistance
+            ron = (P.get(src) or {}).get(name) if name else None
+            n = len((c.get("beside") or {}).get(ref, (ref,)))
             if ref == c["ctrl"]:
                 prior = "switch on-resistance (integrated switch class range); no datasheet value"
             else:
                 prior = f"{ref}'s on-resistance (switch class range), no record of it: state parts.{ref}.R_on_ohm"
             out.append(Param(f"heat:{ref}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
-                       Param(f"heat:{ref}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior", prior))
+                       Param(f"heat:{ref}", "R_on_ohm", R_ON[1] / n, R_ON[0] / n, R_ON[2] / n, "ohm", "prior",
+                             prior + (f"; {n} side by side" if n > 1 else "")))
             iv = intent_value(intent, "parts", ref, "R_on_tc_per_K")
             if (f"heat:{ref}", "R_on_tc_per_K") not in {(p.subject, p.name) for p in out}:
                 out.append(Param(f"heat:{ref}", "R_on_tc_per_K", *iv, "1/K", "intent", "R_DS(on) vs T_J (the facts)") if iv
@@ -296,6 +301,10 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
     part's loss alone (the heat without the loads' own consumption, which is the board's purpose, not a loss)."""
     from . import dc as DC
     out = {}
+
+    def shared(c, ref):
+        """The transistors that share switch ref's current, itself among them."""
+        return (c.get("beside") or {}).get(ref, (ref,))
 
     def add(ref, w, loss=True):
         if ref and w > 0:
@@ -349,7 +358,8 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
                 # each conducts (switch_parts)
                 share = sum(t for _, t, _ in on)
                 for ref, t, _ in on:
-                    add(ref, t / share * (loss - rw - lw))
+                    for q in shared(c, ref):
+                        add(q, t / share * (loss - rw - lw) / len(shared(c, ref)))
                 continue
             if c["cls"] == "buckboost":
                 # a 4-switch buck-boost: one switch of each leg is on at any time (two R_on in the inductor's path);
@@ -373,10 +383,11 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
             # switching loss (it commutates; a synchronous FET turns on and off at its body diode's few hundred mV);
             # an integrated switch is the controller's. R_on(T) follows the part that conducts.
             for ref, w, main in cond:
-                add(ref, k * (w + (w_sw if main else 0.0)))
-                if tsens is not None and k * w > 0:
-                    alpha = val.get((f"heat:{ref}", "R_on_tc_per_K"), R_ON_TC[1])
-                    tsens.setdefault(ref, []).append((k * w, alpha, R_ON_T_REF_C))
+                n, alpha = len(shared(c, ref)), val.get((f"heat:{ref}", "R_on_tc_per_K"), R_ON_TC[1])
+                for q in shared(c, ref):
+                    add(q, k * (w + (w_sw if main else 0.0)) / n)
+                    if tsens is not None and k * w > 0:
+                        tsens.setdefault(q, []).append((k * w / n, alpha, R_ON_T_REF_C))
             add(c["rect"], k * w_r)
             continue
         # the current it delivers into its rail: on a rail below ground the feed's output pads take current out of
@@ -407,17 +418,19 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
 
 
 def switch_sources(c):
-    """[(part, source, ledger name)] of the on-resistances of a cell's switches: which parameter of which source's ledger
-    (haslam.excite.params.cell) is that part's R_on. An integrated switch is the controller's; two positions with one
-    part number (c["one_fet"]) share the main switch's."""
+    """[(part, source, ledger name or None)] of the on-resistances of a cell's switches: which parameter of which source's
+    ledger (haslam.excite.params.cell) is that part's R_on. The plan says whose each entry is (c["R_of"]): a part never takes
+    another's, a controller not its external FET's nor a FET its controller's; without an entry of its own it keeps the class
+    prior. Two positions with one part number (c["one_fet"]) share the main switch's."""
+    own = lambda ref, src, name: (ref, src, name if (c.get("R_of") or {}).get((src, name), ref) == ref else None)      # noqa: E731
     e = c.get("ext")
     if e and c["cls"] == "buckboost":
         legs = [(e.get("in_high"), c["src"], "R_on"), (e.get("in_low"), c["src"], "R_on_sync"),
                 (e.get("out_low"), c.get("src2") or c["src"], "R_on"), (e.get("out_high"), c.get("src2") or c["src"], "R_on_sync")]
-        return [x for x in legs if x[0]]
+        return [own(*x) for x in legs if x[0]]
     (main, *_), *rest = switch_parts(c, 0.5)
-    out = [(main, c["src"], "R_on")]
-    return out + [(ref, c["src"], "R_on" if ref == c["ctrl"] else "R_on_sync") for ref, _, _ in rest if not c.get("one_fet")]
+    return [own(main, c["src"], "R_on")] + [(ref, c["src"], None) if ref == c["ctrl"] else own(ref, c["src"], "R_on_sync")
+                                            for ref, _, _ in rest if not c.get("one_fet")]
 
 
 def switch_param(c):

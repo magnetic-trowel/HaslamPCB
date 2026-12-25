@@ -281,6 +281,8 @@ def merge_buckboost(cells):
         if bst is not None and a["id"] in cells and bst["id"] in cells:
             a.update(cls="buckboost", sw2=bst["sw"], src2=bst["src"], rect=None)
             a["parts"] |= bst["parts"]
+            for k in ("R_of", "beside"):
+                a[k] = {**a.get(k, {}), **bst.get(k, {})}
             del cells[bst["id"]]
     return cells
 
@@ -406,9 +408,15 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # a 4-switch buck-boost with external FETs: its DC flow enters and leaves at its high-side FETs' drains
             c["ext"] = {k: ref_of.get(sw.get(k)) for k in ("in_high", "in_low", "out_high", "out_low", "shunt")}
         c["parts"].discard(None)
-        fets = external_fets(st, brief)
-        # one part number in both positions is one on-resistance (haslam.excite.heat)
-        c["one_fet"] = len(fets) == 2 and fets["main"][1] == fets["sync"][1]
+        fets = external_fets(st, brief, bd)
+        # one part number in both positions is one on-resistance (haslam.excite.heat), unless the facts state one of them
+        c["one_fet"] = len(fets) == 2 and fets["main"][1] == fets["sync"][1] and len(fets["main"][2]) == len(fets["sync"][2]) and \
+            not any(((intent or {}).get("parts") or {}).get(q, {}).get(k) is not None for f_ in fets.values() for q in f_[2]
+                    for k in ("R_on_ohm", "R_on_tc_per_K"))
+        # whose on-resistance each of the source's ledger entries is, and the transistors side by side with a switch
+        c["R_of"] = {(sname, "R_on"): fets["main"][0] if "main" in fets else c["ctrl"],
+                     (sname, "R_on_sync"): fets["sync"][0] if "sync" in fets else None}
+        c["beside"] = {f_[0]: f_[2] for f_ in fets.values() if len(f_[2]) > 1}
         cells[st["id"]] = c
     merge_buckboost(cells)
     cell_parts = set().union(*[c["parts"] for c in cells.values()]) if cells else set()

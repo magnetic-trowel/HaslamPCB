@@ -112,7 +112,7 @@ def ledger_for(bd, brief, srcs, intent=None):
             rect = next((uuid.get(u) for u, _ in st.get("loop") or []
                          if bd.part_kind.get(uuid.get(u), ("",))[0] == "diode"), None)
             P[s.name] = PA.cell(L, s, brief, bd, intent, text.get(ctrl, ""), text.get(rect, ""),
-                                vin_net=_vin_net(bd, brief, st), fets=PA.external_fets(st, brief))
+                                vin_net=_vin_net(bd, brief, st), fets=PA.external_fets(st, brief, bd))
         else:
             P[s.name] = PA.generic(L, s, s.kind, intent)
     return P, L

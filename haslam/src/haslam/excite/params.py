@@ -8,10 +8,13 @@ Commutation cell (switch current I, bus voltage V, input voltage Vin, frequency 
   controller over [0.15, 1.0] of it (a prior: the board does not say what it drives).
 - f_sw: intent, part table, the comprehension's switcher table, else a prior [0.3, 3] MHz.
 - t_i, the current commutation (switch to rectifier): intent or part table, else a prior by class
-  (integrated converter <= 24 V: 1-10 ns; discrete Si: 5-30 ns; GaN: 0.5-3 ns).
-- A switch outside the controller (external_fets) is its own part: the current commutation is a discrete switch's, and
-  R_on (main switch), R_on_sync (synchronous switch) and each switch's C_oss come from the facts or the part table for
-  THAT part. The controller's own record speaks for the switches inside it only.
+  (integrated converter <= 24 V: 1-10 ns; GaN: 0.5-3 ns; a discrete switch: 10-90 % of the library's MOSFETs).
+- A switch outside the controller (external_fets) is its own part: R_on (main switch), R_on_sync (synchronous switch),
+  each switch's C_oss and the main switch's t_i (from its gate charge and what drives its gate,
+  haslam.parts.commutation) come from the facts or the record for THAT part. The controller's own record speaks for the
+  switches inside it only. Equal MOSFETs side by side are one switch: their conductances and capacitances add.
+- V_max, the voltage the cell's switches stand: the lowest of its external FETs' V_DS and, where the controller has a pad on
+  the switch node, the controller's switch pin rating.
 - C_sw, the switch node's capacitance: the switch's C_oss from its on-resistance by a figure of merit
   R_on C_oss in [4, 15] ohm pF (low-voltage silicon), plus the rectifier's junction capacitance
   (part table, else [30, 300] pF for a small Schottky).
@@ -27,7 +30,10 @@ Cores and clocks keep class priors, as intervals.
 from __future__ import annotations
 
 import math
+import re
 
+from haslam.parts import board as part_records
+from haslam.parts import commutation
 from haslam.physics import converter as CV
 from haslam.physics import criteria as CR
 
@@ -36,7 +42,7 @@ from .beliefs import Param, intent_value, lookup
 FOM_RC = (4.0, 15.0)          # ohm pF: R_on x C_oss of low-voltage silicon power switches (class range)
 C_OSS = (30e-12, 1000e-12)    # F: C_oss of a switch of unknown on-resistance
 C_RECT = (30e-12, 300e-12)    # F: junction capacitance of a small Schottky rectifier at a few volts
-T_I = {"integrated": (1e-9, 10e-9), "discrete": (5e-9, 30e-9), "gan": (0.5e-9, 3e-9)}
+T_I = {"integrated": (1e-9, 10e-9), "discrete": commutation.DISCRETE_S, "gan": (0.5e-9, 3e-9)}
 I_FRAC = (0.15, 1.0)          # operating current as a fraction of the rating, when nobody states it
 
 
@@ -50,43 +56,90 @@ def _mag(v):
     return abs(v[0]), a, b
 
 
-def external_fets(st, brief):
-    """{"main"|"sync": (ref, text)} of a cell's switches that are transistors outside its controller. The main switch
-    commutates (a boost's low side, else the high side); the other is the synchronous rectifier."""
+GATE_PIN = re.compile(r"^G(ATE)?\d*$", re.I)
+
+
+def _nets_of(bd, ref):
+    """({gate nets}, {other nets}) of a transistor; no gate net where no pin is named G."""
+    fn, gate, rest = getattr(bd, "pin_fn", None) or {}, set(), set()
+    for t, net in (getattr(bd, "net_of", None) or {}).items():
+        if t.rsplit(".", 1)[0] == ref:
+            (gate if GATE_PIN.match((fn.get(t) or "").strip()) else rest).add(net)
+    return gate, rest
+
+
+def external_fets(st, brief, bd=None):
+    """{"main"|"sync": (ref, text, refs)} of a cell's switches that are transistors outside its controller. The main switch
+    commutates (a boost's low side, else the high side); the other is the synchronous rectifier. refs: the switch and, with
+    the circuit bd, the transistors of the same part number side by side with it (the same nets on drain and source)."""
     sw, parts = st.get("switches") or {}, brief.get("parts") or {}
     out = {}
     for role, side in (("main", "low"), ("sync", "high")) if st.get("class") == "boost" else (("main", "high"), ("sync", "low")):
         u = sw.get(side)
         p = parts.get(u) or {}
         if u and u != st.get("controller") and p.get("kind") == "transistor":
-            out[role] = (p["ref"], " ".join(str(p.get(k) or "") for k in ("value", "lib_id")))
+            text, (gate, rest) = _text(p), _nets_of(bd, p["ref"])
+            twins = [q["ref"] for q in parts.values() if q.get("kind") == "transistor" and q["ref"] != p["ref"] and _text(q) == text
+                     and not q.get("dnp") and len(rest) > 1 and _nets_of(bd, q["ref"])[1] == rest]
+            out[role] = (p["ref"], text, (p["ref"], *sorted(twins)))
     return out
 
 
-def _fet_ron(L, sid, name, ref, text, intent):
-    """The on-resistance of the switch `ref` as a ledger parameter: the facts' parts.<ref>.R_on_ohm, else its own
-    record's; None when neither gives one (haslam.excite.heat then takes the class prior)."""
-    iv, tab = intent_value(intent, "parts", ref, "R_on_ohm"), lookup(text)
-    if iv:
-        return _p(L, sid, name, *iv, "ohm", "intent", f"facts parts.{ref}.R_on_ohm")
-    if "r_on_ohm" in tab:
-        t, lo, hi, src = tab["r_on_ohm"]
-        return _p(L, sid, name, t, lo, hi, "ohm", "part_table", f"{ref}: {src}")
-    return None
+def _text(p):
+    return " ".join(str(p.get(k) or "") for k in ("value", "lib_id"))
 
 
-def _coss(tab, ron, ref):
+def _drive(bd, brief, ref):
+    """(text of the IC that drives transistor ref's gate or None, the resistance between them in ohm or None) as the circuit
+    has them: the IC on the gate's net, or on the net behind a resistor there (a diode beside it that empties the gate faster
+    counts as no resistance, so its resistance is not used)."""
+    kind = {p["ref"]: p for p in (brief.get("parts") or {}).values()}
+    ic = lambda net: next((_text(kind[r]) for t in (getattr(bd, "pads_of", None) or {}).get(net, ())      # noqa: E731
+                           for r in [t.rsplit(".", 1)[0]] if (kind.get(r) or {}).get("kind") in ("ic", "module")), None)
+    for net in sorted(_nets_of(bd, ref)[0]):
+        if ic(net):
+            return ic(net), 0.0
+        for e in getattr(getattr(bd, "circuit", None), "elems", None) or []:
+            if e.kind == "R" and net in (e.a, e.b):
+                far = e.b if e.a == net else e.a
+                if ic(far):
+                    by = any(d.kind in ("D", "D_on") and {d.a, d.b} == {net, far} for d in bd.circuit.elems)
+                    return ic(far), 0.0 if by else float(e.z(1.0).real)
+    return None, None
+
+
+def _fet_ron(L, sid, name, text, refs, intent):
+    """The on-resistance of a switch (one transistor, or equal ones side by side) as a ledger parameter: each one's from the
+    facts' parts.<ref>.R_on_ohm, else its own record's; None when neither gives one (haslam.excite.heat then takes the class
+    prior)."""
+    tab, rows = lookup(text), []
+    for ref in refs:
+        iv = intent_value(intent, "parts", ref, "R_on_ohm")
+        if iv:
+            rows.append((*iv, "intent", f"facts parts.{ref}.R_on_ohm"))
+        elif "r_on_ohm" in tab:
+            rows.append((*tab["r_on_ohm"][:3], "part_table", f"{ref}: {tab['r_on_ohm'][3]}"))
+        else:
+            return None
+    t, lo, hi = (1 / sum(1 / r[k] for r in rows) for k in range(3)) if len(rows) > 1 else rows[0][:3]
+    basis = "; ".join(dict.fromkeys(r[4] for r in rows))
+    return _p(L, sid, name, t, lo, hi, "ohm", rows[0][3] if len({r[3] for r in rows}) == 1 else "part_table",
+              basis if len(rows) == 1 else f"{' and '.join(refs)} side by side share the current: {basis}")
+
+
+def _coss(tab, ron, ref, n=1):
     """(typ, lo, hi, known, basis) of one external switch's C_oss: its record's, else by the figure of merit from its
-    on-resistance, else the class range."""
+    on-resistance, else the class range. n: equal transistors side by side (ron is their common one)."""
+    many = f"{n} x " if n > 1 else ""
     if "c_sw_F" in tab:
         t, lo, hi, src = tab["c_sw_F"]
-        return t, lo, hi, True, f"{ref} C_oss {t * 1e12:.0f} pF ({src})"
+        return n * t, n * lo, n * hi, True, f"{ref} C_oss {many}{t * 1e12:.0f} pF ({src})"
     if ron:
         lo, hi = FOM_RC[0] / ron * 1e-12, FOM_RC[1] / ron * 1e-12
         return math.sqrt(lo * hi), lo, hi, False, (f"{ref} C_oss {lo * 1e12:.0f}-{hi * 1e12:.0f} pF from its R_on "
                                                    f"{ron * 1e3:g} mOhm by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF")
     lo, hi = C_OSS
-    return math.sqrt(lo * hi), lo, hi, False, f"{ref} C_oss {lo * 1e12:.0f}-{hi * 1e12:.0f} pF (no record of it)"
+    return n * math.sqrt(lo * hi), n * lo, n * hi, False, f"{ref} C_oss {many}{lo * 1e12:.0f}-{hi * 1e12:.0f} pF (no record of it)"
 
 
 def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
@@ -150,7 +203,8 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
         # run above its rating and E5 rates parts one step above 1.25 x their bus. Uncapped, a 20-25.5 V part had a
         # 48 V corner, past its own rating, where the overshoot headroom 0.85 V_abs - V was negative (u ~ 1e3,
         # docs/research/physics/component-priors.md#overshoot)
-        va = _rating(intent, sid, st, brief, tab)
+        va = rating(intent, sid, st, brief, bd, tab, fets)
+        va = va and va[1]
         cap = va / CR.RATING_MARGIN if va else None
         from haslam.circuit.resolve import V_IN_RANGE, V_IN_TYP
         if cap and cap < V_IN_RANGE[1]:
@@ -229,21 +283,34 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
     stext = fets["main"][1] if "main" in fets else text
     gan = "GaN" in stext or "EPC" in stext
     klass = "gan" if gan else ("discrete" if "main" in fets or cls in ("half_bridge", "motor_driver") and "integrated" not in text else "integrated")
-    if iv:
+    said = intent_value(intent, "cells", sid, "t_i_s") is None and "main" in fets and \
+        intent_value(intent, "parts", fets["main"][0], "t_i_s")
+    if said:
+        out["t_i"] = _p(L, sid, "t_i_s", *said, "s", "intent", f"facts parts.{fets['main'][0]}.t_i_s")
+    elif iv:
         out["t_i"] = _p(L, sid, "t_i_s", *iv, "s", "intent", "the intent file")
+    elif "main" in fets and not gan:
+        ref, ftext, refs = fets["main"]
+        driver, ohm = _drive(bd, brief, ref)
+        t = commutation.turn_off(part_records.record(ftext, ("mosfet",)),
+                                 part_records.record(driver or text, ("gate_driver", "controller")), max(abs(out["I"].typ), 1e-3), ohm, len(refs))
+        out["t_i"] = _p(L, sid, "t_i_s", t.typ, t.lo, t.hi, "s", "physics" if t.known else "prior", f"{ref}: {t.basis}"
+                        + ("" if t.known else f"; state parts.{ref}.t_i_s"))
     elif "t_i_s" in tab and "main" not in fets:
         t, lo, hi, src = tab["t_i_s"]
         out["t_i"] = _p(L, sid, "t_i_s", t, lo, hi, "s", "part_table", src)
     else:
         lo, hi = T_I[klass]
         out["t_i"] = _p(L, sid, "t_i_s", math.sqrt(lo * hi), lo, hi, "s", "prior",
-                        f"current commutation time of a {klass} switch (class range); no datasheet value")
+                        f"current commutation time of a {klass} switch (" + (
+                            f"the library's MOSFETs, {100 * commutation.SHARE[0]:.0f}-{100 * commutation.SHARE[1]:.0f} %" if klass == "discrete"
+                            else "class range") + "); no datasheet value")
     # switch-node capacitance: C_oss from R_on by figure of merit, plus the rectifier's junction
     own = {} if "main" in fets else tab         # the controller's record speaks for a main switch inside it
-    ron = {role: _fet_ron(L, sid, n, *fets[role], intent) for role, n in (("main", "R_on_ohm"), ("sync", "R_on_sync_ohm"))
+    ron = {role: _fet_ron(L, sid, n, *fets[role][1:], intent) for role, n in (("main", "R_on_ohm"), ("sync", "R_on_sync_ohm"))
            if role in fets}
     if fets:
-        rows = [_coss(lookup(fets[k][1]), ron[k] and ron[k].typ, fets[k][0]) for k in ron]
+        rows = [_coss(lookup(fets[k][1]), ron[k] and ron[k].typ, " and ".join(fets[k][2]), len(fets[k][2])) for k in ron]
         if "main" not in fets:
             # the main switch inside the controller, the synchronous one outside
             rows.insert(0, _coss(tab, tab["r_on_ohm"][0] if "r_on_ohm" in tab else None, "the controller's switch"))
@@ -322,25 +389,46 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
     else:
         why = f"input rail {vin_net} has no voltage" if vin_net else "input rail not identified"
         out["D"] = _p(L, sid, "D", 0.5, 0.1, 0.9, "", "prior", f"duty unknown ({why})")
-    # the switch's voltage rating, for the overshoot requirement: the facts' (the cell's own, else its
-    # controller's parts.<ref>.v_sw_max_V) win over the part table's
-    rated = switch_rating(intent, sid, (brief.get("parts") or {}).get(st.get("controller"), {}).get("ref"))
+    # the switches' voltage rating, for the overshoot requirement
+    rated = rating(intent, sid, st, brief, bd, tab, fets)
     if rated:
-        out["V_max"] = _p(L, sid, "V_max_V", rated[0], rated[0], rated[0], "V", "intent", rated[1])
-    elif "v_sw_max_V" in tab:
-        t, lo, hi, src = tab["v_sw_max_V"]
-        out["V_max"] = _p(L, sid, "V_max_V", t, lo, hi, "V", "part_table", src)
+        out["V_max"] = _p(L, sid, "V_max_V", *rated[:3], "V", *rated[3:])
     return out
 
 
-def _rating(intent, sid, st, brief, tab):
-    """The switch's rating (V) the cell's V_max param takes below: the facts', else the part table's lowest; None."""
-    rated = switch_rating(intent, sid, (brief.get("parts") or {}).get(st.get("controller"), {}).get("ref"))
-    if rated:
-        return rated[0]
-    if "v_sw_max_V" in tab:
-        return tab["v_sw_max_V"][1]
-    return None
+def rating(intent, sid, st, brief, bd, tab, fets):
+    """(typ, lo, hi, source, basis) of the voltage a cell's switch node may reach, or None: the facts' cells.<sid>.v_sw_max_V,
+    else the lowest rating of the parts that see the node. Those are its external switches (V_DS) and the controller: its
+    switch pin's rating, where a switch is inside it or it has a pad on the node. A part's rating is the facts'
+    parts.<ref>.v_sw_max_V, else its record's (tab: the controller's). Parts without one are named."""
+    said = switch_rating(intent, sid, None)
+    if said:
+        return said[0], said[0], said[0], "intent", said[1]
+    ctrl, rows, silent = ((brief.get("parts") or {}).get(st.get("controller")) or {}).get("ref"), [], []
+
+    def one(ref, tab, key):
+        s = switch_rating(intent, None, ref)
+        if s:
+            rows.append((s[0], s[0], s[0], "intent", s[1], ref))
+        elif key in tab:
+            rows.append((*tab[key][:3], "part_table", tab[key][3], ref))
+        else:
+            silent.append(ref)
+    for ref, text, refs in fets.values():
+        for q in refs:
+            one(q, lookup(text), "v_ds_max_V")
+    inside = not fets or st.get("controller") in [(st.get("switches") or {}).get(k) for k in ("high", "low")]
+    pin = any(net == st.get("sw") and t.rsplit(".", 1)[0] == ctrl for t, net in (getattr(bd, "net_of", None) or {}).items())
+    if inside or pin or switch_rating(intent, None, ctrl):
+        one(ctrl or "the controller", tab, "v_sw_max_V")
+    if not rows:
+        return None
+    v = min(rows, key=lambda r: r[1])
+    if not fets:
+        return v[:5]
+    others = ", ".join(dict.fromkeys(f"{r[5]} {r[1]:g} V" for r in rows if r[5] != v[5]))
+    return (*v[:4], f"{v[5]}: {v[4]}" + (f"; the lowest of the cell's parts ({others})" if others else "")
+            + (f"; no rating known of {', '.join(dict.fromkeys(silent))}" if silent else ""))
 
 
 def cell_facts(intent, sid, ctrl_ref):

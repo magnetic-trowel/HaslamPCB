@@ -41,7 +41,7 @@ Humans avoid D1–D2 by drawing the power stage first, as copper shapes with the
 | V_in, V_out, I_out, f_sw, topology, CCM/DCM | intent facts (`intent/facts.py` CELL_KEYS) → schematic + `SWITCHER_TABLE` | today's `excite/params.py` intervals |
 | C_oss(V) or Q_oss, C_rss, C_iss, R_g, Q_rr, V_sd, R_ds(on)(T) | datasheet facts (haslamsynth datasheet pipeline) → `parts/board/` (extend keys) | class interval, flagged in the report |
 | Package/internal loop L, Kelvin pin present, SW pins, PGND pins | datasheet + footprint | 0.1–0.5 nH (QFN/flip-chip), 1–5 nH (SO-8 / leaded) |
-| t_r, t_f | datasheet; else from Q_gd·R_drive; else interval | 1–10 ns integrated, 5–30 ns discrete Si, 0.5–3 ns GaN |
+| t_r, t_f | datasheet; else from Q_gd·R_drive; else interval | 1–10 ns integrated, 1–11.5 ns discrete Si (the library's MOSFETs, `haslam/parts/commutation.py`), 0.5–3 ns GaN |
 | V_abs (hard limit) | datasheet abs-max of the SW pin | smallest standard ≥ 1.25·V_in |
 | Inductor: L, DCR, shield class (open / semi / shielded), start-winding pin | datasheet + footprint dot | semi-shielded, unknown dot |
 | Environment: cables, chassis distance, emission limit (CISPR 32 B / 25 class) | intent `environment` | CISPR 32 B at 3 m, no cable |

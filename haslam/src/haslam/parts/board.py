@@ -23,6 +23,7 @@ when the record gives a typical value and a limit:
     I_out_max_A  iout_max_A                                           one number: typ, else max, else min
     I_sw_max_A   current_limit_A of a converter with its switch inside: a bound on the switch current, never an output current.
                                                                       One number: min, else typ, else max
+    v_ds_max_V   vds_max_V of a MOSFET                                one number: max, else typ, else min
     I_d_max_A    id_A                                                 one number: typ, else max, else min
     I_f_max_A    if_avg_A                                             the same
     I_supply_A   supply_A, supply_max_A                               [typ/3, typ, max]; max is 3 typ where the sheet gives
@@ -50,6 +51,7 @@ SPANS = (('f_sw_Hz',(CLOCKS,),1e3,SWITCHING),
          ('c_sw_F',(('coss_pF',),),1e-12,SWITCHING),('cj_F',(('cj_pF',),),1e-12,('diode',)))
 RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_max_A','iout_max_A',('controller','charger'),('typ','max','min')),
            ('I_sw_max_A','current_limit_A',('controller',),('min','typ','max')),
+           ('v_ds_max_V','vds_max_V',('mosfet',),('max','typ','min')),
            ('I_d_max_A','id_A',('mosfet',),('typ','max','min')),('I_f_max_A','if_avg_A',('diode',),('typ','max','min')))
 CONSUMERS = ('mcu','module')
 FULL_CLASSES = ('controller','mosfet','diode')          # full records with facts the evaluator reads
@@ -157,6 +159,32 @@ def plain(name):
     return re.sub(r'[^A-Z0-9]','',name.upper())
 
 
+def _words(text):
+    """The words of a board's text that may be part numbers, in its order: of two names of one length the first counts, in every run."""
+    return [w for t in re.split(r'[\s:,;()]+',text or '') for w in map(plain,(t,*t.split('_'))) if w]
+
+
+@lru_cache(maxsize=8)
+def _files(kind):
+    return {plain(p.stem):p for p in (library.ROOT/kind).glob('*.json')}
+
+
+@lru_cache(maxsize=512)
+def record(text,kinds):
+    """The full record (haslam.part/1, any class of `kinds`) whose whole part number a board's text holds, else the only one whose
+    part number it starts; None when none or several fit."""
+    at = {n:p for k in kinds for n,p in _files(k).items()}
+    words = sorted(dict.fromkeys(_words(text)),key=len,reverse=True)
+    hit = next((at[w] for w in words if w in at),None)
+    for w in () if hit else words:
+        if len(w)>=FAMILY_MIN and re.search(r'[A-Z]',w) and re.search(r'\d',w):
+            hits = [p for n,p in at.items() if n.startswith(w) and not (w[-1].isdigit() and n[len(w)].isdigit())]
+            if hits:
+                hit = hits[0] if len(hits)==1 else None
+                break
+    return library.load(hit) if hit else None
+
+
 @lru_cache(maxsize=1)
 def _names():
     """(sorted plain part numbers, {plain part number: path}) of the full records the evaluator can use. File names only: no
@@ -171,7 +199,7 @@ def full(text):
     wins, the first of equally long ones; a text that only starts part numbers must cover FAMILY_MIN characters and not stop inside a number
     (TPS6213 does not name TPS62130)."""
     names,at = _names()
-    words = [w for t in re.split(r'[\s:,;()]+',text or '') for w in map(plain,(t,*t.split('_'))) if w]
+    words = _words(text)
     words += [w[:-1]+'R' for w in words if len(w)>=8 and w[-1]=='T' and w not in at]      # TI: the small reel (T) of the same part (R)
     words = list(dict.fromkeys(words))      # in the order of the text: of two names of one length the first counts, in every run
     exact = max((w for w in words if w in at),key=len,default=None)
