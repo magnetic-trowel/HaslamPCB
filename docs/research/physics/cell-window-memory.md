@@ -2,6 +2,8 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Cell window solves: memory, the budget and the fallback
 
+**Status:** merged (#200; lean preconditioner #266 `71154c00d`, 2026-12-14); constants checked at `ff8ae7808` (2026-12-25). §§ 1–5 describe the solver before #266: its peaks are 22–64 % above today's.
+
 Scope: memory of `haslam.excite.hotloop`'s per-cell window solves, what holds memory during them, the memory budget
 (`window_bytes`, `MAX_WINDOW_BYTES`), the out-of-memory fallback, and the accuracy of the coarser pitch it falls back
 to. Not here: the window's own convergence study -> [field-solver-accuracy](field-solver-accuracy.md); how windows are
@@ -43,7 +45,7 @@ Peak memory of a window solve is set by the preconditioner's SuperLU factor of t
 is 4-16 n log2 n nonzeros (more with more layers), and the peak is 50-170 bytes per nonzero with the branch arrays and
 kernel tables. Over n nodes and L copper layers:
 
-    window_bytes = 420 B x (1 + L / 2) x n log2 n
+    window_bytes = 420 B x (1 + L / 2) x n log2 n      (before #266; 160 B since, § 6)
 
 computed from the window's network before anything is factored. Over 30 window solves above 0.2 GB on 9 boards (7k-978k
 nodes, 2 and 4 layers) it reads 1.02-2.3x the measured peak (median 1.2x); obd-solar's 887k- and 978k-node windows
@@ -81,7 +83,8 @@ U301 cell exists only with it):
 | after, budget off, `ulimit -v 14000000` | 11.5 GB | 27 min | 23.02 / 70.51 | 19.02 / 187.73 | 4.008 / 51.32 | 0.125 x 3, each 0.0625 refused "out of memory" |
 | final: budget = available memory (about 135 GB), no raster cap | 24.5 GB | 177 min | 22.19 / 73.95 | 20.10 / 188.05 | 4.247 / 51.64 | 0.0625 x 3 (U201 6080 s, U301 2480 s and 1374 s) |
 
-The final row is the default now (commits 4db0234a, cbe15370): every window at full resolution; tiers identical to the
+The final row's resolution is the default (commits 4db0234a, cbe15370): every window at full resolution (free memory
+no longer counts, § 4; `layout.sh` and the design pipeline pass `--cell-pitch 0.125`); tiers identical to the
 `--cell-pitch 0.125` run on this board (its priced overshoot and loop-loss terms move by under 2 %), at 3.9x the time.
 Re-scored with cells on, the 12-board set (14 inputs, main against the branch): 13 identical in tiers, cell rows and
 observations (no cap bound on them). solar-small A0 is the exception; tiers identical in every run, only the cells' AC loop

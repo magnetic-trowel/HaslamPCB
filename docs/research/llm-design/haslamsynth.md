@@ -2,7 +2,9 @@
 
 **Status:** partial. Tool worked: four non-trivial LLM-written designs build with 0 unwaived check errors, clean KiCad ERC, exact netlist round trip. Designs did not: an independent review found 0–2 blockers and 4–7 major issues each, mostly of a kind the automatic checks cannot see.
 **First published:** 2026-10-23, commit [9f953d0](https://github.com/magnetic-trowel/HaslamPCB/commit/9f953d01d7d4fa6cbbfa7851c791c59a5e6d0d79) on branch `claude/focused-hamilton-a7ocm0`.
-Status at HEAD (2026-12-03): `intent.yaml` (`pcb-intent/0.2`) is retired; the build writes `<slug>.haslam_intent.json` (`haslam.intent/1`, `synth/src/haslamsynth/haslam_intent.py`), read by haslam's placer, router and evaluator ([intent-file-fields](../../topics/workflow/intent-file-fields.md)). The only inferred relation is decoupling (`placement.infer_decaps`). Built since: JLC stock and basic/extended lookup (`haslamsynth jlc`), datasheet fetch (`ds`, `datasheet`), review as a gate and the board stages (`synth/scripts/pipeline.py`); three later designs (solar-small, bme280-array, obd-solar) were placed and routed ([brief-to-board](../../topics/workflow/brief-to-board.md)). Not built: SPICE testbenches from `design.py`, typed interfaces.
+Status at HEAD (2026-12-25, `ff8ae7808`): `intent.yaml` (`pcb-intent/0.2`) is retired; the build writes `<slug>.haslam_intent.json` (`haslam.intent/1`, `synth/src/haslamsynth/haslam_intent.py`), read by haslam's placer, router and evaluator ([intent-file-fields](../../topics/workflow/intent-file-fields.md)). The only inferred relation is decoupling (`placement.infer_decaps`). Built since: JLC stock and basic/extended lookup (`haslamsynth jlc`), datasheet fetch (`ds`, `datasheet`), review as a gate and the board stages (`synth/scripts/pipeline.py`); three later designs (solar-small, bme280-array, obd-solar) were placed and routed ([brief-to-board](../../topics/workflow/brief-to-board.md)). Not built: SPICE testbenches from `design.py`, typed interfaces.
+Changes since 2026-12-03: the board stage builds the layer count `board.json` asks for (default 2); the pipeline's physics stage evaluates every passing seed and keeps the best (`e0905749d`); two brief-to-board runs' friction fixed (#221 `c2670c95f`); wrong readings fixed in the checks: a value with a space before its unit (`4f4cc27c9`), a stress exactly at its limit (`312aa6252`), the DC-bias check's dielectric (`8d963963b`), IPC-2221B spacing above 500 V (`c13cc9868`).
+**What a clean build does not show (2026-12-24 audit, measured):** 15 of 15 planted wrong circuits or part choices (reversed LED, enable on ground, wrong divider, ...) built with 0 errors and ERC 0/0; order codes are never compared with the part; `fab_outputs.py` leaves the inner copper out of four-layer Gerbers. Fixes exist on open `audit/*` branches (12 of the 15 become errors, 2 warnings), not on main.
 
 Scope: our method and results for brief -> typed circuit IR -> checked KiCad 10 schematic + DRC rules + placement intent, with independent LLM review. Not here: survey of others' work -> [synthesis/schematic-generation-landscape](../../topics/synthesis/schematic-generation-landscape.md).
 Keys: haslamsynth, typed circuit IR, voltage domain, root domain, floating domain, worst-case voltage, barrier, isolation, creepage, IPC-2221B, placement relations, intent.yaml, pcb-intent/0.2, waiver, netlist round trip, ERC, REVIEW.md, rpi-mains-relay, liion-balancer, leadacid-balancer, prius-solar-mppt
@@ -62,11 +64,11 @@ Pin maps were the strong part: every reviewer reported the pinouts they checked 
 
 - None of the review-only findings is a property of the netlist and ratings alone, so "ERC-clean and checks pass" says little about readiness, consistent with the survey evidence that ERC accepts many designs full verifiers reject ([part-selection-and-verification](../../topics/synthesis/part-selection-and-verification.md)).
 - Next steps: SPICE testbenches for every calculation with a time domain (stuck-high and stuck-low scenarios); typed interfaces (I²C pull-ups and addresses, CAN timing); distributor lookup for MPNs and lifecycle; independent review as a required gate.
-- Caveats: n = 4, one designer and one reviewer per design, both LLMs; no design simulated in SPICE, built, or checked by a licensed engineer; none placed or routed (placement intent only). Part counts in `designs/README.md` are rounder than the build reports; the table uses the reports.
+- Caveats: n = 4, one designer and one reviewer per design, both LLMs; no design simulated in SPICE, built, or checked by a licensed engineer; none of the four placed or routed (placement intent only; the three later designs were). Part counts in `designs/README.md` are rounder than the build reports; the table uses the reports.
 
 ## Code
 
-`tools/research/llm-design/synth/` (package `haslamsynth`, ~4,100 lines; README with full IR guide and check table); designs in `tools/research/llm-design/designs/<slug>/` (`DESIGN.md`, `CONNECTIONS.md`, `parts.py`, `design.py`, `REVIEW.md`, own footprints, committed `out/report.md` and `out/erc.json`). Rebuild:
+`tools/research/llm-design/synth/` (package `haslamsynth`, 9,112 lines at `ff8ae7808`; README with full IR guide and check table); designs in `tools/research/llm-design/designs/<slug>/` (`DESIGN.md`, `CONNECTIONS.md`, `parts.py`, `design.py`, `REVIEW.md`, own footprints, committed `out/report.md` and `out/erc.json`). Rebuild:
 
 ```bash
 cd tools/research/llm-design/synth && uv venv .venv && . .venv/bin/activate && uv pip install -e '.[test]'
@@ -74,7 +76,7 @@ haslamsynth build ../designs/rpi-mains-relay/design.py -v   # needs kicad-cli an
 pytest tests
 ```
 
-Re-checked when importing to main: tests 25 passed, 4 skipped; `rpi-mains-relay` and `leadacid-balancer` rebuild with the same check, ERC and parity results.
+Re-checked when importing to main: tests 25 passed, 4 skipped; `rpi-mains-relay` and `leadacid-balancer` rebuild with the same check, ERC and parity results. On 2026-12-25, on a host without KiCad's libraries: 212 passed, 13 skipped, 9 failed, all for the missing library symbols; the designs were not rebuilt.
 
 ## Related
 

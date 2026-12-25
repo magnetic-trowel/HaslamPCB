@@ -2,11 +2,12 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # DC plan, cell windows and default DC terms after obd-solar (2026-11)
 
-**Status:** scorer changes on branches, each its own commit with a test, re-scored (not re-run) against main;
-not merged. Branches: `physics/dc-plan-cells` (DC plan, heat, from main), `physics/cell-window-memory` (window memory,
+**Status:** scorer changes, each its own commit with a test, re-scored (not re-run) against main; §§ 1–2 merged
+(#200), § 3 not built. Branches they came from: `physics/dc-plan-cells` (DC plan, heat, from main), `physics/cell-window-memory` (window memory,
 from main), `synth/dc-defaults` (synth width gate and default terms, from `obd-solar-e2e` with the DC-plan commits
 ported), `physics/neutral-heat-rating` (a `neutral/1` proposal, from main).
 **Status at HEAD (2026-12-03):** § 1 (DC plan) and § 2 (window memory) are merged (#200): `haslam/src/haslam/excite/dc.py` (`EXPORT_FROM_FEED = "band"`, `CHARGE_SINKS`, `CHARGE_PATH`, `planned_injections(per_net=True)`), `haslam/src/haslam/excite/hotloop.py` (`window_budget`, `HASLAM_CELL_WINDOW_GB`, `HASLAM_CELL_MAX_CELLS`), [cell-window-memory](cell-window-memory.md). § 1 row 5 is superseded by #205: `heat.switch_parts` (no `_switch_parts`) splits conduction by duty and puts the switching loss at the main switch. § 3 is not in the tree: no `D-HEAT` / `dc_terms` in haslamsynth, no `D-laminate` / `LAMINATE_MOT_C` in `haslam.intent`. Open question 3: `tools/research/llm-design/synth/scripts/{layout.sh,pipeline.py}` still default to `--cell-pitch 0.125` (`HASLAM_CELL_PITCH`).
+**Since then (checked at `ff8ae7808`, 2026-12-25):** a converter stage with no stated load now runs at f(role) × its weakest part's rating, 0.6 for a stage whose output leaves the board and 0.1 otherwise (`haslam.excite.loads`, `b8f9cc4d1`, 2026-12-04); that assumption replaces the unstated-export prior on such a rail, so rule 1 below acts only where no stage load is assumed. The plan reads clashing duplicate references, unnumbered pads and minus terminals right (#272 `9a5ee2932`) and leaves out a load no forward voltage reaches (#275 `04029cdc0`).
 Scope: the three evaluator gaps obd-solar met (FRICTION.md #52, #56, #57, #62, #65, #66 on branch `obd-solar-e2e`):
 a DC plan with no load where only a converter is stated, per-cell window solves that ran out of memory, and no DC terms
 unless a design writes them. Not here: the router's widths -> [power-net-track-width](../routing/power-net-track-width.md)
@@ -85,9 +86,11 @@ Inputs and intents of [evaluator-audit-2611](evaluator-audit-2611.md) (`runs12`)
 
 ## 2. Cell-window memory (`physics/cell-window-memory`)
 
-Done by a sub-agent; numbers and method in `docs/research/physics/cell-window-memory.md` on that branch.
+Numbers and method: [cell-window-memory](cell-window-memory.md).
 
-1. A memory estimate before factoring, `420 B x (1 + layers/2) x n log2 n` (upper envelope of 30 measured windows,
+1. (As first merged; since #266 the constant is 160 B and free host memory no longer counts:
+   [cell-window-memory](cell-window-memory.md#6-where-the-memory-went-and-the-lean-preconditioner-2026-12).)
+   A memory estimate before factoring, `420 B x (1 + layers/2) x n log2 n` (upper envelope of 30 measured windows,
    1.02-2.3x actual), against the memory really available when the window starts (`window_budget`: 0.85 of the least of
    MemAvailable, the cgroup's hard limit and `ulimit -v`; about 135 GB on the shared host); over it the pitch doubles,
    at the board's pitch the board values stand; recorded in the row (`window.coarsened`, `window.why`).
@@ -98,7 +101,7 @@ Done by a sub-agent; numbers and method in `docs/research/physics/cell-window-me
 3. `MemoryError`, and SuperLU's out-of-memory `SystemError`, fall back the same way (a backstop: the heap stays high).
 4. Freed after use: each cell's kernel tables, the DC network and operator after the heat band.
 5. 0.125 vs 0.0625 mm on 11 cells: L_loop -5.6 .. +3.8 %, R_loop -9.1 .. +8.2 % (what a coarsened window costs).
-   Re-scored with cells on (12-board set and obd-solar, main vs the branch): see the branch's doc.
+   Re-scored with cells on (12-board set and obd-solar): [cell-window-memory § 5](cell-window-memory.md#5-results).
 6. Not adopted: a subprocess per window (fork after OpenMP threads).
 
 ## 3. Default DC terms

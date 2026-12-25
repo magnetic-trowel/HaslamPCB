@@ -1,6 +1,7 @@
 # Physics anchors 2026-11: three checks against published data
 
 **Status:** worked as a check: AN-139 fails as posed and anchors only the trend; shipped boards mark the commutation and ESD budgets as priors, decap at the line, crystal and antenna as limits; track heating passes after two doc cells were corrected, and "IPC-2221 is conservative" is rejected.
+**Re-run 2026-12-25** at `ff8ae7808`: checks 1 and 3 print the same numbers (check 1 fail, L0 = 0; check 3 26 of 26 values); check 2 was not re-run.
 **First published:** 2026-11-20, branch `physics-anchors`; criteria in commit 825e4e95, before any run.
 
 Scope: first checks of the project's physics against published measurements and shipped products, with pass and fail lines written before each run: AN-139 loop inductance vs plane distance, budget utilisation on boards of vendors that sell assembled products, track heating by IPC-2221 and IPC-2152. Not here: the validation plan with fabricated coupons -> [validation-program](validation-program.md); the measured tables -> [hot-loops](../../topics/rules/power/hot-loops.md), [high-current](../../topics/rules/power/high-current.md).
@@ -64,7 +65,7 @@ Run: `PYTHONPATH=haslam/src python tools/research/physics/anchors/an139_fit.py` 
 Meaning:
 - `haslam.physics.kernels.loop_L` and the loop terms built on it: no constant changes. The table is consistent with L − L0 ∝ h for h ≪ w; it does not fix the magnitude, because the unknown trace width absorbs any constant factor.
 - Evidence class of loop inductance vs plane distance stays cross-model (PEEC, FastHenry, closed forms). AN-139 is a trend anchor only ([hot-loops rule 3](../../topics/rules/power/hot-loops.md#hot-loop-rules-all-topologies)); "anchored within 1.3–2×" cannot cite it.
-- The anchors that can test the magnitude have known geometry: the EPC layout matrix and the Antmicro VNA board (gap-audit checks 5 and 3), both open.
+- An anchor that tests the magnitude needs a known geometry and a measured nH. The EPC layout matrix is not one: WP010 captions its loop-inductance chart as simulated, and SNVA803 gives bounds without a method ([what each source measured](../../topics/rules/power/hot-loops.md#what-each-source-measured)). Open: the Antmicro VNA board (gap-audit check 3) and our own coupons ([validation-program](validation-program.md)).
 
 ## Check 2 result: shipped-product quantiles
 
@@ -142,7 +143,7 @@ Changes:
 Meaning:
 - `DT_MAX` (10 K) in the DC evaluator and the IPC width in the router: for outer tracks wider than 0.41 mm the evaluator's rise is 1.4–1.9× below the IPC-2152 fit (1 oz, 3 mm, 5–15 A). The fit has no plane under the track; a plane on the far side of a 63 mil board halved the rise in Brooks and Adam's test ([high-current](../../topics/rules/power/high-current.md#trace-width)), so on boards with planes the truth lies between the two formulas.
 - Evidence class: unchanged, two published fits (IPC-2221 to 1950s charts, Brooks-Adam to IPC-2152's paid chart).
-- Ready for an A/B, not run: `HASLAM_TRACK_HEAT=hotter` against the default; cost, 1.65–2.1× wider power tracks at 5–10 A.
+- Ready for an A/B, not run as of 2026-12-25: `HASLAM_TRACK_HEAT=hotter` against the default; cost, 1.65–2.1× wider power tracks at 5–10 A.
 
 ## Sources
 

@@ -5,6 +5,7 @@
 **Status:** scorer change, measured; model against model, no hardware.
 **First published:** 2026-11-25 on branch `facts/dc-loads` (code 770bb6dc, same code as 5243d589 after a docs-only rebase), against its parent c577bbaf (37dea8c0 after the rebase).
 **Status at HEAD (2026-12-03):** merged (#169). One addition since (#200, [dc-plan-defaults-2611 § 1](dc-plan-defaults-2611.md#1-dc-plan-physicsdc-plan-cells)): on a converter rail whose only loads are unstated exports, the band's top is the feed's current instead of 0.1 × rating (`EXPORT_FROM_FEED = "band"` in `haslam/src/haslam/excite/dc.py`); typical stays `EXPORT_SHARE`.
+**Since 2026-12-04 (`b8f9cc4d1`; constants checked at `ff8ae7808`, 2026-12-25):** on the rail of a converter stage with no stated load, the stage's assumed load (f(role) × its weakest part's rating, `haslam.excite.loads`) replaces this prior and is asked as `assumed_load`. The 1 % rule still holds for exports on other fed rails. The results below predate that change.
 Keys: connector export current, EXPORT_SHARE, rule B, export_current question, unstated export, DC band empty, robertpheller U401, sbarabe, qubik
 
 ## 1. The rule

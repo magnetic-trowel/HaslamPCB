@@ -4,7 +4,7 @@
 
 2026-11-24, branch `physics-advisor` (advisor v2 + `haslam.intent.session`). Status: **prototype, trialled once**
 (solar-small L3b, [trial log](physics-advisor-trial-solar-small.md)).
-Status at HEAD (2026-12-03): merged; code `haslam/src/haslam/intent/session.py` (`python -m haslam.intent.session open|show|solve|decide|answer|verify`). No stage of `tools/research/llm-design/synth/scripts/pipeline.py` opens a session.
+Status at HEAD (2026-12-25, `ff8ae7808`): merged; code `haslam/src/haslam/intent/session.py` (`python -m haslam.intent.session open|show|solve|decide|answer|verify`). No stage of `tools/research/llm-design/synth/scripts/pipeline.py` opens a session.
 
 Scope: the loop in which haslam proposes physics changes, the commanding LLM decides, and haslam verifies, and how a
 decision becomes intent (relations, facts, design edits) that the next layout run uses. Not here: what the advisor
@@ -98,7 +98,7 @@ and the earlier reason).
 | Form | Written to | Who applies it | Next layout run |
 |---|---|---|---|
 | `fact` | `intent.facts.*` with its source in `why` | haslam (`haslam.intent.facts` → brief) | every consumer reads the same fact (placer terms, router, evaluator) |
-| `relation` | `intent.relations[]` (`near`, `tight`, `strong`, `why` with the decision id) | haslam.place, once it reads intent relations (branch `intent-relations`) | the placer holds the part at its pin; until then the session verifies it as a `move:` what-if |
+| `relation` | `intent.relations[]` (`near`, `tight`, `strong`, `why` with the decision id) | haslam.place (`haslam.place.relations`, on main) | the placer holds the part at its pin; within the session it is verified as a `move:` what-if |
 | `design` | the decision's `edit` (what-if until the board carries it) | the LLM, in its schematic (haslamsynth) | the new board has the part; the edit leaves the session's list when the board carries it |
 | `layout` | a note, or a relation the LLM writes (`keep_away`) | haslam.place / haslam.route by their own prices | — |
 | `decline` | the decision with its reason | — | suppresses the advice |
@@ -112,5 +112,5 @@ keys are not re-proposed and declined ones stay declined.
   it is the round's one edit (or from its first-order prediction). A per-edit targeted solve is a budget choice.
 - When does a design edit leave the what-if list? Today the LLM opens a new session on the new board; matching an
   edit to the board (a part on those pads with that value) would let haslam mark it `in-board` itself.
-- Relations from advice carry `strength: strong`; whether the placer meets them, and what it gives up, is the
-  `intent-relations` branch's status rows.
+- Relations from advice carry `strength: strong`; whether the placer meets them, and what it gives up, is in its
+  relation report ([llm-relations](../topics/placement/llm-relations.md)). No trial has carried one through a layout.

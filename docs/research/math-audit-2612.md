@@ -3,6 +3,8 @@
 Scope: bugs in formulas, constants, unit conversions and statistics, traced along the chain `research_notes/` -> `docs/` -> code at HEAD (`b668bdf`); for each: where it entered, a reproduction, the size of the error, who consumes the value, the correct expression. Also what was verified correct and what was not checked. Not here: stages that ignore physics -> [physics-coverage-2612](physics-coverage-2612.md); earlier bug audit -> [audit-2611](audit-2611.md).
 Keys: math audit, formula bugs, COCG false convergence, tree network, via dipole moment sign, victim_rc, series vs parallel capacitance, seg_mut floor, A2_NEAR, IPC-2221B above 500 V, boost loss split, peak vs RMS, CISPR 3 dB, Holm verdict, rank-score margin, decimal comma, AM62x LPDDR4 skew, decap pad count, Reduced.build calibration
 
+Status (2026-12-25): a dated audit. Every fix listed below is on main. Re-run at `ff8ae7808`: the scripts of bugs 1–6, 8 (parser), 11, 12 and the DC-plan, 4-switch, `part_share` and flow-chain items now give the right value (bug 1: 0 of 108 cases wrong). The seven items of [Found, not fixed](#found-not-fixed) are still open. The later physics audit (2026-12-24, open branches) found one further large error, in the raster mesh: a track under three cells wide reads 25–37 % less loop inductance at 45° than at 0° ([field-solver-accuracy](physics/field-solver-accuracy.md)).
+
 Method: six domains, each formula called through the real function and compared with an independent computation (closed form, quadrature, finite differences, brute-force simulation, `scipy`/`mpmath`). A bug is listed only with a reproduced wrong number. Every reproduction was re-run on 2026-12-04; scripts in `tools/research/math-audit-2612/` (run with haslam installed; `numba` absent, so the pure-Python kernels were tested). The audit itself changed no code; the bugs were then fixed one commit each ([Fixes](#fixes-2026-12-04)), without a re-score or board A/B ([rules](../../CLAUDE.md)): none can be run where the fixes were made. Paths are under `haslam/src/haslam/` unless they start with `tools/` or `bench/`.
 
 ## Confirmed bugs in code
@@ -160,7 +162,7 @@ The areas of "Not checked" above, each against an independent calculation; scrip
 
 1. `em/pnr.py` `_cut_costs` at h = 1.5 mm: 2–4× high after the window fix (no saturation with cut length).
 2. `em/pnr.py` `_update_fields`: a new hop's return is one bar under it (half the true far field) and the unrouted connection's spread return is not removed until the next refresh (price beside a new hop 1.4–3× the re-solved one). Bounded by `refresh`; `nc_pnr_update_fields.py`.
-3. `excite/dc.py`: the flow of a multi-cell rail is not split between its cells.
+3. `excite/dc.py`: the flow of a multi-cell rail is not split between its cells. Still so at `ff8ae7808`: two 2 A phases with a 3 A load, 3.0 A at the first switch pin and 0 at the second (`nc_dc_two_cells_one_rail.py`).
 4. `place/exact.py:196` deflates courtyards by the board's `max_error`; `board/transform.py` says KiCad deflates by a fixed 5 µm. They agree only at the default 0.005. Needs KiCad to settle (`nc_exact_courtyard_deflate.py`).
 5. `converter.operating("buck_boost_4switch")` steps at V_in/V_out = 1.1 when η < 1/1.1 (I_L 1.136 -> 1.000 A at η 0.8); `dc.py`'s `max(I_out, I_in)` does not. Controller-dependent, as suspect 1.
 6. haslamsynth: `check_dc_bias` skips capacitors under 1 µF; a directional `VLimit` derates the positive side only; `rating.polarity` allows 1 V reverse on every polarized capacitor.

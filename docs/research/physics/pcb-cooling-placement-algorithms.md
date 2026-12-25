@@ -82,7 +82,8 @@ Parts: [overview and decision rules](pcb-cooling.md) · [thermal vias, pours, co
   - FR4: × 1.02.
   - Vacuum: 35-55% hotter.
   - Worked example: 10 A at 20 K on 1 oz external copper needs a 180 mil trace, vs 250 mil from the old chart. [10][M/V]
-  - Vendors summarise this as about 1.5-2× the current of IPC-2221 for the same rise. [18][V]
+  - Vendors summarise this as about 1.5-2× the current of IPC-2221 for the same rise. [18][V] True against the internal chart (the Brooks-Adam fit carries 1.8× at 1 A, 1.3× at 5 A and 1.1× at 10 A in the width the internal chart asks for, 10 K, 1 oz [calc S]); false against the external chart without a plane, where the fit is hotter at every tabulated point of 0.41 mm and wider ([anchors-2611](anchors-2611.md#check-3-result-track-heating)).
+  - The worked example's 180 mil includes a plane: the fit without one asks for ~327 mil, and the IPC-2221 external formula for 186 mil, not the 250 mil read from the chart. [calc S]
   - Parallel traces and "local board temperature" add, so evaluate trace rises on top of the component-induced
     field. [10][V]
 - For the router, current-carrying pours and traces are heat sources (I²R) in the same board model. Planes under
@@ -144,7 +145,7 @@ Parts: [overview and decision rules](pcb-cooling.md) · [thermal vias, pours, co
 | "Filled vias are needed." | Epoxy or conductive-paste fill gives essentially no thermal gain. Only copper fill helps, at 2-3× board cost. Plugging is an assembly measure. [1][V], [calc S] |
 | "Stitch the whole pour densely." | On 4-layer boards with GND planes, adding 0→24 extra vias gave about 0.5%. It matters on 2-layer boards near the source. [2][S] |
 | "Solder mask insulates; leave copper bare for cooling." | Mask raises emissivity and lowered θJA by about 5%. [2][M] |
-| "IPC-2221 internal traces need 2× the width." | The internal curve is a worst case; internal traces run cooler than external ones. IPC-2152 allows 1.5-2× more current, more with planes. [10][M] |
+| "IPC-2221 internal traces need 2× the width." | The internal curve is a worst case; internal traces run cooler than external ones. IPC-2152 allows 1.1-1.8× more current than the internal chart (1-10 A, 10 K, 1 oz), more with planes. [10][M], [calc S] |
 | "Radiation is negligible." | About 26% of the heat in a validated JEDEC model at ε = 0.5, and 35-40% of h below 1 m/s. [2][S], [11][V] |
 | "Thermal relief on everything." | Wrong for exposed pads and thermal vias. [4][V] |
 | "Copper hatching kills spreading." | Small effect on outer layers when inner planes exist (+3%). Larger when the hatch is the only spreader. [2][M] |
