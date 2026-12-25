@@ -99,7 +99,8 @@ haslam reads such a board as the build JLCPCB makes when an order asks for none 
 | 8 and more | the 6-layer pattern repeated | [I]: the page's text gives no 8-layer build |
 
 - KiCad's own default splits the thickness evenly (0.48 mm to the first plane at 1.6 mm, 4 layers). Every loop over an inner plane then reads too tall.
-- A file can also carry that default as if stated. It counts as unstated when all dielectrics are equal at permittivity 4.5 and are either the even split of the stated thickness, or 1.51 mm each (inner layers added to a 2-layer board; KiCad calls the 4-layer result 4.69 mm thick). Any other stackup stands.
+- A file can also carry that default as if stated. It counts as unstated when all dielectrics are equal at permittivity 4.5 and are either the even split of the stated thickness or of 1.6 mm, or 1.51 mm each (inner layers added to a 2-layer board; KiCad calls the 4-layer result 4.69 mm thick). Any other stackup stands.
+- Copper is judged apart. If any layer's copper differs from KiCad's 35 µm, the file's copper thicknesses all stand (`cu_source` `file`), also over default dielectrics (`source` `assumed`); the cores then give up what the extra copper takes. Copper at 35 µm on every layer over default dielectrics is unstated: 35 µm outer, 15.2 µm inner.
 - These values change physics numbers for the router and the evaluator alike: scores made before and after the change are not comparable on multilayer boards without a stated stackup.
 
 ## Stackup selection algorithm

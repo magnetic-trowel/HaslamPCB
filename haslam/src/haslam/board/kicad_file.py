@@ -447,6 +447,10 @@ class _Reader:
             if unedited is None:
                 return Stackup(copper=order, cu_thickness=tcu, gaps=gaps, er=ers, thickness=thickness, source="file")
             why, thickness = unedited
+            if STACK.edited_copper(tcu):
+                self.warnings.append(f"the stackup's dielectrics are KiCad's unedited default ({why}); assuming the fab's "
+                                     "standard build for them and keeping the copper thicknesses the file states")
+                return STACK.fab_default(order, thickness, tcu)
             self.warnings.append(f"the stackup is KiCad's unedited default ({why}); assuming the fab's standard build")
         elif su is not None and order:
             self.warnings.append("stackup does not match the copper layers; assuming the fab's standard build")
