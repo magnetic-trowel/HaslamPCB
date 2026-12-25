@@ -2346,6 +2346,7 @@ def analog_victims(b: _B, taken_nets: set) -> list:
 
 
 # =============================================================================== antennas
+NFC = re.compile(r'(?<![A-Z])NFC|RFID|13\.56', re.I)
 RF_PASS = ('capacitor', 'inductor', 'resistor', 'ferrite')
 
 
@@ -2419,6 +2420,8 @@ def antennas(b: _B) -> list:
                 break
             seen.add(nxt)
             cur = nxt
+        if ic_pin and NFC.search(f"{ic_pin.fn} {b.short(ic_pin.net)} {part.text()}"):
+            continue        # a 13.56 MHz coil: its lines are a thousandth of a wavelength, no 50 ohm feed
         if ic_pin:
             feed.append([ic_pin.ref, ic_pin.number])
             evs.append(ev('topology', f"feed reaches {ic_pin.label}", STRONG))
