@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from shapely.geometry import Point
 
+from haslam import materials as MAT
 from haslam.circuit.resolve import MissingValue, need
 from haslam.circuit.names import GND_RE
 from haslam.excite import quantity as QT
@@ -1301,7 +1302,7 @@ def _swnode_watts(ctx, m, h, f):
     if area <= 0:
         return 0.0
     er = (ctx.sp.er[0] if getattr(ctx.sp, "er", None) else 4.5)
-    C = 8.854e-15 * er * area / h                       # F (mm units)
+    C = MAT.EPS0_F_M * 1e-3 * er * area / h             # F (mm units)
     V = ctx.rail_volts(m.spec.get("rail"), m.spec.get("id"))
     return 0.5 * C * V * V * f
 

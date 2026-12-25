@@ -38,10 +38,12 @@ import math
 
 import numpy as np
 
+from haslam import materials as MAT
+
 from . import fields as EF
 from . import t1 as T1
 
-RHO = 1.72e-8               # ohm m
+RHO = MAT.RHO_CU_OHM_MM * 1e-3   # ohm m
 SPREADS = (0.5, 1.0, 2.0)   # trial return widths, in units of the gap to the plane
 
 

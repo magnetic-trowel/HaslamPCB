@@ -92,8 +92,10 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, Point
 
+from haslam import materials as MAT
+
 RS_OHM = 0.49e-3          # ohm per square, 35 um copper at 20 C
-RHO = 1.72e-8             # ohm m, copper
+RHO = MAT.RHO_CU_OHM_MM * 1e-3   # ohm m, copper
 PLATING_MM = 0.025        # via barrel plating
 CELL_MM = 0.25            # DC raster pitch
 GROW_K = 0.35             # raster: copper grown by this many cells so thin tracks stay 4-connected

@@ -9,6 +9,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from haslam import materials as MAT
+
 MIL = 0.0254           # mm
 
 
@@ -22,7 +24,7 @@ def ipc2221_width_mm(amps, rise_c, copper_um, outer=True):
 
 # ----------------------------------------------------------------------------- physics verdict
 K_CU = 390.0           # W/(m K), haslam.materials.K_CU
-RHO_CU = 1.72e-8       # ohm m at 20 C, haslam.materials.RHO_CU_OHM_MM
+RHO_CU = MAT.RHO_CU_OHM_MM * 1e-3   # ohm m at 20 C
 ALPHA_CU = 3.93e-3     # 1/K, haslam.materials.ALPHA_CU
 CV_CU = 3.45e6         # J/(m^3 K): 8960 kg/m^3 x 385 J/(kg K), copper
 T_PLATE = 0.020        # mm via plating, haslam.materials.VIA_PLATING_MM

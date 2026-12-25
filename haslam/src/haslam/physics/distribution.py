@@ -41,10 +41,12 @@ from __future__ import annotations
 
 import math
 
+from haslam import materials as MAT
+
 from . import priors as PR
 from .structures import txy
 
-RHO = 1.72e-5                  # ohm mm: copper at 20 C (build.CU_RHO_OHM_MM)
+RHO = MAT.RHO_CU_OHM_MM        # ohm mm: copper at 20 C (build.CU_RHO_OHM_MM)
 R_S = RHO / 0.035               # ohm per square: 1 oz (35 um) copper (the placement term's price)
 U_MIN = 0.1                    # a rail whose u stays below this over the whole board is not priced
 CONF = 0.7                     # structure confidence: the plan's currents are priors unless facts state them
