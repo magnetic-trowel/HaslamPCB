@@ -325,7 +325,10 @@ def netlist_with_estimates(board_path, nl, intent_path=None, rise=10.0, margin=M
 
 
 def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch", injections=None, verdict="physics",
-          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None, estimate=True, copper_from=None, frequencies=None, optimization=None):
+          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None, estimate=True, copper_from=None, frequencies=None, optimization=None,
+          pc=None, nets=None):
+    """`pc`: a PowerCopper already built for board_path, whose (possibly edited) tracks are judged; `nets`: judge only
+    these."""
     if frequencies is not None and (not isinstance(frequencies,dict) or any(
             type(hz) not in (float,int) or not math.isfinite(hz) or hz<0 for hz in frequencies.values())):
         raise ValueError("frequency map must give finite nonnegative Hz by net")
@@ -341,7 +344,7 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         nl = netlist_with_estimates(board_path, nl, intent, rise, MARGIN if margin is None else margin, copper_from)
     imax = {n["name"]: float(n["i_max"]) for n in nl["nets"] if n.get("i_max")}
     nl_nets = {n["name"]: n for n in nl["nets"]}
-    pc = P.PowerCopper(board_path, {"optimization": optimization} if optimization else {}, log=lambda *a, **k: None)
+    pc = pc or P.PowerCopper(board_path, {"optimization": optimization} if optimization else {}, log=lambda *a, **k: None)
     if law is None:
         from haslam.route.critical_physics import heat_law
         law = heat_law()
@@ -392,6 +395,8 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     rails = rail_flows(inj_by_net, imax, grounds, shape_nets=set(extra) | used_shape)
     out = {}
     for net, i_net in imax.items():
+        if nets is not None and net not in nets:
+            continue
         mine = [t for t in pc.board.tracks if t.net == net]
         if not mine and not pc.fills.get(net) and net not in specs:
             # A declared rail between distinct terminals must remain visible

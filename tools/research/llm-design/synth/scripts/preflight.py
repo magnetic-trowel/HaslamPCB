@@ -14,6 +14,8 @@ Checks, each PASS / FAIL / WARN with the fix:
   .kicad_dru silently)
 - board.parity: KiCad's schematic parity is 0 (when the schematic is beside the board)
 - board.fixed: no DRC error between locked parts or between a locked part and the board edge
+- board.edge: the fixed parts that belong on a board edge reach it, nothing fixed in their mating direction (edge_check.py;
+  WARN names those whose mating side the footprint does not show)
 - board.fab: the project carries a fab profile (FAB_PROFILE) and every board-setup limit, custom fab rule and
   board-file limit is at least the profile's (haslamsynth/fab/*.json)
 - board.stackup: the board file has a stackup matching its copper layers (WARN otherwise: haslam's field solver
@@ -156,7 +158,23 @@ def check_drc(board):
             bad.append(f"{v['type']}: {'; '.join(it.get('description', '')[:60] for it in v['items'])}")
     rec("board.fixed", "PASS" if not bad else "FAIL",
         f"{len(bad)} DRC errors among locked parts and the edge" + (": " + " | ".join(bad[:4]) if bad else ""),
-        "move the fixed parts in board.json (edge clearance, courtyards, keepouts)")
+        "correct the position, side or rotation (the way it faces) of the parts named, where the design fixes them: "
+        "d.place.fixed in design.py, or its hand-written board.json")
+
+
+def check_edges(board):
+    """edge_check.py on the locked parts alone: the others are not placed yet."""
+    from edge_check import _load, board_json_of, check
+    from haslam.board.kicad_file import load
+    locked = {fp.ref for fp in load(board).footprints if getattr(fp, "locked", False)}
+    res = check(board, _load(board_json_of(board)), _load(board.with_suffix(".haslam_intent.json")), only=locked)
+    if res["fail"]:
+        rec("board.edge", "FAIL", " | ".join(res["fail"]), "state the part's edge, not its coordinates, so it follows "
+            "the outline (board.json {\"edge\": ...}), turn it to face that edge, or clear the way in front of it")
+    elif res["unknown"]:
+        rec("board.edge", "WARN", " | ".join(res["unknown"]), "check it against the part's drawing")
+    else:
+        rec("board.edge", "PASS", f"{len(res['parts'])} fixed part(s) at their board edge")
 
 
 def check_stackup(board):
@@ -277,7 +295,7 @@ def probe(board):
         status, msg = relations_verdict(rel, _load(board.with_suffix(".haslam_intent.json")), side)
         rec("probe.place", status, f"placed in {elapsed:.1f} s (60 s requested)" + (f"; {msg}" if msg else ""),
             "a relation that restates a requirement and stays unmet in a 60 s probe needs room or a different "
-            "relation: read the conflicts above, then `haslam place` for longer (S6b smoke) before the campaign")
+            "relation: " + ("read the conflicts above, then " if rel and _ids(rel, "conflicts") else "") + "`haslam place` for longer (S6b smoke) before the campaign")
         total = open_connections(placed)
         t0 = time.monotonic()
         r = run([sys.executable, "-m", "haslam.route.cli", "route", str(placed), str(routed), "--time", "120"],
@@ -425,6 +443,7 @@ def main(argv=None):
     check_env(board)
     check_project(board)
     check_drc(board)
+    check_edges(board)
     check_stackup(board)
     check_fab(board)
     check_intent(board)
