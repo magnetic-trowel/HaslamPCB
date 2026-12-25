@@ -4,7 +4,7 @@
 
 Lines tried and dropped in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
-[2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
+[2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md). Around the elastic engine: [2612-elastic](dead-ends-2612-elastic.md).
 Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time
 
 ## 1. Electrical gate around finishing on every board (egate default)
@@ -38,7 +38,7 @@ Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_chec
 
 ## 2. Last mile joins net-carrying copper graphics (lmgfx)
 
-**Dropped in favour of strayshapes**; experiments `lmgfx-broad` (2026-12-14..15) and `strayshapes-broad2`
+**Dropped in favour of strayshapes, itself superseded by task spec 12** ([elastic page § 4](dead-ends-2612-elastic.md#4-copper-graphics-of-one-part-folded-into-its-footprint-strayshapes)); experiments `lmgfx-broad` (2026-12-14..15) and `strayshapes-broad2`
 (2026-12-15..17).
 
 - **Tried:** KiCad 10 counts a board graphic on copper that carries a net (`gr_poly (net ...)`) as a connectivity item
