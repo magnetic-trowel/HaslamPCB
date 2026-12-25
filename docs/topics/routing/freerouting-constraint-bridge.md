@@ -54,7 +54,10 @@ Class = routing class: nets with the same net class, diff-pair membership, width
 | Zone connectivity (fill cut by other nets) | Planes | Planes replaced by the fill pieces of the net's main part; then planes dropped |
 | Locked tracks and vias (pre-routes) | Fixed wiring `(type fix)` | Kept byte-identical; never ripped, widened or unlocked |
 | Zones named `haslam-crit:…` | Fill pieces as pins of their net at the zone's clearance (hard obstacles), plus the plane | — |
-| Length, skew, via count, `disallow` | Not translated (of 17 corpus rule files one uses `length`, none the others) | Reported by DRC |
+| `physical_clearance`, `physical_hole_clearance` (custom) | Between nets: part of the copper and hole clearance above; within one net or limited to an area: not held, hazard `rule_not_held_physical` / `_physical_area` | Reported by DRC as `clearance` / `hole_clearance` |
+| `disallow` (custom) | Tracks of a net on a layer: the class keeps off it; vias of a net, or tracks and vias in an area the condition names: not held, hazard `rule_not_held_disallow_via` / `_disallow_area` | Reported by DRC |
+| `creepage` | Not held: hazard `rule_not_held_creepage` | Reported by DRC |
+| Length, skew, via count | Not translated | Reported by DRC |
 
 Plumbing [P]: KiCad names DSN layers by user names ("GND" for In1.Cu), bridged by a map; a board whose copper layers are all "power" exports none as signal, so the bridge makes them signal (Freerouting refuses such a board and 2.5.0 hangs); bare net names with `|` fail the whole SES import, so names are quoted → [specctra-freerouting-integration](../kicad/specctra-freerouting-integration.md).
 
