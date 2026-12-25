@@ -44,6 +44,7 @@ Each page gives what was tried, the evidence, why it stopped, what would reopen 
 | [dead-ends-2611d](dead-ends-2611d.md) | November lines: module copper, barrier weight, bus poses, layer oracle, thermal-relief ring, passive springs, neck rewiden |
 | [dead-ends-2612](dead-ends-2612.md) | December, dropped: electrical gate, copper graphics, neck rewiden retry, rule folding, plane continuum, work shares by need, elastic hazard rank and RUDY seed room, V/t² edge coupling, `pnr` placement under haslam's router; parked: board-aware stage search, fresh attempts, stage push-and-shove variants, combined stage branch |
 | [dead-ends-2612-router](dead-ends-2612-router.md) | December triage of router branches: ground-side price, pin-first access, router patience, last-mile undo |
+| [dead-ends-2612-placer](dead-ends-2612-placer.md) | December triage of placer branches: rail clear, channel gate for unfit parts, pose transplant, room plan (parked) |
 | `dead-ends-2612-<name>.md` | December lines written up one file each; `ls docs/research/dead-ends-2612-*.md` |
 
 ## Areas
