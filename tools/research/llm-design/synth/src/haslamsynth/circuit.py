@@ -996,7 +996,7 @@ class CircuitChecks:
         for cv in self.d.converters:
             r = self.lib(byref[cv.ref]) if cv.ref in byref else None
             v = cv.v_ref
-            given = (r.params.get("reference_V") or {}) if r else {}
+            given = self._fb_level(r) if r else {}
             if v and given.get("typ"):
                 lo, hi = given.get("min", given["typ"] * 0.98), given.get("max", given["typ"] * 1.02)
                 if not lo * 0.995 <= v <= hi * 1.005:
@@ -1015,7 +1015,7 @@ class CircuitChecks:
             r = self.lib(p)
             if p.ref in done or p.dnp or r is None or r.cls not in ("regulator", "controller") or r.polarity == "N":
                 continue
-            given = r.params.get("reference_V") or {}
+            given = self._fb_level(r)
             v = given.get("typ") or (None if not given else (given.get("min", 0) + given.get("max", 0)) / 2)
             pins = [(x, n) for x, n in self.pins(p, "fb") if plain(x.name) in self.FB_NAMES and n is not None
                     and not (re.search("fixed", r.text(x.number), re.I) and self.is_rail(n))]
@@ -1039,6 +1039,12 @@ class CircuitChecks:
                          f"{p.ref} ({p.value}): its feedback pin is on {fb.full_name}: the output runs to its limit", [p.ref])
             elif len(outs) == 1:
                 self._divider(p.ref, fb, outs[0], v, given, self.nominal(outs[0]), floating)
+
+    @staticmethod
+    def _fb_level(r):
+        """The voltage a part holds its feedback pin at: its reference; a fixed-output version (divider inside) has none
+        in its record, and holds the pin at its output."""
+        return r.params.get("reference_V") or r.params.get("output_V") or {}
 
     def _loop_elsewhere(self, fb, p):
         """A feedback net with a pin that is not a plain divider's (a DAC, a second controller, a current sense)."""
