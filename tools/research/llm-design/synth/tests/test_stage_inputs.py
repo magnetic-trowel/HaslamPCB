@@ -130,7 +130,9 @@ def test_edits_that_change_no_copper_keep_the_seeds(b):
     b.route()
     n = b.calls.count("layout.sh")
     b.design(note="a comment and a note in board.json")              # nothing the build writes for the router changed
-    assert b.ok("build", "layout") == [False, True]
+    assert b.ok("build", "layout") == [False, False]                 # not known before the build has run again
+    b.run("build")
+    assert b.ok("build", "layout") == [True, True]
     b.design(lcsc="C2", i_max=0.5, intent=2)                          # currents: the width gate judges again
     assert b.ok("layout") == [False]
     for s in ("build", "board", "preflight"):
@@ -172,7 +174,7 @@ def test_later_stages_lapse_when_physics_picks_another_seed(b, monkeypatch):
     assert b.ok("physics", "warnings") == [True, True]
     cost["s3"] = 0.5
     assert b.run("physics") == 0 and Path(b.status["physics"]["best"]).name == "s3"
-    assert b.ok("physics", "warnings") == [True, False]             # was: warnings stayed PASS for s1
+    assert b.ok("physics", "warnings") == [True, False]              # was: warnings stayed PASS for s1
     (b.dd / "drc_warnings.json").write_text("{}")
     assert b.run("warnings") == 0
     (b.dd / "drc_warnings.json").unlink()
@@ -211,9 +213,31 @@ def fabbed(b, monkeypatch):
     monkeypatch.setattr(b.pl, "sh", sh)
     seed = b.pl.Ctx(b.dd).work / "layout" / "s1"
     seed.mkdir(parents=True)
-    b.pl.Ctx(b.dd).record("physics", True, "", best=str(seed))
+
+    def earlier():
+        for s in b.pl.STAGES[:-1]:
+            b.pl.Ctx(b.dd).record(s, True, "", **(dict(best=str(seed)) if s == "physics" else {}))
+    b.earlier = earlier
+    earlier()
     b.zip = b.pl.Ctx(b.dd).work / "fab" / "x-gerbers.zip"
     return b
+
+
+def test_an_edit_makes_every_later_stage_stale(fabbed, capsys):
+    """fab hashed what the earlier stages had recorded, so it stayed PASS beside a stale build (review R1)."""
+    b = fabbed
+    assert b.run("fab") == 0 and b.ok(*b.pl.STAGES) == [True] * 9
+    text = (b.dd / "design.py").read_text()
+    (b.dd / "design.py").write_text("another circuit")                # nothing run since
+    assert b.ok(*b.pl.STAGES) == [False] * 9
+    capsys.readouterr()
+    b.pl.main([str(b.dd), "status"])
+    out = capsys.readouterr().out
+    assert "STALE fab" in out and "PASS" not in out and "next: build" in out
+    (b.dd / "design.py").write_text(text)
+    assert b.ok("fab") == [True]
+    (b.dd / "REVIEW.md").write_text("changed")                        # one in the middle
+    assert b.ok("warnings", "review", "fab") == [True, False, False]
 
 
 def give(b, reason, **kw):
@@ -234,6 +258,7 @@ def test_fab_refuses_circuit_warnings_without_a_reason(fabbed, capsys):
     give(b, "  ")
     assert b.run("fab") == 1                                         # an empty reason is none
     give(b, "pad 2 is not connected inside the package (datasheet p. 3)")
+    b.earlier()
     assert b.run("fab") == 0 and b.zip.exists() and b.ok("fab") == [True]
     b.design(note="a comment")                                       # the same circuit: the reason holds
     assert b.run("fab") == 0
@@ -284,6 +309,56 @@ def test_board_matches_names_each_difference():
     assert BM.differences(bad, nl) == [
         "R9 is on the board but not in the design", "C1 is in the design but not on the board",
         "R1: value '150' on the board, '330' in the design", "R1.1: net +5V on the board, +3V3 in the design"]
+
+
+def test_board_matches_compares_what_is_ordered():
+    """A code removed from the schematic because it was wrong stayed on the board and in the BOM (review R1)."""
+    def part(dnp=False, no_bom=False, **f):
+        return dict(fields=f, dnp=dnp, no_bom=no_bom)
+    b = dict(U1=part(LCSC="C25804", MPN="X"), R1=part(LCSC="C1"), R2=part())
+    assert BM.order_differences(b, b) == []
+    assert BM.order_differences(b, dict(U1=part(MPN="X"), R1=part(LCSC="C2", Assembly="by hand"), R2=part(dnp=True, no_bom=True))) == [
+        "R1: Assembly None on the board, 'by hand' in the schematic", "R1: LCSC 'C1' on the board, 'C2' in the schematic",
+        "R2: DNP is False on the board, True in the schematic", "R2: not in BOM is False on the board, True in the schematic",
+        "U1: LCSC 'C25804' on the board, None in the schematic"]
+
+
+@pytest.mark.kicad
+def test_a_code_removed_from_the_schematic_leaves_the_board(tmp_path):
+    """The real schematic, board, update and comparison: a code that was cleared and one that was added."""
+    import subprocess
+
+    from haslamsynth.build import build
+    kpy = _load("pipeline").kpy()
+    if subprocess.run([*kpy, "-c", "import pcbnew"], capture_output=True).returncode:
+        pytest.skip("no pcbnew")
+
+    def run(script, *args):
+        r = subprocess.run([*kpy, str(SCRIPTS / script), *map(str, args)], capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+    text = (SCRIPTS.parent / "examples/usb-led/design.py").read_text()
+    design, out = tmp_path / "design.py", tmp_path / "out"
+
+    def write(r_led, r_gate):
+        t = text
+        for old, new in (('R("150", "0603")', r_led), ('R("10k", "0603")', r_gate)):
+            assert t.count(old) == 1
+            t = t.replace(old, new)
+        design.write_text(t)
+        build(design, out, use_kicad=False)
+    write('R("150", "0603")', 'R("10k", "0603", fields={"LCSC": "C25804"})')
+    (tmp_path / "board.json").write_text(json.dumps(dict(outline=[40, 30])))          # the example declares no board
+    rc, said = run("sch_to_board.py", out, tmp_path / "board.json")
+    assert rc == 0, said
+    board, new = tmp_path / "seed.kicad_pcb", tmp_path / "new.kicad_pcb"
+    next(out.glob("*.kicad_pcb")).rename(board)
+    assert run("board_matches.py", board, out / "netlist.json")[0] == 0
+    write('R("150", "0603", fields={"LCSC": "C22808"})', 'R("10k", "0603")')
+    rc, said = run("board_matches.py", board, out / "netlist.json")
+    assert rc == 1 and "LCSC 'C25804' on the board, None" in said and "LCSC None on the board, 'C22808'" in said
+    assert run("sch_to_board.py", "--update", out, board, new)[0] == 0
+    assert run("board_matches.py", new, out / "netlist.json")[0] == 0
+    assert "C25804" not in new.read_text() and "C22808" in new.read_text()
 
 
 def test_size_search_of_another_circuit_starts_again(tmp_path, monkeypatch, capsys):

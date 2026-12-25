@@ -31,7 +31,7 @@ Writes OUT_DIR/<slug>.kicad_pcb and prints a JSON summary. `--report` first prin
 bbox, pad 1's position, the side its mating face points to (when the footprint shows it) and its nearest board edge,
 and flags courtyards that overlap a hole's or another fixed part's (FRICTION.md #23).
 
-`--update OUT_DIR BOARD_IN BOARD_OUT` copies values and fields from the schematic onto a laid-out board (no
+`--update OUT_DIR BOARD_IN BOARD_OUT` makes the values and fields of a laid-out board the schematic's (no
 geometry change; refuses when any pad's net changed).
 """
 import json
@@ -423,9 +423,32 @@ def _fields(c):
     return fields
 
 
+# fields KiCad itself or its footprint library gives every part
+NOT_ORDERED = ("Footprint", "Reference", "Value", "Datasheet", "Description", "KiLib_Generator")
+
+
+def order_data(out_dir, slug=None, nl=None):
+    """{ref: {fields: {name: text}, dnp, no_bom}} the schematic states: what decides which part is bought and placed.
+    Empty fields are left out."""
+    nl = nl or netlist(out_dir, slug or next(Path(out_dir).glob("*.kicad_pro")).stem)
+    out = {}
+    for c in find(find(nl, "components")[0], "comp"):
+        props = {val(p, "name") for p in find(c, "property")}
+        out[val(c, "ref")] = dict(fields={k: v for k, v in _fields(c).items() if v and k not in NOT_ORDERED},
+                                  dnp="dnp" in props, no_bom="exclude_from_bom" in props)
+    return out
+
+
+def board_order_data(fp):
+    """The same of a footprint on a board."""
+    return dict(fields={f.GetName(): f.GetText() for f in fp.GetFields() if f.GetText() and f.GetName() not in NOT_ORDERED},
+                dnp=bool(fp.IsDNP()), no_bom=bool(fp.IsExcludedFromBOM()))
+
+
 def update(out_dir, board_in, board_out):
-    """Copy values and fields (LCSC, MPN, ...) from the schematic onto an already laid-out board, as KiCad's
-    "Update PCB from Schematic" does for text: no part moves and no copper changes. Refuses (exit 2) when any
+    """Make the values, fields (LCSC, MPN, ...), DNP and not-in-BOM marks of an already laid-out board the schematic's,
+    as KiCad's "Update PCB from Schematic" does for text: no part moves and no copper changes. A field the schematic no
+    longer has is cleared: a part number removed because it was wrong was ordered all the same. Refuses (exit 2) when any
     pad's net differs from the schematic's: a changed netlist needs a new layout."""
     out_dir = Path(out_dir).resolve()
     slug = next(out_dir.glob("*.kicad_pro")).stem
@@ -446,6 +469,7 @@ def update(out_dir, board_in, board_out):
         print(json.dumps({"error": "netlist changed: lay the board out again", "pads": bad[:20]}))
         return 2
     changed = []
+    order = order_data(out_dir, slug, nl)
     for c in find(find(nl, "components")[0], "comp"):
         ref = val(c, "ref")
         fp = fps.get(ref)
@@ -470,6 +494,16 @@ def update(out_dir, board_in, board_out):
             elif fld.GetText() != v:
                 fld.SetText(v)
                 changed.append(f"{ref}.{k}")
+        want, have = order[ref], board_order_data(fp)
+        for k in sorted(set(have["fields"]) - set(want["fields"])):
+            fp.GetField(k).SetText("")
+            changed.append(f"{ref}.{k} (cleared)")
+        if have["dnp"] != want["dnp"]:
+            fp.SetDNP(want["dnp"])
+            changed.append(f"{ref} DNP")
+        if have["no_bom"] != want["no_bom"]:
+            fp.SetExcludedFromBOM(want["no_bom"])
+            changed.append(f"{ref} not in BOM")
     # The project already contains generated fab limits and intent variables.
     if not pcbnew.SaveBoard(str(board_out), board, True):
         raise OSError(f"KiCad failed to save {board_out}")

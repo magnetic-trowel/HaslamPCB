@@ -152,10 +152,15 @@ class Ctx:
         s = self.status.get(stage) or {}
         return DI.changed(s["rests"], self.rests(stage)) if s.get("rests") else ["its inputs (not recorded)"]
 
-    def gate_ok(self, stage):
-        """Passed, on what is still there, and not run past an unmet gate (--provisional)."""
+    def holds(self, stage):
+        """The stage's own verdict: passed, on what is still there, and not run past an unmet gate (--provisional)."""
         s = self.status.get(stage)
         return bool(s and s["ok"] and not s.get("provisional") and not self.lapsed(stage))
+
+    def gate_ok(self, stage):
+        """The stage and every one before it hold. After an edit nothing downstream of the build passes until it has run
+        again; a later stage whose own inputs came out the same then passes without a rerun."""
+        return all(self.holds(s) for s in STAGES[:STAGES.index(stage) + 1])
 
 
 def sh(cmd, log=None, env=None, cwd=None):
@@ -194,7 +199,7 @@ def board_json(c):
 
 def outline(c):
     s = c.status.get("size", {})
-    if s.get("best") and c.gate_ok("size"):              # a lapsed search says nothing about this design's size
+    if s.get("best") and c.holds("size"):              # a lapsed search says nothing about this design's size
         return s["best"]
     return json.loads(board_json(c).read_text())["outline"]
 
@@ -335,7 +340,7 @@ def _gates(run):
 
 
 def st_layout(c, a):
-    if not c.gate_ok("board"):
+    if not c.holds("board"):
         return c.record("layout", False, "board stage is stale for the chosen outline: run `board` (and `preflight`) again")
     if not a.collect:                                   # --collect: only re-judge the seeds already routed
         _route_seed(c, a.seed or max([int(r.name[1:]) for r in _seed_runs(c) if r.name[1:].isdigit()] + [0]) + 1, a)
@@ -944,14 +949,15 @@ def main(argv=None):
             mark = "PASS" if ok else ("PROV" if st and st.get("provisional") else
                                       ("STALE" if st and st["ok"] else ("FAIL" if st else "----")))
             why = c.lapsed(s) if mark == "STALE" else []
-            print(f"{mark:5} {s:9} " + (f"[changed: {', '.join(why[:6])}{' ...' if len(why) > 6 else ''}] " if why else "")
+            print(f"{mark:5} {s:9} " + (f"[changed: {', '.join(why[:6])}{' ...' if len(why) > 6 else ''}] " if why else
+                                        f"[{nxt} first] " if mark == "STALE" else "")
                   + (st["detail"] if st else ""))
             if not ok and nxt is None:
                 nxt = s
         print(f"next: {nxt}" if nxt else "all gates pass")
         return 0
     i = STAGES.index(a.stage)
-    unmet = [s for s in STAGES[:i] if not c.gate_ok(s)]
+    unmet = [s for s in STAGES[:i] if not c.holds(s)]
     if unmet and (not a.provisional or a.stage == "fab"):
         print(f"refused: {a.stage} needs {', '.join(unmet)} to pass first (pipeline.py {c.dd} status)"
               + ("; fab never runs provisionally (use fab_outputs.py --allow-open for a review copy)"
