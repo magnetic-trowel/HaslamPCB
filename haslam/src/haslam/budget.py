@@ -584,6 +584,15 @@ def now(kind="poll"):
     return clock().now(kind)
 
 
+def start(kind="poll"):
+    """now(), as the start of a stage that measures its time from it. now() is infinite while a keep_wall() is spent, and
+    runs again when the keep's need falls or the keep is left; a stage begun in between with t0 = inf would then have
+    now() - t0 = -inf, an endless budget. In that case the start is the work charged so far, which is what now() goes
+    on from: while the clock is infinite the stage has no time left, and once it runs the stage has its own budget."""
+    n = now(kind)
+    return clock().spent if n == math.inf else n
+
+
 class Deadline:
     """`seconds` of budget from now on the process clock: a stage's start, its end and the time
     it used, in one object, so no stage mixes clocks. Each method reads now(kind) once, as the
