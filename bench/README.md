@@ -58,7 +58,7 @@ haslambench report haslam-work/results/human haslam-work/results/fr-fork
 
 Everything lives under `--workdir` (default `./haslam-work`): `cache/` (fetched files),
 `tasks/<id>/{reference,route,place,place-fixed}/` and `results/<run>/<adapter>/<kind>/<id>/attempt-N/`.
-Runs resume: re-running with the same `--name` skips finished attempts.
+Runs resume: re-running with the same `--name` skips finished attempts. Dated write-ups of early benchmark runs: [bench/results](results/README.md).
 
 Useful filters on `fetch`/`prepare`: `--tiers permissive`, `--tags rf,ddr`, `--only id1,id2`,
 `--limit N`. On `run`: `--splits A,B` (A ≤ 31 pads, B ≤ 100, C larger), `--all` to include

@@ -72,7 +72,7 @@ yardstick and against the others:
 
 ### Fast pad-to-pad pose score (PST12 legalizer)
 
-**Did not work** (2026-12-02). Code: commit `93f51d402`, the last with the score (`haslam/src/haslam/stage/cells.py`); no tag was made.
+**Did not work** (2026-12-02). Code: commit `93f51d402`, the last with the score (`haslam/src/haslam/stage/cells.py`) (on main); no tag of it exists.
 
 - **Tried:** the PST12 legalizer chose among legal poses by layout watts from a fast model: the hot loop as straight strips
   between the loop's terminals (pad centroids) at the narrower pad's width, `physics.fastloop` with plane images,
