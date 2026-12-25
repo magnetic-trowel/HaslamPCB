@@ -857,7 +857,9 @@ def _converter(b: _B, L, lpart, swn, other):
     if margin < 1.0:
         evs.append(ev('derived', f"buck {sb:g} vs boost {sbo:g}: topology ambiguous", -1.5))
     if kind == 'buck':
-        rail = vin_pins[0].net if vin_pins else hs_rail
+        # an external high-side FET switches its own drain's net: that net is the input, whatever net a pin of the
+        # controller names (a charger's VAC, a controller's VIN sense or supply ahead of a blocking FET or a filter)
+        rail = hs_rail if hs and hs_rail != other else vin_pins[0].net if vin_pins else hs_rail
         out = other
     else:
         rail = d_boost[1] if d_boost else (next((p.net for p in out_pins if p.net != other), None)
@@ -2632,9 +2634,17 @@ _FEED_PIN = re.compile(r'^(VBUS|VAC|VIN|IN|ACIN|USBIN)\d?(_\d+)?$', re.I)
 def _pmid_feeds(b: _B, cells):
     """rail_feed of a cell whose rail is its controller's PMID net (_vin_pins): the net of the controller's supply-input
     pin. The input (blocking) FET passes that bus to PMID, so PMID is at its volts (less the FET's drop), which
-    haslam.circuit.resolve reads when PMID's own volts are only a prior."""
+    haslam.circuit.resolve reads when PMID's own volts are only a prior. A buck's input behind an external blocking FET
+    alike: the one rail that a transistor's channel joins to it."""
     for c in cells:
         ctrl, rail = c.get('controller'), c.get('rail')
+        if rail and c.get('class') == 'buck' and (c.get('switches') or {}).get('high') not in (None, ctrl):
+            own = {c['switches'].get(k) for k in ('high', 'low')}
+            ups = {fet_terminals(b, p.ref, rail)[1] for p in b.nl.pins(rail) if b.k(p.ref) == 'transistor' and p.ref not in own}
+            ups = {n for n in ups if n in b.r.rails and n not in b.g and n != rail}
+            if len(ups) == 1:
+                c['rail_feed'] = ups.pop()
+                continue
         if not ctrl or not rail or ctrl not in b.nl.parts:
             continue
         pins = b.nl.parts[ctrl].active_pins()
@@ -2734,16 +2744,20 @@ def _gds(b: _B, ref):
     return {k: next(iter(v)) for k, v in by.items()}
 
 
+def fet_ron(text, lib_id):
+    """(ohm, basis) of a discrete FET's on-resistance from its text (FET_RON_TABLE) or its package class."""
+    for rx_, r in FET_RON_TABLE:
+        if re.search(rx_, text, re.I):
+            return r, f"R_ds(on) {r * 1e3:g} mOhm for {re.search(rx_, text, re.I).group(0)} (table)"
+    for rx_, _, r in FET_CLASS:
+        if re.search(rx_, lib_id, re.I):
+            return r, f"R_ds(on) {r * 1e3:g} mOhm, package class {re.search(rx_, lib_id, re.I).group(0)}"
+    return 50e-3, 'R_ds(on) 50 mOhm, default class'
+
+
 def _fet_ron(b: _B, ref):
     part = b.nl.parts[ref]
-    t = part.text()
-    for rx_, r in FET_RON_TABLE:
-        if re.search(rx_, t, re.I):
-            return r, f"R_ds(on) {r * 1e3:g} mOhm for {re.search(rx_, t, re.I).group(0)} (table)"
-    for rx_, _, r in FET_CLASS:
-        if re.search(rx_, part.lib_id, re.I):
-            return r, f"R_ds(on) {r * 1e3:g} mOhm, package class {re.search(rx_, part.lib_id, re.I).group(0)}"
-    return 50e-3, 'R_ds(on) 50 mOhm, default class'
+    return fet_ron(part.text(), part.lib_id)
 
 
 def _power_net(b: _B, n, fet_nets=None) -> bool:

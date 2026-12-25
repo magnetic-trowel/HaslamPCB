@@ -42,7 +42,7 @@ import sys
 import time
 from pathlib import Path
 
-from .evidence import evidence_json
+from .evidence import ev, evidence_json
 from .netlist import Netlist
 from .roles import ZDIFF, ZDIFF_SRC, cells_inverting, infer_roles
 from .resolve import need
@@ -280,6 +280,18 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
                 nr.role, nr.subrole = 'analog', v.get('subclass') or v['class']
                 nr.confidence = max(nr.confidence, v['confidence'])
                 nr.evidence = list(nr.evidence) + [e for e in v['evidence'] if e.weight > 0][:2]
+    # ---- a converter's input and output carry supply current whatever their names and pins say (a charger's input
+    # behind its blocking FET has only FETs and capacitors on it): rails, so that they get a voltage, a feed and copper
+    for c in st['commutation_cells']:
+        if c['class'] not in ('buck', 'boost', 'inverting'):
+            continue
+        for n, what in ((c.get('vin'), 'input'), (c.get('vout'), 'output'), (c.get('rail'), 'bus')):
+            nr = roles.nets.get(n)
+            if nr is not None and nr.role in ('signal', 'unknown') and n not in roles.rails:
+                nr.role, nr.subrole = 'rail', None
+                nr.confidence = max(nr.confidence, c['confidence'])
+                nr.evidence = [e for e in nr.evidence if e.weight > 0] + [ev('topology', f"{what} of {c['id']}", 3.0)]
+                roles.rails[n] = nr
     nets = {}
     for name, nr in sorted(roles.nets.items()):
         vb = nr.attrs.get('volts')
