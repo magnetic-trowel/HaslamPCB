@@ -69,7 +69,7 @@ def test_the_run_budget_keeps_the_stage_menus_folder(monkeypatch):
     import types
     from haslam import settings as S
     monkeypatch.delenv(S.ENV, raising=False)
-    sets = ["stage_modules=auto", "final_power_copper=0"]
+    sets = ["stage_modules=auto", "final_power_copper=0", "final_link_repair=0"]
     S.use(sets)
     S.use(["stage_modules=/menu/modules/board"])
     a = types.SimpleNamespace(time=900, set=sets, input="in.kicad_pcb")
