@@ -95,8 +95,9 @@ IO_STANDARDS = {
 # routing_room's uncertainty on the difference of two estimates (no plane against the best plane configuration):
 # its error, actual minus estimated difference in open connections, scales as sqrt(sum of the two estimates)
 # (counting noise of the overflowing connections), with this factor: the median absolute standardised error over 79
-# plane-choice30-e1a2 runs (30 four-layer boards, route and joint-fixed, seeds 0-1, both estimates > 0) over the
-# normal distribution's median absolute deviation (0.6745): 1.732 / 0.6745. Plain mean error is dominated by
+# plane-choice30-e1a2 runs (30 four-layer boards, route and joint-fixed, seeds 0-1; the 79 of 120 with an estimate
+# above 0) over the normal distribution's median absolute deviation (0.6745): 1.732 / 0.6745, 95 % interval 1.5 to 4.3
+# resampling boards (tools/research/routing/room_sigma.py). Plain mean error is dominated by
 # router outliers (rms 24.9) and is no estimate of the spread.
 ROOM_SIGMA = 2.568
 
