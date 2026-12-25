@@ -8,9 +8,7 @@
 1. The physics brief of BOARD (haslam.circuit.brief, with BOARD's `<stem>.haslam_intent.json`): if it still assumes
    values the board and its facts do not state, they are printed and nothing runs, unless --facts-done.
 2. A portfolio of K seeds x 4 flows is submitted through haslamq, one job per candidate (FLOWS below), each a whole
-   place-and-route at a large budget. The elastic flows and the judge run from this checkout (main); the staged flows
-   need code not merged yet and run from a checkout pinned by commit (PINS),
-   extracted into the cache once ($HASLAM_MAXEFFORT_CACHE, default /var/tmp/$USER/maxeffort).
+   place-and-route at a large budget, from this checkout, with the control's router fork (bench/freerouting.ref).
 3. Every candidate is judged by one judge at the end of its job: KiCad DRC of the board as the harness judges it
    (tools/haslamres/restart.py judge: haslam.rank.board_rank with the placement check, new errors against the
    input's own), then haslam.excite.evaluate and the intent's status (haslam.intent.objective). The last job to
@@ -35,29 +33,19 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-REMOTE = "https://github.com/magnetic-trowel/HaslamPCB.git"
 
-# Code not on main yet, pinned by commit until it merges (README.md, "Pinned code").
-PINS = {
-    # PR #228's stage line (stage modules, soft output pour, routing-aware pick, fallback to the default board when
-    # it is cleaner) with budget/alloc's 7cfaf7c..5f9ecbc picked in (need budgets with the old split as floor,
-    # finishing stage, rate stop and round cap, loop.branches / loop.branch_end): the branch's tip
-    "stage": ("power/m3-satellites", "ddfe9b7413f2c6062328b4735c0495ee95c39767"),
-}
 # The environment of every flow and of the judge (versions of the queue's integration venv, optuna for the stage
 # search)
 PACKAGES = ["numpy==2.5.4", "scipy==1.18.1", "shapely==2.2.0", "ortools==9.15.6755", "numba==0.68.1",
             "optuna==5.1.0"]
-FREEROUTING_FORK = "haslam-freerouting-fork-37b1a8b"   # the control's router fork (methods 85993b60, 91ac5423)
 
 # Budgets (README.md, "Settings"): every multiplier is the largest measured point that still paid
 BUDGET_X = 4.0          # staged --time 4 T (budget-alloc-a2: 6.8 opens per extra CPU-h at 4 T, still > 0);
                         # elastic --budget-x 4 (elastic-curve-auto's largest point)
-BRANCHES = 2            # loop.branches: the configuration measured (budget-alloc-n6 arm br2)
 STAGE_TRIALS = 48       # stage search trials per cell: the M3 r3 searches whose menus the combined arm was smoked on
 K_DEFAULT = 8           # seeds per flow: best-of-K gains measured to K 3-4 and not yet flat; 8 = twice that
 WORK_CEILING = 4.0      # wall = this x counted budget at most (restart.py WORK_CEILING, haslam.budget)
-JOB_CPUS = BRANCHES     # one CPU per concurrent line of the run
+JOB_CPUS, STAGE_CPUS = 1, 2     # a run is one line of work; the stage searches try two cells or knob sets at once
 JOB_MEM = "8G"          # starting grant; the queue grows a timed job's memory as it needs
 
 
@@ -71,9 +59,9 @@ def control_time_s(board):
 
 # one entry per flow: (name, needs stage cells, description)
 FLOWS = [
-    ("staged-modules", True, "staged flow, need budgets, branches, stage modules (soft output pour + routing-aware "
-                             "pick, default board kept when cleaner)"),
-    ("staged", False, "staged flow, need budgets, branches, no stage modules"),
+    ("staged-modules", True, "staged flow with stage modules (soft output pour + routing-aware pick, default board "
+                             "kept when cleaner)"),
+    ("staged", False, "staged flow, no stage modules"),
     ("elastic-auto", True, "elastic engine, --stages auto"),
     ("elastic-none", False, "elastic engine, --stages none"),
 ]
@@ -92,26 +80,10 @@ def cache_dir():
     return Path(os.environ.get("HASLAM_MAXEFFORT_CACHE") or f"/var/tmp/{os.environ.get('USER', 'haslam')}/maxeffort")
 
 
-def checkout(key):
-    """A clean tree of PINS[key] in the cache (git archive of the pinned commit; fetched when missing)."""
-    branch, sha = PINS[key]
-    dst = cache_dir() / "code" / sha[:12]
-    if (dst / ".complete").exists():
-        os.utime(dst)                    # the disk sweep keeps what was used lately
-        return dst
-    if subprocess.run(["git", "-C", str(REPO), "cat-file", "-e", sha + "^{commit}"], capture_output=True).returncode:
-        run(["git", "-C", str(REPO), "fetch", "-q", REMOTE, branch])
-    tmp = dst.with_name(dst.name + ".tmp")
-    shutil.rmtree(tmp, ignore_errors=True)
-    tmp.mkdir(parents=True)
-    arc = subprocess.Popen(["git", "-C", str(REPO), "archive", sha], stdout=subprocess.PIPE)
-    run(["tar", "-x", "-C", str(tmp)], stdin=arc.stdout)
-    if arc.wait():
-        raise SystemExit(f"git archive {sha} failed")
-    (tmp / ".complete").write_text(sha + "\n")
-    shutil.rmtree(dst, ignore_errors=True)
-    tmp.rename(dst)
-    return dst
+def freerouting_fork():
+    """The control's router fork build: bench/freerouting.ref names the commit."""
+    ref = [ln.strip() for ln in (REPO / "bench" / "freerouting.ref").read_text().splitlines()]
+    return "haslam-freerouting-fork-" + next(ln for ln in ref if ln and not ln.startswith("#"))
 
 
 def python_env(given=None):
@@ -132,16 +104,22 @@ def python_env(given=None):
     return str(py)
 
 
-def haslam_env(code, extra=None):
-    env = dict(os.environ, PYTHONPATH=str(Path(code) / "haslam" / "src"), HASLAM_BUDGET="work", PYTHONHASHSEED="0",
+def haslam_env(extra=None):
+    env = dict(os.environ, PYTHONPATH=str(REPO / "haslam" / "src"), HASLAM_BUDGET="work", PYTHONHASHSEED="0",
                HASLAM_WORKERS="1", OMP_NUM_THREADS="1")
-    fr = os.environ.get("HASLAM_FREEROUTING") or str(Path(os.environ.get("HASLAM_HOME", Path.home() / ".cache" /
-                                                                          "haslambench")) / FREEROUTING_FORK / "bin" / "freerouting")
+    home = Path(os.environ.get("HASLAM_HOME", Path.home() / ".cache" / "haslambench"))
+    fr = os.environ.get("HASLAM_FREEROUTING") or str(home / freerouting_fork() / "bin" / "freerouting")
     env.update(HASLAM_FREEROUTING=fr, HASLAM_BRIDGE_FREEROUTING=fr)
     # KiCad runs in Apptainer: it must see the run's files and the cache
     binds = [b for b in os.environ.get("APPTAINER_BIND", "").split(",") if b]
     env["APPTAINER_BIND"] = ",".join(dict.fromkeys(binds + [str(p) for p in (extra or [])]))
     return env
+
+
+def code_id():
+    """This checkout's commit, "+" when tracked files differ from it."""
+    git = lambda *a: subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    return git("rev-parse", "HEAD")[:12] + ("+" if git("status", "--porcelain", "-uno") else "")
 
 
 # ------------------------------------------------------------------------------------------------ submit
@@ -162,7 +140,7 @@ def brief_check(py, board):
             "from haslam.circuit.resolve import questions_text\nb = build(load(sys.argv[1]))\n"
             "print(json.dumps(dict(n=len(b.get('assumptions') or []), text=questions_text(b) or '',"
             " cells=sum(1 for s in b.get('structures') or [] if s.get('kind') == 'commutation_cell'))))")
-    r = subprocess.run([py, "-c", code, str(board)], env=haslam_env(REPO), capture_output=True, text=True)
+    r = subprocess.run([py, "-c", code, str(board)], env=haslam_env(), capture_output=True, text=True)
     if r.returncode:
         raise SystemExit(f"brief failed:\n{r.stderr[-2000:]}")
     return json.loads(r.stdout.strip().splitlines()[-1])
@@ -181,7 +159,6 @@ def submit(a):
               "board (haslam.intent/1 'facts') and run again, or pass --facts-done to run on the assumptions.")
         shutil.rmtree(out / "input")
         return 2
-    code = {k: str(checkout(k)) for k in PINS}
     t_ctrl = control_time_s(inp)
     cands = []
     for name, needs_cells, _ in FLOWS:
@@ -190,19 +167,20 @@ def submit(a):
             continue
         cands += [f"{name}-s{s}" for s in range(a.k)]
     plan = dict(schema="haslam.maxeffort/1", board=str(Path(a.board).resolve()), input=str(inp), k=a.k,
-                python=py, judge_code=str(REPO), code=code, pins={k: dict(branch=b, commit=c) for k, (b, c) in PINS.items()},
-                time_s=BUDGET_X * t_ctrl, control_time_s=t_ctrl, budget_x=BUDGET_X, branches=BRANCHES,
+                python=py, code=code_id(), router=freerouting_fork(),
+                time_s=BUDGET_X * t_ctrl, control_time_s=t_ctrl, budget_x=BUDGET_X,
                 stage_trials=STAGE_TRIALS, assumptions_open=br["n"], cells=br["cells"], candidates=cands,
                 submitted=time.strftime("%Y-%m-%dT%H:%M:%S"))
     (out / "cands").mkdir(parents=True, exist_ok=True)
     (out / "plan.json").write_text(json.dumps(plan, indent=1))
     # wall limit: the run's counted budget times the work ceiling; a stage search gets the same again before its run
     base_s = WORK_CEILING * plan["time_s"]
-    jobs = []
+    jobs, searches = [], {n for n, cells, _ in FLOWS if cells}
     for c in cands:
         t = base_s * (2 if c.startswith("staged-modules") else 1)
+        cpus = STAGE_CPUS if c.rsplit("-s", 1)[0] in searches else JOB_CPUS
         jobs.append(dict(cmd=f"{shlex.quote(py)} tools/maxeffort/run.py _candidate {shlex.quote(str(out))} {c}",
-                         name=f"maxeffort-{c}", cpus=JOB_CPUS, mem=JOB_MEM, timeout=f"{int(math.ceil(t / 60))}m",
+                         name=f"maxeffort-{c}", cpus=cpus, mem=JOB_MEM, timeout=f"{int(math.ceil(t / 60))}m",
                          prio=a.prio, **{"class": "timed"}))
     (out / "jobs.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs))
     owner = a.owner or "maxeffort-" + out.name[:24]
@@ -222,42 +200,39 @@ def flow_command(plan, name, seed, cd):
     """(cwd, argv, env) of one candidate's place-and-route; writes cd/out.kicad_pcb."""
     py, inp, out = plan["python"], cd / "in" / "board.kicad_pcb", cd / "out.kicad_pcb"
     binds = [cd.parents[1], cache_dir()]
-    stage, elastic = plan["code"]["stage"], str(REPO)      # the elastic engine is on main (#229)
     if name.startswith("staged"):
         argv = [py, "-u", "-m", "haslam.joint.cli", "run", str(inp), str(out), "--seed", str(seed),
                 "--time", f"{plan['time_s']:.0f}", "--max-iters", "0", "--no-modules", "--report", str(cd / "report.json"),
-                "--workdir", str(cd / "work"), "--keep",
-                "--set", f"branches={plan['branches']}", "--set", "branch_end=none"]
+                "--workdir", str(cd / "work"), "--keep"]
         if name == "staged-modules":
             argv += ["--set", f"stage_modules={cd / 'modules'}", "--set", "stage_soft_price=1",
                      "--set", "stage_feed_copper=1", "--set", "stage_soft_out=1", "--set", "stage_pick_axes=W,displaced"]
-        return Path(stage) / "haslam", argv, haslam_env(stage, binds)
-    env = haslam_env(elastic, binds)
-    env.update(HASLAM_STAGE_SRC=stage, HASLAM_STAGE_CACHE=str(cd / "stcache"))
+        return REPO / "haslam", argv, haslam_env(binds)
+    env = haslam_env(binds)
+    env.update(HASLAM_STAGE_CACHE=str(cd / "stcache"))
     argv = [py, "-u", "-m", "haslam.elastic", str(inp), str(out), "--seed", str(seed), "--budget-x", f"{plan['budget_x']:g}",
             "--report", str(cd / "report.json"), "--stages", "auto" if name == "elastic-auto" else "none"]
     if name == "elastic-auto":
         argv += ["--stage-trials", str(plan["stage_trials"])]
-    return Path(elastic) / "haslam", argv, env
+    return REPO / "haslam", argv, env
 
 
 def stage_menu(plan, seed, cd, logf):
     """The board's stage modules for the staged-modules flow: the M3 stage search fitted on this board (as the r3
     searches: free context, fit checked on the run's input, escape lanes, thermal facts), then its menus."""
-    stage = Path(plan["code"]["stage"])
     corpus = cd / "corpus"
     copy_board(cd / "in" / "board.kicad_pcb", corpus / "boards" / "board")
     intent = cd / "in" / "board.haslam_intent.json"
     facts_dir = cd / "facts"
     facts_dir.mkdir(exist_ok=True)
-    env = haslam_env(stage, [cd.parents[1], cache_dir()])
+    env = haslam_env([cd.parents[1], cache_dir()])
     env.update(HASLAM_CORPUS=str(corpus), NUMBA_CACHE_DIR=str(cd / "numba"))
     lib = os.environ.get("HASLAM_STAGE_LIBRARY")
-    argv = [plan["python"], str(stage / "tools/research/power/search.py"), str(cd / "S"), "board", "--context", "free",
+    argv = [plan["python"], str(REPO / "tools/research/power/search.py"), str(cd / "S"), "board", "--context", "free",
             "--trials", str(plan["stage_trials"]), "--batch", "2", "--oversample", "3", "--seed", str(seed),
             "--physical-ranges", "--thermal-facts", "--escapes", "--target", str(cd / "in" / "board.kicad_pcb")]
     argv += ["--library", "3", "--library-pool", "16"] if lib and Path(lib).is_dir() else ["--library", "0"]
-    mods = [plan["python"], str(stage / "tools/research/power/m3_modules.py"), str(cd / "S"), str(cd / "modules"),
+    mods = [plan["python"], str(REPO / "tools/research/power/m3_modules.py"), str(cd / "S"), str(cd / "modules"),
             "--boards", "board"]
     if intent.exists():
         argv += ["--facts", str(intent)]
@@ -266,7 +241,7 @@ def stage_menu(plan, seed, cd, logf):
     for cmd in (argv, mods):
         logf.write("$ " + " ".join(shlex.quote(x) for x in cmd) + "\n")
         logf.flush()
-        r = subprocess.run(cmd, cwd=stage / "haslam", env=env, stdout=logf, stderr=subprocess.STDOUT)
+        r = subprocess.run(cmd, cwd=REPO / "haslam", env=env, stdout=logf, stderr=subprocess.STDOUT)
         if r.returncode:
             logf.write(f"exit {r.returncode}: the run goes on with the modules there are\n")
     (cd / "modules").mkdir(exist_ok=True)
@@ -295,7 +270,7 @@ def judge(plan, cd, out):
     intent = cd / "in" / "board.haslam_intent.json"
     if intent.exists():
         shutil.copy2(intent, out.with_name("out.haslam_intent.json"))
-    env = haslam_env(REPO, [cd.parents[1], cache_dir()])
+    env = haslam_env([cd.parents[1], cache_dir()])
     ev = cd / "eval.json"
     cmd = [plan["python"], "-m", "haslam.excite.evaluate", str(out), "-o", str(ev), "--project", str(cd / "in")]
     if intent.exists():
@@ -374,7 +349,7 @@ def rank(out_dir, plan):
         code = ("import sys, json\nfrom haslam.intent import objective as OB\n"
                 "S = [json.load(open(p)) for p in sys.argv[1:]]\ncommon = OB.common_terms(S)\n"
                 "print(json.dumps(dict(keys=[list(OB.key(s, common)) for s in S], common=sorted(common))))")
-        r = subprocess.run([plan["python"], "-c", code, *sts], env=haslam_env(REPO), capture_output=True, text=True)
+        r = subprocess.run([plan["python"], "-c", code, *sts], env=haslam_env(), capture_output=True, text=True)
         keys = json.loads(r.stdout.strip().splitlines()[-1]) if not r.returncode else dict(keys=[], common=[])
         if r.returncode:
             log("intent keys failed: " + r.stderr[-800:])
@@ -392,8 +367,8 @@ def rank(out_dir, plan):
     rows.sort(key=key)
     lines = [f"# Max effort ranking: {Path(plan['board']).name}", "",
              f"{len(rows)} candidates; judged on legal, unconnected, new DRC errors (haslam.rank.board_rank), then hard "
-             f"violations and mW_eq on {len(common)} terms every candidate computed. Pins: "
-             + ", ".join(f"{k} {v['branch']}@{v['commit'][:8]}" for k, v in plan["pins"].items()), "",
+             f"violations and mW_eq on {len(common)} terms every candidate computed. Code "
+             f"{plan['code']}, router {plan['router']}.", "",
              "| # | candidate | legal | unconnected | new DRC errors | hard | mW_eq | CPU h | wall h | note |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
