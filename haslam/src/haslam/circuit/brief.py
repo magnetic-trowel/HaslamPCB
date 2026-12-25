@@ -287,7 +287,7 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
              'confidence': round(nr.confidence, 3), 'evidence': evidence_json(nr.evidence, 6)}
         if vb:
             d['volts_belief'] = vb
-        for k in ('interface', 'speed', 'pair', 'edge'):
+        for k in ('interface', 'speed', 'speed_source', 'pair', 'edge'):
             if nr.attrs.get(k):
                 d[k] = nr.attrs[k]
         src = nr.attrs.get('source')

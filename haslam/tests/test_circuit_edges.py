@@ -115,7 +115,7 @@ def test_fast_edge_weight_is_a_setting():
 
 
 def test_mcu_pins_take_their_reset_default_edge_and_say_so():
-    """The netlist cannot tell what slew firmware sets: an STM32 pin is OSPEEDR=00 at reset (DS8626: 100 ns at 50 pF),
+    """The netlist cannot tell what slew firmware sets: an STM32F1 pin is at its slowest setting at reset (125 ns at 50 pF),
     an nRF52 pin standard drive (8 ns at 15 pF), an ESP32 or RP2040 pin an assumed 10 ns; the edge entry and the
     hazard fix say a pin set fast needs review."""
     parts = [IC('U1', 'STM32F103C8T6', 'Package_QFP:LQFP-48_7x7mm_P0.5mm', [('10', 'PA0', 'LONG_A', 'bidirectional'),
@@ -132,7 +132,7 @@ def test_mcu_pins_take_their_reset_default_edge_and_say_so():
     nl = Netlist.from_board(b)
     r = infer_roles(nl)
     got = {n: r.nets[n].attrs['edge'] for n in ('LONG_A', 'LONG_B', 'LONG_C')}
-    assert [got[n]['t_r_ns'] for n in ('LONG_A', 'LONG_B', 'LONG_C')] == [100.0, 8.0, 10.0], got
+    assert [got[n]['t_r_ns'] for n in ('LONG_A', 'LONG_B', 'LONG_C')] == [125.0, 8.0, 10.0], got
     assert all('reset-default' in got[n]['slew'] for n in got)
     assert all(r.nets[n].subrole != 'fast_edge' for n in got)     # slow defaults: no promotion even at 600 mm
     for f in b.footprints:
@@ -145,7 +145,7 @@ def test_mcu_pins_take_their_reset_default_edge_and_say_so():
 
 def test_interface_edge_gives_standard_lanes_an_edge_and_sidebands_none():
     from haslam.circuit.edges import interface_edge
-    assert interface_edge('usb2', 'hs')['t_r_ns'] == 0.5 and not interface_edge('usb2', 'hs')['assumed']
+    assert interface_edge('usb2', 'hs')['t_r_ns'] == 0.3 and not interface_edge('usb2', 'hs')['assumed']
     assert interface_edge('pcie', 'gbps')['assumed'] and interface_edge('pcie', 'gbps')['t_r_ns'] == 0.1
     assert interface_edge('pcie', 'ls') is None           # PERST, CLKREQ: their driver decides
     assert interface_edge('i2c', 'ls') is None and interface_edge(None) is None
@@ -172,3 +172,86 @@ def test_a_net_with_only_shunts_beside_its_driver_has_no_edge():
         assert edge[n]['t_r_ns'] is None and 'no receiver' in edge[n]['judged_by'], (n, edge[n])
     for n in ('LED_R', 'TO_HDR'):
         assert edge[n]['t_r_ns'], (n, edge[n])
+
+
+def _hdr(*nets):
+    return fp('J1', 'Conn', f'Connector_PinHeader_2.54mm:PinHeader_1x0{len(nets) + 1}_P2.54mm_Vertical',
+              [(str(i + 1), n, '', '') for i, n in enumerate(nets)] + [(str(len(nets) + 1), 'GND', '', '')])
+
+
+def _mcu(value, *pins):
+    return IC('U1', value, 'Package_QFP:LQFP-64_10x10mm_P0.5mm',
+              [(str(10 + i), fn, net, 'bidirectional') for i, (fn, net) in enumerate(pins)]
+              + [('1', 'VDD', '+3V3', 'power_in'), ('2', 'VSS', 'GND', 'power_in')])
+
+
+def _infer(*parts):
+    nl = Netlist.from_board(board([*parts, C('C1', '100nF', '+3V3', 'GND')]))
+    return nl, infer_roles(nl)
+
+
+def test_a_bus_on_an_mcu_takes_the_bus_edge_not_the_reset_edge():
+    """An STM32F405 pin at reset speed (100 ns) is limited to 4-8 MHz: it cannot be what drives an SPI or SDIO bus, its
+    clock included. A GPIO keeps the reset edge, and so does a card-detect switch."""
+    nl, r = _infer(_mcu('STM32F405RGT6', ('PA5', 'SPI1_SCK'), ('PA7', 'SPI1_MOSI'), ('PC8', 'SDIO_D0'), ('PC1', 'SD_CD'),
+                        ('PC0', 'RELAY')), _hdr('SPI1_SCK', 'SPI1_MOSI', 'SDIO_D0', 'SD_CD', 'RELAY'))
+    e = {n: r.nets[n].attrs['edge'] for n in ('SPI1_SCK', 'SPI1_MOSI', 'SDIO_D0', 'SD_CD', 'RELAY')}
+    assert [e[n]['t_r_ns'] for n in e] == [2.0, 2.0, 2.0, 100.0, 100.0], e
+    assert e['SPI1_MOSI']['driver_t_r_ns'] == 100.0 and 'slew' not in e['SPI1_MOSI'] and 'slew' in e['RELAY']
+
+
+def test_a_bus_driven_by_fixed_logic_keeps_the_logic_edge():
+    hc = IC('U2', '74HC595', 'Package_SO:SOIC-16_3.9x9.9mm_P1.27mm',
+            [('9', "QH'", 'SPI_MOSI', 'output'), ('16', 'VCC', '+3V3', 'power_in'), ('8', 'GND', 'GND', 'power_in')])
+    _nl, r = _infer(hc, _hdr('SPI_MOSI'))
+    assert r.nets['SPI_MOSI'].attrs['edge']['t_r_ns'] == 6.0
+
+
+def test_a_bare_name_needs_a_part_of_the_interface():
+    """TXD0 is a UART's line as often as an Ethernet MAC's, DIN an LED string's as often as an I2S codec's."""
+    _nl, r = _infer(_mcu('STM32F405RGT6', ('PA9', 'TXD0'), ('PB1', 'DIN')), _hdr('TXD0', 'DIN'))
+    assert [r.nets[n].attrs['edge']['t_r_ns'] for n in ('TXD0', 'DIN')] == [100.0, 100.0]
+    phy = IC('U2', 'LAN8720A', 'Package_DFN_QFN:QFN-24', [('17', 'TXD0', 'TXD0', 'input'), ('9', 'VDDIO', '+3V3', 'power_in')])
+    _nl, r = _infer(_mcu('STM32F405RGT6', ('PA9', 'TXD0')), phy)
+    assert r.nets['TXD0'].attrs['edge']['t_r_ns'] == 1.0 and r.nets['TXD0'].attrs['speed'] == 'medium'      # RMII
+
+
+def test_usb_speed_comes_from_the_parts_on_the_pair():
+    from haslam.physics.return_path import net_edges
+    usb = fp('J1', 'USB_B_Micro', 'Connector_USB:USB_Micro-B_Molex-105017-0001',
+             [('2', 'USB_DM', 'D-', 'bidirectional'), ('3', 'USB_DP', 'D+', 'bidirectional'), ('5', 'GND', 'GND', 'power_in')])
+
+    def speed(*parts):
+        b = board([usb, *parts, C('C1', '100nF', '+3V3', 'GND')])
+        n = build(b)['nets']['USB_DP']
+        e = net_edges(dict(nets=dict(USB_DP=n)))[0]['USB_DP']
+        return n['speed'], e['t_r_ns'], e['assumed']
+    pins = [('PA11', 'USB_DM'), ('PA12', 'USB_DP')]
+    assert speed(_mcu('STM32F405RGT6', *pins)) == ('fs', 4.0, False)
+    # behind series resistors
+    behind = [_mcu('RP2040', ('USB_DM', 'DM_R'), ('USB_DP', 'DP_R')), R('R1', '27', 'USB_DM', 'DM_R'), R('R2', '27', 'USB_DP', 'DP_R')]
+    assert speed(*behind) == ('fs', 4.0, False)
+    assert speed(IC('U3', 'USB3320C', 'Package_DFN_QFN:QFN-32', [('1', 'DM', 'USB_DM', 'bidirectional'), ('2', 'DP', 'USB_DP', 'bidirectional'),
+                                                                 ('3', 'VBUS', 'VBUS', 'power_in')])) == ('hs', 0.3, False)
+    assert speed(IC('U3', 'XYZ123', 'Package_DFN_QFN:QFN-32', [('1', 'DM', 'USB_DM', 'bidirectional'), ('2', 'DP', 'USB_DP', 'bidirectional')])
+                 ) == ('hs', 0.3, True)
+    j2 = fp('J2', 'Conn', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', [('1', 'USB_DM', '', ''), ('2', 'USB_DP', '', '')])
+    assert speed(j2) == ('hs', 0.3, True)
+
+
+def test_a_name_that_is_no_fast_net_gets_no_fast_edge():
+    """A sideband (HDMI_HPD) and a net only its name makes a gigabit lane have their driver's edge, not the lane's."""
+    from haslam.physics.return_path import net_edges
+    parts = [_mcu('RP2040', ('GPIO1', 'HDMI_HPD'), ('GPIO2', 'ROM_BA0')), _hdr('HDMI_HPD', 'ROM_BA0')]
+    e = net_edges(build(board([*parts, C('C1', '100nF', '+3V3', 'GND')])))[0]
+    assert e['HDMI_HPD']['t_r_ns'] == 10.0 and e['ROM_BA0']['t_r_ns'] == 10.0, e
+
+
+def test_slower_members_of_a_fast_family():
+    from haslam.circuit.roles import name_iface
+    assert name_iface('HDMI_AUDIO.SDOUT') == ('i2s', 'medium') and name_iface('HDMI_D0_P') == ('hdmi', 'gbps')
+    assert name_iface('SD_CD') == ('emmc_sd', 'ls') and name_iface('SD_DAT3/CD') == ('emmc_sd', 'medium')
+    ram = IC('U2', 'MT48LC16M16A2', 'Package_SO:TSOP-II-54', [('20', 'BA0', 'SDRAM_BA0', 'input'), ('1', 'VDD', '+3V3', 'power_in')])
+    _nl, r = _infer(_mcu('STM32H743', ('PG4', 'SDRAM_BA0')), ram)
+    a = r.nets['SDRAM_BA0'].attrs
+    assert a['interface'] == 'ddr' and a['speed'] == 'medium' and E.interface_edge('ddr', 'medium')['t_r_ns'] == 1.0

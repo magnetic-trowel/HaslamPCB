@@ -92,7 +92,7 @@ def test_return_within_scales_with_edge_rate():
 
 def test_interface_edge_is_used_when_the_brief_has_none():
     e, unknown = R.net_edges({"nets": {"D+": {"role": "high_speed", "interface": "usb2", "speed": "hs"}}})
-    assert e["D+"]["t_r_ns"] == 0.5 and not unknown
+    assert e["D+"]["t_r_ns"] == 0.3 and not unknown
 
 
 def test_rankscore_refplane_part(monkeypatch, tmp_path):

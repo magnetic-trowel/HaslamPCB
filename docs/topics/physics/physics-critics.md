@@ -135,7 +135,7 @@ Inputs, none guessed from net names:
 |---|---|---|
 | reference copper | KiCad's own zone refill (`route.critical_recheck.fills_of`), ground and rail nets only | saved fills; planes inferred from fill share |
 | reference nets | brief roles `ground`, `rail` (`haslam.circuit.roles`) | name regex |
-| judged nets | every net with an edge: intent `nets.<net>.t_r_s` > driver family (`circuit.edges.net_edge`) > interface (`circuit.edges.interface_edge`); others counted in `summary.unjudged` | "fast" name regex (USB, CAN, SWD, PCIe) |
+| judged nets | every net with an edge: intent `nets.<net>.t_r_s` > the faster applicable of driver family and interface (`circuit.edges.net_edge`) > interface (`circuit.edges.interface_edge`); others counted in `summary.unjudged` | "fast" name regex (USB, CAN, SWD, PCIe) |
 
 Severity: the step a return detour puts on the signal, as a share of its swing,
 
