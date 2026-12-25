@@ -198,6 +198,16 @@ class Records(TestCase):
                 if k['name'].startswith(('SOT-89','SOT-223','DPAK','TO-252','TO-263')):
                     self.assertIn('TAB',k['pins'])
                 self.assertLessEqual({row[0] for row in k.get('lands_mm',[])},set(k['pins']))
+                if set(k['pins'])=={'1','2','3','TAB'}:                        # one piece of metal with the middle lead in every such package
+                    self.assertEqual(k['pins']['TAB'],k['pins']['2'])
+
+    def test_pin_order_by_suffix(self):
+        """Families whose suffix changes the pin order: read on the pin drawing of each sheet."""
+        have = {r['mpn']:r['package']['pins'] for r in RECORDS}
+        for mpn,want in (('AP2114H-3.3TRG1','GND OUT IN OUT'),('AP2114HA-3.3TRG1','IN GND OUT GND'),('AP2204R-3.3TRG1','IN GND OUT GND'),
+                         ('AP2204RA-3.3TRG1','GND IN OUT IN'),('AP2204RB-3.3TRG1','OUT GND IN GND')):
+            with self.subTest(mpn):
+                self.assertEqual(' '.join(have[mpn].values()),want)
 
 
 class Generator(TestCase):

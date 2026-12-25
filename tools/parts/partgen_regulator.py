@@ -1683,19 +1683,19 @@ psrr@1000|{p}|/{sr}/|1|100 mA
 current_short_A|{p}|/50/|0.001|output at ground
 theta_jc_K_W|{p}|/50.9/|1|SOT-223
 '''
-fam(file='C150716',maker='BCD Semiconductor (Diodes Incorporated)',family='AP2114',rev='Rev. 2. 2',tab='OUT',
+fam(file='C150716',maker='BCD Semiconductor (Diodes Incorporated)',family='AP2114',rev='Rev. 2. 2',
  summary='1 A CMOS low-dropout regulator, {out}, 2.5-6 V input, fold-back to 50 mA into a short',
  rows='''vin_V|7|2.5//6.0|1|recommended operating conditions
 vin_abs_max_V|7|//6.5|1|input voltage
 theta_ja_K_W|7|/128/|1|SOT-223
 cout_min_uF|1|/4.7/|1|stable with 4.7 uF ceramic, tantalum or aluminium''',
  gaps=dict(tj_max_C='150 C is the absolute maximum junction temperature (p. 7); the sheet gives an ambient range of -40 to 85 C and no operating junction range'),
- parts=[dict(mpn=f'AP2114{h}-{v}TRG1',v=float(v),pins=pin,pkg=('SOT-223',2,None,RT),
+ parts=[dict(mpn=f'AP2114{h}-{v}TRG1',v=float(v),pins=pin,tab='OUT' if h=='H' else 'GND',pkg=('SOT-223',2,None,RT),
    rows=AP2114.format(p=p,d=d,iq=iq,sr=sr)+f'vout_V|{p}|±1.5%|1|1 to 30 mA',
    figures=[at('ground',14,ix,fr,en,f'AP2114-{v}, TA -40 C; the 25 and 85 C curves lie on it','ground current vs. output current',scale=(1,1))] if ix is not None else [])
-  for h,pin in (('H','GND OUT IN'),('HA','OUT GND IN')) for v,p,d,iq,sr,ix,fr,en in (('1.2',8,'/1200/1300','/60/75',68,0,(1,500),(1.002,295.4)),('1.5',9,'/800/1000','/60/75',68,None,0,0),
+  for h,pin in (('H','GND OUT IN'),('HA','IN GND OUT')) for v,p,d,iq,sr,ix,fr,en in (('1.2',8,'/1200/1300','/60/75',68,0,(1,500),(1.002,295.4)),('1.5',9,'/800/1000','/60/75',68,None,0,0),
    ('1.8',10,'/500/700','/60/75',68,1,(1,400),(1.002,327)),('2.5',11,'/450/750','/60/80',65,2,(1,400),(1.002,327.2)),('3.3',12,'/450/750','/65/90',65,3,(1,500),(1.002,333.5)))],
- notes=['AP2114H has GND, OUT, IN on pins 1 to 3 and OUT on the tab; AP2114HA has OUT, GND, IN and GND on the tab.'])
+ notes=['AP2114H has GND, OUT, IN on pins 1 to 3 and OUT on the tab; AP2114HA has IN, GND, OUT and GND on the tab (figure 2, p. 2).'])
 
 fam(file='C915681',maker='STMicroelectronics',family='L78L',rev='DocID2145 Rev 26',gaps=dict(current_limit_A='internal limiting; the tables give no value'),pins='OUT GND IN',tab='GND',pkg=('SOT-89',4,None,RT),
  summary='100 mA bipolar regulator, {out}, 30 V input, 2 V dropout',
