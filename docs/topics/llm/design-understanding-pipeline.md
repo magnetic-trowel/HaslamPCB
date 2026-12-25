@@ -11,16 +11,16 @@ LLMs are strong on names, documents and code; weak on raw connectivity (2–97%)
 
 D = deterministic, L = LLM, U = user [I].
 
-Status at HEAD (2026-12-03): | Step | In code |
+Status at HEAD (2026-12-24): | Step | In code |
 |---|---|
-| 1 Ingest | from the `.kicad_pcb` only (`haslam.circuit.netlist`; no `.kicad_sch` reader, no hierarchy); JSON brief by `haslam brief` (`haslam.circuit.brief`), no query tools |
-| 2 Part resolution | haslamsynth only: JLCPCB/LCSC search and datasheet fetch (`haslamsynth parts search`, `jlc`, `datasheet`); no IBIS |
+| 1 Ingest | from the `.kicad_pcb` only (`haslam.circuit.netlist`; no hierarchy; a `.kicad_sch` is read only for missing part values, by `haslam.sim --schematic`); JSON brief by `haslam brief` (`haslam.circuit.brief`), no query tools |
+| 2 Part resolution | haslamsynth: JLCPCB/LCSC search and datasheet fetch (`haslamsynth parts search`, `jlc`, `datasheet`); haslam matches parts to its [parts library](../data/parts-library.md) (`haslam.parts`); no IBIS |
 | 3 Layout card | not built; the commanding LLM reads the fetched pages and writes facts with `why`/`source` into `design.py` (`d.haslam.*`) |
 | 4 Net roles | `haslam.circuit.roles` (deterministic layers only) |
 | 5 Blocks | `haslam.circuit.structures` (hand-written rules; no VF2, no LLM-written detectors) |
 | 6 Recipes | no recipe table; structures feed physics terms (`haslam.physics`), not distances |
 | 7 Validate | no review screen; the LLM answers through `haslam.intent.session` (`decide`, `answer`) |
-| 8 Compile | the carrier is a sidecar `<board>.haslam_intent.json` (`haslam.intent/1`: facts, terms, relations), not KiCad classes; no component classes, rule areas or tuning profiles are written; `.kicad_dru` by haslamsynth only (voltage spacing) |
+| 8 Compile | the carrier is a sidecar `<board>.haslam_intent.json` (`haslam.intent/1`: facts, terms, relations), not KiCad classes; no component classes or tuning profiles are written; haslamsynth alone compiles rules (`.kicad_dru`: voltage spacing, creepage, edge clearance, zone connection) and named rule areas (`d.board`) |
 | 9 Verify | KiCad DRC recheck and hazards (`haslam.board_hazards`), relation status (`relation_unmet`), routed physics (`haslam.route.critical_cli physics`); no structural LVS |
 
 1. **Ingest (D):** parse `.kicad_sch`/`.kicad_pro`; part–net–pin graph; expand hierarchy. Capture existing intent (net classes and patterns, directive labels, `Component Class` fields, sheet names, power symbols). Export compact hierarchical JSON + query tools.

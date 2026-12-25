@@ -3,7 +3,7 @@
 Scope: retrieving and reusing human layout fragments (structural retrieval, motif mining, analog-IC reuse and migration) and how much coarse human-derived hints transfer. Not here: relation DSL -> [../llm/interfaces-relations-vs-coordinates.md](../llm/interfaces-relations-vs-coordinates.md); fragment licensing -> [licensing-tiers-and-contamination](licensing-tiers-and-contamination.md); priors -> [measured-priors](measured-priors.md).
 Keys: layout retrieval, NEMESIS, WL hash, motif, CROP, R3SET, gSpan, Wu TCAD'15, max-weight clique, PCB-Migrator, offset constraint graph, hint study, verified growth
 
-No PCB layout-retrieval system is published; the parts exist (sections below) [P]. Coarse hints barely help ([hint study](#how-much-do-coarse-human-derived-constraints-transfer)), so retrieval must transfer **fine-grained relative geometry** [P, third-party]. Workflow-side KiCad primitives (Repeat Layout, multichannel) -> [../workflow/layout-reuse.md](../workflow/layout-reuse.md).
+Status at HEAD (2026-12-24): nothing here is built. No PCB layout-retrieval system is published; the parts exist (sections below) [P]. Coarse hints barely help ([hint study](#how-much-do-coarse-human-derived-constraints-transfer)), so retrieval must transfer **fine-grained relative geometry** [P, third-party]. Workflow-side KiCad primitives (Repeat Layout, multichannel) -> [../workflow/layout-reuse.md](../workflow/layout-reuse.md).
 
 ## Structural retrieval
 

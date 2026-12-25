@@ -50,7 +50,7 @@ Place Footprints 5.0.0 (GPL-2.0, KiCad 10.0–10.1; line, circle or grid); Repli
 - No MCP codebase publishes placement-quality numbers (HPWL, DRC pass rate) on any corpus; no placement benchmark exists ([measured-tool-comparisons.md](measured-tool-comparisons.md#benchmark-plan-for-our-system)) [P].
 
 ## Placement build plan for our system
-Placement is the main build item [I].
+Plan of 2026-10-21; status at HEAD (2026-12-24): haslam has its own placer and scorer ([place-terms](../physics/place-terms.md), `haslam.place`); none of the placers on this page is used in it. Relations are built, rule areas and component classes as LLM output are not.
 - Build the independent scorer first from PRO's MIT weights, fixing known gaps: polygon courtyards, a proven outline, non-ground decap associations, no moves of locked parts. Apply only on strict improvement within a displacement limit [I].
 - Pipeline [I]: (1) LLM produces a floorplan and intent artifacts (rule areas, component classes, DRC, keepouts); (2) seed with Sequential Optimal Packing or human-like priors; (3) refine with FD, SA or analytical methods (Cypress via Bookshelf, or kicad-tools); (4) legalize; (5) generate N diverse candidates, rank the top-k by routing (KRT or a Freerouting pass).
 - Default LLM edit path: small explicit moves [I].

@@ -31,7 +31,7 @@ Keys: division of labour, LLM configures engines construct, no vendor lets an LL
 - **Conference picture:** talk content thin and vendor-led (PCB West 2023 AI panel; DesignCon 2025 JITX; DesignCon 2026 multi-agent SI by Intel, Simbeor and MathWorks; GTC and DAC 2026 Siemens; DAC 2026 DeepPCB booth). Quotes: "multiple possible solutions … The overall control is still with the designer" (Zuken); "Engineers will be more architects, explorers, optimizers" (Circuit Mind). All AI-vs-human comparisons are vendor case studies; most rigorous third-party-style evidence: Sierra's DFM review and PCBWorld-Bench (2-layer boards) [P].
 
 ## Staged design implied for our system
-Adapted from PI §8 [I]:
+Adapted from PI §8 [I], 2026-10; a design reading of the vendors, not our build state ([STATE](../../STATE.md), [brief-to-board](../workflow/brief-to-board.md) for what runs):
 1. **Stage 0, comprehension (LLM + rules).** Parse schematic and netlist; Quilter-style heuristics; LLM recall (datasheet-aware cap-to-pin mapping, USB/Ethernet/DDR recognition, current estimates). Emit KiCad net classes, custom DRC, diff pairs, rooms, proximity constraints. Plain summary; per-item accept or reject; each accepted change = one undoable transaction (Cooper pattern).
 2. **Stage 1, floorplan.** Respect parts locked inside the outline; clustering, anchoring, off-board vs on-board region semantics. LLM proposes rooms and edge assignments; human approves.
 3. **Stage 2, placement.** Classical optimizers with HPWL, crossings and PRC-based terms (decap pin distance, crystal and converter loop size). Generate N diverse placements; **route the top-k to rank**; spend more placement time where routing payoff is large.

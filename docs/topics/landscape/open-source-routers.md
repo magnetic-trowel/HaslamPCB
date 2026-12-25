@@ -38,6 +38,7 @@ Strongest open bulk router: Freerouting, even at v2.1.0 on PCBWorld → [PCBWorl
 
 ## Router choices for our system
 - Bulk routing: the pinned Freerouting fork ([STATE](../../STATE.md#versions)); 2.6.0 is released but not yet compared with it ([freerouting](../routing/freerouting.md#use-in-haslam)); `-mt 1` for final runs, supervised per [../kicad/specctra-freerouting-integration.md](../kicad/specctra-freerouting-integration.md). Evaluate fastroute as a faster drop-in [I].
+- Status at HEAD (2026-12-24): of the routers below only the evaluation of PCBWorld-Engine and an opt-in TraceMaker call exist ([components used](../licensing/reuse-matrix.md#components-used-at-head-2026-12-03)); haslam routes critical nets with its own code (`haslam.route.critical`) and closes the rest with its last mile.
 - Critical nets and repair: PCBWorld-Engine, linked in-process under our GPL licence or kept behind its socket for crash isolation; budget a port to KiCad 10/11 and upstreaming; pours need separate handling [I].
 - Specialized jobs: KRT for fanout, diff pairs, plane repair, time matching. Use tscircuit's capacity mesh as a design reference for fast congestion estimates feeding placement [I].
 - Keep DSN/SES first-class for user-supplied commercial routers [I].
