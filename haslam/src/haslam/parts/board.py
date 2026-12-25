@@ -132,6 +132,23 @@ def forward_V(record,amps=None):
     return typ if lo==hi else [lo,typ,hi]
 
 
+def _outside(record,amps):
+    """What forward_V assumes at a current its record does not reach, for the fact's source; '' where it assumes nothing."""
+    if not amps:
+        return ''
+    at,curve = _IF.search(record['params']['vf_V'].get('cond','')),record.get('curves',{}).get('vf_vs_if')
+    if curve:
+        first,last = curve['points'][0][0],curve['points'][-1][0]
+        if amps>last:
+            return f' ASSUMED: the typical curve ends at {last:.3g} A; its drop there is taken at {amps:.3g} A, which is too low.'
+        return f' ASSUMED: the typical curve starts at {first:.3g} A; its drop there is taken at {amps:.3g} A, which is too high.' if amps<first else ''
+    amp = float(at[1])*(1e-3 if at[2] else 1) if at else None
+    if amp and abs(amps/amp-1)<.01:
+        return ''
+    return f" ASSUMED: no curve; the drop printed at {f'{amp:.3g} A' if amp else 'an unstated current'} is taken at {amps:.3g} A" + \
+        (f", which is too {'low' if amps>amp else 'high'}." if amp else '.')
+
+
 def facts(record,amps=None):
     """{name: number, [lo, hi] or [lo, typ, hi]} for the evaluator; {} when the record holds nothing it reads. amps: the forward current of a
     diode, for its drop."""
@@ -160,8 +177,8 @@ def doubts(record,keys):
     return ' '.join(f"AMBIGUOUS ({a['kind']}): {a['says']} Used: {a['used']}" for a in record.get('ambiguities',[]) if set(a['keys'])&set(keys))
 
 
-def sources(record):
-    """{fact: one line naming the document, the place of the values, and what is ambiguous about them}."""
+def sources(record,amps=None):
+    """{fact: one line naming the document, the place of the values, and what is ambiguous or assumed about them}. amps: as for facts."""
     out = {}
     for name,keys in _sources(record).items():
         p = record['params'][keys[0]]
@@ -169,7 +186,7 @@ def sources(record):
         out[name] = (f"{record['manufacturer']} {record['mpn']} {s['kind']} {s['url']} (" +
                      '; '.join(f"{k} {record['params'][k]['loc']}" for k in keys)+')'+
                      ' AMBIGUOUS (setting): a part on the board sets the clock; this is the range it can be set to.'*(keys==['clock_range_kHz'])+
-                     ' '*bool(d := doubts(record,keys))+d)
+                     ' '*bool(d := doubts(record,keys))+d+(_outside(record,amps) if name=='vf_V' else ''))
     return out
 
 
@@ -182,8 +199,8 @@ def records(root=ROOT):
 
 @lru_cache(maxsize=4)
 def table(root=ROOT):
-    """The board records as ({match, mpn, data, source, sources}, ...). Read once per process: do not change it."""
-    return tuple(dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s)
+    """The board records as ({match, mpn, data, source, sources, record}, ...). Read once per process: do not change it."""
+    return tuple(dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s,record=r)
                  for r in records(root).values() if (d := facts(r)) for s in (sources(r),))
 
 
@@ -229,7 +246,7 @@ def full(text):
 @lru_cache(maxsize=512)
 def _read(path,amps=None):
     r = library.load(path)
-    return r['mpn'],facts(r,amps),sources(r)
+    return r['mpn'],facts(r,amps),sources(r,amps)
 
 
 def _join(values):
@@ -243,6 +260,8 @@ def _join(values):
 def lookup(text,best,amps=None):
     """{fact: (value, source)} for a board's text; `best` is the entry of table() that names the text best, or None. amps: the forward current of
     a diode, for its drop (a board record has the printed one only)."""
+    if amps and best and 'vf_V' in best['data']:
+        best = dict(best,data=facts(best['record'],amps),sources=sources(best['record'],amps))
     paths,exact,word = full(text)
     out = {}
     if exact:
@@ -264,7 +283,8 @@ def lookup(text,best,amps=None):
                 out[k] = (have[0][1],have[0][2]+f' The board text says only {word}.')
             else:
                 out[k] = (_join([x for _,x,_ in have]),'AMBIGUOUS (variant): the board text names a family, not one part; range over '+
-                          ', '.join(f'{m} {x}' for m,x,_ in have)+'. '+have[0][2])
+                          ', '.join(f'{m} {x}' for m,x,_ in have)+'. '+have[0][2]+
+                          ''.join(f' {m}: {s[s.index("ASSUMED"):]}' for m,_,s in have[1:] if 'ASSUMED' in s))
     for k,v in (best['data'] if best else {}).items():
         out.setdefault(k,(v,best['sources'][k]))
     if 'I_out_max_A' in out:

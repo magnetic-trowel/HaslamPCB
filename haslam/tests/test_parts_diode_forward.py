@@ -63,3 +63,21 @@ def test_the_current_is_the_cells_inductor_current_and_what_the_rail_draws(monke
     pl, bd, cv = _plan()
     monkeypatch.setattr(DC, "injections", lambda dcp, cv: {"D2.1": .7, "D2.2": -.7})
     assert H.rectified_A(bd, pl, cv) == {"D1": 2., "D2": .7}
+
+
+def test_a_drop_read_where_the_record_does_not_reach_says_so():
+    """Above the end of its curve the drop read is too low: the reader of the ledger must see that it is assumed."""
+    src = lambda text, i=None: lookup(text, i)["vf_V"][3]
+    first, last = (library.load(library.ROOT / "diode" / "B340A-13-F.json")["curves"]["vf_vs_if"]["points"][k][0] for k in (0, -1))
+    assert not any("ASSUMED" in src("B340A D_SMA", i) for i in (None, first, 1., last))
+    above, below = src("B340A D_SMA", 2 * last), src("B340A D_SMA", first / 2)
+    assert f"ends at {last:.3g} A; its drop there is taken at {2 * last:.3g} A, which is too low" in above and "which is too high" in below
+    assert lookup("B340A D_SMA", 2 * last)["vf_V"][0] == lookup("B340A D_SMA", last)["vf_V"][0]          # and that is what is done
+    # a board record: a printed drop and no curve
+    assert "ASSUMED: no curve" in src("MBR0540", 2.) and "too low" in src("MBR0540", 2.) and "ASSUMED" not in src("MBR0540")
+    # a family: whichever member does not reach the current is named
+    got = src("1N4148W", .5)
+    assert "AMBIGUOUS" in got and got.count("ASSUMED") >= 1
+    pl, bd, _ = _plan()
+    p = next(p for p in H.params(bd, pl, {}, {}, {"D1": "B340A"}, {"D1": 2 * last}) if p.name == "V_f_V")
+    assert "ASSUMED" in p.basis

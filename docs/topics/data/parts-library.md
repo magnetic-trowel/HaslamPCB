@@ -125,7 +125,7 @@ Classes: those of the full records and `driver` (any chip that drives motors or 
 | `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `switch_low_side_mohm` (a boost: low side first, its high side is the rectifier); MOSFETs `rds_on_mohm` with `rds_on_10V_mohm` | same |
 | `c_sw_F` | `coss_pF` | same |
 | `cj_F` | `cj_pF` of a diode and its `cj_vs_vr` from 1 V | same |
-| `vf_V` | `vf_V` of a diode and its `vf_vs_if` curves from 25 °C up, at the forward current it carries in the circuit (`board.forward_V`) | [lowest warm curve, typical at 25 °C, printed maximum] |
+| `vf_V` | `vf_V` of a diode and its `vf_vs_if` curves from 25 °C up, at the forward current it carries in the circuit (`board.forward_V`) | [lowest warm curve, typical at 25 °C, printed maximum]; outside the curve its end point, and the source says ASSUMED |
 | `v_sw_max_V` | `sw_abs_max_V` | the upper limit |
 | `I_out_max_A`, `I_d_max_A`, `I_f_max_A` | `iout_max_A`, `id_A`, `if_avg_A` | typ, else max, else min |
 | `I_sw_max_A` | `current_limit_A` of a converter with its switch inside; only where no output current is rated | min, else typ, else max. It bounds the inductor current; the output current follows by the topology's duty |
