@@ -379,3 +379,22 @@ def test_a_lane_necks_to_the_legal_minimum_where_its_class_width_does_not_fit(tm
     clr = C.net_clearance(b, BST)
     assert E.walled(b, _ring(gap=0.15 + 2 * clr + 0.1), info, R, grid=0.025) == []        # necked, it fits
     assert E.walled(b, _ring(gap=0.15 + 2 * clr - 0.1), info, R, grid=0.025) != []        # narrower than the neck
+
+
+def test_a_back_side_stage_is_written_front_side_up_and_held_on_its_own_side(tmp_path):
+    """The module is in the anchor's frame, front side up: its coordinates are mirrored for a back-side anchor, so
+    are its layers. Written with the board's own layer names, haslam.module.plan flipped them a second time and a
+    back-side stage's copper was held on the far side from its parts."""
+    from haslam import module as M
+    from haslam.stage import macro
+    p = write_board(tmp_path / "b", back=("U1", "C1", "C2", "L1", "C6"), extra=(CBOOT,))
+    q = p.with_name("t.kicad_pcb")
+    append_items(p, q, tracks=[("GND", "B.Cu", 0.25, (118.0, 108.0), (120.0, 108.0), new_uuid(), False)])
+    q.replace(p)
+    b = load(p)
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    m = macro.export(str(p), cell, margin=1.5)
+    (t,) = m["tracks"]
+    assert t["layer"] == "F.Cu"                           # the anchor's own side, named as the front
+    plan = M.plan(b, m, "U1")
+    assert {tr["layer"] for tr in plan["tracks"] if tr["net"] == "GND"} == {"B.Cu"}
