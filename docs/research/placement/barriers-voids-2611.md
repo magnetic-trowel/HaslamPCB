@@ -5,11 +5,9 @@
 Scope: E104, E105: keeping parts and nets off barriers the router cannot cross. Not here: the region scan method -> stage 1.
 Keys: barrier split, fit_split, barrier-fit-ab, region capacity, true region split, voids, slots, HV keepout, rule area, barrier_split, barrier_net_weight, haslam.place.barriers, barrier-ab, E104, E105
 
-**Status:** `barrier-weight-ab2` done: `barrier_net_weight` stays 1 (undecided: opens ratio 0.979, 95 % CI 0.926-1.045). `barrier-split-ab2` done: `barrier_split=1` not adopted (legality guard). `barrier_split=2` (fit probe) pre-registered as `barrier-fit-ab` ([PLAN](https://github.com/magnetic-trowel/HaslamPCB/blob/8c30deedd782474dcda32cc20dcfc0a8cd020405/tools/haslamres/experiments/barrier-fit-ab/PLAN.md)); results pending.
+**Status:** worked: `barrier_split` 2 (split with a fit probe) is the default. `barrier_split` 1 not adopted (legality guard); `barrier_net_weight` stays 1 (undecided: opens ratio 0.979 [0.926, 1.045]).
 
-**Branch:** `place-barrier-moves`, first commit [db300d4](https://github.com/magnetic-trowel/HaslamPCB/commit/db300d480027797c7209c9e781056136ab2006dc) (2026-11-08), last [8c30dee](https://github.com/magnetic-trowel/HaslamPCB/commit/8c30deedd782474dcda32cc20dcfc0a8cd020405) (2026-11-14). The code, plans and scripts named here are at [8c30dee](https://github.com/magnetic-trowel/HaslamPCB/tree/8c30deedd782474dcda32cc20dcfc0a8cd020405), not on main.
-
-Status at HEAD (2026-12-03): `barrier_split` 2 (fit probe, `fit_split`) is the default on main (`haslam/src/haslam/place/barriers.py`, `haslam.route.constraints.DEFAULTS`): barrier-fit2-ab-m6 cut per-attempt opens 28 % [−42, −13] on 46 split boards with every guard holding ([RESULT-m6.md](../../../tools/haslamres/experiments/barrier-fit-ab/RESULT-m6.md)). `barrier_net_weight` stays 1.
+**Branch:** `place-barrier-moves`, first commit [db300d4](https://github.com/magnetic-trowel/HaslamPCB/commit/db300d480027797c7209c9e781056136ab2006dc) (2026-11-08), last [8c30dee](https://github.com/magnetic-trowel/HaslamPCB/commit/8c30deedd782474dcda32cc20dcfc0a8cd020405) (2026-11-14). Plans and scripts named here are at [8c30dee](https://github.com/magnetic-trowel/HaslamPCB/tree/8c30deedd782474dcda32cc20dcfc0a8cd020405); the module is on main.
 
 ## Mechanism
 `haslam.place.barriers.true_split` takes the outline less board-level rule areas that forbid tracks on every copper layer, drops pieces under 2% of the board, and when several regions remain assigns each part: anchored parts by their pads, movable parts by label propagation over signal nets, then power nets, then by area. Each region is then placed on its own with its own outline and only its parts, so a part cannot land across a split. `barrier_net_weight` multiplies the weight of nets whose seed MST edges cross a void or all-copper keepout on one-region boards.
@@ -47,5 +45,13 @@ Placement-only reruns of the split on the prepared task inputs (ab2 code) and th
 
 So the fix is a real fit test, not fewer moves: `fit_split` (`barrier_split=2`) probes each region with the placer's seed and legalizer, moves the parts a region finds no spot for to the region they are most tied to, probes again, and places the board whole if a region still cannot hold its parts. On len42 audiout it moves 4 parts in 2 rounds, cuts signal nets across regions 33 -> 22 and the placement is legal.
 
+## Results: barrier_split=2 (barrier-fit2-ab-m6, 2026-11-20)
+46 true-split boards, k = 1, haslam c71761c4 ([full read](../../../tools/haslamres/experiments/barrier-fit-ab/RESULT-m6.md)):
+
+- Per-attempt opens −28.2 % [−42.2, −13.1] (26 boards lower, 15 higher); clean boards 3 → 8; `legal` 31 in both arms, no flips; DRC errors 1,084 → 1,027.
+- **Where it gains (post hoc):** on 31 boards with no signal net across regions −38.9 % [−54.9, −20.9]; on 15 with one, +0.2 % [−12.1, +14.0]. The len42 panel pairs (4 to 23 cross nets) lose on 5 of 6 boards.
+- Canary (10 big boards): opens 5,546 against 5,512; 9 placements identical.
+
 ## Open questions
-`barrier_split=2`: results of `barrier-fit-ab` on 120 (up to 211) fresh true-split boards.
+- A gate that splits only when no signal net crosses regions: suggested by the split above, not tested.
+- The one board that lost legality on both earlier builds (fabriziotappero esp32-li-ion) was not run on this one.

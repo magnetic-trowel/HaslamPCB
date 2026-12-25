@@ -58,6 +58,13 @@ Order: Level C courtyards come before body relaxation, because a relaxed body ca
 
 **Bodies** (`Problem.relax_bodies`, option `relax_bodies`). A footprint without a courtyard occupies its body (the box of its fab drawing and pads). `relax_bodies` frees through-hole ones to their pads, on the grounds that "KiCad does not check bodies". It used to run up front on any board over 95% utilization and as the last escalation step. On merit-500 the 95% trigger fires on 64 of 499 boards, 52 of them with parts to relax; the escalation fired on 6 of 145 joint-loop boards, and in 3 of them haslam's output then had a USB receptacle over 0402 parts, overlapping axial resistors, and a USB-C receptacle over diodes and a button, none of which the human layout has. A body on the board cannot share space; only a part standing off on headers can, and haslam cannot tell which. So the up-front trigger is gone: `relax_bodies` is `escalate` by default, relaxing only when legalization fails; `off` never relaxes and `auto` is the old behaviour. The decide-ab tier-1 A/B (52 dense boards, k=2) chose `escalate` over `off`: same legal rate (0.27 vs 0.25), and `off` cost 10 pp of probe completion (0.82 to 0.72) and left as many boards with shorts. Escalate was within 2 pp of the old behaviour. Every relaxed part gets a hazard: `body_overlap` (block) when its body ends over another part at the final poses, else `body_relaxed` (info).
 
+**Added 2026-12** (merged on main, each with tests; no benchmark run of their own):
+- Margin-layer shapes are board edges for copper, as in KiCad's DRC (#271, `Problem.margin_edges`).
+- A part boxed in by parts at least as big is placed with them in one CP-SAT model (#230); before, one board ended with a module left on another part's courtyard on 1 seed of 6.
+- Drilled pads and via sites keep off inner-layer copper (#286).
+- `own` rectangles cover courtyard and pads, antenna parts included; a part placed into an antenna's free space gives the `antenna_space_changed` hazard (#277).
+- The grid overlap test is a sweep, not all pairs (#279): the same result without quadratic memory (a board with 77,165 rectangles had asked for 44 GiB).
+
 ## What we tried
 
 Split-C placement sweeps across versions (`csweep.py`, 600 s, seed 0), the human gate on all 112 boards, silk A/B on the 5 projects that make silk an error, label precision on the 91 tasks that carry board silk text.

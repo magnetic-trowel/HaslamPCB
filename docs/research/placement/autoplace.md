@@ -1,9 +1,9 @@
 # autoplace: annealing placer with the router and DRC in the loop
 
-Scope: defensive publication of autoplace, a rectangle placer with five arms (rand, greedy, sa, sa-best, sa-loop), its cost, legalizer, 14-board results and a provisional larger sample. Not here: haslam-router variant and speed-ups -> [autoplace with haslam router](autoplace-haslam-router.md).
+Scope: defensive publication of autoplace, a rectangle placer with five arms (rand, greedy, sa, sa-best, sa-loop), its cost, legalizer, 14-board results and a 145-board sample. Not here: haslam-router variant and speed-ups -> [autoplace with haslam router](autoplace-haslam-router.md).
 Keys: autoplace, kicad_helper.py, place.py, escape halo, fill factor, POWER_RE, ratsnest MST crossings, w_x, rand, greedy, sa, sa-best, sa-loop, repair rounds, blamed parts, successive halving S6, place_route_loop, legalizer meshgrid, starved_thermal, solder_mask_bridge, place-smoke-14.txt, score v5
 
-**Status:** partial. Router-in-the-loop repair (`sa-loop`) worked on a 14-board smoke suite; on a larger provisional sample it was much weaker and did not scale to big boards.
+**Status:** partial. Router-in-the-loop repair (`sa-loop`) worked on a 14-board smoke suite; on 145 merit boards it was much weaker and did not scale to big boards.
 **First published:** 2026-10-22, commit [3267001](https://github.com/magnetic-trowel/HaslamPCB/commit/32670011f0a3941edfef9629ad6f39fac20f27be) on branch `autoplace-experiments`; results [b3b0896](https://github.com/magnetic-trowel/HaslamPCB/commit/b3b08961f8e26555827730f2306c677073d0fca4).
 
 A rectangle placer for haslambench place tasks with five arms: random, greedy, simulated annealing (SA), best-of-N SA picked by routing + DRC, and SA followed by repair rounds that re-anneal only the parts a router and KiCad DRC blame. On 14 small 2-layer boards the repair loop routed clean on 14/14, the same as the human placements, against 9/14 for plain SA. The deciding change was to close the loop on KiCad DRC, not only on connectivity.
@@ -59,7 +59,7 @@ v3 counts include a printed-coil bug (below) that caused 64 copper-edge errors a
 
 How the loop spent its effort (in-loop unrouted/errors per probe, `*` = kept): a 34-part LED-matrix board 2/1 → 0/0\*; a 75 %-fill board with eight 13 mm jacks 0/1 → 0/3 → 0/3 → 0/0\* in 825 s, where `sa-best`'s six seeds never got clean; 9 of 14 boards were clean on the first probe.
 
-**Provisional, larger sample** (not from a written-up experiment; from the haslamres results index, experiment `merit-500` plus `merit-smoke`, method `autoplace sa-loop` at `b3b0896`, evaluator `98dc632c1679`, queried 2026-10-27): 145 runs, 36 produced no output (the Python SA did not finish within budget on larger boards), 109 scored, 105 legal, **19/105 probe-clean**, mean probe completion 0.867 over the legal ones. Freerouting 2.5.0 on the human placements of the same 109 boards (experiment `fr-baseline`): 15 clean. Different routing budgets, so not a matched comparison. This method was superseded by the `--router haslam` variant ([autoplace-haslam-router.md](autoplace-haslam-router.md)).
+**Larger sample** (experiment `merit-500`, 2026-10, `autoplace sa-loop` at `b3b0896`, score v7, DRC evaluator `98dc632c1679`, k = 1): 145 boards, cp1 0.131, completion 0.628 counting runs without output as 0; 36 runs without output (the Python SA did not finish within budget on larger boards). Freerouting 2.5.0 on the human placements was clean on 15 of the 109 boards autoplace finished, autoplace on 19; the routing budgets differ, so not a matched comparison. Superseded by the `--router haslam` variant ([autoplace-haslam-router.md](autoplace-haslam-router.md)).
 
 ## Verdict
 
@@ -71,7 +71,7 @@ How the loop spent its effort (in-loop unrouted/errors per probe, `*` = kept): a
   - copper graphics inside a footprint (a 560 µH printed coil on an RFID board) belong to its rectangle (`e63bd23`);
   - packing courtyard-to-courtyard starves thermal spokes: keep a 0.2 mm halo floor (`4b4fba0`);
   - at ≥ 75 % fill the halo must shrink to the floor or the legalizer can't fit the parts.
-- **Caveats:** one seed; 14 easy boards chosen because Freerouting routes their human placement; the loop optimizes against the same router family that scores it (4 vs 10 passes); no mechanical intent (mounting holes and edge connectors move; overhanging connectors are pulled on-board); no regularity (LED/switch grids scatter). On the provisional larger sample the method lost most of its advantage and timed out on big boards (~1,000 SA moves/s in Python).
+- **Caveats:** one seed; 14 easy boards chosen because Freerouting routes their human placement; the loop optimizes against the same router family that scores it (4 vs 10 passes); no mechanical intent (mounting holes and edge connectors move; overhanging connectors are pulled on-board); no regularity (LED/switch grids scatter). On the 145-board sample the method lost most of its advantage and timed out on big boards (~1,000 SA moves/s in Python).
 - **Left to do:** k ≥ 3 seeds; a second probe to test transfer (kill if Spearman < 0.5 between inner and outer probe); a compute-matched best-of-N control (the v3 seeds-0–2 oracle is 11/14); harder suites (4-layer, 50–150 parts, boards Freerouting cannot route as designed); mechanical anchors; report `starved_thermal` separately; a compiled cost kernel.
 
 ## Code

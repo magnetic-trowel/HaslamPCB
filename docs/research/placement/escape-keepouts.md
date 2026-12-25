@@ -67,7 +67,7 @@ every part shares GND, that hid the unrelated ones. The classes above are the co
 
 ## How the placer keeps a band
 
-`escape_band` (default 1):
+`escape_band` (default 0 since the A/B below):
 
 - **1, soft:** an annealer term on the soft-overlap machinery that silk and routing channels use
   (`haslam.place.exact.soft_grid`). Package k's band rectangles are class 2 + k sources; every part on its side
@@ -98,7 +98,7 @@ each; unrelated and own-part area in the full-depth bands, mm² per seed:
 | sdi-mipi, own parts | 63 | 64, 57 | 53, 46 | 55, 56 | 0, 0 |
 
 The soft term roughly halves the unrelated area and keeps the package's own parts as close as the humans
-do; a weight of 4 is no better than 1 (within seed noise), so 1 stays the default. The hard band empties
+do; a weight of 4 is no better than 1 (within seed noise), so the weight stays 1. The hard band empties
 the bands of the package's own parts too. No arm dropped its bands for legality. Placement time: off and
 soft w=1 within 3 % of each other, hard up to 10 % and soft w=4 up to 24 % slower (gecko5education). haslam suite: 613 passed, 1 failed (the known flaky
 `test_router_killed_at_its_deadline_still_yields_a_board`).
@@ -128,7 +128,7 @@ Why, from four board studies (polarfire-som, nekoink, sdi-mipi, gecko5education)
 - What does limit them: the router on deep ball-grid rings (75-80 % of sdi-mipi's opens, also on the human
   placement), fixed copper zones the placer ignored (power pads off their planes: polarfire 148-221 of 469
   vs the human's 404), scattered arrays (gecko5's 120-LED matrix: ~165 opens), and Freerouting's time on
-  big boards. Those are what the next experiments target (zone-aware placement, `zone-ab`).
+  big boards. Zone-aware placement ([`zone-ab`](zone-aware-placement.md)) and [array macros](array-macros-2611.md) were tried next; neither reduced opens.
 - Hard bands do not fit dense boards: at 76 % courtyard utilisation the legaliser moves parts 1,713 mm
   (off: 717 mm) and the placer then drops the bands, keeping the worse spread.
 - The restart wrapper read KiCad's capped DRC list (499) as the open count, so on the big boards its

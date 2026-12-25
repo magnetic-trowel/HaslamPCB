@@ -45,7 +45,7 @@ ab33, v5, seed 0; length over the 21 boards every run completed ([pnr_mcts/RESUL
 - No clean-rate gain: failures there come from engine gaps (pad clearance, thermal spokes, silkscreen); beam's denser boards add `silk_overlap` (52 vs 28).
 - **mcts: did not work at this budget.** Best dev6 completion, but dense boards allow only 8–10 rollouts per part; the first version (committing on rollout value) lost to greedy on paw3395. Trails beam on legality and physics at ~1.6× the wall time.
 - Not done: beam over 3 seeds vs grow_phys / anneal_phys; branching on which part goes next.
-- Merit arm: `beam --opt phys_w=2`; `mcts` is not ([merit list](README.md#merit-list)).
+- Merit arm, pruned before it finished: `beam --opt phys_w=2`; `mcts` never selected ([merit list](README.md#merit-list)).
 
 ## Code
 
