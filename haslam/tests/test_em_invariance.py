@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The raster may not see how copper lies on its grid: the same copper as drawn, turned and shifted by half a cell has the
-same inductance and resistance, at the closed forms' values. And measured coils."""
+same inductance, resistance and capacitance, at the closed forms' values. And measured coils."""
 import numpy as np
 import pytest
 from shapely.affinity import rotate
@@ -10,6 +10,7 @@ from shapely.geometry import LineString, box
 from haslam import materials as MAT
 from haslam.em import solve as ES
 from haslam.em.mesh import Layer, Mesh
+from haslam.em.static import Electrostatic, Stack
 
 T = 0.035
 PLACES = [(0.0, 0.0), (0.0, 0.5), (26.565, 0.0), (45.0, 0.5)]          # degrees, shift in cells
@@ -20,6 +21,15 @@ def _hj(w, h):
     u = w / h
     fu = 6 + (2 * np.pi - 6) * np.exp(-(30.666 / u) ** 0.7528)
     return 0.2 * np.log(fu / u + np.sqrt(1 + 4 / u ** 2))
+
+
+def _hj_C(w, h, er):
+    """The same strip on a dielectric: C in pF/mm."""
+    u = w / h
+    a = 1 + np.log((u ** 4 + (u / 52) ** 2) / (u ** 4 + 0.432)) / 49 + np.log(1 + (u / 18.1) ** 3) / 18.7
+    b = 0.564 * ((er - 0.9) / (er + 3)) ** 0.053
+    ee = (er + 1) / 2 + (er - 1) / 2 * (1 + 10 / u) ** (-a * b)
+    return ee / (299792458.0 ** 2 * _hj(w, h) * 1e-6) * 1e9
 
 
 def _track(m, l, a, b, w):
@@ -81,6 +91,18 @@ def test_dc_resistance_does_not_depend_on_the_grid(w):
     for q in PLACES:
         got.append((R(20, q) - R(10, q)) / (10 * MAT.RHO_CU_OHM_MM / (w * T)))
     assert 0.95 < min(got) and max(got) < 1.05, got
+
+
+@pytest.mark.parametrize("w", [0.25, 0.5, 0.7, 0.76, 1.0])
+def test_capacitance_sees_the_tracks_width(w):
+    """A track under 3 cells was one cell wide to the field: 0.7 mm had the capacitance of 0.25 mm (0.43 x)."""
+    def C(n, ang):
+        m, _, _ = _over_plane(w, 0.2, 0.25, n, (ang, 0.5), 3.0)
+        es = Electrostatic(m, Stack([0, 0.2e-3], [4.5]), [0.2e-3, 0.0])
+        return es.capacitance(["S"])[0]["S"]["S"] * 1e12
+    got = [(C(16, ang) - C(8, ang)) / 8 / _hj_C(w, 0.2, 4.5) for ang in (0.0, 45.0)]
+    assert 0.75 < min(got) and max(got) < 1.1, got
+    assert max(got) / min(got) < 1.14, got
 
 
 def test_a_thin_slot_in_the_plane_is_there():
