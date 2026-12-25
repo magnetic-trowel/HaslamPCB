@@ -17,6 +17,11 @@ zone of the net there, or the reference pour the finish stage will draw (haslam.
 plated holes of its own (a footprint that brings its vias) or with vias already in it keeps those, and gets an array only
 when they are fewer than the pad needs.
 
+Human practice agrees with that choice. On 299 random corpus boards the ground pads of 4 mm2 and more that the leads
+surround have vias or holes in 79 of 118 cases; without the 30 whose footprint brings the holes, 49 of 88 (32 of 45 on
+four layers, 17 of 43 on two), median pitch 1.19 mm, commonest drill 0.3 mm. A tab beside the leads (SOT-89, SOT-223, 4-8 mm2)
+has none in 59 of 59: its vias stand next to it, and it is left alone here.
+
 How many.
 - Pitch 1.0 mm (setting thermal_via_pitch), the pitch the sources agree on: TI SLUA271C section 3.4.1 ("approximately
   1,0 mm", drill "0,3 mm ... as a starting point, but a smaller via offers less risk of solder volume loss"), JLCPCB's
