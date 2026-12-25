@@ -617,3 +617,53 @@ def test_a_held_part_without_a_courtyard_is_not_held_with_its_pad_on_a_neighbour
     assert any(f"{other.ref}.{p.number} on a held" in w for w in SI.conflicts(b, plan))
     far = dict(plan, moves={held.uuid: (held.x, held.y, held.rot, held.side)})        # where it stands: no conflict
     assert not any("on a held" in w for w in SI.conflicts(b, far))
+
+
+def _two_pads(gap, shape="rect", dy=0.0, size=1.0, **pad):
+    """Held part A with one pad at (10, 10), part B's pad `gap` mm to its right edge to edge (and `dy` up), clearance
+    0.15, neither drawing a courtyard; `pad`: fields of A's pad."""
+    from place_terms_fixtures import board, fp
+    a = fp("A", "IC", [("1", "N1", 0, 0, size, size)], 10.0, 10.0)
+    c = fp("B", "IC", [("1", "N2", 0, 0, size, size)], 10.0 + size + gap, 10.0 + dy)
+    for f in (a, c):
+        f.courtyard, f.body = [], []
+        for q in f.pads:
+            q.shape, q.x, q.y = shape, f.x, f.y
+    for k, v in pad.items():
+        setattr(a.pads[0], k, v)
+    return board([a, c], size=(40.0, 30.0), layers=2, planes=())
+
+
+HELD_A = dict(moves={"uuid-A": (10.0, 10.0, 0.0, "F")}, zones=[], vias=[])
+
+
+def test_a_pad_at_exactly_the_clearance_of_a_held_pad_is_legal():
+    """KiCad and the placer accept a gap equal to the rule (up to the board's arc approximation error): refused here,
+    the placer is asked to move a part it finds legal."""
+    assert SI.conflicts(_two_pads(0.15), HELD_A) == []
+    assert SI.conflicts(_two_pads(0.146), HELD_A) == []                  # within max_error (0.005), as the placer's check
+    assert SI.conflicts(_two_pads(0.14), HELD_A) == ["B.1 on a held N1 pad"]
+
+
+def test_held_pads_are_compared_in_their_real_shape():
+    """Round pads 0.172 mm apart were refused as their bounding squares; a custom pad's copper beyond its anchor was not
+    seen at all."""
+    from shapely.geometry import box
+    assert SI.conflicts(_two_pads(-0.25, shape="circle", dy=0.9), HELD_A) == []
+    assert SI.conflicts(_two_pads(-0.25, shape="circle", dy=0.8), HELD_A) != []
+    wide = dict(shape="custom", outline=box(-0.5, -0.5, 1.4, 0.5))       # reaches 0.9 mm past its 1 mm anchor
+    assert SI.conflicts(_two_pads(1.0), HELD_A) == []
+    assert SI.conflicts(_two_pads(1.0, **wide), HELD_A) == ["B.1 on a held N1 pad"]
+
+
+def test_a_pads_own_clearance_counts_against_a_held_pad():
+    assert SI.conflicts(_two_pads(0.3, clearance=0.4), HELD_A) == ["B.1 on a held N1 pad"]
+
+
+def test_a_held_pad_on_a_locked_parts_pad_cannot_be_cleared():
+    """_locked_conflict read only courtyards and held copper: a pose with a held pad on a locked neighbour's was kept as
+    if placing the other parts again could clear it."""
+    b = _two_pads(0.05)
+    assert SI._locked_conflict(b, HELD_A) == []
+    b.footprints[1].locked = True
+    assert SI._locked_conflict(b, HELD_A) == ["B"]

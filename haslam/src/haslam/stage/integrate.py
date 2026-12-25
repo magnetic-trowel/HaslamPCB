@@ -220,6 +220,7 @@ def conflicts(board, plan, exclude=()):
     (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a held pad or via."""
     from shapely.geometry import Point, Polygon
     from haslam.board import transform as T
+    from haslam.place.legalize import pad_shape
     from haslam.route.critical_recheck import pad_poly
     cu = list(board.stackup.copper) if board.stackup and board.stackup.copper else ["F.Cu", "B.Cu"]
     held = {u for u in plan["moves"]}
@@ -233,9 +234,13 @@ def conflicts(board, plan, exclude=()):
                 held_cy.append((s0, Polygon(piece.exterior)))
     zones = [(z["layer"], Polygon(z["outline"], z.get("holes") or []).buffer(0)) for z in plan["zones"]]
     why = []
+    from haslam.stage.copper import net_clearance
     from haslam.stage.resources import clearance
     # fixed copper (zone fills keep their clearance from it; held vias and pads do not move off it)
     pads, held_pads = [], []
+    # the placer's tolerance (haslam.place.exact: KiCad's arc approximation error): a gap equal to the rule is legal, and
+    # the hold never asks the placer to move a part it finds legal
+    tol = max(1e-4, float(getattr(board.rules, "max_error", 0.0) or 0.0))
     for f in board.footprints:
         if f.uuid in held:
             x0, y0, r0, s0 = plan["moves"][f.uuid]
@@ -243,11 +248,8 @@ def conflicts(board, plan, exclude=()):
                 if q.net:
                     pads.append((q.net, _poly_layers(q, cu), Point(*T.to_board(q.lx, q.ly, x0, y0, r0, s0)).buffer(
                         max(q.size) / 2)))
-                w, h = q.size
-                corners = [T.rotate(u, v, q.lrot or 0.0) for u, v in ((-w / 2, -h / 2), (w / 2, -h / 2),
-                                                                      (w / 2, h / 2), (-w / 2, h / 2))]
-                g = Polygon([T.to_board(q.lx + u, q.ly + v, x0, y0, r0, s0) for u, v in corners])
-                held_pads.append((q.net, set(_poly_layers(q, cu)), g, g.bounds))
+                g = T.place_geom(pad_shape(q), x0, y0, r0, s0)
+                held_pads.append((q, _poly_layers(q, cu), g, g.bounds))
     for n, l, g in fixed_copper(board, exclude):
         for pn, pl, pg in pads:
             if pn != n and l in pl and pg.distance(g) < clearance(board, n):
@@ -286,12 +288,12 @@ def conflicts(board, plan, exclude=()):
             if any(l in ls and over(pb, gb) and pp.intersects(g) for l, g, gb in zb):
                 hit = f"{f.ref}.{p.number} on held copper"
                 break
-            for n, hl, g, gb in held_pads:
-                if n == p.net or not hl.intersection(ls):
+            for q, hl, g, gb in held_pads:
+                if (q.net and q.net == p.net) or not hl.intersection(ls):
                     continue
-                c = max(clearance(board, n), clearance(board, p.net))
-                if over(pb, (gb[0] - c, gb[1] - c, gb[2] + c, gb[3] + c)) and pp.distance(g) < c + 1e-6:
-                    hit = f"{f.ref}.{p.number} on a held {n or 'unconnected'} pad"
+                c = max(net_clearance(board, q.net), net_clearance(board, p.net), q.clearance or 0.0, p.clearance or 0.0)
+                if over(pb, (gb[0] - c, gb[1] - c, gb[2] + c, gb[3] + c)) and pp.distance(g) < c - tol:
+                    hit = f"{f.ref}.{p.number} on a held {q.net or 'unconnected'} pad"
                     break
             if hit:
                 break
@@ -1339,13 +1341,13 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
 def _locked_conflict(board, plan_, immovable=(), why=None):
     """The parts placement will not move (locked, or in `immovable`) that are in the held stage's way, as conflicts()
     judges every other part: its courtyard over a held part's on its side, or one of its pads on the stage's copper
-    on its layer. [ref]. (A courtyard merely over the stage's copper is no conflict: a pour floods around a part.)"""
+    on its layer or too near a held part's pad. [ref]. (A courtyard merely over the stage's copper is no conflict: a pour floods around a part.)"""
     held = set(plan_["moves"])
     fixed = {f.ref for f in board.footprints if (f.locked or f.uuid in immovable) and f.uuid not in held}
     out = []
     for w in (conflicts(board, plan_) if why is None else why):
         ref = w.split(" ", 1)[0].split(".", 1)[0]
-        if (w.endswith("courtyard over a held part") or w.endswith("on held copper")) and ref in fixed and ref not in out:
+        if (w.endswith(("courtyard over a held part", "on held copper")) or " on a held " in w) and ref in fixed and ref not in out:
             out.append(ref)
     return out
 
