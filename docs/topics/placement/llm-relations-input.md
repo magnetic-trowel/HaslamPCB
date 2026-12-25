@@ -5,14 +5,13 @@
 Scope: how the commanding LLM tells `haslam place` and `haslam.joint` what it wants as typed relations: vocabulary, format, compiler onto placer hooks, conflict feedback, evaluation, build plan. Status: phase 1 built ([llm-relations](llm-relations.md)), rest proposed [I]. Not here: why relations beat coordinates -> [interfaces-relations-vs-coordinates](../llm/interfaces-relations-vs-coordinates.md); physics objectives -> [intent-driven-objectives](../architecture/intent-driven-objectives.md); hazard contract -> [hazards](../architecture/hazards.md).
 Keys: relations, relation bundle, haslam.intent/1 relations, near, group, region, room, on_edge, keep_away, row, order, orient, side, hold, symmetric, copy_layout, magnitude, tight/close/loose, strength, required/strong/medium/weak, relation_unmet, relation_conflict, admissible relaxation, RelationGuard, unsat core, synthetic asks
 
-Tags: [P] primary source read, [S] secondary or search summary, [M] measured here, [I] inference.
+Tags: [P] primary, [S] secondary, [M] measured here, [I] inference.
 
 **Results**
-1. Before phase 1 the LLM steered the placer by `--fix`, `--anneal-args` and `--set` only: coordinates and solver internals, which RAC scored 23.2% clean-pass vs 90.9% for relations ([RAC](../llm/interfaces-relations-vs-coordinates.md#rac-relational-agent-contract)).
-2. Ten relation kinds cover 76% of the relation calls in four LLM-authored haslamsynth designs. Physics terms cover another 8% ([R1](#r1-coverage-evidence)).
-3. Relations go in `haslam.intent/1` as a `relations` key, next to `sections` and `terms` ([R3](#r3-format-haslamintent1-relations)).
-4. Six kinds reuse placer hooks; four need new terms or flips ([R4](#r4-compiler-relation--placer-hook)).
-5. Board rules outrank every relation; an unmet hard relation returns conflicts and admissible relaxations, never a silent drop ([R5](#r5-feedback-conflicts-and-relaxations)).
+1. Before phase 1 the LLM steered the placer only by `--fix`, `--anneal-args` and `--set`: coordinates and solver internals, which RAC scored 23.2% clean-pass vs 90.9% for relations ([RAC](../llm/interfaces-relations-vs-coordinates.md#rac-relational-agent-contract)).
+2. Ten relation kinds cover 76% of the relation calls in four LLM-authored haslamsynth designs, physics terms another 8% ([R1](#r1-coverage-evidence)).
+3. Relations are a key of `haslam.intent/1` ([R3](#r3-format-haslamintent1-relations)); six kinds reuse placer hooks, four need new terms or flips ([R4](#r4-compiler-relation--placer-hook)).
+4. Board rules outrank every relation; an unmet hard relation returns conflicts and admissible relaxations, never a silent drop ([R5](#r5-feedback-conflicts-and-relaxations)).
 
 ## R1. Coverage evidence
 
@@ -24,9 +23,9 @@ Tags: [P] primary source read, [S] secondary or search summary, [M] measured her
 | Scene layout [P] | Holodeck: 10 types (edge, middle, near, far, 4 positional, center-aligned, face-to). LayoutVLM: 5 types; without relations in-bounds falls 94.9 → 14.1 |
 | ALIGN [P] | hard: Order, Align, Spread, Boundary, SymmetricBlocks; soft: PlaceCloser, PlaceOnBoundary |
 
-No source counts coverage [S]; the 76% comes from one LLM's designs.
+The 76% comes from one LLM's designs; no source counts coverage [S].
 
-**Geometric wants become relations; physical wants become terms.** "Small hot loop" and "don't desense the mic" are `loss.loop` and `pickup.peak` terms, which haslam prices directly (loop L within 5% median of PEEC, [physics terms](../../research/placement/haslam-physics-terms.md)). A relation says where, beside what, and which way [I].
+**Geometric wants become relations** (where, beside what, which way); **physical wants become terms**: "small hot loop" and "don't desense the mic" are `loss.loop` and `pickup.peak`, which haslam prices directly ([physics terms](../../research/placement/haslam-physics-terms.md)) [I].
 
 ## R2. Vocabulary v1
 
@@ -43,7 +42,7 @@ No coordinates and no millimetres, except datasheet distances with a `source` ([
 - Other parts scale with s = √(courtyard area of the smaller member): tight gap ≤ max(0.5 mm, 0.5·s), close ≤ 2·s, loose ≤ 6·s.
 - Overridable as `HASLAM_REL_<MAG>_<CLASS>` [I].
 
-**Strength** (Cassowary: a strength dominates every weaker one [P]): `required` > `strong` > `medium` (default) > `weak`. Compare levels lexicographically: under 1000× weights enough weak terms outvote a strong one [P].
+**Strength** (Cassowary: a strength dominates every weaker one [P]): `required` > `strong` > `medium` (default) > `weak`. Compare lexicographically: under 1000× weights enough weak terms outvote a strong one [P].
 
 | Kind | Arguments | Measured by the oracle | Default |
 |---|---|---|---|
@@ -58,8 +57,8 @@ No coordinates and no millimetres, except datasheet distances with a `source` ([
 | `side` | members, `top|bottom` | footprint layer | required |
 | `hold` | members, `as: drawn|relative` | drawn: the input pose; relative: offsets from the first member within 0.1 mm and 0° | required |
 
-- `hold relative` = "like the human did" for a block: a rigid macro from this board's input poses, never a corpus layout [I].
-- `required` should be rare. The mechanical kinds (`on_edge`, `side`, `hold`, `orient allowed`) default to it; EMA advises "only 1-2 fixed rooms" in Allegro [S], and Apple prefers 999 to required [P].
+- `hold relative`: a rigid macro from this board's input poses, never a corpus layout [I].
+- `required` should be rare (default only for `on_edge`, `side`, `hold`, `orient allowed`); EMA advises "only 1-2 fixed rooms" in Allegro [S], and Apple prefers 999 to required [P].
 - Phase 3 adds two kinds. `symmetric(pairs, axis)` follows ALIGN SymmetricBlocks; MAGICAL keeps symmetry soft globally, exact in its LP, and degrades it when infeasible [P]. `copy_layout(from, to)` is multichannel reuse, like Altium Copy Room Formats [S] and KiCad Repeat Layout [P].
 
 ## R3. Format: `haslam.intent/1` relations
@@ -69,11 +68,11 @@ No coordinates and no millimetres, except datasheet distances with a `source` ([
 | `pcb-intent/0.2` ([constraint-ir](../architecture/constraint-ir.md#ir-sketch)) | haslamsynth emits it; its names are close to v1 | nothing reads it; it carries mm (`max: 2.0`, `MAGNITUDES_MM` 3/8/20), against the write-interface rule |
 | **`haslam.intent/1` + `relations`** | `load` already rejects shape errors with fixes, `sections.apply` resolves names, `generation` and status rows exist, routers and evaluator read it | geometric and physical rows share one status |
 
-Choose `haslam.intent/1` + `relations`, and add a haslamsynth converter from `pcb-intent/0.2` that drops the mm [I].
+Choose `haslam.intent/1` + `relations`, plus a converter from `pcb-intent/0.2` that drops the mm [I].
 
-Loading stays strict: an unknown kind, argument, name or section is an `IntentError` listing what exists; every relation needs a unique `id` and a `why` or `source`.
+Loading is strict: anything unknown is an `IntentError` listing what exists; every relation needs a unique `id` and a `why` or `source`.
 
-haslam's implicit relations show up as synthetic `D-` rows (`D-edge-J3`, `D-order-…`, `D-label-D4`). The LLM switches them off with `"defaults_off": ["D-label-*"]`, and an explicit relation on the same part replaces its default [I].
+haslam's implicit relations are synthetic `D-` rows (`D-edge-J3`, `D-order-…`, `D-label-D4`), switched off with `"defaults_off": ["D-label-*"]` or replaced by an explicit relation on the same part [I].
 
 Worked example: corpus board `pcbcorpus-tcsullivan-noisecard-noisecard` (32 parts: buck U2/L1, MCU U1, locked mic MK1, LED bar D1–D10 at printed dB labels, switch SW1 at "ON", solar cell B1) [M].
 
@@ -97,7 +96,7 @@ Worked example: corpus board `pcbcorpus-tcsullivan-noisecard-noisecard` (32 part
             "max": "1 mV", "rate": "5 mW_eq/mV", "why": "mic noise floor"}]}
 ```
 
-`quiet` (geometry) and `T1` (physics) state one want twice; the status shows whether the proxy bought it [I].
+`quiet` (geometry) and `T1` (physics) state one want twice; the status compares them [I].
 
 ## R4. Compiler: relation → placer hook
 
@@ -126,7 +125,7 @@ Shared new code [I]:
 - `haslam.place.relations` (M): resolves names, magnitudes and regions; runs the pre-checks; measures each relation on poses and on the written board re-read from file (the oracle).
 - `exact.RelationGuard` (M): an `OrderGuard` copy. The exact and KiCad-loop repairs reject moves that break a required relation.
 
-Engine cost: 12 extra `Eng` fields ≈ 10% move rate ([haslam-place](haslam-place.md#pipeline)); a kind code in the order-rule arrays needs one [I].
+Engine cost: 12 extra `Eng` fields ≈ 10% move rate ([haslam-place](haslam-place.md#pipeline)); a kind code needs one [I].
 
 Precedence, highest first [I]:
 1. board rules and legality;
@@ -161,9 +160,9 @@ Precedence, highest first [I]:
 ```
 
 Rules [I]:
-- **Relaxation ladder per kind:** a looser magnitude; a lower strength; k of n members in a region; the adjacent compass cell; any edge; drop. The pre-check predicts each rung. The top three are verified by re-solving the window ([I4 price tags](../../ideas/original/intent-and-why.md#i4-constraint-price-tags-and-precomputed-foils--new-for-pcb)).
-- **haslam never applies a relaxation**; the LLM does, in the next `generation`. Board changes are listed, never made.
-- **Hazards** go through `finalize`: `relation_conflict` (warn, a proven conflict), `relation_unmet` (warn if required, info if soft, block only with `category: safety`, e.g. an isolation `keep_away`), `relation_unproven` (info). `fix` is the first admissible relaxation. Block stays reserved for boards that would not work ([hazards](../architecture/hazards.md#the-entry-and-the-summary-haslamsrchaslamhazardspy)).
+- **Relaxation ladder per kind:** a looser magnitude; a lower strength; k of n members in a region; the adjacent compass cell; any edge; drop. The pre-check predicts each rung; re-solving the window verifies the top three ([I4 price tags](../../ideas/original/intent-and-why.md#i4-constraint-price-tags-and-precomputed-foils--new-for-pcb)).
+- **haslam never applies a relaxation** or board change; the LLM does, in the next `generation`.
+- **Hazards** go through `finalize`: `relation_conflict` (warn, a proven conflict), `relation_unmet` (warn if required, info if soft, block only with `category: safety`, e.g. an isolation `keep_away`), `relation_unproven` (info). `fix` is the first admissible relaxation. Block is for boards that would not work ([hazards](../architecture/hazards.md#the-entry-and-the-summary-haslamsrchaslamhazardspy)).
 
 ## R6. Evaluation
 
@@ -202,7 +201,7 @@ Acceptance [I]:
 - injected-conflict recall ≥ 95%, with ≤ 2% false conflicts;
 - ≥ 80% of offered relaxations feasible.
 
-Judge B on obeying cheaply, not routing better: coarse hints barely move routing (clean 0.19–0.21 vs designers' 0.63, [hint study](../data/layout-retrieval-and-reuse.md#how-much-do-coarse-human-derived-constraints-transfer)).
+Judge B on obeying, not routing: coarse hints barely move routing (clean 0.19–0.21 vs designers' 0.63, [hint study](../data/layout-retrieval-and-reuse.md#how-much-do-coarse-human-derived-constraints-transfer)).
 
 ## R7. Build plan
 
@@ -224,22 +223,19 @@ Status at HEAD (2026-12-25), from `haslam/src/haslam/place/relations.py` ([what 
 
 ## Open questions
 
-1. **Datasheet millimetres.** May the LLM write "C5 within 2 mm of U1 pin 7" when a datasheet says so? Proposed: only with a `source`, else marked `assumed`. RAC forbids metric values outright.
-2. **Physics against relations.** Answered (user, 2026-11-22): physics wins by default and the collision is reported as a conflict; tie stays a switch ([llm-relations](llm-relations.md#settings)). Refined (user, 2026-11-25, "mostly we just want to obey physics"): relations with `category: safety` or an explicit request (`requested: true`) keep their full weight; the rule covers every soft relation, label-term pulls included ([who keeps full weight](llm-relations.md#physics-against-relations-who-keeps-full-weight)).
-3. **Rooms as DRC rules.** `enclosedByArea` assertions would make KiCad's DRC, and the benchmark score, see rooms: a scoring change needing its own commit and re-run baselines. Wanted?
-4. **Side flips.** Is `side` worth the writer work, or does "put it on the bottom" stay a human step for now?
-5. **Blocking.** Answered (user, 2026-11-22): an unmet required relation warns; only `category: safety` blocks.
-6. **"Like the human did."** Fine on the user's own board; on benchmark tasks it copies the answer key. Forbid it there?
+1. **Datasheet millimetres.** May the LLM write them? Proposed: only with a `source`, else marked `assumed`. RAC forbids metric values outright.
+2. **Physics against relations.** Answered (user, 2026-11-22; refined 2026-11-25): physics wins over soft relations except `category: safety` or `requested: true` ([who keeps full weight](llm-relations.md#physics-against-relations-who-keeps-full-weight), [switch](llm-relations.md#settings)).
+3. **Rooms as DRC rules** (`enclosedByArea`) would enter the benchmark score (own commit, re-run baselines). Wanted?
+4. **Side flips.** Worth the writer work?
+5. **Blocking.** Answered (user, 2026-11-22): an unmet required relation warns; only safety blocks.
+6. **"Like the human did"** copies the answer key on benchmark tasks. Forbid it there?
 
 ## Sources
 
-- [RAC, arXiv 2610.20935](https://arxiv.org/abs/2610.20935): title, authors and 90.9% vs 74.0% checked on the abstract page; the coordinate arm's 23.2% via [verification_papers.md § 2.4](../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/verification_papers.md).
-- [Holodeck](https://arxiv.org/html/2312.09067v2): 10 relation types; soft relations, hard legality; coordinates MRR 0.364 vs 0.706.
-- [LayoutVLM](https://arxiv.org/html/2412.02193v3): 5 types; in-bounds 94.9 → 14.1 without relations; numeric initial poses also help.
+- [RAC, arXiv 2610.20935](https://arxiv.org/abs/2610.20935): 90.9% vs 74.0% checked on the abstract page; the coordinate arm's 23.2% via [verification_papers.md § 2.4](../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/verification_papers.md).
+- [Holodeck](https://arxiv.org/html/2312.09067v2): soft relations, hard legality; coordinates MRR 0.364 vs 0.706. [LayoutVLM](https://arxiv.org/html/2412.02193v3): numeric initial poses also help.
 - [R3L](https://arxiv.org/html/2605.06758v1), [Co-DSL](https://arxiv.org/html/2610.15290v1): LLM relations are often inconsistent; repair loops lift solve rate 48% → 81% (Co-DSL).
-- ALIGN [constraint.py](https://github.com/ALIGN-analoglayout/ALIGN-public/blob/master/align/schema/constraint.py), [checker.py](https://github.com/ALIGN-analoglayout/ALIGN-public/blob/master/align/schema/checker.py): hard/soft split; labelled Z3 unsat core.
-- [MAGICAL 1.0](https://par.nsf.gov/servlets/purl/10271639): symmetry soft globally, exact in LP, degraded not waived.
-- [Altium rooms](https://www.altium.com/documentation/altium-designer/pcb/design-rule-types/placement) (query-scoped, DRC-checked), [EMA Allegro guide](https://www.ema-eda.com/ema-resources/product-guide/x-ai/setup-recommended-inputs/) [S] (few hard rooms).
-- [KiCad 10 manual](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html): placement rule areas, Repeat Layout, `enclosedByArea`, permitted layers and orientations.
+- ALIGN [constraint.py](https://github.com/ALIGN-analoglayout/ALIGN-public/blob/master/align/schema/constraint.py), [checker.py](https://github.com/ALIGN-analoglayout/ALIGN-public/blob/master/align/schema/checker.py); [MAGICAL 1.0](https://par.nsf.gov/servlets/purl/10271639).
+- [Altium rooms](https://www.altium.com/documentation/altium-designer/pcb/design-rule-types/placement), [EMA Allegro guide](https://www.ema-eda.com/ema-resources/product-guide/x-ai/setup-recommended-inputs/) [S], [KiCad 10 manual](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html).
 - [Cassowary](https://constraints.cs.washington.edu/solvers/cassowary-tochi.pdf), [Auto Layout](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/AnatomyofaConstraint.html): strength tiers.
-- In-repo [M]: haslamsynth `placement.py`, `emit/intent.py` and 4 designs (counts); `haslam/src/haslam/place/`, `haslam/src/haslam/intent/` (hooks); `haslam brief` on noisecard; [measured priors](../data/measured-priors.md), [fixed interface](../../research/placement/haslam-fixed-interface.md), [layout retrieval](../data/layout-retrieval-and-reuse.md).
+- In-repo [M]: haslamsynth `placement.py`, `emit/intent.py` and 4 designs (counts); `haslam/src/haslam/intent/`; `haslam brief` on noisecard; [measured priors](../data/measured-priors.md), [fixed interface](../../research/placement/haslam-fixed-interface.md), [layout retrieval](../data/layout-retrieval-and-reuse.md).

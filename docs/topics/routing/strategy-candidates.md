@@ -31,7 +31,7 @@ Status at HEAD (2026-12-25; expected gains above are the original estimates, not
 | R5 | Yes, in own code (KRT `repair_planes.py` not used) | `repair.py`, `pour_stitch.py`, `lastmile.py` |
 | R6 | Mixed-router portfolio only (routers cycled in listed order); no selector, bandit or oracle-portfolio tool | `haslam.route.portfolio --router` |
 | R7 | Not built | — |
-| R9 | Not built; negotiated rip-up exists only inside the last mile, and one experimental region variant is off | `lastmile.py`, `lastmile_region.py` |
+| R9 | Not in haslam. The research engine negotiates whole boards: 2,749 vs the bridge's 1,435 opens on 195 boards, at 7 vs 107 CPU-h; region variants did not work ([PathFinder](pathfinder-negotiated-congestion.md)) | `tools/research/pnr`, `lastmile_region.py` (off) |
 
 ## Sources
 

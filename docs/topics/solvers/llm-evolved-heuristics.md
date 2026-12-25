@@ -22,7 +22,7 @@ LLMs writing constraint models (Text2Zinc ≤25.39%, CP-Bench ~70%) → [CP-SAT]
 
 ## Offline evolution loop for haslam
 
-[I]
+[I] Status at HEAD (2026-12-25): not built. Own evidence weakens the net-order target: failed-first and pin-order rules did not help ([net ordering](../routing/net-ordering.md#ordering-in-haslam)).
 - Targets: PathFinder `net_priority()`/`edge_cost()`; net/placement order heuristic (OrderPlace); PSDL repair neighbourhood; legalizer GLS weight schedule; placer loss over observables (HPWL, net crossing, RUDY, decap distance, loop area).
 - Evaluation cascade: (1) runs + courtyard legality on 3 toy boards → (2) HPWL + congestion proxy on 20 boards → (3) full Freerouting/PathFinder routing + KiCad DRC on held-out boards; negative memory of failure reasons; lineage logging.
 - Interface: restricted observable API with AST/autograd gates (CoEvoP&R), not free-form code.

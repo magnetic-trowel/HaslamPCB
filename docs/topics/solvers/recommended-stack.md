@@ -66,6 +66,8 @@ Checked 2026-12-25. Dependencies: `haslam/pyproject.toml` = numpy, scipy ≥ 1.1
 | Geometry | Shapely 2 (STRtree), NumPy grids | pyclipper, rtree, jagua-rs, PythonCDT (pyclipper and rtree only in `tools/research/solver-bench`) |
 | Verification | `kicad-cli pcb drc --format json --refill-zones --severity-all` (`route/drc.py`, `bench/src/haslambench/score.py`); physics evaluators `haslam.excite`, `haslam.em`; ngspice via `haslam.sim` | SI/practitioner checks as a gate |
 
+Recommended pieces we have tested since [C]: an in-house negotiated grid router is a cheap probe, not a bulk router (2,749 vs 1,435 opens, [PathFinder](../routing/pathfinder-negotiated-congestion.md)); TraceMaker as a replacement engine did not work ([dead ends](../../research/dead-ends-2611.md#12-tracemaker-as-a-replacement-engine)); a differentiable loss did not work as a driver ([analytical](analytical-differentiable.md#formulation-b-differentiable-loss-with-domain-terms)); QD had no merit ([QD](metaheuristics-and-qd.md#pcb-qd-pipeline-warehouse-port)). Untested: sparrow, DEE, CDT topology tier, PNS search, MonoSAT.
+
 End-to-end loop: steps 3 and 5 (bulk + repair) exist; no LLM runs inside `haslam` (the commanding LLM writes intent files; `haslam.intent.session`). Steps 2, 6 and 7 are not built.
 
 ## Excluded and restricted components

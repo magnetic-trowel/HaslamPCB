@@ -47,6 +47,13 @@ Keys: PCBAgent, ModuPlace, Li DAC'26, VeoPlace, MAGE, OmniLayout, hierarchy, con
 **Steerable representations** an LLM can author or read: weighted multi-term costs (Cypress JSON knobs + tuner, PA-ICM α/β/γ, Hier-RTLMP weights); declarative constraints (ALIGN JSON, HiePlace priorities/spacing/alignment); hierarchy and relative-position graphs (HMT/CCG, offset constraint graphs, NS-Place relative positions); region anchors/fences; orders/seeds; raster masks; conflict lists with features. A KiCad AI guide warns API moves skip courtyard checks — run DRC each pass ([pcbeditor.com](https://pcbeditor.com/kicad-ai) [S]).
 
 ## Use in haslam
+Tested since [C]:
+- Relations as the write API: built (phase 1); feasible relations met rose from 26/72 to 58/72 ([evaluation](llm-relations.md#evaluation-phase-1)). Supports the interface, not yet better routing.
+- An LLM proposing single moves: inconclusive for routing, no merit for physics ([proposer](../../research/joint/llm-proposer.md#verdict)); agrees with Results 1 and 3.
+- Choosing knobs from a run's report: did not work, the per-board effect is seed noise ([dead ends § 6](../../research/dead-ends-2611.md#6-llm-diagnosis-from-report-test-on-past-abs)).
+- Repeated channels as rigid array macros: did not work, opens ×0.933 [0.879, 0.985] but sign p 0.10 and legality −2.8 pp ([array macros](../../research/placement/array-macros-2611.md)). MAGE-style transform-and-merge of routed copies is untested.
+- LLM side assignment, region anchors and fine-tuning: not built.
+
 - **Typed relation bundle as the LLM's only write API** (vocabulary incl. placement-side terms -> [relation vocabulary](../llm/interfaces-relations-vs-coordinates.md#relation-vocabulary)). Compile each soft relation twice (penalty + exact constraint) ([analog](analog-constraint-placement.md), [legalization](legalization.md)) [I].
 - **Hierarchy first**: KiCad sheets → netlist clusters → LLM names modules and sets side, region/edge, adjacency; RAG over datasheet layout sections; optional subgraph-matched reuse [I].
 - **LLM assigns sides** ([sides](sides-thermal-emc-reuse.md)); calibrate tight/close/loose mm per component class from human boards (e.g., PCBWorld D3) [I].

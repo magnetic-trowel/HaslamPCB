@@ -90,6 +90,8 @@ for (cap_pin, ic_pin, dmax) in decaps:               # hard L1 ball = 4 linear c
 - At scale fix orientations upstream (rules, LLM, continuous-placer argmax); keep one packing subsolver worker (area-energetic + energetic + timetabling, 5,000 pairs) [C].
 - 0.5 mm global grid (0.1 mm: first-feasible 12× slower at N=100; solver bench. haslam instead picks 0.025–0.25 mm by board span and keeps each model ≤ 40 items, [haslam-placer](../../research/placement/haslam-placer.md)); "opt2" at N ≥ 100 (one instance); disconnected-region splitting when keep-outs split the board; lexicographic symmetry breaking for identical decaps [C].
 
+- Tested since [C]: joint place-and-route windows by CP-SAT beat the heuristic repair in 0 of 112 runs ([anneal and repair](../../research/joint/anneal-and-repair.md)); keep CP-SAT for placement and legality, not for routed windows.
+
 ## Open questions
 
 - No open-source CP-SAT PCB placer found; HiePlace code not found; our instances are synthetic (no irregular outlines, few fixed parts, no height/thermal/EMI rules).
