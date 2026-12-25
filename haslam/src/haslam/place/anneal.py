@@ -825,7 +825,7 @@ class Annealer:
         done = 0
         batch = 200
         next_log = log_every
-        best = None
+        best = early = None
         w0 = clock_now()
         wall = (deadline - w0) if deadline is not None else None
         self.ended = "moves"
@@ -850,6 +850,7 @@ class Annealer:
                 from .crossings import Crossings
                 self.xing = Crossings(self.P, self)    # the term starts here: trees of the current pins
                 self.xing_on = True
+                early, best = best, None        # priced with the start's crossings, not its own
             for _ in range(batch):
                 mv = self.propose(r)
                 if mv is None:
@@ -876,7 +877,7 @@ class Annealer:
             charge("anneal_move_py", 5 * batch)
             done += 5 * batch
         self.final_lam = self.lam0 * (self.lam1 / self.lam0) ** min(1.0, done / N)
-        self.best_legal = best
+        self.best_legal = best or early
         return self.report(cpu_now() - t0, planned=N, done=done)
 
     def quench(self, moves, factors=(10, 100, 1000), r_mm=1.0):

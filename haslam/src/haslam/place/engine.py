@@ -1844,7 +1844,7 @@ class FastAnnealer:
         py_moves = bool(self.slow or self.mac_np)
         done = 0
         next_log = log_every
-        best = None
+        best = early = None
         w0 = clock_now()
         wall = (deadline - w0) if deadline is not None else None
         self.ended = "moves"
@@ -1871,6 +1871,7 @@ class FastAnnealer:
                 self.E.ip[I_XON] = 1
                 self.ann.stats.setdefault("xing_from_frac", round(frac, 4))
                 self.xing_on_at = (done, int(self.E.tot[T_XING]))
+                early, best = best, None        # priced with the start's crossings, not its own
             nf = int(round(batch * share_fast))
             if nf and len(self.fast):
                 run_batch(self.E, self.fast, self.swap_ptr, self.swap_ids, nf, T, lam, r, fstats)
@@ -1917,7 +1918,7 @@ class FastAnnealer:
         self.stats["moves"] += int(fstats[0] + fstats[2] + fstats[4])
         self.stats["accepted"] += int(fstats[1] + fstats[3] + fstats[5])
         self.final_lam = self.lam0 * (self.lam1 / self.lam0) ** min(1.0, done / N)
-        self.best_legal = best
+        self.best_legal = best or early
         return self.report(cpu_now() - t0, planned=N, done=done)
 
     def _rebuild(self):

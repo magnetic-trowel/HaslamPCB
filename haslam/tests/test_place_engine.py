@@ -244,6 +244,17 @@ def test_crossing_term_lowers_crossings_at_equal_budget():
     assert count(term) <= count(base)
 
 
+def test_best_legal_state_is_priced_with_its_own_crossings(monkeypatch):
+    """Until the crossing term starts, every state's cost holds the count of the start state. Kept as the best, such a
+    state was written back over later ones whose crossings are counted. Here the count turns out 500 above the start's."""
+    b, P, st = _legal_state(2)
+    ann = engine.FastAnnealer(P, st, seed=2, w_cong=0.0, w_xing=20.0, xing_from=0.8)
+    rebuild = engine._x_rebuild
+    monkeypatch.setattr(engine, "_x_rebuild", lambda E: rebuild(E) + 500)
+    ann.run(cpu_s=30.0, moves_per_part=4000)
+    assert ann.best_legal[0] >= 500 * ann.E.fp[engine.F_WXING] > 0
+
+
 def _fixed_overlap(P, st):
     """Cells of every movable part over fixed obstacles or outside the outline."""
     tot = 0
