@@ -7,7 +7,7 @@ import random
 
 import numpy as np
 import pytest
-from place_terms_fixtures import NETS, buck_board, cap0402, decap_board, fp
+from place_terms_fixtures import NETS, board, buck_board, cap0402, decap_board, fp
 from shapely.geometry import Polygon, box
 
 from haslam.board.model import Zone
@@ -392,3 +392,46 @@ def test_decap_pair_loop_through_pours_shares_the_ic_mount():
     assert v <= 1.5
     hops = DecapPairLoop(loop(1.5, None), loop(2.5, None), pair)
     assert hops.value(None) == 7.0 and hops.parts == (0, 1)
+
+
+def _two_caps(xy2, v2='10nF', f2=(17.0, 20.0)):
+    """decap_board with C1 (1 uF) at f2 and a second capacitor C2 (v2) at xy2, both paired with U1's pin 1."""
+    b, brief = decap_board(cap_xy=f2)
+    fps = [f for f in b.footprints if f.ref != 'C1'] + [cap0402('C1', '3V3', 'GND', *f2, value='1uF'),
+                                                        cap0402('C2', '3V3', 'GND', *xy2, value=v2)]
+    s = brief['structures'][0]
+    s.update(pairing='pin', caps=['uuid-C1', 'uuid-C2'], hf_caps=['uuid-C1', 'uuid-C2'],
+             caps_p={'uuid-C1': 0.95, 'uuid-C2': 0.95}, pin_caps={'1': ['uuid-C1', 'uuid-C2']})
+    brief['parts']['uuid-C2'] = dict(brief['parts']['uuid-C1'], ref='C2')
+    return board(fps, layers=4), brief
+
+
+def test_every_capacitor_of_a_power_pin_is_pulled_to_it():
+    """hwcorso's VDDA: with 1 uF beside the pin the 10 nF capacitor lay 13.7 mm away for nothing (the two were one
+    parallel network, which the nearest capacitor decides)."""
+    def total(x):
+        T = _terms(*_two_caps((x, 21.2)))
+        return T.total(T.bv.pose0())
+    near, mid, far = total(16.6), total(12.0), total(6.0)
+    assert near < mid < far and far > 2.0 * near
+
+
+def test_the_routed_check_reads_the_same_budget_with_a_structure_per_capacitor():
+    """critical_modules.place_structs finds the network alone, with the budget it had; it prices nothing, the
+    capacitors do, and it stays below each of them."""
+    from haslam.route.critical_modules import place_structs
+    T = _terms(*_two_caps((14.0, 21.2)))
+    net, = place_structs(T, 'decap:U1:3V3')
+    rows = {r['id']: r for r in T.breakdown(T.bv.pose0())}
+    each = [rows[f'decap:U1:3V3|{c}'] for c in ('C1', 'C2')]
+    assert net.reduce == 'loopnet' and rows[net.id]['cost'] == 0.0 and all(r['cost'] > 0 for r in each)
+    assert rows[net.id]['value'] <= min(r['value'] for r in each) + 1e-9
+
+
+def test_a_larger_capacitors_budget_ends_where_the_next_smaller_takes_over():
+    pin = PR.Belief(1.0, 'nH', 'test')                       # Z = 0.628 ohm up to 100 MHz
+    b = PR.decap_band_budget(pin, 10e-9)
+    assert b.value == pytest.approx(0.6283 ** 2 * 10.0, rel=1e-3)
+    f = 0.6283 / (2 * 3.14159 * b.value * 1e-9)              # its loop reaches Z where the 10 nF comes down to it
+    assert 1.0 / (2 * 3.14159 * f * 10e-9) == pytest.approx(0.6283, rel=1e-3)
+    assert PR.decap_band_budget(pin, 100e-12) is pin         # never tighter than the pin's own
