@@ -312,3 +312,35 @@ router current-width change (supply and return current laid at the neck width).
 - **Code:** tag `dead-end/fr-share-by-need` in the fork (b2bf3bd: v4; its parents are v3 486165d, v2 6a06f9f and v1
   8898f96, on branch haslam/first-pass-share-by-need, kept). Host-only: `~/haslam-baselines/experiments/frneed*/`
   (PLAN.md, REPORT.md).
+
+## 7. Elastic: one state of bodies and homotopy bands (haslam.elastic)
+
+**DRAFT, not finished: the deciding run `elastic-vs-staged-1` is queued. This text applies only if its pre-registered rule says
+"retire"; [pending] marks what the read-out fills in. Do not merge before that.**
+
+- **Tried:** place and route in one state. Bodies are rigid; a connection is a band whose homotopy is its portal order in a constrained
+  triangulation per layer (`plan`, PathFinder-style, warm after every step). `relax` minimises tension, gap loads, overlap, containment and
+  physics under a trust radius; `realise` draws legal copper in the corridors; `negotiate` and the staged router's bridge finish.
+- **Evidence before the fixes** (each on its own boards; the rows are not a trend):
+
+  | Experiment | Boards x seeds | Result |
+  |---|---|---|
+  | `stage-vs-elastic` | 43 x 3, picked from staged-clean boards (favours staged) | clean: staged 122/129, elastic 47/129 (44/129 with stage modules); where both are clean 1.42-1.50x track, 2.7-3.2x vias |
+  | `elastic-h2h-auto` | 73 | cp1 0.055 against 0.356 staged; median CPU 3352 s against 747 s (code before #250) |
+  | `elastic-curve` | 14, one seed, 21 of 56 runs not finished | clean 2 of 14 at each budget from 0.5x to 4x |
+  | `warmfix-main-ab` | 43 x 2 | 51/86 clean; 32 runs with KiCad errors, 29 of them with nothing open |
+
+- **Most of the errors were defects, not the idea:** all 32 errored runs trace to a placement the engine's own check had rejected (17) or could
+  not see (4), or to obstacles its board model left out (14; three runs have two causes). With these fixed (branch
+  `audit/elastic-model-and-legality`): of 21 stored boards with errors among placed parts the shared legaliser repairs 20. Clean on the same 43
+  boards: 51/86 -> [pending: `elastic-legal-ab`].
+- **The comparison:** [pending: `elastic-vs-staged-1`: 80 boards of `sprint-quality` x seeds 0-1, a list no staged result entered; clean, unconnected,
+  errors, open modules, physics over modules closed in both, counted work; portfolio gain over a second staged seed, per kind].
+- **Why it stopped:** [pending]. Known limits the fixes did not touch: it stops at the first feasible plan and its plan key has no physics
+  term, so it is a feasibility solver; net trees are kept after the first plan, so topology changes only locally; many weights are hand set.
+- **What held:** a warm plan that keeps a band's homotopy while parts move; ground schemes (`elastic/grounds`) and the bridge's
+  "close" mode are usable without the engine. The board model, legaliser and DRC judge are now the staged flow's.
+- **Reopen if:** the plan is optimised past feasibility with the evaluator's physics in its key, or a move class needs topology carried
+  across part moves (part slides after routing, [dead-ends-2611 § 2](dead-ends-2611.md#2-part-slides-inside-the-last-mile)).
+- **Code:** [pending: tag `dead-end/elastic` at the last commit that holds `haslam/src/haslam/elastic`]. Host-only: the experiment folders
+  (PLAN.md, readout.py).
