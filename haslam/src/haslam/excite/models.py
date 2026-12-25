@@ -81,7 +81,9 @@ AXIAL = (20e-9, 0.3)
 REG_R = 0.05
 REG_L = 0.2e-6
 PKG_L = 1.0e-9                  # IC pin: bond wire plus lead
-FUSE_R = 0.1                    # ohm, a fuse's or resettable PTC's cold resistance (class prior)
+FUSE_R = 0.1                    # ohm, a fuse's or resettable PTC's cold resistance (class prior), rating unknown
+FUSE_V = 0.1                    # V, a fuse's drop at its rated current: its element melts at a set power per length, so its
+                                # resistance falls as 1 / rating (ATO blade, 5x20 and chip fuses of 1-30 A: 60-150 mV)
 PKG_R = 5e-3
 DIE_C = {"logic": 1e-9, "memory": 5e-9, "mcu": 5e-9, "fpga": 50e-9, "opamp": 20e-12, "regulator_linear": 1e-9,
          "regulator_switching": 1e-9, "adc_dac": 1e-9, "reference": 50e-12, "motor_driver": 2e-9, "": 1e-9}
@@ -524,8 +526,12 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         # a fuse or resettable PTC conducts: its cold resistance (class prior: tens of mOhm for a cartridge, 0.1-1 Ohm
         # for a small polyfuse); left out, it opened every rail fed through it
         a, b = tw
-        c.z(ref, a.net, b.net, _rl(FUSE_R, 2e-9), tok(a), tok(b), "R")
-        bd.assumptions.append(f"{ref}: fuse at {FUSE_R * 1e3:g} mOhm cold resistance (class prior)")
+        amps = re.search(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(m?)A(?![a-zA-Z])", str(part.value or ""))
+        amps = float(amps.group(1)) * (1e-3 if amps.group(2) else 1.0) if amps else 0.0
+        R = FUSE_V / amps if amps else FUSE_R
+        c.z(ref, a.net, b.net, _rl(R, 2e-9), tok(a), tok(b), "R")
+        bd.assumptions.append(f"{ref}: fuse at {R * 1e3:.3g} mOhm cold resistance (" + (
+            f"{FUSE_V * 1e3:g} mV at its {amps:g} A rating" if amps else "class prior") + ")")
     elif kind == "inductor" and len(tw) == 2:
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
         L, how = inductance_of(part.value, text)

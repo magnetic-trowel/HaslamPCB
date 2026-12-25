@@ -794,9 +794,12 @@ def test_facts_route_a_switched_rail_through_its_switch_and_feed_a_voltage_rail_
     u2 = next(ld for ld in pl.loads if ld["ref"] == "U2")
     assert inj["J1.1"] == pytest.approx(x + cv[u2["key"]])
     assert sum(inj.values()) == pytest.approx(0.0, abs=1e-12)
-    # without `from` and VIN's voltage in the facts: the switch is an external source, VIN has no feed (as before)
+    # without `from` and VIN's voltage in the facts: the switch's channel says which rail feeds it; VIN has no feed
     pl0 = _board_plan({"nets": {"3V3_SW": {"source": "Q1"}}})
-    assert "VIN" not in pl0.feeds and pl0.feeds["3V3_SW"]["kind"] == "external"
+    assert "VIN" not in pl0.feeds and pl0.feeds["3V3_SW"] == dict(pl0.feeds["3V3_SW"], kind="linear", ref="Q1", rin="3V3")
+    # unless the facts say the rail comes in from outside there
+    pl1 = _board_plan({"nets": {"3V3_SW": {"source": "Q1", "kind": "external"}}})
+    assert pl1.feeds["3V3_SW"]["kind"] == "external"
 
 
 def test_a_voltage_rail_behind_a_reverse_polarity_switch_is_fed_through_it():
