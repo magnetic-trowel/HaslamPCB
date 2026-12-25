@@ -670,6 +670,25 @@ def density_findings(br, board, movable):
     return out
 
 
+def _draws_outline(path):
+    """Whether the board file has any graphic on Edge.Cuts."""
+    return any(type(g) is list and g and g[0] in K.GR_SHAPES and K.value(g, "layer") == "Edge.Cuts"
+               for g in K.parse_board(Path(path).read_text(encoding="utf-8")))
+
+
+def outline_findings(br, board):
+    """A board whose file draws no outline: KiCad reports invalid_outline on every layout of it, and neither the
+    board's area nor the copper-to-edge rule exists. A warning, not a stop: parts can still be placed and joined,
+    but a benchmark task without an outline is defective input, not a method's failure."""
+    if board.outline or any(fp.edge_cuts for fp in board.footprints) or _draws_outline(board.path):
+        return []   # an outline with a gap is another defect, which KiCad may bridge
+    return [finding("no_board_outline", "warn" if br.counted("invalid_outline") else "info", "data",
+                    "Nothing is drawn on Edge.Cuts: the board's size is not stated, and KiCad's DRC reports "
+                    "that on every layout.", needs_decision=True,
+                    fix="state the outline (Edge.Cuts) from the design's mechanical data; do not derive it from the "
+                        "copper")]
+
+
 def _via_class_owner(board, cname):
     """The net class whose via sizes a (possibly composite, 'HS,Default') class takes: the first that sets them."""
     for p in cname.split(","):
@@ -836,6 +855,7 @@ def check(board_path, reference=None, fab=None, movable="unlocked", board=None, 
     stopped = {f["evidence"].get("ref") for f in (g[0] if g else []) if f["severity"] == "block"}
     rep["findings"] += timed("escape", escape_findings, br, board, mov, outside, stopped) or []
     rep["findings"] += timed("vias", via_findings, br, board) or []
+    rep["findings"] += timed("outline", outline_findings, br, board) or []
     rep["findings"] += timed("density", density_findings, br, board, mov) or []
     if reference:
         rb = K.load(reference)
