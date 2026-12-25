@@ -41,8 +41,17 @@ PHYS_TOL = 0.005                     # share of the physics sum a repair must ga
 MAX_JOINS = 24                       # joins for the nets one link displaces (lastmile.TXN_JOINS)
 
 
+# What the pass needs as a stage budget of its own, a row of finish.NEED's form (coef, feature, exponent, q): seconds =
+# coef * pads ** exponent, q the 95th percentile of measured / fit. Fitted 2026-12-24 on 42 finished boards (36-532 pads),
+# measured = the larger of counted and wall seconds. The pass ends by itself when each link has had its turn.
+NEED = (0.1425, "pads", 1.103, 3.19)
+
+
 def need(board_path):
-    raise NotImplementedError    # fitted when the campaign is in
+    """Seconds of budget run() needs on `board_path` to give each link its turn (NEED)."""
+    from .finish import size_of
+    coef, feature, exp_, q = NEED
+    return coef * max(1.0, float(size_of(board_path)[feature])) ** exp_ * q
 
 
 def _log(msg):

@@ -97,3 +97,11 @@ def test_a_repair_shortens_the_loop_and_never_costs_a_connection(tmp_path):
     assert rep["kept"] >= 1 and rep["final"]["physics"] < rep["start"]["physics"]
     assert rep["final"]["unconnected"] <= rep["start"]["unconnected"]
     assert all(n <= rep["start"]["errors_by_type"].get(t, 0) for t, n in rep["final"]["errors_by_type"].items())
+
+
+def test_the_pass_has_a_budget_need_that_grows_with_the_board(tmp_path):
+    from haslam.route import link_repair as LR
+    a, b = tmp_path / "a.kicad_pcb", tmp_path / "b.kicad_pcb"
+    a.write_text("(pad 1)" * 50)
+    b.write_text("(pad 1)" * 500)
+    assert 0 < LR.need(a) < LR.need(b)
