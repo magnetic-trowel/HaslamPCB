@@ -1,0 +1,776 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPS6235-154MRC",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "150 µH ±20 % shielded ferrite power inductor (LPS6235), 6 × 6 × 3.5 mm, DCR 535 mOhm max at 25 °C, Isat 0.37/0.43/0.45 A at 10/20/30 % drop, Irms 0.53/0.73 A at 20/40 °C rise, SRF 7.3 MHz; 400 V; AEC-Q200.",
+ "family": "Coilcraft LPS6235, shielded, ferrite core, power inductor",
+ "variants": [
+  "LPS6235-154MRC (7-inch reel)",
+  "LPS6235-154MRD (13-inch reel)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/6d1d784f-2f6f-4f07-8e50-5f62900ff819/lps6235.pdf",
+   "revision": "Document 587-1 to 587-2 (Shielded Power Inductors - LPS6235), Revised 09/27/22",
+   "retrieved": "2026-12-24",
+   "sha256": "baf93cc69ca5b28705d3535e5d7abad6a48822ded52f95e293a3fff91caa7385"
+  },
+  {
+   "id": "spice",
+   "kind": "model",
+   "url": "https://www.coilcraft.com/getmedia/401ee1f1-9198-4acf-ac7d-0701338cb012/spice_lps6235.pdf",
+   "revision": "Document 267 (SPICE Model for Coilcraft LPS6235 Power Inductors), Revised 07/22/11",
+   "retrieved": "2026-12-24",
+   "sha256": "6ebeb5aee9101c3428af27324c31a6b39ad58f062f4b6864bcde05fec6340f86"
+  }
+ ],
+ "package": {
+  "name": "6235 (6 x 6 mm, LPS6235)",
+  "body_mm": [
+   6.0,
+   6.0,
+   3.5
+  ],
+  "pins": {
+   "1": "winding terminal",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.7125,
+    0,
+    1.175,
+    4.25
+   ],
+   [
+    1,
+    -1.5625,
+    2.7,
+    1.125,
+    1.2
+   ],
+   [
+    1,
+    -1.5625,
+    -2.7,
+    1.125,
+    1.2
+   ],
+   [
+    2,
+    2.7125,
+    0,
+    1.175,
+    4.25
+   ],
+   [
+    2,
+    1.5625,
+    2.7,
+    1.125,
+    1.2
+   ],
+   [
+    2,
+    1.5625,
+    -2.7,
+    1.125,
+    1.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "Doc 587-2 (p. 2) mechanical drawing and Recommended Land Pattern. Each pad is a bracket-shaped polygon opening towards the centre, both pads inside a 6.60 × 6.60 mm octagon: inner spine faces 4.25 mm apart, arm tips 2.00 mm apart, arm outer corners 4.20 mm apart, outer straight edge 4.25 mm long, arm inner edges 4.20 mm apart, inner spine face 1.80 mm long. lands_mm approximates each pad by three rectangles from those dimensions (spine 1.175 × 4.25 mm, two arms 1.125 × 1.20 mm); the 45-degree chamfers are not represented (notes give the polygon). Body 6.00 ±0.076 mm square (case without terminations; add 0.13 mm for them), height 3.50 mm max"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 150.0,
+   "cond": "100 kHz, 0.1 Vrms, 0 Adc, 25 °C; tolerance ±20 %",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_; note 2"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "100 kHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100.0,
+   "cond": "0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 587-1 note 2"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "cond": "rms test signal, 100 kHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 587-1 note 2"
+  },
+  "dcr_mohm": {
+   "max": 535.0,
+   "cond": "25 °C, micro-ohmmeter; the table gives the maximum only",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_; note 3"
+  },
+  "srf_MHz": {
+   "typ": 7.3,
+   "cond": "typical; Agilent/HP 8753ES or equivalent",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_; note 4"
+  },
+  "isat_A": {
+   "typ": 0.45,
+   "cond": "DC current at 25 °C causing a 30 % drop from the zero-current inductance (same value as isat_30pct_A)",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Isat 30 % drop; note 5"
+  },
+  "isat_10pct_A": {
+   "typ": 0.37,
+   "cond": "DC, 25 °C, 10 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Isat 10 % drop; note 5"
+  },
+  "isat_20pct_A": {
+   "typ": 0.43,
+   "cond": "DC, 25 °C, 20 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Isat 20 % drop; note 5"
+  },
+  "isat_30pct_A": {
+   "typ": 0.45,
+   "cond": "DC, 25 °C, 30 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Isat 30 % drop; note 5"
+  },
+  "irms_A": {
+   "typ": 0.73,
+   "cond": "DC current giving 40 °C rise from 25 °C ambient; reference only (same value as irms_40K_rise_A)",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Irms 40 °C rise; note 6"
+  },
+  "irms_20K_rise_A": {
+   "typ": 0.53,
+   "cond": "20 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Irms 20 °C rise; note 6"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.73,
+   "cond": "40 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Irms 40 °C rise; note 6"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature = ambient + self-heating",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) \"Maximum part temperature\""
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "with (40°C rise) Irms current",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) \"Ambient temperature\""
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "component; tape and reel -40 to +80 °C",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) \"Storage temperature\""
+  },
+  "voltage_max_V": {
+   "max": 400.0,
+   "cond": "series operating voltage",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) \"Operating voltage\""
+  },
+  "mass_g": {
+   "min": 0.46,
+   "max": 0.48,
+   "cond": "LPS6235 series range",
+   "src": "ds",
+   "loc": "Doc 587 \"Weight\""
+  },
+  "srf_model_MHz": {
+   "typ": 6.737,
+   "cond": "0 A DC, small signal; first zero crossing of Im Z",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "impedance_peak_ohm": {
+   "typ": 74350.0,
+   "cond": "at 6.742 MHz; 0 A DC, small signal",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy; maximum |Z|",
+   "method": "model"
+  },
+  "model_series_resistance_mohm": {
+   "typ": 535.0,
+   "cond": "R2 of the lumped model (DC resistance of the model)",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154, column R2",
+   "method": "table"
+  },
+  "ac_excess_100kHz_ohm": {
+   "typ": 1.538,
+   "cond": "0 A DC, small signal; Re Z(100 kHz) - R2",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "ac_excess_500kHz_ohm": {
+   "typ": 11.67,
+   "cond": "0 A DC, small signal; Re Z(500 kHz) - R2",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0,
+     150.0
+    ],
+    [
+     0.37,
+     135.0
+    ],
+    [
+     0.43,
+     120.0
+    ],
+    [
+     0.45,
+     105.0
+    ]
+   ],
+   "cond": "25 °C, DC; table knots scaled to the nominal inductance",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Inductance and Isat 10/20/30 % drop columns; note 5",
+   "method": "computed",
+   "note": "Computed: nominal inductance × (1 - drop) at the table Isat currents; the shape between the knots and beyond the last one is not published."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.37,
+     0.1
+    ],
+    [
+     0.43,
+     0.2
+    ],
+    [
+     0.45,
+     0.3
+    ]
+   ],
+   "cond": "25 °C, DC; drop relative to the zero-current inductance",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Isat columns; note 5",
+   "method": "table",
+   "note": "Table knots. The 0 A point is definitional."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.53,
+     20
+    ],
+    [
+     0.73,
+     40
+    ]
+   ],
+   "cond": "25 °C ambient, DC; reference only, the maker's test board is not described (note 6). The 0 A point is definitional.",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_, Irms columns; note 6",
+   "method": "table"
+  },
+  "inductance_vs_frequency_model": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1,
+     150.0
+    ],
+    [
+     0.15,
+     149.5
+    ],
+    [
+     0.2,
+     149.3
+    ],
+    [
+     0.3,
+     148.9
+    ],
+    [
+     0.4,
+     148.8
+    ],
+    [
+     0.5,
+     148.8
+    ],
+    [
+     0.6,
+     148.9
+    ],
+    [
+     0.7,
+     149.2
+    ],
+    [
+     0.8,
+     149.5
+    ],
+    [
+     1,
+     150.4
+    ],
+    [
+     1.2,
+     151.7
+    ],
+    [
+     1.5,
+     154.2
+    ],
+    [
+     2,
+     160.3
+    ],
+    [
+     2.5,
+     169.1
+    ],
+    [
+     3,
+     181.5
+    ],
+    [
+     4,
+     223.3
+    ]
+   ],
+   "cond": "0 A DC bias, small signal; Im Z/(2 pi f) of the vendor model, to 0.7 SRF",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "ac_resistance_vs_frequency": {
+   "x": "frequency_kHz",
+   "y": "resistance_mohm",
+   "points": [
+    [
+     100,
+     2072.5
+    ],
+    [
+     150,
+     2981.7
+    ],
+    [
+     200,
+     4009.0
+    ],
+    [
+     300,
+     6377.2
+    ],
+    [
+     400,
+     9119.7
+    ],
+    [
+     500,
+     12203.0
+    ],
+    [
+     600,
+     15610.0
+    ],
+    [
+     700,
+     19328.0
+    ],
+    [
+     800,
+     23355.0
+    ],
+    [
+     1000,
+     32346.0
+    ],
+    [
+     1200,
+     42637.0
+    ],
+    [
+     1500,
+     60772.0
+    ],
+    [
+     2000,
+     99836.0
+    ],
+    [
+     2500,
+     154330.0
+    ],
+    [
+     3000,
+     232980.0
+    ],
+    [
+     4000,
+     544560.0
+    ]
+   ],
+   "cond": "0 A DC bias, small signal (impedance analyser level), de-embedded; Re of the terminal impedance including R2",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy",
+   "method": "model",
+   "note": "R2 in the model is the table maximum DCR. Multiply (Re Z - R2) by |I_n|^2/2 of each inductor-current harmonic only well below SRF; near SRF use the voltage-driven sum of loss_model."
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     0.1,
+     94.271
+    ],
+    [
+     0.15,
+     140.98
+    ],
+    [
+     0.2,
+     187.6
+    ],
+    [
+     0.3,
+     280.78
+    ],
+    [
+     0.4,
+     374.08
+    ],
+    [
+     0.5,
+     467.68
+    ],
+    [
+     0.6,
+     561.74
+    ],
+    [
+     0.7,
+     656.44
+    ],
+    [
+     0.8,
+     751.91
+    ],
+    [
+     1,
+     945.78
+    ],
+    [
+     1.2,
+     1144.6
+    ],
+    [
+     1.5,
+     1454.9
+    ],
+    [
+     2,
+     2017.1
+    ],
+    [
+     2.5,
+     2661.1
+    ],
+    [
+     3,
+     3428.6
+    ],
+    [
+     4,
+     5637.3
+    ],
+    [
+     5,
+     10070.0
+    ],
+    [
+     6,
+     24843.0
+    ],
+    [
+     7,
+     55086.0
+    ],
+    [
+     8,
+     17403.0
+    ],
+    [
+     9,
+     10398.0
+    ],
+    [
+     10,
+     7561.4
+    ]
+   ],
+   "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "ripple_loss_vs_frequency": {
+   "x": "frequency_kHz",
+   "y": "loss_mW",
+   "points": [
+    [
+     100,
+     135.58
+    ],
+    [
+     200,
+     309.05
+    ],
+    [
+     300,
+     520.78
+    ],
+    [
+     400,
+     764.49
+    ],
+    [
+     500,
+     1035.8
+    ],
+    [
+     600,
+     1331.8
+    ],
+    [
+     800,
+     1989.8
+    ],
+    [
+     1000,
+     2726.7
+    ],
+    [
+     1200,
+     3527.8
+    ]
+   ],
+   "cond": "1 A peak-to-peak triangular ripple, D = 0.5, 0 A DC, voltage-driven harmonic sum (see loss_model), loss above R2",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy",
+   "method": "model"
+  },
+  "ripple_loss_vs_frequency_current_driven": {
+   "x": "frequency_kHz",
+   "y": "loss_mW",
+   "points": [
+    [
+     100,
+     136.88
+    ],
+    [
+     200,
+     320.26
+    ],
+    [
+     300,
+     558.44
+    ],
+    [
+     400,
+     872.83
+    ],
+    [
+     500,
+     1220.2
+    ],
+    [
+     600,
+     1758.1
+    ],
+    [
+     800,
+     2484.4
+    ],
+    [
+     1000,
+     4443.5
+    ],
+    [
+     1200,
+     5071.4
+    ]
+   ],
+   "cond": "1 A peak-to-peak triangular ripple, D = 0.5, 0 A DC; ideal triangle imposed on the terminals, sum of (A_n^2/2)(Re Z - R2) to the model limit",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy",
+   "method": "model",
+   "note": "It exceeds the voltage-driven value where harmonics reach the SRF peak."
+  },
+  "ripple_loss_duty_factor": {
+   "x": "duty_fraction",
+   "y": "loss_ratio",
+   "points": [
+    [
+     0.1,
+     1.8058
+    ],
+    [
+     0.2,
+     1.2996
+    ],
+    [
+     0.25,
+     1.1847
+    ],
+    [
+     0.3,
+     1.1084
+    ],
+    [
+     0.4,
+     1.0245
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.6,
+     1.0245
+    ],
+    [
+     0.7,
+     1.1084
+    ],
+    [
+     0.75,
+     1.1847
+    ],
+    [
+     0.8,
+     1.2996
+    ],
+    [
+     0.9,
+     1.8058
+    ]
+   ],
+   "cond": "voltage-driven loss at duty D divided by the D = 0.5 value, same peak-to-peak ripple, 500 kHz",
+   "src": "spice",
+   "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy; ratio of harmonic sums",
+   "method": "model"
+  }
+ },
+ "loss_model": {
+  "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
+  "coefficients": {
+   "k": 2.699,
+   "a": 1.3632,
+   "b": 2
+  },
+  "valid": "switching frequency 0.2-1.2 MHz; triangular ripple of peak-to-peak dI_A at D = 0.5 (multiply by curves.ripple_loss_duty_factor for other D); 0 A DC bias; small signal (the vendor model is linear, so b = 2 exactly); loss above the DC resistance R2 (= the table maximum DCR). The exponent 2 comes from the linear model, not from a measurement: core loss of real ferrite and powder rises faster than the square of the ripple, so the loss at large ripple is probably underestimated",
+  "method": "fit",
+  "src": "spice",
+  "loc": "Document 267 table row LPS6235-154: R1 18 ohm, R2 0.535 ohm, C 3.85 pF, k1 1.90E-03, k2 30.0, k3 150, k4 1.2, k5 1.00E-05; model range 0.1-10 MHz; evaluated with numpy; rectangular winding voltage V_n = A_n*2 pi n f*LVAR(f) with A_n = dI*|sin(n pi D)|/(n^2 pi^2 D (1-D)) (the ideal-inductor triangle), P = sum over n f <= model limit of |V_n|^2/2*Re(1/Z) - |V_n/Z|^2/2*R2; least squares on ln P at 31 log-spaced frequencies",
+  "note": "A fit to a small-signal impedance model, not a large-signal core-loss measurement (see gaps). Fit max error 2.66%, rms 1.15%. At dI = 1 A pp, D = 0.5: 309 mW at 200 kHz, 1036 mW at 500 kHz, 2727 mW at 1 MHz. At 500 kHz 89.0% of it is in RVAR2 (parallel element, usually read as core loss), 10.95% in RVAR1 (series element, usually read as winding AC resistance) and 0.05% in the R1-C branch; Document 267 does not assign physical meaning to the elements. Imposing the ideal triangle on the terminals instead gives k = 3.793, a = 1.5801 (fit max error 29.1%)."
+ },
+ "models": [
+  {
+   "url": "https://www.coilcraft.com/getmedia/401ee1f1-9198-4acf-ac7d-0701338cb012/spice_lps6235.pdf",
+   "kind": "spice",
+   "note": "Coilcraft Document 267 lumped-element table; the element values of the row were evaluated with numpy. No licence terms stated beyond a disclaimer."
+  },
+  {
+   "url": "https://www.coilcraft.com/coreloss",
+   "kind": "loss-tool",
+   "note": "Core and winding loss calculator named by Coilcraft; answers automated requests with HTTP 403, nothing extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "dcr_typical",
+   "reason": "Doc 587 gives only the maximum DCR."
+  },
+  {
+   "key": "inductance_vs_current_figure",
+   "reason": "Doc 587 draws no L against current curve for this value."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Doc 587 draws no L against frequency curve that can be assigned to this value."
+  },
+  {
+   "key": "core_loss_large_signal",
+   "reason": "Coilcraft publishes loss against ripple current and DC bias only through its web calculator (www.coilcraft.com/coreloss), which answers automated requests with HTTP 403; no large-signal loss numbers. loss_model is the small-signal SPICE-model fit."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "Doc 587 gives the saturation data at 25 °C only; its temperature derating is on a web page that answers automated requests with HTTP 403."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in Doc 587."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "srf_MHz",
+    "srf_model_MHz"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "srf_MHz: the data sheet gives typ 7.3 (typical; Agilent/HP 8753ES or equivalent; Doc 587-1 (p. 1) electrical table, row LPS6235-154MR_; note 4), the maker's model typ 6.737 (0 A DC, small signal; first zero crossing of Im Z)."
+  }
+ ],
+ "notes": [
+  "SPICE model beside the table: SRF 6.737 MHz (table 7.3 MHz); R2 535.0 mOhm (table 535 mOhm max); inductance at 1 MHz 150.4 µH. R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f). Coilcraft fitted the elements to small-signal impedance without DC bias; they are not individually physical.",
+  "Isat and Irms are typical 25 °C values; Irms depends on the board. Pin numbers are this record's convention."
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NR6012T470ME",
+ "manufacturer": "Taiyo Yuden",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±20 % power inductor, 6 x 6 x 1.2 mm, DCR 1050 mΩ ±20 %, rated 0.52 A at 30 % inductance drop and 0.46 A at 40 °C rise. Table values only.",
+ "family": "Taiyo Yuden NR6012, shielded (catalogue heading 'Shielded type')",
+ "variants": [
+  "The catalogue prints the name with spaces (NR 6012T ...)",
+  "T: taping"
+ ],
+ "sources": [
+  {
+   "id": "cat",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/af24f6a47538a3f1f3d04cda44f31232.pdf?productCode=C222882",
+   "retrieved": "2026-12-22",
+   "sha256": "433026db37d85d5d3f6c38f53e0cc769b1bbb988060f12d4432f720e6cb69761",
+   "revision": "Taiyo Yuden 2021 catalogue, SMD power inductors NR series / H / S / V type, i_smd_NR_e-E08R01 (24 pages), LCSC mirror"
+  }
+ ],
+ "package": {
+  "name": "6012 (6 x 6 mm, NR6012)",
+  "body_mm": [
+   6.0,
+   6.0,
+   1.2
+  ],
+  "pins": {
+   "1": "winding terminal (no polarity; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.35,
+    0,
+    1.6,
+    5.7
+   ],
+   [
+    2,
+    2.35,
+    0,
+    1.6,
+    5.7
+   ]
+  ],
+  "src": "cat",
+  "loc": "p. 4 Recommended Land Patterns A 1.6, B 4.7 (pitch), C 5.7 mm; body_mm: L and W nominal, H maximum, from the table on the same page"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": "100 kHz; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": ""
+  },
+  "dcr_mohm": {
+   "typ": 1050.0,
+   "max": 1260.0,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": "DC; nominal ±20 %, the maximum is computed from that"
+  },
+  "isat_30pct_A": {
+   "max": 0.52,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": "rated current Idc1 (column Max.): 30 % inductance drop, 20 °C"
+  },
+  "irms_40K_rise_A": {
+   "max": 0.46,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": "rated current Idc2 (column Max.): 40 °C temperature rise, 20 °C, board not stated"
+  },
+  "isat_A": {
+   "max": 0.52,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": "rated current Idc1 (column Max.): 30 % inductance drop, 20 °C"
+  },
+  "irms_A": {
+   "max": 0.46,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": "rated current Idc2 (column Max.): 40 °C temperature rise, 20 °C, board not stated"
+  },
+  "srf_MHz": {
+   "min": 6.0,
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "cond": "minimum self-resonant frequency"
+  },
+  "temperature_max_C": {
+   "min": -25,
+   "max": 120,
+   "cond": "operating temperature including self-heating",
+   "src": "cat",
+   "loc": "p. 2, heading of PARTS NUMBER"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.52,
+     0.3
+    ]
+   ],
+   "src": "cat",
+   "loc": "p. 12 table NR 6012, row NR6012T470ME",
+   "method": "table",
+   "cond": "20 °C; rated (limit) 30 % point, a typical part drops less there",
+   "note": "Two table points only: the shape between them is not known."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The catalogue has no graphs, and the graph pages of the maker's site are closed to automated access. Known: nominal at 0 A and 30 % down at the saturation current (inductance_drop_vs_current)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "No AC resistance or core loss is published in the catalogue; copper loss from dcr_mohm is a lower bound."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up"
+  }
+ ],
+ "notes": [
+  "The catalogue warns that it holds typical specifications only and refers to the product specification sheet.",
+  "Nothing is published beyond the 30 % saturation point: do not extrapolate past it."
+ ]
+}
