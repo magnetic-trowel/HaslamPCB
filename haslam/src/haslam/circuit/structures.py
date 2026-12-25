@@ -2642,7 +2642,8 @@ def heat(b: _B, cells, heat_models=None) -> tuple[list, dict]:
                 basis = f"conversion loss at 88% efficiency of {pout:.2f} W (I from {ex['basis'][0] if ex['basis'] else '?'}" + \
                     (f"; {share:.2f} of it reaches the output of a {top}" if share != 1.0 else "") + ")"
             model = {'law': 'converter', 'cell': c['id']}
-        elif ref in cell_by_ctrl and cell_by_ctrl[ref]['class'] == 'half_bridge':
+        elif ref in cell_by_ctrl and cell_by_ctrl[ref]['class'] == 'half_bridge' and cell_by_ctrl[ref].get('integrated_switches'):
+            # (a gate driver's external FETs carry the bridge's current, not the driver)
             ex = cell_by_ctrl[ref]['excite']
             if ex.get('I'):
                 P = round(min(3.0, 0.15 * ex['I'] ** 1.5), 3)
