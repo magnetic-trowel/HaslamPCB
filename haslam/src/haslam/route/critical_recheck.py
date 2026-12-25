@@ -38,7 +38,7 @@ from __future__ import annotations
 import os
 
 from haslam import budget
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import math
 import time
 from pathlib import Path
@@ -1157,7 +1157,7 @@ def retweak_loop(sess, routed, input_path, output_path, wd, rounds=3, seed=0, de
     t0 = clock_now()
 
     def left():
-        return (deadline - clock_now()) if deadline else 1e9
+        return time_left(deadline) if deadline else 1e9
 
     def score(board):
         st = D.stage_board(board, input_path, wd / f"drc_{Path(board).stem}")

@@ -447,6 +447,7 @@ def test_taut_stops_at_its_deadline_and_keeps_what_it_finished(tmp_path, monkeyp
         return got
     monkeypatch.setattr(taut.Taut, "tighten", once)
     monkeypatch.setattr(taut, "clock_now", lambda: real() + (1e6 if late[0] else 0.0))
+    monkeypatch.setattr(taut, "passed", lambda deadline: taut.clock_now() > deadline)
     rep = taut.run(src, tmp_path / "out.kicad_pcb", workdir=tmp_path / "w", log=lambda *a: None, gate=False,
                    timeout=600)
     assert rep["stats"]["stopped"] == "time" and len(rep["stats"]["passes"]) == 1
