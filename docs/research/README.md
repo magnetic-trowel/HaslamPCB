@@ -42,7 +42,8 @@ Each page gives what was tried, the evidence, why it stopped, what would reopen 
 | [dead-ends-2611b](dead-ends-2611b.md) | November lines: exact legality for windows, neck-down on dense boards, strip PEEC as cell quote, pairs first, array macros |
 | [dead-ends-2611c](dead-ends-2611c.md) | November lines: session widths, bus escapes, soft wire types, fallback ladder, stress dial, escape pre-pass, layer directions |
 | [dead-ends-2611d](dead-ends-2611d.md) | November lines: module copper, barrier weight, bus poses, layer oracle, thermal-relief ring, passive springs, neck rewiden |
-| [dead-ends-2612](dead-ends-2612.md) | December, sections 1-6: electrical gate, copper graphics, neck rewiden retry, rule folding, plane continuum, work shares by need |
+| [dead-ends-2612](dead-ends-2612.md) | December, dropped: electrical gate, copper graphics, neck rewiden retry, rule folding, plane continuum, work shares by need, elastic hazard rank and RUDY seed room, V/t² edge coupling, `pnr` placement under haslam's router; parked: board-aware stage search, fresh attempts, stage push-and-shove variants, combined stage branch |
+| [dead-ends-2612-router](dead-ends-2612-router.md) | December triage of router branches: ground-side price, pin-first access, router patience, last-mile undo |
 | `dead-ends-2612-<name>.md` | December lines written up one file each; `ls docs/research/dead-ends-2612-*.md` |
 
 ## Areas
@@ -61,4 +62,4 @@ Cross-cutting: [math audit (2026-12-04)](math-audit-2612.md): fourteen reproduce
 
 ## The 500-board comparison
 
-No verdict: the 500-board comparison of every merit method (experiments `merit-500r3`, `merit-500r3k`, October 2026) was never written up, and its board list was cut to 213 on 2026-10-28. Results from it are published on those 213 merit boards only ([jc § jc on the 213-board merit suite](joint/jc.md#jc-on-the-213-board-merit-suite-2026-10-2930)); later comparisons use the stored experiment `s2-merit213` ([audit-2611b](audit-2611b.md#corrected-beliefs)), and since December the qualified boards of task spec 12.
+Finished on 213 boards, not 500: the board list was cut on 2026-10-28 and the runs ended on 2026-10-30. haslam's staged flow (clean on 0.291) and joint loop (0.305) beat every pnr method (best 0.230); all results, setup and limits: [merit-213](joint/merit-213.md).

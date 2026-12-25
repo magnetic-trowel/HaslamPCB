@@ -9,7 +9,7 @@ what is on experiment branches, and the corpus questions still open. Board packa
 power-copper post-pass's own design -> [haslam-power-copper](haslam-power-copper.md); the bridge ->
 [haslam-freerouting-bridge](haslam-freerouting-bridge.md); the run's full friction log ->
 [obd-solar FRICTION.md](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md).
-Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, power_approach, power_repair, move-and-repair, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge, net_current, i_max estimate, i_max_src, estimate tier, gate coverage, part rating, fuse hold current, copper tier, low-confidence warn, width_gate_coverage
+Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, power_approach, power_repair, move-and-repair, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge, net_current, i_max estimate, i_max_src, estimate tier, gate coverage, part rating, fuse hold current, copper tier, low-confidence warn, low_confidence_warns, drop only, placement-approach, seed portfolio, width_gate_coverage
 
 Status at HEAD (2026-12-25): the branches named below (`obd-solar-e2e`, `width/metric-human`, `width/beyond-class-2611`, `width/selective-neck`, `width/pad-balance`, `width/physics-verdict`, `width/gate-coverage`, `width/placement-room`, `width/placement-approach`, the bridge options of `width/router-fork-neck`) are on main (#198, #200). Defaults in code: `bridge.DEFAULT_OPTS` `power_boards=True` (per net since #281: a net with a planned current never starts necked and retries at its need before the neck, [power-net-necking-2611 § 4](power-net-necking-2611.md#4-the-change)), `neck_floor="min"`, `neck_rewiden=0`, `neck_corridor_um=0`, `fat_pins=False`; `constraints.DEFAULTS` `width_current_margin=0`, `width_role_floor=0`, `power_room=0`, `power_approach=0`; `power_copper.DEFAULTS` `neck=True` (all), `to_class=False`, `optimization="auto"` (widths from the DC plan's currents, #243, #257); `haslam.route.power_repair` and finish part `balance` run only when called. The design recipe `synth/scripts/layout.sh` runs `power_copper --mode vector --vector-out zones --neck selective`; `width_check.py` defaults to `--verdict physics --margin 0.9`. The fork patch `0001-neck-rewiden-corridor.patch` is not in the pinned build ([STATE](../../STATE.md)) and was dropped ([dead ends 2612 § 3](../dead-ends-2612.md#3-neck-rewiden-and-corridor-on-the-need-width-retry-fork-patch-0001)). `circuit.structures.OUT_SW_PIN` matches PVOUT (W7's `gfix-pvout-cell` row).
 
@@ -89,13 +89,22 @@ Status at HEAD (2026-12-25): the branches named below (`obd-solar-e2e`, `width/m
    nd_corridor_end; push_blockers -17.8 with rails_whole+rwr+z), at no completion, DRC or hot-loop cost; on the generated
    boards, which have room, the same moves cost width. BB_SW2 stays narrow: its bootstrap leg crosses the LTC3115
    package. Tables: [power_width_bench, placement arms](../../../tools/research/routing/power_width_bench/README.md#placement-arms-branch-widthplacement-room-seeds-1-3---time-120).
-5. Room in haslam's own placement (branch `width/placement-approach`, obd_u301 probes, 2 seeds; the 3-seed bench is
-   not run): the placer from scratch gives 3.9 and 41.6 mm of neck by seed (rails_whole+rwr+z) against 31.2 on the
-   hand placement, hot loops 11.5-13.0 mm against 42.0. Two option-gated mechanisms, both off by default:
-   `power_approach` (P2's pad-geometry approach cost as a gated low-temperature refinement of the anneal) lowered the
-   approach 29.1 -> 21.9 mm on s1 but the routed neck rose 3.9 -> 22.0; `haslam.route.power_repair` (one move per
-   try, rip and re-route only the moved parts' nets, keep only a better whole board) cut s2 41.6 -> 15.8 mm at no
-   completion, DRC, hot-loop or width-verdict cost and kept nothing on s1. Tables and what blocks the bench:
+5. Room in haslam's own placement (bench of 2026-12-03: 4 boards, seeds 1-3, 118 of 120 runs finished;
+   [placement-approach REPORT](../../../tools/haslamres/experiments/placement-approach/REPORT.md); mean mm of neck, paired by
+   board and seed). Placed from scratch and routed with rails_whole+rwr+z: 5.7 mm less neck than the hand placement
+   (5 better, 3 worse of 12), but one more open connection, and the LDO's decap loop is 1.25x the hand placement's (limit
+   1.2x). On top of that:
+
+   | Mechanism | Result | State |
+   |---|---|---|
+   | `power_approach` (pad-geometry approach cost in the anneal) | worse: +7.5 mm after the rails router (1 better, 4 worse; dense_cross 3.5 -> 22.3); after the Freerouting neck router -3.7 mm but 2 more open connections on obd_u301. A straight-segment cost does not see where the router's whole-tree routes go | off |
+   | `haslam.route.power_repair` (move one part, re-route its nets, keep only a better board) | small gain after the rails router only: -0.8 mm (3 better, 1 worse of 11; obd_u301 7.7 -> 5.6), one width fail less, no open connection or DRC error added, loops <= 1.09x (limit 1.1x). After the Freerouting neck router it kept nothing in 12 runs | off, on call |
+   | Seed portfolio (6 placement seeds, best routed board) | no win: obd_u301's best equals the single-seed mean (7.7 mm); dense_cross's best has 6.3 mm of neck against a mean of 3.5 and a loop 1.29x the hand placement's | not built |
+
+   `power_repair` costs wall time: mean 302 -> 411 s on obd_u301, 608 -> 1,284 s on dense_cross (2 of 3 seeds); the two
+   unfinished runs are its dense_cross seed 3, still trying after 40 min. A sprint would need a rails-first method (the
+   sprint control routes with Freerouting, where it keeps nothing) and a wall-time budget for the tries (today a count,
+   `tries` = 4). Earlier 2-seed probes:
    [power_width_bench, haslam-placed arms](../../../tools/research/routing/power_width_bench/README.md#haslam-placed-arms-branch-widthplacement-approach-obd_u301-probes-only-bench-not-run).
 
 ## W5. Post-route widening and pours (FRICTION.md #61, #63-64, #68)
@@ -225,6 +234,8 @@ scored by the control's scorer, no routing noise); planned widths as sprints. Wr
 
 ## W11. Physics verdict for the width gate
 
+Code: `haslam.physics.width_check` and `haslam.physics.net_current` (the `synth/scripts` files of the same names are shims). Since the tables below were made, drop comes from one finite-width sheet solve of tracks and pours together (the resistive graph is a reported fallback), and pours and vias are judged for heat by sheet conduction.
+
 Branch `width/physics-verdict` (from integrate/2611), 2026-12-02. `width_check.py --verdict physics` (default; `--verdict ipc` keeps W6's mm-of-narrow verdict, both in the JSON) fails a
 net on what its copper does at `i_max`, in the same resistive solve (currents scaled so the sources inject `i_max`):
 
@@ -312,7 +323,7 @@ as corpus-combo's 55 %), per unjudged net [C]:
 | whole-board plan error (imbalance) | 20 | acmo0 pedalboard, n1kdo bandselector |
 | no tracks (pour or unrouted: width_check cannot judge it anyway) | 32 | f3-backplane SATA_12V |
 
-Estimator ([net_current.py](../../../tools/research/llm-design/synth/scripts/net_current.py)), first tier that applies,
+Estimator ([net_current.py](../../../haslam/src/haslam/physics/net_current.py)), first tier that applies,
 recorded per net as `tier`, `i_max_src`, `confidence`; `shape` is the flow it is spread with:
 
 | Tier | i_max | Confidence |
@@ -330,30 +341,27 @@ pull-ups are stubs; a ground: connector ground pads in, IC ground pads out). A m
 (width_check would put the whole current on every stub). Low confidence turns a fail into `warn` (JSON `warn`, exit 0).
 `--copper-from HUMAN` makes the copper reads judge a router's output against the human layout, not its own copper.
 
-Validation on the 116 human layouts width_check reads (they were built and work; refilled as saved, physics verdict) [C]:
+Final run ([wgc REPORT](../../../tools/haslamres/experiments/wgc/REPORT.md)): 170 human layouts and 340 router outputs on the same
+boards. Power nets with a current: human 748 -> 1,185 of 1,197 (62 -> 99 %), outputs 1,486 -> 2,354 of 2,378 [C]:
 
-| Tier / confidence | Judged | Fail (medium) or warn (low) |
+| Tier / confidence | Human: judged, fail or warn | Outputs: judged, fail or warn |
 |---|---|---|
-| dc_plan / medium | 262 | 21 (8 %), all drop at 0.9 x half of 2 % |
-| part_rating / medium (fuse, USB) | 28 | 0 |
-| dc_plan / low (3 x prior over own copper) | 153 | 63 (41 %) |
-| part_rating / low | 84 | 6 (7 %) |
-| rail_return / low | 24 | 0 |
-| copper / low | 142 | 20 (14 %; 92 of the 142 have no shape) |
+| dc_plan / medium | 467, 39 fail (8 %) | 950, 117 fail (12 %) |
+| part_rating / medium (fuse, USB) | 34, 1 fail | 66, 12 fail (18 %) |
+| dc_plan / low (3 x prior over own copper) | 251, 115 warn (46 %) | 499, 271 warn (54 %) |
+| part_rating / low | 111, 14 warn (13 %) | 243, 62 warn (26 %) |
+| rail_return / low | 26, 0 | 54, 0 |
+| copper / low | 237, 31 warn (13 %) | 461, 135 warn (29 %) |
 
-Coverage: 740 of 748 power nets have a current (99 %, was 54 %), 693 judged (the rest have no tracks). On the same
-layouts the plan-only netlist (corpus-combo's) failed 68 of 376 (18 %); 51 of those 68 are now warns (3 x class prior
-over the designer's copper), so fail-capable verdicts fail 21 of 290 (7 %). Nets only the new tiers judge: 28 medium,
-0 fail; 250 low, 26 warn. obd-solar routed-s1: 6 declared fails unchanged; 4 nets without netlist i_max now judged
-(1 warn: BB_VCC at its 0.25 mm copper's 0.79 A, a bias pin).
+obd-solar routed-s1: 6 declared fails unchanged; 4 nets without netlist i_max now judged (1 warn: BB_VCC at its 0.25 mm
+copper's 0.79 A, a bias pin).
 
-Re-run on the corpus and the stored control outputs (Tibia; read-only, ~1 CPU-h):
-
-```bash
-haslamq submit --owner wgc --prio 5 --cpus 1 --mem 2G --timeout 4h --kicad -- \
-  haslam/.venv/bin/python tools/research/routing/width_gate_coverage.py --out haslam-work/wgc --methods 288a499c
-python3 tools/research/routing/width_gate_coverage.py --report haslam-work/wgc -o haslam-work/wgc/REPORT.md
-```
+**Gate rule** (`width_check.low_confidence_warns`, after the table's run): a net that fails on drop alone at an estimated
+i_max (every tier but `declared`) warns; heat and current density fail on any tier. The counts behind it, from the stored
+per-net results [C]: of the 40 medium-confidence fails on human layouts, which were built and work, 33 are drop only, all at
+3 x a class-prior current; 31 of the 33 pass the IPC verdict and the hottest rises 8.9 °C. The other 7 involve heat. Of
+the 117 `dc_plan` medium fails on router outputs 68 are drop only; the other 49 involve heat or current density and
+still fail.
 
 ## Open questions (for a corpus run)
 
