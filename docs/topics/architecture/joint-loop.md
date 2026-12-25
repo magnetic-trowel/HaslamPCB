@@ -88,7 +88,7 @@ Sequence after rip-up:
 3. Re-route by **`haslam.route.incremental.route_open`**: the bridge's constraint translation, but cheap: only open connections; up to 3 autorouter passes in one run (the fork's `autorouter.max_passes`), > 1 only while connections are open; optimizer off (`optimizer.enabled=false`); item order from the seed (`autorouter.item_order_seed`); no repair rounds; the loop's evaluation is the single DRC.
 4. Everything except critical copper unlocked; `lastmile.close` joins what is still split on the window's nets (grid router with negotiated rip-up of unlocked tracks, critical copper fixed).
 
-Because `route_open`'s cost grows with open connections (Freerouting ≈ 1–2 CPU s per open connection, [evidence](../../research/joint/haslam-joint-loop.md#results)), the window's rip-up is local: every net loses only the items inside the window and at the moved pads; none is ripped whole. `--set window_router=bridge` restores the full bridge for windows. The first route skips the bridge's last mile (on by default since c9c49d6) when a finishing stage follows, because there it only took the windows' time; the staged baseline keeps it.
+Because `route_open`'s cost grows with open connections (Freerouting ≈ 1–2 CPU s per open connection, [evidence](../../research/joint/haslam-joint-loop.md#results)), the window's rip-up is local: every net loses only the items inside the window and at the moved pads; none is ripped whole. `--set window_router=bridge` restores the full bridge for windows. The first route keeps the bridge's last mile: 7 % fewer open connections at the same CPU (`loop-window-bench`, 69 boards, p 0.020); `--set first_last_mile=0` turns it off.
 
 ## Acceptance
 

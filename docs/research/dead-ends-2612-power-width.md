@@ -60,6 +60,7 @@ Keys: power_approach, power_repair, hp+rwrz, hpa+rwrz, seed portfolio, width_rol
   26 -> 17 mm.
 - **Why:** class width is not a current. Widening those nets to what their current needs is the live question.
 - **Reopen if:** the class width is itself derived from the net's current.
+- **Condition met (2026-12-25):** for rails, whose class widths come from their current since #219 and #281; `to_class` was not rerun.
 - **Code:** on main, off (`power_copper.to_class`).
 
 ## 5. Bench-only router arms

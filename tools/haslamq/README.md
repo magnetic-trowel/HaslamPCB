@@ -97,7 +97,8 @@ submitter's `PATH`/`VIRTUAL_ENV`/`PYTHONPATH` (so the right venv is used).
 
 Each submit freezes the caller's tree (`git commit-tree` over HEAD + uncommitted + untracked,
 kept alive by `refs/haslamq/<sha>` until no queued or running job uses it) and the daemon runs the job in a
-throwaway `git worktree` of the submitter's repo, in the same subdirectory. Checkouts or edits after submit cannot
+throwaway `git worktree` of the submitter's repo, in the same subdirectory, on local disk beside the scratch root,
+checked out up to `snapshot_ahead` (16) jobs ahead of its turn. Checkouts or edits after submit cannot
 change what runs, and two branches of one repo can run side by side. The worktree is removed when the job
 ends; the log stays. haslamq's git runs no hooks, fsmonitor or filter drivers of the repo (git-lfs included: a
 snapshot holds the working tree's bytes) and gives up after 10 minutes. Git-ignored inputs are not in a snapshot:

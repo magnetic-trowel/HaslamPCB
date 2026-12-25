@@ -348,9 +348,7 @@ verdict here.
   against 0, opens 11 in both, vias x0.80 [0.65, 0.94], track length x1.022; physics was not evaluated.
 - **Why dead:** the current in an inductive path ramps with the switch's di/dt over the node's capacitance; commit 8ed75cde
   replaced the formula.
-- **After the fix:** `swnode-coupling-2`, 119 of 125 clean; on the boards with physics the loop loss was 1.75x and layout loss 1.12x.
-  `swnode-coupling-3` (gap kept out of the hot loop's own area, seed 0): no significant difference, mW-equivalent 0.976
-  [0.920, 1.036]. Neither is on main (branches `stage/swnode-coupling`, `stage/swnode-coupling-price`).
+- **After the fix:** [dead-ends-2612-stages § 2](dead-ends-2612-stages.md#2-searched-switch-node-gap-and-edge-coupling-onto-rails).
 - **Reopen if:** nothing reopens the V/t² form; the corrected price is the version to test.
 - **Code:** annotated tag `dead-end/swnode-edge-vt2` (2541713554b54a57a6243e879a106fc0b1d268a6).
 
@@ -385,15 +383,7 @@ ratios to the placer without pushes; legal wins of 16 trials). Main took a later
 
 ## 12. Parked: board-aware stage search
 
-**Parked, no verdict** (stage line); 2026-12-11.
-
-- **What it adds:** a full relax on the board for the picked stage poses and their pick scores, and a 1,200 s deadline for the
-  synthesis (`stage_synth --deadline-s`).
-- **Measured** (experiment `sf-sprint`, arm C, before the change): bme280-array physics 23.6 -> 772.6 when picks skipped the
-  relax; picks scored about 45 ended at 773 and 3,170; obd-solar-4l ran into the 3,600 s synthesis limit in every arm.
-- **Missing:** the sprint itself is mostly unfinished (136 boards x 2 seeds planned), so the change has no corpus result.
-- **Resume from:** finish `sf-sprint` with the fixed arm against its control.
-- **Code:** tag `archive/board-aware-stage-search` (f34c0cde02253b5bb356f9b14104aec5e4fa1ef3).
+Moved, with corrected evidence: [dead-ends-2612-stages § 1](dead-ends-2612-stages.md#1-board-aware-stage-search-with-verified-interfaces-prs-236-240).
 
 ## 13. Parked: fresh place-and-route attempts in the time a run leaves
 

@@ -6,7 +6,7 @@ Keys: docs index, entry point, where to start, digests, by task, topic areas, id
 ## How to look things up
 
 1. Term: `grep -i '<term>' docs/SUBJECTS.md`, open the first link (one section).
-2. What the code does now (versions, default flow, switches): [STATE](STATE.md), generated from the code. What was tried and dropped: dead ends [2611](research/dead-ends-2611.md), [b](research/dead-ends-2611b.md), [c](research/dead-ends-2611c.md), [d](research/dead-ends-2611d.md), [2612](research/dead-ends-2612.md).
+2. What the code does now (versions, default flow, switches): [STATE](STATE.md), generated from the code. What was tried and dropped: the [dead-ends table](research/README.md#dead-ends).
 3. Idea id (XD113, OP38, N7): `grep -w <id> docs/IDS.md`.
 4. Otherwise read one digest (one linked line per conclusion), then the one section it points to.
 5. Raw evidence: [research notes](../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/), only via a topic doc's `Sources`.
@@ -40,6 +40,7 @@ Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20
 | Writing a checker | [SI/EMI](topics/rules/checkers-si-emi.md#custom-checker-specifications), [power](topics/rules/checkers-power.md#checker-design-rules), [critic stack](topics/verification/critic-stack.md#critic-tiers) |
 | Evaluating results | [evaluation stack](topics/verification/evaluation-stack.md#tiers), [benchmarks](topics/verification/benchmarks.md#benchmark-conclusions), [benchmark plan](topics/verification/benchmark-plan.md#benchmark-tracks) |
 | Running the benchmark harness | [bench/README](../bench/README.md), [harness](topics/verification/harness.md#pipeline-stages), [haslamq queue](../tools/haslamq/README.md), [haslamres results](../tools/haslamres/README.md) |
+| Laying out one board with every flow (code pinned behind main) | [maxeffort](../tools/maxeffort/README.md) |
 | Sizing an experiment (which boards, how much CPU, which baseline) | [experiment tiers](topics/verification/experiment-tiers.md#tiers), [suites](../bench/README.md#experiment-tier-suites) |
 | Checking that a one-design fix leaves other boards unchanged | [neutrality A/B](topics/verification/neutrality-ab.md#method) |
 | Planning placer/router development and evaluation | [dev-eval plan](topics/verification/dev-eval-plan.md#plan-summary), [protocol](topics/verification/dev-eval-protocol.md#evaluation-protocol), [routing](topics/routing/strategy-candidates.md#strategy-table) and [placement](topics/placement/strategy-candidates.md#strategy-table) candidates |
