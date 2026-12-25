@@ -454,10 +454,13 @@ class NodeShape:
 _SCR = None
 
 
-def _scratch():
+def _scratch(n):
+    """The segment arrays loop_mutual_core writes for loops of up to n terminals: n sides, or n - 1 and two vias, each with
+    its plane image (path_segments). The compiled kernel does not check bounds, so they grow with the loops."""
     global _SCR
-    if _SCR is None:
-        _SCR = tuple(np.zeros((512, 3)) for _ in range(4))
+    need = 2 * (n + 1)
+    if _SCR is None or len(_SCR[0]) < need:
+        _SCR = tuple(np.zeros((max(512, need), 3)) for _ in range(4))
     return _SCR
 
 
@@ -469,7 +472,8 @@ def _mutual(kern, al, vl, st, h):
     PV = vl.arr(st)
     za = (1.6 if h == INF else h) + al.z
     zv = (1.6 if h == INF else h) + vl.z
-    return kern.loop_mutual_core(PA, al.closed, za, PV, vl.closed, zv, h, *GAUSS, *_scratch())
+    return kern.loop_mutual_core(PA, al.closed, za, PV, vl.closed, zv, h, *GAUSS,
+                                 *_scratch(max(len(PA), len(PV))))
 
 
 def _cm(kern, an, vn, st, h, eps_r):
@@ -806,7 +810,8 @@ class CouplingEngine:
         kern.eng_eval(st.Xa, st.Ya, st.Ca, st.Sa, st.Ga, self.LT_i, self.LT_xy, self.L_meta, self.L_f, self.NT_i,
                       self.NT_xya, self.N_meta, self.N_w, Hf, Hb, x0, y0, res, self.bv.er, self.Lp, self.Lk, self.Cp,
                       self.Ck, sel_l, sel_c, r0, r1, self.GP, self.Lc, self.Ls, self.PX, self.PY, self.PA, self.PC,
-                      self.Nc, self.Ns, self.stamp, *GAUSS, *_scratch(), out_l, out_c)
+                      self.Nc, self.Ns, self.stamp, *GAUSS, *_scratch(int(self.L_meta[:, 1].max())),
+                      out_l, out_c)
         return out_l, out_c
 
 
