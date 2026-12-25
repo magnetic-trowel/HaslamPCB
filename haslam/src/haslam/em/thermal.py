@@ -3,7 +3,7 @@
 """Steady heat conduction on the raster of a Mesh (haslam.em.mesh): the temperature rise of every cell of
 every copper layer above ambient, for heat injected anywhere.
 
-    in plane     each layer's sheet conductance k t: copper where the cell has copper, plus an equal
+    in plane     each layer's sheet conductance k t: the copper joining two cells (Mesh.bars), plus an equal
                  share of the laminate's own (k_fr4_in times the board's dielectric thickness)
     between      layer l and l + 1 through their dielectric gap: k_fr4 p^2 / gap per cell, plus every
                  via's plated barrel, k_cu pi (d + t) t / gap (haslam.materials.barrel_area_mm2)
@@ -20,7 +20,7 @@ every copper layer above ambient, for heat injected anywhere.
                  way into the board: a pad whose copper cannot take heat away (a signal pin on a thin trace) takes
                  little, an exposed pad on vias takes most
 
-Neighbouring cells join through their half-cells in series. The system is symmetric positive
+The system is symmetric positive
 definite; one sparse factorization serves every heat pattern.
 """
 from __future__ import annotations
@@ -95,9 +95,10 @@ class Thermal:
         if k_fr4_in is None:
             k_fr4_in = K_FR4_IN if k_fr4 == K_FR4 else k_fr4
         lam = k_fr4_in * sum(gaps) * 1e-3 / L                      # each layer's share of the laminate
-        g = np.where(m.lab >= 0, k_cu * np.array([l.t for l in m.layers])[:, None, None] * 1e-3, 0.0) + lam
+        copper = m.lab >= 0
         for l, mask in cut:                                        # relief gaps: laminate only
-            g[l] = np.where(mask, lam, g[l])
+            copper[l] &= ~np.asarray(mask, bool)
+        g = np.where(copper, k_cu * np.array([l.t for l in m.layers])[:, None, None] * 1e-3, 0.0) + lam
         if sheet is not None:
             g = np.asarray(sheet, float)
         self.g = g = np.where(active, g, 0.0) if substrate is not None else g
@@ -109,10 +110,19 @@ class Thermal:
                 keep = G != 0
                 a, b, G = a[keep], b[keep], G[keep]
             rows.extend([a, b, a, b]), cols.extend([a, b, b, a]), vals.extend([G, G, -G, -G])
-        # in plane: half-cells in series (a square: the sheet conductance itself)
-        for (sa, sb) in ((np.s_[:, :, :-1], np.s_[:, :, 1:]), (np.s_[:, :-1, :], np.s_[:, 1:, :])):
-            with np.errstate(divide="ignore"):                    # a cell without copper or laminate joins nothing
-                G = 2.0 / (1.0 / g[sa] + 1.0 / g[sb])
+        # in plane: the copper that joins the two cells (Mesh.bars: its width over the cell's, as the current solve has it,
+        # so two nets' touching cells pass no heat through copper and a thin track conducts by its own width) beside the
+        # laminate; a given sheet: half-cells in series
+        for o, sa, sb in (("x", np.s_[:, :, :-1], np.s_[:, :, 1:]), ("y", np.s_[:, :-1, :], np.s_[:, 1:, :])):
+            if sheet is not None:
+                with np.errstate(divide="ignore"):                # a cell without copper or laminate joins nothing
+                    G = 2.0 / (1.0 / g[sa] + 1.0 / g[sb])
+            else:
+                G = np.empty(idx[sa].shape)
+                for l in range(L):
+                    w, scale = m.bars(l, o)
+                    G[l] = lam + self.g_cu[l] * w / (m.pitch * scale) * (copper[sa][l] & copper[sb][l])
+                G = np.where(active[sa[1:]] & active[sb[1:]], G, 0.0)
             link(idx[sa].ravel(), idx[sb].ravel(), G.ravel())
         # between layers: the dielectric under each cell, and the vias' barrels
         for l in range(L - 1):
