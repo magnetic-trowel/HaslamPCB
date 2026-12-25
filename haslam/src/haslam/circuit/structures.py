@@ -2437,7 +2437,7 @@ def antennas(b: _B) -> list:
         if match:
             evs.append(ev('topology', f"matching parts {', '.join(match[:5])}", WEAK))
         out.append(_struct('antenna', f"ant:{ref}", evs, conf_cap=pr.kind_confidence, part=ref, feed=feed, f_Hz=f, match=match,
-                           integrated=False, external='antenna' if is_rfc else None, 
+                           integrated=False, external='antenna' if is_rfc else None,
                            # a radio (or an RF pin) at the far end of a 50 ohm line; a coax jack on an amplifier or a
                            # clock output is not claimed to be one
                            reaches=ic_pin is not None and bool(radio or is_ant or RF_PIN.search(ic_pin.fn))))

@@ -820,7 +820,7 @@ def plan(info, board_path, opts=None):
     drop_w, drop_need, p.need_assumed = drop_targets(board_path, opts, cu)
     for n, ws in drop_w.items():
         by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
-    feeds = feed_widths(board_path)
+    feeds = feed_widths(p, board_path)
     if feeds:
         p.notes["feed_widths"] = feeds
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
@@ -1397,7 +1397,7 @@ def _obstacles(info, rb, p, sev, opts):
                                         f"thermal spokes {pad['ref']}.{pad['number']}"))
 
 
-def feed_widths(board_path):
+def feed_widths(p, board_path):
     """{net: {outer layer: mm}}: an antenna feed's 50 ohm width over the board's own reference copper, at most its
     narrowest land (haslam.physics.rfline.feed_widths). Freerouting retries a connection that does not fit at the neck
     width, so the width costs no connection."""
@@ -1407,7 +1407,8 @@ def feed_widths(board_path):
     try:
         board = load(board_path)
         return rfline.feed_widths(board, build(board))
-    except Exception:       # noqa: BLE001 - no circuit facts: the class widths
+    except Exception as e:      # noqa: BLE001 - no circuit facts: the class widths
+        p.notes["feed_widths_error"] = f"not read ({type(e).__name__}: {e})"
         return {}
 
 

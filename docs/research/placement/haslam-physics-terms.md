@@ -21,7 +21,7 @@ Incremental physics estimates of a placement, in one currency, cheap enough for 
 - (c) Coupling noise 1e3 * M * dI/dt plus a capacitive term; image-quadrupole far field and Neumann-integral near field (closed-form inner integral, 3-6 Gauss points).
 - (d) Crystal pulling S * C' * l / 4.
 - (e) Thermal excess rise (below).
-- (f) World node: cable common-mode current (omega M I / Z_cm + omega C_m V, windowed by connector distance); ESD surge path L' l (1 + 0.11 sqrt(l)) + L_via against 5.3 nH (IEC 61000-4-2 level 4); antenna feed loss 0.015 dB/mm x MST length.
+- (f) World node: cable common-mode current (omega M I / Z_cm + omega C_m V, windowed by connector distance); ESD surge path L' l (1 + 0.11 sqrt(l)) + L_via against 5.3 nH (IEC 61000-4-2 level 4); antenna feed loss 0.015 dB/mm x MST length plus, where the feed reaches a radio, the line's mismatch, and the antenna's own loss to the board copper around it ([rf-feeds-2612](rf-feeds-2612.md)).
 
 **Loop inductance.** Closed segment chain over a PEC plane, L = Σ_ij [M(s_i, s_j) + M(s_i, s_j*)] with mirror images, Grover filament and corner formulas, Hammerstad–Jensen-tuned strip self term; terminals at pad-group centroids, hops at nearest-plane height, vias on side changes. Full estimator -> [place-terms §2](../../topics/physics/place-terms.md#2-loop-inductance-a-b).
 
