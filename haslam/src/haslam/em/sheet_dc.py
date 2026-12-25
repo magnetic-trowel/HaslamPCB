@@ -9,6 +9,9 @@ clearance through a plane is a 0.3 mm slot) then closes or stays open by where i
   * two pieces in neighbouring cells are joined by the copper that crosses the face between them: conductance
     sigma t w / d, w the width the pieces share on the face, d the distance of their centroids normal to it.
 
+A fill polygon may hold seams: slits whose lips coincide but for the rounding of their vertices to KiCad's 1 nm unit. They
+are no gap in the copper and are closed first (`closed`).
+
 The topology is the copper's own at any pitch, and the pitch only sets how finely the current is resolved.
 
     net_copper(board, net, fills) -> {layer: geometry}
@@ -24,6 +27,17 @@ from shapely.ops import unary_union
 from haslam import materials as MAT
 
 EPS = 1e-7              # mm: a coordinate on a cell face
+# The widest gap taken for contact: KiCad's own DRC epsilon (BOARD_DESIGN_SETTINGS.GetDRCEpsilon, 500 nm in 10.0.7). A seam
+# is far narrower: vertices are whole nm, so each lip is within sqrt(2)/2 nm of the true line and the two 1.41 nm apart
+# at most. The narrowest etched gap is some hundred times wider.
+SEAM_MM = 0.0005
+
+
+def closed(geoms):
+    """The union of geoms with every gap up to SEAM_MM closed; wider gaps and the outline stay as they are."""
+    g = unary_union(geoms)
+    h = SEAM_MM / 2
+    return unary_union([g, g.buffer(h, quad_segs=2, join_style="mitre").buffer(-h, quad_segs=2, join_style="mitre")])
 
 
 def net_copper(board, net, per_layer):
@@ -64,7 +78,7 @@ def net_copper(board, net, per_layer):
             for ly in span:
                 add(ly, Point(v.x, v.y).buffer(v.size / 2, quad_segs=8))
             barrels.append((v.x, v.y, v.drill, span))
-    return {ly: unary_union(gs) for ly, gs in geo.items()}, pads, barrels
+    return {ly: closed(gs) for ly, gs in geo.items()}, pads, barrels
 
 
 def cut_cells(geom, x0, y0, n, p):

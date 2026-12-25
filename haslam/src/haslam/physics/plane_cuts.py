@@ -31,7 +31,7 @@ import json
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from haslam.em.sheet_dc import solve
+from haslam.em.sheet_dc import closed, solve
 
 # Grid cell. The cells are cut by the copper's outline, so a slot of any width stays open at any pitch; the pitch only
 # resolves the turn of the current round its ends. At 0.125 the added loss of slots 0.1 and 0.3 mm wide, at 0, 15 and 30
@@ -44,8 +44,8 @@ def _polys(g):
 
 
 def filled(per_layer):
-    """{layer: [Polygon]} with every hole of every fill piece filled."""
-    return {ly: _polys(unary_union([Polygon(p.exterior) for g in ps for p in _polys(g)])) for ly, ps in per_layer.items()}
+    """{layer: [Polygon]} with every hole of every fill piece filled, also one that a seam joins to the outline."""
+    return {ly: _polys(unary_union([Polygon(p.exterior) for p in _polys(closed(ps))])) for ly, ps in per_layer.items()}
 
 
 def outlines(board, net, per_layer):
