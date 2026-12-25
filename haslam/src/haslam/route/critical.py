@@ -756,13 +756,13 @@ def run(input_path, output_path, seed=0, time_s=900.0, opts=None, bridge_opts=No
             # the re-tweak rounds keep a reserve: up to 30 % of what is left, at most 180 s
             reserve = min(180.0, 0.3 * left()) if rounds > 0 else 0.0
             b = BR.route(w0, r0, seed=seed, time_s=max(20.0, left() - 15.0 - reserve), workdir=wd / "bridge0",
-                         opts=dict(bridge_opts or {}, keep=True), log=log)
+                         opts=dict(bridge_opts or {}, keep=True), log=log, task_input=input_path)
             if not r0.exists() and left() > 60:
                 # no routed board in that share (Freerouting killed at its deadline): once
                 # more with all the time left
                 log(f"bridge: {b.get('status')}; again with {left() - 15.0:.0f} s")
                 b = BR.route(w0, r0, seed=seed + 1, time_s=left() - 15.0, workdir=wd / "bridge0b",
-                             opts=dict(bridge_opts or {}, keep=True), log=log)
+                             opts=dict(bridge_opts or {}, keep=True), log=log, task_input=input_path)
             rep["bridge"] = {k: v for k, v in b.items() if k in ("status", "seconds", "router", "repair", "drc")}
             if r0.exists():
                 best = r0

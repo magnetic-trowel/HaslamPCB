@@ -472,7 +472,8 @@ def test_run_retries_the_bridge_when_it_returns_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(pcbnew_io, "export_dsn", lambda path, dsn, *a, **k: F.synth_info(load(path)))
     calls = []
 
-    def fake_route(inp, out, seed=0, time_s=0.0, workdir=None, opts=None, log=None):
+    def fake_route(inp, out, seed=0, time_s=0.0, workdir=None, opts=None, log=None, task_input=None):
+        assert Path(task_input) == Path(src)      # its copper alone is the input's; `inp` carries ours
         calls.append(time_s)
         if len(calls) == 1:
             return dict(status="no_session")      # Freerouting killed at its deadline

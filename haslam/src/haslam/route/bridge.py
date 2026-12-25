@@ -251,7 +251,10 @@ def _add_soft(opts, board_path, locked, report, log):
     log(f"soft copper: {len(soft)} locked items the last mile may rip under the physics guard")
 
 
-def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None, log=_log):
+def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None, log=_log, task_input=None):
+    """Route `input_path` into `output_path`; returns the report. `task_input`: the board the task gave, when
+    `input_path` already carries copper an earlier stage of ours wrote: the diagnosis (haslam.route.blocked) calls
+    only the task's own copper the input's. None: `input_path` is that board."""
     t0 = clock_now()
     fork = stepcache.fork_context(input_path, seed, time_s, opts)   # HASLAM_STEP_CACHE: fork points
     opts = _settings.merge("bridge", DEFAULT_OPTS, opts)
@@ -558,7 +561,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 diag = finish_time(need, left(), min(_budget.room(), _budget.kept_room()))
                 report["blocked_budget"] = dict(need_s=round(need, 1), given_s=round(diag, 1))
                 if diag > 0:
-                    report["blocked"] = diagnose(output_path, input_path, original_input, info, p, final_rep, sev, wd,
+                    report["blocked"] = diagnose(output_path, input_path, task_input or original_input, info, p, final_rep, sev, wd,
                                                  deadline=clock_now() + diag, log=log, opts=opts)
                     report.setdefault("hazards", []).extend(report["blocked"].get("hazards") or [])
         elif opts.get("drc", True) and left() > 20:
@@ -754,7 +757,8 @@ def finish_hook(output_path, project_board, workdir, parts, time_s, base_report=
 
 
 def diagnose(output_path, input_path, original_input, info, plan, drc_report, sev, wd, deadline, log=_log, opts=None):
-    """haslam.route.blocked on the final board: what makes each open connection impossible."""
+    """haslam.route.blocked on the final board: what makes each open connection impossible. `original_input`: the
+    board the task gave; its tracks and vias are the input's copper, every other one is ours."""
     from haslam.board.kicad_file import load
     from . import blocked
     try:
