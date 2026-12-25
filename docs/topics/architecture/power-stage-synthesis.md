@@ -108,6 +108,10 @@ Default exchange rates (`neutral/1` extension): 1 mW_eq per mW of stage loss; EM
 | Held copper | stage tracks, zones and vias are fixed wiring for every later stage: bridge, last mile, finish, `power_copper`, joint windows. This is the open item of `module/power-stage` round 1, where 4-layer routed tracks crossed locked vias (`keep_input_locks` fixes the joint loop only) |
 | Area pressure | when a dense board cannot fit any member, the placer takes the smallest member and the report states the stage cost it paid; it never drops to unsynthesized copper silently |
 
+**What the hold checks** (opt-in: `stage_modules`; `haslam.stage.integrate.hold`, `haslam.module.plan`):
+- Every board the hold writes keeps the project beside it, so `front` and `conflicts` read the same clearances.
+- A back-side stage's copper, tracks and ports are written in the anchor's front-side-up frame, layer names included; `module.plan` flips them once.
+
 Because the region is reserved before routing, the failure that ended cells-first round 3 (cells laid after placement walled in kestrel's gate nets) cannot occur in that form. Another can replace it: the board does not fit. That is measured as a placement legality and area problem, upstream of routing, where it is visible.
 
 The rest of the converter's wiring (VIN from the connector, VOUT to loads) stays with the router and the active width/neck line (`gfix-route-width`, `width-beyond-class`).
