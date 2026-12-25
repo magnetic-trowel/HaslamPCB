@@ -6,7 +6,7 @@ Keys: physics-first, gentleness G, F1–F7, T1–T13, derivation audit, conducto
 ## The idea
 - Circuit = Maxwell at zeroth order; layout corrections converge only while ρ(G) < 1; keep each part invisible, known (σ-budgeted) or designed; match or damp to stay gentle. → [zeroth order](../topics/physics/foundations.md#the-circuit-is-the-zeroth-order)
 - Seven principles F1–F7 (conservation/topology with a world node, linear media, extremum, symmetry, locality, dissipation, belief) plus damage. → [principles](../topics/physics/foundations.md#seven-first-principles)
-- 132 of 160 rules of thumb derive (51 everywhere, 81 within a regime); 12 habit-wrong, 9 convention, 5 legal, 2 not derivable; only 12 of 67 quoted numbers derive. → [coverage](../topics/physics/derivation-audit.md#coverage-c-da_coverage)
+- 133 of 160 rules of thumb derive (51 everywhere, 82 within a regime); 11 habit-wrong, 9 convention, 5 legal, 2 not derivable; only 12 of 67 quoted numbers derive. → [coverage](../topics/physics/derivation-audit.md#coverage-c-da_coverage)
 
 ## What changes
 - Theorems T1–T13 replace slogans. → [derivation tree](../topics/physics/foundations.md#design-theorems-the-derivation-tree)

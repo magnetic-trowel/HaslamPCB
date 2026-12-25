@@ -19,7 +19,7 @@ Keys: return current distribution, microstrip, stripline, slot ΔL, split plane,
 | Microstrip, height h | K(x) = (I/π)·h/(h²+x²) | within ±1h / ±3h / ±10h / ±20h: 50 / 80 / 94 / 97% = (2/π)·atan(x/h) [I]. PEEC with w = 2h: 51 / 78 / 94% [C fe_peec_plane] |
 | Stripline, trace at h1 in a cavity of height b | ∝ sin(πh1/b) / (cosh(πx/b) − cos(πh1/b)) (conformal map) [I] | tails fall as exp(−π\|x\|/b); share on the nearer plane = 1 − h1/b (75% for h1 = b/4, matching Adamczyk [S]) |
 
-- **Adamczyk measured** 97% within ±20h ([In Compliance](https://incompliancemag.com/pcb-return-current-distribution-in-a-microstrip-line/) [S]), as the filament formula predicts.
+- **Adamczyk** gives 97% within ±20h in his worked example (his list says ±10h, which the formula puts at 94%) ([In Compliance](https://incompliancemag.com/pcb-return-current-distribution-in-a-microstrip-line/) [S]), as the filament formula predicts.
 - **Validation of our PEEC:** loop inductance of a w = 2h microstrip is 0.302 nH/mm vs 0.298 nH/mm from Z0_air/c [C].
 
 ## 2. Discontinuities as extra return impedance

@@ -25,6 +25,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 - **Evidence** [C]: M-clock vs M, share37 opens 539 vs 851 (−36.7 %, p 0.0008), physics guard holds; ablations undecided. Rails skipped by the clock on 43 boards: `worst_rail_mohm` M-clock/M median 1.26 (n 8, p 0.14). `module-rails`: `worst_rail_mohm` ratio 0.906 (n 12, 6/6, p 0.24); opens guard fails, 666 vs 576 (+15.6 %, 5 fewer / 18 more, p 0.014); CPU 107.1 vs 101.7 h.
 - **Why dead:** rails laid as locked critical copper cost completion even inside the clock.
 - **Reopen if:** rails become Freerouting net classes with widths (no locked copper), then measure `worst_rail_mohm`.
+- **Condition met (2026-12-25):** rail widths are net classes since #219 and #281, with no locked copper; `worst_rail_mohm` against this arm was not measured.
 - **Code:** `archive/module-escape` 8b6e2d24276f3525b92d7d23a00cb292359e209c (writeup on the branch: `tools/kaeres/experiments/module-escape/PLAN.md`, Addenda 3-6).
 
 ## 3. Windows after restarts on the merit boards (P-late, polish-merit)
@@ -82,7 +83,8 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 **Parked** (built, never run); 2026-11-20.
 
 - **Tried:** `restart.py --phys-tiebreak` (an equal-rank attempt of the same wave replaces the kept one only if it wins `haslam.rank.module_vote`, one vote per paired module); `--alt-from-best` (completion-first's `--alt` starts from phase 1's clean board, not `@IN@`); joint-loop keys `phys_vote`, `start_copper`, `flag_u` (modules over u turn into windows). Targets E (physics never chooses a delivered board) and G6/N3 (118 s2 boards where `--alt` re-places a proven placement). All off by default; unit tests only.
-- **Evidence:** none; no board run. Not verified: `physics_board.py` inside the attempt sandbox; windows with only physics spots.
+- **Built since in another form:** `restart.py --rank-score` breaks ties of the KiCad rank by routed physics: `plx-rank-physics` (80 boards × 2) physics −0.162 [−0.300, −0.038], worst rail −10.3 mΩ, clean equal, CPU +12 %. On in `layout.sh`.
+- **Evidence for this branch:** none; no board run. Not verified: `physics_board.py` inside the attempt sandbox; windows with only physics spots.
 - **Why parked:** design session ended; sprint slot not given.
 - **Reopen if:** completion-first's `--alt` phase is revisited; first step is the smoke in the branch NOTES.
 - **Code:** `archive/select-physics-alt-start` a3d91d2c5d89361b40d9a46877d5bea97d387320 (writeup on the branch: `tools/kaeres/experiments/select-physics/PLAN.md`, `NOTES.md`).
@@ -115,6 +117,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 - **Evidence** [C]: behaviour change only, not run: resistances +0.24 %, `sim.extract` capacitances +2e-5 relative.
 - **Why parked:** a scoring change below the noise of every A/B; needed a re-scored baseline before merging.
 - **Reopen if:** the evaluator's baseline is re-scored for another reason (fold this in then).
+- **Condition met (2026-12-25):** the evaluator was re-scored for score v16 and v17 without this change; it is still open.
 - **Code:** `archive/materials-values` 0fce1554317e35501b7391db4f8916e8ce76df6b (local = origin).
 
 ## 12. DC band closed through connector grounds and fuse-fed sources (first fix)
@@ -176,6 +179,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
   - Corpus testbed against start_necked off + pin neck, 61 pairs: unconnected 98 -> 140, x1.43 [1.27, 1.95]; 9 of 10 differing board-seeds worse.
 - **Why dead:** copper widened while routing takes the room later connections need; the physics gain over the policy without it was nil on obd-solar.
 - **Reopen if:** widening priced against the connections it blocks (rip-up cost of the wide copper), or applied in a final pass when no connection is left open.
+- **Condition met (2026-12-25):** the finish part `power` widens after routing, on by default. Widening inside the router stays dead.
 - **Code:** fork tag `archive/neck-rewiden` (bc68f2a); bridge options on tag `archive/width-power-trunk`.
 
 ## 17. Current-sized classes routed first (priority_wide)
@@ -216,4 +220,5 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 - **Tried:** `power_copper --mode vector --vector-out zones --no-neck` on the start_necked off + pin neck boards (score v10+ allows added zones in route tasks).
 - **Evidence** [C]: obd-solar VBAT too-narrow 17.1 -> 17.1 mm, VBUS 8.6 -> 7.5, DRC errors 6 -> 3.3 (starved thermals filled). power_copper counted VBAT and VBUS quiet (not every load current stated) and gave them no copper.
 - **Reopen if:** the quiet-net rule counts a net with a stated source or i_max as carrying current.
+- **Condition met (2026-12-25):** `power_copper.quiet_nets` no longer calls a net quiet when its current is not planned or rests on a prior. This arm was not rerun; the design pipeline uses the vector zones.
 - **Code:** main (`haslam.route.power_copper`); data `~/haslam-baselines/experiments/power-width/`.

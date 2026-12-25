@@ -1,15 +1,15 @@
 # Place terms: what a placement spends, estimated fast
 
-Scope: the fast placement physics terms of `haslam.physics.place_terms` (one currency u = v/a with barrier φ; loop, decap, coupling, crystal, thermal, world terms), their closed forms, validation, human-board results and speed. rail distribution and feed terms. Not here: exact physics instead - [exact-physics-options](exact-physics-options.md); the brief -> [comprehension](comprehension.md); PDN and loop physics -> [pdn-and-commutation](pdn-and-commutation.md).
+Scope: the fast placement physics terms of `haslam.physics.place_terms` (one currency u = v/a with barrier φ; loop, decap, coupling, crystal, thermal, world, rail distribution and feed terms), their closed forms, validation, human-board results and speed. Not here: exact physics instead - [exact-physics-options](exact-physics-options.md); the brief -> [comprehension](comprehension.md); PDN and loop physics -> [pdn-and-commutation](pdn-and-commutation.md).
 Keys: place terms, Terms(board, brief), total, delta, breakdown, spend, allocation, u = v/a, φ(u) barrier, β = 4, u_sat = 10, loop inductance images, Grover, GMD, Hammerstad–Jensen strip self term, detour 1 + c√ℓ, decap clusters, n_IC·Z_t, L_c, coupling quadrupole, crystal pulling, thermal fin K0, heat balance theorem, cable CM, ESD surge path 5.3 nH, human-board perturbation, pt_validate_kernels.py, pt_routed_calib.py, pt_human_perturb.py
 
 Code: [`haslam.physics.place_terms`](../../../haslam/src/haslam/physics/place_terms.py) (`Terms(board, brief)`: `total`, `delta`, `breakdown`, `parts`, `structures_of`); kernels [`_kernels.py`](../../../haslam/src/haslam/physics/_kernels.py); priors [`priors.py`](../../../haslam/src/haslam/physics/priors.py). The brief is [comprehension](comprehension.md). Tags: [C] computed by the scripts under Sources; [S] secondary.
 
+Checked 2026-12-25 at `900723e1b`: §1, §2 formulas, §3 budgets, §5–§7 constants recomputed and match the code; the validation statistics (tables of §2, §4, §8) stand as measured before the GMD floor of 2026-12-18 (commits `65e6724a8`, `1d37a71d1`).
+
 ## 1. One currency
 
 Each structure s returns a spend v_s in physical units, with allocation a_s and u_s = v_s/a_s:
-
-Checked 2026-12-25 at `900723e1b`: §1, §2 formulas, §3 budgets, §5–§7 constants recomputed and match the code; the validation statistics (tables of §2, §4, §8) stand as measured before the GMD floor of 2026-12-18 (commits `65e6724a8`, `1d37a71d1`).
 
 J = Σ_s c_s φ(u_s),  φ(u) = u (u ≤ 1);  u + β(u−1)² (1 < u ≤ u_sat);  φ(u_sat) + φ′(u_sat)·u_sat·ln(u/u_sat) (beyond),
 

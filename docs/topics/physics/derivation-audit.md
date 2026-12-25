@@ -29,10 +29,10 @@ Verdicts: **derivable** (holds wherever the rule's object exists), **derivable-w
 | Verdict | Rules | Share | Examples |
 |---|---|---|---|
 | derivable | 51 | 32% | Kelvin taps, TVS at the connector, cables on one edge, annular ring |
-| derivable-with-regime | 81 | 51% | 3W, decap distance, guard traces, thermal reliefs |
+| derivable-with-regime | 82 | 51% | 3W, decap distance, guard traces, thermal reliefs |
 | convention | 9 | 6% | 45° routing, layer direction bias, placement order |
 | legal | 5 | 3% | creepage, clearance, IPC-2221B spacing, creepage slots, spread spectrum |
-| habit-wrong | 12 | 8% | three values per pin, 0.1 µF per pin, split AGND/DGND, 20-H, no 90° corners |
+| habit-wrong | 11 | 7% | three values per pin, 0.1 µF per pin, split AGND/DGND, 20-H, no 90° corners |
 | not derivable | 2 | 1% | MLCC DC-bias derating (a material law), vendor skew tables (undisclosed margins) |
 
 | Origin ([genealogy](rule-genealogy-power-analog-thermal.md)) | Rules | derivable | with regime | convention or legal | habit-wrong | not derivable |
@@ -40,8 +40,10 @@ Verdicts: **derivable** (holds wherever the rule's object exists), **derivable-w
 | Physics | 91 | 41 | 49 | 0 | 0 | 1 |
 | Simplicity proxy | 23 | 0 | 22 | 1 | 0 | 0 |
 | Manufacturing | 16 | 10 | 5 | 1 | 0 | 0 |
-| Habit or legacy | 15 | 0 | 3 | 0 | 11 | 1 |
+| Habit or legacy | 15 | 0 | 4 | 0 | 10 | 1 |
 | Cognition, tool, legal, contested | 15 | 0 | 2 | 12 | 1 | 0 |
+
+R28 (ground fill on multilayer boards) moved from habit-wrong to with-regime on 2026-12-19, after an experiment on plane-free boards. The table below and the numbered points still count the 132 rules derived before that.
 
 | Principle use in the 132 derived rules | P4 | P2 | P3 | P1 | P5 | MP | P6 | P7 |
 |---|---|---|---|---|---|---|---|---|

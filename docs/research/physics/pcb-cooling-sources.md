@@ -4,6 +4,20 @@
 
 Parts: [overview and decision rules](pcb-cooling.md) · [thermal vias, pours, convection](pcb-cooling-vias-pours.md) · [placement, heat sinks, trace heating, algorithms](pcb-cooling-placement-algorithms.md) · [sources](pcb-cooling-sources.md). Numbers in brackets cite the [sources](pcb-cooling-sources.md); [calc] values come from [pcb_cooling_calc.py](../../../tools/research/physics/pcb_cooling_calc.py).
 
+## Checked at the source
+
+Values that a conclusion or decision rule rests on, compared with the document on 2026-12-25:
+
+| Source | Result |
+|---|---|
+| [1] SNVA419C | confirmed: 15.3 cm²/W, 500 °C·cm²/W, 261 / 128 / 140 K/W per via, 28.3 → 21.2 °C/W, slots +5.5 / +1.5 °C, inner planes up to 30 %, airflow up to half |
+| [2] SNVA183B | confirmed: via count 0.5 %, dog-bone 5 %, drill 0.2 vs 0.33 mm, coverage series, solder mask 5 %, hatch 3 %, radiation, emissivity 13 %. The −42 % compares two different boards |
+| [8] Shen et al. | confirmed: optima 0.25 / 0.8 mm, +44 / +23 %, 86.6 %, 120.3 → 1.86 K/W. Condition added: fixed 0.2 mm between holes |
+| [11] AND9596 | confirmed: h = 15 / 30 / 45 W/m²K, radiation 35-40 %. Does not give the 70-95 % share through the board |
+| [6] AN90003 | not checked: the site refused the download (403). Its plateaus (summary 4, rule 8) stand as first read |
+
+All other sources stand as first read on 2026-11-02.
+
 ## Sources
 
 1. TI SNVA419C, "AN-2020 Thermal Design By Insight, Not Hindsight" (2013). https://www.ti.com/lit/an/snva419c/snva419c.pdf

@@ -103,7 +103,7 @@ Store every row as a rule record with `origin`, `basis`, `regime_predicate`, `re
 | ID | Rule | Orig | Physics | Verdict | Replacement [cost] |
 |---|---|---|---|---|---|
 | P53 | R_θJA describes the test board | Ph | **Th** network | R | [TN] |
-| P54 | ≥15.3 cm²/W two-sided (SNVA419) | Ph+Sp | **Th**: 1/(h·2A) implies h_eff 8.2 W/m²K [C §H]; fin length √(kt/2h) 21–29 mm (1 oz), 30–41 mm (2 oz) | M: A for one >~2 W source on 1 oz and in enclosures; C with airflow | fin-aware network [TN] |
+| P54 | ≥15.3 cm²/W two-sided (SNVA419) | Ph+Sp | **Th**: 1/(2hA) at h = 10 W/m²K, 40 K at the junction less θ_JC ≈ 7 K/W [I]; fin length √(kt/2h) 21–29 mm (1 oz), 30–41 mm (2 oz) | M: A for one >~2 W source on 1 oz and in enclosures; C with airflow | fin-aware network [TN] |
 | P55 | EP vias 0.3 mm at 1 mm pitch, as many as fit | Ph+Mf | **Th** 160–230 K/W each [C §I] (SNVA419 value: [thermal](../rules/thermal.md#ti-snva419c-rules)) | R; returns diminish once via array R < spreading R | [TN] |
 | P56 | Doubling copper halves lateral R; no perpendicular cuts | Ph | **Th** ∝ 1/t | R | [TN] |
 | P57 | Spread hot parts 5–10 mm, avoid corners | Sp | **Th**: superposed influence fields; mean ΔT set by the board floor 1/(h·A); spacing helps only local peaks; current-hogging parts want proximity (TH D6) | M; reversed for current-hogging parts | influence coefficients [TN] |

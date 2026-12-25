@@ -33,7 +33,7 @@ Keys: hot loop, loop inductance, nH, di/dt, overshoot, CIN_HF, vertical loop, la
 | LDO | No switching loop | — | Thermal dominates. [ldo.md](ldo.md) |
 
 ## Measured loop inductance vs plane distance
-AN-139 Table 1, a 10 × 10 cm loop at 27 MHz [P], VERIFIED by VR:
+AN-139 Table 1, a 10 × 10 cm loop resonated at 18–69 MHz [P], VERIFIED by VR:
 
 | Configuration | Plane distance | L | Factor vs 0.12 mm |
 |---|---|---|---|

@@ -21,7 +21,7 @@ Keys: high current, ampacity, IPC-2221, IPC-2152, trace width, IR drop, via curr
   | 2 oz, IPC-2221 / IPC-2152 | 3 / 8 | 8 / 21 | 13 / 32 | 20 / 47 | 34 / 73 |
 
   IPC-2152 width at 10 K, 1 oz: 4.6 mm at 5 A, 15 mm at 10 A (IPC-2221: 2.8 and 7.2) [C].
-- **Inner layers.** haslam uses IPC-2221's internal curve under every setting. Brooks and Adam also published an internal fit of the IPC-2152 data, which asks for less copper at 1 oz, 10 K: 0.08 / 0.25 / 1.66 / 13.3 mm at 0.5 / 1 / 3 / 10 A, against 0.30 / 0.78 / 3.56 / 18.7 mm [S]. It has not been checked against another source at low current, so the code keeps the wider widths.
+- **Inner layers.** haslam uses IPC-2221's internal curve under every setting: 0.78 / 3.56 / 7.2 / 18.7 mm at 1 / 3 / 5 / 10 A (1 oz, 10 K) [C]. Brooks and Adam also published an internal fit of the IPC-2152 data, which asks for less copper at 1 oz, 10 K: 0.08 / 0.25 / 1.66 / 13.3 mm at 0.5 / 1 / 3 / 10 A [S]. It has not been checked against another source at low current, so the code keeps the wider widths.
 - Rohm conservative design values: **>1 mm per A (1 oz), >0.7 mm per A (2 oz)**; 2 A → 0.53 mm for a 20 °C rise ([Rohm](https://fscdn.rohm.com/en/products/databook/applinote/ic/power/switching_regulator/converter_pcb_layout_appli-e.pdf)) [P].
 - IR drop: ΔV = I·R, R = ρL/(w·t), ρ_Cu ≈ 1.72e-8 Ω·m, 1 oz ≈ 35 µm.
 - [TI SLAA896](https://www.ti.com/lit/pdf/slaa896) (FR-4, 1 oz, 62 mil board) [P], width → DC R / current:

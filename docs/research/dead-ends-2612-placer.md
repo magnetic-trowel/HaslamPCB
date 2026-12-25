@@ -54,6 +54,7 @@ Keys: dead ends 2612 placer, rail clear, rail_clear, corridor clearing, part mov
 - **What it says:** in November the human placement left 0.4× the opens of ours on these boards, and no single tier explained it.
 - **Left to do:** the arm `pose_tier=all` (every part held, staged path) separates the staged path from the placement; it was not run. The placer has changed since (crossing term, channel term, custom pads, feed loss), so K has to be measured again first.
 - **Reopen if:** a placer change is chosen by part size, or the gap to the human placement is re-measured on current main and is still large.
+- **Condition met (2026-12-25):** the gap is still large on main 80f485b (`spec12-main2`, 2026-12-18): clean 0.695 on our placement against 0.821 on the human one, −0.126 [−0.150, −0.100]. It grows with size: Δ log1p(opens) 0.04 below 100 pads, 0.23 to 300, 0.64 to 1,000, 1.61 above. The arm `pose_tier=all` is still to run.
 - **Code:** `archive/exp/pose-transplant-3` 3fc250a2b (contains `pose-transplant-fix` c50478c21): `kae/src/kae/place/pose_tiers.py`, `tools/research/diagnostics/pose_oracle.py`, `pose_tiers.py`, plans and verdict under `tools/kaeres/experiments/`. The sprint tooling of the same branch is on main.
 
 ## 5. Room plan: the cut-overflow planner with part outlines (place/cutflow, model "edge")
