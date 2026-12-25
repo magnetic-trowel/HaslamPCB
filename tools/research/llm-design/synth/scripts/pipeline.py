@@ -16,7 +16,7 @@ passed everything.
 
 | stage | does | gate |
 |---|---|---|
-| build | haslamsynth jlc + build | exit 0 (0 unwaived errors, ERC, parity) |
+| build | haslamsynth jlc + build | both exit 0 (every part looked up at JLC; 0 unwaived errors, ERC, parity) |
 | board | sch_to_board.py at the chosen outline (size stage's best, else board.json) | board written |
 | preflight | preflight.py --probe | 0 FAIL (incl. board.fab: the fab profile) |
 | size | size_search.py (resumable; may need several calls; density options pass through; board.json "outline_required" tries only that outline) | a fitting outline exists: one that passed, or failed only locally (starved_thermal, <= 3 router clearance slips, 0 unconnected) |
@@ -129,10 +129,12 @@ def outline(c):
 # ---------------------------------------------------------------------------------------------------- stages
 def st_build(c, a):
     synth = REPO / "tools/research/llm-design/synth/.venv/bin/haslamsynth"
-    rc, txt = sh([str(synth), "jlc", str(c.dd / "design.py")], c.work / "jlc.log")
+    jrc, jtxt = sh([str(synth), "jlc", str(c.dd / "design.py")], c.work / "jlc.log")
     rc, txt = sh([str(synth), "build", str(c.dd / "design.py"), "-v"], c.work / "build.log")
     last = txt.strip().splitlines()[-1] if txt.strip() else ""
-    return c.record("build", rc == 0, last)
+    if jrc:         # its exit code was overwritten by the build's: old stock figures and unchecked codes passed
+        last += "; part lookup failed: " + tail_text(jtxt)
+    return c.record("build", rc == 0 and jrc == 0, last)
 
 
 def st_board(c, a):

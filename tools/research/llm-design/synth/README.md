@@ -35,7 +35,7 @@ haslamsynth fp 'TerminalBlock_Phoenix:.*5.08'         # search footprints; `hasl
 haslamsynth parts search 'buck-boost' --min-pitch 0.65 # JLC parts; also `datasheet`, `fp-fetch` (see Parts)
 haslamsynth jlc --search TPS63900 'buck boost' --match 'nA' --min-stock 100 [--basic]   # JLC/LCSC candidates
 haslamsynth jlc ../designs/<slug>/design.py           # LCSC numbers for generic passives, stock + basic/extended
-                                                      # for every carded LCSC code -> designs/<slug>/jlc.json (dated)
+                                                      # for every carded LCSC code -> designs/<slug>/jlc.json (dated); exit 1 when JLC gave no answer
 haslamsynth ds TPS3700 --section 'Absolute Maximum'   # datasheet: vendor URL or LCSC's copy, cached, a section
 haslamsynth ds U3 --design ../designs/<slug>/design.py --grep 'IDD'   # by reference: the card's datasheet first
 haslamsynth check-board ../designs/<slug>/design.py BOARD.kicad_pcb  # calcs with board= on the routed board
@@ -199,7 +199,8 @@ def build():
   of the two nets (ratings, spacing) uses it, after the `frac=`/`tracks=`/`abs_v=` bounds below; `net.v_rel` lists it
   and errors when it lies outside the nets' ranges.
 - Part cards carry JLC sourcing as `fields={"LCSC": "C92489"}` only: `haslamsynth jlc` looks every code up (stock,
-  basic/extended, date) and the build writes the `JLC` field and checks stock (`bom.stock`).
+  basic/extended, date), and the build writes the `JLC` field and checks stock (`bom.stock`) and that the code is the
+  part on the card (`bom.part_identity`).
 - Part cards may carry haslam facts for every part made from them, `haslam=dict(I_A=[lo, hi], I_sustained_A=typ,
   core_I_A=..., core_f_Hz=..., core: False, why=...)`; keys pass through as written (haslam's loader judges them).
   An IC or module with no `I_A`/`I_sustained_A`/`core_I_A` gets haslam's 10 mA class-prior core
@@ -463,6 +464,7 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `lib.*` | error/warn | missing symbols/footprints, symbol pins without pads, hidden power pins |
 | `part.no_datasheet`, `part.no_provenance`, `bom.*` | warn/error | unsourced facts, missing MPN, NRND/obsolete |
 | `bom.stock` | error/warning | JLC stock (jlc.json, dated) 0 (error) or below parts per board x `quantity` (default 5); codes never looked up (one warning: run `haslamsynth jlc`) |
+| `bom.part_identity`, `bom.part_unverified`, `bom.part_package` | error/warning/info | what JLC sells under a part's LCSC code (jlc.json) is another part than the card: manufacturer part number, package or, for a generic resistor/capacitor, value, tolerance and ratings; a code JLC does not list (error); MPNs that differ in the ordering suffix only (warning); codes never looked up (one warning); package names that cannot be compared (one info) |
 | `bom.setup_fees`, `bom.no_lcsc` | info/warning | extended LCSC parts (a setup fee each per order), and which are resistors/capacitors whose value may move to a basic part; generic passives without a number (run `haslamsynth jlc`), and every other assembled (in-BOM, not dnp) part whose card has no `LCSC` (one per card: JLC leaves it unplaced) |
 | `net.v_rel` | info/error | a `d.v_rel` correlation in use, or one outside the nets' own ranges / across roots |
 | `board.geometry` | error/warning/info | a hand board.json key that disagrees with `d.board`/`d.place.fixed`; holes or keep-outs board.json cannot carry (warning); keys only board.json states (merged) |
