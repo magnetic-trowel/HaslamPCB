@@ -63,6 +63,12 @@ class Struct:
     info: dict = field(default_factory=dict)
 
 
+def n_structures(structs):
+    """How many structures a list prices, for a cost per structure: a second criterion of one structure (info `of`: its
+    id, the ESD clamp path of a surge path) does not make every other structure cheaper."""
+    return sum(1 for st in structs or () if not (getattr(st, 'info', None) or {}).get('of'))
+
+
 def loop_network(vals, shares=False):
     """Inductance (nH) of N loops that share a path and part in N parallel branches (a commutation cell's loops
     through each of its input capacitors). vals: the N loops' own inductances L_i, then for each pair i < j (in

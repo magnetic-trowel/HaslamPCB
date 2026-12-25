@@ -99,7 +99,7 @@ C′(w, h, εr) times the XIN and XOUT nets' half-perimeters, stretched by 1 + 0
 ## 7. World node (f)
 
 - *Cable CM.* ωMI/Z_cm + ωC_mV at 100 MHz (Z_cm 150 Ω), against 3.7 µA, the evaluator's line as a peak amplitude (`criteria.cable_i_lim` × √2: CISPR 32 B from 1 m of cable, capped at resonance; a receiver reads a harmonic of peak amplitude a as a/√2); Ott's 5 µA, the budget until 2026-11, is 6 dB over it ([fields-emi-budget](fields-emi-budget.md#4-consistency-checks)). Windowed by the copper gap between aggressor and connector: 1 to 15 mm, 0 beyond 30 mm, a cubic step between (past 15 mm, < 10⁻³ of the budget). Human boards sit 3–4 orders below.
-- *ESD surge path.* L′·ℓ·(1 + 0.11√ℓ) (connector → protector) + L_via; distance past the protected pin counts twice, a lateral offset is free. An adjacent trace picks up k·L·dI/dt (k ≈ 0.2); ≤ 40 V at 37.5 A/ns (IEC 61000-4-2 level 4) gives 5.3 nH.
+- *ESD surge path.* L′·ℓ·(1 + 0.11√ℓ) (connector → protector) + L_via; a lateral offset is free. *ESD shunt path* (a second criterion of the same chain, `<id>:clamp`): L_via plus the trace past the protected pin; it carries the whole surge between line and ground, so its budget is k times the other's, 40 V / 37.5 A/ns = 1.07 nH (TI SLVA680A §2.1: V = V_clamp + (L_tap + L_ground)·dI/dt). An adjacent trace picks up k·L·dI/dt (k ≈ 0.2); ≤ 40 V at 37.5 A/ns (IEC 61000-4-2 level 4) gives 5.3 nH.
 - *Antenna feed.* 0.015 dB/mm × the feed terminals' minimum spanning tree.
 
 ## 8. Human boards: does the physics prefer the human placement? [C]

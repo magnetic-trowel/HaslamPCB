@@ -534,6 +534,18 @@ def esd_budget():
                             f'k {WORLD["esd_k_adj"]:g}, {WORLD["esd_didt"]:g} A/ns (IEC 61000-4-2 level 4)')
 
 
+def esd_clamp_budget():
+    """Shunt-path inductance budget (line tap -> protector pad -> its ground -> plane).
+
+    The protected pin sits at V_clamp + (L_tap + L_ground) dI/dt (TI SLVA680A section 2.1): this inductance carries the
+    whole surge current between the line and ground, where the path from the connector only couples k of its voltage
+    into a neighbour (esd_budget). Same allowed voltage and edge: 40 / 37.5 = 1.07 nH, about one via to a plane 1.2 mm
+    down."""
+    lb = WORLD['esd_dv'] / WORLD['esd_didt']
+    return Belief(lb, 'nH', f'ESD shunt path: L dI/dt <= {WORLD["esd_dv"]:g} V above the clamp at the protected pin, '
+                            f'{WORLD["esd_didt"]:g} A/ns (IEC 61000-4-2 level 4)')
+
+
 def cm_budget():
     return Belief(WORLD['i_cm_budget_uA'], 'uA', 'cable common-mode current at 100 MHz: CISPR 32 class B at 10 m '
                                                   'from 1 m of cable (haslam.physics.criteria.cable_i_lim), x sqrt(2): the '
