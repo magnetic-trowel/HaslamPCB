@@ -194,7 +194,10 @@ edge band is high (more COCG iterations where jw L_p's neighbour coupling domina
 Window memory is now 3.4-6.6 kB per node (19 window solves on 9 boards, `window_bytes` recalibrated: 160 B x (1 + L/2)
 x n log2 n, 125-158 measured), of it the LU ~2 kB per node and growing as log n; the rest is linear: the two Networks
 (~0.4 kB each), kernel tables (~0.4), blocks (~0.25), Sn (~0.3), COCG vectors and FFT arrays (~1). Rejected on the
-captured window: nested dissection (haslam.em.ordering) for Sn, fill -9 %, peak +3 %, time +9 %; a single-precision
+captured window: nested dissection (haslam.em.ordering) for Sn, fill -9 %, peak +3 %, time +9 % (on 11 other node
+systems of 130k-614k nodes, against SuperLU's minimum degree: fill 0.97-2.06x and higher on 10, order plus factor
+time 1.34-3.35x; an earlier ordering of its own for this system, tag `archive/housekeep/saved-em-nd-order` e87faca04, filled
+1.5-2.6x on synthetic rasters of 1, 2 and 4 layers); a single-precision
 factor, iterations 53 -> 99 (julianschuler); a numba Jacobi V-cycle on the pyamg hierarchy, 28 inner iterations per
 call, 2.6x the time, and pyamg's setup alone 4 GB transient.
 

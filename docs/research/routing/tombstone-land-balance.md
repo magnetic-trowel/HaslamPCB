@@ -15,7 +15,8 @@ physics judge, judge_physics, judge_by, plan_neck, wetting time difference, quas
 decay length 5.5 mm, track fin conductance 2.49 mW/K per mm, MLCC body conductance, pasty range, allowed dT,
 torque ratio L^2, 3x heuristic, rwrz+neck_selective+balance, tombstone_physics
 
-**Status:** built, measured on the power-width bench only; option-gated (finish part `balance`, harness post step
+**Status:** built, measured on the power-width bench and once on the corpus, where the two judges disagreed
+([dead-ends-2612-power-width § 6](../dead-ends-2612-power-width.md)); option-gated (finish part `balance`, harness post step
 `balance`), default off. **First published:** 2026-12-03, branch `width/pad-balance` (from `width/selective-neck`
 d6e95d1d).
 

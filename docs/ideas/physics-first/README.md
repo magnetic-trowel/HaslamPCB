@@ -1,7 +1,7 @@
 # Physics-first ideas catalog
 
-Scope: index of ~890 physics-first ideas (~660 in eleven theme files, 232 in seven first-principles lens files), build order, aliases. Not here: philosophy -> [topics/physics/README](../../topics/physics/README.md); principles -> [foundations](../../topics/physics/foundations.md); the [original-ideas catalog](../original/README.md) (I1 budget ledger, N7 hot-loop placer, N8 decap assignment, R2 shadow returns, V1/V2 verification gates), which these build on and do not repeat.
-Keys: physics-first, idea ids, RG, LA, DR, JPR, OP, SIM, PW, FE, TM, PC, XD, VP, CT, SY, LS, TH, IN, CD, build order, aliases, same idea several names
+Scope: index of ~910 physics-first ideas (~680 in twelve theme files, 232 in seven first-principles lens files), build order, aliases. Not here: philosophy -> [topics/physics/README](../../topics/physics/README.md); principles -> [foundations](../../topics/physics/foundations.md); the [original-ideas catalog](../original/README.md) (I1 budget ledger, N7 hot-loop placer, N8 decap assignment, R2 shadow returns, V1/V2 verification gates), which these build on and do not repeat.
+Keys: physics-first, idea ids, RG, LA, DR, JPR, OP, SIM, PW, PD, FE, TM, PC, XD, VP, CT, SY, LS, TH, IN, CD, build order, aliases, same idea several names
 Where an idea quotes a number, the topic doc it links to is authoritative. Find an id: `grep -rn '\*\*XD113\*\*' docs/ideas/physics-first/` (one list line per id, starting with the id).
 
 ## Tags and effort
@@ -12,7 +12,7 @@ Where an idea quotes a number, the topic doc it links to is authoritative. Find 
 
 ## Status at HEAD (2026-12-25)
 
-Every entry was read in full and compared with the source at `ff8ae7808`, the research pages and the stored experiments. The ids in the three tables have code, a prototype or a result on the same mechanism; **for every other id nothing was found in `haslam/`, `bench/` or `tools/`.** No stored run of an entry's own proposed test was found; prototypes were not run again. The code was mostly written without naming ids, so "related" means same mechanism, not the idea as specified. Modules are under `haslam/src/haslam/`; `T/` = `tools/research/physics/`.
+Every entry was read in full and compared with the source at `ff8ae7808`, the research pages and the stored experiments; PD1–PD18 were added later and have [their own table](power-distribution.md#status-at-head-2026-12-25). The ids in the three tables have code, a prototype or a result on the same mechanism; **for every other id nothing was found in `haslam/`, `bench/` or `tools/`.** No stored run of an entry's own proposed test was found; prototypes were not run again. The code was mostly written without naming ids, so "related" means same mechanism, not the idea as specified. Modules are under `haslam/src/haslam/`; `T/` = `tools/research/physics/`.
 
 | Ids | State | Code / page |
 |---|---|---|
@@ -110,6 +110,7 @@ Named gaps, checked: no rank-1 update machinery (CD2, CD3, XD51), no guaranteed 
 | [optimization](optimization.md) | OP1–OP57 | 57 | physics spend models with gradients, adjoints, topology optimization of copper, legalization, search at scale |
 | [simulation](simulation.md) | SIM1–SIM47 | 47 | fidelity ladder, proxies judged by decision quality, surrogates, caching, compute strategy |
 | [power](power.md) | PW1–PW52 | 52 | waveform-derived copper roles, width optimum, commutation cells, PDN, Kelvin, inductor fields |
+| [power-distribution](power-distribution.md) | PD1–PD18 | 18 | board-level distribution: Σ I·d² rail demand, stiffness I/V, cell ports, 2-layer and plane variants, plane assignment and partition |
 | [si-emi-rf](si-emi-rf.md) | FE1–FE56 | 56 | return-path EMF ledger, EMI chain as a placement loss, cavities and stitching, pad voids, RF structures |
 | [thermal-hv-mfg](thermal-hv-mfg.md) | TM1–TM54 | 54 | thermal kernels, HV inception margin, altitude, yield and σ-margin costs, solder and stress physics |
 | [critics](critics.md) | PC1–PC44 | 44 | physics scorecard, DRC-equivalent mutation benchmark, return-path quality, calibration |
