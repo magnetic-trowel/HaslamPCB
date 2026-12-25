@@ -1238,15 +1238,23 @@ def rank_score(a, info, cache):
 
 def paired(b, n):
     """Two scores (or score elements) of one kind as a pair of numbers, (None, None) when they cannot be compared. A
-    score given per item ({cell: value or null}, haslam.excite.cellquote) is summed over the items both boards have a
-    value for; an item neither has is no information and is left out, and one that only one board has leaves the pair
-    undecided (its sum would lack a term the other's has)."""
+    score given per item ({cell: value, "open" or null}, haslam.excite.cellquote) is decided first by the open items: a
+    board that opens none the other has closed, and has fewer, wins with the counts (infinitely far apart, so that no
+    margin applies: 0 and inf); when each has one open that the other closed they cannot be compared. With the same
+    items open the rest is summed over the items both boards have a value for; an item neither has is no information
+    and is left out, and one that only one board has leaves the pair undecided (its sum would lack a term the other's
+    has)."""
     if not isinstance(b, dict) and not isinstance(n, dict):
         return b, n
     if not (isinstance(b, dict) and isinstance(n, dict)):
         return None, None
-    both = [k for k in b if b[k] is not None and n.get(k) is not None]
-    if not both or any((b.get(k) is None) != (n.get(k) is None) for k in {*b, *n}):
+    if any((b.get(k) is None) != (n.get(k) is None) for k in {*b, *n}):
+        return None, None
+    ob, on = ({k for k, v in s.items() if v == "open"} for s in (b, n))
+    if ob != on:
+        return (0.0, math.inf) if ob < on else (math.inf, 0.0) if on < ob else (None, None)
+    both = [k for k in b if b[k] is not None and k not in ob]
+    if not both:
         return None, None
     return sum(b[k] for k in both), sum(n[k] for k in both)
 
@@ -1263,7 +1271,7 @@ def score_decides(sb, sn, margin, logs=None):
         if logs and i < len(logs) and logs[i]:
             if abs(n - b) > math.log1p(margin):
                 return True, n < b
-        elif abs(n - b) > margin * max(abs(b), abs(n), 1e-9):
+        elif math.isinf(n - b) or abs(n - b) > margin * max(abs(b), abs(n), 1e-9):
             return True, n < b
     return False, False
 

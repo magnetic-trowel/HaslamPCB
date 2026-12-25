@@ -31,7 +31,7 @@ def test_a_cell_without_a_physical_quote_has_no_score():
     assert CQ.score([ok]) == {"a": round(math.log(5.0), 4)}
     for state in ("invalid", "not_computed"):        # never 0, which is better than any real cell
         assert CQ.score([ok, dict(source="b", state=state)]) == {"a": round(math.log(5.0), 4), "b": None}
-    assert CQ.score([dict(source="b", state="open")])["b"] > CQ.score([ok])["a"]
+    assert CQ.score([dict(source="b", state="open")]) == {"b": "open"}       # no number a closed cell could pass
 
 
 def test_the_quote_takes_the_evaluators_l_and_r_through_a_cap_resonance(tmp_path, monkeypatch):
