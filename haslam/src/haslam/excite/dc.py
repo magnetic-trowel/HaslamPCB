@@ -64,6 +64,8 @@ DROP_SHARE = 0.02       # rail + ground drop: 2 % of the rail voltage (as haslam
 DT_MAX = 10.0           # K, track temperature rise (the common IPC design point)
 ETA = (0.75, 0.85, 0.95)   # efficiency of a switching regulator without a cell model (lo, typ, hi)
 DC_KINDS = ("R", "L", "FB", "D_on", "short")     # circuit elements that conduct at DC
+LUMP_HEAT_KINDS = ("R", "L", "FB")     # those whose own DC loss is heat at their pads, from the current the copper solve puts
+                                        # through them (haslam.excite.heat; a diode's is V_f I in part_heat; a 'short' is a jumper)
 SERIES = ("transistor", "diode", "fuse", "ferrite", "resistor", "jumper", "inductor")   # a part in a rail's path
 EPS = 1e-9              # float rounding, as a share of the largest injection: a plan's flow balances to this or is wrong
 LINEAR = ("regulator_linear", "charger", "load_switch", "battery_monitor", "usb_pd")
@@ -655,6 +657,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
     for r, f in pl.feeds.items():
         if f["kind"] != "cell":
             f["rating"] = source_rating(ctx, uuid_of.get(f["ref"]), r, {})
+    # a rail fed through a series part whose winding or resistance is in the circuit (a choke, a bead, a shunt, a fuse)
+    joins = {frozenset((e.pa, e.pb)) for e in bd.circuit.elems if e.kind in LUMP_HEAT_KINDS}
+    for f in pl.feeds.values():
+        if f["kind"] == "linear":
+            f["conducts"] = any(frozenset((a, b_)) in joins for a in f.get("inp") or [] for b_ in f.get("out") or [])
     feeders = {f["ref"] for f in pl.feeds.values()}
 
     def consumer(ref):
@@ -1389,7 +1396,7 @@ def _cell_in(c, x, D):
     return CV.input_from_inductor(top, IL, D) / c.get("eta", 1.0)
 
 
-def injections(pl, cv, lost=None):
+def injections(pl, cv, lost=None, solve=False):
     """{pad: A} of the DC power flow at one corner, positive into the copper. cv: {source name: {param: value}} for
     the cells' corners plus {(subject, name): value} for the DC band's own parameters.
 
@@ -1399,7 +1406,13 @@ def injections(pl, cv, lost=None):
     output below) draws its input current at its input pins, takes its output current back at its reference pins
     on the negative rail, and sends both out of its switch pin through the inductor to ground. Every piece of the
     DC circuit then balances exactly (imbalance(); nothing absorbs an error). lost: a list that gets
-    (what, amperes) for every current the plan had no pad for (a silent drop before)."""
+    (what, amperes) for every current the plan had no pad for (a silent drop before).
+
+    A feed through a series part takes the current out of its input net and puts it into its rail, so that every net
+    balances on its own. solve: for a solve of the copper together with the circuit's series parts (DC_KINDS). A part
+    whose loss that solve gives (LUMP_HEAT_KINDS; the feed's `conducts`) then carries the current itself and its pads get
+    none: with them the part carried nothing, and a choke's winding loss read 0 W. Where its input net has no feed the
+    current enters the board at its input pad, not at its output."""
     inj = {}
     pads = pl.pads
 
@@ -1432,13 +1445,16 @@ def injections(pl, cv, lost=None):
                 lost.append((f"{r}: no feed" if f is None else f"{r}: feed chain deeper than 8", s))
             return
         k = f["kind"]
+        carries = solve and f.get("conducts")       # the solve takes the current through the part to its output pads
         if f.get("flow_external") and k != "cell":
-            add(f["out"], s, f"{r}: {f['ref']} output")
+            add(f["inp"] if carries else f["out"], s, f"{r}: {f['ref']} output")
             add(f["gnd"], -s, f"{r}: {f['ref']} return")
             return
         if k == "external":
             add(f["out"], s, f"{r}: {f['ref']} output")
             add(f["gnd"], -s, f"{r}: {f['ref']} return")
+        elif k == "linear" and carries:
+            deliver(f["rin"], s, depth + 1)
         elif k == "linear":
             add(f["out"], s, f"{r}: {f['ref']} output")
             add(f["inp"], -s, f"{r}: {f['ref']} input")
@@ -1838,7 +1854,7 @@ def observe(pl, cv, V, info, tracks=None):
     """The DC observers at one corner from its solve: dict(loss=(u, P_cu, budget), drops=[(ref, rail, u,
     dV, budget)], drops_signed=[(ref, rail, signed dV)], heat=[(track index, u, dT, I)]). dV >= 0: a load whose
     ground sits below its source's (a ground shift) reads 0, its signed value in drops_signed."""
-    inj = injections(pl, cv)
+    inj = injections(pl, cv, solve=True)
     net, x = info["net"], info["x"]
     P_all = float(np.real(sum(a * V[t] for t, a in inj.items() if t in V and V[t] is not None)))
     sysm = info["sys"]

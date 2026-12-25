@@ -348,7 +348,8 @@ class PhysRouter:
                       lambda a, c, zf, nm: bm.m.part(a, c, name=nm, zf=zf))
             net_dc = ES.Network(bm.m)
             bm.m.lumped = ac
-            res_dc = ES.potentials_many(bm.m, [{q: a for q, a in inj.items() if q in ok} for inj in self.dc_inj], 0.0,
+            res_dc = ES.potentials_many(bm.m, [{q: a for q, a in inj.items() if q in ok} for inj in
+                                               (DC.injections(self.dcp, cv, solve=True) for cv in self.dcv)], 0.0,
                                         net=net_dc, op=ES.Operator(net_dc))
             if all(V is not None for V, _ in res_dc):
                 self.dc_obs = [DC.observe(self.dcp, cv, V, info) for cv, (V, info) in zip(self.dcv, res_dc)]

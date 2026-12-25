@@ -445,17 +445,14 @@ def winding_R(bd, ref):
     return 0.0
 
 
-LUMP_HEAT_KINDS = ("R", "L", "FB")     # lumped parts whose own DC loss is heat at their pads (a diode's is V_f I
-                                        # in part_heat; a 'short' is a jumper stand-in)
-
-
 def lumped_heat(net, x, kinds):
     """{lumped part name: W}: |I|^2 Re z(0) of the lumped branches of a DC solution x whose element kind
-    (kinds: {name: kind}) is in LUMP_HEAT_KINDS (an inductor's winding, a ferrite, a shunt)."""
+    (kinds: {name: kind}) is in haslam.excite.dc.LUMP_HEAT_KINDS (an inductor's winding, a ferrite, a shunt)."""
+    from . import dc as DC
     out = {}
     I = x[:net.n_br]
     for k, (_, _, q) in enumerate(net.lump):
-        if kinds.get(q.name) not in LUMP_HEAT_KINDS:
+        if kinds.get(q.name) not in DC.LUMP_HEAT_KINDS:
             continue
         w = abs(I[net.off["l"] + k]) ** 2 * q.z(0.0).real
         if w > 0 and np.isfinite(w):
@@ -738,7 +735,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     if up:
         notes.append("thermal: loss not computed (a rail's voltage is unknown; state nets.<rail>.V_V): "
                      + ", ".join(f"{ref} feeding {r}" for r, ref in up))
-    injs = [{q: a for q, a in DC.injections(dcp, cv).items() if q in m.terminals} for cv in cvs]
+    injs = [{q: a for q, a in DC.injections(dcp, cv, solve=True).items() if q in m.terminals} for cv in cvs]
     from .evaluate import _solver_line, _solver_row
     t_band = time.time()
     if any(injs):

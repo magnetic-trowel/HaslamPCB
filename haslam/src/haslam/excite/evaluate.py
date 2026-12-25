@@ -1238,7 +1238,7 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         raw, bad = [], []
         for cv in cvs:
             lost = []
-            raw.append(DC.injections(dcp, cv, lost))
+            raw.append(DC.injections(dcp, cv, lost, solve=True))
             bad += [x for x in DC.imbalance(dcp, raw[-1], lost) if x not in bad]
         if bad:
             # a plan whose current does not balance is no power flow: the solve would call it open copper (or absorb a
