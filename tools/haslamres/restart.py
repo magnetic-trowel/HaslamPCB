@@ -613,8 +613,10 @@ def charge_env(info):
 
 
 # haslam.route.finish's estimate from the board's size (finish.COEF and DRC_COEF, duplicated here since
-# this file is stdlib only): its parts (rule D tails, taut, power copper) and the gate's two DRCs
-FINISH_COEF = (15.0, 0.17)      # seconds: fixed, per pad (tails 5+0.02, taut 5+0.12, power 5+0.03)
+# this file is stdlib only; haslam/tests/test_route_finish.py checks that they agree): the parts it runs by default
+# (finish.PARTS) and the gate's two DRCs
+FINISH_COEF = (28.9, 0.248)     # seconds: fixed, per pad (tails 5+0.02, taut 5+0.12, power 5+0.03, planes 8.9+0.058,
+                                # return_vias 5+0.02)
 FINISH_MIN_S = 30.0
 _PADS = {}          # input board -> pad count (read once: deadline() asks every second)
 

@@ -10,7 +10,7 @@
     python -m haslam.route.cli lastmile INPUT BOARD OUTPUT [--seed N] [--time S] [--workdir DIR] [--keep]
                                                [--set KEY=VALUE] [--report FILE]
     python -m haslam.route.cli clear INPUT BOARD OUTPUT [--time S] [--set KEY=VALUE] [--report FILE]
-    python -m haslam.route.cli finish INPUT BOARD OUTPUT [--time S] [--parts tails,taut,power] [--input-drc FILE]
+    python -m haslam.route.cli finish INPUT BOARD OUTPUT [--time S] [--parts P1,P2,...] [--input-drc FILE]
                                                [--set KEY=VALUE] [--report FILE]
 
 INPUT is a .kicad_pcb with its project files (.kicad_pro, .kicad_dru) beside it; OUTPUT is
@@ -39,9 +39,9 @@ part of --time up only where the run's hard deadline cannot hold both. In a rest
 attempts (HASLAM_FINISH_KEPT=1, set by tools/haslamres/restart.py --finish and haslam.route.portfolio) it is
 deferred: the wrapper finishes the board it keeps, once.
 
-`finish` is stage 7 alone (haslam.route.finish): BOARD gets rule D tails, taut arcs and power copper
-behind one journaled KiCad DRC gate with INPUT's rules; OUTPUT is never worse than BOARD, and the
-command never runs past --time (finish.safety_margin). --set takes finish options (zone_above_a,
+`finish` is stage 7 alone (haslam.route.finish): BOARD gets the parts `route` runs at its end (finish.PARTS;
+--parts names others) behind one journaled KiCad DRC gate with INPUT's rules; OUTPUT is never worse than
+BOARD, and the command never runs past --time (finish.safety_margin). --set takes finish options (zone_above_a,
 drc_budget, ...); --input-drc a DRC report of BOARD to reuse.
 
 The report ends with "hazards" and "hazard_summary" (haslam.hazards): among them a recheck of
@@ -97,8 +97,8 @@ def main(argv=None):
                    help="at the end, diagnose the connections still open: the report's \"blocked\" names the "
                         "board rule (or haslam default) that makes each impossible (haslam.route.blocked)")
     r.add_argument("--finish", action=argparse.BooleanOptionalAction, default=None,
-                   help="at the end, when time is left: the finish stage (rule D tails, taut arcs, power copper, "
-                        "one journaled DRC gate; haslam.route.finish). Default on; off (deferred) in a restart "
+                   help="at the end, in a budget of its own: the finish stage (haslam.route.finish: its PARTS behind "
+                        "one journaled DRC gate). Default on; off (deferred) in a restart "
                         "portfolio's attempts (HASLAM_FINISH_KEPT=1), whose wrapper finishes the kept board once; "
                         "--no-finish turns it off")
     r.add_argument("--neckdown", action=argparse.BooleanOptionalAction, default=False,
@@ -130,12 +130,13 @@ def main(argv=None):
     c.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
     c.add_argument("--report")
     recheck_args(c)
+    from haslam.route import finish
     f = sub.add_parser("finish", help="the finish stage alone on a routed board (with the task input's rules)")
     f.add_argument("input")
     f.add_argument("board")
     f.add_argument("output")
     f.add_argument("--time", type=float, default=600.0)
-    f.add_argument("--parts", default="tails,taut,power", help="comma list of tails, taut, power, trim, balance, return_vias")
+    finish.add_parts_argument(f)
     f.add_argument("--input-drc", help="KiCad DRC JSON of BOARD with INPUT's rules (the gate reuses it)")
     f.add_argument("--drc-s", type=float, help="seconds one DRC of BOARD takes (for the estimates)")
     f.add_argument("--workdir")
@@ -147,8 +148,6 @@ def main(argv=None):
         _start_run(float(a.time))
     from haslam.route import bridge
     if a.cmd == "finish":
-        from haslam.route import finish
-
         def run_finish(opts):
             rep = finish.run(a.board, a.output, project=a.input, opts=opts, workdir=a.workdir, time_s=a.time,
                              base_report=a.input_drc or None, drc_s=a.drc_s)

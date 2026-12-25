@@ -19,9 +19,9 @@ bridge.last_mile_only), whatever its attempt's timing, with time reserved for it
 (final_reserve): an attempt that ended late, or was stopped at its deadline, is not punished for
 it. Its board replaces the kept one only when it ranks better. A board routed fully skips it.
 Then the kept board, routed fully or not, gets the finish stage (`finish`: haslam.route.cli finish,
-stage 7 of docs/topics/routing/routing-stages.md: rule D tails, taut arcs, power copper behind one
-KiCad DRC gate) in whatever time is left: none is reserved for it, since a reserved wall second
-costs `parallel` attempt seconds on a board that is not complete. With less than FINISH_MIN_S left
+stage 7 of docs/topics/routing/routing-stages.md: the parts of finish.PARTS behind one KiCad DRC
+gate) in whatever time is left: none is reserved for it, since a reserved wall second costs `parallel`
+attempt seconds on a board that is not complete. With less than FINISH_MIN_S left
 it is skipped (`finish_part_skipped` in the report's hazards); its board replaces the kept one when
 it ranks no worse. Attempts of haslam.route.cli run with --no-finish (the portfolio finishes once).
 

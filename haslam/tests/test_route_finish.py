@@ -568,6 +568,40 @@ def test_a_budget_of_finish_need_starts_every_part_that_takes_its_need(tmp_path,
     assert finish.need(_pads_board(tmp_path, pads * 2)) > t       # grows with the board
 
 
+def test_the_finish_command_runs_the_parts_an_attempt_runs(tmp_path, monkeypatch):
+    """`haslam.route.cli finish` without --parts, as haslam.route.portfolio and restart.py --finish call it on the board
+    they keep, runs finish.PARTS like bridge.route's own finish: it had a list of its own without planes and
+    return_vias, so a portfolio's kept board got neither."""
+    from haslam.route import bridge, cli, finish, portfolio
+    seen = []
+    monkeypatch.setattr(finish, "run", lambda board, out, **kw: seen.append(tuple(kw["opts"]["parts"])) or {})
+    monkeypatch.setattr("haslam.board_hazards.finish", lambda *a, **k: None)
+    monkeypatch.setattr(cli, "_start_run", lambda *a: None)       # the process's own clock stays as it is
+
+    def start(argv, **kw):              # the portfolio's own command line, run in this process
+        cli.main(argv[3:])
+        raise RuntimeError("started")
+    monkeypatch.setattr(portfolio.proc, "start", start)
+    import time
+    with pytest.raises(RuntimeError, match="started"):
+        portfolio.finish_pass("haslam.route.cli", "in", dict(k=0, out="kept", rank=(0, 0)), tmp_path / "out", tmp_path,
+                              time.monotonic() + 100, None, log=lambda m: None)
+    assert seen == [tuple(bridge.finish_parts(dict(finish=True)))] == [finish.PARTS]
+    cli.main(["finish", "in", "b", str(tmp_path / "o"), "--parts", "power,trim"])
+    assert seen[1] == ("power", "trim")
+
+
+def test_restart_estimates_the_parts_finish_runs():
+    """tools/haslamres/restart.py (stdlib only) repeats the size estimate of the default parts for its report."""
+    import importlib.util
+    from haslam.route import finish
+    f = Path(__file__).resolve().parents[2] / "tools" / "haslamres" / "restart.py"
+    spec = importlib.util.spec_from_file_location("restart_finish_coef", f)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert m.FINISH_COEF == pytest.approx([sum(finish.COEF[p][i] for p in finish.PARTS) for i in (0, 1)])
+
+
 def test_a_part_without_a_fitted_row_needs_its_estimate(tmp_path):
     from haslam.route import finish
     src = _pads_board(tmp_path, 400)

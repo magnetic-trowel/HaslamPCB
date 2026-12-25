@@ -174,12 +174,12 @@ DEFAULT_OPTS = dict(
                              # "outside" (polygons that contain the pad's copper, translate.circumscribe_pins)
     import_tails=False,      # arm D: in each repair round, rule D tails (exact check only) on the tracks the
                              # session import added; a tail the round's DRC names goes back to its raw shape
-    finish=False,            # at the end, in a budget of its own: haslam.route.finish (stage 7: rule D tails, taut arcs,
-                             # power copper, one journaled DRC gate; never worse). Off for library callers (the
+    finish=False,            # at the end, in a budget of its own: haslam.route.finish (stage 7: its parts behind one
+                             # journaled DRC gate; never worse). Off for library callers (the
                              # joint loop's stages, placement probes); on by default in `haslam.route.cli route`
                              # unless HASLAM_FINISH_KEPT=1, which a restart portfolio sets for its attempts: it
                              # runs finish once on the kept board (restart.py --finish, haslam.route.portfolio)
-    finish_parts=None,       # with finish: its parts (default finish.PARTS: tails, taut, power); finish runs in a
+    finish_parts=None,       # with finish: its parts (default finish.PARTS); finish runs in a
                              # budget of its own (finish.need) on top of the run's time, not in what routing left
     power_copper=False,      # power copper alone, through finish (parts ["power"]): widen rails and grounds,
                              # ground vias at decap/IC pads, stitch pours, kept only where DRC is no worse

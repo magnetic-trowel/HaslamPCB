@@ -5,7 +5,7 @@
     from haslam.route import finish
     rep = finish.run("routed.kicad_pcb", "out.kicad_pcb", project="task.kicad_pcb", time_s=300)
 
-    python -m haslam.route.finish IN OUT [--project TASK] [--time S] [--parts tails,taut,power]
+    python -m haslam.route.finish IN OUT [--project TASK] [--time S] [--parts P1,P2,...]
                                       [--input-drc DRC.json] [--report R.json]
 
 Stage 7 of docs/topics/routing/routing-stages.md, on the board an attempt (or the portfolio)
@@ -532,13 +532,20 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
     return rep, cacheable
 
 
+def add_parts_argument(ap):
+    """--parts of a command that runs finish: a comma list, by default PARTS (what an attempt's own finish runs), so
+    that the board a portfolio finishes once gets the same parts."""
+    ap.add_argument("--parts", default=",".join(PARTS),
+                    help=f"comma list, in the order to run, of {', '.join(PARTS + OPTIONAL)} (default: %(default)s)")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m haslam.route.finish", description=__doc__.split("\n\n")[0])
     ap.add_argument("input", help="the routed board")
     ap.add_argument("output")
     ap.add_argument("--project", help="the task board whose .kicad_pro/.kicad_dru are the rules (default: INPUT's)")
     ap.add_argument("--time", type=float, help="seconds at most (parts that do not fit are skipped)")
-    ap.add_argument("--parts", default=",".join(PARTS), help="comma list of tails, taut, power, trim (in order)")
+    add_parts_argument(ap)
     ap.add_argument("--input-drc", help="a KiCad DRC JSON report of INPUT with the task's rules (reused by the gate)")
     ap.add_argument("--drc-s", type=float, help="seconds one KiCad DRC of this board takes (for the estimates)")
     ap.add_argument("--drc-budget", type=int, default=DEFAULTS["drc_budget"])
