@@ -30,6 +30,9 @@ def test_a_non_physical_quote_gives_no_score():
     ok = dict(source="a", state="ok", L_nH=1.0, R_mohm=5.0)
     assert CQ.score([ok]) == round(math.log(5.0), 4)
     assert CQ.score([ok, dict(source="b", state="invalid")]) is None
+    # a cell the quote could not compute (no convergence, no pad in the model) never beats a computed one
+    assert CQ.score([dict(source="a", state="not_computed")]) is None
+    assert CQ.score([ok, dict(source="b", state="not_computed")]) is None
     assert CQ.score([ok, dict(source="b", state="open")]) > CQ.score([ok, dict(ok, source="b")])
 
 
