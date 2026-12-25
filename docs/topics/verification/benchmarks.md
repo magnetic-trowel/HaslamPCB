@@ -7,9 +7,11 @@ Tags: [P] primary; [S] snippet/secondary; [V] vendor; [I] inference. "VK" = veri
 ## Benchmark conclusions
 1. No ISPD or ICCAD contest problem exists for PCB or package placement or routing. Closest standards: **PCBWorld-Bench** (routing; KiCad-native, 679 real D3 boards + synthetic D1/D2, human reference copper; use the @5 CP protocol) and **Cypress** (placement; NVlabs, Apache-2.0; Freerouting v1.9.0 routability on two free layers, VP #37) [I].
 2. LLM agents must act **through** the engine (numbers → [PCBWorld LLM agents](../routing/pcbworld.md#llm-agents)): the LLM uses KiCad's router as a tool, never emits raw geometry ([../workflow/llm-field-reports.md](../workflow/llm-field-reports.md)) [I]. Those agents saw no DRC list and no reward in the prompt (VP #1), so the result does not test DRC feedback.
-3. Freerouting's published baseline (2.1.0) is outdated ([self-reported gains](../routing/freerouting.md#release-note-benchmark-v250)). Re-run 2.5.0 locally on D3-A/B before claiming gains [I].
+3. Freerouting's published baseline (2.1.0) is outdated ([self-reported gains](../routing/freerouting.md#release-note-benchmark-v250)). Compare against the pinned fork, re-run locally, before claiming gains [I].
 4. OmniLayout/OmniRouting have the strongest metric protocol, but the data licence is disputed (VP #28). Verify licences per board before redistributing derived artifacts (PCBWorld D3, PCBench, Cypress) [I].
 5. Corpus: reuse PCBWorld's recipe -> [benchmark-plan.md](benchmark-plan.md#construction-recipe-for-our-own-corpus).
+
+Benchmarks since December 2026 that grade placement and routing together: [measured tool comparisons](../landscape/measured-tool-comparisons.md#place-and-route-benchmarks-with-outside-graders).
 
 ## Contest status
 

@@ -5,7 +5,7 @@ Keys: haslam.sim, testbench.tb.cir, autotb, extract.py, signal profile, power pr
 
 Tags: [M] measured here, [I] design choice.
 
-Status: 10 modules and 27 unit tests at HEAD (2026-12-03; 8 and 19 when written) (analytic track R and L, I × R drop end to end through ngspice, coupling sign, format round trip), corpus runs in §7; no existing module, score or evaluator changed [M]. The simulator never sees a KiCad name; a missing measurement is a failure, never a silent pass.
+Status: 10 modules and 27 unit tests at HEAD (2026-12-25; 8 and 19 when written) (analytic track R and L, I × R drop end to end through ngspice, coupling sign, format round trip), corpus runs in §7; no existing module, score or evaluator changed [M]. The simulator never sees a KiCad name; a missing measurement is a failure, never a silent pass.
 
 ## 1. Modules
 
@@ -129,6 +129,8 @@ python -m haslam.sim.cli questions eval.json
 On ardor the automatic testbench now judges the 3.3 V tree (was unknown); only the off-board I2C pull-ups still need an outside fact.
 
 ## 8. Next
+
+None of items 1–4 is done as of 2026-12-25: `haslamres` has no `haslam.sim` evaluator and no design-pipeline stage calls it.
 
 1. Add crosstalk victim tests on routed copper, leakage and creepage, excitation and radiator inventories with the source-to-radiator check, antenna feed. Stand-ins: boost and half-bridge done (generic cells, hot-loop test); next flyback, buck-boost, charge pumps, LDO and load-switch dissipation, creepage and clearance vs working voltage. Find the cause of slow and singular signal runs (scaling couplings to keep the inductance matrix positive definite did not cure them).
 2. Hook into haslamres as a new evaluator (evaluator id hashes the code tree) beside legacy `physics_total`; report per category, never inside cp1, cpk or `score.py` (deployment rule canonical in [functional-evaluation](../physics/functional-evaluation.md#6-trusting-the-evaluator)).

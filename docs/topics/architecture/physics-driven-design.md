@@ -7,7 +7,7 @@ Keys: price matrix W, Z(D), ⟨W, Z⟩, J(D), φ margin price, R1–R5 tractabil
 
 Tags: [C] computed (model against model); [I] inference. Theory: [foundations](../physics/foundations.md), [lens-ls](../physics/lens-ls.md), [lens-vp](../physics/lens-vp.md), [schematic-to-physics](../physics/schematic-to-physics.md), [solver-ladder](../physics/solver-ladder.md).
 
-Status at HEAD (2026-12-03), against §8: M1 T2 solver built (`haslam.em.mesh`, `em.solve`, `em.static`; uniform raster, FFT products, COCG), M2 T1 fields built (`haslam.em.t1`, `em.fields`, `em.cprice`), M3 W built from the board netlist with class-prior excitations (`haslam.excite`; no schematic SPICE, no gentleness test), M4 built as the separate router `haslam.em.pnr` (re-routes priced nets inside an existing layout; no cost-map hook in the bulk router, not called by `haslam place`, `haslam.route` or `haslam.joint`), M5 placement on W not built, M6 evaluators built (`haslam.excite.evaluate`, `haslam.excite.wideband`, `haslam.sim`) without the 60-board comparison. Gates G1–G5: none recorded as passed on its registered suite; partial checks in [physics-driven-build](physics-driven-build.md). §6 column "Today" and §9 "none imported by haslam" describe the code before this build.
+Status at HEAD (2026-12-25), against §8: M1 T2 solver built (`haslam.em.mesh`, `em.solve`, `em.static`; uniform raster, FFT products, COCG), M2 T1 fields built (`haslam.em.t1`, `em.fields`, `em.cprice`), M3 W built from the board netlist with class-prior excitations (`haslam.excite`; no schematic SPICE, no gentleness test), M4 built as the separate router `haslam.em.pnr` (re-routes priced nets inside an existing layout; no cost-map hook in the bulk router, not called by `haslam place`, `haslam.route` or `haslam.joint`), M5 placement on W not built, M6 evaluators built (`haslam.excite.evaluate`, `haslam.excite.wideband`, `haslam.sim`) without the 60-board comparison. Gates G1–G5: none recorded as passed on its registered suite; partial checks in [physics-driven-build](physics-driven-build.md). §6 column "Today" and §9 "none imported by haslam" describe the code before this build.
 
 **Verdict: feasible** [I]: every component is established physics with a known method at a cost fitting its tier (§7). Open risks: router integration, excitations for unmodelled parts, no measured ground truth.
 
@@ -102,7 +102,9 @@ Uniform raster per layer -> L_p block-Toeplitz -> mat-vec by FFT: 0.16 s per pro
 
 ## 6. Placement and routing
 
-| Stage | Today | Gap against this design |
+The table is the state before the build; what exists now is in the Status line.
+
+| Stage | Before the build | Gap against this design |
 |---|---|---|
 | Brief (`haslam.circuit`) | structures from names, values, footprints; excitations = E5 table priors (`physics/priors.py`); no per-net current, di/dt, sensitivity | W from simulation (M3) |
 | Placer | simulated annealing on `place_terms` (loop, decap, coupling, crystal, thermal, ESD, common-mode; closed forms) | allocations -> prices |
@@ -152,4 +154,4 @@ Order: M1 ∥ M3; M2 after M1; M4 after M2 and M3. M1–M3 ≈ 2–3 weeks of wo
 
 ## 9. What this keeps and stops
 
-Keep: kernels, place terms, PEEC, pt_mesh_loop, testbench machinery (-> W extractor and sign-off), body floors, φ. Stop: SPICE budget sweep as router input (diagnostic only); new theory docs until M1–M4 pass (~50 physics docs and 96 research scripts exist, none imported by haslam: the gap is building, not theory).
+Keep: kernels, place terms, PEEC, pt_mesh_loop, testbench machinery (-> W extractor and sign-off), body floors, φ. Stop: SPICE budget sweep as router input (diagnostic only); new theory docs until M1–M4 pass (written before the build).
