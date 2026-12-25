@@ -60,7 +60,7 @@ from .critical_space import TOL, Space
 
 DEFAULTS = dict(
     tiers=("rule", "interface"),    # which pairs to lay (haslam.route.pairs tiers)
-    res=0.1,                        # envelope grid (mm)
+    envelope_res=0.1,               # envelope grid (mm)
     fan_res=0.05,                   # fan-in grid (mm)
     end_mm=6.0,                     # a P pad and an N pad farther apart than this are not an end
     radii=(0.4, 0.7, 1.0, 1.5, 2.0, 3.0, 4.5),          # discs around an end the spine may start in (tried in turn)
@@ -502,10 +502,10 @@ class Router:
     """Lays one pair at a time in a Space (see the module docstring)."""
 
     def __init__(self, space, opts=None):
-        self.o = {**DEFAULTS, **(opts or {})}
+        self.o = _settings.merge("pair_relay", DEFAULTS, opts)
         self.sp, self.board = space, space.board
         self.fan = GridRouter(self.sp, res=self.o["fan_res"], pad_entry="centre")
-        self.follow = FollowGrid(self.sp, res=self.o["fan_res"], max_cells=600_000)
+        self.follow = FollowGrid(self.sp, res=self.o["fan_res"])
         self.wg, self.gap_lim, self.layers, self.other = {}, {}, list(self.sp.cu), {}
         self._pc = {}
         self.skew_to = 0.0              # mm: the tuner stops here (plan sets it per pair)
@@ -690,8 +690,7 @@ class Router:
         except Exception:  # noqa: BLE001
             pitch_vv = D + sp._generic_need(pr.n, "via", sp.cu[0])
         pitch_vv = max(pitch_vv, d + (sp.settings.get("hole_to_hole") or 0.0)) + 2 * TOL
-        env = PairGrid(sp, pitch_vv=pitch_vv, res=self.o["res"])
-        env.max_cells = 2_000_000
+        env = PairGrid(sp, pitch_vv=pitch_vv, res=self.o["envelope_res"])
         # the pads beside an end (the second row of a USB-C receptacle) are joined after the legs, or, where the legs
         # then shut them in, before
         groups = any(len(e[3]) + len(e[4]) > 2 for e in ends)
