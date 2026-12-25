@@ -78,3 +78,9 @@ def test_each_switch_conducts_through_its_own_resistance():
         assert ps["heat:Q1", "R_on_ohm"] == r1 and (("heat:Q2", "R_on_ohm") in ps) == (not one) and ("heat:U1", "R_on_ohm") not in ps
         w = H.part_heat(bd, pl, {"cell:c": dict(I_A=2.0, D=0.4, V_V=12.0, t_i_s=0.0, C_sw_F=0.0, f_sw_Hz=3e5)}, ps, {})
         assert w == pytest.approx({"Q1": 4 * r1 * 0.4, "Q2": 4 * r2 * 0.6})
+
+
+def test_an_external_switch_commutates_as_a_discrete_one():
+    assert (_ledger()[0]["t_i"].lo, _ledger()[0]["t_i"].hi) == PA.T_I["discrete"]
+    assert (_ledger(integrated=True)[0]["t_i"].lo, _ledger(integrated=True)[0]["t_i"].hi) == PA.T_I["integrated"]
+    assert _ledger(high="EPC2045")[0]["t_i"].hi == PA.T_I["gan"][1]

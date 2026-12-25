@@ -9,7 +9,7 @@ Commutation cell (switch current I, bus voltage V, input voltage Vin, frequency 
 - f_sw: intent, part table, the comprehension's switcher table, else a prior [0.3, 3] MHz.
 - t_i, the current commutation (switch to rectifier): intent or part table, else a prior by class
   (integrated converter <= 24 V: 1-10 ns; discrete Si: 5-30 ns; GaN: 0.5-3 ns).
-- A switch outside the controller (external_fets) is its own part:
+- A switch outside the controller (external_fets) is its own part: the current commutation is a discrete switch's, and
   R_on (main switch), R_on_sync (synchronous switch) and each switch's C_oss come from the facts or the part table for
   THAT part. The controller's own record speaks for the switches inside it only.
 - C_sw, the switch node's capacitance: the switch's C_oss from its on-resistance by a figure of merit
@@ -226,11 +226,12 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
                       f"operating current unknown: {I_FRAC[0]:g}-{I_FRAC[1]:g} x the {rated:.3g} A rating ({basis})")
     # current commutation time
     iv = intent_value(fi, "cells", sid, "t_i_s")
-    gan = "GaN" in text or "EPC" in text
-    klass = "gan" if gan else ("discrete" if cls in ("half_bridge", "motor_driver") and "integrated" not in text else "integrated")
+    stext = fets["main"][1] if "main" in fets else text
+    gan = "GaN" in stext or "EPC" in stext
+    klass = "gan" if gan else ("discrete" if "main" in fets or cls in ("half_bridge", "motor_driver") and "integrated" not in text else "integrated")
     if iv:
         out["t_i"] = _p(L, sid, "t_i_s", *iv, "s", "intent", "the intent file")
-    elif "t_i_s" in tab:
+    elif "t_i_s" in tab and "main" not in fets:
         t, lo, hi, src = tab["t_i_s"]
         out["t_i"] = _p(L, sid, "t_i_s", t, lo, hi, "s", "part_table", src)
     else:
