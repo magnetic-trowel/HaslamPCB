@@ -150,7 +150,7 @@ def ipc_width_mm(i_a, dT, t_mm=0.035):
     from haslam.excite.dc import K_IPC
     if not (i_a > 0):
         return 0.0
-    area_mil2 = (i_a / (K_IPC[True] * dT ** 0.44)) ** (1.0 / 0.725)
+    area_mil2 = (i_a / (K_IPC * dT ** 0.44)) ** (1.0 / 0.725)
     return area_mil2 / (t_mm / 0.0254) * 0.0254
 
 

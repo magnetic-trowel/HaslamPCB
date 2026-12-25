@@ -37,7 +37,7 @@ from haslam import settings as _settings
 from haslam.budget import now as clock_now
 
 from .feedback import PartGeom
-from .scorecard import PLACEMENT_TYPES, Scorecard
+from .scorecard import PLACEMENT_TYPES, Scorecard, open_ids
 
 
 def _log(msg):
@@ -1133,6 +1133,7 @@ class HaslamStages:
             if stage:
                 rc = recheck(lay.board, brief, stage, terms=self.terms)
                 card.modules = {k: (v or {}).get("u_routed") for k, v in (rc.get("modules") or {}).items()}
+                card.open_modules = open_ids(rc.get("modules") or {})
                 card.method = "recheck"
             elif (brief or {}).get("structures"):
                 # no module stage (or nothing it routed): the routed physics of every module,
@@ -1141,11 +1142,12 @@ class HaslamStages:
                 ph = board_physics(lay.board, brief=brief, terms=self.terms)
                 rc = dict(modules={}, retweak=[], rails=ph.get("_rails"))
                 card.modules = {k: v.get("u") for k, v in ph.items() if not k.startswith("_") and isinstance(v, dict)}
+                card.open_modules = open_ids(ph)
                 card.method = "board_physics"
         except Exception as e:  # noqa: BLE001 - routing results stand without physics
             self.log(f"recheck failed: {type(e).__name__}: {e}")
             rc = {}
-            card.modules, card.method = {}, ""
+            card.modules, card.open_modules, card.method = {}, set(), ""
             card.checked["physics"] = False
             notes.append(f"physics not checked: recheck failed ({type(e).__name__}: {e})")
         if self.brief_error and not card.modules:

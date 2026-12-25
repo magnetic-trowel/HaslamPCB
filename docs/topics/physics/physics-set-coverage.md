@@ -34,7 +34,7 @@ Stage 1 of route-finish-ab evaluated 41 human layouts: 13 had no observation at 
 | Two boards never finished (65 GB, 6–8 h) | J2032 carrier, kocer SDR | Solved patterns freed after their band (J2032 peaks at 34 GB, down from 65, but still exceeds 6 h at 16 CPUs: 4 of 5 bands). A raster budget of 4M cells × layers doubles the pitch (kocer only: 0.5 mm, where its fine QFN pads fall outside the model) |
 | Feed cycles (a regulator read backwards) had no way in | 6 boards | The link the pins deny is dropped |
 | RF victim taken from a net's name | phecda `/LoRa_Aux` | A named pin must be named RF/ANT |
-| No stackup block: silent even split (0.48 mm on 4 layers) | 130 of 213 boards, 22 of 44 multi-layer | Hazard `stackup_assumed`; 4-layer boards take 0.2 mm prepreg + core ([stackup](../rules/stackup.md) reference stacks); other counts keep the even split |
+| No stackup block: silent even split (0.48 mm on 4 layers) | 130 of 213 boards, 22 of 44 multi-layer | Hazard `stackup_assumed`; multilayer boards take the fab's standard build ([stackup](../rules/stackup.md#a-board-that-states-no-stackup)), since 2026-12 in every reader, not only this evaluator |
 
 ### 3. Coverage before and after (human layouts) [M]
 
@@ -50,7 +50,7 @@ The before column is the old code on the human layouts of stage 1, and routed ar
 ### 4. Mesh accuracy and A/B comparisons
 
 **Two errors with different behaviour.**
-- **Systematic pitch bias.** Hot loops and plane pairs read +5% to +16% high at 0.25 mm, converging from above at first order in pitch; small decap loops −3% to +2% ([field-solver-accuracy](../../research/physics/field-solver-accuracy.md) §3). It has one sign for one kind of structure. In an A/B at one pitch it scales both arms' loop inductances alike, so a difference keeps its sign; only the difference between two geometries' biases (a few percent of L) could reverse a ranking.
+- **Systematic pitch bias.** Hot loops and plane pairs read +5% to +16% high at 0.25 mm, converging from above at first order in pitch; small decap loops −4% to +1% ([field-solver-accuracy](../../research/physics/field-solver-accuracy.md) §3, §5). The angle of a track to the grid used to matter far more (−27% at 45°, up to +29% along the grid, for tracks 1–3 cells wide); every comparison of thin tracks made before the fix in §5 carries that error. It has one sign for one kind of structure. In an A/B at one pitch it scales both arms' loop inductances alike, so a difference keeps its sign; only the difference between two geometries' biases (a few percent of L) could reverse a ranking.
 - **Sub-cell snapping.** Where a pad, via or track edge falls inside a cell changes R, L and connectivity at the cell scale. Two layouts route different copper, so this part does not cancel.
 
 **Measured on the 41 stage-1 human layouts** (the raster shifted by ¼, ½ and ¾ of a cell; relative spread max − min over the four):

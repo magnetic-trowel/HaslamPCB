@@ -212,6 +212,7 @@ def test_the_adjoint_sheet_gradient_matches_a_finite_difference():
     m, cells = _board_with_part([(0, 0)], pitch=0.5)
     s, P0 = 0.004, 1.0
     th = TH.Thermal(m, [1.6], junctions=[(cells, 1 / 10.0, 0.0)])
+    th = TH.Thermal(m, [1.6], junctions=[(cells, 1 / 10.0, 0.0)], sheet=th.g)      # cell by cell, as the change below
 
     def J(th):
         T, TJ = th.solve_j(np.zeros(m.lab.shape), [P0])

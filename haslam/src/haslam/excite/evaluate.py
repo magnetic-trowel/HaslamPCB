@@ -140,34 +140,25 @@ def _turnoff_currents(bd, brief, srcs, P, cps, bands):
             cp[(sub, "I_pk_A")] = turnoff_current(val.get("I_A", 0.0), RP.ripple_amplitude(val, L))
 
 
-OUTER_PREPREG_MM = 0.2    # 4-layer build without a stackup: L1-L2 and L3-L4 (docs/topics/rules/stackup.md: OSH Park 7.87 mil
-                          # with a 39 mil core; Ott S/G/P/S, signal-plane < 0.010", core > 0.040")
-
-
 def assume_stackup(b):
     """(the stackup the field solve uses, hazards, assumption text) for a board. A file's stackup stands. Without one
-    (KiCad's default is an even split) a 4-layer board takes the common fab build, thin prepreg under the outer
-    layers and the rest as core, since an even split reads loops over the inner planes about 2.4 times too tall.
-    Other layer counts keep the even split: no fab build is documented for them. Only the declared layer count
-    decides, never which layers a layout's copper uses, so every layout of a board gets one stack."""
-    from haslam.board.model import Stackup
+    the board reader has already put in the fab's standard build (haslam.board.stackup), the same for every layout of
+    a board since it depends only on the layer count and thickness; it is reported here."""
+    from haslam.board.stackup import fab_default
     su = b.stackup
     if su.source == "file":
         return su, [], None
-    n = len(su.copper)
-    body = su.thickness - 0.035 * n - 0.02
-    gaps = [body / max(1, n - 1)] * (n - 1)
-    how = "KiCad's even split"
-    if n == 4:
-        gaps = [OUTER_PREPREG_MM, body - 2 * OUTER_PREPREG_MM, OUTER_PREPREG_MM]
-        how = f"the common 4-layer build ({OUTER_PREPREG_MM:g} mm prepreg under the outer layers, the rest core)"
-    new = Stackup(copper=list(su.copper), cu_thickness=[0.035] * n, gaps=gaps, er=[4.5] * (n - 1),
-                  thickness=su.thickness, source="assumed")
-    text = f"stackup: the board states none; {n} copper layers, {', '.join(f'{g:.3g}' for g in gaps)} mm dielectrics ({how})"
+    new = su if su.source == "assumed" else fab_default(su.copper, su.thickness)
+    n, gaps = len(new.copper), new.gaps
+    um = "/".join(f"{t * 1e3:.3g}" for t in new.cu_thickness)
+    text = (f"stackup: the board states {'none' if new.cu_source == 'assumed' else 'its copper thicknesses but no dielectrics'}; "
+            f"{n} copper layers, assumed {', '.join(f'{g:.3g}' for g in gaps)} mm dielectrics (JLCPCB's build for an order "
+            f"without a stackup requirement), {'assumed' if new.cu_source == 'assumed' else 'stated'} {um} um copper")
     hz = dict(code="stackup_assumed", severity="warn" if n > 2 else "info", category="data",
               message=f"{text}. Loop inductance scales with the dielectric height, so absolute inductive harms rest on this.",
-              objects=[], evidence=dict(copper_layers=n, gaps_mm=[round(g, 4) for g in gaps],
-                                        source="docs/topics/rules/stackup.md (reference stacks)"),
+              objects=[], evidence=dict(copper_layers=n, gaps_mm=[round(g, 4) for g in gaps], gaps_source="assumed",
+                                        cu_mm=[round(t, 4) for t in new.cu_thickness], cu_source=new.cu_source,
+                                        source="haslam.board.stackup (jlcpcb.com/impedance, read 2026-12-24)"),
               fix="State the board's stackup in the KiCad board setup.")
     return new, [hz], text
 
@@ -441,6 +432,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         uncomputed.append(name)
         open_cells[name] = f"DRC unconnected: {where}"
     pairs = []
+    open_obs = {}            # an observer -> why its pattern does not close in the copper, or None
+    closes = _circuit_closes(bd, lumped)
     ref_of_ = {u: p.get("ref") for u, p in (brief.get("parts") or {}).items()}
     cell_parts = {}
     for st_ in brief.get("structures") or []:
@@ -481,6 +474,18 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 continue
             if own_input_pin(o, s, cell_parts):
                 continue
+            if o.kind != "overshoot" and any(v is not None for _, v in res.values()):
+                # an observer whose own pattern does not close in the copper (its net is unrouted): the pickup would
+                # be read across two pieces whose potentials share no reference, a number the open sets, not the
+                # layout. (A cell's own loop is the aggressor's pattern, checked above.)
+                if o.name not in open_obs:
+                    Js = [opats[(o.name, f)] for f, _ in res.values()]
+                    open_obs[o.name] = _open_observer(net, Js, miss, bd.net_of) if all(closes(J) for J in Js) else None
+                    if open_obs[o.name]:
+                        notes.append(f"{o.name}: its copper is open: {open_obs[o.name]}: its harms are not computed")
+                        uncomputed.append(f"observer:{o.name}")
+                if open_obs[o.name]:
+                    continue
             z, tr = {}, {}
             for band, (f, v) in res.items():
                 if v is None:
@@ -787,7 +792,9 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 part_power_W={k: round(v, 6) for k, v in sorted(part_power.items())},
                 solver_stats=solver_stats,
                 notes=notes + [f"pad {p}: not in the copper model" for p in missing][:20],
-                assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps)), pins=(intent or {}).get("pins") or None)
+                assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps),
+                                                          cu_source=b.stackup.cu_source, cu_mm=list(b.stackup.cu_thickness)),
+                pins=(intent or {}).get("pins") or None)
 
 
 
@@ -1020,6 +1027,44 @@ def _solver_line(r):
     f = "DC" if r["f_Hz"] == 0 else f"{r['f_Hz'] / 1e6:g} MHz"
     return (f"{r['band']} {f}: {r['rhs']} rhs, COCG iterations {r['iters_min']}/{r['iters_med']}/{r['iters_max']} "
             f"(min/median/max), factor {r['t_factor_s']} s, total {r['t_total_s']} s")
+
+
+def _circuit_closes(bd, lumped):
+    """closes(pattern): whether an observer's pattern balances on every group of nets the circuit's parts join, i.e.
+    would with every net routed. One that does not (a common-mode pair across an isolation barrier, the supply of a
+    regulator without a ground pin) is open in every layout of the board, so it says nothing about this one's copper."""
+    up = {}
+
+    def root(n):
+        while up.get(n, n) != n:
+            n = up[n]
+        return n
+    for e in bd.circuit.elems if lumped else ():
+        if e.pa and e.pb:
+            up[root(bd.net_of.get(e.pa))] = root(bd.net_of.get(e.pb))
+
+    def closes(J):
+        bal = {}
+        for p, j in J.items():
+            r = root(bd.net_of.get(p))
+            bal[r] = bal.get(r, 0) + j
+        return all(abs(b) <= CELL_LEAK * max(map(abs, J.values())) for b in bal.values())
+    return closes
+
+
+def _open_observer(net, patterns, missing, net_of):
+    """Why an observer's adjoint pattern(s) cannot be read against a copper solve, or None: a pad outside the
+    copper model, or a piece of copper its unit current enters with no way out (haslam.em.solve.open_pattern). A
+    circuit's own leak (a divider or a small capacitor carrying under CELL_LEAK of it to another net) is no open."""
+    from haslam.em import solve as ES
+    for J in patterns:
+        out = sorted(p for p, j in J.items() if p in missing and abs(j) > CELL_LEAK * max(map(abs, J.values())))
+        if out:
+            return f"pads outside the copper model ({', '.join(out[:6])})"
+        info = ES.open_pattern(net, {p: j for p, j in J.items() if p in net.term_node}, CELL_LEAK)
+        if info["unbalanced"]:
+            return open_note(info, net_of)
+    return None
 
 
 def open_note(info, net_of=None):
@@ -1594,7 +1639,7 @@ def mesh_report(m, priced, nsub):
     if thin:
         notes.append(f"mesh: priced nets with copper under 3 cells ({3 * m.pitch:g} mm) across: "
                      + ", ".join(f"{n} {f:.0%}" for n, f in list(thin.items())[:8])
-                     + "; their R and self inductance are exact, their loop coupling resolved to one cell")
+                     + "; their R and near-field inductance are those of the tracks as drawn, their return current resolved to one cell")
     notes.append(f"mesh: {MESH_BIAS}")
     return rep, notes
 
@@ -1602,8 +1647,8 @@ def mesh_report(m, priced, nsub):
 FIELD_KINDS = ("overshoot", "supply", "victim", "cm", "radiated")   # harms that rest on the copper's inductance
 # loop inductance at 0.25 mm pitch against the finest solve (tools/research/physics/em_skin_nsub_check.py --pitch;
 # docs/research/physics/field-solver-accuracy.md): hot loops and plane pairs +5..+11% over the 0.0625 mm solve (+16%
-# over its extrapolation; the boost hot loop +15%), small decap loops -3..+2% (pad, via and trace edges snap to the
-# cells, so convergence is not monotone); scaled with the pitch
+# over its extrapolation; the boost hot loop +15%), small decap loops -4..+1%, at any angle and offset of a track to the
+# grid (tests/test_em_invariance.py); scaled with the pitch
 L_BIAS_HI = 0.16
 L_BIAS_LO = 0.05
 
@@ -1634,8 +1679,8 @@ def bias_hazards(harms, pitch):
     return out
 
 
-MESH_BIAS = ("loop inductances at the 0.25 mm pitch differ from converged values by -3% to +16% (hot loops and plane pairs "
-             "read high, first order in pitch; small decap loops whose pads and vias snap to the cells either way); "
+MESH_BIAS = ("loop inductances at the 0.25 mm pitch differ from converged values by -4% to +16% (hot loops and plane pairs "
+             "read high, first order in pitch; small decap loops of thin tracks a few percent low); "
              "comparisons of two layouts at one pitch cancel most of it (docs/research/physics/field-solver-accuracy.md)")
 SKIN_NOTE = ("copper crowding through the thickness from nsub filaments (haslam.em.mesh.Layer): at nsub = 2, R is within 5% "
              "to 10 MHz but 0.56x at 100 MHz, while L (which sets this evaluator's harms) is within 0.2% at 10 MHz and 1.6-3.6% "

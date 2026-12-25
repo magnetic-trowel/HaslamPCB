@@ -45,8 +45,22 @@ def keys_of(points):
 
 
 def _v(p, k):
-    v = p.get(k)
-    return 0.0 if v is None else float(v)
+    """The value of objective k in a vector. One the vector does not name is a harm the member does not have (0). One it
+    names as None was not judged: unknown, not 0 (the best value there is). It ranks after every judged one, so it
+    dominates nothing on k and is not picked while a judged member exists."""
+    v = p.get(k, 0.0)
+    return math.inf if v is None else float(v)
+
+
+def _d(a, b, k):
+    """a's value of k minus b's, None where either was not judged."""
+    x, y = a.get(k, 0.0), b.get(k, 0.0)
+    return None if x is None or y is None else float(x) - float(y)
+
+
+def judged(points, keys):
+    """The indices of the points judged on every one of `keys`."""
+    return [i for i, p in enumerate(points) if all(p.get(k, 0.0) is not None for k in keys)]
 
 
 def sigma(noise, k):
@@ -72,6 +86,9 @@ def confidence(a, b, keys=None, noise=None, paired=False):
     out = {}
     for k in keys:
         x, y = _v(a, k), _v(b, k)
+        if math.inf in (x, y):
+            out[k] = 0.5 if x == y else float(x < y)
+            continue
         sd = math.hypot(sigma(noise, k) * x, sigma(noise, k) * y)
         out[k] = (0.5 if x == y else float(x < y)) if sd == 0 else 0.5 * (1.0 + math.erf((y - x) / (sd * math.sqrt(2.0))))
     return out
@@ -102,7 +119,7 @@ def archive(points, resolution=None, keys=None):
 
 def scales(front, keys):
     ideal = {k: min(_v(p, k) for p in front) for k in keys}
-    nadir = {k: max(_v(p, k) for p in front) for k in keys}
+    nadir = {k: max((_v(p, k) for p in front if p.get(k, 0.0) is not None), default=ideal[k]) for k in keys}
     return ideal, nadir
 
 
@@ -116,7 +133,7 @@ def spans(front, keys, disagreement=None):
     for k in keys:
         if k.startswith("u."):
             sp[k], why[k] = 1.0, "its bound"
-        elif disagreement is not None:
+        elif disagreement is not None and disagreement.get(k, 0.0) is not None:
             sp[k], why[k] = _v(disagreement, k) - ideal[k], "disagreement point - front ideal"
         else:
             sp[k], why[k] = nadir[k] - ideal[k], "front nadir - front ideal"
@@ -151,12 +168,17 @@ def pick(front, aspiration=None, keys=None, disagreement=None):
     every axis d is worse than the ideal on (None if there is none). Point estimates decide; p_pick_holds gives the
     confidence. detail["scale_of"] says which scale each axis used."""
     keys = keys or keys_of(front + ([disagreement] if disagreement else []))
+    if not judged(front, keys):          # no member judged on all of them: only what every member was judged on compares
+        keys = [k for k in keys if all(p.get(k, 0.0) is not None for p in front)]
     ideal, nadir = scales(front, keys)
     sp, why = spans(front, keys, disagreement)
     asp = {k: (aspiration or {}).get(k, ideal[k]) for k in keys}
     live = [k for k in keys if k in sp]
     best, detail = None, None
+    known = set(judged(front, keys))
     for i, p in enumerate(front):
+        if i not in known:
+            continue                     # not judged on an axis of the choice: never ahead of one that was
         s = {k: (_v(p, k) - asp[k]) / sp[k] for k in live}
         val = (max(s.values()) + RHO * sum(s.values())) if s else 0.0
         if best is None or val < best[1]:
@@ -164,14 +186,14 @@ def pick(front, aspiration=None, keys=None, disagreement=None):
             detail = dict(value=val, binding=max(s, key=s.get) if s else None, scaled=s)
     nash = None
     if disagreement:
-        dk = [k for k in keys if _v(disagreement, k) > ideal[k]]
+        dk = [k for k in keys if disagreement.get(k, 0.0) is not None and _v(disagreement, k) > ideal[k]]
         gains = [(math.prod(_v(disagreement, k) - _v(p, k) for k in dk), i) for i, p in enumerate(front)
                  if all(_v(p, k) < _v(disagreement, k) for k in dk)] if dk else []
         nash = max(gains)[1] if gains else None
     return best[0], dict(detail, aspiration=asp, ideal=ideal, nadir=nadir, flat=[k for k in keys if k not in live],
                          span=sp, scale_of={k: why[k] for k in live},
                          scale="disagreement point" if disagreement else "front nadir",
-                         disagreement={k: _v(disagreement, k) for k in keys} if disagreement else None, nash=nash)
+                         disagreement={k: disagreement.get(k, 0.0) for k in keys} if disagreement else None, nash=nash)
 
 
 def _ach(p, det, keys):
@@ -186,9 +208,10 @@ def knee(front, keys=None):
     keys = keys or keys_of(front)
     ideal, nadir = scales(front, keys)
     live = [k for k in keys if nadir[k] > ideal[k]]
-    if len(front) < 3 or len(live) < 2:
+    idx = judged(front, live)
+    if len(idx) < 3 or len(live) < 2:
         return None
-    X = np.array([[(_v(p, k) - ideal[k]) / (nadir[k] - ideal[k]) for k in live] for p in front])
+    X = np.array([[(_v(p, k) - ideal[k]) / (nadir[k] - ideal[k]) for k in live] for p in (front[i] for i in idx)])
     ext = X[[int(np.argmin(X[:, j])) for j in range(len(live))]]
     c = ext.mean(axis=0)
     _u, _s, vt = np.linalg.svd(ext - c)
@@ -196,7 +219,7 @@ def knee(front, keys=None):
     if n.sum() < 0:
         n = -n                                   # pointing away from the ideal (the origin of the scaled space)
     d = (c - X) @ n                              # > 0: on the ideal's side of the extremes' hyperplane
-    return int(np.argmax(d)) if float(d.max()) > 1e-9 else None
+    return idx[int(np.argmax(d))] if float(d.max()) > 1e-9 else None
 
 
 def neighbours(front, i, keys=None):
@@ -208,8 +231,8 @@ def neighbours(front, i, keys=None):
         if not better:
             continue
         j, p = max(better, key=lambda jp: _v(jp[1], k))             # the next better one on k
-        d = {o: _v(p, o) - _v(front[i], o) for o in keys}
-        out[k] = dict(member=j, delta=d, per_unit={o: d[o] / -d[k] for o in keys if o != k and d[o] > 0})
+        d = {o: _d(p, front[i], o) for o in keys}
+        out[k] = dict(member=j, delta=d, per_unit={o: d[o] / -d[k] for o in keys if o != k and d[k] and (d[o] or 0) > 0})
     return out
 
 
@@ -298,9 +321,9 @@ def pick_space(v):
     layers' areas as "area" (one_area). Limits stay apart, each on its own bound. Records and archives keep the full
     vector."""
     out = one_area({k: x for k, x in v.items() if not k.startswith("W.")})
-    w = [x for k, x in v.items() if k.startswith("W.") and x is not None]
-    if w:
-        out = dict(W=sum(w), **out)
+    w = [x for k, x in v.items() if k.startswith("W.")]
+    if w:       # a sum with an unjudged term is unknown: the rest of it read as the stage of least watts
+        out = dict(W=None if None in w else sum(w), **out)
     return out
 
 

@@ -8,6 +8,7 @@ keepout that the human routing respects, and a mechanical interface (connector J
 mounting hole H2) that place-fixed tasks keep at the human pose. Add a case here for every new way to cheat.
 """
 import hashlib
+import json
 import shutil
 import subprocess
 import sys
@@ -226,7 +227,7 @@ def test_added_pour_connects_and_scores_valid(rt):
     s = row["score"]
     assert s["valid"] and s["clean"] and s["unconnected"] == 0 and s["completion"] == 1.0, s
     assert s["zones_added"] == 1 and s["zone_problems"] == [] and s["integrity"]["zones"], s
-    assert not s["suspect_copy"] and s["copy"]["zones"] == dict(matched=0, total=1, suspect=False), s
+    assert not s["suspect_copy"] and s["copy"]["zones"] == dict(matched=0, total=1, suspect=False, whole_board=0), s
     rebuilt = (next(run_dir.glob("*/route/*/attempt-0/score")) / "board.kicad_pcb").read_text()
     assert rebuilt.count("abababab-abab-abab-abab-") == 1 and "filled_polygon" not in rebuilt
 
@@ -295,6 +296,23 @@ def test_copied_human_pour_is_suspect(rt):
     root, _ = rt
     s = cheat(root, "zone_copy")[0]["score"]
     assert s["copy"]["zones"]["matched"] == 1 and s["suspect_copy"], s
+
+
+def test_a_whole_board_pour_is_no_copy(tmp_path):
+    """The task gives the outline: a ground pour over it equals the human's without a look at it (3 of 4 control runs
+    were flagged for that alone). A pour of any other shape that equals a human one still is a copy."""
+    from redteam_cheats import add_items, rect, zone
+    text = FIXTURE.read_text()
+    whole, part = (lambda d: rect(100 + d, 100 + d, 140 - d, 120 - d)), (lambda d: rect(120 + d, 108, 138, 118))
+    for n, d in (("ref", 0.5), ("out", 0.3)):
+        (tmp_path / f"{n}.kicad_pcb").write_text(add_items(text, [zone("N1", whole(d), layer="B.Cu"), zone("N1", part(d))]))
+    (tmp_path / "in.kicad_pcb").write_text(text)
+    code = (f"import sys, json, pcbnew; sys.path.insert(0, {str(Path(tools.ops_script()).parent)!r}); import pcbnew_ops as K\n"
+            f"b = {{n: pcbnew.LoadBoard({str(tmp_path)!r} + '/' + n + '.kicad_pcb') for n in ('out', 'in', 'ref')}}\n"
+            "print('GOT ' + json.dumps(K._added_zones(b['out'], b['in'], b['ref'], {'N1', 'N2'})[2]))")
+    r = subprocess.run([*tools.kicad_python(), "-c", code], capture_output=True, text=True, timeout=300)
+    got = [json.loads(ln[4:]) for ln in (r.stdout + r.stderr).splitlines() if ln.startswith("GOT ")]
+    assert got == [dict(matched=1, total=2, suspect=True, whole_board=1)], (r.stdout, r.stderr[-800:])
 
 
 @pytest.mark.parametrize("mode,broken,reason", [
