@@ -1,7 +1,7 @@
 # Isolation, creepage and clearance, high-voltage and mains safety
 
 Scope: canonical home for safety spacing: creepage/clearance lookup chain (IEC 60664-1, 62368-1), IPC-2221B functional floor, slots, isolator keep-outs, ISO rule IDs. Not here: flyback layout and spark-gap placement -> [power/flyback-offline.md](power/flyback-offline.md); engine design -> [checkers-power.md](checkers-power.md#safety-spacing-engine).
-Keys: creepage, clearance, isolation, reinforced, basic, functional, pollution degree, PD2, material group, CTI, overvoltage category, OVC, impulse voltage, altitude, IEC 60664-1, IEC 62368-1, SLUP419, SLLA284G, IPC-2221B Table 6-1, B4 0.00305 mm/V, slot, hi-pot, Y-cap, spark gap, ISO-01, ISO-08
+Keys: creepage, clearance, isolation, reinforced, basic, functional, pollution degree, PD2, material group, CTI, overvoltage category, OVC, impulse voltage, altitude, IEC 60664-1, IEC 62368-1, SLUP419, SLLA284G, IPC-2221B Table 6-1, B4 0.00305 mm/V, slot, IPC-2221C, solder mask B4, printed wiring creepage, Table F.5, groove one-third, hi-pot, Y-cap, spark gap, ISO-01, ISO-08
 
 ## Safety spacing rules
 1. Safety spacing is a lookup chain, not one DRC number: insulation grade from the end-product standard; creepage = f(working V_RMS, PD, material group/CTI), ×2 reinforced; clearance = f(impulse voltage from mains V × OVC, PD, altitude).
@@ -86,8 +86,52 @@ TI SLLA284G (digital isolator design guide, [PDF](https://www.ti.com/lit/pdf/sll
 
   Above 500 V the spacing is the 301–500 V value plus the rate times (V − 500): B1 at 600 V = 0.25 + 100 × 0.0025 = 0.50 mm (IPC-2221B § 6.3 example). Code: `ipc2221b_spacing` in `haslam/src/haslam/board_hazards.py` and in haslamsynth `emit/project.py`.
 
-- Solder mask is **not** a B4 coating. Altitude derating applies.
+- **The code uses these revision B values:** B2 (uncoated) for every board without a declared conformal coat, solder-masked or not. Altitude derating applies.
 - JLCPCB's blog table disagrees with these and is treated as an outlier.
+
+### Revision C (2023): solder mask has its own column
+**Not verified against the standard, and used by no code.** Revision C defines B4 as "External Conductors Covered With Solder Mask" (text of [Altium's page](https://resources.altium.com/p/using-an-ipc-2221-calculator-for-high-voltage-design) [S]; IPC's own table of contents names it the same way [P]). Revision B's B4 was "permanent polymer coating"; conformal coat is now B5. This page used to say that solder mask is not a B4 coating: true of revision B's name, out of date for C.
+
+The values below are from two secondary sources opened on 2026-12-24, which agree in every cell: Altium's page (a table image, and the same numbers as constants in the page's calculator script) and the [pcb-toolkit](https://docs.rs/pcb-toolkit) source (its author states a check against the published page). They may share an origin. Altium's text says that the step above 500 V "is different" in revision C, while its script and image both give 0.00305 mm/V for B4, the corrected revision B rate above.
+
+| Voltage | B1 internal | B2 external, uncoated, ≤3050 m | B3 same, >3050 m | B4 external, **solder mask** | B5 external, conformal coat | A6 lead or land, coated | A7 lead or land, uncoated, ≤3050 m | A8 same, >3050 m |
+|---|---|---|---|---|---|---|---|---|
+| 0–15 V | 0.05 | 0.10 | 0.10 | 0.075 | 0.075 | 0.13 | 0.13 | 0.13 |
+| 16–30 V | 0.05 | 0.10 | 0.10 | 0.075 | 0.075 | 0.13 | 0.25 | 0.25 |
+| 31–50 V | 0.10 | 0.64 | 0.64 | 0.30 | 0.13 | 0.13 | 0.40 | 0.80 |
+| 51–100 V | 0.10 | 0.64 | 1.5 | 0.30 | 0.13 | 0.13 | 0.50 | 1.0 |
+| 101–150 V | 0.20 | 0.64 | 3.2 | 0.80 | 0.40 | 0.40 | 0.80 | 1.6 |
+| 151–170 V | 0.20 | 1.25 | 3.2 | 0.80 | 0.40 | 0.40 | 0.80 | 1.6 |
+| 171–250 V | 0.20 | 1.25 | 6.4 | 0.80 | 0.40 | 0.40 | 0.80 | 1.6 |
+| 251–300 V | 0.20 | 1.25 | 12.5 | 0.80 | 0.40 | 0.40 | 0.80 | 1.6 |
+| 301–500 V | 0.25 | 2.50 | 12.5 | 1.60 | 0.80 | 0.80 | 1.50 | 3.0 |
+| >500 V: add, per volt above 500 V | 0.0025 | 0.005 | 0.025 | 0.00305 | 0.00305 | 0.00305 | 0.00305 | 0.0061 |
+
+
+**Needed before any of it goes into code:** IPC-2221C Table 6-1 and § 6.3 themselves (bought or borrowed), to confirm columns B1, B4, B5 and A7, the rate above 500 V, whether a solder-masked track beside a bare land takes B4 or A7, and any mask thickness or coverage condition (JLCPCB states ≥10 µm of ink). Until then the code keeps the values it had. If the table is confirmed, for masked tracks:
+- 31–100 V would fall from 0.6 to 0.3 mm, 151–300 V from 1.25 to 0.8 mm and 301–500 V from 2.5 to 1.6 mm: the present rule is stricter than needed;
+- **101–150 V would rise from 0.6 to 0.8 mm: the present rule may be too small there.** Declare 0.8 mm for such nets by hand;
+- bare lands (A7) would need 0.25 mm at 16–30 V, wider than the usual 0.2 mm board minimum and than the pad gaps of many fine-pitch parts used at 24 V.
+
+## Two IEC 60664-1 provisions not used by any check
+Both are read from the committee draft of edition 3 (IEC document 109/166/CD, circulated for comment) [S, draft], not the published 2020 edition. An end-product standard (IEC 62368-1, 61010-1) may not accept them, so a human must decide; neither is encoded.
+
+- **Narrow grooves.** The minimum groove width X that counts as a break in the surface path (0.25 / 1.0 / 1.5 mm at PD1 / 2 / 3) may be reduced to one-third of the associated clearance when that clearance is under 3 mm (§ 6.7). At PD2 a 1.5 mm clearance would accept a 0.5 mm slot. JLCPCB mills non-plated slots from 1.0 mm, so on its boards this changes nothing.
+- **Printed-wiring creepage** (Table F.5, columns 2 and 3), for functional and basic insulation on printed wiring material:
+
+  | V_RMS | PD1 printed wiring, any group | PD2 printed wiring, groups I–IIIa | PD2 general, group III |
+  |---|---|---|---|
+  | 50 | 0.025 | 0.040 | 1.20 |
+  | 100 | 0.100 | 0.160 | 1.40 |
+  | 125 | 0.160 | 0.250 | 1.50 |
+  | 160 | 0.250 | 0.400 | 1.60 |
+  | 250 | 0.560 | 1.000 | 2.50 |
+  | 320 | 0.75 | 1.60 | 3.20 |
+  | 400 | 1.0 | 2.0 | 4.0 |
+  | 500 | 1.3 | 2.5 | 5.0 |
+  | 800 | 2.4 | 4.0 | 8.0 |
+
+  Conditions in the draft: for the safety of persons and against fire, the PD2 column needs additional protection against pollution, for which "a solder resist of high quality is the minimum requirement" (§ 5.3.5, note 2); creepage over a component mounted on the board takes the reduced values only under PD1 (§ 5.3.3.8). Creepage may not be below the clearance.
 
 ## Isolation rule IDs
 RPA §9, §6 [I].
