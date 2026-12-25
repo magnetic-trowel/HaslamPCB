@@ -190,7 +190,7 @@ def _local_clr(pd):
 
 class ExactModel:
     def __init__(self, P, st):
-        from .legalize import _copper_sides
+        from .legalize import _copper_sides, pad_faces
         self.P, self.st = P, st
         # KiCad's 5 um courtyard deflation, plus the level_c profile's take-in (Problem.cy_shrink)
         self.deflate = P.max_error + float(getattr(P, "cy_shrink", 0.0) or 0.0)
@@ -242,6 +242,14 @@ class ExactModel:
                     self.ko_owned.setdefault(oi, []).append(
                         (ko, sides, geom_to_lib(ko.outline, q.x0, q.y0, q.rot0, q.fp.side)))
         self.cuts = {p.i: edge_cut_polys(p.fp) for p in P.parts}
+        # a padstack whose copper differs by layer: one entry per face, the first in the pad's own place
+        # in every per-pad list below, the others after the last pad ({part: [(pad, sides, geometry)]})
+        self.faces, self.base = {}, {}
+        for p in P.parts:
+            fs = [(k, pad_faces(pd, p.side)) for k, pd in enumerate(p.fp.pads) if getattr(pd, "layer_shapes", None)]
+            if fs:
+                self.faces[p.i] = [(k, *f[0]) for k, f in fs], [(k, *g) for k, f in fs for g in f[1:]]
+                self.base[p.i] = [k for k, _, _ in self.faces[p.i][1]]
         # an NPTH pad that flashes no copper is no copper (KiCad skips it for clearance and
         # shorting; its hole still counts for hole clearance)
         self.cs = {p.i: [() if _no_copper(pd) else self._copper_sides(pd, p.side) for pd in p.fp.pads]
@@ -257,6 +265,13 @@ class ExactModel:
         self.ms = {p.i: [mask_sides(pd) for pd in p.fp.pads] for p in P.parts}
         self.mm = {p.i: [mask_margin(P, pd) for pd in p.fp.pads] for p in P.parts}
         rules_ = getattr(P.board, "rules", None)
+        for i, (first, more) in self.faces.items():
+            pds = P.parts[i].fp.pads
+            for own in (self.cs[i], self.ms[i], self.mm[i]):
+                own += [own[k] for k, _, _ in more]
+            for n, (k, sides, _) in list(enumerate(more, len(pds))) + [(k, (k, s, g)) for k, s, g in first]:
+                self.cs[i][n] = () if _no_copper(pds[k]) else sides
+                self.ms[i][n] = type(self.ms[i][n])(s for s in self.ms[i][n] if s in sides)
         self.mask_web = float(getattr(rules_, "mask_min_width", 0.0) or 0.0) if rules_ is not None else 0.0
         self.mask_on = P.is_error("solder_mask_bridge")
         # zones (fills are not read): a pad's mask opening reaching past the gap a fill keeps
@@ -318,6 +333,12 @@ class ExactModel:
             pads.append((transform.place_geom(pad_shape(pd), x, y, rot, side), k, pd))
             if pd.drill:
                 holes.append((transform.place_geom(hole_shape(pd), x, y, rot, side), k))
+        if i in self.faces:
+            first, more = self.faces[i]
+            for k, _, g in first:
+                pads[k] = (transform.place_geom(g, x, y, rot, side), k, fp.pads[k])
+            pads += [(transform.place_geom(g, x, y, rot, side), len(fp.pads) + n, fp.pads[k])
+                     for n, (k, _, g) in enumerate(more)]
         si = 0 if p.s > 0 else 1
         cy = {si: shapely.union_all(own) if own else None, 1 - si: shapely.union_all(back) if back else None}
         cuts = [transform.place_geom(c, x, y, rot, side) for c in self.cuts[i]]
@@ -345,6 +366,12 @@ class ExactModel:
         else:
             env = (x, y, x, y)
         return dict(pose=pose, cy=cy, pads=pads, holes=holes, side=si, cuts=cuts, kos=kos, gfx=gfx, env=env, silk=silk)
+
+    def outside_ok(self, i):
+        """Entries of part i's pads that may lie outside the board (Problem._straddle_check)."""
+        p = self.P.parts[i]
+        out = set(getattr(p, "outside_ok", None) or ())
+        return out | {len(p.fp.pads) + n for n, k in enumerate(self.base.get(i, ())) if k in out}
 
     @staticmethod
     def hull(A):
@@ -451,7 +478,7 @@ class ExactModel:
         outline = P.outline
         boundary = outline.boundary
         e = P.edge_clearance
-        ok_out = getattr(P.parts[i], "outside_ok", ())
+        ok_out = self.outside_ok(i)
         edge_on = P.is_error("copper_edge_clearance")
         e = getattr(P, "edge_by_ref", {}).get(P.parts[i].ref, e)   # a custom rule for this part
         e += self.edge_extra.get(i, 0.0)                           # KiCad still objected (feedback)
@@ -1563,7 +1590,7 @@ def silk_grid(P, max_rects=8, weight=1.0):
         masks = []
         for pd in fp.pads:
             if si in mask_sides(pd) and not _npth_without_copper(pd):
-                r = pad_lib_rect(pd, custom=getattr(P, "custom_pad_copper", False))
+                r = pad_lib_rect(pd, custom=getattr(P, "custom_pad_copper", False), layer="FB"[si] + ".Cu")
                 if r is not None:
                     m = mask_margin(P, pd)
                     masks.append((r[0] - m, r[1] - m, r[2] + m, r[3] + m))
@@ -1599,7 +1626,7 @@ def channel_grid(P, weight=1.0, max_rects=8):
         rs = []
         for pd in p.fp.pads:
             own = si in _copper_sides(pd, p.side)
-            r = pad_lib_rect(pd, custom=getattr(P, "custom_pad_copper", False))
+            r = pad_lib_rect(pd, custom=getattr(P, "custom_pad_copper", False), layer="FB"[si] + ".Cu")
             if r is None or not own or _no_copper(pd):
                 continue
             rs.append((r[0] - halo, r[1] - halo, r[2] + halo, r[3] + halo))
