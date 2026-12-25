@@ -2093,14 +2093,33 @@ def _rails(nl: Netlist, roles: Roles):
             nr.subrole = 'rail'
 
 
-def _rail_sources(nl: Netlist, roles: Roles):
+def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
     """Where each rail comes from: a regulator or converter output, a connector or battery, a series part
     from another rail (derived), an IC's own supply output (internal: core LDO, VCAP), or unknown.
     A rail without a stated voltage inherits one through a series part (fuse, bead, 0 ohm, switch;
-    a diode costs ~0.4 V)."""
+    a diode costs ~0.4 V).
+
+    boosts: {switch node: (output rail, the part that delivers it: rectifier, high-side switch or controller)} of the
+    converters recognised as boosts. A boost's inductor runs from its input to the switch node, so it never feeds the
+    rail at its far end. The topology is known only once the cells are (they are found from these roles), so
+    circuit.structures calls this again with them."""
     g = set(roles.grounds)
+    # the supply side's nets as the first call saw them: signal nets get their roles after it, and feed no rail
+    known = roles.__dict__.setdefault('_supply_nets', frozenset(roles.nets) | frozenset(roles.rails))
+    inherited = roles.__dict__.setdefault('_inherited_volts', {})          # {rail: its volts before an earlier call's sources}
+    same_node = {}                      # rail -> the voltage it had through a conductor (no diode)
+    for net, before in inherited.items():
+        nr = roles.rails[net]
+        if (nr.attrs.get('source') or {}).get('via') != 'diode' and 'diode' not in ((nr.attrs.get('source') or {}).get('path_via') or []):
+            same_node[net] = nr.attrs['volts']
+        nr.attrs['volts'] = before
+    inherited.clear()
     ind_out = {}
     for net, d in roles.switch_nodes.items():
+        if net in (boosts or {}):
+            out, by = boosts[net]
+            ind_out[out] = (by, net)
+            continue
         for L in d.get('inductors', []):
             o = nl.other_net(nl.parts[L], net)
             if o:
@@ -2201,7 +2220,7 @@ def _rail_sources(nl: Netlist, roles: Roles):
                 src = {'kind': 'rectifier', 'ref': rect[0].ref, 'pin': rect[0].number}
             elif series.get(net):
                 # OR-ed inputs (two diodes into one node): prefer an upstream rail whose voltage is known
-                up = sorted((x for x in series[net] if x[1] in roles.rails or x[1] in roles.nets),
+                up = sorted((x for x in series[net] if x[1] in known),
                             key=lambda x: (((roles.rails.get(x[1]) or roles.nets[x[1]]).attrs.get('volts') or {}).get('value') is None, x[0]))
                 if up:
                     ref, upn, k = up[0]
@@ -2251,8 +2270,15 @@ def _rail_sources(nl: Netlist, roles: Roles):
                     # from 10 % under v up to the upstream rail's far end (signed: a negative rail's is its lowest)
                     far = max(ub['interval'], key=abs) if ub.get('interval') else v * 1.05
                     lo, hi = sorted((round(v * 0.9, 3), round(far, 3)))
+                    inherited[net] = vb
                     nr.attrs['volts'] = belief(round(v, 3), 'V', f"inherited from '{nl.nets[up].short}' through {src['ref']} ({src['via']})",
                                                lo, hi, lineage=[ub.get('relative_to', '')])
+    # a fuse, bead or closed jumper holds both its rails at one voltage whichever way the current runs: a rail whose
+    # source turned out to be on the other side of it keeps the voltage it had from there
+    for net, v in same_node.items():
+        if (roles.rails[net].attrs.get('volts') or {}).get('value') is None:
+            inherited[net] = roles.rails[net].attrs.get('volts')
+            roles.rails[net].attrs['volts'] = v
 
 
 DEVBOARD = rx(r'breakout|\bPico|XIAO|Arduino|DevKit|\bnano\b|_nano|nano_|WeMos|ProMicro|Pro_?Micro|RP2040.?Zero|SUPERMINI|nice_nano|'

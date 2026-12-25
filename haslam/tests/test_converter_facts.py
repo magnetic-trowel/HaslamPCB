@@ -149,6 +149,48 @@ def test_a_lockout_divider_on_an_unnamed_pin_does_not_turn_a_boost_into_a_buck()
     assert c['class'] == 'buck' and c['rail'] == 'BATT5V' and c['vout'] == 'VBATT'
 
 
+@pytest.mark.parametrize('rectifier', ['inside', 'diode'])
+def test_a_boost_feeds_its_output_and_not_its_input(rectifier):
+    # the inductor's far end was read as the converter's output whatever the topology: a boost's input rail was then fed
+    # by its own inductor, and the input connector became a load of it
+    parts = [L('L1', '4.7uH', 'VIN', 'LX'), C('C1', '10uF', 'VIN', 'GND'), C('C2', '10uF', '+5V', 'GND'), _jack('VIN'),
+             R('R1', '1M', '+5V', 'FBN'), R('R2', '200k', 'FBN', 'GND'),
+             fp('J2', 'Load', 'Connector:Screw', [('1', '+5V', '', 'passive'), ('2', 'GND', '', 'passive')])]
+    pins = [('1', 'LX', 'SW', 'passive'), ('2', 'GND', 'GND', 'power_in'), ('3', 'FBN', 'FB', 'input'),
+            ('4', 'VIN', 'EN', 'input'), ('5', 'VIN', 'VIN', 'power_in')]
+    if rectifier == 'inside':
+        parts.append(IC('U1', 'TPS61222', 'Package_TO_SOT_SMD:SOT-363', [(a, c, b, d) for a, b, c, d in pins] +
+                        [('6', 'VOUT', '+5V', 'passive')]))
+    else:
+        parts += [IC('U1', 'MT3608', 'Package_TO_SOT_SMD:SOT-23-6', [(a, c, b, d) for a, b, c, d in pins]), D('D1', 'SS34', '+5V', 'LX')]
+    b, cells = _cells(parts)
+    assert cells['U1', 'L1']['class'] == 'boost' and cells['U1', 'L1']['rail'] == '+5V'
+    assert b['nets']['VIN']['source']['kind'] == 'connector' and b['nets']['VIN']['source']['ref'] == 'J1'
+    s = b['nets']['+5V']['source']
+    assert (s['kind'], s['ref']) == (('converter', 'D1') if rectifier == 'diode' else ('regulator', 'U1'))
+
+
+def test_rail_sources_read_twice_are_the_same():
+    # the second reading (with the boosts known) must not see the signal nets or the voltages the first one led to
+    from haslam.circuit.netlist import Netlist
+    from haslam.circuit.roles import _rail_sources, infer_roles
+    parts = _buck('TPS54202DDCR', vin='+12V') + [fp('F1', '1A', 'Fuse:Fuse_1206', [('1', '+3V3', '', 'passive'), ('2', 'VDDA', '', 'passive')]),
+                                                C('C5', '1uF', 'VDDA', 'GND'), C('C6', '1uF', 'VDDA', 'GND'),
+                                                R('R9', '0', 'SENSE_A', 'VREFA'), C('C7', '1uF', 'VREFA', 'GND'),
+                                                IC('U9', 'ADS1115', 'Package_SO:TSSOP-10', [('1', 'VDD', 'VDDA', 'power_in'), ('2', 'GND', 'GND', 'power_in'),
+                                                                                         ('3', 'AIN0', 'SENSE_A', 'input'), ('4', 'VREF', 'VREFA', 'power_in')])]
+    roles = infer_roles(Netlist.from_board(board(parts)))
+    read = lambda: {n: (dict(r.attrs['source']), r.attrs.get('volts')) for n, r in roles.rails.items()}
+    first = read()
+    _rail_sources(roles.nl, roles)
+    assert read() == first and first['VDDA'][0]['via'] == 'fuse' and first['VDDA'][1]['value'] == 3.3
+
+
+def test_a_buck_still_feeds_the_rail_behind_its_inductor():
+    b, cells = _cells(_buck('TPS54202DDCR', vin='+12V'))
+    assert b['nets']['+3V3']['source']['kind'] == 'converter' and b['nets']['+12V']['source']['kind'] == 'connector'
+
+
 def test_the_input_is_the_pin_the_switch_draws_from_not_the_bias_pin():
     parts = _buck('LM25576', vin='BAT_IN')
     parts[0] = IC('U1', 'LM25576', 'Package_SO:TSSOP-20', [
