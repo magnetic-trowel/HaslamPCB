@@ -163,6 +163,7 @@ class Plan:
     arc_policy: str = "arcs"                           # "arcs" or "keep45" (arc_policy)
     pad_rules: dict = field(default_factory=dict)      # info pad index -> PadRule (every pad routing may end on)
     process: str = "reflow"                            # soldering process (power_copper.process_of)
+    unheld_rules: list = field(default_factory=list)   # haslam.hazards entries: custom rules the plan does not hold
     hazards: list = field(default_factory=list)        # haslam.hazards entries the plan raises (land_enlarged_by_track)
     mask: object = field(default=None, repr=False)     # _MaskIndex: other nets' mask apertures (PadRule.mask)
 
@@ -174,6 +175,8 @@ class Plan:
 # ----------------------------------------------------------------------------- helpers
 # clearance checks a board's project may turn off (rule_severities key -> constraint type)
 IGNORABLE = {"clearance": "clearance", "hole_clearance": "hole_clearance", "copper_edge_clearance": "edge_clearance"}
+# custom rule types KiCad tests beside these and reports under their names
+PHYSICAL = {"clearance": "physical_clearance", "hole_clearance": "physical_hole_clearance"}
 # Our own limits apply only where the board's rules are silent, and each can be overridden without
 # code: a HASLAM_<NAME> text variable in the KiCad project wins over the run's opts (<name>), which win
 # over the default here.
@@ -540,8 +543,11 @@ def rule_board(info, board_path, opts=None):
 
 
 def _strict_min(rb, ctype, a, b, layer):
-    c = R.strictest(rb, ctype, a, b, layer)
-    return c.min or 0.0
+    m = R.strictest(rb, ctype, a, b, layer).min or 0.0
+    ph = PHYSICAL.get(ctype)
+    if ph and ctype not in rb.ignored:
+        m = max(m, R.physical(rb, ph, a, b, layer))
+    return m
 
 
 def _severity_ignored(severities, key):
@@ -799,6 +805,63 @@ def _width_notice(net, layer, netclass, w, w2, board_path, opts):
            evidence=dict(net=net, layer=layer, netclass=netclass, class_mm=w, planned_mm=w2))
 
 
+def unheld_rules(info, rb, sev=None):
+    """Hazards for the custom rules KiCad's DRC checks and the plan does not hold, or only in part: creepage;
+    physical_clearance / physical_hole_clearance within one net and inside areas (pair_clearances holds them between
+    nets); disallow of a net's vias, and of tracks or vias by an area named in the condition (KiCad's drawn rule areas
+    are obstacles). Rules that are not error severity, or whose check the project turns off, are left out."""
+    from haslam import hazards as H
+    sev, cu, nets = sev or {}, info["copper"], [n for n in info["nets"] if n]
+    checked = {"creepage": "creepage", "physical_clearance": "clearance", "physical_hole_clearance": "hole_clearance",
+               "disallow": "items_not_allowed"}
+    met = {}    # what is not held -> ([rule names], [mm], {nets})
+
+    def note(kind, rule, mm=None, on=()):
+        names, vals, ns = met.setdefault(kind, ([], [], set()))
+        names.append(rule.name or "(unnamed)")
+        vals.extend([mm] if mm is not None else [])
+        ns.update(on)
+    for rule in rb.rules:
+        if rule.source != "custom" or str(rule.severity or "error").lower() in R.NON_ERROR:
+            continue
+        area = rule.condition is not None and R.in_area(rule.condition)
+        for c in rule.constraints:
+            if c.type not in checked or _severity_ignored(sev, checked[c.type]):
+                continue
+            if c.type != "disallow":
+                if c.min:
+                    note("creepage" if c.type == "creepage" else "physical_area" if area else "physical", rule, c.min)
+            elif area and {"track", "via", "through_via"} & set(c.items):
+                note("disallow_area", rule)
+            elif {"via", "through_via"} & set(c.items):     # haslam lays through vias only
+                off = [n for n in nets if any(
+                    R.matches_item(rb, rule, "disallow", net_item(info, n, "via", l), l) for l in cu)]
+                if off:
+                    note("disallow_via", rule, on=off)
+    say = dict(
+        creepage=("warn", "safety", "creepage rules are not held by the router (it holds the clearance rules, which "
+                  "do not see a path along the board's surface)",
+                  "Read the creepage errors of the board's DRC; a clearance rule of the same size between the same nets "
+                  "is held."),
+        physical=("info", "electrical", "physical clearance rules are held between different nets only, not between "
+                  "copper of one net", "Read the clearance errors of the board's DRC."),
+        physical_area=("warn", "electrical", "physical clearance rules limited to an area are not held by the router",
+                       "Read the clearance errors of the board's DRC, or use a clearance rule for the area."),
+        disallow_area=("warn", "electrical", "rules that disallow tracks or vias in an area named in their condition are "
+                       "not held by the router", "Draw the area as a rule area that itself keeps out tracks or vias; "
+                       "the router holds those."),
+        disallow_via=("warn", "electrical", "rules that disallow vias on some nets are not held by the router",
+                      "Read the items_not_allowed errors of the board's DRC; a rule area that keeps out vias is held."))
+    out = []
+    for kind, (names, vals, ns) in met.items():
+        severity, category, text, fix = say[kind]
+        out.append(H.make(f"rule_not_held_{kind}", severity, category, f"{len(names)} custom {text}.",
+                          objects=sorted(set(names)) + sorted(ns), fix=fix,
+                          evidence=dict(rules=len(names), **({"largest_mm": max(vals)} if vals else {}),
+                                        **({"nets": len(ns)} if ns else {}))))
+    return out
+
+
 def plan(info, board_path, opts=None):
     """The routing plan for a board (see the module docstring)."""
     opts = dict(opts or {})
@@ -983,6 +1046,7 @@ def plan(info, board_path, opts=None):
     p.edge_clearance = max(edge_vals) if edge_vals else s.get("edge_clearance", 0.0)
     p.notes["unsupported_functions"] = sorted(rb.unsupported)
     p.notes["rule_errors"] = list(rb.errors)
+    p.unheld_rules = unheld_rules(info, rb, sev)
     if rb.dru_rejected:
         p.notes["dru_rejected"] = rb.dru_rejected   # KiCad drops the file: no custom rules applied
 
