@@ -15,7 +15,7 @@ import corpus_coverage
 import partgen_regulator
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
-from haslam.parts import regulator
+from haslam.parts import refuse,regulator
 
 NGSPICE = which(os.environ.get('NGSPICE','ngspice'))
 RECORDS = [partlib.load(p) for p in sorted((partlib.ROOT/'regulator').glob('*.json'))]
@@ -58,6 +58,23 @@ class Evaluator(TestCase):
                 regulator.operating_point(FIXED,vin,.1)
         with self.assertRaises(ValueError):
             regulator.operating_point(FIXED,5.,.1,vout=3.)
+
+    def test_only_an_absolute_junction_limit(self):
+        """Without an operating limit the absolute maximum is the limit, and the text says so."""
+        r = copy.deepcopy(FIXED)
+        r['params']['tj_abs_max_C'] = dict(max=150.)
+        both = regulator.operating_point(r,6.,.5)
+        self.assertEqual(both,regulator.operating_point(FIXED,6.,.5))    # the operating limit goes first
+        del r['params']['tj_max_C']
+        o = regulator.operating_point(r,6.,.5)
+        self.assertGreater(o['tj_C'],150)
+        self.assertIn('junction above its absolute maximum',o['flags'])
+        self.assertIn('no operating junction limit in the record; checked against the absolute maximum of 150 C',o['notes'])
+        self.assertNotIn('junction above its absolute maximum',regulator.operating_point(r,5.,.1)['flags'])
+        self.assertEqual(refuse.hot(r,151.),' ABOVE THE LIMIT of 150 C (absolute maximum)')
+        self.assertEqual(refuse.hot(FIXED,151.),' ABOVE THE LIMIT of 125 C')
+        del r['params']['tj_abs_max_C']
+        self.assertIn('no junction limit in the record',regulator.operating_point(r,6.,.5)['notes'])
 
     def test_adjustable(self):
         r = copy.deepcopy(FIXED)

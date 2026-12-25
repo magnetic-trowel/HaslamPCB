@@ -39,13 +39,15 @@ def within(record,what,value,key,unit):
         raise ValueError(f"{record['mpn']}: {what} of {value:g} {unit} is refused, the record allows {says} {unit} ({key})")
 
 
-def tj_limit(record):
-    """The highest junction temperature the record names: the operating limit, else the absolute maximum, else the thermal shutdown."""
+def tj_limit(record,named=False):
+    """The highest junction temperature the record names: the operating limit, else the absolute maximum, else the thermal shutdown.
+
+    With `named`, the pair of that temperature and what it is ('' for the operating limit)."""
     P = record['params']
-    for key,part in ('tj_max_C','max'),('tj_abs_max_C','max'),('tsd_C','typ'),('tsd_C','min'):
+    for key,part,what in ('tj_max_C','max',''),('tj_abs_max_C','max','absolute maximum'),('tsd_C','typ','thermal shutdown'),('tsd_C','min','thermal shutdown'):
         if part in P.get(key,{}):
-            return P[key][part]
-    return None
+            return (P[key][part],what) if named else P[key][part]
+    return (None,'') if named else None
 
 
 def ambient(record,ta):
@@ -58,6 +60,6 @@ def ambient(record,ta):
 
 
 def hot(record,tj):
-    """' ABOVE THE LIMIT of 150 C' or ''."""
-    top = tj_limit(record)
-    return f' ABOVE THE LIMIT of {top:g} C' if tj is not None and top is not None and tj>top else ''
+    """' ABOVE THE LIMIT of 125 C' or '', with '(absolute maximum)' where the record holds no operating limit."""
+    top,what = tj_limit(record,named=True)
+    return f' ABOVE THE LIMIT of {top:g} C'+(f' ({what})' if what else '') if tj is not None and top is not None and tj>top else ''

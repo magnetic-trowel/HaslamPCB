@@ -157,10 +157,13 @@ def operating_point(rec,vin,iout,ta=25.,vout=None):
     out['efficiency'] = vo*iout/(vin*(iout+(ig or 0)*1e-6)) if iout else 0.
     if 'theta_ja_K_W' in p:
         out['tj_C'] = ta+out['dissipation_W']*worst(p['theta_ja_K_W'])
-        if 'tj_max_C' not in p:
+        key = next((k for k in ('tj_max_C','tj_abs_max_C') if 'max' in p.get(k,{})),None)
+        if key is None:
             notes.append('no junction limit in the record')
-        elif out['tj_C']>p['tj_max_C']['max']:
-            flags.append('junction above its limit')
+        elif key=='tj_abs_max_C':
+            notes.append(f"no operating junction limit in the record; checked against the absolute maximum of {p[key]['max']:g} C")
+        if key and out['tj_C']>p[key]['max']:
+            flags.append('junction above its limit' if key=='tj_max_C' else 'junction above its absolute maximum')
     else:
         out['tj_C'] = None
         notes.append('no thermal resistance in the record')
