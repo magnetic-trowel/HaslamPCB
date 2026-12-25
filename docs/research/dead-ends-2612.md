@@ -2,11 +2,11 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Dead ends 2026-12
 
-Lines tried and dropped in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
+Lines tried and dropped (§§ 1-10) or parked (§§ 11-14) in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md). Router lines closed on 2026-12-25:
 [dead-ends-2612-router](dead-ends-2612-router.md).
-Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time
+Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time, rank_key, plane audit hazards, SEED_ESCAPE_MM, RUDY seed room, swnode-coupling, V/t_v², edge coupling, hybrid-pnr, hybrid-213, stage jostle, push-and-shove, stage_synth, deadline-s, board-aware stage search, sf-sprint, fresh_attempts, budget-alloc-a3, stage builder, j101, parked lines
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -313,3 +313,122 @@ router current-width change (supply and return current laid at the neck width).
 - **Code:** tag `dead-end/fr-share-by-need` in the fork (b2bf3bd: v4; its parents are v3 486165d, v2 6a06f9f and v1
   8898f96, on branch haslam/first-pass-share-by-need, kept). Host-only: `~/haslam-baselines/experiments/frneed*/`
   (PLAN.md, REPORT.md).
+
+## 7. Elastic: plane-audit hazards counted with the opens in the rank
+
+**Did not work**; one board (solar-small), 2026-12-06. No stored experiment: the source is the comment of `rank_key`.
+
+- **Tried:** `rank_key` of `haslam.elastic.negotiate` counted the plane audit's hazards together with the open connections;
+  the same commit let the bridge keep all copper and tried the closest bridge first.
+- **Evidence:** on solar-small the full bridge then won the ranking with 2-3 times the plane cut.
+- **Why dead:** the bridge does not see the plane price, yet its slots break fewer budgets because fewer victim nets cross
+  them. The count rewarded the larger cut. Hazards are now reported, not ranked; the key is (invalid, opens, errors,
+  physics spend, track length).
+- **Reopen if:** the bridge router is charged the plane price, so both candidates are priced alike.
+- **Code:** tag `dead-end/elastic-hazards-in-rank` (727e0fc7bc67d2609700b59354847180157b1792).
+
+## 8. Elastic: routing room of the seed from RUDY
+
+**Did not work**; two boards, 3 seeds, 2026-12-06. No stored experiment: the source is the comment of `SEED_ESCAPE_MM`.
+
+- **Tried:** the seed placement's routing room from each net's (width + clearance) times its spanning-tree length at the
+  spread, iterated to a fixed point, in place of `SEED_ESCAPE_MM` = 10 mm of track per connected pad.
+- **Evidence:** about half the room on both boards; bme280-array opens 0 -> 2 and physics 15 -> 29, obd-solar physics 412 -> 549.
+- **Why dead:** a spanning tree undercounts what routing needs (detours, escapes, vias).
+- **Reopen if:** a demand estimate fitted to routed boards replaces the spanning tree.
+- **Code:** tag `dead-end/elastic-rudy-seed-room` (9baff9cd7df5bafc52d349bcf5ac40a3d00e71e0); the rest of that commit is on main.
+
+## 9. Switch-node edge coupling priced at V/t² on inductive paths
+
+**Dead: the pricing only**; experiment `swnode-coupling` (43 boards x 3 seeds), 2026-12-09. The coupling line itself has no
+verdict here.
+
+- **Tried:** copper coupled to a switch node priced for the node's edge; inductive paths took dI/dt from V/t_v².
+- **Evidence:** the formula is hundreds of times too high. The run came out at 122 of 129 clean against 124, DRC errors 2
+  against 0, opens 11 in both, vias x0.80 [0.65, 0.94], track length x1.022; physics was not evaluated.
+- **Why dead:** the current in an inductive path ramps with the switch's di/dt over the node's capacitance; commit 8ed75cde
+  replaced the formula.
+- **After the fix:** `swnode-coupling-2`, 119 of 125 clean; on the boards with physics the loop loss was 1.75x and layout loss 1.12x.
+  `swnode-coupling-3` (gap kept out of the hot loop's own area, seed 0): no significant difference, mW-equivalent 0.976
+  [0.920, 1.036]. Neither is on main (branches `stage/swnode-coupling`, `stage/swnode-coupling-price`).
+- **Reopen if:** nothing reopens the V/t² form; the corrected price is the version to test.
+- **Code:** annotated tag `dead-end/swnode-edge-vt2` (2541713554b54a57a6243e879a106fc0b1d268a6).
+
+## 10. A `pnr` placement routed by haslam's bridge (hybrid-213)
+
+**Did not work**; experiment `hybrid-213` (213 merit boards), 2026-10-29..30. Numbers against jc and haslam's own line:
+[jc § 213-board suite](joint/jc.md#jc-on-the-213-board-merit-suite-2026-10-2930).
+
+- **Tried:** the placements of three `pnr` methods (combo, jc2_fix, pjc2), copper removed, routed by haslam's bridge.
+- **Evidence:** clean on 54, 55 and 56 of 213 boards, completion 0.756, 0.786 and 0.797, no output on 34, 21 and 20, 169-174
+  CPU-h each. Bridge on the human placement: cp1 0.268, completion 0.927; staged 0.291; joint loop 0.305.
+- **Why dead:** haslam's own place-and-route is clean on more boards, and the hybrid inherits the boards `pnr` cannot place.
+- **Reopen if:** a `pnr` placement leads haslam's own on legal boards and completion.
+- **Code:** tag `archive/hybrid-pnr-kae` (958fb3de902b43b9fd14cefdd930a7f827170536).
+
+## 11. Parked: stage placer push-and-shove, six variants
+
+**Parked, no verdict**: the power-stage line is being reworked. Facts of 2026-12-11..13, from the tag messages and
+the stored experiments `stage-jostle` and `2026-12-13-stage-jostle` (results store; 19 boards; watts, area, limits and emission are
+ratios to the placer without pushes; legal wins of 16 trials). Main took a later version (#258).
+
+| Tag `archive/stage-jostle-…` | Variant | Measured |
+|---|---|---|
+| `deep-shove` 668737f88368c898622f82e46c48e0b7a6f043fd | a pushed member is fully re-optimised and pushes in turn | 4.3 s against 1.84 s per knob set on a synthetic boost; not run on the boards |
+| `stale-push-targets` 2d2e28355c79418e505cbc364075b73a498f4dda | pushes priced with the targets from before the push | hasanberkdasar: legal 8 -> 6, watts 1.5x, limits 11.6x |
+| `unweighted-push` 891b36563708ae6ae7d19a6e7d2776ecaf6e536a | targets derived again after the push | gugray 2 -> 16 and fabiansteiner 1 -> 16 legal; watts 0.66, area 0.93, limits 0.59, emission 1.86; on gugray a ripple cap pushed the hot-loop switch 5 mm |
+| `slope-weights` 2d572debf47eb0391ad9e3bc868c55d0c6aa002c | pushes weighted by current slope | canhat watts 1.69x (a bootstrap cap shoved the inductor 4 mm); sonofcheevap 2 -> 0 legal |
+| `loop-order` 3441d948fa453d7b7dcf5e7cc5438b07e2f0ba12 | a member shoves only later loop members | fabiansteiner back to 1 legal: it blocks a useful push between equals |
+| `boost-cap-at-inductor` 55d41163f8f2ed5ff306693a53f18797d35f8c50 | rigid submodule blocks; a boost's input cap at the inductor | all 19: watts 0.663, area 0.932, limits 0.645, emission 1.86; mcqn emission 3.66x, as starting trials lose the controller's decoupling |
+
+- **Resume from:** the version on main, not these variants.
+
+## 12. Parked: board-aware stage search
+
+**Parked, no verdict** (stage line); 2026-12-11.
+
+- **What it adds:** a full relax on the board for the picked stage poses and their pick scores, and a 1,200 s deadline for the
+  synthesis (`stage_synth --deadline-s`).
+- **Measured** (experiment `sf-sprint`, arm C, before the change): bme280-array physics 23.6 -> 772.6 when picks skipped the
+  relax; picks scored about 45 ended at 773 and 3,170; obd-solar-4l ran into the 3,600 s synthesis limit in every arm.
+- **Missing:** the sprint itself is mostly unfinished (136 boards x 2 seeds planned), so the change has no corpus result.
+- **Resume from:** finish `sf-sprint` with the fixed arm against its control.
+- **Code:** tag `archive/board-aware-stage-search` (f34c0cde02253b5bb356f9b14104aec5e4fa1ef3).
+
+## 13. Parked: fresh place-and-route attempts in the time a run leaves
+
+**Parked**; experiment `budget-alloc-a3`, 2026-12-07 (no verdict file).
+
+- **Tried:** `loop.fresh_attempts=1`: the joint loop starts another place-and-route attempt while the budget lasts. Reason:
+  280 stored sprint runs used a median 0.57 of their budget.
+- **Evidence:** 140 boards x 2 seeds against the same loop without it at 3,600 s. 138 of 280 runs of every arm and 123 of the
+  control's did not finish, and all count as not clean:
+
+  | Budget | cp1 (control 0.171) | clean in any of 2 (control 0.200) |
+  |---|---|---|
+  | 1,800 s | 0.157, +2 / -4 boards | 0.164 |
+  | 3,600 s | 0.150, +0 / -3 | 0.171 |
+  | 7,200 s | 0.157, +1 / -3 | 0.171 |
+
+  No difference is significant (p >= 0.25). Completion is lower (0.509 -> 0.451-0.466), but the arms miss 15 more runs, so this
+  shows no effect of the option.
+- **Why parked:** half the runs are missing. Parallel starts later answered the same need: `joint-starts-1`, 4 starts, clean
+  0.660 -> 0.748 at 3.3x the CPU (branch `feat/joint-starts`, not on main).
+- **Resume from:** the missing runs of `budget-alloc-a3`, if spare time in a single start matters again.
+- **Code:** tag `archive/fresh-attempts-2612` (2d624c78e55aef05cdb2dd538af0f0c1a1837927).
+
+## 14. Parked: power-stage builder and electrical intent on one branch (j101)
+
+**Parked, no verdict** (stage line); 2026-12-14. Stored results, 3 seeds, main as control:
+
+| Experiment | Boards | Clean, branch / main | Other |
+|---|---|---|---|
+| `j101-stage-builder`, staged | 43 | 125 / 126 of 129 | physics 1.005 [0.985, 1.027], worst rail 0.961 [0.908, 1.004] |
+| `j101-stage-builder`, elastic with stages | 43 | 61 / 59 of 129 | opens 241 / 360, DRC errors 1,925 / 2,191, CPU 94 / 36 h |
+| `j101-staged-builder`, menu modules | 43 | 127 (default 125) of 129 | CPU 59 h (default 13) |
+| `j101-staged-builder`, builder modules | 43 | 117 (default 125) of 129 | 15 opens, completion 0.930, CPU 75 h |
+| `j101-default-stages` | 19 | 55 / 53 of 57 | |
+| `j101-stage-exits` / `-side` / `-held` | 27 | 79 / 79 / 80 (main 77) of 81 | `-held`: CPU 88.5 h against 8.6 |
+
+- **Code:** tag `archive/stage-builder-research-j101` (11d82db042afe4c2b3d0a08f6259e761fcf683cf); design in its
+  `docs/topics/architecture/stage-integration.md`.

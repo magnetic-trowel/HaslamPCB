@@ -142,6 +142,22 @@ Gain is against the default arm N, per cell, on the converter boards; [I] unless
 
 ## Recommended plan and A/B (hotloop-ab)
 
+State on 2026-12-25 (line still open, no verdict):
+
+| Plan item | Done since |
+|---|---|
+| E1, E2 | done; E3 not added |
+| R5, R1 + R2, R4, R3 | built: `hotloop_keepout`, `hotloop_cells`, `hotloop_vias`, `hotloop_pours`, with `hotloop_clear`, `hotloop_lift` and a budget `hotloop_budget_s` = 120; all off |
+| Arm K (hotloop-ab, 24 boards) | ran: completion 0.950 → 0.930; some cells better, others worse |
+| Arms H, HP | not run as planned; replaced by `hotloop-choose` and the `hotloop-sw` rounds |
+| `hotloop-choose` (11 boards) | completion N 0.950, keep-out 0.907, keep-out + vias 0.891, cells-first 0.953, cells-first + vias 0.958; cells against N, L / R: keep-out 1.20 / 1.61, cells-first 1.03 / 0.97 |
+| `hotloop-sw` round 4 (2026-11-25), portfolio choosing per board | completion 0.9743 → 0.9742, cp1 0.3259 → 0.3185; cells L 0.960, R 0.953 on 60 regulator boards. Not made default: on arvsom it kept a board whose lost connections were hops never laid |
+| `hotloop-sw` round 4, cells-first on 80 dense boards | cells L 0.853, R 0.777; completion 0.9560 → 0.9536, interval to −0.0070 against the −0.005 gate; stays opt-in |
+| T1 | setting `critical_taut`, off; no A/B found |
+| J1, P1 | no run found |
+
+The plan as registered:
+
 Rank by expected gain per cost: R5 > R1 + R2 > R4 > R3 > J1 > T1. Order: E1 + E2 first → R5 alone as the cheapest arm → R1 + R2 + R4 + R5 → R3 → T1, J1, P1 later.
 
 **Boards.** The 24 boards of the physics set with a commutation cell and compiled intents 42 cells (38 valued on the human layout); plus a twin of N on all 24 for noise. Route tasks (human placement), KiCad 10.0.7, intents `compiled-9867d0b`, score v12, same restart portfolio and budgets as confirm-default-ab.

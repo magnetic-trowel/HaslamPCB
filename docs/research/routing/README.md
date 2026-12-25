@@ -9,7 +9,7 @@ Results from different benchmark eras (task specs, engine versions) are not comp
 
 - Bridge, last mile, critical copper, portfolio, dead ends: 2026-10-22 to 2026-10-25, branch `claude/vigilant-mayer-i91rrr`, A+B / C6 / 112-board suite.
 - Closing open connections: 2026-10-28 to 2026-11-01, merit 213 boards, merge2-eval, near-miss set; open-connection and excess-error sums, not cp1/cpk.
-- Merit 500-board comparison of the haslam methods: never written up ([research README](../README.md#the-500-board-comparison)).
+- Merit comparison of the haslam methods: finished on 213 boards, not 500 ([merit-213](../joint/merit-213.md)).
 - December 2026: task spec 12, score v17, sprint boards against current main; numbers in [lines of 2026-12](#lines-of-2026-12).
 - Route-only seeds 0 and 1 are two recipes, not two draws: odd seeds use strict inner planes (`plane_strict_share` = `odd`), and the fork orders the first pass by reference name whatever the seed. In the control arm of `frtree` 16 of 19 boards came out identical for both seeds ([dead ends 2611 § 15](../dead-ends-2611.md#15-more-budget-and-seed-restarts-for-big-boards)).
 

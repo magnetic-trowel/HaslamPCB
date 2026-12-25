@@ -195,6 +195,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 - **Tried:** bridge `neck_floor="class"` (branch `gfix-route-width`): `neck_width_um` at least the narrowest routing-class width.
 - **Evidence** [C]: obd-solar route-only VBAT too-narrow 96 mm (start_necked off alone 70, with pin neck 17).
 - **Why dead:** a wider neck fails more pad entries, so more connections fall back and spread the neck.
+- **Reopen if:** the neck width is chosen per connection from what its pad entries allow, so that a wider floor cannot fail an entry.
 - **Code:** on main as the bridge option `neck_floor` (default `min`); original commit 58954886, tag `archive/width-power-trunk`.
 
 ## 19. The necking policy limited to the current-sized classes (neckdown_net_classes, start_necked_exempt_classes)
