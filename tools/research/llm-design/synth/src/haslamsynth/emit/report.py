@@ -54,7 +54,9 @@ def report_md(design, findings, kicad, status):
     L += ["## Status", "",
           "| Gate | Result |", "|---|---|",
           f"| Design checks | {'PASS' if s['error'] == 0 else 'FAIL'} — {s['error']} errors, {s['warning']} warnings, "
-          f"{s['waived']} waived |"]
+          f"{s['waived']} waived |",
+          f"| Circuit warnings not acknowledged | {s['unacknowledged'] or 'none'}"
+          f"{' — fix each or waive it with a reason (marked in Findings)' if s['unacknowledged'] else ''} |"]
     if kicad.get("ran"):
         L.append(f"| KiCad ERC (kicad-cli {kicad.get('version', '')}) | {kicad['erc_summary']} |")
         L.append(f"| Schematic ↔ IR netlist round trip | {'identical' if not kicad['netlist_problems'] else 'MISMATCH'} |")
@@ -110,8 +112,8 @@ def report_md(design, findings, kicad, status):
     else:
         L += ["| Severity | Check | Message |", "|---|---|---|"]
         order = {"error": 0, "warning": 1, "info": 2}
-        L += [f"| {f.severity} | `{f.check}` | {_esc(f.message)} |"
-              for f in sorted(active, key=lambda f: (order[f.severity], f.check))]
+        L += [f"| {f.severity}{' (unacknowledged)' if f.consequence else ''} | `{f.check}` | {_esc(f.message)} |"
+              for f in sorted(active, key=lambda f: (order[f.severity], not f.consequence, f.check))]
     waived = [f for f in findings if f.waived_by]
     if waived:
         L += ["", "### Waived", "", "| Check | Message | Waiver |", "|---|---|---|"]

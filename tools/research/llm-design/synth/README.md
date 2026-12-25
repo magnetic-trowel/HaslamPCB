@@ -64,7 +64,9 @@ native KiCad, `HASLAM_KICAD_PYTHON` (KiCad's own Python; the PATH `python3` may 
 Fab limits come from a profile (`src/haslamsynth/fab/<name>.json`, `d.board(fab=...)`; by default JLCPCB's for the board's `layers` and `copper_oz`: `jlc-2layer-1oz`, `jlc-4layer-1oz` (4 or more layers), `jlc-2layer-2oz`, `jlc-4layer-2oz`): every limit with its source, written into the board setup, the top of the `.kicad_dru` and (via `sch_to_board.py`) the board file; preflight's `board.fab` checks a board against it. Without it, a clean DRC is clean against KiCad's defaults, not the fab's.
 
 `build` exits non-zero while any unwaived error remains. Iterate until it is clean, then read
-`report.md`: warnings are things a reviewer will ask about.
+`report.md`: warnings are things a reviewer will ask about. Warnings that the circuit may be wrong and that nobody
+waived (`circuit.*`, `part.*_vs_library`, `rating.library`, `lib.unused_pads`, `part.library_unavailable`) are printed
+without `-v` and counted as `UNACKNOWLEDGED` on the last line, in `report.md` and in `findings.json` (`status.unacknowledged`).
 
 ## What `haslamsynth build` checks, in order
 
@@ -360,7 +362,7 @@ excitation corners); a short input transient above it (a load dump, a surge a TV
 refuses two hard overshoot terms on one cell. `f_sw_Hz` is written on every cell (haslam takes a 1 MHz prior
 without it: `haslam_intent.fsw_prior`). Terms are written only when their inputs are given; the
 docstring of `haslamsynth.converter` lists each rule. Anything it does not cover stays available through `d.haslam`
-and `d.place`.
+and `d.place`. `fb` and `v_ref` also let `circuit.feedback_divider` compare the divider with `v_out`.
 
 ### Pad connection to pours (`d.zone_connect`)
 
@@ -471,6 +473,19 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `board.no_board_json` | info | a board with only an outline and holes: out/board.json not written (older designs' y-up frame); `board_json=True` |
 | `layout.no_ground_pour` | error | a converter cell (`d.converter`/`d.haslam.cell`) or a power switch node (`kind="switching"`, `i_max` >= 0.5 A) on a board with no zone on a ground net in `d.board(zones=)` or board.json (waivable) |
 | `calc.measure` | error | a `d.measure` naming a barrier or rule area the design does not have |
+| `part.pins_vs_library`, `part.package_vs_library`, `part.polarity_vs_library`, `part.value_vs_library`, `part.rating_vs_library`, `rating.library` | error/warn | a part card against the part's record in haslam's parts library, else KiCad's symbol of the same name: pin numbers by function (VIN = IN), pins the card leaves out, footprint, channel polarity, value, voltage limits looser than the part's or left out ([records and lookup](#part-cards-against-their-records)) |
+| `part.unverified`, `part.library_unavailable` | info/warn | parts with neither source, so their pins rest on the card alone; haslam not importable, so no card was compared with the library |
+| `part.generic_rating` | error | a generic resistor claiming more power than its package's common part |
+| `circuit.pin_on_wrong_net`, `circuit.shorted_part`, `circuit.unpowered`, `circuit.crossed_pair` | error | a named ground or supply pin on the other; a part with all terminals on one net; a supply nothing feeds; USB, CAN or I2C lines exchanged |
+| `circuit.connector_polarity` | info | a connector with a supply and ground on unnamed contacts: name them (`pin_names`) and a reversed one is an error |
+| `circuit.diode_forward`, `circuit.led_*`, `circuit.fet_reversed`, `circuit.coil_no_diode` | error/warn | diodes, TVS and LEDs the wrong way round; an LED without a resistor or outside its current; a body diode across the supply; a switched coil with no path for its current |
+| `circuit.floating_gate`, `circuit.gate_drive`, `circuit.high_side`, `circuit.base_no_resistor` | error/warn/info | a gate nothing holds; a gate voltage below the threshold, or one that cannot turn a high-side FET on or off; a base driven directly |
+| `circuit.enable_off`, `circuit.held_in_reset` | error | enable or reset pins tied, or divided, to their off level |
+| `circuit.feedback_divider`, `circuit.feedback_open`, `circuit.reference`, `circuit.output_voltage`, `circuit.feedback_unverified` | error/info | the voltage a divider and the reference (`v_ref`, else the record's) set against the rail's; a fixed regulator or charger of another voltage; what could not be checked |
+| `circuit.divider_range` | error/warn | a net only resistors set, outside its declared range at the rails' highest voltage (error when that breaks a card's limit) |
+| `circuit.input_range`, `circuit.dropout`, `circuit.inductor_current`, `circuit.step_down_boost`, `circuit.charge_current` | error/warn | a converter's input, headroom, boost inductor and charge current against the record |
+| `circuit.missing_capacitor`, `circuit.no_bypass`, `circuit.switch_node`, `circuit.bootstrap` | error/warn | input, output (error where the record states a minimum), bypass and bootstrap capacitors; a switch node without inductor or, non-synchronous, without diode |
+| `circuit.no_pullup`, `circuit.pullup_strength`, `circuit.i2c_address`, `circuit.usb_cc`, `circuit.positive_feedback` | error/warn | open drains and I2C lines without a pull-up, or one too strong; two devices at one address; USB-C CC resistors; an op amp fed back to its + input only |
 | `part.stale_mention` | warning | a line of design.py or DESIGN.md naming an MPN an earlier build used and no part uses now (a part swap not re-reviewed; history in `out/mpn_history.json`; [design review checklist](../../../../docs/topics/workflow/design-review-checklist.md#s-after-a-part-swap)) |
 | `protect.threat`, `protect.entry_fuse` | error/warn | external wires without the protector their threat needs |
 | `standby.budget`, `standby.undeclared` | error/warn/info | off-state current from always-on nets over its budget (typical: error, max: warning); parts on them with no `i_off` |
@@ -488,6 +503,18 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `haslam_intent.relation_infeasible`, `layout.relation` | error/warn/info | a relation for haslam that board.json's fixed parts already break, or that the footprints' courtyards (pad centres, quarter turns, both on one side) or the 0.5 mm copper-to-edge clearance make impossible (error, with the distance to loosen to), or allow only with courtyards touching (warning, above 90 %); relations whose sides are all fixed are dropped from the intent file (info) |
 | `haslam_intent.relation_unused` | warning | a `d.place` relation haslam has no reader for (each with the reason: a physics term, a board rule, `board.json`, no placer term yet) |
 
+### Part cards against their records
+
+`haslamsynth.partlib` looks a card's MPN up in `haslam.parts` (full records only) and else among KiCad's symbols. It takes
+the same number, or the same number plus a known ordering suffix (`-7-F`, `/NOPB`, `,215`); any other ending is another
+part (ESP32-C3 is not an ESP32, LM2596-12 not an LM2596-5.0). A spelling it does not know costs coverage, not a false
+alarm. A package difference is an error only when the card names the record's manufacturer: SS54 is an SMA part from one
+maker and an SMC part from another.
+
+These checks do not replace a review. On 48 wrong circuits written without sight of them (2026-12-24) the first version
+reported 16 for the right reason; two of 23 correct ones got a false error. `tests/circuit_cases.py` keeps 25 of the 48, with the known
+misses marked: logic levels, thermal limits, polarity dots, timing pins, connector pinouts, comparator sense.
+
 ## Known limits
 
 - Schematic layout is label-based (exact by construction, readable, not pretty): parts cluster
@@ -499,7 +526,7 @@ converter output and the pack it charges) belongs to one root: model the worst c
   (the project's fp-lib-table points there; pads are checked once the file exists).
 - No SPICE yet: a reviewer found a watchdog whose hand calculation missed a discharge
   path. Time-domain behaviour needs a testbench; until then, calculations must state
-  every scenario (signal stuck high and stuck low) and reviewers re-derive them. Typed interfaces (I²C pull-ups, address uniqueness) are not modelled.
+  every scenario (signal stuck high and stuck low) and reviewers re-derive them. Of typed interfaces only I²C pull-ups and addresses, USB-C CC and crossed pairs are checked; logic levels are not.
 - `kicad-cli` 10.0.7 segfaults running DRC with `creepage` rules on a board without an
   Edge.Cuts outline; `dru_check`'s probe board has one.
 - Output targets KiCad 10 (`20260306`); KiCad 9 cannot open it.

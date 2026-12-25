@@ -17,12 +17,14 @@ def cmd_build(a):
         d, findings, status, kicad = build(path, a.out if len(a.design) == 1 else None,
                                            use_kicad=not a.no_kicad, date=a.date)
         active = [f for f in findings if not f.waived_by]
-        shown = [f for f in active if f.severity == "error" or (a.verbose and f.severity == "warning")]
+        shown = [f for f in active if f.severity == "error" or f.consequence or (a.verbose and f.severity == "warning")]
         for f in shown:
             print(f"  {f.severity:7s} {f.check}: {f.message}")
         kc = (f"ERC {kicad['erc_summary']}, netlist {'identical' if not kicad['netlist_problems'] else 'MISMATCH'}"
               if kicad.get("ran") else f"KiCad: {kicad.get('reason')}")
         print(f"{d.slug}: {status['error']} errors, {status['warning']} warnings, {status['waived']} waived; {kc}"
+              + (f"; {status['unacknowledged']} UNACKNOWLEDGED warning(s) that the circuit may be wrong (fix or waive)"
+                 if status["unacknowledged"] else "")
               + (f"; BLOCKING questions open: {', '.join(status['blocking_questions'])}" if status["blocking_questions"] else ""))
         if status["error"]:
             rc = 1
