@@ -17,8 +17,8 @@ fewer unconnected items, then fewer DRC errors beyond the input's own. The first
 open, no error beyond the input's) ends the run; otherwise the best is kept when time runs out. Only stdlib; KiCad comes from HASLAM_KICAD_WRAP.
 
 Attempts of equal KiCad rank go to their routed physics (--rank-score, default auto: when COMMAND runs a haslam
-module, this checkout's haslam.excite.rankpick, run once per batch on the boards that tie for its best rank; the first one stays when the
-scores do not decide or cannot be had). A clean board still ends the run: nothing waits for a score unless --rank-wait.
+module, this checkout's haslam.excite.rankpick, run once per batch on the boards that tie for its best rank; the
+first one stays when the scores do not decide or cannot be had). A clean board still ends the run: nothing waits for a score unless --rank-wait.
 
 With --final COMMAND, the board kept gets one more pass at the end (final_pass), however late its
 attempt ended: COMMAND runs with @IN@ (the input), @BEST@ (a copy of the kept board with the
@@ -1256,8 +1256,7 @@ def score_batch(a, infos, cache, seconds):
     o = d / "rankpick.json"
     o.unlink(missing_ok=True)
     t = time.monotonic()
-    env = _haslam_env()
-    env.update(HASLAM_BUDGET=os.environ.get("HASLAM_BUDGET", ""), **(todo[0].get("env") or {}))
+    env = dict(os.environ, PYTHONPATH=_haslam_env()["PYTHONPATH"], **(todo[0].get("env") or {}))
     # compiled kernels: the attempt's own cache where its command made one (haslam's recipes: ./numba), else one of this run
     env.setdefault("NUMBA_CACHE_DIR", str(d / "numba" if (d / "numba").is_dir() else d.parent / "numba-rank"))
     with open(d / "rankpick.log", "w") as f:
