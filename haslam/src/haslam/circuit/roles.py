@@ -1887,6 +1887,10 @@ def _rail_sources(nl: Netlist, roles: Roles):
             o = nl.other_net(nl.parts[L], net)
             if o:
                 ind_out[o] = (L, net)
+    # a diode across a linear regulator, input to output, takes the output's charge back when the input falls first: it
+    # never carries the supply, so neither rail is fed from (or takes its voltage from) the other through it
+    across = {frozenset((x.net, y.net)) for ref, part in nl.parts.items() if roles.parts[ref].subtype == 'regulator_linear'
+              for x in part.active_pins() if IN_PIN.match(x.fn) for y in part.active_pins() if OUT_PIN.match(y.fn)}
     # the drains (collectors) of low-side switches: a diode from one of them to a rail is a flyback clamp across
     # an inductive load, not a supply path into that rail
     low_drains = set()
@@ -1910,7 +1914,7 @@ def _rail_sources(nl: Netlist, roles: Roles):
         if not t or len(part.active_pins()) > 3:
             continue
         a, b = t
-        if a in g or b in g:
+        if a in g or b in g or (pr.kind == 'diode' and frozenset(t) in across):
             continue
         k = pr.kind
         ohm = V.resistance(part.value) if k == 'resistor' else None

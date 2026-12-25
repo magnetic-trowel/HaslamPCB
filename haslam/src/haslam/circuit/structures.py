@@ -2459,20 +2459,23 @@ def heat(b: _B, cells, heat_models=None) -> tuple[list, dict]:
         if pr.kind == 'ic' and pr.subtype == 'regulator_linear':
             vin = vout = vin_net = vout_net = None
             for p in part.active_pins():
-                if IN_PIN.match(p.fn) and b.volts(p.net):
+                # a net of unknown volts is kept too: haslam.circuit.resolve bounds it by the other side
+                if IN_PIN.match(p.fn) and (b.volts(p.net) or not vin_net):
                     vin, vin_net = b.volts(p.net), p.net
-                if (OUT_PIN.match(p.fn) or b.r.sem(p) == 'supply_out') and b.volts(p.net):
+                if (OUT_PIN.match(p.fn) or b.r.sem(p) == 'supply_out') and (b.volts(p.net) or not vout_net):
                     vout, vout_net = b.volts(p.net), p.net
             vo = pr.attrs.get('vout', {}).get('value') if pr.attrs.get('vout') else None
-            vout = vout or vo
-            if vin and vout and vin > vout:
-                pk = part.lib_id
-                I_ = 0.8 if re.search(r'TO-?220|TO-?263|D2PAK', pk) else 0.5 if re.search(r'SOT-?223|TO-?252|DPAK', pk) else \
-                    0.3 if re.search(r'SOT-?89|DFN|SON', pk) else 0.15
-                P = round((vin - vout) * I_, 3)
-                basis = f"(Vin {vin:g} - Vout {vout:g}) V x {I_:g} A, the load current assumed from the {part.package.text or 'package'} class"
-                # what haslam.intent.facts.apply re-sizes the loss from once the facts state volts or current
+            vout = vout or (math.copysign(vo, vin) if vo and vin else vo)
+            # a negative regulator (-12 V to -5 V) passes its load current across |Vin| - |Vout| as a positive one does
+            pk = part.lib_id
+            I_ = 0.8 if re.search(r'TO-?220|TO-?263|D2PAK', pk) else 0.5 if re.search(r'SOT-?223|TO-?252|DPAK', pk) else \
+                0.3 if re.search(r'SOT-?89|DFN|SON', pk) else 0.15
+            # what haslam.intent.facts.apply re-sizes the loss from once the facts state volts or current
+            if vin_net and vin_net != vout_net and (vout_net or vout):
                 model = {'law': 'linear', 'vin': vin_net, 'vout': vout_net, 'vout_V': vout, 'I_A': I_}
+            if vin and vout and vin * vout > 0 and abs(vin) > abs(vout):
+                P = round(abs(vin - vout) * I_, 3)
+                basis = f"(Vin {vin:g} - Vout {vout:g}) V x {I_:g} A, the load current assumed from the {part.package.text or 'package'} class"
         elif ref in cell_by_ctrl and cell_by_ctrl[ref]['class'] in ('buck', 'boost', 'inverting'):
             c = cell_by_ctrl[ref]
             ex = c['excite']

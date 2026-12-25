@@ -55,6 +55,40 @@ def test_unknown_bus_is_assumed_from_the_parts_and_asked_once():
     assert [a['fact'] for a in rows] == ['nets.VIN.V_V']                       # one question, the net's
 
 
+def _regulator_board(value, vout):
+    """A linear regulator on a transformer-fed input that nothing names, beside a 5 V rail."""
+    from circuit_fixtures import C, IC, fp
+    return board([
+        IC('U1', value, 'Package_TO_SOT_THT:TO-220-3_Vertical', [('1', 'GND', 'GND', 'power_in'), ('2', 'VI', 'Net-(D1-A)', 'power_in'),
+                                                                 ('3', 'VO', vout, 'power_out')]),
+        C('C1', '1000uF', 'Net-(D1-A)', 'GND'), C('C2', '100nF', vout, 'GND'), C('C3', '100nF', '+5V', 'GND'),
+        fp('J1', 'Conn', 'Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal', [('1', '+5V', '+', 'passive'), ('2', 'GND', '-', 'passive')])])
+
+
+@pytest.mark.parametrize('value, vout, sign', [('LM7812', '+12V', 1), ('LM7912', '-12V', -1)])
+def test_a_linear_regulators_input_is_above_its_output_and_on_its_side_of_ground(value, vout, sign):
+    b = build(_regulator_board(value, vout), facts=False)
+    d = b['nets']['Net-(D1-A)']
+    assert d['volts_assumed'] and sign * d['volts'] >= 12.0
+    a = next(a for a in b['assumptions'] if a['subject'] == 'Net-(D1-A)')
+    assert a['interval'][0] <= a['value'] <= a['interval'][1] and 'U1 only steps it down' in a['basis']
+    # stating the input's volts gives the regulator its loss, which no estimate of the input would
+    f = {'schema': 'haslam.intent/1', 'facts': {'nets': {'Net-(D1-A)': {'V_V': sign * 18.0}}}}
+    b = build(_regulator_board(value, vout), facts=f)
+    h = next(s for s in b['structures'] if s['kind'] == 'heat_source')
+    assert h['P_W'] == round((18.0 - 12.0) * 0.8, 3)
+
+
+@pytest.mark.parametrize('value, vout, anode, cathode', [('LM7812', '+12V', '+12V', 'Net-(D1-A)'), ('LM7912', '-12V', 'Net-(D1-A)', '-12V')])
+def test_a_regulators_protection_diode_feeds_no_rail(value, vout, anode, cathode):
+    from circuit_fixtures import fp
+    parts = _regulator_board(value, vout)
+    d = fp('D7', '1N4002', 'Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal', [('1', cathode, 'K', 'passive'), ('2', anode, 'A', 'passive')])
+    b = build(board(list(parts.footprints) + [d]), facts=False)
+    n = b['nets']['Net-(D1-A)']
+    assert n['source']['kind'] != 'derived' and abs(n['volts']) >= 12.0         # was 11.6 V, from the output through D7
+
+
 def test_facts_answer_the_assumptions_and_win():
     b0 = build(board(_unnamed_bus()), facts=False)
     c0 = _cell(b0)

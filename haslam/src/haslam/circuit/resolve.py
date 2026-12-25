@@ -13,7 +13,8 @@ the commander's facts are applied, haslam.intent.facts.apply) and gives every va
 A value the board states (a net name, a regulator's part number, a divider) or the facts state stands. Any other
 is estimated from the parts, never a bare constant:
 
-- a rail's volts: through the structure it feeds or is fed by (a power path does not change voltage; a converter's
+- a rail's volts: through the structure it feeds or is fed by (a power path does not change voltage; a linear regulator
+  only steps down, on its output's side of ground, so its input is at least |V_out| and has its sign; a converter's
   bus takes the converter's input prior, capped by its switch's rating, haslam.physics.priors.cell_v_in), else the
   interval the board bounds it to (the lowest capacitor rating on it, a battery of unknown chemistry,
   haslam.circuit.roles._rail_voltage), else the span of the board's own stated rails, else the low-voltage range
@@ -97,13 +98,35 @@ def _applied(brief):
 
 
 def _assume_net(n, d, v, lo, hi, source, basis):
+    """Assume net n at v volts (signed); lo, hi bound its magnitude (`bound` puts the sign back)."""
     d['volts'] = round(v, 4)
     vb = d.get('volts_belief') or {}
     lineage = list(vb.get('lineage') or [])
     d['volts_belief'] = {'value': d['volts'], 'unit': 'V', 'exactness': 'assumed', 'relative_to': f"assumed: {basis}",
-                         'interval': [round(lo, 4), round(hi, 4)], 'lineage': lineage + [f"assumed ({source})"]}
+                         'interval': _signed(v, lo, hi), 'lineage': lineage + [f"assumed ({source})"]}
     d['volts_assumed'] = {'source': source, 'basis': basis, 'interval': [round(lo, 4), round(hi, 4)],
                           'fact': f"nets.{n}.V_V"}
+
+
+def _signed(v, lo, hi):
+    """The interval [lo, hi] of a magnitude on v's side of ground."""
+    return [round(-hi, 4), round(-lo, 4)] if v < 0 else [round(lo, 4), round(hi, 4)]
+
+
+def _regulator_inputs(parts, nets):
+    """{input net: (ref, V_out signed)} of the linear regulators whose output's volts the board states: the input is at
+    least |V_out| and on the same side of ground (the regulator only drops voltage). The highest output of a net's
+    regulators bounds it."""
+    out = {}
+    for p in parts.values():
+        m = p.get('P_W_model') or {}
+        if m.get('law') != 'linear':
+            continue
+        d = nets.get(m.get('vout')) or {}
+        v = d.get('volts') if d.get('volts') and not d.get('volts_assumed') else m.get('vout_V')
+        if v and abs(v) > abs(out.get(m['vin'], (None, 0.0))[1]):
+            out[m['vin']] = (p.get('ref'), float(v))
+    return out
 
 
 def _rail_bounds(d, known):
@@ -186,17 +209,25 @@ def resolve(brief, nl=None, roles=None):
         a, b = s.get('rail_in'), s.get('rail_out')
         for x, y in ((a, b), (b, a)):
             if x in nets and y in nets and nets[x].get('volts') is None and nets[y].get('volts') is not None:
-                v = abs(float(nets[y]['volts']))
+                v = float(nets[y]['volts'])
                 iv = (nets[y].get('volts_assumed') or nets[y].get('volts_belief') or {}).get('interval') or [v, v]
-                _assume_net(x, nets[x], v, abs(iv[0]), abs(iv[1]), 'derived',
+                _assume_net(x, nets[x], v, *sorted((abs(iv[0]), abs(iv[1]))), 'derived',
                             f"the other side of {s['id']} ({y}, {v:g} V): a pass element does not change the voltage")
     # 3. every other rail: the interval the board bounds it to
+    regs = _regulator_inputs(parts, nets)
     for n in sorted(need_v):
         d = nets.get(n)
         if d is None or d.get('volts') is not None:
             continue
         lo, hi, why = _rail_bounds(d, known)
-        _assume_net(n, d, gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
+        side = 1.0
+        if n in regs:
+            r, vo = regs[n]
+            side = math.copysign(1.0, vo)
+            if abs(vo) <= hi:                     # else a rating below the output: the readings disagree, keep the part's
+                lo = max(lo, abs(vo))
+                why += f"; {r} only steps it down to {vo:g} V"
+        _assume_net(n, d, side * gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
 
     # 4. structures' own values
     for s in structs:
@@ -323,7 +354,8 @@ def assumptions(brief):
     for n, d in sorted((brief.get('nets') or {}).items()):
         a = d.get('volts_assumed')
         if a:
-            out.append(_row(dict(subject=n, what='volts', value=d['volts'], unit='V', interval=a['interval'],
+            out.append(_row(dict(subject=n, what='volts', value=d['volts'], unit='V',
+                                 interval=_signed(d['volts'], *a['interval']),
                                  source=a['source'], basis=a['basis'], fact=a['fact'])))
     order = {'I': 0, 'V': 1, 'f_sw_Hz': 2, 't_sw_ns': 3}
     for s in brief.get('structures') or []:
