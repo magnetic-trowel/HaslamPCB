@@ -1366,8 +1366,9 @@ def _across(p, q):
     return max(xs) - min(xs)
 
 
-def _exit_gap(p, nbs, pkg, w, ovl):
-    """Clearance a track `w` wide keeps to pad `p`'s row neighbours `nbs` when it leaves `p`
+def _exit_gap(p, nbs, pkg, w, ovl, needs):
+    """(clearance, needed): what a track `w` wide keeps to the tighter of pad `p`'s row neighbours `nbs`, of which each
+    asks for `needs[i]`, when it leaves `p`
     outward (away from the package's middle), at its best end point: from the pad centre out to
     the last point where its copper still overlaps the pad by `ovl` (KiCad connects any overlap;
     the router's _escapes starts there when the centre is too tight). The track runs outward
@@ -1380,13 +1381,15 @@ def _exit_gap(p, nbs, pkg, w, ovl):
     ux, uy = -ry / n, rx / n                                     # across it
     if ux * (px - mx) + uy * (py - my) < 0:
         ux, uy = -ux, -uy                                        # outward
-    best, d = -1.0, 0.0
+    best, d = None, 0.0
     step = 0.005
     while True:
         s = Point(px + d * ux, py + d * uy)
         if d > 0 and p.geom.distance(s) > w / 2 - ovl + 1e-9:
             break
-        best = max(best, min(q.geom.distance(s) for q in nbs) - w / 2)
+        at = min(((q.geom.distance(s) - q.r - w / 2, c) for q, c in zip(nbs, needs)), key=lambda v: v[0] - v[1])
+        if best is None or at[0] - at[1] > best[0] - best[1]:
+            best = at
         d += step
         if d > 5.0:
             break
@@ -1421,8 +1424,10 @@ def ring_certificate(sp, pkg, log=print, opts=None):
         a = _across(p, nb[0][2])
         mn, opt, _ = sp.width_limits(p.net, pkg["layer"])
         w = max(mn or 0.0, wfab)       # the rules' minimum, nothing finer than the fab builds
-        c = sp._generic_need(p.net, "track", pkg["layer"])
-        gap = _exit_gap(p, [q for _d, _i, q in nb], pkg, w, float(getattr(sp, "pad_overlap", 0.0)))
+        # what each neighbour asks of this net's tracks: a pad's own clearance or a rule on it may be under the net's
+        nbs = [q for _d, _i, q in nb]
+        needs = [sp.need(q, p.net, "track", pkg["layer"]) or 0.0 for q in nbs]
+        gap, c = _exit_gap(p, nbs, pkg, w, float(getattr(sp, "pad_overlap", 0.0)), needs)
         if gap < c - 1e-6:
             bad += 1
             need_w.append(2 * (pitch - a / 2 - c))
