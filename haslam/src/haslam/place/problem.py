@@ -39,6 +39,7 @@ import shapely
 from shapely.geometry import box
 
 from haslam.board import transform
+from haslam.board.drawings import drawings
 from haslam.board.kicad_file import margin_shapes
 
 ROTS = (0.0, 90.0, 180.0, 270.0)
@@ -620,6 +621,7 @@ class Problem:
         self.sat_out = None         # summed-area table of cells NOT inside, shape (ncx+1, ncy+1)
         self.cover = []             # grid rects (i0, i1, j0, j1) inside the outline, overlapping
         self.held = set()
+        self.drawings = set()       # footprints that only print (haslam.board.drawings): no room, no move
         self.kin, self.kin_tabs, self.kin_cover, self.kin_names, self.kin_ok = {}, [], [], [], []   # set_keep_in
         self.kin_geom = []
         self.clearance = 0.0
@@ -629,7 +631,7 @@ class Problem:
     # ------------------------------------------------------------------ construction
     @classmethod
     def build(cls, board, grid=None, net_kinds=None, rotations=ROTS, held=(), angle_step=None, severity=None,
-              part_rotations=None, custom_pad_copper=False):
+              part_rotations=None, custom_pad_copper=False, placed_drawings=()):
         """net_kinds: optional {net name: 'ground'|'power'|'signal'|role} (from the brief).
         held: footprint uuids kept where they are and left out of the nets (e.g. staged parts
         that carry Edge.Cuts, whose place on the board the task does not tell).
@@ -643,9 +645,13 @@ class Problem:
         else PLACE_SEVERITY.
         part_rotations: {uuid: [angles]} the only rotations of those movable parts (an intent's orient
         relation, haslam.place.relations; no angle_step extras for them).
-        custom_pad_copper: model custom pads by their anchor and primitives (pad_lib_rect)."""
+        custom_pad_copper: model custom pads by their anchor and primitives (pad_lib_rect).
+        placed_drawings: uuids of drawings (haslam.board.drawings) an intent places: parts like any other. The
+        others are no part of the problem: they take no room, do not move, and go where the finished board leaves
+        room for them."""
         P = cls()
         P.board = board
+        P.drawings = {fp.uuid for fp in drawings(board) if not fp.locked} - set(placed_drawings)
         P.custom_pad_copper = bool(custom_pad_copper)
         P.held = set(held)
         P.angle_step = angle_step
@@ -667,7 +673,8 @@ class Problem:
         name_to_net = P._nets(board, net_kinds)
         own_rots = part_rotations or {}
         for i, fp in enumerate(board.footprints):
-            P.parts.append(P._part(i, fp, name_to_net, own_rots.get(fp.uuid, rotations), own=fp.uuid in own_rots))
+            P.parts.append(P._drawing(i, fp) if fp.uuid in P.drawings else
+                           P._part(i, fp, name_to_net, own_rots.get(fp.uuid, rotations), own=fp.uuid in own_rots))
         P._fit_check()
         P._grid_shapes()
         P._fixed_obstacles(board)
@@ -870,6 +877,18 @@ class Problem:
                                                          for fp in self.board.footprints) if r is not None]
             self._min_part_area_v = min((x for x in a if x > 0), default=0.0)
         return self._min_part_area_v
+
+    def _drawing(self, i, fp):
+        """A drawing as a part that stays where the input has it and takes no room there."""
+        part = Part(i=i, uuid=fp.uuid, ref=fp.ref, value=fp.value, lib_id=fp.lib_id, side=fp.side,
+                    s=transform.side_sign(fp.side), movable=False, fp=fp, x0=fp.x, y0=fp.y, rot0=fp.rot, tht=False,
+                    decor=True, has_courtyard=False, pad_net=np.array([], dtype=int))
+        part._lib = dict(own=POINT, opp=[], board_full=POINT, board_pads=POINT, board_groups=[POINT], board_pieces=None,
+                         crt=POINT, own_pads=POINT, own_parts=[POINT], own_pieces=[POINT], own_pads_pieces=[POINT], thru=[])
+        part.rots.append(self._rot(part, fp.rot, transform.local_pads(fp), POINT))
+        part.turn, part.ring = _turn_tables([fp.rot])
+        part.shape_key = ("drawing", fp.uuid)
+        return part
 
     def _part(self, i, fp, name_to_net, rotations, own=False):
         s = transform.side_sign(fp.side)
@@ -1240,7 +1259,7 @@ class Problem:
         g = self.g
         fixed_relaxed = False
         for p in self.parts:
-            if p.has_courtyard or getattr(p, "relaxed", False):
+            if p.has_courtyard or getattr(p, "relaxed", False) or p.uuid in self.drawings:
                 continue
             if p.fp.pads and all(pd.kind in ("smd", "connect") for pd in p.fp.pads):
                 continue                 # a surface-mount body sits on the board: nothing goes under it
@@ -1330,6 +1349,8 @@ class Problem:
         area = max(1e-9, float(self.outline.area))
         u = [0.0, 0.0]
         for p in self.parts:
+            if p.uuid in self.drawings:
+                continue
             r = p.rots[0]
             si = 0 if p.s > 0 else 1
             for side, rects in ((si, r.own_rects or (r.own,)), (1 - si, r.opp)):
@@ -1439,7 +1460,7 @@ class Problem:
     def _fixed_obstacles(self, board):
         g = self.g
         for p in self.parts:
-            if p.movable or (p.uuid in self.held and not p.fp.on_board):
+            if p.movable or (p.uuid in self.held and not p.fp.on_board) or p.uuid in self.drawings:
                 continue
             r = p.rots[0]
             si = 0 if p.s > 0 else 1

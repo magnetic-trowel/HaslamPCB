@@ -187,6 +187,11 @@ def run(a):
                 f.unlink(missing_ok=True)       # the comparison is in the report; only the delivered board stays
     # what the run did over KiCad's own values because a setting said so (haslam.settings.notice)
     rep.setdefault("hazards", []).extend(S.notices())
+    if out.exists() and rep.get("status") in ("ok", "partial"):
+        # last, on the delivered board: silkscreen artwork into the room parts and copper leave (nothing else moves)
+        from haslam.board import drawings
+        rel = getattr(stages, "relations", None)
+        drawings.finish(rep, out, a.input, placed=rel.named() if rel is not None else (), log=_log)
     from haslam.board_hazards import finish
     finish(rep, str(out), a.input, kind="joint", mode=a.recheck, deadline=t0 + float(a.time), log=_log)
     from haslam.budget import clock
