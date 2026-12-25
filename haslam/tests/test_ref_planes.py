@@ -5,7 +5,8 @@ from types import SimpleNamespace
 from pathlib import Path
 
 import pytest
-from shapely.geometry import box
+from shapely.geometry import LineString, box
+from shapely.ops import unary_union
 
 from haslam.route import ref_planes as R
 
@@ -237,6 +238,48 @@ def test_relieve_reference_leaves_a_board_without_pre_route_planes(tmp_path, mon
     before = p.read_bytes()
     monkeypatch.setattr(drc, "run", lambda *a, **k: pytest.fail("no DRC without reference planes"))
     assert R.relieve_reference(p) == ({}, {}) and p.read_bytes() == before
+
+
+def test_relieve_starved_cuts_the_pour_out_of_a_mask_opening_over_another_nets_copper(tmp_path, monkeypatch):
+    """A drawn mask opening that exposes another net's pad is cut from the pour once KiCad reports the pour bridged in it;
+    an opening over the pour alone (a bare ground patch) stays."""
+    import critical_fixtures as F
+    from shapely.geometry import Point
+    from haslam.board import pcbnew_io
+    from haslam.board.kicad_file import load
+    from haslam.route import drc
+    p = F.write_board(tmp_path)
+    b = load(p)
+    pads = [(q, l) for fp in b.footprints for q in fp.pads for l in ("F.Cu",) if q.net and l in q.layers]
+    other = next(q for q, _l in pads if q.net != "GND")
+    x0, y0, x1, y1 = b.outline[0].bounds
+    ring = lambda x, y, r: [[(x + dx * r, y + dy * r) for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]]
+    allpads = unary_union([Point(q.x, q.y).buffer(max(q.size)) for q, _l in pads]
+                          + [Point(v.x, v.y).buffer(1) for v in b.vias]
+                          + [LineString([t.start, t.end]).buffer(1) for t in b.tracks])
+    free = b.outline[0].buffer(-1.5).difference(allpads).representative_point()
+    info = dict(pads=[], settings=dict(mask_to_copper=0.0), mask_openings=[
+        dict(layer="F.Mask", owner="", cls="PCB_SHAPE", polys=[ring(other.x, other.y, 1.0)]),
+        dict(layer="F.Mask", owner="", cls="PCB_SHAPE", polys=[ring(free.x, free.y, 0.2)])])
+    monkeypatch.setattr(pcbnew_io, "export_dsn", lambda *a, **k: info)
+    bridge = [dict(type="solder_mask_bridge", items=[
+        dict(description="Circle on F.Mask", pos=dict(x=other.x, y=other.y)),
+        dict(description=f"Zone '{R.NAME}GND' [GND] on F.Cu, priority 0", pos=dict(x=x0, y=y0))])]
+    calls = []
+    monkeypatch.setattr(drc, "run", lambda path, out, timeout=None: calls.append(path) or {})
+    monkeypatch.setattr(drc, "errors", lambda report: bridge if len(calls) == 1 else [])
+    prm = dict(clearance=0.2, min_thickness=0.2, thermal_gap=0.2, spoke_width=0.2, connect="thru_hole_only")
+    polys = [box(x0 + 0.5, y0 + 0.5, x1 - 0.5, y1 - 0.5)]
+    planned = [("F.Cu", polys, prm), ("B.Cu", polys, prm)]
+    seen = []
+    monkeypatch.setattr(R, "zone_chunks", lambda net, layer, ps, params: seen.append((layer, unary_union(ps))) or [("u", "")])
+    monkeypatch.setattr(R.W, "_insert", lambda text, chunks: text)
+    _z, _v, rep = R.relieve_starved(p, b, "GND", planned, [("u", "", "F.Cu")], [], {})
+    got = dict(seen)
+    assert rep["mask_openings_cut"] == 1 and rep["starved_relieved"] == 0 and len(calls) == 2
+    assert not got["F.Cu"].intersects(box(other.x - 1, other.y - 1, other.x + 1, other.y + 1))
+    assert got["F.Cu"].contains(Point(free.x, free.y).buffer(0.2))
+    assert got["B.Cu"].equals(polys[0])
 
 
 def test_fill_layers_fill_inner_layers_without_a_plane_below_rail_pours():
