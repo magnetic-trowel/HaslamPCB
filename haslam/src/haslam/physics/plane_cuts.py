@@ -1,0 +1,136 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""What the holes in a net's planes and pours cost: added resistance and voltage at the board's own DC currents.
+
+Antipads that merge into a slot, foreign tracks through a plane and pours cut into necks all remove copper a supply or
+return current would use. The cost is measured, not counted: the net's copper is solved as resistive sheets
+(haslam.em.sheet_dc, KiCad's own fill) with the currents of the DC plan (haslam.excite.dc.planned_injections), once as it
+is and once with copper added:
+
+  holes    every hole of every fill piece filled
+  outline  the net's zones filled to their whole outline inside the board, as if nothing else were on those layers
+
+By Rayleigh's monotonicity law adding copper never raises the loss of a resistive sheet, so the loss difference to
+`holes` is an upper bound on what any repair of the holes can gain, and the difference to `outline` one on what any
+change to the pours' interior can. A small bound clears the board's perforation; a large one is not yet a defect (a hole
+may be a connector's own pads).
+
+Per net: I_A (sum of the injected currents) and P_mW; per variant the bounds added_mW, added_mohm = (P - P_filled) / I^2
+and mean_mV = (P - P_filled) / I (the current-weighted mean drop), and added_mV, the largest rise of the potential
+difference between two current-carrying pads. That last one is no bound: with several loads a repair can lower one pad's
+drop and raise another's. The high-frequency side, the detour of a signal's return round a hole under it, is
+haslam.physics.return_path's.
+
+    analyze(board, brief=None, fills=None, injections=None) -> {net: row}
+    python -m haslam.physics.plane_cuts BOARD [-o OUT.json]
+"""
+from __future__ import annotations
+
+import json
+
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+
+from haslam.em.sheet_dc import closed, solve
+
+# Grid cell. The cells are cut by the copper's outline, so a slot of any width stays open at any pitch; the pitch only
+# resolves the turn of the current round its ends. At 0.125 the added loss of slots 0.1 and 0.3 mm wide, at 0, 15 and 30
+# degrees and ten offsets each, is within 4 % of the converged value; at 0.25 within 10 %.
+PITCH_MM = 0.125
+
+
+def _polys(g):
+    return [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and not p.is_empty]
+
+
+def filled(per_layer):
+    """{layer: [Polygon]} with every hole of every fill piece filled, also one that a seam joins to the outline."""
+    return {ly: _polys(unary_union([Polygon(p.exterior) for p in _polys(closed(ps))])) for ly, ps in per_layer.items()}
+
+
+def outlines(board, net, per_layer):
+    """{layer: [Polygon]}: the net's zone outlines inside the board, with its fills (which other zones may shape)."""
+    edge = unary_union(board.outline) if getattr(board, "outline", None) else None
+    out = {}
+    for ly, ps in filled(per_layer).items():
+        gs = [z.outline for z in board.zones if z.net == net and ly in z.layers and z.outline is not None and not z.teardrop]
+        g = unary_union([o.buffer(0) for o in gs]) if gs else Polygon()
+        if edge is not None and not edge.is_empty:
+            g = g.intersection(edge)
+        out[ly] = _polys(unary_union([g] + ps))
+    return out
+
+
+def added_mv(V, V0):
+    """The largest rise (mV) of a potential difference between two pads from V0 to V."""
+    d = [V[t] - V0[t] for t in V]
+    return 1e3 * (max(d) - min(d))
+
+
+def net_row(board, net, per_layer, inj, pitch=PITCH_MM, variants=("holes", "outline")):
+    amps = sum(a for a in inj.values() if a > 0)
+    row = dict(I_A=round(amps, 4), pads=len(inj), layers=sorted(per_layer),
+               fill_mm2=round(sum(g.area for ps in per_layer.values() for g in ps), 1))
+    got = solve(board, net, per_layer, inj, pitch)
+    if got is None:
+        return dict(row, open=True)
+    V, P = got
+    row.update(P_mW=P * 1e3, R_mohm=1e3 * P / amps ** 2, spread_mV=1e3 * (max(V.values()) - min(V.values())))
+    for name in variants:
+        per = filled(per_layer) if name == "holes" else outlines(board, net, per_layer)
+        ref = solve(board, net, per, inj, pitch)
+        if ref is None:
+            continue
+        row[name] = dict(added_mV=added_mv(V, ref[0]), added_mohm=1e3 * (P - ref[1]) / amps ** 2,
+                         mean_mV=1e3 * (P - ref[1]) / amps, added_mW=1e3 * (P - ref[1]))
+    return row
+
+
+def by_net(board, injections):
+    """{net: {REF.NUM: A}} of the injections that balance on their net."""
+    net_of = {f"{f.ref}.{p.number}": p.net for f in board.footprints for p in f.pads if p.net}
+    out = {}
+    for t, a in injections.items():
+        if net_of.get(t):
+            out.setdefault(net_of[t], {})[t] = a
+    return {n: d for n, d in out.items()
+            if any(a > 0 for a in d.values()) and abs(sum(d.values())) <= 1e-3 * sum(abs(a) for a in d.values())}
+
+
+def analyze(board, brief=None, fills=None, injections=None, pitch=PITCH_MM):
+    from pathlib import Path
+
+    from haslam.board.kicad_file import load
+    b = load(board) if isinstance(board, (str, Path)) else board
+    if fills is None:
+        from haslam.route.critical_recheck import fills_of
+        fills = fills_of(b.path)
+    if injections is None:
+        from haslam.excite.dc import planned_injections
+        injections = planned_injections(b, None, brief=brief, per_net=True)
+    out = {}
+    for net, inj in sorted(by_net(b, injections).items()):
+        if fills.get(net):
+            try:
+                out[net] = net_row(b, net, fills[net], inj, pitch)
+            except (ValueError, KeyError) as e:          # a pad with no copper: this net is not judged
+                out[net] = dict(error=f"{type(e).__name__}: {e}"[:200])
+    return out
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(prog="python -m haslam.physics.plane_cuts", description=__doc__.split("\n\n")[0])
+    ap.add_argument("board")
+    ap.add_argument("-o", "--out")
+    a = ap.parse_args(argv)
+    text = json.dumps(analyze(a.board), indent=1)
+    if a.out:
+        with open(a.out, "w") as f:
+            f.write(text)
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
