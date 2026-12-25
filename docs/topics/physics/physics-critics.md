@@ -172,7 +172,11 @@ Field-solver check (2026-12-25; `haslam.em` at the inductive limit, 0.2 mm trace
 | h 0.2 / 1.5 mm, slot 0.6 mm open at the plane's edge, closed end 3 mm away | 1.95 / 1.31 | 1.88 / 2.12 | 1.88 / 2.12 |
 
 An independent sheet PEEC (24 cases, h 0.1-1.5 mm, slots 2-16 mm) gives 0.68 to 1.42 now / PEEC; before, 0.68 to 16.
-Over all cases: 0.67 to 1.63. Stitching vias near the crossing are not in the estimate (up to 2x high there).
+Now / field solver, over 24 further crossings (h 0.2-1.5 mm, slots 6 and 12 mm, near end 0.4-3 mm) and the cases above:
+- nearer end of the void 2 h or more from the trace: 0.67 to 1.64;
+- closer than 2 h: up to 2.5 (0.78 against 0.32 nH at h 1.5 mm, 1 mm from the end of a 12 mm slot), because part of the
+  spread return passes the end anyway. The finding says `upper_estimate`;
+- stitching vias near the crossing are not in the estimate: up to 2.0 there.
 
 Until 2026-12-25 slots in the inner planes of 4-layer boards fell under the reporting floor (0 of 6 planted ones found on one
 board by `haslam/tests/plane_mutants.py`, then 6 of 6) and voids on 2-layer boards were oversized. Both change the summed

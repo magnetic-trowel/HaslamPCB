@@ -372,6 +372,9 @@ def voids(cu, edges):
             if ov is not None and gp.within(ov.buffer(1e-6)) and max(ext) <= ANTIPAD_MAX_MM:
                 continue                 # the antipad of the net's own pad or via
             crosses = cu.crosses(t.net, t.layer, l1, p)
+            # the stubs take the return as a line under the trace; it spreads over about h, so nearer a void's end than 2 h
+            # part of it passes the end already: up to 2.5x high there (field solver, physics-critics.md section 7)
+            near_end = crosses and min(ext) < 2 * h1
             small = aperture_l(sum(ext), gp.length, h1) if max(ext) < RAY_MM else math.inf
             far = cu.nearest_ref(t.layer, p, skip=l1)
             if far is not None:
@@ -382,7 +385,8 @@ def voids(cu, edges):
                 l_x = _parallel(l_x, small)
                 f = _finding("hop", t.net, e, l_x, layer=t.layer, ref_layer=l1, to_layer=far[1],
                              at=[round(p.x, 3), round(p.y, 3)], length_mm=round(gp.length, 3),
-                             detour_mm=[round(min(ext), 2), round(max(ext), 2)], crosses=crosses, track=t.uuid)
+                             detour_mm=[round(min(ext), 2), round(max(ext), 2)], crosses=crosses,
+                             upper_estimate=near_end, track=t.uuid)
             elif min(ext) >= RAY_MM:
                 # no reference copper across the trace on either side (past a board edge or plane pull-back): the
                 # return runs along the nearest copper edge, d away, as a trace at height sqrt(h^2 + d^2) would see it
@@ -394,7 +398,7 @@ def voids(cu, edges):
                 l_x = _parallel(lp1 * gp.length * 1e-3 + (slot_l(ext[0], ext[1], er1) if crosses else 0.0), small)
                 f = _finding("void", t.net, e, l_x, layer=t.layer, ref_layer=l1, at=[round(p.x, 3), round(p.y, 3)],
                              length_mm=round(gp.length, 3), detour_mm=[round(min(ext), 2), round(max(ext), 2)],
-                             crosses=crosses, track=t.uuid)
+                             crosses=crosses, upper_estimate=near_end, track=t.uuid)
             if f:
                 out.append(f)
             else:

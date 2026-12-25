@@ -159,3 +159,13 @@ def test_a_trace_high_over_its_plane_agrees_with_the_sheet_solver():
                                (1.5, 0.4, 2, 0.4, 0.034), (1.5, 0.4, 5, 1.2, 0.335), (1.5, 0.4, 16, 2.0, 2.171)):
         nh = 1e9 * R._parallel(R.lprime(w, h) * g * 1e-3 + R.slot_l(a / 2, a / 2, 4.5), R.aperture_l(a, g, h))
         assert 0.7 < nh / solver < 1.45, (h, a, g)
+
+
+def test_a_crossing_near_the_voids_end_is_marked_an_upper_estimate():
+    """Nearer than 2 h to the void's end the solver gives less (h 1.5: 0.315 nH, estimate 0.784): the finding says so."""
+    cut = {y: {"GND": {"In1.Cu": [PLANE.difference(box(19, y, 21, 25))]}} for y in (5, 14.9)}
+    got = {}
+    for y, fills in cut.items():
+        b, f = board([tr("SIG", "F.Cu", (5, 15), (35, 15), "a")], fills=fills)
+        got[y] = {x["upper_estimate"] for x in R.analyze(b, BRIEF, f)["findings"] if x["kind"] == "void"}
+    assert got == {5: {False}, 14.9: {True}}
