@@ -2934,7 +2934,7 @@ def _exp_rows(e):
             rid, rl = rails_tables().newest(evals_of(d) if d is not None else {}, evs.get("rails_current"))
             v.update(rails_tables().columns(rl), evaluator_rails=rid)
             if rl:
-                rails[label, bid, att] = rl
+                rails[label, bid, att] = dict(rl, evaluator=rid)
             brows.append(v)
             if d is None:
                 continue
@@ -3726,23 +3726,28 @@ def measure_rails(bid, row, items, eid, script, py, project, ws, log, env):
     """Rail physics of rebuilt boards: items [(run dir, run record, board, stored fields)]. Each board is measured and
     stored on its own (runs that share one, the human layout's, are measured once), so a stopped job keeps what it
     measured and its retry does the rest. No AS_LIMIT and no timeout but the job's: the queue bounds the memory.
-    Returns the evaluations written: evals/<eid>.json, the raw evaluation gzipped beside it."""
-    shared, n = defaultdict(list), 0
+    Returns (evaluations written, [why a run has none]): evals/<eid>.json, the raw evaluation gzipped beside it. A board
+    whose evaluation failed gets none, so the next submit measures it again."""
+    shared, n, failed = defaultdict(list), 0, []
     for d, r, board, extra in items:
         shared[str(board)].append((d, r, extra))
     fixed = ["--project", project] if (Path(project) / "board.kicad_pro").exists() else []
     for flag, p in (("--intent", CORPUS / row["path"] / "board.haslam_intent.json"), ("--pintypes", board_dir(bid) / "pintypes.json")):
         if p.exists():
             fixed += [flag, p]
-    for k, (board, runs) in enumerate(shared.items()):
+    for board, runs in shared.items():
         drc = next((x for d, r, _ in runs for x in [run_drc_report(d, ws / "drc" / r["run"] / "drc.json")] if x), None)
-        w = ws / "rails" / f"{Path(project).parent.name}-{k}"
+        w = ws / "rails" / runs[0][1]["run"]
         rc, to = run_logged([py, script, "--board", f"b={board}", *(["--drc", f"b={drc}"] if drc else []), *fixed,
-                             "--raw", w, "--out", w.with_suffix(".json")], log, env, JOB_TIMEOUT_MAX_S, limit_as=False)
+                             "--raw", w, "--out", w.with_name(w.name + ".json")], log, env, JOB_TIMEOUT_MAX_S, limit_as=False)
         if STOP:
             break
-        res = read_json(w.with_suffix(".json")) or dict(error=f"rails step {'timed out' if to else f'failed rc={rc}'}", log=tail(log, 30))
+        res = read_json(w.with_name(w.name + ".json")) or dict(error=f"rails step {'timed out' if to else f'failed rc={rc}'}")
         one = (res.get("boards") or {}).get("b") or dict(error=res.get("error") or "no result")
+        if one.get("error"):
+            failed += [f"{r['run']}: {one['error']}" for _, r, _ in runs]
+            print(f"{bid}: rail evaluation failed ({one['error']}):\n{tail(log, 30)}", flush=True)
+            continue
         for d, r, extra in runs:
             if (w / "b.eval.json").exists():
                 gz(w / "b.eval.json", d / "evals" / f"{eid}.eval.json.gz")
@@ -3750,7 +3755,7 @@ def measure_rails(bid, row, items, eid, script, py, project, ws, log, env):
                                                          rails=one, **{x: res.get(x) for x in ("requirements", "intent", "pintypes")}))
             n += 1
         shutil.rmtree(w, ignore_errors=True)
-    return n
+    return n, failed
 
 
 def cmd_rephysics_submit(a):
@@ -3843,7 +3848,7 @@ def cmd_rephysics_job(a):
     kv = code_dir(a.haslam).with_name(code_dir(a.haslam).name + ".venv-haslam")
     pt = board_dir(bid) / "pintypes.json"
     written = 0
-    rebuild_errors = []
+    rebuild_errors, rails_failed = [], []
     groups = defaultdict(list)
     for d, r in todo:  # a method's runs are rebuilt by the harness that scored them; the human layout by this job's
         groups[a.harness if _is_reference(r) else r["harness_commit"]].append((d, r))
@@ -3880,9 +3885,10 @@ def cmd_rephysics_job(a):
         if not boards:
             continue
         if rails:
-            written += measure_rails(bid, row, [(d, r, boards[key[r["run"]]], dict(rebuilt_with=hc, **({"human_from": "board"} if _is_reference(r) else {})))
+            n, bad = measure_rails(bid, row, [(d, r, boards[key[r["run"]]], dict(rebuilt_with=hc, **({"human_from": "board"} if _is_reference(r) else {})))
                                                 for d, r in measured], pid, cd / RAILS_SCRIPT, kv / "bin" / "python",
-                                     Path(man["input"]).parent, ws, log, env)
+                                   Path(man["input"]).parent, ws, log, env)
+            written, rails_failed = written + n, rails_failed + bad
             continue
         pout = ws / f"physics-{hc[:8]}.json"
         pb = cd / "tools" / "haslamres" / "physics_board.py"
@@ -3905,7 +3911,7 @@ def cmd_rephysics_job(a):
     if not written and rebuild_errors:     # exit 0 here reads as "done" to the queue, with nothing measured
         print(f"{bid}: no run could be rebuilt; no physics evaluation written", flush=True)
         return 1
-    return 0
+    return 1 if rails_failed else 0
 
 
 # ------------------------------------------------------------------ re-scoring (DRC scorer)

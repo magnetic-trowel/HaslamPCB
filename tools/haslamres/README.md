@@ -415,13 +415,14 @@ window solves became leaner (#266) a median board took 3 min and 2 GB, the large
 `haslam/src` and the KiCad version. Each evaluation is `evals/<id>.json` (`rails`), the raw one `<id>.eval.json.gz`.
 
 - **Limit checks** at the typical point (u = value / limit > 1 fails): every rail -> load drop, the hottest track's rise,
-  the copper loss, each part's junction, and every rail the copper leaves open. The limits are the board's operating
+  the copper loss, each part's junction, and every load that an open rail cuts. The limits are the board's operating
   facts' `requirements` when stated, else `haslam.excite.dc`'s priors. A check resting on a prior, or on a value the
   evaluator asks about, is `assumed` and lists why. An invalid observation or a DC solve not computed is unknown, never a pass.
+  An evaluation that fails is not stored: the next submit measures the run again.
 - **Comparing arms** (`rails_report.py`; `### Rail physics against <baseline>` in `REPORT.md`). Copper that is missing
   loses nothing and drops nothing, so losses and drops are compared over the rails closed in both boards of a pair, and
-  board-wide values (return copper, hottest track, junctions) only when neither has an open rail. Open rails and failed
-  checks are compared by their number. Pairs without a DC solve are left out and named.
+  board-wide values (return copper, hottest track, junctions) only when neither has an open rail; failed limits likewise. Open rails and the loads
+  they cut are compared by their number. Pairs without a DC solve, or measured by two evaluators, are left out and named.
 - **`results.csv`** has the per-run values (`rail_W`, `rail_drop_sum_V`, `rail_fail`, `rail_open`, ...; `rails_report.COLUMNS`).
   They are one board's: do not compare arms' sums of them without the pairing above.
 - **Reproducible.** The evaluator runs without haslam's environment settings and with `HASLAM_CELL_WINDOW_GB=0`: a memory

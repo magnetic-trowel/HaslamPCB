@@ -141,13 +141,15 @@ def summarize(ev, status=None, requirements=None):
     for rail, d in sorted((ev.get("dc_open_rails") or {}).items()):
         d = d if isinstance(d, dict) else {}
         checks.append(dict(kind="open", subject=rail, value=None, limit=None, unit=None, u=None, u_worst=None, ok=False,
-                           limit_source="copper", assumed=[], n_assumed=0, loads=list(d.get("loads") or [])[:20],
+                           limit_source="copper", assumed=[], n_assumed=0, loads=list(d.get("loads") or []),
                            note=str(d.get("note") or "")[:300]))
     not_computed = list((ev.get("total") or {}).get("not_computed") or [])
     dc_notes = [n for n in ev.get("notes") or [] if str(n).startswith("DC:")]
     dc = "not_computed" if "dc" in not_computed or (not drops and any("DC band is not computed" in str(n) for n in dc_notes)) \
         else "partial" if ev.get("dc_open_rails") else "ok"
     fails = [c for c in checks if c["ok"] is False]
+    # an open rail fails once for each load it cuts: counted once, leaving a rail out would hide its loads' failed drops
+    count = lambda cs: sum(max(1, len(c["loads"])) if c["kind"] == "open" else 1 for c in cs)
     by_kind = {}
     for c in fails:
         by_kind[c["kind"]] = by_kind.get(c["kind"], 0) + 1
@@ -162,7 +164,8 @@ def summarize(ev, status=None, requirements=None):
         tj_max_C=max((t["C"] for t in tj if t["C"] is not None), default=None),
         tj_max_u=max((t["u"] for t in tj), default=None),
         n_checks=sum(1 for c in checks if c["ok"] is not None),
-        limit_fail=len(fails), rail_fail=sum(1 for c in fails if c["kind"] in RAIL_CHECKS),
+        limit_fail=count(fails), rail_fail=count(c for c in fails if c["kind"] in RAIL_CHECKS),
+        open_loads=sum(len(c["loads"]) for c in fails if c["kind"] == "open"),
         junction_fail=by_kind.get("junction", 0), fail_by_kind=by_kind,
         limit_fail_assumed=sum(1 for c in fails if c["n_assumed"]),
         limit_fail_worst=sum(1 for c in checks if c["u_worst"] is not None and c["u_worst"] > 1.0),

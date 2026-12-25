@@ -156,7 +156,7 @@ def test_the_job_stores_each_board_and_shares_the_human_one(tmp_path, monkeypatc
 
 def _sum(**kw):
     return dict(dict(rails=["+3V3", "+5V"], by_net_W={"+3V3": 0.002, "+5V": 0.001, "GND": 0.001}, open_rails=[], dc_band="ok",
-                     return_W=0.001, heat_track_K=2.0, tj_max_C=60.0, rail_fail=0,
+                     return_W=0.001, heat_track_K=2.0, checks=[], evaluator="e", tj_max_C=60.0, rail_fail=0,
                      drops=[dict(rail="+3V3", load="U2", V=0.04), dict(rail="+5V", load="U3", V=0.01)]), **kw)
 
 
@@ -164,12 +164,64 @@ def test_missing_copper_does_not_win():
     """B leaves +3V3 open: it loses and drops nothing there. Only +5V is compared, and it is worse; no board-wide sum."""
     a = _sum()
     b = _sum(open_rails=["+3V3"], dc_band="partial", by_net_W={"+3V3": 0.0, "+5V": 0.0015, "GND": 0.0004}, return_W=0.0004,
-             heat_track_K=0.5, rail_fail=1, drops=[dict(rail="+5V", load="U3", V=0.012)])
+             heat_track_K=0.5, rail_fail=1, open_loads=1, drops=[dict(rail="+5V", load="U3", V=0.012)])
     got, why = RR.pair(a, b)
-    assert why is None and got["open"] == (0, 1) and got["fail"] == (0, 1)
+    assert why is None and got["open"] == (0, 1) and got["fail"] == (0, 0)
     assert got["rail_mW"] == pytest.approx((1.0, 1.5)) and got["drop_sum_mV"] == pytest.approx((10.0, 12.0))
     assert not {"return_mW", "heat_K", "tj_C"} & set(got)
     assert set(RR.pair(a, a)[0]) == {k for k, _ in RR.METRICS}
+
+
+def _five_loads(is_open):
+    """+3V3 feeds five loads, each 1.5 times over its drop limit, or is open and feeds none; +5V is fine."""
+    obs = [] if is_open else [_obs("drop.rail", [0.2], [1.5], dict(rail="+3V3", load=f"U{i}"), 0.1) for i in range(5)]
+    obs += [_obs("drop.rail", [0.01], [0.1], dict(rail="+5V", load="U9"), 0.1),
+            _obs("loss.copper", [0.01], [0.2], dict(nets=["+3V3", "+5V"], by_net={"+5V": 0.01, "+3V3": 0.0 if is_open else 0.01}), 1.0)]
+    return R.summarize(dict(observations=obs, questions=[], notes=[], total={},
+                            dc_open_rails={"+3V3": dict(loads=[f"U{i}@+3V3" for i in range(5)])} if is_open else {}), None, REQ)
+
+
+def test_an_open_rail_does_not_have_fewer_failures():
+    closed, opened = _five_loads(False), _five_loads(True)
+    assert opened["open_loads"] == 5 and opened["rail_fail"] >= closed["rail_fail"] == 5     # each load it cuts has failed
+    got, _ = RR.pair(closed, opened)
+    assert got["fail"] == (0, 0)                                # over what both close: +5V
+    assert got["open"] == (0, 1) and got["open_loads"] == (0, 5)
+    t = "\n".join(RR.report([dict(board="b")], ["A", "B"], {("A", "b", 0): closed, ("B", "b", 0): opened}, "A"))
+    assert "| 0 / 1 |" not in t                                 # better on nothing
+
+
+def test_two_evaluators_are_not_compared():
+    a, b = dict(_sum(), evaluator="old"), dict(_sum(rail_fail=3), evaluator="new")
+    t = "\n".join(RR.report([dict(board="b0"), dict(board="b1")], ["A", "B"],
+                            {("A", "b0", 0): a, ("B", "b0", 0): b, ("A", "b1", 0): b, ("B", "b1", 0): b}, "A"))
+    assert "| B | open rails | 1 |" in t and "left out: measured by two evaluators | 1 |" in t and "b0" in t
+
+
+def test_a_failed_evaluation_is_not_stored_and_is_measured_again(tmp_path, monkeypatch):
+    """Runs of two harnesses: the second evaluation dies. It must not read the first one's result, nor count as done."""
+    todo = _remeasure_env(tmp_path, monkeypatch, [("m.a0", "m", "d"), ("m.a1", "m", "e")])
+    monkeypatch.setattr(haslamres, "rails_evaluator", lambda h, k, kc: "rid")
+    monkeypatch.setattr(haslamres, "_rephysics_todo", lambda bid, mids, pid: todo)
+    n = []
+
+    def fake_run(cmd, log, env, timeout, limit_as=True):
+        cmd = [str(x) for x in cmd]
+        out = Path(cmd[cmd.index("--out") + 1])
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if cmd[1].endswith("rebuild_boards.py"):
+            names = [x.split("=")[0] for i, x in enumerate(cmd) if cmd[i - 1] == "--run"]
+            out.write_text(json.dumps(dict(input="/t/input/board.kicad_pcb", board_sha256="sha", runs={x: dict(board=f"/{x}") for x in names})))
+            return 0, False
+        n.append(1)
+        if len(n) > 1:
+            return 137, False
+        out.write_text(json.dumps(dict(boards=dict(b=dict(rail_W=1.0)))))
+        return 0, False
+    monkeypatch.setattr(haslamres, "run_logged", fake_run)
+    a = type("A", (), dict(board="b1", harness="c" * 40, haslam="k" * 40, methods="m", rails=True))()
+    assert haslamres.cmd_rephysics_job(a) == 1                       # something is left: the queue retries it
+    assert [(d / "evals" / "rid.json").exists() for d, _ in todo] == [True, False]
 
 
 def test_a_dc_solve_not_computed_is_no_value():
@@ -189,7 +241,7 @@ def test_report_columns_and_tables():
     rows = [dict(board=f"b{i}") for i in range(4)]
     t = "\n".join(RR.report(rows, ["A", "B"], s, "A"))
     assert "| A | 4 | 0 | 0 | 0 | 0 (0) |" in t and "| B | 4 | 0 | 0 | 4 | 8 (4) |" in t
-    assert "| B | rail limit failures | 4 | 0.000 → 2.000 |" in t and "| 4 / 0 |" in t
+    assert "| B | failed limits, closed in both | 4 | 0.000 → 2.000 |" in t and "| 4 / 0 |" in t
     assert RR.report(rows, ["A"], {}, "A") == []
 
 
