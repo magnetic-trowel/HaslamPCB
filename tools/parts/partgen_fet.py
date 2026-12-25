@@ -969,8 +969,8 @@ id_A|1|//320|0.001|continuous, TA 25 C, minimum pad (380 mA on 1 in2)
 idm_A|1|//5.0|1|pulsed, tp 10 us
 pd_W|1|//300|0.001|steady state, minimum pad (420 mW on 1 in2)
 tj_max_C|1|-55//150|1|operating junction and storage temperature
-theta_ja_K_W|2|/417/|1|steady state, 0.08 in2 of 1 oz Cu (note 4)
-theta_ja_1in2_K_W|2|/300/|1|steady state, 1 in2 of 1 oz Cu (note 3)
+theta_ja_K_W|2|//417|1|steady state, 0.08 in2 of 1 oz Cu (note 4)
+theta_ja_1in2_K_W|2|//300|1|steady state, 1 in2 of 1 oz Cu (note 3)
 bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
 idss_uA|2|//1|1|VDS 60 V, VGS 0 V
 idss_125C_uA|2|//10|1|VDS 60 V, VGS 0 V, TJ 125 C
@@ -2437,7 +2437,7 @@ qsw_nC|2|/4.6/|1|Qgs2 + Qgd
 eas_J|2|//98|0.001|single pulse'''),
 'IRLML6346TRPBF':dict(maker='Infineon',file='irlml6346',polarity='N',package=MICRO3,pkg_page=8,revision='IRLML6346TRPbF, undated',
  temp_drive='VGS 4.5 V, ID 3.4 A',vgs_current='ID 3.4 A',diode_t=(150,25),
- figures=dict(rds_t=(3,3,'Fig 4. Normalized On-Resistance Vs. Temperature'),cap=(4,0,'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'),gate=(4,1,'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'),diode=(4,2,'Fig 7. Typical Source-Drain Diode Forward Voltage'),rds_v=(6,0,'Fig 13. Typical On-Resistance Vs. Gate Voltage')),
+ figures=dict(rds_t=(3,3,'Fig 4. Normalized On-Resistance Vs. Temperature'),cap=(4,0,'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'),gate=(4,1,'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'),diode=(4,2,'Fig 7. Typical Source-Drain Diode Forward Voltage'),rds_v=(6,0,'Fig 12. Typical On-Resistance vs. Gate Voltage')),apart=dict(rds_v=dict(rules=True,crossing='vertices')),
  rows='''vds_max_V|1|//30|1|TJ 25 C
 vgs_max_V|1|//±12|1|TJ 25 C
 id_A|1|//3.4|1|continuous, TA 25 C, VGS 10 V
@@ -2605,8 +2605,8 @@ id_A|1|//1.7|1|continuous, TA 25 C (note 1a)
 idm_A|1|//8|1|pulsed
 pd_W|1|//0.5|1|TA 25 C (note 1a)
 tj_max_C|1|-55//150|1|operating and storage junction temperature
-theta_ja_K_W|1|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
-theta_jc_K_W|1|/75/|1|junction to the solder surface of the drain pin
+theta_ja_K_W|1|//250|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|//75|1|junction to the solder surface of the drain pin
 bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
 idss_uA|2|//1|1|VDS 16 V, VGS 0 V
 igss_nA|2|//100|1|VGS 8 V, VDS 0 V
@@ -2665,8 +2665,8 @@ id_A|1|//1.5|1|continuous, TA 25 C (note 1a)
 idm_A|1|//5|1|pulsed
 pd_W|1|//0.5|1|TA 25 C (note 1a)
 tj_max_C|1|-55//150|1|operating and storage junction temperature
-theta_ja_K_W|1|/250/|1|junction to ambient, 2 oz Cu pad of note 1a
-theta_jc_K_W|1|/75/|1|junction to the solder surface of the drain pin
+theta_ja_K_W|1|//250|1|junction to ambient, 2 oz Cu pad of note 1a
+theta_jc_K_W|1|//75|1|junction to the solder surface of the drain pin
 bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
 idss_uA|2|//1|1|VDS 24 V, VGS 0 V
 idss_55C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 55 C
@@ -2895,7 +2895,7 @@ id_5s_A|1|//3.5|1|TA 25 C, t up to 5 s
 idm_A|1|//15.0|1|pulsed, 10 us
 pd_W|1|//0.48|1|TA 25 C, steady state
 tj_max_C|1|-55//150|1|operating junction and storage temperature
-theta_ja_K_W|1|/260/|1|steady state, 1 in2 of 2 oz Cu
+theta_ja_K_W|1|//260|1|steady state, 1 in2 of 2 oz Cu
 bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
 idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
 idss_85C_uA|2|//5.0|1|VDS 24 V, VGS 0 V, TJ 85 C
@@ -2922,7 +2922,7 @@ body_diode_vf_V|2|/0.8/1.2|1|VGS 0 V, IS 1.0 A, TJ 25 C
 trr_ns|2|/14/|1|IF 1.0 A, di/dt 100 A/us
 qrr_nC|2|/8.0/|1|IF 1.0 A, di/dt 100 A/us'''),
 'NTR4101P':dict(file='ntr4101p',polarity='P',package=SOT23_ON,pkg_page=6,revision='NTR4101P/D, January 2026, Rev. 13',
- diode_t=(25,),
+ diode_t=(25,),diode_from=.45,
  figures=dict(rds_t=(3,4,'Figure 5. On-Resistance Variation with Temperature'),cap=(4,0,'Figure 7. Capacitance Variation'),gate=(4,1,'Figure 8. Gate-to-Source and Drain-to-Source Voltage vs. Total Gate Charge'),diode=(4,3,'Figure 10. Diode Forward Voltage vs. Current')),
  notes=['The table prints a reverse-recovery charge of 1008 nC beside a recovery time of 12.8 ns at 1.6 A, which bounds the charge near 10 nC; the printed value is not stored.'], temp_drive='ID 1.6 A; the figure states no VGS', gap_why={'qrr_nC': 'The table prints 1008 nC beside a recovery time of 12.8 ns at 1.6 A, which bounds the charge near 10 nC; the printed value is not stored (see ambiguities).'},
  rows='''vds_max_V|1|//20|1|TJ 25 C
@@ -2934,7 +2934,7 @@ idm_A|1|//18|1|pulsed, 10 us
 pd_W|1|//0.73|1|TA 25 C, steady state
 eas_J|1|//16|0.001|single pulse, L 10 mH, IL 1.8 A
 tj_max_C|1|-55//150|1|operating junction and storage temperature
-theta_ja_K_W|2|/170/|1|steady state, 1 in2 of 1 oz Cu
+theta_ja_K_W|2|//170|1|steady state, 1 in2 of 1 oz Cu
 bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
 idss_uA|2|//1.0|1|VDS 16 V, VGS 0 V
 vgs_th_V|2|0.4/0.72/1.2|1|VDS = VGS, ID 250 uA
@@ -2966,7 +2966,7 @@ id_85C_A|1|//2.4|1|continuous, TA 85 C
 idm_A|1|//10.0|1|pulsed, 10 us
 pd_W|1|//1.25|1|TA 25 C, 1 in2 of 1 oz Cu
 tj_max_C|1|-55//150|1|operating junction and storage temperature
-theta_ja_K_W|1|/100/|1|1 in2 of 1 oz Cu
+theta_ja_K_W|1|//100|1|1 in2 of 1 oz Cu
 bvdss_V|2|20/24.5/|1|VGS 0 V, ID 250 uA
 idss_uA|2|//1.5|1|VDS 16 V, VGS 0 V
 idss_85C_uA|2|//10|1|VDS 16 V, VGS 0 V, TJ 85 C
@@ -3215,8 +3215,10 @@ def aos_rows(pdf):
     leak = '\n'.join(lines[k-1:k+2])
     bias = float(re.search(r'VDS=-?([\d.]+) ?V?,? ?VGS=0',leak)[1])
     hot = float(re.search(r'TJ=55°C\s+-?([\d.]+)',leak)[1])
-    cold = float(re.search(r'VGS=0 ?V\s+-?([\d.]+)',leak)[1])
-    put('idss_uA',f'VDS {bias:g} V, VGS 0 V',r,max=cold)
+    cold = [float(v) for v in re.findall(r'[\d.]+',re.search(r'VGS=0 ?V((?:\s+-?\d[\d.]*)+)',leak)[1])]
+    if len(cold)>2:
+        raise ValueError(f'IDSS row: {cold}')
+    put('idss_uA',f'VDS {bias:g} V, VGS 0 V',r,**dict(zip(('typ','max') if len(cold)==2 else ('max',),cold)))
     put('idss_55C_uA',f'VDS {bias:g} V, VGS 0 V, TJ 55 C',r,max=hot)
     l = row('IGSS')
     unit = l.split()[-1]
@@ -3375,6 +3377,12 @@ def add_curves(rec,pdf,f):
                 g = {**g,'limits':(*g['limits'][:2],*(v*f['cap_scale'] for v in g['limits'][2:])),'traces':[{**t,'points':[(x,y*f['cap_scale']) for x,y in t['points']]} for t in g['traces']]}
             if role and 'limits' in g and role not in f.get('skip',()):
                 figs[role] = (page,g,title)
+    for role,how in f.get('apart',{}).items():       # a figure drawn unlike the others of its sheet: read with its own options, without the frame's outline
+        page,k,title = f['figures'][role]
+        g = figvec.figures(str(pdf),page,tol=f.get('tol',.006),**how)[k]
+        x0,x1,y0,y1 = g['limits']
+        edge = lambda x,y:min(abs(x-x0),abs(x-x1))<.02*(x1-x0) or min(abs(y-y0),abs(y-y1))<.02*(y1-y0)
+        figs[role] = (page,{**g,'traces':[t for t in g['traces'] if not all(edge(*p) for p in t['points'])]},title)
     def store(key,x,y,points,cond,role,scale=1.,note=None):
         page,g,title = figs[role]
         pts,tol = figcurves.thin(points,g)
@@ -3551,7 +3559,10 @@ def add_curves(rec,pdf,f):
         cs = [c for c in figcurves.curves(figs['diode'][1]) if len(c)>5]
         if len(cs)==len(temps):
             level = np.sqrt(max(1e-9,*(c[0][1] for c in cs))*min(c[-1][1] for c in cs))
-            cs.sort(key=lambda c:figcurves.crossing(c,level))
+            up = np.log if figs['diode'][1]['y']=='log' else float       # along the axis as drawn: a chord over decades of current is bent in the values
+            cs.sort(key=lambda c:figcurves.crossing([(a,up(b)) for a,b in c if up is float or b>0],up(level)))
+            if 'diode_from' in f:                        # below this voltage the line lies on the axis
+                cs = [[q for q in c if q[0]>=f['diode_from']] for c in cs]
             cs,temps = [c for t,c in zip(temps,cs) if t is not None],[t for t in temps if t is not None]      # None: a 98 % curve
             if 'body_diode_vf_V' not in P:
                 i = P['id_A']['max']
