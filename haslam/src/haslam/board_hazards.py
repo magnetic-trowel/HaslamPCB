@@ -297,7 +297,7 @@ def _fab_floor_hazards(rules):
         for c in r.get("constraints") or []:
             key = _DRU_FLOOR.get(c.get("type"))
             v = c.get("min")
-            if key and v is not None and 0 < v < FAB_FLOORS[key] - 1e-9:
+            if key and isinstance(v, (int, float)) and 0 < v < FAB_FLOORS[key] - 1e-9:
                 flag(f"rule {r.get('name')}", f"custom rule '{r.get('name')}' {c.get('type')} minimum", round(v, 4),
                      FAB_FLOORS[key], ".kicad_dru")
     return out

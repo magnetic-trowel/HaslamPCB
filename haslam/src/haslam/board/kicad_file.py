@@ -36,6 +36,7 @@ from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
 
 from . import geom, sexpr
+from .dru_value import constraint_value
 from .model import Board, Footprint, Keepout, Net, NetClass, Pad, Rules, Stackup, Track, Via, Zone
 from .sexpr import first, flag, kids, value
 from .transform import courtyard, flip_layer, fp_pads_xy, norm_deg, rotate, transform_coords
@@ -895,17 +896,6 @@ class _Reader:
 
 
 # ----------------------------------------------------------------------------- rules
-def _mm(v):
-    """A DRU value ('0.2mm', '10mil', '0.2') in mm, or the raw string."""
-    if not isinstance(v, str):
-        return v
-    m = re.match(r"^([-+]?[\d.]+(?:[eE][-+]?\d+)?)\s*(mm|mil|in|um)?$", v.strip())
-    if not m:
-        return v
-    x = float(m.group(1))
-    return x * {None: 1.0, "mm": 1.0, "mil": 0.0254, "in": 25.4, "um": 1e-3}[m.group(2)]
-
-
 def read_dru(path):
     """Custom rules from a .kicad_dru: [{'name', 'condition', 'layer', 'constraints'}]."""
     text = "\n".join(ln for ln in Path(path).read_text(encoding="utf-8", errors="replace").splitlines()
@@ -917,9 +907,9 @@ def read_dru(path):
         for c in kids(r, "constraint"):
             d = {"type": c[1] if len(c) > 1 and type(c[1]) is str else ""}
             for k in ("min", "opt", "max"):
-                v = value(c, k)
+                v = constraint_value(c, k)
                 if v is not None:
-                    d[k] = _mm(v)
+                    d[k] = v
             extra = [a for a in c[2:] if type(a) is str]
             if extra:
                 d["args"] = extra
