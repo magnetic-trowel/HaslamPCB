@@ -139,13 +139,18 @@ def pad_corners(p):
     return np.column_stack([p.lx + u * c + v * s, p.ly - u * s + v * c])
 
 
-def pad_lib_rect(p, custom=False):
+def pad_lib_rect(p, custom=False, layer=None):
     """Library-frame bounding rectangle of a pad's copper and hole. Custom pads: of their anchor
     only (the courtyard is assumed to cover the primitives, see Problem._part), unless `custom`,
     when the rectangle bounds the anchor and its primitives (Pad.outline, as legalize.pad_shape
     draws it; place_custom_pad_copper). A footprint without a courtyard otherwise has no model of
     its primitives at all: dodgeclock's PCB antenna A1 (TI SWRU120B) is 25.6 x 8.6 mm of custom-pad
-    copper modelled as two 1-1.5 mm anchors, and the placer put passives on it (chan-ladder)."""
+    copper modelled as two 1-1.5 mm anchors, and the placer put passives on it (chan-ladder).
+    A padstack: of its copper on `layer`, or on every layer without one."""
+    if getattr(p, "layer_shapes", None):
+        from .legalize import pad_shape
+        ls = [layer] if layer else [None, *p.layer_shapes]
+        return rect_union([tuple(float(v) for v in pad_shape(p, l).bounds) for l in ls])
     c = pad_corners(p)
     r = (float(c[:, 0].min()), float(c[:, 1].min()), float(c[:, 0].max()), float(c[:, 1].max()))
     if custom and p.shape == "custom" and getattr(p, "outline", None) is not None and not p.outline.is_empty:
@@ -900,6 +905,12 @@ class Problem:
                 c = max(c, mask_margin(self, p) + float(getattr(rr, "mask_min_width", 0.0) or 0.0) / 2 + 0.001)
             infl.append(rect_grow(r, max(c, excess)))
             grow.append(max(c, excess))
+        # a padstack's copper differs by layer: the rectangle on the part's own and on the other side
+        faces = {k: [rect_grow(pad_lib_rect(p, layer=ly), grow[k])
+                     for ly in (("F.Cu", "B.Cu") if fp.side == "F" else ("B.Cu", "F.Cu"))]
+                 for k, p in enumerate(pads) if getattr(p, "layer_shapes", None)}
+        own_infl = [faces[k][0] if k in faces else r for k, r in enumerate(infl)]
+        far_infl = [faces[k][1] if k in faces else r for k, r in enumerate(infl)]
         # occupancy pieces: the courtyard (only when the project checks courtyard overlap as an
         # error; a cover of its polygon when it is not a rectangle) or the body of a part that
         # has none, and the pad groups outside it (+ clearance). One box around everything would
@@ -925,7 +936,7 @@ class Problem:
                         cu_cover[k] = cv     # only where it frees at least a part's box over the pad's box
                 except Exception:       # noqa: BLE001 - its box stands
                     pass
-        plain = [infl[k] for k in near if k not in cu_cover]
+        plain = [own_infl[k] for k in near if k not in cu_cover]
         pad_pieces = plain if frame else _cluster_rects(plain, max_n=6)
         cu_pieces = [r for k in near if k in cu_cover for r in cu_cover[k]]
         pad_pieces = pad_pieces + cu_pieces
@@ -987,8 +998,8 @@ class Problem:
         # SMD copper on the other side too (a back-side thermal pad under a front part, pads on
         # *.Cu): other parts' copper on that side keeps clear of it
         far = [k for k, p in enumerate(pads) if not is_drilled(p) and _on_far_copper(p, fp.side)]
-        lib_opp = _cluster_rects([rect_union([infl[k], rect_grow(hole_lib_rect(pads[k]), self.clr_min / 2)])
-                                  for k in drilled] + [infl[k] for k in far])
+        lib_opp = _cluster_rects([rect_union([far_infl[k], rect_grow(hole_lib_rect(pads[k]), self.clr_min / 2)])
+                                  for k in drilled] + [far_infl[k] for k in far])
         if fcy_back and self.is_error("courtyards_overlap"):
             lib_opp += poly_min_cover_rects(shapely.union_all(fcy_back), self._min_part_area()) or \
                 [polys_lib_rect(fcy_back)]
@@ -1056,12 +1067,12 @@ class Problem:
                     movable=movable, fp=fp, x0=fp.x, y0=fp.y, rot0=fp.rot, tht=bool(drilled),
                     decor=not pads, has_courtyard=has_cy, pad_net=pad_net)
         own_parts = ([cy] if (cy is not None and self.is_error("courtyards_overlap")) else []) + \
-            [infl[k] for k in near] + \
+            [own_infl[k] for k in near] + \
             ([cut] if cut is not None else []) + ko_own
         part._lib = dict(own=lib_own, opp=lib_opp, board_full=lib_board_full, board_pads=lib_board_pads,
                          board_groups=lib_board_groups, board_pieces=board_pieces,
                          crt=cy if cy is not None else lib_own,
-                         own_pads=rect_union([infl[k] for k in near] + ([cut] if cut is not None else [])) or POINT,
+                         own_pads=rect_union([own_infl[k] for k in near] + ([cut] if cut is not None else [])) or POINT,
                          own_parts=[r for r in own_parts if r is not None] or [lib_own],
                          own_pieces=own_pieces,
                          own_pads_pieces=(pad_pieces + ([cut] if cut is not None else []) + ko_own) or [POINT],

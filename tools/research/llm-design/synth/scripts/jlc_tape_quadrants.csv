@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Where pin 1 sits in the carrier tape, per KiCad footprint name; read by fab_outputs.py to tell which CPL rotation
+# corrections have evidence behind them. JLC's zero orientation is the part's orientation in its tape
+# (jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and manufacturers state that as the pin-1 quadrant of EIA-481:
+# sprocket holes at the top, Q1 top left, Q2 top right, Q3 bottom left, Q4 bottom right. KiCad draws these packages with
+# pin 1 top left (checked on its 10.0.7 library), so the correction follows from the quadrant: Q1 270, Q2 0, Q3 180,
+# Q4 90 (fab_outputs.QUADRANT_CORRECTION).
+# Counts: distinct orderable parts in the tape tables ("Pin1 Quadrant") of 3000 TI datasheets, read 2026-12-24. More than
+# one quadrant: it depends on the part, and only its own datasheet or JLC's preview settles it. First match wins.
+"Regex To Match","Quadrants","Source"
+"^SSOP-8_2\.95x2\.8mm","Q3","TI DCT 2 of 2"
+"^VSSOP-8_2","Q3","TI DCU 2 of 2"
+"^(MSOP|VSSOP|HVSSOP)-","Q1","TI DGK 96 of 96, DGS 19 of 19, DGN/DGQ 20 of 20"
+"^(TSSOP|HTSSOP)-","Q1","TI PW 114 of 114, PWP 17 of 17"
+"^SSOP-","Q1","TI DB 17 of 17, DBQ 2 of 2"
+"^SOIC-","Q1","TI D 268 of 268, DW 17 of 17, DDA 18 of 18"
+"^SOP-(8|14|16|20)_","Q1","TI NS 37 of 37, PS 5 of 5"
+"^SOT-23-6","Q2 Q3","TI DBV-6: Q3 35, Q2 5"
+"^(D_)?T?SOT-23","Q3","TI DBZ 225 of 225, DBV-5 439 of 439, DDC 125 of 125, DDF 11 of 11; tape drawing of JSCJ S8050"
+"^SOT-223","Q3","TI DCY 50 of 50, DCQ 12 of 12"
+"^SOT-89","Q3","TI PK 31 of 31"
+"^SOT-(353|363)","Q3","TI DCK 110 of 110"
+"^(LQFP|TQFP)-","Q2","TI PM and PT 6 of 6"
+"(QFN|DFN|SON|LGA)-\d","Q1 Q2 Q3","TI RGZ Q1 10, Q2 15; RGE Q1 2, Q2 5; DRB Q1 4, Q2 5; DQN Q1 2, Q2 146, Q3 8; never Q4"

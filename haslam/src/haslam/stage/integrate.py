@@ -91,16 +91,25 @@ def variant_vector(module):
     {"W.stage": its judged stage terms (the cell's loss.loop, loop_ac, copper_ac, swnode and its parts' temperature
     loss; without the copper loss of the board it was judged on: the feeds are an objective of the pose),
     "u.<name>": each limit's u as the search stored it (the worst corner; 1 is the bound, and a value over 1 is
-    a value, not a verdict)}. A module without the judged split: its "watts" objective as W.stage. (Names as haslam.stage.front.vector's.)"""
+    a value, not a verdict)}. A module without the judged split: its "watts" objective as W.stage. One nobody judged
+    has W.stage None: unknown, which ranks after every judged variant (front._v), never 0 W. (Names as
+    haslam.stage.front.vector's.)"""
     j = module.get("judged") or {}
     stage = j.get("stage_W")
     if stage is None:
-        stage = watts_of(module) or 0.0
-    out = {"W.stage": float(stage)}
+        stage = watts_of(module)
+    out = {"W.stage": None if stage is None else float(stage)}
     for k, u in sorted((j.get("limit_u") or {}).items()):
-        if u is not None:
-            out[f"u.{k}"] = float(u)
+        out[f"u.{k}"] = None if u is None else float(u)
     return out
+
+
+def cell_vectors(modules):
+    """The variant_vector of each of one cell's modules. A module nobody judged names every limit its siblings were
+    judged on as unknown (None): a limit it left out would read as a harm it does not have."""
+    vs = [variant_vector(m) for m in modules]
+    limits = sorted({k for v in vs for k in v if k.startswith("u.")})
+    return [v if m.get("judged") else dict(dict.fromkeys(limits), **v) for m, v in zip(modules, vs)]
 
 
 def menus(modules):
@@ -111,7 +120,8 @@ def menus(modules):
     for f, m in modules:
         out.setdefault(cell_of(m), []).append((f, m))
     for vs in out.values():
-        vs.sort(key=lambda fm: (watts_of(fm[1]) is None and not fm[1].get("judged"), variant_vector(fm[1])["W.stage"]))
+        w = {id(m): variant_vector(m)["W.stage"] for _, m in vs}
+        vs.sort(key=lambda fm: (w[id(fm[1])] is None, w[id(fm[1])] or 0.0))
     return out
 
 
@@ -911,7 +921,8 @@ def _unit(cands):
     keys = F.keys_of(pts)
     ideal, nadir = F.scales(pts, keys)
     axes = [k for k in keys if nadir[k] > ideal[k]]
-    return axes, [[(F._v(p, k) - ideal[k]) / (nadir[k] - ideal[k]) for k in axes] for p in pts]
+    # an objective a candidate was not judged on sits at the nadir
+    return axes, [[(min(F._v(p, k), nadir[k]) - ideal[k]) / (nadir[k] - ideal[k]) for k in axes] for p in pts]
 
 
 class OutOfTime(Exception):
@@ -992,9 +1003,8 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
     out = {}
     for cell, vs in menu.items():
         cands, vrows = [], []
-        for f, m in vs:
+        for (f, m), vv in zip(vs, cell_vectors([m for _, m in vs])):
             name = Path(f).name
-            vv = variant_vector(m)
             row = dict(module=name, role=(m.get("menu") or {}).get("role"),
                        port_class=(m.get("menu") or {}).get("port_class"), obj=vv, poses=0)
             vrows.append(row)
@@ -1085,7 +1095,9 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
     from haslam.stage import front as F
     if not fr:
         return None, dict(why="empty front")
-    pts = [F.pick_space(c["obj"]) for c in fr]
+    # a term no candidate was judged on is no reason to choose among them (watts are then the feed's alone)
+    named = {k for c in fr for k, v in c["obj"].items() if v is not None}
+    pts = [F.pick_space({k: v for k, v in c["obj"].items() if k in named}) for c in fr]
     d = None
     if disagreement:        # its numbers only (a record may carry notes beside them)
         d = F.pick_space({k: float(v) for k, v in disagreement.items()
@@ -1102,7 +1114,7 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
                ("reference point (augmented Chebyshev) in front.pick_space; limits on their bounds; watts, area "
                 "and displaced routing on " + det["scale"]), pick_axes=keys, reported_axes=[k for k in all_keys if k not in keys],
                **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, all_keys),
-               no_candidate_inside=outside, interaction_axes=sorted(k for k in all_keys if interaction(k)),
+               no_candidate_inside=outside, unjudged=[q for q in range(len(pts)) if q not in F.judged(pts, keys)], interaction_axes=sorted(k for k in all_keys if interaction(k)),
                over_bound={k: v for k, v in pts[i].items() if k.startswith("u.") and v is not None and v > 1.0})
     live = [k for k in keys if k in det["span"]]
     val = lambda p: (lambda s_: (max(s_) + F.RHO * sum(s_)) if s_ else 0.0)(
@@ -1112,13 +1124,14 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
         ru = order[1] if order[0] == i else order[0]
         rep["runner_up"] = dict(index=ru, p_pick_holds=F.p_pick_holds(pts, i, [pts[ru]], det["aspiration"], keys,
                                                                     det["span"])[0],
-                                delta={k: F._v(pts[ru], k) - F._v(pts[i], k) for k in all_keys})
+                                delta={k: F._d(pts[ru], pts[i], k) for k in all_keys})
     if "W" in all_keys:
         lw = min(range(len(pts)), key=lambda q: F._v(pts[q], "W"))
+        pays = F._d(pts[i], pts[lw], "W")
         rep["vs_lowest_watts"] = dict(index=lw, same=lw == i,
-                                      pays_W=F._v(pts[i], "W") - F._v(pts[lw], "W"),
-                                      pays_share=(F._v(pts[i], "W") / F._v(pts[lw], "W") - 1.0) if F._v(pts[lw], "W") else None,
-                                      gains={k: F._v(pts[lw], k) - F._v(pts[i], k) for k in all_keys if k != "W"})
+                                      pays_W=pays,
+                                      pays_share=pays / pts[lw]["W"] if pays is not None and pts[lw]["W"] else None,
+                                      gains={k: F._d(pts[lw], pts[i], k) for k in all_keys if k != "W"})
     return i, rep
 
 

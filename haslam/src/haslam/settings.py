@@ -188,10 +188,10 @@ def current():
 _NOTICES = {}
 
 
-def notice(code, message, objects=(), evidence=None):
+def notice(code, message, objects=(), evidence=None, severity="info"):
     """Record once that the run does something a setting asked for over what KiCad defines (see the module docstring).
-    The command line puts notices() into its report's hazards (info, data)."""
-    _NOTICES.setdefault((code, message), dict(code=code, severity="info", category="data", message=message,
+    The command line puts notices() into its report's hazards (category data)."""
+    _NOTICES.setdefault((code, message), dict(code=code, severity=severity, category="data", message=message,
                                              objects=[str(o) for o in objects], **({"evidence": evidence} if evidence else {})))
 
 

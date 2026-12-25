@@ -142,7 +142,7 @@ def test_tj_calcs_against_haslam_junction_temperatures(tmp_path):
 
 
 def test_evaluate_reuses_saved_seed_and_ignores_half_written(tmp_path, monkeypatch):
-    """A seed whose eval/ files are newer than its board and intent is not evaluated again (a rerun after a killed
+    """A seed whose eval/ files were made from its board and intent is not evaluated again (a rerun after a killed
     stage, the doorman-bus-gw test, 2026-12-05); a half-written excite.json is."""
     run = tmp_path / "layout" / "s1"
     (run / "eval").mkdir(parents=True)
@@ -166,6 +166,15 @@ def test_evaluate_reuses_saved_seed_and_ignores_half_written(tmp_path, monkeypat
     (run / "eval" / "excite.json").write_text('{"observations": [')           # killed mid-write (old layout)
     later = (run / "eval" / "status.json").stat().st_mtime + 5
     os.utime(run / "eval" / "excite.json", (later, later))
+    P._evaluate(c, run)
+    assert calls == ["haslam.excite.evaluate"]                               # the same result: its status still holds
+    calls.clear()
+    (run / "x.kicad_pcb").write_text("{ }")                                    # another board with an older file time
+    os.utime(run / "x.kicad_pcb", (1e9, 1e9))
+    P._evaluate(c, run)
+    assert calls == ["haslam.excite.evaluate"]
+    calls.clear()
+    (run / "x.haslam_intent.json").write_text("{ }")
     P._evaluate(c, run)
     assert calls == ["haslam.excite.evaluate", "haslam.intent"]
 

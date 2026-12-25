@@ -158,3 +158,34 @@ def test_hole_clearance_of_a_routed_via_counts_its_own_ring(tmp_path):
     v = sp.add_via("GND", 110, 105)
     hc = [v_ for v_, c, *_ in B._terms(sp, v, "+3V3", "via", "F.Cu", None) if c == "hole_clearance"]
     assert hc == [pytest.approx(0.10)]
+
+
+def test_our_own_copper_is_never_called_the_inputs(tmp_path, monkeypatch):
+    """A later routing pass starts from a board that already carries our copper (the joint finish): what that
+    copper blocks is congestion, and only the task's own tracks are the input's (they were called the input's
+    own copper on tasks that have no tracks at all)."""
+    import shutil
+    from haslam.board import pcbnew_io
+    from haslam.route import bridge as BR
+    (tmp_path / "in").mkdir()
+    (tmp_path / "wd").mkdir()
+    task = F.write_board(tmp_path / "in")
+    ours = tmp_path / "routed.kicad_pcb"
+    x = 114.7
+    W.append_items(task, ours, tracks=[("+3V3", l, 0.25, (x, 100.6), (x, 129.4), W.new_uuid(), False)
+                                       for l in ("F.Cu", "B.Cu")])
+
+    def stage(board, project, d):
+        d.mkdir(parents=True, exist_ok=True)
+        return shutil.copy(board, d / "b.kicad_pcb")
+    monkeypatch.setattr(BR.drc, "stage_board", stage)
+    monkeypatch.setattr(pcbnew_io, "zone_fills", lambda p: dict(zones=[]))
+    info = F.synth_info(load(ours))
+    plan, rep = CN.plan(info, ours, {}), _report(XTAL, ("C4", 1), ("U2", 2))
+
+    def causes(given):
+        out = BR.diagnose(ours, ours, given, info, plan, rep, {}, tmp_path / "wd", None,
+                          log=lambda *a: None)
+        return [r["cause"] for r in out["blocked"]], len(out["congestion"])
+    assert causes(task) == ([], 2)
+    assert causes(ours) == (["fixed copper"], 1)

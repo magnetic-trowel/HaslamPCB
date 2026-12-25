@@ -6,7 +6,7 @@ import re
 import signal
 import sys
 
-from .kicadlib import FootprintLibs, SymbolLibs
+from .kicadlib import ENV_FP, ENV_SYM, FootprintLibs, SymbolLibs, footprint_dir, need, symbol_dir
 from .quote import QUOTED, one_line, quoted
 
 
@@ -17,12 +17,14 @@ def cmd_build(a):
         d, findings, status, kicad = build(path, a.out if len(a.design) == 1 else None,
                                            use_kicad=not a.no_kicad, date=a.date)
         active = [f for f in findings if not f.waived_by]
-        shown = [f for f in active if f.severity == "error" or (a.verbose and f.severity == "warning")]
+        shown = [f for f in active if f.severity == "error" or f.consequence or (a.verbose and f.severity == "warning")]
         for f in shown:
             print(f"  {f.severity:7s} {f.check}: {f.message}")
         kc = (f"ERC {kicad['erc_summary']}, netlist {'identical' if not kicad['netlist_problems'] else 'MISMATCH'}"
               if kicad.get("ran") else f"KiCad: {kicad.get('reason')}")
         print(f"{d.slug}: {status['error']} errors, {status['warning']} warnings, {status['waived']} waived; {kc}"
+              + (f"; {status['unacknowledged']} UNACKNOWLEDGED warning(s) that the circuit may be wrong (fix or waive)"
+                 if status["unacknowledged"] else "")
               + (f"; BLOCKING questions open: {', '.join(status['blocking_questions'])}" if status["blocking_questions"] else ""))
         if status["error"]:
             rc = 1
@@ -47,16 +49,20 @@ def cmd_jlc(a):
     if not a.design:
         print("haslamsynth jlc: give design.py path(s) or --search QUERY ...", file=sys.stderr)
         return 2
+    failures = []
     for path in a.design:
         d = load_design(path).finalize()
         cache = Path(path).resolve().parent / "jlc.json"
         print(f"{d.slug}: looking up generic passives and carded LCSC codes -> {cache}")
-        jlc.resolve(d, cache, suggest_basic=not a.no_basic)
+        jlc.resolve(d, cache, suggest_basic=not a.no_basic, failures=failures)
         left = jlc.apply(d, cache)
         print(f"{d.slug}: {len(left)} generic parts without an LCSC number"
               + (": " + ", ".join(f"{r} ({k})" for r, k in left) if left else ""))
         jlc.stock_findings(d, cache, lambda chk, sev, msg, objs=(): print(f"  {sev:7s} {chk}: {msg}"))
-    return 0
+    if failures:
+        print(f"haslamsynth jlc: FAILED: no answer from JLC for {len(failures)} parts ({', '.join(failures[:8])}"
+              f"{' ...' if len(failures) > 8 else ''}): their stock, and what their codes are, is as last recorded or unknown")
+    return 1 if failures else 0
 
 
 def cmd_ds(a):
@@ -149,6 +155,7 @@ def cmd_fp_fetch(a):
 
 
 def cmd_sym(a):
+    need(symbol_dir(), ENV_SYM)
     libs = SymbolLibs()
     if ":" in a.query and libs.has(a.query):
         s = libs.get(a.query)
@@ -175,6 +182,7 @@ def cmd_sym(a):
 
 
 def cmd_fp(a):
+    need(footprint_dir(), ENV_FP)
     fl = FootprintLibs()
     if ":" in a.query and fl.has(a.query):
         print(f"{a.query}: pads {sorted(fl.pads(a.query), key=_nat)}")

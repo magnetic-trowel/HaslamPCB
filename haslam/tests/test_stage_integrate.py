@@ -574,3 +574,24 @@ def test_soften_out_names_only_the_pour_outside_the_hot_loop_soft(tmp_path):
     SI.soften_out(p, ["cell:buck:U1", "cell:boost:U2"])
     got = {n: hard_zone(m) for n, m in zip(names, __import__("re").findall(r'\(name "([^"]+)"\)', p.read_text()))}
     assert got == {names[0]: True, names[1]: False, names[2]: True, names[3]: True, names[4]: False, names[5]: True}
+
+
+def test_an_unjudged_variant_ranks_after_every_judged_one():
+    """Without a judgement the stage's watts were read as 0 W and every limit as 0: it dominated the judged variant."""
+    from haslam.stage import front as F
+    good = dict(objectives=["watts"], values=[0.2], judged=dict(stage_W=0.2, limit_u={"tj": 0.9}), source=dict(cell="c"))
+    bad = dict(objectives=[], values=[], source=dict(cell="c"))
+    pose = {"W.feed": 0.01, "area": 10.0, "displaced": 0.0}
+    objs = [dict(v, **pose) for v in SI.cell_vectors([bad, good])]
+    assert objs[0]["W.stage"] is None and objs[0]["u.tj"] is None
+    assert F.archive(objs) == [1]                                       # equal pose terms: only the judged one is kept
+    cands = [dict(obj=dict(objs[0], displaced=0.0, area=5.0)), dict(obj=objs[1])]
+    assert len(SI.non_dominated(cands)) == 2                            # a smaller one is not dominated ...
+    for axes in (SI.PICK_AXES, None):
+        i, rep = SI.pick(cands, axes=axes)                              # ... but not picked on watts nobody judged
+        assert i == 1 and rep["unjudged"] == [0]
+        json.dumps(rep, allow_nan=False)
+    # none judged: the pose's own terms decide
+    two = [dict(obj=dict(objs[0], **{"W.feed": w})) for w in (0.03, 0.01)]
+    assert SI.pick(two, axes=None)[0] == 1
+    assert [f for f, _ in SI.menus([("bad", bad), ("good", good)])["c"]] == ["good", "bad"]
