@@ -99,6 +99,9 @@ def test_mpn_relation(card, model, want):
     ("Package_DFN_QFN:WQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm", "QFN-16-EP(4x4)", True),
     ("Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm", "WSON-10-EP(2.5x2.5)", False),
     ("Diode_SMD:D_SMA", "DO-214AC(SMA)", False), ("Diode_SMD:D_SMA", "SMB", True),
+    ("Package_TO_SOT_SMD:SOT-223-3_TabPin2", "SOT-223-4", False), ("Package_TO_SOT_SMD:SOT-23-6", "TSOP-6", False),
+    ("Package_TO_SOT_SMD:SOT-23-5", "TSOP-6", True), ("Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "SOIC-8-208mil", True),
+    ("Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "SOIC-8_150mil", False),
     ("Resistor_SMD:R_0603_1608Metric", "0402", True), ("Connector_JST:JST_PH_B2B-PH-K_1x02", "Plugin,P=2mm", None)])
 def test_package_conflict(fp, spec, want):
     assert jlc.package_conflict(fp, spec)[0] is want
@@ -125,6 +128,14 @@ def test_a_stated_rating_is_bought(tmp_path, monkeypatch):
     d = load_design(design(tmp_path, r='R("10k", "0603", p_max=0.5)')).finalize()
     jlc.resolve(d, tmp_path / "jlc.json", log=lambda *a: None, suggest_basic=False)
     assert jlc.apply(d, tmp_path / "jlc.json"), "no 0.5 W part: left open, not bought at 0.1 W"
+
+
+@pytest.mark.parametrize("text,watt", [("1/10W", 0.1), ("1/4 W", 0.25), ("100mW", 0.1), ("0.5W", 0.5), ("62.5mW", 0.0625)])
+def test_stated_power_is_read(text, watt):
+    """1/10W was read as 10 W, so it served a 0.5 W card."""
+    c = _r(f"{text} 75V ±1% 10kΩ 0603", "C1")
+    assert jlc.matches(f"R|10k|0603|1%|{watt:g}W", c)
+    assert "rated" in jlc.mismatch(f"R|10k|0603|1%|{watt * 1.01:g}W", c)
 
 
 def test_a_cached_choice_is_asked_again(tmp_path, monkeypatch):

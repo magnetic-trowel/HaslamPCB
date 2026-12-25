@@ -55,7 +55,7 @@ DIELECTRIC_OK = {"X5R": ("X5R", "X7R", "X7S", "C0G", "NP0"), "X7R": ("X7R", "X7S
                  "C0G": ("C0G", "NP0"), "NP0": ("C0G", "NP0")}
 _VAL = re.compile(r"(\d+(?:\.\d+)?)\s*([pnuµmkKM]?)(Ω|ohm|F)\b")
 _VOLT = re.compile(r"(\d+(?:\.\d+)?)\s*V\b")
-_POWER = re.compile(r"(\d+(?:\.\d+)?)\s*(m?)W\b")
+_POWER = re.compile(r"(?<![\d./])(\d+(?:\.\d+)?)(?:/(\d+))?\s*(m?)W\b")          # 100mW, 0.1W, 1/10W
 _TOL = re.compile(r"±\s*(\d+(?:\.\d+)?)\s*%")
 _MULT = {"": 1, "p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "m": 1e-3, "k": 1e3, "K": 1e3, "M": 1e6}
 
@@ -162,7 +162,7 @@ def mismatch(key, c):
         t = _TOL.search(text)
         if t is None or float(t.group(1)) > float(k[3].rstrip("%")):
             return f"tolerance {t.group(1) + '%' if t else 'not stated'}, not {k[3]}"
-        stated = [[float(x) * _MULT[m] for x, m in _POWER.findall(text)], [float(x) for x in _VOLT.findall(text)]]
+        stated = [[float(x) / float(d or 1) * _MULT[m] for x, d, m in _POWER.findall(text)], [float(x) for x in _VOLT.findall(text)]]
         for need, have, unit, own in zip(_ratings(key), stated, "WV", (_own(k, "W"), _own(k, "V"))):
             if need and (max(have) < need * (1 - 1e-6) if have else own):
                 return f"rated {f'{max(have):g} {unit}' if have else f'for no stated {unit}'}, less than the {need:g} {unit} asked"
@@ -388,7 +388,7 @@ def by_code(cache):
 # The pin count and, for leadless parts, the body size are compared beside it (JLC writes SOT-23-3L for SOT-23, a DFN for
 # a WSON)
 _FAMILY = [(re.compile(rx, re.I), fam, pins) for rx, fam, pins in (
-    (r"T?SOT-?23|SOT-?2[56]\b|SC-?74|SC-?59|TO-?236", "SOT-23", 3), (r"SOT-?223|TO-?261", "SOT-223", None),
+    (r"T?SOT-?23|SOT-?2[56]\b|TSOP-?[56]\b|SC-?74|SC-?59|TO-?236", "SOT-23", 3), (r"SOT-?223|TO-?261", "SOT-223", None),
     (r"SOT-?89|TO-?243", "SOT-89", None), (r"SOT-?353|SC-?70-5|SC-?88A", "SOT-353", 5),
     (r"SOT-?363|SC-?70-6|SC-?88\b", "SOT-363", 6), (r"SOT-?323|SC-?70", "SOT-323", 3),
     (r"SOT-?5[68]3|SOT-?5X3|SOT-?666", "SOT-5x3", None), (r"SOT-?[45579]\d3|SC-?75|SC-?89", "SOT-small", None),
@@ -419,10 +419,21 @@ def package_facts(name):
     else:
         return None, None, None
     n = re.match(r"(?:-(\d{1,3})(?!\d|\.))", name[m.end():])
-    alias = {"SOT25": 5, "SOT26": 6}.get(m.group(0).upper().replace("-", ""))
+    alias = {"SOT25": 5, "SOT26": 6, "TSOP5": 5, "TSOP6": 6}.get(m.group(0).upper().replace("-", ""))
     n = int(n.group(1)) if n else alias or pins
+    if fam == "SOT-223" and n in (3, 4):          # three leads and the tab: counted either way
+        n = None
     b = re.search(r"(\d+(?:\.\d+)?)\s*(?:mm)?[x×](\d+(?:\.\d+)?)", name[m.end():])
     return fam, n, tuple(sorted((float(b.group(1)), float(b.group(2))))) if b else None
+
+
+def _soic_width(name):
+    """The body width in mm that a SOIC name states: 'SOIC-8_3.9x4.9mm_P1.27mm' (KiCad: width first), 'SOIC-8-208mil'."""
+    m = re.search(r"(\d{3})\s*mil", str(name), re.I)
+    if m:
+        return int(m.group(1)) * 0.0254
+    m = re.search(r"(\d+(?:\.\d+)?)x\d+(?:\.\d+)?mm", str(name))
+    return float(m.group(1)) if m else None
 
 
 BODY_TOL_MM = 0.3       # names round a body to 0.1-0.5 mm (2x2 for 2.1 x 2.0)
@@ -439,6 +450,9 @@ def package_conflict(footprint, spec):
         return True, f"package {spec}, but the card's footprint is {name}"
     if f1 in ("leadless", "LGA", "BGA") and b1 and b2 and any(abs(x - y) > BODY_TOL_MM for x, y in zip(b1, b2)):
         return True, f"package {spec}, but the card's footprint is {name} (another body size)"
+    w1, w2 = (_soic_width(x) if f1 == "SOIC" else None for x in (footprint, spec))
+    if w1 and w2 and abs(w1 - w2) > BODY_TOL_MM:
+        return True, f"package {spec}, but the card's footprint is {name} (another body width)"
     return False, ""
 
 
