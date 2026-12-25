@@ -117,7 +117,8 @@ Build it before any optimizer uses a critic; report detection, false alarms and 
 | caffeinated-labs/AFTONSPARV (ESP32) | USB D+ and D− only 46% and 30% over the near reference; 4 small voids near the connector (0.07–0.36 nH each) | low at USB FS edge rates |
 | m1geo/Pi5_PCIe | PCIe TX/RX/CLK: zero voids, RPQF 1.01–1.09. Sidebands (WAKE#, SMCLK, SMDAT, CLKREQ#, PRSNT2#): 11 void crossings; In2 GND plane 48 mm foreign track, 45 mm slot (half-wave ≈ 2.0 GHz) | no: fast pairs kept clean, slow nets over the voids |
 
-Self-test with fast-net roles: M-SLOT 12/12, M-TRACE-IN-PLANE 12/12, M-DEL-RETURN-VIA 4/4, M-SWAP-REF 3/3 (any change in reference findings counts). Benign twins: 0/3 far slots, 0/4 extra GND vias fired. Blind spots a red team would exploit:
+Self-test with fast-net roles: M-SLOT 12/12, M-TRACE-IN-PLANE 12/12, M-DEL-RETURN-VIA 4/4, M-SWAP-REF 3/3 (any change in reference findings counts). Benign twins: 0/3 far slots, 0/4 extra GND vias fired. Reproduced 2026-12-25 (31/31, 0/7). These operators test RET-COV, RET-HOP, RET-VIA and RET-REFNET,
+which §7 ports; none plants an antipad row or a neck, so the figure says nothing about PLANE-PERF. Blind spots a red team would exploit:
 - an own-antipad exclusion hides slots under a same-net pad unless limited to antipad-sized voids (≤ 2 mm);
 - via reference tests fail inside the via's own antipad.
 
@@ -143,10 +144,44 @@ Severity: the step a return detour puts on the signal, as a share of its swing,
 
 | Kind | Hazard code | L_x |
 |---|---|---|
-| void: no reference copper w/2 + h inside the trace edge on the nearest layer | `return_path_void` | L'(w,h) len + slot-line stubs to the void's ends (100 ohm; one stub when the void is open on one side); open on both sides: (L'(w, sqrt(h^2+d^2)) - L'(w,h)) len, d to the nearest copper |
-| hop: the void is backed by copper on another layer | `return_path_void` | (L'(w,h2) - L'(w,h1)) len |
+| void: no reference copper w/2 + h inside the trace edge on the nearest layer | `return_path_void` | L_void = L'(w,h) len + L_slot (`slot_l`: slot-line stubs to the void's ends, 100 ohm; one stub when the void is open on one side), in parallel with L_ap; open on both sides: (L'(w, sqrt(h^2+d^2)) - L'(w,h)) len, d to the nearest copper |
+| hop: the void is backed by copper on another layer, t behind the near one | `return_path_void` | (L'(w,h2) - L'(w,h1)) len + 1 / (1 / (2 L_slot) + 1 / (mu0 t N)) (`backed_slot_l`: the detour on both faces of the cut plane), in parallel with L_ap |
 | return_via: both references the same net, no via or through pad of it spanning them nearby | `return_via_missing` | mu0 t / pi ln(d/r), plane-pair spreading from the via (radius r) to the nearest return d |
 | ref_change: references of different nets | `return_reference_change` | plane pair to the nearest two-pad part between them + 1 nH mounting |
+
+Terms of the first two rows:
+- N, squares of the inner face round the void, d = 2 d1 d2 / (d1 + d2) from its ends: (2/pi) ln(1 + 2d/t); open at the plane's
+  edge, s from the crossing: (2/pi) ln(1 + 2d(d + 2s) / (t s)).
+- L_ap (`aperture_l`), a hole small against h: mu0 alpha / (pi h)^2, alpha the magnetic polarizability of an ellipse with the
+  hole's extents. A trace high over its plane spreads its return over several h, so a narrower hole diverts little of it.
+  Closed voids only.
+- A net that ends in the void on a through-hole pin, with no track of it on another layer there, has no detour term
+  (`crosses` false in the finding): the current leaves into the part. Vias and surface pads keep it near the plane.
+
+Field-solver check (2026-12-25; `haslam.em` at the inductive limit, 0.2 mm trace) [C], nH added by the cut:
+
+| Cut in the near plane | Solver | Now | Before 2026-12-25 |
+|---|---|---|---|
+| h 0.1 mm: slot 3 / 12 x 0.6 mm | 0.65 / 1.93 | 0.57 / 1.80 | 0.59 / 1.81 |
+| the same, slot 12 x 2 mm | 3.31 | 2.22 | 2.23 |
+| the same, ten 0.9 mm antipads at 0.8 mm (merged row) | 1.57 | 1.33 | 1.34 |
+| h 1.5 mm: slot 3 / 6 / 12 x 0.6 mm | 0.10 / 0.34 / 0.95 | 0.09 / 0.41 / 1.36 | 0.90 / 1.31 / 2.12 |
+| h 0.2 mm, slot 12 x 0.6, second plane 1.0 / 0.2 mm behind | 1.36 / 0.57 | 1.46 / 0.63 | 0.21 / 0.08 |
+| the same, planes joined by vias 1 mm from the crossing | 0.84 / 0.31 | 1.46 / 0.63 | 0.21 / 0.08 |
+| h 1.0 mm, slot 12 x 0.6, second plane 0.2 mm behind | 0.34 | 0.53 | |
+| h 0.2 / 1.5 mm, slot 0.6 mm open at the plane's edge, closed end 3 mm away | 1.95 / 1.31 | 1.88 / 2.12 | 1.88 / 2.12 |
+
+An independent sheet PEEC (24 cases, h 0.1-1.5 mm, slots 2-16 mm) gives 0.68 to 1.42 now / PEEC; before, 0.68 to 16.
+Now / field solver, over 24 further crossings (h 0.2-1.5 mm, slots 6 and 12 mm, near end 0.4-3 mm) and the cases above:
+- nearer end of the void 2 h or more from the trace: 0.67 to 1.64;
+- closer than 2 h: up to 2.5 (0.78 against 0.32 nH at h 1.5 mm, 1 mm from the end of a 12 mm slot), because part of the
+  spread return passes the end anyway. The finding says `upper_estimate`;
+- stitching vias near the crossing are not in the estimate: up to 2.0 there.
+
+Until 2026-12-25 slots in the inner planes of 4-layer boards fell under the reporting floor (0 of 6 planted ones found on one
+board by `haslam/tests/plane_mutants.py`, then 6 of 6) and voids on 2-layer boards were oversized. Both change the summed
+dV/V (`return_path.score`): ranking part `refplane`, opt-in, and `return_path_score` of elastic's ground metrics; values from
+before are not comparable.
 
 A `return_via` finding carries `return_within_mm`: the d that gives dV/V = 0.01, clamped to 0.3–10 mm; the finish
 part `return_vias` uses it (§8).
@@ -156,7 +191,7 @@ Calibration on the three prepared human boards (2026-12-04; thresholds unchanged
 | Board | Findings | Reading |
 |---|---|---|
 | can485 (4-layer, GND/VCC/GND inner) | 14 void + 5 ref_change, all info (dV/V ≤ 0.021); 218 below info | a careful 4-layer board: no warning |
-| TFT bonnet (2-layer, GND pours both sides) | MOSI, SCLK warn (dV/V 0.13-0.15 at an assumed 2 ns SPI edge): both cross the slot the 40-pin header row cuts in the B.Cu pour | real for a 2-layer board; the edge is assumed |
+| TFT bonnet (2-layer, GND pours both sides) | MOSI, SCLK warn (dV/V 0.13-0.15 at an assumed 2 ns SPI edge): both cross the slot the 40-pin header row cuts in the B.Cu pour | before the height term of 2026-12-25, so upper bounds; the edge is assumed |
 | ubertooth-one | not judged: its zones carry no net (`summary.no_reference_copper`) | the summary says so instead of a clean pass |
 
 Three boards fix no threshold. Before any of this gates or steers a method, record finding counts on the sprint

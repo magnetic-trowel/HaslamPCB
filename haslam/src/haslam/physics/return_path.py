@@ -7,8 +7,11 @@ loop inductance L_x that DRC cannot see (docs/topics/physics/physics-critics.md,
 the prototype this replaces):
 
   void         a stretch of track with no reference copper under it on its nearest copper layer: the return detours
-               around the void (a shorted slot-line pair, `slot_l`), or, when the next layer has copper there, it moves
-               to that farther plane (kind 'hop': the partial inductance at the larger height)
+               around the void (a shorted slot-line pair, `slot_l`); when a farther layer has copper there (kind
+               'hop'), that plane shortens the detour but does not remove it (`backed_slot_l`), and the stretch over
+               the void has the partial inductance of the larger height. A hole narrower than the trace is high diverts
+               little of the spread return (`aperture_l`); a net that ends in the void on a through-hole pin takes no
+               return round it (`Copper.crosses`): only its stretch counts
   return_via   a layer change whose two reference layers are the same net and no via or through pad of that net
                joins them nearby: the return spreads between the planes to the nearest one (`plane_pair_l`)
   ref_change   a layer change whose two references are different nets: the return crosses through the nearest
@@ -47,8 +50,10 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from shapely.geometry import LineString, Point, Polygon
+from scipy.special import ellipe, ellipk
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
+from shapely.strtree import STRtree
 
 MU0 = 4e-7 * math.pi
 C0 = 299792458.0
@@ -81,6 +86,51 @@ def slot_l(d_left, d_right, er, z_slot=100.0):
     if max(d_left, d_right) >= RAY_MM:      # a notch open on one side: one stub, to its closed end
         return z_slot / v * min(dl, dr)
     return z_slot / v * (dl * dr / (dl + dr)) if dl + dr > 0 else 0.0
+
+
+def backed_slot_l(l_slot, d_left, d_right, t_mm, mouth_mm=None):
+    """Excess inductance (H) of a void whose unbacked value is l_slot when another plane lies t away behind it. The
+    current that detours round the void flows on both faces of the cut plane, in parallel: the open face at 2 l_slot
+    (l_slot is both faces, equal), the face toward the other plane as a plane pair, mu0 t per square. Squares from one
+    side of a slit to the other at the crossing, the current entering over a footprint of the plane spacing (conformal):
+
+        closed, ends d_left and d_right away     (2 / pi) ln(1 + 2 d / t),   d = 2 d_left d_right / (d_left + d_right)
+        open on one side, the plane's edge at s  (2 / pi) ln(1 + 2 d (d + 2 s) / (t s)),   d to the closed end
+
+    Within 11 % of sheet solves (docs/topics/physics/physics-critics.md section 7). No via between the planes is assumed:
+    a pair of them 1-2 mm from the crossing lowers the solver's value by a quarter to a half."""
+    if l_slot <= 0 or t_mm <= 0:
+        return 0.0
+    if max(d_left, d_right) >= RAY_MM:
+        d, s = min(d_left, d_right), max(t_mm, RAY_MM if mouth_mm is None else mouth_mm)
+        sq = 2 / math.pi * math.log(1 + 2 * d * (d + 2 * s) / (t_mm * s))
+    else:
+        d = 2 * d_left * d_right / (d_left + d_right) if d_left + d_right > 0 else 0.0
+        sq = 2 / math.pi * math.log(1 + 2 * d / t_mm)
+    face = MU0 * t_mm * 1e-3 * sq
+    return 1 / (1 / (2 * l_slot) + 1 / min(face, 2 * l_slot)) if face > 0 else 0.0
+
+
+def aperture_l(across_mm, along_mm, h_mm):
+    """Inductance (H) a hole much smaller than h adds to a trace h above it: mu0 alpha (H / I)^2, H = I / (pi h) the
+    field at the plane under the trace, alpha the magnetic polarizability (m^3) of an ellipse with the hole's extents
+    across and along the trace (Bethe; Collin, Field Theory of Guided Waves). The return of a high trace is spread over several
+    h, so a hole narrower than that diverts little of it."""
+    a, b = max(across_mm, 1e-6) / 2, max(along_mm, 1e-6) / 2
+    l, q = max(a, b), (min(a, b) / max(a, b)) ** 2
+    m = 1 - q
+    if m < 1e-6:
+        alpha = 4 / 3 * l ** 3
+    else:
+        K, E = float(ellipk(m)), float(ellipe(m))
+        alpha = math.pi / 3 * l ** 3 * (m / (K - E) if a >= b else m * q / (E - q * K))
+    return MU0 * alpha * 1e-9 / (math.pi * h_mm * 1e-3) ** 2
+
+
+def _parallel(a, b):
+    if math.isinf(b):
+        return a
+    return a * b / (a + b) if a + b > 0 else 0.0
 
 
 def plane_pair_l(t_mm, d_mm, r_mm):
@@ -180,6 +230,7 @@ class Copper:
         self.layer_ref = {ly: unary_union([g for (l2, _), g in self.ref.items() if l2 == ly] or [Polygon()])
                           for ly in self.cu}
         self.board = board
+        self._voids, self._own, self._pins = {}, {}, {}
 
     def neighbors(self, layer):
         """[(h mm, layer, er)] of the copper layers next to `layer`, nearest first."""
@@ -203,6 +254,47 @@ class Copper:
         hits = [net for (ly, net), g in self.ref.items() if ly == layer and g.intersects(geom)]
         return sorted(hits, key=lambda n: (n not in self.gnd, n))[0] if hits else None
 
+    def void_at(self, layer, point):
+        """The connected piece of `layer` without reference copper that holds `point` (open voids run to the bounds of
+        the layer's copper and 1 mm on)."""
+        if layer not in self._voids:
+            ref = self.layer_ref[layer]
+            x0, y0, x1, y1 = ref.bounds
+            g = box(x0 - 1, y0 - 1, x1 + 1, y1 + 1).difference(ref)
+            self._voids[layer] = STRtree([p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"])
+        tree = self._voids[layer]
+        hit = tree.query(point, predicate="intersects")
+        return tree.geometries[hit[0]] if len(hit) else None
+
+    def crosses(self, net, layer, ref_layer, point):
+        """Whether `net`'s current passes the void of `ref_layer` at `point` close to the plane, so that its return has
+        to go round. It does not where the net ends in the void on a through-hole pin: the current leaves into the part,
+        millimetres off the plane. (Solver, a row of merged antipads 8 mm long: 0.45 nH ending against 0.96 crossing at
+        1.5 mm.) A via, a surface pad or a pin with a track on another layer keeps the current near the plane: 1.87
+        against 2.25 nH at 0.2 mm, so those count as crossing."""
+        void = self.void_at(ref_layer, point)
+        if void is None:
+            return True
+        if (net, layer) not in self._own:
+            own = [LineString([t.start, t.end] if t.mid is None else _arc(t.start, t.mid, t.end)).buffer(t.width / 2)
+                   for t in self.board.tracks if t.net == net and t.layer == layer]
+            self._own[net, layer] = _pieces(unary_union(own))
+        part = next((q for piece in self._own[net, layer] if piece.distance(point) < 1e-3
+                     for q in _pieces(piece.intersection(void)) if q.distance(point) < 1e-3), None)
+        if part is None or len(_pieces(part.intersection(void.boundary.buffer(1e-3)))) >= 2:
+            return True
+        return not any(pin.intersects(part) for pin in self.end_pins(net, layer))
+
+    def end_pins(self, net, layer):
+        """The through-hole pads of `net` that no track of it leaves on a layer other than `layer`."""
+        if (net, layer) not in self._pins:
+            from haslam.route.critical_recheck import pad_poly
+            pins = [pad_poly(f, p) for f in self.board.footprints for p in f.pads
+                    if p.net == net and p.kind == "thru_hole"]
+            away = [Point(e) for t in self.board.tracks if t.net == net and t.layer != layer for e in (t.start, t.end)]
+            self._pins[net, layer] = [g for g in pins if not any(g.intersects(e) for e in away)]
+        return self._pins[net, layer]
+
     def planes_between(self, a, b):
         """Dielectric distance (mm) between copper layers a and b."""
         i, j = sorted((self.cu.index(a), self.cu.index(b)))
@@ -221,6 +313,19 @@ def _own_copper(board, net):
                 except Exception:       # noqa: BLE001 - a pad shape the transform cannot make: no antipad mask
                     pass
     return unary_union(gs) if gs else None
+
+
+def _mouth(ref, p, nx, ny, ext):
+    """mm from `p` to the plane's edge on the side where a void is open (None when it is open on neither side)."""
+    if max(ext) < RAY_MM:
+        return None
+    sg = 1 if ext[0] >= ext[1] else -1
+    ray = LineString([(p.x, p.y), (p.x + sg * nx * RAY_MM, p.y + sg * ny * RAY_MM)])
+    return ray.intersection(ref.convex_hull).length
+
+
+def _pieces(g):
+    return [p for p in getattr(g, "geoms", [g]) if not p.is_empty]
 
 
 def _finding(kind, net, edge, l_x, **kw):
@@ -271,11 +376,22 @@ def voids(cu, edges):
                 ext.append(min((p.distance(g) for g in getattr(hit, "geoms", [hit]) if not g.is_empty), default=RAY_MM))
             if ov is not None and gp.within(ov.buffer(1e-6)) and max(ext) <= ANTIPAD_MAX_MM:
                 continue                 # the antipad of the net's own pad or via
+            crosses = cu.crosses(t.net, t.layer, l1, p)
+            # the stubs take the return as a line under the trace; it spreads over about h, so nearer a void's end than 2 h
+            # part of it passes the end already: up to 2.5x high there (field solver, physics-critics.md section 7)
+            near_end = crosses and min(ext) < 2 * h1
+            small = aperture_l(sum(ext), gp.length, h1) if max(ext) < RAY_MM else math.inf
             far = cu.nearest_ref(t.layer, p, skip=l1)
             if far is not None:
                 l_x = (lprime(t.width, far[0]) - lp1) * gp.length * 1e-3
+                if min(ext) < RAY_MM and crosses:    # else the near plane ends here: only the farther plane
+                    l_x += backed_slot_l(slot_l(ext[0], ext[1], er1), ext[0], ext[1], cu.planes_between(l1, far[1]),
+                                         mouth_mm=_mouth(ref1, p, nx, ny, ext))
+                l_x = _parallel(l_x, small)
                 f = _finding("hop", t.net, e, l_x, layer=t.layer, ref_layer=l1, to_layer=far[1],
-                             at=[round(p.x, 3), round(p.y, 3)], length_mm=round(gp.length, 3), track=t.uuid)
+                             at=[round(p.x, 3), round(p.y, 3)], length_mm=round(gp.length, 3),
+                             detour_mm=[round(min(ext), 2), round(max(ext), 2)], crosses=crosses,
+                             upper_estimate=near_end, track=t.uuid)
             elif min(ext) >= RAY_MM:
                 # no reference copper across the trace on either side (past a board edge or plane pull-back): the
                 # return runs along the nearest copper edge, d away, as a trace at height sqrt(h^2 + d^2) would see it
@@ -284,10 +400,10 @@ def voids(cu, edges):
                 f = _finding("void", t.net, e, l_x, layer=t.layer, ref_layer=l1, at=[round(p.x, 3), round(p.y, 3)],
                              length_mm=round(gp.length, 3), edge_mm=round(d, 2), track=t.uuid)
             else:
-                l_x = lp1 * gp.length * 1e-3 + slot_l(ext[0], ext[1], er1)
+                l_x = _parallel(lp1 * gp.length * 1e-3 + (slot_l(ext[0], ext[1], er1) if crosses else 0.0), small)
                 f = _finding("void", t.net, e, l_x, layer=t.layer, ref_layer=l1, at=[round(p.x, 3), round(p.y, 3)],
                              length_mm=round(gp.length, 3), detour_mm=[round(min(ext), 2), round(max(ext), 2)],
-                             track=t.uuid)
+                             crosses=crosses, upper_estimate=near_end, track=t.uuid)
             if f:
                 out.append(f)
             else:
