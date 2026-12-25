@@ -11,7 +11,7 @@ freed at once. Physics structures survive it: a window reaches where a violator 
 physics macros move as blocks, and physics breaks exact displacement ties (`legalize`).
 
 `exact_check(P, st)` re-checks the result with KiCad's shapes (shapely): courtyards per
-side (deflated by max_error, as KiCad does), holes inside other courtyards, pad-to-pad
+side (deflated by 5 um, as KiCad does), holes inside other courtyards, pad-to-pad
 copper clearance, pads inside the outline at the copper-to-edge clearance, and rule areas
 that keep out footprints or pads. It reports what remains illegal; DRC on the re-opened
 board stays the judge.

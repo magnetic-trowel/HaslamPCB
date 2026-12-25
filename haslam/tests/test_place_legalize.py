@@ -1062,7 +1062,6 @@ def _strip(g, mover_x):
     them, and near x = 5-13 mm only by covering two. Returns (P, st, mover index)."""
     from types import SimpleNamespace as NS
     from haslam.place.problem import sat
-    from haslam.place.state import State
 
     def c(v):
         return int(round(v / g))
@@ -1159,7 +1158,6 @@ def test_a_silk_gap_under_a_large_silk_clearance_is_found_beyond_the_copper_reac
     from haslam.board.kicad_file import load
     from haslam.place import exact
     from haslam.place.problem import Problem
-    from haslam.place.state import State
     B = load(Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb")
     P = Problem.build(B)
     P.severity = dict(P.severity or {}, silk_overlap="error", silk_over_copper="error")
@@ -1263,3 +1261,35 @@ def test_a_smaller_part_in_the_way_is_left_to_greedy():
     if viol:
         greedy(P, st, [2], compiled=True)
     assert _legal(P, st)
+
+
+def test_exact_tolerances_are_kicads_whatever_the_boards_max_error():
+    """KiCad reports a gap 0.6 um short of its rule and deflates courtyards by a fixed 5 um at any max_error
+    (tools/research/place/kicad_drc_tolerance.py). The model used the board's max_error for both, so it passed gaps up to
+    5 um short (a stored placement had one pair 0.075 mm apart under a 0.08 mm rule) and more on a coarser board."""
+    from haslam.board import transform
+    from haslam.place import exact
+    B = load(FIXTURE)
+    for max_error in (0.001, 0.005, 0.02):
+        B.rules.max_error = max_error
+        P = Problem.build(B)
+        E = exact.ExactModel(P, State(P))
+        a, b = P.parts[0], P.parts[1]                 # U1, U2: one footprint, front
+
+        def kinds(dx, dy=0.0):
+            out = []
+            E._pair(a.i, E._shapes(a.i, (0, 0, 0.0, "F")), b.i, E._shapes(b.i, (dx, dy, 0.0, "F")),
+                    lambda kind, idx, detail="": out.append(kind))
+            return set(out)
+        ca, cb = (transform.courtyard(p.fp, 0, 0, 0.0, "F")[0].bounds for p in (a, b))
+        touch = ca[2] - cb[0]
+        assert "courtyards_overlap" not in kinds(touch - 0.008) and "courtyards_overlap" in kinds(touch - 0.012)
+        # the distance that leaves the pads exactly the rule apart
+        lo, hi = 0.0, touch + 5.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            gap = min(ga.distance(gb) - max(E._net_clr(da.net), E._net_clr(db.net))
+                      for ga, k, da in E._shapes(a.i, (0, 0, 0.0, "F"))["pads"]
+                      for gb, m, db in E._shapes(b.i, (mid, 0, 0.0, "F"))["pads"] if not da.net or da.net != db.net)
+            lo, hi = (mid, hi) if gap < 0 else (lo, mid)
+        assert "clearance" not in kinds(hi) and "clearance" not in kinds(hi - 0.0004) and "clearance" in kinds(hi - 0.0008)
