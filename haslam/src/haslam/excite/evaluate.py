@@ -1594,7 +1594,7 @@ def mesh_report(m, priced, nsub):
     if thin:
         notes.append(f"mesh: priced nets with copper under 3 cells ({3 * m.pitch:g} mm) across: "
                      + ", ".join(f"{n} {f:.0%}" for n, f in list(thin.items())[:8])
-                     + "; their R and self inductance are exact, their loop coupling resolved to one cell")
+                     + "; their R and near-field inductance are those of the tracks as drawn, their return current resolved to one cell")
     notes.append(f"mesh: {MESH_BIAS}")
     return rep, notes
 
@@ -1602,8 +1602,8 @@ def mesh_report(m, priced, nsub):
 FIELD_KINDS = ("overshoot", "supply", "victim", "cm", "radiated")   # harms that rest on the copper's inductance
 # loop inductance at 0.25 mm pitch against the finest solve (tools/research/physics/em_skin_nsub_check.py --pitch;
 # docs/research/physics/field-solver-accuracy.md): hot loops and plane pairs +5..+11% over the 0.0625 mm solve (+16%
-# over its extrapolation; the boost hot loop +15%), small decap loops -3..+2% (pad, via and trace edges snap to the
-# cells, so convergence is not monotone); scaled with the pitch
+# over its extrapolation; the boost hot loop +15%), small decap loops -4..+1%, at any angle and offset of a track to the
+# grid (tests/test_em_invariance.py); scaled with the pitch
 L_BIAS_HI = 0.16
 L_BIAS_LO = 0.05
 
@@ -1634,8 +1634,8 @@ def bias_hazards(harms, pitch):
     return out
 
 
-MESH_BIAS = ("loop inductances at the 0.25 mm pitch differ from converged values by -3% to +16% (hot loops and plane pairs "
-             "read high, first order in pitch; small decap loops whose pads and vias snap to the cells either way); "
+MESH_BIAS = ("loop inductances at the 0.25 mm pitch differ from converged values by -4% to +16% (hot loops and plane pairs "
+             "read high, first order in pitch; small decap loops of thin tracks a few percent low); "
              "comparisons of two layouts at one pitch cancel most of it (docs/research/physics/field-solver-accuracy.md)")
 SKIN_NOTE = ("copper crowding through the thickness from nsub filaments (haslam.em.mesh.Layer): at nsub = 2, R is within 5% "
              "to 10 MHz but 0.56x at 100 MHz, while L (which sets this evaluator's harms) is within 0.2% at 10 MHz and 1.6-3.6% "
