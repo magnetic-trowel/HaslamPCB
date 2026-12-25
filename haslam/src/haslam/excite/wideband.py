@@ -113,7 +113,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
             xs.append(x), ys.append(y)
     window = (min(xs) - 3, min(ys) - 3, max(xs) + 3, max(ys) + 3)
     bm = BoardMesh(path, window, pitch, nsub=nsub, b=b)
-    from .evaluate import mesh_report
+    from .evaluate import cell_switch_parts, mesh_report, own_input_pin
     priced = {bd.net_of.get(q) for x in list(srcs) + list(obs) for q in (x.pa, x.pb) if q} - {None}
     mesh_rep, mesh_notes = mesh_report(bm.m, priced, nsub)
     pads = {q for e in bd.circuit.elems for q in (e.pa, e.pb) if q}
@@ -197,6 +197,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     cm_amp = {}                                     # cm observer -> {harmonic frequency: summed amplitude} per corner
     ring = {}                                       # cell -> per corner (parameters, switch-node ring peak V)
     rad_amp = [dict() for _ in range(ncp)]          # the board's loop radiation, the same way
+    cell_parts = cell_switch_parts(brief)
     for j, s in enumerate(srcs):
         for c in range(ncp):
             val = {k[1]: v for k, v in cps[s.name][c].items()}
@@ -214,7 +215,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                     key = round(f / 1e3)
                     rad_amp[c][key] = rad_amp[c].get(key, 0.0) + e
             for k, o in enumerate(obs):
-                if o.kind == "overshoot" and o.meta.get("source") != s.name:
+                if o.kind == "overshoot" and o.meta.get("source") != s.name or own_input_pin(o, s, cell_parts):
                     continue
                 if o.kind == "cm":
                     band = (r["f"] >= O.F_CM[0]) & (r["f"] <= O.F_CM[1])

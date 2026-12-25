@@ -441,12 +441,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         uncomputed.append(name)
         open_cells[name] = f"DRC unconnected: {where}"
     pairs = []
-    ref_of_ = {u: p.get("ref") for u, p in (brief.get("parts") or {}).items()}
-    cell_parts = {}
-    for st_ in brief.get("structures") or []:
-        if st_.get("kind") == "commutation_cell":
-            us = [st_.get("controller")] + list((st_.get("switches") or {}).values())
-            cell_parts[st_["id"]] = {ref_of_.get(u) for u in us if u} - {None}
+    cell_parts = cell_switch_parts(brief)
     for s in srcs:
         if s.name in uncomputed or (loops and s.kind != "cell"):
             continue
@@ -789,6 +784,13 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 notes=notes + [f"pad {p}: not in the copper model" for p in missing][:20],
                 assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps)), pins=(intent or {}).get("pins") or None)
 
+
+
+def cell_switch_parts(brief):
+    """{cell id: refs of its controller and switches}: whose supply pins own_input_pin asks about."""
+    ref_of = {u: p.get("ref") for u, p in (brief.get("parts") or {}).items()}
+    return {st["id"]: {ref_of.get(u) for u in [st.get("controller")] + list((st.get("switches") or {}).values()) if u} - {None}
+            for st in brief.get("structures") or [] if st.get("kind") == "commutation_cell"}
 
 
 def own_input_pin(o, s, cell_parts):
