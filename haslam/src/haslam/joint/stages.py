@@ -1018,7 +1018,7 @@ class HaslamStages:
             if _stage is not None:
                 bopts.update(_stage[0])
             rep = BR.route(locked, raw, seed=seed, time_s=time_s, workdir=self.wd / f"it{it:02d}" / "bridge",
-                           opts=bopts, log=lambda m: self.log(f"bridge: {m}"))
+                           opts=bopts, log=lambda m: self.log(f"bridge: {m}"), task_input=self.input)
         out = self._path(it, "routed") if _stage is None else self._path(it, f"routed_s{_stage[1]}")
         src = raw if raw.exists() else locked
         allr = W.routing(src)
