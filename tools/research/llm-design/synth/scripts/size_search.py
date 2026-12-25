@@ -20,7 +20,8 @@ parts and holes to edges (board_spec.py) so it serves every outline.
    | pass | every gate passes | fits: shrink |
    | local | 0 unconnected, width passes, the only DRC errors are starved_thermal (a zone-fill spoke count) and at most MAX_SLIPS clearance / hole_clearance errors (router slips at one or two spots) | fits: shrink (more room would not change them); the layout stage must still pass its seeds |
    | width | 0 unconnected and only local DRC errors, but tracks too narrow | stop before any fit: the router's widths do not depend on room (obd-solar FRICTION.md #47) |
-   | size | anything else: open connections, other DRC errors, more slips, a failed preflight | grow (before a fit) or stop (after one) |
+   | footprint | a DRC error among one footprint's own pads (preflight.footprint_only), found by preflight or on the routed board | stop, naming the part: no outline, placement or route changes it |
+   | size | anything else: open connections, other DRC errors, more slips, another failed preflight | grow (before a fit) or stop (after one) |
    Before the first fit the outline grows by 1/--shrink in area; after it, the next outline is the smallest fit
    shrunk by --shrink; the search stops at the first non-fit after a fit, at --max-density, or after --max-attempts
    this call. When the smallest fit only failed locally, it is routed again with the next seed (--local-retries
@@ -47,6 +48,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from preflight import footprint_only  # noqa: E402
 
 
 def courtyard_area(design_out):
@@ -97,8 +100,8 @@ FIT = ("pass", "local")
 
 
 def classify(run, allow_local=True):
-    """(class, [reasons]) of one routed attempt: 'pass', 'local', 'width' or 'size' (module docstring, step 3).
-    Reasons name what failed: each local DRC error for 'local', the gate details otherwise."""
+    """(class, [reasons]) of one routed attempt: 'pass', 'local', 'width', 'footprint' or 'size' (module docstring,
+    step 3). Reasons name what failed: each local DRC error for 'local', the gate details otherwise."""
     g = gates(run)
     if all(ok for ok, _ in g.values()):
         return "pass", []
@@ -108,6 +111,9 @@ def classify(run, allow_local=True):
     d = json.loads(drc.read_text())
     unc = len(d.get("unconnected_items") or [])
     errs = [v for v in d.get("violations") or [] if v.get("severity") == "error"]
+    own = [_describe(v) for v in errs if footprint_only(v)]
+    if own:
+        return "footprint", own
     minor = [v for v in errs if v.get("type") in LOCAL_TYPES]
     slips = [v for v in errs if v.get("type") in SLIP_TYPES]
     other = [v for v in errs if v.get("type") not in LOCAL_TYPES + SLIP_TYPES]
@@ -169,6 +175,11 @@ def next_step(attempts, aspect, area, a):
         seed = max(attempt_seed(x, a.seed) for x, _ in runs) + 1
         return tuple(ol), seed, f"{why}; {ol[0]} x {ol[1]} failed only locally: route it again with seed {seed}"
 
+    if cls and cls[-1] == "footprint":
+        x = attempts[-1]
+        what = x["detail"] if x.get("stage") == "preflight" else x.get("footprint") or classify(Path(x["run"]))[1]
+        return None, None, ("a footprint breaks a board rule by itself, which no outline changes: "
+                            + "; ".join(what)[:400])
     if a.outline:
         ol = tuple(a.outline)
         if not at(ol):
@@ -252,7 +263,8 @@ def attempt(design_out, board_json, wd, outline, seed, time_s, env):
     r = subprocess.run([sys.executable, str(HERE / "preflight.py"), str(board)], capture_output=True, text=True, env=env)
     if r.returncode != 0:
         fails = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
-        return {"outline": [W, H], "seed": seed, "ok": False, "class": "size", "stage": "preflight",
+        cls = "footprint" if any(ln.startswith("FAIL board.footprint") for ln in fails) else "size"
+        return {"outline": [W, H], "seed": seed, "ok": False, "class": cls, "stage": "preflight",
                 "detail": fails[:6]}
     run = d / f"s{seed}"
     lenv = dict(env, HASLAM_EVAL="0", **({"HASLAM_TIME": str(time_s)} if time_s else {}))
@@ -264,8 +276,8 @@ def attempt(design_out, board_json, wd, outline, seed, time_s, env):
     # not_size (kept for older readers): a board that routed every connection with only local DRC errors but fails
     # the width gate is not short of room: growing it does not change the widths the router draws (obd-solar 96 x 66)
     return {"outline": [W, H], "seed": seed, "ok": all(ok for ok, _ in g.values()), "stage": "gates",
-            "detail": {k: v[1] for k, v in g.items()}, "run": str(run), "class": cls, "not_size": cls == "width",
-            **({"local": why} if cls == "local" else {})}
+            "detail": {k: v[1] for k, v in g.items()}, "run": str(run), "class": cls, "not_size": cls in ("width", "footprint"),
+            **({cls: why} if cls in ("local", "footprint") else {})}
 
 
 def _mm(v):

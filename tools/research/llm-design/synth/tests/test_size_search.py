@@ -63,6 +63,69 @@ def test_classify_local_size_width_pass(tmp_path):
     assert "clearance: Via [ADC_IN] vs Track [VIN] on F.Cu" in S.classify(run_dir(tmp_path, "i", [SLIP]))[1]
 
 
+ANNULAR = dict(type="annular_width", severity="error",
+               description="Annular width (board setup constraints min 0.1300 mm; actual 0.0750 mm)",
+               items=[dict(description="PTH pad [<no net>] of J2")])
+
+
+def test_footprint_only():
+    """An error among one footprint's own pads, whatever the pads are and wherever the footprint stands."""
+    F = _load("preflight").footprint_only
+    assert F(ANNULAR) == "J2"
+    pads = [dict(description="Pad 1 [VIN] of U1 on F.Cu"), dict(description="PTH pad 2 [A of B] of U1")]
+    assert F(dict(ANNULAR, type="clearance", items=pads)) == "U1"
+    assert F(dict(ANNULAR, type="clearance", items=[pads[0], dict(description="Pad 3 [VIN] of U2 on F.Cu")])) is None
+    assert F(STARVED) is None and F(SLIP) is None
+    assert F(dict(ANNULAR, items=[])) is None and F(dict(ANNULAR, items=[dict(description="Footprint J2")])) is None
+    assert F(dict(ANNULAR, type="items_not_allowed", description="Items not allowed (keepout area of J2)")) == "J2"
+    # a pad named alone because of where it stands: the outline or the placement can change these
+    assert F(dict(ANNULAR, type="items_not_allowed", description="Items not allowed (keepout area of J9)")) is None
+    assert F(dict(ANNULAR, type="copper_edge_clearance")) is None
+
+
+def test_a_footprint_error_stops_the_search_at_any_outline(tmp_path):
+    """Two annular_width errors inside one connector once grew a board 16 times (15.8 h of layout)."""
+    a, area = opts(), 1360.0
+    for name, kw in (("alone", {}), ("narrow", dict(width_fail=["GND"])), ("open", dict(unconnected=3))):
+        cls, why = S.classify(run_dir(tmp_path, name, [ANNULAR, dict(ANNULAR), STARVED], **kw))
+        assert cls == "footprint" and "annular_width: PTH pad [<no net>] of J2" in why[0], name
+        ol, _, stop = S.next_step([rec(tmp_path / name / "s1", (85, 64))], 85 / 64, area, a)
+        assert ol is None and "J2" in stop
+        ol, _, stop = S.next_step([rec(tmp_path / name / "s1", (85, 64))], 85 / 64, area, opts(outline=(85, 64)))
+        assert ol is None and "J2" in stop
+    st = S.summarize({"attempts": [rec(tmp_path / "alone" / "s1", (85, 64))]})
+    assert st["best"] is None                    # not a fit: no seed of the layout stage can pass there
+
+
+def _design(tmp_path):
+    d = tmp_path / "design" / "out"
+    d.mkdir(parents=True)
+    (d / "report.md").write_text("layout.density: courtyards 1000 mm2 on 4000 mm2")
+    (d / "b.kicad_pro").write_text("{}")
+    bj = tmp_path / "board.json"
+    bj.write_text(json.dumps({"outline": [80, 50]}))
+    return d, bj
+
+
+def test_preflights_footprint_error_stops_the_search_before_any_layout(tmp_path, monkeypatch, capsys):
+    d, bj = _design(tmp_path)
+    calls = []
+
+    def run(cmd, **kw):
+        tool = next(Path(c).name for c in cmd if str(c).endswith((".py", ".sh")))
+        calls.append(tool)
+        if tool == "sch_to_board.py":
+            (Path(cmd[-5]) / "b.kicad_pcb").write_text("")
+        out = "FAIL board.footprint: 2 DRC errors within one footprint: annular_width: PTH pad [<no net>] of J2\n"
+        return argparse.Namespace(returncode=int(tool == "preflight.py"), stdout=out if tool == "preflight.py" else "",
+                                  stderr="")
+    monkeypatch.setattr(S.subprocess, "run", run)
+    assert S.main([str(d), str(bj), str(tmp_path / "wd"), "--max-attempts", "5"]) == 1
+    assert calls == ["sch_to_board.py", "preflight.py"]
+    st = json.loads((tmp_path / "wd" / "state.json").read_text())
+    assert st["finished"] and st["attempts"][0]["class"] == "footprint" and "J2" in st["stop"]
+
+
 def test_doorman_attempts_shrink_instead_of_growing(tmp_path):
     area, aspect = 1726.0, 70 / 72.5            # doorman-bus-gw: courtyards 1726 mm2, --start-density 0.35
     a = opts()

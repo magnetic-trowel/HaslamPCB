@@ -206,7 +206,7 @@ def st_size(c, a):
     done = st.get("attempts", [])
     return c.record("size", ok, detail, best=st.get("best"), best_class=st.get("best_class"),
                     best_local=st.get("best_local"), finished=st.get("finished"), required=req,
-                    not_size=bool(done) and done[-1].get("class", "") == "width")
+                    not_size=bool(done) and done[-1].get("class", "") in ("width", "footprint"))
 
 
 def _seed_runs(c):

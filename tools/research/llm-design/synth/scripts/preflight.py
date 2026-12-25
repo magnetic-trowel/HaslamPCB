@@ -14,6 +14,8 @@ Checks, each PASS / FAIL / WARN with the fix:
   .kicad_dru silently)
 - board.parity: KiCad's schematic parity is 0 (when the schematic is beside the board)
 - board.fixed: no DRC error between locked parts or between a locked part and the board edge
+- board.footprint: no DRC error among one footprint's own pads (footprint_only: e.g. a mounting hole's annular ring
+  under the fab's minimum): no placement, route or outline changes it, so size_search.py stops on it
 - board.fab: the project carries a fab profile (FAB_PROFILE) and every board-setup limit, custom fab rule and
   board-file limit is at least the profile's (haslamsynth/fab/*.json)
 - board.stackup: the board file has a stackup matching its copper layers (WARN otherwise: haslam's field solver
@@ -122,6 +124,23 @@ def check_project(board):
         "fix the rule file: KiCad drops a bad .kicad_dru silently")
 
 
+# DRC error types judged on pads alone. A pad is also the only item of errors about where it stands
+# (items_not_allowed in another part's keepout, copper_edge_clearance), which another placement or outline can change.
+PAD_TYPES = ("annular_width", "clearance", "drill_out_of_range", "hole_clearance", "hole_to_hole", "holes_co_located",
+             "microvia_drill_out_of_range", "padstack", "padstack_invalid", "shorting_items", "solder_mask_bridge")
+_PAD_OF = re.compile(r"\bpad\b.* of (\S+?)(?: on .+)?$", re.I)
+
+
+def footprint_only(v):
+    """The reference of the footprint whose own pads alone break the rule of DRC violation v ('PTH pad [<no net>] of
+    J2', 'Pad 1 [VIN] of U1 on F.Cu'), else None."""
+    ms = [_PAD_OF.search(it.get("description", "").strip()) for it in v.get("items") or []]
+    refs = {m and m.group(1) for m in ms}
+    ref = refs.pop() if len(refs) == 1 else None
+    own_keepout = v.get("type") == "items_not_allowed" and f"(keepout area of {ref})" in v.get("description", "")
+    return ref if v.get("type") in PAD_TYPES or own_keepout else None
+
+
 def check_drc(board):
     w = wrap()
     cli = [os.environ["HASLAM_KICAD_CLI"]] if os.environ.get("HASLAM_KICAD_CLI") else w + ["kicad-cli"]
@@ -142,9 +161,13 @@ def check_drc(board):
     from haslam.board.kicad_file import load
     b = load(board)
     locked = {fp.ref for fp in b.footprints if getattr(fp, "locked", False)}
-    bad = []
+    bad, own = [], []
+    text = lambda v: f"{v['type']}: {'; '.join(it.get('description', '')[:60] for it in v['items'])}"
     for v in rep.get("violations") or []:
         if v.get("severity") != "error":
+            continue
+        if footprint_only(v):
+            own.append(text(v))
             continue
         refs = set()
         for it in v.get("items") or []:
@@ -153,7 +176,10 @@ def check_drc(board):
         others = [it for it in v.get("items") or [] if not any(r in it.get("description", "") for r in locked)]
         edge = any("Edge.Cuts" in it.get("description", "") for it in others)
         if refs and (not others or edge):
-            bad.append(f"{v['type']}: {'; '.join(it.get('description', '')[:60] for it in v['items'])}")
+            bad.append(text(v))
+    rec("board.footprint", "PASS" if not own else "FAIL",
+        f"{len(own)} DRC errors within one footprint" + (": " + " | ".join(own[:4]) if own else ""),
+        "give the part a footprint that meets the board's rules, or the fab profile that allows this one")
     rec("board.fixed", "PASS" if not bad else "FAIL",
         f"{len(bad)} DRC errors among locked parts and the edge" + (": " + " | ".join(bad[:4]) if bad else ""),
         "move the fixed parts in board.json (edge clearance, courtyards, keepouts)")
