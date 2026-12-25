@@ -65,20 +65,20 @@ Before `bccc0bda` (origin/main), after the `parts/library` branch: board physics
 
 Lookup, all 48,295 distinct part texts of the corpus: answered 1808 -> 3784. One text lost its answer (`MT3608L`: another part, not covered by the MT3608 data sheet).
 
-Sample: 87 boards evaluated on the human layout (67 with a changed lookup, 20 without), 22 of them also placed, `HASLAM_BUDGET=work`, seed 0. Merged before the sample had finished; state with 84 boards finished:
+Sample: 87 boards evaluated on the human layout (67 with a changed lookup, 20 without), 22 of them also placed, `HASLAM_BUDGET=work`, seed 0. Merged before the sample had finished. 84 boards finished; one or both runs of the other three did not end within 5 h:
 
 | Boards | Finished | Result |
 |---|---|---|
 | lookup unchanged | 19 of 20 | all identical: totals, observations and every fact of the ledger |
 | lookup changed | 65 of 67 | 48 identical in facts and totals; the others differ only where a changed fact enters |
 
-Largest change: `duanestorey-hifi`, typical total 2892 -> 1431: its value `LMR51430` has no variant letter, so the record covers the 500 kHz and the 1.1 MHz variant. Placement: 2 of 22 boards moved, both with changed facts. Open: `bradgrantham-m68k` (unchanged lookup), `m1geo-pi5`, `deco025`.
+Largest change: `duanestorey-hifi`, typical total 2892 -> 1431: its value `LMR51430` has no variant letter, so the record covers the 500 kHz and the 1.1 MHz variant. Placement: 2 of 22 boards moved, both with changed facts. Not compared: `bradgrantham-m68k` (unchanged lookup), `m1geo-pi5`, `deco025`.
 
 ## 2026-12-24: corrections of the parts library
 
 Before `4ffcc11e`, after the clock-setting rule and the corrected controller, transistor, regulator and passive records. Rules changed: a clock that a part on the board sets is answered with its range, or not at all when the sheet prints none; the on-resistance of a synchronous boost converter is that of its low-side switch.
 
-Sample: 23 boards (19 with a changed lookup, 4 without), same settings, 22 finished (`thingino-teacup-neo` open). The 4 without a changed lookup are identical. Every other difference follows from a changed fact:
+Sample: 23 boards (19 with a changed lookup, 4 without), same settings, 22 finished (`thingino-teacup-neo` did not end within 5 h). The 4 without a changed lookup are identical. Every other difference follows from a changed fact:
 
 | Board | Typical total | Changed fact |
 |---|---|---|
