@@ -59,7 +59,7 @@ Keys: dead ends 2612 local, copper variants, soft-gap tolerance, runs merging, p
 - **Why stopped:** the blocking signals sit boxed in between rails and vias and have nowhere to shift. Ripping and
   re-routing them (rail clear) gained more on the bench.
 - **Reopen if:** a router can shove with the rail's width as an obstacle that grows, so that neighbours are not fixed.
-- **Code:** branch `housekeep/saved-jostle` (uncommitted until 2026-12-25; on top of `feat/power-openings`).
+- **Code:** tag `archive/housekeep/saved-jostle` c08f8f09f (uncommitted until 2026-12-25; on top of `feat/power-openings`).
 
 ## 3. Stage search: random and hybrid samplers
 

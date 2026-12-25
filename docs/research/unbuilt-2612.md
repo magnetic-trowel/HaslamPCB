@@ -42,15 +42,15 @@ Built since the first list and removed from the rows above: return-path critic a
 | Switch or part | Result so far | State |
 |---|---|---|
 | `--rank-score` (`excite/rankscore.py`), used by no benchmark recipe | better on physics at equal clean, +12 % CPU (row 3) | ladder tier not run |
-| `tighten` (critical taut) | positive on 4 boards | no sprint |
+| `tighten` (critical taut) | 4 boards: copper changed on 2 of them, critical copper 0-2 % shorter, KiCad errors equal ([run](../../bench/results/2026-11-05-crit-tighten-26f47f6.md)) | no sprint; acts only in the critical module stage, which the benchmark's staged control turns off (`--no-modules`) |
 | `width_role_floor` 1.5 (default 0) | cpk 0.787 -> 0.827, undecided | open |
-| finish part `balance` (tombstone lands) | bench 24 -> 8 physics warnings | no corpus run |
+| finish part `balance` (tombstone lands) | bench 24 -> 8 physics warnings; corpus (147 boards, 294 runs): own judge 3,460 -> 3,258, `tombstone_check` 3,312 -> 3,350, completion and DRC unchanged | parked until the two judges agree, [dead-ends-2612-power-width § 6](dead-ends-2612-power-width.md) |
 | `HASLAM_FR_PIN_ENTRIES=plan` | oblique entries 472 -> 279 | blocked by `starved_thermal` |
 | `power_approach` | 4 boards × 3 seeds (2026-12-03): neck +7.5 mm, 1 better, 4 worse after the rails router; −3.7 mm but 2 more unrouted after the router's own necking | worse by the plan's rule; stays off ([report](../../tools/haslamres/experiments/placement-approach/REPORT.md)) |
 | `power_repair` | same bench: −0.8 mm, 3 better, 1 worse after the rails router (11 pairs); 0.0 after the router's necking | small gain in one flow only; stays off |
 | `power_room` | s2 neck length 41.6 -> 15.8 mm, one seed | not an arm of that bench; undecided |
 | `zone_pull` 3 | twice the pads on their own zones, open connections even | stays off, [zone-aware placement](placement/zone-aware-placement.md) |
-| `--physics-fidelity multi` (default `fast`) | — | suite A/B never run |
+| `--physics-fidelity multi` (default `fast`) | critical router, 33 boards, k = 2: cp1 0.667 both, 0 of 50 decisions changed ([run](../../bench/results/2026-10-24-physics-fidelity-92afed4.md)) | no gain; its acceptance rule changed on 2026-12-18 and was not measured again; same scope limit as `tighten` |
 | `--angles`, `--edge-mate`, `HASLAM_TRACK_HEAT` | — | no stored result found |
 | `escape_ground_vias`, `import_tails`, fanout | `loss.loop` 0.71× but −2 clean boards; fanout −8.7 % (p 0.056) | undecided |
 | `first_router=tracemaker` | completion 0.852 vs 0.827, cpk equal at 0.103, ~3× CPU (29 boards) | stays off, [dead-ends-2611 § 12](dead-ends-2611.md) |

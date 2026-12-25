@@ -104,7 +104,7 @@ Measured consequences: 88 % of the opens Freerouting does not see are pours cut 
 | Phase choice (`restart.py`) | staged board or module-stage board | **none**: `p2.rank <= p1.rank` | — |
 | Attempt winner (`restart.py`, `rank.py`) | kept attempt | benchmark: **none**; `layout.sh`: tie-break by `excite.rankscore` | 80 boards: worst rail −10.3 mΩ for +12 % CPU, tie-break only |
 | Field-priced routing (`em/pnr.py`, `em/route.py`) | A* with coupling and loss prices | yes | called by nothing: CLI only |
-| `--physics-fidelity` | PEEC for quotes | default `fast` | suite A/B never run |
+| `--physics-fidelity` | PEEC for quotes | default `fast` | A/B on 33 boards: no decision changed ([unbuilt](unbuilt-2612.md#built-but-off)) |
 | Hazards (`hazards.py`, `board_hazards.py`) | nothing by default | report only; `--fail-on block\|warn` (2026-12-04) turns them into exit 4 | change no ranking or acceptance |
 | Budget | time per stage | — | on the clock the module stage silently skips lower-priority modules, then rails, then tighten |
 | Benchmark score (`bench/src/haslambench/score.py`) | experiment verdicts | **none**: validity, connectivity, DRC; since 2026-12-04 `haslamres exp report` adds a report-only physics guard (valued Σu, paired, flagged when physics is worse while cp1/cpk/completion is better) | the guard is read, not enforced; the stored control runs without operating facts |

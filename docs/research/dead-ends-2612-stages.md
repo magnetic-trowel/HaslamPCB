@@ -36,10 +36,11 @@ Keys: board-aware stage search, stage pick by board trial, sf-sprint, planned he
   46.6, against 89.7 for the control and 1286 for the search as run: 6 runs on 3 boards, too few for a verdict. The branch head fixes cause 1 in another way (full relax of the reused poses) and adds a synthesis
   deadline; no campaign ran it. In the same 6 runs a full relax of the reused poses, with the export for cause 2, was not
   enough: geometric mean 124.7, and bme280-array seed 1 stayed at 759.6 (control 21.0). This suggests not reusing the
-  poses; 6 runs are too few to settle it. Both versions, unreviewed: branch `housekeep/saved-stage-no-reuse` (first commit:
+  poses; 6 runs are too few to settle it. Both versions, unreviewed: tag `archive/housekeep/saved-stage-no-reuse` 279e7bab0 (first commit:
   full relax; second: poses not reused, 46.6; both with the export).
 - **Reopen if:** stage picking by board trials comes back. Apply both fixes, then run the `sf-sprint` boards that have
-  stage cells against current main. `stage/interface.py` lives on in PR #280.
+  stage cells against current main. `stage/interface.py` lives on in PR #280, whose head on 2026-12-25 still
+  reuses the pick's poses with the full relax; whether that hurts there is not measured.
 - **Code:** tag `archive/board-aware-stage-search` f34c0cde02253b5bb356f9b14104aec5e4fa1ef3 (#240); `archive/claude/board-aware-stage-search`
   4d5ecf705dea9adbf885ddc497e8c8672065d779 (#236, same work on an older base). Host-only:
   `~/haslam-baselines/experiments/sf-sprint/`, `2026-12-10-stage-fanout/DEBUG-physics.md`.
