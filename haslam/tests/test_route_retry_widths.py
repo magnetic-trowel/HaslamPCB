@@ -125,3 +125,39 @@ def test_a_grounds_need_is_also_its_width(monkeypatch):
     widths, need, assumed = C.drop_targets("b.kicad_pcb", {}, ["F.Cu", "B.Cu"])
     assert widths["GND"] == {"F.Cu": 0.302, "B.Cu": 0.302} and widths["V"] == {"F.Cu": 0.5, "B.Cu": 0.5}
     assert need == {"V": 0.4, "GND": 0.302} and assumed == ["GND"]
+
+
+def test_a_need_over_the_width_cap_is_said_per_layer(monkeypatch):
+    # 5 A at 10 K asks for 2.77 mm on 35 um copper and 6.4 mm on 15.2 um: the 3 mm cap leaves the inner track short, and
+    # the run must name the net, the layer, the need and the cap. A layer the net has a pour on carries it there.
+    from types import SimpleNamespace as NS
+    import haslam.board.kicad_file as KF
+    import haslam.circuit.brief as BR
+    import haslam.physics.distribution as D
+    import haslam.physics.place_terms as PT
+    from haslam import settings as S
+    from haslam.route import constraints as C
+    cu = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    board = NS(footprints=[], zones=[NS(net="GND", layers=["In1.Cu"])],
+               stackup=NS(copper=cu, cu_thickness=[0.035, 0.0152, 0.0152, 0.035]))
+    monkeypatch.setattr(S, "_NOTICES", {})
+    monkeypatch.setattr(C, "setting", lambda k, bp, o: 1.0)
+    monkeypatch.setattr(KF, "load", lambda p: board)
+    monkeypatch.setattr(BR, "build", lambda b: {"nets": {"GND": {"role": "ground"}, "V": {"role": "rail"}}})
+    monkeypatch.setattr(PT, "Terms", lambda *a, **k: None)
+    w5 = D.ipc_width_mm(5.0, 10.0, 0.035)
+    # a wide target (toward the pads) is no need: W's 9 mm target with a 0.4 mm need says nothing
+    monkeypatch.setattr(D, "rail_targets", lambda T, poses, *a: {"V": (w5, w5), "W": (9.0, 0.4)})
+    monkeypatch.setattr(D, "ground_needs", lambda board, gnd: {"GND": (w5, False)})
+    C.drop_targets("b.kicad_pcb", {}, cu)
+    got = {n["objects"][0]: n for n in S.notices() if n["code"] == "track_width_capped"}
+    assert set(got) == {"V", "GND"}
+    assert got["V"]["evidence"]["cap_mm"] == 3.0
+    assert got["V"]["evidence"]["need_mm"] == pytest.approx({"In1.Cu": w5 * 0.035 / 0.0152, "In2.Cu": w5 * 0.035 / 0.0152}, abs=1e-3)
+    assert set(got["GND"]["evidence"]["need_mm"]) == {"In2.Cu"}
+    assert all(x in got["V"]["message"] for x in ("V", "6.37", "3 mm", "In1.Cu", "In2.Cu"))
+    # GND has a pour on In1.Cu: the notice says so, says when it matters, and does not ask for a pour that is there
+    m = got["GND"]["message"]
+    assert "has a pour on In1.Cu" in m and "only if a track on In2.Cu has to carry it all" in m
+    assert "carry it on a pour" not in m and got["GND"]["evidence"]["poured"] == ["In1.Cu"]
+    assert "carry it on a pour" in got["V"]["message"] and got["V"]["evidence"]["poured"] == []
