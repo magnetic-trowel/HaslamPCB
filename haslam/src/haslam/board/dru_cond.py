@@ -31,6 +31,7 @@ from .dru_check import _TOK
 
 NET_KINDS = frozenset({"net", "netclass", "hasnc", "hasexactnc"})
 PART_KINDS = frozenset({"ref", "fp"})
+ALWAYS = ("and", ())            # the condition of a rule that has none: it applies to every pair
 
 _PROPS = {"netname": "net", "netclass": "netclass", "type": "type", "reference": "ref"}
 _FUNCS = {"hasnetclass": "hasnc", "hasexactnetclass": "hasexactnc", "memberoffootprint": "fp"}
@@ -248,3 +249,8 @@ def could_match(ast, it: Item) -> bool:
 def pair_matches(ast, a: Item, b: Item) -> bool:
     """Whether the rule applies to the pair, as KiCad tests it: either item as A."""
     return evaluate(ast, a, b) or evaluate(ast, b, a)
+
+
+def for_every_pair(ast) -> bool:
+    """Whether the rule names no net, class or part, so that it applies to any two pads."""
+    return not (kinds(ast) - {"type"}) and pair_matches(ast, Item(), Item())

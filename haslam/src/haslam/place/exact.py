@@ -26,8 +26,8 @@ Custom .kicad_dru clearance rules apply per pad pair, the last matching rule in 
 winning over earlier ones and over the net-class clearance, as KiCad evaluates them: rules
 naming one footprint, library or rule area (`_custom_clearances`) and rules conditioned on
 nets (NetName, NetClass, hasNetclass, optionally with footprint selectors and Type
-qualifiers: `_net_clearances`, evaluated by haslam.board.dru_cond). Conditions neither reads are
-not applied.
+qualifiers) or on nothing (`_net_clearances`, evaluated by haslam.board.dru_cond). Conditions neither
+reads are not applied.
 
 KiCad's own DRC closes the loop where this model is blind (a footprint's solder-mask
 aperture drawn beyond its courtyard, custom rules): `kicad_feedback(P, st, report)` turns
@@ -162,7 +162,8 @@ def _net_clearances(P):
     hasNetclass; in any &&, ||, ! combination with footprint selectors and Type qualifiers,
     haslam.board.dru_cond): [(order, condition tree, min, sides, names parts)]. They apply per pad
     pair, in either A/B order (functional spacing between two nets: solar-small's 0.6 mm
-    between /CHG/SW1 and PV_IN). Conditions dru_cond cannot evaluate are not applied."""
+    between /CHG/SW1 and PV_IN), and rules without a condition (or one that only asks for pads), which apply to every
+    pair. Conditions dru_cond cannot evaluate are not applied."""
     from haslam.board import dru_cond
     out = []
     rules = getattr(P.board, "rules", None)
@@ -171,12 +172,13 @@ def _net_clearances(P):
                 and isinstance(c.get("min"), (int, float))]
         if not vals:
             continue
-        ast = dru_cond.parse(rule.get("condition") or "")
+        cond = (rule.get("condition") or "").strip()
+        ast = dru_cond.parse(cond) if cond else dru_cond.ALWAYS
         if ast is None:
             continue
         used = dru_cond.kinds(ast)
         sides = _rule_sides(rule.get("layer"))
-        if not (used & dru_cond.NET_KINDS) or not sides:
+        if not sides or not (used & dru_cond.NET_KINDS or dru_cond.for_every_pair(ast)):
             continue
         out.append((n, ast, float(vals[0]), sides, bool(used & dru_cond.PART_KINDS)))
     return out

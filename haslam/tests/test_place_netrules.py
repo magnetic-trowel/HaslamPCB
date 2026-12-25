@@ -169,3 +169,28 @@ def test_net_clearances_skip_rules_they_cannot_evaluate():
     nr = exact._net_clearances(P)
     assert [(r[0], r[2], r[3]) for r in nr] == [(3, 0.4, frozenset({0}))]
     assert [r[0] for r in exact._custom_clearances(P)] == [2]     # footprint rule: unchanged path
+
+
+@pytest.mark.parametrize("cond", ["", "A.Type == 'Pad' && B.Type == 'Pad'"])
+def test_a_clearance_rule_without_a_condition_applies_to_every_pair(cond):
+    """The openesc boards' (rule "2 oz outer copper, clearance" (constraint clearance (min 0.16mm)) (layer outer)) beside a
+    0.09 mm class was read by nothing: two stored placements passed the exact check with 74 pad pairs KiCad reports."""
+    P, st = _legal()
+    d, i, j, na, nb = _nearest(P, exact.ExactModel(P, st), 0.0, 3.0)
+    rule = lambda mm, layer="outer": dict(name="all", condition=cond, layer=layer, constraints=[dict(type="clearance", min=mm)])
+    P.board.rules.custom = [rule(d + 0.05)]
+    assert _clr(exact.ExactModel(P, st), i, j)
+    P.board.rules.custom = [rule(d + 0.05), _rule("relax", na, nb, d - 0.05)]       # a later rule for the pair wins
+    assert not _clr(exact.ExactModel(P, st), i, j)
+    P.board.rules.custom = [rule(d + 0.05, "inner")]
+    assert not _clr(exact.ExactModel(P, st), i, j)
+
+
+def test_the_grid_spaces_pads_by_a_clearance_rule_for_every_pair():
+    B = load(FIXTURE)
+    top = Problem.build(B).clr_max
+    B.rules.custom = [dict(name="all", condition="", layer="outer", constraints=[dict(type="clearance", min=top + 0.2)])]
+    P = Problem.build(B)
+    assert P.clr_min == P.clr_max == pytest.approx(top + 0.2) and set(P.netclass_clr.values()) == {P.clr_max}
+    B.rules.custom[0]["layer"] = "In1.Cu"
+    assert Problem.build(B).clr_max == top
