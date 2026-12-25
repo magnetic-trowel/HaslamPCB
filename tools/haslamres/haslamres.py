@@ -2844,7 +2844,7 @@ def fixed_input_placement_errors(e, bid):
     """The DRC errors of a board's fixed input that keep every method from `clean` ({type: count}; the experiment's
     joint-fixed task, else its place-fixed task), item by item as haslambench score 16 judges (input-blocking.json,
     store_input_drc): errors no placement can change (a part's own, locked parts', the board's) that the scorer cannot
-    inherit (an item without a uuid, or a type at the DRC report's cap). Every other error of the input is either
+    inherit (no board outline: a defective task; an item without a uuid, or a type at the DRC report's cap). Every other error of the input is either
     inherited or the method's to avoid. Non-empty: no method can be `clean`; empty: winnable as far as this check
     knows; None: no such task, or its input's DRC record not kept yet (a job that prepares or re-scores the task keeps
     it). Report-only."""
@@ -3215,7 +3215,7 @@ def winnable_table(rows, names, spec=None):
     win, lost, unk = [sorted(b for b, v in flag.items() if v is w) for w in (True, False, None)]
     out = ["### Winnable boards", "",
            f"Winnable: {len(win)} of {len(flag)} boards. {len(lost)} have a DRC error in the fixed input of their task that no "
-           f"placement can change and the scorer cannot inherit (an item without a uuid, or a type at the report's cap; "
+           f"placement can change and the scorer cannot inherit (no board outline, an item without a uuid, or a type at the report's cap; "
            f"`input-blocking.json`), so no method can be `clean` on them; "
            f"{len(unk)} have no such task at this experiment's task spec{f' ({spec})' if spec else ''}, or no stored input DRC record yet, "
            f"so are left out of the winnable set. "
