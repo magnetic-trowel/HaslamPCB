@@ -29,7 +29,8 @@ Task kinds (the inputs prepare builds; joint kinds run on a place input):
   route  diagnostic for a router alone: placement kept, all copper above removed (locked
          copper optionally kept)
   place  diagnostic for a placer alone: copper removed and unlocked footprints moved to a
-         staging area off-board; locked footprints stay where the designer put them
+         staging area off-board; locked footprints stay where the designer put them, and so does
+         artwork (silkscreen-only footprints), which a method may move
   place-fixed  like place, but the board's mechanical interface (connectors, mounting holes,
          user controls; kicad_scripts/mech_rules.py) also stays at the human pose, locked
 """
@@ -93,9 +94,14 @@ TASK_KINDS = ("route", "place", "place-fixed")
 #    And the design rules are the design's own (correct_rules): the finer rules an Eagle or Altium source states, which
 #    the import drops, and recorded changes (design-rules.json beside the board). Before, such a board was judged by
 #    KiCad's defaults, which its human copper breaks in hundreds of places. Boards without either keep their files
-TASK_SPEC = 13
+# 14: artwork stays where the designer drew it in place and place-fixed tasks, unlocked: footprints that are only
+#    silkscreen (pcbnew_ops._is_artwork). Before, they were staged with the parts, which loses the only thing that says
+#    where they belong (nothing in the circuit does), while the same drawing made of board-level silkscreen was given in
+#    place. The parts are staged as before, but close up where artwork was. Boards without such a footprint, and every
+#    route task, give the same files as under spec 13 (haslamres aliases their runs)
+TASK_SPEC = 14
 # Oldest spec each task kind is still valid under.
-MIN_TASK_SPEC = {"route": 13, "place": 13, "joint": 13, "place-fixed": 13, "joint-fixed": 13}
+MIN_TASK_SPEC = {"route": 13, "place": 14, "joint": 14, "place-fixed": 14, "joint-fixed": 14}
 # The headline task kind (reports and summaries lead with it); route and place are diagnostics of the router
 # and the placer alone.
 HEADLINE_KIND = "joint-fixed"
@@ -301,6 +307,8 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
                                      keep_locked=keep_locked if kind == "route" else "footprints")
         if kind in PLACE_INPUTS:  # footprints a placer may move (all others are anchored)
             record["tasks"][kind]["movable"] = moved
+            if res.get("artwork"):  # silkscreen-only footprints left in place, movable too
+                record["tasks"][kind]["artwork"] = res["artwork"]
         if mech:
             record["tasks"][kind].update(mech)
     if human_clean:

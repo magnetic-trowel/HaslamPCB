@@ -127,7 +127,7 @@ def test_every_folder_of_the_task_has_the_designs_rules_and_nothing_else_differs
     assert rec["rules"] == "original" and "design_rules" not in rec
     rec = prepare.prepare_board(entry, fetched, tmp_path / "tasks", kinds=kinds)      # the other rules: prepared again
     new = files(task)
-    assert rec["task_spec"] == 13 and rec["design_rules"]["original_drc"].keys() == {"unconnected", "errors"}
+    assert rec["task_spec"] == prepare.TASK_SPEC and rec["design_rules"]["original_drc"].keys() == {"unconnected", "errors"}
     assert sorted(old) == sorted(new) and {k for k in new if old[k] != new[k]} == {k for k in new if k.endswith(".kicad_pro")}
     # KiCad writes the file again where it saves a board, so the rules are compared, not the bytes
     rules = {_rules(task / k) for k in new if k.endswith(".kicad_pro")}
