@@ -34,7 +34,7 @@ Stage 1 of route-finish-ab evaluated 41 human layouts: 13 had no observation at 
 | Two boards never finished (65 GB, 6–8 h) | J2032 carrier, kocer SDR | Solved patterns freed after their band (J2032 peaks at 34 GB, down from 65, but still exceeds 6 h at 16 CPUs: 4 of 5 bands). A raster budget of 4M cells × layers doubles the pitch (kocer only: 0.5 mm, where its fine QFN pads fall outside the model) |
 | Feed cycles (a regulator read backwards) had no way in | 6 boards | The link the pins deny is dropped |
 | RF victim taken from a net's name | phecda `/LoRa_Aux` | A named pin must be named RF/ANT |
-| No stackup block: silent even split (0.48 mm on 4 layers) | 130 of 213 boards, 22 of 44 multi-layer | Hazard `stackup_assumed`; 4-layer boards take 0.2 mm prepreg + core ([stackup](../rules/stackup.md) reference stacks); other counts keep the even split |
+| No stackup block: silent even split (0.48 mm on 4 layers) | 130 of 213 boards, 22 of 44 multi-layer | Hazard `stackup_assumed`; multilayer boards take the fab's standard build ([stackup](../rules/stackup.md#a-board-that-states-no-stackup)), since 2026-12 in every reader, not only this evaluator |
 
 ### 3. Coverage before and after (human layouts) [M]
 

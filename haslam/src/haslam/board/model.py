@@ -297,7 +297,7 @@ class Stackup(_Dict):
     gaps: list                       # mm, dielectric between copper[i] and copper[i+1]
     er: list                         # relative permittivity per gap (thickness-weighted)
     thickness: float = 1.6           # board thickness, mm
-    source: str = "file"             # 'file' | 'default' (no usable stackup in the board)
+    source: str = "file"             # 'file' | 'assumed' (none stated: haslam.board.stackup)
 
 
 @dataclass
