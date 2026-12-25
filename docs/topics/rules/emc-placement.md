@@ -90,8 +90,8 @@ VR closed this gap with three primary numbers.
 
 ## Stitching
 CONTESTED.
-- Perimeter vs distributed: Ott stitches the two grounds of a G/S/S/G board around the periphery (Faraday cage). LearnEMC rates "perimeter vias every 2 cm" not-so-good: usually unnecessary; a perimeter-only ring "will create a resonant cavity"; distribute instead ([LearnEMC](https://learnemc.com/not-so-good-emc-design-guidelines)).
-- No primary source gives λ/20 or a 3–5 mm stitching pitch; λ/20 is Ott's *aperture* red flag (6" at 100 MHz).
+- Perimeter vs distributed: Ott stitches the two grounds of a G/S/S/G board around the periphery (Faraday cage). LearnEMC rates "perimeter vias every 2 cm" not-so-good: usually unnecessary; a perimeter-only ring "will create a resonant cavity" (first mode about 1.0 GHz for a stitched 100 × 100 mm FR-4 board, 3.4 GHz for 30 × 30 mm [I]; at frequencies below that it does not resonate); distribute instead ([LearnEMC](https://learnemc.com/not-so-good-emc-design-guidelines)).
+- No primary source gives λ/20 or a 3–5 mm stitching pitch; λ/20 is Ott's *aperture* red flag (6" at 100 MHz, free-space λ).
 - Split boundaries: TPS case study stitch every **10–15 mm**; failed at 40–50 mm, passed at 12 mm; "Above 100 MHz the slot … acts as an effective antenna" [VERIFIED, medium authority, soft].
 - Johnson: via row at ~¼" pitch; 10:1 signal:ground via ratio for 0.063" vias at ~500 ps edges (SerDes pairs follow vendor return-via rules, [diff-pairs.md](diff-pairs.md)). u-blox: stitched GND ring at board edge, power planes kept back. KiCad master `PCB_VIA_STITCH`: default pitch max(2 mm, 2× via diameter).
 
@@ -130,7 +130,7 @@ Source: [HS] §8.
 6. Partition by function over one plane; power stages away from I/O.
 7. In-line SI parts (series R at driver, AC caps), then decaps.
 
-Steps 1–3 hard, anchor-relative; 4–6 soft costs (no primary source gives weights).
+Steps 1–3 hard in order and topology, anchor-relative (the 2 cm distance is a strong default, not a limit); 4–6 soft costs (no primary source gives weights).
 
 ## Open questions
 - Perimeter vs distributed stitching: Ott vs Hubing (CONTESTED).

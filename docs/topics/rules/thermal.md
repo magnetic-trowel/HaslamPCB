@@ -19,9 +19,9 @@ TI SPRA953D ( [PDF](https://www.ti.com/lit/pdf/spra953)) [P]:
 
 ## TI SNVA419C rules
 AN-2020 "Thermal Design By Insight, Not Hindsight", [PDF](https://www.ti.com/lit/pdf/snva419)) [P]:
-- **Rule 1 (board size):** ≥15.29 cm² (2.37 in²) of two-sided solid copper per W for a 40 °C rise, natural convection, no heatsink. Airflow can reduce this "by up to half". Alternative: area ≥ 500 °C·cm²/W ÷ (θ_JA − θ_JC). This assumes no enclosure blockage and an EP tied to planes that reach the board edge. Inner planes improve a good 2-layer design by up to 30%.
+- **Rule 1 (board size):** ≥15.29 cm² (2.37 in²) of two-sided solid copper per W for a 40 °C rise, natural convection, no heatsink. 500 °C·cm²/W is 1/(2h) at h = 10 W/m²K on both faces, so 15.29 cm² gives a 33 °C board rise; the 40 °C is at the junction, with θ_JC ≈ 7 °C/W [I]. Airflow can reduce this "by up to half". Alternative: area ≥ 500 °C·cm²/W ÷ (θ_JA − θ_JC). This assumes no enclosure blockage and an EP tied to planes that reach the board edge. Inner planes improve a good 2-layer design by up to 30%.
 - **Rule 2:** a 12 mil via with 0.5 oz walls ≈ **261 °C/W** (Table 1: 1.65 mm long, k = 4 W/cm·K, wall 17.5 µm inside the drill radius, π(r² − (r−t)²)). At haslam's 20 µm and π(d+t)t over 1.6 mm it is 204 °C/W; at 25 µm, 160. "As many thermal vias as will fit underneath the exposed pad … with 1mm spacing", on as many layers as possible, with a solid bottom ground.
-- **Rule 3:** ≥1 oz; 2 oz above 3 W; 4 oz above 6 W. Example: 3 × 3 in 2-layer θ_JA 28.3 → 21.2 °C/W going from 1 to 2 oz (25% better).
+- **Rule 3 (DC-DC converters, W dissipated):** ≥1 oz; 2 oz above 3 W; 4 oz above 6 W. Example: 3 × 3 in 2-layer θ_JA 28.3 → 21.2 °C/W going from 1 to 2 oz (25% better).
 - **Rule 4:** a cut perpendicular to heat flow added 5.5 °C, vs 1.5 °C for a parallel cut. Route traces through spreaders radially.
 - **Rule 5:** plastic package tops have θ_JT 50–200 °C/W, so heatsink the board bottom through the EP and vias.
 - **Rule 6:** superposition "almost works" (slightly non-linear).
@@ -31,7 +31,7 @@ AN-2020 "Thermal Design By Insight, Not Hindsight", [PDF](https://www.ti.com/lit
 ## TI SLMA002H PowerPAD
 ( [PDF](https://www.ti.com/lit/pdf/slma002)) [P]:
 - Thermal land directly under the package; TQFP maximum land = body − 2.0 mm, solder-mask-defined.
-- Diminishing returns from vias; 5–9 are adequate for a small die.
+- Diminishing returns from vias; 5–9 are adequate for a small die. SNVA419 says as many as fit: at 204 °C/W each, the 10th via saves 2.3 °C/W and the 17th 0.75, against ≈20 °C/W from a 25 cm² board to air, so beyond about 9 the board area governs [I].
 - Example 0.33 mm (13 mil) vias with 1 oz plating: barrel copper ≈ 1% of land area.
 - Don't leave the PowerPAD unsoldered.
 
@@ -82,16 +82,18 @@ RPA §5, §18 [I].
 | TH-02 | Fill or tent strategy compatible with assembly | Tent ≥ via + 0.1 mm or plugged (IPC-4761) | Via attribute / mask expansion | S3 (CONTESTED) |
 | TH-03 | Windowpane paste on EPs > ~2 × 2 mm | 50–70% | Paste area / pad area | S3 |
 | TH-04 | Copper area per dissipating part from P and θ | Start from the datasheet θ test board | Estimated P vs connected copper | S2 |
-| TH-05 | Spread heat sources; avoid corners | ≥5–10 mm between >1 W parts [V] | Pairwise distance | S3 |
+| TH-05 | Spread heat sources; avoid corners | ≥5–10 mm between >1 W parts [V]; removes only the local peak (below) | Pairwise distance | S3 |
 | TH-06 | Temperature-sensitive parts away from and upstream of hot parts | ≥10 mm or outside the hot-spot radius [I] | Sensitive-to-hot distance; airflow vector | S2 |
 | TH-07 | Tall parts parallel to airflow, not upstream of hot parts | — | Upstream-cone test | S3 |
 | TH-08 | No SW-node copper as heatsink; use PGND/EP + vias | — | SW area cap | S2 |
 | TH-09 | Never size from R_θJA alone | — | Estimator | S2 |
 | TH-10 | Minimum board area per watt (SNVA419 Rule 1, board-level) | ≥15.3 cm²/W, two-sided solid fills, still air | Board area vs Σ P; per part use TH-04 and the estimator | S2 |
 | TH-11 | EP vias 1 mm pitch, as many as fit, every plane, direct-connect | 0.30–0.33 mm | Pitch/count; zone connection solid | S2 |
-| TH-12 | Copper weight by dissipation | 1 / 2 / 4 oz at 3 / 6 W | Stack-up vs total P | S3 |
+| TH-12 | Copper weight by dissipation (DC-DC converters) | 1 / 2 / 4 oz at 3 / 6 W | Stack-up vs total P | S3 |
 | TH-13 | No breaks perpendicular to heat flow near hot parts | 5.5 vs 1.5 °C | Slot/track angle vs radial within r | S3 |
 | TH-14 | Heatsink on the board bottom under the EP | θ_JT 50–200 °C/W | Heatsink side vs EP | S3 |
+
+**Spacing on a shared plane [I].** Copper spreads heat over √(k·t/2h): ≈26 mm for one 1 oz layer, ≈37 mm for two (h = 10 on both faces). Parts 5–20 mm apart on the same plane therefore share most of their board rise. TH-05, TH-06 and SEN-02 distances lower the local peak only; to decouple a sensitive part, break the copper or compute the rise (`haslam.excite.heat`).
 
 ## Open questions
 - **Tenting:** SLOA122 vs SLUA271/TB389.

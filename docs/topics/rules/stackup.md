@@ -20,13 +20,13 @@ Source: [Part 1](https://hott.shielddigitaldesign.com/techtips/pcb-stack-up-1.ht
 - **Rules of thumb.**
   - A 4-layer board radiates 15 dB less than a 2-layer board [VERIFIED].
   - Go multilayer above 10–15 MHz.
-  - Plane-pair capacitance is inadequate below about 500 MHz, so on 4- and 6-layer boards favour tight signal-to-plane coupling over P/G coupling.
+  - Plane-pair capacitance at normal spacing is inadequate below about 500 MHz, so on 4- and 6-layer boards favour tight signal-to-plane coupling over P/G coupling.
   - There is "very little EMC advantage" above 8 layers [VR].
   - Keep the stack symmetric to avoid warp.
 - **Signal-class assignment.** Assign clocks, buses, HS and low-frequency (LF) signals to specific layer pairs.
 
 ## Hartley prohibitions
-Source: [Altium](https://resources.altium.com/p/pc-board-stack-up-best-practices-with-rick-hartley) [P]. Never two signal layers on one plane; never stacked power planes with no ground nearby.
+Source: [Altium](https://resources.altium.com/p/pc-board-stack-up-best-practices-with-rick-hartley) [P]. Never two signal layers on the same side of one plane (S/S/G: their fields share one dielectric); an orthogonal pair on the two sides of a plane is fine. Never stacked power planes with no ground nearby.
 - **S/P/G/S at 1.6 mm.** The planes are about 1 mm apart, and every L1→L4 via is a P↔G reference change. It is acceptable only if the planes are no more than about 10 mil apart.
 - **S/P/S/S/G/S.** "Even worse than the four layer."
 - **Two or three power planes adjacent with no ground nearby.** "A very serious problem."
@@ -53,7 +53,7 @@ Source: Ott [P], annotated with Hartley; VR verified Figs. 3b, 6, 9 and 11.
 | 6 | H1/G/V1/H2/P/V2 (5/5/40/5/5 mil) | 1, 2 | Orthogonal pairs share a plane |
 | 6 | G/S/G/P/S/G | all | Only two routing layers |
 | 8 | LF/P/G/HF/HF/G/P/LF | all | GND–GND via at each L4↔L5 change |
-| 8 | G/H1/G/V1/H2/P/V2/G (10/5/5/20/5/5/10 mil) | all | — |
+| 8 | G/H1/G/V1/H2/P/V2/G (10/5/5/20/5/5/10 mil) | all, per Ott | P sits 5 mil from V2 and 15 mil from the next ground, so objective 3 is met weakly [I]; Ott notes the next stack is often preferred for its tight P/G pair |
 | 8 | H1/G/V1/G/P/H2/G/V2 (6/6/15/6/15/6/6 mil) | 1, 2, 3, 5 | Tight P/G core; one of Ott's favourites |
 | 8 | Six routing layers | — | "Definitely not recommended": use 10 layers |
 | 10 | LF/G/HS/HS/P/G/HS/HS/G-or-P/LF | all | Clocks on one HS pair and buses on the other |
@@ -75,7 +75,7 @@ Source: Ott [P], annotated with Hartley; VR verified Figs. 3b, 6, 9 and 11.
   - Delay is 150 ps/in (microstrip) and 180 ps/in (stripline).
   - Dk is 4.0–5.0 (typically 4.5), and Z0 ∝ 1/√εr.
   - u-blox: 50 Ω microstrip width ≈ 2× the dielectric thickness [VR].
-- **Johnson, crosstalk vs h.** Moving from 6 to 4 mil to the plane cut crosstalk by about 35% ([P](https://www.sigcon.com/Pubs/news/3_20.htm)). Before resorting to clock modulation, he prefers planes, small h, thin packages, slow edges, and differential or low-swing clocks.
+- **Crosstalk vs h.** The h² law holds for single traces with D ≫ h. Johnson's broadside pairs gained 35% from 6 → 4 mil, where h² gives 56% ([si-fundamentals](si-fundamentals.md#crosstalk)). Before resorting to clock modulation, Johnson prefers planes, small h, thin packages, slow edges, and differential or low-swing clocks.
 - **Fibre weave.**
   - TI: rotate the image or the routing by 10–35°, or zig-zag. Prefer tight weaves (1080 and 2116 over 7628).
   - NXP: route long traces off-axis.
@@ -88,13 +88,13 @@ Source: Ott [P], annotated with Hartley; VR verified Figs. 3b, 6, 9 and 11.
 - **Stubs and stackup.** Decide the stub strategy (backdrill, near-outer layers, blind/buried vias) before defining the stackup ([Telian](https://www.signalintegrityjournal.com/articles/2962-fixing-the-problem-of-stubs) [P]).
 
 ## Stackup selection algorithm
-[I] synthesis; no primary source gives a scoring function. Ship the candidate library plus this 8-step scorer.
+[I] synthesis; no primary source gives a scoring function. Ship the candidate library plus this scorer.
 1. Estimate the routing layers needed from pin density and BGA escape. If ≥6, go to 10 layers.
 2. Decide whether objective 4 is needed, based on edge rates, emission class and enclosure.
 3. Enumerate the library candidates for that layer count.
 4. Reject candidates with:
    - a signal layer not adjacent to a plane (an Ott red flag);
-   - two fast layers on one plane;
+   - two fast layers on the same side of one plane;
    - adjacent power planes with no ground.
 5. Score the survivors:
    - start from the objectives met;

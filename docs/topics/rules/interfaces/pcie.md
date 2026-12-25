@@ -4,7 +4,7 @@ Scope: PCIe channel loss budgets, impedance, skew, AC caps, vias/stubs, edge fin
 Keys: PCIe, Gen3, Gen4, Gen5, Gen6, PAM4, CEM, add-in card, edge fingers, loss budget, SDD21, SNLA426, SLLU149E, AC cap 220 nF, backdrill, REFCLK, return vias
 Tags: [P] primary, [S] snippet, [I] inference, [VR] verification_rules.md.
 
-Budget loss, not length: `L_max ≈ (budget − Σ via/cap/connector allowances) / (dB/in at Nyquist)` [I]; store budgets and material tables, compute the limit per stackup. Qualcomm anchor points imply ~0.85 dB/in at 4 GHz and ~0.6 dB/in at 2.5 GHz; TI FR4 with Gen4's 14 dB gives ~20 in before vias, realistically 9–12 in on FR-4, much less at Gen5.
+Budget loss, not length: `L_max ≈ (budget − Σ via/cap/connector allowances) / (dB/in at Nyquist)` [I]; store budgets and material tables, compute the limit per stackup. Qualcomm anchor points imply ~0.85 dB/in at 4 GHz and ~0.6 dB/in at 2.5 GHz; TI FR4 with Gen4's 14 dB gives ~20 in before vias, realistically 9–12 in on FR-4, much less at Gen5. Unresolved: SNLA426's own 9 in for 13/14/16 dB is 1.4–1.8 dB/in, about twice its FR4 table at 8 GHz, so its budget includes more than trace loss.
 
 ## PCIe loss budget TI SNLA426
 Source: [TI SNLA426](https://www.ti.com/lit/pdf/snla426) [P], dB.

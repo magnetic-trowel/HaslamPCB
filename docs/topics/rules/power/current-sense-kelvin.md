@@ -4,7 +4,7 @@ Scope: canonical home for shunt/Kelvin sensing rules used by every power doc: 4-
 Keys: current sense, shunt, Kelvin, 4-wire, tap point, RSENSE, net tie, net_tie_pad_groups, CSA, SENSE±, DCR sensing, DN05117, N1702, copper TCR 3900 ppm, PWR-14, AMS-09, HC-06, MOT-04
 
 ## Kelvin sensing rules
-1. 4-wire Kelvin: sense traces equal-length, equal-width, short, terminating at the **centre of the inner pad edge** (onsemi). Pad and solder IR drop is comparable to the shunt voltage; poor layout → 10–15%+ error.
+1. 4-wire Kelvin: sense traces equal-length, equal-width, short, terminating at the **centre of the inner pad edge** (onsemi). Pad and solder IR drop is comparable to the shunt voltage; poor layout → 10–15%+ error. Size: 1 oz copper is ≈0.49 mΩ per square, so half a square inside the sense loop adds 25% at 1 mΩ, 2.5% at 10 mΩ, 0.25% at 100 mΩ [I].
 2. Amplifier on the same side, near the shunt; pair tightly coupled, never parallel to switching nets.
 3. Filter R/C at the IC, not at the shunt (BQ76952, AN-136, TPS922050).
 4. Net ties force Kelvin routing (TI SLVA959, tool-agnostic). In KiCad a net tie = schematic symbol + footprint with `net_tie_pad_groups`: propose it as a schematic change, then update the PCB. A board-only footprint fails the referee's `--schematic-parity` check as `extra_footprint` ([drc-report-and-repair-loop.md](../../kicad/drc-report-and-repair-loop.md)).
