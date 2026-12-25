@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD401DPYR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD401DPYR: one-line 0.77 pF bidirectional 5.5 V ESD protector in 0402; stand-off 5.5 V, clamps at 24 V typical at 16 A (100 ns transmission line pulse), 0.77 pF.",
+ "family": "TI ESD401, bidirectional snapback ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd401.pdf",
+   "revision": "SLVSE49B, July 2017, revised August 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "d50ac6bedee348f3e9826bb4482c0ee33856b21d85a0b6726b8a9ccc4fccd261"
+  }
+ ],
+ "package": {
+  "name": "X1SON-2 (DPY0002A)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.3,
+    0.5
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.3,
+    0.5
+   ]
+  ],
+  "loc": "example board layout DPY0002A: pads 0.3 x 0.5 mm, centres 0.7 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "either polarity, leakage below 10 nA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 7.5,
+   "max": 9.1,
+   "cond": "1 mA, before the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 8.3,
+   "cond": "1 mA, after the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 3e-05,
+   "max": 0.01,
+   "cond": "2.5 V, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.7,
+   "cond": "either polarity, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 15.0,
+   "cond": "4.5 A, 8/20 us, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.77,
+   "max": 0.95,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.5,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 67.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 420.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 24.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 11.0,
+   "cond": "1 A, 100 ns transmission line pulse, either way",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "typ": 16.0,
+   "cond": "5 A, 100 ns transmission line pulse, either way",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 24.0,
+   "cond": "100 ns transmission line pulse, either way",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     10.54
+    ],
+    [
+     1,
+     11.37
+    ],
+    [
+     2,
+     12.62
+    ],
+    [
+     3,
+     13.7
+    ],
+    [
+     4,
+     14.68
+    ],
+    [
+     5,
+     15.63
+    ],
+    [
+     6,
+     16.61
+    ],
+    [
+     8,
+     18.42
+    ],
+    [
+     10,
+     19.88
+    ],
+    [
+     12,
+     21.46
+    ],
+    [
+     14,
+     22.9
+    ],
+    [
+     16,
+     24.34
+    ],
+    [
+     18,
+     25.79
+    ],
+    [
+     20,
+     27.17
+    ],
+    [
+     24,
+     29.96
+    ],
+    [
+     28,
+     32.82
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either way, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.7788
+    ],
+    [
+     1.099,
+     0.749
+    ],
+    [
+     1.627,
+     0.7411
+    ],
+    [
+     2.122,
+     0.7423
+    ],
+    [
+     3.297,
+     0.7563
+    ]
+   ],
+   "cond": "pin 1 to pin 2, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to about 8.3 V once it triggers: do not put it on a line held above 8.3 V."
+ ]
+}

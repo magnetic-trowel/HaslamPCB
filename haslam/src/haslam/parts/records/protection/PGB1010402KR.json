@@ -1,0 +1,160 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PGB1010402KR",
+ "manufacturer": "Littelfuse",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PGB1010402KR: one-line 12 V polymer ESD suppressor; stand-off 12 V, clamping voltage not given, 0.04 pF.",
+ "family": "Littelfuse PulseGuard PGB1, polymer ESD suppressor",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6a4b003816a24ae2962baa96ab573f2c.pdf?productCode=C10676",
+   "revision": "PGB1 Series, Revised: January 11, 2012",
+   "retrieved": "2026-12-24",
+   "sha256": "1d696fba5d3b82300037c6b83d9629e9cd845a908040127d0216a783193a5dd7"
+  }
+ ],
+ "package": {
+  "name": "0402 (Littelfuse PGB1)",
+  "body_mm": [
+   0.99,
+   0.51,
+   0.39
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.48,
+    0,
+    0.58,
+    0.56
+   ],
+   [
+    2,
+    0.48,
+    0,
+    0.58,
+    0.56
+   ]
+  ],
+  "loc": "p. 2 reflow pads 0.58 x 0.56 mm, gap 0.38 mm, 1.55 mm over both; body nominal, height 0.31 + 0.08 mm",
+  "note": "The part is symmetrical; pin 1 is either end.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "rated DC voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vpeak_8kV_V": {
+   "typ": 1000.0,
+   "cond": "first peak, IEC 61000-4-2, 8 kV contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_8kV_25ns_V": {
+   "typ": 250.0,
+   "cond": "25 ns into the pulse, IEC 61000-4-2, 8 kV contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.04,
+   "cond": "250 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "note": "Read from the rendered page: the text layer of this column has no character map."
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "cond": "12 V, printed as below 1 nA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "note": "Read from the rendered page: the text layer of this column has no character map."
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "note": "Read from the rendered page: the text layer of this column has no character map."
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "vbr_V",
+   "reason": "A polymer gap, not a junction: it conducts only after a pulse of hundreds of volts (vpeak_8kV_V); the sheet gives no DC trigger voltage."
+  },
+  {
+   "key": "vbr_at_mA",
+   "reason": "See vbr_V."
+  },
+  {
+   "key": "vclamp_V",
+   "reason": "The sheet gives the voltage during an 8 kV contact discharge (vclamp_8kV_25ns_V), without the current at that time."
+  },
+  {
+   "key": "vclamp_at_A",
+   "reason": "See vclamp_V."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "See vclamp_V."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating: for ESD only."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No surge rating: for ESD only."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only an operating temperature is given (-65 to 125 C)."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Capacitance is drawn against frequency only and is flat."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "Do not simulate it as a TVS diode: the element in topology names the connection only. It needs a circuit behind it that stands the first peak."
+ ]
+}

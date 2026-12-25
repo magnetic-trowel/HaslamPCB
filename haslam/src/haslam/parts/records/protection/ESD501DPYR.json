@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD501DPYR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD501DPYR: one-line 0.3 pF bidirectional 12 V ESD protector in 0402; stand-off 12 V, clamps at 27 V typical at 16 A (100 ns transmission line pulse), 0.3 pF.",
+ "family": "TI ESD501, bidirectional snapback ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd501.pdf",
+   "revision": "SLVSI68, November 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "50165c213657e6beb5061d0f5bec20f6cbd71294de05a7afe3c438b3530898d4"
+  }
+ ],
+ "package": {
+  "name": "X1SON-2 (DPY0002A)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.3,
+    0.5
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.3,
+    0.5
+   ]
+  ],
+  "loc": "example board layout DPY0002A: pads 0.3 x 0.5 mm, centres 0.7 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "either polarity, leakage below 10 nA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.2,
+   "typ": 15.0,
+   "max": 18.0,
+   "cond": "1 mA, before the snapback, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.01,
+   "cond": "12 V, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.6,
+   "cond": "either polarity, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 23.0,
+   "cond": "3 A, 8/20 us, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.3,
+   "max": 0.5,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 284.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_4A_V": {
+   "typ": 19.4,
+   "cond": "4 A, 100 ns transmission line pulse, either way",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 27.0,
+   "cond": "100 ns transmission line pulse, either way",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     4.0,
+     19.4
+    ],
+    [
+     16.0,
+     27.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either way, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.245
+    ],
+    [
+     5.0,
+     0.24
+    ],
+    [
+     10.0,
+     0.24
+    ],
+    [
+     12.0,
+     0.236
+    ]
+   ],
+   "cond": "typical; the figure is an embedded picture",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "vclamp_V",
+    "vclamp_vs_ipp"
+   ],
+   "says": "The table (p. 5) gives 19.4 V at 4 A and 27 V at 16 A for the 100 ns transmission line pulse, the curve of the same pulse (p. 6 Figure 5-3, a picture, read by eye to about 0.3 V) 16.4 V and 23.4 V. The sheet does not say why.",
+   "used": "vclamp_V and vclamp_vs_ipp hold the table, the higher voltages."
+  }
+ ],
+ "notes": [
+  "Figure 5-2 draws a snapback: the part triggers at about 20 V (2 mA) and holds about 16 V.",
+  "cj_pF: the figure reads 0.245 pF at 0 V, the table 0.3 pF typical. Both are kept."
+ ]
+}

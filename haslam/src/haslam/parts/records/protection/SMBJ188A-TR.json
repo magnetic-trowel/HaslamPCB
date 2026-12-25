@@ -1,0 +1,375 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMBJ188A-TR",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMBJ188A-TR: 188 V 600 W unidirectional planar TVS diode in SMB; stand-off 188 V, clamps at 328 V max at 2 A (10/1000 us pulse), 86.2 pF.",
+ "family": "ST SMBJ Transil, planar-junction TVS diode, 600 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/00449fef8fb04651a51a78f9cf74d83a.pdf?productCode=C133668",
+   "revision": "SMBJ, Doc ID 5616 Rev 10, October 2010",
+   "retrieved": "2026-12-24",
+   "sha256": "9662412d67b9544e88c5fa74e14fedd5c927bef0cee724b882b9cc30a0cf6d86"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA), ST outline",
+  "body_mm": [
+   4.6,
+   3.95,
+   2.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.11,
+    0,
+    1.62,
+    2.18
+   ],
+   [
+    2,
+    2.11,
+    0,
+    1.62,
+    2.18
+   ]
+  ],
+  "loc": "p. 7 Figure 13 footprint (IPC 7531): pads 1.62 x 2.18 mm, 2.60 mm between them, 5.84 mm over both; Table 4 body E1 4.05-4.60, D 3.30-3.95, A1 1.90-2.45 mm, maxima",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 188.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 209.0,
+   "typ": 220.0,
+   "cond": "1 mA, pulse test tp < 50 ms; the sheet prints minimum and typical, no maximum",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "188 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ir_85C_uA": {
+   "max": 1.0,
+   "cond": "188 V, 85 C",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 328.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 2.0,
+   "cond": "rated peak pulse current, 10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.0,
+   "cond": "10/1000 us pulse; both directions",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 388.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ipp_8_20us_A": {
+   "max": 10.3,
+   "cond": "8/20 us pulse; both directions",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "max": 48.5,
+   "cond": "10/1000 us pulse; the table gives no min/typ/max label for RD, it is the value of note 2 for VCLmax = VCL - RD x (IPP - IPPappli)",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "rdyn_8_20us_ohm": {
+   "max": 15.2,
+   "cond": "8/20 us pulse; as rdyn_ohm",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "vbr_tempco_pct_C": {
+   "max": 0.108,
+   "cond": "alpha T, VBR and VCL at TJ = value at 25 C x (1 + alpha T x (TJ - 25)); printed in 10^-4 per C",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us pulse, TJ initial 25 C",
+   "src": "ds",
+   "loc": "p. 1 Features"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 Table 1 Absolute maximum ratings"
+  },
+  "theta_jl_K_W": {
+   "typ": 20.0,
+   "cond": "junction to leads",
+   "src": "ds",
+   "loc": "p. 2 Table 2 Thermal resistances"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "junction to ambient, recommended pad layout",
+   "src": "ds",
+   "loc": "p. 2 Table 2 Thermal resistances"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 level 4, contact discharge, as a rating",
+   "src": "ds",
+   "loc": "p. 1 Features"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 level 4, air discharge, as a rating",
+   "src": "ds",
+   "loc": "p. 1 Features"
+  },
+  "cj_pF": {
+   "typ": 86.2,
+   "cond": "1 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 Figure 6",
+   "method": "digitized",
+   "uncertainty": "line vertices read from the PDF vectors, about 2 %"
+  },
+  "cj_at_V": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Figure 6"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     231.0
+    ],
+    [
+     2.0,
+     328.0
+    ]
+   ],
+   "method": "computed",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics and its note 2",
+   "cond": "maxima, 10/1000 us pulse: first point VCL - RD x (IPP - I) at the test current of VBR, last point VCL at the rated peak pulse current"
+  },
+  "vclamp_8_20us_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     231.5
+    ],
+    [
+     10.3,
+     388.0
+    ]
+   ],
+   "method": "computed",
+   "src": "ds",
+   "loc": "p. 3 Table 3 Electrical characteristics and its note 2",
+   "cond": "maxima, 8/20 us pulse: first point VCL - RD x (IPP - I) at the test current of VBR, last point VCL at the rated peak pulse current"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.0,
+     86.2
+    ],
+    [
+     2.0,
+     72.1
+    ],
+    [
+     3.0,
+     63.9
+    ],
+    [
+     5.0,
+     54.3
+    ],
+    [
+     7.0,
+     48.5
+    ],
+    [
+     10.0,
+     43.1
+    ],
+    [
+     15.0,
+     37.4
+    ],
+    [
+     20.0,
+     33.8
+    ],
+    [
+     30.0,
+     29.1
+    ],
+    [
+     50.0,
+     24.3
+    ],
+    [
+     70.0,
+     21.3
+    ],
+    [
+     100.0,
+     18.7
+    ],
+    [
+     150.0,
+     16.1
+    ],
+    [
+     199.5,
+     14.6
+    ]
+   ],
+   "cond": "typical, 1 MHz, 30 mV rms, 25 C; the curve labelled SMBJ188A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Figure 6",
+   "uncertainty": "line vertices read from the PDF vectors, about 2 %"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     0.717
+    ],
+    [
+     0.1,
+     0.781
+    ],
+    [
+     0.5,
+     0.845
+    ],
+    [
+     1,
+     0.885
+    ],
+    [
+     2,
+     0.94
+    ],
+    [
+     5,
+     1.08
+    ],
+    [
+     10,
+     1.25
+    ],
+    [
+     20,
+     1.54
+    ],
+    [
+     50,
+     2.33
+    ]
+   ],
+   "cond": "forward voltage, typical, 25 C, one curve for the series, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Figure 8",
+   "uncertainty": "line vertices read from the PDF vectors, about 0.02 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The maker's site did not answer the automated client. A web search found its TVS simulator and an application note on electro-thermal models, neither read, and no model file for this series."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "vclamp_V",
+    "ipp_A",
+    "ppk_W"
+   ],
+   "says": "vclamp_V, ipp_A and ppk_W are inconsistent in the sheet: 328 V x 2 A = 656 W, on a type rated 600 W.",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "Table 3 lists the A and CA types in one row: the leakage, breakdown and clamping values are printed once for both. Table 5 also names SMBJ43A and SMBJ43CA, which have no row in Table 3: no record.",
+  "Figure 5 (p. 4) draws the maximum clamping voltage of six types over current for both pulses: read from the PDF vectors, it agrees with VCL - RD x (IPP - I) within 1.5 % from 0.1 A up."
+ ]
+}

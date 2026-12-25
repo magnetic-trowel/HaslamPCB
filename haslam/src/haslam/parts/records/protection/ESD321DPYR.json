@@ -1,0 +1,368 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD321DPYR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD321DPYR: one-line 0.9 pF ESD protector in 0402; stand-off 3.6 V, clamps at 6.8 V typical at 16 A (100 ns transmission line pulse), 0.9 pF.",
+ "family": "TI ESD321, snapback ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/esd321.pdf",
+   "revision": "SLVSEN8C, July 2018, revised June 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "a1483d13a4f0a3f46225b11d34eb42e86f72b68c8c9d7cc7753a3c72315475da"
+  }
+ ],
+ "package": {
+  "name": "X1SON-2 (DPY0002A)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.3,
+    0.5
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.3,
+    0.5
+   ]
+  ],
+  "loc": "example board layout DPY0002A: pads 0.3 x 0.5 mm, centres 0.7 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O",
+   "2": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.6,
+   "cond": "leakage below 50 nA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 4.5,
+   "max": 7.5,
+   "cond": "1 mA, before the snapback",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 5.1,
+   "cond": "1 mA, after the snapback",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.0001,
+   "max": 0.01,
+   "cond": "3.6 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.001,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.13,
+   "cond": "I/O to GND, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.2,
+   "cond": "GND to I/O, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 6.3,
+   "cond": "6 A, 8/20 us, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 774.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 6.8,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     5.122
+    ],
+    [
+     1,
+     5.054
+    ],
+    [
+     2,
+     5.103
+    ],
+    [
+     3,
+     5.197
+    ],
+    [
+     4,
+     5.314
+    ],
+    [
+     5,
+     5.435
+    ],
+    [
+     6,
+     5.553
+    ],
+    [
+     8,
+     5.797
+    ],
+    [
+     10,
+     6.028
+    ],
+    [
+     12,
+     6.283
+    ],
+    [
+     14,
+     6.55
+    ],
+    [
+     16,
+     6.801
+    ],
+    [
+     18,
+     7.056
+    ],
+    [
+     20,
+     7.315
+    ],
+    [
+     24,
+     7.836
+    ],
+    [
+     28,
+     8.358
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.197
+    ],
+    [
+     1,
+     1.372
+    ],
+    [
+     2,
+     1.657
+    ],
+    [
+     3,
+     1.923
+    ],
+    [
+     4,
+     2.17
+    ],
+    [
+     5,
+     2.407
+    ],
+    [
+     6,
+     2.622
+    ],
+    [
+     8,
+     3.046
+    ],
+    [
+     10,
+     3.467
+    ],
+    [
+     12,
+     3.885
+    ],
+    [
+     14,
+     4.303
+    ],
+    [
+     16,
+     4.715
+    ],
+    [
+     18,
+     5.122
+    ],
+    [
+     20,
+     5.532
+    ],
+    [
+     24,
+     6.357
+    ],
+    [
+     28,
+     7.202
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, GND to I/O, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.9189
+    ],
+    [
+     1.2,
+     0.9448
+    ],
+    [
+     2.5,
+     0.9973
+    ],
+    [
+     3.6,
+     1.087
+    ]
+   ],
+   "cond": "I/O to GND, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to about 5.1 V once it triggers: do not put it on a line held above 5.1 V."
+ ]
+}

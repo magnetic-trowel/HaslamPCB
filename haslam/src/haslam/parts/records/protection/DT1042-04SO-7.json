@@ -1,0 +1,372 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DT1042-04SO-7",
+ "manufacturer": "Diodes Inc.",
+ "class": "protection",
+ "status": "research record",
+ "summary": "DT1042-04SO-7: four-line 0.65 pF ESD protector with supply clamp; stand-off 5 V, clamps at 7.7 V typical at 6 A (8/20 us pulse), 0.65 pF.",
+ "family": "Diodes DT1042-04SO, steering diodes with snapback supply clamp",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1bedc69ec4d1802adad671de5122e5e5.pdf?productCode=C460064",
+   "revision": "DS36292 Rev. 2 - 2, September 2013 (advance information)",
+   "retrieved": "2026-12-24",
+   "sha256": "ec6bdb2990e6511d164c8e6a4ae53a162cd2cb6fff2dedb953da66d8c302b514"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (Diodes SOT26)",
+  "body_mm": [
+   3.0,
+   1.6,
+   1.3
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    2,
+    -1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    5,
+    1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": pads 0.80 x 0.55 mm, pitch 0.95, rows 2.40 mm apart, 3.20 mm over both; body typical, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "VCC",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "VCC to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.2,
+   "cond": "1 mA, VCC to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "5 V, any I/O to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_supply_uA": {
+   "max": 1.0,
+   "cond": "5 V, VCC to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "15 mA, VSS to VCC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.015,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.65,
+   "max": 0.8,
+   "cond": "I/O to VSS, 2.5 V, VCC = 5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.25,
+   "cond": "100 ns TLP, 10 A, I/O to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_supply_ohm": {
+   "typ": 0.1,
+   "cond": "100 ns TLP, 10 A, VCC to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_tlp_10A_V": {
+   "typ": 9.0,
+   "cond": "10 A, 100 ns transmission line pulse, I/O to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_supply_8_20us_V": {
+   "typ": 6.3,
+   "cond": "9 A, 8/20 us, VCC to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_supply_tlp_10A_V": {
+   "typ": 6.8,
+   "cond": "10 A, 100 ns transmission line pulse, VCC to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.0,
+   "cond": "8/20 us, I/O to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 55.0,
+   "cond": "8/20 us, I/O to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 417.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vclamp_V": {
+   "typ": 7.7,
+   "cond": "8/20 us pulse, I/O to VSS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 9.0
+  },
+  "vclamp_at_A": {
+   "typ": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     6.35
+    ],
+    [
+     2.0,
+     6.76
+    ],
+    [
+     4.0,
+     7.27
+    ],
+    [
+     6.0,
+     7.75
+    ]
+   ],
+   "cond": "8/20 us pulse, I/O to VSS, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.4,
+     1.12
+    ],
+    [
+     2.0,
+     1.54
+    ],
+    [
+     4.0,
+     2.05
+    ],
+    [
+     6.7,
+     2.75
+    ]
+   ],
+   "cond": "8/20 us pulse, VSS to I/O, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     1.0,
+     0.57
+    ],
+    [
+     2.5,
+     0.55
+    ],
+    [
+     4.0,
+     0.57
+    ],
+    [
+     5.0,
+     0.6
+    ]
+   ],
+   "cond": "I/O to VSS, 1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the operating temperature is given (-55 to 85 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The supply clamp snaps back: Figure 2 draws a trigger voltage of 9 V and a holding voltage of 6.4 V.",
+  "The printed pin numbers of the top view: 1 I/O1, 2 VSS, 3 I/O2, 4 I/O3, 5 VCC, 6 I/O4.",
+  "cj_pF: the figure reads 0.55 pF at 2.5 V, the table 0.65 pF typical. Both are kept."
+ ]
+}

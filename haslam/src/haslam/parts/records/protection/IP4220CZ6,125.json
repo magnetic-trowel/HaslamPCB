@@ -1,0 +1,236 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IP4220CZ6,125",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "IP4220CZ6,125: four-line 1 pF ESD protector with supply clamp for two USB 2.0 ports; stand-off 5.5 V, clamping voltage not given, 1 pF.",
+ "family": "Nexperia IP4220CZ6, rail-to-rail ESD protection diodes with supply clamp",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a9b6a270db37df6b556ef142910cc370.pdf?productCode=C282546",
+   "revision": "IP4220CZ6, Rev. 5, 8 July 2011",
+   "retrieved": "2026-12-24",
+   "sha256": "caea27cb6462a91556df8086d908f806021444b6ccd01b633319258200768715"
+  }
+ ],
+ "package": {
+  "name": "SOT457 (SC-74, TSOP6, Nexperia)",
+  "body_mm": [
+   2.9,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    2,
+    -1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    5,
+    1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ],
+  "loc": "Reflow soldering footprint SOT457: solder lands 0.8 x 0.55 mm, pitch 0.95, rows 2.4 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "VCC",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "input voltage rating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 9.0,
+   "cond": "1 mA, pin 5 to pin 2",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "3 V, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.7,
+   "cond": "current not given",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.0,
+   "cond": "I/O to GND, 0 V, VP = 3 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_supply_pF": {
+   "typ": 40.0,
+   "cond": "pin 5 to pin 2, VP = 3 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "vclamp_V",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "vclamp_at_A",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet draws none."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 85 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

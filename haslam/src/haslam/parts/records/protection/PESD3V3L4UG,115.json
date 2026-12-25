@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PESD3V3L4UG,115",
+ "manufacturer": "Nexperia",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PESD3V3L4UG,115: four-line 3.3 V common-anode low-capacitance ESD protection array in SOT353; stand-off 3.3 V, clamps at 12 V max at 3 A (8/20 us pulse), 22 pF.",
+ "family": "Nexperia PESDxL4, low capacitance quadruple ESD protection diode array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b8d37b7c96ce44d37651c5ba42c8c22d.pdf?productCode=C70500",
+   "revision": "PESDxL4UF; PESDxL4UG; PESDxL4UW, Rev. 04, 28 February 2008",
+   "retrieved": "2026-12-24",
+   "sha256": "62d2166079ebe42ac5d37b1fe704abde1a59b5a1c74d48daf50dc9682bcf036a"
+  }
+ ],
+ "package": {
+  "name": "SOT353 (SC-88A, Nexperia)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.9,
+    -0.75,
+    0.6,
+    0.6
+   ],
+   [
+    2,
+    -0.9,
+    0,
+    0.6,
+    0.4
+   ],
+   [
+    3,
+    -0.9,
+    0.75,
+    0.6,
+    0.6
+   ],
+   [
+    4,
+    0.9,
+    0.75,
+    0.6,
+    0.6
+   ],
+   [
+    5,
+    0.9,
+    -0.75,
+    0.6,
+    0.6
+   ]
+  ],
+  "loc": "p. 13 Fig. 14 reflow footprint: solder lands 0.6 x 0.6 mm (pin 2: 0.6 x 0.4 mm), 2.40 mm over both rows, 1.20 mm between them, 2.10 mm over pins 1 and 3; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ],
+   [
+    "avalanche",
+    "3",
+    "2"
+   ],
+   [
+    "avalanche",
+    "4",
+    "2"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "5"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.32,
+   "typ": 5.6,
+   "max": 5.88,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.075,
+   "max": 0.3,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 22.0,
+   "max": 28.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rdif_1mA_ohm": {
+   "max": 200.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 30.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 8.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 12.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     8.0
+    ],
+    [
+     3.0,
+     12.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     22.07
+    ],
+    [
+     0.09792,
+     21.16
+    ],
+    [
+     0.2982,
+     19.74
+    ],
+    [
+     0.4986,
+     18.66
+    ],
+    [
+     0.6027,
+     18.19
+    ],
+    [
+     0.8029,
+     17.4
+    ],
+    [
+     1.099,
+     16.45
+    ],
+    [
+     1.5,
+     15.47
+    ],
+    [
+     1.8,
+     14.87
+    ],
+    [
+     2.201,
+     14.22
+    ],
+    [
+     2.601,
+     13.66
+    ],
+    [
+     3.002,
+     13.19
+    ],
+    [
+     3.903,
+     12.35
+    ],
+    [
+     5.005,
+     11.57
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "The table gives the differential resistance at a DC current only; the slope of vclamp_vs_ipp gives the resistance under a pulse."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}
