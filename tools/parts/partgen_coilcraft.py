@@ -35,8 +35,9 @@ import _haslam  # noqa: F401
 import figpanels
 import figvec
 from figcurves import thin
-from figpanels import dense,refuse_far,sparse
+from figpanels import dense,fill,refuse_far,sparse
 from haslam.parts import library as partlib
+from ratings import define
 from partgen_coilcraft_series import SERIES
 
 FAR = 0.12           # largest difference between curve and table drop at a table current that is taken without an entry in `accept`
@@ -456,10 +457,10 @@ def package(series,cfg,base,sibling):
         return p
     L,W,H = own['body']
     case = re.search(r'\d{4}',base)[0]
-    out = dict(name=f"{case} ({L:g} x {W:g} mm, {base.split('-')[0]})",body_mm=[L,W,H],pins=own.get('pins',{'1':'winding start (short lead, marked by the top bar; connect the high dv/dt node here)','2':'winding end'}))
+    out = dict(name=f"{case} ({max(L,W):g} x {min(L,W):g} mm, {base.split('-')[0]})",body_mm=[*sorted((L,W),reverse=True),H],pins=own.get('pins',{'1':'winding start (short lead, marked by the top bar; connect the high dv/dt node here)','2':'winding end'}))
     if any(k in own for k in ('pads','rects','lands')):
         out['lands_mm'] = lands(own)
-    out['src'],out['loc'] = 'ds',own['loc']
+    out['src'],out['loc'] = 'ds',own['loc']+('; body_mm puts the longer side first' if L<W else '')
     return out
 
 
@@ -502,7 +503,9 @@ class Series:
         head = base.split('-')[0]
         for stem in sorted(self.siblings):
             if stem.startswith(head+'-') and stem!=self.mpn(base):
-                return partlib.load(self.siblings[stem])
+                got = partlib.load(self.siblings[stem])
+                if not got['family'].startswith('Coilcraft '):          # finished by hand; this generator's own records take their package from it
+                    return got
 
     def mine(self,base,got):
         """The curves of this value that are this part's: a sheet for two sizes prints the size in a panel when both have the value; without it nothing is assigned."""
@@ -569,6 +572,11 @@ class Series:
         mass = F['mass_by_head'].get(head) or F.get('mass')
         if mass:
             P['mass_g'] = dict(dict(typ=mass[0]) if mass[0]==mass[1] else dict(min=mass[0],max=mass[1]),cond=f"{head if head in F['mass_by_head'] else self.name} series range",src='ds',loc=f'Doc {doc} "Weight"')
+        own = next((p for rx,p in cfg.get('package',{}).items() if re.match(rx,base)),None)
+        thick = dict(own['thick'],src='ds',loc=f'Doc {doc}-2 (p. 2) side view') if own and 'thick' in own else None if own else self.sibling(base)['params'].get('body_thickness_mm')
+        if thick:
+            P['body_thickness_mm'] = thick
+        define(P,drop=last,rise=rises[-1] if rises else None)
         C = {}
         self.current_curve(base,r,L,P,C,gaps,notes,where,note,tol)
         C['inductance_drop_vs_current'] = dict(x='current_A',y='drop_fraction',points=[[0,0]]+[[i,d/100] for i,d in knots(r,drops)],cond='25 °C, DC; drop relative to the zero-current inductance',src='ds',
@@ -584,7 +592,6 @@ class Series:
         gaps.append(dict(key='inductance_vs_current_other_temperatures',reason=f'Doc {doc} gives the saturation data at 25 °C only; {'its temperature derating is on a web page that answers automated requests with HTTP 403' if F['derating'] else 'no temperature derating is published in it'}.'))
         gaps.append(dict(key='dcr_temperature_coefficient',reason=f'Not published in Doc {doc}.'))
         pk = package(self.name,cfg,base,self.sibling(base))
-        own = next((p for rx,p in cfg.get('package',{}).items() if re.match(rx,base)),None)
         if own:
             absent = drawn(self.pdf,None,own.get('printed',[*own['body'],*own.get('pads',())]))
             if absent and not cfg.get('outline_drawing'):
@@ -683,7 +690,9 @@ class Series:
         if 'log' in (fig['x'],fig['y']):            # thin() works in the figure's own axes; the record is read by straight lines
             pts = sparse(raw,(lambda y:.4*share*y) if share else lambda y:.0012*y1*k)
         pts = [[sig(x),sig(y)] for x,y in pts]
-        refuse_far(pts,raw,(lambda y:share*y) if share else lambda y:full,f'{base} inductance_vs_current')
+        limit = (lambda y:share*y) if share else lambda y:full
+        pts = fill(pts,raw,limit,lambda x,y:[sig(x),sig(y)])
+        refuse_far(pts,raw,limit,f'{base} inductance_vs_current')
         cond = '25 °C, DC bias, typical vendor curve'
         C['inductance_vs_current'] = dict(x='current_A',y='inductance_uH',points=pts,cond=cond,src='ds',loc=loc,method='digitized',uncertainty=say)
         words = [f"{d} % at {a:.4g} A (table {i:g} A)" if a else f"{d} % not reached (table {i:g} A)" for d,i,a,_ in checks]
@@ -711,6 +720,7 @@ class Series:
             curve = [(x,y*k) for x,y in monotone(curve)]
             raw = dense(curve,fig['x']=='log',fig['y']=='log')
             pts = [[sig(x),sig(y)] for x,y in sparse(raw,lambda y:.005*y)]
+            pts = fill(pts,raw,lambda y:.01*y,lambda x,y:[sig(x),sig(y)])
             refuse_far(pts,raw,lambda y:.01*y,f'{base} inductance_vs_frequency')
             x0,x1,y0,y1 = fig['limits']
             loc = f"Doc {doc}, p. {fig['page']}, \"L vs Frequency\", curve labelled {name:g} {self.unit}; axes {fig['x']} {x0:.3g}-{x1:.4g} MHz, {fig['y']} {max(y0,0):.3g}-{y1:.4g} {self.unit}"
@@ -728,7 +738,7 @@ class Series:
             fig,curve = got[0]
             curve = [(x,y) for x,y in monotone(curve) if y>0]
             raw = dense(curve,fig['x']=='log',fig['y']=='log')
-            pts = sparse(raw,lambda y:.0015*fig['limits'][3])
+            pts = fill(sparse(raw,lambda y:.0015*fig['limits'][3]),raw,lambda y:.004*fig['limits'][3])
             res = max(fig['ax']['res'],fig['ay']['res'])
             C['esr_vs_frequency_figure'] = dict(x='frequency_MHz',y='resistance_ohm',points=[[sig(x),sig(max(y,0))] for x,y in pts],cond='0 Adc, small signal, 25 °C; typical vendor curve',src='ds',
                 loc=f"Doc {doc}, p. {fig['page']}, \"ESR vs Frequency\", curve labelled {name:g} {self.unit}; axes {fig['x']} {fig['limits'][0]:.3g}-{fig['limits'][1]:.4g} MHz, linear 0-{fig['limits'][3]:.4g} ohm",method='digitized',

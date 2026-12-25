@@ -4,7 +4,7 @@
  "manufacturer": "Bourns",
  "class": "inductor",
  "status": "research record",
- "summary": "2.2 µH ±20 % semi-shielded ferrite drum power inductor (SRN5040TA), 4.95 × 4.95 × 3.9 mm, DCR 21 mΩ ±20 % at 25 °C, Isat 5.7 A at 30 % drop, Irms 3.8 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "summary": "2.2 µH ±20 % semi-shielded ferrite drum power inductor (SRN5040TA), 4.95 × 4.95 × 4.1 mm, DCR 21 mΩ ±20 % at 25 °C, Isat 5.7 A at 30 % drop, Irms 3.8 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
  "family": "Bourns SRN5040TA, semi-shielded ferrite drum, power inductor",
  "variants": [
   "SRN5040TA-2R2M (only orderable form)"
@@ -24,7 +24,7 @@
   "body_mm": [
    4.95,
    4.95,
-   3.9
+   4.1
   ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Product Dimensions: 4.95 ±0.2 × 4.95 ±0.2 mm, height 3.9 ±0.2 mm for R60M to 100M and 3.8 ±0.2 mm for 150M to 101K (body_mm holds nominal values); Recommended Layout: two 1.5 × 4.2 mm pads, 2.1 mm gap (centres 3.6 mm apart)"
+  "loc": "p. 1 Product Dimensions: 4.95 ±0.2 × 4.95 ±0.2 mm, height 3.9 ±0.2 mm for R60M to 100M and 3.8 ±0.2 mm for 150M to 101K (body_mm: length and width nominal, height maximum); Recommended Layout: two 1.5 × 4.2 mm pads, 2.1 mm gap (centres 3.6 mm apart)"
  },
  "params": {
   "inductance_uH": {
@@ -133,6 +133,26 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "body_thickness_mm": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "height 3.9 ±0.2 mm",
+   "src": "ds",
+   "loc": "p. 1 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-2R2M, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5040TA-2R2M, Irms column"
   }
  },
  "curves": {

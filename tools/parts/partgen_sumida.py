@@ -19,6 +19,7 @@ from pathlib import Path
 
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
+from ratings import define
 
 URL = {'CDRH8D43':'https://rcscomponents.kiev.ua/datasheets/CDRH8D43.pdf','CDRH104R':'https://www.rcscomponents.kiev.ua/datasheets/CDRH104R.pdf'}
 NUM = r'[\d.]+m?'
@@ -85,6 +86,7 @@ def record(typ,name,r,source,page):
     P[f"irms_{ser['irms_dT']}K_rise_A"] = q(dict(typ=r['irms']),'Temperature Rise current',cond=f"{ser['irms_dT']} °C rise at Ta = 20 °C; test board not stated")
     if hp:
         P['isat_100C_A'] = q(dict(typ=r['isat'][1]),'Saturation Current (at 100 °C)',cond=f"DC current at which the inductance decreases to {100-drop} % of its nominal value, at 100 °C")
+    define(P,drop=drop,rise=ser['irms_dT'],of='nominal')
     w,dp = cfg['body']
     pk = dict(name=f"{typ[4:]} ({w:g} x {dp:g} mm, {typ})",body_mm=[w,dp,ser['h']],
               pins={'1':"winding terminal (pin numbering is this record's convention)",'2':'winding terminal'},src='ds',loc=cfg['dimloc'])

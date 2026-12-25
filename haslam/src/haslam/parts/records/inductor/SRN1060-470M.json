@@ -4,7 +4,7 @@
  "manufacturer": "Bourns",
  "class": "inductor",
  "status": "research record",
- "summary": "47 µH ±20 % semi-shielded ferrite drum power inductor (SRN1060), 9.8 × 10 × 6 mm, DCR max 110 mΩ at 25 °C, Isat 2.3 A at 30 % drop, Irms 2.5 A at 40 °C rise; table values only.",
+ "summary": "47 µH ±20 % semi-shielded ferrite drum power inductor (SRN1060), 10 × 9.8 × 6 mm, DCR max 110 mΩ at 25 °C, Isat 2.3 A at 30 % drop, Irms 2.5 A at 40 °C rise; table values only.",
  "family": "Bourns SRN1060, semi-shielded ferrite drum, power inductor",
  "variants": [
   "SRN1060-470M (only orderable form)"
@@ -20,10 +20,10 @@
   }
  ],
  "package": {
-  "name": "1060 (9.8 x 10 mm, SRN1060)",
+  "name": "1060 (10 x 9.8 mm, SRN1060)",
   "body_mm": [
-   9.8,
    10.0,
+   9.8,
    6.0
   ],
   "pins": {
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Product Dimensions: 9.8 ±0.3 × 10.0 ±0.3 mm, height 6.0 mm max (body_mm: length and width nominal, height maximum); Recommended Layout: two 3.0 × 10.2 mm (ref.) pads, 4.1 mm (ref.) gap (centres 7.1 mm apart)"
+  "loc": "p. 1 Product Dimensions: 9.8 ±0.3 × 10.0 ±0.3 mm, height 6.0 mm max (body_mm: length and width nominal, longer side first, height maximum); Recommended Layout: two 3.0 × 10.2 mm (ref.) pads, 4.1 mm (ref.) gap (centres 7.1 mm apart)"
  },
  "params": {
   "inductance_uH": {
@@ -130,6 +130,18 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-470M, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN1060-470M, Irms column"
   }
  },
  "curves": {

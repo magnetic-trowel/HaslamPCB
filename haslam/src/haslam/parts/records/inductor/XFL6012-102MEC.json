@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "1 µH ±20 % shielded composite-core power inductor (XFL6012), 6.36 × 6.56 × 1.2 mm, DCR 21.9/25.2 mOhm typ/max at 25 °C, Isat 3.5/6.3/8 A at 10/20/30 % drop, Irms 6/8 A at 20/40 °C rise, SRF 52 MHz; 20 V; AEC-Q200.",
+ "summary": "1 µH ±20 % shielded composite-core power inductor (XFL6012), 6.56 × 6.36 × 1.2 mm, DCR 21.9/25.2 mOhm typ/max at 25 °C, Isat 3.5/6.3/8 A at 10/20/30 % drop, Irms 6/8 A at 20/40 °C rise, SRF 52 MHz; 20 V; AEC-Q200.",
  "family": "Coilcraft XFL6012, shielded, composite core, power inductor",
  "variants": [
   "XFL6012-102MEC (7-inch reel)",
@@ -21,10 +21,10 @@
   }
  ],
  "package": {
-  "name": "6012 (6.36 x 6.56 mm, XFL6012)",
+  "name": "6012 (6.56 x 6.36 mm, XFL6012)",
   "body_mm": [
-   6.36,
    6.56,
+   6.36,
    1.2
   ],
   "pins": {
@@ -48,7 +48,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.43 × 5.5 mm, 4.04 mm centre to centre; body 6.36 mm along the terminal axis × 6.56 mm (nominal), height 1.2 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.43 × 5.5 mm, 4.04 mm centre to centre; body 6.36 mm along the terminal axis × 6.56 mm (nominal), height 1.2 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -164,6 +164,18 @@
    "src": "ds",
    "loc": "Doc 980 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 980-1 (p. 1) electrical table, row XFL6012-102ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 980-1 (p. 1) electrical table, row XFL6012-102ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 1.043,
    "cond": "25 °C, typical curve at 0 A",
@@ -209,6 +221,10 @@
     [
      3.382,
      0.9568
+    ],
+    [
+     5.156,
+     0.8849
     ],
     [
      7.519,

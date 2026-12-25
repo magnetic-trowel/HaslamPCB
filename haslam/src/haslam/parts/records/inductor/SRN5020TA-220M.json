@@ -4,7 +4,7 @@
  "manufacturer": "Bourns",
  "class": "inductor",
  "status": "research record",
- "summary": "22 µH ±20 % semi-shielded ferrite drum power inductor (SRN5020TA), 5 × 5 × 1.8 mm, DCR 225 mΩ ±20 % at 25 °C, Isat 1.1 A at 30 % drop, Irms 1.1 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "summary": "22 µH ±20 % semi-shielded ferrite drum power inductor (SRN5020TA), 5 × 5 × 2.1 mm, DCR 225 mΩ ±20 % at 25 °C, Isat 1.1 A at 30 % drop, Irms 1.1 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
  "family": "Bourns SRN5020TA, semi-shielded ferrite drum, power inductor",
  "variants": [
   "SRN5020TA-220M (only orderable form)"
@@ -24,7 +24,7 @@
   "body_mm": [
    5.0,
    5.0,
-   1.8
+   2.1
   ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Product Dimensions: 5.0 ±0.2 × 5.0 ±0.2 mm, height 1.8 ±0.2 mm (body_mm holds nominal values; note 1: without the termination, add 0.1 mm for the maximum overall size); Recommended Layout: two 1.5 × 4.7 mm pads, 2.1 mm gap (centres 3.6 mm apart)"
+  "loc": "p. 1 Product Dimensions: 5.0 ±0.2 × 5.0 ±0.2 mm, height 1.8 ±0.2 mm (note 1: without the termination, add 0.1 mm for the maximum overall size; body_mm: length and width nominal, height maximum including the termination); Recommended Layout: two 1.5 × 4.7 mm pads, 2.1 mm gap (centres 3.6 mm apart)"
  },
  "params": {
   "inductance_uH": {
@@ -133,6 +133,26 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "body_thickness_mm": {
+   "min": 1.6,
+   "typ": 1.8,
+   "max": 2.1,
+   "cond": "height 1.8 ±0.2 mm; the maximum adds the 0.1 mm of note 1 for the termination",
+   "src": "ds",
+   "loc": "p. 1 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-220M, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-220M, Irms column"
   }
  },
  "curves": {

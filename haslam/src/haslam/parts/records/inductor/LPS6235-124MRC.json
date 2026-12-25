@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "120 µH ±20 % shielded ferrite power inductor (LPS6235), 6 × 6 × 3.5 mm, DCR 435 mOhm max at 25 °C, Isat 0.44/0.48/0.51 A at 10/20/30 % drop, Irms 0.6/0.8 A at 20/40 °C rise, SRF 8.3 MHz; 400 V; AEC-Q200.",
+ "summary": "120 µH ±20 % shielded ferrite power inductor (LPS6235), 6 × 6 × 3.63 mm, DCR 435 mOhm max at 25 °C, Isat 0.44/0.48/0.51 A at 10/20/30 % drop, Irms 0.6/0.8 A at 20/40 °C rise, SRF 8.3 MHz; 400 V; AEC-Q200.",
  "family": "Coilcraft LPS6235, shielded, ferrite core, power inductor",
  "variants": [
   "LPS6235-124MRC (7-inch reel)",
@@ -33,7 +33,7 @@
   "body_mm": [
    6.0,
    6.0,
-   3.5
+   3.63
   ],
   "pins": {
    "1": "winding terminal",
@@ -84,7 +84,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "Doc 587-2 (p. 2) mechanical drawing and Recommended Land Pattern. Each pad is a bracket-shaped polygon opening towards the centre, both pads inside a 6.60 × 6.60 mm octagon: inner spine faces 4.25 mm apart, arm tips 2.00 mm apart, arm outer corners 4.20 mm apart, outer straight edge 4.25 mm long, arm inner edges 4.20 mm apart, inner spine face 1.80 mm long. lands_mm approximates each pad by three rectangles from those dimensions (spine 1.175 × 4.25 mm, two arms 1.125 × 1.20 mm); the 45-degree chamfers are not represented (notes give the polygon). Body 6.00 ±0.076 mm square (case without terminations; add 0.13 mm for them), height 3.50 mm max"
+  "loc": "Doc 587-2 (p. 2) mechanical drawing and Recommended Land Pattern. Each pad is a bracket-shaped polygon opening towards the centre, both pads inside a 6.60 × 6.60 mm octagon: inner spine faces 4.25 mm apart, arm tips 2.00 mm apart, arm outer corners 4.20 mm apart, outer straight edge 4.25 mm long, arm inner edges 4.20 mm apart, inner spine face 1.80 mm long. lands_mm approximates each pad by three rectangles from those dimensions (spine 1.175 × 4.25 mm, two arms 1.125 × 1.20 mm); the 45-degree chamfers are not represented (notes give the polygon). Body 6.00 ±0.076 mm square (case without terminations; add 0.13 mm for them), height 3.50 mm max; body_mm holds the maximum height including the terminations"
  },
  "params": {
   "inductance_uH": {
@@ -198,6 +198,24 @@
    "cond": "LPS6235 series range",
    "src": "ds",
    "loc": "Doc 587 \"Weight\""
+  },
+  "body_thickness_mm": {
+   "max": 3.63,
+   "cond": "case 3.50 mm maximum; the maximum adds the 0.13 mm the sheet gives for the terminations",
+   "src": "ds",
+   "loc": "p. 2 side view and its footnote"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-124MR_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 587-1 (p. 1) electrical table, row LPS6235-124MR_, Irms 40 °C rise; note 6"
   },
   "srf_model_MHz": {
    "typ": 8.253,

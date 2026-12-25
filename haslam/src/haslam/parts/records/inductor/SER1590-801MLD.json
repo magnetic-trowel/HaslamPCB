@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "0.8 µH ±20 % shielded ferrite power inductor (SER1590), 15.75 × 16.26 × 10.16 mm, DCR 0.87/0.94 mOhm typ/max at 25 °C, Isat 25/26/27 A at 10/20/30 % drop, Irms 27 A at 40 °C rise, SRF 123 MHz; AEC-Q200.",
+ "summary": "0.8 µH ±20 % shielded ferrite power inductor (SER1590), 16.26 × 15.75 × 10.16 mm, DCR 0.87/0.94 mOhm typ/max at 25 °C, Isat 25/26/27 A at 10/20/30 % drop, Irms 27 A at 40 °C rise, SRF 123 MHz; AEC-Q200.",
  "family": "Coilcraft SER1590, shielded, ferrite core, power inductor",
  "variants": [
   "SER1590-801MLD (13-inch reel)"
@@ -20,10 +20,10 @@
   }
  ],
  "package": {
-  "name": "1590 (15.75 x 16.26 mm, SER1590)",
+  "name": "1590 (16.26 x 15.75 mm, SER1590)",
   "body_mm": [
-   15.75,
    16.26,
+   15.75,
    10.16
   ],
   "pins": {
@@ -55,7 +55,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 3.81 × 4.06 mm with 4.57 mm between them, inner edges 5.08 mm from the centre line of the body; pad 3 6.35 × 3.81 mm on the other side, inner edge 3.81 mm from it. Origin on that centre line. Body 15.75 × 16.26 mm max including the leads, height 10.16 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 3.81 × 4.06 mm with 4.57 mm between them, inner edges 5.08 mm from the centre line of the body; pad 3 6.35 × 3.81 mm on the other side, inner edge 3.81 mm from it. Origin on that centre line. Body 15.75 × 16.26 mm max including the leads, height 10.16 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -158,6 +158,18 @@
    "cond": "SER1590 series range",
    "src": "ds",
    "loc": "Doc 289 \"Weight\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 289-1 (p. 1) electrical table, row SER1590-801ML_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 289-1 (p. 1) electrical table, row SER1590-801ML_, Irms 40 °C rise; note 6"
   },
   "inductance_zero_current_figure_uH": {
    "typ": 0.7965,

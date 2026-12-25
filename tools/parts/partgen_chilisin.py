@@ -22,6 +22,7 @@ from pathlib import Path
 
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
+from ratings import define
 import figpanels
 import figvec
 from bourns_figures import attach,even_axis
@@ -137,6 +138,7 @@ def record(mpn,r,dims,source,fig=None):
     loc = f"p. {r.get('page','?')} electrical table of {series}, row {mpn}"
     q = lambda v,col,**k: dict(v,src='ds',loc=loc+f', {col} column',**k)
     A,B,C = d['A'],d['B'],d['C']
+    top = round(C+float(d['Ctol'] or 0),3)              # the largest height the table allows
     length = f" ±{d['Btol']} (under the header 'B Max')" if d['Btol'] else ' max'
     tall = f" ±{d['Ctol']} (under the header 'C Max')" if d['Ctol'] else ' max'
     P = dict(
@@ -151,11 +153,14 @@ def record(mpn,r,dims,source,fig=None):
         irms_40K_rise_A=q(dict(typ=r['irms']),'Irms (A) Typ.',cond='typical, 40 °C rise from 25 °C ambient; test board not stated'),
         temperature_max_C=dict(min=-55,max=125,cond='operating temperature including self-temperature rise',src='ds',loc='table notes, Operating temperature range'),
         voltage_max_V=dict(max=30,cond='absolute maximum voltage, DC',src='ds',loc='table notes, "Absolute maximum voltage 30VDC"'))
-    pk = dict(name=f"{r['size']} ({B:g} x {A:g} mm, {series})",body_mm=[B,A,C],
+    if d['Ctol']:
+        P['body_thickness_mm'] = dict(min=round(C-float(d['Ctol']),3),typ=C,max=top,cond=f"C {C:g} ±{d['Ctol']} mm, printed under the header 'C Max'",src='ds',loc=f"p. 1 Shape and Dimensions, type {r['size']}")
+    define(P,drop=30,rise=40)                           # notes under every electrical table
+    pk = dict(name=f"{r['size']} ({B:g} x {A:g} mm, {series})",body_mm=[B,A,top],
         pins={'1':"winding terminal (not polarity marked; pin numbering is this record's convention)",'2':'winding terminal'},
         lands_mm=[[1,-d['pB']/2,0,d['pC'],d['pA']],[2,d['pB']/2,0,d['pC'],d['pA']]],src='ds',
         loc=(f"p. 1 Shape and Dimensions, type {r['size']}: B {B:g}{length} (length along the terminals) × A {A:g}"+(f" ±{d['Atol']}" if d['Atol'] else '')+f" mm, C {C:g}{tall} (height); body_mm holds A nominal, B "
-             f"{'nominal' if d['Btol'] else 'maximum'} and C {'nominal' if d['Ctol'] else 'maximum'}; "
+             f"{'nominal' if d['Btol'] else 'maximum'} and the maximum height; "
              f"Recommended Pattern: A {d['pA']:g} (pad length across the terminal axis) × C {d['pC']:g} (pad width) mm, B {d['pB']:g} mm read as the pad centre distance from the drawing"))
     isat = r['isat']
     why = r['why_not']
@@ -170,14 +175,14 @@ def record(mpn,r,dims,source,fig=None):
             dict(key='irms_20K_rise_A',reason='Only the 40 °C rise is tabulated; the curve of this value could not be told apart in the temperature-rise chart, or is not drawn.')]
     odd = [f'{n} {v:g} ±{t} mm under the header "{n} Max"' for n,v,t in (('B',B,d['Btol']),('C',C,d['Ctol'])) if t]
     rec = dict(schema=partlib.SCHEMA,mpn=mpn,manufacturer='Chilisin',**{'class':'inductor'},status='research record',
-        summary=f"{r['L']:g} µH ±{r['tol']} % molded magnetically shielded power choke ({series}), {B:g} × {A:g} × {C:g} mm, DCR max {r['rdc']:g} mΩ, Isat {isat:g} A typ at 30 % drop, Irms {r['irms']:g} A typ at 40 °C rise; table values only.",
+        summary=f"{r['L']:g} µH ±{r['tol']} % molded magnetically shielded power choke ({series}), {B:g} × {A:g} × {top:g} mm, DCR max {r['rdc']:g} mΩ, Isat {isat:g} A typ at 30 % drop, Irms {r['irms']:g} A typ at 40 °C rise; table values only.",
         family=f"Chilisin {series}, molded magnetically shielded power choke ('Molding Power Choke')",
         variants=[f"{mpn} (the suffix after the tolerance code is the 'Material' field of the ordering code, which the catalogue does not decode)"],sources=[source],package=pk,params=P,curves=C_,models=[],gaps=gaps,
         notes=['Isat and Irms are typical values (column headers "Typ."); RDC is a maximum. Test conditions are one note block per size table: the notes are the same on every size.',
                "Pin numbers are this record's convention; the catalogue drawing shows no start-of-winding mark.",
                'Table values only.'])
     if odd:
-        rec['ambiguities'] = [dict(kind='document',keys=[],says='package.body_mm: the dimension table prints '+' and '.join(odd)+'.',used='body_mm holds the printed number; the largest size is the number plus its tolerance')]
+        rec['ambiguities'] = [dict(kind='document',keys=[],says='package.body_mm: the dimension table prints '+' and '.join(odd)+'.',used='body_mm holds B as printed, and the height with its tolerance added: the larger reading')]
     if fig:
         attach(rec,fig,isat,30,r['irms'])
     return rec

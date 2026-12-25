@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "33 µH ±10 % shielded ferrite power inductor (SER2918H), 27.9 × 27.94 × 17.78 mm, DCR 2.6/2.86 mOhm typ/max at 25 °C, Isat 7/8.7/9.6 A at 10/20/30 % drop, Irms 20/28 A at 20/40 °C rise, SRF 10 MHz; AEC-Q200.",
+ "summary": "33 µH ±10 % shielded ferrite power inductor (SER2918H), 27.94 × 27.9 × 17.78 mm, DCR 2.6/2.86 mOhm typ/max at 25 °C, Isat 7/8.7/9.6 A at 10/20/30 % drop, Irms 20/28 A at 20/40 °C rise, SRF 10 MHz; AEC-Q200.",
  "family": "Coilcraft SER2918H, shielded, ferrite core, power inductor",
  "variants": [
   "SER2918H-333KL"
@@ -20,10 +20,10 @@
   }
  ],
  "package": {
-  "name": "2918 (27.9 x 27.94 mm, SER2918H)",
+  "name": "2918 (27.94 x 27.9 mm, SER2918H)",
   "body_mm": [
-   27.9,
    27.94,
+   27.9,
    17.78
   ],
   "pins": {
@@ -55,7 +55,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 5.33 × 5.59 mm with 4.82 mm between them, inner edges 11.56 mm from the centre line of the body; pad 3 6.35 × 5.28 mm on the other side, inner edge 5.08 mm from it. Origin on that centre line. Body 27.9 × 27.94 mm max including the leads, height 17.78 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 5.33 × 5.59 mm with 4.82 mm between them, inner edges 11.56 mm from the centre line of the body; pad 3 6.35 × 5.28 mm on the other side, inner edge 5.08 mm from it. Origin on that centre line. Body 27.9 × 27.94 mm max including the leads, height 17.78 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -163,6 +163,18 @@
    "cond": "SER2918H series range",
    "src": "ds",
    "loc": "Doc 644 \"Weight\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 644-1 (p. 1) electrical table, row SER2918H-333KL, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 644-1 (p. 1) electrical table, row SER2918H-333KL, Irms 40 °C rise; note 6"
   },
   "inductance_zero_current_figure_uH": {
    "typ": 34.12,
@@ -298,6 +310,10 @@
     [
      0.7323,
      33.23
+    ],
+    [
+     1.235,
+     34.07
     ],
     [
      2.244,

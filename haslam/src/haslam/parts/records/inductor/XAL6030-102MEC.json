@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "1 µH ±20 % shielded composite-core power inductor (XAL6030), 6.36 × 6.56 × 3.1 mm, DCR 5.62/6.18 mOhm typ/max at 25 °C, Isat 23 A at 30 % drop, Irms 13/18 A at 20/40 °C rise, SRF 50 MHz; 60 V; AEC-Q200.",
+ "summary": "1 µH ±20 % shielded composite-core power inductor (XAL6030), 6.56 × 6.36 × 3.1 mm, DCR 5.62/6.18 mOhm typ/max at 25 °C, Isat 23 A at 30 % drop, Irms 13/18 A at 20/40 °C rise, SRF 50 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL6030, shielded, composite core, power inductor",
  "variants": [
   "XAL6030-102MEC (7-inch reel)",
@@ -29,10 +29,10 @@
   }
  ],
  "package": {
-  "name": "6030 (6.36 x 6.56 mm, XAL6030)",
+  "name": "6030 (6.56 x 6.36 mm, XAL6030)",
   "body_mm": [
-   6.36,
    6.56,
+   6.36,
    3.1
   ],
   "pins": {
@@ -56,7 +56,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.43 × 5.5 mm, 4.04 mm centre to centre; body 6.36 mm along the terminal axis × 6.56 mm (nominal), height 3.1 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.43 × 5.5 mm, 4.04 mm centre to centre; body 6.36 mm along the terminal axis × 6.56 mm (nominal), height 3.1 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -160,6 +160,18 @@
    "src": "ds",
    "loc": "Doc 887 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 887-1 (p. 1) electrical table, row XAL6030-102ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 887-1 (p. 1) electrical table, row XAL6030-102ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 0.9426,
    "cond": "25 °C, typical curve at 0 A",
@@ -238,8 +250,16 @@
      0.8261
     ],
     [
+     14.64,
+     0.7907
+    ],
+    [
      16.99,
      0.7529
+    ],
+    [
+     21.03,
+     0.6828
     ],
     [
      26.31,

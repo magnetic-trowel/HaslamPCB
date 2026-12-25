@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "2.2 µH ±20 % shielded composite-core power inductor (XAL1060), 10 × 11.3 × 6 mm, DCR 4.5/4.95 mOhm typ/max at 25 °C, Isat 32 A at 30 % drop, Irms 13.9/20 A at 20/40 °C rise, SRF 25 MHz; 60 V; AEC-Q200.",
+ "summary": "2.2 µH ±20 % shielded composite-core power inductor (XAL1060), 11.3 × 10 × 6 mm, DCR 4.5/4.95 mOhm typ/max at 25 °C, Isat 32 A at 30 % drop, Irms 13.9/20 A at 20/40 °C rise, SRF 25 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL1060, shielded, composite core, power inductor",
  "variants": [
   "XAL1060-222MEC (7-inch reel)",
@@ -29,10 +29,10 @@
   }
  ],
  "package": {
-  "name": "1060 (10 x 11.3 mm, XAL1060)",
+  "name": "1060 (11.3 x 10 mm, XAL1060)",
   "body_mm": [
-   10.0,
    11.3,
+   10.0,
    6.0
   ],
   "pins": {
@@ -56,7 +56,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 2.38 × 9.0 mm, 6.65 mm centre to centre; body 10.0 mm along the terminal axis × 11.3 mm (nominal), height 6.0 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 2.38 × 9.0 mm, 6.65 mm centre to centre; body 10.0 mm along the terminal axis × 11.3 mm (nominal), height 6.0 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -160,6 +160,18 @@
    "src": "ds",
    "loc": "Doc 812 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 812-1 (p. 1) electrical table, row XAL1060-222ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 812-1 (p. 1) electrical table, row XAL1060-222ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 2.281,
    "cond": "25 °C, typical curve at 0 A",
@@ -236,6 +248,10 @@
     [
      10.4,
      2.119
+    ],
+    [
+     15.49,
+     1.99
     ],
     [
      22.45,
@@ -429,6 +445,10 @@
     [
      10.18,
      23.58
+    ],
+    [
+     10.97,
+     27.85
     ],
     [
      12.13,

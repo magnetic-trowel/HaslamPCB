@@ -20,6 +20,7 @@ from pathlib import Path
 
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
+from ratings import define
 
 SPEC = 'https://www.yageogroup.com/component-documentation/download/specsheet/'
 
@@ -76,6 +77,7 @@ def record(m,pdf):
         temperature_max_C=q(dict(min=float(m['temp'][1]),max=float(m['temp'][2])),col='Temperature Range',cond='operating range; whether self-heating is included is not stated'))
     if m['irms'][2]!='40':
         raise ValueError(f'{mpn}: rise {m["irms"][2]} K, not 40')
+    define(P,drop=20,rise=40)
     L_,W_,T_ = float(m['dl'][1]),float(m['dw'][1]),float(m['dt'][1])
     pk = dict(name=f"{size} ({L_:g} x {W_:g} mm, MPX1D{size})",body_mm=[L_,W_,T_],
               pins={'1':"winding terminal (pin numbering is this record's convention)",'2':'winding terminal'},src='ds',
@@ -99,6 +101,7 @@ def main(argv=None):
     ap.add_argument('cache')
     ap.add_argument('parts',nargs='*')
     ap.add_argument('--out',default=str(partlib.ROOT/'inductor'))
+    ap.add_argument('--again',action='store_true',help='rewrite records that exist already')
     a = ap.parse_args(argv)
     files = sorted(p for p in Path(a.cache).glob('MPX1D*.pdf'))
     failed = 0
@@ -106,7 +109,7 @@ def main(argv=None):
         if a.parts and pdf.stem not in a.parts:
             continue
         path = Path(a.out)/partlib.filename(pdf.stem)
-        if path.exists():
+        if path.exists() and not a.again:
             continue
         try:
             m,_ = parse(pdf)

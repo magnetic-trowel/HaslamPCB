@@ -4,7 +4,7 @@
  "manufacturer": "Chilisin",
  "class": "inductor",
  "status": "research record",
- "summary": "1.5 µH ±20 % molded magnetically shielded power choke (MHCI05020), 5.7 × 5.4 × 1.8 mm, DCR max 35 mΩ, Isat 6.5 A typ at 30 % drop, Irms 5.5 A typ at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "summary": "1.5 µH ±20 % molded magnetically shielded power choke (MHCI05020), 5.7 × 5.4 × 2 mm, DCR max 35 mΩ, Isat 6.5 A typ at 30 % drop, Irms 5.5 A typ at 40 °C rise; L against current and temperature rise from the sheet's figure.",
  "family": "Chilisin MHCI05020, molded magnetically shielded power choke ('Molding Power Choke')",
  "variants": [
   "MHCI05020-1R5M-R8 (the suffix after the tolerance code is the 'Material' field of the ordering code, which the catalogue does not decode)"
@@ -24,7 +24,7 @@
   "body_mm": [
    5.7,
    5.4,
-   1.8
+   2.0
   ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Shape and Dimensions, type 05020: B 5.7 ±0.2 (under the header 'B Max') (length along the terminals) × A 5.4 ±0.35 mm, C 1.8 ±0.2 (under the header 'C Max') (height); body_mm holds A nominal, B nominal and C nominal; Recommended Pattern: A 2.5 (pad length across the terminal axis) × C 1.9 (pad width) mm, B 4.1 mm read as the pad centre distance from the drawing"
+  "loc": "p. 1 Shape and Dimensions, type 05020: B 5.7 ±0.2 (under the header 'B Max') (length along the terminals) × A 5.4 ±0.35 mm, C 1.8 ±0.2 (under the header 'C Max') (height); body_mm holds A nominal, B nominal and the maximum height; Recommended Pattern: A 2.5 (pad length across the terminal axis) × C 1.9 (pad width) mm, B 4.1 mm read as the pad centre distance from the drawing"
  },
  "params": {
   "inductance_uH": {
@@ -117,6 +117,26 @@
    "cond": "absolute maximum voltage, DC",
    "src": "ds",
    "loc": "table notes, \"Absolute maximum voltage 30VDC\""
+  },
+  "body_thickness_mm": {
+   "min": 1.6,
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "C 1.8 ±0.2 mm, printed under the header 'C Max'",
+   "src": "ds",
+   "loc": "p. 1 Shape and Dimensions, type 05020"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 9 electrical table of MHCI05020, row MHCI05020-1R5M-R8, Isat (A) Typ. column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 9 electrical table of MHCI05020, row MHCI05020-1R5M-R8, Irms (A) Typ. column"
   }
  },
  "curves": {
@@ -284,7 +304,7 @@
    "kind": "document",
    "keys": [],
    "says": "package.body_mm: the dimension table prints B 5.7 ±0.2 mm under the header \"B Max\" and C 1.8 ±0.2 mm under the header \"C Max\".",
-   "used": "body_mm holds the printed number; the largest size is the number plus its tolerance"
+   "used": "body_mm holds B as printed, and the height with its tolerance added: the larger reading"
   }
  ],
  "notes": [

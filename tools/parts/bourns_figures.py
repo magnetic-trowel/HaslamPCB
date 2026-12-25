@@ -172,7 +172,9 @@ def attach(rec,fig,isat,drop,irms):
     where = fig.get('where',where)
     scale = 'vector path, axis running evenly between the frame edges; the grid lines between are drawn up to {} of the axis off, which is the accuracy taken'
     points = [[_sig(x),_sig(y)] for x,y in thin(L,fig['xtop'],fig['ytop'])]
-    figpanels.refuse_far(points,L,lambda y:fig.get('half') or max(fig['yres'],.004)*fig['ytop'],f"{rec['mpn']} inductance_vs_current")
+    limit = lambda y:fig.get('half') or max(fig['yres'],.004)*fig['ytop']
+    points = figpanels.fill(points,L,limit,lambda x,y:[_sig(x),_sig(y)])
+    figpanels.refuse_far(points,L,limit,f"{rec['mpn']} inductance_vs_current")
     ten = [(p,_down(L,p/100)) for p in (10,20,30)]
     note = f"Curve ends at {iend:.4g} A, {lend:.4g} µH ({1-lend/top:.1%} below its own 0 A value of {top:.4g} µH, which is {top/nominal-1:+.1%} from nominal)."
     note += ''.join(f' {p} % below at {i:.3g} A.' for p,i in ten if i)
@@ -206,7 +208,9 @@ def attach(rec,fig,isat,drop,irms):
         if fig.get('tsaid'):
             amb.append(dict(kind='figure',keys=['temperature_rise_vs_current'],says=f"The temperature axis of the panel prints {fig['tsaid']}: the other labels run evenly.",used='the even axis; the label is taken as a misprint'))
         few = [[_sig(x),_sig(y,3)] for x,y in thin(pts,fig['xtop'],fig['ttop'],.003)]
-        figpanels.refuse_far(few,pts,lambda y:max(fig.get('tres',0),.0075)*fig['ttop'],f"{rec['mpn']} temperature_rise_vs_current")
+        limit_T = lambda y:max(fig.get('tres',0),.0075)*fig['ttop']
+        few = figpanels.fill(few,pts,limit_T,lambda x,y:[_sig(x),_sig(y,3)])
+        figpanels.refuse_far(few,pts,limit_T,f"{rec['mpn']} temperature_rise_vs_current")
         C['temperature_rise_vs_current'] = dict(x='current_A',y='temperature_rise_K',points=few,
             cond='DC; ambient and test board not stated',src='ds',loc=fig.get('where_T') or where.replace('blue curve (left axis)','red curve (right axis)'),method='digitized',
             uncertainty=fig.get('unc_T') or f"±{_sig(max(fig['tres'],.01)*fig['ttop'],2):g} °C and ±{_sig(max(fig['xres'],.004)*fig['xtop'],2):g} A: vector path, right axis taken evenly between the frame edges",note=tn)
@@ -254,6 +258,6 @@ def core_loss(pdf,page=2):
     for f,c in zip(mhz,curves):
         raw = figpanels.dense([(10**a,10**b) for a,b in c],True,True)
         pts = figpanels.sparse(raw,lambda y:.02*y)        # the stated uncertainty is 5 %
-        out.append((f,pts))
+        out.append((f,figpanels.fill(pts,raw,lambda y:.05*y)))
     return out,dict(k=10**s[0],a=float(s[1]),b=float(s[2]),low=float(err.min()),high=float(err.max()),rms=float(np.sqrt((np.log(1+err)**2).mean())))
 

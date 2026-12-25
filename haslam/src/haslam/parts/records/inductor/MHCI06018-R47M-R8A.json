@@ -4,7 +4,7 @@
  "manufacturer": "Chilisin",
  "class": "inductor",
  "status": "research record",
- "summary": "0.47 µH ±20 % molded magnetically shielded power choke (MHCI06018), 7.3 × 6.6 × 1.6 mm, DCR max 8.4 mΩ, Isat 18 A typ at 30 % drop, Irms 11 A typ at 40 °C rise; table values only.",
+ "summary": "0.47 µH ±20 % molded magnetically shielded power choke (MHCI06018), 7.3 × 6.6 × 1.8 mm, DCR max 8.4 mΩ, Isat 18 A typ at 30 % drop, Irms 11 A typ at 40 °C rise; table values only.",
  "family": "Chilisin MHCI06018, molded magnetically shielded power choke ('Molding Power Choke')",
  "variants": [
   "MHCI06018-R47M-R8A (the suffix after the tolerance code is the 'Material' field of the ordering code, which the catalogue does not decode)"
@@ -24,7 +24,7 @@
   "body_mm": [
    7.3,
    6.6,
-   1.6
+   1.8
   ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Shape and Dimensions, type 06018: B 7.3 max (length along the terminals) × A 6.6 ±0.2 mm, C 1.6 ±0.2 (under the header 'C Max') (height); body_mm holds A nominal, B maximum and C nominal; Recommended Pattern: A 3.5 (pad length across the terminal axis) × C 2.35 (pad width) mm, B 6.05 mm read as the pad centre distance from the drawing"
+  "loc": "p. 1 Shape and Dimensions, type 06018: B 7.3 max (length along the terminals) × A 6.6 ±0.2 mm, C 1.6 ±0.2 (under the header 'C Max') (height); body_mm holds A nominal, B maximum and the maximum height; Recommended Pattern: A 3.5 (pad length across the terminal axis) × C 2.35 (pad width) mm, B 6.05 mm read as the pad centre distance from the drawing"
  },
  "params": {
   "inductance_uH": {
@@ -117,6 +117,26 @@
    "cond": "absolute maximum voltage, DC",
    "src": "ds",
    "loc": "table notes, \"Absolute maximum voltage 30VDC\""
+  },
+  "body_thickness_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "C 1.6 ±0.2 mm, printed under the header 'C Max'",
+   "src": "ds",
+   "loc": "p. 1 Shape and Dimensions, type 06018"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 14 electrical table of MHCI06018, row MHCI06018-R47M-R8A, Isat (A) Typ. column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 14 electrical table of MHCI06018, row MHCI06018-R47M-R8A, Irms (A) Typ. column"
   }
  },
  "curves": {
@@ -179,7 +199,7 @@
    "kind": "document",
    "keys": [],
    "says": "package.body_mm: the dimension table prints C 1.6 ±0.2 mm under the header \"C Max\".",
-   "used": "body_mm holds the printed number; the largest size is the number plus its tolerance"
+   "used": "body_mm holds B as printed, and the height with its tolerance added: the larger reading"
   }
  ],
  "notes": [

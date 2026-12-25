@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Shape and Dimensions, type 05018: B 5.7 ±0.2 (under the header 'B Max') (length along the terminals) × A 5.4 ±0.35 mm, C 1.8 max (height); body_mm holds A nominal, B nominal and C maximum; Recommended Pattern: A 2.5 (pad length across the terminal axis) × C 1.9 (pad width) mm, B 4.1 mm read as the pad centre distance from the drawing"
+  "loc": "p. 1 Shape and Dimensions, type 05018: B 5.7 ±0.2 (under the header 'B Max') (length along the terminals) × A 5.4 ±0.35 mm, C 1.8 max (height); body_mm holds A nominal, B nominal and the maximum height; Recommended Pattern: A 2.5 (pad length across the terminal axis) × C 1.9 (pad width) mm, B 4.1 mm read as the pad centre distance from the drawing"
  },
  "params": {
   "inductance_uH": {
@@ -117,6 +117,18 @@
    "cond": "absolute maximum voltage, DC",
    "src": "ds",
    "loc": "table notes, \"Absolute maximum voltage 30VDC\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 8 electrical table of MHCI05018, row MHCI05018-4R7M-R8A, Isat (A) Typ. column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 8 electrical table of MHCI05018, row MHCI05018-4R7M-R8A, Irms (A) Typ. column"
   }
  },
  "curves": {
@@ -149,6 +161,10 @@
     [
      1.014,
      4.284
+    ],
+    [
+     1.855,
+     4.143
     ],
     [
      3.037,
@@ -199,8 +215,24 @@
      28.0
     ],
     [
+     3.509,
+     41.2
+    ],
+    [
      4.031,
      54.4
+    ],
+    [
+     4.515,
+     73.2
+    ],
+    [
+     4.999,
+     92.0
+    ],
+    [
+     5.583,
+     115.0
     ],
     [
      5.972,
@@ -260,7 +292,7 @@
    "kind": "document",
    "keys": [],
    "says": "package.body_mm: the dimension table prints B 5.7 ±0.2 mm under the header \"B Max\".",
-   "used": "body_mm holds the printed number; the largest size is the number plus its tolerance"
+   "used": "body_mm holds B as printed, and the height with its tolerance added: the larger reading"
   }
  ],
  "notes": [

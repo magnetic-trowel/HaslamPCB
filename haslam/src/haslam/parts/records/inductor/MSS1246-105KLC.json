@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "1000 µH ±10 % shielded ferrite power inductor (MSS1246), 12 × 12 × 4.6 mm, DCR 2090/2323 mOhm typ/max at 25 °C, Isat 0.56/0.63/0.68 A at 10/20/30 % drop, Irms 0.36/0.5 A at 20/40 °C rise, SRF 2.4 MHz; AEC-Q200.",
+ "summary": "1000 µH ±10 % shielded ferrite power inductor (MSS1246), 12 × 12 × 4.8 mm, DCR 2090/2323 mOhm typ/max at 25 °C, Isat 0.56/0.63/0.68 A at 10/20/30 % drop, Irms 0.36/0.5 A at 20/40 °C rise, SRF 2.4 MHz; AEC-Q200.",
  "family": "Coilcraft MSS1246, shielded, ferrite core, power inductor",
  "variants": [
   "MSS1246-105KLC (7-inch reel)",
@@ -33,7 +33,7 @@
   "body_mm": [
    12.0,
    12.0,
-   4.6
+   4.8
   ],
   "pins": {
    "1": "winding start (short lead, indicated by the dash number of the marking; connect the high dv/dt node here for the lowest EMI)",
@@ -56,7 +56,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: two 5.5 × 4.0 mm pads on 8.5 mm centres (drawn one above the other; this record puts the terminal axis on x). Body 12.0 mm along the terminal axis × 12.0 mm (nominal), height 4.6 mm nominal"
+  "loc": "mechanical drawing and Recommended Land Pattern: two 5.5 × 4.0 mm pads on 8.5 mm centres (drawn one above the other; this record puts the terminal axis on x). Body 12.0 mm along the terminal axis × 12.0 mm (nominal), height 4.6 ±0.2 mm; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -165,6 +165,26 @@
    "cond": "MSS1246 series range",
    "src": "ds",
    "loc": "Doc 471 \"Weight\""
+  },
+  "body_thickness_mm": {
+   "min": 4.4,
+   "typ": 4.6,
+   "max": 4.8,
+   "cond": "height 4.6 ±0.2 mm",
+   "src": "ds",
+   "loc": "Doc 471-2 (p. 2) side view"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 471-2 (p. 2) electrical table, row MSS1246-105KL_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 471-2 (p. 2) electrical table, row MSS1246-105KL_, Irms 40 °C rise; note 6"
   },
   "inductance_zero_current_figure_uH": {
    "typ": 1022.0,

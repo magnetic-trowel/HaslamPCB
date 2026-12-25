@@ -23,6 +23,7 @@ from pathlib import Path
 
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
+from ratings import define
 import bourns_figures
 
 # srn6045ta columns: L uH, tolerance %, Q min, SRF MHz typ, DCR mohm (+-20 %), Irms A typ, Isat A typ
@@ -120,6 +121,7 @@ def build(series,code,sib,source,line,fig=None):
         P['dcr_mohm'].update(typ=dcr,max=dcrmax)
     else:
         P['dcr_mohm'].update(min=f(dcr*.8),typ=dcr,max=f(dcr*1.2))
+    define(P,drop=cfg['drop'],rise=40)              # p. 1 General Specifications: Rated Current, Temperature Rise
     rec['params'] = P
     C = {'inductance_drop_vs_current':sub(sib['curves']['inductance_drop_vs_current'])}
     C['inductance_drop_vs_current']['points'] = [[0.0,0.0],[isat,cfg['drop']/100]]
