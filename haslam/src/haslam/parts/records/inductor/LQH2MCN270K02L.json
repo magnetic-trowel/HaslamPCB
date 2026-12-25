@@ -201,7 +201,7 @@
    "src": "ss_z",
    "loc": "|Z| curve maximum",
    "method": "vendor-data",
-   "min": 30
+   "min": 30.0
   },
   "impedance_peak_ohm": {
    "typ": 28480.0,
@@ -225,7 +225,7 @@
    "method": "vendor-data"
   },
   "srf_model_MHz": {
-   "typ": 111.4,
+   "typ": 21.83,
    "cond": "|Z| maximum of the netlist",
    "src": "net",
    "loc": "nodal analysis of the netlist",
@@ -580,32 +580,88 @@
      3961.0
     ],
     [
+     20.4861,
+     4468.0
+    ],
+    [
      22.7551,
      5452.0
+    ],
+    [
+     24.4058,
+     6372.0
     ],
     [
      27.109,
      8402.0
     ],
     [
+     29.0756,
+     10520.0
+    ],
+    [
+     31.1847,
+     13720.0
+    ],
+    [
      32.296,
      16110.0
+    ],
+    [
+     33.4469,
+     19040.0
+    ],
+    [
+     35.8732,
+     26250.0
+    ],
+    [
+     37.1515,
+     28480.0
     ],
     [
      38.4755,
      26870.0
     ],
     [
+     41.2665,
+     19830.0
+    ],
+    [
+     42.7371,
+     16770.0
+    ],
+    [
+     44.26,
+     14150.0
+    ],
+    [
      45.8373,
      12290.0
+    ],
+    [
+     47.4707,
+     10710.0
+    ],
+    [
+     50.9143,
+     8457.0
     ],
     [
      54.6076,
      6979.0
     ],
     [
+     60.6561,
+     5438.0
+    ],
+    [
      65.0561,
      4715.0
+    ],
+    [
+     72.2619,
+     3896.0
     ],
     [
      77.5038,
@@ -618,6 +674,10 @@
     [
      110.0,
      2129.0
+    ],
+    [
+     112.59,
+     1984.0
     ],
     [
      126.957,
@@ -660,12 +720,24 @@
      269.8
     ],
     [
+     682.109,
+     257.8
+    ],
+    [
      738.967,
      274.1
     ],
     [
+     800.564,
+     265.7
+    ],
+    [
      867.296,
      239.7
+    ],
+    [
+     977.967,
+     202.0
     ],
     [
      1059.49,
@@ -688,6 +760,10 @@
      83.33
     ],
     [
+     2359.43,
+     70.96
+    ],
+    [
      2556.11,
      66.64
     ],
@@ -696,7 +772,7 @@
      62.7
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 284 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 284",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -882,11 +958,23 @@
      63.809
     ],
     [
+     33.4469,
+     64.488
+    ],
+    [
+     34.6388,
+     58.536
+    ],
+    [
+     35.8732,
+     40.371
+    ],
+    [
      37.1515,
      2.401
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 170 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 170",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -952,6 +1040,10 @@
      5248.0
     ],
     [
+     556.085,
+     5251.0
+    ],
+    [
      617.678,
      5689.0
     ],
@@ -966,6 +1058,10 @@
     [
      907.901,
      7032.0
+    ],
+    [
+     940.255,
+     6985.0
     ],
     [
      1008.46,
@@ -992,8 +1088,16 @@
      11140.0
     ],
     [
+     2031.42,
+     11170.0
+    ],
+    [
      2178.78,
      12110.0
+    ],
+    [
+     2420.1,
+     13020.0
     ],
     [
      2506.34,
@@ -1004,12 +1108,24 @@
      15190.0
     ],
     [
+     2985.9,
+     16140.0
+    ],
+    [
+     3092.31,
+     16140.0
+    ],
+    [
      3202.5,
      16960.0
     ],
     [
      3683.98,
      20050.0
+    ],
+    [
+     3951.22,
+     21870.0
     ],
     [
      4237.85,
@@ -1060,23 +1176,47 @@
      499400.0
     ],
     [
+     18443.3,
+     605800.0
+    ],
+    [
      19781.1,
      749400.0
+    ],
+    [
+     21216.1,
+     936900.0
     ],
     [
      22755.1,
      1210000.0
     ],
     [
+     24405.8,
+     1618000.0
+    ],
+    [
      25275.5,
      1916000.0
+    ],
+    [
+     26176.2,
+     2249000.0
+    ],
+    [
+     27109.0,
+     2726000.0
+    ],
+    [
+     28075.1,
+     3350000.0
     ],
     [
      29075.6,
      4154000.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1099,7 +1239,7 @@
   {
    "kind": "spice",
    "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQH2MCN270K02",
-   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-2 2.9138e-06; L2 2-3 2.0958e-06; L3 3-4 2.35578e-05; R1 port1-1 73.2521; R2 2-3 5.0124; R3 3-4 22563.9; R4 4-port2 2.80452; CP port1-3 3.684e-13; C1 1-2 1.66603e-11. Evaluated: L(100 kHz) 28.43 µH, |Z| peak 13300 ohm at 111.4 MHz, Re Z(500 kHz) 6221 mΩ (measured 5058). Against the measured |Z| up to half the resonance the largest difference is +5 %."
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-2 2.9138e-06; L2 2-3 2.0958e-06; L3 3-4 2.35578e-05; R1 port1-1 73.2521; R2 2-3 5.0124; R3 3-4 22563.9; R4 4-port2 2.80452; CP port1-3 3.684e-13; C1 1-2 1.66603e-11. Evaluated: L(100 kHz) 28.43 µH, |Z| peak 4987 ohm at 21.83 MHz, Re Z(500 kHz) 6221 mΩ (measured 5058). Against the measured |Z| up to half the resonance the largest difference is +5 %."
   }
  ],
  "gaps": [
@@ -1133,7 +1273,7 @@
     "srf_model_MHz"
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives min 30/typ 37.2 (|Z| maximum, no DC bias; list column SRF(MHz) 37.2; minimum 30 MHz from the sheet (p. 1 ratings table, row LQH2MCN270K02L); |Z| curve maximum), the maker's model typ 111.4 (|Z| maximum of the netlist)."
+   "says": "srf_MHz: the data sheet gives min 30/typ 37.2 (|Z| maximum, no DC bias; list column SRF(MHz) 37.2; minimum 30 MHz from the sheet (p. 1 ratings table, row LQH2MCN270K02L); |Z| curve maximum), the maker's model typ 21.83 (|Z| maximum of the netlist)."
   }
  ],
  "notes": [

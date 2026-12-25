@@ -197,10 +197,11 @@
   },
   "srf_MHz": {
    "typ": 31.2,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 31.2",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 31.2; minimum 28 MHz from the sheet (p. 2 ratings table, row LQH2MCN330K02L)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 28.0
   },
   "impedance_peak_ohm": {
    "typ": 29800.0,
@@ -224,7 +225,7 @@
    "method": "vendor-data"
   },
   "srf_model_MHz": {
-   "typ": 93.54,
+   "typ": 24.04,
    "cond": "|Z| maximum of the netlist",
    "src": "net",
    "loc": "nodal analysis of the netlist",
@@ -579,32 +580,88 @@
      4146.0
     ],
     [
+     17.1958,
+     4671.0
+    ],
+    [
      19.1005,
      5701.0
+    ],
+    [
+     20.4861,
+     6642.0
     ],
     [
      22.7551,
      8691.0
     ],
     [
+     24.4058,
+     10810.0
+    ],
+    [
+     25.2755,
+     12270.0
+    ],
+    [
      27.109,
      16610.0
+    ],
+    [
+     28.0751,
+     19610.0
+    ],
+    [
+     30.1117,
+     27370.0
+    ],
+    [
+     31.1847,
+     29800.0
     ],
     [
      32.296,
      29190.0
     ],
     [
+     33.4469,
+     25840.0
+    ],
+    [
+     35.8732,
+     18490.0
+    ],
+    [
+     37.1515,
+     15560.0
+    ],
+    [
      38.4755,
      13350.0
+    ],
+    [
+     39.8466,
+     11600.0
+    ],
+    [
+     42.7371,
+     9200.0
     ],
     [
      45.8373,
      7528.0
     ],
     [
+     50.9143,
+     5846.0
+    ],
+    [
      54.6076,
      5054.0
+    ],
+    [
+     58.5689,
+     4431.0
     ],
     [
      65.0561,
@@ -621,6 +678,10 @@
     [
      110.0,
      1828.0
+    ],
+    [
+     112.59,
+     1720.0
     ],
     [
      126.957,
@@ -659,8 +720,16 @@
      281.9
     ],
     [
+     558.375,
+     270.3
+    ],
+    [
      629.626,
      290.7
+    ],
+    [
+     682.109,
+     277.1
     ],
     [
      738.967,
@@ -671,12 +740,20 @@
      199.6
     ],
     [
+     977.967,
+     169.1
+    ],
+    [
      1059.49,
      154.0
     ],
     [
      1243.48,
      130.4
+    ],
+    [
+     1347.13,
+     123.1
     ],
     [
      1519.03,
@@ -687,6 +764,10 @@
      136.2
     ],
     [
+     1931.43,
+     145.8
+    ],
+    [
      2092.43,
      142.6
     ],
@@ -695,11 +776,15 @@
      104.8
     ],
     [
+     2769.17,
+     94.67
+    ],
+    [
      3000.0,
      87.89
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 284 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 284",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -885,11 +970,23 @@
      80.088
     ],
     [
+     28.0751,
+     82.966
+    ],
+    [
+     29.0756,
+     79.324
+    ],
+    [
+     30.1117,
+     58.13
+    ],
+    [
      31.1847,
      13.825
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 165 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 165",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -937,6 +1034,10 @@
     [
      317.563,
      4972.0
+    ],
+    [
+     340.599,
+     5196.0
     ],
     [
      365.307,
@@ -995,12 +1096,28 @@
      12950.0
     ],
     [
+     2103.81,
+     13690.0
+    ],
+    [
      2178.78,
      14490.0
     ],
     [
+     2256.42,
+     14350.0
+    ],
+    [
+     2336.83,
+     15350.0
+    ],
+    [
      2506.34,
      16070.0
+    ],
+    [
+     2595.66,
+     16040.0
     ],
     [
      2883.16,
@@ -1015,6 +1132,10 @@
      24450.0
     ],
     [
+     3951.22,
+     26610.0
+    ],
+    [
      4237.85,
      30080.0
     ],
@@ -1025,6 +1146,10 @@
     [
      5414.94,
      48800.0
+    ],
+    [
+     5807.75,
+     56290.0
     ],
     [
      6229.05,
@@ -1051,8 +1176,16 @@
      293300.0
     ],
     [
+     12547.6,
+     348200.0
+    ],
+    [
      13457.8,
      418300.0
+    ],
+    [
+     14434.1,
+     507400.0
     ],
     [
      15481.1,
@@ -1063,23 +1196,51 @@
      856700.0
     ],
     [
+     18443.3,
+     1090000.0
+    ],
+    [
      19781.1,
      1425000.0
+    ],
+    [
+     21216.1,
+     1912000.0
     ],
     [
      22755.1,
      2728000.0
     ],
     [
+     23566.0,
+     3354000.0
+    ],
+    [
+     24405.8,
+     4188000.0
+    ],
+    [
      25275.5,
      5359000.0
+    ],
+    [
+     26176.2,
+     6883000.0
+    ],
+    [
+     27109.0,
+     9482000.0
+    ],
+    [
+     28075.1,
+     13050000.0
     ],
     [
      29075.6,
      18420000.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1102,7 +1263,7 @@
   {
    "kind": "spice",
    "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQH2MCN330K02",
-   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-2 8.104e-06; L2 2-3 2.6882e-06; L3 3-4 2.45357e-05; R1 port1-1 323.111; R2 2-3 5.803; R3 3-4 17037.1; R4 4-port2 3.22743; CP port1-3 9.26e-14; C1 1-2 4.9881e-12. Evaluated: L(100 kHz) 35.12 µH, |Z| peak 11000 ohm at 93.54 MHz, Re Z(500 kHz) 7518 mΩ (measured 5962). Against the measured |Z| up to half the resonance the largest difference is -7 %."
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-2 8.104e-06; L2 2-3 2.6882e-06; L3 3-4 2.45357e-05; R1 port1-1 323.111; R2 2-3 5.803; R3 3-4 17037.1; R4 4-port2 3.22743; CP port1-3 9.26e-14; C1 1-2 4.9881e-12. Evaluated: L(100 kHz) 35.12 µH, |Z| peak 7944 ohm at 24.04 MHz, Re Z(500 kHz) 7518 mΩ (measured 5962). Against the measured |Z| up to half the resonance the largest difference is -7 %."
   }
  ],
  "gaps": [
@@ -1136,7 +1297,7 @@
     "srf_model_MHz"
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives typ 31.2 (|Z| maximum, no DC bias; list column SRF(MHz) 31.2; |Z| curve maximum), the maker's model typ 93.54 (|Z| maximum of the netlist)."
+   "says": "srf_MHz: the data sheet gives min 28/typ 31.2 (|Z| maximum, no DC bias; list column SRF(MHz) 31.2; minimum 28 MHz from the sheet (p. 2 ratings table, row LQH2MCN330K02L); |Z| curve maximum), the maker's model typ 24.04 (|Z| maximum of the netlist)."
   }
  ],
  "notes": [

@@ -207,32 +207,16 @@
    "method": "vendor-data"
   },
   "srf_MHz": {
-   "typ": 72.3,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 72.3; minimum 40 MHz from the sheet (p. 1 ratings table, row LQM21PN1R5MEHD)",
-   "src": "ss_z",
-   "loc": "|Z| curve maximum",
-   "method": "vendor-data",
-   "min": 40
-  },
-  "impedance_peak_ohm": {
-   "typ": 16400.0,
-   "cond": "at 72.26 MHz, no DC bias",
-   "src": "ss_z",
-   "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "min": 40.0,
+   "cond": "no DC bias",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQM21PN1R5MEHD, column Self-resonant frequency (MHz min.)"
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 1.399,
    "cond": "1 MHz, no DC bias",
    "src": "ss_l",
    "loc": "L-f curve, log interpolation",
-   "method": "vendor-data"
-  },
-  "ac_resistance_500kHz_mohm": {
-   "typ": 861.7,
-   "cond": "small signal, no DC bias",
-   "src": "ss_acrf",
-   "loc": "ACR-f curve, log interpolation at 0.5 MHz",
    "method": "vendor-data"
   },
   "isat_drop_pct": {
@@ -447,72 +431,28 @@
    "y": "impedance_ohm",
    "points": [
     [
-     0.1,
-     1.214
-    ],
-    [
-     0.111076,
-     1.297
-    ],
-    [
-     0.127776,
-     1.413
-    ],
-    [
-     0.141929,
-     1.512
-    ],
-    [
-     0.163267,
-     1.675
-    ],
-    [
-     0.18135,
-     1.816
-    ],
-    [
-     0.201437,
-     1.976
-    ],
-    [
-     0.231722,
-     2.214
-    ],
-    [
-     0.257388,
-     2.438
-    ],
-    [
-     0.296085,
-     2.764
-    ],
-    [
-     0.328879,
-     3.05
-    ],
-    [
-     0.365307,
-     3.35
-    ],
-    [
-     0.420228,
-     3.827
-    ],
-    [
-     0.466774,
-     4.23
+     0.483407,
+     4.372
     ],
     [
      0.518474,
      4.674
     ],
     [
-     0.596424,
-     5.349
+     0.556085,
+     5.001
+    ],
+    [
+     0.617678,
+     5.533
     ],
     [
      0.662485,
      5.916
+    ],
+    [
+     0.710542,
+     6.343
     ],
     [
      0.762086,
@@ -523,28 +463,44 @@
      7.514
     ],
     [
-     0.940255,
-     8.325
+     0.907901,
+     8.046
     ],
     [
-     1.08162,
-     9.539
+     0.973762,
+     8.617
     ],
     [
-     1.20142,
-     10.56
+     1.0444,
+     9.22
     ],
     [
-     1.38204,
-     12.11
+     1.16008,
+     10.21
     ],
     [
-     1.53512,
-     13.43
+     1.24423,
+     10.93
+    ],
+    [
+     1.33449,
+     11.71
+    ],
+    [
+     1.43129,
+     12.54
+    ],
+    [
+     1.58983,
+     13.9
     ],
     [
      1.70516,
      14.89
+    ],
+    [
+     1.82885,
+     15.94
     ],
     [
      1.96152,
@@ -555,20 +511,32 @@
      18.91
     ],
     [
+     2.33683,
+     20.26
+    ],
+    [
      2.50634,
      21.7
     ],
     [
-     2.78395,
-     24.04
+     2.68816,
+     23.24
     ],
     [
-     3.09231,
-     26.67
+     2.88316,
+     24.9
     ],
     [
-     3.55722,
-     30.6
+     3.2025,
+     27.6
+    ],
+    [
+     3.43481,
+     29.56
+    ],
+    [
+     3.68398,
+     31.68
     ],
     [
      3.95122,
@@ -579,118 +547,135 @@
      37.67
     ],
     [
+     4.70724,
+     40.38
+    ],
+    [
      5.0487,
      43.3
     ],
     [
-     5.60791,
-     48.09
+     5.41494,
+     46.43
+    ],
+    [
+     6.01471,
+     51.59
     ],
     [
      6.45102,
      55.32
     ],
     [
-     7.16555,
-     61.49
+     6.91899,
+     59.36
     ],
     [
-     7.95922,
-     68.46
+     7.4209,
+     63.76
     ],
     [
-     9.15584,
-     79.06
+     8.24285,
+     70.95
+    ],
+    [
+     8.84079,
+     76.22
+    ],
+    [
+     9.48212,
+     81.96
     ],
     [
      10.17,
      88.2
     ],
     [
-     11.699,
-     102.4
+     10.9077,
+     95.01
+    ],
+    [
+     12.1159,
+     106.4
     ],
     [
      12.9947,
      114.9
     ],
     [
-     14.4341,
-     129.2
+     13.9374,
+     124.2
+    ],
+    [
+     14.9484,
+     134.4
     ],
     [
      16.6042,
      151.6
     ],
     [
-     18.4433,
-     171.2
+     17.8086,
+     164.4
     ],
     [
-     21.2161,
-     201.9
+     19.1005,
+     178.3
     ],
     [
-     23.566,
-     228.2
+     20.4861,
+     193.5
+    ],
+    [
+     22.7551,
+     219.1
+    ],
+    [
+     24.4058,
+     238.0
     ],
     [
      26.1762,
      259.3
     ],
     [
-     30.1117,
-     308.9
+     28.0751,
+     282.1
+    ],
+    [
+     31.1847,
+     323.4
     ],
     [
      33.4469,
      354.7
     ],
     [
-     37.1515,
-     412.5
+     35.8732,
+     392.5
+    ],
+    [
+     38.4755,
+     436.1
     ],
     [
      42.7371,
      521.0
     ],
     [
-     47.4707,
-     641.5
+     45.8373,
+     596.7
     ],
     [
-     54.6076,
-     924.9
-    ],
-    [
-     60.6561,
-     1397.0
-    ],
-    [
-     67.3744,
-     2992.0
-    ],
-    [
-     77.5038,
-     2677.0
-    ],
-    [
-     86.0883,
-     387.0
-    ],
-    [
-     99.0311,
-     1091.0
-    ],
-    [
-     110.0,
-     979.4
+     49.1623,
+     692.9
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 133",
    "src": "ss_z",
    "loc": "|Z| curve",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "note": "Left out: below 0.483 MHz |Z| carries the false resistance of the AC resistance data (see gaps); above 50 MHz the served |Z| contradicts the part's other data: a spike of 16400 ohm at 72 MHz (4838 and 8684 ohm at the points beside it, 3.7 % away) followed by a second rise to 1091 ohm at 99 MHz, where the served AC resistance gives a quality factor of only 9 at 20 MHz and the served inductance falls to zero at 83 MHz."
   },
   "inductance_vs_frequency": {
    "x": "frequency_MHz",
@@ -869,228 +854,57 @@
      1.8932
     ],
     [
+     67.3744,
+     1.7996
+    ],
+    [
      72.2619,
      1.5373
+    ],
+    [
+     74.837,
+     1.2859
+    ],
+    [
+     77.5038,
+     0.98704
+    ],
+    [
+     80.2657,
+     0.57762
     ],
     [
      83.126,
      0.1215
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 193 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 193",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
-  },
-  "ac_resistance_vs_frequency": {
-   "x": "frequency_kHz",
-   "y": "resistance_mohm",
-   "points": [
-    [
-     100.0,
-     822.7
-    ],
-    [
-     115.034,
-     825.4
-    ],
-    [
-     127.776,
-     827.3
-    ],
-    [
-     146.986,
-     824.6
-    ],
-    [
-     169.085,
-     829.8
-    ],
-    [
-     187.813,
-     826.8
-    ],
-    [
-     216.049,
-     829.1
-    ],
-    [
-     248.531,
-     832.8
-    ],
-    [
-     276.059,
-     836.5
-    ],
-    [
-     317.563,
-     841.5
-    ],
-    [
-     365.307,
-     833.0
-    ],
-    [
-     405.769,
-     848.6
-    ],
-    [
-     466.774,
-     858.0
-    ],
-    [
-     536.95,
-     870.0
-    ],
-    [
-     617.678,
-     882.0
-    ],
-    [
-     686.093,
-     890.9
-    ],
-    [
-     789.243,
-     901.6
-    ],
-    [
-     907.901,
-     924.5
-    ],
-    [
-     1008.46,
-     949.3
-    ],
-    [
-     1160.08,
-     965.5
-    ],
-    [
-     1334.49,
-     1004.0
-    ],
-    [
-     1482.3,
-     1028.0
-    ],
-    [
-     1705.16,
-     1066.0
-    ],
-    [
-     1961.52,
-     1125.0
-    ],
-    [
-     2178.78,
-     1170.0
-    ],
-    [
-     2506.34,
-     1232.0
-    ],
-    [
-     2883.16,
-     1310.0
-    ],
-    [
-     3202.5,
-     1376.0
-    ],
-    [
-     3683.98,
-     1469.0
-    ],
-    [
-     4237.85,
-     1595.0
-    ],
-    [
-     4707.24,
-     1721.0
-    ],
-    [
-     5414.94,
-     1868.0
-    ],
-    [
-     6229.05,
-     2093.0
-    ],
-    [
-     7165.55,
-     2351.0
-    ],
-    [
-     7959.22,
-     2561.0
-    ],
-    [
-     9155.84,
-     2991.0
-    ],
-    [
-     10532.4,
-     3545.0
-    ],
-    [
-     11699.0,
-     4174.0
-    ],
-    [
-     13457.8,
-     5572.0
-    ],
-    [
-     15481.1,
-     8152.0
-    ],
-    [
-     17195.8,
-     11560.0
-    ],
-    [
-     19781.1,
-     19370.0
-    ],
-    [
-     22755.1,
-     31530.0
-    ],
-    [
-     25275.5,
-     44810.0
-    ],
-    [
-     29075.6,
-     69670.0
-    ]
-   ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
-   "src": "ss_acrf",
-   "loc": "ACR-f",
-   "method": "vendor-data"
   }
- },
- "loss_model": {
-  "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
-  "coefficients": {
-   "k": 0.06977,
-   "a": 0.10198,
-   "b": 2
-  },
-  "valid": "switching frequency 0.2-1.2 MHz; symmetrical triangular ripple (D = 0.5) of peak-to-peak dI_A; no DC bias; small signal (b = 2 because the vendor data are linear)",
-  "method": "fit",
-  "src": "ss_acrf",
-  "loc": "ACR-f data 0.1-29.1 MHz; P = sum over the harmonics inside the data of (A_n^2/2)*(ACR(n f) - 0.1 ohm), A_n = dI*|sin(n pi D)|/(n^2 pi^2 D (1-D)), ACR interpolated log-log; least squares on ln P at 31 log-spaced frequencies",
-  "note": "Fit to small-signal AC resistance, not to large-signal core-loss measurements: maximum error 3.7 %, rms 1.7 %. Summed values at 1 A pp, D = 0.5: 60.9 mW at 200 kHz, 63.8 mW at 500 kHz, 71.2 mW at 1000 kHz. At D = 0.25 the sum is 1.01 times the D = 0.5 value at 490 kHz."
  },
  "models": [],
  "gaps": [
   {
+   "key": "impedance_peak_ohm",
+   "reason": "Above 50 MHz the served |Z| contradicts the part's other data: a spike of 16400 ohm at 72 MHz (4838 and 8684 ohm at the points beside it, 3.7 % away) followed by a second rise to 1091 ohm at 99 MHz, where the served AC resistance gives a quality factor of only 9 at 20 MHz and the served inductance falls to zero at 83 MHz. Left out."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "The served AC resistance cannot be that of the part: 822.7 mΩ at 100 kHz against a DC resistance of 100 mΩ typical and 125 mΩ at most, and the part above it hardly rises with frequency (837.8 mΩ at 300 kHz), where winding and core losses rise at least in proportion to it. A resistance of the test set-up must be in it, and the service does not say how large. Left out."
+  },
+  {
+   "key": "ac_resistance_500kHz_mohm",
+   "reason": "See ac_resistance_vs_frequency."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The only served loss data, the AC resistance, carry a resistance that is not the part's (see ac_resistance_vs_frequency); a fit to them would be wrong"
+  },
+  {
    "key": "core_loss_large_signal",
-   "reason": "Murata publishes large-signal loss only through its interactive converter tool, which was not queried; loss_model comes from small-signal AC resistance and leaves out the rise with ripple amplitude and DC bias."
+   "reason": "Murata publishes large-signal loss only through its interactive converter tool, which was not queried; there is no loss model."
   },
   {
    "key": "spice_model",
@@ -1109,6 +923,14 @@
    ],
    "says": "The service's curves disagree on the zero-current inductance: 1.2367 µH in L against current, 1.399 µH at 1 MHz in L against frequency (nominal 1.5 µH). Scale inductance_vs_current to the value you simulate with.",
    "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "impedance_vs_frequency"
+   ],
+   "says": "impedance_vs_frequency: Left out: below 0.483 MHz |Z| carries the false resistance of the AC resistance data (see gaps); above 50 MHz the served |Z| contradicts the part's other data: a spike of 16400 ohm at 72 MHz (4838 and 8684 ohm at the points beside it, 3.7 % away) followed by a second rise to 1091 ohm at 99 MHz, where the served AC resistance gives a quality factor of only 9 at 20 MHz and the served inductance falls to zero at 83 MHz.",
+   "used": "as printed at the place each value names; nothing is corrected."
   }
  ],
  "notes": [
