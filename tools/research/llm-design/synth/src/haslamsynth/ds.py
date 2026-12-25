@@ -7,8 +7,9 @@
 SOURCE is a URL, an MPN, an LCSC code (C92489) or, with --design, a reference or MPN of that design (its card's
 `datasheet=`). An MPN or code goes to the maker's own URL first and then to the JLC/LCSC record's PDF, as in `datasheet`
 (`datasheet.candidates`): LCSC's copy of a TI part was TI's Chinese edition, and its copy of an inductor an ISO
-certificate. A download that is not a PDF (an HTML landing page), or whose text is mostly Chinese or never names the part
-(`datasheet.doubts`), falls back to the next source; when no source is better, the first one is used and the note says so.
+certificate. A download that is not a PDF (an HTML landing page) falls back to the next source. So does one whose text is
+mostly Chinese or never names the part nor its series (`datasheet.doubts`); when no source is better, the first one is
+used and the note says so. The card's own URL is the designer's choice: a doubt about it is noted, never acted on.
 
 Downloads go through `haslamsynth.fetch` (URL rule, throttle, cache, remembered refusals), like `datasheet`.
 The cache is `$HASLAMSYNTH_DS_CACHE` (default `~/.cache/haslamsynth/ds`): `<name>-<hash>.pdf` and `.txt`. Page
@@ -59,7 +60,8 @@ def _fetch(url, dest, hops=1, client=None):
 
 
 def resolve_source(source, design=None):
-    """([(url, note)] to try in order for SOURCE, the MPN its text should name or ""); see the module doc."""
+    """([(url, note, chosen: a URL the designer or caller gave)] to try in order for SOURCE, the MPN its text should name
+    or ""); see the module doc."""
     tries = []
     mpn = source
     if design is not None:
@@ -67,15 +69,16 @@ def resolve_source(source, design=None):
             if source in (p.ref, p.defn.mpn, p.value):
                 ds = p.defn.datasheet
                 if ds and _is_url(ds):
-                    tries.append((ds, f"{p.ref} card datasheet"))
+                    tries.append((ds, f"{p.ref} card datasheet", True))
                 code = str({**p.defn.fields, **p.fields}.get("LCSC") or "")
                 mpn = code or p.defn.mpn or source
                 break
     if _is_url(source):
-        return tries + [(source, "URL")], ""
+        return tries + [(source, "URL", True)], ""
     info = datasheet.lookup(mpn)
     what = one_line(f"{info['lcsc']} {info['mpn']}".strip())
-    tries += [(u, f"{label} datasheet of {what}") for label, u in datasheet.candidates(info) if u not in [t[0] for t in tries]]
+    tries += [(u, f"{label} datasheet of {what}", False) for label, u in datasheet.candidates(info)
+              if u not in [t[0] for t in tries]]
     return tries, info["mpn"]
 
 
@@ -83,7 +86,7 @@ def fetch(source, design=None, log=print):
     """(pdf path, txt path, note) for SOURCE, downloading and converting once."""
     errors, doubtful = [], []
     tries, mpn = resolve_source(source, design)
-    for url, note in tries:
+    for url, note, chosen in tries:
         stem = datasheet.safe_stem(Path(url.split("?")[0]).stem)[:40]
         base = cache_dir() / f"{stem}-{hashlib.sha1(url.encode()).hexdigest()[:10]}"
         pdf, txt = base.with_suffix(".pdf"), base.with_suffix(".txt")
@@ -94,10 +97,12 @@ def fetch(source, design=None, log=print):
             if err:
                 raise RuntimeError(err)
             why = datasheet.doubts(txt.read_text(errors="replace"), mpn)
-            if not why:
-                return pdf, txt, f"{note}: {url}"
-            doubtful.append((pdf, txt, f"{note}: {url} (CHECK: {'; '.join(why)})"))
-            log(f"  {note}: {'; '.join(why)}; trying the next source")
+            said = "; ".join(w for w, _ in why)
+            got = (pdf, txt, f"{note}: {url}" + (f" (CHECK: {said})" if said else ""))
+            if chosen or not any(other for _, other in why):
+                return got
+            doubtful.append(got)
+            log(f"  {note}: {said}; trying the next source")
         except Exception as e:  # noqa: BLE001 - try the next source; all failures are reported
             errors.append(f"{note} {url}: {type(e).__name__}: {e}")
             log(f"  {note} failed ({type(e).__name__}); trying the next source")

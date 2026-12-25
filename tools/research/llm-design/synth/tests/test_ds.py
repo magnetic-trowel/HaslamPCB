@@ -1,6 +1,10 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslamsynth.ds: section and grep over pdftotext output; the PDF link in an LCSC viewer page (no network)."""
+from types import SimpleNamespace
+
+import pytest
+
 from haslamsynth import ds, fetch
 
 TEXT = """Contents
@@ -95,3 +99,27 @@ def test_a_document_that_never_names_the_part_is_flagged(monkeypatch, tmp_path):
 def test_doubts_are_none_for_an_english_datasheet_or_a_scan():
     from haslamsynth.datasheet import doubts
     assert doubts("SWPA 8040S series power inductors 顺络", "SWPA8040S150MT") == [] and doubts(" \f", "X1") == []
+    assert doubts("0603WAF series thick film chip resistors", "0603WAF1002T5E") == [
+        ("the text names the series 0603WAF but never 0603WAF1002", False)]
+
+
+CARD = "https://www.example.com/series.pdf"
+
+
+@pytest.mark.parametrize("mpn, card_text, said", [
+    ("0603WAF1002T5E", "0603WAF series thick film chip resistors", "names the series 0603WAF"),
+    ("LMR38020SDDAR", CHINESE, "mostly Chinese"),
+    ("SWPA8040S150MT", "Wire wound power inductors", "never names SWPA8040"),
+])
+def test_a_cards_own_datasheet_is_never_replaced(monkeypatch, tmp_path, mpn, card_text, said):
+    """The designer chose it: the doubt is said, LCSC's file is not even asked for."""
+    asked = _copies(monkeypatch, tmp_path, {CARD: card_text, LCSC: f"{mpn} datasheet"})
+    part = SimpleNamespace(ref="U1", value="", fields={}, defn=SimpleNamespace(mpn=mpn, datasheet=CARD, fields={}))
+    note = ds.fetch("U1", SimpleNamespace(all_parts=lambda: [part]), log=lambda *a: None)[2]
+    assert asked == [CARD] and note.startswith("U1 card datasheet") and said in note
+
+
+def test_a_series_document_is_the_parts_datasheet(monkeypatch, tmp_path):
+    asked = _copies(monkeypatch, tmp_path, {MAKER: "LMR family of buck converters", LCSC: "LMR38020"})
+    note = ds.fetch("LMR38020SDDAR", log=lambda *a: None)[2]
+    assert asked == [MAKER] and "names the series LMR but never LMR38020" in note

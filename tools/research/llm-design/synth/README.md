@@ -42,7 +42,7 @@ haslamsynth check-board ../designs/<slug>/design.py BOARD.kicad_pcb  # calcs wit
 pytest tests                                        # KiCad tests skip without kicad-cli
 ```
 
-`ds` skips a copy that is mostly Chinese or never names the part while another source is left, and says `CHECK:` when it has to
+`ds` skips a copy that is mostly Chinese or names neither the part nor its series while another source is left (never the card's own URL), and says `CHECK:` when it has to
 use one.
 `ds` keeps PDFs and their `pdftotext -layout` text in `$HASLAMSYNTH_DS_CACHE` (default `~/.cache/haslamsynth/ds`);
 `--section` prints a numbered heading's body up to the next heading of its level (contents lines skipped), `--grep`
