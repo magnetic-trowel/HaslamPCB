@@ -124,3 +124,84 @@ def board_nets(shown, known):
     known = list(known)
     have, by_shown = set(known), {unescape(n): n for n in known}
     return [n if n in have else by_shown.get(n, n) for n in shown]
+
+
+# --- errors the input board already has ------------------------------------------------------
+# The benchmark's reading (haslambench.tools.split_drc with rigid_violation): an error of the input between items no
+# placement moves relative to each other is the input's, whatever is placed and routed. haslam/tests/test_drc_items.py
+# asserts the two agree.
+_ITEM_REF = re.compile(r"(?:^Footprint (?!text of )| of )(\S+)")
+_KEEPOUT_OWNER = re.compile(r"keepout area of (\S+?)\)?$")
+TYPE_CAPS = (199, 499)          # violations of one type kicad-cli lists at most (haslambench.score DRC_TYPE_CAPS)
+ITEMLESS_INPUT = ("unresolved_variable",)       # texts of the board file, reported without an item
+
+
+def _refs_of(v):
+    """(footprint references, number of board items) a violation names; None when a footprint item's cannot be read."""
+    refs, board = set(), 0
+    for it in v.get("items") or []:
+        d = it.get("description") or ""
+        m = _ITEM_REF.search(d)
+        if m and m.group(1) != "on":
+            refs.add(m.group(1))
+        elif " of " in d or d.startswith("Footprint"):
+            return None
+        else:
+            board += 1
+    desc = v.get("description") or ""
+    m = _KEEPOUT_OWNER.search(desc.strip())
+    if m:
+        refs.add(m.group(1))
+    elif "keepout area" in desc or "rule area" in desc:
+        board += 1
+    return refs, board
+
+
+def rigid(v, refs):
+    """Whether no placement can change a violation: its items are of one footprint, of fixed parts and the board, or of the
+    board alone. refs: {reference: [is it fixed, for every footprint holding it]}."""
+    got = _refs_of(v) if refs else None
+    if got is None:
+        return False
+    if not v.get("items"):
+        return v.get("type") in ITEMLESS_INPUT
+    names, board = got
+    if not names:
+        return board > 0
+    return (not board and len(names) == 1 and len(refs.get(min(names), ())) == 1) or \
+        all(r in refs and all(refs[r]) for r in names)
+
+
+def _key(v):
+    """What identifies a violation on two boards made from one input: its type and its items' uuids; None: never matched."""
+    if v.get("type") == "invalid_outline" and "no edges found" in (v.get("description") or ""):
+        return None
+    if not v.get("items") and v.get("type") in ITEMLESS_INPUT:
+        return v["type"], v.get("description") or ""
+    uu = [it.get("uuid") for it in v.get("items") or []]
+    return (v.get("type"), tuple(sorted(uu))) if uu and all(uu) else None
+
+
+def own_errors(report, base, refs, ignore=ENV_DEPENDENT):
+    """The error-level violations of `report` that its input board's report `base` does not already have between items no
+    placement moves (rigid), shorts between items without a net left out. A type listed up to kicad-cli's cap counts whole:
+    the violations it leaves out may be new ones."""
+    have, n = {}, {}
+    for v in (base or {}).get("violations") or []:
+        have[_key(v)] = have.get(_key(v), 0) + 1
+    have.pop(None, None)
+    vs = (report or {}).get("violations") or []
+    for v in vs:
+        n[v.get("type")] = n.get(v.get("type"), 0) + 1
+    own = []
+    for v in vs:
+        if v.get("type") in ignore:
+            continue
+        if v.get("type") == "shorting_items" and (v.get("description") or "").rstrip().endswith("(nets <no net> and <no net>)"):
+            continue
+        k = _key(v)
+        if have.get(k) and n[v.get("type")] not in TYPE_CAPS and rigid(v, refs):
+            have[k] -= 1
+        elif v.get("severity") == "error":
+            own.append(v)
+    return own
