@@ -331,10 +331,11 @@ def _way(board, pair, edge):
     return layer, outline.buffer(-edge).difference(unary_union(shut)) if outline is not None else None, "board"
 
 
-def _lands(f):
+def _lands(f, layer):
+    """The part's surface-mount copper on `layer`; a pair that runs on another layer reaches its pins by a via."""
     out = []
     for q in f.pads:
-        if q.kind != "smd":
+        if q.kind != "smd" or layer not in q.layers:
             continue
         turned = round((q.lrot % 180) / 90.0) % 2
         w, h = q.size
@@ -400,7 +401,7 @@ def for_board(board, brief=None):
         g = memo[key]
         if g.ok:
             for f in {id(f): f for f, _ in _pads_of(board, (pr.p, pr.n))}.values():
-                bad = pad_conflict(_lands(f), (pr.p, pr.n), g.width, gap)
+                bad = pad_conflict(_lands(f, layer), (pr.p, pr.n), g.width, gap)
                 if bad:
                     g = NoGeometry(layer, f"{f.ref}: {bad}")
                     break

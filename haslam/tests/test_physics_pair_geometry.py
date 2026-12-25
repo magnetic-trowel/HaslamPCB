@@ -150,6 +150,15 @@ def test_a_width_that_cannot_leave_the_pads_is_not_proposed():
     r, = G.for_board(_board(None, zones=zones, parts=fine), BRIEF)
     assert "derived" not in r and "J1" in r["reason"] and "mm wide" in r["reason"]
     assert "derived" in G.for_board(_board(None, zones=zones), BRIEF)[0]
+    paste = Pad(number="", net="", kind="smd", shape="rect", size=(0.3, 0.3), lx=0.0, ly=0.2, lrot=0.0, x=3, y=8.2, layers=["F.Paste"])
+    j = _pads("J1", 3)
+    j.pads.append(paste)                                                  # a paste opening is no copper
+    assert "derived" in G.for_board(_board(None, zones=zones, parts=[j, _pads("U1", 9)]), BRIEF)[0]
+    finer = _pads("J1", 3, pitch=0.3, h=0.2)
+    way = [Track(uuid="", net=n, layer="In1.Cu", width=0.2, start=(3, y), end=(9, y)) for n, y in (("USB_D+", 8), ("USB_D-", 10))]
+    r, = G.for_board(_board(None, zones=zones, parts=[finer, _pads("U1", 9)], tracks=way), BRIEF)          # pads on another layer than the pair
+    assert r["layer"] == "In1.Cu" and "derived" in r
+    assert G.pad_conflict(G._lands(finer, "F.Cu"), ("USB_D+", "USB_D-"), r["derived"]["width"], r["gap"])
     assert "derived" in G.for_board(_board(None, zones=[_zone("In1.Cu", WHOLE)], parts=fine), BRIEF)[0]
 
 
