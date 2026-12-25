@@ -1288,6 +1288,9 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
     # a physics guard; without a guard it stays fixed)
     guard = opts.get("physics_guard")
     soft = set(opts.get("soft_fixed") or ()) if guard is not None else set()
+    # vias of the exposed pads' arrays (haslam.route.pad_vias): fixed for the router, but one barrel of an array is
+    # worth less than a connection, so the soft tier may take it; no physics guard, only the connections decide
+    spare = set(opts.get("spare_fixed") or ())
     pre_soft = None
     cur, cur_rep, cur_sum = output_path, best_rep, best
     # starved thermals with spoke tracks pending are the spokes' to fix, not lm0's to rip for
@@ -1348,17 +1351,19 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
             # nets no round reached go first: a round's deadline must not leave the same tail every time
             r = lastmile.close(staged, info, plan, fills, cand, sev=sev,
                                nets=lastmile.round_robin(lastmile.open_nets(cur_rep), reached),
-                               fixed=fixed, log=log, soft=soft, rip=rip, txn=not greedy, max_joins=None,
+                               fixed=fixed, log=log, soft=soft | spare, rip=rip, txn=not greedy, max_joins=None,
                                deadline=clock_now() + max(LAST_MILE_MIN_S / 2, 0.5 * (left() - LAST_MILE_MIN_S)))
         except Exception as e:  # noqa: BLE001 - the repaired board stays
             rec["error"] = f"{type(e).__name__}: {e}"
             if spokes and rec.get("spokes"):
                 spokes["used"] = False   # never judged: loop()'s spokes-only round may still try them
             break
+        r["ripped_soft"] = [u for u in r.get("ripped_soft") or () if u in soft]     # what the guard judges
         rec.update(joined=r["joined"], failed=r["failed"], added=len(r["added"]), ripped=len(r["ripped"]),
                    ripped_soft=len(r.get("ripped_soft") or ()), pruned=len(r.get("pruned") or ()))
         reached.update((n, j) for n in r.get("reached") or ())
         soft -= set(r["ripped"])
+        spare -= set(r["ripped"])
         if not r["joined"] and with_spokes:
             shutil.copy2(staged, cand)   # nothing joined: the round's board is the spokes alone
         elif not r["joined"] and not r.get("pruned"):

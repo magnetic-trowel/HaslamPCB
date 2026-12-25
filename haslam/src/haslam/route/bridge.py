@@ -334,6 +334,21 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         p = constraints.plan(info, input_path, opts)
         for k in ("ripup_cost_big", "ripup_big_pads"):   # the board's HASLAM_<NAME> text variable, else --set
             opts[k] = constraints.setting(k, input_path, opts)
+        # via arrays of the exposed pads on plane nets (haslam.route.pad_vias), before the escapes and the router take
+        # the room: locked, so they are fixed wiring until the last mile, which may take single vias (spare_fixed)
+        from . import pad_vias
+        if pad_vias.wanted(info, input_path, opts):
+            try:
+                pv = pad_vias.lay(input_path, info, p, wd / "pad-vias" / "board.kicad_pcb", sev=sev, opts=opts, log=log)
+            except Exception as e:  # noqa: BLE001 - no arrays: the input is routed as it is
+                pv = dict(vias=0, error=f"{type(e).__name__}: {e}"[:300])
+                log(f"pad vias: {pv['error']}")
+            report["pad_vias"] = {k: v for k, v in pv.items() if k != "uuids"}
+            if pv["vias"]:
+                opts["spare_fixed"] = pv["uuids"]
+                input_path = drc.stage_board(wd / "pad-vias" / "board.kicad_pcb", input_path, wd / "pad-vias" / "in")
+                info = pcbnew_io.export_dsn(input_path, kdsn)
+                p = constraints.plan(info, input_path, opts)
         zoned = any(z.get("net") for z in info.get("zones") or [])
         share = strict_share(opts, seed, input_path)
         planes = zoned and opts.get("plane_escapes")
@@ -601,6 +616,11 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         elif opts.get("finish_deferred"):
             # a portfolio attempt (HASLAM_FINISH_KEPT=1): the wrapper finishes the board it keeps (P6)
             report["finish"] = dict(skipped="deferred: the restart portfolio finishes the kept board")
+        if opts.get("spare_fixed") and output_path.exists():
+            # the pad arrays were locked to hold their room through the routing; on the finished board they are
+            # ordinary routing, not a designer's pre-route
+            from . import critical_write as W
+            W.edit(output_path, output_path, unlock=set(opts["spare_fixed"]))
         if report.get("blocked_packages"):
             # packages no routing can escape under the board's rules (escape.certificate), in front
             # of the per-connection diagnosis
@@ -615,8 +635,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     finally:
         keep.__exit__(None, None, None)
         report["opts"] = {k: v for k, v in opts.items()
-                          if k not in ("crit_zones", "fixed_uuids", "severities", "soft_fixed", "physics_guard",
-                                       "intent", "stage_soft", "stage_ports")}
+                          if k not in ("crit_zones", "fixed_uuids", "spare_fixed", "severities", "soft_fixed",
+                                       "physics_guard", "intent", "stage_soft", "stage_ports")}
         report["seconds"] = round(clock_now() - t_start, 2)
         if own_wd and not opts.get("keep"):
             shutil.rmtree(wd, ignore_errors=True)

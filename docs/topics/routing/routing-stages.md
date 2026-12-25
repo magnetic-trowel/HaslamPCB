@@ -72,6 +72,10 @@ Where the code differs from the table above, and why [I]:
 - **No centre piece for Freerouting on the board.** KiCad, and so the scorer, connects any overlap; only Freerouting needs a pin's centre, and `translate.tie_pins` gives it a fixed DSN tie whenever `pad_entry` is not "centre". Critical copper's `join_at_corners` therefore adds no piece from a rule-D end to the pad centre (counter `pin_ties`); via ends keep theirs.
 - **Unchanged:** `pad_reroute` (track anchors) and the escape stage's dog-bones (centre).
 - **Arm E** (`escape_ground_vias`, default 0; `HASLAM_ESCAPE_GROUND_VIAS`) calls power copper's selection and placement (`ground_via_pads`, `lay_ground_vias`) in `lastmile.plane_escapes` and writes the vias and their tracks locked: fixed wiring for Freerouting, and in the bridge's `fixed_uuids`, which the repair loop never rips or unlocks.
+- **Pad vias** (`haslam.route.pad_vias`, on; `HASLAM_THERMAL_VIAS=0` turns them off with the thermal vias), before the escapes. An exposed pad (one number's land at least twice the part's next pad, inside the hull of its other pads) on a net with a plane on another layer, or on the ground that gets the pours after routing, gets a via array in the pad.
+  - Pitch 1.0 mm, drill at most 0.30 mm, holes 0.15 mm inside the pad's outline (sources in the module docstring). At most 16; a larger pad spreads them. Where fewer sites are legal than `vias_needed` (the array's resistance down to that of the copper it feeds: 6-7 through 1.6 mm, 2-4 to a plane 0.2 mm below), the grid tightens. A footprint's own vias count.
+  - Written locked: fixed wiring for Freerouting and the repair rounds. The last mile may take single vias as its soft tier (`spare_fixed`). Unlocked on the finished board.
+  - Not covered: an exposed pad on a net without a plane (a negative supply's pad): there is no copper on the other side to land in.
 - **Settings.** `pad_entry` "centreline" (default; "edge" reads as it) or "centre"; `arc_policy` "arcs" or "keep45" in the plan.
 
 ## 3. Why this order, step by step
