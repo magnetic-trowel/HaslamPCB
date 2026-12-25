@@ -9,6 +9,9 @@ Tags: source number in brackets, then confidence: **[M]** measured, **[S]** simu
 **[V]** vendor guidance, **[H]** heuristic/forum. "calc" means my own calculation from the stated
 physics (reproducible; formulas given), marked [S].
 
+Status (2026-12-25): literature survey; the calc values were recomputed on 2026-12-25 and hold. In the code: thermal vias under parts of 0.25 W and more (`haslam.route.thermal_vias`, default on, rules 2 and 4), region and part heat sinks in placement (`haslam.place.heat`), a board thermal solve in the evaluator (`haslam.em.thermal`, `haslam.excite.heat`). Not in the code: via count from P and θ, pour sizing by fin radius (rule 5), orientation-specific h (rule 12), altitude (rule 13).
+First comparison with measured boards (2026-12-24 audit, TI SLVAE85A, two packages on five 4-layer layouts, `haslam.em.thermal` at h = 10, nothing fitted): the five layouts are ordered correctly in both packages; θJA error −23 to +9 % (WSON) and −39 to +17 % (TO-252). Fit for ranking layouts, not for a junction-temperature limit.
+
 ---
 
 Parts: [overview and decision rules](pcb-cooling.md) · [thermal vias, pours, convection](pcb-cooling-vias-pours.md) · [placement, heat sinks, trace heating, algorithms](pcb-cooling-placement-algorithms.md) · [sources](pcb-cooling-sources.md). Numbers in brackets cite the [sources](pcb-cooling-sources.md); [calc] values come from [pcb_cooling_calc.py](../../../tools/research/physics/pcb_cooling_calc.py).
@@ -70,7 +73,7 @@ Parts: [overview and decision rules](pcb-cooling.md) · [thermal vias, pours, co
 13. **Altitude and vacuum.** Natural-convection temperature rise grows ×1.10 at 1.5 km, ×1.21 at 3 km and ×1.48 at
     6 km; fan-cooled rise grows faster (×1.45 at 3 km). [14][V] Traces run 35-55% hotter in vacuum. [10][M]
     Near-vacuum boards cool only by radiation and by conduction to the mount.
-14. **Trace heating:** IPC-2152 allows about 1.5-2× the current of IPC-2221 for the same rise. A plane close under
+14. **Trace heating:** vendors quote IPC-2152 as allowing about 1.5-2× the current of IPC-2221 for the same rise [18][V]. That holds against the *internal* chart, or with a plane near the trace. For a lone outer trace the Brooks-Adam fit of IPC-2152 is the hotter one above 1.25 A (0.41 mm, 1 oz, 10 K): ×1.65 the width at 5 A, ×2.11 at 10 A ([anchors-2611](anchors-2611.md#check-3-result-track-heating)). A plane close under
     the trace is the biggest modifier: an example multiplier of 0.47 on the required cross-section for a 1 oz plane
     0.5 mm away. The old IPC-2221 "internal" chart is really the free-air worst case. [10][M], [18][V]
 
@@ -93,7 +96,7 @@ Parts: [overview and decision rules](pcb-cooling.md) · [thermal vias, pours, co
 | 11 | Pours | Keep solder mask on them; avoid bare-copper "radiator" windows | −5…−13% θJA | [2][S/M] |
 | 12 | Board vertical / horizontal known | Use orientation-specific h; for a face-down hot face use about half the upward h; hot parts high on vertical boards | Avoids up to ~2× h error on one face | [13][S], [26][M] |
 | 13 | Altitude/vacuum product (e.g. balloon payloads) | Scale convection h by (ρ/ρ0)^½; at high altitude rely on radiation (ε ≈ 0.9 mask) plus conduction to the frame; IPC-2152 vacuum charts for traces | Natural rise ×1.21 at 3 km; vacuum traces +35-55% | [14][V], [10][M], calc [S] |
-| 14 | Current-carrying trace/pour | Size with IPC-2152 incl. plane modifier; add its I²R to the thermal model; widen or add a plane under it before using thicker copper | 1.5-2× current vs IPC-2221 | [10][M], [18][V] |
+| 14 | Current-carrying trace/pour | Size with IPC-2152 incl. plane modifier; add its I²R to the thermal model; widen or add a plane under it before using thicker copper | narrower than the IPC-2221 internal width; with no plane, wider than its external width above ~1.25 A (summary 14) | [10][M], [18][V], calc [S] |
 | 15 | Through-hole or hand-soldered pads on big pours | Thermal relief (4 spokes) except heat-carrying pins; above ~3 A use solid | Solderability; ≈18 K/W per relief pad | [24][H], calc [S] |
 | 16 | Heat sink present | Keepout = sink outline + clip/screws + fin height zone downstream; pick the bottom-side sink for exposed-pad parts | θJT 50-200 vs θJC 1-10 °C/W | [1][V], [11][V] |
 

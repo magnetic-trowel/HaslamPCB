@@ -1,6 +1,6 @@
 # Rule genealogy, derivation audit and foundations
 
-**Status:** partial (analysis computed model-vs-model; nothing built into the tools, nothing measured).
+**Status:** partial (analysis computed model-vs-model; nothing built into the tools, nothing measured; unchanged 2026-12-25).
 **First published:** 2026-10-22, commit [0822bd7](https://github.com/magnetic-trowel/HaslamPCB/commit/0822bd7f76d20a1683abd9eb2292aab23144744c) on branch `claude/vigilant-mayer-i91rrr`.
 
 Scope: 160 PCB rules of thumb decompressed into protected quantity + binding regime, then derived from seven principles. Not here: full tables -> [rule-basis-set](../../topics/physics/rule-basis-set.md), [derivation-audit](../../topics/physics/derivation-audit.md), [foundations](../../topics/physics/foundations.md).

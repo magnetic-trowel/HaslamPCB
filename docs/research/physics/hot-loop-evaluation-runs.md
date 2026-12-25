@@ -4,11 +4,12 @@
 
 **Status:** measurements behind [hot-loop-evaluation](../../topics/physics/hot-loop-evaluation.md); model against model, no hardware.
 **First published:** 2026-11-14 to 2026-11-17 on branches `hotloop-eval`, `hotloop-sw`; moved here from the topic doc on `converter-currents`.
+**At HEAD (2026-12-25, `ff8ae7808`):** the run times of § 1 predate the one-cell preconditioner and the removed raster cap: windows now stay at 0.0625 mm unless a limit set on the process refuses them, with 22–64 % less peak memory (#266, [cell-window-memory](cell-window-memory.md)). Not re-measured since: §§ 2–4.
 Keys: turn-off current I_pk effect, buck input current eta effect, hot-loop window run time, window cap reverted, scope losses equivalence, hot-loop validation human layouts, loss.loop_ac harmonic sum effect, loss.copper_ac on converter boards, wideband comparison
 
 ## 1. Window run time and the reverted window cap
 
-**Run time** (8 threads; 69 evaluations of 23 boards, human and two routed arms): the windows take a median 104 s per board (0–72 min), 49 % of the evaluation's time (up to 92 %); a 1-cell 31 × 31 mm 2-layer board (bq25306, the window is the whole board because module J1 takes 16 % of the loop's current) spends 400 s in the window against 25 s in the board solve. Profile of that run (py-spy): 90 % in the window solves, of it COCG preconditioner 21 %, sparse products 15 %, FFT operator 25 %, factorization 12 %. Windows over 1.2 M cells × layers coarsen; one that would coarsen to the board's own pitch keeps the board's values (`window.refined = false`, no harmonics: 12-layer arvsom). `--cell-pitch 0.125` cuts the window time about 4× at up to 11 % L error; `--no-cells` skips it.
+**Run time** (8 threads; 69 evaluations of 23 boards, human and two routed arms): the windows take a median 104 s per board (0–72 min), 49 % of the evaluation's time (up to 92 %); a 1-cell 31 × 31 mm 2-layer board (bq25306, the window is the whole board because module J1 takes 16 % of the loop's current) spends 400 s in the window against 25 s in the board solve. Profile of that run (py-spy): 90 % in the window solves, of it COCG preconditioner 21 %, sparse products 15 %, FFT operator 25 %, factorization 12 %. Windows over 1.2 M cells × layers coarsened (that cap is opt-in since #200); one that would coarsen to the board's own pitch keeps the board's values (`window.refined = false`, no harmonics: 12-layer arvsom). `--cell-pitch 0.125` cuts the window time about 4× at up to 11 % L error; `--no-cells` skips it.
 
 **Window cap tried and reverted.** Windows on the loop's own pads (brief `loop` plus margin, 25 % leak allowed) instead of every part carrying 5 % of the cell's current moved L_loop by up to 16 % (circuitmonkey human −16 %, noggin C −12 %; median 2.4 %) on 16 cells for 18 % less window time: the truncation correction is first order, so parts that carry a share of the current stay inside.
 
@@ -34,7 +35,7 @@ Human layouts of the 24 converter boards of the hot-loop diagnosis, with arms A 
 | Human opens | openhornet IC2: its VIN pin has no copper in the human file (real); kestrel-esc's 12 half-bridge cells open in every arm, their injection lands on U1's merged 10V/3V3/BATN pins: a cell-recognition artifact upstream of the evaluator, counted, never compared |
 | Window vs board, pairwise order of two layouts of a cell (L and R, ties < 3 % skipped) | 81 agree, 1 disagrees (it8951 R, human vs C: 14.4 vs 14.9 mΩ on the board, 14.5 vs 13.8 in the window) |
 | Window / board, all valued cells | L 0.64–1.40 (median 0.93), R 0.85–1.64 (median 0.99) |
-| Human L_loop, integrated converters (buck, boost, class-D bridges) | 0.24–2.35 nH, median 1.2: TI SNVA803's < 0.5 nH (vertical loop) to > 1 nH (lateral), EPC's 0.4–2.9 nH range [P]; outliers are 2-layer layouts with long loops (it8951 boost 6.1 nH, esp32 flight controller 18.8 nH, moto:bit bridge 7.4 nH) |
+| Human L_loop, integrated converters (buck, boost, class-D bridges) | 0.24–2.35 nH, median 1.2: the range of TI SNVA803's < 0.5 nH (vertical loop) to > 1 nH (lateral) and EPC's 0.4–2.9 nH [P], neither a measurement with a stated method ([what each source measured](../../topics/rules/power/hot-loops.md#what-each-source-measured)); outliers are 2-layer layouts with long loops (it8951 boost 6.1 nH, esp32 flight controller 18.8 nH, moto:bit bridge 7.4 nH) |
 | Human R_loop at f_sw | 1.9–102 mΩ, median 4.8 mΩ |
 
 Paired against human (`hotloop.paired`, open cells ranked worst):

@@ -1,6 +1,6 @@
 # Physics domain models: power copper, SI/EMI/RF, thermal/HV/manufacturing, design reasoning, physics in the optimizer, cross-domain transplants
 
-**Status:** partial (computed on synthetic cases, compared with closed forms and published anchors; little of it used in layout; nothing measured by us).
+**Status:** partial (computed on synthetic cases, compared with closed forms and published anchors; little of it used in layout, see [Verdict](#verdict); nothing measured by us).
 **First published:** 2026-10-22, commits [ba45def](https://github.com/magnetic-trowel/HaslamPCB/commit/ba45defde956f7d73cf07929345b86e4793cd1aa) (scripts), [0538ab2](https://github.com/magnetic-trowel/HaslamPCB/commit/0538ab23b72c16789ab0001095c32a089173047f) (power), [11fc505](https://github.com/magnetic-trowel/HaslamPCB/commit/11fc50536849f0419f46e2ef473be249798e0625) (SI/EMI/RF), [5d072c3](https://github.com/magnetic-trowel/HaslamPCB/commit/5d072c3150fdf0a3086ad7103f536ed02dcfa246) (thermal/HV/mfg docs), [a2750c8](https://github.com/magnetic-trowel/HaslamPCB/commit/a2750c88a35e0cbd735f05098ef0a149951741a0) (design reasoning), [1bf5802](https://github.com/magnetic-trowel/HaslamPCB/commit/1bf5802f66a35f9e3bf528a1c34071973b8d5799) (optimization) on branch `claude/vigilant-mayer-i91rrr`.
 
 Scope: six workstreams that built small solvers for the physics behind layout rules and replaced rules by budgets; mechanisms, conclusions and verdict here; numbers and detail in the topic doc linked per section. Main overturns (loop L scales with length × h/w, not area; keep the plane under inductors; via spread beats via count) hold within the models. **All results model against model; the only external anchors are published vendor/literature numbers, not our measurements.**
@@ -60,7 +60,7 @@ Red-team corrections ([redteam-corrections](redteam-corrections.md)):
 ## Verdict
 
 - Coherent and internally checked, uncalibrated; honest magnitudes modest: a competent trunk is near its 1-D optimum, so pour synthesis pays only above ~3–5 A or at tight margins; absolute EMI levels are "ranking only".
-- Reached the tools: PEEC loop model (re-implemented in `haslam/src/haslam/physics/exact.py`, tested equal to `pw_peec`); fin kernel with image rings (`haslam/src/haslam/physics/structures.py ThermalField`); H-J L′ with image partials (`kernels.py`); `priors.py` budgets; rail-width rules cited by `haslam/src/haslam/route/critical_rails.py`.
+- Reached the tools: PEEC loop model (re-implemented in `haslam/src/haslam/physics/exact.py`, tested equal to `pw_peec`); fin kernel with image rings (`haslam/src/haslam/physics/structures.py ThermalField`); H-J L′ with image partials (`kernels.py`); `priors.py` budgets; rail-width rules cited by `haslam/src/haslam/route/critical_rails.py`. Since then, by other code for the same physics: rail loss priced in the placer over each net's spanning tree (#324) and a resistive solve that grows tracks by watts saved per mm² (#257), in place of SIMP pours.
 - Open: LCR measurement per inductor family (plane and cut-out); openEMS checks of slot ΔL and fences; IR-camera or Elmer thermal check; transient check of corners and reliefs; large-signal co-simulation where linearised budgets fail (slow-edged bridges).
 
 ## Code
