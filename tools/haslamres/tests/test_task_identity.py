@@ -21,7 +21,7 @@ import haslamres  # noqa: E402
 SRC = Path(haslamres.__file__)
 # the functions that may call ident(): each names one kind of thing (a method, an evaluator, a task); a task id is
 # ident(task_recipe(...)) in task_id_of alone
-IDENT_CALLERS = {"cmd_method_add", "evaluators_for", "mfg_evaluator", "task_id_of"}
+IDENT_CALLERS = {"cmd_method_add", "evaluators_for", "mfg_evaluator", "rails_evaluator", "task_id_of"}
 RECIPE_KEYS = {"board_sha256", "dru_fix", "constraint_override"}
 
 
