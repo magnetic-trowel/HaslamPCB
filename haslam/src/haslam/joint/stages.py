@@ -1073,6 +1073,28 @@ class HaslamStages:
         new.info["power_copper"] = summary
         return new
 
+    def link_repair_need(self):
+        """The kept board's link repair's own budget (s): haslam.route.link_repair.need."""
+        from haslam.route import link_repair as LR
+        return LR.need(self.input)
+
+    def link_repair(self, lay, it, time_s):
+        """haslam.route.link_repair on the routed board of `lay` (never worse than the board it got). Returns a new Layout,
+        or None when it kept nothing."""
+        from haslam.route import link_repair as LR
+        d = self.wd / f"it{it:02d}" / "links"
+        d.mkdir(parents=True, exist_ok=True)
+        out = self._path(it, "links")
+        rep = LR.run(self.input, lay.board, out, time_s=time_s, workdir=d, log=lambda m: self.log(m))
+        if not rep["kept"]:
+            return None
+        _project(self.input, out)
+        new = Layout(board=str(out), poses=dict(lay.poses), crit=set(lay.crit), owners=dict(lay.owners),
+                     guards=dict(lay.guards), status=dict(lay.status), stage=dict(lay.stage), info=dict(lay.info))
+        new.info["link_repair"] = dict(kept=rep["kept"], tries=len(rep["tries"]), seconds=rep["seconds"],
+                                       physics=[rep["start"]["physics"], rep["final"]["physics"]])
+        return new
+
     def diagnose(self, lay, drc_report, it, time_s):
         """haslam.route.blocked on a board (as the bridge runs it on its final board): per open
         connection the board rule (or haslam default), fixed copper or congestion that keeps it

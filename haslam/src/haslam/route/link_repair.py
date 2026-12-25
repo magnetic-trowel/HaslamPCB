@@ -41,6 +41,10 @@ PHYS_TOL = 0.005                     # share of the physics sum a repair must ga
 MAX_JOINS = 24                       # joins for the nets one link displaces (lastmile.TXN_JOINS)
 
 
+def need(board_path):
+    raise NotImplementedError    # fitted when the campaign is in
+
+
 def _log(msg):
     print(f"[haslam.link {time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
