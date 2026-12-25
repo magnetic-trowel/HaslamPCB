@@ -169,7 +169,7 @@ Rotating the part 90° puts both terminals on one isotherm and removes the first
 
 - **λ definition:** ours, 38 mm on 2L 1 oz, counts two copper layers plus FR-4. [rule-genealogy-power-analog-thermal](rule-genealogy-power-analog-thermal.md) uses one layer (21–29 mm). Use the stackup-specific G_s.
 - **The 15.3 cm²/W rule is conservative for one ~1 W source in our model** (26% above our FV answer). It turns anti-conservative for multi-watt sources on 1 oz and in enclosures, as [rule-genealogy-power-analog-thermal](rule-genealogy-power-analog-thermal.md) notes: in E1 the rise saturates near 27 K/W beyond 64 cm², so 3 W cannot meet 40 K on any 1 oz area.
-- **The FV solver is steady-state and 2.5-D.** It ignores package θ_JC, contact resistance, enclosure air temperature rise and non-uniform h. Validate against an IR camera (emissivity-corrected) or Elmer FEM (GPL/LGPL, run as a separate process; licence to be confirmed) before trusting absolute values.
+- **The FV solver is steady-state and 2.5-D.** It ignores contact resistance, enclosure air temperature rise and non-uniform h. Against 15 measured regulator boards it ranks every layout right and reads low: up to 13 % on WSON-6, 25 % on SOT-23-5, 44 % on TO-252 ([check 4](../../research/physics/anchors-2611.md#check-4-result-15-measured-regulator-boards)). Validate further against an IR camera (emissivity-corrected) or Elmer FEM (GPL/LGPL, run as a separate process; licence to be confirmed) before trusting absolute values.
 - **IPC-2152 charts were not read** (paywalled). The line-source model is first-order.
 - **The thermocouple coefficients for resistor terminations are vendor-level.** Kovar vs copper ranges from 35 to 75 µV/K across sources.
 
