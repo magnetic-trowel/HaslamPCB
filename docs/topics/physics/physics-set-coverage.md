@@ -50,7 +50,7 @@ The before column is the old code on the human layouts of stage 1, and routed ar
 ### 4. Mesh accuracy and A/B comparisons
 
 **Two errors with different behaviour.**
-- **Systematic pitch bias.** Hot loops and plane pairs read +5% to +16% high at 0.25 mm, converging from above at first order in pitch; small decap loops −3% to +2% ([field-solver-accuracy](../../research/physics/field-solver-accuracy.md) §3). It has one sign for one kind of structure. In an A/B at one pitch it scales both arms' loop inductances alike, so a difference keeps its sign; only the difference between two geometries' biases (a few percent of L) could reverse a ranking.
+- **Systematic pitch bias.** Hot loops and plane pairs read +5% to +16% high at 0.25 mm, converging from above at first order in pitch; small decap loops −4% to +1% ([field-solver-accuracy](../../research/physics/field-solver-accuracy.md) §3, §5). The angle of a track to the grid used to matter far more (−27% at 45°, up to +29% along the grid, for tracks 1–3 cells wide); every comparison of thin tracks made before the fix in §5 carries that error. It has one sign for one kind of structure. In an A/B at one pitch it scales both arms' loop inductances alike, so a difference keeps its sign; only the difference between two geometries' biases (a few percent of L) could reverse a ranking.
 - **Sub-cell snapping.** Where a pad, via or track edge falls inside a cell changes R, L and connectivity at the cell scale. Two layouts route different copper, so this part does not cancel.
 
 **Measured on the 41 stage-1 human layouts** (the raster shifted by ¼, ½ and ¾ of a cell; relative spread max − min over the four):

@@ -338,10 +338,10 @@ def _track_reading(angle_deg, off, w=0.25, arc=False, pour=None):
     fills = {}
     if pour:
         pg = LineString([s, e]).buffer(pour / 2, cap_style=2)
-        m.paint_connected(0, "A", pg)
+        m.paint(0, "A", pg)
         fills = {"A": {"F.Cu": [pg]}}
     if w >= 3 * p:
-        m.paint_connected(0, "A", LineString(pts).buffer(w / 2, quad_segs=8))
+        m.paint(0, "A", LineString(pts).buffer(w / 2, quad_segs=8))
     else:
         m.paint_line(0, "A", pts, w)
     m.terminal("a0", 0, xy=s, net="A")

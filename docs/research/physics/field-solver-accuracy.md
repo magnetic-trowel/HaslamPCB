@@ -11,7 +11,7 @@ The 2026-11 audit raised three accuracy questions about `haslam.em` and the two 
 - **E7.** How large is the raster's inductance bias, and when does it matter?
 - **E4.** What does copper's temperature coefficient do to heat and drop?
 
-A fourth problem turned up while answering E5: a bug in narrow bars.
+A fourth problem turned up while answering E5: a bug in narrow bars. A fifth, found in 2026-12, was larger than all of them: the raster saw the angle of a track (§5).
 
 Scripts:
 - [em_skin_nsub_check.py](../../../tools/research/physics/em_skin_nsub_check.py): the 1-D slab, the canonical solves (decap loop, buck hot loop, plane pair, coplanar pair) at nsub 1–8 and 1–200 MHz, and `--pitch` refinement.
@@ -100,6 +100,7 @@ A 0.5 mm trace (full cells) was nsub-independent before the fix too.
 | plane pair h 0.2, d 14 | — | 0.395 | 0.381 | 0.371 | +6.4% (+9.7%) |
 
 - **Hot loops and plane pairs converge from above, at first order.** The boost hot loop's +15% ([physics-driven-build](../../topics/architecture/physics-driven-build.md) §2) is of this kind.
+- **Since §5 (2026-12-24)** the decap loops converge from below: lt 6, h 0.2 is 2.294 / 2.218 / 2.375 nH and lt 1, h 0.1 is 0.574 / 0.526 / 0.579 at 0.25 / 0.125 / 0.0625 mm. The table and the next two points describe the raster before it.
 - **Small decap loops do not converge monotonically.** Their pads, via landings and 0.3 mm trace snap to the cells differently at each pitch: R_dc moves by ±10% (2.74, 2.89, 2.46 mΩ), and L can read low (−3%) as well as high.
 - **Richardson extrapolation is therefore not safe in production.** Against the 0.0625 mm solve, extrapolating from (0.5, 0.25) mm errs by −23% to +8% (worse than the plain 0.25 mm value, −3% to +11%). From (0.25, 0.125) mm it is within 6% on hot loops and plane pairs but up to +37% on the decap loops. A second solve at half the pitch costs about 4× the cells.
 - **Decision: keep the 0.25 mm pitch and document the bias; no correction.** The evaluators now report it:
@@ -133,7 +134,45 @@ A 0.5 mm trace (full cells) was nsub-independent before the fix too.
 - **Cold-ambient fix.** Two boards whose intents state a 0–40 °C ambient showed a lower worst drop (melexinvn 64.0 → 60.5 mV): a cold corner had been paired with a peak current. The factor on DC values is now never below 1 (commit 1c08265).
 - **Speed fix.** The stop is now 0.1 K, so one step usually suffices; powerboost's heat band went from 1.5 s to 2.5 s.
 
+## 5. Copper at any angle and offset to the grid (fixed 2026-12-24)
+
+**The bug.** A track under 3 cells (0.75 mm at 0.25 mm) is a 4-connected chain. Its bars had the track's width and length in R and in the self term, but the mutual terms of p-wide bars along a staircase. The operator then sees neither the track's width nor its direction: along the grid the mutual terms are those of too narrow a conductor, at 45° the x and y halves of the staircase are perpendicular and lose their coupling. Polygon copper had bars as wide as the smaller coverage of their two cells, cells covered under a quarter were dropped, and a slot that missed the cell centres was copper.
+
+**Loop inductance of a track over a plane at 10 MHz**, per length, against a 2-D filament solution of the cross-section (independent code, conductor and plane resolved to a third of the skin depth):
+
+| w, h, pitch (mm) | before, 0° | before, 45° | after, all angles and half-cell shifts |
+|---|---|---|---|
+| 0.5, 0.2, 0.25 | 1.178 | 0.726 | 1.051–1.064 |
+| 0.7, 0.2, 0.25 | 1.289 | 0.764 | 1.049–1.064 |
+| 0.15, 0.1, 0.0625 | 1.168 | 0.866 | 1.031–1.039 |
+| 0.76, 0.2, 0.25 (polygon) | 0.933–1.048 | 1.208 | 1.030–1.066 |
+
+A longer diagonal therefore used to beat a shorter straight track by up to 40%.
+
+**The fix.**
+- **Near field of the strip as drawn** ([haslam.em.near](../../../haslam/src/haslam/em/near.py)): the precorrected-FFT idea. The unknowns and the FFT stay; within 3 cells the raster's mutual term of a pair is replaced by that of the true strips. A segment's x current belongs to its x bars, its y current to its y bars, each an equal share along the segment. No fitted factor.
+- **Cut cells** (`Mesh.bars`): a bar is as wide as the copper on the face its two cells share, and is no bar where the copper of the two cells does not join (a slot). Current, heat and connectivity use this one definition.
+- **Capacitance**: a thin track's cells are panels of its own width and direction in the near field, a partly covered cell has the self potential of its own area.
+- **Heat**: in-plane copper conduction by `Mesh.bars`, so it stays within a net and follows the track's width.
+
+| Other quantities | before | after |
+|---|---|---|
+| DC resistance of a straight track / exact, widths 0.5–4 mm, any angle | up to 1.34 (0.76 mm, 45°) | 0.97–1.04 |
+| Loop L a 0.2 mm slot in the plane adds at 0.25 mm (at 0.125 mm: 0.56–0.65 nH) | 0.00–0.01 for most offsets | 0.58–0.65 |
+| Capacitance / Hammerstad-Jensen, w 0.25 / 0.5 / 0.7 mm, h 0.2 | 0.85 / 0.55 / 0.43 | 0.85 / 0.81–0.85 / 0.78–0.83 |
+| Tab over a plane with 0.15 mm antipads, 0.25 mm pitch (0.0625 mm: 81–82) | 73.9 K/W | 83.9 K/W |
+
+**Against measurement.** Six elliptical spiral coils ([doi:10.3390/bioengineering10020151](https://doi.org/10.3390/bioengineering10020151)), track and gap two cells: +2% to +8% above the measured L, within 1.5% of a Neumann filament integral, which reads high by the same amount. They have no plane, so they test the angles, not the return path.
+
+**What remains.** The current is uniform across a thin track: 3–7% high in L at 10 MHz and about 10% low in R there (the edges' crowding), the same at every angle. The capacitance of a thin track keeps the raster's width in its image terms (−15 to −20%), and steps by about 10–20% at 3 cells. `haslam.em.strips` (`HASLAM_CELL_QUOTE=strips`) still uses the staircase.
+
+**Cost.** `haslam.excite.evaluate` on three boards: CPU +5%, +7% and +22%, peak memory +6%, +8% and +21%.
+
+Tests: `haslam/tests/test_em_invariance.py`.
+
 ## Sources
+
+- Phillips and White, "A precorrected-FFT method for electrostatic analysis of complicated 3-D structures", IEEE T-CAD 16(10), 1997: the near-field replacement of §5.
 
 - FastHenry User Guide (Kamon, Smith, White), §2.4. Smallest filament about one skin depth; geometric grading toward the surface (rh = 2 by default). <https://www.fastfieldsolvers.com/Download/FastHenry_User_Guide.pdf>
 - Altair Flux PEEC meshing help. Element size comparable to the skin depth. <https://help.altair.com/flux/Flux/Help/english/UserGuide/English/topics/ModeConducteurTubeMaillage.htm>
