@@ -986,3 +986,15 @@ def test_a_transistor_base_on_a_node_is_no_half_bridge_leg():
              C('C1', '470uF', '5V', 'GND'), C('C2', '100nF', '5V', 'GND'), C('C3', '100nF', 'OUT', 'GND')]
     r = infer_roles(Netlist.from_board(board(parts)))
     assert 'NODE' not in r.switch_nodes
+
+
+def test_a_chip_select_is_no_sense_input():
+    """[+-PN] in the name rule was the range + to P: CS0-CS9, CSB and CSO were read as the differential sense inputs
+    CS+, CS-, CSP and CSN."""
+    pins = [('1', 'VDD', 'VCC', 'power_in'), ('2', 'GND', 'GND', 'power_in'), ('3', 'NCS0', 'CS0', 'input'),
+            ('4', 'NCS1', 'CSB', 'input'), ('5', 'A', 'CS+', 'input'), ('6', 'B', 'CS-', 'input'), ('7', 'C', 'CSP', 'input'),
+            ('8', 'D', 'SENSEN', 'input')]
+    nl, r = roles_of([fp('U1', 'W25Q64JV', 'Package_SO:SOIC-8_5.23x5.23mm_P1.27mm', pins)])
+    sem = {p.fn: r.sem(p) for p in nl.parts['U1'].pins}
+    assert (sem['CS0'], sem['CSB']) == ('signal', 'signal')
+    assert {sem[x] for x in ('CS+', 'CS-', 'CSP', 'SENSEN')} == {'analog'}
