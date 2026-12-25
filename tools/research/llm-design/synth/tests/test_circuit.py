@@ -13,7 +13,9 @@ from conftest import HAVE_LIBS
 from haslamsynth import Design, PartDef, PinDef, Ratings, VLimit, kicadlib, partlib
 from haslamsynth.build import build
 from haslamsynth.checks import Checker, Finding, summarize
-from haslamsynth.lib import C, R
+from haslamsynth.circuit import inductor_current, usb_side
+from haslamsynth.converter import Converter
+from haslamsynth.lib import C, L, R
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/usb-led/design.py"
 needs_libs = pytest.mark.skipif(not HAVE_LIBS, reason="needs the KiCad symbol and footprint libraries")
@@ -198,7 +200,7 @@ def circuit(*nets):
 
 
 def wire(d, b, part, ref, *nets, **kw):
-    p = b.add(part, ref, **kw)
+    p = b.add(part, ref=ref, **kw)
     for i, n in enumerate(nets, 1):
         d.nets[n].connect(p[i])
     return p
@@ -235,3 +237,124 @@ def test_converter_keeps_its_feedback_facts():
     cv = d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=12, v_out=3.3, i_out=1, f_sw_Hz=5e5, fb="FB", v_ref=0.8,
                      why="t")
     assert (cv.fb, cv.v_ref) == ("FB", 0.8)
+
+
+# -- USB data lines ------------------------------------------------------------------------------------
+
+def of(d, *checks, sym=None):
+    return [f for f in Checker(d, sym).run() if f.check in checks]
+
+
+@pytest.mark.parametrize("name,side", [
+    ("D+", "+"), ("USB_DM (PA11)", "-"), ("PU.0/DP", "+"), ("UD-", "-"), ("USB_OTG_FS_DP", "+"), ("USBDP_DN1", "+"),
+    ("USB0_DM", "-"), ("PA11", ""), ("USB_SSTXP_DN4", ""), ("USB_OTG_HS_ULPI_D3", ""), ("VDDUSB", ""), ("SHDN", ""),
+    ("USB_VBUS", ""), ("DTR", ""), ("USB_D_+", "+"), ("USB1.D-", "-"), ("USBD0_N", "-"), ("USBOTG_P", "+"),
+    ("USB_STP", ""), ("IO2/D1P145", "")])
+def test_usb_line_named_by_a_pin(name, side):
+    assert "".join(usb_side(name)) == side
+
+
+def part(mpn, cat, names, **kw):
+    return PartDef(mpn=mpn, category=cat, pins=[PinDef(str(i), n) for i, n in enumerate(names, 1)], **kw)
+
+
+def usb(plus, minus, between="22", mcu=("PA11/USB_DM", "PA12/USB_DP"), plug=("D+", "D-")):
+    """Connector, series resistors, flow-through ESD part, then the MCU: its D- pin on net `minus`, its D+ pin
+    on `plus`. C1 is the connector's D+. The net names say nothing."""
+    d, b = circuit(*[(n, (0, 3.6), "diff") for n in ("A1", "A2", "B1", "B2", "C1", "C2")])
+    wire(d, b, part("PLUG", "connector", plug), "J1", "A1", "A2")
+    wire(d, b, RES(between), "R1", "A1", "B1")
+    wire(d, b, RES(between), "R2", "A2", "B2")
+    esd = wire(d, b, part("ESD", "tvs", ["I/O1", "GND", "I/O2", "I/O2", "NC", "I/O1"]), "U2", "B1", "GND", "B2", "C2")
+    d.nets["C1"].connect(esd[6])
+    wire(d, b, part("MCU", "ic", mcu), "U1", minus, plus)
+    return of(d, "circuit.crossed_pair")
+
+
+def test_usb_pair_exchanged_behind_resistors_and_esd():
+    assert not usb("C1", "C2")
+    bad = usb("C2", "C1")
+    assert [f.severity for f in bad] == ["error"] * 2
+    assert "J1 pin 1 (D+) is D+" in bad[0].message and "U1 pin 1 (PA11/USB_DM) is D-" in bad[0].message
+
+
+def test_usb_pair_says_nothing_without_two_names():
+    assert not usb("C2", "C1", mcu=("PA11", "PA12"))
+    assert not usb("C2", "C1", between="1.5k")                       # a pull-up to a pin, not a series resistor
+    assert not usb("C2", "C1", mcu=("DP", "SEG_A"))                  # a display's decimal point
+    assert not usb("C2", "C1", mcu=("USB_DM/USB1_DP", "USB_DP/USB1_DM"))
+
+
+def test_charging_port_that_shorts_the_pair_is_not_crossed():
+    d, b = circuit(("X", (0, 3.6), "signal"))
+    wire(d, b, part("PLUG", "connector", ["D+", "D-"]), "J1", "X", "X")
+    wire(d, b, part("DET", "ic", ["DP", "DM"]), "U1", "X", "X")
+    assert not of(d, "circuit.crossed_pair")
+
+
+@needs_libs
+@pytest.mark.parametrize("dp,dm,bad", [("PA10/PA12", "PA9/PA11", 0), ("PA9/PA11", "PA10/PA12", 2)])
+def test_usb_line_from_the_symbols_alternate_functions(dp, dm, bad):
+    """The STM32's pins are PA11 and PA12; only the alternate functions of KiCad's symbol say USB."""
+    d, b = circuit(("L1", (0, 3.6), "diff"), ("L2", (0, 3.6), "diff"))
+    wire(d, b, part("PLUG", "connector", ["D+", "D-"]), "J1", "L1", "L2")
+    u = b.add(PartDef(mpn="STM32F042F6P6", category="ic", symbol="MCU_ST_STM32F0:STM32F042F6Px"), "U1")
+    d.nets["L1"].connect(u[dp])
+    d.nets["L2"].connect(u[dm])
+    assert len(of(d, "circuit.crossed_pair", sym=kicadlib.SymbolLibs())) == bad
+
+
+# -- converters ----------------------------------------------------------------------------------------
+
+def conv(topology, **kw):
+    return Converter("U1", topology, "VIN", "VOUT", (0,) * 3, (0,) * 3, (0,) * 3, (0,) * 3, kw.get("eta"), kw.get("f"), "", "")
+
+
+def test_inductor_current_equations():
+    near = lambda *v: pytest.approx(v, rel=1e-3)
+    # 12 to 3.3 V, 2 A, 4.7 uH, 500 kHz: ripple 3.3 (1 - 0.275) / 2.35 = 1.0181 A
+    assert inductor_current(conv("buck", f=5e5), 12, 3.3, 2, 4.7e-6)[:4] == near(2, 1.0181, 2.0215, 2.5090)
+    # 5 to 12 V, 0.5 A, 90 %, 10 uH, 1 MHz: 12 x 0.5 / 4.5 = 1.3333 A; ripple 5 (1 - 5/12) / 10 = 0.29167 A
+    assert inductor_current(conv("boost", f=1e6, eta=(0.8, 0.9)), 5, 12, 0.5, 1e-5)[:4] == near(1.33333, 0.29167, 1.33599, 1.47917)
+    # four switches use whichever applies
+    assert inductor_current(conv("buck_boost", f=1e6), 5, 12, 0.5, 1e-5)[0] == pytest.approx(1.2)
+    assert inductor_current(conv("buck_boost", f=1e6), 24, 12, 0.5, 1e-5)[0] == pytest.approx(0.5)
+    # 0.1 A with 1.0181 A of ripple is discontinuous: a triangle of 0.4512 A
+    assert inductor_current(conv("buck", f=5e5), 12, 3.3, 0.1, 4.7e-6)[2:4] == near(0.17344, 0.45124)
+    assert inductor_current(conv("buck"), 12, 3.3, 2, 4.7e-6)[:4] == (2, None, 2, 2)
+
+
+def buck(i_out=0.5, f=500e3, coil="6.8u", mpn="TPS62933DRLR", **ratings):
+    """TPS62933 (3 A, 200 kHz to 2.2 MHz) with a 1.6 A, 2.75 A saturation inductor, as {check: (severity, message)}."""
+    d, b = circuit(("VIN", (0, 24), "power"), ("VOUT", (0, 3.4), "power"), ("SW", (-0.7, 24.5), "switching"))
+    u = wire(d, b, part(mpn, "ic", ["RT", "EN", "VIN", "GND", "SW", "BST", "SS", "FB"], manufacturer="Texas Instruments"), "U1")
+    for pin, net in (("VIN", "VIN"), ("GND", "GND"), ("SW", "SW")):
+        d.nets[net].connect(u[pin])
+    wire(d, b, L(coil, None, **{"i_max": 1.6, "i_sat": 2.75, **ratings}).with_(symbol=None, pins=[PinDef("1"), PinDef("2")]),
+         "L1", "SW", "VOUT")
+    d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(9, 12, 24), v_out=(3.2, 3.3, 3.4), i_out=(0.02, i_out / 3, i_out),
+                f_sw_Hz=f, why="t")
+    names = ("circuit.converter_current", "circuit.converter_frequency", "circuit.inductor_current", "circuit.converter_unverified")
+    return {f.check.split(".")[1]: (f.severity, f.message) for f in of(d, *names)}
+
+
+def test_a_converter_within_its_ratings_is_quiet():
+    assert buck() == {} and buck(i_out=1.5) == {}
+
+
+def test_converter_numbers_against_part_and_inductor():
+    got = buck(i_out=5.0, f=500)
+    assert {k: v[0] for k, v in got.items()} == {"converter_current": "error", "converter_frequency": "error",
+                                                 "inductor_current": "error"}
+    assert "the part gives 3 A" in got["converter_current"][1] and "200 kHz to 2.2 MHz" in got["converter_frequency"][1]
+    assert set(buck(f=500)) == {"converter_frequency", "inductor_current"}      # half an ampere, 500 Hz for 500 kHz
+    assert buck(i_out=2.0)["inductor_current"][0] == "error"                       # 2 A of heat in a 1.6 A part
+    assert buck(i_out=1.5, i_sat=1.7)["inductor_current"][0] == "warning"          # only the peak saturates it
+
+
+def test_a_missing_rating_is_unknown_and_not_an_alarm():
+    got = buck(mpn="NOBODYS1", i_max=None, i_sat=None)
+    assert set(got) == {"converter_unverified"} and got["converter_unverified"][0] == "info"
+    for what in ("the output current U1", "the frequencies U1", "the current L1", "the saturation current of L1"):
+        assert what in got["converter_unverified"][1]
+    assert "switching frequency (f_sw_Hz=)" in buck(f=None)["converter_unverified"][1]

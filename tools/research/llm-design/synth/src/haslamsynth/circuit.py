@@ -43,6 +43,7 @@ class CircuitChecks:
         self.d = checker.d
         self.add = checker.add
         self._refs = {}
+        self._usb = {}
         self._claimed = set()          # parts whose claimed rating is already reported
 
     def run(self):
@@ -58,10 +59,12 @@ class CircuitChecks:
         self.check_dividers()
         self.check_amplifiers()
         self.check_boost_inductor()
+        self.check_converters()
         self.check_capacitors()
         self.check_switch_nodes()
         self.check_pullups()
         self.check_buses()
+        self.check_usb_pairs()
         self.check_charge_current()
 
     # -- facts ----------------------------------------------------------------------------------
@@ -1183,10 +1186,126 @@ class CircuitChecks:
                 if not vi or not vo or not io or vo[1] <= vi[1] * 1.05:
                     continue
                 i = io * vo[1] / (cv.v_in[0] if cv else vi[1])
-                if i > most * 1.001:
-                    self.add("circuit.inductor_current", "error" if cv else "warning",
+                if i > most * 1.001 and not cv:                # a declared converter: check_converters
+                    self.add("circuit.inductor_current", "warning",
                              f"{p.ref} ({p.value}): a boost from {vi[1]:g} to {vo[1]:g} V at {io:g} A out draws at least "
                              f"{i:.3g} A through it on average; it is rated {most:g} A", [p.ref])
+
+    def _converter_inductors(self, cv, p, vin, vout):
+        """The inductors in a converter's power path: switch node to output (buck), input to switch node (boost), switch
+        node to switch node (four switches)."""
+        def node(n):
+            pins = self._switch_pins(n)
+            return any(q is p for q, _ in pins) if pins else n.kind == "switching" or not self.is_rail(n) and any(
+                self.functions(q, x) & {"drain", "source"} for q, x in self.on_net(n) if q.defn.category == "mosfet")
+        low = ("resistor", "fuse", "ptc", "switch")
+        out = []
+        for q in self.d.all_parts():
+            ends = self.two(q) if q.defn.category == "inductor" and not q.dnp else None
+            for a, b in (ends, ends[::-1]) if ends else ():
+                if node(a) and (node(b) and b is not a if cv.topology == "buck_boost" else
+                                (vout if cv.topology == "buck" else vin) in self.reach(b, low)):
+                    out.append(q)
+                    break
+        return out
+
+    def check_converters(self):
+        """A declared converter's own numbers against its parts: output current, switching frequency, and the inductor
+        current they give by the converter equations. What no card or record states is listed, not assumed."""
+        byref = {p.ref: p for p in self.d.all_parts()}
+        for cv in self.d.converters:
+            p = byref.get(cv.ref)
+            if p is None:
+                continue
+            r, who, unknown = self.lib(p), f"{cv.ref} ({p.value})", []
+            io = cv.i_out[2]
+            if cv.topology in ("buck", "linear"):                # another topology's limit is on its switch, not its output
+                most = next((v for k in ("iout_max_A", "output_current_A") if r and (v := r.value(k, ("max", "typ", "min")))), None)
+                if most is None:
+                    unknown.append(f"the output current {who} may give")
+                elif io > most * 1.001:
+                    self.add("circuit.converter_current", "error",
+                             f"{who}: declared to give up to {io:g} A at {cv.vout}; the part gives {most:g} A ({r.label})", [cv.ref])
+            if cv.topology == "linear":
+                if unknown:
+                    self._converter_unknown(cv, unknown)
+                continue
+            self._converter_clock(cv, r, who, unknown)
+            try:
+                vin, vout = self.d.net_by_name(cv.vin), self.d.net_by_name(cv.vout)
+            except DesignError:
+                continue
+            coils = self._converter_inductors(cv, p, vin, vout) if cv.topology in ("buck", "boost", "buck_boost") else []
+            if len(coils) == 1:
+                self._converter_inductor(cv, coils[0], r, who, unknown)
+            else:
+                unknown.append(f"its inductor's current ({len(coils) or 'no'} inductors found in the path of a {cv.topology})")
+            if unknown:
+                self._converter_unknown(cv, unknown)
+
+    def _converter_unknown(self, cv, unknown):
+        self.add("circuit.converter_unverified", "info", f"{cv.ref}: not checked, because no card or record states it: "
+                 + "; ".join(unknown), [cv.ref])
+
+    def _converter_clock(self, cv, r, who, unknown):
+        if not cv.f_sw_Hz:
+            unknown.append("the switching frequency (f_sw_Hz=)")
+            return
+        spans, ranged = [], False
+        for k, v in (r.params.items() if r else ()):
+            m = re.fullmatch(r"(clock|sync)(_\w+?)?_([kM])Hz", k)
+            if not m or re.search(r"foldback|short|model|tool", k) or v.get("min") is None or v.get("max") is None:
+                continue
+            ranged |= bool(re.search("range", k))
+            spans.append([v[w] * {"k": 1e3, "M": 1e6}[m.group(3)] for w in ("min", "max")])
+        set_by_pin = bool(r) and any("rt" in pin_function(t)[0] for t in r.pins.values())
+        if not spans or set_by_pin and not ranged:
+            unknown.append(f"the frequencies {who} can run at")
+            return
+        lo, hi = min(s[0] for s in spans), max(s[1] for s in spans)
+        if not lo * 0.999 <= cv.f_sw_Hz <= hi * 1.001:
+            self.add("circuit.converter_frequency", "error",
+                     f"{who}: declared to switch at {_hz(cv.f_sw_Hz)}; the part runs from {_hz(lo)} to {_hz(hi)} ({r.label})", [cv.ref])
+
+    def _converter_inductor(self, cv, coil, r, who, unknown):
+        name, rec = f"{coil.ref} ({coil.value})", self.lib(coil)
+        henry = parse_value(re.sub(r"H$", "", str(coil.value or "")))
+        rms_max = coil.defn.ratings.i_max or (rec.value("irms_A") if rec else None)
+        sat = parse_value(re.sub(r"\s*A$", "", str(coil.defn.fields.get("Isat", "")))) or (rec.value("isat_A") if rec else None)
+        if not rms_max:
+            unknown.append(f"the current {name} carries (i_max=)")
+        if not sat:
+            unknown.append(f"the saturation current of {name} (i_sat=)")
+        if not henry:
+            unknown.append(f"the inductance of {name}")
+        i, ripple, rms, peak, at = max((inductor_current(cv, vi, vo, load, henry) for vi, vo, load in _corners(cv)),
+                                       key=lambda t: t[3], default=(0, 0, 0, 0, ""))
+        if not i:
+            return
+        text = f"{name} in {who}: {at}"
+        if ripple is not None:
+            swing = f"{ripple:.3g} A ripple" if ripple <= 2 * i else "discontinuous"
+            text += f", {_hz(cv.f_sw_Hz)}: {i:.3g} A average, {swing}, so {rms:.3g} A rms, {peak:.3g} A peak"
+        else:
+            text += f": {i:.3g} A average"
+        bad = [f"{rms_max:g} A rated"] if rms_max and rms > rms_max * 1.001 else []
+        bad += [f"{sat:g} A saturation"] if sat and peak > sat * 1.001 else []
+        if bad:
+            # a peak just into saturation loses some inductance; a mean above it, or heat above the rating, does not pass
+            hard = rms_max and rms > rms_max * 1.001 or sat and i > sat
+            self.add("circuit.inductor_current", "error" if hard else "warning", f"{text}; above its {' and '.join(bad)}",
+                     [coil.ref, cv.ref])
+        limit = (r.params.get("current_limit_A") or {}) if r else {}
+        kind, trip = str(limit.get("type", "")), limit.get("max", limit.get("typ"))
+        need = None if not trip or re.search(r"valley|input", kind) or re.search(
+            r"RILIM|set by|externally", f"{kind} {limit.get('cond', '')} {limit.get('note', '')}") else \
+            (peak, "peak") if "peak" in kind else (i, "average") if "average" in kind else None
+        if need is None and cv.topology != "buck":                # a buck's output current is checked by itself
+            unknown.append(f"the inductor current at which {who} limits")
+        elif need and need[0] > trip * 1.001:
+            self.add("circuit.converter_current", "error",
+                     f"{who}: {at} needs {need[0]:.3g} A {need[1]} in {coil.ref}; the part limits it at {trip:g} A "
+                     f"({r.label})", [cv.ref, coil.ref])
 
     def _r_tol(self, rows):
         out = 0.0
@@ -1327,8 +1446,7 @@ class CircuitChecks:
                      f"{n.full_name}: " + (f"I2C line ({bus})" if bus else f"open drain {', '.join(drains)}")
                      + f" with no pull-up resistor: nothing drives it high{maybe}", [n.full_name])
 
-    PAIRS = [({"D+", "DP", "USB_DP", "USB_D+", "USBDP", "UD+", "UDP"}, {"D-", "DM", "DN", "USB_DM", "USB_D-", "USBDM", "UD-", "UDM"}),
-             ({"CANH"}, {"CANL"}), ({"SDA"}, {"SCL"}), ({"MOSI", "COPI"}, {"MISO", "CIPO"})]
+    PAIRS = [({"CANH"}, {"CANL"}), ({"SDA"}, {"SCL"}), ({"MOSI", "COPI"}, {"MISO", "CIPO"})]
 
     def check_buses(self):
         for n in self.d.all_nets():
@@ -1385,6 +1503,72 @@ class CircuitChecks:
                 self.add("circuit.usb_cc", "error", f"{p.ref} ({p.value}): CC1 and CC2 share one net: an e-marked cable "
                          f"is not recognised; give each its own resistor", [p.ref])
 
+    USB_SERIES_OHM = 900.0         # least pull-up on a USB data line (USB 2.0 ECN); below it, a series resistor
+
+    def usb_sides(self, p):
+        """{pin number: '+' or '-'} of a part's USB 2.0 data pins, by the card's pin name, else the alternate functions
+        of its KiCad symbol, else its record. Only for a part that names both lines ('DP' alone is also a display's
+        decimal point); a pin that may be either says nothing."""
+        k = id(p.defn)
+        if k not in self._usb:
+            out, more, r = {}, {}, self.ref(p)
+            if p.defn.symbol and not p.defn.pinmap and self.c.sym is not None and self.c.sym.has(p.defn.symbol):
+                more = self.c.sym.get(p.defn.symbol).alternates()
+            for x in p.pins:
+                for names in ([x.name], more.get(x.number, ()), [r.text(x.number)] if r else ()):
+                    sides = {s for name in names for s in usb_side(name)}
+                    if sides:
+                        if len(sides) == 1:
+                            out[x.number] = min(sides)
+                        break
+            self._usb[k] = out if set(out.values()) == {"+", "-"} else {}
+        return self._usb[k]
+
+    def _line(self, n):
+        """The nets of one data line: through low series resistors, beads, and an ESD part's two pins of one name."""
+        out, todo = [n], [n]
+        while todo:
+            m = todo.pop(0)
+            for p, x in self.on_net(m):
+                cat, two = p.defn.category, self.two(p)
+                if cat in ("resistor", "inductor", "other", "switch") and two:
+                    ohm = parse_value(p.value) if cat == "resistor" else 0.0
+                    ends = two if ohm is not None and ohm < self.USB_SERIES_OHM else ()
+                elif cat in ("tvs", "ic") and re.search(r"\d[+-]?$", x.name or "") and not self.usb_sides(p):
+                    ends = [p.conn.get(y.number) for y in p.pins if y.name == x.name]       # I/O1 in, I/O1 out
+                    ends = ends if len(ends) == 2 else ()
+                else:
+                    continue
+                for o in ends:
+                    if o is not None and o not in out and not self.is_rail(o):
+                        out.append(o)
+                        todo.append(o)
+        return out
+
+    def check_usb_pairs(self):
+        """A USB D+ pin joined to another part's D- pin, or on a net named as the other line."""
+        done = set()
+        for n in self.d.all_nets():
+            if n in done or self.is_rail(n):
+                continue
+            if not any(x.number in self.usb_sides(p) for p, x in self.on_net(n)):
+                continue
+            line = self._line(n)
+            done.update(line)
+            said = {}                                              # part or net: {side: how it says so}
+            for m in line:
+                for p, x in self.on_net(m):
+                    side = self.usb_sides(p).get(x.number)
+                    if side:
+                        said.setdefault(p.ref, {})[side] = f"{p.ref} pin {x.number} ({x.name}) is D{side}"
+                for side in usb_side(m.name):
+                    said.setdefault(m.full_name, {})[side] = f"the net {m.full_name} is named D{side}"
+            one = {s: [v[s] for v in said.values() if set(v) == {s}] for s in "+-"}      # both on one part: a charger's short
+            if one["+"] and one["-"]:
+                self.add("circuit.crossed_pair", "error",
+                         f"{' = '.join(m.full_name for m in line)} joins both USB data lines: {'; '.join(one['+'] + one['-'])}: "
+                         f"D+ and D- are exchanged somewhere", [*said, *[m.full_name for m in line if m.full_name not in said]])
+
     I2C_SINK_A = (3e-3, 20e-3)     # I2C-bus specification (UM10204): what a device must sink at 0.4 V, up to 400 kHz and
     #                                in Fast-mode Plus
 
@@ -1438,6 +1622,18 @@ class CircuitChecks:
                              f"{most:g} A ({r.label})", [p.ref])
 
 
+def usb_side(name):
+    """{'+'}, {'-'} or an empty set: the USB 2.0 data line a name states. 'D+', 'USB_DM (PA11)', 'PU.0/DP', 'UD-',
+    'USB_OTG_FS_DP'; not the SuperSpeed or ULPI signals."""
+    out = set()
+    for tok in re.split(r"[/ ,]+", re.sub(r"\([^)]*\)", "", str(name or "")).upper()):
+        m = (re.fullmatch(r"(USB[\w.-]*?|U|HS|FS)?\d?D\d?_?([+PMN-])\d?(?:_(?:DN|UP|CONN|MCU|R|ESD|F)\d*)?", tok)
+             or re.fullmatch(r"(USB(?:_?(?:HOST|OTG|HS|FS))?\d?)_([+PMN-])", tok))
+        if m and not re.search(r"SS|TX|RX|ULPI", m.group(1) or ""):
+            out.add("+" if m.group(2) in "+P" else "-")
+    return out
+
+
 def rail_name_volts(name):
     """The voltage a rail's name states: '+3V3' 3.3, '5V0' 5, '+12V' 12, 'VCC_1V8' 1.8, '-5V' -5; None without one."""
     m = re.search(r"(?:^|[_/+-])(\d{1,2})V(\d{1,2})?(?![\dA-Za-z])", name)
@@ -1449,6 +1645,41 @@ def rail_name_volts(name):
     else:
         v, at = float(f"{m.group(1)}.{m.group(2) or 0}"), m.start(1)
     return -v if at and name[at - 1] == "-" and at == 1 else v
+
+
+def _hz(f):
+    return f"{f / 1e6:g} MHz" if f >= 1e6 else f"{f / 1e3:g} kHz"
+
+
+def _corners(cv):
+    """[(input V, output V, load A)] a converter is sure to see: full load at its lowest output and typical load at its
+    typical output (a supply of several voltages may not give full current at the highest), over its input range."""
+    for vo, io in ((cv.v_out[0], cv.i_out[2]), (cv.v_out[1], cv.i_out[1])):
+        mid = min(max(vo / 2, cv.v_in[0]), cv.v_in[2])             # a boost's ripple is largest at half its output
+        for vi in sorted({*cv.v_in, mid}):
+            if vo > 0 and io > 0 and vi > 0:
+                yield vi, vo, io
+
+
+def inductor_current(cv, vi, vo, io, henry):
+    """(average, ripple, rms, peak, operating point) of a converter's inductor, A; the least the equations allow.
+
+    Buck: average Io, ripple Vo (1 - Vo/Vi) / (L f). Boost: average Io Vo / (Vi eta), ripple Vi (1 - Vi/Vo) / (L f), with
+    the best stated efficiency (1 when none is). Four switches: the one that applies. Ripple beyond twice the average
+    is discontinuous: a triangle of peak sqrt(2 average ripple) whose mean square is 2 average peak / 3. Ripple is
+    None, and rms and peak the average, without an inductance or frequency."""
+    at = f"{vi:g} V in, {vo:g} V out at {io:g} A"
+    up = vi < vo
+    if up and cv.topology == "buck" or not up and cv.topology == "boost":
+        return io, None, io, io, at
+    avg = io * vo / (vi * (cv.eta[-1] if cv.eta else 1.0)) if up else io
+    if not henry or not cv.f_sw_Hz:
+        return avg, None, avg, avg, at
+    ripple = (vi * (1 - vi / vo) if up else vo * (1 - vo / vi)) / (henry * cv.f_sw_Hz)
+    if ripple > 2 * avg:
+        peak = (2 * avg * ripple) ** 0.5
+        return avg, ripple, (2 * avg * peak / 3) ** 0.5, peak, at
+    return avg, ripple, (avg ** 2 + ripple ** 2 / 12) ** 0.5, avg + ripple / 2, at
 
 
 def version_volts(mpn):
