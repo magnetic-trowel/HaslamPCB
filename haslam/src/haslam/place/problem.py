@@ -264,6 +264,29 @@ def edge_cut_polys(fp):
     return [p for p in polys if p.area > 0]
 
 
+def cut_out_polys(fp, board):
+    """The regions of edge_cut_polys that are holes in the board. A footprint can also draw the board's own outline
+    (a HAT template, a castellated module, an M.2 card): that ring encloses the board, it does not cut it. What tells
+    them apart is whether the region is board material at the footprint's pose in the file (`board.outline`, holes
+    taken out). On 157 benchmark boards with such footprints every region was under 1% or over 98% board. A
+    footprint off the board is no part of the outline yet: all its regions are cuts. Where the board's own edge has a
+    gap, `board.outline` lacks it and a window's ring is all the outline there is: a region within the extent of the
+    chains that do not close (`board.open_edges`) stays a cut. Straight chains do not count: they enclose nothing,
+    and a panel's score lines are such (an edge in pieces that are all straight is therefore not seen)."""
+    polys = edge_cut_polys(fp)
+    if not polys or not fp.on_board or not board.outline:
+        return polys
+    from haslam.board import transform
+    material = shapely.union_all(board.outline)
+    edges = [e for e in getattr(board, "open_edges", None) or [] if e.convex_hull.area > 1e-6]
+    edge = box(*shapely.total_bounds(edges)) if edges else None
+
+    def is_board(p):
+        g = transform.place_geom(p, fp.x, fp.y, fp.rot, fp.side)
+        return g.intersection(material).area > 0.5 * g.area and not (edge is not None and edge.covers(g))
+    return [p for p in polys if not is_board(p)]
+
+
 def edge_cut_lib_rect(fp):
     if not fp.edge_cuts:
         return None

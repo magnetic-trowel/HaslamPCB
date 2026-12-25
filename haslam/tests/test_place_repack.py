@@ -8,6 +8,7 @@ from shapely.geometry import Polygon, box
 from haslam import budget
 from haslam.board.kicad_file import load
 from haslam.place import repack
+from haslam.place.exact import ExactModel
 from haslam.place.legalize import exact_check
 from haslam.place.problem import Problem
 from haslam.place.state import State
@@ -161,3 +162,62 @@ def test_repack_after_placement_runs_only_on_findings_and_keeps_only_a_gain(tmp_
     r = result()                                                   # clean now: nothing to do
     repack_after(r, time_s=60.0, opts=dict(exact_repack=1))
     assert "exact_repack" not in r.report
+
+
+def _module_board(tmp_path, x):
+    """A 20 x 12 mm board whose outline and one 4 x 4 mm window are drawn by a locked footprint, as a castellated
+    module or a HAT template does; one resistor at (x, 6)."""
+    ring = lambda x0, y0, x1, y1: [
+        f'(fp_line (start {a} {b}) (end {c} {d}) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts"))'
+        for a, b, c, d in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0))]
+    s = ['(kicad_pcb (version 20240108) (generator "pcbnew")',
+         '(layers (0 "F.Cu" signal) (31 "B.Cu" signal) (44 "Edge.Cuts" user) (39 "F.Mask" user) (47 "F.CrtYd" user))',
+         '(net 0 "")', '(net 1 "N1")', '(net 2 "N2")',
+         '(footprint "t:MODULE" (layer "F.Cu") (uuid "00000000-0000-4000-8000-000000000001") (locked yes) (at 10 6)',
+         '(property "Reference" "J1" (at 0 0 0) (layer "F.Fab") (uuid "00000000-0000-4000-8000-000000000002"))',
+         *ring(-10, -6, 10, 6), *ring(4, -2, 8, 2), ')', _resistor("R1", 100, 1, 2, x, 6), ')']
+    path = tmp_path / "module.kicad_pcb"
+    path.write_text("\n".join(s))
+    P = Problem.build(load(path))
+    st = State(P)
+    for i in P.mov:
+        st.X[i], st.Y[i] = P.grid_of(P.parts[i].x0, P.parts[i].y0)
+    return P, st
+
+
+def test_an_outline_a_footprint_draws_is_the_board_not_a_cut_out(tmp_path):
+    """The exact check took the ring for a hole as big as the board: every part had an error at every pose, and the
+    repair spent its whole time on errors no move removes. The window the footprint also draws stays a cut-out."""
+    P, st = _module_board(tmp_path, 5)
+    assert [P.parts[i].ref for i in P.mov] == ["R1"]
+    assert ExactModel(P, st).check() == []
+    P, st = _module_board(tmp_path, 16)
+    assert {v["type"] for v in ExactModel(P, st).check()} >= {"over_cutout"}
+
+
+def test_a_window_stays_a_cut_out_when_the_boards_own_edge_has_a_gap(tmp_path):
+    """The loader then has no outline but the window's ring, which read as the board. Straight open
+    chains (a panel's score lines) change nothing: the ring is the board."""
+    P, _ = _module_board(tmp_path, 16)
+    text = (tmp_path / "module.kicad_pcb").read_text()
+    line = lambda k, a, b, c, d: (f'({k}_line (start {a} {b}) (end {c} {d}) (stroke (width 0.05) (type solid)) '
+                                  '(layer "Edge.Cuts"))')
+    edge = [(-10, -6, 10, -6), (10, -6, 10, 6), (10, 6, -10, 6), (-10, 6, -10, -6)]
+    window = text
+    for e in edge:
+        assert line("fp", *e) in window
+        window = window.replace(line("fp", *e) + "\n", "")
+
+    def types(txt):
+        path = tmp_path / "gap.kicad_pcb"
+        path.write_text(txt)
+        P = Problem.build(load(path))
+        st = State(P)
+        for i in P.mov:
+            st.X[i], st.Y[i] = P.grid_of(P.parts[i].x0, P.parts[i].y0)
+        return {v["type"] for v in ExactModel(P, st).check() if "cut-out" in str(v["detail"])}
+    own = [line("gr", x0 + 10, y0 + 6, x1 + 10, y1 + 6) for x0, y0, x1, y1 in edge[:3]]
+    for end in (0, 0.3, 2):                 # closed, then a gap in the board's left edge
+        assert types(window[:-1] + "\n".join(own + [line("gr", 0, 12, 0, end)]) + ")") >= {"over_cutout"}, end
+    ring = _module_board(tmp_path, 5) and (tmp_path / "module.kicad_pcb").read_text()
+    assert not types(ring[:-1] + line("gr", -1, -20, -1, 40) + line("gr", 21, -20, 21, 40) + ")")
