@@ -39,12 +39,12 @@ Observers (requirements: the intent file's, else these priors):
              LOSS_SHARE of the power the loads take
     drop     per load, rail plus ground drop from its rail's source (rail-side minus load-side, plus
              load ground minus source ground, at least 0) against DROP_SHARE of the rail voltage
-    heating  per track, the temperature rise by IPC-2221 of the current through its cross-section,
+    heating  per track, the temperature rise by IPC-2221 (outer layers) of the current through its cross-section,
              against DT_MAX. IPC-2221 is not the conservative formula for wide outer tracks: the
              Brooks-Adam fit of IPC-2152 (ipc2152_dT; no plane under the track) reads hotter wherever
              a 10 K track on 35 um is wider than 0.41 mm (above 1.25 A; 1.5-1.9x on 3 mm at 5-10 A)
-             and cooler below; inner layers use IPC-2221's internal curve, which the fit does not
-             cover (docs/research/physics/anchors-2611.md, check 3)
+             and cooler below (docs/research/physics/anchors-2611.md, check 3); inner layers use
+             IPC-2152's inner fit (haslam.physics.ipc2152)
 """
 from __future__ import annotations
 
@@ -54,6 +54,7 @@ import re
 import numpy as np
 
 from haslam.physics import converter as CV
+from haslam.physics import ipc2152
 
 from .beliefs import Param
 from .beliefs import lookup as lookup_part
@@ -162,15 +163,18 @@ def draws_from(pp, net, rails):
 
 SIGNAL_PINS = ("input", "output", "bidirectional", "tri_state", "open_collector", "open_emitter")
 OUT_PIN = re.compile(r"^(V?OUT\w*|VO|VREG|LDO\w*|BAT\w*|VSYS|SYS|CHG\w*)$", re.I)
-K_IPC = {True: 0.048, False: 0.024}      # IPC-2221: I = k dT^0.44 A^0.725 (A in mil^2), external / internal
+K_IPC = 0.048                            # IPC-2221, outer layers: I = k dT^0.44 A^0.725 (A in mil^2)
 
 
 def ipc_dT(I, w_mm, t_mm, external=True):
-    """Temperature rise (K) of a track of width w and thickness t carrying I (IPC-2221)."""
+    """Temperature rise (K) of a track of width w and thickness t carrying I: IPC-2221 on an outer layer, IPC-2152's
+    inner fit (haslam.physics.ipc2152) on an inner one."""
+    if not external:
+        return ipc2152.inner_dT(I, w_mm, t_mm)
     A = (w_mm / 0.0254) * (t_mm / 0.0254)
     if I <= 0 or A <= 0:
         return 0.0
-    return (I / (K_IPC[bool(external)] * A ** 0.725)) ** (1 / 0.44)
+    return (I / (K_IPC * A ** 0.725)) ** (1 / 0.44)
 
 
 def ipc2152_dT(I, w_mm, t_mm):

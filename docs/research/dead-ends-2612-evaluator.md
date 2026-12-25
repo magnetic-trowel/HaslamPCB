@@ -68,8 +68,8 @@ cells) and reads about twice too high.
   2.2 to 52), it reverts it. Live on one board, 4 seeds: 20 refusals, relations met 112 -> 112, errors 16 -> 16. On 80
   corpus boards it never fires: they state no relations (`plx-accept-guard/VERDICT.md`).
 - **What is left:** relations are also lost in windows kept for a better KiCad rank and in the placement itself, so the guard alone
-  cannot hold them. Decide it on boards that state relations. It changes the same accept rule as the open branch
-  `audit/scorecard-open-modules` (2026-12-24): port it on top of that.
+  cannot hold them. Decide it on boards that state relations. It changes the accept rule that #337
+  rewrote (`scorecard.physics_change`, open modules compared by name): port it on top of that.
 
 ## 6. A memory-saving preconditioner before a coarser pitch (`fix/em-precond-budget-2611`)
 

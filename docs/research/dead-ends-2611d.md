@@ -117,7 +117,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 - **Evidence** [C]: behaviour change only, not run: resistances +0.24 %, `sim.extract` capacitances +2e-5 relative.
 - **Why parked:** a scoring change below the noise of every A/B; needed a re-scored baseline before merging.
 - **Reopen if:** the evaluator's baseline is re-scored for another reason (fold this in then).
-- **Condition met (2026-12-25):** the evaluator was re-scored for score v16 and v17 without this change; it is still open.
+- **Condition met (2026-12-25):** the evaluator was re-scored for score v16, v17 and v18 without this change; it is still open.
 - **Code:** `archive/materials-values` 0fce1554317e35501b7391db4f8916e8ce76df6b (local = origin).
 
 ## 12. DC band closed through connector grounds and fuse-fed sources (first fix)

@@ -398,6 +398,11 @@ SIDEBAND = rx(r'(^|[^A-Z])(HPD|CEC|DDC\w*|PERST\w*|CLKREQ\w*|WAKE\w*|PRSNT\w*|LO
               r'PG|PGOOD|VREF\w*|VTT\w*|ZQ\d?|W_?DISABLE\w*)(_?N|_?B|#)?\d*([^A-Z0-9]|$)')
 
 
+HDMI_AUDIO = rx(r'(^|[^A-Z])(I2S|SPDIF|S?DOUT|S?DIN|BCLK|LRCL?K|MCLK|WS)\d*([^A-Z]|$)')
+# the card-detect and write-protect switches of an SD socket; DAT3 doubles as card detect ('SD_DAT3/CD') and is data
+CARD_SENSE = rx(r'^(?!.*D(ATA?)?3).*(^|[^A-Z])N?(CD|WP|CARD_?DET\w*|DETECT)(_?N|_?B|#)?([^A-Z0-9]|$)')
+
+
 def name_iface(s: str, skip=()) -> tuple[str | None, str | None]:
     """(interface, speed) from a net name: the first IFACE row that matches, except that an I2C word wins
     (an 'I2C1_SCLK' is a two-wire bus, not SPI), and a sideband word makes a fast interface's net low speed
@@ -406,7 +411,10 @@ def name_iface(s: str, skip=()) -> tuple[str | None, str | None]:
         return 'i2c', 'ls'
     for name_, sp, r in IFACE:
         if name_ not in skip and r.search(s):
-            return name_, ('ls' if sp != 'ls' and SIDEBAND.search(s) else sp)
+            if name_ == 'hdmi' and HDMI_AUDIO.search(s):
+                return 'i2s', 'medium'         # an I2S bus into an HDMI transmitter, not a TMDS lane
+            slow = SIDEBAND.search(s) or (name_ == 'emmc_sd' and CARD_SENSE.search(s))
+            return name_, ('ls' if sp != 'ls' and slow else sp)
     return None, None
 
 
@@ -1092,9 +1100,145 @@ def infer_roles(nl: Netlist, inverting: bool = False) -> Roles:
     _rail_sources(nl, roles)
     _pairs(nl, roles)
     _signal_roles(nl, roles)
+    _interface_speeds(nl, roles)
     _edge_roles(nl, roles)
     _part_roles(nl, roles)
     return roles
+
+
+# ------------------------------------------------------------------------------- how fast an interface runs here
+# USB 2.0 parts by what their datasheets offer. A link runs at the speed both ends support, so one full-speed-only part
+# on the pair settles it. Families with both kinds of port (LPC43, LPC55S6x, MK66, CH32V30x) are in neither list.
+USB_FS_PART = rx(r'\bGD32|\bAPM32|\bAT32F|\bRP2040|\bRP2350|\bRP2354|Raspberry_?Pi_?Pico|\bPico\b|\bnRF52|\bnRF5340|\bNRF52|'
+                 r'\b(AT)?SAM(D\d|L2|E5|4S|R21)|\bATMEGA(8|16|32)U|\bAT90USB|\bATTINY|\bESP32-?(S2|S3|C3|C5|C6|H2)|'
+                 r'\bCH55\d|\bCH32(V[12]0|X0)|\bPIC1[68]|\bPIC24|\bPIC32M[XM]|\bEFM32|\bMSP430F|\bLPC(11U|13\d\d|17\d\d|51)|'
+                 r'\bM?KL2\d|\bM?K20D|\bTM4C|\bCP210\d|\bCP2112|\bCH340|\bCH341|\bCH343|\bCH9102|\bCH9329|\bCH9350|\bPL2303|'
+                 r'\bMCP2200|\bMCP2221|\bFT23[01]X|\bFT201X|\bFT232[RB]|\bFT245[RB]|\bFT2232[CD]|\bCY7C652|\bMAX342[01]|\bTUSB20[347]\d|'
+                 r'\bTUSB3410|\bPCM270\d|\bPCM290\d')
+USB_HS_PART = rx(r'\bUSB33\d\d|\bTUSB121\d|\bUSB25\d\d|\bUSB46\d\d|\bUSB5[57]\d\d|\bUSB2[26]\d\d|\bGL85\d|\bGL82\d|\bFE1\.1|\bFE8\.1|\bMA8601|\bSL2\.1|'
+                 r'\bCH33[45]|\bCY7C656|\bCY7C680|\bCYUSB[23]|\bTUSB[48]0\d\d|\bVL81\d|\bFT232H|\bFT2232H|\bFT4232H|\bLAN95\d\d|\bLAN78\d\d|'
+                 r'\bRTL815\d|\bAX88\d{3}|\b(AT)?SAM(3U|3X|E70|S70|V7)|\bPIC32MZ|\bM?IMXRT|\bMCIMX|\bESP32-?P4|\bSTM32MP|\bSTM32N6|'
+                 r'\bSTM32H7[RS]|\bSTM32U5[9AFG]')
+STM32_HS_PHY_PINS = rx(r'\bSTM32F7([23]3|30)')          # OTG_HS PHY on PB14/PB15; PA11/PA12 stay full speed
+ETH_100_PHY = rx(r'\bLAN87[1-4]\d|\bLAN9303|\bDP8384\d|\bDP8382\d|\bKSZ80[2-9]\d|\bKSZ88\d\d|\bRTL8201|\bIP101|\bTLK110|\bADIN1200|\bYT8512|\bSR8201')
+SDR_DRAM = rx(r'\bMT48|\bIS4[25]S|\bW98|\bK4S\d|\bHY57V|\bAS4C\d+M\d+S|\bEM63\d|\bHYB39S|\bS2[67]K|\bIS66WVH|\bIS67WVH|\bW95\d')
+# names that say an interface only to someone who knows the board: a UART's TXD0, an LED string's DIN, a GPIO called IO2
+BARE_IFACE = rx(r'^(S?DIN|S?DOUT|SDO|SDI|IO[0-3]|CMD|DAT[0-7]|WS|E?[TR]XD\d+|[TR]X_?(EN|ER|DV|CLK))$')
+DDR_DRAM = rx(r'\b(LP)?DDR[2-5]|\bMT4[0167]|\bMT5[23]|\bMT6[02]|\bK4[ABFT]|\bH5[APT]|\bNT[56]C|\bIS4[36]|\bW63\d|\bW97\d')
+IFACE_ENDS = {'emmc_sd': ('card',), 'qspi': ('memory',), 'spi': ('memory', 'adc_dac'), 'i2s': ('audio_amp',), 'rgmii': ('phy',)}
+
+
+def _usb_ends(nl: Netlist, roles: Roles, nets) -> tuple[list, object]:
+    """([(part, pin)] of the ICs and modules the USB lines `nets` reach, the 1.5 k pull-up part on them or None). Followed:
+    series parts of up to 100 ohm (the 22-33 ohm resistors, ferrites), common-mode chokes, and the two pins of one line of
+    an ESD array that breaks the net in two."""
+    todo, seen, out, pull = list(nets), set(nets), [], None
+    while todo:
+        for p in nl.nets[todo.pop()].pins:
+            pr, part = roles.parts[p.ref], nl.parts[p.ref]
+            if pr.subtype == 'esd_array':
+                same = {q.net for q in part.pins if p.fn and q.fn == p.fn and q.net} - seen - set(roles.grounds) - set(roles.rails)
+                seen |= same
+                todo += sorted(same)
+                continue
+            if pr.kind in ('ic', 'module'):
+                out.append((part, p))
+                continue
+            others = {n for n in part.nets if n and n not in roles.grounds and n not in roles.rails} - seen
+            r = V.resistance(part.value) if pr.kind == 'resistor' else 0.0
+            if pr.kind == 'resistor' and len(part.nets) == 2 and 1350.0 <= (r or 0.0) <= 1650.0 and not part.nets & set(roles.grounds):
+                pull = part
+            if pr.kind not in ('resistor', 'ferrite', 'inductor', 'common_mode_choke') or (r or 0.0) > 100.0 or len(others) > 3:
+                continue
+            if pr.kind == 'resistor' and len(part.nets) != 2:
+                continue
+            seen |= others
+            todo += sorted(others)
+    return out, pull
+
+
+def usb_speed(nl: Netlist, roles: Roles, nets) -> tuple[str, dict]:
+    """('fs' or 'hs', {'why', 'assumed'}) of the USB 2.0 data lines `nets` (a pair), from the parts they reach: full speed as
+    soon as one of them is full speed only, or with a 1.5 k pull-up on a line (USB 2.0 spec 7.1.5: how a full-speed device
+    says so; a high-speed PHY has it inside); high speed when every one of them is known to have a high-speed port; otherwise the
+    faster one is assumed."""
+    known, unknown = [], []
+    ends, pull = _usb_ends(nl, roles, nets)
+    for part, p in ends:
+        text = part.text()
+        if STM32_HS_PHY_PINS.search(text):
+            sp = 'hs' if re.search(r'PB1[45]', p.fn or '', re.I) else 'fs'
+        elif USB_HS_PART.search(text):
+            sp = 'hs'
+        elif USB_FS_PART.search(text) or re.search(r'\bSTM32', text, re.I):
+            sp = 'fs'                       # an STM32 without a high-speed PHY needs an external one (ULPI)
+        else:
+            unknown.append(part.refdes)
+            continue
+        known.append((sp, f"{part.refdes} {part.value}"))
+    fs = [t for sp, t in known if sp == 'fs']
+    if fs:
+        return 'fs', dict(why=f"full speed: {fs[0]} has no high-speed USB port", assumed=False)
+    if pull is not None and not known:
+        return 'fs', dict(why=f"full speed: {pull.refdes} {pull.value} pulls the line up", assumed=False)
+    if known and not unknown:
+        return 'hs', dict(why=f"high speed: {known[0][1]} has a high-speed USB port", assumed=False)
+    return 'hs', dict(why="high speed assumed: " + (f"USB speed of {', '.join(sorted(set(unknown))[:3])} not known" if unknown
+                                                     else "no USB part on the net, only connectors or passives"), assumed=True)
+
+
+def _iface_confirmed(nl: Netlist, roles: Roles, nv, iface: str) -> bool:
+    """Whether a net with a bare name (BARE_IFACE) belongs to `iface`: a part of that interface sits on it, or a pin
+    function that names the interface outright, or (SPI) a chip other than the MCU that has a serial-clock pin."""
+    for p in nv.pins:
+        pr = roles.parts[p.ref]
+        if pr.subtype in IFACE_ENDS.get(iface, ()):
+            return True
+        if pr.kind not in ('ic', 'module', 'connector'):
+            continue
+        if any(not BARE_IFACE.match(f) and name_iface(f)[0] == iface for f in re.split(r'[/ ]', (p.fn or '').upper()) if f):
+            return True
+        if iface == 'spi' and pr.kind == 'ic' and pr.subtype not in ('mcu', 'fpga') and any(
+                re.match(r'^(SCK|SCLK|SPC)$', q.fn or '', re.I) for q in nl.parts[p.ref].pins):
+            return True
+    return False
+
+
+def _interface_speeds(nl: Netlist, roles: Roles):
+    """The speed an interface runs at on this board where the name does not say it, from the parts on the net
+    (attrs['speed'], and attrs['speed_source'] {'why', 'assumed'}): USB 2.0 full or high speed; ULPI, SDR SDRAM, HyperBus
+    and RMII/MII are slower than the family they are named with; a memory line is confirmed by the memory; a bare name without a part of that interface on the
+    net is 'unconfirmed'. The net's role stays as it is."""
+    for net, nr in roles.nets.items():
+        iface, speed = nr.attrs.get('interface'), nr.attrs.get('speed')
+        nv = nl.nets[net]
+        s = nv.short
+        if speed == 'unconfirmed' and iface == 'ddr' and (re.search(r'SDRAM|DDR[2-5]?_', s) or any(
+                DDR_DRAM.search(nl.parts[r].text()) or SDR_DRAM.search(nl.parts[r].text()) for r in nv.refs)):
+            speed = nr.attrs['speed'] = 'gbps'          # the memory is on the net, or on the connector the name speaks of
+        if speed not in ('gbps', 'hs', 'medium'):
+            continue
+        if iface == 'usb2':
+            if re.search(r'ULPI', s):
+                nr.attrs['speed'] = 'medium'
+            elif not re.search(r'HSIC', s):
+                nr.attrs['speed'], nr.attrs['speed_source'] = usb_speed(
+                    nl, roles, [n for n in (net, nr.attrs.get('pair')) if n in nl.nets])
+        elif BARE_IFACE.match(s) and not _iface_confirmed(nl, roles, nv, iface):
+            nr.attrs['speed'] = 'unconfirmed'
+        elif iface == 'ddr':
+            sdr = next((r for r in sorted(nv.refs) if SDR_DRAM.search(nl.parts[r].text())), None)
+            if sdr or re.search(r'HYPER|^HB_|(^|[^D])SDRAM', s) and 'DDR' not in s:
+                nr.attrs['speed'] = 'medium'
+                if sdr:
+                    nr.attrs['speed_source'] = dict(why=f"{nl.parts[sdr].refdes} {nl.parts[sdr].value}", assumed=False)
+        elif iface == 'rgmii':
+            if re.search(r'(^|[^GA-Z])R?MII|[^G]RMII', s) or any(ETH_100_PHY.search(nl.parts[r].text()) for r in nv.refs):
+                nr.attrs['speed'] = 'medium'
+    for dp in roles.pairs:
+        nr = roles.nets.get(dp.p)
+        if nr is not None and nr.attrs.get('interface') == dp.interface and nr.attrs.get('speed'):
+            dp.speed = nr.attrs['speed']
 
 
 EDGE_ROLES = ('signal', 'clock', 'high_speed', 'reset', 'boot', 'analog', 'rf')
@@ -1114,7 +1258,7 @@ def _edge_roles(nl: Netlist, roles: Roles):
         d = E.net_edge(nl, roles, net, t_pd)
         nr.attrs['edge'] = d
         if nr.role == 'signal' and d.get('can_ring'):
-            why = ev('derived', f"driver {d['driver']} ({d['family']}, t_r {d['t_r_ns']:g} ns{', assumed' if d['assumed'] else ''}): "
+            why = ev('derived', f"driver {d['driver']} ({d.get('interface') or d['family']}, t_r {d['t_r_ns']:g} ns{', assumed' if d['assumed'] else ''}): "
                                 f"an unterminated route over {d['terminate_mm']:.0f} mm rings (t_r/2), and this board spans "
                                 f"{d['board_span_mm']:.0f} mm (w + h)", MODERATE)
             evs = [why] + [e for e in nr.evidence if e.kind != 'derived']
@@ -2614,15 +2758,21 @@ def _signal_roles(nl: Netlist, roles: Roles):
         order = ('rf', 'clock', 'high_speed', 'analog', 'reset', 'boot')
         best = next((r for r in order if r in cands), None)
         if best is None:
-            sub, _ = name_iface(s)
+            sub, sp = name_iface(s)
             if sub is None:
                 sub = 'auto' if nv.nn.auto else 'signal'
             roles.nets[net] = NetRole(net, 'signal', sub, 0.6, [ev('derived', 'no specific role matched', 0.0)],
-                                      attrs={'interface': sub} if sub not in ('auto', 'signal') else {})
+                                      # a fast name that did not pass the high-speed gate above ('ROM_A13') is no
+                                      # evidence of the interface's edge either
+                                      attrs={'interface': sub, 'speed': sp if sp == 'ls' else 'unconfirmed'}
+                                      if sub not in ('auto', 'signal') else {})
             continue
         c, sub, evs, attrs = cands[best]
         nr = NetRole(net, best, sub, c, evs, attrs=dict(attrs))
         nr.tags = {r: round(cands[r][0], 3) for r in cands if r != best}
+        if best == 'clock' and 'high_speed' in cands and sub not in ('xtal', 'oscillator_out'):
+            for k, x in cands['high_speed'][3].items():      # a bus's clock line is part of the bus (SPI_SCK, SD_CLK)
+                nr.attrs.setdefault(k, x)
         if net in pair_of:
             dp = pair_of[net]
             nr.attrs['pair'] = dp.n if net == dp.p else dp.p

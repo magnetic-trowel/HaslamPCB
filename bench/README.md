@@ -87,4 +87,4 @@ mechanism lists: [how they were built](suites/README.md#how-the-suites-were-buil
 ## Scoring
 
 [SCORING](SCORING.md): the scorer rebuilds each board from the task input plus the method's allowed changes, installs the
-reference rules, refills the zones and runs DRC in a fresh process. Current versions: score 17, task spec 12.
+reference rules, refills the zones and runs DRC in a fresh process. Current versions: score 18, task spec 12.

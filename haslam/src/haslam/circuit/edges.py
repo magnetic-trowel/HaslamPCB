@@ -15,8 +15,11 @@ docs/topics/rules/si-fundamentals.md). Names do not decide it: an HDMI_HPD line 
 
 Rise times come from the driver's family, never from an LLM guess; every value names its
 source and is marked `assumed` (a family default, not this part's datasheet or IBIS model).
-The value taken is the fastest plausible edge of the family (the strongest slew setting a
-firmware may choose), so a flag errs towards review. Nets of interfaces whose standards
+A logic, FPGA or oscillator row is the family's fastest plausible edge; an MCU row is the pin at
+its reset-default slew and drive, because the netlist cannot say what firmware sets. On a net of a
+known interface that says too little: an SPI, SDIO or RMII pin left at a 100 ns edge could not run
+the bus, so firmware has set it faster, and the net takes the faster of the driver's reset edge and
+the interface's (`net_edge`, INTERFACE_TR). Nets of interfaces whose standards
 define the termination and edge (USB, PCIe, HDMI, LVDS, MIPI, Ethernet MDI, DDR, CAN, RS-485)
 are judged by their interface rules, not here. Parts without a family row have no t_r:
 their nets are not judged, and the brief says so ('edge': {'t_r_ns': None, ...}).
@@ -46,10 +49,18 @@ _PCB_TABLE = 'Complete PCB Design (Elsevier), appendix "Rise and fall times for 
 _E2E = 'TI E2E logic forum (879178 and an LVC thread): LVC about 1.5-2 ns at 3.3 V into 30 pF; AHC about 0.7 ns/V [S]'
 _SIT = 'SiTime SiT8008B: t_r typ 1 ns (20-80 %) at 15 pF, 3.3 V; x1.33 to 10-90 % for a linear edge'
 # MCU pins at their reset default: the netlist cannot say what firmware sets, so an MCU's edge is its power-on drive
-# and slew. A pin firmware switches to a fast slew or a higher drive is faster than this: the hazards say so.
-_STM32 = ('ST DS8626 (STM32F405/407) "I/O AC characteristics": OSPEEDR=00 (the reset value on almost all pins) t_r/t_f '
-          '100 ns max at 50 pF; 2.5-4 ns only once firmware sets OSPEEDR=11 [S]')
-_GD32 = 'assumed like STM32 at reset (100 ns): GD32 and APM32 keep the STM32 GPIO speed register and its low-speed reset'
+# and slew. A pin firmware switches to a fast slew or a higher drive is faster than this: the hazards say so, and a net
+# of a known bus takes the bus's edge (net_edge). ST gives only maxima, per speed setting and load; the row is the
+# maximum at the lightest load its table lists.
+_ST = 'ST datasheet "I/O AC characteristics", slowest speed setting (the reset value on almost all pins), t_r/t_f max: '
+_STM32_F4 = _ST + 'STM32F405 (DS8626 Rev 12, table 50) 100 ns at 50 pF; F2 and F7 assumed alike'
+_STM32_F1 = _ST + 'STM32F103 125 ns at 50 pF; F0 and F3 assumed alike'
+_STM32_G0 = _ST + 'STM32G071 100 ns at 50 pF, 75 ns in the lighter condition'
+_STM32_G4 = _ST + 'STM32G431 and L476 25 ns at 50 pF, 17 ns at 10 pF'
+_STM32_H7 = _ST + 'STM32H743 16.6 ns at 50 pF, 10 ns at 10 pF'
+_STM32 = 'assumed: this STM32 series is not in the table; the fastest reset edge of those that are (STM32H743, 10 ns) is taken'
+_GD32 = ('assumed like the STM32 it replaces at reset (100 ns, STM32F405): GD32 and APM32 keep the STM32 GPIO speed '
+         'register and its low-speed reset')
 _NRF = ('Nordic nRF52 product specification, GPIO: PIN_CNF.DRIVE resets to S0S1 (standard drive), t_RF 8 ns at 15 pF, '
         '12 ns at 25 pF, 21-25 ns at 50 pF (simulated) [S]')
 _SAM = ('Microchip SAM D/L/C "I/O Pin Characteristics": DRVSTR resets to 0, t_RISE 13-15 ns at 20 pF, 3.3 V '
@@ -76,7 +87,12 @@ FAMILY_TR = [
 ]
 # MCU families at reset: (family, part-text regex, t_r ns, source), for MCUs and MCU modules; the first match wins
 MCU_TR = [
-    ('STM32', re.compile(r'\bSTM32', re.I), 100.0, _STM32),
+    ('STM32', re.compile(r'\bSTM32F[247]', re.I), 100.0, _STM32_F4),
+    ('STM32', re.compile(r'\bSTM32F[013]', re.I), 125.0, _STM32_F1),
+    ('STM32', re.compile(r'\bSTM32G0', re.I), 75.0, _STM32_G0),
+    ('STM32', re.compile(r'\bSTM32(G4|L4)', re.I), 17.0, _STM32_G4),
+    ('STM32', re.compile(r'\bSTM32H7', re.I), 10.0, _STM32_H7),
+    ('STM32', re.compile(r'\bSTM32', re.I), 10.0, _STM32),
     ('GD32', re.compile(r'\bGD32|\bAPM32', re.I), 100.0, _GD32),
     ('nRF5', re.compile(r'\bnRF5\d', re.I), 8.0, _NRF),
     ('SAM', re.compile(r'\bATSAM|\bSAM[DLCE]\d', re.I), 13.0, _SAM),
@@ -87,6 +103,8 @@ MCU_TR = [
 ]
 MCU_DEFAULT_TR = 10.0
 MCU_FAMILIES = {f for f, _, _, _ in MCU_TR} | {'mcu'}
+# families whose edge firmware can make faster than the row above (AVR ports have no slew or drive setting)
+SETTABLE = MCU_FAMILIES - {'AVR'}
 MCU_SLEW_NOTE = ("an MCU pin at its reset-default slew and drive: if firmware sets this pin to a fast slew or a higher "
                  "drive, its edge is faster than assumed and the net needs signal-integrity review")
 MCU_MODULE = re.compile(r'ESP32|ESP8266|ESP-\d|WROOM|WROVER|RP2040|RP2350|\bPico\b|XIAO|nRF5\d|Arduino|STM32|ATmega', re.I)
@@ -97,7 +115,8 @@ SUBTYPE_TR = {'mcu': (MCU_DEFAULT_TR, _MCU), 'fpga': (0.5, _FPGA), 'oscillator':
 # net_edge leaves these nets to interface rules (t_r None); interface_edge gives the edge a physics check needs to
 # turn an inductance into a voltage (haslam.physics.return_path). As in the family tables, the value is the fastest
 # plausible edge, so a check errs towards a finding; `assumed` marks a value that is not the standard's own number.
-_USB2 = 'USB 2.0 spec 7.1.2: high-speed driver rise and fall >= 500 ps (10-90 %)'
+_USB2 = ('USB-IF USB 2.0 Electrical Compliance Test Specification v1.08, EL_6: high-speed driver rise and fall > 300 ps '
+         '(10-90 %; compliance update 87, before it 500 ps)')
 _USB2_FS = 'USB 2.0 spec 7.1.2: full-speed rise and fall 4-20 ns'
 _GBPS = ('assumed: a multi-gigabit lane (USB 3, PCIe, SATA, HDMI/DP, MIPI, SerDes, DDR) has edges near a third of its unit '
          'interval; 100 ps is a 3 Gb/s lane, faster than the slowest of these and slower than the fastest')
@@ -105,9 +124,12 @@ _LVDS = 'assumed: TIA/EIA-644 drivers switch in 0.26-1.5 ns (common datasheet ra
 _MDI = 'assumed: 100BASE-TX (ANSI X3.263 TP-PMD) rise 3-5 ns; a gigabit PHY is faster, 1 ns taken'
 _RGMII = 'assumed: RGMII v2.0 rise/fall 0.75 ns max at 20-80 % (about 1.1 ns 10-90 %); 0.75 ns taken'
 _SLOWBUS = 'assumed: slope-controlled transceivers (CAN ISO 11898-2, RS-485) switch in tens of ns; 10 ns taken'
-_MEDIUM = 'assumed: SPI/QSPI/SDIO/I2S at tens of MHz from MCU or memory pads; 2 ns taken'
+_MEDIUM = 'assumed: SPI/QSPI/SDIO/I2S/ULPI at tens of MHz from MCU or memory pads; 2 ns taken'
+_RMII = 'assumed: RMII and MII are 25-50 MHz CMOS buses without RGMII\'s double data rate; 1 ns taken'
+_SDR = 'assumed: single-data-rate SDRAM and HyperBus (100-200 MHz LVTTL/LVCMOS) switch in about 1 ns'
 INTERFACE_TR = {
-    ('usb2', 'hs'): (0.5, _USB2, False), ('usb2', 'fs'): (4.0, _USB2_FS, False), ('usb2', None): (0.5, _USB2, True),
+    ('usb2', 'hs'): (0.3, _USB2, False), ('usb2', 'fs'): (4.0, _USB2_FS, False), ('usb2', None): (0.3, _USB2, True),
+    ('usb2', 'medium'): (2.0, _MEDIUM, True), ('ddr', 'medium'): (1.0, _SDR, True), ('rgmii', 'medium'): (1.0, _RMII, True),
     ('usb3', None): (0.1, _GBPS, True), ('pcie', None): (0.1, _GBPS, True), ('sata', None): (0.1, _GBPS, True),
     ('hdmi', None): (0.1, _GBPS, True), ('displayport', None): (0.1, _GBPS, True), ('mipi', None): (0.1, _GBPS, True),
     ('serdes', None): (0.1, _GBPS, True), ('ddr', None): (0.1, _GBPS, True), ('lvds', None): (0.3, _LVDS, True),
@@ -118,15 +140,26 @@ INTERFACE_TR = {
 }
 
 
-def interface_edge(interface, speed=None) -> dict | None:
-    """{'t_r_ns', 'source', 'assumed', 'interface'} of a standard interface's edge (INTERFACE_TR), or None. A sideband
-    (speed 'ls': HPD, PERST, CC) is not the interface's fast lane and gets None: its driver decides (net_edge)."""
-    if not interface or speed == 'ls':
+def is_sideband(interface, speed) -> bool:
+    """Whether a net named for `interface` is not its fast lane: a sideband (HPD, PERST, CC; speed 'ls' on an interface
+    that is not itself slow), or a net whose name alone claims the interface (speed 'unconfirmed', haslam.circuit.roles).
+    Its driver decides its edge."""
+    return speed == 'unconfirmed' or (speed == 'ls' and interface not in ('can', 'rs485'))
+
+
+def interface_edge(interface, speed=None, speed_source=None) -> dict | None:
+    """{'t_r_ns', 'source', 'assumed', 'interface'} of a standard interface's edge (INTERFACE_TR), or None (is_sideband:
+    the net's driver decides, net_edge). `speed_source`: the brief's nets.<net>.speed_source, how the speed was found
+    ({'why', 'assumed'}); a speed that was assumed makes the edge assumed."""
+    if not interface or is_sideband(interface, speed):
         return None
     row = INTERFACE_TR.get((interface, speed)) or INTERFACE_TR.get((interface, None))
     if row is None:
         return None
-    return {'t_r_ns': row[0], 'source': row[1], 'assumed': row[2], 'interface': interface}
+    src = speed_source or {}
+    return {'t_r_ns': row[0], 'source': row[1] + (f" ({src['why']})" if src.get('why') else ''),
+            'assumed': bool(row[2] or src.get('assumed')), 'interface': interface}
+
 
 @dataclass
 class Edge:
@@ -170,7 +203,7 @@ def part_edge(part, pr) -> tuple[float, str, str] | None:
     key = 'oscillator' if pr.kind == 'oscillator' else pr.subtype
     if pr.kind == 'module' and MCU_MODULE.search(text):
         key = 'mcu'
-    if key == 'mcu' or any(rx_.search(text) for _, rx_, _, _ in MCU_TR[:2]):
+    if key == 'mcu' or any(f in ('STM32', 'GD32') and rx_.search(text) for f, rx_, _, _ in MCU_TR):
         for fam, rx_, tr, src in MCU_TR:
             if rx_.search(text):
                 return tr, fam, src
@@ -211,6 +244,19 @@ SHUNT_KINDS = ('capacitor', 'resistor', 'inductor', 'ferrite', 'diode')   # two-
 REFERENCE_ROLES = ('ground', 'rail')
 
 
+def _may_be_faster(nl, roles, net: str) -> bool:
+    """Whether a driver on `net` can be faster than its family row: an MCU pin firmware can set, or an IC without a
+    row. A net driven only by fixed parts (74HC logic, an AVR) is as fast as they are, on any bus."""
+    for p in nl.nets[net].pins:
+        pr = roles.parts.get(p.ref)
+        if pr is None or pr.kind not in ('ic', 'module', 'oscillator') or not _drives(p, pr):
+            continue
+        e = part_edge(nl.parts[p.ref], pr)
+        if e is None or e[1] in SETTABLE:
+            return True
+    return False
+
+
 def receivers(nl, roles, net: str, driver_ref: str) -> list:
     """The pins on `net` that take the driver's edge somewhere: another IC, module or connector pin, or a two-terminal
     part leading on to another signal net (a series resistor, an LED). Left out: the driver's own other pins, a part
@@ -249,11 +295,13 @@ def board_t_pd(nl) -> tuple[float, str, bool]:
 
 
 def net_edge(nl, roles, net: str, t_pd=None) -> dict:
-    """The brief's 'edge' entry of a net: its driver's t_r (or None), the review and terminate lengths on this
+    """The brief's 'edge' entry of a net: its t_r (or None): its driver's, or its interface's where that is faster and
+    a driver on the net can be set to it (_may_be_faster; 'driver_t_r_ns' then keeps the driver's own). With it the review and terminate lengths on this
     board, and whether an unterminated route on it can reach the terminate length (`can_ring`)."""
     nr = roles.nets.get(net)
     iface = (nr.attrs.get('interface') if nr is not None else None) or None
-    if iface in JUDGED_BY_INTERFACE:
+    speed = nr.attrs.get('speed') if nr is not None else None
+    if iface in JUDGED_BY_INTERFACE and not is_sideband(iface, speed):
         return {'t_r_ns': None, 'judged_by': f"interface rules ({iface})"}
     e = driver_edge(nl, roles, net)
     if e is None:
@@ -261,8 +309,12 @@ def net_edge(nl, roles, net: str, t_pd=None) -> dict:
     if not receivers(nl, roles, net, e.ref):
         return {'t_r_ns': None, 'judged_by': f"no receiver: {e.driver} has only shunts to ground or a rail beside it"}
     t_pd, basis, assumed = t_pd or board_t_pd(nl)
-    rev, term = critical_mm(e.t_r_ns, t_pd)
     d = e.to_json()
+    ie = interface_edge(iface, speed, nr.attrs.get('speed_source')) if nr is not None else None
+    if ie and ie['t_r_ns'] < e.t_r_ns and _may_be_faster(nl, roles, net):
+        d.update(ie, driver_t_r_ns=e.t_r_ns)
+        d.pop('slew', None)                 # the pin is no longer taken at its reset default
+    rev, term = critical_mm(d['t_r_ns'], t_pd)
     d.update(t_pd_ps_mm=round(t_pd, 2), t_pd_basis=basis, review_mm=round(rev, 1), terminate_mm=round(term, 1))
     if nl.extent_mm:
         span = nl.extent_mm[0] + nl.extent_mm[1]
@@ -376,7 +428,7 @@ def long_net_hazards(brief, board, max_nets=400):
             continue
         ring = ps > t_r_ps / TERMINATE
         how = 'routed' if routed else 'estimated (Manhattan, not yet routed)'
-        src = f"{e['family']}, {'assumed family default' if e.get('assumed') else 'part data'}: {e['source']}"
+        src = f"{e.get('interface') or e['family']}, {'assumed family default' if e.get('assumed') else 'part data'}: {e['source']}"
         ev = dict(length_mm=round(mm, 1), delay_ps=round(ps), t_r_ns=e['t_r_ns'], ratio=round(ps / t_r_ps, 2),
                   review_ps=round(t_r_ps / REVIEW), terminate_ps=round(t_r_ps / TERMINATE), length=how, t_r_source=src,
                   driver=e.get('driver'), load=load)

@@ -473,6 +473,8 @@ class CapPrices:
         m = F.mesh
         mm = copy.copy(m)
         mm.lab, mm.cov, mm.thin, mm.nets = F.lab.copy(), m.cov.copy(), {}, list(F.nets)
+        mm.strip, mm.panel = {}, dict(m.panel)
+        mm.face, mm.face_at = ({o: a.copy() for o, a in d.items()} for d in (m.face, m.face_at))
         for l, p0, p1 in segs:
             if l not in layer_names:
                 continue

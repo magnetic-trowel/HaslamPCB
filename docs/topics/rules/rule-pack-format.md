@@ -6,7 +6,7 @@ Tags: [P] primary, [S] snippet, [I] inference, [VR] verification_rules.md.
 
 ## Rule-pack requirements
 Status at HEAD (2026-12-25): no rule pack exists as data, and no loader, resolver or pack-to-DRC compiler exists in code; the rule docs in this area are the only form of the packs. Code that carries rule values:
-   - `haslam/src/haslam/bus/limits.py`: skew and via limits per interface, for the report-only scorecard. It compares max − min across a group with the source's value, so a ± limit (KeyStone, Micron, PolarFire) is judged twice as strictly as its source ([common](interfaces/common.md#skew-as-ui-formula)).
+   - `haslam/src/haslam/bus/limits.py`: skew and via limits per interface, for the report-only scorecard. It compares max − min across a group with a total range, so a source's ±x is stored as 2x (KeyStone, Micron, PolarFire; since #337) ([common](interfaces/common.md#skew-as-ui-formula)).
    - `haslam/src/haslam/route/fab.py`: fab classes, for suggested relaxations.
    - `haslam.board_hazards`: IPC-2221B spacing by inferred voltage; `below_fab_floor`, one floor for every hole (ring 0.10 mm, hole to hole 0.127 mm, the laxest of three fabs). JLCPCB asks a 0.15–0.18 mm ring and 0.45 mm between component holes, so passing it does not show that component holes are buildable.
    - haslamsynth `emit/project.py`: IPC-2221B spacing and barrier creepage as `.kicad_dru`.
