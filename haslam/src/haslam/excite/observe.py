@@ -11,7 +11,7 @@ port: one adjoint solve per observer (Director and Rohrer 1969). So every requir
     r_{k,s} = J_k^T Z_cu J_s        (V per A of aggressor s, at the edge band)
 
 and the copper enters only through Z_cu: one field solve per aggressor serves every observer.
-A cell's own overshoot is the case k = s. Time-domain size: the inductive part times the
+A cell's own overshoot is the case k = s. A differential input is observed between its two pins. Time-domain size: the inductive part times the
 aggressor's di/dt, L_ks * di/dt with L_ks = Im(r)/w.
 
 Bounds are stated with their source class: datasheet and standard values where the board names
@@ -122,10 +122,17 @@ def observers(bd, brief, sources):
             continue
         cls = st.get("class") or "analog"
         nets = st.get("nets") or ([st["net"]] if st.get("net") else [])
+        pairs = kelvin_pairs(bd, st)
+        for ref, (p, n) in pairs.items():       # an amplifier across the shunt: what it amplifies is the difference
+            frac, why = TOL["sense"]
+            out.append(Observer(f"victim:{cls}:{p}-{n}", "victim", bd.net_of[n], bd.net_of[p], n, p, frac,
+                                f"{why}, between the two inputs", "prior",
+                                dict(net=bd.net_of[p], cls=cls, ref=ref, pair=(p, n))))
+        paired = {t for pn in pairs.values() for t in pn}
         for net in nets:
             for tok in bd.pads_of.get(net, []):
                 ref = tok.rsplit(".", 1)[0]
-                if ref in bd.ic_nodes:          # the receiving pin
+                if ref in bd.ic_nodes and tok not in paired:          # the receiving pin
                     frac, why = TOL.get(cls, TOL["analog"])
                     vref = (st.get("divider") or {}).get("vref_V") or 1.0
                     bound = frac * vref if cls == "feedback" else frac * (3.3 if cls == "reset" else 1.0)
@@ -139,6 +146,30 @@ def observers(bd, brief, sources):
             out.append(Observer(f"cm:{refs[i]}-{refs[j]}", "cm", "", "", conn_gnd[refs[i]], conn_gnd[refs[j]], 0.0, why,
                                 "standard", dict(pads=(conn_gnd[refs[i]], conn_gnd[refs[j]]))))
     return out
+
+
+def kelvin_pairs(bd, st):
+    """{ref: (pad, pad)} of the ICs that read a shunt's two sense nets (a victim structure with a `shunt`) with one input
+    pin on each: a current-sense amplifier, a charger's SRP / SRN. The pin responds to the voltage between its two
+    inputs; the voltage both have in common against its ground is rejected, and on a routed pair that is nearly all of a
+    neighbour's pickup. A pin that is no input (a supply or an output on the same net) is not one of the pair, a pin
+    named as a sense input goes before another, and a shunt with one side on ground has no pair: its amplifier's other
+    input is the ground the single-ended observer already measures from."""
+    from . import receivers as RX
+    nets = st.get("nets") or []
+    if not st.get("shunt") or len(nets) != 2 or any(n in bd.grounds for n in nets):
+        return {}
+    pins = {}
+    for i, net in enumerate(nets):
+        for tok in bd.pads_of.get(net, []):
+            ref = tok.rsplit(".", 1)[0]
+            if ref not in bd.ic_nodes:
+                continue
+            fn = RX.clean_fn(bd.pin_fn.get(tok, ""))
+            if RX.pin_kind(fn, (bd.part_kind.get(ref) or ("ic", None, ""))[1], "sense") is None:
+                continue
+            pins.setdefault(ref, ([], []))[i].append((not RX.CS_FN.match(fn), pad_order(tok), tok))
+    return {ref: (min(a)[2], min(b)[2]) for ref, (a, b) in pins.items() if a and b}
 
 
 def pad_order(tok):

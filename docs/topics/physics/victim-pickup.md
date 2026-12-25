@@ -35,6 +35,8 @@ The class comes from the pin's function (its name, cleaned of overbar marks) and
 | amplifier | op-amp and current-sense-amplifier inputs, ADC and MCU analog pins, references of non-power ICs | none unless stated (a sampling ADC sees the spike) | 1 mV, as before |
 | direct | crystal and RF pins | none | unchanged (10 mV, 1 mV) |
 
+A shunt's amplifier is observed between its two inputs (`haslam.excite.observe.kelvin_pairs`, observer `victim:sense:<pin>-<pin>`), since the voltage both inputs share against its ground is rejected; until 2026-12 each input was a victim of its own against ground. The rejection is taken as ideal: a real amplifier's falls with frequency, and no part states it here. A low-side shunt's input stays measured from ground, which is its other input.
+
 Why the loop pole: a disturbance n at a feedback pin moves the output by n T / (1 + T) (in FB units), T the loop gain; that is flat below the crossover and falls as f_c / f above it: a single pole at f_c. A leading-edge-blanked comparator ignores what arrives inside its blanking window after its own switch turns on, and its own turn-off spike arrives after it has decided; a single pole at the blanking time is a conservative stand-in for that window.
 
 Facts override every prior: `parts.<ref>.pins.<pin name>` with `V_th_rise_V`, `V_hys_V`, `margin_V`, `V_ref_V`, `f_c_Hz`, `f_bw_Hz`, `t_deglitch_s`, `t_blank_s`, `t_pd_s`, `V_cs_V` (points or [lo, hi]). Every receiver parameter is a ledger row (subject: the observer, names `rx_*`), sampled at the corners with the aggressors' parameters; the adverse vertex takes each at its harmful end.
