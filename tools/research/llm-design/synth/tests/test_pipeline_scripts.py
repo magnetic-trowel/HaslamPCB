@@ -140,6 +140,29 @@ def test_cpl_rotation_table_and_convention():
     assert row[1:3] == ("10.0000mm", "-17.4600mm")
 
 
+def test_cpl_rotations_against_tape_quadrants():
+    """The tables disagree on SOT-23 (180 or -90) and QFN (90 or 270): the parts' tape orientation decides, and where it
+    differs between parts of a package, or nothing states it, the part is listed for JLC's preview."""
+    fo = _load("fab_outputs")
+    table, quads = fo.load_rotations(fo.ROT_EXTRA) + fo.load_rotations(), fo.load_quadrants()
+    assert all(src and set(q) <= set(fo.QUADRANT_CORRECTION) for _, q, src in quads)
+
+    def judge(name):
+        m = fo.match_rotation("Lib:" + name, table)
+        return m and m[2], fo.rotation_doubt("Lib:" + name, m and m[2], quads, fo.load_rotations())
+    for name, want in (("SOT-23", 180), ("SOT-23-5", 180), ("TSOT-23-6", 180), ("SOIC-8_3.9x4.9mm_P1.27mm", 270),
+                       ("TSSOP-16_4.4x5mm_P0.65mm", 270), ("SOT-223-3_TabPin2", 180), ("VSSOP-8_2.3x2mm_P0.5mm", 180)):
+        assert judge(name) == (want, None), name
+    corr, why = judge("QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm")
+    assert corr == 0 and "differs between parts" in why
+    for name, want in (("SSOP-8_2.95x2.8mm_P0.65mm", 180), ("VSSOP-8_3x3mm_P0.65mm", 270)):     # ours, against the plugin's
+        corr, why = judge(name)
+        assert corr == want and "where the plugin's table has" in why
+    assert "differs between parts" in judge("SOT-23-6")[1] and "would be 0" in judge("LQFP-64_10x10mm_P0.5mm")[1]
+    assert judge("D_SMA") == (None, "no correction known for this package")
+    assert judge("CP_Elec_8x10")[1] == "correction from the plugin's table only"
+
+
 def test_cpl_polarised_parts_are_flagged():
     fo = _load("fab_outputs")
     assert fo.polarised("D3", "Diode_SMD:D_SMA", 2) and fo.polarised("C9", "Capacitor_SMD:CP_Elec_8x10", 2)
@@ -169,10 +192,12 @@ def test_provisional_best_is_the_least_bad_seed(tmp_path):
                                                 "unconnected_items": []}))
         (e / "width.json").write_text(json.dumps({"nets": {"A": {"verdict": "fail", "short_mm": narrow},
                                                            "B": {"verdict": "pass", "short_mm": 99.0}}}))
+        (e.parent / "RESULT").write_text("OK")
 
     seed("s1", 1, 10.0)
     seed("s2", 0, 60.0)
     seed("s3", 0, 30.0)
+    pl.seed_changes = lambda c, run: []                      # all routed from the present design
     c = type("C", (), {"work": tmp_path, "status": {}, "provisional": True})()
     assert Path(pl._best(c)).name == "s3"
 
@@ -312,3 +337,50 @@ def test_probe_measures_placement_and_reports_router_failure(tmp_path, monkeypat
     pf.probe(board)
     assert "81.0 s" in rows[0][2]
     assert rows[1][:2] == ("probe.route", "FAIL")
+
+
+def test_a_seed_still_running_is_not_counted_and_keeps_its_number(tmp_path):
+    """F7 audit, finding 9: 'PASS 3/3 seeds, 1 passing' while two of them were still routing."""
+    pl = _load("pipeline")
+    c = type("C", (), {"work": tmp_path})()
+    for name in ("s1", "s2", "s3"):                      # layout.sh makes eval/ at its start, RESULT at its end
+        (tmp_path / "layout" / name / "eval").mkdir(parents=True)
+    (tmp_path / "layout" / "s1" / "RESULT").write_text("OK")
+    assert [r.name for r in pl._seed_runs(c)] == ["s1"]
+    assert pl._next_seed(c) == 4                         # not the folder of a seed that is routing
+
+
+def test_open_blocking_questions_stop_the_fab_stage():
+    from haslamsynth import Design
+    from haslamsynth.emit.report import report_md
+    pl = _load("pipeline")
+    for blocking in (True, False):
+        d = Design("obd")
+        d.question("Q-1", "which connector?", blocking=blocking, default="JST")
+        d.finalize()
+        text = report_md(d, [], {"ran": False}, dict(ok=not blocking, error=0, warning=0, waived=0, unacknowledged=0))
+        assert pl.blocking_open(text) == blocking
+    assert "| Ready for fabrication | yes" not in text and "schematic checks pass" in text
+
+
+def test_a_missing_venv_says_how_to_get_one(tmp_path):
+    pl = _load("pipeline")
+    rc, txt = pl.sh([str(tmp_path / ".venv/bin/haslamsynth"), "build"], tmp_path / "build.log")
+    assert rc and "setup.sh --all" in txt and "setup.sh" in (tmp_path / "build.log").read_text()
+
+
+def test_missing_kicad_libraries_say_how_to_set_them_up(monkeypatch):
+    import pytest
+    from haslamsynth import cli
+    monkeypatch.setattr(cli, "footprint_dir", lambda: None)
+    monkeypatch.setattr(cli, "symbol_dir", lambda: None)
+    for cmd, var in (("fp", "KICAD10_FOOTPRINT_DIR"), ("sym", "KICAD10_SYMBOL_DIR")):
+        with pytest.raises(SystemExit, match=var):
+            cli.main([cmd, "USB_C"])
+
+
+def test_pads_at_one_place_are_not_a_pitch_of_zero():
+    from types import SimpleNamespace as P
+    from haslamsynth.layout import pitch_of
+    pads = [P(smd=True, number=n, x=x, y=0.0) for n, x in (("A1", 0.0), ("B12", 0.0), ("A4", 0.8))]
+    assert pitch_of(pads) == 0.8

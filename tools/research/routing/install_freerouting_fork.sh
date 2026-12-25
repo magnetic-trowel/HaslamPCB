@@ -126,7 +126,9 @@ fi
 [ -x "${JDK:-/nonexistent}/bin/jlink" ] || die "no JDK 25 for jlink (gradle toolchain or JAVA_HOME); nothing installed"
 TMP=$(mktemp -d "$DEST.tmp.XXXXXX") && CREATED+=("$TMP")
 mkdir -p "$TMP/bin" "$TMP/lib"
-"$JDK/bin/jlink" --add-modules "$MODULES" --strip-debug --no-header-files --no-man-pages \
+# --strip-debug runs objcopy, which a minimal system lacks (it is in binutils); without it only Java's own debug data goes
+STRIP=--strip-debug; command -v objcopy > /dev/null || STRIP=--strip-java-debug-attributes
+"$JDK/bin/jlink" --add-modules "$MODULES" "$STRIP" --no-header-files --no-man-pages \
   --output "$TMP/lib/runtime"
 cp "$JAR" "$TMP/lib/freerouting.jar"
 cat > "$TMP/bin/freerouting" <<'EOF'

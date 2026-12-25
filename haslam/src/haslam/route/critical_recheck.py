@@ -38,7 +38,7 @@ from __future__ import annotations
 import os
 
 from haslam import budget
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import math
 import time
 from pathlib import Path
@@ -95,6 +95,7 @@ class RoutedBoard:
         self._drill = {}
         self.assumed = set()          # values the board does not give, estimated (board_physics: '_assumed')
         self._planes = None
+        self._ret_fill = {}           # {(layer, nets): union of their fill} (fill_gaps)
         self.thickness = self.z[self.cu[-1]] if self.cu else 1.6
         self.er = (self.board.stackup.er or [ER_DEFAULT])[0] if self.board.stackup else ER_DEFAULT
 
@@ -208,6 +209,30 @@ class RoutedBoard:
         hs.sort()
         return hs[len(hs) // 2]
 
+    def fill_gaps(self, layer, a, b, w, nets, n=5):
+        """Median gaps (mm, left and right) from a strip's edges to the fill of `nets` on its own layer (sampled along
+        it); inf on a side without."""
+        ln = math.dist(a, b)
+        key = (layer, frozenset(nets))
+        if key not in self._ret_fill:
+            self._ret_fill[key] = unary_union([g for net in nets
+                                               for g in ((self.fills or {}).get(net) or {}).get(layer) or []])
+        fill = self._ret_fill[key]
+        if ln < 1e-9 or fill.is_empty:
+            return INF, INF
+        far = math.dist(fill.bounds[:2], fill.bounds[2:]) + ln
+        nx, ny = (a[1] - b[1]) / ln, (b[0] - a[0]) / ln
+        out = []
+        for s in (1.0, -1.0):
+            gs = []
+            for k in range(n):
+                t = (k + 0.5) / n
+                p = Point(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+                ray = LineString([p, (p.x + s * nx * far, p.y + s * ny * far)]).intersection(fill)
+                gs.append(INF if ray.is_empty else max(p.distance(ray) - w / 2, 0.0))
+            out.append(sorted(gs)[n // 2])
+        return tuple(out)
+
     # ---- graphs
     def graph(self, net):
         g = self._graphs.get(net)
@@ -223,6 +248,30 @@ class RoutedBoard:
 
 
 # ----------------------------------------------------------------------------- loops on real copper
+def coplanar_h(w, g1, g2, floor=1e-3):
+    """Height (mm) over a plane at which a strip of width w has the inductance per length it has between two
+    half-planes of return copper in its own layer, g1 and g2 mm from its edges: L' = (mu0 / 4) K(k') / K(k), with
+    4 k / (1 + k)^2 the cross-ratio of the four edges (k = w / (w + 2 g) for equal gaps). One gap may be inf (copper
+    on one side); inf without either."""
+    g1, g2 = sorted((max(g1, floor), max(g2, floor)))
+    if g1 == INF:
+        return INF
+    x = w / (w + g1) if g2 == INF else w * (w + g1 + g2) / ((w + g1) * (w + g2))
+    k = (1.0 - math.sqrt(1.0 - x)) / (1.0 + math.sqrt(1.0 - x))
+    lp = 100.0 * math.pi * _agm(1.0, math.sqrt(1.0 - k * k)) / _agm(1.0, k) * 1e-3    # K(k) = pi / (2 agm(1, k'))
+    lo, hi = 1e-6, 1e6
+    for _ in range(80):
+        m = math.sqrt(lo * hi)
+        lo, hi = (m, hi) if lprime_hj(w, m) < lp else (lo, m)
+    return hi
+
+
+def _agm(a, b):
+    while abs(a - b) > 1e-12 * a:
+        a, b = 0.5 * (a + b), math.sqrt(a * b)
+    return a
+
+
 def _orient(piece, frm_xy):
     kind, l, a, c, w = piece
     if math.dist(a, frm_xy) <= math.dist(c, frm_xy):
@@ -280,10 +329,12 @@ def _free_verticals(V):
 
 class LoopBuilder:
     """Builds critical_physics.Loop from terminals and hop paths on a RoutedBoard, with each
-    strip's own plane height (see the module docstring)."""
+    strip's own plane height (see the module docstring). `ret`: the nets whose fill on gnd_layer is that plane
+    (default: the board's grounds)."""
 
-    def __init__(self, rb, ref_layer, gnd_layer=None):
+    def __init__(self, rb, ref_layer, gnd_layer=None, ret=None):
         self.rb = rb
+        self.ret = rb.gnd if ret is None else ret
         self.ref = ref_layer          # the cell's own layer
         self.gl = gnd_layer           # the ground plane's layer (pieces on it are the image)
         self.lp = Loop()
@@ -332,9 +383,12 @@ class LoopBuilder:
                 self.via(x, y, la, lb, ta.get("net"), el)
                 continue
             kind, l, a, c, w = pc
-            if l == self.gl:
-                continue                      # on the ground plane: the image current
+            if l == self.gl and ta.get("net") in self.ret:
+                continue                      # the return in its own plane: the image current
             h = self.h(l, a, c)
+            if l == self.gl:
+                # another net's copper in the plane's layer is no image: it returns in the pour beside it
+                h = min(h, coplanar_h(w, *self.rb.fill_gaps(l, a, c, w, self.ret)))
             self.lp.strip(a, c, w, h, el)
 
     def value(self):
@@ -455,7 +509,7 @@ def _cell_loop(rb, T, nets=None):
     # the ground plane layer: filled under the loop, else the one whose zone should be there
     # (a cut plane is still the loop's reference, and its cover shows the cut)
     gl = _gnd_layer(rb, layer, cx, cy, nets=nets) or _gnd_layer(rb, layer, cx, cy, outlines=True, nets=nets)
-    lb = LoopBuilder(rb, layer, gl)
+    lb = LoopBuilder(rb, layer, gl, nets)
     for k in range(n):
         ta, tb = T[k], T[(k + 1) % n]
         if ta["fp"] == tb["fp"]:
@@ -682,8 +736,27 @@ def crystal_value(rb, s):
             er = dielectric_er(rb.cu, rb.z, list(rb.board.stackup.er or []) if rb.board.stackup else [], t.layer, pl)
             C += trace_capacitance_pf(math.dist(t.start, t.end), t.width, h if h != INF else rb.thickness, er)
     # each net's C adds to one load capacitor: C_L = C1 C2 / (C1 + C2) moves by C / 4 (place
-    # terms' CrystalComp)
-    return S * C / 4.0, dict(c_trace_pf=round(C, 4))
+    # terms' CrystalComp). A net whose pads its copper does not join has too little of it: no track at all reads a
+    # perfect 0 ppm, so its missing connections are reported as open hops
+    return S * C / 4.0, dict(c_trace_pf=round(C, 4), open_hops=sum(open_pads(rb, n) for n in nets))
+
+
+def open_pads(rb, net):
+    """Connections missing between the pads of `net`: its pads' groups joined by copper, less one."""
+    g = rb.graph(net)
+    left = [set(ks) for ks in g.pad_node.values()]
+    groups = 0
+    while left:
+        seen = left.pop()
+        groups += 1
+        todo = list(seen)
+        while todo:
+            for e in g.adj.get(todo.pop(), ()):
+                if e[0] not in seen:
+                    seen.add(e[0])
+                    todo.append(e[0])
+        left = [ks for ks in left if not ks & seen]
+    return max(0, groups - 1)
 
 
 def chain_value(rb, s):
@@ -698,6 +771,7 @@ def chain_value(rb, s):
     import haslam.physics.fastloop as FL
     total = 0.0
     length = 0.0
+    opens = 0
     tprot = None
     for k in range(len(T) - 1):
         ta, tb = T[k], T[k + 1]
@@ -705,6 +779,7 @@ def chain_value(rb, s):
             continue
         pcs = hop_pieces(rb, ta["net"], ta, tb)
         if pcs is None:
+            opens += 1
             pcs = [("strip", ta["layers"][0], (ta["x"], ta["y"]), (tb["x"], tb["y"]), 0.25)]
         for pc in pcs:
             if pc[0] == "via":
@@ -725,7 +800,7 @@ def chain_value(rb, s):
         h = rb.h_at(lay, tprot["x"], tprot["y"])
         hh = h if h != INF else rb.thickness
     lv = FL.m_self(hh, 0.15) + FL._collinear(hh, hh, 0.0)
-    return total + lv, dict(surge_path_mm=round(length, 3))
+    return total + lv, dict(surge_path_mm=round(length, 3), open_hops=opens)
 
 
 VALUES = {"cell": cell_value, "path": cell_value, "decap": decap_values, "crystal": crystal_value, "chain": chain_value}
@@ -950,7 +1025,8 @@ def recheck(board_routed, brief, stage, rise=0.15, fills="kicad", terms=None, co
         u0, c0 = st.get("u"), st.get("plane_cover")
         r = phys.get(mid) or {}
         u1, c1 = r.get("u"), r.get("plane_cover")
-        rec = dict(u_stage=u0, u_routed=u1, value=r.get("value"), unit=r.get("unit"), cover_stage=c0, cover_routed=c1)
+        rec = dict(u_stage=u0, u_routed=u1, value=r.get("value"), unit=r.get("unit"), cover_stage=c0, cover_routed=c1,
+                   open_hops=r.get("open_hops"))
         worse = u0 is not None and u1 is not None and (u1 > u0 * (1.0 + rise) or (u0 <= 1.0 < u1))
         cut = c0 is not None and c1 is not None and c1 < c0 - cover_drop
         rec["flag"] = bool(worse or cut)
@@ -1157,7 +1233,7 @@ def retweak_loop(sess, routed, input_path, output_path, wd, rounds=3, seed=0, de
     t0 = clock_now()
 
     def left():
-        return (deadline - clock_now()) if deadline else 1e9
+        return time_left(deadline) if deadline else 1e9
 
     def score(board):
         st = D.stage_board(board, input_path, wd / f"drc_{Path(board).stem}")
@@ -1204,7 +1280,7 @@ def retweak_loop(sess, routed, input_path, output_path, wd, rounds=3, seed=0, de
         W.stage(tmp, wd, f"rt{k}_g")
         out = wd / f"rt{k}_routed.kicad_pcb"
         b = BR.route(tmp, out, seed=seed + k, time_s=max(30.0, 0.8 * left() - 20.0), workdir=wd / f"bridge_rt{k}",
-                     opts=dict(bridge_opts or {}, keep=True), log=log)
+                     opts=dict(bridge_opts or {}, keep=True), log=log, task_input=input_path)
         if not out.exists():
             hist.append(dict(round=k, ripped=len(rip), note=f"bridge: {b.get('status')}"))
             break

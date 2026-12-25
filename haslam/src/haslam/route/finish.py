@@ -52,7 +52,7 @@ from __future__ import annotations
 from haslam import settings as _settings
 
 from haslam.budget import start_run as _start_run
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import argparse
 import json
 import math
@@ -115,7 +115,10 @@ NEED = dict(tails=(0.181, "pads", 0.722, 2.00), taut=(0.143, "pads", 0.858, 2.57
 # planes-ab12, plane-choice30, plane-choice30-thermal: 64 boards, 24-3,143 pads, two- and four-layer, route and
 # joint-fixed; 2026-12-05..18), measured the same way (the larger of the part's seconds in the log and its wall
 # seconds from the timestamps): planes 3.6-89.6 s, return_vias 3.2-404 s.
-NEED.update(planes=(0.8457, "pads", 0.421, 1.76), return_vias=(0.2938, "pads", 0.629, 5.09))
+# planes refitted 2026-12-24 on the 207 control runs of rail-place-1 (104 boards, seeds 0 and 1, main 2300457, 36-894
+# pads): since the pours run DRC passes to clear pads whose thermal relief would starve, the fit above (0.8457, 0.421,
+# 1.76) was too small on half of them, and the part after planes, return_vias, was skipped for time on 56 of 208 boards.
+NEED.update(planes=(4.5094, "pads", 0.211, 3.55), return_vias=(0.2938, "pads", 0.629, 5.09))
 
 
 def safety_margin(board_path):
@@ -168,7 +171,7 @@ def can_start(board_path, parts, time_s, drc_s=None):
     return float(time_s) - safety_margin(board_path) >= min(part_need(p, pads) for p in parts) + part_need("gate", pads)
 
 
-def _pass(part, src, dst, o, wd, timeout, log):
+def _pass(part, src, dst, o, wd, timeout, log, project=None):
     """Run one part with its gate off. Returns its report (with "_entries")."""
     if part == "tails":
         from . import pad_reroute
@@ -189,7 +192,7 @@ def _pass(part, src, dst, o, wd, timeout, log):
         for k in ("tht_neck", "tht_wide"):         # the THT neck's settings (constraints.DEFAULTS)
             if o.get(k) not in (None, ""):
                 po.setdefault(k, o[k])
-        return power_copper.run(src, dst, opts=po, workdir=wd, timeout=timeout, log=log, gate=False)
+        return power_copper.run(src, dst, opts=po, workdir=wd, timeout=timeout, log=log, gate=False, project=project)
     if part == "trim":
         from . import pad_trim
         return pad_trim.run(src, dst, workdir=wd, timeout=timeout, log=log, gate=False)
@@ -322,7 +325,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
     wd.mkdir(parents=True, exist_ok=True)
 
     def left():
-        return float("inf") if deadline is None else deadline - clock_now()
+        return time_left(deadline)
 
     rep = dict(input=str(inp), project=str(project), parts=dict(ran=[], skipped={}, failed={}), stages={},
                seconds={}, hazards=[], budget_s=time_s, margin_s=margin)
@@ -359,7 +362,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
             dst = drc.stage_board(cur, project, wd / part / "out")
             try:
                 r = _pass(part, cur, dst, o, wd / part / "work",
-                          timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
+                          timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log, project=project)
             except Exception as e:      # noqa: BLE001 - one part never costs the board
                 import traceback
                 traceback.print_exc()
@@ -410,7 +413,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                 dst = drc.stage_board(cur2, project, wd / "r2" / part / "out")
                 try:
                     rr = _pass(part, cur2, dst, o, wd / "r2" / part / "work",
-                               timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
+                               timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log, project=project)
                 except Exception as e:      # noqa: BLE001
                     r2.setdefault("failed", {})[part] = f"{type(e).__name__}: {e}"[:300]
                     continue

@@ -69,7 +69,8 @@ class BoardSpec:
     min_clearance_mm: float = None
     min_drill_mm: float = None         # smallest hole a library footprint may bring (layout.fab_minimums; default 0.3)
     trace_rise_c: float = 10.0         # allowed conductor temperature rise for current-sized widths (IPC-2221)
-    fab: str = "jlc-2layer-1oz"        # fab profile (haslamsynth/fab/<name>.json): board setup and fab rules
+    fab: str = ""                      # fab profile (haslamsynth/fab/<name>.json): board setup and fab rules; "": JLC's
+    #                                    for `layers` and `copper_oz` (fab.for_board)
     # reflow ramp through liquidus (K/s) and the paste's melting range (K) the assembler declares: written to the
     # project (HASLAM_REFLOW_RAMP / HASLAM_REFLOW_PASTY_K) for haslam.route.pad_balance's tombstone judge; None: the
     # fab profile's "assembly" entries, else undeclared (the judge assumes J-STD-020's 3 K/s maximum, SAC305's 2 K)

@@ -30,6 +30,8 @@ What it writes (each also available by hand, for what this does not cover):
    exposed pad) as a part fact; without it haslam uses a class prior and the build warns (haslam_intent.thermal_prior);
 6. the switching frequency `f_sw_Hz` on every cell (haslam reads cells.<id>.f_sw_Hz; without it haslam takes a 1 MHz
    class prior: the dcdc-50v-buck test, 2026-12-05 evaluated a 388 kHz part at 1 MHz).
+`fb` and `v_ref` are also checked: the divider on `fb` must set `vout` within `v_out` (haslamsynth.circuit,
+`circuit.feedback_divider`), and `v_ref` must be the part's (`circuit.reference`).
 Every number triple is (min, typ, max); a pair is (min, max) with typ their mean.
 """
 from __future__ import annotations
@@ -69,6 +71,8 @@ class Converter:
     source: str
     terms: list = field(default_factory=list)
     v_in_transient: float | None = None
+    fb: str | None = None             # feedback net and reference: checks compare the divider with v_out (circuit.py)
+    v_ref: float | None = None
 
     @property
     def p_out(self):
@@ -107,7 +111,8 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
         if v_in_transient < vi[2]:
             raise DesignError(f"converter {ref}: v_in_transient {v_in_transient:g} V is below the operating v_in max "
                               f"{vi[2]:g} V; give the transient peak, or leave it out")
-    cv = Converter(ref, topology, vin, vout, vi, vo, io, il, et, f_sw_Hz, why, source, v_in_transient=v_in_transient)
+    cv = Converter(ref, topology, vin, vout, vi, vo, io, il, et, f_sw_Hz, why, source, v_in_transient=v_in_transient,
+                   fb=fb, v_ref=float(v_ref) if v_ref else None)
     k, pl = d.haslam, d.place
     k.net(vout, vo[1], range_V=(vo[0], vo[2]), source=ref, from_=vin, kind="linear" if topology == "linear" else
           "switching", eta=et, why=why)

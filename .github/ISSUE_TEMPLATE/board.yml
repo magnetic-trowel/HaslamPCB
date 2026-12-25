@@ -1,0 +1,23 @@
+name: A bad board
+description: Haslam finished, but the circuit, placement or routing is not what an engineer would accept
+labels: [board-quality]
+body:
+  - type: markdown
+    attributes:
+      value: These reports help the most. A picture and one sentence is enough.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong with it?
+      description: For example a connector facing inward, a thin power track, or a capacitor far from its chip.
+    validations: { required: true }
+  - type: textarea
+    id: files
+    attributes:
+      label: Picture and board files
+      description: A zip of the .kicad_pcb, .kicad_pro and .kicad_dru lets us reproduce it. Issues are public, so leave out anything private.
+  - type: dropdown
+    id: serious
+    attributes:
+      label: Would the board have worked?
+      options: ["No, it would fail", "Probably, but poorly", "Yes, but it is ugly or hard to assemble", "Not sure"]

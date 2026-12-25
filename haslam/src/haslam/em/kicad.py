@@ -156,7 +156,7 @@ class BoardMesh:
             for layer in span(v.layers):
                 add(v.net, layer, Point(v.x, v.y).buffer(v.size / 2, quad_segs=8))
         for (net, layer), gs in geo.items():
-            m.paint_connected(self.li[layer], net, unary_union(gs).intersection(win))
+            m.paint(self.li[layer], net, unary_union(gs).intersection(win))
         for t, pts in thin:
             m.paint_line(self.li[t.layer], t.net, pts, t.width)
         # a pad that kept no cell of its own (smaller than a cell, or every cell it touches covered more by other
@@ -171,7 +171,7 @@ class BoardMesh:
                 x, y = transform.pad_xy(fp_of[tok], p)
                 j, i = m.cell(x, y)
                 if 0 <= j < m.ny and 0 <= i < m.nx:
-                    m.lab[l, j, i] = m.net_id(p.net)
+                    m.claim(l, (j, i), m.net_id(p.net))
                     m.cov[l, j, i] = max(m.MIN_COV, min(1.0, g.area / m.pitch ** 2))
         self.n_bridges = m.bridge_gaps()        # fine-pitch neighbours' shared cells (Mesh.paint_line)
         self.via_of = {}                        # index in b.vias -> index in m.vias (meshed in canonical order)
