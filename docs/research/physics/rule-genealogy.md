@@ -39,7 +39,7 @@ Principles F1–F7 (conservation/topology, linear passive reciprocal media, extr
 - T4: exact edit price = first order ÷ (1 − leverage) (Woodbury).
 - T5: budgets live on closed cycles; Kelvin sensing is a gauge statement.
 - T6: the world is a node, I_CM = −jωΣC_ext·V.
-- T7: topology is exact (articulation points; neck leakage ∝ w² or w⁴).
+- T7: topology is exact (articulation points; neck leakage ∝ w² or w⁴ for a neck wide against its length).
 
 Method: closed forms (Hammerstad–Jensen, Grover, cavity via pair, Johnson via L, fin equation, IPC-2221 fit, Johnson crosstalk) + two small 2-D finite-difference solves on synthetic design points. One auditor classified all 160 rows; the audit re-derived them; `fd_gentleness.py` checked the radii by root tests on Taylor coefficients.
 
