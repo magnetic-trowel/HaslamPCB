@@ -39,7 +39,7 @@ from pathlib import Path
 from dataclasses import dataclass, field
 
 from haslam.board import sexpr
-from haslam.board.dru_value import constraint_value
+from haslam.board.dru_value import constraint_value, unread
 
 UNITS = {"mm": 1.0, "mil": 0.0254, "in": 25.4, "um": 0.001, "nm": 1e-6, "deg": 1.0}
 # Conditions compute as KiCad does, in its internal units: lengths in nm, angles in degrees, so a
@@ -480,7 +480,7 @@ def read_dru(path):
     tree = sexpr.parse("(dru " + text + ")")
     out = []
     for r in sexpr.kids(tree, "rule"):
-        cons = []
+        cons, text_values = [], []
         for c in sexpr.kids(r, "constraint"):
             ctype = c[1] if len(c) > 1 and isinstance(c[1], str) else ""
             d = Constraint(ctype, implicit=False)
@@ -490,11 +490,13 @@ def read_dru(path):
                 v = constraint_value(c, k)
                 if isinstance(v, float):
                     setattr(d, k, v)
+                elif v is not None:
+                    text_values += unread([{"type": ctype, k: v}])
             cons.append(d)
         cond = sexpr.last_value(r, "condition", "") or ""   # KiCad keeps the last condition
         out.append(dict(name=r[1] if len(r) > 1 and isinstance(r[1], str) else "", condition=cond,
                         layer=sexpr.value(r, "layer", "") or "", constraints=cons,
-                        severity=sexpr.value(r, "severity", None)))
+                        severity=sexpr.value(r, "severity", None), unread=text_values))
     return out
 
 
@@ -592,6 +594,9 @@ def build(copper, settings, netclasses, nets, dru_path=None):
             except ValueError as e:
                 b.errors.append(f"{r['name']}: {e}")
                 cond = ("str", "")  # a condition KiCad itself would reject never matches
+            if r["unread"]:
+                print(f"warning: rule '{r['name']}': cannot evaluate {', '.join(r['unread'])}; routing without "
+                      "this limit, which KiCad's DRC applies", file=sys.stderr, flush=True)
             rules.append(Rule(r["name"], cond, _layer_test(r["layer"], copper), r["constraints"],
                               implicit=False, source="custom", text=r["condition"], severity=r["severity"]))
     b.rules = rules

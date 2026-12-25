@@ -212,10 +212,15 @@ def test_a_second_condition_overwrites_the_first(tmp_path):
 
 @pytest.mark.parametrize("written, mm", [
     ("40mil", 1.016), ("40 mil", 1.016), ('"40 mil"', 1.016), ("1.2 mm", 1.2), ("1.2  mm", 1.2), ("+1.2 mm", 1.2),
-    ("0.05in", 1.27), ("0.05 in", 1.27), ("1,2 mm", 1.2), ("2000000deg", 2.0), ("2000000 deg", 2.0)])
+    ("0.05in", 1.27), ("0.05 in", 1.27), ("1,2 mm", 1.2), ("2000000deg", 2.0), ("2000000 deg", 2.0),
+    ("1.2mm + 0.1mm", 1.3), ("1.2mm+0.1mm", 1.3), ("0.6mm*2", 1.2), ("3mm/2 - 0.1mm", 1.4), ("1mm + 10mil", 1.254),
+    ("(0.5mm + 0.1mm) * 2", 1.2), ("2 * (0.5mm + 0.1mm)", 1.2), ("((1.5mm))", 1.5), ('"(1mm + 0.5mm) * 2"', 3.0),
+    ("1mm + 2 * 0.3mm", 1.6), ("10mm - 3mm - 4mm", 3.0), ("10mm / 2 / 2", 2.5), ("2mm - -0.5mm", 2.5),
+    ("8mm / -2 / -2", 8.0), ("-1mm + 3mm", 2.0), ("1mm + 500000", 1.5), ("1mm + 200000deg", 1.2)])
 def test_both_readers_read_a_rule_value_as_kicad_does(tmp_path, written, mm):
     """`mm`: the clearance KiCad 10.0.7 names in its violation of `(constraint clearance (min <written>))`. A unit
-    after a space counts (`40 mil` was read as 40 mm), and degrees are bare numbers, nm, on a length."""
+    after a space counts (`40 mil` was read as 40 mm), arithmetic is evaluated (a sign binds looser than * and /),
+    and degrees are bare numbers, nm, on a length."""
     from haslam.board import kicad_file
     dru = tmp_path / "board.kicad_dru"
     dru.write_text(f'(version 1)\n(rule "u" (constraint clearance (min {written})))\n')
@@ -230,15 +235,35 @@ def test_rule_values_that_are_not_lengths(tmp_path):
 (rule a (constraint track_angle (min 90)))
 (rule b (constraint via_count (max 2)))
 (rule c (constraint skew (max 5 ps)))
-(rule d (constraint clearance (min 1mm + 1mm)))
+(rule d (constraint clearance (min A.Width + 1mm)))
 """)
     ang, vias, skew, expr = (r["constraints"][0] for r in kicad_file.read_dru(dru))
-    assert (ang["min"], vias["max"], skew["max"], expr["min"]) == (90, 2, "5 ps", "1mm + 1mm")
+    assert (ang["min"], vias["max"], skew["max"], expr["min"]) == (90, 2, "5 ps", "A.Width + 1mm")
     from haslam.board.model import Rules
     from haslam.board_hazards import _fab_floor_hazards
     assert _fab_floor_hazards(Rules(custom=kicad_file.read_dru(dru))) == []    # text is not compared with a floor
     ang, vias, skew, expr = (r["constraints"][0] for r in R.read_dru(dru))
     assert (ang.min, vias.max, skew.max, expr.min) == (90, 2, None, None)
+
+
+@pytest.mark.parametrize("written", ["A.Width + 1mm", "1mm * 2mm", "1mm / 0", "1mm +", "+", "1mm 1mm", "(1+1)mm"])
+def test_a_value_that_cannot_be_evaluated_is_reported_with_its_rule(tmp_path, monkeypatch, capsys, written):
+    """KiCad 10.0.7 loads the first (1 mm) and the second (its 500 mm limit); haslam applies neither and says so."""
+    from haslam.board import dru_check, kicad_file
+    from haslam.board.model import Rules
+    from haslam.board_hazards import _unread_value_hazards, _voltage_hazards
+    dru = tmp_path / "board.kicad_dru"
+    dru.write_text(f'(version 1)\n(rule "gap" (constraint clearance (min {written})))\n'
+                   '(rule ok (constraint clearance (min 0.2mm + 0.1mm)))\n')
+    rules = Rules(custom=kicad_file.read_dru(dru))
+    h, = _unread_value_hazards(rules)
+    assert (h["code"], h["severity"], h["objects"]) == ("dru_value_unread", "warn", ["gap"])
+    _voltage_hazards(rules, dict(nets=dict(V=dict(volts=48.0))), None)             # text is not compared
+    monkeypatch.setattr(dru_check, "rejection", lambda *a: "")
+    rb = R.build(["F.Cu", "B.Cu"], {}, {}, [], dru)
+    err = capsys.readouterr().err
+    assert "rule 'gap': cannot evaluate clearance min" in err and "'ok'" not in err
+    assert [r.constraints[0].min for r in rb.rules if r.source == "custom"] == [None, pytest.approx(0.3)]
 
 
 def test_a_custom_rule_that_is_not_an_error_does_not_bind(tmp_path):
