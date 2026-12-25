@@ -468,6 +468,7 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `bom.setup_fees`, `bom.no_lcsc` | info/warning | extended LCSC parts (a setup fee each per order), and which are resistors/capacitors whose value may move to a basic part; generic passives without a number (run `haslamsynth jlc`), and every other assembled (in-BOM, not dnp) part whose card has no `LCSC` (one per card: JLC leaves it unplaced) |
 | `net.v_rel` | info/error | a `d.v_rel` correlation in use, or one outside the nets' own ranges / across roots |
 | `board.geometry` | error/warning/info | a hand board.json key that disagrees with `d.board`/`d.place.fixed`; holes or keep-outs board.json cannot carry (warning); keys only board.json states (merged) |
+| `board.geometry` (polygon) | warning | `d.board(outline=)` is not a rectangle from the origin: board.json carries only W x H, so out/board.json is not written |
 | `board.no_board_json` | info | a board with an outline and only holes, keep-outs or fixed mounting holes: out/board.json not written (older designs' y-up frame); `board_json=True` |
 | `layout.no_ground_pour` | error | a converter cell (`d.converter`/`d.haslam.cell`) or a power switch node (`kind="switching"`, `i_max` >= 0.5 A) on a board with no zone on a ground net in `d.board(zones=)` or board.json (waivable) |
 | `calc.measure` | error | a `d.measure` naming a barrier or rule area the design does not have |

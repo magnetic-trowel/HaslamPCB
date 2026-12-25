@@ -194,7 +194,7 @@ def test_outline_alone_writes_board_json(tmp_path):
     out = []
     add = lambda c, s, m, o=(): out.append((c, s, m))                                         # noqa: E731
     g = boardgeom.write(_outline_design(), tmp_path, tmp_path / "out", add)
-    assert g == {"outline": [30, 20]} and not out
+    assert g["outline"] == [30, 20] and set(g) <= {"outline", "layers"} and not out      # layers: the copper count
     assert json.loads((tmp_path / "out" / "board.json").read_text()) == g
     # opted out, and a board without an outline: nothing to write
     assert boardgeom.write(_outline_design(board_json=False), tmp_path, tmp_path / "o2", add) == {}
@@ -202,6 +202,26 @@ def test_outline_alone_writes_board_json(tmp_path):
     d.board_spec.width_mm = None
     assert boardgeom.write(d, tmp_path, tmp_path / "o3", add) == {}
     assert not (tmp_path / "o2").exists() and not (tmp_path / "o3" / "board.json").exists() and not out
+
+
+L_SHAPE = [(0, 0), (30, 0), (30, 10), (15, 10), (15, 20), (0, 20)]
+
+
+@pytest.mark.parametrize("kw", [{}, dict(board_json=True), dict(zones=[{"net": "GND", "layer": "B.Cu", "rect": [1, 1, 9, 9]}])])
+@pytest.mark.parametrize("outline", [L_SHAPE, [(x + 5, y) for x, y in ((0, 0), (30, 0), (30, 20), (0, 20))]])
+def test_a_polygon_outline_is_refused_not_written_as_its_rectangle(tmp_path, kw, outline):
+    """board.json carries a W x H rectangle from the origin; d.board(outline=) overrides width and height."""
+    out = []
+    assert boardgeom.write(_outline_design(outline=outline, **kw), tmp_path, tmp_path / "out",
+                           lambda c, s, m, o=(): out.append((c, s, m))) == {}
+    assert not (tmp_path / "out" / "board.json").exists()
+    assert [(c, s) for c, s, m in out] == [("board.geometry", "warning")] and "polygon" in out[0][2]
+
+
+def test_a_polygon_that_is_a_rectangle_is_written(tmp_path):
+    g = boardgeom.write(_outline_design(outline=[(0, 0), (40, 0), (40, 25), (20, 25), (0, 25), (0, 0)]), tmp_path,
+                        tmp_path / "out", lambda *a: pytest.fail(str(a)))
+    assert g["outline"] == [40, 25]                                  # not the 30 x 20 of width_mm and height_mm
 
 
 @pytest.mark.parametrize("kw", [dict(keepouts=[{"rect": [0, 0, 5, 5], "layers": ["F.Cu"]}]),

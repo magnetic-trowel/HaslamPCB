@@ -141,6 +141,18 @@ def fixed_refs(design):
             and getattr(parts.get(r["obj"]), "defn", None) is not None and parts[r["obj"]].defn.category != "mechanical"]
 
 
+def outline_size(spec):
+    """(W, H) of the board's outline, whose polygon overrides width and height; (None, None) without an outline, or
+    when the polygon is not a rectangle with its corner at the origin."""
+    if not spec.outline:
+        return (float(spec.width_mm), float(spec.height_mm)) if spec.width_mm and spec.height_mm else (None, None)
+    pts = [(float(x), float(y)) for x, y in spec.outline]
+    W, H = max(x for x, _ in pts), max(y for _, y in pts)
+    area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2
+    corner = abs(min(x for x, _ in pts)) < 1e-6 and abs(min(y for _, y in pts)) < 1e-6
+    return (W, H) if corner and abs(area - W * H) < 1e-6 * W * H else (None, None)
+
+
 def board_json(design, board=None, notes=None):
     """(board.json dict, [problems]) from the design's board spec and d.place.fixed relations; {} when the design
     declares no outline. `notes`: a list for what board.json leaves out (holes sch_to_board cannot drill,
@@ -148,9 +160,13 @@ def board_json(design, board=None, notes=None):
     spec = design.boards.get(board) if board else design.board_spec
     problems = []
     notes = problems if notes is None else notes
-    if spec is None or not (spec.width_mm and spec.height_mm):
+    W, H = outline_size(spec) if spec is not None else (None, None)
+    if spec is not None and spec.outline and not W:
+        notes.append("d.board(outline=) is a polygon, and board.json carries only a W x H rectangle with its corner "
+                     "at the origin: this geometry is not written to out/board.json. Draw the board's outline by "
+                     "hand, or give width_mm and height_mm alone if the rectangle is meant")
+    if not (W and H):
         return {}, problems
-    W, H = float(spec.width_mm), float(spec.height_mm)
     out = {"outline": [W, H]}
     if spec.holes:
         out["holes"] = [[h.x, h.y] for h in spec.holes]
