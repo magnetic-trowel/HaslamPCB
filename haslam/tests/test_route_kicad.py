@@ -730,3 +730,30 @@ def test_pad_connectivity_tests_kicads_copper_not_the_outside_error(tmp_path):
     sp = Space(load(p), info, plan=plan)
     assert {n: len(lastmile.parts(sp, {}, n)) for n in want} == want
     assert {n: len(repair.net_clusters(n, info, {}, [], plan.copper)) for n in want} == want
+
+
+def test_stages_after_tracemaker_keep_a_finite_deadline_when_it_spends_finishs_kept_wall(tmp_path, monkeypatch):
+    """TraceMaker takes wall time and charges nothing, so it can run into the wall time the attempt keeps for finish:
+    the clock is infinite when it returns. The start moved by that clock was infinite too, and with it every
+    deadline of the stages that follow, those after the keep included, where the clock runs again."""
+    from haslam import budget
+    board = _unrouted_copy(tmp_path)
+    c = budget.set_mode("work")
+
+    def tm(inp, out, wd, **kw):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(inp, out)
+        c.t0 -= budget.room() - 0.5 * bridge.finish_need(board, dict(finish=True))      # half of finish's need is left
+        assert budget.now() == float("inf")
+        return dict(ok=True, rc=0)
+    monkeypatch.setattr(bridge.tracemaker, "route", tm)
+    seen = []
+    monkeypatch.setattr(bridge, "clear_hook", lambda *a, deadline, **kw: seen.append(deadline))
+    monkeypatch.setattr(bridge, "finish_hook", lambda *a, **kw: {})
+    try:
+        budget.set_ceiling(1000.0)
+        bridge.route(board, tmp_path / "out.kicad_pcb", time_s=100.0, workdir=tmp_path / "wd", log=lambda m: None,
+                     opts=dict(first_router="tracemaker", tm_planes="none", repair=False, drc=False, finish=True))
+        assert len(seen) == 1 and seen[0] <= c.spent + 100.0
+    finally:
+        budget.set_mode("time")

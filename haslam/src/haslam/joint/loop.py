@@ -227,7 +227,9 @@ class JointLoop:
             pc_need = float(st.power_copper_need())
             if _budget.room() >= pc_need:
                 self._keep.enter_context(_budget.keep_wall(finish_wall_need(board, pc_need, _budget.mark())))
-        t0 = clock_now()
+        # (finite also where the power copper's kept wall is spent already: a deadline of inf would leave the loop
+        # nan seconds, which nothing stops, and after the keep all the time there is)
+        t0 = _budget.start()
         reserve = max(float(o["reserve"]), 0.04 * time_s)
         deadline = t0 + time_s
 
@@ -244,12 +246,12 @@ class JointLoop:
         rep = dict(seed=seed, time_s=time_s, opts={k: v for k, v in o.items()}, iterations=rows)
         self.rep = rep            # what the run got done so far, if a later stage raises (cli: "partial")
         # ---- iteration 0: the staged pipeline
-        t = clock_now()
+        t = _budget.start()
         if start is None:
             lay = st.place(derive_seed(seed, 0), time_s=max(20.0, o["place_share"] * time_s))
         else:
             lay = st.layout_from(start)
-        t_place = clock_now() - t
+        t_place = _budget.elapsed(t)
         left0 = left()
         if o.get("modules", True):
             lay = st.modules(lay, 0)
@@ -259,7 +261,7 @@ class JointLoop:
             route_s = max(30.0, min(o["route_share"] * left0, 0.9 * left()))
         lay = st.route(lay, 0, seed=seed, time_s=route_s)
         card, fb = st.evaluate(lay, 0)
-        t_iter0 = clock_now() - t
+        t_iter0 = _budget.elapsed(t)
         rows.append(self._row(0, card, accepted=True, why="staged pipeline", seconds=round(t_iter0, 1),
                               place_s=round(t_place, 1), stages=dict(lay.info)))
         self.log(f"iter 0: {card.unconnected} unconnected, {card.errors} errors, {card.placement_errors} placement "
@@ -273,7 +275,7 @@ class JointLoop:
         last_sig = {}          # window key -> (unconnected, errors, physics) of its last reverted try
         max_att = int(o["max_attempts"]) if o["max_attempts"] is not None else 2 + int(time_s // 1800)
         rep["max_attempts"] = max_att
-        cycles, cycle_t0, cycle_kept, idle = 0, clock_now(), 0, 0
+        cycles, cycle_t0, cycle_kept, idle = 0, _budget.start(), 0, 0
         # a window costs far less than iteration 0 (local re-place, local rip-up, incremental
         # route): start from the minimum and learn from the windows themselves
         est = float(o["min_iter_s"])
@@ -306,11 +308,11 @@ class JointLoop:
                 if idle >= int(o["patience_cycles"]):
                     stop = f"no improvement (cycle {cycles})"
                     break
-                if o["recycle"] and spots and clock_now() - cycle_t0 >= o["min_cycle_s"]:
+                if o["recycle"] and spots and _budget.elapsed(cycle_t0) >= o["min_cycle_s"]:
                     tries = {}
                     last_sig = {}
                     cycles += 1
-                    cycle_t0, cycle_kept = clock_now(), 0
+                    cycle_t0, cycle_kept = _budget.start(), 0
                     self.log(f"cycle {cycles}: all windows tried; again with new seeds")
                     continue
                 stop = "no window left to try"
@@ -320,7 +322,7 @@ class JointLoop:
             attempt = tries.get(base0.key, 0)
             win = escalate(base0, attempt, parts, bounds, o_win)
             it += 1
-            t = clock_now()
+            t = _budget.start()
             bump = sorted({r for s in win.spots if s.kind == "unrouted" for r in s.refs})
             legal = {}
             for s in win.spots:
@@ -338,7 +340,7 @@ class JointLoop:
             tries[base0.key] = attempt + 1
             if cand is None:
                 rows.append(dict(iter=it, window=win.to_dict(), accepted=False, why=rrep.get("outcome"),
-                                 seconds=round(clock_now() - t, 1), repair=rrep))
+                                 seconds=round(_budget.elapsed(t), 1), repair=rrep))
                 self.log(f"iter {it}: window {list(win.refs)}: {rrep.get('outcome')}")
                 continue
             try:
@@ -346,11 +348,11 @@ class JointLoop:
             except Exception as e:  # noqa: BLE001
                 self.log(f"evaluate failed: {type(e).__name__}: {e}")
                 rows.append(dict(iter=it, window=win.to_dict(), accepted=False, why=f"evaluate error: {e}",
-                                 seconds=round(clock_now() - t, 1), repair=rrep))
+                                 seconds=round(_budget.elapsed(t), 1), repair=rrep))
                 continue
             self._history(hist, cand, fb)
             keep, why = accept(best_card, card, eff_tiebreak=bool(o["eff_tiebreak"]))
-            dt = clock_now() - t
+            dt = _budget.elapsed(t)
             est = max(float(o["min_iter_s"]), 0.5 * est + 0.5 * dt)
             rows.append(self._row(it, card, window=win.to_dict(), accepted=keep, why=why, seconds=round(dt, 1),
                                   repair=rrep, history=hist.summary()))
@@ -396,7 +398,7 @@ class JointLoop:
                 if not released:
                     break
             it += 1
-            t = clock_now()
+            t = _budget.start()
             try:
                 # the first try leaves time for the second one
                 share = 0.6 if (mode is None and len(tries_fin) > 1) else 0.85
@@ -405,7 +407,7 @@ class JointLoop:
                 keep, why = accept(best_card, card, eff_tiebreak=bool(o["eff_tiebreak"]))
             except Exception as e:  # noqa: BLE001 - the incumbent stands
                 cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
-            dt = clock_now() - t
+            dt = _budget.elapsed(t)
             row = dict(iter=it, finish=mode or True, released=released, accepted=keep, why=why, seconds=round(dt, 1))
             if card is not None:
                 row = self._row(it, card, finish=mode or True, released=released, accepted=keep, why=why,
@@ -427,7 +429,7 @@ class JointLoop:
         if (o["finish"] and not finished and not best_card.clean and nets and best_card.checked.get("drc", True)
                 and hasattr(st, "close_open")):
             it += 1
-            t = clock_now()
+            t = _budget.start()
             budget = max(float(o["last_mile_min_s"]), left())
             try:
                 cand = st.close_open(best, it, nets, time_s=budget)
@@ -435,7 +437,7 @@ class JointLoop:
                 keep, why = accept(best_card, card, eff_tiebreak=bool(o["eff_tiebreak"]))
             except Exception as e:  # noqa: BLE001 - the incumbent stands
                 cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
-            dt = clock_now() - t
+            dt = _budget.elapsed(t)
             row = dict(iter=it, finish="last mile", accepted=keep, why=why, seconds=round(dt, 1), budget_s=round(budget, 1))
             if card is not None:
                 row = self._row(it, card, finish="last mile", accepted=keep, why=why, seconds=round(dt, 1),
@@ -453,7 +455,7 @@ class JointLoop:
         self._keep.close()            # the loop is done: the power copper's kept wall is its own
         if o.get("final_power_copper") and hasattr(st, "power_copper") and best_card.checked.get("drc", True):
             it += 1
-            t = clock_now()
+            t = _budget.start()
             budget = float(st.power_copper_need())
             try:
                 cand = st.power_copper(best, it, time_s=budget, drc=best_fb.get("drc"))
@@ -465,7 +467,7 @@ class JointLoop:
                     keep, why = no_worse(best_card, card)
             except Exception as e:  # noqa: BLE001 - the incumbent stands
                 cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
-            dt = clock_now() - t
+            dt = _budget.elapsed(t)
             pcr = (cand.info or {}).get("power_copper") if cand is not None else None
             row = dict(iter=it, finish="power copper", accepted=keep, why=why, seconds=round(dt, 1),
                        budget_s=round(budget, 1), power_copper=pcr)
@@ -483,7 +485,7 @@ class JointLoop:
                 # of its own (the reference planes' return paths are not in the routed physics this judges, and their
                 # copper must not cost the rails theirs), with its own budget
                 it += 1
-                t = clock_now()
+                t = _budget.start()
                 budget = float(st.power_copper_need(parts=["power"]))
                 try:
                     cand = st.power_copper(best, it, time_s=budget, drc=best_fb.get("drc"), parts=["power"])
@@ -495,7 +497,7 @@ class JointLoop:
                         keep, why = no_worse(best_card, card)
                 except Exception as e:  # noqa: BLE001 - the incumbent stands
                     cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
-                dt = clock_now() - t
+                dt = _budget.elapsed(t)
                 pcr = (cand.info or {}).get("power_copper") if cand is not None else None
                 row = dict(iter=it, finish="power copper (power alone)", accepted=keep, why=why, seconds=round(dt, 1),
                            budget_s=round(budget, 1), power_copper=pcr)
@@ -518,7 +520,7 @@ class JointLoop:
         # written); the BGA escape certificates (balls no routing can escape) ride along
         rep["final"].update(self._final_blocked(st, best, best_card, best_fb, best_it, rows, it,
                                                 lambda: deadline - clock_now(), time_s))
-        rep["seconds"] = round(clock_now() - t0, 1)
+        rep["seconds"] = round(_budget.elapsed(t0), 1)
         self.log(f"stop: {stop}; final {best_card.unconnected} unconnected, {best_card.errors} errors, physics "
                  f"{best_card.physics:.3f}; {rep['accepted']} of {len(rows) - 1} iterations kept ({rep['seconds']}s)")
         return rep

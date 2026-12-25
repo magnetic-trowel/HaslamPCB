@@ -593,6 +593,12 @@ def start(kind="poll"):
     return clock().spent if n == math.inf else n
 
 
+def elapsed(t0):
+    """Budget seconds since `t0` (a start()), finite whatever the clock did in between: while now() is infinite the
+    work charged so far. For a stage's length, or to move a start; whether time is left is now()'s to say."""
+    return start() - t0
+
+
 class Deadline:
     """`seconds` of budget from now on the process clock: a stage's start, its end and the time
     it used, in one object, so no stage mixes clocks. Each method reads now(kind) once, as the
