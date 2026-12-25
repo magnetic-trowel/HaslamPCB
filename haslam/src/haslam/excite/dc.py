@@ -68,6 +68,7 @@ SERIES = ("transistor", "diode", "fuse", "ferrite", "resistor", "jumper", "induc
 EPS = 1e-9              # float rounding, as a share of the largest injection: a plan's flow balances to this or is wrong
 LINEAR = ("regulator_linear", "charger", "load_switch", "battery_monitor", "usb_pd")
 SWITCHING = ("regulator_switching", "pmic", "regulator_module")
+REGULATORS = ("regulator_linear", "regulator_switching", "regulator_module", "charger", "load_switch")
 # parts that consume power as well as supply a rail: a module (an MCU board of its own: Teensy, XIAO, Pico, ESP32
 # modules) whose regulator feeds the carrier's 3V3 while its own MCU draws from its input; an MCU, FPGA or radio
 # whose internal regulator feeds a core rail. Their own draw is a load on their input (or, fed from their own
@@ -487,7 +488,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
         if src_ref is None or src_ref not in pads:
             fed = input_connector(r)
             if fed is None:
-                pl.notes.append(f"{r}: no source part; its loads are not in the DC band")
+                why = (d.get("source") or {}).get("note")
+                pl.notes.append(f"{r}: no source part{f' ({why})' if why else ''}; its loads are not in the DC band")
                 continue
             # a rail the facts give a voltage (V_V or range_V) and no source part: the power arrives on the
             # board through a connector on it, or behind a series part (solar-small's panel on J101, through
@@ -511,6 +513,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
                not is_strap(fn) and (pt == "power_in" or SUPPLY_PIN.match(fn))] if kind in ("ic", "module") else []
         if kind in ("ic", "module") and fr and fr != r and any(net == fr for _, net, _, _ in pads[src_ref]):
             ins = [(n, net) for n, net, _, _ in pads[src_ref] if net == fr]      # the facts' input net
+        elif kind == "ic" and not ins and ref_of.get((d.get("source") or {}).get("part")) == src_ref:
+            # a regulator whose pins carry no names: the brief's input net (haslam.circuit.directions)
+            up = (d.get("source") or {}).get("upstream")
+            ins = [(n, net) for n, net, _, _ in pads[src_ref] if net == up and up in rails]
         if kind in ("ic", "module") and ins:
             # an IC that supplies this rail from another one converts: switching by its class, else linear
             rin = ins[0][1]
@@ -564,6 +570,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 pl.notes.append(f"{r}: source {src_ref} reaches it through {', '.join(path)}; its current enters at "
                                 f"{path[0]}'s pad on {r}")
             pl.feeds[r] = dict(kind="external", ref=src_ref, out=out, gnd=gnd_pads(src_ref))
+    for r in sorted(pl.feeds):
+        ored = ((nets.get(r) or {}).get("source") or {}).get("ored")
+        if ored and r not in over:
+            pl.notes.append(f"{r}: OR-ed from several rails by diodes; its DC flow is taken through {pl.feeds[r]['ref']} alone, "
+                            f"not from {', '.join(ored)}")
     # feeds that feed each other in a cycle (AMP_VDD from PCM_AVDD through U2, PCM_AVDD from AMP_VDD through U2: an
     # intent fact read the regulator backwards) have no way in for their current, and the DC flow cannot close.
     # Power cannot circulate among regulators, so one link is wrong: the one whose part's pins least say it outputs on
@@ -726,6 +737,15 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 continue
             if kind not in LOAD_KINDS and not port:
                 continue
+            sub = (parts.get(u) or {}).get("subtype")
+            if kind == "ic" and sub in REGULATORS and not port and not any(pt or fn for _, _, pt, fn in pp) and not (
+                    ref not in feeders and pl.feeds[r]["ref"] != ref and _source_stated(pl.feeds[r], nets.get(r))):
+                # a regulator whose pins say nothing: a pad on a rail is its input or its output. It draws where the rail
+                # has a source of its own; elsewhere it may be the source, and no load is taken there
+                if ref not in feeders:
+                    pl.notes.append(f"{r}: {ref} is a regulator and the board does not say which of its pins is its output; "
+                                    f"what it draws or delivers here is not in the DC band")
+                continue
             g = gnd_pads(ref)
             stated = ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A") is not None or r in by_rail(ref)
             if not g and kind == "connector" and stated and conn_g_all:
@@ -778,7 +798,6 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 iv, share, what = by_rail(ref)[r], 1.0, f"facts.parts.{ref}.I_A_by_rail.{r}"
                 ld["part_share"] = 1.0
                 ld["by_rail"] = True
-            sub = (parts.get(u) or {}).get("subtype")
             tab = lookup_part(f"{(parts.get(u) or {}).get('value') or ''} {(parts.get(u) or {}).get('lib_id') or ''}") \
                 if kind in ("ic", "module") else {}
             # every load draws its own current, whatever feeds its rail: a converter cell's output is what its
@@ -1272,6 +1291,13 @@ def _offboard(pl, bd, P, cells, connectors):
     pl.notes.append(f"grounds {', '.join(nets)} are separate pieces of copper on the board (no part that conducts at DC "
                     f"joins them) and are joined outside it: the current between them is taken through their ground "
                     f"pads ({where})")
+
+
+def _source_stated(feed, net):
+    """Whether the board says what feeds a rail: a part that converts or passes current to it, or a source the brief is
+    sure of, not a connector on it that may as well be an export."""
+    src = (net or {}).get("source") or {}
+    return feed["kind"] != "external" or (src.get("kind") not in (None, "unknown") and "undecided" not in src.get("note", ""))
 
 
 def _ground_pins(pp, ref, grounds):

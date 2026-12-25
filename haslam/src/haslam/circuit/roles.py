@@ -38,6 +38,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import values as V
+from .directions import diode_ends, regulator_ends
 from .evidence import MODERATE, STRONG, WEAK, Evidence, confidence, ev, softmax_pick
 from .mcu_pins import adc_channel
 from .netlist import Netlist, Part
@@ -2041,6 +2042,7 @@ def _rail_sources(nl: Netlist, roles: Roles):
                 if by.get(lo) in g and by.get(hi) and by[hi] not in g:
                     low_drains.add(by[hi])
     series = defaultdict(list)          # rail -> [(part, upstream net, kind)]
+    unsided = []                        # [(diode, net, net)] whose direction the board does not state
     for ref, part in nl.parts.items():
         pr = roles.parts[ref]
         t = nl.two_nets(part)
@@ -2068,13 +2070,47 @@ def _rail_sources(nl: Netlist, roles: Roles):
         elif k == 'diode' and pr.subtype not in ('tvs', 'esd_array', 'zener'):
             # supply flows anode -> cathode on a positive rail; on a negative rail the cathode side is the source
             neg = any((V.net_voltage(n) or (1.0,))[0] < 0 or nl.nets[n].short.startswith('-') for n in (a, b))
-            for x, y in ((a, b), (b, a)):
-                for p in part.pins_on(x):
-                    if p.fn in ('K', 'CATHODE') or (p.number == '1' and not p.fn.isalpha()) or p.fn == '1':
-                        if neg:
-                            series[y].append((ref, x, 'diode'))
-                        elif y not in low_drains:
-                            series[x].append((ref, y, 'diode'))
+            ends = diode_ends(nl, part)
+            if ends is None:
+                unsided.append((ref, a, b))
+            elif neg:
+                series[ends[0]].append((ref, ends[1], 'diode'))
+            elif ends[0] not in low_drains:
+                series[ends[1]].append((ref, ends[0], 'diode'))
+    # regulators whose pins carry no names: the rails they make, and from what
+    made = {}                           # output net -> (regulator, input net or None, basis)
+    for ref in nl.parts:
+        if roles.parts[ref].subtype in ('regulator_linear', 'regulator_module') and not nl.parts[ref].dnp:
+            e = regulator_ends(nl, roles, ref)
+            if e:
+                made.setdefault(e[1], (ref, e[0], e[2]))
+    # a diode the board gives no direction: it feeds the one of its two rails that no source is on from the other. A source is
+    # a battery, a power or USB connector, a regulator's or converter's output; where neither has one, any connector or module,
+    # and a regulator whose pins do not say which is its output.
+    # With one on both sides, or on neither, its direction is not known, and neither rail's current may be planned through it
+    def sourced(n, weak):
+        return n in ind_out or n in made or any(
+            roles.parts[p.ref].kind in (('connector', 'battery', 'module') if weak else ('battery',)) or roles.sem(p) == 'supply_out' or
+            (roles.parts[p.ref].kind == 'connector' and roles.parts[p.ref].subtype in ('power', 'usb')) or
+            (weak and (roles.parts[p.ref].subtype or '').startswith('regulator') and not p.fn and
+             all(p.ref != m[0] for m in made.values())) for p in nl.nets[n].pins)
+    unknown_way = defaultdict(list)     # rail -> [(diode, the rail on its other side)]
+    for ref, a, b in unsided:
+        rails = [n for n in (a, b) if n in roles.rails]
+        can = next((c for weak in (False, True) if (c := [n for n in (a, b) if sourced(n, weak)])), [])
+        if len(rails) == 1:
+            # a net that is no rail feeds the rail through it: a switch node or an inductor's (a boost's rectifier), or, where the rail
+            # has no source, one with a source behind it (the input jack's own net, or one a fuse further on)
+            mid = b if rails[0] == a else a
+            up = _series_path(nl, roles, series, mid)
+            if mid in roles.switch_nodes or up and up[0][2] == 'inductor' or not sourced(rails[0], False) and (
+                    sourced(mid, False) or up and (up[-1][2] == 'connector' or sourced(up[-1][1], False))):
+                series[rails[0]].append((ref, mid, 'diode'))
+        elif len(rails) == 2 and len(can) == 1:
+            series[b if can[0] == a else a].append((ref, can[0], 'diode'))
+        elif len(rails) == 2:
+            unknown_way[a].append((ref, b))
+            unknown_way[b].append((ref, a))
     for net, nr in roles.rails.items():
         pins = nl.nets[net].pins
         src = None
@@ -2093,6 +2129,14 @@ def _rail_sources(nl: Netlist, roles: Roles):
                     src.update(upstream=up[0], via='load_switch')
         elif net in ind_out:
             src = {'kind': 'converter', 'ref': ind_out[net][0], 'switch_node': ind_out[net][1]}
+        elif net in made:
+            ref, up, why = made[net]
+            src = {'kind': 'regulator', 'ref': ref, 'pin': nl.parts[ref].pins_on(net)[0].number, 'note': why}
+            if up in roles.rails:
+                src['upstream'] = up
+            rv = regulator_vout(part_number_text(nl.parts[ref]))
+            if rv and (nr.attrs.get('volts') or {}).get('value') is None:
+                nr.attrs['volts'] = belief(rv[0], 'V', f"{ref} part number '{rv[1]}'", *_band(rv[0], 0.03))
         else:
             bat = [p for p in pins if roles.parts[p.ref].kind == 'battery']
             con = [p for p in pins if roles.parts[p.ref].kind == 'connector']
@@ -2132,6 +2176,9 @@ def _rail_sources(nl: Netlist, roles: Roles):
                 if up:
                     ref, upn, k = up[0]
                     src = {'kind': 'derived', 'ref': ref, 'upstream': upn, 'via': k}
+                    ored = sorted({x[1] for x in up if x[2] == 'diode'} - {upn}) if k == 'diode' else []
+                    if ored:
+                        src['ored'] = ored
                 else:
                     # through an unnamed middle net (fuse then diode, a fuse then a bead): follow up to 3 parts
                     path = _series_path(nl, roles, series, net)
@@ -2142,6 +2189,10 @@ def _rail_sources(nl: Netlist, roles: Roles):
                         (ref, _, k), upn = path[0], path[-1][1]
                         src = {'kind': 'derived', 'ref': ref, 'upstream': upn, 'via': k, 'path': [x[0] for x in path],
                                'path_via': [x[2] for x in path]}
+            if src is None and unknown_way.get(net) and not (con and roles.parts[con[0].ref].subtype in ('power', 'usb')):
+                # a signal connector or socket on it is no evidence that the rail enters there when a diode may feed it
+                src = {'kind': 'unknown', 'note': 'the board does not say which way ' + ', '.join(
+                    f"diode {r} conducts between it and '{nl.nets[o].short}'" for r, o in unknown_way[net])}
             if src is None and con:
                 src = {'kind': 'connector', 'ref': con[0].ref, 'note': 'source or export, undecided'}
             if src is None:
