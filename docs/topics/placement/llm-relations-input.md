@@ -167,7 +167,7 @@ Rules [I]:
 
 ## R6. Evaluation
 
-**Synthetic asks**, generated from corpus boards with fixed seeds by `tools/research/place/relasks.py` (not written at HEAD 2026-12-03) [I]:
+**Synthetic asks**, generated from corpus boards with fixed seeds by `tools/research/place/relasks.py` (not written at HEAD 2026-12-25) [I]:
 
 | Family | Generator | Tests |
 |---|---|---|
@@ -213,7 +213,7 @@ Judge B on obeying cheaply, not routing better: coarse hints barely move routing
 | 3. Rest | `side` flips, `pins_toward`, `symmetric`, `copy_layout`, price tags; rooms and orientations as `.kicad_dru` assertions (`enclosedByArea`, checked by `haslam dru-check`) | 3–4 weeks |
 | 4. LLM loop | MCP `place(intent)` tool, haslamsynth converter, LLM study: plain-language asks → bundle → status → revision, against hand placement + `--fix` (RAC on real boards) | 2 weeks |
 
-Status at HEAD (2026-12-03), from `haslam/src/haslam/place/relations.py` ([what is built](llm-relations.md#compiler-relation---hook)):
+Status at HEAD (2026-12-25), from `haslam/src/haslam/place/relations.py` ([what is built](llm-relations.md#compiler-relation---hook)):
 
 | Phase | Built | Not built |
 |---|---|---|

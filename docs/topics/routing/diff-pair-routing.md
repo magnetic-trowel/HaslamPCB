@@ -34,14 +34,14 @@ Three: (1) median-point / centerline routing (one virtual wire between P/N merge
 ## Diff-pair pipeline for haslam
 
 [I]
-Status at HEAD (2026-12-03): none of steps 1–5 is built. Built: pair detection and report-only hazards `pair_uncoupled`, `pair_skew` (`haslam.route.pairs`, measured by `haslam.bus.scorecard`); the diff-pair gap minimum as the pair's track-track clearance in the DSN ([bridge](freerouting-constraint-bridge.md#constraint-coverage)); taut leaves diff-pair nets fixed (`haslam.route.taut`). Freerouting routes a pair as two nets.
+Status at HEAD (2026-12-25): none of steps 1–5 is built. A stage that lays and locks pairs before Freerouting was measured and parked: coupled share (`coupled_3w`) 0.13 → 0.86, but open connections ×1.34 [1.16, 1.57] on 47 boards ([dead ends](../../research/dead-ends-2611b.md)). Built: pair detection and report-only hazards `pair_uncoupled`, `pair_skew` (`haslam.route.pairs`, measured by `haslam.bus.scorecard`); the diff-pair gap minimum as the pair's track-track clearance in the DSN ([bridge](freerouting-constraint-bridge.md#constraint-coverage)); taut leaves diff-pair nets fixed (`haslam.route.taut`). Freerouting routes a pair as two nets.
 1. Median-point detection (pair pins, compute P/N merge points).
 2. Coupled centerline routing in the planner (KRT-style pose-space A*).
 3. Realization with KiCad's gateway DP placer from planner-chosen waypoints (LLM supplies corridor and side-of-obstacle relations, never coordinates).
 4. PNS skew tuning.
 5. Return/stitching vias at layer changes.
 - BGAs with many pairs: median points + min-cost flow (Li 2012) for simultaneous DP escape; DP protection zones as constraints.
-- Route and lock pairs before bulk routing (Situs/DeepPCB practice).
+- Route and lock pairs before bulk routing (Situs/DeepPCB practice); in haslam this cost completion (status above).
 - Relation API: `pair(netP, netN, gap, max_uncoupled)`, `return_vias(pair|class)`, layer preference, via limits → [LLM routing evidence](llm-routing-evidence.md).
 
 ## Open questions

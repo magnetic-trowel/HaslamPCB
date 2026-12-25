@@ -18,7 +18,7 @@ Modules from the physics brief (`haslam.circuit.brief`) in priority order (cell,
 |---|---|---|
 | Commutation cell | Every board hop of the hot loop (input cap → switch → return); return vias | Loop L. Each hop as wide as its terminals allow, never below IPC-2221 for the cell current (what fits only narrower goes to the bridge), on the layer next to the reference plane; switch node as narrow as that allows. A ground hop longer than 1.5× straight distance + 1 mm is left to the plane |
 | Power path | Loop C_in → pass elements → C_out (load switch, eFuse, ideal diode) | As a cell; widths from the upper bound of the brief's current interval |
-| Return vias | Up to 4 (more for ≥ 2 A) at the ground pads | Sites 24 directions × 4 gaps; added while each lowers routed L by ≥ 2% |
+| Return vias | At both ground terminals of the loop: 2 each, or ⌈I⌉ up to 4 above 2 A | Added while each lowers routed L by ≥ 2% |
 | Decoupling | Cap rail pad → IC power pin; cap and IC ground into the plane | Loop L vs the place terms' structure. Pairing from the brief (`pin` or `nearest_pin`). A cap the IC owns with p < 0.5 is not paired; a cap > 10 mm (`decap_max_mm`) from its pin is left to the bridge |
 | Rail group | Each cap's rail pad → nearest group load's rail pin; ground via | Rail feeding many identical loads; no loop quoted (which cap serves which load is the layout's choice) |
 | Crystal | IC pin → crystal → load caps; load-cap ground vias | Pulling = S·C_trace/4 (ppm): each net's C adds to one load cap. No vias on clock traces ([XTAL-DMIN](../rules/crystals-clocks.md)): a hop needing one goes to the bridge |
@@ -29,7 +29,7 @@ Differential pairs and buses stay with the bridge → [diff pairs](diff-pair-rou
 
 ## Keeping critical copper out of the router's way
 
-- Joins Freerouting can see ([critical.py](../../../haslam/src/haslam/route/critical.py) `join_at_corners`): Freerouting joins a wire to a pin/via only at its centre, to another wire only at a corner (KiCad: anything overlapping). An end on another track's body splits it. An off-centre end in a pad gets a neck to the centre only with `pad_entry=centre`; with the default `centreline` (rule D) the board keeps the rule-D end and `translate.tie_pins` gives Freerouting a fixed DSN tie to the centre (→ [routing stages](routing-stages.md#as-built-stages-1-2-3-5-6-branch-rf-plan)). Before: 101 ends on bodies and 70 off-centre pad ends on 24 of 28 boards.
+- Joins Freerouting can see ([critical.py](../../../haslam/src/haslam/route/critical.py) `join_at_corners`): Freerouting joins a wire to a pin/via only at its centre, to another wire only at a corner (KiCad: anything overlapping). An end on another track's body splits it. An off-centre end in a pad gets a neck to the centre only with `pad_entry=centre`; with the default `centreline` (rule D) the board keeps the rule-D end and `translate.tie_pins` gives Freerouting a fixed DSN tie to the centre (→ [routing stages](routing-stages.md#as-built-stages-1-2-3-5-6-branch-rf-plan)).
 - DSN rounding: at ≥ 100 mm KiCad's DSN loses half a micrometre and fixed wires ending on pin centres float for Freerouting (167 of 1,598 locked track ends on 10 boards); the bridge snaps them back (`translate.snap_wiring`, [bridge](freerouting-constraint-bridge.md)).
 - Spokes first: `Session.thermal_spokes` (on) runs before modules. KiCad DRC on the bare board names pads the placement starves of spokes; each gets them as short legal tracks into the fill. paw3395: C11's GND pad starved on the bare board, critical VIN copper took its second spoke's room; crit seed 1 went from 2 starved_thermal + 6 open to 0 errors + 1 open [C]. Spoke corridors (`constraints.thermal_corridors`) keep other nets' critical copper out of every pad's best spoke strips.
 - Escape corridors (`escape_mm`, off): strips out of a dense IC's signal pins avoided by other nets' critical copper; on canhw no reduction in unconnected items (19–33 vs 13–29, k = 1–2), decap loops within 1% [C] → [dead ends](../../research/routing/haslam-routing-dead-ends.md#3-escape-corridors-out-of-dense-ics-did-not-work).
@@ -42,12 +42,12 @@ Differential pairs and buses stay with the bridge → [diff pairs](diff-pair-rou
 
 ## The router: grid search with exact verification
 
-`GridRouter.connect(net, sources, targets, width, layers)` ([critical_grid.py](../../../haslam/src/haslam/route/critical_grid.py)); also the engine of the [last mile](../../research/routing/haslam-last-mile.md):
+`GridRouter.connect(net, sources, targets, width, layers)` ([critical_grid.py](../../../haslam/src/haslam/route/critical_grid.py)); the [last mile](../../research/routing/haslam-last-mile.md) uses it too:
 1. Raster: 0.05 mm per layer (coarser above 1.5 M cells); a cell is blocked when a centred track is nearer an obstacle than R = w/2 + KiCad's requirement + m, m = √(R² + res²/2) − R (2 µm at R = 0.3 mm), so every move between free neighbours is legal.
 2. Costs: foreign pour 0.4 per cell, ground pour 1.2; 0.4 mm halo around other nets' pads 0.6; via 1.5 cells (3–5 for rails and fallbacks).
 3. Search: A* over 8 neighbours, octile heuristic, numba-compiled; vias where one fits on every layer ([critical_kernels.py](../../../haslam/src/haslam/route/critical_kernels.py)).
 4. Geometry: polylines, ends on rule-D approach anchors (`pad_entry` "centreline", default) or onto pad centres where legal (`pad_entry` "centre"), string-pulled; every segment and via re-checked exactly (2 µm above each requirement); a failing route is refused.
-- Rules from the bridge's rule engine, never re-derived ([critical_space.py](../../../haslam/src/haslam/route/critical_space.py)): track widths per net and layer; via size, drill, same-net pitch; clearances per net pair and layer and each pad's clearance class; edge clearance, hole-to-hole, thermal-spoke corridors, rule areas. The task's `.kicad_dru` must sit beside the board for DRC, or custom drill and edge rules read as errors.
+- Rules from the bridge's rule engine ([critical_space.py](../../../haslam/src/haslam/route/critical_space.py)): track widths per net and layer; via size, drill, same-net pitch; clearances per net pair and layer and each pad's clearance class; edge clearance, hole-to-hole, thermal-spoke corridors, rule areas. The task's `.kicad_dru` must sit beside the board for DRC, or custom drill and edge rules read as errors.
 
 ## Physics on routed copper
 
@@ -62,14 +62,14 @@ Differential pairs and buses stay with the bridge → [diff pairs](diff-pair-rou
 
 ## Currents: the E5 priors
 
-Used when the brief carries no currents; priors, not datasheet values ([critical_rails.py](../../../haslam/src/haslam/route/critical_rails.py)).
+Used where no operating fact states a current; priors, not datasheet values. Since 2026-11 `haslam.circuit.brief` resolves each value once (stated, else estimated and marked assumed) and the stages hold no fallbacks of their own ([critical_rails.py](../../../haslam/src/haslam/route/critical_rails.py)).
 
 | Part class | Load current (A) | As a source (A) |
 |---|---|---|
-| Connector | rating by family | barrel jack 5, USB-C 3, micro/mini USB 1.8, USB A/B 1.5, terminal block 10, XT30/60 15, JST VH / Mini-Fit 5, XH 3, PH 2, SH/GH 1, pin header 3; unknown: 5 if drill ≥ 1 mm, else 1 |
-| IC (supply pins only) | FPGA 1.0, motor driver 1.5, PMIC 1.0, audio amp 0.5, load switch 0.5, LDO 0.3, PHY 0.15, RF 0.12, memory 0.05, interface 0.03, logic 0.01, sensor 0.005; MCU by pin count | LDO by package 0.3–1.5, switcher 1, module 0.3 |
-| Converter input | V_out·I_out/(0.88·V_in) | cell current from the brief |
-| Others | module 0.35, LED 0.02, FET 0.5, BJT 0.1, relay 0.08, resistor V/R ≤ 0.05 | inductor 0.6 × rating |
+| Connector | rating by family | barrel jack 5, USB-C 3, micro/mini USB 1.8, USB A/B 1.5, terminal block 10, XT30/60 15, JST VH / Mini-Fit 5, XH 3, PH 2, SH/GH 1, pin header 3, battery holder 1; unknown: 5 if drill ≥ 1 mm, else 1 |
+| IC (supply pins only) | motor driver 1.5; FPGA, PMIC, charger, regulator module 1.0; audio amp, load switch 0.5; LDO 0.3; PHY 0.15; RF 0.12; memory, gate driver, charge pump 0.05; interface 0.03; logic, ADC/DAC, USB-PD 0.01; sensor, op-amp 0.005; MCU and the rest by pin count (0.02 to 8 pins, 0.05 to 32, 0.15 to 64, 0.3 to 144, else 1.0) | LDO by package 0.3–1.5; switcher, PMIC, charger, battery 1; module 0.3 |
+| Converter input | V_out·I_out/(0.9·V_in) (`haslam.physics.converter`) | cell current from the brief |
+| Others | radio or MCU module 0.35, other modules 0.2, LED 0.02 (addressable 0.06), FET 0.5, BJT 0.1, relay 0.08, resistor V/R ≤ 0.05 | inductor 0.6 × rating |
 
 - Rail design current = min(source rating, max(3Σ, Σ + 0.1 A)); drop budget 2% of rail voltage split between rail and ground (1.6% to the rail when the return is a pour).
 - Zones first: a pad in a rail zone on its layer connects by fill; a pad under a zone on another layer gets a via; only the rest get tracks.
@@ -100,21 +100,16 @@ Used when the brief carries no currents; priors, not datasheet values ([critical
 | A/B on shared host (k = 1, 600 s A+B / 900 s C6), bridge alone vs critical + bridge, earlier stage | 33 A+B | cp1 0.606 vs 0.576; completion 0.956 vs 0.943; 0 errors both. Physics vs bridge alone: decaps 0.71 (12 better, 3 worse), chains 0.71, rail R 0.97; vs human: decaps 0.87, rail R 0.95 |
 | Same | 6 C | complete 2/6 vs 0/6; completion 0.891 vs 0.854; decaps 0.84, rail R 0.72, cells 1.05; 11 new ground islands on 5 boards (before stitching) |
 | Inner-plane foreign track | 6 C | Critical copper puts 0 mm on inner layers; the bridge routing around it puts 872 mm there, vs 473 mm for the bridge alone and 282 mm on human boards |
-| Critical stage runtime | 39 | 0.4–60 s per board, one shared core |
 | 10× budgets (6000 / 9000 s), k = 3 | 33 A+B, 6 C | cpk 0.697 (A+B), 0 (C); stops never on the clock; physics vs human: decap 0.961, cells 0.888 ([10x](../../../bench/results/2026-10-25-crit-v6-10x-1ef5bf1.md)) |
 | Last mile, soft tier (2ec702e), k = 2, 3600 s | 6 C | 6/12 clean vs 8/12 for the bridge, on different boards; 0 errors ([C6](../../../bench/results/2026-10-24-last-mile-c6-57487e6.md)) |
-| Unit tests | synthetic converter, MCU, crystal, TVS | KiCad-free and KiCad tests; one regression test per bug fixed |
 
-`tools/research/routing/run_crit_v4.sh` runs the A/B, with `crit_compare.py` and passports.
-
-Design rules [I]: route physics first, one engine judging legality (shared rule port), one objective physics (`place_terms`); lock only copper that buys physics, every join visible to the router (trim widths, leave class-width rails and joins to it, end on centres and corners); protect planes (guards, stitching) rather than repair them.
+Design rules [I]: lock only copper that buys physics; keep every join visible to the router; protect planes rather than repair them.
 
 ## Open questions
 
-- Routability vs physics: critical copper still trails the bridge on clean boards, worst on the dense pmw3610 sensor boards (every last-mile join forces rip-ups nothing absorbs) → [last mile and restarts](last-mile-and-restarts.md). Use a mixed portfolio, critical router first.
+- Routability vs physics: critical copper still trails the bridge on clean boards, worst on the dense pmw3610 sensor boards (every last-mile join forces rip-ups nothing absorbs) → [last mile and restarts](last-mile-and-restarts.md). The benchmark's staged flow does not use this stage (`--no-modules`).
 - Return coverage: `suite_physics` finds more RET-COV issues on critical arms (A+B 241 vs 185, C 92 vs 74) although critical copper wins every inductance metric ([10x](../../../bench/results/2026-10-25-crit-v6-10x-1ef5bf1.md)); candidate causes: critical copper on the reference layer, guards cutting pours, bridge routing around locked copper.
 - Estimator vs passport: the routed-copper estimator ranks layouts, the rb HF passport sets absolute values (olimex: 10.97 vs 6.4 nH).
-- Re-tweak needs a cheaper form than rip-up: pre-route reservation (decap guards) or local re-placement through the joint loop.
 
 ## Sources
 
