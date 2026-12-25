@@ -12,7 +12,7 @@ Keys: validation program, value of information, EVPI, engineer-weeks, VAL-1, IN2
 
 Tags: [P] primary, [S] secondary, [I] inference, [C] computed by [val_voi_rank.py](../../../tools/research/physics/val_voi_rank.py), [val_board.py](../../../tools/research/physics/val_board.py), [val_floor_census.py](../../../tools/research/physics/val_floor_census.py) and the coupon scripts. VAL-1 values are design-stage: the registered numbers are recomputed from the frozen copper.
 
-Status at HEAD (2026-12-03): nothing fabricated, ordered or measured ([record](../../research/physics/validation-program.md)). Computed: the VOI ranking, VAL-1 design-stage predictions, the coupon predictions and the 4-board pilot census (the `val_*.py` scripts). Not built: VAL-1 and coupon layouts, the suite-scale census, the mutation benchmark, the router audit, `haslambench physics-report` (no such subcommand in `bench/src/haslambench/cli.py`), the measurement registry.
+Status at 2026-12-25: nothing fabricated, ordered or measured ([record](../../research/physics/validation-program.md)). Computed: the VOI ranking, VAL-1 design-stage predictions, the coupon predictions and the 4-board pilot census (the `val_*.py` scripts). Not built: VAL-1 and coupon layouts, the suite-scale census, the mutation benchmark, the router audit, `haslambench physics-report` (no such subcommand in `bench/src/haslambench/cli.py`), the measurement registry.
 
 ## 1. What is worth testing
 
@@ -28,7 +28,7 @@ For each claim, A acts as if it holds and B does not. EVPI = n·min(p·r_A, (1�
 | 6 | Quasi-static models suffice for board budgets | Full-wave needed | Solver class | 1.5 | 0.18 | openEMS; FP, SS |
 | 7–9 | Autorouters make physics faults; local CM closure (CT); wire-medium stitching (LS) | Practice | Critic gating; bonding; via pitch | 1.2 each | ≤ 0.12 | Router audit; CM, FP |
 | 10–14 | World node; pour floors; short voids; duality break; PDN layer assignment | Various | Per-board rules | 0.8–1.0 | ≤ 0.09 | VAL-1; census; SS, NL |
-| 15–17 | Via capacity; edge terminations; hot-loop L vs h | Count rule; anchored data | Small | ≤ 0.1 | 0 | Add-on or none |
+| 15–17 | Via capacity; edge terminations; hot-loop L vs h | Count rule; anchored data (wrong for the hot loop: [no measured anchor](validation-coupons.md#2-the-panel-ranked), so its input p needs a new elicitation) | Small | ≤ 0.1 | 0 | Add-on; hot-loop twins |
 
 Three lessons:
 - **Robustness caps information** (IN D5). Modelling the world node and spreading vias are cheap enough to do unconditionally, so testing them buys little. Their magnitudes are calibrated per product class at bring-up.

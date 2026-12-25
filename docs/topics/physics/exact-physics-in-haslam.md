@@ -5,7 +5,7 @@ Keys: haslam.physics.exact, --physics-fidelity, fast, exact, multi, --physics-k,
 
 Tags: [C] one core of the shared 4-core VM; KiCad 10.0.7 route tasks of `haslam-work-v3`.
 
-**Verdict** [C]: as [exact-physics-options](exact-physics-options.md) predicted, exact copper physics changes few decisions (§4); its value is the reported number, since the closed forms read high. `multi` costs no more than the ±12% run-to-run noise of the module stage; `exact` adds 10–40%. Study context and A/B: [haslam-exact-physics-before-routing](../../research/placement/haslam-exact-physics-before-routing.md).
+**Verdict** [C]: as [exact-physics-options](exact-physics-options.md) predicted, exact copper physics changes few decisions (§4); its value is the reported number, since the closed forms read high. Default is `fast`; no suite A/B of the other modes was run (§5). `multi` costs no more than the ±12% run-to-run noise of the module stage; `exact` adds 10–40%. Study context and A/B: [haslam-exact-physics-before-routing](../../research/placement/haslam-exact-physics-before-routing.md).
 
 ## 1. What is exact here
 
@@ -21,7 +21,7 @@ Not removed: the plane is still ideal and per strip, so cut planes, far-side dec
 
 ## 2. Validation [C]
 
-`haslam/tests/test_physics_exact.py` (16 tests when measured, 19 collected at HEAD; the two FV rows below were tested before `ThermalFV` was removed):
+`haslam/tests/test_physics_exact.py` (16 tests when measured, 25 collected at 2026-12-25; the two FV rows below were tested before `ThermalFV` was removed):
 
 | Check | Reference | Result |
 |---|---|---|
@@ -37,7 +37,7 @@ Not removed: the plane is still ideal and per strip, so cut planes, far-side dec
 | ThermalFV on the buck test board | ex_exact.FVThermal | rises to 10⁻⁹; a second evaluation solves nothing |
 | Module stage, synthetic board, all three fidelities | — | same statuses; multi makes decisions; multi's exact L ≤ 1.02 × fast's |
 
-`pytest haslam/tests/test_route_critical.py` (54 tests) passes unchanged in fast mode.
+`haslam/tests/test_route_critical.py` passed unchanged in fast mode when this was measured.
 
 ## 3. Using it
 
@@ -66,11 +66,13 @@ Route report field `physics_fidelity`: mode, k, decisions, changed, PEEC calls a
 - `critical_recheck.board_physics` carries `@exact.final_fidelity`: in exact and multi, stage values, recheck and retweak badness are PEEC.
 - In-process: `exact.configure(mode, k)` once (or `with exact.scope(mode, k):`); `exact.add_cli_args(parser)` adds both flags.
 
-**Joint loop.** `JointStages.evaluate` takes `Scorecard.modules` from `recheck`/`board_physics`, so `accept` compares exact routed physics once the process runs `exact.configure("exact")` (module stage then also quotes by PEEC); `scorecard.py` unchanged. Hook in `joint/cli.py`: `EX.add_cli_args(r)` before parsing, `EX.configure(a.physics_fidelity, a.physics_k)` after.
+**Joint loop.** `JointStages.evaluate` takes `Scorecard.modules` from `recheck`/`board_physics`, so `accept` compares exact routed physics once the process runs `exact.configure("exact")` (module stage then also quotes by PEEC); `scorecard.py` unchanged. `haslam.joint.cli` takes the same two flags.
 
 **Thermal.** `ThermalFV(terms).cost()` priced the placer's thermal term by FV rises; source move = one solve (cached by pose), victim move = none. It was meant for multi-fidelity arbitration of placements (designs (b)+(h) in [exact-physics-options](exact-physics-options.md#4-designs)), was never wired into the placer, and was removed from haslam in 2026-11 ([last version](https://github.com/magnetic-trowel/HaslamPCB/blob/ca98570e/haslam/src/haslam/physics/exact.py)).
 
 ## 4. Measurements [C]
+
+Measured before two later changes: the GMD floor of the closed forms and `multi` accepting a PEEC choice by its PEEC value rather than its closed-form one (`exact.decision_value`, commit `e01dcaf52`, 2026-12-18; synthetic buck 4.43 → 3.88 nH, equal to `exact`). So the `multi` columns are a lower bound on what it changes now; not re-measured.
 
 `tools/research/physics/ex_fidelity.py` routes every loop module (cells, power paths, decaps, chains; no rails, no bridge) once per fidelity from one shared setup, K = 4; `ex_fidelity_report.py` makes the tables. Outputs: `haslam-work-v3/physics/exact-fidelity/` (not committed).
 
@@ -98,7 +100,7 @@ Medians over modules; a cell quote is up to 5 loops (cell variants); stage secon
 
 ## 5. Open questions
 
-- Suite run (all qualified boards, multi vs fast, same KiCad, manifest, suite; cp1, cpk, completion, per-type DRC) is the Stage 1 acceptance test of [exact-physics-options §5](exact-physics-options.md#5-recommendation); needs the 50-core host.
+- Suite run (all qualified boards, multi vs fast, same KiCad, manifest, suite; cp1, cpk, completion, per-type DRC) is the Stage 1 acceptance test of [exact-physics-options §5](exact-physics-options.md#5-recommendation). Never run (2026-12-25).
 - Chains in the recheck and crystals keep closed forms (physics floor ESD 0.3%, crystal 0%: [exact-physics-options §3](exact-physics-options.md#3-decision-flips)).
 - Trim-width checks and joint-optimizer module moves stay fast in multi (no candidate list); PEEC in exact.
 

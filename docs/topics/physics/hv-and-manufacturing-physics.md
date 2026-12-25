@@ -22,7 +22,7 @@ Keys: clearance, creepage, CAF, pollution degree, case A, solder mask, conformal
 
 **CAF design levers** (Isola, citing an NPL/Isola DOE [P]): gap (300–800 µm), voltage (5 vs 500 V), curing system and glass weave were the large factors; orientation "X-Y in grid – follows glass yarn directions" vs "rotated or staggered"; "Minimize adjacent bias locations (power-ground pins)"; and "Selecting a CAF-resistant material does not guarantee a CAF-resistant PCB."
 
-**Mask, coating and inner layers.** Solder mask is not a B4 coating ([isolation-creepage](../rules/isolation-creepage.md) [P]); conformal coating can move a board to PD1 (IEC 60664-3). IPC-2221B functional spacing at 301–500 V is 0.25 mm internal (B1) vs 2.5 mm external uncoated (B2), a 10× ratio: inside cured resin there is no air, no contamination film and no copper/FR-4/air triple junction where PD starts. Burying HV nets is the densest physics option (TM25); safety standards then apply solid-insulation rules [I].
+**Mask, coating and inner layers.** Under IPC-2221B solder mask is not a B4 coating ([isolation-creepage](../rules/isolation-creepage.md) [P]); revision C (2023) gives masked outer conductors their own column, reported as 0.3 mm at 31–100 V, 0.8 at 101–300 V, 1.6 at 301–500 V (Altium's reproduction [S]; the standard itself not read, and `board_hazards` still uses the B values). Conformal coating can move a board to PD1 (IEC 60664-3). IPC-2221B functional spacing at 301–500 V is 0.25 mm internal (B1) vs 2.5 mm external uncoated (B2), a 10× ratio: inside cured resin there is no air, no contamination film and no copper/FR-4/air triple junction where PD starts. Burying HV nets is the densest physics option (TM25); safety standards then apply solid-insulation rules [I].
 
 ## Field enhancement at copper corners and edges
 
@@ -160,7 +160,7 @@ Curves pay where physics does: HV convex corners (r ≥ g/2), flex bends (strain
 
 ## Encoding manufacturing physics
 
-Status at HEAD (2026-12-03): in `haslam/src/haslam/`: a functional-spacing creepage hazard (`board_hazards.py`, not a safety check) and a reflow land-balance judge for tombstoning (`route/tombstone.py`, `route/pad_balance.py`). No inception-margin, Paschen or altitude, warp, strain, vibration or yield (σ-margin, critical area) cost; prototypes [`tm_*.py`](../../../tools/research/physics/).
+Status at HEAD (2026-12-25): in `haslam/src/haslam/`: a functional-spacing creepage hazard (`board_hazards.py`, not a safety check) and a reflow land-balance judge for tombstoning (`route/tombstone.py`, `route/pad_balance.py`). No inception-margin, Paschen or altitude, warp, strain, vibration or yield (σ-margin, critical area) cost; prototypes [`tm_*.py`](../../../tools/research/physics/).
 
 | Constraint class | Examples | Encoding |
 |---|---|---|

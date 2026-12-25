@@ -6,7 +6,7 @@ Keys: fin, sheet conductance G_s = Σ k·t, spreading length λ = √(G_s/h_tota
 **Results**
 - A board is a 2-D fin with spreading length λ (table below). Below ~2λ a board is nearly isothermal plus local peaks: spacing hot parts lowers the mean rise little (total power / total area sets the floor), still moves a neighbour's peak 10–20% (E5) and matters for fatigue, current hogging, plumes ([lens-th](lens-th.md)) [C]. Express every thermal spacing in units of λ (per region, from stackup and local copper fraction); below ~2λ stop spreading hot parts for the mean rise (still price neighbour peaks; current-hogging parts want proximity); maximise connected copper, edge exposure and metal-standoff paths; use moats to protect victims.
 - Vias matter only when heat must change layers; a cut across the heat flow costs 20–30× the same cut along it [C].
-- Placement scoring by superposition is exact and cheap once edge images are added (within ~2% of a full solve) [C].
+- Placement scoring by superposition is exact and cheap once edge images are added (within ~3% of a full solve with one image ring, ~2% with six) [C].
 - Electro-thermal and precision effects (TCR fusing, Seebeck offsets in gradients, electrolytic life, crystal drift) drive layout near sensitive parts; numbers in the victims section.
 
 [C] scripts: [tm_board_thermal_fv.py](../../../tools/research/physics/tm_board_thermal_fv.py) (multi-layer finite-volume (FV) solver with via barrels and h on both faces; defaults k_Cu 390, FR-4 k_xy 0.8, k_z 0.3 W/mK, 1.6 mm board, h = 10 W/m²K per side), [tm_thermal_analytic.py](../../../tools/research/physics/tm_thermal_analytic.py), [tm_solder_reflow.py](../../../tools/research/physics/tm_solder_reflow.py). Record h assumptions explicitly in the IR `heat_path` (orientation, enclosure, airflow, mask vs bare emissivity): they move results ±40% ([physics-ir](physics-ir.md)).
@@ -87,8 +87,18 @@ Consequences:
 - **A plane under the trace roughly halves the rise.** IPC-2152 found the same [S].
 - **Neighbouring heat adds linearly,** which no chart captures.
 - **IPC-2221's exponents are physics-plausible.** For narrow traces I ∝ ΔT^0.5·A^0.5; for wide traces I ∝ A·t^−0.5. The 0.44 exponent absorbs the TCR.
-- **So use a network:** per-net line conductance from stackup and planes, plus superposed part heat, plus the TCR fixed point. IPC-2221 is the conservative fallback (TM18); log which one bound.
+- **So use a network:** per-net line conductance from stackup and planes, plus superposed part heat, plus the TCR fixed point. The charts are a fallback, and neither is always the conservative one: for an external 1 oz trace the IPC-2221 rise is above the IPC-2152 fit at narrow widths (0.25 mm, 1 A: 13.5 vs 11.3 K) and half of it at wide ones (5 mm, 8 A: 11.0 vs 23.0 K) ([anchors-2611](../../research/physics/anchors-2611.md)). Log which one bound.
 - **How `heat.track` applies the chart** (`haslam.excite.dc.track_currents`): current is the DC flux through a grid line across the track, exact for a raster staircase at any angle or offset. The width is the track's, or its net's copper across it (board geometry). Cells counted along a perpendicular gave 0.7–2× the current, so the rise moved up to 3× when a route merely shifted [C].
+
+**Against published measurements** (audit, 2026-12-24; `haslam.em.thermal`, h = 10 per side, nothing fitted) [C]:
+
+| Data | Model vs data |
+|---|---|
+| TI SLVAE85A, θ_JA on 5 layouts (76 mm, 4 layers) | order right 5 of 5 in both packages; absolute −23…+9% (WSON), −39…+17% (TO-252) |
+| IPC-2152 fit, lone 1 oz trace, no plane | 20–36% low |
+| TI TL1963A, 50 × 50 mm board | 27–56% high |
+
+So the model ranks layouts; it does not support a junction-temperature limit, and no single h fits all three. A plane 0.2 mm below cuts the modelled trace rise 2.5–2.7× (not measured by us). Known defect: the heat raster lets touching cells of different nets conduct as one sheet, which reads a stitched via field with 0.15 mm antipads 9% low at 0.25 mm pitch (open 2026-12-24).
 
 **TCR feedback** [C, §E]. At constant current, ΔT = ΔT₀/(1 − αΔT₀) with α = 0.00393/K.
 - A constant-R estimate of 40 K becomes 47.5 K; 100 K becomes 165 K.
@@ -169,7 +179,7 @@ Rotating the part 90° puts both terminals on one isotherm and removes the first
 
 - **λ definition:** ours, 38 mm on 2L 1 oz, counts two copper layers plus FR-4. [rule-genealogy-power-analog-thermal](rule-genealogy-power-analog-thermal.md) uses one layer (21–29 mm). Use the stackup-specific G_s.
 - **The 15.3 cm²/W rule is conservative for one ~1 W source in our model** (26% above our FV answer). It turns anti-conservative for multi-watt sources on 1 oz and in enclosures, as [rule-genealogy-power-analog-thermal](rule-genealogy-power-analog-thermal.md) notes: in E1 the rise saturates near 27 K/W beyond 64 cm², so 3 W cannot meet 40 K on any 1 oz area.
-- **The FV solver is steady-state and 2.5-D.** It ignores package θ_JC, contact resistance, enclosure air temperature rise and non-uniform h. Validate against an IR camera (emissivity-corrected) or Elmer FEM (GPL/LGPL, run as a separate process; licence to be confirmed) before trusting absolute values.
+- **The FV solver is steady-state and 2.5-D.** It ignores package θ_JC, contact resistance, enclosure air temperature rise and non-uniform h. Do not trust absolute values: comparison with published boards above; an IR camera (emissivity-corrected) or Elmer run on our own boards was never done.
 - **IPC-2152 charts were not read** (paywalled). The line-source model is first-order.
 - **The thermocouple coefficients for resistor terminations are vendor-level.** Kovar vs copper ranges from 35 to 75 µV/K across sources.
 

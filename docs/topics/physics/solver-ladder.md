@@ -20,14 +20,16 @@ FastHenry, the F2 loop reference, is internal calibration only (licence: [open-s
 
 ### Rungs in code at HEAD (2026-12-03)
 
+Rechecked 2026-12-25 at `900723e1b`.
+
 | Rung | In `haslam/src/haslam` | Not built |
 |---|---|---|
-| F0 | — | geometric critics (prototype `tools/research/physics/pc_refplane.py`) |
-| F1 | `physics.place_terms`, `physics._kernels`, `physics.fastloop` (placer and critical-router inner loops, [place-terms](place-terms.md)); `route.critical_physics` | cavity model, MS2 as a named evaluator |
+| F0 | return-path findings (`physics.return_path`, with F1 inductances) | the other geometric critics (prototype `tools/research/physics/pc_refplane.py`) |
+| F1 | `physics.place_terms`, `physics._kernels`, `physics.fastloop` (placer and critical-router inner loops, [place-terms](place-terms.md)); `physics.distribution`, `physics.feeds` (rail terms); `route.critical_physics` | cavity model, MS2 as a named evaluator |
 | S | — | every surrogate (prototype `ex_surrogate.py`) |
-| F2 | `physics.exact` (multi-filament image PEEC, opt-in `--physics-fidelity exact\|multi`, [exact-physics-in-haslam](exact-physics-in-haslam.md)); `em.solve` (raster PEEC of all copper, planes meshed), `em.strips` (strip PEEC cell quote), `em.static` (layered-dielectric electrostatics), `em.thermal` (conduction), `em.reduce` (passive reduced model), `em.skin`; driven by `excite.evaluate`, `excite.wideband`, `excite.cellquote` | 2-D cross-section solver, plane-pair cavity modes, PyPEEC and FasterCap bridges |
+| F2 | `physics.exact` (multi-filament image PEEC, opt-in `--physics-fidelity exact\|multi`, [exact-physics-in-haslam](exact-physics-in-haslam.md)); `em.solve` (raster PEEC of all copper, planes meshed), `em.strips` (strip PEEC cell quote), `em.static` (layered-dielectric electrostatics), `em.thermal` (conduction), `em.reduce` (passive reduced model), `em.skin`; `physics.copper_sheet` (sheet conduction of tracks, pours and via barrels, for width and copper checks); driven by `excite.evaluate`, `excite.wideband`, `excite.cellquote` | 2-D cross-section solver, plane-pair cavity modes, PyPEEC and FasterCap bridges |
 | F3 | — | every full-wave path (no openEMS, Palace or Elmer bridge in the repo) |
-| F4 | — | no coupon or measurement data; vendor numbers enter as intent facts and `parts/board/` |
+| F4 | — | no measurement data of our own (coupon designs only; published boards and coils were compared once, 2026-12-24: [verification-and-limits](verification-and-limits.md#3-where-competent-rule-following-beats-physics-first)); vendor numbers enter as intent facts and `parts/board/` |
 | C1 / C2 | C1 `excite.circuit` (frequency-domain MNA at pad level), `excite.pdn`; C2 `haslam.sim` (ngspice transient on extracted copper) | vendor SPICE models, `.noise` adjoints, C3 channel statistics |
 
 §1's `evaluate(...)` contract (σ, validity, rung="auto"), §3's trust radii as code, §4's VOI escalation and §6's dirty-region cache are not implemented: each engine has its own entry point, intervals come from `excite.beliefs` (parameters, not model error), and rung choice is a CLI flag.

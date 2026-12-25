@@ -1,6 +1,6 @@
 # Place terms: what a placement spends, estimated fast
 
-Scope: the fast placement physics terms of `haslam.physics.place_terms` (one currency u = v/a with barrier φ; loop, decap, coupling, crystal, thermal, world terms), their closed forms, validation, human-board results and speed. Not here: exact physics instead -> [exact-physics-options](exact-physics-options.md); the brief -> [comprehension](comprehension.md); PDN and loop physics -> [pdn-and-commutation](pdn-and-commutation.md).
+Scope: the fast placement physics terms of `haslam.physics.place_terms` (one currency u = v/a with barrier φ; loop, decap, coupling, crystal, thermal, world terms), their closed forms, validation, human-board results and speed. distribution and rail-loss feed terms. Not here: exact physics instead - [exact-physics-options](exact-physics-options.md); the brief -> [comprehension](comprehension.md); PDN and loop physics -> [pdn-and-commutation](pdn-and-commutation.md).
 Keys: place terms, Terms(board, brief), total, delta, breakdown, spend, allocation, u = v/a, φ(u) barrier, β = 4, u_sat = 10, loop inductance images, Grover, GMD, Hammerstad–Jensen strip self term, detour 1 + c√ℓ, decap clusters, n_IC·Z_t, L_c, coupling quadrupole, crystal pulling, thermal fin K0, heat balance theorem, cable CM, ESD surge path 5.3 nH, human-board perturbation, pt_validate_kernels.py, pt_routed_calib.py, pt_human_perturb.py
 
 Code: [`haslam.physics.place_terms`](../../../haslam/src/haslam/physics/place_terms.py) (`Terms(board, brief)`: `total`, `delta`, `breakdown`, `parts`, `structures_of`); kernels [`_kernels.py`](../../../haslam/src/haslam/physics/_kernels.py); priors [`priors.py`](../../../haslam/src/haslam/physics/priors.py). The brief is [comprehension](comprehension.md). Tags: [C] computed by the scripts under Sources; [S] secondary.
@@ -9,21 +9,24 @@ Code: [`haslam.physics.place_terms`](../../../haslam/src/haslam/physics/place_te
 
 Each structure s returns a spend v_s in physical units, with allocation a_s and u_s = v_s/a_s:
 
+Checked 2026-12-25 at `900723e1b`: §1, §2 formulas, §3 budgets, §5–§7 constants recomputed and match the code; the validation statistics (tables of §2, §4, §8) stand as measured before the GMD floor of 2026-12-18 (commits `65e6724a8`, `1d37a71d1`).
+
 J = Σ_s c_s φ(u_s),  φ(u) = u (u ≤ 1);  u + β(u−1)² (1 < u ≤ u_sat);  φ(u_sat) + φ′(u_sat)·u_sat·ln(u/u_sat) (beyond),
 
-with β = 4, u_sat = 10 and c_s = confidence × calibrated ownership; φ is C¹. Over-budget structures dominate; beyond 10× a structure has failed (usually misidentified), and the log tail keeps a gradient.
+with β = 4, u_sat = 10 and c_s = confidence × calibrated ownership; φ is C¹. Over-budget structures dominate; beyond 10× a structure has failed (usually misidentified), and the log tail keeps a gradient. The annealer uses the same terms with β = 0 and u_sat = 3 (`pipeline.SA_U_SAT`): linear to 3× budget, logarithmic beyond.
 
 | Term | Spend | Default allocation (E5) |
 |---|---|---|
-| (a) commutation | loop L (nH), owned input caps in parallel | overshoot: L_max = σ²/(2C_oss ln(1/a′)), σ = t_sw/2.563, a = (0.85V_abs − V_in)/V_in |
+| (a) commutation | loop L (nH) of the cell with all owned input caps, solved as one network | overshoot: L_max = σ²/(2C_oss ln(1/a′)), σ = t_sw/2.563, a = (0.85V_abs − V_in)/V_in |
 | (a′) power path | loop L (nH) C_in → pass elements → C_out | load step: L ≤ 5%·V·100 ns/I, ≤ 50 nH |
 | (b) decap | loop L (nH) per power-pin cluster or capacitor | n_IC·Z_t/(2π·100 MHz) per pin, held to [L_c, 2L_c]; stability and module caps max(10 nH, L_c) |
 | (c) coupling | noise (mV) = 1e3·M·dI/dt + ΔV·C_m/(C_m + C_v + t_sw/Z_v) | feedback 10, sense 1, analog 1 mV |
 | (d) crystal | pulling (ppm) = S·C′·ℓ/4, S = C1/(2(C0 + C_L)²); C_L 12.5 / 12 pF (32 kHz / MHz), or the board's (`HASLAM_CRYSTAL_CL=board`, [A/B undecided](../../research/physics/component-priors.md#crystal-load-capacitance)) | 5 ppm |
 | (e) thermal | rise above the board mean (K) | sources 20 K; victims by class |
+| (g) distribution | rms routed source-to-load length D_rms (mm) of a rail | l* = w_f ΔV/(R_s I_tot): where the rail's free width spends its drop budget (§7a) |
 | (f) world | cable CM (µA); ESD surge path (nH); feed loss (dB) | 3.7 µA peak amplitude (the evaluator's line at 100 MHz, 2.6 µA as a receiver reads it); 5.3 nH; 0.5 dB |
 
-The (a) allocation's V_abs is a prior, the smallest standard rating ≥ 1.25 × the bus's nominal V_in: half the research case's budget ([schematic-to-physics](schematic-to-physics.md), 0.78 vs 1.36 nH at 12 V). A rating the board's facts state (`v_sw_max_V`) always replaces it; `HASLAM_SHARED_OVERSHOOT=1` uses a part-table rating too (kept off: its A/B grew the loops 1.4× with no gain elsewhere, [component-priors](../../research/physics/component-priors.md#overshoot)); a loop that lets the ring pass V_abs is always a hazard. A cell without an input voltage takes 24 V (above 90% of named inputs), capped at V_abs / 1.25 when the switch's rating is known: a 20 V part on 24 V would sit past its own rating, its budget at the floor and every loop a block hazard; with a prior V_in the hazard is a warning. A power path (load switch, eFuse, ideal diode) is priced like a cell, each stage's elements in parallel; it does not commutate, so its budget comes from a full-load step, L·I/t ≤ 5% of V at t = 100 ns. Ownership is recalibrated, logit q = 0.67 + 0.515·logit p, to haslam.circuit's measured reliability.
+The (a) allocation's V_abs is a prior, the smallest standard rating ≥ 1.25 × the bus's nominal V_in: half the research case's budget ([schematic-to-physics](schematic-to-physics.md), 0.78 vs 1.36 nH at 12 V). A rating the board's facts state (`v_sw_max_V`) always replaces it; `HASLAM_SHARED_OVERSHOOT=1` uses a part-table rating too (kept off: its A/B grew the loops 1.4× with no gain elsewhere, [component-priors](../../research/physics/component-priors.md#overshoot)); a loop that lets the ring pass V_abs is always a hazard. A cell whose input voltage nothing states takes the brief's value, marked assumed ([comprehension §3.1](comprehension.md#31-part-kinds-and-net-roles)): 12 V typical in 3.3–48 V, capped at V_abs / 1.25 when the switch's rating is known (`haslam.circuit.resolve`, #226; before, 24 V). With a prior V_in the overshoot hazard is a warning. A power path (load switch, eFuse, ideal diode) is priced like a cell, each stage's parallel elements one network; it does not commutate, so its budget comes from a full-load step, L·I/t ≤ 5% of V at t = 100 ns. Ownership is recalibrated, logit q = 0.67 + 0.515·logit p, to haslam.circuit's measured reliability.
 
 ## 2. Loop inductance (a, b)
 
@@ -36,6 +39,7 @@ The (a) allocation's V_abs is a prior, the smallest standard rating ≥ 1.25 × 
 - *Detour.* A hop of length ℓ (mm) is stretched about its midpoint by 1 + c√ℓ (§2a).
 - *Body hops* inside a part sit at h + z_body; side changes add a via.
 - *Pairs* with |cos θ| ≥ 0.3 use the parallel-filament formula at the GMD of the linearly varying offset, ln GMD = [F(d2) − F(d1)]/(d2 − d1), F(p) = ½p·ln(p² + z²) − p + z·atan(p/z), finite for crossing hops; adjacent oblique pairs use Grover's corner formula.
+- *Parallel branches* (input caps of a cell, parallel pass elements, the caps of a pin cluster) are one network, not independent loops: M_ii = L_i, M_ij = (L_i + L_j − L_ij)/2 with L_ij the loop the two branches close between themselves, L = 1/(1ᵀM⁻¹1) (`place_terms.loop_network`, #223–#226). Combining them as 1/Σ(1/L_i) divided the shared path by N.
 - *Ground return.* A ground hop over its own plane runs in parallel with the via return C: L = A + M_AB + (B + M_AB)(C − M_AB)/(B + C).
 
 **Guards** keep every human-board loop positive [C]: same-layer conductors stay ≥ (w1 + w2)/2 + clearance apart, and L is at least the parts' internal loops over an ideal return.
@@ -69,9 +73,9 @@ Outliers were estimator faults: an outer pour taken for the return plane (bldcm 
 ## 3. Decoupling (b)
 
 - *Clusters.* Power pins cluster at 1.6 mm, each returning through its nearest ground pin. Parts without one (inductors, diodes, fuses) close through the plane under the power pin; split_supply returns on V−.
-- *Pairing* follows the brief. With 'pin', the pin's paired caps and the spec's other owned caps act in parallel, so the nearest dominates. With 'nearest_pin', each cap is charged its loop to the IC's nearest pin cluster at the current poses. Unowned caps (caps_p < 0.5) and 'nearest_load' caps go to the nearest load pin on the rail (in a rail group, of its loads).
+- *Pairing* follows the brief. With 'pin', the pin's paired caps and the spec's other owned caps form one network (§2), so the nearest dominates. With 'nearest_pin', each cap is charged its loop to the IC's nearest pin cluster at the current poses. Unowned caps (caps_p < 0.5) and 'nearest_load' caps go to the nearest load pin on the rail (in a rail group, of its loads).
 - *Pours.* When, at the current poses, a rail zone joins the power pin and the cap's rail pad and a ground zone joins the cap's ground pad and the return, L = L_mount,cap + L_mount,IC + (μ0d/π)·ln(D/r), mountings down to the nearer layer of the pair. Inner pairs come first (an outer pour under the parts is perforated by their pads), then thinner dielectrics; otherwise the straight-hop loop applies, for near and far caps alike. The spreading term matches a sheet solve to 0.4% median with r the via radius, `pour_r_eff` = 0.15 mm since 2026-11-22; the old 0.3 read 17–27% low at 2–10 mm. On 58 routed pour-mode decaps of 50 human boards (`pt_routed_calib.py`), routed/estimate is 1.29 at r = 0.15 against 1.37 at 0.3 (42 of 58 closer), 1.21 for straight hops; pour-mode estimates still read low [C]. Placement A/B (18 pour boards, k = 2): decaps 0.95× (CI 0.88–1.05), clean boards 17 vs 13 of 36 (0 lost), completion +0.6 pp [C].
-- *Budgets.* An IC's transient splits over all its power pins on every rail, so each pin may present n_IC·Z_t (Z_t = 5%·V/I) up to the 100 MHz handover to package and die capacitance; before, a 100-pin MCU's lone VDDA pin carried all 300 mA (0.9 nH). A 100 nF 0402 (ESL 0.5 nH) meets that target while L_loop ≤ L_pin − ESL, 3–8 nH per MCU pin, so it rarely binds. The budget is therefore held between L_c, the loop with the capacitor beside its pin (four rotations, evaluated on the board), and 2L_c: u = 1 marks careful practice, since the loop also carries HF current that radiates and couples. Stability capacitors (VCAP, LDO output) and module bulk capacitors get max(10 nH, L_c): they need C and ESR at the regulator's crossover (≤ 1 MHz), where 10 nH adds 63 mΩ, below LDO ESR windows of 0.1–1 Ω.
+- *Budgets.* An IC's transient splits over all its power pins on every rail, so each pin may present n_IC·Z_t (Z_t = 5%·V/I) up to the 100 MHz handover to package and die capacitance; before, a 100-pin MCU's lone VDDA pin carried all 300 mA (0.9 nH). A 100 nF 0402 (ESL 0.5 nH) meets that target while L_loop ≤ L_pin − ESL, 3–8 nH per MCU pin, so it rarely binds. The budget is therefore held between L_c, the loop with the capacitor beside its pin (four rotations, evaluated on the board), and 2L_c: u = 1 marks careful practice, since the loop also carries HF current that radiates and couples. Because of that band the term reads "as close as careful practice" more than a target impedance, and both callers of `decap_budget` leave out a stated IC current: the class current by pin count is used (open 2026-12-24, audit finding). Stability capacitors (VCAP, LDO output) and module bulk capacitors get max(10 nH, L_c): they need C and ESR at the regulator's crossover (≤ 1 MHz), where 10 nH adds 63 mΩ, below LDO ESR windows of 0.1–1 Ω.
 - *Human boards:* the budget sits at careful practice (median u 0.82) -> [perturbation study](../../research/placement/haslam-physics-terms.md#human-board-perturbation-study).
 
 ## 4. Coupling (c)
@@ -83,6 +87,8 @@ Outliers were estimator faults: an outer pour taken for the return plane (bldcm 
 **Capacitive.** First order in potential coefficients with the image: C_m = Σ C_a C_v p_av, p_av = (1/4πε0)(1/r − 1/√(r² + 4h²)). Patch strength comes from the air side: C_x = s(2C′_air(s, h) − ε0s/h), within 4% of a moment-method solve for s/h ≥ 1.5 [C].
 
 **Validation [C].** Inductive, against PEEC-solved loops with probes 4–20 mm away: median 10.6%, p90 36%. Capacitive, against moment-method patches: median 9.8%, p90 16%.
+
+**Aggressors** are the hot loops with their switch-node copper, and oscillator outputs as capacitive sources (3.3 V, 2 ns).
 
 ## 5. Crystal (d)
 
@@ -102,6 +108,11 @@ C′(w, h, εr) times the XIN and XOUT nets' half-perimeters, stretched by 1 + 0
 - *ESD surge path.* L′·ℓ·(1 + 0.11√ℓ) (connector → protector) + L_via; distance past the protected pin counts twice, a lateral offset is free. An adjacent trace picks up k·L·dI/dt (k ≈ 0.2); ≤ 40 V at 37.5 A/ns (IEC 61000-4-2 level 4) gives 5.3 nH.
 - *Antenna feed.* 0.015 dB/mm × the feed terminals' minimum spanning tree.
 
+### 7a. Rail feeds (g)
+
+- *Distribution* ([`physics/distribution.py`](../../../haslam/src/haslam/physics/distribution.py), #219; flow default on, constraint `distribution`): u = D_rms/l*, D_rms² = Σ I_s I_l D²/I_tot², w_f the IPC-2221 width of the rail's current (at least its class width), ΔV the rail's 80% (ground zone present) or 50% share of the drop budget. A rail whose u stays below 0.1 anywhere on the board is not built; confidence 0.7. A pour that joins source and load costs nothing.
+- *Rail loss* ([`physics/feeds.py`](../../../haslam/src/haslam/physics/feeds.py), #324; constraint `power_pull`, current default in [STATE](../../STATE.md)): `i2r` prices each rail's feed loss (mW) at the evaluator's own DC plan against its loss share. The gain in rail loss stands; "more clean boards" from the same A/B is undecided.
+
 ## 8. Human boards: does the physics prefer the human placement? [C]
 
 Perturbation study on 112 boards (shuffles worse than human for every term but thermal; where human boards spend their budgets; 2,321 better-than-human moves triaged) -> [haslam-physics-terms](../../research/placement/haslam-physics-terms.md#human-board-perturbation-study).
@@ -112,7 +123,7 @@ Caches are invalidated per sub-term. Every coupling sub-term a move touches goes
 
 ## 10. Priors that matter, and open questions
 
-Within a term rankings ignore the budget (u is linear below it); budgets balance the terms. The priors that matter most: the hot-loop class priors (L_max ∝ t_sw²/C_oss), the ESD pickup (k, 40 V), the victim budgets and the converter loss split. Open: snubber, bootstrap and charge-pump loops are unpriced; multi-drop victims follow netlist order; antenna overruns come from misidentified feeds.
+Within a term rankings ignore the budget (u is linear below it); budgets balance the terms. The priors that matter most: the hot-loop class priors (L_max ∝ t_sw²/C_oss), the ESD pickup (k, 40 V), the victim budgets and the converter loss split. Known limits (audit, 2026-12-24, open): the (c) victim terms compare the raw peak with the budget, without the evaluator's receiver response ([victim-pickup](victim-pickup.md)), so one feedback pin can carry nearly the whole objective (99.5% of the coupling term on obd-solar, u 43.5); the (a) budget depends on edge time and C_oss but not on load current, and steps with the rating ladder (allowed overshoot 6–42% of V_in); the ESD term prices connector → protector inductance only, while the clamp voltage also carries the protector's own leg to ground. Open: snubber, bootstrap and charge-pump loops are unpriced; multi-drop victims follow netlist order; antenna overruns come from misidentified feeds.
 
 ## Sources
 
