@@ -17,7 +17,8 @@ does, so the weakest rated element limits its whole path. A transistor's rated d
 so its land limits it too. Where no part states a rating the estimate is geometric: the
 current that heats a track as wide as the narrowest land on the path by the design rise (IPC-2221 turned round), as the
 part's maker sized that land for its current. It is marked assumed, and haslam.board_hazards asks for the real one.
-The working voltage is only ever a stated one: the net's name, else a contact's or fuse's rated voltage as an upper bound."""
+The working voltage is only ever a stated one: the net's name, else a contact's or fuse's rated voltage as an upper bound (a terminal
+block's is no sign of its use: most are rated 300 V or more)."""
 import re
 
 from . import values as V
@@ -179,10 +180,11 @@ def loads(nl, roles, land=None, t_cu=0.035, dT=10.0):
     lim = {}
     for r in sorted({r for on, _ in nets.values() for r in on}):
         lim[r] = v = rated_amps(nl.parts[r]) or (inf, None)
-        w = [x for x in (land(r, n) for n in cond[r]) if x] if land and v[0] < inf and roles.parts[r].kind == 'transistor' else []
+        w = [x for x in (land(r, n) for n in cond[r]) if x] if land and roles.parts[r].kind == 'transistor' else []
         if w and ipc_current(min(w), dT, t_cu) < v[0]:
             # a transistor's rated drain current holds on an ideal heat sink; on a board its land and the track on it limit it
-            lim[r] = (ipc_current(min(w), dT, t_cu), f"assumed: what a track as wide as {r}'s {min(w):.2f} mm land carries at {dT:g} K ({v[1]} on a heat sink)")
+            lim[r] = (ipc_current(min(w), dT, t_cu), f"assumed: what a track as wide as {r}'s {min(w):.2f} mm land carries at {dT:g} K" +
+                      (f" ({v[1]} on a heat sink)" if v[1] else ""))
     bound = {n: (inf, None) for n in nets}
     for _ in range(len(nets) + 1):
         done = True
@@ -215,7 +217,7 @@ def loads(nl, roles, land=None, t_cu=0.035, dT=10.0):
             else:
                 a, src = None, 'no part on it states a current'
         assumed = assumed or str(src).startswith('assumed')
-        v = [x for x in (rated_volts(nl.parts[r]) for r in on if roles.parts[r].kind in ('relay', 'fuse', 'switch', 'connector')) if x]
+        v = [x for x in (rated_volts(nl.parts[r]) for r in on if roles.parts[r].kind in ('relay', 'fuse', 'switch')) if x]
         out[n] = dict(amps=None if a is None else float(f"{a:.3g}"), assumed=assumed, why='; '.join(why), limit=src,
                       volts_rated=min(v) if v else None, parts=sorted(on))
     return out

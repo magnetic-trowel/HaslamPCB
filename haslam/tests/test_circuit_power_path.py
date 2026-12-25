@@ -92,6 +92,9 @@ def test_the_weakest_rating_limits_the_path():
 def test_a_low_side_switch_to_a_connector():
     n = nets([conn('J1', 'VIN', 'GND'), ldo(), mcu(), *caps(), Q('Q1', 'AO3400 5.8A', 'DRV', 'LOAD', 'GND'), conn('J2', 'VIN', 'LOAD')])
     assert n['LOAD']['carries']['amps'] == 2.39 and n['LOAD']['carries']['assumed']      # not its 5.8 A on a heat sink: its 1 mm land's
+    n = nets([conn('J1', 'VIN', 'GND'), ldo(), mcu(), *caps(), Q('Q1', 'NMOS', 'DRV', 'LOAD', 'GND'), conn('J2', 'VIN', 'LOAD', value='13.5A 600V')])
+    c = n['LOAD']['carries']                    # the transistor states nothing: its land limits it, not the terminal's 13.5 A
+    assert c['amps'] == 2.39 and c['assumed'] and c['volts_rated'] is None
     n = nets([conn('J1', 'VIN', 'GND'), ldo(), mcu(), *caps(), Q('Q1', '2N7002', 'DRV', 'LOAD', 'GND'), conn('J2', 'VIN', 'LOAD'), R('R1', '4k7', 'LOAD', '+3V3')])
     assert not n['LOAD'].get('carries')         # an open drain with a pull-up: a signal
 
