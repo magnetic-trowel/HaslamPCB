@@ -639,13 +639,14 @@ def test_a_buck_whose_controller_has_a_switch_pin_but_no_input_pin_feeds_through
     assert abs(inj.get("U1.1", 0.0)) < 1e-12                                                 # nothing at PH
 
 
-def _ext_stage(cls, pads, **cell):
+def _ext_stage(cls, pads, joins=(), **cell):
     """A hand-built plan of one converter with discrete FETs feeding load U2 (4 A) on OUT from J1 on IN."""
     pl = DC.Plan()
     pl.grounds = {"GND"}
     pl.pads = {"J1": [("1", "IN", "", ""), ("2", "GND", "", "")],
                "U2": [("1", "OUT", "power_in", "VDD"), ("2", "GND", "", "GND")],
                "U1": [("1", "SW", "", "LX"), ("2", "GND", "", "GND"), ("3", "IN", "", "VIN"), ("4", "OUT", "", "VOUT")]} | pads
+    pl.joins = list(joins)
     pl.volts = {"IN": 18.0, "OUT": 13.5} if cls == "buck" else {"IN": 9.0, "OUT": 18.0}
     c = dict(id="c", cls=cls, src="cell:c", vin="IN", vout="OUT", sw="SW", ctrl="U1", rect=None, ind="L1", parts=set()) | cell
     pl.feeds = {"OUT": dict(kind="cell", cell=c, ref="U1"),
@@ -689,6 +690,60 @@ def test_a_fet_off_the_input_rail_leaves_the_plan_as_it_was():
     q = [("1", "SW", "", "S"), ("4", "HI", "", "G"), ("5", "VBUS", "", "D")]
     pl, inj = _ext_stage("buck", {"Q1": q}, high="Q1", low="U1")
     assert inj["U1.3"] == pytest.approx(-3.0) and inj["U1.1"] == pytest.approx(4.0) and "Q1.5" not in inj
+
+
+# the packages of the review of 2026-12-25: whose return landed on another phase or a gate. (case, FETs, joins, the pads
+# the low side's 1 A returns by; None: the pads do not say, so all of it goes through the controller)
+SHUNT_A, SHUNT_B = ("CSA", "GND", 0.01), ("GND", "CSB", 0.01)
+_SHARED = [("1", "CSA", "", "S1"), ("2", "LO", "", "G1"), ("3", "CSB", "", "S2"), ("4", "LOB", "", "G2"),
+           ("5", "SWB", "", "D2"), ("7", "SW", "", "D1")]
+_ONE = [("1", "HI", "", "G1"), ("2", "SW", "", "S1"), ("3", "CSA", "", "S2"), ("4", "LO", "", "G2"),
+        ("5", "SW", "", "D2"), ("7", "IN", "", "D1")]
+
+
+def _unnamed(pp):
+    return [(n, nt, "", "") for n, nt, _, _ in pp]
+
+
+@pytest.mark.parametrize("fets, joins, ret", [
+    ({"Q1": Q_HIGH, "Q2": [("1", "SWB", "", "S1"), ("2", "GB", "", "G1"), ("3", "GND", "", "S2"), ("4", "LO", "", "G2"),
+                           ("5", "SW", "", "D2"), ("7", "IN", "", "D1")]}, [], ["Q2.3"]),
+    ({"Q1": Q_HIGH, "Q2": _SHARED}, [SHUNT_A, SHUNT_B], ["Q2.1"]),
+    ({"Q1": Q_HIGH, "Q2": _unnamed(_SHARED)}, [SHUNT_A, SHUNT_B], None),
+    # the gate's pull-down also reaches ground through a resistor
+    ({"Q1": Q_HIGH, "Q2": _unnamed([("1", "LG", "", ""), ("2", "CSA", "", ""), ("3", "SW", "", "")])},
+     [SHUNT_A, ("LG", "GND", 1e4)], ["Q2.2"]),
+    ({"Q1": Q_HIGH, "Q2": _unnamed([("1", "LG", "", ""), ("2", "CSA", "", ""), ("3", "SW", "", "")])},
+     [("LG", "GND", 1e4)], None),
+    ({"Q1": _ONE}, [SHUNT_A], ["Q1.3"]),
+    ({"Q1": _unnamed(_ONE)}, [SHUNT_A], ["Q1.3"]),
+    ({"Q1": Q_HIGH, "Q2": [("1", "CSA", "", "S_1"), ("4", "LO", "", "G_4"), ("5", "SW", "", "D_5")]},
+     [("CSA", "GND", 0.5)], ["Q2.1"]),
+], ids=["other-phase-in-package", "two-shunts", "two-shunts-unnamed", "unnamed-shunt", "unnamed-no-shunt", "one-package-shunt",
+        "one-package-unnamed-shunt", "named-half-ohm-shunt"])
+def test_the_low_side_returns_by_its_own_source(fets, joins, ret):
+    pl, inj = _ext_stage("buck", fets, joins, high="Q1", low="Q2" if "Q2" in fets else "Q1")
+    net = {f"{r}.{n}": nt for r, pp in pl.pads.items() for n, nt, _, _ in pp}
+    out = {t: a for t, a in inj.items() if t[0] == "Q" and abs(a) > 1e-12 and net[t] not in ("SW", "IN")}
+    if ret is None:
+        assert not any(t[0] == "Q" for t in inj) and inj["U1.3"] == pytest.approx(-3.0)
+    else:
+        assert out == {t: pytest.approx(-1.0) for t in ret} and not any(t.startswith("U1.") for t in inj if abs(inj[t]) > 1e-12)
+    assert all(abs(v) < 1e-12 for v in _net_sums(pl, inj, [{"SW", "OUT"}, {"GND", "CSA", "CSB"}]).values())
+
+
+def test_a_high_side_behind_a_current_sense_shunt_carries_the_input():
+    """Its low side was found and it was not: the stage ran half in the FETs, half through the controller."""
+    q = [("1", "SW", "", "S"), ("4", "HI", "", "G"), ("5", "VSNS", "", "D")]
+    pl, inj = _ext_stage("buck", {"Q1": q, "Q2": Q_LOW}, [("IN", "VSNS", 0.005)], high="Q1", low="Q2")
+    assert inj["Q1.5"] == pytest.approx(-3.0) and inj["Q1.1"] == pytest.approx(3.0) and inj["Q2.1"] == pytest.approx(-1.0)
+    assert all(abs(v) < 1e-12 for v in _net_sums(pl, inj, [{"SW", "OUT"}, {"IN", "VSNS"}]).values())
+
+
+def test_a_stage_whose_high_side_is_off_its_input_is_not_split_between_fets_and_controller():
+    q = [("1", "SW", "", "S"), ("4", "HI", "", "G"), ("5", "V12", "", "D")]
+    pl, inj = _ext_stage("buck", {"Q1": q, "Q2": Q_LOW}, [("IN", "V12", 1e5)], high="Q1", low="Q2")
+    assert not any(t[0] == "Q" for t in inj) and inj["U1.3"] == pytest.approx(-3.0) and inj["U1.1"] == pytest.approx(4.0)
 
 
 def test_switching_loss_charges_the_switch_node_at_the_current_the_cell_carries():

@@ -53,6 +53,7 @@ import re
 
 import numpy as np
 
+from haslam.circuit.structures import SHUNT_OHMS
 from haslam.physics import converter as CV
 
 from .beliefs import Param
@@ -194,6 +195,7 @@ class Plan:
         self.self_loads = []    # dict(ref, rail, key, pads): parts that power themselves from off the board (heat only)
         self.exports_assumed = []   # dict(ref, rail, key, rating_A, assumed_A, lo_A, hi_A, only_load): unstated exports
         self.piece = {}         # pad token -> its piece of the DC circuit (a net, with the nets DC parts join to it)
+        self.joins = []         # series_joins: the nets resistors, beads and links join
         self.offboard = {}      # piece -> connector ground pads: a ground piece the board joins to the others only off it
 
 
@@ -597,6 +599,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
     def rin_of(f):
         return f["cell"]["vin"] if f["kind"] == "cell" else f.get("rin")
 
+    pl.joins = series_joins(pads, bd.circuit.elems)
+
     def mark_unfed():
         for r, f in pl.feeds.items():
             if f["kind"] in ("linear", "switching", "cell") and not f.get("flow_external") and rin_of(f) not in pl.feeds:
@@ -607,9 +611,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     # current), else the controller's input pins (or an external-FET leg's high side)
                     boost = _top(c) in ("boost", "boost_led")
                     ent = (c.get("ext") or {}).get("in_high") or (c["ind"] if boost else None)
-                    if not ent and c["cls"] != "buckboost" and not _top(c).startswith("inverting") and external_switches(pads, c, c["vin"], grounds)["high"]:
-                        ent = c["high"]
-                    f["entry"] = on(ent, c["vin"]) if ent and on(ent, c["vin"]) else on(c["ctrl"], c["vin"])
+                    f["entry"] = (on(ent, c["vin"]) if ent else []) or on(c["ctrl"], c["vin"])
+                    if not ent and c["cls"] != "buckboost" and not _top(c).startswith("inverting"):
+                        high = external_switches(pads, c, c["vin"], grounds, pl.joins)["high"]
+                        f["entry"] = high[1] if high else f["entry"]
                     f["gnd"] = gnd_pads(c["ctrl"])
                 else:
                     f["gnd"] = f.get("gnd") or gnd_pads(f["ref"])
@@ -1042,7 +1047,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if live and not c.get("ext") and c["cls"] != "buckboost" and not _top(c).startswith("inverting"):
                 # the external switch FETs carry the switch current (injections())
                 far = r if _top(c) in ("boost", "boost_led") else c["vin"]
-                for ends in external_switches(pads, c, far, grounds).values():
+                for ends in external_switches(pads, c, far, grounds, pl.joins).values():
                     pl.dc_pads |= {t for end in ends or () for t in end}
             if _top(c) == "inverting_buck_boost" and c.get("ind"):
                 pl.dc_pads |= {f"{c['ind']}.{n}" for n, net, _, _ in pads.get(c["ind"], []) if net in grounds}
@@ -1455,7 +1460,7 @@ def injections(pl, cv, lost=None):
             xin = x * _ratio(pl, r, cv)                         # the input current (the cell's duty, or P_out / eta)
             sw, ins, gs = on(ctrl, c["sw"]), on(ctrl, rin), gnd(ctrl)
             boost = top in ("boost", "boost_led")
-            ext = external_switches(pl.pads, c, r if boost else rin, pl.grounds)
+            ext = external_switches(pl.pads, c, r if boost else rin, pl.grounds, pl.joins)
             if top == "inverting_buck_boost":
                 # TI SLVA721: the high side carries I_in = D I_L from the input pins into the switch node, the low side
                 # (1 - D) I_L = |I_out| from the negative rail (the IC's reference pins, or the rectifier, which conducts
@@ -1721,45 +1726,80 @@ def planned_injections(board, intent, brief=None, heat=None, sources=None, per_n
     return {k: float(v) for k, v in inj.items() if v}
 
 
-def external_switches(pads, c, rail, grounds=()):
-    """{"high": (its pads on the switch node, its pads on `rail`), "low": (its pads on the switch node, the pads its
-    current leaves by)} of cell c's discrete switches, None where the controller holds the switch or the FET's pads do
-    not say. `rail` is where the high side's far end sits: a buck's input, a boost's output. A controller of discrete
-    FETs usually has pins on the switch node and the input rail too (the bootstrap reference, the current sense, its own
-    supply): none of the stage's current goes through them. Read as the switches, they drew a buck's whole input and
-    output current through the traces to the controller, and the FETs' copper carried nothing."""
-    def off_controller(k):
+def series_joins(pads, elems):
+    """[(net, net, ohm)]: the nets joined by a resistor, bead, fuse or link: what can sit between a switch FET and its
+    rail or ground. Not an inductor or a diode, which join a converter's switch node to its rails."""
+    net_at = {f"{ref}.{n}": net for ref, pp in pads.items() for n, net, _, _ in pp}
+    out = []
+    for e in elems:
+        a, b = net_at.get(e.pa), net_at.get(e.pb)
+        if e.kind in ("R", "FB", "short") and a and b and a != b:
+            out.append((a, b, abs(complex(e.z(0.0)))))
+    return out
+
+
+def _joined(joins, nets, limit=math.inf):
+    """`nets` and every net the joins of at most `limit` ohm connect to them."""
+    out, grew = set(nets), True
+    while grew:
+        new = {x for a, b, r in joins if r <= limit and (a in out) != (b in out) for x in (a, b)} - out
+        out, grew = out | new, bool(new)
+    return out
+
+
+FET_PIN = re.compile(r"^(\d*)(S|D|G)(?:OURCE|RAIN|ATE)?(\d*)$", re.I)
+
+
+def _fet_pins(pp):
+    """[(pad, net, "S" / "D" / "G" or None, which FET of the package)] from the pin names ("S2", "2S", KiCad's "S_3",
+    whose number is the pad's)."""
+    out = []
+    for n, nt, _, fn in pp:
+        m = FET_PIN.match((fn or "").removesuffix(f"_{n}"))
+        out.append((n, nt, m.group(2).upper(), m.group(1) or m.group(3)) if m else (n, nt, None, ""))
+    return out
+
+
+def external_switches(pads, c, rail, grounds=(), joins=()):
+    """{"high": (its pads on the switch node, its pads at `rail`), "low": (its pads on the switch node, the pads its
+    current returns by)} of cell c's discrete switches, None where the controller holds the switch. `rail` is where the
+    high side's far end sits: a buck's input, a boost's output. A controller of discrete FETs usually has pins on the
+    switch node and the input rail too (the bootstrap reference, the current sense, its own supply): none of the stage's
+    current goes through them. Read as the switches, they drew a buck's whole input and output current through the traces
+    to the controller, and the FETs' copper carried nothing.
+
+    The far end must be one net, `rail` (ground for the low side) itself or behind a current-sense shunt (joins:
+    series_joins). In a package of two FETs it is the end of the FET that is on this switch node: its other pads belong
+    to another phase or the other switch. Where either switch's pads do not say, both are None (the current is planned
+    through the controller): a stage half in its FETs and half in the controller is neither."""
+    def ends(q, near, far, at):
+        pins = _fet_pins(pads.get(q, []))
+        here = [p for p in pins if p[1] == c["sw"]]
+        there = [p for p in pins if p[1] != c["sw"] and p[2] != "G"]
+        mine = {p[3] for p in here if p[2] == near}
+        if len({p[1] for p in pins if p[2] == near}) > 1 or len({p[1] for p in there if p[2] == far}) > 1:
+            # two FETs in the package: the one whose `near` end is on this switch node
+            there = [p for p in there if p[2] == far and p[3] in mine] or there
+        there = [p for p in there if at(p)]
+        if not here or len({p[1] for p in there}) != 1:
+            return None
+        return tuple([f"{q}.{p[0]}" for p in x] for x in (here, there))
+
+    at_rail = _joined(joins, {rail}, SHUNT_OHMS) - set(grounds)
+    at_gnd = _joined(joins, grounds, SHUNT_OHMS)
+    to_gnd = at_gnd | {x for a, b, _ in joins if (a in at_gnd) != (b in at_gnd) for x in (a, b)}
+    out = dict(high=None, low=None)
+    for k, near, far, at in (("high", "S", "D", lambda p: p[1] in at_rail),
+                             # a named source counts behind any resistor (a small stage's shunt may be an ohm); an
+                             # unnamed pad only behind a shunt, as a gate has its pull-down to ground
+                             ("low", "D", "S", lambda p: p[1] in (to_gnd if p[2] == "S" else at_gnd) and p[2] != "D")):
         q = c.get(k)
-        return q if q and q not in (c["ctrl"], c.get("rect")) else None
-
-    def on(q, net):
-        return [f"{q}.{n}" for n, nt, _, _ in pads.get(q, []) if nt == net]
-    hi, lo = off_controller("high"), off_controller("low")
-    high = (on(hi, c["sw"]), on(hi, rail)) if hi else None
-    low = (on(lo, c["sw"]), _fet_source(pads, lo, c["sw"])) if lo else None
-    if lo and lo == hi:
-        # both switches in one package: its unnamed pads off the switch node are the input's, the gates' and the source's
-        low = (low[0], [f"{lo}.{n}" for n, nt, _, _ in pads[lo] if nt in grounds] or
-               [t for t in low[1] if t not in on(lo, rail)])
-    return dict(high=high if high and all(high) else None, low=low if low and all(low) else None)
-
-
-def _fet_source(pads, ref, drain_net):
-    """The pads of switch FET ref its current leaves by: those named S (source), else its pads off the drain net
-    other than the gate, the FET's net with the fewest pads on the board (the gate drive is one trace; the source
-    goes to ground or a sense resistor)."""
-    pp = pads.get(ref, [])
-    src = [f"{ref}.{n}" for n, nt, _, fn in pp if nt != drain_net and re.match(r"^S(OURCE)?\d*$", fn or "", re.I)]
-    if src:
-        return src
-    count = {}
-    for p2 in pads.values():
-        for _, nt, _, _ in p2:
-            count[nt] = count.get(nt, 0) + 1
-    others = sorted({nt for _, nt, _, _ in pp if nt != drain_net})
-    named_g = {nt for _, nt, _, fn in pp if re.match(r"^G(ATE)?\d*$", fn or "", re.I)}
-    gate = named_g or ({min(others, key=lambda q: (count.get(q, 0), q))} if len(others) > 1 else set())
-    return [f"{ref}.{n}" for n, nt, _, _ in pp if nt != drain_net and nt not in gate]
+        if not q or q in (c["ctrl"], c.get("rect")):
+            continue
+        out[k] = ends(q, near, far, at)
+        if not out[k]:
+            return dict(high=None, low=None)
+    return out
 
 
 def _feed_pads(pl, rail):

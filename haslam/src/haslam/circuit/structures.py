@@ -330,6 +330,9 @@ def _cell_members(b: _B, c):
     c.setdefault('series_shunt', [])
 
 
+SHUNT_OHMS = 0.2     # a resistor in a power path up to here is a current-sense shunt
+
+
 def _series_shunt(b: _B, ctrl, rail, avoid):
     """Low-ohm resistors from `rail` to a net that only the controller, the shunts and filter parts touch:
     the switch current enters the controller through them. -> (shunts, net, controller pins on it)."""
@@ -342,7 +345,7 @@ def _series_shunt(b: _B, ctrl, rail, avoid):
         ohm = V.resistance(part.value)
         if o is None or o in avoid or o in b.g or o == rail:
             continue
-        if (ohm is not None and 0 < ohm <= 0.2) or b.r.parts[p.ref].subtype == 'shunt':
+        if (ohm is not None and 0 < ohm <= SHUNT_OHMS) or b.r.parts[p.ref].subtype == 'shunt':
             found[o].append(p.ref)
     for n, shunts in sorted(found.items()):
         cp = sorted({q.number for q in b.nl.pins(n) if q.ref == ctrl}, key=_natkey)
