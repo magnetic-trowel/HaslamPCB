@@ -71,6 +71,7 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 | `partgen_ti_switcher.py` | TI switching converters from declared data-sheet rows and readable PSpice models |
 | `partgen_nexfet.py` | TI NexFET MOSFETs from data-sheet tables, vector figures and models |
+| `modelcheck.py` | compares curves run from a maker's model with the table of the sheet, at the table's own conditions; writes the outcome into the curve (`table_check`), and a difference beyond 25 % into the ambiguities (`--write`); a curve that contradicts the table, or could not be compared, is not used |
 | `modelterms.py` | finds model files with a proprietary licence notice and lists their hashes; `--records` takes their values out |
 | `partgen_vishay_diode.py` | Vishay diodes from data sheets and models |
 | `partgen_murata.py` | Murata ceramic capacitors from SimSurfing data |

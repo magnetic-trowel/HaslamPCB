@@ -1129,7 +1129,13 @@
    "cond": "TJ 25 C, vendor model evaluated with PSpice diode equations",
    "method": "model",
    "src": "spice",
-   "loc": ".model legd, .model grd"
+   "loc": ".model legd, .model grd",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_V"
+    ]
+   }
   },
   "vf_vs_if_spice_125C": {
    "x": "if_A",
@@ -1199,7 +1205,13 @@
    "cond": "TJ 125 C, vendor model evaluated with PSpice diode equations",
    "method": "model",
    "src": "spice",
-   "loc": ".model legd, .model grd"
+   "loc": ".model legd, .model grd",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_125C_V"
+    ]
+   }
   },
   "cj_vs_vr_spice": {
    "x": "vr_V",
@@ -1269,7 +1281,13 @@
    "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the vendor model, nominal temperature",
    "method": "model",
    "src": "spice",
-   "loc": ".model legd, .model grd"
+   "loc": ".model legd, .model grd",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "cj_pF"
+    ]
+   }
   },
   "vf_vs_if_pspice": {
    "x": "if_A",
@@ -1335,7 +1353,13 @@
    "cond": "TJ 25 C, vendor model evaluated with PSpice diode equations",
    "method": "model",
    "src": "pspice",
-   "loc": ".model ss2ph10"
+   "loc": ".model ss2ph10",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_V"
+    ]
+   }
   },
   "vf_vs_if_pspice_125C": {
    "x": "if_A",
@@ -1405,7 +1429,13 @@
    "cond": "TJ 125 C, vendor model evaluated with PSpice diode equations",
    "method": "model",
    "src": "pspice",
-   "loc": ".model ss2ph10"
+   "loc": ".model ss2ph10",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_125C_V"
+    ]
+   }
   },
   "cj_vs_vr_pspice": {
    "x": "vr_V",
@@ -1475,7 +1505,13 @@
    "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the vendor model, nominal temperature",
    "method": "model",
    "src": "pspice",
-   "loc": ".model ss2ph10"
+   "loc": ".model ss2ph10",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "cj_pF"
+    ]
+   }
   }
  },
  "models": [

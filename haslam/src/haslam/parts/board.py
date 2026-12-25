@@ -121,8 +121,13 @@ def facts(record):
 
 
 def doubts(record,keys):
-    """The record's ambiguities about any of these record names, as one text ('' when there is none)."""
-    return ' '.join(f"AMBIGUOUS ({a['kind']}): {a['says']} Used: {a['used']}" for a in record.get('ambiguities',[]) if set(a['keys'])&set(keys))
+    """The record's ambiguities about any of these record names, as one text ('' when there is none). Where only a curve of the
+    maker's model contradicts the sheet, the sheet's value is not in doubt, and the text says so."""
+    def left_out(a):
+        curve = record.get('curves',{}).get(a['keys'][0],{})
+        return a['kind']=='model' and curve.get('table_check',{}).get('result')=='contradicts'
+    return ' '.join(f"The data sheet's value holds; model curve left out: {a['says']}" if left_out(a) else f"AMBIGUOUS ({a['kind']}): {a['says']} Used: {a['used']}"
+                    for a in record.get('ambiguities',[]) if set(a['keys'])&set(keys))
 
 
 def sources(record):
