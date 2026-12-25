@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslam.route.ref_planes: which net and layers become reference planes, the stitching lattice, the zone text."""
+import math
 from types import SimpleNamespace
 from pathlib import Path
 
@@ -195,6 +196,25 @@ def test_plane_choice_ranks_open_connections_then_exceeded_then_spent(monkeypatc
     # one free layer: ground or nothing
     room.clear()
     assert R.plane_choice("x", b, {}, "GND", free[:1])[0] == dict(planes=[("In1.Cu", "GND")], name="gnd")
+
+
+def test_a_reference_change_spreads_from_the_barrel_not_from_the_pad(monkeypatch):
+    from haslam.physics import return_path as RP
+    pad = lambda net, x, layer: SimpleNamespace(net=net, x=x, y=0.0, layers=[layer], drill=0.0)
+    foot = lambda x, *pads: SimpleNamespace(x=x, y=0.0, pads=list(pads))
+    b = SimpleNamespace(
+        stackup=SimpleNamespace(copper=["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"], gaps=[0.2, 0.2, 0.2]),
+        footprints=[foot(0, pad("S", 0.0, "F.Cu"), pad("S", 0.0, "B.Cu")),
+                    foot(1, pad("GND", 1.0, "F.Cu"), pad("+3V3", 1.0, "F.Cu"))])
+    monkeypatch.setattr(RP, "net_edges", lambda brief: ({"S": {"t_r_ns": 1.0}},))
+    monkeypatch.setattr(R, "layer_changes", lambda board, nets: {"S": 1.0})
+    monkeypatch.setattr(R, "_io_margin", lambda *a: (0.1, "test"))
+    monkeypatch.setattr(R, "_class_via", lambda board, net, key: {"via_diameter": 0.6, "via_drill": 0.3}[key], raising=False)
+    monkeypatch.setattr(R, "_via_dia", lambda board, net: 0.6)
+    (row,) = R._reference_changes(b, {}, "GND", "+3V3", "In2.Cu", "In1.Cu")
+    # mu0 0.2 mm / pi ln(1 / 0.15) = 0.152 nH to the capacitor 1 mm away; the pad's 0.3 mm gave 0.096 nH
+    L = 0.4e-9 * 0.2 * math.log(1.0 / 0.15)
+    assert row["dv"] == pytest.approx(RP.dv(L + RP.MOUNT_L, 1.0), abs=1e-4)
 
 
 def test_relieve_reference_clears_a_starved_pad_of_a_pre_route_plane(tmp_path, monkeypatch):
