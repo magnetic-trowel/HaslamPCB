@@ -1238,6 +1238,18 @@ def agreement(pairs):
     return out
 
 
+PROJECT_FILES = (".kicad_pro", ".kicad_dru", ".kicad_prl", ".haslam_intent.json")
+
+
+def _project_beside(src, dst):
+    """Copy the project files of board `src` beside board `dst` (same stem): a board read without them takes the
+    loader's rule defaults (a 0.5 mm copper-to-edge clearance, say) instead of the board's own."""
+    for ext in PROJECT_FILES:
+        s, t = Path(src).with_suffix(ext), Path(dst).with_suffix(ext)
+        if s.exists() and s.resolve() != t.resolve():
+            shutil.copy2(s, t)
+
+
 def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=None):
     """Write each module's hot-loop copper at its placed anchor's pose (haslam.module.apply), in turn, src -> dst.
     overlap_ok: hold a module even where other parts lie on it (conflicts): the caller places those parts again
@@ -1250,6 +1262,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
     from haslam.module import apply, plan
     cur = Path(dst).with_suffix(".hold0.kicad_pcb")
     shutil.copy2(src, cur)
+    _project_beside(src, cur)       # its rules are the board's own, as front()'s legal poses read them
     rep = dict(held=[], skipped=[])
     for k, (f, m) in enumerate(modules):
         cell = (m.get("source") or {}).get("cell")
@@ -1282,6 +1295,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
         from haslam.route.critical_write import routing
         before = {x["uuid"] for x in routing(cur)}
+        _project_beside(src, nxt)
         r = apply(str(cur), str(nxt), str(f), anchor, at=at, inside=inside)
         r["via_uuids"] = sorted(x["uuid"] for x in routing(nxt) if x["uuid"] not in before)
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
@@ -1289,6 +1303,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
         cur = nxt
     shutil.copy2(cur, dst)
+    _project_beside(src, dst)
     if rep["held"]:
         # the held copper above every zone the board came with: a stage zone that ties in priority with a board zone
         # it overlaps is an integrity fault (the fill would depend on uuid order), and the board's own zones must
