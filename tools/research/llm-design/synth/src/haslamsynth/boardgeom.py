@@ -111,13 +111,25 @@ LAYOUT_KEYS = ("cuts", "slots", "zones", "areas", "seed_area")
 
 def wants_board_json(spec, hand, design=None):
     """Whether the build writes board.json for this board spec (BoardSpec.board_json; None: a hand board.json, the
-    layout geometry only boardgeom reads, or d.place.fixed parts, which only board.json carries to sch_to_board:
-    dcdc-50v-buck's fixed connectors and holes got no board.json and `pipeline.py board` failed, 2026-12-05 test)."""
+    layout geometry only boardgeom reads, d.place.fixed parts, which only board.json carries to sch_to_board:
+    dcdc-50v-buck's fixed connectors and holes got no board.json and `pipeline.py board` failed, 2026-12-05 test, or
+    an outline with no coordinate beside it, which no frame can mirror: examples/usb-led failed the same way)."""
     if spec is None:
         return bool(hand)
     if spec.board_json is not None:
         return bool(spec.board_json)
-    return bool(hand) or any(getattr(spec, k) for k in LAYOUT_KEYS) or bool(design is not None and fixed_refs(design))
+    return (bool(hand) or any(getattr(spec, k) for k in LAYOUT_KEYS)
+            or bool(design is not None and fixed_refs(design)) or not frame_dependent(design, spec))
+
+
+def frame_dependent(design, spec):
+    """What the design states at a position, whose frame (y up in older designs) the build cannot tell: holes and
+    keep-outs of any of its boards, and d.place.fixed parts."""
+    specs = list(design.boards.values()) if design is not None and design.boards else [spec]
+    out = [k for k in ("holes", "keepouts") if any(getattr(s, k) for s in specs)]
+    if design is not None and any(r["kind"] == "fixed" for r in design.place.resolve()):
+        out.append("fixed parts")
+    return out
 
 
 def fixed_refs(design):
@@ -271,13 +283,14 @@ def write(design, design_dir, outdir, add):
     first = {}
     spec0 = design.boards.get(names[0]) or design.board_spec if names else None
     if names and not wants_board_json(spec0, hand, design):
-        if spec0 is not None and spec0.holes and spec0.board_json is None:
-            # holes alone: designs written before boardgeom gave them y up, which board.json would mirror
+        if spec0 is not None and spec0.board_json is None:
+            # designs written before boardgeom gave these y up, which board.json would mirror
+            what = " and ".join(frame_dependent(design, spec0))
             add("board.no_board_json", "info",
-                f"out/board.json not written: the board declares only an outline and holes (no zones, cuts, areas, "
-                f"seed_area, or d.place.fixed of a part other than a mounting hole), which older designs gave y up. sch_to_board.py (`pipeline.py board`) "
-                f"needs it: set d.board(..., board_json=True) once the holes are in KiCad's frame (origin top-left, y "
-                f"down), or board_json=False to silence this", [])
+                f"out/board.json not written: beside the outline the board declares only {what} (no zones, cuts, areas, "
+                f"seed_area, or d.place.fixed of a part other than a mounting hole), which older designs gave y up. "
+                f"sch_to_board.py (`pipeline.py board`) needs it: set d.board(..., board_json=True) once they are in "
+                f"KiCad's frame (origin top-left, y down), or board_json=False to silence this", [])
         return first          # older designs: their frame may be y-up (BoardSpec.board_json)
     for i, name in enumerate(names):
         notes = []
