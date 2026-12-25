@@ -493,7 +493,13 @@
    "cond": "ID 13.5 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fqp27p06.lib run in ngspice (spicefet.py)"
+   "loc": "fqp27p06.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "rds_on_mohm"
+    ]
+   }
   },
   "rds_on_vs_vgs_model_125C": {
    "x": "vgs_V",
@@ -895,7 +901,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fqp27p06.lib run in ngspice (spicefet.py)"
+   "loc": "fqp27p06.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "ciss_pF"
+    ]
+   }
   },
   "coss_vs_vds_model": {
    "x": "vds_V",
@@ -993,7 +1005,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fqp27p06.lib run in ngspice (spicefet.py)"
+   "loc": "fqp27p06.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "coss_pF"
+    ]
+   }
   },
   "crss_vs_vds_model": {
    "x": "vds_V",
@@ -1091,7 +1109,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fqp27p06.lib run in ngspice (spicefet.py)"
+   "loc": "fqp27p06.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "contradicts",
+    "rows": [
+     "crss_pF"
+    ]
+   }
   },
   "gate_charge_model": {
    "x": "gate_charge_nC",
@@ -1265,7 +1289,13 @@
    "cond": "VDS 48 V, ID 27 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "fqp27p06.lib run in ngspice (spicefet.py)"
+   "loc": "fqp27p06.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "qg_nC"
+    ]
+   }
   }
  },
  "models": [
@@ -1295,6 +1325,17 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "crss_vs_vds_model",
+    "crss_pF"
+   ],
+   "says": "crss_vs_vds_model, run from the maker's model, contradicts the data sheet: at VDS 25 V the curve reads 221.1 pF against crss_pF typ 120 pF of the sheet (+84%; p. 2 electrical characteristics).",
+   "used": "the data sheet: its table, and its own figure where the record holds one. This curve of the model is kept for comparison only; no evaluator reads a curve that contradicts the table."
   }
  ],
  "notes": [

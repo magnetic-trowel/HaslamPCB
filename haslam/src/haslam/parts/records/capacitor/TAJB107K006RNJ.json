@@ -22,6 +22,14 @@
    "revision": "JLCPCB assembly parts search API response for keyword \"tantalum\" (Basic only), 2026-12-18 (listing C16133, brand field \"--\", package CASE-B-3528-21(mm); LCSC URL names kyocera-avx)",
    "retrieved": "2026-12-18",
    "sha256": "3b02c5eb0b8a4fd8f3c0ba26505a9d09ca4196df1a164095625f1243d7b0508a"
+  },
+  {
+   "id": "tech",
+   "kind": "application-note",
+   "url": "https://www.kyocera-avx.com/docs/techinfo/Tantalum-NiobiumCapacitors/TechSumAppGuide.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "a1473626f2208f1f1be553c6d5e2029078a90e6e964e3c65b96877fd488be476",
+   "revision": "Technical Summary and Application Guidelines, polymer, tantalum and niobium oxide capacitors; pad dimensions on PDF p. 15 (printed p. 20)"
   }
  ],
  "package": {
@@ -29,23 +37,39 @@
   "body_mm": [
    3.5,
    2.8,
-   1.9
+   2.1
   ],
   "pins": {
    "1": "anode (+), polarity-band end",
    "2": "cathode (-)"
   },
   "src": "ds",
-  "loc": "PDF p. 1 \"Standard Case Dimensions\" row B: L x W x H nominal 3.5 x 2.8 x 1.9 mm (W1 2.20, A 0.80, S min 1.40); polarity band marks the anode (p. 1 marking drawing). No land pattern in this datasheet. Pin numbering (1 = anode) is this record's convention"
+  "loc": "PDF p. 1 \"Standard Case Dimensions\" row B: L x W x H nominal 3.5 x 2.8 x 1.9 mm (W1 2.20, A 0.80, S min 1.40); polarity band marks the anode (p. 1 marking drawing). Lands: source tech, PDF p. 15 \"Pad dimensions\", SMD J lead, case B, reflow: PSL 4.00, PL 1.40, PS 1.20, PW 2.80 mm; pad centres at +-(PS + PL)/2. Pin numbering (1 = anode) is this record's convention; body height: the maximum",
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    0,
+    1.4,
+    2.8
+   ],
+   [
+    2,
+    1.3,
+    0,
+    1.4,
+    2.8
+   ]
+  ]
  },
  "params": {
   "capacitance_uF": {
    "min": 90.0,
    "typ": 100,
    "max": 110.0,
-   "cond": "25 C (all technical data at +25 C), K tolerance +-10 % (limits computed from the tolerance)",
+   "cond": "120 Hz, 0.5 V rms, at most 2.2 V DC, 25 C, K tolerance +-10 % (limits computed from the tolerance)",
    "src": "ds",
-   "loc": "PDF p. 5 \"Ratings & Part Number Reference\" row TAJB107*006#NJ; tolerance code p. 1 \"How to order\""
+   "loc": "PDF p. 5 \"Ratings & Part Number Reference\" row TAJB107*006#NJ; tolerance code p. 1 \"How to order\"; PDF p. 11 footnote to the ratings tables"
   },
   "capacitance_tolerance_pct": {
    "min": -10,
@@ -104,15 +128,15 @@
   },
   "dissipation_factor_fraction": {
    "max": 0.1,
-   "cond": "25 C (measurement frequency not stated in the table)",
+   "cond": "120 Hz, 0.5 V rms, at most 2.2 V DC, 25 C",
    "src": "ds",
-   "loc": "PDF p. 5 \"Ratings & Part Number Reference\" row TAJB107*006#NJ"
+   "loc": "PDF p. 5 \"Ratings & Part Number Reference\" row TAJB107*006#NJ; PDF p. 11 footnote to the ratings tables"
   },
   "leakage_current_uA": {
    "max": 6.3,
-   "cond": "25 C, rated voltage (measurement time not stated in the datasheet)",
+   "cond": "rated voltage, after 5 minutes, 25 C",
    "src": "ds",
-   "loc": "PDF p. 5 \"Ratings & Part Number Reference\" row TAJB107*006#NJ"
+   "loc": "PDF p. 5 \"Ratings & Part Number Reference\" row TAJB107*006#NJ; PDF p. 11 footnote to the ratings tables"
   },
   "leakage_current_85C_uA": {
    "max": 63.0,
@@ -216,10 +240,10 @@
   }
  ],
  "notes": [
-  "MnO2 tantalum. The TAJ datasheet gives no voltage-derating recommendation, reverse-voltage limit, power-dissipation table or land pattern; KYOCERA AVX publishes those in its separate tantalum technical-summary document, which was not fetched. Do not apply KEMET derating rules to this part as if they were AVX statements.",
+  "MnO2 tantalum. The TAJ datasheet gives no voltage-derating recommendation, reverse-voltage limit, power-dissipation table or land pattern; KYOCERA AVX publishes those in its tantalum technical summary (source tech), of which only the land pattern is taken here. Do not apply KEMET derating rules to this part as if they were AVX statements.",
   "The datasheet lists a 100 % surge-current test for the series (p. 1 Features) but no surge-current rating.",
   "JLC lists this part as Basic with brand field \"--\"; the LCSC product URL names KYOCERA AVX.",
-  "The measurement conditions of DF and DCL (frequency, time) are not printed in the ratings table; KYOCERA AVX conventions (120 Hz, 5 min) are in the technical summary, not checked here."
+  "The measurement conditions of capacitance, DF and leakage are in the footnote to the ratings tables (PDF p. 11)."
  ],
  "stock": [
   {

@@ -201,11 +201,10 @@
    "method": "vendor-data"
   },
   "srf_MHz": {
-   "min": 110.0,
-   "cond": "lower bound: |Z| still rises at the last point of the served data, no DC bias",
-   "src": "ss_z",
-   "loc": "|Z| curve, last point",
-   "method": "vendor-data"
+   "min": 85.0,
+   "cond": "no DC bias; the served |Z| data end at 110 MHz without a clear maximum, still rising",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH44PN1R0MPRL, column Self-resonant frequency (MHz min.)"
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 0.8353,
@@ -829,6 +828,10 @@
      490.7
     ],
     [
+     72.2619,
+     565.6
+    ],
+    [
      77.5038,
      663.5
     ],
@@ -837,15 +840,23 @@
      881.1
     ],
     [
+     92.3332,
+     1106.0
+    ],
+    [
      99.0311,
      1436.0
+    ],
+    [
+     106.215,
+     1859.0
     ],
     [
      110.0,
      2034.0
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1031,11 +1042,23 @@
      1.5925
     ],
     [
+     99.0311,
+     1.642
+    ],
+    [
+     102.56,
+     1.5362
+    ],
+    [
+     106.215,
+     1.2318
+    ],
+    [
      110.0,
      0.65212
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1225,7 +1248,7 @@
      16870.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"

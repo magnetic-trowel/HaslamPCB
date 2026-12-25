@@ -212,11 +212,10 @@
    "method": "vendor-data"
   },
   "srf_MHz": {
-   "min": 110.0,
-   "cond": "lower bound: |Z| still rises at the last point of the served data, no DC bias",
-   "src": "ss_z",
-   "loc": "|Z| curve, last point",
-   "method": "vendor-data"
+   "min": 80.0,
+   "cond": "no DC bias; the served |Z| data end at 110 MHz without a clear maximum, still rising",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQM31PNR47M00L, column Self-resonant frequency (MHz min.)"
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 0.4696,
@@ -850,7 +849,7 @@
      618.8
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1032,15 +1031,31 @@
      0.57944
     ],
     [
+     86.0883,
+     0.58361
+    ],
+    [
      92.3332,
      0.57675
+    ],
+    [
+     99.0311,
+     0.54759
+    ],
+    [
+     102.56,
+     0.51509
+    ],
+    [
+     106.215,
+     0.47012
     ],
     [
      110.0,
      0.40421
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1052,6 +1067,18 @@
     [
      100.0,
      54.82
+    ],
+    [
+     103.564,
+     55.7
+    ],
+    [
+     107.254,
+     54.3
+    ],
+    [
+     111.076,
+     55.74
     ],
     [
      115.034,
@@ -1066,8 +1093,20 @@
      56.19
     ],
     [
+     157.649,
+     59.71
+    ],
+    [
      169.085,
      60.34
+    ],
+    [
+     175.11,
+     59.6
+    ],
+    [
+     181.35,
+     62.5
     ],
     [
      187.813,
@@ -1082,28 +1121,64 @@
      61.6
     ],
     [
+     266.56,
+     63.84
+    ],
+    [
      276.059,
      62.17
+    ],
+    [
+     285.897,
+     64.58
     ],
     [
      317.563,
      66.83
     ],
     [
+     328.879,
+     70.41
+    ],
+    [
+     352.737,
+     71.51
+    ],
+    [
      365.307,
      75.18
+    ],
+    [
+     378.325,
+     73.56
     ],
     [
      405.769,
      75.74
     ],
     [
+     420.228,
+     77.08
+    ],
+    [
+     435.204,
+     73.71
+    ],
+    [
      466.774,
      80.34
     ],
     [
+     518.474,
+     85.45
+    ],
+    [
      536.95,
      84.58
+    ],
+    [
+     596.424,
+     95.03
     ],
     [
      617.678,
@@ -1122,20 +1197,40 @@
      128.8
     ],
     [
+     940.255,
+     136.4
+    ],
+    [
      1008.46,
      142.5
+    ],
+    [
+     1081.62,
+     148.7
     ],
     [
      1160.08,
      160.9
     ],
     [
+     1288.57,
+     171.1
+    ],
+    [
      1334.49,
      181.8
     ],
     [
+     1382.05,
+     181.5
+    ],
+    [
      1482.3,
      192.1
+    ],
+    [
+     1646.48,
+     217.6
     ],
     [
      1705.16,
@@ -1214,8 +1309,16 @@
      2229.0
     ],
     [
+     18443.3,
+     2689.0
+    ],
+    [
      19781.1,
      3341.0
+    ],
+    [
+     21216.1,
+     4162.0
     ],
     [
      22755.1,
@@ -1230,7 +1333,7 @@
      10490.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1278,7 +1381,7 @@
     "srf_model_MHz"
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives min 110 (lower bound: |Z| still rises at the last point of the served data, no DC bias; |Z| curve, last point), the maker's model typ 32.06 (|Z| maximum of the netlist)."
+   "says": "srf_MHz: the data sheet gives min 80 (no DC bias; the served |Z| data end at 110 MHz without a clear maximum, still rising; p. 1 ratings table, row LQM31PNR47M00L, column Self-resonant frequency (MHz min.)), the maker's model typ 32.06 (|Z| maximum of the netlist)."
   }
  ],
  "notes": [
