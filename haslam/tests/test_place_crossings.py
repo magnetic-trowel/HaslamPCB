@@ -122,3 +122,26 @@ def test_count_matches_the_pass():
     _, P, st = _legal()
     rep = C.untangle(P, st, x_mm=0.0, time_s=20.0)
     assert C.count(P, st) == rep["after"]
+
+
+def test_swap_of_equal_footprints_with_other_clearances_is_checked_on_the_grid(monkeypatch):
+    """Equal footprints whose nets have other clearances share a shape_key but not their rectangles:
+    their swap is legal only if the grid says so."""
+    _, P, st = _legal()
+    X0, Y0, K0 = st.X.copy(), st.Y.copy(), st.K.copy()
+    pair = None
+    for a, b in C.swap_pairs(P, st):
+        if C.untangle(P, st, x_mm=1e9, time_s=20.0, hold=[i for i in P.mov if i not in (a, b)])["swaps"]:
+            pair = a, b
+            break
+        st.X[:], st.Y[:], st.K[:] = X0, Y0, K0
+    assert pair
+    st.X[:], st.Y[:], st.K[:] = X0, Y0, K0
+    a, b = pair
+    for r in P.parts[b].rots:                    # one cell more room on every side
+        r.g_own_rects = tuple((x0 - 1, x1 + 1, y0 - 1, y1 + 1) for x0, x1, y0, y1 in r.g_own_rects)
+    moved = lambda s: (s.X != X0).any() or (s.Y != Y0).any()   # noqa: E731
+    monkeypatch.setattr(C, "grid_violations", lambda s: {b: [("overlap", "x")]} if moved(s) else {})
+    hold = [i for i in P.mov if i not in pair]
+    assert C.untangle(P, st, x_mm=1e9, time_s=20.0, hold=hold)["swaps"] == 0
+    assert not moved(st)
