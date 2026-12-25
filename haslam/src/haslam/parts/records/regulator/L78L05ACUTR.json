@@ -28,11 +28,11 @@
   }
  ],
  "params": {
-  "vin_V": {
+  "vin_abs_max_V": {
    "max": 30.0,
-   "cond": "absolute maximum; the sheet recommends no range and tests the 5 V part from 7 to 20 V",
+   "cond": "DC input voltage, outputs of 3.3 to 9 V",
    "src": "ds",
-   "loc": "p. 5 electrical characteristics table"
+   "loc": "p. 5 absolute maximum ratings"
   },
   "iout_max_A": {
    "max": 0.1,
@@ -133,6 +133,10 @@
   "loc": "p. 4"
  },
  "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "the data sheet gives no operating range, only the absolute maximum, vin_abs_max_V; it tests the 5 V part from 7 to 20 V (p. 16)"
+  },
   {
    "key": "current_limit_A",
    "reason": "internal limiting; the tables give no value"

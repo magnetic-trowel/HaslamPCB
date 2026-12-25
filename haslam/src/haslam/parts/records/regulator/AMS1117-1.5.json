@@ -48,11 +48,11 @@
   }
  ],
  "params": {
-  "vin_V": {
+  "vin_abs_max_V": {
    "max": 15.0,
-   "cond": "absolute maximum; the sheet recommends no range and tests up to VOUT + 12 V",
+   "cond": "input voltage",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics table"
+   "loc": "p. 2 absolute maximum ratings"
   },
   "iout_max_A": {
    "max": 1.0,
@@ -165,6 +165,10 @@
   "loc": "p. 1"
  },
  "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "the data sheet gives no operating range, only the absolute maximum, vin_abs_max_V; it tests up to 12 V above the output (p. 2)"
+  },
   {
    "key": "cout_esr_mohm",
    "reason": "the sheet asks for solid tantalum and gives no resistance range; do not assume that a ceramic capacitor is stable"
