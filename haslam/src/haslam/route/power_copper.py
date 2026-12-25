@@ -2817,7 +2817,9 @@ def width_report(pc, electrical, skip):
             t += f"; widened {r['widened_mm']:g} mm of track" + (
                 f", {r['reverted_mm']:g} mm undone for DRC" if r["reverted_mm"] else "")
         elif f:
-            t += f"; {sum(1 for u in pc.edits if any(x.uuid == u and x.net == n for x in pc.board.tracks))} of its tracks widened"
+            own = {x.uuid for x in pc.board.tracks if x.net == n}
+            t += (f"; {len(own & set(pc.edits))} of its {len(own)} tracks widened" if own else
+                  "; all of its copper is pours, which this stage does not widen")
         if f and f.get("at"):
             t += f"; worst at ({f['at']['x']:.2f}, {f['at']['y']:.2f}) {f['at']['layer']}"
             if f.get("beside"):

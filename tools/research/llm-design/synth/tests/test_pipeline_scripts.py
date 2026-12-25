@@ -192,6 +192,7 @@ def test_provisional_best_is_the_least_bad_seed(tmp_path):
                                                 "unconnected_items": []}))
         (e / "width.json").write_text(json.dumps({"nets": {"A": {"verdict": "fail", "short_mm": narrow},
                                                            "B": {"verdict": "pass", "short_mm": 99.0}}}))
+        (e.parent / "RESULT").write_text("OK")
 
     seed("s1", 1, 10.0)
     seed("s2", 0, 60.0)
@@ -336,3 +337,50 @@ def test_probe_measures_placement_and_reports_router_failure(tmp_path, monkeypat
     pf.probe(board)
     assert "81.0 s" in rows[0][2]
     assert rows[1][:2] == ("probe.route", "FAIL")
+
+
+def test_a_seed_still_running_is_not_counted_and_keeps_its_number(tmp_path):
+    """F7 audit, finding 9: 'PASS 3/3 seeds, 1 passing' while two of them were still routing."""
+    pl = _load("pipeline")
+    c = type("C", (), {"work": tmp_path})()
+    for name in ("s1", "s2", "s3"):                      # layout.sh makes eval/ at its start, RESULT at its end
+        (tmp_path / "layout" / name / "eval").mkdir(parents=True)
+    (tmp_path / "layout" / "s1" / "RESULT").write_text("OK")
+    assert [r.name for r in pl._seed_runs(c)] == ["s1"]
+    assert pl._next_seed(c) == 4                         # not the folder of a seed that is routing
+
+
+def test_open_blocking_questions_stop_the_fab_stage():
+    from haslamsynth import Design
+    from haslamsynth.emit.report import report_md
+    pl = _load("pipeline")
+    for blocking in (True, False):
+        d = Design("obd")
+        d.question("Q-1", "which connector?", blocking=blocking, default="JST")
+        d.finalize()
+        text = report_md(d, [], {"ran": False}, dict(ok=not blocking, error=0, warning=0, waived=0, unacknowledged=0))
+        assert pl.blocking_open(text) == blocking
+    assert "| Ready for fabrication | yes" not in text and "schematic checks pass" in text
+
+
+def test_a_missing_venv_says_how_to_get_one(tmp_path):
+    pl = _load("pipeline")
+    rc, txt = pl.sh([str(tmp_path / ".venv/bin/haslamsynth"), "build"], tmp_path / "build.log")
+    assert rc and "setup.sh --all" in txt and "setup.sh" in (tmp_path / "build.log").read_text()
+
+
+def test_missing_kicad_libraries_say_how_to_set_them_up(monkeypatch):
+    import pytest
+    from haslamsynth import cli
+    monkeypatch.setattr(cli, "footprint_dir", lambda: None)
+    monkeypatch.setattr(cli, "symbol_dir", lambda: None)
+    for cmd, var in (("fp", "KICAD10_FOOTPRINT_DIR"), ("sym", "KICAD10_SYMBOL_DIR")):
+        with pytest.raises(SystemExit, match=var):
+            cli.main([cmd, "USB_C"])
+
+
+def test_pads_at_one_place_are_not_a_pitch_of_zero():
+    from types import SimpleNamespace as P
+    from haslamsynth.layout import pitch_of
+    pads = [P(smd=True, number=n, x=x, y=0.0) for n, x in (("A1", 0.0), ("B12", 0.0), ("A4", 0.8))]
+    assert pitch_of(pads) == 0.8

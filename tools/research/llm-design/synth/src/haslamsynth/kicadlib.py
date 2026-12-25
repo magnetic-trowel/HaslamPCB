@@ -17,6 +17,15 @@ DEFAULT_ROOTS = ("/usr/share/kicad", "/usr/local/share/kicad",
                  "/Applications/KiCad/KiCad.app/Contents/SharedSupport")
 
 
+def need(path, envs):
+    """`path`, or the one line that says how to set KiCad's libraries up (a fresh clone has them in no default place)."""
+    if path is None:
+        raise SystemExit(f"KiCad's libraries not found: ${envs[0]} is not set and none of {', '.join(DEFAULT_ROOTS)} "
+                         "exists. Run `source ${HASLAM_HOME:-~/.cache/haslambench}/env.sh` (bench/scripts/setup.sh writes "
+                         f"it), or set {envs[0]} to the folder.")
+    return path
+
+
 def _dir(envs, sub):
     for e in envs:
         v = os.environ.get(e)

@@ -67,7 +67,7 @@ def report_md(design, findings, kicad, status):
     else:
         L.append(f"| KiCad validation | not run ({kicad.get('reason', '')}) |")
     blocking = [q for q in d.questions if q.blocking and not q.answer]
-    L.append(f"| Ready for fabrication | {'NO — ' + str(len(blocking)) + ' blocking questions open' if blocking else ('yes' if status['ok'] else 'no')} |")
+    L.append(f"| Ready for fabrication | {'NO — ' + str(len(blocking)) + ' blocking questions open' if blocking else ('not yet: the schematic checks pass; layout, physics, review and the fab gates come after' if status['ok'] else 'NO — errors above')} |")
     parts = d.all_parts()
     L += ["", f"{len(d.blocks)} blocks, {len(parts)} parts ({len({p.defn.key for p in parts})} distinct), "
           f"{len([n for n in d.all_nets() if n.pins])} nets, {len(d.place.relations)} placement relations.", ""]

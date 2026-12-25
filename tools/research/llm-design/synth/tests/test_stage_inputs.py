@@ -73,6 +73,7 @@ class Bench:
                 (run / "x.kicad_pcb").write_text((self.dd / "out" / "x.kicad_pcb").read_text())
                 (run / "x.haslam_intent.json").write_text((self.dd / "out" / "x.haslam_intent.json").read_text())
             (run / "eval" / "drc.json").write_text("{}")
+            (run / "RESULT").write_text("OK")
             (run / "eval" / "width.json").write_text(json.dumps(dict(fail=[], of=nl)))
         if self.during:
             self.during()

@@ -6,7 +6,7 @@ import re
 import signal
 import sys
 
-from .kicadlib import FootprintLibs, SymbolLibs
+from .kicadlib import ENV_FP, ENV_SYM, FootprintLibs, SymbolLibs, footprint_dir, need, symbol_dir
 from .quote import QUOTED, one_line, quoted
 
 
@@ -155,6 +155,7 @@ def cmd_fp_fetch(a):
 
 
 def cmd_sym(a):
+    need(symbol_dir(), ENV_SYM)
     libs = SymbolLibs()
     if ":" in a.query and libs.has(a.query):
         s = libs.get(a.query)
@@ -181,6 +182,7 @@ def cmd_sym(a):
 
 
 def cmd_fp(a):
+    need(footprint_dir(), ENV_FP)
     fl = FootprintLibs()
     if ":" in a.query and fl.has(a.query):
         print(f"{a.query}: pads {sorted(fl.pads(a.query), key=_nat)}")
