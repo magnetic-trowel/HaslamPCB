@@ -3,29 +3,32 @@
 # Feasibility check: stop a board that cannot be built under its rules, before placing or routing it
 
 Scope: `haslam.feasibility`: the checks, the report and its stop, the rule-change record the commanding LLM writes, and how the benchmark treats a stopped board. Not here: the hazard contract -> [hazards](hazards.md); the mid-route escape LP -> [routing-infeasibility-certificates](../routing/routing-infeasibility-certificates.md); the fab table -> [dfm-fab-limits](../rules/dfm-fab-limits.md).
-Keys: feasibility, infeasible, haslam.feasibility, feasibility.json, haslam-overrides.json, constraint override, pad_spacing_below_clearance, footprint_pads_overlap, input_short, ball_grid_cannot_escape, reference_below_clearance, courtyards_exceed_board, via-in-pad, microvia-in-pad, dog-bone, walled in, constraints_changed, --overrides
+Keys: feasibility, infeasible, haslam.feasibility, feasibility.json, haslam-overrides.json, constraint override, pad_spacing_below_clearance, footprint_pads_overlap, input_short, ball_grid_cannot_escape, reference_below_clearance, courtyards_exceed_board, pins_cannot_escape, inherited violation, via-in-pad, microvia-in-pad, dog-bone, walled in, constraints_changed, --overrides
 
 ## What runs, when
 
-1. `haslam.joint.cli run`, `haslam.route.cli route` and `python -m haslam.elastic` call `haslam.feasibility.gate` first. It reads the board with the pure-Python loader (no KiCad): 0.02–4 s on the reference boards (librem5 mainboard, 1,296 parts, 10 layers: 4.0 s) [M].
+1. `haslam.joint.cli run`, `haslam.route.cli route` and `python -m haslam.elastic` call `haslam.feasibility.gate` first. It reads the board with the pure-Python loader (no KiCad): 0.3–8 s on the four reference boards below (librem5 mainboard, 1,296 parts, 10 layers: 8 s; shared host, 2026-12-25) [M].
 2. A finding with severity `block` is a proof under the board's rules and its fab's finest class: no layout does better. The run stops: report `status: "infeasible"`, `feasibility` (the full report), hazards `feasibility_<code>`, exit 2, no output, and `feasibility.json` beside the output path.
 3. Otherwise the run goes on; `feasibility` in its report keeps the warnings (estimates, `proof: false`), which never stop a run.
 4. `python -m haslam.feasibility check BOARD [--reference HUMAN] [--movable unlocked|none] [-o FILE]`: the report alone; exit 4 when blocked.
 
 ## The checks
 
+**Fixed copper that already breaks a rule is a warning, not a stop** (since #293, #300, 2026-12). KiCad's DRC of the input lists the same violation, and score v16 counts inherited violations against no layout. The three spacing codes below (`footprint_pads_overlap`, `input_short`, `pad_spacing_below_clearance`) block only when an item has no uuid in the file, so that the scorer cannot match it. Only *locked* tracks and vias count as fixed copper: the router may rip up the rest.
+
 | Code | Severity | Proof |
 |---|---|---|
-| `footprint_pads_overlap` | block, data | two pads of different nets of one footprint overlap on a copper layer: an import defect (ohwr tr-pexp PCIE1: 28 pairs, the 28 `shorting_items` KiCad finds) |
-| `input_short` | block, electrical | fixed copper of different nets touches: pads of parts the task does not move, tracks and vias of the input |
-| `pad_spacing_below_clearance` | block (info when the project does not count `clearance` as an error) | fixed copper of different nets closer than the clearance KiCad's rule resolution requires (`haslam.route.rules`, loosest of its geometric readings). Fixed: one footprint's pads always; another part's only when neither moves (a route task: none move; a placement task: the locked ones) |
+| `footprint_pads_overlap` | warn, data | two pads of different nets of one footprint overlap on a copper layer: an import defect (ohwr tr-pexp PCIE1: 28 pairs, the 28 `shorting_items` KiCad finds) |
+| `input_short` | warn, electrical | fixed copper of different nets touches: pads of parts the task does not move, locked tracks and vias |
+| `pad_spacing_below_clearance` | warn (info when the project does not count `clearance` as an error) | fixed copper of different nets closer than the clearance KiCad's rule resolution requires (`haslam.route.rules`, loosest of its geometric readings). Fixed: one footprint's pads always; another part's only when neither moves (a route task: none move; a placement task: the locked ones) |
 | `ball_grid_cannot_escape` | block, manufacturing | below |
+| `pins_cannot_escape` | block; warn when it follows only from copper that already breaks its clearance in the input | any part (fine-pitch leaded, QFN, connector): the narrowest legal track cannot touch the pad and keep the required clearance from the fixed copper around it, and no smallest legal through via fits in or beside the pad. Pads whose net has a zone on the layer are left out. Relaxations: track width, clearance or one fab class inside the part's courtyard, each with its `.kicad_dru` rule (#306) |
 | `netclass_via_illegal` | warn, needs a decision (info when the project counts none of the broken checks) | a net class's via (for nets with two or more pads) breaks the board's own via rules as KiCad resolves them for a via of that class: drill below the minimum hole, annular ring `(D − d)/2` below the minimum, drill not inside the pad, or diameter below the minimum. A router that lays the class via as set makes every via of those nets a DRC error (ericmullally power-supply: Default 0.25/0.15 against hole ≥ 0.3 and ring ≥ 0.1; 14 of the board's stored methods, elastic stages and freerouting among them, have annular/drill errors). Not a stop: a legal via exists, and haslam's default flow sizes vias by the board's minimums (its clean runs on that board lay 49 vias of 0.5/0.3, the smallest legal one). Relaxations: `netclass_via` = the smallest legal via from the same rules (diameter max(min via, hole + 2·ring), floored at the fab's finest), or keep the class via and lower the board minimums to it (`via`, with its fab class). `predefined_via_illegal` (info) reports Board Setup's predefined via sizes the rules refuse; the routers do not lay them |
 | `reference_below_clearance` | warn, `proof: false` | with `--reference`: where the human layout is closer than the task's clearance, the gaps it uses (marked assumed: the design was drawn to tighter rules) |
 | `placed_pads_below_clearance` | warn, `proof: false` | placement tasks: pads of moving parts, where the input places them (a human placement as the start), closer than the clearance, with the clearance that admits them |
 | `courtyards_exceed_board` | warn, `proof: false` | placement tasks: the courtyards of one side cover more than the board (parts may overhang) |
 
-Pads without a net are left out (fewer findings than KiCad, never more): on the mc2-plus route input the check finds 173 of KiCad's 185 pad-to-pad violations and no other; on tr-pexp all 103 [M].
+The pairs checked are the pairs KiCad checks: copper without a net counts (an NPTH pad's ring too), arcs are measured along their circle, and pads of one footprint with the same number, net ties and jumper groups are skipped as KiCad skips them (#293).
 
 ### Ball grids (`haslam.feasibility.grids`)
 
@@ -42,12 +45,15 @@ Relaxations, each the exact threshold by bisection on whole micrometres and labe
 
 ## Reference cases [M]
 
+Checked again on 2026-12-25 with the code at HEAD; on every one of these boards only the ball grids stop the run.
+
 | Board (route input) | Finding | Binding numbers | Relaxations |
 |---|---|---|---|
 | librem5 mainboard U101 (621 balls) | `ball_grid_cannot_escape` | 0.65 mm pitch, 0.330 mm balls, O = 0; site room 0.2945 < 0.25 + 0.2; 389 neighbouring pairs need in-pad 0.5 mm vias 0.15 mm apart < 0.2 | none by clearance or via alone; JLCPCB standard class (0.09/0.09, via 0.45/0.2 in pad) removes the proof; microvia 0.3/0.1 in pad B.Cu→In8.Cu (HDI), what the human board does (157 In8→B.Cu microvias) |
-| librem5 mainboard | `pad_spacing_below_clearance` | 544 pairs, 512 inside one footprint, gaps from 0.1012 mm, median 0.175 | clearance ≤ 0.101 (JLCPCB standard) |
-| mc2-plus rev1 (PADS import) | `pad_spacing_below_clearance`, `ball_grid_cannot_escape` (U1, 0.65 mm pitch, 0.22 mm balls: in-pad 0.5 mm vias clash) | 173 pairs, gaps from 0.0922, median 0.1524, against 0.2 (KiCad's default; the PADS source says PAD_TO_PAD 4 mil = 0.1016) | clearance ≤ 0.092 (JLCPCB standard 0.09) removes both; with it applied the check passes |
-| tr-pexp-ftrn-pcie revb | `footprint_pads_overlap` | PCIE1 A/B fingers, 28 pairs | correct the footprint |
+| librem5 mainboard | `ball_grid_cannot_escape` (also U8, U24, U601) | as U101 | as U101 |
+| librem5 mainboard | `pad_spacing_below_clearance` (warn), `footprint_pads_overlap` (warn, 16 pairs), `pins_cannot_escape` (warn, 5 parts, from the input's own violations) | 593 pairs, 556 inside one footprint, gaps from 0.0764 mm, median 0.175 | clearance to the smallest gap |
+| mc2-plus rev1 (PADS import) | `pad_spacing_below_clearance` (warn), `ball_grid_cannot_escape` (U1, 0.65 mm pitch, 0.22 mm balls: in-pad 0.5 mm vias clash) | 180 pairs, gaps from 0.0922, median 0.1524, against 0.2 (KiCad's default; the PADS source says PAD_TO_PAD 4 mil = 0.1016) | clearance ≤ 0.092 (JLCPCB standard 0.09) removes both |
+| tr-pexp-ftrn-pcie revb | `ball_grid_cannot_escape` (USB1); `footprint_pads_overlap` (warn), `pins_cannot_escape` (warn) | PCIE1 A/B fingers: 28 overlapping pairs, 41 pins that follow from them | correct the PCIE1 footprint |
 | ericmullally power-supply | `netclass_via_illegal` (warn) | Default via 0.25/0.15 mm; rules: hole ≥ 0.3, ring ≥ 0.1 (26 nets) | `netclass_via` Default 0.5/0.3 (JLCPCB standard), or lower the minimums to 0.25/0.15 (JLCPCB advanced, surcharge) |
 
 ## The decision loop: a recorded rule change
@@ -64,7 +70,7 @@ python -m haslam.feasibility apply BOARD CHANGES.json OUTDIR
 
 - A stopped method writes no board and `feasibility.json`: haslambench records the attempt as `status: "infeasible"` (not `no_output`), keeps the findings with the attempt; it scores as not clean. The CPU saved is the run's whole budget less the check's seconds.
 - Recorded rule changes per board live in the results store as task data: `~/haslam-baselines/boards/<id>/overrides/<name>.json` (a change set). `haslamres exp create ... --overrides <name>` runs each board that has that file under it: the job applies it to its copy of the board's project files with the experiment's haslam, the task recipe gains `constraint_override` (its sha256), so the task id differs and the original task stays for comparison; `run.json` records `constraint_override` (name, sha256, changes). Boards without the file run their original task.
-- `tools/feasibility/scan.py` checks the prepared task inputs of the whole benchmark (route input with the reference; joint-fixed input) and lists the flagged boards with their relaxations and the stored runs' CPU.
+- `tools/feasibility/scan.py` checks the prepared task inputs of the whole benchmark (route input with the reference; joint-fixed input) and lists the flagged boards with their relaxations and the stored runs' CPU. Each task kind is checked on its own prepared input: a part a route task fixes may move in a joint task.
 
 ## Open questions
 

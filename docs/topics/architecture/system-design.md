@@ -1,9 +1,9 @@
 # System design: physics-first, LLM-assisted placement and routing
 
-Scope: target architecture of `haslam`: product surfaces, packages, data contracts, process model, main loops, LLM contract, built-in evaluation, technology, repo layout. Untested design [I] unless tagged. Not here: milestones and acceptance tests -> [system-design-build-plan](system-design-build-plan.md); engine internals -> [physics-engine-design](physics-engine-design.md); what was built -> [status-2026-10-25](status-2026-10-25.md).
+Scope: target architecture of `haslam`: product surfaces, packages, data contracts, process model, main loops, LLM contract, built-in evaluation, technology, and what of it exists. Untested design [I] unless tagged. Not here: the system as it is -> [STATE](../../STATE.md), [joint-loop](joint-loop.md), [haslam/README](../../../haslam/README.md); milestones -> [system-design-build-plan](system-design-build-plan.md); engine internals -> [physics-engine-design](physics-engine-design.md).
 Keys: copper doctor, joint optimizer, LLM physicist, `BoardSession`, `haslam serve`, `intent.yaml`, `ledger.json`, Belief, exactness E0–E5, Finding, Quote, `dag.jsonl`, `board_rev`, τ, VOI, human gates, token budget, physics scorecard, `haslam eval release`, promotion order
 
-Status at HEAD (2026-12-03): target design, mostly not built. Built: `haslam.board`, `haslam.circuit`, `haslam.physics`, `haslam.intent` under other contracts, plus `haslam.place`, `haslam.route`, `haslam.joint`, `haslam.em`, `haslam.excite`, `haslam.sim`, `haslam.bus` ([Packages](#packages), column "At HEAD"). Not built: copper doctor (`haslam review`), session server (`haslam serve`), MCP server, KiCad plugin, `BoardSession`/IPC, store and decision DAG, `Belief` as the cross-package number type, passports, critic suite, mutation benchmark, `haslam eval`, Rust crate, any in-process LLM call. Product at HEAD = CLIs (`haslam place|brief|dru-check`, `python -m haslam.route.cli`, `haslam.route.critical_cli`, `haslam.joint.cli`, `haslam.sim.cli`, `haslam.intent`, `haslam.intent.session`, `haslam.excite.evaluate`, `haslam.excite.wideband`, `haslam.em.pnr`) reading and writing `.kicad_pcb` files and JSON reports; the commanding LLM runs outside haslam.
+**Status (2026-12-25): historical design of October 2026, mostly not built; not a plan anyone is working through.** [Packages](#packages) maps each part to what exists. Built under other contracts: `haslam.board`, `haslam.circuit`, `haslam.physics`, `haslam.intent`. Built outside this design: `haslam.place`, `route`, `joint`, `em`, `excite`, `sim`, `bus`, `elastic`, `feasibility`, `stage`, `parts`, `module`, `settings`. Not built: copper doctor (`haslam review`), session server (`haslam serve`), MCP server, KiCad plugin, `BoardSession`/IPC, store and decision DAG, `Belief` as the cross-package number type, passports, critic suite, mutation benchmark, `haslam eval`, Rust crate, any in-process LLM call. Product at HEAD = CLIs (`haslam place|brief|dru-check`, `python -m haslam.route.cli`, `haslam.route.critical_cli`, `haslam.joint.cli`, `haslam.sim.cli`, `haslam.intent`, `haslam.intent.session`, `haslam.excite.evaluate`, `haslam.excite.wideband`, `haslam.em.pnr`) reading and writing `.kicad_pcb` files and JSON reports; the commanding LLM runs outside haslam.
 
 ## Product surfaces
 
@@ -23,7 +23,7 @@ Input: schematic plus fixed constraints (outline, holes, connectors, antenna reg
 
 ## Packages
 
-| Package | Responsibility (design) | At HEAD (2026-12-03) |
+| Package | Responsibility (design) | At HEAD (2026-12-25) |
 |---|---|---|
 | `haslam.units` | quantities, dimension checks, `Belief`, `Exactness` | not built. `haslam.intent.units` parses intent quantities and rates; `haslam.physics.priors.Belief` = (value, unit, basis, class) for priors only |
 | `haslam.board` | `BoardSession` (file, live IPC 10, headless 11); immutable snapshots with `board_rev`; CST splice; `kicad-cli` and DSN/SES helpers | built as a file model: `model`, `kicad_file` and `sexpr` loaders, `pcbnew_io` (SWIG bridge), `transform`, `dru_check`. No `BoardSession`, IPC, `board_rev`; DSN/SES and `kicad-cli` helpers live in `haslam.route` (`specctra`, `drc`) |
@@ -31,12 +31,13 @@ Input: schematic plus fixed constraints (outline, holes, connectors, antenna reg
 | `haslam.intent` | `pcb-intent` 0.4 schema and validator; rule packs; compiler to `.kicad_dru`, classes, rule areas, optimizer terms | built with another schema: `haslam.intent/1` JSON (facts, terms, knobs, relations, sections; [intent-driven-objectives](intent-driven-objectives.md)). No `pcb-intent`, rule packs or `.kicad_dru` compiler |
 | `haslam.circuit` | netlist import, MNA adjoints, ngspice and Xyce drivers, net passports, budget allocation | built as comprehension from the board netlist: roles, structures, brief (`haslam.brief/1`). MNA and adjoint observers are in `haslam.excite`, ngspice in `haslam.sim`; no Xyce, no net passports |
 | `haslam.physics` | pieces, world conductors, kernels K1–K8, the `PhysicsCore` facade ([API](../physics/physics-core-v2-api.md)) | built as closed-form place terms (`place_terms`, `kernels`, `fastloop`) and PEEC on routed loops (`exact`). No `PhysicsCore`, K1–K8 or pieces; the field solver is `haslam.em` (uniform-raster PEEC, reduced model, router prices), circuit and harms `haslam.excite` |
-| `haslam.critics` | board physics model views, critic registry, scorecard, mutation operators | not built. Nearest: `haslam.hazards`/`haslam.board_hazards` ([hazards](hazards.md)), `haslam.route.critical_recheck`, `haslam.excite.evaluate` |
+| `haslam.critics` | board physics model views, critic registry, scorecard, mutation operators | not built. Nearest: `haslam.feasibility` before a run ([feasibility-check](feasibility-check.md)), `haslam.hazards`/`haslam.board_hazards` after it ([hazards](hazards.md)), `haslam.route.critical_recheck`, `haslam.excite.evaluate` |
 | `haslam.engines` | adapters: Freerouting, PNS, KRT, CP-SAT, openEMS, Palace, FasterCap | no package. Freerouting in `haslam.route.freerouting` and `bridge`; CP-SAT in `haslam.place.cpsat`; ngspice in `haslam.sim.ngspice`. No PNS, KRT, openEMS, Palace or FasterCap adapter |
-| `haslam.optimize` | joint state (P, T, C), seeders, legalizer, realizers, copper synthesis, search loops | no package. `haslam.place` (seed, annealer, CP-SAT legalizer), `haslam.route` (critical copper, bridge, last mile, portfolio, finish), `haslam.joint` (window loop, [joint-loop](joint-loop.md)) |
+| `haslam.optimize` | joint state (P, T, C), seeders, legalizer, realizers, copper synthesis, search loops | no package. `haslam.place` (seed, annealer, CP-SAT legalizer), `haslam.route` (critical copper, bridge, last mile, portfolio, finish), `haslam.joint` (window loop, [joint-loop](joint-loop.md)). Opt-in: `haslam.elastic` (place and route as one elastic state), `haslam.stage` (synthesized power stages, [power-stage-synthesis](power-stage-synthesis.md)) |
 | `haslam.agent` | deterministic orchestrator, LLM contracts, brief builder, VOI questions, explanation renderer | not built: no LLM call inside haslam. File-based advice loop for an outside LLM: `haslam.intent.session`, `haslam.intent.advise`; brief builder: `haslam.circuit.brief` |
 | `haslam.mcp`, `plugin/` | MCP server; KiCad IPC plugin with a local web view | not built |
 | `haslam.eval` | physics report over haslambench runs, mutation benchmark, validation registry | not built. Physics per run: `tools/haslamres`; evaluators `haslam.excite.evaluate`, `haslam.excite.wideband`, `haslam.sim` |
+| (not in the design) | | `haslam.parts` (sourced part records read by the board physics), `haslam.settings` (one checked registry of run settings), `haslam.budget` (counted-work budgets), `haslam.module` (held layout modules), `haslam.bus` (bus scorecard) |
 
 - Imports run only down the table (an import linter checks it). At HEAD: no import linter.
 - `haslambench` imports nothing from `haslam`: it judges methods, so it stays outside every write scope (CLAUDE.md; one practitioner's agent rewrote its own scoreboard, [trust-requirements](../workflow/trust-requirements.md)).
@@ -146,32 +147,11 @@ Licences: code GPL-3.0-or-later; schemas and rule packs CC0; data CDLA-Permissiv
 
 ## Repository layout
 
-```
-haslam/              pyproject.toml; src/haslam/{units,board,store,intent,circuit,physics,critics,
-                  engines,optimize,agent,mcp,eval}; tests/{unit,golden,kicad,mutation}
-crates/haslam-fast/  Rust extension (from the joint-search milestone)
-plugin/           KiCad IPC plugin for the PCM
-schemas/          JSON Schemas: intent, ledger, findings, passports, DAG (CC0)
-rulepacks/        rule records with regime predicates (CC0)
-validation/       registered predictions, coupon and VAL board definitions, measurements
-bench/            haslambench, unchanged and independent
-tools/research/   research scripts, frozen as the evidence behind [C] tags
-```
-
-At HEAD (2026-12-03): `haslam/` is flat (`src/haslam/{board,bus,circuit,em,excite,intent,joint,physics,place,route,sim}` plus `budget.py`, `hazards.py`, `board_hazards.py`, `cli.py`, `rank.py`; `tests/` flat); `bench/`, `tools/research/`, `tools/haslamq/`, `tools/haslamres/` exist; `crates/`, `plugin/`, `schemas/`, `rulepacks/`, `validation/` do not.
-
-Research scripts are rewritten into packages with tests, not moved, so doc citations stay valid. Promotion order (design; at HEAD ported: the s-expression parser of `pc_refplane` → `haslam.board.sexpr`, and step 7's CP-SAT placement and legalization → `haslam.place.cpsat`; steps 1, 2, 4–6 not promoted):
-1. `pc2_core_skeleton` → units, physics types, K1, K4; its checks become tests.
-2. `rb_board_passports` → snapshot reader, DC sheet, HF window model.
-3. `pc_refplane` → board physics model, first critics, mutation self-test.
-4. `vo_ir_check` → intent validator; `vp_floors` → K5; `cd_conductor_passport` → passports and jobs.
-5. `dr_noise_adjoint`, `dr_switch_cell_budget` → `circuit`.
-6. PEEC and sheet scripts, merged into K3 and K2.
-7. `hier_place`, `pathfinder_bench`, `jpr_joint_vs_sequential` → `optimize` baselines.
+At HEAD: `haslam/src/haslam/` holds the packages above beside each other and `haslam/tests/` is flat; `bench/`, `tools/haslamq/`, `tools/haslamres/`, `tools/research/` exist. The design's `crates/`, `plugin/`, `schemas/`, `rulepacks/` and `validation/` do not. Of its order for promoting research scripts, two were ported: the s-expression parser of `pc_refplane` (`haslam.board.sexpr`) and CP-SAT placement and legalization (`haslam.place.cpsat`).
 
 ## Conflicts and open questions
 
-- **Joint state vs staged spine.** [hybrid-architecture-options](hybrid-architecture-options.md) builds a staged pipeline first. This design keeps its substrate, orders work by τ inside joint refinement, and falls back to a portfolio plus refiner if joint search fails its kill test.
+- **Joint state vs staged spine.** [hybrid-architecture-options](hybrid-architecture-options.md) builds a staged pipeline first, and that is what exists: staged, then window repair.
 - **Live physics on KiCad 10** relies on polled diffs and asynchronous refills; provisional fills may disagree with KiCad's.
 - **Piece ids under large edits** need an overlap matcher, or passport diffs misattribute.
 
