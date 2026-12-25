@@ -63,7 +63,7 @@ A hard-switched CCM cell commutates twice per period: the active switch turns of
 
 | Event | What L_loop does | Loss charged |
 |---|---|---|
-| Turn-off at I_pk | the loop's energy ½·L_loop·I_pk² rings out across the switch; overshoot L_loop·dI/dt with dI = I_pk | ½·L_loop·I_pk²·f_sw (`loss.loop`); edge term L_loop·I_pk/t_i (`overshoot.peak`) |
+| Turn-off at I_pk | the loop's energy ½·L_loop·I_pk² rings out across the switch; overshoot L_loop·dI/dt with dI = I_pk | ½·L_loop·I_pk²·f_sw (`loss.loop`); edge term: the loop's L·di/dt with its ring (`overshoot.peak`, [hot-loop-evaluation](hot-loop-evaluation.md#1-what-a-cell-is-measured-as)) |
 | Turn-on at I_valley | the inductance limits the current's rise while the switch's voltage collapses: a turn-on snubber that lowers the overlap loss about as much as it stores | none |
 
 - Bai (VT dissertation, 2003, § 3.6, Fig. 3.37; § 4.4.3) [P]: with drain (loop) inductance, a buck's switching loss is "not sensitive to Ld"; "Ld leads to more voltage stress", and at turn-off "the parasitic inductances induce a voltage spike, which leads to extra loss on the high-side MOSFET". Turn-on loss falls, turn-off loss rises.

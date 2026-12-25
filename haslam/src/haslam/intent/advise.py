@@ -89,6 +89,10 @@ def _cx(p):
     return complex(p[0], p[1])
 
 
+def _kind(ob):
+    return "overshoot" if ob["id"] == "overshoot.peak" else "victim"
+
+
 def peak_values(ob, corners, zf=None, ze=None, pin=None):
     """An observation's per-corner peak (haslam.excite.harm.peak) from its stored transfer, or with the transfer
     replaced (zf, ze: complex, V per A) or one parameter pinned (pin: (name, value))."""
@@ -101,7 +105,7 @@ def peak_values(ob, corners, zf=None, ze=None, pin=None):
         val = dict(c)
         if pin:
             val[pin[0]] = pin[1]
-        out.append(HA.peak(zf, Le, val["I_A"], val.get("D", 0.5), val["t_i_s"])[0])
+        out.append(HA.peak_at(_kind(ob), zf, Le, val)[0])
     return out
 
 
@@ -1066,7 +1070,7 @@ def _edge_share(ob, cs):
     tr = ob["transfer"]
     Le = _cx(tr["edge"]["z"]).imag / (2 * math.pi * tr["edge"]["f_Hz"])
     c = cs[0]
-    V, _, ve = HA.peak(_cx(tr["fund"]["z"]), Le, c["I_A"], c.get("D", 0.5), c["t_i_s"])
+    V, _, ve = HA.peak_at(_kind(ob), _cx(tr["fund"]["z"]), Le, c)
     return ve / V if V else 0.0
 
 
