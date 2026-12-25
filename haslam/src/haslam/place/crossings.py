@@ -17,7 +17,7 @@ their current pins; `commit()` / `revert()` close it, as Congestion's trial does
 
 `untangle(P, st, ...)` is the pass: after legalization it tries the moves that keep every grid
 rectangle and so legality: swaps of parts with the same shape_key, half turns of parts whose
-rectangles a half turn leaves unchanged. A move is taken when it removes crossings, costs at
+rectangles a half turn leaves unchanged (a move that changes a rectangle is checked on the grid). A move is taken when it removes crossings, costs at
 most `x_mm` of weighted HPWL per crossing removed, and does not worsen physics (`terms`), the
 parts' zone cost (`zones`). Parts in `hold` (labelled, protection-order, zone-pinned) stay.
 """
@@ -226,6 +226,15 @@ def swap_pairs(P, st, hold=(), per_part=8):
     return sorted(pairs)
 
 
+def same_rects(r0, r1):
+    """Whether two rotations (of one part or of two) have the same grid rectangles, in any order (a half
+    turn swaps which pad's rectangle comes first)."""
+    return r0.g_own == r1.g_own and r0.g_board == r1.g_board and all(
+        sorted(tuple(x) for x in (a or ())) == sorted(tuple(x) for x in (b or ()))
+        for a, b in ((r0.g_own_rects, r1.g_own_rects), (r0.g_opp, r1.g_opp), (r0.g_boards, r1.g_boards),
+                     (r0.g_thru, r1.g_thru)))
+
+
 def half_turn(p, k0):
     """(rotation index of a half turn of part p from k0, whether it keeps every grid rectangle),
     or None for a part with no half turn. A footprint not centred on its origin moves its
@@ -235,14 +244,7 @@ def half_turn(p, k0):
     k1 = p.turn[k0][2]
     if k1 == k0:
         return None
-    r0, r1 = p.rots[k0], p.rots[k1]
-    same = r0.g_own == r1.g_own and r0.g_board == r1.g_board
-    # the same rectangles in another order (a half turn swaps which pad's rectangle comes first)
-    for a, b in ((r0.g_own_rects, r1.g_own_rects), (r0.g_opp, r1.g_opp), (r0.g_boards, r1.g_boards),
-                 (r0.g_thru, r1.g_thru)):
-        if sorted(tuple(x) for x in (a or ())) != sorted(tuple(x) for x in (b or ())):
-            same = False
-    return k1, same
+    return k1, same_rects(p.rots[k0], p.rots[k1])
 
 
 def untangle(P, st, terms=None, zones=None, hold=(), x_mm=2.0, max_sweeps=8, time_s=20.0, log=None):
@@ -323,7 +325,10 @@ def untangle(P, st, terms=None, zones=None, hold=(), x_mm=2.0, max_sweeps=8, tim
 
             def undo_swap():
                 st.X[a], st.Y[a], st.K[a], st.X[b], st.Y[b], st.K[b] = old
-            if attempt((a, b), apply_swap, undo_swap):
+            # equal footprints on nets of other clearances have other rectangles
+            same = same_rects(P.parts[a].rots[int(old[2])], P.parts[b].rots[int(old[2])]) and \
+                same_rects(P.parts[a].rots[int(old[5])], P.parts[b].rots[int(old[5])])
+            if attempt((a, b), apply_swap, undo_swap, check_grid=not same):
                 moved["swap"] += 1
                 improved = True
         for i in turns:
