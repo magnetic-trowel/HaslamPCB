@@ -56,7 +56,6 @@ ANCHOR_SPOTS = 800         # ... and this many spots judged by the exact check (
 REL_SEED_W = 20.0          # floorplan displacement weight of a part an intent's relation pulls (others: 1)
 ANCHOR_KICAD_TRIES = 3     # exact-only spots (no grid-free one) KiCad's DRC judges before a part is fixed there
 FLOORPLAN_MAX_ITEMS = 40   # above this the global HPWL floorplan rarely finds a solution in time
-ROLE_WEIGHT = {"clock": 1.5, "high_speed": 1.5, "analog": 1.2, "rf": 1.5, "switch_node": 1.0}
 
 
 @dataclass
@@ -101,13 +100,6 @@ def _net_kinds(brief):
         elif role:
             kinds[name] = "signal"
     return kinds
-
-
-def _net_roles(brief):
-    out = {}
-    for name, d in ((brief or {}).get("nets") or {}).items():
-        out[name] = (d or {}).get("role") if isinstance(d, dict) else d
-    return out
 
 
 def _severity_mode(board, board_path, opts):
@@ -921,11 +913,11 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             hard_bands[i] = tuple(max(x, y) for x, y in zip(hard_bands.get(i, (0.0, 0.0, 0.0, 0.0)), b))
     if hard_bands or ef:
         P.set_escape(hard_bands, fanout=ef)
-    roles = _net_roles(brief)
     fast = {n for n, d in ((brief or {}).get("nets") or {}).items() if isinstance(d, dict) and d.get("subrole") == "fast_edge"}
     few = float(setting("fast_edge_weight", board_path, opts))
-    for net in P.nets:
-        net.weight *= few if net.name in fast else ROLE_WEIGHT.get(roles.get(net.name), 1.0)
+    for net in P.nets:      # no weight by role: what a clock, RF or analog net costs is priced by its own terms
+        if net.name in fast:
+            net.weight *= few
     if fast:
         # a trade-off, not a fix: shorter fast-edge nets (fewer over t_r/2) for more total wirelength
         rep["fast_edge"] = dict(nets=len(fast & {n.name for n in P.nets}), weight=few,
