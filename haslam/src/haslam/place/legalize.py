@@ -988,6 +988,19 @@ def pad_shape(p, layer=None):
     return geom
 
 
+def pad_faces(p, part_side):
+    """A pad's copper per outer side when its padstack shapes them apart: [(sides, library-frame
+    geometry)], sides () for the inner layers' shape; [] for a pad with one shape on every layer."""
+    if not getattr(p, "layer_shapes", None):
+        return []
+    sides = _copper_sides(p, part_side)
+    out = [((s,), pad_shape(p, "FB"[s] + ".Cu")) for s in sides]
+    inner = [l for l in p.layer_shapes if l not in ("F.Cu", "B.Cu")]
+    if inner and is_drilled(p):
+        out.append(((), shapely.union_all([pad_shape(p, l) for l in inner])))
+    return out
+
+
 def hole_shape(p):
     if not p.drill:
         return None
