@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """An observer whose own net is unrouted: the pickup is not computed, never the number that potentials of two copper
 pieces without a common reference happen to give."""
-import pytest
+from types import SimpleNamespace as NS
 
 import hotloop_fixtures as HF
 from haslam.em import solve as ES
 from haslam.em.mesh import Layer, Mesh
-from haslam.excite.evaluate import evaluate
+from haslam.excite.evaluate import _circuit_closes, evaluate
 from haslam.intent import objective as OB
 
 X1, X2 = "Net-(U2-XTAL1)", "Net-(U2-XTAL2)"
@@ -36,6 +36,15 @@ def test_a_pattern_is_open_where_an_island_has_no_way_out():
     assert ES.open_pattern(net, {"a": 1.0, "b": -1.0})["unbalanced"] == 0
     got = ES.open_pattern(net, {"a": 1.0, "c": -1.0})
     assert got["unbalanced"] == 2 and sorted(got["open_terms"]) == ["a", "c"]
+
+
+def test_a_pattern_no_layout_can_close_is_not_the_coppers():
+    # J1 and J8 on grounds an isolation barrier parts: open in every layout; joined by a part, the copper decides
+    nets = {"J1.1": "GND", "J8.1": "GND_ISO", "C9.1": "GND", "C9.2": "GND_ISO"}
+    cm = {"J1.1": 1.0, "J8.1": -1.0}
+    parts = [NS(pa="C9.1", pb="C9.2")]
+    assert not _circuit_closes(NS(net_of=nets, circuit=NS(elems=[])), True)(cm)
+    assert _circuit_closes(NS(net_of=nets, circuit=NS(elems=parts)), True)(cm)
 
 
 def test_an_unrouted_victims_pickup_is_not_computed(tmp_path):
