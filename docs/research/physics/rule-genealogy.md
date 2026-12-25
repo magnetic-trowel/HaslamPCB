@@ -1,12 +1,12 @@
 # Rule genealogy, derivation audit and foundations
 
-**Status:** partial (analysis computed model-vs-model; nothing built into the tools, nothing measured; unchanged 2026-12-25).
+**Status:** partial (analysis computed model-vs-model; the rule store is not built, but several of its rules are in the code, see [Deductions for haslam](#deductions-for-haslam); nothing measured). Scripts re-run 2026-12-25: every number below reproduces, except the counts corrected for R28.
 **First published:** 2026-10-22, commit [0822bd7](https://github.com/magnetic-trowel/HaslamPCB/commit/0822bd7f76d20a1683abd9eb2292aab23144744c) on branch `claude/vigilant-mayer-i91rrr`.
 
 Scope: 160 PCB rules of thumb decompressed into protected quantity + binding regime, then derived from seven principles. Not here: full tables -> [rule-basis-set](../../topics/physics/rule-basis-set.md), [derivation-audit](../../topics/physics/derivation-audit.md), [foundations](../../topics/physics/foundations.md).
 Keys: rule genealogy, derivation audit, foundations, basis quantities, regime selectors, proxy words, criterion G, (I − G)⁻¹, spectral radius, T1 impedance level, P01–P59, S01–S55, R01–R46, RG1–RG53, F1–F7
 
-Result: 132 of 160 derive (most only with a stated regime); only 12 of 67 quoted numbers do. **Every number is model against model (closed forms, small 2-D field solves); none measured.**
+Result: 133 of 160 derive (most only with a stated regime); only 12 of 67 quoted numbers do. **Every number is model against model (closed forms, small 2-D field solves); none measured.**
 
 ## Idea and how it works
 
@@ -53,7 +53,7 @@ All [C], model vs model. Sources: [rule-basis-set](../../topics/physics/rule-bas
 | Simplicity proxies mixed | 16 of 23 |
 | Habit rules wrong | 10 of 15 |
 | Rules replaceable by cheap solvers | 143 of 160 (8 strictly need full-wave/FEM) |
-| Rules that derive from principles | 132 of 160 (51 cleanly, 81 only with a regime); 9 conventions, 5 legal, 12 habit-wrong, 2 not derivable |
+| Rules that derive from principles | 133 of 160 (51 cleanly, 82 only with a regime); 9 conventions, 5 legal, 11 habit-wrong, 2 not derivable. Was 132 / 81 / 12 until 2026-12-19, when an experiment moved R28 (ground fill on multilayer boards) from habit-wrong to with-regime (`c7322bb73`) |
 | Quoted numbers | 67: 12 derive, 23 are a budget at one regime, 14 data, 18 arbitrary |
 | T1 derives | 18 rules, all self terms, no coupling rule |
 | Resonance radius check | equals 1/Q to 5 digits (Q = 5/30/170) |
@@ -71,9 +71,25 @@ Selected results (numbers in the rows named; [SI/EMI/RF](../../topics/physics/ru
 
 Red-team corrections ([redteam-corrections](redteam-corrections.md)): S18 fill-gap Z0 shift −3.7% at gap h → −5.0% at h, −1.2% at 2h, −0.4% at 3h (thin copper; converged `rt_fill_z0.py`, correction #32); "a piece is invisible when Z0 = circuit impedance" wrong as stated, T1 now carries the pure-phase first order; the "×2 notch/removal price" is a square-grid property.
 
+## Deductions for haslam
+
+State at `ff8ae7808`. "Built" = in the code; a verdict needs an experiment.
+
+| Deduction | State |
+|---|---|
+| Ground fill on inner layers has no use where a plane exists (R28) | refuted for boards without a plane: `plane-free-fill30`, physics −17 % routed, −21 % joint-fixed, no added errors ([routing](../routing/README.md)); rule corrected, fill on by default |
+| Solid pads for reflow, reliefs only for hand or wave soldering (R25) | built, default (`haslam/src/haslam/route/ref_planes.py`); open: no assembly experiment |
+| Stitching pitch from the cavity cut-off f_p > f_max, not λ/20 (D8) | built, default (`ref_planes.py`, Belov's formula at the board's knee frequency); open: no A/B of the pitch alone |
+| A ground via beside a layer change; its distance matters only by a logarithm (S03) | built, default (`return_vias`, `6645c0314`); open: no A/B on physics found |
+| Keep the plane under inductors (P13) | followed: no stage cuts the plane. The opt-in stage rule `no_gnd_under_inductor` keeps only the inductor's own layer free, as vendors ask; the audit's model does not price that trade |
+| Widths from budgets, not from a rule's number (T1, "wide") | built: rails sized for drop and watts ([physics-coverage](../physics-coverage-2612.md#changed-since-to-ff8ae7808)) |
+| Equal decap values rather than three per pin (P22) | report only (`haslam/src/haslam/excite/pdn.py`); values come from the schematic |
+| Exact edit price = first order ÷ (1 − leverage) (T4) | not built; the opt-in sensitivity map of the stages is first order, states this limit, and checks a chosen edit by solving again (`haslam/src/haslam/stage/adjoint.py`) |
+| Rule store, regime predicates, proxy-word lint, damage objective (P7) | not built |
+
 ## Verdict
 
-Useful map: most rules encode a real quantity and fail by regime, not direction. Limits: one auditor's classification (agreement test RG40 proposed, not run); every verdict waits on measured boards. None of RG1–RG53 (rule store, regime predicates, proxy-word lint, myth-zoo regression suite) is implemented; `haslam` uses its own closed forms in `haslam/src/haslam/physics/`. P7 needs a damage-norm objective class that does not exist.
+Useful map: most rules encode a real quantity and fail by regime, not direction. Limits: one auditor's classification (agreement test RG40 proposed, not run); every verdict waits on measured boards. None of RG1–RG53 is implemented as proposed; `haslam` uses its own closed forms in `haslam/src/haslam/physics/`.
 
 ## Code
 

@@ -41,6 +41,19 @@ Checks without a new script (PEECN vs FastHenry, grid-dependent floors, wire-med
 | claims withdrawn as wrong | 12 kHz mirroring, copper never damps, Z0-matching invisibility, 40 dB cable benefit |
 | results re-labelled as inputs | `same_edge_db` |
 
+Re-run 2026-12-25: `rt_cut_law`, `rt_sheet_return`, `rt_damping`, `rt_impedance_match`, `rt_world_cm`, `rt_loop_proxy`, `rt_voi_sensitivity`, `rt_jpr_stats` and `rt_fill_z0` give the numbers of the table above.
+
+What the corrections asked of haslam, state at `ff8ae7808`:
+
+| Deduction | State |
+|---|---|
+| Reference with ≥ 31 graded filaments for wide strips | met: the package's PEEC splits a strip into filaments narrower than h/3, up to 60 (`haslam/src/haslam/physics/exact.py`) |
+| Plain length × h/w is nearly as good as MS2 at a fixed stackup | not acted on: the placer keeps the MS2 family (`haslam/src/haslam/physics/kernels.py`) |
+| Joint placement and routing is a refiner, not better than an equal-CPU portfolio | consistent with later runs on real boards, where a second independent start buys more than a finishing step for the same CPU ([physics-coverage](../physics-coverage-2612.md#changed-since-to-ff8ae7808)); state of the joint loop: [joint](../joint/README.md) |
+| Off-board unknowns carry only part of the emission risk; absolute levels need a pre-scan | open: the evaluator reports `cable_cm.v`, nothing measured |
+| Cables on one edge help by 6–30 dB, not 40 | not acted on: the placer does not group cabled connectors ([physics-coverage](../physics-coverage-2612.md)) |
+| Damping by tuned snubbers | not built |
+
 ## Verdict
 
 Did its job: ~1/4 of the load-bearing claims were wrong, overstated or circular; corrections are in the docs. Cannot say whether any of it is true of a real board. Left: measured boards (none exist); full-wave board-plus-cable run for the common-mode estimate; converged reference at w/h ≥ 30 (+4–7% from 31 to 61 filaments); the pre-registered ≥ 20-board joint P&R experiment; a regression suite that recomputes every [C] number.

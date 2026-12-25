@@ -9,7 +9,7 @@ Keys: physics-first, rule genealogy, red team, lenses, PEEC, conductor passports
 
 | Path | Status | One-line result | Page | Code |
 |---|---|---|---|---|
-| Rule genealogy, derivation audit, foundations | partial | 160 rules → 12 physics quantities; 132/160 derive from 7 principles + damage, but only 12 of 67 quoted numbers do | [rule-genealogy](rule-genealogy.md) | `tools/research/physics/{rg,da,fd}_*.py` |
+| Rule genealogy, derivation audit, foundations | partial | 160 rules → 12 physics quantities; 133/160 derive from 7 principles + damage, but only 12 of 67 quoted numbers do | [rule-genealogy](rule-genealogy.md) | `tools/research/physics/{rg,da,fd}_*.py` |
 | PCB cooling: thermal vias, two-sided pours, convection, placement, heat sinks, algorithms (literature, 38 sources) | worked (survey) | 70-95% of heat leaves through the board; pour spreading length ~34 mm (2-layer 1 oz) sets a floor no extra area beats; 9-16 vias of 0.3 mm at 1-1.2 mm under a pad, distant stitching ~0.5%; 16 decision rules for the placer/router | [pcb-cooling](pcb-cooling.md) | `tools/research/physics/pcb_cooling_calc.py` |
 | Red team | worked | 9 independent re-derivations, 76 corrections; several headline claims wrong or overstated | [redteam-corrections](redteam-corrections.md) | `tools/research/physics/rt_*.py` |
 | Strip-and-tile PEEC as the router's cell quote (quick physics M2) | did not work (killed) | Ordering 38 of 76 (needed 70), 13 of 19 cells quoted, p90 L 0.26 / R 0.39; within −2 … +0.2 % of FastHenry on the fixture; 4-layer cells over budget | [dead-ends-2611b § 3](../dead-ends-2611b.md#3-strip-and-tile-peec-as-the-routers-cell-quote-quick-physics-m2) | tag `archive/qp-c2` |
