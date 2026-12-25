@@ -169,7 +169,10 @@ class CircuitChecks:
 
     def ak(self, p):
         """(anode net, cathode net) of a two-terminal diode or LED; None for a bidirectional or double one."""
-        if len(p.conn) != 2 or (p.defn.symbol or "") in ("Device:D_TVS",):
+        if (p.defn.symbol or "") in ("Device:D_TVS",):
+            return None
+        if len(p.conn) != 2 and not (len(p.conn) == 3 and sorted(  # a series pair conducts from its one A to its one K
+                "".join(sorted(self.functions(p, x))) or plain(x.name) for x in p.pins) == ["COM", "anode", "cathode"]):
             return None
         return self.terminals(p, "anode", "cathode")
 
@@ -436,7 +439,7 @@ class CircuitChecks:
                    and any(m.kind == "ground" for t in [self.terminals(q, "source" if q.defn.category == "mosfet" else "emitter")]
                            if t for m in self.reach(t[0], ("mosfet", "bjt", "switch", "fuse", "ptc", "resistor", "other")))]
             if self.is_ground(k) and self.c.vdiff(a, k) and self.c.vdiff(a, k)[1] > 1.0 and \
-                    (clamp or a.kind in RAIL_KINDS or self._switch_pins(a)):
+                    (clamp or a.kind in (*RAIL_KINDS, "switching") or self._switch_pins(a)):
                 self.add("circuit.diode_forward", "error",
                          f"{p.ref} ({p.value}) has its anode on {a.full_name} and its cathode on {k.full_name}: it "
                          f"conducts forward and holds {a.full_name} at one diode drop; its cathode belongs on "
@@ -450,6 +453,12 @@ class CircuitChecks:
                 self.add("circuit.diode_forward", "error",
                          f"{p.ref} ({p.value}) conducts from {a.full_name} into the switch node {k.full_name} whenever "
                          f"that is low: it is reversed", [p.ref, k.full_name])
+            elif k.kind in RAIL_KINDS and not self.is_ground(k) and any(
+                    "boot" in self.functions(q, x) for q, x in self.on_net(a) if q.defn.category in ("ic", "module")):
+                self.add("circuit.diode_forward", "error",
+                         f"{p.ref} ({p.value}) conducts from the bootstrap net {a.full_name} into {k.full_name}: it never "
+                         f"charges the bootstrap capacitor and discharges it when the switch node rises; it is reversed",
+                         [p.ref, a.full_name])
             elif clamp and k.kind in RAIL_KINDS and a.kind in RAIL_KINDS:
                 na, nk = self.nominal(a), self.nominal(k)
                 if na and nk and na[1] - nk[1] > 1.0:
@@ -711,7 +720,9 @@ class CircuitChecks:
     # -- supplies -------------------------------------------------------------------------------
     def supply_pins(self, p):
         """[(PinDef, Net)] of a regulator's or IC's main input: VIN, IN, PVIN before VCC, VDD."""
-        rows = [(x, n) for x, n in self.pins(p, "vin") if "gnd" not in self.functions(p, x)]
+        r = self.ref(p)
+        rows = [(x, n) for x, n in self.pins(p, "vin") if "gnd" not in self.functions(p, x)
+                and not (r and r.cls == "charger" and re.match(r"V?BAT", plain(x.name)))]       # a charger's output
         first = [(x, n) for x, n in rows if re.match(r"P?A?V?IN(PUT|A|P)?\d?$|VI$|VBUS$|VSUP", plain(x.name))]
         return first or rows
 
@@ -892,7 +903,7 @@ class CircuitChecks:
                     continue
                 if x.type in ("output", "power_out", "power_in", "open_collector", "no_connect"):
                     continue
-                if re.fullmatch(r"~\{?(RESET|RST|MR|MCLR)\}?|NRST|MCLR|N?RESET_?N|RST_?N|RESET#|RST#|RESETB", str(x.name or ""), re.I) \
+                if re.fullmatch(r"~\{?(RESET|RST|MR|MCLR|CLR|CLEAR)\}?|NRST|MCLR|N?RESET_?N|RST_?N|RESET#|RST#|RESETB", str(x.name or ""), re.I) \
                         and self.is_ground(n):
                     self.add("circuit.held_in_reset", "error",
                              f"{p.ref} ({p.value}) pin {x.number} ({x.name}) is tied to {n.full_name}: held in reset",
@@ -1004,7 +1015,7 @@ class CircuitChecks:
             given = r.params.get("reference_V") or {}
             v = given.get("typ") or (None if not given else (given.get("min", 0) + given.get("max", 0)) / 2)
             pins = [(x, n) for x, n in self.pins(p, "fb") if plain(x.name) in self.FB_NAMES and n is not None
-                    and not re.search("fixed", r.text(x.number), re.I)]
+                    and not (re.search("fixed", r.text(x.number), re.I) and self.is_rail(n))]
             if not v or len(pins) != 1:
                 continue
             fb = pins[0][1]
@@ -1083,7 +1094,7 @@ class CircuitChecks:
             if cl is None or len(cl[2]) < 2:
                 continue
             nodes, res, rails = cl
-            top = {m: 0.0 if m.kind == "ground" else self.top(m) for m in rails}
+            top = {m: 0.0 if m.kind == "ground" else self.top(m) for m in sorted(rails, key=lambda m: m.full_name)}
             v = None if None in top.values() else _solve(nodes, res, top)
             if not v or v.get(n) is None:
                 continue
@@ -1165,6 +1176,10 @@ class CircuitChecks:
                 vo = self.nominal(out) or ((self.top(out),) * 3 if self.top(out) else None)
                 cv = next((c for c in self.d.converters if c.vout in (out.name, out.full_name)), None)
                 io = cv.i_out[2] if cv else out.i_max
+                if vi and vo and vo[2] * (1 + RAIL_TOLERANCE) < vi[0] - 1.0 and not cv:       # 1 V: a silicon diode, warm or cold
+                    self.add("circuit.step_down_boost", "error",
+                             f"{p.ref} and a diode join {a.full_name} ({vi[1]:g} V) straight to {out.full_name} ({vo[1]:g} V): "
+                             f"a boost stage cannot give less than its input", [p.ref, out.full_name])
                 if not vi or not vo or not io or vo[1] <= vi[1] * 1.05:
                     continue
                 i = io * vo[1] / (cv.v_in[0] if cv else vi[1])
@@ -1244,13 +1259,16 @@ class CircuitChecks:
         """A switching converter's switch node has an inductor, its bootstrap pin a capacitor to it, and a
         non-synchronous one a diode."""
         for p in self.d.all_parts():
-            if p.dnp or p.defn.category != "ic" or not self._is_switcher(p):
+            if p.dnp or p.defn.category != "ic":
                 continue
             r = self.ref(p)
             if r and re.search(r"module|charge pump|integrated inductor", r.summary, re.I):
                 continue
             who = f"{p.ref} ({p.value})"
             sw = {n for x, n in self.pins(p, "sw") if n is not None}
+            if not self._is_switcher(p):
+                self._bootstrap(p, who, {n for n in sw if self._switch_pins(n)})
+                continue
             for n in sorted(sw, key=lambda n: n.full_name):
                 near = [q for m in self.reach(n, ("resistor", "fuse")) for q, _ in self.on_net(m)]
                 if self.is_rail(n) and n.kind != "high_current" or not any(q.defn.category in ("inductor", "transformer") for q in near):
@@ -1260,14 +1278,17 @@ class CircuitChecks:
                         and not any(q.defn.category in ("diode", "mosfet") for q in near):
                     self.add("circuit.switch_node", "error", f"{who}: a non-synchronous converter with no diode on its "
                              f"switch node {n.full_name} ({r.label})", [p.ref, n.full_name])
-            for x, n in self.pins(p, "boot"):
-                if n is None or not sw:
-                    continue
-                caps = [q for m in self.reach(n, ("resistor",)) for q, _ in self.on_net(m)
-                        if q.defn.category.startswith("capacitor") and self.two(q)]
-                ends = {m for q in caps for m in q.conn.values()}
-                if not ends & sw:
-                    self.add("circuit.bootstrap", "error", f"{who}: no capacitor between its bootstrap pin {x.number} "
+            self._bootstrap(p, who, sw)
+
+    def _bootstrap(self, p, who, sw):
+        for x, n in self.pins(p, "boot"):
+            if n is None or not sw:
+                continue
+            caps = [q for m in self.reach(n, ("resistor",)) for q, _ in self.on_net(m)
+                    if q.defn.category.startswith("capacitor") and self.two(q)]
+            ends = {m for q in caps for m in q.conn.values()}
+            if not ends & {m for s in sw for m in self.reach(s, ("resistor",))}:
+                self.add("circuit.bootstrap", "error", f"{who}: no capacitor between its bootstrap pin {x.number} "
                              f"({x.name}, {n.full_name}) and its switch node: the high-side switch gets no gate drive", [p.ref])
 
     # -- open drains, buses ---------------------------------------------------------------------
@@ -1306,7 +1327,7 @@ class CircuitChecks:
                      f"{n.full_name}: " + (f"I2C line ({bus})" if bus else f"open drain {', '.join(drains)}")
                      + f" with no pull-up resistor: nothing drives it high{maybe}", [n.full_name])
 
-    PAIRS = [({"D+", "DP", "USB_DP", "USB_D+", "USBDP"}, {"D-", "DM", "DN", "USB_DM", "USB_D-", "USBDM"}),
+    PAIRS = [({"D+", "DP", "USB_DP", "USB_D+", "USBDP", "UD+", "UDP"}, {"D-", "DM", "DN", "USB_DM", "USB_D-", "USBDM", "UD-", "UDM"}),
              ({"CANH"}, {"CANL"}), ({"SDA"}, {"SCL"}), ({"MOSI", "COPI"}, {"MISO", "CIPO"})]
 
     def check_buses(self):
@@ -1322,6 +1343,16 @@ class CircuitChecks:
                     self.add("circuit.crossed_pair", "error",
                              f"{n.full_name} joins {one[0][0].ref}.{one[0][1].name} and {two[0][0].ref}.{two[0][1].name}: "
                              f"the two lines are crossed", [n.full_name])
+                    continue
+                if "MOSI" in a:
+                    continue                    # a peripheral's data output may be called either way
+                label = {n.name.upper(), re.sub("_", "", n.name.upper())}
+                for mine, theirs, rows in ((a, b, one), (b, a, two)):
+                    if rows and label & theirs and not label & mine:
+                        self.add("circuit.crossed_pair", "error",
+                                 f"{rows[0][0].ref} ({rows[0][0].value}) pin {rows[0][1].name} is on {n.full_name}: the two "
+                                 f"lines are crossed, or the net is misnamed", [rows[0][0].ref, n.full_name])
+            self._pull_up_strength(n)
         by = {}
         for p in self.d.all_parts():
             if p.dnp or p.defn.category != "ic" or not p.defn.mpn:
@@ -1348,9 +1379,47 @@ class CircuitChecks:
                     self.add("circuit.usb_cc", "error" if n is None else "warning",
                              f"{p.ref} ({p.value}) pin {x.number} ({x.name}) has no resistor or controller: a USB-C "
                              f"partner sees nothing attached and gives or takes no power", [p.ref])
+                else:
+                    self._cc_resistor(p, x, n)
             if len(cc) == 2 and cc[0][1] is not None and cc[0][1] is cc[1][1]:
                 self.add("circuit.usb_cc", "error", f"{p.ref} ({p.value}): CC1 and CC2 share one net: an e-marked cable "
                          f"is not recognised; give each its own resistor", [p.ref])
+
+    I2C_SINK_A = (3e-3, 20e-3)     # I2C-bus specification (UM10204): what a device must sink at 0.4 V, up to 400 kHz and
+    #                                in Fast-mode Plus
+
+    def _pull_up_strength(self, n):
+        """An I2C line's pull-ups against the current a device has to sink."""
+        if not any(set(re.split(r"[/_ ]+", plain(x.name))) & {"SDA", "SCL"} for p, x in self.on_net(n)
+                   if p.defn.category in ("ic", "module")):
+            return
+        amps, refs = 0.0, []
+        for q, _ in self.on_net(n):
+            o = next((m for m in q.conn.values() if m is not n), None) if q.defn.category == "resistor" and self.two(q) else None
+            ohm = parse_value(q.value) if o is not None and self.is_rail(o) and not self.is_ground(o) else None
+            v = (self.nominal(o) or (None,) * 3)[1] or self.top(o) if ohm else None
+            if v:
+                amps += (v - 0.4) / ohm
+                refs.append(q.ref)
+        slow, fast = self.I2C_SINK_A
+        if amps > slow:
+            self.add("circuit.pullup_strength", "error" if amps > fast else "warning",
+                     f"{n.full_name}: its pull-ups ({', '.join(refs)}) give {amps * 1e3:.3g} mA at a low level of 0.4 V; an I2C "
+                     f"device sinks {slow * 1e3:g} mA ({fast * 1e3:g} mA in Fast-mode Plus)", [n.full_name, *refs])
+
+    RD, RP = 5.1e3, (56e3, 22e3, 10e3)          # USB Type-C: a sink's Rd to ground, a source's Rp to 5 V
+
+    def _cc_resistor(self, p, x, n):
+        for q, _ in self.on_net(n):
+            o = next((m for m in q.conn.values() if m is not n), None) if q.defn.category == "resistor" and self.two(q) else None
+            ohm = parse_value(q.value) if o is not None and self.is_rail(o) else None
+            if not ohm:
+                continue
+            want = (self.RD,) if self.is_ground(o) else self.RP
+            if not any(abs(ohm / w - 1) <= 0.2 for w in want):           # the specification's widest tolerance
+                self.add("circuit.usb_cc", "error" if abs(ohm / self.RD - 1) <= 0.2 else "warning",
+                         f"{p.ref} ({p.value}) pin {x.name}: {q.ref} ({ohm:g} ohm) to {o.full_name}; USB-C has a sink's 5.1 k "
+                         f"to ground, or a source's 56 k, 22 k or 10 k to 5 V", [p.ref, q.ref])
 
     def check_charge_current(self):
         for p in self.d.all_parts():
