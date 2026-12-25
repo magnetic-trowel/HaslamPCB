@@ -26,8 +26,9 @@ import numpy as np
 
 from . import rules as R
 
-# the constraints of a pair of items the routing plan reads
-PAIR_TYPES = ("clearance", "hole_clearance", "hole_to_hole", "diff_pair_gap", "edge_clearance")
+# the constraints of a pair of items the routing plan reads (the physical ones: KiCad tests them beside the electrical)
+PAIR_TYPES = ("clearance", "hole_clearance", "hole_to_hole", "diff_pair_gap", "edge_clearance", "physical_clearance",
+              "physical_hole_clearance")
 _NET_KEYS = {"net"}
 _CLASS_KEYS = {"netclass", "constituents"}
 _COUPLED = "iscoupleddiffpair"      # a pair's own relation: the plan asks for coupled and uncoupled pairs apart

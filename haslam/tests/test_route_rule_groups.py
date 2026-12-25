@@ -112,6 +112,16 @@ def test_gap_rules_split_diff_pairs_by_their_gap_only(tmp_path):
     assert len(set(keys.values())) == 2 and keys["D0_P"] == keys["D0_N"] == keys["D3_P"] != keys["D4_N"] == keys["D5_P"]
 
 
+def test_a_physical_rule_between_two_nets_splits_them_too(tmp_path):
+    b = rule_board(tmp_path, [(pair("A", "B"), "")])
+    for r in b.rules:
+        for c in r.constraints:
+            if r.source == "custom":
+                c.type = "physical_clearance"
+    k = G.split(b, NETS, item, CU)
+    assert k["A"] != k["C"] and k["B"] != k["C"] and k["C"] == k["x1"]
+
+
 def test_no_rule_that_names_a_net_splits_nothing(tmp_path):
     b = rule_board(tmp_path, [("A.hasNetclass('Power') && B.Type == 'Pad'", ""), ("A.NetName != B.NetName", "")])
     assert set(G.split(b, NETS, item, CU).values()) == {()}
