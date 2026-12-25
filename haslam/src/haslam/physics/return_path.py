@@ -7,8 +7,9 @@ loop inductance L_x that DRC cannot see (docs/topics/physics/physics-critics.md,
 the prototype this replaces):
 
   void         a stretch of track with no reference copper under it on its nearest copper layer: the return detours
-               around the void (a shorted slot-line pair, `slot_l`), or, when the next layer has copper there, it moves
-               to that farther plane (kind 'hop': the partial inductance at the larger height)
+               around the void (a shorted slot-line pair, `slot_l`); when a farther layer has copper there (kind
+               'hop'), that plane shortens the detour but does not remove it (`backed_slot_l`), and the stretch over
+               the void has the partial inductance of the larger height
   return_via   a layer change whose two reference layers are the same net and no via or through pad of that net
                joins them nearby: the return spreads between the planes to the nearest one (`plane_pair_l`)
   ref_change   a layer change whose two references are different nets: the return crosses through the nearest
@@ -80,6 +81,22 @@ def slot_l(d_left, d_right, er, z_slot=100.0):
     if max(d_left, d_right) >= RAY_MM:      # a notch open on one side: one stub, to its closed end
         return z_slot / v * min(dl, dr)
     return z_slot / v * (dl * dr / (dl + dr)) if dl + dr > 0 else 0.0
+
+
+def backed_slot_l(l_slot, d_left, d_right, t_mm):
+    """Excess inductance (H) of a void whose unbacked value is l_slot when another plane lies t away behind it. The
+    current that detours round the void flows on both faces of the cut plane, in parallel: the open face at 2 l_slot
+    (l_slot is both faces, equal), the face toward the other plane as a plane pair, mu0 t per square over
+    N = (2 / pi) ln(1 + l / t) squares round a slit of length l from its middle (conformal map of a slit; the current
+    enters over a footprint of the plane spacing). Against the raster solver (haslam.em, 12 x 0.6 mm slot, trace 0.2 mm
+    above): 1.33 for 1.36 nH at t = 1 mm, 0.56 for 0.57 at 0.2. No via between the planes is assumed: a pair of them 1-2
+    mm from the crossing lowers the solver's value by a quarter to a half."""
+    if l_slot <= 0 or t_mm <= 0:
+        return 0.0
+    one = max(d_left, d_right) >= RAY_MM            # open on one side: one way round, twice the inductance
+    d = min(d_left, d_right) if one else 2 * d_left * d_right / (d_left + d_right)
+    face = MU0 * t_mm * 1e-3 * (2 / math.pi) * math.log(1 + 2 * d / t_mm) * (2 if one else 1)
+    return 1 / (1 / (2 * l_slot) + 1 / min(face, 2 * l_slot)) if face > 0 else 0.0
 
 
 def plane_pair_l(t_mm, d_mm, r_mm):
@@ -269,8 +286,11 @@ def voids(cu, edges):
             far = cu.nearest_ref(t.layer, p, skip=l1)
             if far is not None:
                 l_x = (lprime(t.width, far[0]) - lp1) * gp.length * 1e-3
+                if min(ext) < RAY_MM:    # else the near plane ends here: no way round it, only the farther plane
+                    l_x += backed_slot_l(slot_l(ext[0], ext[1], er1), ext[0], ext[1], cu.planes_between(l1, far[1]))
                 f = _finding("hop", t.net, e, l_x, layer=t.layer, ref_layer=l1, to_layer=far[1],
-                             at=[round(p.x, 3), round(p.y, 3)], length_mm=round(gp.length, 3), track=t.uuid)
+                             at=[round(p.x, 3), round(p.y, 3)], length_mm=round(gp.length, 3),
+                             detour_mm=[round(min(ext), 2), round(max(ext), 2)], track=t.uuid)
             elif min(ext) >= RAY_MM:
                 # no reference copper across the trace on either side (past a board edge or plane pull-back): the
                 # return runs along the nearest copper edge, d away, as a trace at height sqrt(h^2 + d^2) would see it
