@@ -16,7 +16,7 @@ Fewer open connections win whatever they cost in DRC errors. The restart wrapper
 (haslam.joint.scorecard.accept) keeps or reverts each step with it (user decision, 2026-11-17),
 so one rule judges every board haslam keeps. Stdlib only: restart.py loads this file by path.
 
-Boards of equal rank go to their routed physics (score_decides on haslam.excite.rankscore's score; the joint loop:
+Boards of equal rank go to their routed physics (best_scored on haslam.excite.rankscore's score; the joint loop:
 scorecard.accept): at equal open connections only, since missing copper reads as good copper.
 """
 import math
@@ -30,21 +30,26 @@ def board_rank(unconnected, new_errors, illegal=0):
     return (1 if illegal else 0, 0 if clean else 1, int(unconnected), int(new_errors), int(illegal))
 
 
-def score_decides(sb, sn, margin, logs=None):
-    """(decided, new wins) of two rank-score lists (haslam.excite.rankscore): the first element both measured that differs by more than
-    `margin` of the larger magnitude (at least 1e-9) decides; a null element is skipped; none decides: (False, False).
+def best_scored(scores, margin, logs=None):
+    """The index of the board to keep among boards of equal rank, from their rank scores (haslam.excite.rankscore: lists, lower
+    better, the first element first; None: not scored). For each element in turn: the boards that lack a value another one
+    has are out (what was not measured cannot win on a later element), then those worse than the best value of all that are
+    left by more than `margin` of the larger magnitude (at least 1e-9). The first of what remains is kept, so callers pass
+    the boards in an order of their own (seeds), not in the order they ended: compared pair by pair, steps within the
+    margin added up and the winner changed with the order.
     An element flagged in `logs` (the score file's "log" list) is a sum of logarithms, so its difference is already
-    a log ratio and decides when it exceeds ln(1 + margin): a relative margin on a log would depend on the units
+    a log ratio and is compared with ln(1 + margin): a relative margin on a log would depend on the units
     and on how many terms are summed."""
-    for i, (b, n) in enumerate(zip(sb or (), sn or ())):
-        if b is None or n is None:
+    alive = list(range(len(scores)))
+    for e in range(max((len(s or ()) for s in scores), default=0)):
+        val = {i: scores[i][e] for i in alive if e < len(scores[i] or ()) and scores[i][e] is not None}
+        if not val:
             continue
-        if logs and i < len(logs) and logs[i]:
-            if abs(n - b) > math.log1p(margin):
-                return True, n < b
-        elif abs(n - b) > margin * max(abs(b), abs(n), 1e-9):
-            return True, n < b
-    return False, False
+        best = min(val.values())
+        log = bool(logs and e < len(logs) and logs[e])
+        alive = [i for i, v in val.items()
+                 if v - best <= (math.log1p(margin) if log else margin * max(abs(v), abs(best), 1e-9))]
+    return alive[0] if alive else 0
 
 
 FIELDS = ("illegal", "not clean", "unconnected", "new DRC errors", "placement problems")

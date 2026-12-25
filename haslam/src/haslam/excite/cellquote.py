@@ -262,11 +262,11 @@ OPEN_PENALTY = 5.0            # an open cell's score: e^5 ~ 150 x a closed one's
 
 def score(rows):
     """One number per board, lower better, for a portfolio's tie-break between layouts of one placement: the sum
-    over its cells of ln L_nH + ln R_mohm, OPEN_PENALTY per open cell (cells not computed count 0); None when a
-    cell's quote is not physical (state "invalid"). Two boards'
+    over its cells of ln L_nH + ln R_mohm, OPEN_PENALTY per open cell; None when a cell has no
+    quote (state "not_computed"; counted as 0 it beat every real cell) or one that is not physical ("invalid"). Two boards'
     difference is the sum of their cells' log ratios: 0.1 is about a 10 % change of one cell's L or R."""
     t = 0.0
-    if any(r["state"] == "invalid" for r in rows):
+    if any(r["state"] in ("invalid", "not_computed") for r in rows):
         return None                      # no ranking from a board one of whose cells could not be quoted
     for r in rows:
         if r["state"] == "open":

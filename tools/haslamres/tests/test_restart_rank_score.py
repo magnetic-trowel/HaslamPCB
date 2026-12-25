@@ -3,6 +3,7 @@
 """restart.py --rank-score: attempts of equal KiCad rank ranked by a physics score (obd-solar FRICTION #55: restarts
 ranked by KiCad alone; worst_rail_mohm computed and unused)."""
 import argparse
+import itertools
 import json
 import os
 import subprocess
@@ -24,12 +25,16 @@ def _info(k, rank):
     return dict(k=k, rank=list(rank), out=f"/tmp/a{k}/out.kicad_pcb")
 
 
-def test_score_decides():
-    assert restart.score_decides([100.0, 3.0], [80.0, 9.0], 0.05) == (True, True)      # the rail decides first
-    assert restart.score_decides([100.0, 3.0], [102.0, 2.0], 0.05) == (True, True)     # within margin: the cells
-    assert restart.score_decides([100.0, 3.0], [102.0, 3.05], 0.05) == (False, False)
-    assert restart.score_decides([None, 3.0], [50.0, 4.0], 0.05) == (True, False)      # a null element is skipped
-    assert restart.score_decides(None, [1.0], 0.05) == (False, False)
+def BEST(*a):  # noqa: N802
+    return restart.RANK.best_scored(*a)
+
+
+def test_the_first_element_that_differs_decides():
+    assert BEST([[100.0, 3.0], [80.0, 9.0]], 0.05) == 1        # the rail decides first
+    assert BEST([[100.0, 3.0], [102.0, 2.0]], 0.05) == 1       # within margin: the cells
+    assert BEST([[100.0, 3.0], [102.0, 3.05]], 0.05) == 0
+    assert BEST([[50.0, 4.0], [None, 3.0]], 0.05) == 0         # what it lacks it cannot make up for later
+    assert BEST([None, [1.0]], 0.05) == 1 and BEST([None, None], 0.05) == 0
 
 
 def test_log_element_decides_on_its_difference():
@@ -37,26 +42,29 @@ def test_log_element_decides_on_its_difference():
     better must not, whatever the sum's magnitude (a relative margin decided the other way round)."""
     import math
     s0 = 4 * (math.log(5) + math.log(10))
-    assert restart.score_decides([s0], [s0 + 4 * math.log(0.85)], 0.05, [True]) == (True, True)
-    assert restart.score_decides([s0], [s0 + 4 * math.log(0.85)], 0.05) == (False, False)        # unflagged: as before
+    assert BEST([[s0], [s0 + 4 * math.log(0.85)]], 0.05, [True]) == 1
+    assert BEST([[s0], [s0 + 4 * math.log(0.85)]], 0.05) == 0        # unflagged: a ratio
     s1 = math.log(1.0) + math.log(1.02)
-    assert restart.score_decides([s1], [math.log(1.019)], 0.05, [True]) == (False, False)
-    assert restart.score_decides([50.0, s1], [50.0, s1 + 0.2], 0.05, [False, True]) == (True, False)
+    assert BEST([[s1], [math.log(1.019)]], 0.05, [True]) == 0
+    assert BEST([[50.0, s1 + 0.2], [50.0, s1]], 0.05, [False, True]) == 1
 
 
-def test_equal_rank_goes_to_the_score(monkeypatch):
-    scores = {0: [120.0, 5.0], 1: [60.0, 5.0], 2: None}
+def test_settle_does_not_depend_on_the_order_of_the_attempts(monkeypatch):
+    scores = {0: [20.0, 5.0], 1: [20.9, 4.9], 2: [21.9, 4.8], 3: [22.9, 4.7], 4: None}
     monkeypatch.setattr(restart, "rank_score", lambda a, info, cache: scores[info["k"]])
-    best, ties = _info(0, (0, 0, 3, 2, 0)), []
-    assert restart.better(_a(), _info(1, (0, 0, 3, 2, 0)), best, {}, ties)
-    assert ties[-1]["by"] == "rank_score" and ties[-1]["switched"]
-    assert not restart.better(_a(), _info(2, (0, 0, 3, 2, 0)), best, {}, ties)         # unmeasured: the incumbent
-    # KiCad rank still comes first
-    assert restart.better(_a(), _info(2, (0, 0, 2, 9, 0)), best, {}, ties)
-    assert not restart.better(_a(), _info(1, (0, 0, 4, 0, 0)), best, {}, ties)
-    # off
-    for off in ("", "off"):
-        assert not restart.better(_a(rank_score=off), _info(1, (0, 0, 3, 2, 0)), best, {}, [])
+    infos = [_info(k, (0, 0, 3, 2, 0)) for k in scores]
+    for o in itertools.permutations(infos):
+        ties = []
+        logs = {"rank:/tmp/a0/out.kicad_pcb:log": [False, True]}
+        assert restart.settle(_a(), sorted(o, key=lambda i: i["k"]), logs, ties)["k"] == 1
+        assert ties[-1]["kept"] == 1 and ties[-1]["attempts"] == [0, 1, 2, 3, 4]
+
+
+def test_the_score_never_overrides_the_rank():
+    best = _info(0, (0, 0, 3, 2, 0))
+    assert restart.better(_a(), _info(2, (0, 0, 2, 9, 0)), best, {}, [])
+    for rank in ((0, 0, 4, 0, 0), (0, 0, 3, 2, 0)):            # worse, or equal: settle's business
+        assert not restart.better(_a(), _info(1, rank), best, {}, [])
 
 
 def _py(tmp_path, scores):
@@ -65,10 +73,10 @@ def _py(tmp_path, scores):
     f.write_text(f"""#!{sys.executable}
 import json, sys
 i = sys.argv.index("--out")
-bs = sys.argv[i + 2:]
+bs = [x for x in sys.argv[i + 2:] if x.endswith(".kicad_pcb")]
 open({str(tmp_path / 'calls')!r}, "a").write(json.dumps(len(bs)) + "\\n")
 S = {scores!r}
-json.dump(dict(scores={{b: dict(score=S.get(open(b).read().split("BOARD=")[1][0])) for b in bs}}), open(sys.argv[i + 1], "w"))
+json.dump(dict(done=True, scores={{b: dict(score=S.get(open(b).read().split("BOARD=")[1][0])) for b in bs}}), open(sys.argv[i + 1], "w"))
 """)
     f.chmod(0o755)
     return f
@@ -100,7 +108,7 @@ def test_a_batch_of_equal_boards_is_scored_once_by_default(tmp_path, monkeypatch
     out, s = _run(tmp_path, monkeypatch, ONE_EACH)
     assert "BOARD=1" in out and s["best_attempt"] == 1
     assert (tmp_path / "calls").read_text().split() == ["3"]              # one process for the three boards
-    assert [t["other"] for t in s["rank_ties"]] == [1, 2] and s["rank_score_cpu_s"] >= 0
+    assert [t["attempts"] for t in s["rank_ties"]] == [[0, 1, 2]] and s["rank_score_cpu_s"] >= 0
 
 
 def test_a_board_that_a_better_rank_replaces_is_not_scored(tmp_path, monkeypatch):
@@ -132,3 +140,11 @@ def test_a_completion_first_run_chooses_between_its_phases_by_the_score(tmp_path
     monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {"0": [1.0], "7": [2.0]})))
     out, s = _run(tmp_path, monkeypatch, ONE_EACH, extra=("--alt", ": haslam.joint.cli; echo \"(kicad_pcb OPEN=0 BOARD=7)\" > @OUT@"))
     assert "BOARD=0" in out and s["kept"] == 1 and s["rank_ties"]
+
+
+def test_steps_within_the_margin_do_not_add_up_over_the_batches(tmp_path, monkeypatch):
+    # three batches of one attempt, all left with 3 open: each 4 % worse on the rail than the kept one before, better cells
+    monkeypatch.setenv("HASLAM_RANK_PY", str(_py(tmp_path, {"0": [20.0, 5.0], "1": [20.8, 4.0], "2": [21.6, 3.0]})))
+    out, s = _run(tmp_path, monkeypatch, ONE_EACH.replace("OPEN=0", "OPEN=3"), extra=("--parallel", "1"))
+    assert "BOARD=1" in out and s["rank_ties"][-1]["attempts"] == [0, 1, 2]
+    assert (tmp_path / "calls").read_text().split() == ["2", "1"]         # what was scored is not scored again

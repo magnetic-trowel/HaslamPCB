@@ -244,6 +244,7 @@ def test_boards_of_equal_rank_go_to_their_physics(tmp_path, monkeypatch):
 
     def choose(paths, workdir, timeout, log):
         asked.append([p.read_text() for p in paths])
+        assert out.read_text() == asked[0][0]                  # a board is on disk before any scoring
         return next(i for i, p in enumerate(paths) if p.read_text() == "board 1"), [dict(score=[1.0])] * len(paths)
     monkeypatch.setattr(portfolio, "choose", choose)
     out = tmp_path / "out.kicad_pcb"
@@ -260,3 +261,18 @@ def test_one_best_board_is_not_scored(tmp_path, monkeypatch):
     rep = portfolio.run("in.kicad_pcb", tmp_path / "o.kicad_pcb", seed=0, time_s=40, parallel=2, first_s=20,
                         router="fake_router", workdir=tmp_path / "wd", log=lambda m: None, final=None, finish=None)
     assert rep["best"]["k"] == 0 and rep["rank_ties"] is None
+
+
+def test_scoring_leaves_the_finish_its_need(tmp_path, monkeypatch):
+    # a clean end with ties: the scores may take the time left less what finish needs, not all of it
+    _fake(tmp_path, monkeypatch)
+    (tmp_path / "fake_router.py").write_text(FAKE.replace("if k in (0, 1):", "if False:").replace("0 if k == 2 else 2", "0")
+                                             .replace("time.sleep(0.5)", "time.sleep(3 - time.time() % 3)"))
+    from haslam.route import finish
+    monkeypatch.setattr(finish, "need", lambda board, parts=None: 200.0)
+    got = []
+    monkeypatch.setattr(portfolio, "choose", lambda paths, wd, timeout, log: got.append(timeout) or (0, [None] * len(paths)))
+    monkeypatch.setattr(portfolio, "finish_pass", lambda *a: dict(kept=False))
+    portfolio.run("in.kicad_pcb", tmp_path / "o.kicad_pcb", seed=0, time_s=600, parallel=3, first_s=40, router="fake_router",
+                  workdir=tmp_path / "wd", log=lambda m: None, final=None)
+    assert got and 300 < got[0] < 600 - portfolio.MARGIN_S - 200 + 1

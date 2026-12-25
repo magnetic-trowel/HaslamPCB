@@ -34,8 +34,9 @@ routers fail on different boards (on split C the bridge closes bldcm and aftonsp
 copper + soft last mile closes libresolar), so a mixed portfolio gets the union.
 
 Boards of equal rank go to their routed physics (haslam.excite.rankpick), asked once, when routing has ended, about the boards
-that tie for the best rank; nothing waits for it. Where the scores do not decide, the router listed first wins, then the
-attempt that ended first, so list the physics-first router first.
+that tie for the best rank. A board is written to `out` before that, and the scoring leaves the final pass's reserve and what
+the finish needs. Where the scores do not decide, the router listed first wins, then the lower seed, so list the physics-first
+router first.
 
     python -m haslam.route.portfolio route IN OUT [--seed S] [--time T] [--parallel P]
         [--first-s F] [--growth G] [--router haslam.route.cli|haslam.route.critical_cli] [--no-final]
@@ -52,8 +53,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from haslam import proc
-from haslam.excite.rankpick import choose
+from haslam import budget, proc
+from haslam.excite.rankpick import SCORE_S, choose
 
 GRACE_S = 30.0       # an attempt is killed this long after its own budget (it writes on its deadline)
 MARGIN_S = 15.0      # left at the end of the run to copy the winner
@@ -225,12 +226,24 @@ def run(inp, out, seed=0, time_s=1800.0, parallel=4, first_s=120.0, growth=2.0,
             pass
     ties = None
     if best is not None and not failed:
-        # routing has ended: the boards of the best rank, the default's winner first
+        # routing has ended: the boards of the best rank, in the order that decides when the scores do not
         same = sorted((a for a in done if a["has_board"] and a["rank"][:2] == best["rank"][:2]),
-                      key=lambda a: (a is not best, a["router"]))
-        until = end - (final_reserve(time_s, drc_s) if final and best["rank"][:2] != (0, 0) else 0.0)
+                      key=lambda a: (a["router"], a["k"]))
+        best = same[0]
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        proc.publish(best["out"], out)        # before the scoring: a kill during it leaves a board
         if len(same) > 1:
-            i, recs = choose([a["out"] for a in same], wd, until - time.monotonic(), log)
+            t = time.monotonic()
+            if budget.work_mode():            # counted by the scoring itself, and its wall time is not taken from the finish
+                limit = SCORE_S * len(same)
+            else:
+                limit = end - t - (final_reserve(time_s, drc_s) if final and best["rank"][:2] != (0, 0) else 0.0)
+                if finish:
+                    from .finish import need
+                    limit -= need(best["out"])
+            i, recs = choose([a["out"] for a in same], wd, limit, log)
+            if budget.work_mode():
+                end = min(end + time.monotonic() - t, time.monotonic() + budget.wall_left())
             best = same[i]
             ties = dict(attempts=[a["k"] for a in same], scores=[(r or {}).get("score") for r in recs], kept=best["k"])
             log(f"[portfolio] {len(same)} boards of rank {best['rank'][:2]}: physics scores {ties['scores']}, kept #{best['k']}")

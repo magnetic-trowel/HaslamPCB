@@ -34,14 +34,19 @@ print(" accept missing module priced:", accept(card(1, 0, mods={"m": 4.6}), card
 # --- restart.py pieces
 spec = importlib.util.spec_from_file_location("restart", os.path.join(_ROOT, "tools/haslamres/restart.py"))
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+def decided(b, n, margin):
+    """Whether the second board is kept over the first (score_decides until it became rank.best_scored, group-wise)."""
+    return R.RANK.best_scored([b, n], margin) == 1
+
+
 print("score_decides margin 0.05 on cellquote log score:")
 s0 = 4 * (math.log(5) + math.log(10)); s1 = s0 + 4 * math.log(0.85)
-print(f"  4 cells L 5 nH R 10 mOhm = {s0:.3f}; all L -15 % = {s1:.3f}: decided {R.score_decides([s0],[s1],0.05)} (abs diff {s0-s1:.3f}; --tiebreak-margin 0.1 would decide)")
+print(f"  4 cells L 5 nH R 10 mOhm = {s0:.3f}; all L -15 % = {s1:.3f}: decided {decided([s0],[s1],0.05)} (abs diff {s0-s1:.3f}; --tiebreak-margin 0.1 would decide)")
 s0 = math.log(1.0) + math.log(1.02); s1 = math.log(1.0) + math.log(1.019)
-print(f"  1 cell L 1 nH R 1.02 mOhm = {s0:.4f}; R -0.1 % = {s1:.4f}: decided {R.score_decides([round(s0,4)],[round(s1,4)],0.05)}")
+print(f"  1 cell L 1 nH R 1.02 mOhm = {s0:.4f}; R -0.1 % = {s1:.4f}: decided {decided([round(s0,4)],[round(s1,4)],0.05)}")
 # same boards, score in other units (L in pH): differences identical, decision flips
 a, b = math.log(0.8) + math.log(1.2), math.log(0.8 * 0.93) + math.log(1.2)
-print(f"  nH/mOhm units {a:.4f} -> {b:.4f}: {R.score_decides([a],[b],0.05)}; same boards in pH/uOhm: {R.score_decides([a+2*math.log(1000)],[b+2*math.log(1000)],0.05)}")
+print(f"  nH/mOhm units {a:.4f} -> {b:.4f}: {decided([a],[b],0.05)}; same boards in pH/uOhm: {decided([a+2*math.log(1000)],[b+2*math.log(1000)],0.05)}")
 print("resume lanes round(resume*parallel), resume=0.5:", {p: round(0.5 * p) for p in range(1, 9)})
 for wall, par, scr in ((900, 4, 60), (300, 4, 120), (3600, 8, 60), (100, 1, 60)):
     bud, n0 = R.rung_plan(wall, par, scr)
