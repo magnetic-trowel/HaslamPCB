@@ -740,8 +740,33 @@ def drop_targets(board_path, opts, copper):
             # a ground's width is its need: the return current's heat width (no drop budget of its own here)
             need[n] = min(cap, nd)
             widths[n] = {l: need[n] for l in copper}
+    _cap_notice(board, copper, {n: nd for n, (_, nd) in tn.items()} | {n: nd for n, (nd, _) in gn.items() if n not in tn}, cap)
     return (widths, need,
             sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
+
+
+def _cap_notice(board, copper, needs, cap):
+    """Record (haslam.settings.notice) each net whose current needs a wider track than `cap` on some copper layer.
+    needs: {net: mm on the thinnest outer copper}, uncapped; both of a need's laws (drop, heat) fix a cross-section, so
+    a layer's own need goes as the inverse of its copper's thickness. A layer the net has a pour on is left out: its
+    copper there is the pour, not a track."""
+    from haslam.physics.distribution import outer_cu_mm
+    from haslam.settings import notice
+    t_out, st = outer_cu_mm(board), getattr(board, "stackup", None)
+    t_cu = dict(zip(getattr(st, "copper", None) or [], getattr(st, "cu_thickness", None) or []))
+    poured = {}
+    for z in getattr(board, "zones", None) or ():
+        poured.setdefault(z.net, set()).update(z.layers or ())
+    for n, nd in sorted(needs.items()):
+        short = {l: nd * (t_out / (t_cu.get(l) or t_out)) for l in copper if l not in poured.get(n, ())}
+        short = {l: w for l, w in short.items() if w > cap}
+        if short:
+            asks = ", ".join(f"{w:.2f} mm on {l}" for l, w in short.items())
+            notice("track_width_capped", f"net {n}: its planned current needs a track of {asks}; haslam plans at most "
+                   f"{cap:g} mm (current_cap), so a track there drops more or runs hotter than planned: "
+                   "carry it on a pour or on several layers", objects=[n],
+                   evidence=dict(net=n, cap_mm=cap, need_mm={l: round(w, 3) for l, w in short.items()}))
+
 
 def current_nets(p, need):
     """{net: mm}: every routed net with a planned current (`need`, drop_targets: the width its current asks of the
