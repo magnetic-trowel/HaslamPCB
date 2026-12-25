@@ -31,7 +31,7 @@ def _loop_args(rng, n):
     gmask = np.array([bool(rng.integers(0, 2))])
     gnd = int(rng.integers(-1, n))
     detour = float(rng.choice([0.0, 0.125]))
-    return (X, Y, C, S, G, ti, tlx, tly, isbody, w, zb, bodyd, n, gnd, 0.3, 0.15, detour, 1.6, 0.15, H, Hb, N, N,
+    return (X, Y, C, S, G, ti, tlx, tly, isbody, w, zb, bodyd, n, gnd, 0.15, detour, 1.6, 0.15, H, Hb, N, N,
             gmask, -20.0, -20.0, 1.0)
 
 
