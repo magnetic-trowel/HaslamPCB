@@ -68,7 +68,6 @@ class Knobs:
     use_confidence: bool = True   # weight each structure by the brief's confidence
     hop_detour: object = None     # None: HOP_DETOUR; a number: that c for every kind (0: straight hops);
     #                               a dict: per-kind overrides of HOP_DETOUR
-    pair_cos_min: float = 0.3     # loop pairs with |cos| below this are dropped in the fast path
     pour_decaps: bool = True      # decap loops through rail and ground pours when both join the ends
     pour_r_eff: float = 0.15      # mm: entry radius of a pour-mode decap's spreading term, (mu0 d / pi) ln(D / r):
     #                               the via radius (0.3 mm drill), as the mountings use. A sheet solve matches it to

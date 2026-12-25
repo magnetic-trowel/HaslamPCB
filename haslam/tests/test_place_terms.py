@@ -455,3 +455,45 @@ def test_decap_budget_counts_pins_not_pads(ep_pads):
         ground='GND', caps=['uuid-C1'], hf_caps=['uuid-C1'], caps_p={'uuid-C1': 0.95}, function='load')])
     T = _terms(b, brief)
     assert 'at 50 mA' in T.structs[0].alloc.basis
+
+
+def test_hops_that_converge_on_the_pin_keep_their_loop():
+    """The pair's mutual is Neumann's integral of the straight hops, not a parallel pair at their mean offset, and a
+    detour lengthens a hop's self term without moving its ends past the pin. Before, hops meeting at a sharp angle
+    10-16 mm from the pin cancelled to the capacitor's own body (3.3 nH, starts-16 matthewataylor), and the annealer
+    found those poses."""
+    from haslam.physics import _kernels as K
+    from haslam.physics.structures import txy
+    for d in (6.0, 10.0, 13.0, 16.0):
+        for a in range(0, 360, 10):
+            b, brief = decap_board(cap_xy=(30.0, 20.0))
+            b.zones = []
+            T = Terms(b, brief, knobs=Knobs(jit='off'))
+            lp = next(s for s in T.structs if s.kind == 'decap').comps[0]
+            lp = getattr(lp, 'loops', [lp])[0]
+            lp = getattr(lp, 'loop', lp)
+            px, py = txy(T.st, lp.T[0])
+            T.st.set(lp.T[1].i, px + d * math.cos(math.radians(a)), py + d * math.sin(math.radians(a)), 0.0, 'F')
+            P = [txy(T.st, t) for t in lp.T]
+            # two antiparallel conductors at least as long as the shorter hop, no closer than the kernel lets them
+            ln = min(math.dist(P[0], P[1]), math.dist(P[2], P[3]))
+            sep = 0.5 * (lp.w[0] + lp.w[2]) + T.bv.clearance
+            pair = 2.0 * (K.strip_self(ln, max(lp.w[0], lp.w[2]), math.inf) - K.m_par(ln, ln, 0.0, sep))
+            assert lp.value(T.st) >= pair
+
+
+def test_neumann_pair_is_the_integral():
+    from scipy.integrate import quad
+
+    from haslam.physics import _kernels as K
+    rng = random.Random(5)
+    for _ in range(60):
+        l1, l2, th = rng.uniform(1, 15), rng.uniform(1, 15), rng.uniform(0, 2 * math.pi)
+        qx, qy, z = rng.uniform(-10, 10), rng.uniform(-10, 10), rng.choice([0.3, 1.0, 3.0])
+        c, s = math.cos(th), math.sin(th)
+
+        def inner(t):
+            p, r = qx + t * c, math.hypot(qy + t * s, z)
+            return math.asinh((l1 - p) / r) + math.asinh(p / r)
+        want = K.MU * c * quad(inner, 0, l2, limit=200)[0]
+        assert K.neumann(l1, l2, qx, qy, c, s, z) == pytest.approx(want, rel=1e-4, abs=2e-3)
