@@ -87,13 +87,15 @@ def test_each_switch_conducts_through_its_own_resistance():
 
 def test_an_external_switch_commutates_by_its_own_gate_charge():
     t = _ledger()[0]["t_i"]
-    want = commutation.turn_off(board.record(HI, ("mosfet",)), None, _ledger()[0]["I"].typ)
+    want = commutation.commutate(board.record(HI, ("mosfet",)), None, _ledger()[0]["I"].typ).fast
     assert (t.typ, t.lo, t.hi, t.source) == (want.typ, want.lo, want.hi, "prior") and "parts.Q1.t_i_s" in t.basis
     t = _ledger(ctrl="LM5146")[0]["t_i"]                        # the driver is recorded, the way to the gate is not seen
     assert t.source == "prior" and "driven by LM5146" in t.basis and "no gate resistor is counted" in t.basis
     for names in (True, False):                                 # footprints with and without pin names
-        t = _ledger(ctrl="LM5146", more={k: (net, fn if names else "") for k, (net, fn) in GATES.items()})[0]["t_i"]
-        assert t.source == "physics" and "driven by LM5146" in t.basis and "no gate resistor" not in t.basis
+        pads = GATES if names else {{"U1.1": "U1.18", "U1.2": "U1.13", "U1.3": "U1.20", "U1.4": "U1.12"}.get(k, k): (net, "")       # LM5146's numbers
+                                    for k, (net, _) in GATES.items()}
+        t = _ledger(ctrl="LM5146", more=pads)[0]["t_i"]
+        assert t.source == "physics" and "driven by LM5146" in t.basis and "no resistor in the gate's path" in t.basis
     assert _ledger(intent={"parts": {"Q1": {"t_i_s": 7e-9}}})[0]["t_i"].typ == 7e-9
     assert _ledger(intent={"parts": {"Q1": {"t_i_s": 7e-9}}, "cells": {"c": {"t_i_s": 8e-9}}})[0]["t_i"].typ == 8e-9
     assert (_ledger(integrated=True)[0]["t_i"].lo, _ledger(integrated=True)[0]["t_i"].hi) == PA.T_I["integrated"]
@@ -118,13 +120,53 @@ def test_the_overshoot_limit_is_the_lowest_rating_of_the_parts_that_see_the_node
     assert v(high="NOSUCHFET", low="NOSUCHFET") is None
 
 
-def test_an_assumed_bus_stays_under_the_external_switchs_rating():
-    """The brief assumes 3.3-60 V for a bus nothing states; it knows the controller's rating only. A 30 V FET is not run at 60 V."""
-    P, s, brief, st = _ledger()
-    brief["nets"]["VIN"] = dict(volts=12.0, volts_assumed=dict(interval=[3.3, 60.0], basis="its parts' bounds"))
-    bd = NS(net_of={}, pin_fn={}, pads_of={}, grounds={"GND"}, part_kind={}, inductors={}, _sides={}, cell_refs={}, _drill={})
-    V = EV.ledger_for(bd, brief, [s], {})[0]["cell:c"]["V"]
-    assert (V.typ, V.lo, V.hi) == (12.0, 3.3, pytest.approx(30.0 / 1.25)) and "capped at the switch rating 30 V" in V.basis
+def _assumed(lo=3.3, hi=60.0, high=HI, low=LO, pads=None, more=None):
+    """The ledger's bus of a stage whose input the brief assumes (haslam.circuit.resolve), and the question about it."""
+    P, s, brief, st = _ledger(high=high, low=low)
+    brief["nets"]["VIN"] = dict(volts=12.0, volts_assumed=dict(interval=[lo, hi], basis="its parts' bounds", fact="nets.VIN.V_V"))
+    brief["parts"].update(more or {})
+    pads = pads or {}
+    bd = NS(net_of={t: v[0] for t, v in pads.items()}, pin_fn={t: v[1] for t, v in pads.items()},
+            pads_of={n: [t for t, v in pads.items() if v[0] == n] for n, _ in pads.values()},
+            grounds={"GND"}, part_kind={}, inductors={}, _sides={}, cell_refs={}, _drill={})
+    P = EV.ledger_for(bd, brief, [s], {})[0]
+    return P["cell:c"]["V"], PA.assumed_bus_questions(P, brief, bd)
+
+
+def test_an_assumed_bus_takes_its_range_from_the_board_and_the_rating_only_as_a_limit():
+    V, q = _assumed()
+    assert (V.typ, V.lo, V.hi) == (12.0, 3.3, 30.0) and "at most the switches' rating 30 V" in V.basis and "state nets.VIN.V_V" in V.basis
+    V, _ = _assumed(hi=16.0)                                                        # a capacitor's rating is tighter
+    assert (V.lo, V.hi) == (3.3, 16.0) and "rating" not in V.basis
+    V, _ = _assumed(high="CSD18540Q5B", low="CSD18540Q5B")                          # a higher rating widens it, the board's bounds stay
+    assert V.hi == 60.0
+    ldo = dict(r=dict(ref="U5", kind="ic", value="TPS56339", lib_id=""))
+    V, _ = _assumed(pads={"U5.3": ("VIN", "VIN")}, more=ldo)
+    assert (V.lo, V.hi) == (4.5, 24.0) and "U5 (TPS56339DDCR) runs from 4.5 to 24 V" in V.basis
+    assert _assumed(pads={"U5.1": ("VIN", "EN")}, more=ldo)[0].hi == 30.0            # not its supply pin
+
+
+def test_an_assumed_bus_is_the_first_question():
+    from haslam.intent import advise, objective
+    V, q = _assumed()
+    row = q["cell:c", "V_V"]
+    assert row["field"] == "nets.VIN.V_V" and row["band_V"] == [3.3, 30.0] and "13.5 V at 12 V" in row["ask"] and "Q1 and Q2" in row["ask"]
+    load = dict(kind="assumed_load", cell="c", rail="VOUT", ask="?", field="nets.VOUT.I_A", also="x", assumed_A=1.0, basis="b")
+    qs = objective._questions(dict(questions=[load, row]), {}, [], [])
+    assert [x["kind"] for x in qs] == ["assumed_bus", "assumed_load"]
+    e = advise._assumed_bus_advice(dict(questions=[load, row]))
+    assert len(e) == 1 and e[0]["decide"]["needs"][0]["field"] == "nets.VIN.V_V"
+    stated = _ledger()
+    assert PA.assumed_bus_questions({"cell:c": stated[0]}, stated[2], None) == {}
+
+
+def test_a_hazard_that_rests_on_an_assumed_bus_is_a_warning():
+    from haslam.excite import harm
+    vals = [dict(V_V=24.0, V_max_V=30.0)]
+    assert harm.overshoot_hazard("c", ["Q1"], vals, [10.0])["severity"] == "block"
+    h = harm.overshoot_hazard("c", ["Q1"], vals, [10.0], bus_known=False)
+    assert h["severity"] == "warn" and "assumed" in h["message"] and h["fix"].startswith("state the bus voltage")
+    assert PA.bus_known(_ledger()[0]) and not PA.bus_known({"V": _assumed()[0]})
 
 
 def test_the_unmodelled_current_limit_is_said_and_asked_for():
@@ -194,13 +236,70 @@ def test_equal_fets_side_by_side_share_the_current():
     assert ids == [pytest.approx(2 * lookup(LO)["I_d_max_A"][0])]
 
 
-def test_a_gate_resistor_is_read_from_the_circuit():
-    far = {**GATES, "U1.1": ("HO", "HO")}
-    R = NS(kind="R", a="HO", b="G1", z=lambda w: 47.0 + 0j)
-    brief = dict(parts={"u": dict(ref="U1", kind="ic", value="LM5146"), "h": dict(ref="Q1", kind="transistor", value=HI)})
-    bd = lambda *e: NS(net_of={t: v[0] for t, v in far.items()}, pin_fn={t: v[1] for t, v in far.items()}, pads_of={"HO": ["U1.1"], "G1": ["Q1.1"]},      # noqa: E731
-                       circuit=NS(elems=list(e)), grounds={"GND"})
-    st = dict(sw="SW", vin="VIN", vout="VOUT")
-    assert PA._drive(bd(R), brief, st, "Q1") == ("LM5146 ", 47.0)
-    assert PA._drive(bd(R, NS(kind="D", a="G1", b="HO")), brief, st, "Q1") == ("LM5146 ", 0.0)
-    assert PA._drive(bd(), brief, st, "Q1") == (None, None)
+GATE_LO = {"Q1.1": ("GL", "G"), "Q1.2": ("GND", "S"), "Q1.3": ("SW", "D"), "U1.1": ("LO", "LO"), "U1.2": ("GND", "GND"), "U1.3": ("SW", "SW"),
+           "U9.1": ("GND", "VSS")}
+GATE_HI = {"Q1.1": ("GH", "G"), "Q1.2": ("SW", "S"), "Q1.3": ("VIN", "D"), "U1.1": ("HO", "HO"), "U1.2": ("GND", "GND"), "U1.3": ("SW", "SW"),
+           "U9.1": ("GND", "VSS")}
+
+
+def _path(elems, pads, channel="N", nets=None):
+    """What _drive finds. elems: (kind, a, b, ohm) or, for a diode, (kind, a, b, (pad at a, pad at b))."""
+    es = [NS(kind=k, a=a, b=b, z=lambda w, r=r, k=k: complex(r if k == "R" else 1.0),
+             **(dict(pa=r[0], pb=r[1]) if isinstance(r, tuple) else dict(pa="X.1", pb="X.2"))) for k, a, b, r in elems]
+    pads_of = {n: [t for t, v in pads.items() if v[0] == n] for n, _ in pads.values()}
+    bd = NS(net_of={t: v[0] for t, v in pads.items()}, pin_fn={t: v[1] for t, v in pads.items()}, pads_of=pads_of, circuit=NS(elems=es), grounds={"GND"})
+    brief = dict(nets=nets or {}, parts={"u": dict(ref="U1", kind="ic", value="LM5146"), "m": dict(ref="U9", kind="ic", value="STM32F4"),
+                                         "q": dict(ref="Q1", kind="transistor", value=LO)})
+    return PA._drive(bd, brief, dict(sw="SW", vin="VIN", vout="VOUT", gnd="GND"), "Q1", channel)
+
+
+@pytest.mark.parametrize("turn", [1, -1])
+def test_a_pull_down_is_no_gate_resistor(turn):
+    """A resistor from the gate to the MOSFET's source, a ground or a power net holds the gate; it is not in the driver's way."""
+    assert _path([("R", "LO", "GL", 10.0), ("R", "GL", "GND", 1e4)][::turn], GATE_LO) == ("LM5146 ", (10.0, 10.0), None)
+    assert _path([("R", "GH", "SW", 1e4), ("R", "HO", "GH", 4.7)][::turn], GATE_HI) == ("LM5146 ", (4.7, 4.7), None)
+    assert _path([("R", "GL", "GND", 1e4)], GATE_LO) == (None, None, None)
+    assert _path([("R", "GL", "N", 1e4)], {**GATE_LO, "U1.4": ("N", "ILIM"), "U9.2": ("N", "VDD")}) == (None, None, None)      # no output pin
+
+
+@pytest.mark.parametrize("channel", "NP")
+def test_a_diode_shorts_the_gate_resistor_in_its_own_direction(channel):
+    R = ("R", "LO", "GL", 10.0)
+    off, on = ((10.0, 0.0), (0.0, 10.0)) if channel == "N" else ((0.0, 10.0), (10.0, 0.0))
+    named = {**GATE_LO, "D1.1": ("LO", "K"), "D1.2": ("GL", "A")}
+    for pads in (named, GATE_LO):                                       # the anode by its pad's name, else pad 2
+        assert _path([R, ("D", "GL", "LO", ("D1.2", "D1.1"))], pads, channel)[1] == off
+        assert _path([R, ("D", "LO", "GL", ("D1.1", "D1.2"))], pads, channel)[1] == off
+    assert _path([R, ("D", "GL", "LO", ("D1.1", "D1.2"))], GATE_LO, channel)[1] == on
+    own = _path([R, ("R", "N", "GL", 2.0), ("D", "N", "LO", ("D1.2", "D1.1"))], GATE_LO, channel)[1]      # 2 ohm and a diode beside 10 ohm
+    assert own == pytest.approx((10.0, 10 * 2 / 12) if channel == "N" else (10 * 2 / 12, 10.0))
+    assert _path([R, ("D", "GL", "LO", ("D1.3", "D1.4"))], GATE_LO, channel)[1] == (10.0, 10.0)           # which way it points is not known
+
+
+def test_split_outputs_take_one_direction_each_and_the_drivers_supply_is_the_boards():
+    split = {**GATE_LO, "U1.1": ("LOH", "LOH"), "U1.5": ("LOL", "LOL"), "U1.6": ("+5V", "VDD")}
+    got = _path([("R", "LOH", "GL", 10.0), ("R", "LOL", "GL", 2.0)], split, nets={"+5V": dict(volts=5.0)})
+    assert got == ("LM5146 ", (10.0, 2.0), 5.0)
+    assert _path([("R", "LOH", "GL", 10.0)], split, nets={"+5V": dict(volts=5.0, volts_assumed={})} | {"+5V": dict(volts=5.0, volts_assumed={"x": 1})})[2] is None
+
+
+def test_a_driver_whose_packages_agree_is_known():
+    """LM5106 has a record for each of two packages, with one output."""
+    assert board.record("LM5106 PSONL10", PA.DRIVERS) is None
+    assert board.record("LM5106 PSONL10", PA.DRIVERS, commutation.outputs)["mpn"].startswith("LM5106")
+    t = _ledger(ctrl="LM5106", more=GATES)[0]["t_i"]
+    assert t.source == "physics" and "driven by LM5106" in t.basis
+
+
+def test_the_switching_loss_holds_both_edges_and_the_voltages_transition():
+    P = _ledger(ctrl="LM5146", more=GATES)[0]
+    fet, drv = board.record(HI, ("mosfet",)), board.record("LM5146", PA.DRIVERS)
+    want = commutation.commutate(fet, drv, P["I"].typ, (0.0, 0.0))
+    assert P["t_ov"].typ == want.overlap.typ > 2 * P["t_i"].typ + want.voltage.typ - 1e-15 and P["t_ov"].source == "physics"
+    v = {p.name: p.typ for p in P.values()}
+    assert H.switching_loss(12.0, 2.0, v) == pytest.approx(v["f_sw_Hz"] * (12.0 * 2.0 * want.overlap.typ / 2 + v["C_sw_F"] * 144.0))
+    said = _ledger(ctrl="LM5146", more=GATES, intent={"parts": {"Q1": {"t_i_s": 7e-9}}})[0]
+    assert said["t_ov"].typ == pytest.approx(2 * 7e-9 + want.voltage.typ)
+    inside = _ledger(ctrl="TPS54331", integrated=True)[0]                                   # no gate charge known: as before
+    v = {p.name: p.typ for p in inside.values()}
+    assert "t_ov" not in inside and H.switching_loss(12.0, 2.0, v) == pytest.approx(v["f_sw_Hz"] * (24.0 * v["t_i_s"] + v["C_sw_F"] * 144.0))

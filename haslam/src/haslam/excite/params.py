@@ -15,6 +15,7 @@ Commutation cell (switch current I, bus voltage V, input voltage Vin, frequency 
   switches inside it only. Equal MOSFETs side by side are one switch: their conductances and capacitances add.
 - V_max, the voltage the cell's switches stand: the lowest of its external FETs' V_DS and, where the controller has a pad on
   the switch node, the controller's switch pin rating.
+- t_ov, the time in which an external main switch carries current and voltage at once, both edges together.
 - C_sw, the switch node's capacitance: the switch's C_oss from its on-resistance by a figure of merit
   R_on C_oss in [4, 15] ohm pF (low-voltage silicon), plus the rectifier's junction capacitance
   (part table, else [30, 300] pF for a small Schottky).
@@ -57,6 +58,7 @@ def _mag(v):
 
 
 GATE_PIN = re.compile(r"^G(ATE)?\d*$", re.I)
+DRIVERS = ("gate_driver", "controller")
 
 
 def _power_nets(st, bd):
@@ -98,23 +100,98 @@ def _text(p):
     return " ".join(str(p.get(k) or "") for k in ("value", "lib_id"))
 
 
-def _drive(bd, brief, st, ref):
-    """(text of the IC that drives transistor ref's gate or None, the resistance between them in ohm or None) as the circuit
-    has them: the IC on the gate's net, or on the net behind a resistor there (with a diode beside it no resistance is
-    counted: the diode is there to empty the gate faster)."""
-    kind = {p["ref"]: p for p in (brief.get("parts") or {}).values()}
-    ic = lambda net: next((_text(kind[r]) for t in (getattr(bd, "pads_of", None) or {}).get(net, ())      # noqa: E731
-                           for r in [t.rsplit(".", 1)[0]] if (kind.get(r) or {}).get("kind") in ("ic", "module")), None)
-    for net in sorted(_nets_of(bd, ref, _power_nets(st, bd))[0]):
-        if ic(net):
-            return ic(net), 0.0
-        for e in getattr(getattr(bd, "circuit", None), "elems", None) or []:
-            if e.kind == "R" and net in (e.a, e.b):
+# an IC's pads that drive no gate, by name: supplies, grounds, inputs, sense and feedback pins, the switch node, bootstrap
+NO_OUTPUT = re.compile(r"^(V(?!G)|[APDS]?GND|.*GND|COM|FB|FEEDBACK|CS|IS|.*S(EN|N)S|IN|[HL]I(N|$)|EN|SW|HS|PH|LX|N/?C$|SD|SHDN|PG|POK|BO?O?ST|"
+                       r"BS$|HB|RT|SS|BP|ILIM|[APD]VIN|[APD]?VCC|DIS|UVLO|SYNC|MODE|THERMAL|EXPOSED|EP$)", re.I)
+SUPPLY_PIN = re.compile(r"^([PD]?V(CC|DD)|VDRV|GVDD|PVCC)\w*$", re.I)
+ONE_WAY = (re.compile(r"^(OUTH|HOH|LOH|P_OUT|OUT_SRC)$", re.I), re.compile(r"^(OUTL|HOL|LOL|N_OUT|OUT_SNK)$", re.I))      # split outputs: sources, sinks
+
+
+def _anode(bd, e):
+    """The net of a diode element's anode, or None when its pads do not say: by their names (A, K), else pad 1 is the cathode and
+    pad 2 the anode (the IPC-7351 and KiCad numbering)."""
+    pa, pb = getattr(e, "pa", None), getattr(e, "pb", None)
+    if not pa or not pb:
+        return e.a
+    fn, end = getattr(bd, "pin_fn", None) or {}, {}
+    for net, t in ((e.a, pa), (e.b, pb)):
+        name, number = (fn.get(t) or "").strip().upper(), t.rsplit(".", 1)[1].upper()
+        end[net] = "A" if name[:1] == "A" or number == "A" else "K" if name[:1] in ("K", "C") or number in ("K", "C") else None
+    if set(end.values()) == {None} and {pa.rsplit(".", 1)[1], pb.rsplit(".", 1)[1]} == {"1", "2"}:
+        end = {e.a: "K" if pa.endswith(".1") else "A", e.b: "K" if pb.endswith(".1") else "A"}
+    known = {v: k for k, v in end.items() if v}
+    return known.get("A") or next((n for n in (e.a, e.b) if "K" in known and n != known["K"]), None)
+
+
+def _gate_paths(bd, gate, power):
+    """[(net, ohm, conducts towards the gate, conducts away from it)] of the ways from a gate's net through at most two resistors or
+    diodes. No way leads over a power net, a ground or the transistor's own drain and source (`power`): a resistor there pulls the gate
+    down, it does not drive it. A diode counts as 0 ohm; one whose direction is not known is no way."""
+    out, front = [(gate, 0.0, True, True)], [(gate, 0.0, True, True, frozenset())]
+    elems = [e for e in getattr(getattr(bd, "circuit", None), "elems", None) or [] if e.kind in ("R", "D", "D_on")]
+    for _ in range(2):
+        ahead = []
+        for net, r, to, fro, used in front:
+            for k, e in enumerate(elems):
+                if k in used or net not in (e.a, e.b):
+                    continue
                 far = e.b if e.a == net else e.a
-                if ic(far):
-                    by = any(d.kind in ("D", "D_on") and {d.a, d.b} == {net, far} for d in bd.circuit.elems)
-                    return ic(far), 0.0 if by else float(e.z(1.0).real)
-    return None, None
+                if far in power or far == gate:
+                    continue
+                if e.kind == "R":
+                    way = (far, r + float(e.z(1.0).real), to, fro)
+                else:
+                    a = _anode(bd, e)
+                    way = (far, r, to and a == far, fro and a == net)
+                if way[2] or way[3]:
+                    ahead.append((*way, used | {k}))
+        out += [w[:4] for w in ahead]
+        front = ahead
+    return out
+
+
+def _drive(bd, brief, st, ref, channel="N"):
+    """(text of the IC that drives transistor ref's gate, (ohm at turn-on, ohm at turn-off) between them, its supply's volts on the board
+    or None) as the circuit has them, or (None, None, None). A driver is an IC with an output pad (or one whose name says nothing) on the gate's
+    net or behind resistors and diodes; ways side by side share the current, each in the direction its diode allows."""
+    parts = {p["ref"]: p for p in (brief.get("parts") or {}).values()}
+    net_of, fn, ptype = (getattr(bd, k, None) or {} for k in ("net_of", "pin_fn", "pin_type"))
+    gates, rest = _nets_of(bd, ref, _power_nets(st, bd))
+    found = {}
+    for gate in sorted(gates):
+        for net, r, to, fro in _gate_paths(bd, gate, _power_nets(st, bd) | rest):
+            for t in (getattr(bd, "pads_of", None) or {}).get(net, ()):
+                u, number = t.rsplit(".", 1)
+                if (parts.get(u) or {}).get("kind") not in ("ic", "module"):
+                    continue
+                rec = part_records.record(_text(parts[u]), DRIVERS)
+                name = (fn.get(t) or ((rec or {}).get("package") or {}).get("pins", {}).get(number) or "").strip()
+                if NO_OUTPUT.match(name) or ptype.get(t, "") in ("input", "power_in"):
+                    continue
+                known = part_records.record(_text(parts[u]), DRIVERS, commutation.outputs) is not None
+                found.setdefault(u, dict(known=known, ways=[]))["ways"].append((name, r, to, fro))
+    if not found:
+        return None, None, None
+    if channel == "P":
+        toward = (3, 2)          # a P-channel's gate is pulled down to turn it on
+    else:
+        toward = (2, 3)
+    ohms = {}
+    for u, d in found.items():
+        ways = d["ways"]
+        split = all(any(p.match(w[0]) for w in ways) for p in ONE_WAY)
+
+        def side(k):
+            rs = [w[1] for w in ways if w[k] and not (split and ONE_WAY[3 - k].match(w[0]))]
+            return None if not rs else 0.0 if min(rs) <= 0 else 1 / sum(1 / x for x in rs)
+        on, off = (side(k) for k in toward)
+        ohms[u] = (off if on is None else on, on if off is None else off)
+    u = min(found, key=lambda x: (not found[x]["known"], sum(ohms[x]), x))
+    nets = brief.get("nets") or {}
+    volts = [abs(float(d["volts"])) for t, net in net_of.items() if t.rsplit(".", 1)[0] == u and SUPPLY_PIN.match((fn.get(t) or "").strip())
+             and ptype.get(t) != "power_out"
+             for d in [nets.get(net) or {}] if d.get("volts") and not d.get("volts_assumed")]
+    return _text(parts[u]), ohms[u], max(volts, default=None)
 
 
 def _fet_ron(L, sid, name, text, refs, intent):
@@ -149,6 +226,80 @@ def _coss(tab, ron, ref, n=1):
                                                    f"{ron * 1e3:g} mOhm by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF")
     lo, hi = C_OSS
     return n * math.sqrt(lo * hi), n * lo, n * hi, False, f"{ref} C_oss {many}{lo * 1e12:.0f}-{hi * 1e12:.0f} pF (no record of it)"
+
+
+def bus_known(P):
+    """Whether a cell's bus voltage is stated or read from the board: False when it is assumed. P: its ledger parameters."""
+    return "V" not in P or P["V"].source != "prior"
+
+
+def assumed_bus_questions(P, brief, bd):
+    """{(source, "V_V"): fields} of each converter with external switches whose bus voltage is assumed (haslam.excite.evaluate adds them to
+    `questions`, first): how far the switches are from their rating follows from the bus alone, before any layout."""
+    out = {}
+    for st in brief.get("structures") or []:
+        sid, src = st.get("id"), f"cell:{st.get('id')}"
+        if st.get("kind") != "commutation_cell" or src not in P or bus_known(P[src]):
+            continue
+        fets = external_fets(st, brief, bd)
+        if not fets:
+            continue
+        V, top, net = P[src]["V"], P[src].get("V_max"), st.get("rail") or st.get("vout")
+        field = f"nets.{net}.V_V" if net else f"cells.{sid}.V_V"
+        ask = f"What is the voltage of {net or 'the bus of ' + sid}? Assumed {V.typ:.3g} V ({V.lo:.3g}-{V.hi:.3g})."
+        if top:
+            ok = [CR.overshoot_limits(v, top.lo)[0] for v in (V.typ, V.hi)]
+            ask += (f" It decides what overshoot the {top.lo:g} V rating of {' and '.join(f[0] for f in fets.values())} allows: {ok[0]:.3g} V at "
+                    f"{V.typ:.3g} V, {ok[1]:.2g} V at {V.hi:.3g} V.")
+        out[(src, "V_V")] = dict(kind="assumed_bus", cell=sid, rail=net, assumed_V=round(V.typ, 4), band_V=[round(V.lo, 4), round(V.hi, 4)],
+                                 basis=V.basis, field=field, priority="high", ask=ask + f" State {field}.")
+    return out
+
+
+def _edges(bd, brief, st, main, ctrl_text, amps):
+    """(haslam.parts.commutation.Edges, whether they rest on known parts, basis) of a cell's external main switch."""
+    ref, text, refs = main
+    fet = part_records.record(text, ("mosfet",))
+    driver, ohm, volts = _drive(bd, brief, st, ref, (fet or {}).get("polarity", "N"))
+    if ohm and len(refs) > 1 and len({frozenset(_nets_of(bd, q, _power_nets(st, bd))[0]) for q in refs}) > 1:
+        ohm = tuple(r / len(refs) for r in ohm)         # each has a gate resistor of its own
+    rec = part_records.record(driver or ctrl_text, DRIVERS, commutation.outputs)
+    own = rec and rec["class"] == "controller" and commutation.outputs(rec)
+    if own and own["source"].volts:
+        volts = None            # a controller makes its gate supply itself: its record's, not what a net name says
+    t = commutation.commutate(fet, rec, amps, ohm, len(refs), volts)
+    return t, t.known and driver is not None, f"{ref}: {t.basis}" + (
+        "" if driver else "; nothing that drives its gate was found in the circuit, so no gate resistor is counted")
+
+
+SUPPLIED = re.compile(r"^([AP]?V(IN|CC|DD|BAT|M)|V?IN\d?$|VI$|SUPPLY|INPUT|V\+)", re.I)
+
+
+def _bus_range(v, lo, hi, net, brief, bd, rated):
+    """(typ, lo, hi, basis) of an assumed bus with what the board says of it beyond the assumption's own bounds (names, connectors and
+    capacitor ratings: haslam.circuit.resolve): the input range of every recorded part with its supply pin there, and, as an upper
+    limit only, the switches' rating. The rating says what the bus is not, never what it is: a range that rested on it would leave each switch the
+    same headroom, whatever its rating."""
+    parts, why = {p["ref"]: p for p in (brief.get("parts") or {}).values()}, []
+    for t in sorted((getattr(bd, "pads_of", None) or {}).get(net, ())):
+        ref, number = t.rsplit(".", 1)
+        if (parts.get(ref) or {}).get("kind") not in ("ic", "module"):
+            continue
+        for kinds, key in ((("controller", "charger", "regulator", "load_switch", "reference"), "vin_V"), (("gate_driver",), "supply_V")):
+            rec = part_records.record(_text(parts[ref]), kinds, lambda r: {k: r["params"].get(key, {}).get(k) for k in ("min", "max")})     # noqa: B023
+            name = ((getattr(bd, "pin_fn", None) or {}).get(t) or ((rec or {}).get("package") or {}).get("pins", {}).get(number) or "").strip()
+            p = rec and rec["params"].get(key)
+            if not p or not SUPPLIED.match(name):
+                continue
+            a, b = max(lo, p.get("min", lo)), min(hi, p.get("max", hi))
+            if a <= b and (a, b) != (lo, hi):
+                lo, hi = a, b
+                why.append(f"{ref} ({rec['mpn']}) runs from {p.get('min', 0):g} to {p.get('max', math.inf):g} V")
+    if rated and rated[1] < hi:
+        hi = rated[1]
+        why.append(f"at most the switches' rating {hi:g} V")
+        lo = min(lo, hi)
+    return min(max(v, lo), hi), lo, hi, "".join("; " + w for w in dict.fromkeys(why))
 
 
 def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
@@ -205,11 +356,11 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
     elif va_ and vneg is None:
         # the brief's assumption for the bus (haslam.circuit.resolve: its parts' bounds, the converter's input prior)
         v, (lo, hi) = abs(float(nets[s.meta.get("bus")]["volts"])), va_["interval"]
-        # it knows the controller's rating only: an external switch's bounds the bus as well (the rule below)
-        r = rating(intent, sid, st, brief, bd, tab, fets) if fets else None
-        cap = r[1] / CR.RATING_MARGIN if r else math.inf
-        out["V"] = _p(L, sid, "V_V", min(v, cap), min(lo, cap), min(hi, cap), "V", "prior", f"bus voltage unknown: {va_['basis']}"
-                      + (f"; capped at the switch rating {r[1]:g} V / {CR.RATING_MARGIN:g}" if cap < hi else ""))
+        why = f"bus voltage unknown: {va_['basis']}"
+        if fets:
+            v, lo, hi, more = _bus_range(v, lo, hi, s.meta.get("bus"), brief, bd, rating(intent, sid, st, brief, bd, tab, fets))
+            why += more + f"; state {va_['fact']}"
+        out["V"] = _p(L, sid, "V_V", v, lo, hi, "V", "prior", why)
     else:
         # no rail voltage: the class prior, capped at V_abs / RATING_MARGIN when the switch's rating is known (the
         # facts' or the part table's), the rule haslam.physics.priors.cell_v_in applies for the placer: a part is not
@@ -217,13 +368,15 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
         # 48 V corner, past its own rating, where the overshoot headroom 0.85 V_abs - V was negative (u ~ 1e3,
         # docs/research/physics/component-priors.md#overshoot)
         va = rating(intent, sid, st, brief, bd, tab, fets)
-        va = va and va[1]
-        cap = va / CR.RATING_MARGIN if va else None
+        cap = va[1] / CR.RATING_MARGIN if va else None
         from haslam.circuit.resolve import V_IN_RANGE, V_IN_TYP
-        if cap and cap < V_IN_RANGE[1]:
+        if fets:
+            *v, more = _bus_range(V_IN_TYP, *V_IN_RANGE, s.meta.get("bus"), brief, bd, va)
+            out["V"] = _p(L, sid, "V_V", *v, "V", "prior", f"bus voltage unknown{more}; state nets.{s.meta.get('bus')}.V_V")
+        elif cap and cap < V_IN_RANGE[1]:
             out["V"] = _p(L, sid, "V_V", min(V_IN_TYP, cap), min(V_IN_RANGE[0], cap), cap, "V", "prior",
                           f"bus voltage unknown; class prior capped at V_abs / {CR.RATING_MARGIN:g} = {cap:.3g} V "
-                          f"(switch rating {va:g} V)")
+                          f"(switch rating {va[1]:g} V)")
         else:
             out["V"] = _p(L, sid, "V_V", V_IN_TYP, *V_IN_RANGE, "V", "prior", "bus voltage unknown")
     vin_net = st.get("vin") if cls == "boost" and st.get("vin") else vin_net
@@ -298,18 +451,15 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
     klass = "gan" if gan else ("discrete" if "main" in fets or cls in ("half_bridge", "motor_driver") and "integrated" not in text else "integrated")
     said = intent_value(intent, "cells", sid, "t_i_s") is None and "main" in fets and \
         intent_value(intent, "parts", fets["main"][0], "t_i_s")
+    edges = _edges(bd, brief, st, fets["main"], text, max(abs(out["I"].typ), 1e-3)) if "main" in fets and not gan else None
     if said:
         out["t_i"] = _p(L, sid, "t_i_s", *said, "s", "intent", f"facts parts.{fets['main'][0]}.t_i_s")
     elif iv:
         out["t_i"] = _p(L, sid, "t_i_s", *iv, "s", "intent", "the intent file")
     elif "main" in fets and not gan:
-        ref, ftext, refs = fets["main"]
-        driver, ohm = _drive(bd, brief, st, ref)
-        t = commutation.turn_off(part_records.record(ftext, ("mosfet",)),
-                                 part_records.record(driver or text, ("gate_driver", "controller")), max(abs(out["I"].typ), 1e-3), ohm, len(refs))
-        out["t_i"] = _p(L, sid, "t_i_s", t.typ, t.lo, t.hi, "s", "physics" if t.known and driver else "prior", f"{ref}: {t.basis}"
-                        + ("" if driver else "; nothing that drives its gate was found in the circuit, so no gate resistor is counted")
-                        + ("" if t.known and driver else f"; state parts.{ref}.t_i_s"))
+        t, known, why = edges
+        out["t_i"] = _p(L, sid, "t_i_s", *t.fast, "s", "physics" if known else "prior", why
+                        + ("" if known else f"; state parts.{fets['main'][0]}.t_i_s"))
     elif "t_i_s" in tab and "main" not in fets:
         t, lo, hi, src = tab["t_i_s"]
         out["t_i"] = _p(L, sid, "t_i_s", t, lo, hi, "s", "part_table", src)
@@ -319,6 +469,13 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
                         f"current commutation time of a {klass} switch (" + (
                             f"the library's MOSFETs, {100 * commutation.SHARE[0]:.0f}-{100 * commutation.SHARE[1]:.0f} %" if klass == "discrete"
                             else "class range") + "); no datasheet value")
+    if edges:
+        # the time the main switch carries current and voltage at once, for its switching loss (haslam.excite.heat.switching_loss)
+        t, known, why = edges
+        v = t.overlap if out["t_i"].source != "intent" else \
+            [2 * a + b for a, b in zip((out["t_i"].typ, out["t_i"].lo, out["t_i"].hi), t.voltage)]
+        out["t_ov"] = _p(L, sid, "t_overlap_s", *v, "s", "physics" if known else "prior",
+                         ("both current edges as stated, and the voltage's: " if out["t_i"].source == "intent" else "both edges' current and voltage times: ") + why)
     # switch-node capacitance: C_oss from R_on by figure of merit, plus the rectifier's junction
     own = {} if "main" in fets else tab         # the controller's record speaks for a main switch inside it
     ron = {role: _fet_ron(L, sid, n, *fets[role][1:], intent) for role, n in (("main", "R_on_ohm"), ("sync", "R_on_sync_ohm"))

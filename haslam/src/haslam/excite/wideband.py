@@ -36,6 +36,7 @@ from . import harm as HA
 from . import heat as HT
 from . import models as M
 from . import observe as O
+from . import params as PA
 from . import receivers as RX
 from . import sources as S
 from . import spectrum as SP
@@ -328,7 +329,8 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
         got = [x for x in per if x is not None]
         h = HA.overshoot_hazard(sname, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r})
                                 + [s.meta.get("sw") or s.a], [v for v, _ in got], [p for _, p in got],
-                                where=" (switch-node waveform peak over every harmonic to f_max)")
+                                where=" (switch-node waveform peak over every harmonic to f_max)",
+                                    bus_known=PA.bus_known(P[sname]))
         if h:
             hazards.append(h)
     return dict(board=path, pitch=pitch, seconds=round(time.time() - t0, 1), seed=seed, f_max=f_max,

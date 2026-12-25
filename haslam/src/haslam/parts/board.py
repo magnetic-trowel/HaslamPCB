@@ -170,9 +170,10 @@ def _files(kind):
 
 
 @lru_cache(maxsize=512)
-def record(text,kinds):
+def record(text,kinds,same=None):
     """The full record (haslam.part/1, any class of `kinds`) whose whole part number a board's text holds, else the only one whose
-    part number it starts; None when none or several fit."""
+    part number it starts; None when none or several fit. same: a function of a record; when it gives one and the same answer for
+    every record that fits (the packages of one part), the first of them is the record."""
     at = {n:p for k in kinds for n,p in _files(k).items()}
     words = sorted(dict.fromkeys(_words(text)),key=len,reverse=True)
     hit = next((at[w] for w in words if w in at),None)
@@ -180,7 +181,8 @@ def record(text,kinds):
         if len(w)>=FAMILY_MIN and re.search(r'[A-Z]',w) and re.search(r'\d',w):
             hits = [p for n,p in at.items() if n.startswith(w) and not (w[-1].isdigit() and n[len(w)].isdigit())]
             if hits:
-                hit = hits[0] if len(hits)==1 else None
+                one = len(hits)==1 or same and (a := same(library.load(hits[0]))) is not None and all(same(library.load(p))==a for p in hits[1:])
+                hit = hits[0] if one else None
                 break
     return library.load(hit) if hit else None
 

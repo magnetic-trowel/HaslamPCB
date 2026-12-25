@@ -67,10 +67,11 @@ def overshoot_basis(v_bus, v_abs=None, derate=OVERSHOOT_DERATE):
     return f"peak <= {derate:g} x V_abs ({va:g} V, {src}) on a {v_bus:g} V bus"
 
 
-def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHOOT_DERATE, where=""):
+def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHOOT_DERATE, where="", bus_known=True):
     """A hazard (docs: the shared schema of haslam reports) when the switch node's peak V_bus + overshoot
     passes the derated line (warn) or the absolute maximum itself (block when the rating is the part's,
-    warn when it is the prior's: the part may be rated higher). None when within the derated line. The bus is a
+    warn when it is the prior's: the part may be rated higher). bus_known False: v_bus is assumed, and what it leads to is
+    a warning at most, since the real bus may be lower. None when within the derated line. The bus is a
     magnitude (overshoot_limits); the peak keeps the bus's sign: the ring runs past the bus, away from ground."""
     ok, at_abs, va, known = overshoot_limits(v_bus, v_abs, derate)
     if overshoot <= ok:
@@ -80,10 +81,12 @@ def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHO
               V_abs_source="part" if known else "prior", derated_peak_V=round(derate * va, 3),
               limit_source="hot-loops.md: peak <= 0.85 x V_abs; above V_abs the switch is outside its rating")
     if overshoot > at_abs:
-        sev = "block" if known else "warn"
+        sev = "block" if known and bus_known else "warn"
         msg = (f"{cell}: the switch node rings to {peak:.3g} V{where}, above the switch's absolute maximum "
                f"{va:g} V" + ("" if known else " (a prior: no rating known)") + ": the part would fail in use")
         code = "overshoot_over_abs_max"
+        if not bus_known:
+            msg += f" if the bus is at {abs(v_bus):.3g} V, which is assumed"
     else:
         sev = "warn"
         msg = (f"{cell}: the switch node rings to {peak:.3g} V{where}, above {derate:g} x its {va:g} V rating "
@@ -91,6 +94,9 @@ def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHO
         code = "overshoot_over_derating"
     fix = ("shrink the hot loop (input capacitor beside the switch and its ground, on the same layer, "
            "return on the adjacent plane), or slow the edge / add a snubber")
+    if not bus_known:
+        ev["V_bus_source"] = "assumed"
+        fix = "state the bus voltage (the facts' nets.<bus>.V_V or cells.<id>.V_V); then " + fix
     if not known:
         fix += "; state the switch's rating (the intent's facts parts.<controller>.v_sw_max_V or cells.<id>.v_sw_max_V, or a record in haslam/src/haslam/parts/board)"
     return dict(code=code, severity=sev, category="electrical", message=msg, objects=list(objects),

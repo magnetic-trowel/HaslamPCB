@@ -544,6 +544,11 @@ def _questions(ev, intent, obs, rows):
         qs.append(dict(id="Q-cables", ask=f"Which of {', '.join(conns)} carry cables in use, and how long? "
                        "(environment.cables: [{connector, length_m}]); until then cable emissions are not judged.",
                        schema={"type": "array"}))
+    # buses of external switches at an assumed voltage (haslam.excite.params.assumed_bus_questions): before every load, one per rail
+    for q in {q["field"]: q for q in ev.get("questions", []) if q.get("kind") == "assumed_bus"}.values():
+        qs.append(dict(id=f"Q-bus-{q['cell']}", kind="assumed_bus", ask=q["ask"], field=q["field"], assumed_V=q["assumed_V"],
+                       band_V=q["band_V"], basis=q["basis"], priority=q["priority"],
+                       schema={"oneOf": [{"type": "number"}, {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}]}))
     # converter stages the DC plan ran at an assumed load (haslam.excite.dc.assumed_load_questions): first, each by
     # name, with the value, its basis (fraction x the weakest part's rating, the role) and the facts key to state
     for q in sorted([q for q in ev.get("questions", []) if q.get("kind") == "assumed_load"], key=lambda q: q["cell"]):
@@ -568,7 +573,7 @@ def _questions(ev, intent, obs, rows):
                        ask=f"{len(ex) - EXPORT_QUESTIONS} more connector exports are assumed at 1 % of their rating "
                            f"(the evaluation's questions, kind export_current); state parts.<ref>.I_A for any that "
                            f"carry more."))
-    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load")][:8]:
+    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load", "assumed_bus")][:8]:
         qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", ask=f"{q['subject']} {q['name']}: is it known? "
                        f"(assumed {q['lo']:.3g}..{q['hi']:.3g} {q['unit']}; {q['basis'][:80]})",
                        schema={"type": "number"}))

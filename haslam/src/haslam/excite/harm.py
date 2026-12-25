@@ -75,15 +75,15 @@ def overshoot_bound(val, default, legacy=None):
     return CR.overshoot_limits(QT.Magnitude.bound(val["V_V"]), val.get("V_max_V"))[0]     # the bus's magnitude
 
 
-def overshoot_hazard(cell, objects, vals, volts, where=""):
+def overshoot_hazard(cell, objects, vals, volts, where="", bus_known=True):
     """The worst hazard (haslam.physics.criteria.overshoot_hazard) of a cell's overshoot over the corners of
     its intervals: vals[c] its parameters ({name: value}, V_V the bus, V_max_V the switch's rating when
-    known), volts[c] the ring above the bus. None when every corner stays within the derated line."""
+    known), volts[c] the ring above the bus. bus_known: False when the bus voltage is assumed (a warning at most). None when every corner stays within the derated line."""
     worst, key = None, None
     for val, v in zip(vals, volts):
         if "V_V" not in val:
             continue
-        h = CR.overshoot_hazard(cell, objects, val["V_V"], v, val.get("V_max_V"), where=where)
+        h = CR.overshoot_hazard(cell, objects, val["V_V"], v, val.get("V_max_V"), where=where, bus_known=bus_known)
         if h is None:
             continue
         k = ({"block": 2, "warn": 1}[h["severity"]], h["evidence"]["peak_V"] - h["evidence"]["V_abs"])

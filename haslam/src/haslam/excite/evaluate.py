@@ -25,6 +25,7 @@ from . import dc as DC
 from . import harm as HA
 from . import models as M
 from . import observe as O
+from . import params as PA
 from . import quantity as QT
 from . import sources as S
 
@@ -100,7 +101,6 @@ def ledger_for(bd, brief, srcs, intent=None):
     """The assumption ledger of the board's aggressors: {source name: {param: Param}}, Ledger."""
     from haslam.circuit.netlist import Netlist  # noqa: F401  (part text comes from the brief's parts)
     from .beliefs import Ledger
-    from . import params as PA
     L = Ledger()
     text = {p["ref"]: " ".join(str(p.get(k) or "") for k in ("value", "lib_id")) for p in brief["parts"].values()}
     uuid = {u: p["ref"] for u, p in brief["parts"].items()}
@@ -575,7 +575,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         if o.kind == "overshoot":
             h = HA.overshoot_hazard(s.name, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r}) + [s.meta.get("sw") or s.a],
                                     [{k[1]: v for k, v in cps[s.name][c].items()} for c in range(ncp)], vals,
-                                    where=" (copper ring at the edge and fundamental bands)")
+                                    where=" (copper ring at the edge and fundamental bands)",
+                                    bus_known=PA.bus_known(P[s.name]))
             if h:
                 hazards.append(h)
         harms.append(dict(observer=o.name, source=s.name, kind=o.kind, u=us[0], u_lo=min(us), u_hi=max(us),
@@ -767,6 +768,10 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if bad:
         notes.append(f"{len(bad)} observation(s) implausible, left for haslam.intent to report unpriced: "
                      f"{bad[0]['label']}: {bad[0]['implausible']}")
+    inside = [s.meta["cell"] for s in srcs if s.kind == "cell" and "t_ov" not in P[s.name]]
+    if inside:
+        notes.append(f"switching loss of {', '.join(inside)}: the current's commutation and the node's charge; the voltage's transition "
+                     f"at the gate's plateau is left out, since no gate charge of the switch is known")
     if any(n.startswith(DC_VOID) for n in notes):
         uncomputed.append("dc")
     for ob in observations:              # every value as finally reported (TCR, harmonics and caps applied) is typed
@@ -778,7 +783,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                      + "; ".join(ob["invalid_why"] for ob in bad[:8]) + (" ..." if len(bad) > 8 else ""))
     return dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
-                ledger=ledger.rows(), questions=_questions(ledger, dcp),
+                ledger=ledger.rows(), questions=_questions(ledger, dcp, PA.assumed_bus_questions(P, brief, bd)),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
                 bands={k: v for k, v in bands.items()}, rings=rings,
@@ -810,14 +815,18 @@ def own_input_pin(o, s, cell_parts):
     return o.meta.get("rail") == s.meta.get("bus") and o.meta.get("ref") in (cell_parts.get(s.meta.get("cell")) or ())
 
 
-def _questions(ledger, dcp):
+def _questions(ledger, dcp, buses=None):
     """The ledger's priors (what the commander could supply); a connector export the DC plan assumed at 1 % of
     its rating carries the push-back's fields (haslam.excite.dc.export_questions: kind, field, assumed_A, ask), and so
-    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field)."""
+    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field). buses: haslam.excite.params.
+    assumed_bus_questions, listed first."""
     ex = DC.export_questions(dcp) if dcp else {}
     ex.update(DC.assumed_load_questions(dcp) if dcp else {})
+    ex.update(buses or {})
     return [dict(dict(subject=p.subject, name=p.name, lo=p.lo, hi=p.hi, unit=p.unit, basis=p.basis),
-                 **ex.get((p.subject, p.name), {})) for p in ledger.flagged()]
+                 **ex.get((p.subject, p.name), {}))
+            for p in sorted(ledger.flagged(), key=lambda p: (p.subject, p.name) not in (buses or {}))]
+
 
 # observer kinds whose pairs keep their pickup by pads (`transfer` with dv): haslam.intent.advise's circuit what-ifs
 WHATIF_KINDS = ("victim", "supply")
