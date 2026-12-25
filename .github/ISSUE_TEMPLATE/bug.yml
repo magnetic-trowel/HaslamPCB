@@ -1,0 +1,26 @@
+name: Something broke
+description: Setup failed, a command crashed, or a result looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you ran, what you expected, and what you got. Paste the last lines of the log.
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `haslambench doctor --pipeline`
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: v0.1.0 (or commit), Ubuntu 24.04
+    validations: { required: true }
+  - type: textarea
+    id: board
+    attributes:
+      label: Board files
+      description: If you can share it, attach a zip of the .kicad_pcb, .kicad_pro and .kicad_dru. Issues are public, so leave out anything private.

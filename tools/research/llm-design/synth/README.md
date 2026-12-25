@@ -71,7 +71,7 @@ without `-v` and counted as `UNACKNOWLEDGED` on the last line, in `report.md` an
 ## What `haslamsynth build` checks, in order
 
 This is stage 3 of the board pipeline; the whole pipeline (board, pre-flight, size, layout, physics, review, fab),
-run by `scripts/pipeline.py`, is the stage table in [README Part 1](../../../../README.md#part-1-design-a-pcb).
+run by `scripts/pipeline.py`, is the stage table in [design-a-board](../../../../docs/agents/design-a-board.md#stages).
 
 1. **Brief → requirements.** `require`, `assume`, `question(blocking=...)`, `hazard(...)` records
    live in `design.py`. An unanswered blocking question marks the build "not ready for fabrication".
@@ -205,7 +205,8 @@ def build():
   part on the card (`bom.part_identity`).
 - Part cards may carry haslam facts for every part made from them, `haslam=dict(I_A=[lo, hi], I_sustained_A=typ,
   core_I_A=..., core_f_Hz=..., core: False, why=...)`; keys pass through as written (haslam's loader judges them).
-  An IC or module with no `I_A`/`I_sustained_A`/`core_I_A` gets haslam's 10 mA class-prior core
+  An IC or module with no `I_A`/`I_sustained_A`/`core_I_A` gets haslam's class-prior core: 10 mA for most ICs,
+  50 mA for an MCU or a module, more for an FPGA or a memory (`haslam.excite.sources.DYNAMIC`, `MODULE_I`)
   (`haslam_intent.supply_prior` names it; converter controllers with a `d.haslam.cell` are exempt). Only in a
   design that states haslam facts (a `d.haslam` declaration or a card's `haslam=`): one with placement relations
   only is not taken through haslam's physics.
@@ -293,11 +294,12 @@ marked `source: auto`.
 `synth/scripts/sch_to_board.py` builds the unplaced board from; `d.place.fixed(ref, x, y, rotation=, side=,
 source=)` places the parts the mechanics fix. The build writes `out/board.json` (`haslamsynth.boardgeom`), and
 `sch_to_board.py OUT_DIR` reads it by default. KiCad's frame: mm, origin at the outline's top-left, y down.
-It is written when the design uses the layout geometry (`cuts`, `slots`, `zones`, `areas`, `seed_area`) or
-`d.place.fixed`, has a hand board.json, or with `d.board(..., board_json=True)`: designs written before gave
-`d.board` coordinates from the lower-left corner, y up, and descriptive keep-outs, which board.json would mirror
-(`board_json=False` stops it). A board with only an outline and holes gets none and a `board.no_board_json` info
-saying so (set `board_json=True` once its holes are in KiCad's frame). Holes other than 3.2 mm and keep-outs
+It is written when the board has an outline and nothing else at a position, when the design uses the layout
+geometry (`cuts`, `slots`, `zones`, `areas`, `seed_area`) or `d.place.fixed`, has a hand board.json, or with
+`d.board(..., board_json=True)`: designs written before gave `d.board` coordinates from the lower-left corner, y up,
+and descriptive keep-outs, which board.json would mirror (`board_json=False` stops it). A board with an outline and
+only holes or keep-outs gets none and a `board.no_board_json` info saying so (set `board_json=True` once they are in
+KiCad's frame). Holes other than 3.2 mm and keep-outs
 without a numeric `rect` and a layer list are left out with a `board.geometry` warning (sch_to_board drills M3
 only). **Declare the ground pour**: sch_to_board pours only the `zones` given, so a board without one gets GND as
 tracks; with a converter cell or a power switch node that is a `layout.no_ground_pour` error (dcdc-50v-buck reached
@@ -507,7 +509,7 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `layout.density`, `layout.fab_minimums` | warn/info/error | courtyard area vs board area (warn above 40 % on 2 layers; a courtyard over 2.5x the body and reaching over 3 mm past it, an antenna keep-out, counts as the body: F.Fab and pads + 0.25 mm, named in the finding); board min track/clearance from the finest pitch when `BoardSpec` leaves them unset (0.127/0.15 mm at <= 0.65 mm pitch); a library footprint with holes below the minimum drill, naming a same-library variant that passes: an error below the design's `min_drill_mm`, a warning below the default when it names none (0.3 mm on 1-2 layers, 0.2 mm on 4+, JLCPCB's standard processes; KiCad's `_ThermalVias` variants have 0.2 mm) |
 | `layout.region_crosses_slot` | warning | a compass `region()` (haslam: the board's third on that side) that contains part of a slot: use `area:NAME` |
 | `place.unknown_requirement` | error | a relation's `req=` that is no `d.require` id |
-| `haslam_intent.supply_prior` | warning | ICs/modules (per part card) with no supply-draw fact: haslam gives each a 10 mA class-prior core |
+| `haslam_intent.supply_prior` | warning | ICs/modules (per part card) with no supply-draw fact: haslam gives each a class-prior core (10 mA for most ICs, 50 mA for an MCU or a module) |
 | `haslam_intent.thermal_prior` | warning | a converter controller (a `d.haslam.cell`) with no stated `theta_jb_C_W`: haslam takes a class prior |
 | `haslam_intent.fsw_prior` | warning | a commutation cell with no `f_sw_Hz` on the cell, its controller's facts or haslam's part table: haslam takes a 1 MHz prior |
 | `layout.fab_profile` | error/info | a board `min_track_mm`/`min_clearance_mm` below the fab profile's limit (error); the profile in use (info) |
