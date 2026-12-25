@@ -164,8 +164,12 @@ def _class_rule_nodes(widths, clearances, copper, lname=lambda l: l):
         if clearances:
             c = clearances[l]
             cb = clearances[base] if base is not None else None
+            same = [v is not None and cb is not None and cb[i] is not None and abs(v - cb[i]) < 1e-9
+                    for i, v in enumerate(c)]
             for v, kind, i in ((c[0], None, 0), (c[1], "wire_via", 1), (c[2], "via_via", 2)):
-                if v is None or (cb is not None and cb[i] is not None and abs(v - cb[i]) < 1e-9):
+                # a layer's own clearance without a type outranks the typed ones of every layer (the fork's
+                # ClassPairRule.specificity), so a layer that states it states its vias' clearances too
+                if v is None or (same[i] and (kind is None or c[0] is None or same[0])):
                     continue
                 r.append(["clearance", _um(v)] + ([["type", kind]] if kind else []))
         return r

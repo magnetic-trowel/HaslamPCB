@@ -134,6 +134,26 @@ def test_dsn_class_width_on_freerouting_grid():
     assert nodes[1][2] == ["rule", ["width", "152.2"]]
 
 
+def test_a_layers_own_track_clearance_keeps_its_via_clearances():
+    """The fork applies a class pair's rules by specificity (Network.ClassPairRule): typed on every layer, then a layer's
+    untyped one over all item types, then a layer's typed ones. In1.Cu states 0.1 mm between tracks; without its vias'
+    0.175 and 0.3 mm beside it they fell to 0.1 there."""
+    cu = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    vals = {"F.Cu": (0.15, 0.175, 0.3), "In1.Cu": (0.10, 0.175, 0.3), "In2.Cu": (0.15, 0.175, 0.3),
+            "B.Cu": (0.15, 0.2, 0.3)}
+    nodes = translate._class_rule_nodes(None, vals, cu)
+
+    def held(layer):
+        got = {}
+        for rule in (nodes[0], *(n[2] for n in nodes[1:] if n[1] == layer)):
+            for c in sorted((c for c in rule[1:] if c[0] == "clearance"), key=len):     # untyped before typed
+                kinds = [c[2][1]] if len(c) > 2 else ["wire", "wire_via", "via_via"]
+                got.update({k: float(c[1]) / 1000.0 for k in kinds})
+        return got["wire"], got["wire_via"], got["via_via"]
+    assert {l: held(l) for l in cu} == vals
+    assert [n[1] for n in nodes[1:]] == ["In1.Cu", "B.Cu"]          # a layer like the first states nothing
+
+
 def test_repair_widening_stays_inside_the_rule():
     from haslam.route import repair
     rc = RoutingClass("haslam_PCIe", ["N1"], "PCIe", {"F.Cu": 0.19079}, (0.6, 0.3),
