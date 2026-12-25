@@ -176,6 +176,65 @@ def test_no_board_json_for_a_design_without_layout_geometry(tmp_path):
     assert not out and not (tmp_path / "out" / "board.json").exists()
 
 
+def _outline_design(**kw):
+    d = Design("small")
+    d.net("GND", v=0, kind="ground")
+    d.domain("LV", ref="GND")
+    u = d.block("b").add(PartDef(mpn="X", category="ic", footprint="Package_TO_SOT_SMD:SOT-23",
+                                 pins=[PinDef("1", "G")]), ref="U1")
+    d.nets["GND"].connect(u["G"])
+    d.board(width_mm=30, height_mm=20, layers=2, **kw)
+    d.finalize()
+    return d
+
+
+def test_outline_alone_writes_board_json(tmp_path):
+    """examples/usb-led: only an outline. Width and height read the same y up or y down, and every later stage
+    (`pipeline.py board`, size, layout) takes the outline from board.json, so the build writes it."""
+    out = []
+    add = lambda c, s, m, o=(): out.append((c, s, m))                                         # noqa: E731
+    g = boardgeom.write(_outline_design(), tmp_path, tmp_path / "out", add)
+    assert g == {"outline": [30, 20], "layers": 2} and not out
+    assert json.loads((tmp_path / "out" / "board.json").read_text()) == g
+    # opted out, and a board without an outline: nothing to write
+    assert boardgeom.write(_outline_design(board_json=False), tmp_path, tmp_path / "o2", add) == {}
+    d = _outline_design()
+    d.board_spec.width_mm = None
+    assert boardgeom.write(d, tmp_path, tmp_path / "o3", add) == {}
+    assert not (tmp_path / "o2").exists() and not (tmp_path / "o3" / "board.json").exists() and not out
+
+
+L_SHAPE = [(0, 0), (30, 0), (30, 10), (15, 10), (15, 20), (0, 20)]
+
+
+@pytest.mark.parametrize("kw", [{}, dict(board_json=True), dict(zones=[{"net": "GND", "layer": "B.Cu", "rect": [1, 1, 9, 9]}])])
+@pytest.mark.parametrize("outline", [L_SHAPE, [(x + 5, y) for x, y in ((0, 0), (30, 0), (30, 20), (0, 20))],
+                                     [(0, 0), (30, 0, 0.4), (30, 20), (0, 20)]])      # an arc bulge
+def test_a_polygon_outline_is_refused_not_written_as_its_rectangle(tmp_path, kw, outline):
+    """board.json carries a W x H rectangle from the origin; d.board(outline=) overrides width and height."""
+    out = []
+    assert boardgeom.write(_outline_design(outline=outline, **kw), tmp_path, tmp_path / "out",
+                           lambda c, s, m, o=(): out.append((c, s, m))) == {}
+    assert not (tmp_path / "out" / "board.json").exists()
+    assert [(c, s) for c, s, m in out] == [("board.geometry", "warning")] and "polygon" in out[0][2]
+
+
+def test_a_polygon_that_is_a_rectangle_is_written(tmp_path):
+    g = boardgeom.write(_outline_design(outline=[(0, 0), (40, 0), (40, 25), (20, 25), (0, 25), (0, 0)]), tmp_path,
+                        tmp_path / "out", lambda *a: pytest.fail(str(a)))
+    assert g["outline"] == [40, 25]                                  # not the 30 x 20 of width_mm and height_mm
+
+
+@pytest.mark.parametrize("kw", [dict(keepouts=[{"rect": [0, 0, 5, 5], "layers": ["F.Cu"]}]),
+                                dict(holes=[Hole(5, 5, 3.2)])])
+def test_coordinates_beside_the_outline_still_need_the_frame(tmp_path, kw):
+    """A hole or a keep-out has a position, which an older design gives y up: not written, and the build says so."""
+    out = []
+    assert boardgeom.write(_outline_design(**kw), tmp_path, tmp_path / "out",
+                           lambda c, s, m, o=(): out.append((c, s, m))) == {}
+    assert [(c, s) for c, s, m in out] == [("board.no_board_json", "info")]
+
+
 def test_fixed_parts_write_board_json(tmp_path):
     """the dcdc-50v-buck test, 2026-12-05: holes and fixed connectors, no zones: `pipeline.py board` found no board.json.
     A d.place.fixed part other than a mounting hole only reaches the board through board.json: it is written."""
@@ -200,3 +259,46 @@ def test_outline_required_reaches_board_json(tmp_path):
     d.finalize()
     boardgeom.write(d, tmp_path, tmp_path / "out", lambda *a: None)
     assert json.loads((tmp_path / "out" / "board.json").read_text())["outline_required"] == "REQ-4: module size"
+
+
+def test_edge_anchored_hand_entry_agrees_with_the_design(tmp_path):
+    """F7 audit, finding 2: a hand board.json that puts a part where the design does, said as an edge, was refused
+    because the whole entries were compared."""
+    d = _design()
+    hand = {"fixed": {"U101": {"edge": "west", "along_mm": 35, "inset": 7.5, "note": "by hand"}}}
+    (tmp_path / "board.json").write_text(json.dumps(hand))
+    out = []
+    g = boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m)))
+    assert not [m for c, s, m in out if s == "error"]
+    assert g["fixed"]["U101"]["edge"] == "west"
+    hand["fixed"]["U101"]["inset"] = 9                                      # somewhere else: still refused
+    (tmp_path / "board.json").write_text(json.dumps(hand))
+    boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m)))
+    assert [m for c, s, m in out if s == "error"]
+
+
+@pytest.mark.kicad
+def test_fixed_connector_follows_a_new_outline(tmp_path):
+    from haslamsynth.kicadlib import FootprintLibs, footprint_dir
+    d = Design("edge")
+    d.net("GND", v=0, kind="ground")
+    d.domain("LV", ref="GND")
+    b = d.block("b")
+    usb = PartDef(mpn="USB", category="connector", footprint="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+                  pins=[PinDef("A1", "GND")])
+    ic = PartDef(mpn="S", category="ic", footprint="Package_TO_SOT_SMD:SOT-23", pins=[PinDef("1", "G")])
+    j1, j2, u = b.add(usb, ref="J1"), b.add(usb, ref="J2"), b.add(ic, ref="U1")
+    d.nets["GND"].connect(j1["GND"], j2["GND"], u["G"])
+    d.board(width_mm=60, height_mm=30)
+    d.place.fixed("J1", 55.5, 15, rotation=90, source="on the east edge")
+    d.place.fixed("J2", 30, 15, rotation=90, source="inside")
+    d.place.fixed("U1", 2, 15, source="sensor")
+    d.finalize()
+    out = []
+    g = boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m)),
+                        FootprintLibs(footprint_dir()))
+    f = boardgeom._resolved(dict(g, outline=[71, 36]))["fixed"]
+    assert (f["J1"]["x"], f["J1"]["y"]) == (66.5, 18)
+    assert (f["J2"]["x"], f["U1"]["x"]) == (30, 2)
+    said = [m for c, s, m in out if c == "board.fixed_edge"]
+    assert len(said) == 1 and "J2" in said[0] and "J1" not in said[0] and "U1" not in said[0]

@@ -11,7 +11,7 @@
 #   bench/scripts/setup.sh [--all] [--kicad auto|apt|container|none] [--3d] [--no-freerouting] [--no-fork]
 #                          [--venv DIR] [--dry-run]
 #
-# --all: also the whole design pipeline (README.md Part 1): haslam/.venv with haslam[dev,fast] and the haslamsynth
+# --all: also the whole design pipeline (docs/agents/design-a-board.md): haslam/.venv with haslam[dev,fast] and the haslamsynth
 # venv (tools/research/llm-design/synth/.venv, with haslam/src on its path for the rules and intent checks);
 # doctor then runs with --pipeline.
 # --dry-run: print the install commands instead of running them; env.sh is still written (tests use it).
@@ -354,7 +354,7 @@ DOC=$( . "$ENV_FILE" && "$VENV/bin/haslambench" doctor $([ "$DO_ALL" = 1 ] && ec
 printf '%s\n' "$DOC"
 echo
 echo "Activate with: source $VENV/bin/activate"
-if [ "$DO_ALL" = 1 ]; then echo "Design pipeline: README.md Part 1 (pipeline.py runs haslam/.venv and the synth venv)"; fi
+if [ "$DO_ALL" = 1 ]; then echo "Design pipeline: docs/agents/design-a-board.md (pipeline.py runs haslam/.venv and the synth venv)"; fi
 # doctor FAILs on Freerouting when it was not installed: expected with --no-freerouting (KiCad-only set-ups)
 if [ "$rc" != 0 ] && [ "$DO_FR" = 0 ] && ! grep -v '^FAIL freerouting' <<< "$DOC" | grep -q '^FAIL'; then
   echo "(doctor's freerouting FAIL is expected with --no-freerouting)"

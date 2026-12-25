@@ -66,8 +66,8 @@ def main(argv=None):
             c["why"] = sp0.why
             continue
         c["anchors"] = {n: len(v[0]) for n, v in sp0.anchors.items()}
-        c["stage_mW"] = {n: 1e3 * SI.variant_vector(m)["W.stage"] for n, m, _sp in sps}
-        c["limits"] = {n: {k: round(v, 3) for k, v in SI.variant_vector(m).items() if k.startswith("u.")} for n, m, _sp in sps}
+        c["stage_mW"] = {n: None if w is None else 1e3 * w for n, m, _sp in sps for w in [SI.variant_vector(m)["W.stage"]]}
+        c["limits"] = {n: {k: round(v, 3) for k, v in SI.variant_vector(m).items() if k.startswith("u.") and v is not None} for n, m, _sp in sps}
         c["as_placed"] = dict(module=name, feed_mW=1e3 * sp0.feed(sp0.placed), legal=bool(sp0.legal(sp0.placed) and not sp0.exact(sp0.placed)),
                               displaced_mm2=round(sp0.room(sp0.placed, "track"), 3))
         c["position"] = row(least_feed(sp0, rotations=False))

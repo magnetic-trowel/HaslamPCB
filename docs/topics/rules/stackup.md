@@ -1,7 +1,7 @@
 # Stackup selection
 
 Scope: stackup choice: Ott objectives, Hartley/Hubing prohibitions, candidate library, impedance rules of thumb, fibre weave, reference stacks, selection algorithm. Not here: return-path physics -> [si-fundamentals.md](si-fundamentals.md); fab stack limits -> [dfm-fab-limits.md](dfm-fab-limits.md); contested stripline -> [myths-and-contested.md](myths-and-contested.md).
-Keys: stackup, stack-up, layer count, plane, reference plane, Ott objectives, Hartley, S/P/G/S, G/S/G/P/S/G, 6-layer, 8-layer, microstrip, stripline, Z0, 150 ps/in, fibre weave, glass weave, 1080, 2116, 7628, JLCPCB Dk, backdrill
+Keys: stackup, stack-up, layer count, plane, reference plane, Ott objectives, Hartley, S/P/G/S, G/S/G/P/S/G, 6-layer, 8-layer, microstrip, stripline, Z0, 150 ps/in, fibre weave, glass weave, 1080, 2116, 7628, JLCPCB Dk, backdrill, unstated stackup, assumed stackup, no requirement stackup, KiCad default stackup, 1.51 mm
 Tags: [P] primary, [S] snippet, [I] inference; VR statuses as in [si-fundamentals.md](si-fundamentals.md).
 
 ## Ott stackup objectives
@@ -87,6 +87,22 @@ Source: Ott [P], annotated with Hartley; VR verified Figs. 3b, 6, 9 and 11.
   - JLCPCB Dk (4.5 2L, 4.4 7628, 4.1 3313, 4.16 2116), impedance ±10% (±5% on request), backdrill 4–32 layers ≥0.8 mm -> [dfm-fab-limits.md](dfm-fab-limits.md#jlcpcb-detail).
 - **Stubs and stackup.** Decide the stub strategy (backdrill, near-outer layers, blind/buried vias) before defining the stackup ([Telian](https://www.signalintegrityjournal.com/articles/2962-fixing-the-problem-of-stubs) [P]).
 
+## A board that states no stackup
+haslam reads such a board as the build JLCPCB makes when an order asks for none ("No requirement Stackup", 1.6 mm, 1 oz outer, 0.5 oz inner; [jlcpcb.com/impedance](https://jlcpcb.com/impedance), read 2026-12-24) [P], marked `assumed` (`haslam/src/haslam/board/stackup.py`; hazard `stackup_assumed` in the field evaluator):
+
+| Layers | Dielectrics, top to bottom (mm) | Basis |
+|---|---|---|
+| 2 | what the thickness leaves (1.51) | [P] |
+| 4 | 0.2104 (7628) / 1.065 core / 0.2104 | [P] |
+| 6 | 0.0994 (3313) / 0.55 core / 0.1088 (2116) / 0.55 core / 0.0994 | [P] |
+| 4 and 6, other thickness | same prepregs, the cores take the difference | [I] |
+| 8 and more | the 6-layer pattern repeated | [I]: the page's text gives no 8-layer build |
+
+- KiCad's own default splits the thickness evenly (0.48 mm to the first plane at 1.6 mm, 4 layers). Every loop over an inner plane then reads too tall.
+- A file can also carry that default as if stated. It counts as unstated when all dielectrics are equal at permittivity 4.5 and are either the even split of the stated thickness or of 1.6 mm, or 1.51 mm each (inner layers added to a 2-layer board; KiCad calls the 4-layer result 4.69 mm thick). Any other stackup stands.
+- Copper is judged apart. If any layer's copper differs from KiCad's 35 µm, the file's copper thicknesses all stand (`cu_source` `file`), also over default dielectrics (`source` `assumed`); the cores then give up what the extra copper takes. Copper at 35 µm on every layer over default dielectrics is unstated: 35 µm outer, 15.2 µm inner.
+- These values change physics numbers for the router and the evaluator alike: scores made before and after the change are not comparable on multilayer boards without a stated stackup.
+
 ## Stackup selection algorithm
 [I] synthesis; no primary source gives a scoring function. Ship the candidate library plus this 8-step scorer.
 1. Estimate the routing layers needed from pin density and BGA escape. If ≥6, go to 10 layers.
@@ -105,7 +121,7 @@ Source: Ott [P], annotated with Hartley; VR verified Figs. 3b, 6, 9 and 11.
 8. Field-solve the width and gap per layer, then emit per-layer net classes and per-layer delay into the KiCad 10 tuning profile.
 
 9. Store each layer's reference plane and the via spans that change reference; return-path, via-stub and crosstalk checkers consume them ([checkers-si-emi.md](checkers-si-emi.md)).
-10. Store fab stack options (cores, prepregs) as data (not researched).
+10. Store fab stack options (cores, prepregs) as data (only the default builds above so far).
 
 ## Open questions
 - **Common 6-layer (LF/G/HF/HF/P/LF).** Ott says it is acceptable with careful decoupling; Hartley says it is "even worse". The selector should be plane separation and edge rate.

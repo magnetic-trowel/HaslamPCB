@@ -165,6 +165,7 @@ class Plan:
     arc_policy: str = "arcs"                           # "arcs" or "keep45" (arc_policy)
     pad_rules: dict = field(default_factory=dict)      # info pad index -> PadRule (every pad routing may end on)
     process: str = "reflow"                            # soldering process (power_copper.process_of)
+    unheld_rules: list = field(default_factory=list)   # haslam.hazards entries: custom rules the plan does not hold
     hazards: list = field(default_factory=list)        # haslam.hazards entries the plan raises (land_enlarged_by_track)
     mask: object = field(default=None, repr=False)     # _MaskIndex: other nets' mask apertures (PadRule.mask)
 
@@ -176,6 +177,8 @@ class Plan:
 # ----------------------------------------------------------------------------- helpers
 # clearance checks a board's project may turn off (rule_severities key -> constraint type)
 IGNORABLE = {"clearance": "clearance", "hole_clearance": "hole_clearance", "copper_edge_clearance": "edge_clearance"}
+# custom rule types KiCad tests beside these and reports under their names
+PHYSICAL = {"clearance": "physical_clearance", "hole_clearance": "physical_hole_clearance"}
 # Our own limits apply only where the board's rules are silent, and each can be overridden without
 # code: a HASLAM_<NAME> text variable in the KiCad project wins over the run's opts (<name>), which win
 # over the default here.
@@ -468,11 +471,8 @@ def board_severities(board_path):
     return ((_project(board_path).get("board") or {}).get("design_settings") or {}).get("rule_severities") or {}
 
 
-def setting(name, board_path=None, opts=None):
-    """One of our own limits (DEFAULTS): the run's override (haslam.settings: --set on the command line, whichever
-    options dict reached this caller), else the project's HASLAM_<NAME> text variable, else opts[name], else the
-    default. Numbers come back as floats; a word (plane_strict_share "odd") as it is, where the default is one too
-    (a word for a numeric limit is skipped)."""
+def _stated(name, board_path=None, opts=None):
+    """(whether the run, the project or opts state the limit `name`, its value: the default where none does)."""
     from haslam.settings import notice, overrides
     run = overrides("").get(name)
     tv = (_project(board_path).get("text_variables") or {}).get("HASLAM_" + name.upper()) if board_path else None
@@ -484,18 +484,27 @@ def setting(name, board_path=None, opts=None):
         if v in (None, ""):
             continue
         try:
-            return float(v)
+            return True, float(v)
         except (TypeError, ValueError):
             if isinstance(DEFAULTS[name], str):
-                return v
-    return DEFAULTS[name]
+                return True, v
+    return False, DEFAULTS[name]
+
+
+def setting(name, board_path=None, opts=None):
+    """One of our own limits (DEFAULTS): the run's override (haslam.settings: --set on the command line, whichever
+    options dict reached this caller), else the project's HASLAM_<NAME> text variable, else opts[name], else the
+    default. Numbers come back as floats; a word (plane_strict_share "odd") as it is, where the default is one too
+    (a word for a numeric limit is skipped)."""
+    return _stated(name, board_path, opts)[1]
 
 
 def setting_env(name, board_path=None, opts=None):
-    """setting(), with env HASLAM_<NAME> where neither the project nor opts set it."""
+    """setting(), with env HASLAM_<NAME> where neither the run, the project nor opts state it. A stated value counts
+    also where it equals the default (an A/B's control states it so that no environment can make it the other arm)."""
     import os
-    v = setting(name, board_path, opts)
-    if v == DEFAULTS[name]:
+    stated, v = _stated(name, board_path, opts)
+    if not stated:
         e = os.environ.get("HASLAM_" + name.upper())
         if e not in (None, ""):
             try:
@@ -542,8 +551,11 @@ def rule_board(info, board_path, opts=None):
 
 
 def _strict_min(rb, ctype, a, b, layer):
-    c = R.strictest(rb, ctype, a, b, layer)
-    return c.min or 0.0
+    m = R.strictest(rb, ctype, a, b, layer).min or 0.0
+    ph = PHYSICAL.get(ctype)
+    if ph and ctype not in rb.ignored:
+        m = max(m, R.physical(rb, ph, a, b, layer))
+    return m
 
 
 def _severity_ignored(severities, key):
@@ -665,6 +677,14 @@ def via_notice(rep, nets=None):
 
 
 # ----------------------------------------------------------------------------- planning
+def _no_widths(what, e):
+    """Record that `what` failed, so tracks keep their net class's width: the route goes on, the report says so."""
+    from haslam.settings import notice
+    notice("current_widths_unknown", f"{what} failed ({type(e).__name__}: {e})"[:200] + ": the tracks it would have "
+           "widened for their current keep their net class's width", evidence=dict(error=type(e).__name__),
+           severity="warn")
+
+
 def current_widths(board_path, opts, copper):
     """{net: {layer: mm}}: the IPC-2221 width of width_current_margin x each net's DC-plan current (the sum of the
     current the plan injects into the net's pads), outer or inner copper by layer; {} when off or without a plan."""
@@ -676,17 +696,23 @@ def current_widths(board_path, opts, copper):
     from . import power_copper as PC
     try:
         board = load(board_path)
-    except Exception:           # noqa: BLE001 - no board model: class widths as before, never a failed route
+    except Exception as e:      # noqa: BLE001 - no board model: class widths, never a failed route
+        _no_widths("reading the board for the current of its nets", e)
         return {}
     try:
         facts = None
         try:
             from haslam.excite.beliefs import board_facts
             facts = board_facts(PC._operating(board_path), str(board_path))
-        except Exception:       # noqa: BLE001 - no facts: the plan's class priors
+        except Exception as e:  # noqa: BLE001 - no facts: the plan's class priors
+            from haslam.settings import notice
             facts = None
+            notice("operating_facts_unread", f"reading the board's operating facts failed ({type(e).__name__}: {e})"[:200]
+                   + ": track widths rest on class priors for the currents", evidence=dict(error=type(e).__name__),
+                   severity="warn")
         inj = DC.planned_injections(board, facts) or {}
-    except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+    except Exception as e:      # noqa: BLE001 - no plan: class widths, never a failed route
+        _no_widths("the DC plan of the nets' currents", e)
         inj = {}
     stated = (opts or {}).get("stage_feeds")    # held power stages state their nets' currents (haslam.stage.integrate)
     if stated:
@@ -743,13 +769,15 @@ def drop_plan(board_path, opts, copper):
         on = {t_out: tn}                # {copper thickness: rail targets on it}
         for t in set(t_cu.values()) - {t_out}:
             on[t] = rail_targets(T, poses, t)
-    except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+    except Exception as e:      # noqa: BLE001 - no plan: class widths, never a failed route
+        _no_widths("the drop and heat width of the rails", e)
         return {}, {}, [], {}
     try:
         from haslam.physics.distribution import ground_needs
         gnd = {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") == "ground"}
         gn = ground_needs(board, gnd) if gnd else {}
-    except Exception:           # noqa: BLE001 - no DC plan: grounds without a need, as before
+    except Exception as e:      # noqa: BLE001 - no DC plan: grounds without a need
+        _no_widths("the heat width of the grounds", e)
         gn = {}
     cap = PC.DEFAULTS["current_cap"]
     need = {n: min(cap, nd) for n, (_, nd) in tn.items()}
@@ -794,7 +822,8 @@ def role_nets(board_path, opts):
         from haslam.circuit.brief import build
         board = load(board_path)
         brief = build(board)
-    except Exception:           # noqa: BLE001 - no brief: class widths as before
+    except Exception as e:      # noqa: BLE001 - no brief: class widths
+        _no_widths("the circuit brief that names rails, grounds and switch nodes", e)
         return {}
     poured = {}
     if not float(setting("width_role_floor_poured", board_path, opts)):
@@ -826,6 +855,63 @@ def _width_notice(net, layer, netclass, w, w2, board_path, opts):
     notice("setting_overrides_kicad_net_class", f"net {net}: tracks planned {w2:.3g} mm wide on {layer}, wider than "
            f"its KiCad net class {netclass!r} ({w:.3g} mm), by {why}", objects=[net],
            evidence=dict(net=net, layer=layer, netclass=netclass, class_mm=w, planned_mm=w2))
+
+
+def unheld_rules(info, rb, sev=None):
+    """Hazards for the custom rules KiCad's DRC checks and the plan does not hold, or only in part: creepage;
+    physical_clearance / physical_hole_clearance within one net and inside areas (pair_clearances holds them between
+    nets); disallow of a net's vias, and of tracks or vias by an area named in the condition (KiCad's drawn rule areas
+    are obstacles). Rules that are not error severity, or whose check the project turns off, are left out."""
+    from haslam import hazards as H
+    sev, cu, nets = sev or {}, info["copper"], [n for n in info["nets"] if n]
+    checked = {"creepage": "creepage", "physical_clearance": "clearance", "physical_hole_clearance": "hole_clearance",
+               "disallow": "items_not_allowed"}
+    met = {}    # what is not held -> ([rule names], [mm], {nets})
+
+    def note(kind, rule, mm=None, on=()):
+        names, vals, ns = met.setdefault(kind, ([], [], set()))
+        names.append(rule.name or "(unnamed)")
+        vals.extend([mm] if mm is not None else [])
+        ns.update(on)
+    for rule in rb.rules:
+        if rule.source != "custom" or str(rule.severity or "error").lower() in R.NON_ERROR:
+            continue
+        area = rule.condition is not None and R.in_area(rule.condition)
+        for c in rule.constraints:
+            if c.type not in checked or _severity_ignored(sev, checked[c.type]):
+                continue
+            if c.type != "disallow":
+                if c.min:
+                    note("creepage" if c.type == "creepage" else "physical_area" if area else "physical", rule, c.min)
+            elif area and {"track", "via", "through_via"} & set(c.items):
+                note("disallow_area", rule)
+            elif {"via", "through_via"} & set(c.items):     # haslam lays through vias only
+                off = [n for n in nets if any(
+                    R.matches_item(rb, rule, "disallow", net_item(info, n, "via", l), l) for l in cu)]
+                if off:
+                    note("disallow_via", rule, on=off)
+    say = dict(
+        creepage=("warn", "safety", "creepage rules are not held by the router (it holds the clearance rules, which "
+                  "do not see a path along the board's surface)",
+                  "Read the creepage errors of the board's DRC; a clearance rule of the same size between the same nets "
+                  "is held."),
+        physical=("info", "electrical", "physical clearance rules are held between different nets only, not between "
+                  "copper of one net", "Read the clearance errors of the board's DRC."),
+        physical_area=("warn", "electrical", "physical clearance rules limited to an area are not held by the router",
+                       "Read the clearance errors of the board's DRC, or use a clearance rule for the area."),
+        disallow_area=("warn", "electrical", "rules that disallow tracks or vias in an area named in their condition are "
+                       "not held by the router", "Draw the area as a rule area that itself keeps out tracks or vias; "
+                       "the router holds those."),
+        disallow_via=("warn", "electrical", "rules that disallow vias on some nets are not held by the router",
+                      "Read the items_not_allowed errors of the board's DRC; a rule area that keeps out vias is held."))
+    out = []
+    for kind, (names, vals, ns) in met.items():
+        severity, category, text, fix = say[kind]
+        out.append(H.make(f"rule_not_held_{kind}", severity, category, f"{len(names)} custom {text}.",
+                          objects=sorted(set(names)) + sorted(ns), fix=fix,
+                          evidence=dict(rules=len(names), **({"largest_mm": max(vals)} if vals else {}),
+                                        **({"nets": len(ns)} if ns else {}))))
+    return out
 
 
 def plan(info, board_path, opts=None):
@@ -1013,6 +1099,7 @@ def plan(info, board_path, opts=None):
     p.edge_clearance = max(edge_vals) if edge_vals else s.get("edge_clearance", 0.0)
     p.notes["unsupported_functions"] = sorted(rb.unsupported)
     p.notes["rule_errors"] = list(rb.errors)
+    p.unheld_rules = unheld_rules(info, rb, sev)
     if rb.dru_rejected:
         p.notes["dru_rejected"] = rb.dru_rejected   # KiCad drops the file: no custom rules applied
 

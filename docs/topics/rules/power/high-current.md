@@ -1,17 +1,34 @@
 # High-current paths: trace and via ampacity, copper weight, busbars
 
 Scope: canonical home for trace width / IR drop, via ampacity, copper weight vs fab minimums, busbars, HC rule IDs. Not here: thermal copper sizing -> [../thermal.md](../thermal.md); fab limits -> [../dfm-fab-limits.md](../dfm-fab-limits.md).
-Keys: high current, ampacity, IPC-2221, IPC-2152, trace width, IR drop, via current, via ampacity, plating, copper weight, heavy copper, oz, busbar, press-fit, PowerBusbar, track_width, HC-01, PDN-07
+Keys: high current, ampacity, IPC-2221, IPC-2152, trace width, IR drop, via current, via ampacity, plating, copper weight, inner track width, inner ampacity, heavy copper, oz, busbar, press-fit, PowerBusbar, track_width, HC-01, PDN-07
 
 ## High-current checks to emit
 1. Per-net I_max from regulator ratings and datasheets (LLM extraction); width and via counts computed (code); KiCad `track_width` constraints per net class from I_max and copper weight.
-2. Size with IPC-2221 or IPC-2152, whichever asks for the wider track (IPC-2152 on outer layers above about 1.25 A at 10 K, 1 oz; `HASLAM_TRACK_HEAT`, [anchors-2611](../../../research/physics/anchors-2611.md#check-3-result-track-heating)), plus an explicit IR-drop check; graph-based narrowest cross-section over tracks and zones.
+2. Size with IPC-2221 or IPC-2152, whichever asks for the wider track (IPC-2152 on outer layers above about 1.25 A at 10 K, 1 oz; `HASLAM_TRACK_HEAT`, [anchors-2611](../../../research/physics/anchors-2611.md#check-3-result-track-heating)); inner tracks with IPC-2221's inner width, the wider; plus an explicit IR-drop check; graph-based narrowest cross-section over tracks and zones.
 3. Vias where current enters or leaves pads, not scattered: ≥ceil(I/I_via), default I_via from the conservative TI SLVA959 / IPC-2152 table (~0.8 A per 12 mil via); sources disagree 2.6× (log the conflict).
 4. Copper weight is a stackup decision: heavier copper raises fab minimum track/space and can break fine-pitch footprints; surface it early ([../dfm-fab-limits.md](../dfm-fab-limits.md)).
 5. Tens to hundreds of amps: press-fit busbars; the 100–200 µΩ transitions and the PCB layout around them are the limits.
 
 ## Trace width
 - IPC-2221: I = k·ΔT^0.44·A^0.725 (A in mil², k = 0.048 external, 0.024 internal). For 1 A, 10 °C, 1 oz external: A = 16.3 mil² → 11.8 mil = **0.30 mm** (VR arithmetic VERIFIED). 5 A, same conditions: **2.77 mm** [C]. Blogs quoting 20 mil are wrong.
+- **Inner tracks are sized by IPC-2221's inner width; evaluators read their rise (`heat.track`) by IPC-2152's inner fit.** IPC-2221 halves the outer current for inner layers; nobody measured that. IPC-2152 measured inner tracks and found them slightly cooler than outer ones, so the width is probably 1.4–4× wider than needed. It is kept because the narrower one is not proven for the copper haslam builds on. Source of the fit: Brooks and Adam, ["Trace Currents and Temperatures Revisited"](https://mathscinotes.com/wp-content/uploads/2016/06/pcbtempr.pdf), 2015, Table 3-1 and Appendix 6 (opened 2026-12-24): ΔT = K·I^a·W^b·Th^−1.52 per copper weight. Code: `haslam/src/haslam/physics/ipc2152.py`. Widths in mm at 10 K [C]:
+
+  | Inner copper | Law | 1 A | 3 A | 5 A |
+  |---|---|---|---|---|
+  | 35 µm | IPC-2221 inner (used) | 0.78 | 3.56 | 7.19 |
+  | 35 µm | IPC-2152 conservative chart, SMPS.us fit | 0.29 | 2.10 | 5.30 |
+  | 35 µm | IPC-2152 inner fit | 0.25 | 1.67 | 4.04 |
+  | 15.2 µm (JLCPCB's default) | IPC-2221 inner (used) | 1.80 | 8.19 | 16.6 |
+  | 15.2 µm | IPC-2152 conservative chart, SMPS.us fit | 0.66 | 4.83 | 12.2 |
+  | 15.2 µm | IPC-2152 inner fit | 0.53 | 3.92 | 9.9 |
+
+  - **2 oz: confirmed.** The paper reproduces IPC-2152's own 2 oz inner chart (Figure A-28); points read off it agree with the fit within 15 %.
+  - **1 and 0.5 oz: one pair of authors only.** Their digitized data agree with the fit within 15 % at 1 oz. At 0.5 oz the fit is up to 16 % cool on the narrowest tracks and up to 40 % hot on wide ones. The charts themselves were not seen. KiCad's calculator uses the same coefficients, so it is no second source.
+  - **Second fit, other author:** SMPS.us's fit of IPC-2152's conservative chart for inner and outer tracks ([Altium's calculator](https://resources.altium.com/p/using-ipc-2152-calculator-designing-standards)) asks for 1.1–1.3× the inner fit's width.
+  - **Heat solver, no plane, at the fit's 10 K width, 0.5–5 A:** 4.5–8.5 K on a 1.6 mm board, 6–11 K on 0.8 mm. So no margin is left on a thin board, before any neighbouring hot track. At IPC-2221's width the 0.8 mm board gives 2–5 K.
+  - A plane 0.2 mm away cools an inner track 2.4–2.7× in the solver: a model result with no measurement behind it.
+  - **To narrow the design width:** read IPC-2152's 0.5 and 1 oz inner charts (Appendix A) and its board-thickness figures, or measure a coupon with JLCPCB's 0.5 oz inner copper at 0.8 and 1.6 mm.
 - IPC-2152 is chart-based. It corrects for copper weight, board thickness and plane proximity, usually allows more current, and shows internal traces near planes are not as derated as IPC-2221 implied. A plane within about 0.5–1 mm acts as a heatsink ([semiconductor.tools](https://semiconductor.tools/blogs/07-ipc-2221-vs-ipc-2152)) [S].
 - **Wide tracks run hotter by IPC-2152 than by IPC-2221.** Brooks and Adam's fit of the IPC-2152 data, ΔT = 215.3·I²·W^−1.15·Th^−1 (mils; [PCD&F 2015](https://pcdandf.com/pcdesign/index.php/editorial/menu-features/10122-thermal-management-1506)) [P], is what KiCad's track-width calculator now uses ([source](https://gitlab.com/kicad/code/kicad/-/raw/master/common/track_width_calculations.cpp)) [P]. It has no plane, so it is the conservative case. A plane on the far side of a 63 mil board halved the rise in their test.
 
@@ -78,7 +95,7 @@ RPA §14 [I].
 
 ## Open questions
 - **SLAA896 vs SLVA959:** 2.21 A vs 0.84 A at 12 mil. SLVA959 matches the internal curve and SLAA896 the external one on the same barrel (above); neither states its assumptions.
-- **IPC-2152 chart values** were not verified (paywalled), and calculators disagree.
+- **IPC-2152 chart values** were not verified (paywalled), and calculators disagree. The 0.5 and 1 oz inner charts are the ones that matter for JLCPCB boards (Trace width, above). The cooling by a nearby plane needs a measurement: a fabricated coupon with the same inner track over and away from a plane.
 - **Not read:** copper-inlay and coin rules, and the Würth press-fit hole spec.
 - Read for the 2026-11 via and cap decisions: TI SLVA959B §3.1, KiCad `track_width_calculations.cpp` and `panel_via_size.cpp`, Brooks and Adam (PCD&F 2015; SI Journal 2019).
 

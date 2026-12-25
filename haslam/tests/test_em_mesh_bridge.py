@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslam.em.mesh: a thin track whose raster cells a fine-pitch neighbour of another net already owns stays
 connected (bridge_gaps), with its resistance."""
+import pytest
+
 from haslam.em import solve as ES
 from haslam.em.mesh import Layer, Mesh
 
@@ -43,3 +45,15 @@ def test_a_chain_end_cell_taken_by_other_copper_is_no_terminal():
     m.terminal("a1", 0, xy=(5.8, 0.05), net="A")
     net = ES.Network(m)
     assert net.comp[net.term_node["a0"]] == net.comp[net.term_node["a1"]]
+
+
+def test_a_track_cut_by_the_window_keeps_its_resistance_per_length():
+    """The bars of a track that leaves the window carried the length of the whole segment."""
+    def R(x1):
+        m = Mesh.over(0, 0, 10, 4, 0.25, [Layer("F", 0, 0.035, 1)])
+        m.paint_line(0, "S", [(1.1, 2.1), (x1, 2.1)], 0.3)
+        m.terminal("a", 0, xy=(1.1, 2.1), net="S")
+        m.terminal("b", 0, xy=(9.1, 2.1), net="S")
+        v, _ = ES.potentials(m, {"a": 1.0, "b": -1.0}, 0.0)
+        return (v["a"] - v["b"]).real
+    assert R(40.0) == pytest.approx(R(9.9), rel=0.02)

@@ -234,6 +234,50 @@ def test_placement_rotated_off_right_angles_is_not_a_foreign_change(tmp_path):
     assert tr["foreign"]["count"] == 0, tr["foreign"]
 
 
+_LABEL_EDIT = """
+import sys, pcbnew
+b = pcbnew.LoadBoard(sys.argv[1])
+bb = b.GetBoardEdgesBoundingBox()
+f = next(f for f in b.GetFootprints() if not f.IsLocked()
+         and not any(g.GetLayer() == pcbnew.Edge_Cuts for g in f.GraphicalItems()))
+r = f.Reference()
+r.SetVisible(True); r.SetLayer(pcbnew.F_SilkS)
+b.Save(sys.argv[2])
+f.SetOrientationDegrees(90)
+how = sys.argv[4]
+r.SetTextAngle(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
+r.SetPosition(bb.Centre() if how != "off" else pcbnew.VECTOR2I(bb.GetRight() + 50000000, bb.GetBottom() + 50000000))
+if how == "hide":
+    r.SetVisible(False)
+if how == "size":
+    r.SetTextSize(pcbnew.VECTOR2I(300000, 300000))
+b.Save(sys.argv[3])
+"""
+
+
+@needs_kicad
+@pytest.mark.parametrize("how,foreign", [("move", 0), ("hide", 1), ("size", 1), ("off", 1)])
+def test_a_placement_may_move_a_label_and_do_nothing_else_to_it(tmp_path, how, foreign):
+    """Score v18: a placed part's visible reference may be moved and turned, and the rebuilt board carries it there;
+    hiding it, resizing it or taking it off the board stays a foreign change."""
+    raw, inp, out, dst = (tmp_path / f"{n}.kicad_pcb" for n in ("raw", "input", "output", "dst"))
+    tools.run_ops("convert", Path(__file__).parent / "fixtures" / "redteam.kicad_pcb", raw)
+    script = tmp_path / "label.py"
+    script.write_text(_LABEL_EDIT)
+    subprocess.run([*tools.kicad_python(), str(script), str(raw), str(inp), str(out), how], check=True, capture_output=True)
+    tr = tools.run_ops("transplant-placement", out, inp, dst, inp)
+    assert tr["foreign"]["count"] == foreign, tr["foreign"]
+    at = tmp_path / "at.py"
+    at.write_text("import sys, pcbnew\n"
+                  "for p in sys.argv[1:]:\n"
+                  "    b = pcbnew.LoadBoard(p)\n"
+                  "    print(sorted((f.GetReference(), f.Reference().GetPosition().x, f.Reference().GetPosition().y,"
+                  " round(f.Reference().GetTextAngle().AsDegrees()) % 180) for f in b.GetFootprints()))\n")
+    a, b = subprocess.run([*tools.kicad_python(), str(at), str(out), str(dst)], check=True, capture_output=True,
+                          text=True).stdout.strip().splitlines()[-2:]
+    assert (a == b) == (how in ("move", "size"))
+
+
 _FP_LINES = ['(fp_line (start 1.469999 14.17) (end 2.49 14.17) (stroke (width 0.127) (type solid)) (layer "Cmts.User") (uuid "a1"))',
              '(fp_line (start 1.47 16.17) (end 2.49 16.17) (stroke (width 0.127) (type solid)) (layer "Cmts.User") (uuid "a2"))',
              '(fp_circle (center 0 0) (end 0.5 0) (stroke (width 0.1) (type solid)) (layer "F.SilkS") (uuid "a3"))']

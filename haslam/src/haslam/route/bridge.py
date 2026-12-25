@@ -24,9 +24,10 @@ so a run that is killed still leaves its best board. Returns a JSON-able report.
 """
 from haslam import settings as _settings
 from haslam import budget as _budget
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import contextlib
 import json
+import math
 import os
 import shutil
 import tempfile
@@ -34,6 +35,7 @@ import time
 from pathlib import Path
 
 from haslam.board import pcbnew_io
+from haslam.proc import publish
 
 from . import constraints, drc, freerouting, specctra, stepcache, tracemaker, translate
 
@@ -249,7 +251,10 @@ def _add_soft(opts, board_path, locked, report, log):
     log(f"soft copper: {len(soft)} locked items the last mile may rip under the physics guard")
 
 
-def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None, log=_log):
+def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None, log=_log, task_input=None):
+    """Route `input_path` into `output_path`; returns the report. `task_input`: the board the task gave, when
+    `input_path` already carries copper an earlier stage of ours wrote: the diagnosis (haslam.route.blocked) calls
+    only the task's own copper the input's. None: `input_path` is that board."""
     t0 = clock_now()
     fork = stepcache.fork_context(input_path, seed, time_s, opts)   # HASLAM_STEP_CACHE: fork points
     opts = _settings.merge("bridge", DEFAULT_OPTS, opts)
@@ -281,7 +286,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             keep = _budget.keep_wall(finish_wall_need(input_path, fin_need, _budget.mark()))
 
     def left():
-        return time_s - (clock_now() - t0)
+        # (a run that starts on an already infinite clock has no time: inf - inf is nan, which no comparison stops)
+        return -1.0 if t0 == math.inf else time_s - (clock_now() - t0)
 
     first = opts.get("first_router") or "freerouting"
     if first not in ("freerouting", "tracemaker", "tracemaker-only"):
@@ -296,7 +302,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 seed=seed, bin_spec=opts.get("tracemaker"), log=log, clock=opts.get("tm_clock") or "wall")
             if not tm["ok"]:
                 raise RuntimeError(f"TraceMaker wrote no board (rc {tm['rc']}{', killed' if tm['killed'] else ''})")
-            shutil.copy2(out, output_path)
+            publish(out, output_path)
             report["status"] = "routed"
             return report
         # 1-2: export and plan
@@ -385,6 +391,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             log(f"fat pins: {report['fat_pins']}")
         report["permuted"] = translate.permute(tree, seed)
         report["plan"] = plan_summary(p)
+        report.setdefault("hazards", []).extend(p.unheld_rules)
         dsn = wd / "board.dsn"
         specctra.write(tree, dsn)
         translate.write_rules(p, dsn)
@@ -424,13 +431,13 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             tm["router_share_s"] = round(budget, 1)
             from .critical_write import routing
             if tm["ok"]:
-                shutil.copy2(out, output_path)
+                publish(out, output_path)
                 report["status"] = "routed"
             else:
                 # as a Freerouting run without a session: the input goes on unrouted, and the
                 # repair rounds and the last mile route what they can
                 log(f"tracemaker wrote no board (rc {tm['rc']}): the repair rounds start from the input")
-                shutil.copy2(input_path, output_path)
+                publish(input_path, output_path)
                 report["status"] = "no_session"
             routed = routing(output_path)
         else:
@@ -461,7 +468,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             # nothing from the router (a board too big for one pass in the time: polarfire SoM,
             # every attempt): the input goes on unrouted, and the repair rounds and the last
             # mile route what they can, instead of ending the attempt with no board
-            shutil.copy2(input_path, output_path)
+            publish(input_path, output_path)
             from .critical_write import routing
             routed = routing(output_path)
             report["status"] = "no_session"
@@ -510,8 +517,11 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         r0 = repair.round0_need(n_pads)
         if opts.get("repair") and _budget.room() >= r0:
             # the loop's round 0 (the DRC every later stage reuses) gets its own need even when routing used the time
-            report["repair"] = repair.loop(input_path, output_path, wd, p, info, opts,
-                                           deadline=max(t0 + time_s - tv_s - esc_s, clock_now() + r0), log=log)
+            # (where routing also spent the wall time kept for finish, budget.lend opens it for that DRC, which finish
+            # starts from too; the deadline is then finite, and the loop's later steps see the spent keep and stop)
+            with _budget.lend(repair.round0_wall_s(output_path)):
+                until = max(t0 + time_s - tv_s - esc_s, clock_now() + r0)
+            report["repair"] = repair.loop(input_path, output_path, wd, p, info, opts, deadline=until, log=log)
             final_rep = report["repair"].pop("_report", None)
             report.setdefault("hazards", []).extend(report["repair"].pop("hazards", None) or [])
             if hl is not None and hl.get("_ko") and final_rep and left() > 30 \
@@ -548,16 +558,17 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             if opts.get("blocked") and final_rep and opens:
                 from . import blocked as _blocked
                 need = _blocked.need_s(n_pads, opens)
-                diag = finish_time(need, left(), _budget.room())
+                diag = finish_time(need, left(), min(_budget.room(), _budget.kept_room()))
                 report["blocked_budget"] = dict(need_s=round(need, 1), given_s=round(diag, 1))
                 if diag > 0:
-                    report["blocked"] = diagnose(output_path, input_path, original_input, info, p, final_rep, sev, wd,
+                    report["blocked"] = diagnose(output_path, input_path, task_input or original_input, info, p, final_rep, sev, wd,
                                                  deadline=clock_now() + diag, log=log, opts=opts)
                     report.setdefault("hazards", []).extend(report["blocked"].get("hazards") or [])
         elif opts.get("drc", True) and left() > 20:
             staged = drc.stage_board(output_path, input_path, wd / "drc")
             rep = drc.run(staged, wd / "drc" / "drc.json", timeout=max(10, left() - 5))
             report["drc"] = drc.summary(rep)
+        report.setdefault("hazards", []).extend(no_verdict(report, opts, _budget.room(), r0))
         if hl is not None and hl.get("guards") and output_path.exists():
             # the keep-outs guided the routing only; the output never carries them (the pours stay)
             from . import critical_write as W
@@ -676,6 +687,23 @@ def routing_cut(time_s, need_s, room_s):
     return max(0.0, time_s + need_s - room_s) if room_s >= need_s else 0.0
 
 
+def no_verdict(report, opts, room_s, need_s):
+    """[hazard] when the repair stage was asked for and ended without a KiCad DRC of the board it hands on: no repair
+    round and no last mile ran, and what the report says of the board's errors and open connections is not checked."""
+    if not opts.get("repair") or (report.get("repair") or {}).get("final"):
+        return []
+    from haslam import hazards as H
+    err = next((r["drc_error"] for r in (report.get("repair") or {}).get("rounds") or [] if r.get("drc_error")), None)
+    why = f"its first KiCad DRC failed: {err}" if err else \
+        f"{room_s:.0f} s to the run's wall limit, {need_s:.0f} s needed for its first KiCad DRC"
+    return [H.make("repair_not_run", "warn", "data",
+                   f"The repair rounds and the last mile did not run ({why}): the board is as the router left it, its DRC "
+                   f"errors not repaired and its open connections not retried.", objects=["repair"],
+                   evidence=dict(reason=why),
+                   fix="Run python -m haslam.route.cli lastmile on the board, or route it again on a less loaded host or "
+                       "with a later hard deadline.")]
+
+
 def finish_time(need_s, left_s, room_s):
     """finish's budget: its own `need_s`, or what routing left (`left_s`) when that is more, within `room_s`."""
     return min(max(need_s, left_s), room_s)
@@ -721,7 +749,7 @@ def finish_hook(output_path, project_board, workdir, parts, time_s, base_report=
             objects=["finish"], fix="Report the board; it is handed back as routed, without rule D tails, taut "
                                     "arcs or power copper.")])
     if rep.get("kept"):
-        Path(output_path).write_text((wd / "out.kicad_pcb").read_text(encoding="utf-8"), encoding="utf-8")
+        publish(wd / "out.kicad_pcb", output_path)
     for k in ("journal", "gate_rounds"):
         rep.pop(k, None)
     shutil.rmtree(wd / "work", ignore_errors=True)
@@ -729,7 +757,8 @@ def finish_hook(output_path, project_board, workdir, parts, time_s, base_report=
 
 
 def diagnose(output_path, input_path, original_input, info, plan, drc_report, sev, wd, deadline, log=_log, opts=None):
-    """haslam.route.blocked on the final board: what makes each open connection impossible."""
+    """haslam.route.blocked on the final board: what makes each open connection impossible. `original_input`: the
+    board the task gave; its tracks and vias are the input's copper, every other one is ours."""
     from haslam.board.kicad_file import load
     from . import blocked
     try:
@@ -746,7 +775,11 @@ def diagnose(output_path, input_path, original_input, info, plan, drc_report, se
         return out
     except Exception as e:  # noqa: BLE001 - a diagnosis never costs the routed board
         log(f"blocked: diagnosis failed: {type(e).__name__}: {e}")
-        return dict(error=f"{type(e).__name__}: {e}")
+        from haslam import hazards as H
+        return dict(error=f"{type(e).__name__}: {e}", hazards=[H.make(
+            "diagnosis_failed", "warn", "data", "The diagnosis of the open connections failed and was skipped: "
+            f"{type(e).__name__}: {e}"[:300], objects=["blocked"], fix="Read an open connection as open for a reason "
+                                                                       "not known, not as congestion.")])
 
 
 def last_mile_only(input_path, board_path, output_path, time_s=120.0, seed=0, workdir=None, opts=None, log=print):
@@ -769,7 +802,7 @@ def last_mile_only(input_path, board_path, output_path, time_s=120.0, seed=0, wo
     report = dict(input=str(input_path), board=str(board_path), seed=seed, budget_s=time_s, mode="last mile only")
     deadline = t0 + time_s - 5
     try:
-        shutil.copy2(board_path, output_path)
+        publish(board_path, output_path)
         info = pcbnew_io.export_dsn(input_path, wd / "kicad.dsn")
         opts["severities"] = severities(input_path)
         opts["seed"] = seed
@@ -787,7 +820,7 @@ def last_mile_only(input_path, board_path, output_path, time_s=120.0, seed=0, wo
         # soft copper (haslam.em.pnr's) on the board as it stands: the last mile's last tier may rip it
         _add_soft(opts, board_path, [r["uuid"] for r in routing(board_path) if r.get("locked")], report, log)
         staged = drc.stage_board(output_path, input_path, wd / "start")
-        rep = drc.run(staged, wd / "start" / "drc.json", timeout=max(10, deadline - clock_now()))
+        rep = drc.run(staged, wd / "start" / "drc.json", timeout=max(10, time_left(deadline)))
         if hotloop.active(hotloop.settings(input_path, opts)):
             # the keep-outs, with the corridors of the cell pins this board leaves open
             cz = hotloop.last_mile_crit_zones(input_path, board_path, info, wd / "hotloop", opts, log=log,
