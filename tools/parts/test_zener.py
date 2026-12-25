@@ -16,6 +16,8 @@ import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from haslam.parts import zener
 
+import partgen_zener
+
 NGSPICE = os.environ.get('NGSPICE') or shutil.which('ngspice')
 RECORDS = [partlib.load(p) for p in sorted((partlib.ROOT/'zener').glob('*.json'))]
 get = lambda mpn:next(r for r in RECORDS if r['mpn']==mpn)
@@ -129,6 +131,20 @@ class Records(unittest.TestCase):
 
 
 @unittest.skipUnless(NGSPICE,'ngspice is not installed')
+class Licence(unittest.TestCase):
+    """onsemi's models are marked as licensed software: linked, never read."""
+    def test_no_record_holds_a_value_of_a_model(self):
+        for r in RECORDS:
+            self.assertFalse([k for part in ('params','curves') for k,v in r.get(part,{}).items() if v.get('method')=='model' or 'model' in k],r['mpn'])
+            self.assertFalse([s for s in r['sources'] if s['kind']=='model'],r['mpn'])
+
+    def test_the_generator_runs_no_model(self):
+        source = Path(partgen_zener.__file__).read_text(encoding='utf-8')
+        self.assertNotIn("method='model'",source)
+        self.assertNotIn('NGSPICE',source)
+        self.assertNotIn("kind='model'",source)
+
+
 class Spice(unittest.TestCase):
     def test_nominal_voltage_at_the_test_current(self):
         got = volts(RECORDS,lambda r:r['params']['vz_at_mA']['typ'])
