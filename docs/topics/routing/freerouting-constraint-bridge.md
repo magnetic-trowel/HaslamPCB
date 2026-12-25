@@ -4,22 +4,22 @@ Scope: mechanism reference for `haslam.route` bridge: rule port, constraint cove
 Keys: haslam.route, bridge, rule port, rules.py, EvalRules, effective constraints, haslam.route.effective, constraints.py, translate.py, routing class, haslam_<netclass>, class_class matrix, pin clearance class, HASLAM_OBSTACLES, neck_width_um, min_trace_width_um, automatic_neckdown, fanout.enabled, insertFanoutMicroNeckdown, plane cost, planes=cost, pad_shapes outside, snap_wiring, plane nets, type fix, representatives, starved_thermal, min_resolved_spokes, GRACE_PERIOD, settings precedence
 
 **Results** ([C])
-1. KiCad's Specctra export carries net-class widths and clearances, outline, pads, zones; it drops custom rules, local overrides, hole, edge and solder-mask clearances, thermal reliefs and net-carrying copper graphics. Freerouting 2.5.0 also narrows tracks on its own. With the built-in adapter, all 88 error-level DRC violations on splits A+B were translation losses.
+1. KiCad's Specctra export carries net-class widths and clearances, outline, pads, zones; it drops custom rules, local overrides, hole, edge and solder-mask clearances, thermal reliefs and net-carrying copper graphics. Freerouting 2.5.0 also narrows tracks on its own.
 2. `haslam.route` resolves KiCad's DRC rules itself: a port of KiCad's rule engine agreeing with KiCad on 90,633 of 90,633 checks on the 17 corpus boards with a `.kicad_dru`. It writes the result into the DSN as Freerouting's own constructs (net classes, class-to-class clearance matrix, typed via clearances, pin and keepout clearance classes, pins).
 3. What Freerouting cannot hold is enforced after import: KiCad DRC on the result, a deterministic repair loop (widen narrow tracks, draw thermal spokes, split planes, rip up and re-route), then the last mile (exactly checked grid joins). A board replaces the output only when better and with no more errors.
-4. A+B (k=1, 600 s): errors 88 → 0, clean passes 0.455 → 0.606. With last mile, k=3: cp1 0.909, cpk 0.970, 0 errors ([results](../../../bench/results/2026-10-24-last-mile-ab-57487e6.md)). Restart portfolio: 99/99 clean attempts ([results](../../../bench/results/2026-10-24-portfolio-ab-0465818.md)).
+4. A+B (k=1, 600 s): errors 88 → 0, clean passes 0.455 → 0.606. Later stages → [last mile and restarts](last-mile-and-restarts.md).
 5. The same rules are exposed per net and layer (`haslam.route.effective`), so routers drawing copper themselves (`haslam.route.critical`) enforce identical numbers.
 
 ### Pipeline
 
 `python -m haslam.route.cli route IN OUT --seed N --time S` ([bridge.py](../../../haslam/src/haslam/route/bridge.py)):
-0. Optional stages before the plan: hot-loop stage (`haslam.route.hotloop`, off), plane and ball-grid escapes (`lastmile.plane_escapes`, `haslam.route.escape`, on) → [routing stages](routing-stages.md#2-the-stages).
+0. Before the plan: feasibility gate (CLI only, `haslam.feasibility.gate`; an unbuildable board stops here), hot-loop stage (`haslam.route.hotloop`, off), inner reference planes (`haslam.route.ref_planes.pre_route`, on), plane and ball-grid escapes (`lastmile.plane_escapes`, `haslam.route.escape`, on) → [routing stages](routing-stages.md#2-the-stages).
 1. Export: KiCad (SWIG, [pcbnew_bridge.py](../../../haslam/src/haslam/board/kicad_scripts/pcbnew_bridge.py)) writes the DSN plus what it leaves out (pads with real copper per layer, holes, local clearances, mask expansion, zone connection, copper graphics, mask openings, edges, rule areas); KiCad's engine is probed on a track and a via of every net on every layer.
 2. Plan: [constraints.py](../../../haslam/src/haslam/route/constraints.py) computes each requirement with the rule port ([rules.py](../../../haslam/src/haslam/route/rules.py)); [translate.py](../../../haslam/src/haslam/route/translate.py) writes it into the DSN.
 3. Route: Freerouting runs isolated, every relied-on setting passed explicitly, deadline inside the budget ([freerouting.py](../../../haslam/src/haslam/route/freerouting.py)).
 4. Import: session fixed up (placement stripped, net names quoted, via sizes restored), imported by KiCad.
 5. Repair: [repair.py](../../../haslam/src/haslam/route/repair.py) runs KiCad DRC with zones refilled, as the scorer does, and repairs what it finds → [repair loop](../../research/routing/haslam-repair-loop.md).
-6. Diagnose what stays open (`haslam.route.blocked`, on), then finish (`haslam.route.finish`; on in the CLI, off for library callers of `bridge.route`) → [routing stages § 7](routing-stages.md#7-as-built-haslamroutefinish-haslamroutejournal-where-the-code-differs).
+6. Thermal vias under hot parts (`haslam.route.thermal_vias`, with operating facts), diagnose what stays open (`haslam.route.blocked`, on), then finish (`haslam.route.finish`; on in the CLI, off for library callers of `bridge.route`) → [routing stages § 7](routing-stages.md#7-as-built-haslamroutefinish-haslamroutejournal-where-the-code-differs).
 
 ### Effective constraints
 
@@ -37,7 +37,7 @@ Class = routing class: nets with the same net class, diff-pair membership, width
 
 | KiCad constraint | Into Freerouting as | After import |
 |---|---|---|
-| Track width min/opt/max (board, net class, custom rules per layer) | Class width per layer = opt clamped into [min, max]; `automatic_neckdown=false` (true with `--neckdown`, and on a board with a class ≥ 1.4× its narrowest class, opt `power_boards`, which also sets the fork's `autorouter.start_necked=false`), `fanout.enabled=false`; `neck_width_um` = largest min, or the narrowest class width if no rule sets one (only when some class is wider); `min_trace_width_um` = largest min (the fork's floor for every neck-down) | Narrower tracks widened in place when clearances allow, else ripped |
+| Track width min/opt/max (board, net class, custom rules per layer) | Class width per layer = opt clamped into [min, max]; `automatic_neckdown=false` (true only with `--neckdown`), `fanout.enabled=false`; nets with a planned current (`constraints.current_nets`, opt `power_boards`, on) get `autorouter.current_net_widths_um`, a width need per net in the fork: they never start necked, neck only at pins and retry at the need before the neck; rails the placer's distribution term prices are planned as wide as their drop budget needs (`width_drop` 1: routed rail drop ×0.35, failing rail nets 53 → 19 on 71 boards, pdist-pd4); `neck_width_um` = largest min, or the narrowest class width if no rule sets one (only when some class is wider); `min_trace_width_um` = largest min (the fork's floor for every neck-down) | Narrower tracks widened in place when clearances allow, else ripped |
 | Copper clearance (board, net class, custom rules on both items, pad/footprint overrides) | `class_class` matrix per layer for every class pair: strictest of the representative pair, a coupled and an uncoupled member pair | Rip-up and re-route |
 | Pad clearance and pad shape | Clearance class per pin, per class and layer, read against a track or via of another net of the class, incl. the excess of real copper beyond the one DSN shape; with `pad_shapes="outside"`, polygon pins containing the pad | As above |
 | Via diameter, hole size, annular width | One via padstack per class, D ≥ d + 2·annulus, named in whole µm | — |
@@ -46,7 +46,7 @@ Class = routing class: nets with the same net class, diff-pair membership, width
 | Copper-to-edge (board, custom rules by item type; Edge.Cuts, Margin, footprint edges, slotted NPTH) | Outline: `copper_to_edge_clearance_um` (track value); a via-only band where vias need more; cut-outs and stray edges as keepouts in class `haslam_edge` | — |
 | Solder-mask aperture (expansion + mask-to-copper; tented vias) | Pin classes on outer layers, unless `solder_mask_bridge` is ignored or the pad allows bridges | — |
 | Solder-mask openings drawn as graphics (exposed copper) | Keepouts on their outer copper layer at mask-to-copper clearance, unless they cover a pad | — |
-| Rule areas (no tracks / no vias) | `keepout` / `via_keepout` on their layers | — |
+| Rule areas (no tracks / no vias) | `keepout` / `via_keepout` on their layers; tracks-only areas as board-level `wire_keepout` (since 2026-12-17) | — |
 | Copper graphics and texts, no net | Keepouts in their clearance class | — |
 | Copper graphics with a net | Pins of that net, centred inside the copper | — |
 | Diff-pair gap (min) | Raises the pair's track-track clearance | Max gap, uncoupled length: not enforced |
@@ -60,7 +60,7 @@ Plumbing [P]: KiCad names DSN layers by user names ("GND" for In1.Cu), bridged b
 
 ### Freerouting build
 
-The bridge runs the Freerouting build it is told to: `HASLAM_BRIDGE_FREEROUTING`, else the build pinned in `$HASLAM_HOME/haslam-freerouting.pin` (`tools/research/routing/install_freerouting_fork.sh REF --pin` writes it), else `HASLAM_FREEROUTING`; with none it stops with an error. It never takes the newest install: that once made experiment wrappers every run's router. Production is the magnetic-trowel fork (control ref in `bench/freerouting.ref`). haslambench's `freerouting` adapter runs `HASLAM_FREEROUTING`, else the same pin (`haslambench.tools.freerouting_cmd`): there is no stock default, and upstream 2.5.0 runs only when named. The fork adds `router.min_trace_width_um`, a floor under every neck-down (pad necks, fanout micro-neckdown, neck-width retries) [P: magnetic-trowel/freerouting#2]; older builds log it as unknown and ignore it.
+The bridge runs the Freerouting build it is told to: `HASLAM_BRIDGE_FREEROUTING`, else the build pinned in `$HASLAM_HOME/haslam-freerouting.pin` (`tools/research/routing/install_freerouting_fork.sh REF --pin` writes it), else `HASLAM_FREEROUTING`; with none it stops with an error. Production is the magnetic-trowel fork (control ref in `bench/freerouting.ref`; 2f6c369 on 2026-12-25). On boards over 1,000 pads the bridge raises the start rip-up cost from 100 to 200 (`ripup_cost_big`, `ripup_big_pads`: opens ×0.950 [0.903, 0.989], fr-ripup-ab6). haslambench's `freerouting` adapter runs `HASLAM_FREEROUTING`, else the same pin (`haslambench.tools.freerouting_cmd`): there is no stock default, and upstream 2.5.0 runs only when named. The fork adds `router.min_trace_width_um`, a floor under every neck-down (pad necks, fanout micro-neckdown, neck-width retries) [P: magnetic-trowel/freerouting#2]; older builds log it as unknown and ignore it.
 
 ### Freerouting 2.5.0 behaviour the translation relies on
 
@@ -81,7 +81,6 @@ All [P] in the v2.5.0 source.
 | Plane nets | A net with a conduction area covering ≥ 30% of the board is routed as a plane net: items already touching any of its areas are skipped (`DsnFile`, `BatchAutorouter.getAutorouteItems`); a split plane is never re-joined unless island pieces are left out of the DSN | Repair replaces planes by fill pieces |
 | Fixed wiring | `(type fix)` → `SYSTEM_FIXED`: never moved, never written to the session (`SesWriter.writeNet`); KiCad's import re-adds its own locked objects | — |
 | Determinism | Deterministic: open items routed in DSN creation order | `--seed N > 0` permutes component, placement and net order; every repair round uses a new order |
-| Hosts | Every JVM grows toward its heap cap (`HASLAM_FR_XMX`); runs take host-wide slots; slot wait counts against the deadline | → [last mile and restarts § Hosts](last-mile-and-restarts.md#hosts) |
 | Deadline | Job clock starts after JVM start and DSN load; at `job_timeout` the watchdog asks the router to stop and waits up to 30 s (`GRACE_PERIOD`) before writing; `save_intermediate_stages` writes nothing headless (no listener); a process killed earlier is lost | Kill only after grace period and write; no session → one quick pass (`-mp 1`); else output = unrouted input |
 | Settings precedence | Defaults < `freerouting.json` < DSN < SES < rules < env `FREEROUTING__*` < CLI | Private `--user_data_path`, scrubbed environment per run |
 
@@ -89,7 +88,7 @@ All [P] in the v2.5.0 source.
 
 Each requirement is evaluated on a representative net of each class [C]:
 - A pad's own net never stands in for a class's tracks; otherwise `A.Net != B.Net` rules never match (oasis +18V pads got 0.15 mm instead of 0.2 mm; Freerouting routed 30 µm inside the rule). Fix changes pin clearances on 5 of 17 boards with a `.kicad_dru`.
-- A coupled diff pair never stands in for its two classes: KiCad gives nets named `X+`/`X−` the diff-pair gap as clearance (implicit "diff pair" rule). On bms-c1, /BAT− and /BAT+ represented Default_2 × HV, so the pair got 0.25 mm; Freerouting laid /BAT− 0.28 mm from a /PACK+ via where KiCad wants HV's 0.3 mm. Each class pair now also evaluates one coupled and one uncoupled member pair, keeping the strictest; `effective.clearance` keeps a net's complement out of its class's value. Changed 2 of 112 boards, all upward.
+- A coupled diff pair never stands in for its two classes: KiCad gives nets named `X+`/`X−` the diff-pair gap as clearance (implicit "diff pair" rule). On bms-c1, /BAT− and /BAT+ represented Default_2 × HV, so the pair got 0.25 mm; Freerouting laid /BAT− 0.28 mm from a /PACK+ via where KiCad wants HV's 0.3 mm. Each class pair now also evaluates one coupled and one uncoupled member pair, keeping the strictest; `effective.clearance` keeps a net's complement out of its class's value.
 
 ### KiCad behaviour the repair relies on
 
@@ -100,7 +99,7 @@ All [P] in KiCad 10.0.
 
 ### Measured effect
 
-Splits A+B (33 boards), k=1, 600 s per board, one shared 4-core host, two boards at a time, KiCad 10.0.7, Freerouting 2.5.0; scored by `haslambench` [C: `haslambench report`, `tools/research/routing/drc_rule_census.py`]. Doc-only result (no results file).
+Splits A+B (33 boards), k=1, 600 s per board, KiCad 10.0.7, Freerouting 2.5.0; scored by `haslambench` [C: `haslambench report`, `tools/research/routing/drc_rule_census.py`]. Before the last mile, the fork and the current defaults; no results file.
 
 | | built-in adapter | bridge, fanout off | bridge, fanout on the first route |
 |---|---|---|---|
@@ -108,28 +107,29 @@ Splits A+B (33 boards), k=1, 600 s per board, one shared 4-core host, two boards
 | completion | 0.896 | 0.955 | 0.956 |
 | DRC errors (all boards) | 88 | 0 | 7 (one board) |
 | missing connections | 87 | 39 | 35 |
-| wire length / human | 0.898 | 0.929 | 0.908 |
-| wall time per board (mean) | 13.5 s | 125 s | 118 s |
 
 - Built-in adapter's 88 errors: `track_width` 46 (Freerouting's narrowing), `clearance` 23 (custom and board-minimum clearances absent from the DSN), `copper_edge_clearance` 14, `starved_thermal` 5.
-- Bridge's 39 missing connections: 26 Freerouting found no path for, 13 zone islands; the last mile now closes both kinds.
 - Repair-round keep/stop rules and stop reasons → [repair loop](../../research/routing/haslam-repair-loop.md). Freerouting reports its own stop (`autorouter_stop`: COMPLETED, STAGNATION, TIMED_OUT); at 10× budgets it was never the clock ([10x sweep](../../../bench/results/2026-10-25-crit-v6-10x-1ef5bf1.md)).
 
 ### Using the bridge
 
 - Route through the bridge: `haslam.route.cli route` as general router and placement probe (`--probe-command`); keep the CLI stable; attempts get seeds 0..k−1 (a seed is a different item order).
-- Share the rules: any router drawing copper takes numbers from `haslam.route.effective` (`track_width`, `via`, `clearance`, `pad_clearance`, `edge_clearance`, `same_net_via_pitch` per net and layer); pre-routes enter as locked tracks and vias; pours that must stay intact are zones named `haslam-crit:…`.
-- Keep fanout off: stock 2.5.0 narrows below the minimum with it on; the neck-width retry recovers the needed cases (completion 0.955 fanout off vs 0.956 fanout on first route only). `--fanout-first` stays available; repair rounds then re-route the narrowed tracks without fanout.
-- Score only with KiCad DRC on the imported board ([drc-report-and-repair-loop](../kicad/drc-report-and-repair-loop.md)); Freerouting's own score counts a split plane as connected.
+- Pre-routes enter as locked tracks and vias; pours that must stay intact are zones named `haslam-crit:…`.
+- Keep fanout off: stock 2.5.0 narrows below the minimum with it on; the neck-width retry recovers the needed cases (completion 0.955 fanout off vs 0.956 fanout on first route only). On the fork, which floors every neck-down, `--fanout` is undecided: opens ×0.961 [0.900, 1.027] ([settings sweep](../../research/routing/freerouting-settings-2611.md)).
+
+## Known gaps (audit 2026-12-24; fixes on open `audit/router-*` branches)
+
+- Custom clearance rules between two named nets (`A.NetName == 'X' && B.NetName == 'Y'`) can miss the class matrix: on one board 55 of 2,556 net pairs were routed at 0.15 mm where the rule asks 0.6 mm. KiCad's DRC still reports them.
+- `physical_clearance`, `physical_hole_clearance`, `creepage` and `disallow via` rules never reach the router, and no notice says so.
+- A layer rule can overwrite the via clearances inside the fork.
+- A setting stated at its default value loses to an environment variable (`constraints.setting`).
+- With the wall-clock reserve for finishing already spent, some stages see an infinite clock and stop at once.
 
 ## Open questions
 
 - Rules Freerouting cannot route by: diff pairs routed as two nets (gap minimum holds; gap maximum and uncoupled length do not); length, skew, via-count rules only reported.
 - Same-net hole-to-hole: Freerouting has no same-net clearance; caught only by repair.
-- Unjoined planes: Freerouting sees a plane as one area, so zone islands stay open for it; the last mile joins them.
 - Unreproduced clearance error: a Freerouting track 0.19 mm from a 0.3 mm HV custom-polygon pad on bms-c1 with correct DSN shape and pin class → [last mile and restarts](last-mile-and-restarts.md#open-questions).
-- Fork patch flooring micro-neckdown at the class minimum would allow fanout without narrowing: on hold.
-- Big boards: DRC with refill takes minutes on the largest boards, once per repair round; the bridge bounds it by its own budget; for the scorer raise `HASLAM_DRC_TIMEOUT`.
 - Locked zones that are not `haslam-crit:` stay planes other nets may cross (as in KiCad): 36 locked zones on 8 of the 112 route tasks, all human pours.
 
 ## Sources

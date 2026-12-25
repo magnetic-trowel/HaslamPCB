@@ -29,7 +29,7 @@ Keys: via minimization, CVM, topological via minimization, layer assignment, max
 ## Vias in haslam
 
 [I]
-Status at HEAD (2026-12-03): not built: no per-class via cost or K_v knob, no `via_limit` / `layer_pref` relation, no via-density report. Built: plane-layer trace cost (`planes="cost"`, `plane_cost` 4×, `plane_strict_share`) in the bridge ([plane layers](freerouting-constraint-bridge.md#freerouting-250-behaviour-the-translation-relies-on)); vias per lane in the bus scorecard (`haslam.bus.scorecard`, report-only).
+Status at HEAD (2026-12-25): not built: no per-class via cost or K_v knob, no `via_limit` / `layer_pref` relation, no via-density report. Built: plane-layer trace cost (`planes="cost"`, `plane_cost` 4×, `plane_strict_share`) in the bridge ([plane layers](freerouting-constraint-bridge.md#freerouting-250-behaviour-the-translation-relies-on)); vias per lane in the bus scorecard (`haslam.bus.scorecard`, report-only); which inner layers become reference planes (`haslam.route.ref_planes`, [routing stages](routing-stages.md#2-the-stages)). Handing Freerouting the human's layer per net is undecided and dropped: opens −11.7 % [−25.9, +4.8] on 26 boards ([dead ends](../../research/dead-ends-2611d.md)).
 - Expose via cost, layer directions and a via-vs-length knob (K_v) per net class; the LLM sets via technology and layer budget from stackup/fab constraints.
 - Negotiation-based layer assignment in the in-house router; topology-first planning for critical groups → [topological](topological-routing.md).
 - Report via density per dm² (Luzin thresholds), vias per net, reference-plane changes without stitching vias, not just total vias.
