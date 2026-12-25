@@ -291,7 +291,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
     """The DC plan from the brief (rails, sources, cells), the circuit model's ground set and the AC
     ledger P ({source name: {param: Param}}) for the cells' operating points."""
     from haslam.route.critical_modules import Ctx
-    from haslam.route.critical_rails import load_current, source_rating
+    from haslam.route.critical_rails import load_current, source_rating, source_rating_basis
     ctx = Ctx(None, None, brief, board)
     pl = Plan()
     nets = brief.get("nets") or {}
@@ -448,6 +448,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if pi is not None and pi.hi > 0:
                 pl.feeds[r]["I_hi"] = float(pi.hi + sum(p.hi for p in tops))
                 pl.feeds[r]["rating_assumed"] = any(p.source == "prior" for p in [pi] + tops)
+                pl.feeds[r]["rating_basis"] = f"the top of its cell's assumed current range: {pi.basis}"
             if others:
                 pl.notes.append(f"{r}: fed by {len(others) + 1} cells; its DC flow is taken through {cell['id']} alone")
             # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the
@@ -660,11 +661,16 @@ def plan(board, brief, bd, P, srcs, intent=None):
         if f["kind"] != "cell":
             f["rating"] = source_rating(ctx, uuid_of.get(f["ref"]), r, {})
             f["rating_assumed"] = f["rating"] is not None
+            f["rating_basis"] = source_rating_basis(ctx, uuid_of.get(f["ref"]))
     # a rail fed through a series part whose winding or resistance is in the circuit (a choke, a bead, a shunt, a fuse)
     joins = {frozenset((e.pa, e.pb)) for e in bd.circuit.elems if e.kind in LUMP_HEAT_KINDS}
-    for f in pl.feeds.values():
+    for r, f in pl.feeds.items():
         if f["kind"] == "linear":
             f["conducts"] = any(frozenset((a, b_)) in joins for a in f.get("inp") or [] for b_ in f.get("out") or [])
+            if f["conducts"]:
+                # the resistance between the two rails: every part of the circuit that joins them, side by side
+                f["R_ohm"] = 1 / sum(1 / max(float(e.z(1.0).real), 1e-6) for e in bd.circuit.elems
+                                     if e.kind in DC_KINDS and {e.a, e.b} == {r, f["rin"]})
     feeders = {f["ref"] for f in pl.feeds.values()}
 
     def consumer(ref):
@@ -1064,7 +1070,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
     pl.grounds = grounds
     pl.volts = {r: volts(r) for r in rails}
     pl.volts.update({n: volts(n) or pl.volts.get(r) for n, r in extra_v.items()})
-    _note_over_rating(pl, _typical(pl, srcs, P))
+    _note_limits(pl, _typical(pl, srcs, P))
     _offboard(pl, bd, P, cells, {ref for ref in pads if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector"})
     return pl
 
@@ -1324,33 +1330,66 @@ def _rail_totals(pl, cv, loads):
     return tot
 
 
-def _note_over_rating(pl, cv):
-    """Say where the loads the facts state exceed what a feed was assumed to deliver: one of the two is wrong."""
+def _passes(pl, r):
+    """The most current (A) the series part that feeds rail r can carry: its input rail's whole voltage across its
+    resistance. None for any other feed."""
+    f = pl.feeds[r]
+    v = (getattr(pl, "volts", None) or {}).get(f.get("rin"))
+    return abs(v) / f["R_ohm"] if f.get("R_ohm") and v else None
+
+
+def _note_limits(pl, cv):
+    """Say where the loads and what a feed can deliver contradict each other, and what was done about it."""
     stated = _stated(pl)
-    for r, a in sorted(_rail_totals(pl, cv, [ld for ld in pl.loads if ld["key"] in stated]).items()):
-        f = pl.feeds[r]
-        R = f.get("rating") or _cell_cap(pl, r, cv)
-        if f.get("rating_assumed") and R and a > R * (1 + EPS):
-            pl.notes.append(f"{r}: the loads the facts state draw {a:.3g} A; {f['ref']} was assumed to deliver at most {R:.3g} A "
-                            f"(no record of its rating): the stated loads stand; check that {f['ref']} carries them")
+    said, every = (_rail_totals(pl, cv, x) for x in ([ld for ld in pl.loads if ld["key"] in stated], pl.loads))
+    for r, a in sorted(every.items()):
+        f, s = pl.feeds[r], said.get(r, 0.0)
+        R, P = f.get("rating") or _cell_cap(pl, r, cv), _passes(pl, r)
+        more = f", the assumed ones keep at most {P:.3g} A" if P and a > s * (1 + EPS) else ""
+        kept = "; the loads it does not state keep their assumed current" if a > s * (1 + EPS) else ""
+        if f.get("rating_assumed") and R and s > R * (1 + EPS):
+            pl.notes.append(f"{r}: the loads the facts state draw {s:.3g} A; {f['ref']} was assumed to deliver at most {R:.3g} A "
+                            f"({f.get('rating_basis')}): the stated loads stand and that limit is dropped{kept}; check that {f['ref']} "
+                            f"carries them")
+        if P and a > P * (1 + EPS):
+            v, by = abs(pl.volts[f["rin"]]), f"{f['ref']} ({f['R_ohm']:.4g} ohm) from {f['rin']}'s"
+            pl.notes.append(f"{r}: the loads the facts state draw {s:.3g} A, a drop of {s * f['R_ohm']:.3g} V across {by} {v:g} V: they "
+                            f"contradict each other; the stated loads stand{more}. Check the current, {f['ref']}'s value and what feeds {r}"
+                            if s > P * (1 + EPS) else
+                            f"{r}: {by} {v:g} V passes at most {P:.3g} A; the loads that are assumed on it, {a - s:.3g} A, are cut to "
+                            f"{P - s:.3g} A. State them (parts.<ref>.I_A)")
 
 
 def load_currents(pl, cv):
     """Each load's current at one corner: its own parameter, scaled down where a rail on its chain would
-    carry more than its feed delivers (a source's rating, a cell's top operating current: it current-limits). An
-    assumed rating (the feed's `rating_assumed`) scales only the loads that are assumed too: the facts' stand."""
+    carry more than its feed delivers (a source's rating, a cell's top operating current: it current-limits).
+
+    A rating that is only assumed (the feed's `rating_assumed`) cuts the assumed loads to what the stated ones leave of it.
+    Stated loads above it refute it: the part evidently delivers more than was assumed, and a consumer on the board is
+    better evidence than a class value, so it cuts nothing (_note_limits says so).
+    A series part cannot carry more than its input rail's voltage across its resistance (_passes). That cuts the assumed
+    loads too; a stated load above it is a contradiction in the facts, and then the assumed ones together keep at most
+    that current."""
     stated = _stated(pl)
     xs = [cv.get(ld["key"], 0.0) for ld in pl.loads]
     tot = _rail_totals(pl, cv, pl.loads)
-    cap = {r: pl.feeds[r].get("rating") or _cell_cap(pl, r, cv) for r in tot}
+    said = _rail_totals(pl, cv, [ld for ld in pl.loads if ld["key"] in stated])
+    share = {}                  # {rail: (stated loads' factor, assumed loads' factor)}
+    for r, a in tot.items():
+        R, P, s = pl.feeds[r].get("rating") or _cell_cap(pl, r, cv), _passes(pl, r), said.get(r, 0.0)
+        ks = ka = 1.0
+        if R and a > R:
+            if not pl.feeds[r].get("rating_assumed"):
+                ks = ka = R / a
+            elif s < R:
+                ka = (R - s) / (a - s)
+        if P and a > P and a > s:
+            ka = min(ka, (P - s if s < P else P) / (a - s))
+        share[r] = (ks, ka)
     out = []
     for ld, x in zip(pl.loads, xs):
-        k = 1.0
-        for r in _chain(pl, ld["rail"]) + (_chain(pl, ld["ret"]) if ld.get("ret") else []):
-            R = cap.get(r)
-            if R and tot.get(r, 0.0) > R and not (pl.feeds[r].get("rating_assumed") and ld["key"] in stated):
-                k = min(k, R / tot[r])
-        out.append(x * k)
+        rails = _chain(pl, ld["rail"]) + (_chain(pl, ld["ret"]) if ld.get("ret") else [])
+        out.append(x * min((share[r][ld["key"] not in stated] for r in rails if r in share), default=1.0))
     return out
 
 

@@ -238,7 +238,7 @@ def test_feeds_that_feed_each_other_are_broken_at_the_link_the_pins_deny(tmp_pat
     pl, _, _, _ = _plan(b, intent)
     assert pl.feeds["PCM_AVDD"]["ref"] == "U2" and pl.feeds["PCM_AVDD"]["rin"] == "AMP_VDD"
     assert pl.feeds["AMP_VDD"] == dict(kind="external", ref="J1", out=["J1.1"], gnd=["J1.2"], rating=pl.feeds["AMP_VDD"].get("rating"),
-                                        rating_assumed=True)
+                                        rating_assumed=True, rating_basis=pl.feeds["AMP_VDD"]["rating_basis"])
     assert any("cycle" in n for n in pl.notes)
 
 

@@ -72,17 +72,96 @@ def test_an_assumed_rating_never_cuts_a_stated_load(tmp_path):
     _, pl, cv = DC._nominal_plan(b, intent, None)
     assert pl.feeds["OUT"]["rating"] == 1.0 and pl.feeds["OUT"]["rating_assumed"]
     assert DC.load_currents(pl, cv) == [1.5] and DC.injections(pl, cv, solve=True)["J1.1"] == pytest.approx(1.5)
-    assert any("1.5 A" in n and "L1 was assumed to deliver at most 1 A" in n for n in pl.notes)
+    assert any("1.5 A" in n and "L1 was assumed to deliver at most 1 A" in n and "nothing about it is on the board" in n for n in pl.notes)
 
 
-def test_an_assumed_rating_still_bounds_the_loads_that_are_assumed(tmp_path):
-    """A second, unstated load on the rail keeps the share the rating leaves it; a rating that is known bounds every load."""
+def test_the_note_says_which_number_is_printed_and_which_factor_is_assumed(tmp_path):
+    _, b, intent = _series(tmp_path, "L1", "10uH 0.5A", L_LIB)
+    _, pl, _ = DC._nominal_plan(b, intent, None)
+    assert any("at most 0.3 A" in n and "0.6 x the 0.5 A in its value '10uH 0.5A'" in n and "the factor 0.6 is assumed" in n for n in pl.notes)
+
+
+@pytest.mark.parametrize("stated, assumed, want", [(0.8, 0.1, 0.1), (0.8, 1.2, 0.2), (1.5, 1.2, 1.2)])
+def test_assumed_loads_get_what_the_stated_ones_leave_of_an_assumed_rating(tmp_path, stated, assumed, want):
+    """L1 is assumed to deliver 1 A. Stated loads above that refute it, and then it cuts nothing: the consumer nobody
+    stated a current for exists, the 1 A is a class value."""
     _, b, intent = _series(tmp_path, "L1", "10uH", L_LIB)
+    intent["parts"]["J2"]["I_A"] = stated
     _, pl, cv = DC._nominal_plan(b, intent, None)
     pl.loads.append(dict(pl.loads[0], ref="J3", key=("dc:J3", "I_A")))
-    pl.params.append(DC.Param("dc:J3", "I_A", 1.2, 1.2, 1.2, "A", "prior", "test"))
-    cv = {**cv, ("dc:J3", "I_A"): 1.2}
-    assert DC.load_currents(pl, cv) == pytest.approx([0.8, 1.2 * 1.0 / 2.0])
-    pl.feeds["OUT"]["rating_assumed"] = False
-    assert DC.load_currents(pl, cv) == pytest.approx([0.8 / 2.0, 1.2 / 2.0])
-    assert not any("assumed to deliver" in n for n in pl.notes)
+    pl.params.append(DC.Param("dc:J3", "I_A", assumed, assumed, assumed, "A", "prior", "test"))
+    cv = {**cv, ("dc:J3", "I_A"): assumed}
+    assert DC.load_currents(pl, cv) == pytest.approx([stated, want])
+    pl.feeds["OUT"]["rating_assumed"] = False                   # a rating that is known bounds every load
+    k = min(1.0, 1.0 / (stated + assumed))
+    assert DC.load_currents(pl, cv) == pytest.approx([stated * k, assumed * k])
+
+
+def test_a_series_part_passes_at_most_its_input_rails_voltage_over_its_resistance(tmp_path):
+    """1 kohm from 5 V: an assumed 30 mA export read 0.9 W in it, a 30 V drop. Nothing passes more than 5 mA."""
+    p, b, intent = _series(tmp_path, "R1", "1k", R_LIB)
+    del intent["parts"]
+    _, pl, cv = DC._nominal_plan(b, intent, None)
+    assert cv[pl.loads[0]["key"]] == pytest.approx(0.03) and DC.load_currents(pl, cv) == pytest.approx([0.005])
+    assert any("R1 (1000 ohm) from VIN's 5 V passes at most 0.005 A" in n and "cut to 0.005 A" in n for n in pl.notes)
+    r = EV.evaluate(str(p), b=b, pitch=0.5, fills={}, n_corners=2, drc=False, cells=False, scope="losses", log=lambda m: None, intent=intent)
+    assert r["part_power_W"]["R1"] == pytest.approx(0.025, rel=0.01)
+    # stated: the facts contradict each other, and the note says so
+    _, pl, cv = DC._nominal_plan(b, dict(intent, parts={"J2": {"I_A": 0.03}}), None)
+    assert DC.load_currents(pl, cv) == [0.03]
+    assert any("a drop of 30 V across R1 (1000 ohm) from VIN's 5 V" in n and "contradict" in n for n in pl.notes)
+
+
+def _two(tmp_path, parts, nets, segs, intent, jacks=(("J1", 5, "VIN"), ("J2", 35, "OUT"))):
+    """Jacks and two-pin parts [(ref, value, lib, x, y, net a, net b)] with their tracks [(from, to, net)]."""
+    names = ["GND"] + nets
+    pad = lambda n, x, y, net: _pad(n, x, y, names.index(net) + 1, net, pt="passive")      # noqa: E731
+    fps = [_fp(r, "Conn_01x02", HDR, x, 10, [pad("1", 0, 0, net), pad("2", 0, 4, "GND")], k + 1) for k, (r, x, net) in enumerate(jacks)]
+    fps += [_fp(r, v, lib, x, y, [pad("1", -1.5, 0, a), pad("2", 1.5, 0, c)], len(jacks) + k + 1) for k, (r, v, lib, x, y, a, c) in enumerate(parts)]
+    xs = [x for _, x, _ in jacks]
+    p = _board(tmp_path, names, fps, [_seg((min(xs), 14), (max(xs), 14), 2.0, 1)] + [_seg(a, c, 1.0, names.index(n) + 1) for a, c, n in segs])
+    r = EV.evaluate(str(p), b=kicad_file.load(p, rules=False), pitch=0.5, fills={}, n_corners=2, drc=False, cells=False, scope="losses",
+                    log=lambda m: None, intent=intent)
+    seen = [(o["scope"]["part"], o["values"][0]) for o in r["observations"] if o["id"] == "loss.part"]
+    assert len(seen) == len(dict(seen))                         # each part's loss is observed once
+    return r["part_power_W"], dict(seen), r
+
+
+def _v(source, **kw):
+    return dict(V_V=5.0, source=source, **kw)
+
+
+def test_two_parts_in_series_each_lose_their_own(tmp_path):
+    got, seen, _ = _two(tmp_path, [("R1", "0.1", R_LIB, 13, 10, "VIN", "MID"), ("FB1", "600R@100MHz", FB_LIB, 25, 10, "MID", "OUT")],
+                        ["VIN", "MID", "OUT"], [((5, 10), (11.5, 10), "VIN"), ((14.5, 10), (23.5, 10), "MID"), ((26.5, 10), (35, 10), "OUT")],
+                        {"nets": {"VIN": _v("J1", kind="external"), "MID": _v("R1", **{"from": "VIN"}), "OUT": _v("FB1", **{"from": "MID"})},
+                         "parts": {"J2": {"I_A": 0.8}}})
+    assert got["R1"] == pytest.approx(0.064, rel=0.01) and got["FB1"] == pytest.approx(0.64 * 0.05, rel=0.01)
+    assert seen == pytest.approx({k: got[k] for k in ("R1", "FB1")}, rel=1e-3)
+
+
+def test_two_parts_side_by_side_share_the_current_by_their_conductance(tmp_path):
+    got, seen, _ = _two(tmp_path, [("R1", "0.1", R_LIB, 20, 10, "VIN", "OUT"), ("R2", "0.3", R_LIB, 20, 5, "VIN", "OUT")], ["VIN", "OUT"],
+                        [((5, 10), (18.5, 10), "VIN"), ((18.5, 10), (18.5, 5), "VIN"), ((21.5, 10), (35, 10), "OUT"), ((21.5, 10), (21.5, 5), "OUT")],
+                        {"nets": {"VIN": _v("J1", kind="external"), "OUT": _v("R1", **{"from": "VIN"})}, "parts": {"J2": {"I_A": 0.8}}})
+    # 0.6 A and 0.2 A but for R2's longer copper
+    assert got["R1"] == pytest.approx(0.036, rel=0.03) and got["R2"] == pytest.approx(0.012, rel=0.05) and set(seen) == {"R1", "R2"}
+
+
+def test_a_part_between_two_sources_carries_only_what_their_copper_leaves(tmp_path):
+    """Each rail has its own source, so the plan sends nothing through R1; the solve finds only the millivolts between them."""
+    got, seen, _ = _two(tmp_path, [("R1", "0.1", R_LIB, 15, 10, "VIN", "OUT")], ["VIN", "OUT"], [((5, 10), (13.5, 10), "VIN"), ((16.5, 10), (30, 10), "OUT")],
+                        {"nets": {"VIN": _v("J1", kind="external"), "OUT": _v("J4", kind="external")}, "parts": {"J2": {"I_A": 0.8}}},
+                        (("J1", 5, "VIN"), ("J2", 25, "OUT"), ("J4", 30, "OUT")))
+    assert got.get("R1", 0.0) < 1e-4 and seen.get("R1", 0.0) == pytest.approx(got.get("R1", 0.0), abs=1e-6)
+
+
+@pytest.mark.parametrize("out", [5.0, 4.8])
+def test_a_fuses_loss_is_its_resistance_once_and_its_class_value_is_in_the_ledger(tmp_path, out):
+    """Also with 4.8 V stated behind it: no regulator's 0.2 V x 0.8 A on top."""
+    got, seen, r = _two(tmp_path, [("F1", "2A", "Fuse:Fuse_1206_3216Metric", 20, 10, "VIN", "OUT")], ["VIN", "OUT"],
+                        [((5, 10), (18.5, 10), "VIN"), ((21.5, 10), (35, 10), "OUT")],
+                        {"nets": {"VIN": _v("J1", kind="external"), "OUT": dict(_v("F1", **{"from": "VIN"}), V_V=out)}, "parts": {"J2": {"I_A": 0.8}}})
+    assert got["F1"] == pytest.approx(0.064, rel=0.01) and seen["F1"] == pytest.approx(0.064, rel=0.01)
+    row = [p for p in r["ledger"] if p["subject"] == "heat:F1" and p["name"] == "R_dc_ohm"]
+    assert len(row) == 1 and row[0]["typ"] == 0.1 and row[0]["source"] == "prior" and "one class value" in row[0]["basis"]
