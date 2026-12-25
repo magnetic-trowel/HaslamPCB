@@ -174,6 +174,22 @@ def fetch_pdf(cands, client=None, log=print, refresh=False):
     return None, None, None
 
 
+def doubts(text, mpn=""):
+    """[why a fetched PDF's text may not be the English datasheet of `mpn`]: a parts shop's copy is sometimes the maker's
+    Chinese edition (its equations and section titles then do not survive text extraction) or another document altogether
+    (an ISO certificate). Empty text says nothing: a scanned drawing has none."""
+    out = []
+    if not text.strip():
+        return out
+    cjk, words = len(re.findall(r"[\u4e00-\u9fff]", text)), len(re.findall(r"[A-Za-z]{2,}", text))
+    if cjk > words:
+        out.append(f"mostly Chinese text ({cjk} Chinese characters, {words} Latin words)")
+    base = (_numeric_prefixes(re.sub(r"#.*", "", mpn.upper())) or [""])[0]
+    if base and re.sub(r"[^A-Z0-9]", "", base) not in re.sub(r"[^A-Z0-9]", "", text.upper()):
+        out.append(f"the text never names {base}")
+    return out
+
+
 POPPLER_TIMEOUT = 120  # s per poppler call: a hostile or broken PDF must not hang the command
 
 
@@ -327,6 +343,8 @@ def run(query, design=None, out=None, pages=None, url=None, pdf=None, refresh=Fa
     text = txt_path.read_text(errors="replace") if txt_path.exists() else ""
     if text:        # the agent is told to read this file: say on its first line whose words follow (pages unchanged)
         txt_path.write_text(f"{FILE_NOTE}\n{text}")
+    for why in doubts(text, info.get("mpn") or ""):
+        log(f"  CHECK: {why}; it may not be the datasheet you want (--url URL gives another copy)")
     secs = section_pages(text) if text else {}
     npages = text.count("\f") or None
     meta = dict(query=query, mpn=info.get("mpn"), lcsc=info.get("lcsc"), maker=info.get("maker"),

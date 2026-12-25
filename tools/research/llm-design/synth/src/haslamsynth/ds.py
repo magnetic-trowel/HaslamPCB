@@ -5,9 +5,10 @@
 `haslamsynth ds SOURCE [--grep REGEX] [--section "Absolute Maximum"] [--design designs/<slug>/design.py]`
 
 SOURCE is a URL, an MPN, an LCSC code (C92489) or, with --design, a reference or MPN of that design (its card's
-`datasheet=`). An MPN or code without a usable vendor URL goes to the JLC/LCSC parts search, whose record carries the
-LCSC-hosted PDF (brief-to-board G15: vendor sites often refuse scripts; LCSC serves the same PDF). A download that is
-not a PDF (an HTML landing page) falls back the same way.
+`datasheet=`). An MPN or code goes to the maker's own URL first and then to the JLC/LCSC record's PDF, as in `datasheet`
+(`datasheet.candidates`): LCSC's copy of a TI part was TI's Chinese edition, and its copy of an inductor an ISO
+certificate. A download that is not a PDF (an HTML landing page), or whose text is mostly Chinese or never names the part
+(`datasheet.doubts`), falls back to the next source; when no source is better, the first one is used and the note says so.
 
 Downloads go through `haslamsynth.fetch` (URL rule, throttle, cache, remembered refusals), like `datasheet`.
 The cache is `$HASLAMSYNTH_DS_CACHE` (default `~/.cache/haslamsynth/ds`): `<name>-<hash>.pdf` and `.txt`. Page
@@ -57,17 +58,8 @@ def _fetch(url, dest, hops=1, client=None):
     raise ValueError(f"{url} did not return a PDF ({len(data)} bytes, starts {data[:15]!r}) nor link one")
 
 
-def _lcsc_pdf(query):
-    """(LCSC datasheet URL, what matched) for an MPN or LCSC code, from the JLC parts search, else (None, None)."""
-    from . import jlc
-    rows = [r for r in jlc.search(query) if r.get("datasheet")]
-    exact = [r for r in rows if query in (r["lcsc"], r["model"])]
-    pick = (exact or rows or [None])[0]
-    return (pick["datasheet"], one_line(f"{pick['lcsc']} {pick['model']}")) if pick else (None, None)
-
-
 def resolve_source(source, design=None):
-    """[(url, note)] to try in order for SOURCE (see the module doc)."""
+    """([(url, note)] to try in order for SOURCE, the MPN its text should name or ""); see the module doc."""
     tries = []
     mpn = source
     if design is not None:
@@ -80,18 +72,18 @@ def resolve_source(source, design=None):
                 mpn = code or p.defn.mpn or source
                 break
     if _is_url(source):
-        tries.append((source, "URL"))
-        return tries
-    url, what = _lcsc_pdf(mpn)
-    if url:
-        tries.append((url, f"LCSC datasheet of {what}"))
-    return tries
+        return tries + [(source, "URL")], ""
+    info = datasheet.lookup(mpn)
+    what = one_line(f"{info['lcsc']} {info['mpn']}".strip())
+    tries += [(u, f"{label} datasheet of {what}") for label, u in datasheet.candidates(info) if u not in [t[0] for t in tries]]
+    return tries, info["mpn"]
 
 
 def fetch(source, design=None, log=print):
     """(pdf path, txt path, note) for SOURCE, downloading and converting once."""
-    errors = []
-    for url, note in resolve_source(source, design):
+    errors, doubtful = [], []
+    tries, mpn = resolve_source(source, design)
+    for url, note in tries:
         stem = datasheet.safe_stem(Path(url.split("?")[0]).stem)[:40]
         base = cache_dir() / f"{stem}-{hashlib.sha1(url.encode()).hexdigest()[:10]}"
         pdf, txt = base.with_suffix(".pdf"), base.with_suffix(".txt")
@@ -101,10 +93,16 @@ def fetch(source, design=None, log=print):
             err = None if txt.exists() else datasheet.pdftotext(pdf, txt)
             if err:
                 raise RuntimeError(err)
-            return pdf, txt, f"{note}: {url}"
+            why = datasheet.doubts(txt.read_text(errors="replace"), mpn)
+            if not why:
+                return pdf, txt, f"{note}: {url}"
+            doubtful.append((pdf, txt, f"{note}: {url} (CHECK: {'; '.join(why)})"))
+            log(f"  {note}: {'; '.join(why)}; trying the next source")
         except Exception as e:  # noqa: BLE001 - try the next source; all failures are reported
             errors.append(f"{note} {url}: {type(e).__name__}: {e}")
             log(f"  {note} failed ({type(e).__name__}); trying the next source")
+    if doubtful:
+        return doubtful[0]
     hint = " (a vendor page that is not a PDF: give the MPN or LCSC code instead, which uses LCSC's copy)" \
         if _is_url(source) else ""
     raise SystemExit("no datasheet found for " + source + hint + (":\n  " + "\n  ".join(errors) if errors else

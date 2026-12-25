@@ -48,3 +48,50 @@ def test_viewer_page_links_the_pdf(tmp_path):
     assert len(sent) == 2                                     # through the gentle client; http:// links are not taken
     ds._fetch("https://www.lcsc.com/datasheet/x_C1.pdf", dest, client=c)
     assert len(sent) == 2                                     # and from its cache the second time
+
+
+def _copies(monkeypatch, tmp_path, text):
+    """ds.fetch with the parts search and the network replaced: text maps a URL to what pdftotext makes of its PDF."""
+    monkeypatch.setenv("HASLAMSYNTH_DS_CACHE", str(tmp_path / "ds"))
+    monkeypatch.setattr(ds.datasheet, "lookup", lambda q, client=None: dict(
+        mpn=q, lcsc="C1", maker="TI" if q.startswith("LMR") else "Sunlord", url="https://www.lcsc.com/datasheet/x_C1.pdf"))
+    asked = []
+
+    def fetch_(url, dest, hops=1, client=None):
+        asked.append(url)
+        if url not in text:
+            raise ValueError("did not return a PDF")
+        dest.write_text(url)
+        return url
+    monkeypatch.setattr(ds, "_fetch", fetch_)
+    monkeypatch.setattr(ds.datasheet, "pdftotext", lambda pdf, txt: txt.write_text(text[pdf.read_text()]) and None)
+    return asked
+
+
+LCSC = "https://www.lcsc.com/datasheet/x_C1.pdf"
+MAKER = "https://www.ti.com/lit/ds/symlink/lmr38020.pdf"
+CHINESE = "LMR38020 " + "同步降压转换器" * 20
+
+
+def test_an_mpn_is_read_from_the_makers_copy_before_lcscs(monkeypatch, tmp_path):
+    """LCSC's copy of the LMR38020 is TI's Chinese edition; `ds` took it without asking the maker (three design runs)."""
+    asked = _copies(monkeypatch, tmp_path, {LCSC: CHINESE, MAKER: "LMR38020 4.2-V to 80-V synchronous buck"})
+    note = ds.fetch("LMR38020SDDAR", log=lambda *a: None)[2]
+    assert asked == [MAKER] and note.endswith(MAKER)
+
+
+def test_a_chinese_copy_is_used_only_when_nothing_better_answers_and_says_so(monkeypatch, tmp_path):
+    _copies(monkeypatch, tmp_path, {LCSC: CHINESE})
+    note = ds.fetch("LMR38020SDDAR", log=lambda *a: None)[2]
+    assert LCSC in note and "mostly Chinese" in note
+
+
+def test_a_document_that_never_names_the_part_is_flagged(monkeypatch, tmp_path):
+    """LCSC's file for an inductor was the maker's ISO certificate."""
+    _copies(monkeypatch, tmp_path, {LCSC: "Certificate of Registration\nQuality Management System"})
+    assert "never names SWPA8040" in ds.fetch("SWPA8040S150MT", log=lambda *a: None)[2]
+
+
+def test_doubts_are_none_for_an_english_datasheet_or_a_scan():
+    from haslamsynth.datasheet import doubts
+    assert doubts("SWPA 8040S series power inductors 顺络", "SWPA8040S150MT") == [] and doubts(" \f", "X1") == []
