@@ -104,7 +104,7 @@ def strata(data, csv_path, sizes, arms):
     """The stage-2 readings of the blocks every arm finished."""
     rows = list(csv.DictReader(open(csv_path)))
     done = [b for b in sorted({r["block"] for r in rows})
-            if all((a, s) in data.get(r["row"], {}) for r in rows if r["block"] == b for a, s in arms)]
+            if arms and all((a, s) in data.get(r["row"], {}) for r in rows if r["block"] == b for a, s in arms)]
     use = [(r["row"], r["stratum"]) for r in rows if r["block"] in done]
     print(f"whole blocks: {done}; rows F {sum(s == 'F' for _, s in use)}, C {sum(s == 'C' for _, s in use)}")
     if not use:
