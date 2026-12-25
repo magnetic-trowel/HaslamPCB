@@ -33,7 +33,7 @@ KiCad's `DRC_ENGINE` is not exposed to Python, so the bridge ports `EvalRules`:
 
 ### Constraint coverage
 
-Class = routing class: nets with the same net class, diff-pair membership, width and via limits and answers to net-specific custom rules share one; named `haslam_<netclass>`, never Freerouting's default class.
+Class = routing class: nets with the same net class, diff-pair membership, width and via limits and answers to net-specific custom rules share one, and no custom rule that names two nets or classes, or one side only on some layers, tells two members apart (`route/rule_groups.py`); named `haslam_<netclass>`, never Freerouting's default class.
 
 | KiCad constraint | Into Freerouting as | After import |
 |---|---|---|
