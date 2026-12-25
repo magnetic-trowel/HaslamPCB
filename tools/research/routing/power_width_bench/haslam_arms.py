@@ -24,6 +24,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+from haslam.route.drc import kicad_cli  # KiCad's CLI, also through HASLAM_KICAD_WRAP (a container KiCad)
 
 WIDE = 1.2
 
@@ -218,7 +219,7 @@ def rails_first(a):
 # ----------------------------------------------------------------------------- rewiden
 def kicad_drc(pcb, out_json):
     """(errors by type, unconnected) of KiCad's DRC on pcb (zones refilled in memory, board unchanged)."""
-    r = subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-all", "--refill-zones",
+    r = subprocess.run([*kicad_cli(), "pcb", "drc", "--format", "json", "--severity-all", "--refill-zones",
                         "-o", str(out_json), str(pcb)], capture_output=True, text=True)
     d = json.loads(Path(out_json).read_text())
     err = Counter(v["type"] for v in d.get("violations", []) if v.get("severity") == "error")

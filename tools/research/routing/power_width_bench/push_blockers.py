@@ -35,6 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import run_arm  # noqa: E402
+from haslam.route.drc import kicad_cli  # KiCad's CLI, also through HASLAM_KICAD_WRAP (a container KiCad)
 
 REACH, TOL = 1.0, 0.05
 
@@ -105,7 +106,7 @@ def score(pcb, src_dir, stem):
     for ext in ("kicad_pro", "kicad_dru"):
         shutil.copy(src_dir / f"{stem}.{ext}", pcb.with_suffix(f".{ext}"))
     drc = pcb.with_suffix(".drc.json")
-    subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-all", "--refill-zones",
+    subprocess.run([*kicad_cli(), "pcb", "drc", "--format", "json", "--severity-all", "--refill-zones",
                     "-o", str(drc), str(pcb)], capture_output=True, text=True)
     s = run_arm.drc_summary(json.loads(drc.read_text()))
     nets, _ = run_arm.width_measures(pcb)
