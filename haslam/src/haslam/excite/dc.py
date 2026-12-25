@@ -33,6 +33,9 @@ EXPORT_SHARE of its rating, and the evaluation asks for it), whatever feeds its 
 (and of the regulators it feeds, through their ratios); the cell's I_A interval (the AC ledger's, the
 operating range the switching harms use) only bounds it from above.
 
+The heating chart is an infinitely long track's rise. A track's own rise conducts along its net's copper (track_rises):
+a long track reads the chart, a short neck what the copper at its ends leaves of it.
+
 Observers (requirements: the intent file's, else these priors):
 
     loss     copper dissipation (sum of J V over the pads, less the lumped parts' own) against

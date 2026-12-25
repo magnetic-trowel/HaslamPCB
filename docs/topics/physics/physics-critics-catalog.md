@@ -17,7 +17,7 @@ Status at HEAD (2026-12-03), by grep of `haslam/src`: no critic exists under its
 | DECAP-L | `critical_recheck` decap modules; `haslam.physics.place_terms` (b) |
 | PDN-Z | `haslam.excite.pdn` (lumped Z(f) vs target; ideal copper + mounting loops) |
 | IR-DROP | `drop.rail`, `loss.copper` (`haslam.excite.dc`) |
-| J-MAX (partly) | `heat.track` (IPC-2221 rise per track; no A/mm² map, no neck finder) |
+| J-MAX (partly) | `heat.track` (IPC-2221 rise with conduction along the copper, so a short neck is not read as a long track; no A/mm² map, no neck finder in pours) |
 | SW-AREA | `loss.swnode` (C_sw from `haslam.em.static`) |
 | SENSE-M | `pickup.peak` (`haslam.excite.observe`, `excite.capacitive`) |
 | CM-V | `cable_cm.v`, `emission.cable_E` |

@@ -150,6 +150,7 @@ def fin_geometry(net, tracks, vias, pads, fills, g, t_of, board_h):
     copper mm, bare line or None)] per piece of g["tracks"], links, sinks(film) -> [(node, W/K)] of the pads and fill
     pieces). g: the graph haslam.route.power_copper.branch_currents built from the same tracks, vias, pads and fills;
     film(w mm, copper mm, outer) -> W/(m K): the heat a long track loses per metre and kelvin (film_g)."""
+    from shapely import STRtree
     from shapely.geometry import LineString
     from shapely.ops import unary_union
     keys = g["keys"]
@@ -160,26 +161,27 @@ def fin_geometry(net, tracks, vias, pads, fills, g, t_of, board_h):
     for _tok, gm, lys in pads:
         for lay in (lys or []):
             padu[lay].append(gm)
-    padu = {lay: unary_union(v) for lay, v in padu.items()}
-    wider = {}
+    trees = {}
 
-    def cover(lay, w):
-        k = (lay, round(w, 4))
-        if k not in wider:
-            wider[k] = unary_union([LineString([u.start, u.end]).buffer(u.width / 2) for u in tracks
-                                    if u.net == net and u.layer == lay and u.width > 1.05 * w
-                                    and math.dist(u.start, u.end) > 0])
-        return wider[k]
+    def near(key, shapes, seg):
+        """The shapes that can touch seg: a net's copper has thousands, a piece meets a few."""
+        if key not in trees:
+            got = shapes()
+            trees[key] = (STRtree(got), got) if got else None
+        return [trees[key][1][k] for k in sorted(trees[key][0].query(seg))] if trees[key] else []
+
+    def wider(lay, w):
+        return [LineString([u.start, u.end]).buffer(u.width / 2) for u in tracks
+                if u.net == net and u.layer == lay and u.width > 1.05 * w and math.dist(u.start, u.end) > 0]
 
     def bare(t, x0, x1):
         if x1 <= x0:
             return None
         seg = LineString([t.start, t.end])
         out = LineString([seg.interpolate(x0), seg.interpolate(x1)])
-        for c in (padu.get(t.layer), padu.get("*.Cu"), cover(t.layer, t.width)):
-            if c is not None and not c.is_empty and not out.is_empty:
-                out = out.difference(c)
-        return out
+        cover = [c for lay in (t.layer, "*.Cu") for c in near(("pad", lay), lambda lay=lay: padu.get(lay) or [], out)]
+        cover += near((t.layer, round(t.width, 4)), lambda: wider(t.layer, t.width), out)
+        return out.difference(unary_union(cover)) if cover and not out.is_empty else out
     info = [(t, x0, x1, max(t.width, 1e-3), t_of.get(t.layer, 0.035), bare(t, x0, x1))
             for _a, _b, t, x0, x1 in g["tracks"]]
     inv = {i: k for k, i in keys.items()}
