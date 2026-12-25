@@ -736,8 +736,27 @@ def crystal_value(rb, s):
             er = dielectric_er(rb.cu, rb.z, list(rb.board.stackup.er or []) if rb.board.stackup else [], t.layer, pl)
             C += trace_capacitance_pf(math.dist(t.start, t.end), t.width, h if h != INF else rb.thickness, er)
     # each net's C adds to one load capacitor: C_L = C1 C2 / (C1 + C2) moves by C / 4 (place
-    # terms' CrystalComp)
-    return S * C / 4.0, dict(c_trace_pf=round(C, 4))
+    # terms' CrystalComp). A net whose pads its copper does not join has too little of it: no track at all reads a
+    # perfect 0 ppm, so its missing connections are reported as open hops
+    return S * C / 4.0, dict(c_trace_pf=round(C, 4), open_hops=sum(open_pads(rb, n) for n in nets))
+
+
+def open_pads(rb, net):
+    """Connections missing between the pads of `net`: its pads' groups joined by copper, less one."""
+    g = rb.graph(net)
+    left = [set(ks) for ks in g.pad_node.values()]
+    groups = 0
+    while left:
+        seen = left.pop()
+        groups += 1
+        todo = list(seen)
+        while todo:
+            for e in g.adj.get(todo.pop(), ()):
+                if e[0] not in seen:
+                    seen.add(e[0])
+                    todo.append(e[0])
+        left = [ks for ks in left if not ks & seen]
+    return max(0, groups - 1)
 
 
 def chain_value(rb, s):
@@ -752,6 +771,7 @@ def chain_value(rb, s):
     import haslam.physics.fastloop as FL
     total = 0.0
     length = 0.0
+    opens = 0
     tprot = None
     for k in range(len(T) - 1):
         ta, tb = T[k], T[k + 1]
@@ -759,6 +779,7 @@ def chain_value(rb, s):
             continue
         pcs = hop_pieces(rb, ta["net"], ta, tb)
         if pcs is None:
+            opens += 1
             pcs = [("strip", ta["layers"][0], (ta["x"], ta["y"]), (tb["x"], tb["y"]), 0.25)]
         for pc in pcs:
             if pc[0] == "via":
@@ -779,7 +800,7 @@ def chain_value(rb, s):
         h = rb.h_at(lay, tprot["x"], tprot["y"])
         hh = h if h != INF else rb.thickness
     lv = FL.m_self(hh, 0.15) + FL._collinear(hh, hh, 0.0)
-    return total + lv, dict(surge_path_mm=round(length, 3))
+    return total + lv, dict(surge_path_mm=round(length, 3), open_hops=opens)
 
 
 VALUES = {"cell": cell_value, "path": cell_value, "decap": decap_values, "crystal": crystal_value, "chain": chain_value}
@@ -1004,7 +1025,8 @@ def recheck(board_routed, brief, stage, rise=0.15, fills="kicad", terms=None, co
         u0, c0 = st.get("u"), st.get("plane_cover")
         r = phys.get(mid) or {}
         u1, c1 = r.get("u"), r.get("plane_cover")
-        rec = dict(u_stage=u0, u_routed=u1, value=r.get("value"), unit=r.get("unit"), cover_stage=c0, cover_routed=c1)
+        rec = dict(u_stage=u0, u_routed=u1, value=r.get("value"), unit=r.get("unit"), cover_stage=c0, cover_routed=c1,
+                   open_hops=r.get("open_hops"))
         worse = u0 is not None and u1 is not None and (u1 > u0 * (1.0 + rise) or (u0 <= 1.0 < u1))
         cut = c0 is not None and c1 is not None and c1 < c0 - cover_drop
         rec["flag"] = bool(worse or cut)

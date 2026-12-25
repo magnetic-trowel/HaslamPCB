@@ -95,6 +95,19 @@ def test_interface_edge_is_used_when_the_brief_has_none():
     assert e["D+"]["t_r_ns"] == 0.3 and not unknown
 
 
+def test_rankscore_rail_is_null_when_a_load_is_not_reached(monkeypatch):
+    """The worst of the loads a rail does reach read lower the less of the rail was routed."""
+    from haslam.board import kicad_file
+    from haslam.circuit import brief
+    from haslam.excite import rankscore
+    from haslam.route import critical_recheck
+    monkeypatch.setattr(kicad_file, "load", lambda p: p)
+    monkeypatch.setattr(brief, "build", lambda b: {})
+    rails = {"full": {"+5V": {"U1": 12.0, "U2": 80.0}}, "cut": {"+5V": {"U1": 12.0, "U2": None}}}
+    monkeypatch.setattr(critical_recheck, "board_physics", lambda b, **k: {"_rails": rails[b]})
+    assert rankscore.rail_mohm("full") == 80.0 and rankscore.rail_mohm("cut") is None
+
+
 def test_rankscore_refplane_part(monkeypatch, tmp_path):
     import json
     from haslam.excite import rankscore

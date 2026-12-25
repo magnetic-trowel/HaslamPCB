@@ -7,8 +7,9 @@ A Scorecard holds what KiCad and the routed-physics recheck say about a board:
 - completion: KiCad's unconnected items; DRC: error-level violations (library-environment
   checks excluded, as haslambench);
 - physics: per module the routed utilization u = value / allocation (critical_recheck), and
-  their sum, each capped at U_CAP, a module without a value counted at U_MISSING (reports) or
-  U_CAP (acceptance); the place terms' straight-line total is reported beside it. `method`
+  their sum, each capped at U_CAP, a module without a value counted at U_MISSING (reported only:
+  the sums of two boards are comparable only over the modules closed on both); the place terms'
+  straight-line total and the modules left open (`open_modules`) are reported beside it. `method`
   names the measurement (recheck of the module stage, or board_physics).
 - checked: which checks ran ({drc, physics, brief}). A check that did not run is reported as
   null, never as a value (to_dict: unconnected/errors null without DRC, physics null without
@@ -20,8 +21,11 @@ A Scorecard holds what KiCad and the routed-physics recheck say about a board:
 2026-11-17): legal before illegal, clean before not clean, then fewer unconnected items, then
 fewer DRC errors. Fewer open connections win whatever they cost in DRC errors (a finishing try
 that took 7 open connections to 5 at 4 -> 14 errors was reverted before). Only on an equal rank
-does routed physics decide (on the modules both cards measured with the same method, a module
-without a value at U_CAP): it must improve beyond `phys_tol` (float noise). Track length and
+does routed physics decide: it must improve beyond `phys_tol` (float noise) on the modules whose
+loops are closed by copper on both cards, with no more modules open (`physics_change`). An open
+loop is measured as if a straight strip closed it, which reads better than most routed copper
+(28 of 29 clean boards improved when every track and via was deleted), so it never enters a sum
+that is compared; it has no price either, it is counted. Track length and
 vias are reported (the efficiency layer of quality-metrics.md); with eff_tiebreak they also
 break a tie of everything above. Anything else is reverted.
 `physics_guard(old, new, phys_slack)` is the older rule, kept for the last mile's re-laid
@@ -54,6 +58,7 @@ class Scorecard:
     errors: int = 0
     errors_by_type: dict = field(default_factory=dict)
     modules: dict = field(default_factory=dict)      # module id -> routed u (None: no value)
+    open_modules: set = field(default_factory=set)   # modules with a hop no copper closes (their u is a straight strip's)
     flagged: list = field(default_factory=list)      # modules the recheck flags
     place_terms: float | None = None                 # straight-line place-terms total
     method: str = ""                                 # how `modules` were measured ('recheck', 'board_physics')
@@ -92,6 +97,7 @@ class Scorecard:
         return dict(legal=self.legal if drc else None, placement_errors=self.placement_errors if drc else None,
                     unconnected=unc, errors=err, errors_by_type=dict(self.errors_by_type), physics=phys,
                     modules={k: (None if v is None else round(v, 4)) for k, v in sorted(self.modules.items())},
+                    open_modules=sorted(self.open_modules) if phys is not None else None,
                     flagged=flagged, place_terms=None if self.place_terms is None else round(self.place_terms, 4),
                     worst_rail_mohm=self.worst_rail_mohm,
                     track_length_mm=None if self.track_length_mm is None else round(self.track_length_mm, 2),
@@ -99,10 +105,22 @@ class Scorecard:
                     checked=dict(self.checked), note=self.note or None)
 
 
-def _phys_on(card, ids):
-    # a module whose copper became unmeasurable must never beat a measured value (at 3.0 a
-    # hot loop at u 4.6 'improved' by losing its copper): price it at the cap
-    return physics_total({k: card.modules.get(k) for k in ids}, missing=U_CAP)
+def open_ids(modules):
+    """The modules of a board_physics / recheck result whose loop is not closed by copper (`open_hops`)."""
+    return {k for k, v in modules.items() if not k.startswith("_") and isinstance(v, dict) and v.get("open_hops")}
+
+
+def physics_change(old, new):
+    """(p0, p1, n0, n1): the capped sums of `old` and `new` over the modules closed on both cards, and how many modules
+    each has open, on the modules both measured with the same method. A module without a value on one card only lost
+    its loop there: it is open."""
+    ids = sorted(set(old.modules) & set(new.modules)) if old.method == new.method else []
+    ids = [k for k in ids if not (old.modules[k] is None and new.modules[k] is None)]
+    o0 = {k for k in ids if k in old.open_modules or old.modules[k] is None}
+    o1 = {k for k in ids if k in new.open_modules or new.modules[k] is None}
+    both = [k for k in ids if k not in o0 and k not in o1]
+    return (physics_total({k: old.modules[k] for k in both}), physics_total({k: new.modules[k] for k in both}),
+            len(o0), len(o1))
 
 
 def card_rank(c):
@@ -122,11 +140,14 @@ def accept(old, new, phys_tol=0.005, eff_tiebreak=False, eff_tol=0.01):
         k = next(i for i, (a, b) in enumerate(zip(r0, r1)) if a != b)
         word = "better" if r1 < r0 else "worse"
         return r1 < r0, f"rank {word} on {FIELDS[k]} {tuple(r0)} -> {tuple(r1)}"
-    ids = sorted(set(old.modules) & set(new.modules)) if old.method == new.method else []
-    p0, p1 = _phys_on(old, ids), _phys_on(new, ids)
+    p0, p1, n0, n1 = physics_change(old, new)
     scale = max(1.0, abs(p0))
+    if n1 > n0:
+        return False, f"more modules open ({n0} -> {n1})"
     if p1 > p0 + phys_tol * scale:
         return False, f"physics worse ({p0:.4f} -> {p1:.4f})"
+    if n1 < n0:
+        return True, f"fewer modules open ({n0} -> {n1}), physics no worse ({p0:.4f} -> {p1:.4f})"
     if p1 < p0 - phys_tol * scale:
         return True, f"physics better ({p0:.4f} -> {p1:.4f})"
     if eff_tiebreak and None not in (old.track_length_mm, new.track_length_mm, old.vias, new.vias):
@@ -148,8 +169,9 @@ def no_worse(old, new, phys_tol=0.005):
         k = next(i for i, (a, b) in enumerate(zip(r0, r1)) if a != b)
         if r1 > r0:
             return False, f"rank worse on {FIELDS[k]} {tuple(r0)} -> {tuple(r1)}"
-    ids = sorted(set(old.modules) & set(new.modules)) if old.method == new.method else []
-    p0, p1 = _phys_on(old, ids), _phys_on(new, ids)
+    p0, p1, n0, n1 = physics_change(old, new)
+    if n1 > n0:
+        return False, f"more modules open ({n0} -> {n1})"
     if p1 > p0 + phys_tol * max(1.0, abs(p0)):
         return False, f"physics worse ({p0:.4f} -> {p1:.4f})"
     return True, "no worse" if r1 == r0 else f"rank better {tuple(r0)} -> {tuple(r1)}"
@@ -171,8 +193,9 @@ def physics_guard(old, new, phys_tol=0.005, phys_slack=0.10, eff_tiebreak=False,
     # physics on the modules both boards measured, and only when measured the same way: the
     # union priced every module one card lacked (a stage-only recheck against a board_physics
     # card of every module) at the missing value, so a worse shared module read as better
-    ids = sorted(set(old.modules) & set(new.modules)) if old.method == new.method else []
-    p0, p1 = _phys_on(old, ids), _phys_on(new, ids)
+    p0, p1, n0, n1 = physics_change(old, new)
+    if n1 > n0:
+        return False, f"more modules open ({n0} -> {n1})"
     k0 = (old.placement_errors, old.unconnected + old.errors, old.unconnected)
     k1 = (new.placement_errors, new.unconnected + new.errors, new.unconnected)
     scale = max(1.0, abs(p0))
