@@ -148,7 +148,48 @@ def _mark(s, field, value, lo, hi, source, basis, fact):
     ex.setdefault('assumed', {})[field] = {'source': source, 'basis': basis, 'interval': [lo, hi], 'fact': fact}
 
 
-def resolve(brief, nl=None, roles=None):
+def _operating_load(brief, board):
+    """The current each converter nobody states a load for runs at (excite.load), and its loss there.
+
+    excite.I is what the cell's copper must carry: I_SHARE's 0.6 of its rating. Its loss is what the load draws, and a
+    stage that feeds the parts of its own board draws a tenth of the rating (haslam.excite.loads.FRACTION, the evaluator's
+    and the DC plan's load): at 0.6 x 3 A a SOT-23-6 buck for one microcontroller was a 0.9 W heat source. The controller's
+    P_W and its heat source are sized at excite.load; under HEAT_SOURCE_MIN_W it is no heat source."""
+    from types import SimpleNamespace as NS
+
+    from haslam.excite.loads import DCDC, FRACTION, NOT_CONVERTERS, role_of
+
+    from .structures import HEAT_SOURCE_MIN_W
+    parts, structs = brief.get('parts') or {}, brief.get('structures') or []
+    net_of = {f'{f.ref}.{p.number}': p.net for f in board.footprints for p in f.pads if p.net}
+    for s in [s for s in structs if s.get('kind') == 'commutation_cell']:
+        ex, ctrl, vout = s.get('excite') or {}, s.get('controller'), s.get('vout')
+        a = (ex.get('assumed') or {}).get('I')
+        if not a:
+            ex.pop('load', None)
+            continue
+        if ex.get('load') or (s.get('topology') or s.get('class')) not in DCDC or (parts.get(ctrl) or {}).get('subtype') in NOT_CONVERTERS:
+            continue
+        role, _, why = role_of(s, brief, NS(net_of=net_of), s['id'])
+        k = FRACTION[role] / I_SHARE[0]
+        ex['load'] = {'I': ex['I'] * k, 'share': FRACTION[role], 'role': role,
+                      'basis': f"{FRACTION[role]:g} x its rating, the load haslam.excite.loads assumes; {why}"}
+        p = parts.get(ctrl) or {}
+        m = p.get('P_W_model') or {}
+        if k == 1.0 or not p.get('P_W') or m.get('law') != 'converter' or m.get('cell') != s['id']:
+            continue
+        p['P_W'] = P = round(p['P_W'] * k, 3)
+        for hs in [x for x in structs if x.get('kind') == 'heat_source' and x.get('part') == ctrl]:
+            if P < HEAT_SOURCE_MIN_W:
+                structs.remove(hs)
+                continue
+            b = hs.get('P_W_belief') or {}
+            hs['P_W'] = P
+            hs['P_W_belief'] = dict(b, value=P, interval=[round(P / 3, 3), round(P * 3, 3)],
+                                    basis=f"{b.get('basis', '')}, at its operating load, {ex['load']['basis']}")
+
+
+def resolve(brief, board=None):
     """Fill every needed value of the brief in place (module docstring) and write brief['assumptions']."""
     from haslam.excite.beliefs import lookup
     nets = brief.setdefault('nets', {})
@@ -278,6 +319,8 @@ def resolve(brief, nl=None, roles=None):
                 lo, hi = min(T_I[klass][0] * 1e9, t), max(T_I[klass][1] * 1e9, t)
                 why = next((b for b in ex.get('basis') or [] if b.startswith('t_sw')), 'class default')
                 _mark(s, 't_sw_ns', t, lo, hi, 'prior', f"{why}; {klass} class range {lo:g}-{hi:g} ns", fact)
+    if board is not None:
+        _operating_load(brief, board)
     brief['assumptions'] = assumptions(brief)
     return brief
 

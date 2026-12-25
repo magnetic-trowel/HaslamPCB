@@ -236,7 +236,7 @@ def build(board, *, use_sheets: bool = True, facts=None, inverting: bool | None 
     # every value a stage reads, resolved once; what the board does not state is assumed from its parts and listed
     # (brief['assumptions'], the commander's questions before a run)
     from .resolve import resolve
-    resolve(b)
+    resolve(b, board)
     _order(b)
     return b
 

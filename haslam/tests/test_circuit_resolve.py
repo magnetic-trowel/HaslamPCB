@@ -3,7 +3,7 @@
 """haslam.circuit.resolve: the brief gives every needed value a number, lists what it assumed with the facts key that
 states it, and a facts file answering those keys replaces the assumptions (a stated value always wins)."""
 import pytest
-from circuit_fixtures import board, buck_board, mcu_parts
+from circuit_fixtures import board, buck_board, fp, mcu_parts
 
 from haslam.circuit.brief import build
 from haslam.circuit.resolve import NEEDED, MissingValue, need
@@ -112,3 +112,28 @@ def test_no_stage_keeps_a_fallback_for_a_brief_value():
             if rx.search(line) and f"{rel}: {line.strip()}" not in ALLOWED:
                 bad.append(f"{rel}:{i}: {line.strip()}")
     assert not bad, "a stage keeps its own default for a value the brief resolves:\n" + "\n".join(bad)
+
+
+def _heat(b, ref='U1'):
+    return next((s['P_W'] for s in b['structures'] if s['kind'] == 'heat_source' and s['part'] == f'uuid-{ref}'), 0.0)
+
+
+def test_a_converters_loss_is_its_loads_not_its_ratings():
+    """hwcorso: a buck feeding one microcontroller was a heat source at 0.6 x its rating (0.9 W in a SOT-23-6) while the
+    DC plan and the evaluator ran it at 0.1 x. One load for both; what its copper is sized for (excite.I) stays."""
+    on = build(board(buck_board() + mcu_parts()), facts=False)
+    ex = _cell(on)['excite']
+    assert ex['I'] == pytest.approx(1.2) and ex['load']['I'] == pytest.approx(0.2) and ex['load']['role'] == 'onboard'
+    p = on['parts']['uuid-U1']['P_W']
+    assert p == pytest.approx(3.3 * 0.2 * (1 / 0.88 - 1), abs=2e-3) and _heat(on) == 0.0        # under 0.1 W: no source
+    # the same stage with its output on a power connector delivers it: 0.6 x the rating, as before
+    jack = fp('J2', 'Screw_Terminal_01x02', 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal',
+              [('1', '+3V3', '', 'passive'), ('2', 'GND', '', 'passive')])
+    out = build(board(buck_board() + mcu_parts() + [jack]), facts=False)
+    assert _cell(out)['excite']['load']['role'] == 'power' and _heat(out) == pytest.approx(6 * p, rel=0.02)
+
+
+def test_a_stated_current_is_the_load():
+    b = build(board(buck_board() + mcu_parts()), facts={'cells': {_cell(build(board(buck_board() + mcu_parts()), facts=False))['id']: {'I_out_A': 1.5}}})
+    assert _cell(b)['excite']['I'] == pytest.approx(1.5) and 'load' not in _cell(b)['excite']
+    assert _heat(b) == pytest.approx(3.3 * 1.5 * (1 / 0.88 - 1), rel=0.02)

@@ -350,6 +350,7 @@ def _cell_current(s, merged, nets, fn, structs, rec, origin):
     rec["applied"].append(dict(what=f"{s['id']}.excite.I", value=typ, was=ex.get("I"), interval=[lo, hi],
                                basis=cc.basis))
     ex["I"] = typ
+    ex.pop("load", None)                 # a stated current is its load
     ex.setdefault("interval", {})["I"] = [lo, hi]
     basis = ex.setdefault("basis", [])
     basis[:] = [x for x in basis if not x.startswith("I =")]
@@ -423,7 +424,7 @@ def _loss(m, ref, cells, nets, fn, fp, touched, fc=None):
             return None
         ex = c.get("excite") or {}
         used = [f"cells.{c['id']}"] if c["id"] in touched else []
-        I = ex.get("I")
+        I = (ex.get("load") or ex).get("I")          # its loss is its load's, not what its copper is sized for
         ilo, ihi = (ex.get("interval") or {}).get("I") or [I, I]
         if law == "bridge":
             if not used or not I:

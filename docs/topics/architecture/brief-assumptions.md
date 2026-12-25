@@ -55,6 +55,8 @@ questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, 
 
 - The evaluator still keeps richer estimators of its own for a cell's current (`excite.loads.stage_default`, the
   stage's role x weakest rating) and its edge (`excite.params.T_I` geometric mean); the brief's I and t_sw differ
-  from them where the board states neither. One estimator, in the brief, is the target.
+  from them where the board states neither. One estimator, in the brief, is the target. A converter's loss (`P_W`, its
+  heat source) already takes the evaluator's load: `excite.load`, the role's share of the brief's rating (0.6 leaving the
+  board, 0.1 feeding on-board parts). `excite.I` stays the current its copper is sized for, and the victim terms' too.
 - Per-part supply currents (`route.critical_rails` class priors `IC_A`, the DC plan's class loads), heat-source
   dissipation priors (`physics.priors.source_power_prior`) and switch `V_abs` are not yet brief-resolved values.
