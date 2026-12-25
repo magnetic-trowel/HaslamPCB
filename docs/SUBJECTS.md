@@ -1468,7 +1468,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - dead-end elimination: [placement/packing-and-graph-drawing-transplants#methods-and-results](topics/placement/packing-and-graph-drawing-transplants.md#methods-and-results)
 - dead-end/: [research/archive-tags-2611#dead-end-tags](research/archive-tags-2611.md#dead-end-tags) (2026-11)
 - deadline: [code deadline.py](../bench/src/haslambench/deadline.py) One wall deadline through every layer of a run (haslamq job, haslamres, haslambench, the method, haslam and ...
-- deadline-s: [research/dead-ends-2612#12-parked-board-aware-stage-search](research/dead-ends-2612.md#12-parked-board-aware-stage-search) (2026-12)
+- deadline-s: [research/dead-ends-2612](research/dead-ends-2612.md) (2026-12)
 - DEAP: [solvers/metaheuristics-and-qd#libraries](topics/solvers/metaheuristics-and-qd.md#libraries)
 - debug header: [research/placement/haslam-fixed-interface#idea-and-how-it-works](research/placement/haslam-fixed-interface.md#idea-and-how-it-works) (worked, 2026-10)
 - Debye: [physics/cross-domain-lessons#l4-screening-lengths-debye-fin-theory--decap-reach-thermal-reach-physical-placement-kernels](topics/physics/cross-domain-lessons.md#l4-screening-lengths-debye-fin-theory--decap-reach-thermal-reach-physical-placement-kernels)
@@ -5069,7 +5069,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - power/signal ratio: [data/measured-priors](topics/data/measured-priors.md)
 - power_approach: [STATE#switches-limits](STATE.md#switches-limits); [research/routing/power-net-track-width#w4-placement-and-the-joint-loop-frictionmd-54-55](research/routing/power-net-track-width.md#w4-placement-and-the-joint-loop-frictionmd-54-55); [research/dead-ends-2612-power-width#1-placement-term-for-power-pin-approaches-and-picking-the-best-of-several-placements](research/dead-ends-2612-power-width.md#1-placement-term-for-power-pin-approaches-and-picking-the-best-of-several-placements)
 - power_boards: [STATE#switches-bridge](STATE.md#switches-bridge); [research/routing/power-net-necking-2611#4-the-change](research/routing/power-net-necking-2611.md#4-the-change) (2026-11)
-- power_copper: [STATE#switches-bridge](STATE.md#switches-bridge); [research/routing/haslam-power-copper#code](research/routing/haslam-power-copper.md#code) (worked, 2026-12); [research/routing/haslam-pad-edge-entry#tracks-wider-than-the-land-2026-11-04](research/routing/haslam-pad-edge-entry.md#tracks-wider-than-the-land-2026-11-04) (partial, 2026-12); [research/physics/evaluator-audit-2611#11-pin-pad-and-current-allocation-a](research/physics/evaluator-audit-2611.md#11-pin-pad-and-current-allocation-a) (2026-12); [research/routing/power-net-track-width#w7-changes-made](research/routing/power-net-track-width.md#w7-changes-made); [code route/power_copper.py](../haslam/src/haslam/route/power_copper.py) Power copper: a post-pass that gives power and ground nets the free space a routed board leaves
+- power_copper: [STATE#switches-bridge](STATE.md#switches-bridge); [research/routing/haslam-power-copper#code](research/routing/haslam-power-copper.md#code) (worked, 2026-12); [research/routing/haslam-pad-edge-entry#tracks-wider-than-the-land-2026-11-04](research/routing/haslam-pad-edge-entry.md#tracks-wider-than-the-land-2026-11-04) (partial, 2026-12); [research/dead-ends-2611d#20-zones-poured-into-pads-after-the-necking-fix-power_copper-vector-zones](research/dead-ends-2611d.md#20-zones-poured-into-pads-after-the-necking-fix-power_copper-vector-zones) (2026-11); [research/routing/power-net-track-width#w7-changes-made](research/routing/power-net-track-width.md#w7-changes-made); [code route/power_copper.py](../haslam/src/haslam/route/power_copper.py) Power copper: a post-pass that gives power and ground nets the free space a routed board leaves
 - power_path: [physics/comprehension#1-interface](topics/physics/comprehension.md#1-interface)
 - power_pull: [STATE#switches-limits](STATE.md#switches-limits)
 - power_pull bulk: [research/dead-ends-2612-evaluator](research/dead-ends-2612-evaluator.md)
@@ -6112,7 +6112,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - sexpr writer: [research/placement/haslam-board-model](research/placement/haslam-board-model.md) (worked, 2026-10)
 - SEXPR_SCHEMATIC_FILE_VERSION: [synthesis/schematic-generation-landscape#kicad-910-schematic-pitfalls-q5](topics/synthesis/schematic-generation-landscape.md#kicad-910-schematic-pitfalls-q5)
 - SF SparkFun: [verification/checklist-sources](topics/verification/checklist-sources.md)
-- sf-sprint: [research/dead-ends-2612#12-parked-board-aware-stage-search](research/dead-ends-2612.md#12-parked-board-aware-stage-search) (2026-12); [research/dead-ends-2612-stages#1-board-aware-stage-search-with-verified-interfaces-prs-236-240](research/dead-ends-2612-stages.md#1-board-aware-stage-search-with-verified-interfaces-prs-236-240)
+- sf-sprint: [research/dead-ends-2612](research/dead-ends-2612.md) (2026-12); [research/dead-ends-2612-stages#1-board-aware-stage-search-with-verified-interfaces-prs-236-240](research/dead-ends-2612-stages.md#1-board-aware-stage-search-with-verified-interfaces-prs-236-240)
 - SFT vs zero-shot: [llm/llm-guided-placement-systems](topics/llm/llm-guided-placement-systems.md)
 - SH_OK: [routing/kicad-pns-router#line-placer-shove-and-optimizer](topics/routing/kicad-pns-router.md#line-placer-shove-and-optimizer)
 - shadow price: [physics/design-reasoning-architecture#rule-following-vs-physics-first](topics/physics/design-reasoning-architecture.md#rule-following-vs-physics-first); [ideas/physics-first/reasoning#b-budgets-from-sensitivities](ideas/physics-first/reasoning.md#b-budgets-from-sensitivities)
@@ -6463,7 +6463,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - stage table: [workflow/brief-to-board#s-stages-commands-and-outputs](topics/workflow/brief-to-board.md#s-stages-commands-and-outputs)
 - stage watts: [architecture/power-stage-synthesis#8-pst5-physics-in-the-delivered-board-key](topics/architecture/power-stage-synthesis.md#8-pst5-physics-in-the-delivered-board-key)
 - stage_modules: [architecture/power-stage-synthesis](topics/architecture/power-stage-synthesis.md)
-- stage_synth: [research/dead-ends-2612#12-parked-board-aware-stage-search](research/dead-ends-2612.md#12-parked-board-aware-stage-search) (2026-12)
+- stage_synth: [research/dead-ends-2612](research/dead-ends-2612.md) (2026-12)
 - stage_synth beam: [research/dead-ends-2612-stages](research/dead-ends-2612-stages.md)
 - stage_via_in_pad: [STATE#switches-limits](STATE.md#switches-limits)
 - staged control: [architecture/joint-loop#the-loop](topics/architecture/joint-loop.md#the-loop)
