@@ -306,7 +306,11 @@ class StubTerms:
 def make_terms(board, brief, barrier=None, **knobs):
     """The real place_terms when importable, else the stub. `barrier` overrides the
     over-budget barrier of phi(u) (0 = linear utilization); other keywords override
-    haslam.physics.priors.Knobs fields (e.g. u_sat)."""
+    haslam.physics.priors.Knobs fields (e.g. u_sat).
+
+    The terms see the board as it will be, with the reference pours the flow makes in and after routing
+    (haslam.route.ref_planes.expected_zones): a task gives none, and without them every loop was priced in free space,
+    where the return hop's shape decides, instead of over the plane the routed loop closes in."""
     try:
         from haslam.physics.place_terms import Terms
     except ImportError:
@@ -317,6 +321,14 @@ def make_terms(board, brief, barrier=None, **knobs):
         if barrier is not None:
             knobs["barrier"] = barrier
         kn = Knobs(**knobs)
+    if brief is not None and getattr(board, "outline", None) is not None:
+        import copy
+
+        from haslam.route.ref_planes import expected_zones
+        more = expected_zones(board, brief)
+        if more:
+            board = copy.copy(board)
+            board.zones = list(board.zones or []) + more      # last: a zone the board has keeps its place
     return Terms(board, brief, knobs=kn), "haslam.physics.place_terms"
 
 

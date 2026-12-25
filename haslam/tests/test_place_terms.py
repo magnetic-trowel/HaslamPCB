@@ -455,3 +455,47 @@ def test_decap_budget_counts_pins_not_pads(ep_pads):
         ground='GND', caps=['uuid-C1'], hf_caps=['uuid-C1'], caps_p={'uuid-C1': 0.95}, function='load')])
     T = _terms(b, brief)
     assert 'at 50 mA' in T.structs[0].alloc.basis
+
+
+# ----------------------------------------------------------------------------- the planes a task does not give
+@pytest.mark.parametrize('layers,want', [(2, ['F.Cu', 'B.Cu']), (4, ['In1.Cu', 'In2.Cu'])])
+def test_placement_prices_loops_over_the_reference_the_flow_will_pour(layers, want):
+    """A task has no pours (spec 12); the flow makes the reference planes in and after routing. The placer's terms take
+    them from the start: the same values as on a board that has them, not a free-space loop."""
+    from haslam.board.model import Zone
+    from haslam.place.stubs import make_terms
+    b, brief = decap_board(cap_xy=(12.0, 24.0), layers=layers)
+    out = b.outline[0]
+    full = [Zone(uuid=f'z{l}', name='', net='GND', layers=[l], outline=out) for l in want]
+    b.zones = []
+    T, _ = make_terms(b, brief, jit='off')
+    assert b.zones == []                                                     # the board itself is not touched
+    assert sorted(l for _n, l, _g in T.bv.zones) == sorted(want)
+    v = T.breakdown(T.bv.pose0())[0]['value']
+    assert v != pytest.approx(_terms(b, brief).breakdown(T.bv.pose0())[0]['value'], rel=0.05)      # free space
+    b.zones = full
+    T2, _ = make_terms(b, brief, jit='off')
+    assert len(T2.bv.zones) == len(want)                                     # nothing is added to a board that has them
+    assert T2.breakdown(T2.bv.pose0())[0]['value'] == pytest.approx(v, rel=1e-12)
+    # no ground in the brief: nothing to expect
+    b.zones = []
+    T3, _ = make_terms(b, dict(brief, nets={}), jit='off')
+    assert T3.bv.zones == []
+
+
+@pytest.mark.parametrize('jit', ['off', 'auto'])
+def test_delta_is_exact_over_the_expected_reference(jit):
+    from haslam.place.stubs import make_terms
+    b, brief = decap_board(layers=2)
+    b.zones = []
+    T, _ = make_terms(b, brief, jit=jit)
+    rng = random.Random(4)
+    poses = dict(T.bv.pose0())
+    for _ in range(50):
+        new = (rng.uniform(5, 55), rng.uniform(5, 35), rng.choice([0.0, 45.0, 90.0, 270.0]), 'F')
+        d = T.delta(poses, ['uuid-C1'], [new])
+        moved = dict(poses, **{'uuid-C1': new})
+        T4, _ = make_terms(b, brief, jit=jit)
+        T5, _ = make_terms(b, brief, jit=jit)
+        assert d == pytest.approx(T4.total(moved) - T5.total(poses), rel=1e-9, abs=1e-9)
+        poses = moved

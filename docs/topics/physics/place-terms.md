@@ -35,6 +35,7 @@ The (a) allocation's V_abs is a prior, the smallest standard rating ≥ 1.25 × 
 - *Board hops* are strips at the height h of the nearest plane, the median of five samples along the hop; a side whose hops lie mostly over a plane is referenced throughout, so a hop across a hole or notch is not a free-space loop.
 - *Detour.* A hop of length ℓ (mm) is stretched about its midpoint by 1 + c√ℓ (§2a).
 - *Body hops* inside a part sit at h + z_body; side changes add a via.
+- *Reference before routing.* A task gives no pours, so the placer's terms (`haslam.place.stubs.make_terms`) take the reference pours the flow will make (`ref_planes.expected_zones`: both outer layers of a two-layer board, the inner layers next to the outer ones otherwise), uncut. Until 2026-12-24 they had none, and 98 of 102 starts-16 boards were placed on free-space loops.
 - *Pairs* with |cos θ| ≥ 0.3 use the parallel-filament formula at the GMD of the linearly varying offset, ln GMD = [F(d2) − F(d1)]/(d2 − d1), F(p) = ½p·ln(p² + z²) − p + z·atan(p/z), finite for crossing hops; adjacent oblique pairs use Grover's corner formula.
 - *Ground return.* A ground hop over its own plane runs in parallel with the via return C: L = A + M_AB + (B + M_AB)(C − M_AB)/(B + C).
 
