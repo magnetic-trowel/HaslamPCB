@@ -1308,6 +1308,17 @@ CLASS_D = rx(r'\bMAX9835\d|\bMAX9836\d|\bMAX9837\d|\bmax98357|\bTPA2\d{3}|\bTPA3
              r'\bSSM2[35]\d{2}|\bNS4168|\bNS4150|\bNS4160|\bTDA8932|\bTDA7491|\bIS31AP|\bclass.?D\b')
 
 
+def _cathode_on(part, net) -> bool:
+    """Whether a two-terminal diode has its cathode on `net`: by pin name, else KiCad's pad 1."""
+    pins = part.active_pins()
+    fns = {q.fn for q in part.pins_on(net)}
+    if fns & {'K', 'C', 'CATHODE', 'K1', 'K2', '-'}:
+        return True
+    if any(q.fn in ('A', 'ANODE', 'A1', 'A2', '+', 'K', 'C', 'CATHODE', 'K1', 'K2', '-') for q in pins):
+        return False
+    return len(pins) == 2 and any(q.number == '1' for q in part.pins_on(net))
+
+
 def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
     g = set(roles.grounds)
     sw = {}
@@ -1325,12 +1336,22 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
         if diodes:
             evs.append(ev('topology', f"rectifier {diodes[0].ref} has a terminal on it", MODERATE))
         caps = roles.caps_to.get(net, [])
+        # a catch diode (cathode here, anode on ground) conducts only while something pulls the inductor's node below
+        # ground: the node of a non-synchronous buck, whatever its switch IC calls the pin ('OUT' on an LM2576, which
+        # reads as a regulator's output). A diode across a supply looks the same without the IC or transistor that
+        # switches it, or has the supply's capacitors
+        catch = [p for p in diodes if _cathode_on(nl.parts[p.ref], net) and nl.other_net(nl.parts[p.ref], net) in g]
+        drive = [p for p in nv.pins if roles.parts[p.ref].kind in ('ic', 'module', 'transistor')
+                 and roles.sem(p) not in ('supply', 'ground')]
+        if catch and drive and not caps:
+            evs.append(ev('topology', f"catch diode {catch[0].ref} from ground, driven by {drive[0].label}", MODERATE + 1.0))
         if caps:
             evs.append(ev('topology', f"{len(caps)} capacitor(s) to ground (a switch node has none)", -1.5 * min(3, len(caps))))
         pin_in = [p for p in nv.pins if roles.sem(p) == 'supply' and roles.parts[p.ref].kind in ('ic', 'module') and not SW_PIN.match(p.fn)]
         if pin_in:
             evs.append(ev('pinfunction', f"supply pin {pin_in[0].label} on it", -2.0))
-        alone = [p for p in nv.pins if p.ref != ind_ref]
+        # (a test point is copper to probe, not a part on the node)
+        alone = [p for p in nv.pins if p.ref != ind_ref and roles.parts[p.ref].kind != 'test_point']
         # a bootstrap capacitor (to a net that is not ground) rides on every switch node: it does not make the IC's
         # pin less alone with the inductor (unnamed pins: obd-solar FRICTION #45, pad-number-only imports)
         boot = [p for p in alone if roles.parts[p.ref].kind == 'capacitor' and nl.other_net(nl.parts[p.ref], net) not in g]

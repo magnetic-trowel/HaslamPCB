@@ -118,6 +118,48 @@ def test_rails_with_voltage_sources():
     assert r.nets['FB'].role == 'analog' and r.nets['FB'].subrole == 'feedback'
 
 
+def _catch_buck(extra=(), diode=None, u_pins=None):
+    """An LM2576-type buck: its switch pin is named OUT, the catch diode and the inductor on the node."""
+    pins = u_pins or [('1', 'VIN', '+12V', 'power_in'), ('2', 'OUT', 'N1', 'output'), ('3', 'GND', 'GND', 'power_in'),
+                      ('4', 'FB', '+5V', 'input'), ('5', 'ON/OFF', 'GND', 'input')]
+    return [IC('U1', 'LM2576T-5', 'Package_TO_SOT_THT:TO-220-5_Vertical', pins), diode or D('D1', '1N5822', 'N1', 'GND'),
+            L('L1', '100uH', 'N1', '+5V'), C('C1', '100uF', '+12V', 'GND'), C('C2', '1000uF', '+5V', 'GND'), *extra]
+
+
+def test_a_catch_diode_makes_an_output_pin_a_switch_node():
+    """mackerel-68k's LM2576: read as a 5 V rail, its switch node was poured over 460 mm2 and it had no hot loop."""
+    nl, r = roles_of(_catch_buck())
+    assert r.nets['N1'].role == 'switch_node' and r.switch_nodes['N1']['inductors'] == ['L1']
+    assert r.nets['+5V'].role == 'rail'
+    # pads without pin names: pad 1 is KiCad's cathode
+    k = fp('D1', '1N5822', 'Diode_THT:D_DO-27', [('1', 'N1', '', ''), ('2', 'GND', '', '')])
+    assert roles_of(_catch_buck(diode=k))[1].nets['N1'].role == 'switch_node'
+
+
+def test_a_diode_to_ground_on_a_supply_is_no_catch_diode():
+    # an output with its capacitor (a clamp across a linear regulator's output, then a filter inductor)
+    nl, r = roles_of(_catch_buck(extra=[C('C3', '10uF', 'N1', 'GND')]))
+    assert 'N1' not in r.switch_nodes
+    # a reversed diode (anode on the node), and a crowbar diode at an input connector: nothing drives the node
+    assert 'N1' not in roles_of(_catch_buck(diode=D('D1', '1N5822', 'GND', 'N1')))[1].switch_nodes
+    j = fp('J1', 'Barrel_Jack', 'Connector_BarrelJack:BarrelJack_Horizontal', [('1', 'VIN_RAW', '', ''), ('2', 'GND', '', '')])
+    parts = [j, D('D1', 'SS34', 'VIN_RAW', 'GND'), L('L1', '10uH', 'VIN_RAW', '+12V'), C('C1', '100uF', '+12V', 'GND')]
+    assert 'VIN_RAW' not in roles_of(parts)[1].switch_nodes
+
+
+def test_a_test_point_does_not_hide_a_switch_node():
+    """koppar-lte-modem's TPS563201 (no pin names): with a test point on /BUCK_SW the node was a plain signal."""
+    def parts(*more):
+        u = IC('U3', 'TPS563201', 'Package_TO_SOT_SMD:SOT-23-6', [(str(i + 1), '', n, '') for i, n in enumerate(
+            ('GND', 'N1', '+5V', 'VFB', '+5V', 'BST'))])
+        return [u, L('L1', '4.7uH', 'N1', '+3V8', lib='Inductor_SMD:L_Bourns_SRP1245A'), C('C9', '100nF', 'BST', 'N1'),
+                C('C1', '10uF', '+5V', 'GND'), C('C2', '22uF', '+3V8', 'GND'), C('C3', '22uF', '+3V8', 'GND'),
+                R('R1', '39k', '+3V8', 'VFB'), R('R2', '10k', 'VFB', 'GND'), *more]
+    tp = fp('TP8', 'TestPoint', 'TestPoint:TestPoint_Pad_D1.5mm', [('1', 'N1', '', '')])
+    assert roles_of(parts())[1].nets['N1'].role == 'switch_node'
+    assert roles_of(parts(tp))[1].nets['N1'].role == 'switch_node'
+
+
 def test_power_out_pin_on_a_connector_is_not_a_source():
     """Library pins typed power_out on connectors, fuses and resistors were read as regulator outputs."""
     parts = [fp('J1', 'Conn_01x02', 'Connector_PinHeader_2.54mm:PinHeader_1x02',
