@@ -28,6 +28,10 @@ HF current's path cost. A pour links its contacts as 2 mm strips: each to its ne
 along the Delaunay edges that stay in the fill, and by the shortest links that join what is still apart,
 so one fill polygon is always one conductor.
 
+A path that changes layer in a via or a through pad pays the barrel between the two layers: the partial inductance of a
+round conductor of the drill's radius and their separation (fastloop.m_self), in nH like the strips. Without it every
+layer of a barrel cost the same, and of two equal planes the one listed first won, near or far.
+
 The graph keeps the interface the physics reads: `nodes` [(kind, layers, x, y, extra)] with kind pad
 (extra: polygon), via, or kp (extra: width); `adj` {node: [(node, weight, piece)]} with pieces
 ('strip' | 'pour', layer, a, b, w); `pad_node` {(footprint uuid, pad number): [nodes]}; `path`.
@@ -43,6 +47,7 @@ from shapely.geometry import LineString, Point
 from shapely.ops import nearest_points
 
 from haslam.board import transform
+from haslam.physics.fastloop import m_self
 from haslam.physics.kernels import lprime_hj
 
 INF = float("inf")
@@ -134,6 +139,16 @@ def _pour_links(P, pg):
     return sorted(pairs)
 
 
+def z_of(board):
+    """(copper layers, {layer: depth of its middle, mm}) of the board's stackup."""
+    st = board.stackup
+    cu = list(st.copper)
+    z = [0.0]
+    for k in range(1, len(cu)):
+        z.append(z[-1] + st.cu_thickness[k - 1] / 2 + st.gaps[k - 1] + st.cu_thickness[k] / 2)
+    return cu, dict(zip(cu, z))
+
+
 class _Seg:
     """A straight piece of a track: centreline a->c, width w, and the points it is split at."""
     __slots__ = ("layer", "a", "c", "w", "line", "splits")
@@ -156,10 +171,12 @@ class _Seg:
 class NetGraph:
     """Conductors of one net as a weighted graph, connected as KiCad connects them (module docstring)."""
 
-    def __init__(self, board, net, cu, pads, fills=None):
+    def __init__(self, board, net, cu, pads, fills=None, z=None):
         """pads: [(footprint, pad, polygon)] of the net; fills: {layer: [Polygon]} of its refilled
-        zones, or None to use the zone outlines."""
+        zones, or None to use the zone outlines; z: {layer: depth, mm} (default: the board's stackup)."""
         self.net = net
+        self.z = z_of(board)[1] if z is None else z
+        self._barrel_r = {}                       # node -> radius (mm) of the barrel that joins its layers
         self.nodes = []
         self.adj = {}
         self.key = {}
@@ -175,6 +192,8 @@ class NetGraph:
             k = len(self.nodes)
             self.nodes.append(("pad", layers, x, y, geom))
             self.pad_node.setdefault((f.uuid, p.number), []).append(k)
+            if len(layers) > 1:
+                self._barrel_r[k] = (getattr(p, "drill", 0) or min(p.size)) / 2
             for l in layers:
                 gl = geom
                 if l in (getattr(p, "layer_shapes", None) or {}):     # a padstack's own shape on this layer
@@ -200,6 +219,7 @@ class NetGraph:
             k = len(self.nodes)
             self.nodes.append(("via", layers, v.x, v.y, None))
             self._via_r[k] = v.size / 2
+            self._barrel_r[k] = (v.drill or v.size) / 2
             for l in layers:
                 items[l].append(("via", k, Point(v.x, v.y), v.size / 2))
         # tracks and arcs as straight pieces
@@ -372,36 +392,51 @@ class NetGraph:
             out.append(comp)
         return out
 
+    def barrel(self, k, la, lb):
+        """Path cost (nH) of node k's barrel from layer la to lb; 0 on one layer and where the path starts (la None)."""
+        r = self._barrel_r.get(k)
+        if la is None or la == lb or r is None:
+            return 0.0
+        return m_self(abs(self.z[la] - self.z[lb]), r)
+
     def path(self, srcs, dsts):
         """Least-cost path from any node in srcs to any in dsts: [(piece, from node, to node)]
-        or None."""
+        or None. A search state is a node and the layer the path reached it on, because a barrel's
+        cost depends on both layers."""
         dset = set(dsts)
         dist = {}
         prev = {}
         hp = []
+        n = 0                                     # first in, first out among equal costs
         for s in srcs:
-            dist[s] = 0.0
-            heapq.heappush(hp, (0.0, s))
+            dist[s, None] = 0.0
+            heapq.heappush(hp, (0.0, n, s, None))
+            n += 1
         goal = None
         while hp:
-            d, u = heapq.heappop(hp)
-            if d > dist.get(u, INF):
+            d, _, u, lu = heapq.heappop(hp)
+            if d > dist.get((u, lu), INF):
                 continue
             if u in dset:
-                goal = u
+                goal = (u, lu)
                 break
+            up = {}
             for v, w, piece in self.adj.get(u, ()):
-                nd = d + w
-                if nd < dist.get(v, INF):
-                    dist[v] = nd
-                    prev[v] = (u, piece)
-                    heapq.heappush(hp, (nd, v))
+                l = piece[1]
+                if l not in up:
+                    up[l] = self.barrel(u, lu, l)
+                nd = d + up[l] + w
+                if nd < dist.get((v, l), INF):
+                    dist[v, l] = nd
+                    prev[v, l] = (u, lu, piece)
+                    heapq.heappush(hp, (nd, n, v, l))
+                    n += 1
         if goal is None:
             return None
         out = []
         k = goal
         while k in prev:
-            u, piece = prev[k]
-            out.append((piece, u, k))
-            k = u
+            u, lu, piece = prev[k]
+            out.append((piece, u, k[0]))
+            k = (u, lu)
         return out[::-1]

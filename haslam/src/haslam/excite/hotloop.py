@@ -336,6 +336,17 @@ def _corrected_L(g, L, Lc):
     return L + (g[0] - Lc if Lc is not None else 0.0)
 
 
+def on_raster(win, board_window, pitch):
+    """Window `win` grown to the lines of the board solve's raster (origin board_window's lower corner, `pitch`), within
+    board_window. The truncation correction subtracts the window's solve at the board's pitch from the board solve:
+    only with its edges on those lines do both see the same cells of the same copper. Off them the correction carried
+    the raster's position: 9-14 % of L_loop rms."""
+    x0, y0, x1, y1 = board_window
+    down = lambda v, o: o + math.floor((v - o) / pitch + 1e-6) * pitch
+    up = lambda v, o: o + math.ceil((v - o) / pitch - 1e-6) * pitch
+    return (max(x0, down(win[0], x0)), max(y0, down(win[1], y0)), min(x1, up(win[2], x0)), min(y1, up(win[3], y0)))
+
+
 def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2, pitch=CELL_PITCH,
               global_pairs=None, global_pitch=None, open_cells=None, uncomputed=(), skin=True, log=print):
     """One row per switching cell: its primaries from the window solve (state "ok"), or state "open" (the loop is
@@ -381,6 +392,8 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
             while True:
                 win = (max(board_window[0], box_[0] - margin), max(board_window[1], box_[1] - margin),
                        min(board_window[2], box_[2] + margin), min(board_window[3], box_[3] + margin))
+                if global_pitch:
+                    win = on_raster(win, board_window, global_pitch)
                 pc, _ = coarsen_pitch(win, pitch, n_cu, MAX_CELLS)
                 z = None
                 while not (global_pitch and pc >= global_pitch):

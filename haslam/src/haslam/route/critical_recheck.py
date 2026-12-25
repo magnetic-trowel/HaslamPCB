@@ -53,7 +53,7 @@ from haslam.physics import exact as EX
 from haslam.physics.boardview import body_z
 from haslam.physics.kernels import lprime_hj
 
-from .copper import NetGraph
+from .copper import NetGraph, z_of
 from .critical_physics import ER_DEFAULT, INF, Loop, dielectric_er, r_track, r_via, trace_capacitance_pf
 
 GND_HINT = ("GND", "VSS", "GROUND", "EARTH")
@@ -66,22 +66,13 @@ def pad_poly(fp, pad, layer=None):
     return transform.place_geom(pad_shape(pad, layer), fp.x, fp.y, fp.rot, fp.side)
 
 
-def _z_of(board):
-    st = board.stackup
-    cu = list(st.copper)
-    z = [0.0]
-    for k in range(1, len(cu)):
-        z.append(z[-1] + st.cu_thickness[k - 1] / 2 + st.gaps[k - 1] + st.cu_thickness[k] / 2)
-    return cu, dict(zip(cu, z))
-
-
 # ----------------------------------------------------------------------------- the routed board
 class RoutedBoard:
     """A finished board's copper per net, with refilled zones (see the module docstring)."""
 
     def __init__(self, board, fills=None, brief=None):
         self.board = board if not isinstance(board, (str, Path)) else load(board)
-        self.cu, self.z = _z_of(self.board)
+        self.cu, self.z = z_of(self.board)
         self.fp = {f.uuid: f for f in self.board.footprints}
         self.fills = fills          # {net: {layer: [Polygon]}} or None (zone outlines)
         if brief is None:
@@ -238,7 +229,7 @@ class RoutedBoard:
         g = self._graphs.get(net)
         if g is None:
             fills = (self.fills or {}).get(net) if self.fills is not None else None
-            g = NetGraph(self.board, net, self.cu, self.pads(net), fills)
+            g = NetGraph(self.board, net, self.cu, self.pads(net), fills, self.z)
             self._graphs[net] = g
         return g
 
