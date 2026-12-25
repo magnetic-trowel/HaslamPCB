@@ -740,8 +740,33 @@ def drop_targets(board_path, opts, copper):
             # a ground's width is its need: the return current's heat width (no drop budget of its own here)
             need[n] = min(cap, nd)
             widths[n] = {l: need[n] for l in copper}
-    return (widths, need,
-            sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
+    ld = load_widths(board_path, board, brief)
+    for n, (nd, _) in ld.items():
+        if n not in need:
+            # a load's net is a trunk of one current: its heat width, no drop budget (its supply is off the board)
+            need[n] = min(cap, nd)
+            widths[n] = {l: need[n] for l in copper}
+    return (widths, need, sorted({n for n, (_, assumed) in gn.items() if assumed and n not in tn} |
+                                 {n for n, (_, assumed) in ld.items() if assumed and n not in tn}))
+
+
+def load_widths(board_path, board, brief):
+    """{net: (heat width mm, assumed)} of the nets that carry a load's current and are no rail
+    (haslam.circuit.load_paths): the design's own rated current where it states one, else the bound its parts give."""
+    try:
+        from haslam.circuit.load_paths import widths as load_need
+        from haslam.excite.dc import DT_MAX
+        from haslam.intent import facts as F
+        from haslam.physics.distribution import outer_cu_mm
+        from .electrical import loads
+        from .power_copper import _fact_hi
+        facts = F.facts_of(F.for_board(str(board_path))[0]) or {}
+        stated = {n: a for n, d in (facts.get("nets") or {}).items() if (a := _fact_hi((d or {}).get("I_A")))}
+        stated.update(loads(board_path))
+        return load_need(brief, stated, outer_cu_mm(board), float((facts.get("requirements") or {}).get("dT_max_K") or DT_MAX))
+    except Exception:           # noqa: BLE001 - no brief of the loads: class widths as before, never a failed route
+        return {}
+
 
 def current_nets(p, need):
     """{net: mm}: every routed net with a planned current (`need`, drop_targets: the width its current asks of the

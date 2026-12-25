@@ -531,6 +531,8 @@ class Roles:
     pairs: list = field(default_factory=list)     # DiffPair
     switch_nodes: dict = field(default_factory=dict)   # net -> dict(kind, parts, evidence)
     caps_to: dict = field(default_factory=dict)   # net -> [(cap ref, gnd net)]
+    supply_paths: list = field(default_factory=list)     # [(rail, [(net, part, kind) out to the entry])], see _supply_paths
+    supply_returns: dict = field(default_factory=dict)   # net -> why it carries a supply's return current ahead of ground
     log: list = field(default_factory=list)
 
     def kind(self, ref) -> str:
@@ -1625,6 +1627,8 @@ def pin_sem(roles, p) -> str | None:
         return 'supply_out' if p.ptype == 'power_out' else 'supply'
     if kind in ('ic', 'module') and (INT_OUT_PIN.search(fn) or (OUT_PIN.match(fn) and sub in SUPPLY_OUT_SUBS)):
         return 'supply_out'
+    if kind in ('ic', 'module') and sub in CONVERTER_SUBS and CONVERTER_IN.match(fn):
+        return 'supply'          # a converter's IN carries its input current, though its library types it a logic input
     if SIGNAL_PIN.match(fn):
         return 'signal'
     if p.ptype == 'power_in':
@@ -1681,6 +1685,128 @@ def _unannotated_pin_sem(net) -> str | None:
 POWER_SUBS = ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic', 'charger', 'charge_pump', 'load_switch',
               'gate_driver', 'motor_driver', 'audio_amp')
 SENSE_NAME = rx(r'SENSE|SNS|KELVIN|(^|[^A-Z])K(ELV)?$|_MON$|MONITOR|MEAS|_DIV$|DIVIDER|_ADC$|ADC_|_FB$|^FB_|VFB|_REF$|REF_')
+
+
+CONVERTER_SUBS = ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic', 'charger', 'charge_pump', 'load_switch')
+CONVERTER_IN = rx(r'^(IN\d?|[PA]?VIN[A-Z]?\d?)$')
+SHIELD_PIN = rx(r'^(S\d*|SH\d*|SHLD\w*|SHIELD\w*|MP\d*|MH\d*|G\d*|EP)$')
+REFERENCE_NAME = rx(r'REF')
+
+
+def _series_power(nl: Netlist, roles: Roles) -> dict:
+    """net -> [(far net, part, kind)]: the parts whose two power terminals carry one current: a fuse, bead, inductor off any
+    switch node, closed jumper, net tie, resistor of 1 ohm or less (a shunt, a 0 ohm link), diode, or a transistor's
+    channel. Clamps (TVS, ESD arrays, zeners) and LEDs are not in series."""
+    out = defaultdict(list)
+    sw_ind = {i for d in roles.switch_nodes.values() for i in d.get('inductors', [])}
+    for ref, part in nl.parts.items():
+        pr = roles.parts[ref]
+        if pr.kind == 'transistor':
+            by = defaultdict(set)
+            for p in part.active_pins():
+                by[(p.fn or ' ')[0]].add(p.net)
+            ends = next(((by[a], by[b]) for a, b in (('D', 'S'), ('C', 'E')) if len(by[a]) == 1 and len(by[b]) == 1), None)
+            t = tuple(sorted(ends[0] | ends[1])) if ends else None
+            t = t if t and len(t) == 2 else None
+        else:
+            t = nl.two_nets(part)
+        if not t:
+            continue
+        ohm = V.resistance(part.value) if pr.kind == 'resistor' else None
+        if pr.kind in ('fuse', 'ferrite', 'net_tie', 'transistor') or (pr.kind == 'inductor' and ref not in sw_ind) \
+                or (pr.kind == 'jumper' and not _open_jumper(part)) \
+                or (pr.kind == 'resistor' and (pr.subtype == 'shunt' or (ohm is not None and ohm <= 1.0))) \
+                or (pr.kind == 'diode' and pr.subtype not in ('tvs', 'esd_array', 'zener', 'led', 'bridge')):
+            out[t[0]].append((t[1], ref, pr.kind))
+            out[t[1]].append((t[0], ref, pr.kind))
+    return out
+
+
+def _open_jumper(part) -> bool:
+    """A normally-open solder jumper: it carries nothing until someone bridges it."""
+    text = f"{part.value} {part.lib_id}"
+    return bool(re.search(r'open|close when|\bNO\b|DNP|DNF', text, re.I)) and not re.search(r'bridged|closed\b|_NC\b', text, re.I)
+
+
+def _supply_only(nl: Netlist, roles: Roles, net, series, via_diode: bool) -> bool:
+    """Whether every pin on `net` is one a supply conductor has: connectors and batteries, series power parts, capacitors,
+    clamps, test points, supply pins, and resistors to ground, to an LED or to a divider, gate or enable. A logic or analog
+    IC pin, a relay, a driver's output or a transistor switching the net to ground makes it a load's or a signal's net."""
+    g = set(roles.grounds)
+    ser = {ref for far, ref, _ in series.get(net, ()) if far not in g}
+    conv = {p.ref for p in nl.nets[net].pins if roles.parts[p.ref].kind in ('ic', 'module') and roles.sem(p) in ('supply', 'supply_out')}
+    for p in nl.nets[net].pins:
+        pr, part = roles.parts[p.ref], nl.parts[p.ref]
+        if p.ref in ser or pr.kind in ('connector', 'battery', 'capacitor', 'test_point', 'led', 'mounting_hole', 'fiducial', 'net_tie') \
+                or (pr.kind == 'diode' and pr.subtype in ('tvs', 'esd_array', 'zener', 'led')) or p.ref in conv:
+            continue                                         # (a converter's enable strapped to its input comes with the input)
+        if pr.kind == 'transistor' and (p.fn or ' ')[0] in 'GB':
+            continue
+        if pr.kind == 'resistor' and len(part.nets) == 2:
+            far = nl.other_net(part, net)
+            if far in g or not via_diode:
+                continue
+            # behind a diode alone the net may be a signal its diode clamps to the rail: its resistor must be a supply's
+            # (a divider's, an LED's, a gate's), not a series resistor into a logic pin
+            if any(roles.parts[q.ref].kind == 'led' or (q.ref != p.ref and roles.parts[q.ref].kind == 'resistor'
+                   and nl.other_net(nl.parts[q.ref], far) in g) or (roles.parts[q.ref].kind == 'transistor' and (q.fn or ' ')[0] in 'GB')
+                   for q in nl.nets[far].pins):
+                continue
+        return False
+    return True
+
+
+def _supply_paths(nl: Netlist, roles: Roles):
+    """A supply's current is the same all along its series path: a net between a connector or battery and a rail, joined to
+    the rail by series power parts alone (_series_power) and carrying nothing but supply pins (_supply_only), is a supply
+    net too, whatever its name says ('Net-(F1-Pad2)' between a reverse-polarity transistor and its fuse) and however few
+    pins it has. The return side alike: a net from a connector's or battery's pin to ground through a shunt, fuse, bead or
+    inductor carries the supply's return current. It is no rail (it sits at ground's voltage), so it keeps its role and
+    goes to roles.supply_returns (the brief's `power_path`), which power copper reads."""
+    g, sw = set(roles.grounds), set(roles.switch_nodes)
+    series = _series_power(nl, roles)
+
+    def entry(net):
+        """A pin of a connector or battery through which current can enter: not a shield or mounting tab."""
+        return next((p for p in nl.nets[net].pins if roles.parts[p.ref].kind in ('connector', 'battery') and
+                     not SHIELD_PIN.match(p.fn or p.number or '') and roles.parts[p.ref].subtype not in ('rf', 'audio')), None)
+
+    found = {}
+    for rail in list(roles.rails):
+        todo = [(rail, [])]
+        while todo:
+            net, path = todo.pop()
+            for far, ref, kind in series.get(net, ()):
+                if far in g or far in sw or far in roles.rails or far == rail or any(far == x for x, _, _ in path) or \
+                        nl.nets[far].nn.unconnected or signal_word(nl.nets[far].short) or REFERENCE_NAME.search(nl.nets[far].short):
+                    continue
+                if kind == 'jumper' and not roles.caps_to.get(far):
+                    continue             # a solder jumper from a rail to a bare connector pin straps an option as often as it feeds
+                p2 = path + [(far, ref, kind)]
+                if not _supply_only(nl, roles, far, series, all(k == 'diode' for _, _, k in p2)):
+                    continue
+                e = entry(far)
+                if e:
+                    for x, _, _ in p2:
+                        found.setdefault(x, (rail, p2, e))
+                todo.append((far, p2))
+    roles.supply_paths = list({id(p): (rail, p) for rail, p, _ in found.values()}.values())
+    for net, (rail, path, e) in found.items():
+        chain = ', '.join(f"{roles.parts[r].kind} {r}" for _, r, _ in path)
+        evs = [ev('topology', f"supply path: {e.label} to '{nl.nets[rail].short}' through {chain}, and no signal pin on it", STRONG + MODERATE)]
+        nr = NetRole(net, 'rail', None, confidence(evs, prior=-2.5), evs)
+        nr.attrs['volts'] = _rail_voltage(nl, roles, net, V.net_voltage(net), False)
+        roles.rails[net] = roles.nets[net] = nr
+    ret = roles.supply_returns
+    for net0 in sorted(g):
+        for net, ref, kind in series.get(net0, ()):
+            if net in g or net in sw or net in roles.rails or not (kind in ('fuse', 'ferrite', 'inductor') or roles.parts[ref].subtype == 'shunt'):
+                continue
+            e = entry(net)
+            if e and not CHASSIS_NET.search(nl.nets[net].short) and all(
+                    roles.parts[p.ref].kind not in ('transistor', 'ic', 'module') or roles.sem(p) == 'ground' or
+                    any(q.net == net and roles.sem(q) == 'ground' for q in nl.parts[p.ref].pins) for p in nl.nets[net].pins):
+                ret[net] = f"return path: {e.label} to ground through {roles.parts[ref].kind} {ref}"
 
 
 def _rails(nl: Netlist, roles: Roles):
@@ -1858,6 +1984,7 @@ def _rails(nl: Netlist, roles: Roles):
         nr.attrs['volts'] = _rail_voltage(nl, roles, net, vname, pd_ctrl)
         roles.rails[net] = nr
         roles.nets[net] = nr
+    _supply_paths(nl, roles)
     # sub-roles
     for net, nr in roles.rails.items():
         s = nl.nets[net].short
@@ -1914,9 +2041,8 @@ def _rail_sources(nl: Netlist, roles: Roles):
             continue
         k = pr.kind
         ohm = V.resistance(part.value) if k == 'resistor' else None
-        if k == 'jumper' and re.search(r'open|close when|\bNO\b|DNP|DNF', f"{part.value} {part.lib_id}", re.I) and \
-                not re.search(r'bridged|closed\b|_NC\b', f"{part.value} {part.lib_id}", re.I):
-            continue           # a normally-open solder jumper carries nothing until someone bridges it
+        if k == 'jumper' and _open_jumper(part):
+            continue
         if k in ('ferrite', 'fuse', 'jumper', 'net_tie') or (k == 'resistor' and ohm is not None and ohm <= 1.0) or \
                 (k == 'inductor' and not any(ref in d.get('inductors', []) for d in roles.switch_nodes.values())):
             series[a].append((ref, b, k))
@@ -2017,6 +2143,37 @@ def _rail_sources(nl: Netlist, roles: Roles):
                          key=lambda p: (roles.parts[p.ref].subtype not in ('power', 'usb'), p.ref))
             roles.rails[root].attrs['source'] = ({'kind': 'connector', 'ref': con[0].ref, 'note': 'source or export, undecided'} if con
                                                  else {'kind': 'unknown'})
+    chain_volts = []
+    for rail, path in roles.supply_paths:
+        # a supply path is fed from its rail when a regulator, converter or input jack feeds that (an output behind a fuse
+        # or an OR-ing diode), else from its connector or battery
+        nets = [rail] + [n for n, _, _ in path]
+        out_ = (roles.rails[rail].attrs.get('source') or {}).get('kind') in ('regulator', 'converter', 'internal', 'module', 'rectifier') \
+            or (roles.rails[rail].attrs.get('source') or {}).get('note') == 'supply pin of an input connector'
+        hops = [(nets[i], nets[i + 1], path[i]) if out_ else (nets[i + 1], nets[i], path[i]) for i in range(len(path))]    # (up, down, part)
+        for up, down, (_, ref, k) in hops:
+            if (down != rail or (roles.rails[rail].attrs['source'].get('kind') in ('unknown', 'connector', 'derived'))) and down in roles.rails:
+                roles.rails[down].attrs['source'] = {'kind': 'derived', 'ref': ref, 'upstream': up, 'via': k}
+        if not out_:
+            con = next((p for p in nl.nets[nets[-1]].pins if roles.parts[p.ref].kind in ('battery', 'connector')), None)
+            if con:
+                roles.rails[nets[-1]].attrs['source'] = {'kind': roles.parts[con.ref].kind, 'ref': con.ref, 'note': 'supply path to ' + nl.nets[rail].short}
+        chain_volts += hops
+    # one path has one voltage, less its diodes' drops: a stated voltage anywhere on it reaches both ends
+    for _ in range(len(chain_volts)):
+        done = True
+        for up, down, (_, ref, k) in chain_volts:
+            for a, b, sign in ((up, down, -1), (down, up, 1)):
+                va, vb = (roles.rails[a].attrs.get('volts') or {}), (roles.rails[b].attrs.get('volts') or {})
+                if va.get('value') is None or vb.get('value') is not None:
+                    continue
+                dv = sign * (0.4 if k == 'diode' else 0.0) * (1 if va['value'] >= 0 else -1)
+                roles.rails[b].attrs['volts'] = belief(round(va['value'] + dv, 3), 'V', f"inherited from '{nl.nets[a].short}' through {ref} ({k})",
+                                                       *(round(x + dv, 3) for x in va.get('interval') or _band(va['value'], 0.1)),
+                                                       lineage=[va.get('relative_to', '')])
+                done = False
+        if done:
+            break
     # voltage through series parts
     for _ in range(3):
         for net, nr in roles.rails.items():

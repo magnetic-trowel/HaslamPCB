@@ -210,6 +210,10 @@ def static_hazards(board_path, brief=None, board=None):
     if rules is not None:
         out += _fab_floor_hazards(rules)
         out += _voltage_hazards(rules, brief, board)
+    try:
+        out += load_hazards(rules, brief, board_path, board)
+    except Exception as e:      # noqa: BLE001 - static hazards must never stop a report
+        out.append(H.make("load_check_failed", "info", "data", f"Load-current nets not checked: {e}"[:200]))
     return out
 
 
@@ -377,6 +381,108 @@ def capacitor_voltage_hazards(brief):
     return out
 
 
+def load_hazards(rules, brief, board_path=None, board=None):
+    """Nets that carry a load's current and are no rail (haslam.circuit.load_paths): load_current_unstated, no part on them
+    states a current and the design states none, so their width rests on a land; load_clearance_unproven, a contact or fuse
+    on them may be used at a voltage above HV_VOLTS and their class clearance is below what IPC-2221B asks at it."""
+    from haslam.route.constraints import load_widths
+    nets = {n: d for n, d in ((brief or {}).get("nets") or {}).items() if isinstance(d, dict) and d.get("carries")}
+    if not nets:
+        return []
+    need = load_widths(board_path, board, brief) if board_path and board is not None else {}
+    out = []
+    unknown = sorted(n for n, d in nets.items() if (need[n][1] if n in need else d["carries"]["assumed"]))
+    if unknown:
+        c = nets[unknown[0]]["carries"]
+        out.append(H.make("load_current_unstated", "warn", "safety",
+                          f"{len(unknown)} net(s) carry a load's current ({c['why']}) and no part on them states how much; "
+                          "their width is estimated from the parts' lands, and their working voltage is not known.",
+                          objects=unknown, evidence=dict(estimated_A={n: nets[n]["carries"]["amps"] for n in unknown[:12]},
+                                                         limit=c["limit"], source="haslam.circuit.load_paths"),
+                          fix="State each net's largest current and working voltage in the intent's facts.nets.<net> (I_A, V_V). "
+                              "For mains, also set its clearance and creepage in the net class or a custom rule: haslam does not choose them."))
+    if rules is not None:
+        classes, board_nets = getattr(rules, "netclasses", None) or {}, getattr(board, "nets", None) or {}
+        low = {}
+        for n, d in nets.items():
+            v = d["carries"].get("volts_rated")
+            if d.get("volts") is not None or not v or v <= HV_VOLTS:        # a known voltage: _voltage_hazards judges it
+                continue
+            cls = getattr(board_nets.get(n), "netclass", None) or "Default"
+            nc = classes.get(cls) or classes.get("Default")
+            have, ask = max(getattr(nc, "clearance", None) or 0.0, getattr(rules, "clearance", 0.0) or 0.0), ipc2221b_spacing(v, external=True)
+            if have < ask - 1e-6 and not _custom_clears(rules, n, cls, ask):
+                low.setdefault((v, ask), []).append((n, have))
+        for (v, ask), rows in sorted(low.items()):
+            out.append(H.make("load_clearance_unproven", "warn", "safety",
+                              f"{len(rows)} net(s) end at contacts or fuses rated {v:g} V and have {min(h for _, h in rows):g} mm clearance; "
+                              f"used at that voltage IPC-2221B asks {ask:.2f} mm, and safety isolation from mains asks more.",
+                              objects=sorted(n for n, _ in rows), evidence=dict(rated_V=v, need_mm=round(ask, 3), source="IPC-2221B table 6-1, B2"),
+                              fix="State the working voltage (facts.nets.<net>.V_V); if it is mains, give the nets a class with the clearance and "
+                                  "creepage of the product's safety standard."))
+    return out
+
+
+NARROW_MM = 0.1         # mm of too-narrow track that counts (haslam.physics.width_check's ipc verdict)
+
+
+def load_width_hazards(board, brief, project_board=None):
+    """load_net_narrow: a net that carries a load's current drawn narrower than its current asks (IPC-2221 at the board's
+    rise, haslam.route.constraints.load_widths), judged on the finished copper whoever drew it. Track inside a pad of its net or under a zone of
+    its net on that layer is not counted (fills are not read: a zone's outline)."""
+    from haslam.route.constraints import load_widths
+    from haslam.route.power_copper import ipc_current
+    from haslam.physics.distribution import outer_cu_mm
+    from shapely.geometry import LineString
+    from shapely.ops import unary_union
+    need = load_widths(project_board or board.path, board, brief)
+    if not need:
+        return []
+    t_cu = outer_cu_mm(board)
+    pads, zones, narrow = {}, {}, {}
+    for f in board.footprints:
+        for p in f.pads:
+            if p.net in need:
+                pads.setdefault(p.net, []).append(p)
+    for z in board.zones:
+        for l in z.layers if z.net in need else ():
+            zones.setdefault((z.net, l), []).append(z.outline)
+    for t in board.tracks:
+        if t.net not in need or t.width >= need[t.net][0] - 0.001:
+            continue
+        line = LineString([t.start, t.end])
+        cover = [q for p in pads.get(t.net, ()) if (q := _pad_disc(p)) is not None] + zones.get((t.net, t.layer), [])
+        left = line.difference(unary_union(cover)).length if cover else line.length
+        if left > NARROW_MM:
+            n = narrow.setdefault(t.net, [0.0, t.width])
+            n[0], n[1] = n[0] + left, min(n[1], t.width)
+    out = []
+    for net, (mm, w) in sorted(narrow.items(), key=lambda x: x[1][1] / need[x[0]][0]):
+        ask, assumed = need[net]
+        c = brief["nets"][net]["carries"]
+        out.append(H.make("load_net_narrow", "warn", "safety",
+                          f"'{net}' carries a load's current ({c['why']}) but {mm:.1f} mm of its track is as narrow as {w:g} mm; "
+                          f"{'its estimated' if assumed else 'its'} current asks {ask:.2f} mm, and {w:g} mm carries {ipc_current(w, t_mm=t_cu):.2g} A at a 10 K rise.",
+                          objects=[net], evidence=dict(narrowest_mm=w, need_mm=round(ask, 3), narrow_length_mm=round(mm, 2),
+                                                       assumed=assumed or None, limit=c["limit"], source="IPC-2221"),
+                          fix="Widen the net or pour it, on more than one layer if it does not fit; or state the net's real current "
+                              "(facts.nets.<net>.I_A) if it is smaller."))
+    return out
+
+
+def _custom_clears(rules, net, cls, need):
+    """Whether a custom rule naming the net or its class asks at least `need` mm of clearance."""
+    return any(c.get("type") == "clearance" and (c.get("min") or 0) + 1e-9 >= need
+               and (net in (r.get("condition") or "") or cls in (r.get("condition") or ""))
+               for r in getattr(rules, "custom", None) or [] for c in r.get("constraints") or [])
+
+
+def _pad_disc(p):
+    from shapely.geometry import Point
+    size = getattr(p, "size", None)
+    return Point(p.x, p.y).buffer(min(size) / 2) if size and min(size) > 0 else None
+
+
 def _voltage_hazards(rules, brief, board):
     """Nets haslam.circuit puts above HV_VOLTS whose class clearance is below IPC-2221B B2 for the
     voltage to the lowest net on the board (register RC10). A custom rule naming the net or its
@@ -388,7 +494,6 @@ def _voltage_hazards(rules, brief, board):
     low = min(0.0, min(volts.values()))
     classes = getattr(rules, "netclasses", None) or {}
     board_nets = getattr(board, "nets", None) or {}
-    custom = getattr(rules, "custom", None) or []
     out = []
     for n, v in sorted(volts.items()):
         dv = max(abs(v), abs(v - low))
@@ -401,9 +506,7 @@ def _voltage_hazards(rules, brief, board):
         have = max(getattr(nc, "clearance", None) or 0.0, getattr(rules, "clearance", 0.0) or 0.0)
         if have + 1e-9 >= need:
             continue
-        if any(c.get("type") == "clearance" and (c.get("min") or 0) + 1e-9 >= need
-               and (n in (r.get("condition") or "") or cls in (r.get("condition") or ""))
-               for r in custom for c in r.get("constraints") or []):
+        if _custom_clears(rules, n, cls, need):
             continue
         out.append(H.make("hv_clearance_below_ipc", "warn", "safety",
                           f"Net {n} is believed to carry about {dv:g} V, but its net class '{cls}' allows "
@@ -746,6 +849,15 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
             extra.append(H.make("pair_check_failed", "info", "data", f"Pair coupling not checked: {e}"[:200]))
     if out_board is not None:
         extra += edge_hazards(out_board, brief)
+        if kind == "route":
+            try:
+                from haslam.circuit.brief import build
+                b2 = brief or build(out_board)
+                extra += load_width_hazards(out_board, b2, project_board)
+                if not brief:                       # else static_hazards has said it
+                    extra += load_hazards(getattr(out_board, "rules", None), b2, project_board, out_board)
+            except Exception as e:      # noqa: BLE001 - a report is always written
+                extra.append(H.make("load_width_check_failed", "info", "data", f"Load-current widths not checked: {e}"[:200]))
     if kind == "route" and out_board is not None:
         hz, rp = return_path_hazards(out_board, brief, deadline)
         extra += hz
