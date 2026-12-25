@@ -118,6 +118,11 @@ def operating_point(rec,vin,iout,ta=25.,vout=None):
     for key,v,what in (('vin_V',vin,'input'),('vin_minus_vout_V',vin-nominal,'input less output')):
         if key in p and not p[key].get('min',0)-1e-9<=v<=p[key]['max']+1e-9:
             raise ValueError(f"{what} {v:g} V outside {p[key].get('min',0):g} to {p[key]['max']:g} V")
+    if 'vin_V' not in p and 'max' in p.get('vin_abs_max_V',{}):
+        top = p['vin_abs_max_V']['max']
+        if vin>top+1e-9:
+            raise ValueError(f'input {vin:g} V above the absolute maximum of {top:g} V')
+        notes.append(f'no operating input range in the record; checked against the absolute maximum of {top:g} V')
     if iout>p['iout_max_A'].get('max',p['iout_max_A'].get('min',p['iout_max_A'].get('typ'))):
         flags.append('above rated output current')
     lim = p.get('current_limit_A')

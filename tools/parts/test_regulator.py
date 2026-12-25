@@ -76,6 +76,16 @@ class Evaluator(TestCase):
         del r['params']['tj_abs_max_C']
         self.assertIn('no junction limit in the record',regulator.operating_point(r,6.,.5)['notes'])
 
+    def test_only_an_absolute_input_limit(self):
+        """Without an operating input range the absolute maximum still refuses an input, and the text says which limit it is."""
+        r = copy.deepcopy(FIXED)
+        r['params']['vin_abs_max_V'] = dict(max=15.)
+        self.assertEqual(regulator.operating_point(r,5.,.2),regulator.operating_point(FIXED,5.,.2))      # the operating range goes first
+        del r['params']['vin_V']
+        self.assertIn('no operating input range in the record; checked against the absolute maximum of 15 V',regulator.operating_point(r,12.,.01)['notes'])
+        with self.assertRaisesRegex(ValueError,'absolute maximum of 15 V'):
+            regulator.operating_point(r,15.1,.01)
+
     def test_adjustable(self):
         r = copy.deepcopy(FIXED)
         r['params'].update(reference_V=dict(min=1.2,typ=1.25,max=1.3),vout_V=dict(min=1.25))
