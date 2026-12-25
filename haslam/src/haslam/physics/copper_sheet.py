@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Resistive sheet FEM for the routed width gate. Geometry in mm, RMS currents.
 
-Linear triangles on the union of actual copper. Pads are ideal contacts. Via
+Linear triangles on the union of actual copper. Pads are ideal contacts. Pads that
+repeat a number of their part are one terminal (joined inside it, as branch_currents
+takes them), and so are pads whose copper touches. Via
 lands are contacts linked by plated barrels. AC uses slab loss and coupled
 vertical barrel sections. Horizontal trace inductance and cross-net coupling are excluded.
 """
@@ -93,8 +95,6 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     if not layers or not 0 < pitch < math.inf:
         raise Unsupported("no copper or invalid pitch")
     ps = tuple((tok, g, tuple(ll or ())) for tok, g, ll in pads)
-    if len({p[0] for p in ps}) != len(ps):
-        raise Unsupported("duplicate pad tokens")
     flow = tuple(sorted((k, v) for k, v in inj.items() if v))
     if (
         not set(dict(flow)) <= {p[0] for p in ps}
@@ -112,14 +112,41 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     return r
 
 
+# mm: a mesh vertex this close to a contact is on it, so contacts within twice this touch
+TOUCH = 3e-7
+
+
+def _touching(shapes):
+    """Index pairs of the shapes that touch (each with itself too)."""
+    return sh.STRtree(shapes).query(shapes, predicate="dwithin", distance=2 * TOUCH).T.tolist() if shapes else []
+
+
 @lru_cache(maxsize=64)
 def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False):
     total = sum(v for k, v in flow if v > 0)
     loads = {k: v / total for k, v in flow}
-    nodes = {k: i for i, (k, _, _) in enumerate(ps)}
+    nodes = {}
+    for k, _, _ in ps:
+        nodes.setdefault(k, len(nodes))
     n = len(nodes)
     blocks, barrels, sinks = [], [], []
-    merged = {}
+    same = {}                       # node -> a lower node it is one conductor with
+
+    def find(i):
+        while i in same:
+            i = same[i]
+        return i
+
+    def join(i, j):
+        i, j = sorted((find(i), find(j)))
+        if i != j:
+            same[j] = i
+
+    # pads touching on any layer, also one without other copper of the net
+    for i, j in _touching([g for _, g, _ in ps]):
+        a, b = ps[i][2], ps[j][2]
+        if i < j and ("*.Cu" in a or "*.Cu" in b or not set(a).isdisjoint(b)):
+            join(nodes[ps[i][0]], nodes[ps[j][0]])
     layers = [p[0] for p in props]
     depths = {l: d for l, t, h, d in props}
     for j, (x, y, size, drill, span, kind) in enumerate(vs):
@@ -153,23 +180,14 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         ]
         if not contacts:
             continue
-        contact_shapes = [g for _, g in contacts]
-        i, j = sh.STRtree(contact_shapes).query(contact_shapes, predicate="intersects")
-        if len(i) > len(contacts):
-            # A via in a pad shares its ideal contact, but the barrel
-            # to the next layer must retain its finite resistance.
-            graph = sparse.coo_matrix((np.ones(len(i)), (i, j)), shape=(len(contacts),) * 2)
-            _, labels = connected_components(graph, directed=False)
-            groups = {}
-            for label, contact in zip(labels, contacts):
-                groups.setdefault(label, []).append(contact)
-            contacts = []
-            for group in groups.values():
-                ids = sorted(k for k, g in group)
-                if len(ids) > 1 and ids[1] < len(ps):
-                    raise Unsupported("overlapping terminal pads")
-                merged.update((k, ids[0]) for k in ids[1:])
-                contacts.append((ids[0], sh.union_all([g for _, g in group])))
+        # A via in a pad shares its ideal contact, but the barrel
+        # to the next layer must retain its finite resistance.
+        for i, j in _touching([g for _, g in contacts]):
+            join(contacts[i][0], contacts[j][0])
+        groups = {}
+        for i, g in contacts:
+            groups.setdefault(find(i), []).append(g)
+        contacts = [(i, sh.union_all(gs)) for i, gs in groups.items()]
         metal = sh.union_all(shapes, grid_size=1e-7)
         domain = sh.difference(metal, sh.union_all([g for i, g in contacts]), grid_size=1e-7)
         if domain.is_empty:
@@ -189,7 +207,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         labels = np.full(len(pts), -1)
         tree = sh.STRtree(sh.points(pts))
         for i, g in contacts:
-            ix = tree.query(g, predicate="dwithin", distance=3e-7)
+            ix = tree.query(g, predicate="dwithin", distance=TOUCH)
             if np.any(labels[ix] >= 0):
                 raise Unsupported("overlapping contacts")
             labels[ix] = i
@@ -208,7 +226,14 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         base = (grad @ grad.transpose(0, 2, 1)) * area[:, None, None]
         blocks.append((ix, base, area, grad, None if electrical_only else tri.mean(axis=1), layer, t, h))
         del tri, d, ids, labels, pts, tree
-    barrels = [(merged.get(a, a), merged.get(b, b), *tail) for a, b, *tail in barrels]
+    # a later layer can join nodes that an earlier one kept apart
+    one = np.arange(n)
+    for i in same:
+        one[i] = find(i)
+    nodes = {k: int(one[i]) for k, i in nodes.items()}
+    blocks = [(one[ix], *tail) for ix, *tail in blocks]
+    sinks = [(int(one[i]), h) for i, h in sinks]
+    barrels = [(int(one[a]), int(one[b]), *tail) for a, b, *tail in barrels]
     if not blocks or n > 100000:
         raise Unsupported("empty or oversized mesh")
     rows, cols, elec, therm = [], [], [], []
@@ -256,7 +281,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     keep[ref] = False
     I = np.zeros(n)
     for k, v in loads.items():
-        I[nodes[k]] = v
+        I[nodes[k]] += v
     rho = mat.RHO_CU_OHM_MM * factor(hz, mat.VIA_PLATING_MM)
     partial = mutual = 0.
     if barrels and hz:
