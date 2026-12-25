@@ -149,6 +149,6 @@ def test_failed_lookup_fails_the_command_and_the_stage(tmp_path, monkeypatch, ca
     assert "FAILED: no answer from JLC for 2 parts" in capsys.readouterr().out
     got = {}
     monkeypatch.setattr(pipeline, "sh", lambda cmd, log, **k: (1, "x\njlc: FAILED: no answer") if "jlc" in cmd else (0, "0 errors"))
-    c = types.SimpleNamespace(dd=tmp_path, work=tmp_path, record=lambda s, ok, detail, **k: got.update(ok=ok, detail=detail))
+    c = types.SimpleNamespace(dd=tmp_path, out=tmp_path, work=tmp_path, record=lambda s, ok, detail, **k: got.update(ok=ok, detail=detail))
     pipeline.st_build(c, None)
     assert got["ok"] is False and "0 errors" in got["detail"] and "no answer" in got["detail"]
