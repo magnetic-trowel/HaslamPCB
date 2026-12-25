@@ -40,11 +40,12 @@
   }
  ],
  "params": {
-  "vin_V": {
+  "vin_abs_max_V": {
+   "min": -0.3,
    "max": 18.0,
-   "cond": "absolute maximum; the output limits are tested to 12 V",
+   "cond": "DC supply voltage",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics table"
+   "loc": "p. 3 absolute maximum ratings"
   },
   "iout_max_A": {
    "max": 1.0,
@@ -98,6 +99,13 @@
    "cond": "minimum load for regulation, TJ 0 to 125 C",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "cond": "VIN - VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "note": "printed as \"1. 1\""
   },
   "vout_V": {
    "min": 3.235,
@@ -191,12 +199,12 @@
  },
  "gaps": [
   {
-   "key": "quiescent_uA",
-   "reason": "the sheet gives no ground current; its \"quiescent current\" is the minimum load, iout_min_mA"
+   "key": "vin_V",
+   "reason": "the data sheet gives no operating range, only the absolute maximum, vin_abs_max_V; the output limits are tested up to 12 V (p. 3)"
   },
   {
-   "key": "current_limit_A",
-   "reason": "printed as \"1. 1\" A minimum at 5 V across the part (p. 4)"
+   "key": "quiescent_uA",
+   "reason": "the sheet gives no ground current; its \"quiescent current\" is the minimum load, iout_min_mA"
   },
   {
    "key": "ground_current_vs_current",

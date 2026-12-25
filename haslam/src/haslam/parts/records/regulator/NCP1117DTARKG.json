@@ -85,9 +85,15 @@
  "params": {
   "vin_V": {
    "max": 20.0,
-   "cond": "absolute maximum; above 12 V the output current must stay below 1 A",
+   "cond": "operation to 20 V input (features); above 12 V the output current must not exceed 1 A",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics table"
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
   },
   "iout_max_A": {
    "max": 1.0,
@@ -103,12 +109,19 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
-  "tj_max_C": {
+  "ambient_max_C": {
    "min": 0.0,
    "max": 125.0,
-   "cond": "operating ambient range; the die may reach 150 C",
+   "cond": "operating ambient temperature",
    "src": "ds",
    "loc": "p. 2 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "maximum die junction temperature",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
   },
   "cout_min_uF": {
    "min": 4.7,
@@ -345,6 +358,10 @@
   {
    "key": "load_regulation_mV_A",
    "reason": "0.2 % typ, 0.4 % max from 10 to 800 mA (p. 3): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   },
   {
    "key": "ground_current_vs_current",

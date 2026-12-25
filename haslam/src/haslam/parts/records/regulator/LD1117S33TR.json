@@ -44,11 +44,11 @@
   }
  ],
  "params": {
-  "vin_V": {
+  "vin_abs_max_V": {
    "max": 15.0,
-   "cond": "absolute maximum and operating input voltage",
+   "cond": "DC input voltage; 18 V with less than 20 mA at the output",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics table"
+   "loc": "p. 7 absolute maximum ratings"
   },
   "tj_max_C": {
    "min": 0.0,
@@ -74,6 +74,12 @@
    "cond": "a common 10 uF minimum capacitor is needed for stability",
    "src": "ds",
    "loc": "p. 1 output capacitor"
+  },
+  "vin_V": {
+   "max": 15.0,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics table"
   },
   "iout_max_A": {
    "min": 0.8,
