@@ -1259,39 +1259,66 @@ def paired(b, n):
     return sum(b[k] for k in both), sum(n[k] for k in both)
 
 
-def score_decides(sb, sn, margin, logs=None):
-    """(decided, new wins) of two --rank-score lists: the first element both measured that differs by more than
-    `margin` of the larger magnitude (at least 1e-9) decides; a null element is skipped; none decides: (False, False).
+def best_scored(scores, margin, logs=None):
+    """The index of the board to keep among boards of equal KiCad rank, from their --rank-score lists (lower better, the first
+    element first), given in the order of preference that holds when nothing decides (attempt numbers): the first board
+    stays unless a measured value beats it. All boards are compared together: pair by pair, steps within the margin
+    added up and the board kept changed with the order in which the attempts ended.
+
+    For each element in turn, among the boards still in:
+    - unknown (null, or no score): the value was not computed, and it decides neither way. Boards that lack the same
+      values as the first one are compared on the rest; the others leave the choice, so no board wins on a later element
+      over one whose value here it lacks, and a first board without a value is not replaced for lacking it.
+    - "open" is known: a connection that the copper does not make, worse than any number. A board leaves when another one
+      has only some of its open items open; one open where the first is closed and the reverse cannot be compared with it.
+    - the numbers, summed over the items closed on all: boards worse than the best by more than `margin` of the larger
+      magnitude (at least 1e-9) leave.
+    An element is a number, "open", null, or one of these per item ({cell: value}, haslam.excite.cellquote).
+    haslam.excite.rankscore says "open" for cells but null for a rail that does not reach a load, as for a rail that it could
+    not compute: the list does not tell the two apart, so here such a rail is unknown. It cannot win on the board's
+    cells, but an open rail on the first board does not count against it either.
+
     An element flagged in `logs` (the score file's "log" list) is a sum of logarithms, so its difference is already
-    a log ratio and decides when it exceeds ln(1 + margin): a relative margin on a log would depend on the units
+    a log ratio and is compared with ln(1 + margin): a relative margin on a log would depend on the units
     and on how many terms are summed."""
-    for i, (b, n) in enumerate(paired(x, y) for x, y in zip(sb or (), sn or ())):
-        if b is None or n is None:
-            continue
-        if logs and i < len(logs) and logs[i]:
-            if abs(n - b) > math.log1p(margin):
-                return True, n < b
-        elif math.isinf(n - b) or abs(n - b) > margin * max(abs(b), abs(n), 1e-9):
-            return True, n < b
-    return False, False
+    left = list(range(len(scores)))
+    for e in range(max((len(s or ()) for s in scores), default=0)):
+        val = {}
+        for i in left:
+            v = scores[i][e] if e < len(scores[i] or ()) else None
+            val[i] = {k: x for k, x in (v if isinstance(v, dict) else {"": v}).items() if x is not None}
+        left = [i for i in left if val[i].keys() == val[left[0]].keys()]
+        opens = {i: {k for k, x in val[i].items() if x == "open"} for i in left}
+        left = [i for i in left if not any(opens[j] < opens[i] for j in left)]
+        left = [i for i in left if opens[i] == opens[left[0]]]
+        total = {i: sum(x for k, x in val[i].items() if k not in opens[i]) for i in left}
+        low = min(total.values())
+        log_e = bool(logs and e < len(logs) and logs[e])
+        left = [i for i in left
+                if total[i] - low <= (math.log1p(margin) if log_e else margin * max(abs(total[i]), abs(low), 1e-9))]
+    return left[0] if left else 0
+
+
+def pick_tied(a, tied, cache, ties):
+    """The attempt to keep of `tied`, all those of the best KiCad rank so far, by --rank-score (best_scored, the lowest attempt
+    number first). Each board is scored once; the comparison goes to `ties`."""
+    tied = sorted(tied, key=lambda i: i["k"])
+    scores = [rank_score(a, i, cache) for i in tied]
+    logs = next((v for i in tied if (v := cache.get(f"rank:{i['out']}:log"))), None)
+    kept = tied[best_scored(scores, a.rank_score_margin, logs)]
+    ties.append(dict(rank=list(kept["rank"]), attempts=[i["k"] for i in tied], scores=scores, kept=kept["k"], by="rank_score"))
+    return kept
 
 
 def better(a, new, best, cache, ties):
     """Whether attempt `new` replaces `best`: a better KiCad rank; with --alt-env and --tiebreak, both clean, of
     different arms, and a tie-break score lower by more than --tiebreak-margin, or, when the scores do not decide
-    (closer than the margin, or one missing), `new` being arm A (each comparison goes to `ties`). With --rank-score
-    (and no --alt-env), an equal KiCad rank goes to the physics score (score_decides; undecided: the incumbent)."""
+    (closer than the margin, or one missing), `new` being arm A (each comparison goes to `ties`). Equal
+    ranks under --rank-score (no --alt-env) are pick_tied's business."""
     if new.get("rank") is None:
         return False
     if best is None or best.get("rank") is None:
         return True
-    if getattr(a, "rank_score", "") and not a.alt_env and tuple(new["rank"]) == tuple(best["rank"]):
-        sb, sn = rank_score(a, best, cache), rank_score(a, new, cache)
-        logs = cache.get(f"rank:{new['out']}:log") or cache.get(f"rank:{best['out']}:log")
-        decided, win = score_decides(sb, sn, a.rank_score_margin, logs)
-        ties.append(dict(rank=list(new["rank"]), kept=best["k"], kept_score=sb, other=new["k"], other_score=sn,
-                         switched=bool(decided and win), by="rank_score"))
-        return bool(decided and win)
     if tuple(new["rank"]) != tuple(best["rank"]) or not (a.alt_env and a.tiebreak) or tuple(new["rank"][:2]) != (0, 0):
         # only clean boards are compared by the tie-break: an open board's lineage and final pass still change
         # its copper, and a quote of a big board can take minutes (the loop waits for it)
@@ -1443,7 +1470,7 @@ def main():
         log(f"successive halving: rung budgets {[round(b) for b in sh.budgets]} s, {sh.n0} placements")
     log(f"input DRC errors by type: {base}")
     running, done, k = {}, [], 0
-    best = None
+    best, tied = None, []        # tied: the judged attempts of best's KiCad rank
     alt = parse_env(a.alt_env)
     arm_best, tb_cache, ties, no_new = {}, {}, [], [False]   # per-arm best; tie-break scores; comparisons
     meter, judge_cpu, judge_wall = Meter(), 0.0, 0.0
@@ -1593,8 +1620,14 @@ def main():
                 ab = arm_best.get(info["arm"])
                 if ab is None or rank < ab["rank"]:
                     arm_best[info["arm"]] = info
-            if rank is not None and better(a, info, best, tb_cache, ties):
-                best = info
+            if rank is not None and a.rank_score and not alt and best is not None and tuple(rank) == tuple(best["rank"]):
+                tied.append(info)
+                kept = pick_tied(a, tied, tb_cache, ties)
+                if kept is not best:
+                    best = kept
+                    publish(best["out"], out)
+            elif rank is not None and better(a, info, best, tb_cache, ties):
+                best, tied = info, [info]
                 publish(best["out"], out)  # at once: a kill at the deadline keeps the best so far
         if alt and a.tiebreak and best and best["rank"][:2] == (0, 0) and \
                 any("hold" in i or alive(p.pid) for p, i in running.items() if i.get("arm") != best.get("arm")):
