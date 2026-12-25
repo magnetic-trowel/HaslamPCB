@@ -49,6 +49,42 @@ TOL = {
 }
 
 
+ANALOG_SUBS = ("opamp", "adc_dac", "reference")        # ICs whose supplies are analog ones
+ANALOG_RAIL = re.compile(r"A(VDD|VCC)|(VDD|VCC)_?A(?![A-Z])|\dV\d*_?A$|\dVA(?![A-Z])|V?REF|V_?ANA", re.I)
+
+
+def supply_tol(sub):
+    """(share of the rail, why) an IC of subtype sub allows on its supply."""
+    return TOL["supply_analog" if sub in ANALOG_SUBS else "supply_digital"]
+
+
+def rail_budget(bd, net, volts):
+    """The noise (V) rail `net` may carry at `volts`: the least its named IC pins allow (supply_tol; TOL's analog share at
+    an analog supply pin or a rail named for one; TOL's reference bound where a reference or analog pin sits on it).
+    None where a pin on it has no name, or one that says nothing, or no supply pin is on it: not known."""
+    from haslam.circuit.roles import IN_PIN, PWR_PIN, SUPPLY_PIN
+    from . import receivers as RX
+    out = []
+    for tok in bd.pads_of.get(net, []):
+        kind, sub, _ = bd.part_kind.get(tok.rsplit(".", 1)[0]) or ("unknown", None, "")
+        if kind not in ("ic", "module"):
+            continue
+        fn = RX.clean_fn(bd.pin_fn.get(tok, ""))
+        if RX.ANALOG_SUPPLY.match(fn):
+            out.append(TOL["supply_analog"][0] * volts)
+        elif any(p.match(fn) for p in (SUPPLY_PIN, PWR_PIN, IN_PIN)):
+            out.append(supply_tol(sub)[0] * volts)
+        else:
+            c = RX.pin_class(fn, sub)
+            if c == "sensitive":
+                out.append(TOL["reference"][0])
+            elif c not in ("logic", None):
+                return None
+    if out and ANALOG_RAIL.search(net):
+        out.append(TOL["supply_analog"][0] * volts)
+    return min(out, default=None)
+
+
 @dataclass
 class Observer:
     name: str
@@ -79,8 +115,7 @@ def observers(bd, brief, sources):
         for rail, v in nodes.items():
             if rail == "g":
                 continue
-            analog = sub in ("opamp", "adc_dac", "reference")
-            frac, why = TOL["supply_analog" if analog else "supply_digital"]
+            frac, why = supply_tol(sub)
             V = rail_v(bd, rail, ref)
             out.append(Observer(f"supply:{ref}:{rail}", "supply", v, nodes["g"], bound=QT.Magnitude.bound(frac * V),
                                 basis=f"{why}; {rail} = {V:g} V", meta=dict(ref=ref, rail=rail, V=V)))

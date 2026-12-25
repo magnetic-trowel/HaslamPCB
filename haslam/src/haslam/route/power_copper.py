@@ -13,12 +13,13 @@ vias. This pass changes only routing, and only on power and ground nets:
 1. Widen. Each straight track of a rail or ground net (never a switch node) is cut into runs and
    each run is widened to the widest ladder step its surroundings allow (`width_ladder`). Copper
    only grows in place: no track moves and no other net is touched, so signals are never pushed.
-   Beyond the board's own clearance, the grown copper keeps from ordinary signals and switch nodes
-   the gap their coupling needs (haslam.route.power_gap; where the board states too little:
-   `signal_gap`, twice the board clearance and twice the signal's width, and victim_gap_max), and
-   `victim_gap` from sensitive nets (clocks, high-speed, analog, RF, crystals, feedback and sense
-   nodes, antennas), on its own layer and on the adjacent ones; grounds keep it only from clocks,
-   high-speed, RF and crystal nets. A net whose routed copper
+   Beyond the board's own clearance, the grown copper keeps `signal_gap` from ordinary signal
+   copper (a 3W-like rule: twice the board clearance and twice the signal's width),
+   victim_gap_max from switch nodes and `victim_gap` from sensitive nets (clocks, high-speed,
+   analog, RF, crystals, feedback and sense nodes, antennas), on its own layer and on the
+   adjacent ones; less where the coupling is known to stay inside the neighbour's budget
+   (haslam.route.power_gap): ground copper, except beside clocks, high-speed, RF and crystal
+   nets, and a rail beside a signal known to be logic or a switch node of known edge. A net whose routed copper
    dissipates under widen_min_loss_uW at the DC plan's typical point (`quiet_nets`) is not
    widened (it would save less than that), and nothing grows inside the rule areas the
    minimal_copper setting names (haslam.route.constraints.DEFAULTS). Rule sources: the crosstalk
@@ -879,19 +880,19 @@ class PowerCopper:
         nets_of = {}
         for f in self.board.footprints:
             nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
+        self.op = op
+        from . import power_gap
+        self.soft = power_gap.of(self) if self.o["widen"] else None
         self.current = net_currents(op, nets_of, self.power, self.ground) if op else {}
         self.current_src = {n: "operating" for n in self.current}
         declared = design_currents(self.path, op, nets_of, self.power, self.ground)   # + the design's rated loads
         for n, a in declared.items():
             if a > self.current.get(n, 0.0):
                 self.current[n], self.current_src[n] = a, "declared"
-        self.swings = {}          # {switch node: (V, edge s)} of the plan's cells, as the evaluator takes them
         self.plan_inj, self.plan_src = {}, {}   # the evaluator's DC plan: {"REF.NUM": A}, {"REF.NUM": sources}
         self.track_amps = {}      # {track uuid: A} through each routed track under the plan (branch_currents)
         if self.o.get("plan_currents", True):
             self._plan_currents(op)
-        from . import power_gap
-        self.soft = power_gap.of(self)
         opt = self.o.get("optimization")
         if opt in (None, "auto"):
             from .copper_opt import auto_policy
@@ -908,7 +909,6 @@ class PowerCopper:
         asm = ((op or {}).get("requirements") or {}).get("assembly") or {}
         self.hand_solder = bool(asm.get("hand_solder_ok")) or asm.get("process") == "hand"
         self.process = process_of(asm)
-        self.op = op
         self.caps = {}
         self.tht_necks = {}       # {id(pad Item): width} for plated THT pads (neck_rule tht=True)
         self.tht_necked = {}      # {id(pad Item): planned widths} where the THT neck bound (tht_pad_necked)
@@ -963,8 +963,7 @@ class PowerCopper:
         from haslam.excite.beliefs import board_facts
         try:
             src = {}
-            inj = DC.planned_injections(load(self.path), board_facts(op, str(self.path)), sources=src, per_net=True,
-                                        swings=self.swings)
+            inj = DC.planned_injections(load(self.path), board_facts(op, str(self.path)), sources=src, per_net=True)
         except Exception as e:      # noqa: BLE001 - no plan: operating facts alone, never a failed pass
             self.log(f"[power-copper] no DC plan ({type(e).__name__}: {e})")
             return
@@ -1067,7 +1066,7 @@ class PowerCopper:
     def _extra(self, it, layer, own_layer, own=None):
         """Extra spacing (mm, edge to edge) grown power copper keeps from item `it`, None when the
         board's clearance is all (same group, or not a signal). own: the net of the grown copper; the gap is then
-        what the two nets couple (haslam.route.power_gap) where the board's facts give it."""
+        the smaller one haslam.route.power_gap shows to be safe, where it does."""
         net = it.net or ""
         if it.kind not in ("track", "via", "pad"):
             return None
@@ -1075,11 +1074,15 @@ class PowerCopper:
             return self.o["antenna_gap"]
         if not net or net in self.power or net in self.ground:
             return None
-        if own is not None:
-            wide = it.width if it.kind == "track" else min(np.ptp(np.reshape(it.geom.bounds, (2, 2)), axis=0)) + 2 * it.r
-            g = self.soft.gap(own, net, wide, self.h[own_layer], overlap=layer != own_layer)
-            if g is not None:
-                return g or None
+        kept = self._set_gap(it, net, layer, own_layer)
+        if kept is None or own is None or self.soft is None:
+            return kept
+        wide = it.width if it.kind == "track" else min(np.ptp(np.reshape(it.geom.bounds, (2, 2)), axis=0)) + 2 * it.r
+        g = self.soft.gap(own, net, wide, self.h[own_layer], overlap=layer != own_layer)
+        return kept if g is None or g >= kept else g or None
+
+    def _set_gap(self, it, net, layer, own_layer):
+        """The set gap (mm) from item `it` of net `net`, a switch node's, a sensitive net's or a signal's."""
         if net in self.switch:
             return self.o["victim_gap_max"]
         if net in self.victims:

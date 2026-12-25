@@ -96,7 +96,8 @@ def _applied(brief):
     return {a.get('what') for a in ((brief.get('facts') or {}).get('applied') or [])}
 
 
-def _assume_net(n, d, v, lo, hi, source, basis):
+def _assume_net(n, d, v, lo, hi, source, basis, by_parts=False):
+    """by_parts: the interval is what the parts on the net bound it to, not the board's other rails or a class range."""
     d['volts'] = round(v, 4)
     vb = d.get('volts_belief') or {}
     lineage = list(vb.get('lineage') or [])
@@ -104,6 +105,8 @@ def _assume_net(n, d, v, lo, hi, source, basis):
                          'interval': [round(lo, 4), round(hi, 4)], 'lineage': lineage + [f"assumed ({source})"]}
     d['volts_assumed'] = {'source': source, 'basis': basis, 'interval': [round(lo, 4), round(hi, 4)],
                           'fact': f"nets.{n}.V_V"}
+    if by_parts:
+        d['volts_assumed']['by_parts'] = True
 
 
 def _rail_bounds(d, known):
@@ -195,8 +198,10 @@ def resolve(brief, nl=None, roles=None):
         d = nets.get(n)
         if d is None or d.get('volts') is not None:
             continue
+        by_parts = bool(((d.get('volts_belief') or {}).get('interval') or [0, 0])[1])
         lo, hi, why = _rail_bounds(d, known)
-        _assume_net(n, d, gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
+        _assume_net(n, d, gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean",
+                    by_parts)
 
     # 4. structures' own values
     for s in structs:

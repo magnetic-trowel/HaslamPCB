@@ -159,7 +159,8 @@ def pin_kind(fn, sub, cls, on_ground=False):
 
 PORT_FN = re.compile(r"^([PR][A-K]\d|P\d|PIO|GPIO|IO\d|GP\d)")   # a port pin: logic, or an ADC channel
 ANALOG_SUPPLY = re.compile(r"^(A(VDD|VCC)|(VDD|VCC)_?A)(?!\w*IO)", re.I)     # AVDD, AVCC, VDDA, VCCA: an analog supply
-ANALOG_FN = re.compile(r"^A?V?REF|(^|_)(ADC|AIN)_?\d|^(XTAL|EXTAL|XIN|XOUT|XI$|XO$|OSC)")   # beside roles.ANALOG_PIN
+XTAL_FN = re.compile(r"^(XTAL|EXTAL|XIN|XOUT|XI$|XO$|OSC)")                 # an oscillator pin
+ANALOG_FN = re.compile(r"^A?V?REF|(^|_)(ADC|AIN)_?\d|" + XTAL_FN.pattern)   # beside roles.ANALOG_PIN
 LOGIC_SUBS = ("logic", "memory", "motor_driver", "gate_driver", "load_switch")    # AIN1 of a bridge driver is logic (roles)
 
 
@@ -188,6 +189,35 @@ def pin_class(fn, sub):
     if kind in ("logic", "enable"):
         return "either" if _analog(fn, sub) else "logic"
     return "sensitive" if _analog(fn, sub) or kind != "amplifier" else "unknown"
+
+
+def logic_margin(bd, brief, net, volts, intent=None):
+    """The coupled voltage (V) net may see as a logic signal: the least budget of its receiving pins, as the evaluator
+    rates them (build). None unless a pin named for a logic function receives it and no pin on it is, or may be,
+    something else that its name does not settle: then it is not known to be logic. volts: {rail: (lo, hi)} of the
+    rails whose voltage is known; an IC with no known supply has no known margin."""
+    from dataclasses import replace
+
+    from .beliefs import Ledger
+    from .observe import Observer
+    out, L = [], Ledger()
+    low = replace(bd, rails={n: v[0] for n, v in volts.items()})
+    for tok in bd.pads_of.get(net, []):
+        ref = tok.rsplit(".", 1)[0]
+        kind, sub, _ = bd.part_kind.get(ref) or ("unknown", None, "")
+        if kind not in ("ic", "module"):
+            continue
+        c = pin_class(bd.pin_fn.get(tok, ""), sub)
+        if c in ("sensitive", "unknown"):
+            return None
+        if c != "logic":
+            continue
+        if not any(0 < v[0] <= 5.5 for r, v in volts.items() if r in (bd.ic_nodes.get(ref) or {})):
+            return None
+        o = Observer(f"victim:logic:{tok}", "victim", "", net, None, tok, meta=dict(net=net, cls=None))
+        rx = build(L, o, low, brief, {}, intent, lambda r: None, lambda r: None)
+        out.append(rx.budget.typ)
+    return min(out, default=None)
 
 
 def sensitive_nets(bd):
