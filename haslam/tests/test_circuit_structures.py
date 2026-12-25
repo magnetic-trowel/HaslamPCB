@@ -439,6 +439,17 @@ def test_load_switch_path_loop_current_and_heat():
     assert h['P_W'] == p['P_W'] and st['P_W']['U1'][0] >= p['P_W']
 
 
+def test_a_negative_linear_regulator_is_a_heat_source_like_its_positive_twin():
+    def heat(value, vi, vo):
+        u = IC('U1', value, 'Package_TO_SOT_THT:TO-220-3_Vertical', [('1', 'GND', 'GND', 'power_in'), ('2', 'VI', vi, 'power_in'),
+                                                                     ('3', 'VO', vo, 'power_out')])
+        parts = [u, C('C1', '330nF', vi, 'GND'), C('C2', '100nF', vo, 'GND')]
+        return one(structures(parts)[2]['heat_sources'], part='U1')
+    pos, neg = heat('LM7805', '+12V', '+5V'), heat('LM7905', '-12V', '-5V')
+    assert neg['P_W'] == pos['P_W'] == round((12 - 5) * 0.8, 3)
+    assert heat('LM7905', '-12V', '/VEE_OUT')['P_W'] == pos['P_W']      # the output's volts from the part's own value
+
+
 def test_power_mux_one_path_per_input_sharing_the_output_caps():
     mux = IC('U1', 'TPS2115A', 'Package_SO:TSSOP-8', [('8', 'IN1', 'VUSB', 'power_in'), ('6', 'IN2', 'VBAT', 'power_in'),
                                                      ('7', 'OUT', 'VSYS', 'power_out'), ('5', 'GND', 'GND', 'power_in'),

@@ -481,7 +481,7 @@ def _loss(m, ref, cells, nets, fn, fp, touched, fc=None):
         if not used:
             return None
         vi = volts(m.get("vin"))
-        vo = volts(m.get("vout")) if m.get("vout") else m.get("vout_V")
+        vo = volts(m.get("vout")) or m.get("vout_V")
         if not vi or vo is None:
             return None
         I, ilo, ihi = interval(iv, f"nets.{m['vout']}.I_A") if iv is not None else (m["I_A"], m["I_A"] / 3, m["I_A"] * 3)

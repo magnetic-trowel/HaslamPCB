@@ -13,7 +13,8 @@ the commander's facts are applied, haslam.intent.facts.apply) and gives every va
 A value the board states (a net name, a regulator's part number, a divider) or the facts state stands. Any other
 is estimated from the parts, never a bare constant:
 
-- a rail's volts: through the structure it feeds or is fed by (a power path does not change voltage; a converter's
+- a rail's volts: through the structure it feeds or is fed by (a power path does not change voltage; a linear regulator
+  only steps down, on its output's side of ground, so its input is at least |V_out| and has its sign; a converter's
   bus takes the converter's input prior, capped by its switch's rating, haslam.physics.priors.cell_v_in), else the
   interval the board bounds it to (the lowest capacitor rating on it, a battery of unknown chemistry,
   haslam.circuit.roles._rail_voltage), else the span of the board's own stated rails, else the low-voltage range
@@ -36,6 +37,8 @@ Stages read these values from the brief and keep no defaults of their own: `need
 from __future__ import annotations
 
 import math
+import re
+from functools import lru_cache
 
 # the low-voltage range a rail no part bounds lies in: the lowest core supply rails run at (an 0.8 V FPGA or SoC
 # core; haslam.circuit.roles' capacitor-bound floor) up to the extra-low-voltage DC limit (IEC 61140 ELV, 60 V)
@@ -97,13 +100,74 @@ def _applied(brief):
 
 
 def _assume_net(n, d, v, lo, hi, source, basis):
+    """Assume net n at v volts (signed); lo, hi bound its magnitude (`bound` puts the sign back)."""
     d['volts'] = round(v, 4)
     vb = d.get('volts_belief') or {}
     lineage = list(vb.get('lineage') or [])
     d['volts_belief'] = {'value': d['volts'], 'unit': 'V', 'exactness': 'assumed', 'relative_to': f"assumed: {basis}",
-                         'interval': [round(lo, 4), round(hi, 4)], 'lineage': lineage + [f"assumed ({source})"]}
+                         'interval': _signed(v, lo, hi), 'lineage': lineage + [f"assumed ({source})"]}
     d['volts_assumed'] = {'source': source, 'basis': basis, 'interval': [round(lo, 4), round(hi, 4)],
                           'fact': f"nets.{n}.V_V"}
+
+
+def _signed(v, lo, hi):
+    """The interval [lo, hi] of a magnitude on v's side of ground."""
+    return [round(-hi, 4), round(-lo, 4)] if v < 0 else [round(lo, 4), round(hi, 4)]
+
+
+def _regulator_inputs(parts, nets):
+    """{input net: (ref, V_out signed, [part texts])} of the linear regulators whose output's volts the board states: the
+    input is at least |V_out| and on the same side of ground (the regulator only drops voltage). The highest output of a
+    net's regulators bounds it; the texts name every regulator on the net."""
+    out = {}
+    for p in parts.values():
+        m = p.get('P_W_model') or {}
+        if m.get('law') != 'linear':
+            continue
+        d = nets.get(m.get('vout')) or {}
+        v = d.get('volts') if d.get('volts') and not d.get('volts_assumed') else m.get('vout_V')
+        if v:
+            ref, vo, texts = out.get(m['vin'], (None, 0.0, []))
+            texts = texts + [str(p.get('value') or '')]
+            out[m['vin']] = (p.get('ref'), float(v), texts) if abs(v) > abs(vo) else (ref, vo, texts)
+    return out
+
+
+@lru_cache(maxsize=1)
+def _regulator_records():
+    """{plain part number: record path} of the parts library's linear regulators (file names only)."""
+    from haslam.parts import library
+    from haslam.parts.board import plain
+    return {plain(f.stem): f for f in sorted((library.ROOT / 'regulator').glob('*.json'))}
+
+
+@lru_cache(maxsize=1024)
+def _input_max(text):
+    """(V, part number) of the highest input voltage the parts library gives the linear regulator a text names (its input
+    range, else its absolute maximum), or None. A text that only starts part numbers takes the lowest over the family."""
+    from haslam.parts import library
+    from haslam.parts.board import FAMILY_MIN, plain
+    recs = _regulator_records()
+    words = sorted({plain(w) for t in re.split(r'[\s:,;()]+', text) for w in (t, *t.split('_'))}, key=len, reverse=True)
+    hit = next(([w] for w in words if w in recs), None) or next(
+        (h for w in words if len(w) >= FAMILY_MIN and re.search(r'[A-Z]', w) and re.search(r'\d', w)
+         and (h := [n for n in recs if n.startswith(w) and not (w[-1].isdigit() and n[len(w)].isdigit())])), ())
+    tops = []
+    for n in hit:
+        r = library.load(recs[n])
+        v = (r['params'].get('vin_V') or {}).get('max') or (r['params'].get('vin_abs_max_V') or {}).get('max')
+        if v:
+            tops.append((float(v), r['mpn']))
+    return min(tops, default=None)
+
+
+def _above_output(vo, texts):
+    """(hi, basis) of a regulator's input whose output reaches every rail the board states, so that none of them bounds
+    it: the lowest input rating of the regulators on the net, else the low-voltage range; None when neither is above it."""
+    top = min((r for r in map(_input_max, texts) if r and r[0] > abs(vo)), default=None)
+    if top:
+        return top[0], f"at most {top[1]}'s input range ({top[0]:g} V)"
+    return (VOLTS_SELV, f"at most the low-voltage range ({VOLTS_SELV:g} V)") if VOLTS_SELV > abs(vo) else None
 
 
 def _rail_bounds(d, known):
@@ -186,17 +250,29 @@ def resolve(brief, nl=None, roles=None):
         a, b = s.get('rail_in'), s.get('rail_out')
         for x, y in ((a, b), (b, a)):
             if x in nets and y in nets and nets[x].get('volts') is None and nets[y].get('volts') is not None:
-                v = abs(float(nets[y]['volts']))
+                v = float(nets[y]['volts'])
                 iv = (nets[y].get('volts_assumed') or nets[y].get('volts_belief') or {}).get('interval') or [v, v]
-                _assume_net(x, nets[x], v, abs(iv[0]), abs(iv[1]), 'derived',
+                _assume_net(x, nets[x], v, *sorted((abs(iv[0]), abs(iv[1]))), 'derived',
                             f"the other side of {s['id']} ({y}, {v:g} V): a pass element does not change the voltage")
     # 3. every other rail: the interval the board bounds it to
+    regs = _regulator_inputs(parts, nets)
     for n in sorted(need_v):
         d = nets.get(n)
         if d is None or d.get('volts') is not None:
             continue
         lo, hi, why = _rail_bounds(d, known)
-        _assume_net(n, d, gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
+        side = 1.0
+        if n in regs:
+            r, vo, texts = regs[n]
+            side = math.copysign(1.0, vo)
+            rated = bool(((d.get('volts_belief') or {}).get('interval') or [None, None])[1])      # hi is a part's rating
+            top = None if rated or abs(vo) < hi else _above_output(vo, texts)
+            if top:
+                lo, hi, why = abs(vo), top[0], f"{r} only steps it down to {vo:g} V, no rail of the board is above that; {top[1]}"
+            elif abs(vo) < hi:                    # else a rating at or below the output: the readings disagree, keep the part's
+                lo = max(lo, abs(vo))
+                why += f"; {r} only steps it down to {vo:g} V"
+        _assume_net(n, d, side * gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
 
     # 4. structures' own values
     for s in structs:
@@ -323,7 +399,8 @@ def assumptions(brief):
     for n, d in sorted((brief.get('nets') or {}).items()):
         a = d.get('volts_assumed')
         if a:
-            out.append(_row(dict(subject=n, what='volts', value=d['volts'], unit='V', interval=a['interval'],
+            out.append(_row(dict(subject=n, what='volts', value=d['volts'], unit='V',
+                                 interval=_signed(d['volts'], *a['interval']),
                                  source=a['source'], basis=a['basis'], fact=a['fact'])))
     order = {'I': 0, 'V': 1, 'f_sw_Hz': 2, 't_sw_ns': 3}
     for s in brief.get('structures') or []:
