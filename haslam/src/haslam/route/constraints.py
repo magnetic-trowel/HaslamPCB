@@ -758,7 +758,7 @@ def drop_plan(board_path, opts, copper):
         if n not in need:
             # a ground's width is its need: the return current's heat width (no drop budget of its own here)
             need[n] = min(cap, nd)
-            widths[n] = {l: min(cap, nd * t_out / t_cu[l]) for l in copper}     # the same cross-section
+            widths[n] = {l: min(cap, nd * (t_out / t_cu[l])) for l in copper}     # the same cross-section
     return (widths, need,
             sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn),
             {n: {l: min(cap, nd * (t_out / t_cu[l])) for l in copper}
