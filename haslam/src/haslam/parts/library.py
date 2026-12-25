@@ -12,6 +12,7 @@ references to vendor models. They never hold approval, pricing decisions or vend
 
 `python -m haslam.parts` checks every record; docs/topics/workflow/adding-parts.md says how to add one.
 """
+from functools import lru_cache
 from math import isfinite, log, exp
 from pathlib import Path
 import json
@@ -278,6 +279,8 @@ def check(record,path=None):
     need(isinstance(sources,list) and sources,'at least one source')
     ids = set()
     for s in sources if isinstance(sources,list) else []:
+        need(not isinstance(s,dict) or s.get('sha256') not in marked_models(),
+             f"source {s.get('id') if isinstance(s,dict) else s}: a model file with a proprietary licence notice; link it in models, take no value from it")
         sid = s.get('id') if isinstance(s,dict) else None
         need(isinstance(sid,str) and sid and sid not in ids,'source id missing or repeated')
         ids.add(sid)
@@ -470,11 +473,48 @@ def clock_setter(record):
     return 'fixed' if none else None
 
 
+@lru_cache(maxsize=1)
+def marked_models():
+    """SHA-256 of model files that carry a proprietary licence notice (tools/parts/modelterms.py finds them)."""
+    return frozenset(json.loads((ROOT.parent/'marked_models.json').read_text())['sha256'])
+
+
+MARKED = 'The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker.'
+_OF_MODEL = re.compile(r"\bmodel|\bspice\b|\.lib\b|\bBV [\d.]+ V, below|\*_model|Do not run the card",re.I)
+
+
+def without_marked(record):
+    """Take out what comes from a model file with a proprietary notice (marked_models): its params, curves and source, and the texts
+    that quote its numbers. The link in `models` stays. Returns the record."""
+    ids = {s['id'] for s in record.get('sources',[]) if s.get('sha256') in marked_models()}
+    if not ids:
+        return record
+    urls = {s['url'] for s in record['sources'] if s['id'] in ids}
+    record['sources'] = [s for s in record['sources'] if s['id'] not in ids]
+    gone = [k for part in ('params','curves') for k,v in record.get(part,{}).items() if v.get('src') in ids]
+    for part in ('params','curves'):
+        if part in record:
+            record[part] = {k:v for k,v in record[part].items() if v.get('src') not in ids}
+    for m in record.get('models',[]):
+        if m['url'] in urls:
+            m['note'] = MARKED
+    of_file = lambda text: bool(_OF_MODEL.search(text)) or any(k in text for k in gone)
+    for part,text in (('ambiguities',lambda a:a['says']),('notes',lambda n:n)):
+        if part in record:
+            record[part] = [x for x in record[part] if not of_file(text(x)) and not (part=='ambiguities' and x['kind']=='model')]
+            if not record[part]:
+                del record[part]
+    if 'summary' in record:
+        record['summary'] = re.sub(r",? *(?:and )?maker(?:'s)? SPICE model evaluated",'',record['summary'])
+    return record
+
+
 def annotate(record):
     """Write the `ambiguities` a record's own content shows: a model value outside the data sheet's range, and every note that
     reports a disagreement (a note of the record moves there; one on a param or curve is copied). Entries of the kinds
     variant and condition, and any other written by hand, stay. Also names
     what sets a converter's clock where its text is plain. Running it again changes nothing. Returns the record."""
+    without_marked(record)
     params,curves = record.get('params',{}),record.get('curves',{})
     clock = record.get('equations',{}).get('clock_setting')
     if record.get('class')=='controller' and clock and 'set_by' not in clock and clock_setter(record):

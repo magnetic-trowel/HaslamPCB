@@ -232,5 +232,21 @@ class PartLib(unittest.TestCase):
                 self.assertEqual(partlib.missing(rec),[])
 
 
+def test_a_marked_model_file_gives_no_values():
+    """A model file with a proprietary notice is linked, never a source of values."""
+    marked = sorted(partlib.marked_models())[0]
+    fact = lambda src: {'typ':1.,'cond':'','src':src,'loc':'p. 1'}
+    r = {'sources':[{'id':'ds','url':'https://a.example/d.pdf','sha256':'0'*64},{'id':'model','url':'https://a.example/m.lib','sha256':marked}],
+         'params':{'vf_V':fact('ds'),'model_is_A':fact('model')},'curves':{'vf_vs_if_model':dict(src='model')},
+         'models':[{'kind':'spice','url':'https://a.example/m.lib','note':'values in params model_*'}],
+         'notes':['Cathode band at pin 1.','The model leaks 3 uA at 40 V.'],'summary':'X: a diode, maker SPICE model evaluated.'}
+    assert any('proprietary' in w for w in partlib.check(r))
+    partlib.annotate(r)
+    assert list(r['params'])==['vf_V'] and not r['curves'] and [s['id'] for s in r['sources']]==['ds']
+    assert r['models']==[{'kind':'spice','url':'https://a.example/m.lib','note':partlib.MARKED}]
+    assert r['notes']==['Cathode band at pin 1.'] and r['summary']=='X: a diode.'
+    assert not any('proprietary' in w for w in partlib.check(r))
+
+
 if __name__=='__main__':
     unittest.main()

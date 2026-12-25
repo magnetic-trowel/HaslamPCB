@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "diode",
  "status": "research record",
- "summary": "BAV99LT1G: 100 V 215 mA dual series switching diode in SOT-23; VF 1.25 V max (IF 150 mA), IR 1 uA max at 25 C, CJ 1.5 pF, maker SPICE model evaluated.",
+ "summary": "BAV99LT1G: 100 V 215 mA dual series switching diode in SOT-23; VF 1.25 V max (IF 150 mA), IR 1 uA max at 25 C, CJ 1.5 pF.",
  "family": "onsemi BAV99LT1G",
  "variants": [],
  "sources": [
@@ -15,14 +15,6 @@
    "revision": "BAV99LT1/D, September 2026, Rev. 14",
    "retrieved": "2026-12-22",
    "sha256": "df5ff4f4a23e5fbb9cd48cf2c8f14470f5095dcff391c65ef3da3cdc880c680a"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/bav99lt1.lib",
-   "revision": "onsemi PSpice library, .model Dhalfbav99lt1, as served",
-   "retrieved": "2026-12-22",
-   "sha256": "930311f4675e7f577de79526c6f5fbbb993c30bd04c41fbcd1be313e17b23a59"
   }
  ],
  "package": {
@@ -232,41 +224,6 @@
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_125C over 0.01-0.1 A",
    "method": "fit"
-  },
-  "model_is_A": {
-   "typ": 4.42863e-09,
-   "cond": ".model Dhalfbav99lt1: IS (EG 1.17071, XTI 5e-06, BV 70, IBV 4e-09)",
-   "src": "model",
-   "loc": ".model Dhalfbav99lt1",
-   "method": "model"
-  },
-  "model_n_ratio": {
-   "typ": 1.85692,
-   "cond": ".model Dhalfbav99lt1: N",
-   "src": "model",
-   "loc": ".model Dhalfbav99lt1",
-   "method": "model"
-  },
-  "model_rs_ohm": {
-   "typ": 1.16785,
-   "cond": ".model Dhalfbav99lt1: RS",
-   "src": "model",
-   "loc": ".model Dhalfbav99lt1",
-   "method": "model"
-  },
-  "model_cjo_pF": {
-   "typ": 0.620086,
-   "cond": ".model Dhalfbav99lt1: CJO (VJ 0.225416, M 0.0448642)",
-   "src": "model",
-   "loc": ".model Dhalfbav99lt1",
-   "method": "model"
-  },
-  "model_tt_ns": {
-   "typ": 5.1937,
-   "cond": ".model Dhalfbav99lt1: TT",
-   "src": "model",
-   "loc": ".model Dhalfbav99lt1",
-   "method": "model"
   }
  },
  "curves": {
@@ -1224,251 +1181,13 @@
    "src": "ds",
    "loc": "p. 2 Figure 3",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vf_vs_if_model": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.0001004,
-     0.4864
-    ],
-    [
-     0.0001572,
-     0.5078
-    ],
-    [
-     0.0002544,
-     0.5309
-    ],
-    [
-     0.000417,
-     0.5547
-    ],
-    [
-     0.0006788,
-     0.5782
-    ],
-    [
-     0.001075,
-     0.6006
-    ],
-    [
-     0.001623,
-     0.6209
-    ],
-    [
-     0.00229,
-     0.6381
-    ],
-    [
-     0.002957,
-     0.6511
-    ],
-    [
-     0.004537,
-     0.6734
-    ],
-    [
-     0.00717,
-     0.6983
-    ],
-    [
-     0.01149,
-     0.7258
-    ],
-    [
-     0.0184,
-     0.7564
-    ],
-    [
-     0.02898,
-     0.7904
-    ],
-    [
-     0.04421,
-     0.8283
-    ],
-    [
-     0.06435,
-     0.8698
-    ],
-    [
-     0.1027,
-     0.9368
-    ],
-    [
-     0.2097,
-     1.096
-    ]
-   ],
-   "cond": "TJ 25 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dhalfbav99lt1"
-  },
-  "vf_vs_if_model_125C": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.0001004,
-     0.2579
-    ],
-    [
-     0.000162,
-     0.2881
-    ],
-    [
-     0.0002659,
-     0.3195
-    ],
-    [
-     0.0004367,
-     0.3511
-    ],
-    [
-     0.0007061,
-     0.382
-    ],
-    [
-     0.001105,
-     0.4109
-    ],
-    [
-     0.001647,
-     0.4369
-    ],
-    [
-     0.0023,
-     0.4589
-    ],
-    [
-     0.002957,
-     0.4757
-    ],
-    [
-     0.004537,
-     0.5048
-    ],
-    [
-     0.00717,
-     0.537
-    ],
-    [
-     0.01149,
-     0.5721
-    ],
-    [
-     0.0184,
-     0.6102
-    ],
-    [
-     0.02898,
-     0.6515
-    ],
-    [
-     0.04421,
-     0.6962
-    ],
-    [
-     0.06435,
-     0.7436
-    ],
-    [
-     0.088,
-     0.7912
-    ],
-    [
-     0.1182,
-     0.8452
-    ],
-    [
-     0.2097,
-     0.9886
-    ]
-   ],
-   "cond": "TJ 125 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dhalfbav99lt1"
-  },
-  "cj_vs_vr_model": {
-   "x": "vr_V",
-   "y": "cj_pF",
-   "points": [
-    [
-     0.003886,
-     0.6196
-    ],
-    [
-     0.08324,
-     0.6114
-    ],
-    [
-     0.1098,
-     0.6091
-    ],
-    [
-     0.1407,
-     0.6067
-    ],
-    [
-     0.4253,
-     0.5913
-    ],
-    [
-     0.6437,
-     0.5837
-    ],
-    [
-     0.8335,
-     0.5785
-    ],
-    [
-     1.202,
-     0.5708
-    ],
-    [
-     1.667,
-     0.5636
-    ],
-    [
-     2.003,
-     0.5595
-    ],
-    [
-     2.378,
-     0.5556
-    ],
-    [
-     3.252,
-     0.5485
-    ],
-    [
-     4.174,
-     0.5427
-    ],
-    [
-     5.586,
-     0.536
-    ],
-    [
-     7.998,
-     0.5277
-    ]
-   ],
-   "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the maker's model",
-   "method": "model",
-   "src": "model",
-   "loc": ".model Dhalfbav99lt1"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/bav99lt1.lib",
-   "note": ".model Dhalfbav99lt1; values in params model_*, evaluated curves *_model. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -1480,16 +1199,5 @@
    "key": "stock",
    "reason": "No distributor listing looked up."
   }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves. VF at 25 C, 0.1 A: model 932 mV, curve 895 mV; largest gap from 2 % to 200 % of that current +39 mV at 0.1027 A. VF at 125 C, 0.1 A: model 813 mV, curve 773 mV; largest gap from 2 % to 200 % of that current +51 mV at 0.1182 A. CJ up to +11% off the curve (at 7.998 V); junction charge 0.0044 nC against 0.00411 nC.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
-  }
- ],
- "notes": [
-  "The model breaks down at BV 70 V, below the 100 V rating: do not simulate it above 70 V."
  ]
 }

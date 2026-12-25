@@ -5,7 +5,7 @@
  "class": "bjt",
  "polarity": "N",
  "status": "research record",
- "summary": "TIP120: 60 V 5 A NPN Darlington power transistor in TO-220; hFE 1000 or more (IC 3.0 A), VCE(sat) 2 V max (IC 3.0 A, IB 12 mA), maker SPICE model evaluated.",
+ "summary": "TIP120: 60 V 5 A NPN Darlington power transistor in TO-220; hFE 1000 or more (IC 3.0 A), VCE(sat) 2 V max (IC 3.0 A, IB 12 mA).",
  "family": "onsemi TIP120",
  "variants": [],
  "sources": [
@@ -16,14 +16,6 @@
    "revision": "TIP120/D, June 2024, Rev. 10",
    "retrieved": "2026-12-23",
    "sha256": "fbcc1ba605471765300c7097bf9ef342ae3f944e5062ed923943a5c063181b3e"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/tip120.lib",
-   "revision": "onsemi PSpice library, .model qmodel, q1model, as served",
-   "retrieved": "2026-12-23",
-   "sha256": "94017247134066826999d2b663d2518f46ad535b676d6b23695c5dffc8f68c6a"
   }
  ],
  "package": {
@@ -190,13 +182,6 @@
    "cond": "about; base to emitter of the output transistor (Figure 1)",
    "src": "ds",
    "loc": "p. 3 Figure 1"
-  },
-  "model_hfe_ratio": {
-   "typ": 3065.0,
-   "cond": "IC 3.0 A, VCE 3.0 V, 25 C; evaluated from the maker's model",
-   "src": "model",
-   "loc": ".model qmodel, q1model",
-   "method": "model"
   }
  },
  "curves": {
@@ -751,223 +736,13 @@
    "src": "ds",
    "loc": "p. 5 Figure 8",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "hfe_vs_ic_model": {
-   "x": "ic_A",
-   "y": "hfe_ratio",
-   "points": [
-    [
-     0.1022,
-     663.6
-    ],
-    [
-     0.4492,
-     1883.0
-    ],
-    [
-     1.24,
-     2979.0
-    ],
-    [
-     2.139,
-     3285.0
-    ],
-    [
-     3.189,
-     3198.0
-    ],
-    [
-     6.082,
-     2343.0
-    ]
-   ],
-   "cond": "VCE 4 V, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model qmodel, q1model"
-  },
-  "hfe_vs_ic_150C_model": {
-   "x": "ic_A",
-   "y": "hfe_ratio",
-   "points": [
-    [
-     0.1027,
-     405.1
-    ],
-    [
-     0.2587,
-     746.4
-    ],
-    [
-     0.5258,
-     1114.0
-    ],
-    [
-     1.008,
-     1488.0
-    ],
-    [
-     1.63,
-     1724.0
-    ],
-    [
-     3.305,
-     1843.0
-    ],
-    [
-     4.474,
-     1752.0
-    ],
-    [
-     5.614,
-     1615.0
-    ],
-    [
-     6.979,
-     1434.0
-    ]
-   ],
-   "cond": "VCE 4 V, 150 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model qmodel, q1model"
-  },
-  "vbe_on_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vbe_V",
-   "points": [
-    [
-     0.1034,
-     1.228
-    ],
-    [
-     0.183,
-     1.256
-    ],
-    [
-     0.3127,
-     1.288
-    ],
-    [
-     0.6352,
-     1.343
-    ],
-    [
-     2.891,
-     1.613
-    ],
-    [
-     4.409,
-     1.802
-    ],
-    [
-     5.216,
-     1.913
-    ],
-    [
-     6.089,
-     2.043
-    ],
-    [
-     7.894,
-     2.343
-    ]
-   ],
-   "cond": "VCE 4 V, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model qmodel, q1model"
-  },
-  "vce_sat_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vce_V",
-   "points": [
-    [
-     0.1022,
-     0.5177
-    ],
-    [
-     0.2174,
-     0.5219
-    ],
-    [
-     1.607,
-     0.6623
-    ],
-    [
-     4.759,
-     1.081
-    ],
-    [
-     6.363,
-     1.358
-    ],
-    [
-     7.112,
-     1.502
-    ],
-    [
-     7.935,
-     1.671
-    ]
-   ],
-   "cond": "IC/IB 250, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model qmodel, q1model"
-  },
-  "vbe_sat_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vbe_V",
-   "points": [
-    [
-     0.1022,
-     1.236
-    ],
-    [
-     0.2316,
-     1.281
-    ],
-    [
-     0.5117,
-     1.343
-    ],
-    [
-     0.8357,
-     1.398
-    ],
-    [
-     1.748,
-     1.531
-    ],
-    [
-     2.328,
-     1.613
-    ],
-    [
-     4.517,
-     1.944
-    ],
-    [
-     6.962,
-     2.378
-    ],
-    [
-     7.935,
-     2.57
-    ]
-   ],
-   "cond": "IC/IB 250, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model qmodel, q1model"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/tip120.lib",
-   "note": ".model qmodel, q1model; key values in params model_*, terminal curves evaluated in curves *_model; get the whole card from the maker. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -994,14 +769,6 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves, 25 C. hFE: largest gap from 0.1 % to 100 % of rated IC at 0.1022 A, model 664, curve 519. VBE on: largest gap from 0.1 % to 100 % of rated IC at 4.409 A, model 1.8, curve 1.91. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 4.759 A, model 1.08, curve 1.38. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 4.517 A, model 1.94, curve 2.12. hFE at the table's 3 A, 3 V: model 3070, inside the limits.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
   }
  ],
  "notes": [
