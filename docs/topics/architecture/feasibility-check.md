@@ -3,7 +3,7 @@
 # Feasibility check: stop a board that cannot be built under its rules, before placing or routing it
 
 Scope: `haslam.feasibility`: the checks, the report and its stop, the rule-change record the commanding LLM writes, and how the benchmark treats a stopped board. Not here: the hazard contract -> [hazards](hazards.md); the mid-route escape LP -> [routing-infeasibility-certificates](../routing/routing-infeasibility-certificates.md); the fab table -> [dfm-fab-limits](../rules/dfm-fab-limits.md).
-Keys: feasibility, infeasible, haslam.feasibility, feasibility.json, haslam-overrides.json, constraint override, pad_spacing_below_clearance, footprint_pads_overlap, input_short, ball_grid_cannot_escape, reference_below_clearance, courtyards_exceed_board, via-in-pad, microvia-in-pad, dog-bone, walled in, constraints_changed, --overrides
+Keys: feasibility, infeasible, haslam.feasibility, feasibility.json, haslam-overrides.json, constraint override, rule mismatch, true-rules, no_board_outline, edge_clearance, pad_spacing_below_clearance, footprint_pads_overlap, input_short, ball_grid_cannot_escape, reference_below_clearance, courtyards_exceed_board, via-in-pad, microvia-in-pad, dog-bone, walled in, constraints_changed, --overrides
 
 ## What runs, when
 
@@ -23,6 +23,7 @@ Keys: feasibility, infeasible, haslam.feasibility, feasibility.json, haslam-over
 | `netclass_via_illegal` | warn, needs a decision (info when the project counts none of the broken checks) | a net class's via (for nets with two or more pads) breaks the board's own via rules as KiCad resolves them for a via of that class: drill below the minimum hole, annular ring `(D − d)/2` below the minimum, drill not inside the pad, or diameter below the minimum. A router that lays the class via as set makes every via of those nets a DRC error (ericmullally power-supply: Default 0.25/0.15 against hole ≥ 0.3 and ring ≥ 0.1; 14 of the board's stored methods, elastic stages and freerouting among them, have annular/drill errors). Not a stop: a legal via exists, and haslam's default flow sizes vias by the board's minimums (its clean runs on that board lay 49 vias of 0.5/0.3, the smallest legal one). Relaxations: `netclass_via` = the smallest legal via from the same rules (diameter max(min via, hole + 2·ring), floored at the fab's finest), or keep the class via and lower the board minimums to it (`via`, with its fab class). `predefined_via_illegal` (info) reports Board Setup's predefined via sizes the rules refuse; the routers do not lay them |
 | `reference_below_clearance` | warn, `proof: false` | with `--reference`: where the human layout is closer than the task's clearance, the gaps it uses (marked assumed: the design was drawn to tighter rules) |
 | `placed_pads_below_clearance` | warn, `proof: false` | placement tasks: pads of moving parts, where the input places them (a human placement as the start), closer than the clearance, with the clearance that admits them |
+| `no_board_outline` | warn, data, needs a decision (info when the project does not count `invalid_outline`) | nothing is drawn on Edge.Cuts: every layout has KiCad's `invalid_outline` error, so the task is defective (acmo0 alim10o). An outline with a gap is not reported: KiCad may bridge it |
 | `courtyards_exceed_board` | warn, `proof: false` | placement tasks: the courtyards of one side cover more than the board (parts may overhang) |
 
 Pads without a net are left out (fewer findings than KiCad, never more): on the mc2-plus route input the check finds 173 of KiCad's 185 pad-to-pad violations and no other; on tr-pexp all 103 [M].
@@ -58,7 +59,7 @@ The tool proposes; the LLM chooses. Its decision is a change of the board's own 
 python -m haslam.feasibility apply BOARD CHANGES.json OUTDIR
 ```
 
-`CHANGES.json`: `{"changes": [{"rule": "clearance", "value": 0.1, "scope": "all", "reason": ..., "finding": ..., "fab": ..., "fab_class": ..., "fab_cost": ..., "decided_by": ...}, ...]}`. Rules: `clearance`, `track_width`, `via` [D, drill], `microvia`, `hole_clearance`, `hole_to_hole`, `dru` (a `(rule ...)` appended, checked with `dru_check`), and `stackup`/`note` (recorded, `applied: false`). The copy gets the edited `.kicad_pro`/`.kicad_dru` and `haslam-overrides.json`: the source files' sha256, each change with its edits (before, after) and time. Every later check reports them as `constraints_changed`. The original board is never written.
+`CHANGES.json`: `{"changes": [{"rule": "clearance", "value": 0.1, "scope": "all", "reason": ..., "finding": ..., "fab": ..., "fab_class": ..., "fab_cost": ..., "decided_by": ...}, ...]}`. Rules: `clearance`, `edge_clearance`, `track_width`, `via` [D, drill], `microvia`, `hole_clearance`, `hole_to_hole`, `dru` (a `(rule ...)` appended, checked with `dru_check`), and `stackup`/`note` (recorded, `applied: false`). The copy gets the edited `.kicad_pro`/`.kicad_dru` and `haslam-overrides.json`: the source files' sha256, each change with its edits (before, after) and time. Every later check reports them as `constraints_changed`. The original board is never written.
 
 ## In the benchmark
 
@@ -66,8 +67,24 @@ python -m haslam.feasibility apply BOARD CHANGES.json OUTDIR
 - Recorded rule changes per board live in the results store as task data: `~/haslam-baselines/boards/<id>/overrides/<name>.json` (a change set). `haslamres exp create ... --overrides <name>` runs each board that has that file under it: the job applies it to its copy of the board's project files with the experiment's haslam, the task recipe gains `constraint_override` (its sha256), so the task id differs and the original task stays for comparison; `run.json` records `constraint_override` (name, sha256, changes). Boards without the file run their original task.
 - `tools/feasibility/scan.py` checks the prepared task inputs of the whole benchmark (route input with the reference; joint-fixed input) and lists the flagged boards with their relaxations and the stored runs' CPU.
 
+## Rules that are not the design's (`haslam.feasibility.mismatch`, `stated`)
+
+`kicad-cli pcb import` writes no `.kicad_pro`, and some designs are published without theirs, so a task can run under KiCad's defaults (clearance and track 0.2 mm, edge 0.5 mm) that its designer never set. `mismatch.check` compares, per rule, what the task asks, who states it (KiCad project, KiCad 3-5 board setup or `.pro`, the Eagle or Altium source: `stated.read_source`) and what the human copper uses:
+
+| Verdict | Meaning |
+|---|---|
+| `source_looser` | the source file states a finer rule than the task: mismatch |
+| `unstated_default` | no file states the rule, and human copper is finer: mismatch |
+| `stated_not_used` | the design states it, but its copper consistently keeps a finer one: mismatch, to be decided |
+| `stated_exception`, `mistakes` | a few places break a rule the design states: the rule stays |
+| `not_counted` | the project ignores that check, or KiCad's own DRC counts none |
+
+A mismatch is not a proof of infeasibility: measure the board under both rule sets. `mismatch.correction` writes the change set (only loosens; provenance, fab class and cost per change; stricter source rules are listed in its note). `tools/feasibility/scan.py rules` runs it on many boards. The change sets are stored as `overrides/true-rules.json`.
+
+Limits: Eagle states a spacing per kind of copper and KiCad's class has one, so the loosest is taken. KiCad ignores a `.kicad_pro` beside a KiCad 4/5 board file: apply a change set to the prepared task (haslambench converts the format), not to the published file.
+
 ## Open questions
 
-- Source-file rules (the PADS `PAD_TO_PAD` of mc2) are not read: only the KiCad board's. The reference check measures the gaps the human used instead.
+- PADS source rules (the `PAD_TO_PAD` of mc2) are not read; Eagle, Altium and KiCad ones are (`stated.read_source`).
 - A dog-bone that fits leaves the escape count to the mid-route LP certificate; moving that LP before routing needs a `Space` (KiCad's export), tens of seconds on big boards.
 - Microvia, blind and buried vias are proposed but no haslam router lays them.
