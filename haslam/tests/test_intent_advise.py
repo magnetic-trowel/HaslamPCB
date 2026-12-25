@@ -460,3 +460,34 @@ def test_a_sessions_prediction_reads_the_circuit_with_the_intents_facts(monkeypa
     with pytest.raises(Stop):
         SS._predict(type("S", (), {"state": {"edits": []}})(), ["remove:C1"])
     assert asked == [INTENT]
+
+
+@pytest.mark.parametrize("source,name", [("core:U9:OUT", "I_A"), ("core:U9:OUT", "t_i_s"), ("cell:buck:U3", "t_i_s"),
+                                         ("cell:buck:U3", "D")])
+def test_a_question_names_facts_that_replace_the_assumed_value(source, name):
+    """A core's question asked for parts.<ref>.I_A (the part's supply draw, not its core's step) and parts.<ref>.t_i_s
+    (its cells'), a duty's for cells.<id>.D, which the facts refuse: an answer changed nothing or was an error."""
+    from haslam.excite import params as PA
+    from haslam.excite.beliefs import Ledger
+    from haslam.intent.facts import check_facts
+    lo, hi = {"I_A": (0.1, 3.0), "t_i_s": (1e-9, 1e-8), "D": (0.1, 0.5)}[name]
+    q = dict(subject=source, name=name, lo=lo, hi=hi, unit="", basis="prior class range")
+    a = _ob(0.05, 0.05j, source=source)
+    ev = _ev(a, questions=[q])
+    ev["corners"] = {source: CORNERS}
+    fq = next(e for e in AD.advise(ev, INTENT, BRIEF) if e["kind"] == "facts.question")
+    fields = [n["field"].split(".") for n in fq["decide"]["needs"]]
+    facts = {}
+    for _, sec, key, field in fields:
+        facts.setdefault(sec, {}).setdefault(key, {})[field] = 0.5
+    check_facts(facts)
+    if source.startswith("core"):
+        class Core:
+            meta, kind = {"ref": "U9"}, "core"
+            name = source
+        P = PA.generic(Ledger(), Core(), "core", facts)
+        assert [p.source for p in P.values() if p.name == name] == ["intent"]
+    elif name == "D":
+        from haslam.physics import converter as CV
+        cc = CV.from_intent({**facts["cells"][source], "V_in_V": 12.0, "V_out_V": 3.3}, "buck")
+        assert cc.D is not None and set(facts["cells"][source]) == {"V_in_V", "V_out_V", "I_out_A"}

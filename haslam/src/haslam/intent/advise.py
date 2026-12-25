@@ -1106,8 +1106,12 @@ def _assumed_load_advice(ev):
     return out
 
 
+DUTY_FACTS = (("V_in_V", "V"), ("V_out_V", "V"), ("I_out_A", "A"))
+
+
 def _facts_advice(pr, ev, obs, ok, corners):
     """For every ledger prior behind a priced peak harm: the total with it pinned low and high."""
+    from .facts import fact_field
     out = []
     qs = {(q["subject"], q["name"]): q for q in ev.get("questions") or []}
     for (subj, name), q in qs.items():
@@ -1128,8 +1132,11 @@ def _facts_advice(pr, ev, obs, ok, corners):
         if swing < MIN_SHARE * (pr.key0[1] or 1e-30):
             continue
         better = "lo" if lo < hi else "hi"
-        cell = subj.split(":", 1)[1] if subj.startswith("cell:cell:") else subj
-        field = f"facts.cells.{cell}.{name}" if cell.startswith("cell:") else f"facts.parts.{subj.split(':')[1]}.{name}"
+        # a duty is no fact of its own: the cell's operating point gives it (haslam.physics.converter.from_intent)
+        needs = [_need(f, f"{subj}'s {n}", u) for n, u in (DUTY_FACTS if name == "D" else ((name, q["unit"]),))
+                 for f in [fact_field(subj, n)] if f]
+        if not needs:
+            continue
         e = _entry(pr, res[better][0], res[better][1], kind="facts.question", key=f"facts.question:{subj}:{name}",
                    source=src,
                    mechanism=f"{subj} {name} is a prior {q['lo']:.3g}..{q['hi']:.3g} {q['unit']} ({q['basis'][:80]})",
@@ -1138,7 +1145,7 @@ def _facts_advice(pr, ev, obs, ok, corners):
                                    "heat bands keep their own corners"),
                    decide=dict(by="llm", question=f"what is {subj}'s {name}?",
                                tradeoff=dict(total_if_lo=round(lo, 4), total_if_hi=round(hi, 4), swing=round(swing, 4)),
-                               needs=[_need(field, f"{subj}'s {name}", q["unit"])]),
+                               needs=needs),
                    applies="facts (intent)")
         # a question's estimate is a band, not a gain: ranked by its swing, as an expected gain of half of it
         e["estimate"]["delta"] = round(-swing / 2, 4)

@@ -102,6 +102,18 @@ def for_board(board_path):
     return (doc, p) if doc is not None else (None, None)
 
 
+def fact_field(subject, name):
+    """The fact that states a source's assumed value (the evaluation's ledger: subject, name), "facts....", or None
+    where no fact does. A core's keys are its own (PART_CORE_KEYS): parts.<ref>.I_A is the part's supply draw."""
+    head, _, rest = subject.partition(":")
+    if head == "cell":
+        return f"facts.cells.{rest if rest.startswith('cell:') else subject}.{name}" if name in CELL_VALUE_KEYS else None
+    if head == "core":
+        key = {"I_A": "core_I_A", "t_i_s": "core_t_s", "f_sw_Hz": "core_f_Hz"}.get(name)
+        return key and f"facts.parts.{rest.partition(':')[0]}.{key}"
+    return None
+
+
 def board_of(ev):
     """The board of an evaluation as its circuit was built: the file with the pin facts of that evaluation."""
     from haslam.board import pinfacts as PF
