@@ -4,16 +4,18 @@ Scope: canonical home for power/RF/analog checker design: role detectors, constr
 Keys: role detector, topology classifier, CIN_HF, RSENSE, loop-inductance estimator, L_est, shoelace area, safety-spacing engine, creepage, thermal screener, PDN screener, net classes PWR_HOT SW SENSITIVE RF50 HV, kicad_dru, intersectsArea, net tie, criticality map, Pease, marker report
 
 ## Checker design rules
-Status at HEAD (2026-12-03): | Piece | In code |
+Status at HEAD (2026-12-25):
+
+| Piece | In code |
 |---|---|
-| Role detectors | `haslam.circuit.roles`, `haslam.circuit.structures`: buck, boost, inverting, half-bridge, 4-switch, decap, crystal, FB divider, Kelvin shunt, connector chain, antenna. No template for offline flyback, charger/BMS priority order, LED driver, thermocouple, bridge sensor, TIA, class-D |
+| Role detectors | `haslam.circuit.roles`, `haslam.circuit.structures`: buck, boost, inverting, half-bridge, integrated bridge (motor drivers, class-D outputs), 4-switch, a charger's PMID feed, decap, crystal, oscillator, FB divider, Kelvin shunt, connector chain, antenna. No template for offline flyback, charger/BMS priority order, LED driver, thermocouple, bridge sensor, TIA |
 | Constraint schema (YAML below) | not built; haslam prices physics terms and takes relations (`haslam.intent`) |
 | Loop-inductance estimator | built as a loop solve: `haslam.physics.fastloop`, `haslam.excite.hotloop`; overshoot criterion `haslam.physics.criteria` |
 | Safety-spacing engine | not built. Warning `hv_clearance_below_ipc` (`haslam.board_hazards`); haslamsynth writes IPC-2221B clearance and declared-barrier `creepage` rules. No OVC/PD/CTI lookup, geodesic creepage or 3-D clearance |
 | Thermal screener | `haslam.excite.heat` (copper heat solve), not the θ network |
 | PDN screener | built: `haslam.excite.pdn` |
-| Deterministic checks | built: relation status, courtyards/DRC recheck, tombstone neck balance (`haslam.route.tombstone`, `pad_balance`), copper below IPC width, crystal ground. Not built: plane-void raster under critical tracks, coupling runs, via fence, fiducials, test-point coverage, V-score distance, the Specials list |
-| KiCad encoding | not built (no role net classes, rule areas or net ties are written) |
+| Deterministic checks | built: relation status, courtyards/DRC recheck, plane voids and missing return vias under tracks with a known edge (`haslam.physics.return_path`), tombstone neck balance (`haslam.route.tombstone`, `pad_balance`), copper too narrow for its current (`haslam.physics.width_check`), crystal ground. Not built: coupling runs, via-fence gap, fiducials, test-point coverage, V-score distance, the Specials list |
+| KiCad encoding | haslamsynth writes net classes per voltage domain and current step, clearance and creepage rules between them, and board keep-outs. Not written: classes per role (SW, SENSITIVE, RF50), net ties |
 | Criticality map | the brief (`haslam brief`) lists structures with confidence and evidence; no human review step |
 
 1. Highest-value automation: recognise circuit roles (CIN_HF, SW, L, COUT, FB divider, BOOT, RSENSE, crystal, RF match, ADC AGND/DGND) from netlist + pin names + datasheet text, then instantiate per-topology templates and typed constraints.
@@ -23,7 +25,7 @@ Status at HEAD (2026-12-03): | Piece | In code |
 5. Build order: converter detector + hot-loop polygon + loop-inductance estimator first (cover the rules sources rank highest). Validate detectors on open-source KiCad boards with known regulators; calibrate thresholds on TI, ADI, Espressif eval-board layouts.
 6. Low-authority numbers are soft objectives; keep provenance (URL, tag) on every emitted constraint.
 7. Context-dependence flags against over-application: corner rules only on RF, ESD, diff-pair and ≥10 Gb/s nets (90° corners are a myth for single-ended nets below ~2 Gb/s); split ground only on datasheet mandate (single bridge); "smallest closest" = lowest mounting L; copper under inductors follows the datasheet; ferrite beads only on requirement, always with a resonance check.
-8. Gap: no published system extracts hot loops from netlists; no open-source KiCad plugin implements these backends.
+8. Gap: no published system was found that extracts hot loops from netlists, and no open-source KiCad plugin with these backends (survey 2026-10); haslam's own are in the table above.
 
 ## Role detectors
 RPA §20 [I].
@@ -81,7 +83,6 @@ Full rule-pack contract: [datasheet-to-constraints.md](datasheet-to-constraints.
 
 ## Thermal and PDN screeners
 - Thermal ([thermal.md](thermal.md)): power per part → zone-graph flood-fill spreading → network (θ_JC/Ψ_JB + 261 °C/W ÷ N + lateral + convection) → superposition → T_J and sensitive-part ΔT.
-
 - PDN ([decoupling-pdn.md](decoupling-pdn.md)): per rail, Z_t + lumped RLC with derated MLCCs and geometric mounting L → peaks ≤1.57× / 3× Z_t (S2 warnings), Q, rogue-wave warning, cavity modes vs clocks.
 
 ## Deterministic checks
