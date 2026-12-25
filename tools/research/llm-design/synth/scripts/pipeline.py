@@ -28,7 +28,7 @@ present netlist, geometry, outline, rules and footprints (design_inputs.py; layo
 | physics | haslam.excite.evaluate + haslam.intent status + haslam.physics.return_path on every passing seed; saves each seed as it finishes and keeps the best physics rank; compares tj_<ref> design calcs with haslam's junction temperatures | that seed: evaluation complete, no hard term violated or untested (--return-gate: no return-path warning on a net the intent states t_r_s for) |
 | warnings | DRC warnings of the physics stage's seed by type, plus tombstone_risk (tombstone_check.py) | every type listed in DESIGN_DIR/drc_warnings.json with a reason |
 | review | an independent review | DESIGN_DIR/REVIEW.md newer than design.py and parts.py, with header lines `Reviewer: <who>` and `Independent: yes` |
-| fab | sch_to_board.py --update (the design's part fields onto the seed), fab_outputs.py (no --allow-open), board_matches.py | fab-report gate pass; the plotted board has the design's parts, values, footprints and nets; no blocking question open in report.md |
+| fab | sch_to_board.py --update (the design's part fields onto the seed), fab_outputs.py (no --allow-open), board_matches.py | fab-report gate pass; the plotted board has the design's parts, values, footprints and nets; no blocking question open in report.md; every warning that the circuit may be wrong has a reason for this circuit in DESIGN_DIR/circuit_warnings.json (circuit_warnings.py) |
 """
 from __future__ import annotations
 
@@ -45,6 +45,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import circuit_warnings as CW  # noqa: E402
 import design_inputs as DI  # noqa: E402
 
 REPO = HERE.parents[4]
@@ -88,7 +89,7 @@ class Ctx:
 
     def build_files(self):
         """{name: hash} of what the build writes and later stages read."""
-        return {n: DI.file_hash(self.out / n) for n in ("netlist.json", "board.json", *(
+        return {n: DI.file_hash(self.out / n) for n in ("netlist.json", "board.json", "findings.json", *(
             self.slug + e for e in (".kicad_sch", ".kicad_pro", ".kicad_dru", ".haslam_intent.json")))}
 
     def sources(self):
@@ -137,7 +138,7 @@ class Ctx:
             return dict(src, **{"REVIEW.md": DI.file_hash(self.dd / "REVIEW.md")})         # not the placement by hand
         fab = self.work / "fab"                                          # fab: every earlier verdict, and its files
         return dict(stages={s: DI.digest((self.status.get(s) or {}).get("rests")) for s in STAGES[:-1]},
-                    report=DI.file_hash(self.out / "report.md"),
+                    report=DI.file_hash(self.out / "report.md"), circuit_warnings=DI.file_hash(self.dd / CW.FILE),
                     files={f.name: DI.file_hash(f) for f in sorted(fab.glob("*")) if f.suffix in (".zip", ".csv", ".kicad_pcb")})
 
     def upstream(self, stage):
@@ -204,6 +205,9 @@ def st_build(c, a):
     rc, txt = sh([str(synth), "jlc", str(c.dd / "design.py")], c.work / "jlc.log")
     rc, txt = sh([str(synth), "build", str(c.dd / "design.py"), "-v"], c.work / "build.log")
     last = txt.strip().splitlines()[-1] if txt.strip() else ""
+    problem, rows = CW.open_warnings(c.out, c.dd)
+    if rc == 0 and (problem or rows):                    # said now, not after the hours of layout
+        last += f"; fab will refuse: {problem or f'{len(rows)} circuit warnings without a current reason'}"
     return c.record("build", rc == 0, last)
 
 
@@ -874,6 +878,12 @@ def st_fab(c, a):
     fab, src = c.work / "fab", c.work / "fab-in"
     for d in (fab, src):
         shutil.rmtree(d, ignore_errors=True)
+    problem, rows = CW.open_warnings(c.out, c.dd)
+    if problem or rows:
+        if rows:
+            print(CW.how_to(rows, c.out))
+        return c.record("fab", False, problem or f"{len(rows)} circuit warnings without a reason for this circuit in "
+                        f"{CW.FILE}: " + ", ".join(sorted({r["check"] for r in rows})))
     src.mkdir()
     # the seed with the design's present part fields (LCSC numbers and MPNs may change without a new layout); refuses
     # a board whose pad nets are not the schematic's

@@ -13,6 +13,7 @@ import pytest
 SCRIPTS = Path(__file__).parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import board_matches as BM  # noqa: E402
+import circuit_warnings as CW  # noqa: E402
 import design_inputs as DI  # noqa: E402
 
 
@@ -54,6 +55,9 @@ class Bench:
                           (".haslam_intent.json", json.dumps(dict(x=intent)))):
             (o / f"x{ext}").write_text(text)
         (o / "report.md").write_text("")
+        (o / "findings.json").write_text(json.dumps(dict(status={}, findings=self.findings)))
+
+    findings = []
 
     def sh(self, cmd, log=None, env=None, cwd=None):
         cmd = [str(c) for c in cmd]
@@ -187,6 +191,87 @@ def test_a_status_without_recorded_inputs_is_stale(b):
     del c.status["layout"]["rests"]
     c.save()
     assert b.ok("layout") == [False] and c.lapsed("layout") == ["its inputs (not recorded)"]
+
+
+UNUSED = dict(check="lib.unused_pads", severity="warning", message="U1: pad 2 has no pin", objects=["U1"])
+
+
+@pytest.fixture
+def fabbed(b, monkeypatch):
+    """A design whose every stage before fab passed, with child programs that write a zip."""
+    def sh(cmd, log=None, env=None, cwd=None):
+        what = " ".join(map(str, cmd))
+        if "--update" in what:
+            Path(cmd[-1]).write_text("board")
+        if "fab_outputs.py" in what:
+            fab = Path(cmd[-1])
+            fab.mkdir()
+            (fab / "x-gerbers.zip").write_text("zip"), (fab / "fab-report.json").write_text("{}")
+        return 0, "ok"
+    monkeypatch.setattr(b.pl, "sh", sh)
+    seed = b.pl.Ctx(b.dd).work / "layout" / "s1"
+    seed.mkdir(parents=True)
+    b.pl.Ctx(b.dd).record("physics", True, "", best=str(seed))
+    b.zip = b.pl.Ctx(b.dd).work / "fab" / "x-gerbers.zip"
+    return b
+
+
+def give(b, reason, **kw):
+    rows = json.loads((b.dd / CW.FILE).read_text()) if (b.dd / CW.FILE).exists() else []
+    rows.append(dict(check=UNUSED["check"], message=UNUSED["message"], reason=reason,
+                     circuit=CW.circuit_hash(b.dd / "out"), **kw))
+    (b.dd / CW.FILE).write_text(json.dumps(rows))
+
+
+def test_fab_refuses_circuit_warnings_without_a_reason(fabbed, capsys):
+    b = fabbed
+    assert b.run("fab") == 0 and b.zip.exists()
+    b.findings = [UNUSED, dict(check="bom.no_mpn", severity="warning", message="J1: no MPN", objects=[])]
+    b.design()
+    assert b.run("build") == 0 and "fab will refuse: 1 circuit warnings" in b.status["build"]["detail"]
+    assert b.run("fab") == 1 and not b.zip.exists()                  # the zip of before is gone too
+    assert "lib.unused_pads" in b.status["fab"]["detail"] and "pad 2 has no pin" in capsys.readouterr().out
+    give(b, "  ")
+    assert b.run("fab") == 1                                         # an empty reason is none
+    give(b, "pad 2 is not connected inside the package (datasheet p. 3)")
+    assert b.run("fab") == 0 and b.zip.exists() and b.ok("fab") == [True]
+    b.design(note="a comment")                                       # the same circuit: the reason holds
+    assert b.run("fab") == 0
+    b.design(en="+3V3")
+    assert b.run("fab") == 1 and not b.zip.exists()                  # another circuit: it lapses
+    assert "given for another circuit: pad 2 is not connected" in capsys.readouterr().out
+    (b.dd / CW.FILE).unlink()
+    assert b.ok("fab") == [False]
+
+
+def test_a_reason_in_design_py_names_no_circuit(fabbed):
+    b = fabbed
+    b.findings = [dict(UNUSED, waived_by="designer: NC pad")]
+    b.design()
+    assert b.run("fab") == 1
+    give(b, "NC pad")
+    assert b.run("fab") == 0
+
+
+def test_circuit_warnings_that_cannot_be_judged_refuse(b):
+    o = b.dd / "out"
+    assert CW.open_warnings(o, b.dd) == (None, [])
+    (o / "findings.json").write_text(json.dumps(dict(status=dict(unacknowledged=2), findings=[UNUSED])))
+    assert "counted 2 circuit warnings and 1" in CW.open_warnings(o, b.dd)[0]
+    (b.dd / CW.FILE).write_text("{")
+    assert "not a JSON list" in CW.open_warnings(o, b.dd)[0]
+    (o / "findings.json").unlink()
+    assert "no readable findings.json" in CW.open_warnings(o, b.dd)[0]
+
+
+def test_haslamsynths_own_list_of_circuit_checks_is_used(b, monkeypatch):
+    import re
+
+    from haslamsynth import checks
+    b.findings = [dict(check="circuit.led_current", severity="warning", message="22 uA", objects=[])]
+    b.design()
+    monkeypatch.setattr(checks, "CONSEQUENCE", re.compile(r"circuit\."), raising=False)
+    assert [r["check"] for r in CW.open_warnings(b.dd / "out", b.dd)[1]] == ["circuit.led_current"]
 
 
 def test_board_matches_names_each_difference():
