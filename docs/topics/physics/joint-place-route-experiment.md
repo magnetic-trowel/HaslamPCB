@@ -99,7 +99,7 @@ Commands: `python jpr_joint_vs_sequential.py --n 30 --seed 0 --util 0.6 --tp 10 
 - **Keep hard constraints hard.** A ramped overlap penalty left 2–7 overlaps at run end; the end-of-run legalizer then moved parts blind to their routes (one board: joint's routed J 602.5 → 1163.5 after legalization and re-route). Rejecting illegal moves before routing avoids this and raises routed moves 3–7× (70–170 → 510–550 per second). Stay legal throughout, or legalize with routes in view (JPR14, JPR37).
 - **Incremental route state drifts.** At N = 50 the joint's maintained routes ended with 2–10 failed nets in 4/5 runs, while a from-scratch PathFinder re-route of the same placement was clean: needs periodic global renegotiation or LPA* repair with history costs (JPR6). Scoring the joint's own routes instead of the referee: same at N = 30 (5/5, 4/5 vs the two controls), worse at N = 50 (2/5, 1/5).
 - **Variance is large.** Three runs of one board and seed gave `seq` J 241, 290, 337 (CPU budgets change move counts). Five seeds show direction, not significance.
-- **Delayed acceptance next:** 53–62% of routed moves were rejected after paying for the reroute (JPR41).
+- **Delayed acceptance was not tried here:** 53–62% of routed moves were rejected after paying for the reroute (JPR41).
 
 ## Consequences for the system [C/I]
 

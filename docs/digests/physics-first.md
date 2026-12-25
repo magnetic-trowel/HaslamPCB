@@ -1,6 +1,6 @@
 # Digest: physics-first placement and routing
 
-Scope: physics-first conclusions; [C] = computed, model against model, never measured. Not here: rule packs -> [rules-hs-emi-interfaces](rules-hs-emi-interfaces.md), [rules-power-rf-analog-dfm](rules-power-rf-analog-dfm.md); evaluation stack -> [practice-evaluation](practice-evaluation.md). Ideas: [catalog](../ideas/physics-first/README.md); runs: [research/physics](../research/physics/README.md).
+Scope: physics-first conclusions; [C] = computed, model against model. Not here: rule packs -> [rules-hs-emi-interfaces](rules-hs-emi-interfaces.md), [rules-power-rf-analog-dfm](rules-power-rf-analog-dfm.md); evaluation stack -> [practice-evaluation](practice-evaluation.md). Ideas: [catalog](../ideas/physics-first/README.md); runs: [research/physics](../research/physics/README.md).
 Keys: physics-first, gentleness G, F1–F7, T1–T13, derivation audit, conductor passport, cut law, edit spectrum, ℓ_m, R–L crossover, copper damping, tuned snubber, return-path EMF, physics scorecard, red team, kill criteria, coupons, reduced-order model, intent objective
 
 ## The idea
@@ -23,17 +23,17 @@ Keys: physics-first, gentleness G, F1–F7, T1–T13, derivation audit, conducto
 ## Domain physics
 - Power: classify copper by waveform; near a plane loop L is height × squares, not area. → [classify](../topics/physics/power-copper.md#1-node-and-branch-classification-the-decision-procedure), [loops](../topics/physics/pdn-and-commutation.md#1-commutation-loop-geometry)
 - SI/EMI: one return-path EMF replaces about a dozen plane rules; in one worked case removing a slot buys 24–38 dB, edge rate 2.5–3 dB, cable points on one edge 6–48 dB by orientation. → [metric](../topics/physics/fields-si-emi.md#3-the-one-metric-return-path-emf), [dB ranking](../topics/physics/fields-emi-budget.md#3-what-buys-db-in-order-this-case)
-- Thermal: superposition with edge images scores placements within ~2% of a full solve [C]. → [superposition](../topics/physics/thermal-physics.md#placement-scoring-by-superposition)
+- Thermal: superposition with edge images scores placements within ~3% of a full solve [C]; measured boards: right ranking, rise off by up to 39%. → [superposition](../topics/physics/thermal-physics.md#placement-scoring-by-superposition)
 - HV and fab: spacing is three insulation problems; altitude is Paschen similarity; fab limits are process physics. → [HV/mfg](../topics/physics/hv-and-manufacturing-physics.md#insulation-is-three-physics-problems)
 
 ## The machine
-- Formal problem J ≈ ⟨W, Z(D)⟩, three solver tiers: feasible [I], no measured ground truth. → [feasibility](../topics/architecture/physics-driven-design.md#7-feasibility)
-- Engine design K1–K8 (not built as designed; built solver: `haslam.em`, next line): one operator per band factored once per epoch; Schur windows; rank-k commits. → [engine](../topics/architecture/physics-engine-design.md#results)
+- Formal problem J ≈ ⟨W, Z(D)⟩, three solver tiers: feasible [I], no measurement of our own. → [feasibility](../topics/architecture/physics-driven-design.md#7-feasibility)
+- Engine design K1–K8: not built; built: `haslam.em`. → [engine](../topics/architecture/physics-engine-design.md#results)
 - One Galerkin reduced model covers DC to the quasi-static limit (R2 gate passed on boost and chaac); hop-port prices scored better on two bands, worse wideband. → [R2](../topics/architecture/physics-frequency-coverage.md#r2-on-boost-passed), [hop ports](../topics/architecture/physics-hop-ports.md#pricing-a-hop-through-the-port-of-the-connection-it-replaces-stage-r4b)
 - Intent sets the objective (lexicographic tiers, exchange rates) because assumed bounds were hidden exchange rates; intent widths beat the human on copper loss on boost; locked power routing blocks dense boards. → [objective](../topics/architecture/intent-driven-objectives.md#objective-formulation), [runs](../research/physics/field-solver-routing-and-intent.md#what-did-not-work)
 - Fast place terms rank like PEEC at ~10k moves/s; exact physics before routing changed few decisions. → [terms](../research/placement/haslam-physics-terms.md#verdict), [exact](../research/placement/haslam-exact-physics-before-routing.md#verdict)
 - Joint place-and-route is a refiner: −18% vs its own start (10/10), ties an equal-CPU restart portfolio (5/10). → [experiment](../topics/physics/joint-place-route-experiment.md#results-c)
-- The physics scorecard sits beside cp1/cpk and never feeds them; a DRC-clean-but-physically-wrong mutation benchmark tests the critics. → [critics](../topics/physics/physics-critics.md#5-the-drc-clean-but-physically-wrong-benchmark)
+- The physics scorecard sits beside cp1/cpk and never feeds them. Built: the return-path critic and its fix; not the mutation benchmark. → [critics](../topics/physics/physics-critics.md#5-the-drc-clean-but-physically-wrong-benchmark)
 - On 112 suite boards one via carries a whole rail on 102/335 rails; Freerouting doubles the worst rail drop (median ×1.9) [C]. → [suite](../research/physics/physics-critics-and-passports.md#results)
 - `haslam.circuit` brief (netlist only) finds hot loops reliably; capacitor ownership 74.7% vs 38.0% baseline. → [accuracy](../research/placement/haslam-comprehension-brief.md#weak-labels-from-the-human-placement-c)
 - `haslam.sim` compares ideal and routed circuits in ngspice at every corner. → [haslam.sim](../topics/architecture/functional-evaluator.md#7-results-m)

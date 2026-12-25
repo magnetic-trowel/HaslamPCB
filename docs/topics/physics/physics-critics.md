@@ -25,7 +25,7 @@ Tags: [P] primary, [S] secondary, [V] vendor, [I] inference, [C] [pc_budget_calc
 | Sparse stitching between GND layers | no rule | first cavity mode 0.7 GHz at 100 mm spacing, 7 GHz at 10 mm (εr 4.5) [C] | CAVITY, SPECTRUM |
 | EEVblog "bird's nest" that "would pass unnoticed by the AI, the simulator and the router alike" ([field-failure-modes](../ux/field-failure-modes.md)) [S] | legal geometry | loop area, coupling, return detours | RET-RPQF, XTALK, LOOP-RAD |
 
-Rarely a finding: 90° corners below multi-GHz, except ESD and RF paths ([myths](../rules/myths-and-contested.md)); via stubs on a 1.6 mm board resonate ≥ 26 GHz, mattering only around PCIe Gen5 rates [C].
+Rarely a finding: 90° corners below multi-GHz, except ESD and RF paths ([myths](../rules/myths-and-contested.md)); via stubs on a 1.6 mm board resonate at about 22 GHz or higher (effective Dk about 6.2, [rf-geometry](rf-geometry.md)), mattering only around PCIe Gen5 rates [C].
 
 ## 2. Suite architecture
 

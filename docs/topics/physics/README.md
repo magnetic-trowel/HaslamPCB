@@ -79,7 +79,7 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 | [place-terms](place-terms.md) | `haslam.physics.place_terms`: one currency u = v/a, closed forms, validation, speed | φ(u), detour 1 + c√ℓ, delta µs |
 | [copper-shape-synthesis](copper-shape-synthesis.md) | topology optimization of pours: methods, DFM mapping, POC, zone export | SIMP, −14.5%, f_c |
 | [exact-physics-options](exact-physics-options.md) | cost and decision flips of exact physics in placement; designs (a)–(h) | route floor, multi-fidelity top-K |
-| [exact-physics-in-haslam](exact-physics-in-haslam.md) | shipped `--physics-fidelity fast\|exact\|multi` (PEEC, FV) | PEEC, haslam.physics.exact |
+| [exact-physics-in-haslam](exact-physics-in-haslam.md) | opt-in `--physics-fidelity exact\|multi` (PEEC) beside the default `fast` | PEEC, haslam.physics.exact |
 
 ### Engines
 
@@ -111,17 +111,20 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 | [cross-workstream-synthesis](cross-workstream-synthesis.md) | nine shared mathematical objects, convergences, synergies S1–S11, transfers | chained adjoints, ψ cut pricing |
 | [research-gaps](research-gaps.md) | ranked open problems, limits of the thesis | gap 1 ground truth, gap 2 slotted planes |
 
-## In code at HEAD (2026-12-03)
+## In code at HEAD (2026-12-25)
 
 | Package | Doc here | Research-only in this area (no code in `haslam/src`) |
 |---|---|---|
 | `haslam.physics.place_terms`, `_kernels`, `fastloop`, `priors`, `criteria` | [place-terms](place-terms.md) | |
 | `haslam.physics.exact` | [exact-physics-in-haslam](exact-physics-in-haslam.md) | placement-time FV thermal (removed 2026-11) |
 | `haslam.physics.converter` | [converter-currents](converter-currents.md) | |
+| `haslam.physics.distribution`, `feeds` (rail feed copper and DC feed loss in placement) | [place-terms](place-terms.md) §7a | |
+| `haslam.physics.return_path` (critic) with `haslam.route.return_vias` (its fix, default finish part) | [physics-critics](physics-critics.md) | critics the [catalog](physics-critics-catalog.md) lists as prototyped or without code |
+| `haslam.physics.net_current`, `width`, `width_check`, `copper_sheet` (net currents and the post-route width gate) | J-MAX, IR-DROP, THERM-DT in the [catalog](physics-critics-catalog.md) | |
 | `haslam.circuit` | [comprehension](comprehension.md) | schematic simulation, adjoint susceptibility ([schematic-to-physics](schematic-to-physics.md)) |
 | `haslam.em`, `haslam.excite`, `haslam.intent` | [hot-loop-evaluation](hot-loop-evaluation.md), [physics-set-coverage](physics-set-coverage.md); design in [architecture](../architecture/physics-engine-design.md) | physics core v2 and its API, passports, pcb-intent 0.3/0.4, operators and glyphs |
 | `haslam.sim` | [functional-evaluation](functional-evaluation.md) | |
-| — | | critic suite and mutation benchmark ([physics-critics](physics-critics.md)); rungs S, F3, F4 and the evaluator contract ([solver-ladder](solver-ladder.md#rungs-in-code-at-head-2026-12-03)) |
+| — | | critic suite as one scorecard, mutation benchmark ([physics-critics](physics-critics.md)); rungs S, F3, F4 and the evaluator contract ([solver-ladder](solver-ladder.md#rungs-in-code-at-head-2026-12-03)) |
 
 ## Answers to the questions that started this
 
@@ -142,7 +145,7 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 3. Turn [derivation-audit-table](derivation-audit-table.md) rows into rule-pack records with board-computed regime predicates.
 4. Floor and G census on the qualified bench suite, as a separate report that never touches cp1/cpk.
 
-Open problems: no principle or number has met a measurement (11 kill criteria in [validation-program](validation-program.md#5-kill-criteria)); no joint self + interaction pricing with guarantees; nonlinear victims, ESD and surge lie outside F2; off-board unknowns hold 10–84% of decision value depending on priors ([verification-and-limits](verification-and-limits.md)); good rules beat model optima when decisive unknowns are off the board (steelman in [verification-and-limits](verification-and-limits.md#3-where-competent-rule-following-beats-physics-first)). Full list: [research-gaps](research-gaps.md).
+Open problems: haslam has made no measurement of its own; checks against published ones are few and mixed ([thermal-physics](thermal-physics.md), [verification-and-limits](verification-and-limits.md), [anchors-2611](../../research/physics/anchors-2611.md)) (11 kill criteria in [validation-program](validation-program.md#5-kill-criteria)); no joint self + interaction pricing with guarantees; nonlinear victims, ESD and surge lie outside F2; off-board unknowns hold 10–84% of decision value depending on priors ([verification-and-limits](verification-and-limits.md)); good rules beat model optima when decisive unknowns are off the board (steelman in [verification-and-limits](verification-and-limits.md#3-where-competent-rule-following-beats-physics-first)). Full list: [research-gaps](research-gaps.md).
 
 ## Sources
 

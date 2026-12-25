@@ -118,7 +118,7 @@ Store every row as a rule record with `origin`, `basis`, `regime_predicate`, `re
 ## Open questions
 - **Same quantity, opposite rules:** P13 and P14 are M-coupling trade-offs whose sign depends on the inductor's leakage flux and the ring frequency. P13's default is computed (keep the plane; [derivation-audit-table](derivation-audit-table.md)); one LCR measurement per inductor family, with and without cut-outs, would confirm it. P14 still needs a field solve or vendor data.
 - **Different quantities:** P07/P08 (SW area: Cm vs Th vs R) and P41/P42 (guard copper: leakage vs capacitance). See the conflict table in [rule-basis-set](rule-basis-set.md).
-- **P22 peak conflict:** this table gives 1.6 Ω at 129 MHz for 10µ+100n+1n at 1 nH each; [derivation-audit](derivation-audit.md#nine-short-derivations) D1 gives 11 Ω near 130 MHz with 10 mΩ ESR. ESR assumption of the 1.6 Ω figure unrecorded.
+- **P22's peak is set by ESR:** 1.6 Ω at 129 MHz here uses 5, 20 and 100 mΩ (10 µF, 100 nF, 1 nF; [rg_fill_and_decaps.py](../../../tools/research/physics/rg_fill_and_decaps.py)); [derivation-audit](derivation-audit.md#nine-short-derivations) D1's 11 Ω uses 10 mΩ for all three. Both reproduce [C].
 - **Unverified:** IPC-2221's 1956 origin and untested internal chart are [S]; the fin model ignores FR-4 in-plane conduction and radiation non-linearity.
 
 ## Sources

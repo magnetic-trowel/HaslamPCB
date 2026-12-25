@@ -51,7 +51,7 @@ Inputs column: B = board geometry (tracks, arcs, vias, pads, filled zones); S = 
 | ID | Measures (unit) | Algorithm | Inputs; tier, cost | Pass criterion source |
 |---|---|---|---|---|
 | XTALK | per victim: summed near/far-end noise (mV) | spatial hash of segments; pairs ≤ 5° from parallel, same or adjacent layer; K = 1/(1+(D/H)²) × min(1, 2T/t_r) per aggressor; sum worst 2 + 2 ([checkers-si-emi](../rules/checkers-si-emi.md) E) | B S R Bu; F1; ms | victim noise budget (mV); K = 0.1 at D = 3H, 0.5 at D = H [C] |
-| VIA-STUB | stub length (mm), resonance (GHz) | drill span − used span − backdrill; f = c/(4ℓ√εr) | B S R; F1 | f_res > 3 × Nyquist; a 1.4 mm stub resonates at 26 GHz: irrelevant below PCIe Gen5 [C] |
+| VIA-STUB | stub length (mm), resonance (GHz) | drill span − used span − backdrill; f = c/(4ℓ√Dk_eff), Dk_eff ≈ 6.2 for a barrel, not the laminate's εr | B S R; F1 | f_res > 3 × Nyquist; a 1.4 mm stub resonates at about 22 GHz: irrelevant below PCIe Gen5 [C] |
 | IMP-DISC | worst Γ along a net and its electrical length vs t_r | Z0 per piece from width, h, εr, reference state (Hammerstad or 2-D solve); neck-downs, reference changes, stubs | B S R Bu; F1–F2 | Γ budget per interface; ignore pieces shorter than t_r·v/6 |
 | DIFF-BAL | pair skew (ps), asymmetric features (vias, bends, references); V_cm from mode conversion | per-leg delay; feature-by-feature diff; V_cm ≈ ΔT/t_r × V_swing [I] | B S R Bu; F1 | interface skew (ps); V_cm per CM-V budget |
 | TOPO | branch stubs (ps), series-termination distance from driver (ps) | net tree from tracks and pads; branch delay vs t_r/6 | B R; F0–F1 | t_r/6 rule in ps |
@@ -60,7 +60,7 @@ Inputs column: B = board geometry (tracks, arcs, vias, pads, filled zones); S = 
 
 | ID | Measures (unit) | Algorithm | Inputs; tier, cost | Pass criterion source |
 |---|---|---|---|---|
-| HOTLOOP-L | commutation-loop L (nH); overshoot L·di/dt (V) | members from the role model ([hot-loops](../rules/power/hot-loops.md)); realized copper path (pads, pours, vias) as a polygon chain; F1 current sheet over a plane L ≈ µ0·h·ℓ/(w + 2h); F2 PEEC/FastHenry on that copper | B S R Bu; F1 ms; F2 s | overshoot ≤ 0.2 × V_DS,max ([checkers-power](../rules/checkers-power.md)); 12 × 3 mm path 0.9 nH at 0.2 mm plane, 3.0 nH at 1.0 mm [C] |
+| HOTLOOP-L | commutation-loop L (nH); overshoot L·di/dt (V) | members from the role model ([hot-loops](../rules/power/hot-loops.md)); realized copper path (pads, pours, vias) as a polygon chain; F1 current sheet over a plane L ≈ µ0·h·ℓ/(w + 2h); F2 PEEC/FastHenry on that copper | B S R Bu; F1 ms; F2 s | peak V_bus + overshoot ≤ 0.85 × V_abs, as `haslam.physics.criteria` ([checkers-power](../rules/checkers-power.md)); 12 × 3 mm path 0.9 nH at 0.2 mm plane, 3.0 nH at 1.0 mm [C] |
 | DECAP-L | per power pin: mounting + spreading L to its decaps (nH); \|Z\| in band (mΩ) | graph pin → via → plane pair → cap vias → cap; trace L′, via L, plane spreading (µ0·t/π)·ln(D/r) | B S R Bu; F1 | from Z_t; moving a 0402's GND via 5 mm away adds 1.3–1.9 nH, \|Z(100 MHz)\| 0.61 → 1.43 Ω [C] |
 | PDN-Z | rail impedance vs frequency; peaks / Z_t | lumped RLC from DECAP-L, derated C, plane C, cavity modes; F2 plane-pair solver | B S R Bu; F1–F2; s | peak ≤ 1.57 × Z_t (robust), ≤ 3 × (tolerated) ([decoupling-pdn](../rules/decoupling-pdn.md)) |
 | IR-DROP | DC drop per load (mV) | 2-D Laplace on each rail's copper per layer, vias as resistors, sources and sinks from R; scipy sparse | B S R Bu; F2; s | rail tolerance share (mV) |
