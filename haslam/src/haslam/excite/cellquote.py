@@ -257,20 +257,18 @@ def compare(a, b, tol=0.1):
     return out, sum(out.values())
 
 
-OPEN_PENALTY = 5.0            # an open cell's score: e^5 ~ 150 x a closed one's L and R
-
-
 def score(rows):
     """What a portfolio's tie-break compares between layouts of one placement, lower better: {cell: ln L_nH + ln R_mohm},
-    2 OPEN_PENALTY for an open cell, None for one without a physical quote (state "invalid" or "not_computed"). Per
+    "open" for an open cell, None for one without a physical quote (state "invalid" or "not_computed"). Per
     cell, not a sum: a cell without a value read as 1 nH and 1 mOhm, better than any real one, when it was left out of
-    one board's sum. tools/haslamres/restart.py (paired) sums the cells both layouts computed; a cell neither can
-    compute (no overshoot observer) says nothing about either, and one computed in only one layout leaves the pair
-    undecided. The difference of two sums is the cells' log ratio: 0.1 is about a 10 % change of one cell's L or R."""
+    one board's sum. "open" is no number: any number is one that a closed but poor cell can pass (80 nH and 400 mOhm
+    scored 10.37, above the 10.0 an open cell had). tools/haslamres/restart.py (paired) first compares which cells are
+    open, then sums the cells both layouts computed; a cell neither can compute (no overshoot observer) says nothing
+    about either, and one computed in only one layout leaves the pair undecided. The difference of two sums is the cells' log ratio: 0.1 is about a 10 % change of one cell's L or R."""
     out = {}
     for r in rows:
         if r["state"] == "open":
-            out[r["source"]] = 2 * OPEN_PENALTY
+            out[r["source"]] = "open"
         elif r["state"] == "ok":
             out[r["source"]] = round(math.log(max(r["L_nH"], 1e-3)) + math.log(max(r["R_mohm"], 1e-3)), 4)
         else:
