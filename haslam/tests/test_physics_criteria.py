@@ -109,6 +109,7 @@ def test_a_part_rating_below_the_prior_tightens_the_budget(monkeypatch):
     monkeypatch.delenv("HASLAM_SHARED_OVERSHOOT", raising=False)
     assert PR.budget_v_abs({"V": 5.0, "V_abs": 6.0}) == 6.0          # a 5.5 V part: less headroom than the prior's 6.9 V
     assert PR.budget_v_abs({"V": 5.0, "V_abs": 30.0}) is None        # more: overshoot does not bound the loop
+    assert PR.budget_v_abs({"V": 48.0, "V_abs": 24.0}) is None       # a contradiction, not a headroom of nothing
     assert PR.hot_loop_budget("buck", 5.0, v_abs=6.0).value < PR.hot_loop_budget("buck", 5.0).value
 
 
