@@ -2,12 +2,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Read out the router trial: does a rival first router add to the fork what one more fork seed does not?
 
-    python3 readout.py RUNS_DIR [--json OUT]
+    python3 readout.py RUNS_DIR [--strata stage2.csv] [--json OUT]
 
-Pairs are (fork seed 0 + rival) against (fork seed 0 + the null). The null is fork seed 1, and then seeds 2, 3.. as
-long as its CPU is below the rival's on that row; a row whose null still used less CPU is counted in `null short`.
-Of a pair the better board counts: clean first, then fewest opens, then fewest errors. Only the standard library."""
+Pairs are (fork seed 0 + rival) against (fork seed 0 + the null). The null is fork seed 2, and then seeds 4, 6.. as
+long as its CPU is below the rival's on that row; a row whose null still used less CPU is counted in `null short`. Odd
+seeds are another recipe (plane_strict_share 0.8, bridge.strict_share) and never the null.
+Of a pair the better board counts: clean first, then fewest opens, then fewest errors. With --strata (columns row, stratum F or C, block), only blocks in which every arm has all its rows count, and each arm
+is read by stratum, with the stages after the router and alone (KiCad's count before the first repair round), and as
+a corpus estimate weighted by --sizes. Only the standard library."""
 import argparse
+import csv
 import json
 import math
 import random
@@ -58,7 +62,7 @@ def compare(data, arm):
     for row, d in data.items():
         a, x = d.get(("fork", 0)), d.get((arm, 0))
         null, cpu = [], 0.0
-        for s in range(1, 100):
+        for s in range(2, 100, 2):
             if ("fork", s) not in d or (null and x and cpu >= x["cpu_s"]):
                 break
             null.append(d["fork", s])
@@ -96,9 +100,45 @@ def compare(data, arm):
                 physics=[sum(t["physics_vs_A"][i] for t in table) for i in range(3)], table=table)
 
 
+def strata(data, csv_path, sizes, arms):
+    """The stage-2 readings of the blocks every arm finished."""
+    rows = list(csv.DictReader(open(csv_path)))
+    done = [b for b in sorted({r["block"] for r in rows})
+            if all((a, s) in data.get(r["row"], {}) for r in rows if r["block"] == b for a, s in arms)]
+    use = [(r["row"], r["stratum"]) for r in rows if r["block"] in done]
+    print(f"whole blocks: {done}; rows F {sum(s == 'F' for _, s in use)}, C {sum(s == 'C' for _, s in use)}")
+    if not use:
+        return
+    n = {s: sum(t == s for _, t in use) for s in sizes}
+    for arm in arms:
+        d = {row: data[row][arm] for row, _ in use}
+        cells = []
+        for s in sizes:
+            got = [d[row] for row, t in use if t == s]
+            alone = sum(g.get("opens_round0") == 0 and not g.get("errors_round0") for g in got)
+            cells.append(f"{s}: clean {sum(bool(g.get('clean')) for g in got)}/{n[s]}, alone {alone}/{n[s]}, "
+                         f"no board {sum(g['opens'] is None for g in got)}, own errors {sum(g.get('errors') or 0 for g in got)}")
+        line = f"{arm[0]}.s{arm[1]} | " + " | ".join(cells) + f" | CPU {sum(g['cpu_s'] for g in d.values()) / 3600:.1f} h"
+        if arm != ("fork", 0) and all(n.values()):
+            diff = {s: [bool(d[row].get("clean")) - bool(data[row]["fork", 0].get("clean")) for row, t in use if t == s]
+                    for s in sizes}
+            rng, total = random.Random(0), sum(sizes.values())
+            est = sorted(sum(sizes[s] * sum(rng.choices(diff[s], k=n[s])) / n[s] for s in sizes) / total for _ in range(10000))
+            mean = sum(sizes[s] * sum(diff[s]) / n[s] for s in sizes) / total
+            line += f" | corpus clean rate against seed 0 {mean:+.3f} [{est[250]:+.3f}, {est[9749]:+.3f}]"
+        print(line)
+        if arm[0] != "fork":
+            for s in sizes:
+                x, y = zip(*[(bool(data[row][arm].get("clean")), bool(data[row]["fork", 2].get("clean"))) for row, t in use if t == s])
+                w, l = sum(a and not b for a, b in zip(x, y)), sum(b and not a for a, b in zip(x, y))
+                print(f"    {s}, against the reseed: clean only here {w}, only there {l}, p {mcnemar(w, l):.4f}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("runs"), ap.add_argument("--json")
+    ap.add_argument("runs"), ap.add_argument("--json"), ap.add_argument("--strata")
+    ap.add_argument("--arms", help="NAME:SEED,.. to read with --strata; default every arm with a run")
+    ap.add_argument("--sizes", default="F=164,C=879", help="boards of each stratum in the corpus run")
     a = ap.parse_args()
     data = load(a.runs)
     arms = sorted({k for d in data.values() for k in d}, key=lambda k: (k[0] != "fork", k))
@@ -110,6 +150,11 @@ def main():
             cells.append("-" if r is None else f"x {r['cpu_s']:.0f}" if r["opens"] is None
                          else f"{r['opens']}/{r['errors']}{'*' if r['clean'] else ''} {r['cpu_s']:.0f}")
         print(f"{row} | " + " | ".join(cells))
+    if a.strata:
+        sizes = {k: int(v) for k, v in (x.split("=") for x in a.sizes.split(","))}
+        inside = {r["row"] for r in csv.DictReader(open(a.strata))}
+        strata({k: v for k, v in data.items() if k in inside}, a.strata, sizes,
+               [(x.split(":")[0], int(x.split(":")[1])) for x in a.arms.split(",")] if a.arms else arms)
     res = [c for n in sorted({n for n, _ in arms if n != "fork"}) if (c := compare(data, n))]
     for c in res:
         print(json.dumps({k: v for k, v in c.items() if k != "table"}))
