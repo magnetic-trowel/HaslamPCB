@@ -532,7 +532,7 @@ class Roles:
     switch_nodes: dict = field(default_factory=dict)   # net -> dict(kind, parts, evidence)
     caps_to: dict = field(default_factory=dict)   # net -> [(cap ref, gnd net)]
     supply_paths: list = field(default_factory=list)     # [(rail, [(net, part, kind) out to the entry])], see _supply_paths
-    supply_returns: dict = field(default_factory=dict)   # net -> why it carries a supply's return current ahead of ground
+    supply_returns: dict = field(default_factory=dict)   # net -> why it carries a supply's current though it is no rail
     log: list = field(default_factory=list)
 
     def kind(self, ref) -> str:
@@ -1794,6 +1794,9 @@ def _supply_paths(nl: Netlist, roles: Roles):
     for net, (rail, path, e) in found.items():
         chain = ', '.join(f"{roles.parts[r].kind} {r}" for _, r, _ in path)
         evs = [ev('topology', f"supply path: {e.label} to '{nl.nets[rail].short}' through {chain}, and no signal pin on it", STRONG + MODERATE)]
+        if all(roles.parts[p.ref].kind in ('transistor', 'test_point') for p in nl.nets[net].pins):
+            roles.supply_returns[net] = evs[0].fact          # the node inside a transistor bank: a path, no rail to split the bank at
+            continue
         nr = NetRole(net, 'rail', None, confidence(evs, prior=-2.5), evs)
         nr.attrs['volts'] = _rail_voltage(nl, roles, net, V.net_voltage(net), False)
         roles.rails[net] = roles.nets[net] = nr
@@ -2148,11 +2151,14 @@ def _rail_sources(nl: Netlist, roles: Roles):
         # a supply path is fed from its rail when a regulator, converter or input jack feeds that (an output behind a fuse
         # or an OR-ing diode), else from its connector or battery
         nets = [rail] + [n for n, _, _ in path]
+        if any(n not in roles.rails for n in nets):
+            continue                     # through a transistor bank: its rails keep the source they have
         out_ = (roles.rails[rail].attrs.get('source') or {}).get('kind') in ('regulator', 'converter', 'internal', 'module', 'rectifier') \
             or (roles.rails[rail].attrs.get('source') or {}).get('note') == 'supply pin of an input connector'
         hops = [(nets[i], nets[i + 1], path[i]) if out_ else (nets[i + 1], nets[i], path[i]) for i in range(len(path))]    # (up, down, part)
         for up, down, (_, ref, k) in hops:
-            if (down != rail or (roles.rails[rail].attrs['source'].get('kind') in ('unknown', 'connector', 'derived'))) and down in roles.rails:
+            have = roles.rails[rail].attrs['source']
+            if down in roles.rails and (down != rail or have.get('kind') in ('unknown', 'derived') or 'undecided' in (have.get('note') or '')):
                 roles.rails[down].attrs['source'] = {'kind': 'derived', 'ref': ref, 'upstream': up, 'via': k}
         if not out_:
             con = next((p for p in nl.nets[nets[-1]].pins if roles.parts[p.ref].kind in ('battery', 'connector')), None)

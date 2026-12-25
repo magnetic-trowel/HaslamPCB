@@ -361,8 +361,11 @@ def test_input_jack_through_fuse_and_filter_is_the_source():
              L('L3', '10u', 'FILT', 'VIN', lib='Inductor_THT:L_Axial_L5.3mm_D2.2mm_P10.16mm'), L('L2', '10u', 'JRET', 'GND'),
              C('C8', '220u-63V', 'VIN', 'GND', lib='Capacitor_THT:CP_Radial_D10.0mm_P5.00mm'), C('C1', '100n', 'VIN', 'GND')]
     nl, r = roles_of(parts)
-    s = r.nets['VIN'].attrs['source']
-    assert s['kind'] == 'connector' and s['ref'] == 'J1' and s['path'] == ['L3', 'F1']
+    # the nets between carry the supply too: each is a rail fed from the one before it, the first by the jack
+    src = {n: r.nets[n].attrs['source'] for n in ('VIN', 'FILT', 'JIN')}
+    assert src['VIN'] == {'kind': 'derived', 'ref': 'L3', 'upstream': 'FILT', 'via': 'inductor'}
+    assert src['FILT'] == {'kind': 'derived', 'ref': 'F1', 'upstream': 'JIN', 'via': 'fuse'}
+    assert src['JIN']['kind'] == 'connector' and src['JIN']['ref'] == 'J1'
 
 
 def test_bms_shunt_and_cell_sense_inputs():

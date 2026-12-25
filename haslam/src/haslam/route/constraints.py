@@ -740,6 +740,11 @@ def drop_targets(board_path, opts, copper):
             # a ground's width is its need: the return current's heat width (no drop budget of its own here)
             need[n] = min(cap, nd)
             widths[n] = {l: need[n] for l in copper}
+    for n, rails in _path_rails(board, brief, tn).items():
+        # what a supply's connector or transistor bank takes in on its rail it gives back on this net: the same current
+        if n not in need:
+            r = max(rails, key=lambda x: need[x])
+            need[n], widths[n] = need[r], dict(widths[r])
     ld = load_widths(board_path, board, brief)
     for n, (nd, _) in ld.items():
         if n not in need:
@@ -748,6 +753,18 @@ def drop_targets(board_path, opts, copper):
             widths[n] = {l: need[n] for l in copper}
     return (widths, need, sorted({n for n, (_, assumed) in gn.items() if assumed and n not in tn} |
                                  {n for n, (_, assumed) in ld.items() if assumed and n not in tn}))
+
+
+def _path_rails(board, brief, rails):
+    """{net: rails} of the brief's `power_path` nets (a supply's return ahead of its shunt, the node inside a transistor
+    bank): the rails among `rails` that share a part with each."""
+    path = {n for n, d in (brief.get("nets") or {}).items() if (d or {}).get("power_path")}
+    out = {}
+    for f in board.footprints if path else ():
+        on = {p.net for p in f.pads if p.net}
+        for n in on & path:
+            out.setdefault(n, set()).update(on & set(rails))
+    return {n: r for n, r in out.items() if r}
 
 
 def load_widths(board_path, board, brief):
