@@ -18,7 +18,7 @@ Pipeline `bridge.route(input, output, seed, time_s)`:
 4. Import: `translate.fix_session` strips the SES placement (KiCad 10's import would move footprints), quotes net names (bare `|` breaks the import), restores real via diameters, un-snaps coordinates.
 5. Repair and last mile: DRC-driven rounds ([repair loop](haslam-repair-loop.md)), then exact grid joins ([last mile](haslam-last-mile.md)).
 - Output written as soon as one routed board exists and replaced only by better ones, so a killed run still leaves its best board.
-- `--seed N>0` permutes component, placement and net order in the DSN (`translate.permute`); Freerouting is deterministic in DSN item order, so the seed is the only source of diversity ([restart portfolio](haslam-restart-portfolio.md)).
+- `--seed N>0` permutes component, placement and net order in the DSN (`translate.permute`); Freerouting is deterministic, so the seed is the only source of diversity; the fork sorts items by name, so for it the seed acts through `autorouter.item_order_seed` (`bridge.router_settings`) ([restart portfolio](haslam-restart-portfolio.md)).
 - Locked tracks/vias go in as `(type fix)` and come back byte-identical; zones become planes; zones named `haslam-crit:` are hard obstacles ([critical copper](haslam-critical-copper.md)).
 
 ### Rule port (`rules.py`)

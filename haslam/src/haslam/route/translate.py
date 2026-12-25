@@ -910,7 +910,8 @@ def permute(tree, seed):
 
     Freerouting 2.5.0 is deterministic and routes the open items in the order the DSN
     created them (pins in placement order; net numbers in network order break ties), so an
-    attempt with another order is another, equally valid attempt."""
+    attempt with another order is another, equally valid attempt. The fork sorts the items by
+    name instead: there the seed acts through autorouter.item_order_seed (bridge.router_settings)."""
     return _shuffle(tree, random.Random(seed)) if seed else False
 
 
