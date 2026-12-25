@@ -111,7 +111,8 @@ CASES += [   # forms the static pass refused (or passed) against KiCad: layer pa
         *((f'(condition "{x}")', ok) for x, ok in (
             ("A .Locked", True), ("A. Locked", True), ("A  .  Locked", True), ("A . Width > 1mm", True),
             ("A. memberOfFootprint ('U1')", True), ("AB . isCoupledDiffPair()", True), ("A..Locked", False),
-            ("A.", False), ("A .", False), ("A. 1", False), ("A.Locked .x", False), ("A. Wdth", False),
+            ("()", False), ("A.Locked && ()", False), ("!()", False), ("A.NetName == ()", False),
+            ("(A.isPlated( ))", True), ("A.", False), ("A .", False), ("A. 1", False), ("A.Locked .x", False), ("A. Wdth", False),
             (r"A.NetName == 'a\'b'", True), (r"A.NetName == 'it\'s' || A.NetName == 'b'", True),
             (r"A.NetName == 'a\\'b'", True), (r"A.NetName == 'a\qb'", True), (r"A.NetName == '\'' && B.Lockd", False),
             (r"A\qB == 1mm", False)))])]

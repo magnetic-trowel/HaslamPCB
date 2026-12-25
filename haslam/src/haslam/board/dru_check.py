@@ -419,6 +419,9 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list, value_of: str 
     if toks and toks[-1] == ("bad", "'"):
         return  # unterminated string: structure checks would only repeat that warning
     # operand/operator alternation: catches dangling or doubled operators and missing ones
+    for (k, _), (_, t), (_, close) in zip([("op", "")] + toks, toks, toks[1:]):
+        if t == "(" and close == ")" and k != "id":
+            issues.append(Issue(line, col, "error", "empty parentheses; KiCad rejects them", rule))
     want_operand, prev = True, None
     for k, t in toks:
         if k == "bad":
