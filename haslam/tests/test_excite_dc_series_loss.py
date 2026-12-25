@@ -63,3 +63,26 @@ def test_the_loss_of_a_rails_series_part_is_its_resistance_times_the_current_squ
     assert got == pytest.approx(0.8 ** 2 * R, rel=0.01) if kind != "L" else 1.0 <= got / (0.8 ** 2 * R) < 1.3      # copper heats up
     drop = [o for o in r["observations"] if o["id"] == "drop.rail"]
     assert drop and max(drop[0]["values"]) < 0.05          # the rail's drop is read from the part's pad on it, as before
+
+
+def test_an_assumed_rating_never_cuts_a_stated_load(tmp_path):
+    """L1 has no record, so it is assumed to deliver 1 A: a load of 1.5 A the facts state ran at 1 A, without a word."""
+    _, b, intent = _series(tmp_path, "L1", "10uH", L_LIB)
+    intent["parts"]["J2"]["I_A"] = 1.5
+    _, pl, cv = DC._nominal_plan(b, intent, None)
+    assert pl.feeds["OUT"]["rating"] == 1.0 and pl.feeds["OUT"]["rating_assumed"]
+    assert DC.load_currents(pl, cv) == [1.5] and DC.injections(pl, cv, solve=True)["J1.1"] == pytest.approx(1.5)
+    assert any("1.5 A" in n and "L1 was assumed to deliver at most 1 A" in n for n in pl.notes)
+
+
+def test_an_assumed_rating_still_bounds_the_loads_that_are_assumed(tmp_path):
+    """A second, unstated load on the rail keeps the share the rating leaves it; a rating that is known bounds every load."""
+    _, b, intent = _series(tmp_path, "L1", "10uH", L_LIB)
+    _, pl, cv = DC._nominal_plan(b, intent, None)
+    pl.loads.append(dict(pl.loads[0], ref="J3", key=("dc:J3", "I_A")))
+    pl.params.append(DC.Param("dc:J3", "I_A", 1.2, 1.2, 1.2, "A", "prior", "test"))
+    cv = {**cv, ("dc:J3", "I_A"): 1.2}
+    assert DC.load_currents(pl, cv) == pytest.approx([0.8, 1.2 * 1.0 / 2.0])
+    pl.feeds["OUT"]["rating_assumed"] = False
+    assert DC.load_currents(pl, cv) == pytest.approx([0.8 / 2.0, 1.2 / 2.0])
+    assert not any("assumed to deliver" in n for n in pl.notes)
