@@ -159,6 +159,28 @@ def test_each_layers_width_is_for_its_own_copper(monkeypatch):
             assert widths["V"][l] >= D.ipc_width_mm(amps, 10.0, t) - 1e-9
         assert widths["GND"] == pytest.approx({l: 0.302 * 0.035 / t for l, t in zip(cu, tcu)})
         assert need == pytest.approx({"V": w, "GND": 0.302})        # the fork's one retry width: the outer copper's
+        by_layer = C.drop_plan("b.kicad_pcb", {}, cu)[3]             # and the retry width per layer
+        assert by_layer["V"] == pytest.approx({l: w * 0.035 / t for l, t in zip(cu, tcu)})
+        assert by_layer["GND"] == pytest.approx({l: 0.302 * 0.035 / t for l, t in zip(cu, tcu)})
     monkeypatch.setattr(PT, "Terms", lambda *a, **k: terms(1.0, 100.0, 1.5))
     widths = C.drop_targets("b.kicad_pcb", {}, cu)[0]
     assert widths["V"] == pytest.approx({l: 1.5 for l in cu})        # each need is under the 1.5 mm pad: all reach it
+
+
+def test_the_fork_gets_the_need_per_layer_where_the_copper_differs():
+    # larus +5V: 0.354 mm on outer copper is 0.815 mm on 15.2 um; a net with one need on every layer is not listed
+    from haslam.route import constraints as C
+    cu = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    p = Plan(copper=cu)
+    p.min_width = p.neck_width = 0.127
+    p.classes = {"pwr": RoutingClass("pwr", ["+5:V", "GND"], "pwr", {l: 1.5 for l in cu}, (0.6, 0.3))}
+    p.current_nets = {"+5:V": 0.354, "GND": 0.3}
+    p.current_layer_nets = C.current_layer_nets(p, {
+        "+5:V": {"F.Cu": 0.354, "In1.Cu": 0.815, "In2.Cu": 0.815, "B.Cu": 0.354}, "GND": {l: 0.3 for l in cu},
+        "gone": {"F.Cu": 0.1, "In1.Cu": 0.2, "In2.Cu": 0.2, "B.Cu": 0.1}})
+    s = B.router_settings(p, dict(B.DEFAULT_OPTS))
+    assert s["autorouter.current_net_layer_widths_um"] == "+5%3AV:354/815/815/354"
+    assert s["autorouter.current_net_widths_um"] == "+5%3AV:354,GND:300"        # unchanged, for a net without the other
+    assert "autorouter.current_net_layer_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS, power_boards=False))
+    p.current_layer_nets = {}
+    assert "autorouter.current_net_layer_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS))

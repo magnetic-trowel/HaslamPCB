@@ -891,6 +891,12 @@ def router_settings(p, opts, repair=False):
         # a connection that fails at class width at its need before the neck (older builds ignore it)
         s["autorouter.current_net_widths_um"] = ",".join(f"{_fr_name(n)}:{specctra.fmt(w * 1000)}"
                                                          for n, w in sorted(p.current_nets.items()))
+        if getattr(p, "current_layer_nets", None):
+            # thinner inner copper needs a wider track: the need per layer, in the DSN's layer order, is retried before
+            # the one need (older builds ignore it)
+            s["autorouter.current_net_layer_widths_um"] = ",".join(
+                f"{_fr_name(n)}:" + "/".join(specctra.fmt(ws[l] * 1000) for l in p.copper)
+                for n, ws in sorted(p.current_layer_nets.items()))
     if not opts.get("start_necked", True):
         s["autorouter.start_necked"] = "false"
     if int(float(opts.get("neck_rewiden") or 0)) > 0:

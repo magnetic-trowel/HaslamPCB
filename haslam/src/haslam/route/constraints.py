@@ -154,6 +154,8 @@ class Plan:
     need_assumed: list = field(default_factory=list)   # grounds whose need rests on a class-prior load current
     current_nets: dict = field(default_factory=dict)   # net -> mm: the nets with a planned current and the width
                                                        # it needs (current_nets; the fork's current_net_widths_um)
+    current_layer_nets: dict = field(default_factory=dict)  # net -> {layer: mm}: those whose need differs by layer
+                                                       # (the fork's current_net_layer_widths_um)
     min_width: float = 0.0                             # narrowest legal track for every net
     notes: dict = field(default_factory=dict)
     rule_board: object = None
@@ -707,17 +709,24 @@ def drop_widths(board_path, opts, copper):
 
 
 def drop_targets(board_path, opts, copper):
-    """({net: {layer: mm}}, {net: mm}, [net]): drop_widths; each rail's need (rail_targets: its drop and heat width,
+    """drop_plan's widths, needs and assumed grounds."""
+    return drop_plan(board_path, opts, copper)[:3]
+
+
+def drop_plan(board_path, opts, copper):
+    """({net: {layer: mm}}, {net: mm}, [net], {net: {layer: mm}}): drop_widths; each rail's need (rail_targets: its drop and heat width,
     without the widening toward its feed width) and each ground's (distribution.ground_needs: the heat width of the
     current the DC plan returns through it, which is also its width), all within power_copper's current_cap;
-    and the grounds whose current rests on a class prior (assumed). ({}, {}, []) when off.
+    the grounds whose current rests on a class prior (assumed); and each need on each layer's own copper.
+    ({}, {}, [], {}) when off.
 
     Each layer's width is for that layer's own copper: the drop and heat widths both fix a cross-section, so 15.2 um
     inner copper takes 2.3x the width of 35 um outer copper. The need is one number per net, on the outer copper: the
     fork's retry takes the smaller of it and the class width on every layer, so a larger one (the inner copper's)
-    would leave the outer layers at the class width that just failed and send the connection to the neck."""
+    would leave the outer layers at the class width that just failed and send the connection to the neck. A fork that
+    takes a width per layer retries at the last value first."""
     if not float(setting("width_drop", board_path, opts)) or board_path is None:
-        return {}, {}, []
+        return {}, {}, [], {}
     from . import power_copper as PC
     try:
         from haslam.board.kicad_file import load
@@ -735,7 +744,7 @@ def drop_targets(board_path, opts, copper):
         for t in set(t_cu.values()) - {t_out}:
             on[t] = rail_targets(T, poses, t)
     except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
-        return {}, {}, []
+        return {}, {}, [], {}
     try:
         from haslam.physics.distribution import ground_needs
         gnd = {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") == "ground"}
@@ -751,7 +760,10 @@ def drop_targets(board_path, opts, copper):
             need[n] = min(cap, nd)
             widths[n] = {l: min(cap, nd * t_out / t_cu[l]) for l in copper}     # the same cross-section
     return (widths, need,
-            sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
+            sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn),
+            {n: {l: min(cap, nd * (t_out / t_cu[l])) for l in copper}
+             for n, nd in ({n: nd for n, (nd, _) in gn.items()} | {n: nd for n, (_, nd) in tn.items()}).items()})
+
 
 def current_nets(p, need):
     """{net: mm}: every routed net with a planned current (`need`, drop_targets: the width its current asks of the
@@ -763,6 +775,13 @@ def current_nets(p, need):
         return {}
     routed = {n for rc in p.classes.values() for n in rc.nets}
     return {n: up(w) for n, w in need.items() if w and w > 0 and n in routed}
+
+
+def current_layer_nets(p, layer_need):
+    """{net: {layer: mm}}: current_nets' nets whose need (`layer_need`, drop_plan) is not the same on every layer,
+    rounded up to the grid."""
+    out = {n: {l: up(w) for l, w in layer_need[n].items()} for n in p.current_nets if n in layer_need}
+    return {n: ws for n, ws in out.items() if len(set(ws.values())) > 1}
 
 
 def role_nets(board_path, opts):
@@ -827,7 +846,7 @@ def plan(info, board_path, opts=None):
                         any(k in r.text.lower() for k in ("net", "indiffpair", "fromto", "memberof"))]
     sig_of, per_net = {}, {}
     by_current = current_widths(board_path, opts, cu)
-    drop_w, drop_need, p.need_assumed = drop_targets(board_path, opts, cu)
+    drop_w, drop_need, p.need_assumed, layer_need = drop_plan(board_path, opts, cu)
     for n, ws in drop_w.items():
         by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
@@ -921,6 +940,7 @@ def plan(info, board_path, opts=None):
     # neck only narrows a class wider than it); bridge.router_settings' neck_floor "class" necks there
     p.class_floor = up(min(widths_all)) if widths_all and min(widths_all) >= neck else 0.0
     p.current_nets = current_nets(p, drop_need)
+    p.current_layer_nets = current_layer_nets(p, layer_need)
 
     # ---- class pair requirements: tracks and vias of R vs S, per layer
     names = sorted(p.classes)
