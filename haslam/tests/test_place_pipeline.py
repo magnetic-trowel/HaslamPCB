@@ -531,7 +531,8 @@ def test_the_longer_anneal_has_time_of_its_own(tmp_path, monkeypatch):
     for k in (1, pipeline.ANNEAL_LENGTH):
         monkeypatch.setattr(budget, "_clock", None)
         monkeypatch.setattr(pipeline, "ANNEAL_LENGTH", k)
-        out[k] = pipeline.place(kicad_file.load(_copy(tmp_path / f"k{k}")), seed=1, time_s=60, workers=1).report
+        out[k] = pipeline.place(kicad_file.load(_copy(tmp_path / f"k{k}")), seed=1, time_s=60, workers=1,
+                                opts=dict(anneal_own_time=True)).report
     monkeypatch.setattr(budget, "_clock", None)
     one, four = out[1], out[4]
     assert four["anneal"]["planned_moves"] >= 3 * one["anneal"]["planned_moves"] and four["legal_grid"]

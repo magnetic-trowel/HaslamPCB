@@ -560,6 +560,7 @@ def _place(board, seed=0, time_s=300.0, physics=True, brief=None, workers=None, 
         split = barriers.true_split(board)
         skipped, fit = None, None
         kw2 = {k: v for k, v in kw.items() if k not in ("seed", "log")}
+        kw2["opts"] = dict(opts or {}, anneal_own_time=False)     # the regions share one time
         if split is not None and split.over_capacity:
             log(f"barrier split skipped: regions {split.over_capacity} cannot hold their parts")
             skipped = dict(skipped="over_capacity", regions=len(split.regions), over_capacity=split.over_capacity)
@@ -625,8 +626,9 @@ def _place(board, seed=0, time_s=300.0, physics=True, brief=None, workers=None, 
     r1 = _place_rung(board, time_s=t_strict - res1, brief=brief, severity="strict", relax="off",
                      hard_end=t0 + t_strict - res1, max_util=LADDER_MAX_UTIL, **kw)
     aborted = r1.report.get("aborted")
-    end += r1.report.get("anneal_extra_s", 0.0)
-    t_strict += r1.report.get("anneal_extra_s", 0.0)
+    if (opts or {}).get("anneal_own_time"):
+        end += r1.report.get("anneal_extra_s", 0.0)
+        t_strict += r1.report.get("anneal_extra_s", 0.0)
     if src is not None:
         r1.report["brief"]["source"] = src
     if aborted:
@@ -668,6 +670,8 @@ def _place(board, seed=0, time_s=300.0, physics=True, brief=None, workers=None, 
         r2.verified = verify(r2, end)
     e2 = placement_errors(r2)
     ladder["level_c"] = _rung_summary(r2, clock_now() - t1)
+    both = sum(r.report.get("anneal_extra_s") or 0.0 for r in (r1, r2))      # the kept rung reports both
+    r1.report["anneal_extra_s"] = r2.report["anneal_extra_s"] = round(both, 1)
     if src is not None:
         r2.report["brief"]["source"] = src
     # a rung KiCad has judged beats one only the exact check has; two judged rungs compare KiCad's counts
@@ -1299,15 +1303,20 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         seed_cost = ann.cost(ann.lam1) if seed_legal else None
         seed_terms = ann.terms_report()
         cpu = max(1.0, 0.6 * (deadline - clock_now() - 3.0))
-        # wall clock too: on a loaded host CPU seconds lag behind the caller's timeout
+        length = ANNEAL_LENGTH
+        if not (opts or {}).get("anneal_own_time"):
+            # the caller's time_s is a limit: only the part of it the plan leaves idle lengthens the anneal, and a
+            # rung of the severity ladder leaves its idle time to the next one
+            idle = t0 + 0.85 * float(time_s) - 10.0 - deadline if hard_end is None else 0.0
+            length = min(length, 1.0 + max(0.0, idle) / cpu)
         ta = clock_now()
-        arep = ann.run(cpu_s=ANNEAL_LENGTH * cpu, moves_per_part=ANNEAL_LENGTH * 4000,
-                       max_per_part=ANNEAL_LENGTH * 20000,
-                       deadline=deadline - 0.1 * budget + (ANNEAL_LENGTH - 1) * cpu)
+        # wall clock too: on a loaded host CPU seconds lag behind the caller's timeout
+        arep = ann.run(cpu_s=length * cpu, moves_per_part=int(length * 4000), max_per_part=int(length * 20000),
+                       deadline=deadline - 0.1 * budget + (length - 1) * cpu)
         # what the longer schedule took is its own: the stages after it keep the time they had
-        extra = (clock_now() - ta) * (1 - 1 / ANNEAL_LENGTH)
+        extra = (clock_now() - ta) * (1 - 1 / length)
         deadline += extra
-        if hard_end is not None:
+        if hard_end is not None and (opts or {}).get("anneal_own_time"):
             hard_end += extra
         rep["anneal_extra_s"] = round(extra, 1)
         q = float(setting_env("place_anneal_quench", board_path, opts))

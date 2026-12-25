@@ -217,6 +217,7 @@ class HaslamStages:
         opts = dict(self.opts)
         if self.opts.get("budget_s") and "next_stage_s" not in opts:
             opts["next_stage_s"] = max(0.0, float(self.opts["budget_s"]) - float(time_s))
+        opts["anneal_own_time"] = True      # the run grows by what the longer anneal takes (joint.loop)
         smods = None
         if self.opts.get("stage_modules"):      # opt-in (M3): synthesized power stages as rigid macros
             from haslam.stage import integrate as SI
