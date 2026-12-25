@@ -8,8 +8,8 @@ clearance matrix between clearance classes per layer) plus obstacles. KiCad's is
 engine evaluated per pair of items. `plan(info, board_path)` maps one onto the other:
 
 - **Routing classes.** Nets that KiCad treats alike (same effective netclass, diff-pair
-  membership, same width and via limits, same answers to net-specific custom rules) share
-  a class. Width per layer = the netclass width (KiCad's "opt") clamped into [min, max] of
+  membership, same width and via limits, same answers to net-specific custom rules, against
+  every other net and on every layer: haslam.route.rule_groups) share a class. Width per layer = the netclass width (KiCad's "opt") clamped into [min, max] of
   the track-width constraint on that layer; via = netclass size raised to the via-diameter,
   hole-size and annular-ring minimums, in whole micrometres.
 - **Vias.** Freerouting holds separate clearances for a class's vias when the class rule
@@ -48,6 +48,7 @@ import shapely
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import unary_union
 
+from . import rule_groups
 from . import rules as R
 from .quantize import UM, fit
 
@@ -868,9 +869,13 @@ def plan(info, board_path, opts=None):
         sig = (nc_name, dp, tuple(widths[l] for l in cu), (D, d), tuple(rsig), off)
         sig_of[net] = sig
         per_net[net] = dict(widths=widths, wmin=wmin, wmax=wmax, via=(D, d), ring=ring, off=off)
+    # what the custom rules ask between two named nets, or of a net on one layer: a class holds one clearance to every
+    # other class, so nets those rules tell apart cannot share one (obd-solar: 55 net pairs of haslamsynth's
+    # "A.NetName == 'X' && B.NetName == 'Y'" spacing rules reached the router at 0.15 mm, not 0.6)
+    apart = rule_groups.split(rb, nets, lambda n, kind: net_item(info, n, kind), cu)
     groups = {}
     for net in nets:
-        groups.setdefault(sig_of[net], []).append(net)
+        groups.setdefault((*sig_of[net], apart[net]), []).append(net)
     # class names: haslam_<netclass>[_k]; never Freerouting's default class (see translate)
     order = sorted(groups.items(), key=lambda kv: (kv[0][0] != "Default", -len(kv[1]), kv[0][0]))
     used = set()
