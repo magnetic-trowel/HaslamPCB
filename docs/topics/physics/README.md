@@ -26,7 +26,7 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 | [rule-genealogy-power-analog-thermal](rule-genealogy-power-analog-thermal.md) | rules P01–P59: origin, physics, verdict, replacement budget | P01–P59, hot loop, Kelvin, creepage |
 | [rule-genealogy-si-emi-rf](rule-genealogy-si-emi-rf.md) | rules S01–S55 | S01–S55, return path, 3W, MREMC |
 | [rule-genealogy-routing-style-dfm](rule-genealogy-routing-style-dfm.md) | rules R01–R46 | R01–R46, 90° corners, teardrops, thermal reliefs |
-| [derivation-audit](derivation-audit.md) | method and verdicts: 132 of 160 rules derive (51 cleanly, 81 with a regime); 12 of 67 numbers derive | derivable, habit-wrong, principle D |
+| [derivation-audit](derivation-audit.md) | method and verdicts: 133 of 160 rules derive (51 cleanly, 82 with a regime); 12 of 67 numbers derive | derivable, habit-wrong, principle D |
 | [derivation-audit-table](derivation-audit-table.md) | one row per rule: principles, derivation, regime, number status | verdict, number status |
 
 ### First-principles lenses
