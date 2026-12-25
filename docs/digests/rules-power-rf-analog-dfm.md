@@ -14,7 +14,7 @@ Keys: hot loop, loop inductance nH, buck order, CIN distance, hard vs soft rule,
 - Topology facts are hard, distances soft: CIN on the IC layer (integrated converters; vias scored through the inductance estimate, so vertical loops stay legal), FB/VOS from the COUT pad, one AGND–PGND tie where "mandatory", shunt match via the named pin, antenna keep-out polygon. → [hard vs soft](../topics/rules/datasheet-to-constraints.md#hard-vs-soft-classification)
 - Contested rules get a context switch, not a default: copper under inductors (Rohm vs TI), CIN/COUT ground, thermal-via tenting, "smallest cap closest", perimeter stitching, PMIC ground cuts, 20-H. → [why vendors disagree](../topics/rules/datasheet-to-constraints.md#why-vendors-disagree)
 - Catalog numbers were mostly right but lost their conditions: records carry `source_scope`, `statement_strength`, `contested_by`; prefer rank orders and ratios to invented mm. → [record fields](../topics/rules/datasheet-to-constraints.md#rule-record-fields)
-- Each rule of thumb's origin and physics replacement. → [genealogy](../topics/physics/rule-genealogy-power-analog-thermal.md#switching-converters-hot-loopsrulespowerhot-loopsmd-buckrulespowerbuckmd-flybackrulespowerflyback-offlinemd)
+- Each rule of thumb's origin and physics replacement. → [genealogy](../topics/physics/rule-genealogy-power-analog-thermal.md#switching-converters-hot-loops-buck-flyback)
 
 ## Corrections to carry forward
 - C_boot ≥10 × C_g and C_VDD ≥10 × C_boot: minimums, not "about 10×". → [gate drive](../topics/rules/power/gate-drive-bootstrap.md#gate-drive-checks-to-emit)

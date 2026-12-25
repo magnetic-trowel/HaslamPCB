@@ -56,5 +56,3 @@ itself (outer-layer cost, smallest via for escapes) rather than at repairing its
 
 - Judging a batch of windows together, or by a global measure (total flexibility left) rather than the
   open count at that moment.
-- MAPF-LNS2-style window repair with floating terminals, from the
-  [ranked BGA ideas](../../topics/routing/bga-routing-ranked-ideas.md).

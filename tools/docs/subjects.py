@@ -29,7 +29,8 @@ ID_DEF = re.compile(r"^\s*[-*]\s+\*\*([A-Z]{1,4}\d{1,3}[a-z]?)\*\*\s*(.*)")
 
 
 def slug(heading: str) -> str:
-    """GitHub heading anchor."""
+    """GitHub heading anchor: made from the rendered text, so a link counts with its text, not its URL."""
+    heading = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", heading)
     h = re.sub(r"[^\w\- ]", "", heading.strip().lower())
     return h.replace(" ", "-")
 
