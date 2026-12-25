@@ -210,31 +210,6 @@ def test_a_second_condition_overwrites_the_first(tmp_path):
     assert kicad_file.read_dru(tmp_path / "board.kicad_dru")[0]["condition"] == "B.Type == 'Via'"
 
 
-def test_readers_apply_what_the_static_pass_lets_through(tmp_path):
-    """Layer patterns, the last of two severities, an unquoted condition, spaces around the dot and an apostrophe in a
-    name mean to the router and the placer what they mean to KiCad 10.0.7."""
-    from haslam.board import dru_cond, kicad_file
-    from haslam.place.exact import _rule_sides
-    dru = tmp_path / "board.kicad_dru"
-    dru.write_text("""(version 1)
-(rule every (layer "*") (constraint clearance (min 0.3mm)))
-(rule front (layer "*") (layer "F.*") (condition A.NetName=='A') (constraint clearance (min 0.4mm)))
-(rule name (condition "A . NetName == 'it\\'s'") (constraint clearance (min 0.5mm)))
-(rule soft (severity error) (severity warning) (condition "A.NetName == 'S'") (constraint clearance (min 0.6mm)))
-""")
-    rb = R.build(["F.Cu", "B.Cu"], {}, {}, ["A", "B", "S", "it's"], dru)
-    assert not rb.dru_rejected and not rb.errors
-    got = lambda a, layer: R.evaluate(rb, "clearance", track(a), track("B"), layer)                    # noqa: E731
-    assert (got("B", "B.Cu").min, got("A", "F.Cu").min, got("A", "B.Cu").min, got("it's", "B.Cu").min) \
-        == (0.3, 0.4, 0.3, 0.5)
-    assert {r.name: r.severity for r in rb.rules if r.source == "custom"}["soft"] == "warning"
-    rules = kicad_file.read_dru(dru)
-    assert [sorted(_rule_sides(r["layer"])) for r in rules] == [[0, 1], [0], [0, 1], [0, 1]]
-    it = lambda net: dru_cond.Item(net=net)                                                            # noqa: E731
-    assert dru_cond.pair_matches(dru_cond.parse(rules[2]["condition"]), it("B"), it("it's"))
-    assert [sorted(_rule_sides(x)) for x in ("*.Cu", "B*", "In*.Cu", "inner")] == [[0, 1], [1], [], []]
-
-
 def test_a_custom_rule_that_is_not_an_error_does_not_bind(tmp_path):
     """drc-rule-language-reference.md: an ignore rule still overrides earlier rules but KiCad
     reports nothing for it (a warning is not a scored error), so strictest() keeps only the
@@ -310,3 +285,28 @@ def test_disallow_track_by_layer_condition(tmp_path):
     assert not R.disallowed(b, track("D_P", "HS,Default", "In2.Cu"), "In2.Cu")
     assert not R.disallowed(b, track("A", "Default", "In1.Cu"), "In1.Cu")
     assert not R.disallowed(b, via("D_P", "HS,Default"), "In1.Cu")       # tracks only
+
+
+def test_readers_apply_what_the_static_pass_lets_through(tmp_path):
+    """Layer patterns, the last of two severities, an unquoted condition, spaces around the dot and an apostrophe in a
+    name mean to the router and the placer what they mean to KiCad 10.0.7."""
+    from haslam.board import dru_cond, kicad_file
+    from haslam.place.exact import _rule_sides
+    dru = tmp_path / "board.kicad_dru"
+    dru.write_text("""(version 1)
+(rule every (layer "*") (constraint clearance (min 0.3mm)))
+(rule front (layer "*") (layer "F.*") (condition A.NetName=='A') (constraint clearance (min 0.4mm)))
+(rule name (condition "A . NetName == 'it\\'s'") (constraint clearance (min 0.5mm)))
+(rule soft (severity error) (severity warning) (condition "A.NetName == 'S'") (constraint clearance (min 0.6mm)))
+""")
+    rb = R.build(["F.Cu", "B.Cu"], {}, {}, ["A", "B", "S", "it's"], dru)
+    assert not rb.dru_rejected and not rb.errors
+    got = lambda a, layer: R.evaluate(rb, "clearance", track(a), track("B"), layer)                    # noqa: E731
+    assert (got("B", "B.Cu").min, got("A", "F.Cu").min, got("A", "B.Cu").min, got("it's", "B.Cu").min) \
+        == (0.3, 0.4, 0.3, 0.5)
+    assert {r.name: r.severity for r in rb.rules if r.source == "custom"}["soft"] == "warning"
+    rules = kicad_file.read_dru(dru)
+    assert [sorted(_rule_sides(r["layer"])) for r in rules] == [[0, 1], [0], [0, 1], [0, 1]]
+    it = lambda net: dru_cond.Item(net=net)                                                            # noqa: E731
+    assert dru_cond.pair_matches(dru_cond.parse(rules[2]["condition"]), it("B"), it("it's"))
+    assert [sorted(_rule_sides(x)) for x in ("*.Cu", "B*", "In*.Cu", "inner")] == [[0, 1], [1], [], []]
