@@ -153,7 +153,7 @@ The rest of the converter's wiring (VIN from the connector, VOUT to loads) stays
 - **PST5** Physics-aware board rank: key = (illegal, hard-physics violations, not clean, unconnected, stage cost in mW_eq, new DRC errors).
   - Hard-physics violations (V_pk > V_abs, T_j > T_j,max) rank a board below a clean one with a softer violation.
   - Among boards equal on the routing fields, the evaluator's PST2 cost decides, not the closed form.
-  - This extends the unmerged `plx/rank-score` (verdict better: worst rail −10.3 mΩ, routing unchanged), which ranks only equal-KiCad attempts.
+  - This extends `restart.py --rank-score` (opt-in, #200; verdict better: worst rail −10.3 mΩ, routing unchanged), which ranks only equal-KiCad attempts.
 - Joint `accept` and the restart portfolio use the same key.
 
 ## 9. PST6 Converter scoreboard
@@ -191,7 +191,7 @@ P2 is the cheapest decisive experiment: no router, no placement, one evaluator, 
 | cells-first / cells-robust4 (portfolio P4) | same goal; PST4 moves the cell's copper from after placement to the macro the placer places |
 | `module/power-stage` round 2 | tests the held-module mechanism PST4 needs; its result decides the held-copper contract |
 | plx recognition by function (`plx/cell-gaps`) | prerequisite: PST3 synthesizes only recognized cells (+261 cells on 177 boards) |
-| `plx/rank-score`, `plx/bulk-physics` | PST5 generalizes rank-score; bulk caps join PST3 as cell members |
+| `--rank-score`, `plx/bulk-physics` ([dropped](../../research/dead-ends-2612-evaluator.md#3-pricing-bulk-capacitors-by-their-physics-reasons-plxbulk-physics)) | PST5 generalizes rank-score; bulk caps join PST3 as cell members |
 | width / neck line | owns the non-stage power nets; their routes to stage ports report width reached vs required into PST9 |
 | inverting cells, hotloop-ab H arm, R3 pours | inverting topology is a PST3 family once its gates pass; R3/R4 become PST3 copper rules |
 
