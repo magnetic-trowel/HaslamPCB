@@ -332,3 +332,20 @@ def test_the_edges_share_of_a_peak_has_the_turn_off_current():
     ob = dict(transfer=dict(fund=dict(f_Hz=5e5, z=[0.01, 0.0]), edge=dict(f_Hz=1e7, z=[0.0, 0.2])))
     V, _, ve = HA.peak(0.01, 0.2 / (2 * math.pi * 1e7), 1.0, 0.3, 3e-9, 3.0)
     assert AD._edge_share(ob, [c]) == pytest.approx(ve / V) and AD._edge_share(ob, [c]) != AD._edge_share(ob, [dict(c, I_pk_A=1.0)])
+
+
+def test_a_cells_assumed_value_is_priced_though_its_source_has_another_name():
+    """The evaluator's ledger names a cell by its id (cell:buck:U3), its corners by the source's name (cell:cell:buck:U3)."""
+    q = dict(subject="cell:buck:U3", name="t_i_s", lo=1e-9, hi=1e-8, unit="s", basis="prior class range")
+    ev = _ev(_ob(0.0, 0.05j, source="cell:cell:buck:U3"), questions=[q])
+    ev["corners"] = {"cell:cell:buck:U3": CORNERS}
+    fq = next(a for a in AD.advise(ev, INTENT, BRIEF) if a["kind"] == "facts.question")
+    assert fq["decide"]["needs"][0]["field"] == "facts.cells.cell:buck:U3.t_i_s"
+    assert fq["decide"]["tradeoff"]["total_if_lo"] > fq["decide"]["tradeoff"]["total_if_hi"]
+    ev["questions"] = [dict(q, name="I_A", lo=0.1, hi=3.0)]
+    asked = lambda: [a["key"] for a in AD.advise(ev, INTENT, BRIEF) if a["kind"] == "facts.question"]                        # noqa: E731
+    assert asked() == ["facts.question:cell:buck:U3:I_A"]
+    still = [dict(CORNERS[0], I_A=0.0, I_pk_A=0.0)] + CORNERS[1:]
+    ev["observations"][0]["values"] = AD.peak_values(ev["observations"][0], still)
+    ev["corners"] = {"cell:cell:buck:U3": still}
+    assert asked() == []                    # a corner at 0 A stores no ripple: its turn-off current at another load is not known

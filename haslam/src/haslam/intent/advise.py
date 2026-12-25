@@ -1110,14 +1110,17 @@ def _facts_advice(pr, ev, obs, ok, corners):
     out = []
     qs = {(q["subject"], q["name"]): q for q in ev.get("questions") or []}
     for (subj, name), q in qs.items():
-        if subj not in corners or name not in ("I_A", "t_i_s", "D"):
+        src = subj if subj in corners else f"cell:{subj}"           # a cell's ledger subject is its id, its source cell:<id>
+        if src not in corners or name not in ("I_A", "t_i_s", "D"):
             continue
-        idx = [i for i in ok if obs[i]["scope"]["source"] == subj]
+        idx = [i for i in ok if obs[i]["scope"]["source"] == src]
         if not idx:
             continue
+        if name == "I_A" and any(not c["I_A"] and "I_pk_A" in c for c in corners[src]):
+            continue                # a stage at 0 A stores no ripple, so its turn-off current at another load is not known here
         res = {}
         for end in ("lo", "hi"):
-            vals = {i: peak_values(obs[i], corners[subj], pin=(name, q[end])) for i in idx}
+            vals = {i: peak_values(obs[i], corners[src], pin=(name, q[end])) for i in idx}
             res[end] = pr.price(vals)
         lo, hi = res["lo"][1][1], res["hi"][1][1]
         swing = abs(hi - lo)
@@ -1127,7 +1130,7 @@ def _facts_advice(pr, ev, obs, ok, corners):
         cell = subj.split(":", 1)[1] if subj.startswith("cell:cell:") else subj
         field = f"facts.cells.{cell}.{name}" if cell.startswith("cell:") else f"facts.parts.{subj.split(':')[1]}.{name}"
         e = _entry(pr, res[better][0], res[better][1], kind="facts.question", key=f"facts.question:{subj}:{name}",
-                   source=subj,
+                   source=src,
                    mechanism=f"{subj} {name} is a prior {q['lo']:.3g}..{q['hi']:.3g} {q['unit']} ({q['basis'][:80]})",
                    remedy=f"answer Q-{subj}-{name}: the datasheet's value (facts), or a part whose {name} is known",
                    confidence=dict(level="exact", basis="the stored transfers re-priced at the pinned value; DC and "
