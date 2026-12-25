@@ -7,7 +7,7 @@ without it solar-small's DC band is void and nothing is priced). v1 a5276292..c6
 and re-valued coupling capacitors, return-pad choice, part moves with solved what-ifs, output-capacitance check,
 unpriced risks, and the session loop ([protocol](physics-advisor-protocol.md)). Status: **prototype; 23 of 24
 measured design variants predicted within 4 %, one miss (−23 %)** (one board, [validation](#validation-against-measured-design-variants)).
-Status at HEAD (2026-12-03): merged; code `haslam/src/haslam/intent/advise.py`, printed by `python -m haslam.intent status` (`--no-advice` omits it).
+Status at HEAD (2026-12-25, `ff8ae7808`): merged; code `haslam/src/haslam/intent/advise.py`, printed by `python -m haslam.intent status` (`--no-advice` omits it). No default stage and no script of the design pipeline calls it; validation is still the one board below. The placer now honours `near` relations (`haslam.place.relations`), so an adopted `move.part` reaches the next layout.
 
 Scope: after an evaluation, haslam lists the changes (design, part values, placement, facts) that would most reduce the
 status total under the commander's intent, each with an estimated new value and cost delta, its confidence, what the
