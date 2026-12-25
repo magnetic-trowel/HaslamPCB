@@ -1,7 +1,7 @@
 # Stackup selection
 
-Scope: stackup choice: Ott objectives, Hartley/Hubing prohibitions, candidate library, impedance rules of thumb, fibre weave, reference stacks, selection algorithm. Not here: return-path physics -> [si-fundamentals.md](si-fundamentals.md); fab stack limits -> [dfm-fab-limits.md](dfm-fab-limits.md); contested stripline -> [myths-and-contested.md](myths-and-contested.md).
-Keys: stackup, stack-up, layer count, plane, reference plane, Ott objectives, Hartley, S/P/G/S, G/S/G/P/S/G, 6-layer, 8-layer, microstrip, stripline, Z0, 150 ps/in, fibre weave, glass weave, 1080, 2116, 7628, JLCPCB Dk, backdrill
+Scope: stackup choice: Ott objectives, Hartley/Hubing prohibitions, candidate library, impedance rules of thumb, pair width and gap from the stackup, fibre weave, reference stacks, selection algorithm. Not here: return-path physics -> [si-fundamentals.md](si-fundamentals.md); fab stack limits -> [dfm-fab-limits.md](dfm-fab-limits.md); contested stripline -> [myths-and-contested.md](myths-and-contested.md).
+Keys: stackup, stack-up, layer count, plane, reference plane, Ott objectives, Hartley, S/P/G/S, G/S/G/P/S/G, 6-layer, 8-layer, microstrip, stripline, Z0, 150 ps/in, fibre weave, glass weave, 1080, 2116, 7628, JLCPCB Dk, backdrill, controlled impedance, pair width, pair gap, pair_geometry, line2d, boundary element, solder mask, etch factor, DIFF90R
 Tags: [P] primary, [S] snippet, [I] inference; VR statuses as in [si-fundamentals.md](si-fundamentals.md).
 
 ## Ott stackup objectives
@@ -106,6 +106,41 @@ Source: Ott [P], annotated with Hartley; VR verified Figs. 3b, 6, 9 and 11.
 
 9. Store each layer's reference plane and the via spans that change reference; return-path, via-stub and crosstalk checkers consume them ([checkers-si-emi.md](checkers-si-emi.md)).
 10. Store fab stack options (cores, prepregs) as data (not researched).
+
+## Pair width and gap from the stackup
+`haslam.physics.pair_geometry` turns an impedance target and the board's stackup into a width and gap; `haslam.physics.line2d` solves the cross-section (2-D electrostatic boundary elements, no fitted constant). haslamsynth writes the result as a net class; `static_hazards` reports it for any other board ([hazards](../architecture/hazards.md#static-project-hazards)). The router does not read it as an impedance: it sees only the class's width and clearance.
+
+- **Target:** a class named for an impedance (`USB_85R`, `DIFF100`), else the interface's Zdiff and window (`haslam.circuit.roles.ZDIFF`). Neither: no target, nothing emitted.
+- **Cross-section:** the stated stackup, else JLCPCB's build, marked assumed. Solder mask 1.2 mil on the laminate, 0.6 mil on copper, εr 3.8; the track's top 0.7 mil narrower than its base (JLCPCB impedance calculator guide [P]). On a 90 Ω pair over 7628, mask is −2.5 % and etch +2.5 %.
+- **Gap:** the clearance the class already holds, which gives the narrowest pair. The width is the only unknown.
+- **Reference:** an inner layer kept as a plane, next to the pair's layer. Outer layers only are derived.
+- **Precedence:** a stated width, gap or net class is kept and judged, never replaced.
+- **Example:** 4 layers, 0.2104 mm of 7628 (εr 4.4), 1 oz, gap 0.15 mm, 90 Ω: width about 0.24 mm.
+
+Solver error, zero-thickness cases against closed forms, the rest against other solvers [M 2026-12-25]:
+
+| Case | Reference | Difference |
+|---|---|---|
+| Stripline, single and coupled | Cohn, exact | ≤ 0.25 % |
+| Microstrip, single | Hammerstad–Jensen | 0.2–0.4 % |
+| Microstrip, coupled | Kirschning–Jansen | ≤ 1.5 %, falling to 0.3 % with finer panels |
+| Masked pairs on JLCPCB stacks, one single line | [indieRF](https://www.indierf.com/notes/usb-90-ohm-differential-pair-width) field solver | ≤ 0.1 % |
+| Masked, coplanar, inner stripline, 2-layer | finite elements (`fe_field2d`, extrapolated) | ≤ 0.6 % |
+
+Closed forms with a flat mask read 3–7 % high on the same pairs (indieRF). `haslam.em.static` at its 0.1 mm raster reads about 11 % high and has no copper thickness, so it is not a reference here.
+
+The stack is less certain than the solver: JLCPCB's guide is quoted with 7.1 mil for outer 7628 where its stack drawings give 0.2104 mm (8.3 mil), 3 % of the impedance; and ±20 % finished width without ordered impedance control moves a 90 Ω pair on 7628 to 76–104 Ω.
+
+**Two layers, 1.6 mm:** no width is emitted. With ground poured beside the pair 0.29–0.37 mm at a 0.15 mm gap does solve to 90 Ω (0.50 mm without the pour), but only over an unbroken pour on the far side, which the other tracks cut, and ±20 % of width moves it to 70–108 Ω. The finding states the length from which the mismatch matters, t_r/(2·delay): about 43 mm for USB 2.0 high speed (t_r 0.5 ns).
+
+**What human boards do** (census of tagged routed corpus boards, 150 read, all with inner layers; 115 have a high-speed pair) [M]:
+
+| Boards | Pairs with no width/gap rule | Drawn copper inside the interface's window |
+|---|---|---|
+| Stackup stated (71 with pairs, 855 pairs) | 473 (55 %); 56 more keep KiCad's default pair | 31 of 70 boards on every pair, 14 on none; USB 2.0 82 %, USB3 90 %, PCIe 72 %, MIPI 64 % of pairs |
+| Stackup assumed (44 with pairs, 99 pairs) | 58 (59 %); 2 more keep KiCad's default pair | 13 of 40 boards on every pair, 21 on none; USB 2.0 40 %, median 1.16× the target |
+
+Pairs whose own class does state a geometry are inside the window 46 % of the time on layer 1 with a stated stackup (262 pairs, median 91 Ω; a class drawn for an inner layer also counts as a miss here). An assumed stackup can itself be the miss.
 
 ## Open questions
 - **Common 6-layer (LF/G/HF/HF/P/LF).** Ott says it is acceptable with careful decoupling; Hartley says it is "even worse". The selector should be plane separation and edge rate.
