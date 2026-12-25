@@ -192,7 +192,7 @@ def test_a_pair_starts_only_where_it_fits_and_leaves_the_later_parts_their_need(
     assert row["status"] == "kept"
     assert finish.need(p, ("pairs", "tails")) == pytest.approx(finish.need(p, ("tails",)) + n, abs=0.2)
     seen = {}
-    monkeypatch.setattr(finish, "_pass", lambda part, src, dst, o, wd, timeout, log: seen.setdefault(part, timeout) and 1 / 0)
+    monkeypatch.setattr(finish, "_pass", lambda part, src, dst, o, wd, timeout, log, **kw: seen.setdefault(part, timeout) and 1 / 0)
     monkeypatch.setattr(finish.J, "gate", lambda *a, **k: 1 / 0)
     pads = finish.size_of(p)["pads"]
     with pytest.raises(ZeroDivisionError):
