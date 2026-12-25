@@ -140,34 +140,22 @@ def _turnoff_currents(bd, brief, srcs, P, cps, bands):
             cp[(sub, "I_pk_A")] = turnoff_current(val.get("I_A", 0.0), RP.ripple_amplitude(val, L))
 
 
-OUTER_PREPREG_MM = 0.2    # 4-layer build without a stackup: L1-L2 and L3-L4 (docs/topics/rules/stackup.md: OSH Park 7.87 mil
-                          # with a 39 mil core; Ott S/G/P/S, signal-plane < 0.010", core > 0.040")
-
-
 def assume_stackup(b):
     """(the stackup the field solve uses, hazards, assumption text) for a board. A file's stackup stands. Without one
-    (KiCad's default is an even split) a 4-layer board takes the common fab build, thin prepreg under the outer
-    layers and the rest as core, since an even split reads loops over the inner planes about 2.4 times too tall.
-    Other layer counts keep the even split: no fab build is documented for them. Only the declared layer count
-    decides, never which layers a layout's copper uses, so every layout of a board gets one stack."""
-    from haslam.board.model import Stackup
+    the board reader has already put in the fab's standard build (haslam.board.stackup), the same for every layout of
+    a board since it depends only on the layer count and thickness; it is reported here."""
+    from haslam.board.stackup import fab_default
     su = b.stackup
     if su.source == "file":
         return su, [], None
-    n = len(su.copper)
-    body = su.thickness - 0.035 * n - 0.02
-    gaps = [body / max(1, n - 1)] * (n - 1)
-    how = "KiCad's even split"
-    if n == 4:
-        gaps = [OUTER_PREPREG_MM, body - 2 * OUTER_PREPREG_MM, OUTER_PREPREG_MM]
-        how = f"the common 4-layer build ({OUTER_PREPREG_MM:g} mm prepreg under the outer layers, the rest core)"
-    new = Stackup(copper=list(su.copper), cu_thickness=[0.035] * n, gaps=gaps, er=[4.5] * (n - 1),
-                  thickness=su.thickness, source="assumed")
-    text = f"stackup: the board states none; {n} copper layers, {', '.join(f'{g:.3g}' for g in gaps)} mm dielectrics ({how})"
+    new = su if su.source == "assumed" else fab_default(su.copper, su.thickness)
+    n, gaps = len(new.copper), new.gaps
+    text = (f"stackup: the board states none; {n} copper layers, {', '.join(f'{g:.3g}' for g in gaps)} mm dielectrics "
+            "(JLCPCB's build for an order without a stackup requirement)")
     hz = dict(code="stackup_assumed", severity="warn" if n > 2 else "info", category="data",
               message=f"{text}. Loop inductance scales with the dielectric height, so absolute inductive harms rest on this.",
               objects=[], evidence=dict(copper_layers=n, gaps_mm=[round(g, 4) for g in gaps],
-                                        source="docs/topics/rules/stackup.md (reference stacks)"),
+                                        source="haslam.board.stackup (jlcpcb.com/impedance, read 2026-12-24)"),
               fix="State the board's stackup in the KiCad board setup.")
     return new, [hz], text
 
