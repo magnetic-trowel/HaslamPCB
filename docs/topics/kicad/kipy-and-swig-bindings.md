@@ -56,6 +56,7 @@ Run 2026-12-24 in the official image `kicad/kicad:11.0.0-rc1` against 10.0.7 on 
 | haslam's board layer, used by placement, routing, joint and stage | `haslam/src/haslam/board/kicad_scripts/pcbnew_bridge.py`: all operations (extract, write-poses, resave, export-dsn, import-ses, edit-routing, zone-fills, text-shapes, copper-items, worker) |
 | benchmark preparation and scoring | `bench/src/haslambench/kicad_scripts/pcbnew_ops.py`: all operations |
 | design pipeline (`tools/research/llm-design/synth/scripts/`) | `sch_to_board.py`, `finish_board.py`, `refill.py`, `silk_refs.py`, `review_render.py`, `tombstone_check.py` |
+| embedded in a string | `tools/haslamres/mfg_board.py` (zone refill); start-up probes that then refuse to run: `haslam.board.pcbnew_io`, `haslam.place.writer`, `haslambench/tools.py`, `haslamres.py`, the pipeline's `preflight.py` |
 | research tools | `tools/research/`: `kicad-io/` (2), `pnr/kicad_io.py`, `collapse_pour/kicad_dump.py`, `pcbworld/transplant_v9.py`, `routing/` (4) |
 
 - **`kicad-cli` works.** `pcb drc --format json --severity-all --refill-zones` keeps its flags and its JSON keys; unconnected items are equal (37 and 21) and every 10.0.7 violation recurs. New warnings: `line_width` (44; silkscreen under the board's minimum) and `copper_outside_board` (3). Counts of warnings are not comparable between versions; no error count changed.
