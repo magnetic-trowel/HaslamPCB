@@ -172,7 +172,9 @@ Every relation not written comes back as a build finding `haslam_intent.relation
 
 `intent.yaml` is no longer written (`build.py` deletes a stale copy); `emit/intent.py` is gone. G14 in [brief-to-board](brief-to-board.md#g-gaps-and-improvements-in-order-of-value).
 
-## A7. Wiring fixes (merged)
+## A7. Wiring fixes (haslam branch `intent-wiring`)
+
+Merged.
 
 | Gap | Fix | Check on solar-small (A0 s1) |
 |---|---|---|

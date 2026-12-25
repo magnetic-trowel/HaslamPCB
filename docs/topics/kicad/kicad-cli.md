@@ -16,7 +16,9 @@ Table read from `--help` of 10.0.7 and of the RC1 image, 2026-12-25 [C]. Sources
 1. **`pcb import --format` hints (10.0):** `auto, pads, altium, eagle, cadstar, fabmaster, pcad, solidworks`. Allegro and gEDA are not CLI hints although the 10.0 release notes announce those importers [P] ([command_pcb_import.cpp](https://gitlab.com/kicad/code/kicad/-/blob/10.0/kicad/cli/command_pcb_import.cpp)).
 2. **`pcb export specctra`:** committed 2026-10-14 as "CLI: Add pcb export specctra_dsn" but registers as `specctra`, not `specctra_dsn` (corrected, VK); undocumented on master; present in 11.0.0-RC1 [C]. **10.0 has no Specctra export** [P] ([command_pcb_export_specctra.cpp](https://gitlab.com/kicad/code/kicad/-/blob/master/kicad/cli/command_pcb_export_specctra.cpp)). Feature-detect it and switch DSN export from the SWIG helper to the CLI when present [I].
 
-## pcb drc flags (10.0.7; RC1 adds only `--variant`)
+## pcb drc flags (10.0; docs byte-identical on master)
+Checked against `--help` of 10.0.7; 11.0.0-RC1 adds only `--variant` [C].
+
 `kicad-cli pcb drc [-o OUT] [-D KEY=VALUE]... [--format report|json] [--all-track-errors] [--schematic-parity] [--units mm|in|mils] [--severity-all|--severity-error|--severity-warning|--severity-exclusions] [--exit-code-violations] [--refill-zones] [--save-board] INPUT` [P]
 
 | Flag / behaviour | Effect |
