@@ -15,7 +15,7 @@ There are three kinds of record. Each is identified by a hash of what defines it
 |---|---|---|
 | **method** | kind, runner (haslambench adapter + the sha256 of its whole Freerouting install, a `--command` template, or the human reference), parameters, KiCad version, code components (`repo` + `commit`) | a human-readable `name`, description, GitHub links, a copy of the binary, `installs` (each Freerouting install it runs: sha256, source commit), the build note, patches for uncommitted code |
 | **run** | method id + board + attempt (+ task) | output board, logs, CPU and memory, the router's own report, the harness commit that ran it, the experiment that asked for it |
-| **evaluation** | evaluator id: the content of the code that scores (git blob/tree ids of `score.py`, `tools.py`, `boardfiles.py`, `kicad_scripts/` for the DRC scorer; `haslam/src` and `physics_board.py` for physics) + KiCad version | the score of one run |
+| **evaluation** | evaluator id: the content of the code that scores (git blob/tree ids of `score.py`, `tools.py`, `boardfiles.py`, `kicad_scripts/` for the DRC scorer; `haslam/src` and `physics_board.py` for physics; `haslam/src` and `rails_board.py` for rail physics) + KiCad version | the score of one run |
 
 Consequences:
 - The same recipe always gets the same method id, under any name. Changing any commit, flag, timeout, binary or KiCad version gives a new id. Names may repeat across versions; the id tells them apart.
@@ -404,6 +404,29 @@ Before task spec 10, prepare drew random uuids for objects that a board file sto
 - **Legal, not worse than the human** (`### Legal, and not worse than the human layout`; `legal_h` in `results.csv`; user decision 2026-11-22): valid, and every placement-type DRC error (`score.py` `PLACEMENT_ERROR_TYPES`) of the method's own is one the board's human layout has too, item by item (score 16's `placement_errors_beyond_human`, matched against the task's human layout DRC by type and item uuids; until score 16 it compared counts per type). On boards whose own human layout breaks the board's rules (courtyards overlapping, header pads inside the copper-to-edge clearance), `legal` asks more than the human met. `legal` and `clean` are unchanged. Runs scored before score 16 have none (`—`).
 - **Router stop** (`### Router final states`; `final_state`, `router_stop`, `router_incomplete` in `results.csv`): `final_state` is Freerouting's job state, `router_stop` why its autorouter stopped (the fork's stop reason: COMPLETED, STAGNATION, WORK_BUDGET, TIMED_OUT, ...) and `router_incomplete` the connections it left unrouted. A work-budget stop ends the job normally, so `final_state` reads COMPLETED even when the budget ran out inside the first pass and most connections were never tried: `router_stop` is then `WORK_BUDGET in pass 1` (`TIMED_OUT in pass 1` for the clock), and the table counts such runs as `cut in pass 1`, not as COMPLETED. An adapter method's columns come from its router report; a command method's (haslam's bridge) from the first Freerouting run in its archived log: the route report, else a joint run's first `stops.autorouter` and the bridge's `freerouting:` line, which prints `stop=` and `passes=` since this change. Older joint logs give no pass count, so their cut is not detected; older bridge logs cut in pass 1 give no `router_incomplete`.
 - **Manufacturability** (`### Manufacturability`; `mfg_*` columns in `results.csv`): see below. Computed only by `haslamres mfg submit`, never by `exp report`.
+
+## Rail physics
+
+The module physics (Σu) never asks whether the rails meet the board's current, drop and heat needs, so an arm can look
+better while a rail gets worse. `$K rephysics submit NAME --rails --harness H --haslam K` measures an experiment's stored
+runs, rebuilt as the scorer built them, with haslam's full board evaluation (`haslam.excite.evaluate`, then
+`haslam.intent status`) and judges the rails. Nothing runs by default, because it is not cheap: a median board took 3 min
+and 2 GB, the largest 22 h and 89 GB per layout. `rails_board.py` measures and judges; the evaluator id hashes it,
+`haslam/src` and the KiCad version. Each evaluation is `evals/<id>.json` (`rails`), the raw one `<id>.eval.json.gz`.
+
+- **Limit checks** at the typical point (u = value / limit > 1 fails): every rail -> load drop, the hottest track's rise,
+  the copper loss, each part's junction, and every rail the copper leaves open. The limits are the board's operating
+  facts' `requirements` when stated, else `haslam.excite.dc`'s priors. A check resting on a prior, or on a value the
+  evaluator asks about, is `assumed` and lists why. An invalid observation or a DC solve not computed is unknown, never a pass.
+- **Comparing arms** (`rails_report.py`; `### Rail physics against <baseline>` in `REPORT.md`). Copper that is missing
+  loses nothing and drops nothing, so losses and drops are compared over the rails closed in both boards of a pair, and
+  board-wide values (return copper, hottest track, junctions) only when neither has an open rail. Open rails and failed
+  checks are compared by their number. Pairs without a DC solve are left out and named.
+- **`results.csv`** has the per-run values (`rail_W`, `rail_drop_sum_V`, `rail_fail`, `rail_open`, ...; `rails_report.COLUMNS`).
+  They are one board's: do not compare arms' sums of them without the pairing above.
+- **Reproducible.** The evaluator runs without haslam's environment settings and with `HASLAM_CELL_WINDOW_GB=0`. By default
+  a cell window plans its pitch for the memory free at that moment, so one layout gave values up to 11 % apart in loop
+  inductance on a quiet and a busy host. `submit` declares the board's median measured memory.
 
 ## Manufacturability columns
 

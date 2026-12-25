@@ -1711,17 +1711,17 @@ def _on_sigterm(*_):
             pass
 
 
-def run_logged(cmd, log, env, timeout):
+def run_logged(cmd, log, env, timeout, limit_as=True):
     """Run cmd with output appended to log, and its progress lines (PROGRESS_RE) also printed as they come, so the
     haslamq job's log says which method and attempt ran even after a SIGKILL; returns (rc, timed_out). In a job being
     stopped (STOP) the step is killed CHILD_GRACE_S after the SIGTERM. The timeout is no later than this job's
-    HASLAM_DEADLINE, which the command inherits less a margin (deadline_env)."""
+    HASLAM_DEADLINE, which the command inherits less a margin (deadline_env). limit_as: under AS_LIMIT."""
     env, timeout = deadline_env(env, timeout)
     with open(log, "ab") as f:
         f.write(f"\n$ {' '.join(map(str, cmd))}\n".encode())
         f.flush()
         p = subprocess.Popen([str(x) for x in cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
-                             preexec_fn=_limit_as, start_new_session=True)
+                             preexec_fn=_limit_as if limit_as else None, start_new_session=True)
         CHILD.add(p.pid)
 
         def pump():
@@ -2898,6 +2898,7 @@ def _exp_rows(e):
     rows, bugs, fails, stale = [], [], [], 0
     apart = []                      # boards whose methods' runs were made more than APART_H hours apart
     evs = e["evaluators"]
+    rails = {}                      # (method, board, attempt) -> the run's rail-physics summary
     for bid in boards:
         made, brows = [], []
         bd = board_dir(bid)
@@ -2930,6 +2931,10 @@ def _exp_rows(e):
                      foreign_evaluator=use["drc"] is not None and use["drc"] != evs["drc"],  # scored, but by another scorer
                      kind=_run_kind(r), xc=clean_net_of_input(v), legal_h=legal_vs_human(v),
                      winnable=None if fixed_errors is None else not fixed_errors)
+            rid, rl = rails_tables().newest(evals_of(d) if d is not None else {}, evs.get("rails_current"))
+            v.update(rails_tables().columns(rl), evaluator_rails=rid)
+            if rl:
+                rails[label, bid, att] = rl
             brows.append(v)
             if d is None:
                 continue
@@ -2957,6 +2962,7 @@ def _exp_rows(e):
               f"(e.g. {apart[0]}): host load moves results by ~14 %, so those comparisons are not reliable",
               file=sys.stderr)
     e["_apart"] = apart
+    e["_rails"] = rails
     if stale:
         print(f"{stale} runs left out: made on another task (board file, task spec or KiCad) than this experiment's",
               file=sys.stderr)
@@ -3529,6 +3535,7 @@ def _exp_report(a, e):
     for lab, test in (("2 layers", lambda n: n == 2), ("4 layers", lambda n: n == 4), ("6+ layers", lambda n: (n or 0) >= 6)):
         rep += method_table([r for r in rows if test(r["layers"])], names, lab)
     rep += physics_table(rows, names)
+    rep += rails_tables().report(rows, names, e.get("_rails") or {}, base if base in names else None)
     if getattr(a, "intent", None):
         rep += intent_table(rows, names, a.intent)
     rep += mfg_table(rows, names)
@@ -3660,10 +3667,97 @@ def cmd_rephysics_timer(a):
     print(f"enabled {unit}.timer: harness {harness[:7]}, haslam {haslam[:7]} (stop: systemctl --user disable --now {unit}.timer)")
 
 
+RAILS_SCRIPT = "tools/haslamres/rails_board.py"
+
+
+def rails_evaluator(harness, haslam, kicad):
+    """The rail-physics evaluator's id (haslam.excite.evaluate through rails_board.py), registered: the content of
+    haslam/src (the evaluator, its priors and limits) and of the script (the extraction and the pass or fail)."""
+    recipe = dict(type="haslam-rails", kicad=kicad,
+                  measure="haslam.excite.evaluate (defaults, cells) + haslam.intent status --no-advice; limit checks at the "
+                          "typical point (u > 1 fails); no HASLAM_* settings, HASLAM_CELL_WINDOW_GB=0",
+                  code=dict(haslam=tree_ids(haslam, ["haslam/src"])["haslam/src"],
+                            script=tree_ids(harness, [RAILS_SCRIPT])[RAILS_SCRIPT]))
+    eid = ident(recipe)
+    p = STORE / "evaluators" / f"{eid}.json"
+    if not p.exists():
+        write_json(p, dict(schema=SCHEMA, id=eid, name="rails", recipe=recipe, created=now(),
+                           commits={k: dict(commit=c, link=github_link("https://github.com/magnetic-trowel/HaslamPCB", c))
+                                    for k, c in (("haslam", haslam), ("harness", harness))}))
+    return eid
+
+
+@functools.lru_cache(maxsize=1)
+def rails_tables():
+    """rails_report.py (the rail columns and tables)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import rails_report
+    return rails_report
+
+
+def run_drc_report(d, dst):
+    """The run's newest kept DRC report (keep_drc_reports), decompressed to dst; None when it has none. The rail
+    evaluator reads a cell whose loop member it lists as unconnected as open."""
+    best = None
+    for eid, ev in evals_of(d).items():
+        if (ev or {}).get("score") is None:
+            continue
+        for tag in ("drc", "routing-drc"):
+            p = Path(d) / "evals" / f"{eid}.{tag}.json.gz"
+            if p.exists() and (best is None or (ev.get("at") or "") > best[0]):
+                best = (ev.get("at") or "", p)
+    if best is None:
+        return None
+    Path(dst).parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(best[1], "rb") as fi, open(dst, "wb") as fo:
+        shutil.copyfileobj(fi, fo)
+    return Path(dst)
+
+
+def rails_memory(bid):
+    """Median peak RSS (GB) of the rail evaluations stored for a board, None before any: the queue grows a job past its
+    grant, so the typical need is declared, not the worst."""
+    peaks = [float(r["peak_rss_gb"]) for d, _ in board_runs(bid) for ev in evals_of(d).values()
+             for r in [(ev or {}).get("rails") or {}] if r.get("peak_rss_gb") is not None]
+    return statistics.median(peaks) if peaks else None
+
+
+def measure_rails(bid, row, items, eid, script, py, project, ws, log, env):
+    """Rail physics of rebuilt boards: items [(run dir, run record, board, stored fields)]. Each board is measured and
+    stored on its own (runs that share one, the human layout's, are measured once), so a stopped job keeps what it
+    measured and its retry does the rest. No AS_LIMIT and no timeout but the job's: the queue bounds the memory.
+    Returns the evaluations written: evals/<eid>.json, the raw evaluation gzipped beside it."""
+    shared, n = defaultdict(list), 0
+    for d, r, board, extra in items:
+        shared[str(board)].append((d, r, extra))
+    fixed = ["--project", project] if (Path(project) / "board.kicad_pro").exists() else []
+    for flag, p in (("--intent", CORPUS / row["path"] / "board.haslam_intent.json"), ("--pintypes", board_dir(bid) / "pintypes.json")):
+        if p.exists():
+            fixed += [flag, p]
+    for k, (board, runs) in enumerate(shared.items()):
+        drc = next((x for d, r, _ in runs for x in [run_drc_report(d, ws / "drc" / r["run"] / "drc.json")] if x), None)
+        w = ws / "rails" / f"{Path(project).parent.name}-{k}"
+        rc, to = run_logged([py, script, "--board", f"b={board}", *(["--drc", f"b={drc}"] if drc else []), *fixed,
+                             "--raw", w, "--out", w.with_suffix(".json")], log, env, JOB_TIMEOUT_MAX_S, limit_as=False)
+        if STOP:
+            break
+        res = read_json(w.with_suffix(".json")) or dict(error=f"rails step {'timed out' if to else f'failed rc={rc}'}", log=tail(log, 30))
+        one = (res.get("boards") or {}).get("b") or dict(error=res.get("error") or "no result")
+        for d, r, extra in runs:
+            if (w / "b.eval.json").exists():
+                gz(w / "b.eval.json", d / "evals" / f"{eid}.eval.json.gz")
+            write_json(d / "evals" / f"{eid}.json", dict(schema=SCHEMA, evaluator=eid, run=r["run"], at=now(), rescored=True, **extra,
+                                                         rails=one, **{x: res.get(x) for x in ("requirements", "intent", "pintypes")}))
+            n += 1
+        shutil.rmtree(w, ignore_errors=True)
+    return n
+
+
 def cmd_rephysics_submit(a):
     """Queue physics re-evaluation of an experiment's finished boards with a newer physics evaluator
     (new haslam and/or physics_board.py), at low priority. Runs are never re-run: each stored output is
-    rebuilt as its scorer did and measured again; the result is a new evaluation beside the old."""
+    rebuilt as its scorer did and measured again; the result is a new evaluation beside the old. --rails: the rail
+    physics instead (rails_board.py)."""
     e = load_exp(a.name)
     repo = main_repo()
     harness, haslam = git(repo, "rev-parse", a.harness), git(repo, "rev-parse", a.haslam)
@@ -3672,7 +3766,9 @@ def cmd_rephysics_submit(a):
             raise SystemExit(f"{c[:7]} is on no remote branch: push it first")
     ensure_harness(harness)
     ensure_harness(haslam, haslam=True)
-    pid = evaluators_for(harness, haslam, e["kicad"])["physics"]
+    rails = getattr(a, "rails", False)
+    pid = rails_evaluator(harness, haslam, e["kicad"]) if rails else evaluators_for(harness, haslam, e["kicad"])["physics"]
+    owner = f"{'rails' if rails else 'rephysics'}-{a.name}"
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
     mids = {m["id"] for m in e["methods"]} | ({human["id"]} if human else set())
     rows = corpus_rows()
@@ -3685,40 +3781,51 @@ def cmd_rephysics_submit(a):
         return
     cd = code_dir(harness)
     py = cd.with_name(cd.name + ".venv") / "bin" / "python"
-    pending = _haslamq_active(f"rephysics-{a.name}")
+    pending = _haslamq_active(owner)
     jobs = []
     for bid in boards:
-        if f"rephysics-{a.name}:{bid}" in pending:
+        if f"{owner}:{bid}" in pending:
             continue  # already queued or running
         if bid not in rows or missing(e, bid) or not _rephysics_todo(bid, mids, pid):
             continue  # not finished by the experiment yet, or nothing left to measure
         sz = board_size_mb(rows[bid])
+        mem, limit = 1.5 + 0.15 * sz, min(12 * 3600, 1800 + 300 * sz)
+        if rails:       # a layout took 3 min (median) to 22 h: the timeout only guards a hang
+            mem, limit = max(mem, rails_memory(bid) or 0.0), JOB_TIMEOUT_MAX_S
         jobs.append(dict(cmd=shlex.join([str(py), str(cd / "tools" / "haslamres" / "haslamres.py"), "rephysics-job", "--board", bid,
-                                         "--harness", harness, "--haslam", haslam, "--methods", ",".join(sorted(mids))]),
-                         name=f"rephysics-{a.name}:{bid}", cpus=2, mem=f"{1.5 + 0.15 * sz:.1f}G", disk=f"{int(100 + 8 * sz)}M",
-                         timeout=f"{int(min(12 * 3600, 1800 + 300 * sz))}s", prio=a.prio))
+                                         "--harness", harness, "--haslam", haslam, "--methods", ",".join(sorted(mids)),
+                                         *(["--rails"] if rails else [])]),
+                         name=f"{owner}:{bid}", cpus=2, mem=f"{mem:.1f}G", disk=f"{int(100 + 8 * sz)}M",
+                         timeout=f"{int(limit)}s", prio=a.prio))
         if a.limit and len(jobs) >= a.limit:
             break
     ev = dict(e["evaluators"])
-    if ev.get("physics_current") != pid and not a.dry_run:
+    if rails:
+        if ev.get("rails_current") != pid and not a.dry_run:
+            ev.update(rails_history=[*ev.get("rails_history", []), pid], rails_current=pid)
+            e["evaluators"] = ev
+            save_exp(a, e)
+    elif ev.get("physics_current") != pid and not a.dry_run:
         ev.setdefault("physics_history", [ev["physics"]])
         if pid not in ev["physics_history"]:
             ev["physics_history"].append(pid)
         ev["physics_current"] = pid  # reports use it; runs without it yet fall back to their older evaluation
         e["evaluators"] = ev
         save_exp(a, e)
-    f = exp_dir(a.name) / f"rephysics-{datetime.now().strftime('%Y%m%dT%H%M%S')}.jsonl"
+    f = exp_dir(a.name) / f"{'rails' if rails else 'rephysics'}-{datetime.now().strftime('%Y%m%dT%H%M%S')}.jsonl"
     f.write_text("".join(json.dumps(j) + "\n" for j in jobs))
-    print(f"physics evaluator {pid} (harness {harness[:7]}, haslam {haslam[:7]}): {len(jobs)} board jobs -> {f}")
+    print(f"{'rail physics' if rails else 'physics'} evaluator {pid} (harness {harness[:7]}, haslam {haslam[:7]}): {len(jobs)} board jobs -> {f}")
     if jobs and not a.dry_run:
-        subprocess.run(["haslamq", "submit", "--jobs", str(f), "--owner", f"rephysics-{a.name}", "--tag", f"rephysics-{a.name}",
+        subprocess.run(["haslamq", "submit", "--jobs", str(f), "--owner", owner, "--tag", owner,
                         "--live", "--class", "batch", "--cwd", str(cd), "--retries", "1"], check=True)
 
 
 def cmd_rephysics_job(a):
     bid = a.board
     row = corpus_rows()[bid]
-    pid = evaluators_for(a.harness, a.haslam, kicad_version())["physics"]
+    rails = getattr(a, "rails", False)
+    pid = (rails_evaluator(a.harness, a.haslam, kicad_version()) if rails else
+           evaluators_for(a.harness, a.haslam, kicad_version())["physics"])
     todo = _rephysics_todo(bid, set(a.methods.split(",")), pid)
     if not todo:
         print(f"{bid}: nothing to measure")
@@ -3772,6 +3879,11 @@ def cmd_rephysics_job(a):
                 rebuild_errors.append(f"{r['run']}: {got['error']}")
         if not boards:
             continue
+        if rails:
+            written += measure_rails(bid, row, [(d, r, boards[key[r["run"]]], dict(rebuilt_with=hc, **({"human_from": "board"} if _is_reference(r) else {})))
+                                                for d, r in measured], pid, cd / RAILS_SCRIPT, kv / "bin" / "python",
+                                     Path(man["input"]).parent, ws, log, env)
+            continue
         pout = ws / f"physics-{hc[:8]}.json"
         pb = cd / "tools" / "haslamres" / "physics_board.py"
         run_logged([kv / "bin" / "python", pb, "--input", man["input"],
@@ -3786,7 +3898,7 @@ def cmd_rephysics_job(a):
                 pintypes=phys.get("pintypes"), physics={k: v for k, v in ph.items() if k != "traceback"},
                 **({"traceback": ph["traceback"]} if ph.get("traceback") else {})))
             written += 1
-    print(f"{bid}: {written} physics evaluation(s) by {pid}", flush=True)
+    print(f"{bid}: {written} {'rail-' if rails else ''}physics evaluation(s) by {pid}", flush=True)
     for x in rebuild_errors:
         print(f"{bid}: rebuild failed: {x}", flush=True)
     shutil.rmtree(ws / "w", ignore_errors=True)
@@ -4263,6 +4375,8 @@ def main():
     s.add_argument("--after", help="submit nothing until this file exists (e.g. the pin types' pass marker)")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--override-session", action="store_true", help="change an experiment another session created (save_exp)")
+    s.add_argument("--rails", action="store_true", help="measure the rails instead (haslam.excite.evaluate through rails_board.py): "
+                   "drops, copper loss, track rise and junctions against the board's limits")
     s.set_defaults(f=cmd_rephysics_submit)
     s = rp.add_parser("install-timer", help="submit hourly as the experiment finishes boards")
     s.add_argument("name"), s.add_argument("--harness", required=True), s.add_argument("--haslam", required=True)
@@ -4284,7 +4398,7 @@ def main():
     s.set_defaults(f=cmd_rescore_job)
     s = sub.add_parser("rephysics-job", help="one board's physics re-evaluation (what each queued job runs)")
     s.add_argument("--board", required=True), s.add_argument("--harness", required=True), s.add_argument("--haslam", required=True)
-    s.add_argument("--methods", required=True)
+    s.add_argument("--methods", required=True), s.add_argument("--rails", action="store_true")
     s.set_defaults(f=cmd_rephysics_job)
     mp = sub.add_parser("mfg", help="manufacturability measurements of an experiment's runs (report-only)").add_subparsers(dest="sub", required=True)
     s = mp.add_parser("submit", help="queue them, one haslamq job per board with runs still unmeasured")
