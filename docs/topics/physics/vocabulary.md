@@ -66,7 +66,7 @@ Keys: glossary, symbols, notation, atoms, Port, Node, Loop, Body, Reference, Cha
 | σ_u, s | candidate-specific error spread, true spread among contenders | — | [lens-in](lens-in.md) |
 | n* | perturbation order a victim needs, ln(B/S)/ln ε | — | [lens-ls](lens-ls.md) |
 | τ (budget) | budget/floor ratio ranking a structure's tier | — | [worked-thought-experiments](worked-thought-experiments.md) |
-| LII | layout-induced impairment index (≤ 1 passes) | — | [lens-in](lens-in.md) |
+| LII | layout invisibility index: largest output deviation ÷ budget (≤ 1 passes) | — | [schematic-to-physics](schematic-to-physics.md#outputs-deviation-and-the-invisibility-index) |
 | D (damage) | life fraction Σ∫ḋ dt ≤ 1 (Miner) | — | [lens-th](lens-th.md) |
 | r^(π/α−1) | field/current scaling near a wedge of interior angle α | — | [lens-sy](lens-sy.md) |
 | F1–F7, T1–T13 | first principles, design theorems | — | [foundations](foundations.md) |
