@@ -1,14 +1,15 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The raster may not see how copper lies on its grid: the same copper as drawn, turned and shifted by half a cell has the
-same inductance, resistance and capacitance, at the closed forms' values. And measured coils."""
+same inductance, resistance, capacitance and heat path, at the closed forms' values. And measured coils."""
 import numpy as np
 import pytest
 from shapely.affinity import rotate
-from shapely.geometry import LineString, box
+from shapely.geometry import LineString, Point, box
 
 from haslam import materials as MAT
 from haslam.em import solve as ES
+from haslam.em import thermal as TH
 from haslam.em.mesh import Layer, Mesh
 from haslam.em.static import Electrostatic, Stack
 
@@ -124,6 +125,27 @@ def test_a_thin_slot_in_the_plane_is_there():
     fine = L(0.2, 0.125) - L(0, 0.125)
     for off, ang in ((0.0, 0.0), (0.0625, 0.0), (0.125, 0.0), (0.0, 45.0)):
         assert 0.6 * fine < L(0.2, 0.25, off, ang) - solid < 1.4 * fine, (off, ang)
+
+
+def test_heat_does_not_cross_from_net_to_net_through_copper():
+    """A tab on vias through a ground plane's 0.15 mm antipads: their cells touch at 0.25 mm, and the copper of the two
+    nets conducted as one sheet (74 K/W; 81 at 0.0625 mm)."""
+    def rise(p):
+        m = Mesh.over(0, 0, 20, 20, p, [Layer("F", 1.5, T, 1), Layer("G", 1.3, T, 1)])
+        at = [(8.5 + i, 8.5 + j) for i in range(4) for j in range(4)]
+        g = box(0, 0, 20, 20)
+        for x, y in at:
+            g = g.difference(Point(x, y).buffer(0.45))
+        m.paint(1, "GND", g)
+        m.paint(0, "VIN", box(7, 7, 13, 13))
+        for x, y in at:
+            m.via(x, y, [0, 1], "VIN", 0.3)
+            m.paint(1, "VIN", Point(x, y).buffer(0.3))
+        c = m.lab[0] >= 0
+        Q = np.zeros(m.lab.shape)
+        Q[0][c] = 1 / c.sum()
+        return TH.Thermal(m, [0.2], h=10.0).solve(Q)[0][c].mean()
+    assert rise(0.25) == pytest.approx(rise(0.1), rel=0.03)
 
 
 # Elliptical spiral coils on a board, 35 um copper: track width = gap mm, turns, inner minor axis mm, then (inner major
