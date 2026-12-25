@@ -1568,7 +1568,7 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
 INT_OUT_PIN = rx(r'^\d+(\.\d+)?V\d*_?OUT$|^\d+V\d+$|^VREG(_?OUT)?$|^REG\d+$|^V?LDO\d?$|^VCAP\w*|^LDO_?OUT\w*|^REG_?OUT\w*|^VDD_?CORE$|^VCORE$|^DCPL\w*|^VCP$|'
                   r'^CP_?OUT$|^VDD_?OUT$|^V_?REG$|^VREG_VOUT$|^VDD_?(1V\d|1V|2V5|1P\d)\w*_?OUT$|^AVDD_?OUT$|^VINT\w*|^VDD_?INT\w*|^BYP\w*$|^VL$')
 # a differential input (VIN+, IN-, SENSE+, CS-) is a measurement pin even where a library types it power_in
-DIFF_IN_PIN = rx(r'^(V?IN[+-]|[+-]V?IN|V?IN[PN]|SENSE[+-PN]|[+-]SENSE|CS[+-PN]|RS[+-]|ISENSE[+-PN]?|SNS[+-PN]|I?SNS[PN])$')
+DIFF_IN_PIN = rx(r'^(V?IN[+-]|[+-]V?IN|V?IN[PN]|SENSE[-+PN]|[+-]SENSE|CS[-+PN]|RS[+-]|ISENSE[-+PN]?|SNS[-+PN]|I?SNS[PN])$')
 # a rail-like name with a control suffix is a control line: 12V0_OUT_EN, VBUS_DET, 3V3_PG
 CTRL_SUFFIX = rx(r'[_-](N?EN|ENABLE|N?PG|PGOOD|PWRGD|POK|OK|GOOD|FAULT|FLT|ALERT|OFF|CTRL|CTL|SEL|DET|STAT|STATUS|INT|IRQ|MON|SENSE|SNS|'
                  r'ADC|DIV|FB|BTN)$')
