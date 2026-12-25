@@ -248,12 +248,12 @@ def _dru_hazards(dru, board_path):
     except OSError:
         return out
     for name, body in _dru_rules(text):
-        m = re.search(r"\(severity\s+(\w+)\)", body)
-        if m and m.group(1) in ("ignore", "warning", "exclusion"):
+        sev = re.findall(r"\(severity\s+(\w+)\)", body)[-1:]      # the last one counts
+        if sev and sev[0] in ("ignore", "warning", "exclusion"):
             out.append(H.make("dru_rule_downgraded", "warn", "data",
-                              f"Custom rule '{name}' sets its own severity to {m.group(1)}, so its violations "
+                              f"Custom rule '{name}' sets its own severity to {sev[0]}, so its violations "
                               "do not count as errors (and are not checked at all when ignored).",
-                              objects=[name], evidence=dict(severity=m.group(1), source=".kicad_dru"),
+                              objects=[name], evidence=dict(severity=sev[0], source=".kicad_dru"),
                               fix="Check the rule is meant to be waived; otherwise remove its severity line."))
     return out
 

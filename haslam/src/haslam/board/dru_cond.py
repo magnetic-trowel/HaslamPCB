@@ -27,7 +27,7 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 
-from .dru_check import _TOK
+from .dru_check import _TOK, token_text
 
 NET_KINDS = frozenset({"net", "netclass", "hasnc", "hasexactnc"})
 PART_KINDS = frozenset({"ref", "fp"})
@@ -72,7 +72,7 @@ def _tokens(text: str) -> list:
         kind = m.lastgroup
         if kind == "bad":
             raise _Unsupported(m.group(kind))
-        out.append((kind, m.group(kind)))
+        out.append((kind, token_text(m)))
     if text[pos:].strip():
         raise _Unsupported(text[pos:])
     return out

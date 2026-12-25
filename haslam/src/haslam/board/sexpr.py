@@ -19,15 +19,21 @@ import re
 # an unquoted atom it is an ordinary character (KiCad 5 boards carry fields like `'/"`).
 _TOK = re.compile(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()"][^\s()]*')
 _PAREN_OR_STR = re.compile(r'"(?:[^"\\]|\\.)*"|[^\s()"][^\s()]*|[()]')
-_ESC = re.compile(r'\\(.)')
-_ESC_MAP = {'n': '\n', 't': '\t', 'r': '\r'}
+_ESC = re.compile(r'\\(["\\abfnrtv]|x[0-9A-Fa-f]{0,2}|[0-7]{1,3})')
+_ESC_MAP = {'"': '"', '\\': '\\', 'a': '\a', 'b': '\b', 'f': '\f', 'n': '\n', 'r': '\r', 't': '\t', 'v': '\v',
+            'x': 'x'}
 
 # Blocks no part of the board model reads.
 SKIP_HEADS = ("filled_polygon", "fill_segments", "embedded_files")
 
 
-def _unescape(tok):
-    return _ESC.sub(lambda m: _ESC_MAP.get(m.group(1), m.group(1)), tok[1:-1])
+def unescape(text):
+    """The contents of a quoted string as KiCad's DSNLEXER reads them; a backslash before any other
+    character stays (`\\'` in a rule condition is for the condition's own parser)."""
+    def one(m):
+        e = m.group(1)
+        return _ESC_MAP[e] if e in _ESC_MAP else chr(int(e[1:], 16) if e[0] == "x" else int(e, 8) & 255)
+    return _ESC.sub(one, text)
 
 
 def parse(text):
@@ -45,7 +51,7 @@ def parse(text):
             cur = pop()
             cur.append(done)
         elif t[0] == '"':
-            cur.append(_unescape(t) if "\\" in t else t[1:-1])
+            cur.append(unescape(t[1:-1]) if "\\" in t else t[1:-1])
         else:
             cur.append(t)
     if stack:
