@@ -3974,7 +3974,8 @@
    "expr": "fOSC fixed 1 MHz (0.8-1.2 MHz); no RT or SYNC pin; PS low enables power save mode at light load, PS high forces fixed-frequency PWM",
    "src": "ds",
    "loc": "p. 4 EC fOSC; p. 9 Power Save Mode",
-   "check": "fixed; use the 0.8 MHz minimum in the inductor equations (p. 10: f is the minimum switching frequency)"
+   "check": "fixed; use the 0.8 MHz minimum in the inductor equations (p. 10: f is the minimum switching frequency)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2*(VOUT/VFB - 1), VFB 0.5 V, R2 80-500 kohm; feed-forward Cff across R1: Cff = [(487 kohm/R1) x 20] - 20 (pF)",

@@ -117,6 +117,12 @@
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
+  "vds_spike_V": {
+   "max": 180.0,
+   "cond": "10 us spike",
+   "src": "ds",
+   "loc": "p. 1 Absolute Maximum Ratings"
+  },
   "tj_max_C": {
    "min": -55,
    "max": 150,
@@ -337,6 +343,41 @@
      0.9999
     ],
     [
+     53.13,
+     1.207
+    ],
+    [
+     68.76,
+     1.337
+    ],
+    [
+     81.26,
+     1.449
+    ],
+    [
+     106.3,
+     1.692
+    ],
+    [
+     150.0,
+     2.154
+    ]
+   ],
+   "cond": "VGS 4.5 V, ID 2 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     25.01,
+     0.9999
+    ],
+    [
      43.75,
      1.145
     ],
@@ -365,42 +406,7 @@
      2.259
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     25.01,
-     0.9999
-    ],
-    [
-     53.13,
-     1.207
-    ],
-    [
-     68.76,
-     1.337
-    ],
-    [
-     81.26,
-     1.449
-    ],
-    [
-     106.3,
-     1.692
-    ],
-    [
-     150.0,
-     2.154
-    ]
-   ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 10 V, ID 5 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
@@ -583,6 +589,10 @@
      67.33
     ],
     [
+     1.142,
+     56.38
+    ],
+    [
      1.997,
      51.33
     ],
@@ -591,8 +601,308 @@
      39.77
     ],
     [
+     9.978,
+     31.32
+    ],
+    [
+     19.97,
+     17.29
+    ],
+    [
+     24.73,
+     11.47
+    ],
+    [
+     25.11,
+     10.43
+    ],
+    [
+     25.97,
+     6.632
+    ],
+    [
      26.47,
      5.939
+    ],
+    [
+     28.73,
+     5.323
+    ],
+    [
+     30.98,
+     5.306
+    ],
+    [
+     33.98,
+     4.832
+    ],
+    [
+     37.98,
+     4.69
+    ],
+    [
+     38.98,
+     4.832
+    ],
+    [
+     39.99,
+     4.453
+    ],
+    [
+     40.98,
+     4.69
+    ],
+    [
+     41.98,
+     4.453
+    ],
+    [
+     44.61,
+     4.524
+    ],
+    [
+     45.99,
+     4.216
+    ],
+    [
+     47.99,
+     4.453
+    ],
+    [
+     49.23,
+     4.171
+    ],
+    [
+     50.98,
+     4.453
+    ],
+    [
+     52.24,
+     4.156
+    ],
+    [
+     53.99,
+     4.074
+    ],
+    [
+     55.98,
+     4.216
+    ],
+    [
+     59.99,
+     3.979
+    ],
+    [
+     61.24,
+     4.072
+    ],
+    [
+     62.98,
+     3.837
+    ],
+    [
+     65.99,
+     3.979
+    ],
+    [
+     66.99,
+     3.6
+    ],
+    [
+     67.99,
+     4.074
+    ],
+    [
+     70.12,
+     4.059
+    ],
+    [
+     71.24,
+     3.683
+    ],
+    [
+     72.99,
+     3.837
+    ],
+    [
+     74.37,
+     3.607
+    ],
+    [
+     75.99,
+     4.074
+    ],
+    [
+     77.87,
+     3.746
+    ],
+    [
+     78.99,
+     3.979
+    ],
+    [
+     79.87,
+     3.752
+    ],
+    [
+     81.49,
+     3.724
+    ],
+    [
+     82.99,
+     3.458
+    ],
+    [
+     84.0,
+     3.979
+    ],
+    [
+     87.74,
+     3.602
+    ],
+    [
+     90.0,
+     3.837
+    ],
+    [
+     91.25,
+     3.562
+    ],
+    [
+     92.0,
+     3.742
+    ],
+    [
+     92.99,
+     3.458
+    ],
+    [
+     98.75,
+     3.54
+    ],
+    [
+     100.0,
+     3.837
+    ],
+    [
+     103.0,
+     3.363
+    ],
+    [
+     104.0,
+     3.742
+    ],
+    [
+     105.6,
+     3.416
+    ],
+    [
+     107.0,
+     3.742
+    ],
+    [
+     108.1,
+     3.43
+    ],
+    [
+     110.0,
+     3.363
+    ],
+    [
+     111.0,
+     3.363
+    ],
+    [
+     112.1,
+     3.593
+    ],
+    [
+     114.0,
+     3.126
+    ],
+    [
+     118.0,
+     3.458
+    ],
+    [
+     119.8,
+     3.318
+    ],
+    [
+     121.3,
+     3.637
+    ],
+    [
+     122.5,
+     3.375
+    ],
+    [
+     126.0,
+     3.458
+    ],
+    [
+     128.0,
+     3.221
+    ],
+    [
+     129.0,
+     3.458
+    ],
+    [
+     130.8,
+     3.418
+    ],
+    [
+     132.0,
+     3.6
+    ],
+    [
+     134.0,
+     3.458
+    ],
+    [
+     135.0,
+     3.837
+    ],
+    [
+     136.0,
+     3.363
+    ],
+    [
+     138.0,
+     3.363
+    ],
+    [
+     139.0,
+     3.6
+    ],
+    [
+     142.0,
+     3.221
+    ],
+    [
+     143.0,
+     3.458
+    ],
+    [
+     144.1,
+     3.373
+    ],
+    [
+     145.0,
+     3.6
+    ],
+    [
+     146.0,
+     3.126
+    ],
+    [
+     147.9,
+     3.453
+    ],
+    [
+     149.0,
+     3.221
     ],
     [
      150.0,

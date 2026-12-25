@@ -27,6 +27,7 @@ from scipy import ndimage
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from partgen_murata import sig
+from ratings import define
 
 DPI = 300
 # cjiang FXL catalogue: page and position of the graph (row by row, two a row), right end of the current axis, top of the inductance axis
@@ -174,6 +175,7 @@ def fxl(mpn,cache):
         temperature_max_C=dict(min=-55,max=125,cond='operating range; ambient plus temperature rise must stay at or below 125 °C',src='ds',loc='p. 27 notes 2 and 9'))
     if len(v)==9:
         P['voltage_max_V'] = p('withstand voltage',max=v[8])
+    define(P,drop=30,rise=40,rated_rise=20)
     dig = dict(src='ds',loc=f'p. {page} graph {mpn}',method='digitized')
     C = dict(
         inductance_vs_current=dict(x='current_A',y='inductance_uH',points=ind,cond='25 °C, typical; measurement frequency not stated on the graph',**dig,uncertainty='about 1 % of full scale (picture in the sheet)',
@@ -204,6 +206,7 @@ def aota(mpn,cache):
         isat_A=p('30 % inductance drop, column Typ',typ=2.8),isat_rated_A=p('30 % inductance drop, column Max (the rating)',max=2.4),
         irms_A=p('40 °C temperature rise, column Typ',typ=2.3),irms_rated_A=p('40 °C temperature rise, column Max (the rating)',max=2.1),
         temperature_max_C=p('operating temperature',min=-40,max=125),voltage_max_V=p('maximum voltage',max=20))
+    define(P,drop=30,rise=40)
     with tempfile.TemporaryDirectory() as d:
         subprocess.run(['pdfimages','-png','-f','2','-l','2',str(pdf),d+'/i'],check=True)
         pics = {Image.open(f).size:np.array(Image.open(f).convert('RGB')) for f in Path(d).glob('*.png')}

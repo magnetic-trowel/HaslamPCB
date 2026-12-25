@@ -231,7 +231,7 @@
    "loc": "7.5 Electrical Characteristics, OUTPUT (also 7.3)"
   },
   "output_current_A": {
-   "typ": 2,
+   "max": 2,
    "cond": "VIN >= 4.5 V or VOUT >= 4.5 V, and VOUT/VIN <= 1",
    "src": "ds",
    "loc": "7.5 Electrical Characteristics, IOUT"
@@ -373,11 +373,11 @@
    "src": "ds",
    "loc": "7.5 Electrical Characteristics, IIN,max",
    "type": "average input",
-   "note": "Average positive INPUT current limit (not inductor or switch peak); reduced to typically 1 A while VOUT is below the PG threshold during start-up. Negative (reverse) limit 1.1 typ / 1.8 max A."
+   "note": "Average positive INPUT current limit (not inductor or switch peak); reduced to typically 1 A while VOUT is below the PG threshold during start-up. Negative (reverse) limit 1.1 min / 1.8 typ A."
   },
   "current_limit_negative_A": {
-   "typ": 1.1,
-   "max": 1.8,
+   "min": 1.1,
+   "typ": 1.8,
    "cond": "VIN 5.0 V, VOUT 6.5 V, Tj 0 to 125 C",
    "src": "ds",
    "loc": "7.5 Electrical Characteristics, IIN,max negative"
@@ -758,7 +758,8 @@
    "expr": "Fixed 2.4 MHz (2.1-2.7 MHz), synchronizable 2.1-2.8 MHz on PS/SYNC; halved for VIN > 9 V with VOUT < 2.2 V",
    "src": "ds",
    "loc": "7.5 fSW; 8.4.1; 8.4.6",
-   "check": "Model clock PULSE period 416 ns (2.40 MHz) and a second source at 832 ns for the halved frequency."
+   "check": "Model clock PULSE period 416 ns (2.40 MHz) and a second source at 832 ns for the halved frequency.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2*(V_OUT/0.8 V - 1); R2 <= 400 kohm (at least 2 uA divider current); with VSEL: R3 = V_o1*R1*R2^2/((V_o2 - V_o1)*(R1*R2 + R2^2)) for V_o2 > V_o1, resistors 50-500 kohm",

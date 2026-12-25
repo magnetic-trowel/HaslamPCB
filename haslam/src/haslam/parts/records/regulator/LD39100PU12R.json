@@ -79,7 +79,7 @@
    "method": "computed",
    "note": "printed as /0.002/ %/mA; times 1e4*V"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 2.5,
    "cond": "output at ground",
    "src": "ds",
@@ -106,9 +106,16 @@
   },
   "cout_min_uF": {
    "min": 1.0,
-   "cond": "ceramic, series resistance 0 to 150 mohm",
+   "cond": "ceramic",
    "src": "ds",
-   "loc": "p. 8 electrical characteristics table"
+   "loc": "p. 8 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 150.0,
+   "cond": "range for stability",
+   "src": "ds",
+   "loc": "p. 15 output capacitor"
   },
   "en_high_V": {
    "min": 0.9,
@@ -193,11 +200,7 @@
   },
   {
    "key": "current_limit_A",
-   "reason": "the sheet gives only the short-circuit current, short_circuit_A"
-  },
-  {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet gives only the short-circuit current, current_short_A"
   },
   {
    "key": "dropout_vs_current",

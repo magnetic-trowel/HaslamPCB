@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "0.42 µH ±20 % shielded composite-core power inductor (XFL5015), 5.28 × 5.48 × 1.5 mm, DCR 6.25/7.19 mOhm typ/max at 25 °C, Isat 6.3/9.3/10.1 A at 10/20/30 % drop, Irms 9.8/12.7 A at 20/40 °C rise, SRF 92 MHz; 20 V; AEC-Q200.",
+ "summary": "0.42 µH ±20 % shielded composite-core power inductor (XFL5015), 5.48 × 5.28 × 1.5 mm, DCR 6.25/7.19 mOhm typ/max at 25 °C, Isat 6.3/9.3/10.1 A at 10/20/30 % drop, Irms 9.8/12.7 A at 20/40 °C rise, SRF 92 MHz; 20 V; AEC-Q200.",
  "family": "Coilcraft XFL5015, shielded, composite core, power inductor",
  "variants": [
   "XFL5015-421MEC (7-inch reel)",
@@ -21,10 +21,10 @@
   }
  ],
  "package": {
-  "name": "5015 (5.28 x 5.48 mm, XFL5015)",
+  "name": "5015 (5.48 x 5.28 mm, XFL5015)",
   "body_mm": [
-   5.28,
    5.48,
+   5.28,
    1.5
   ],
   "pins": {
@@ -48,7 +48,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.18 × 4.7 mm, 3.31 mm centre to centre; body 5.28 mm along the terminal axis × 5.48 mm (nominal), height 1.5 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.18 × 4.7 mm, 3.31 mm centre to centre; body 5.28 mm along the terminal axis × 5.48 mm (nominal), height 1.5 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -163,6 +163,18 @@
    "cond": "XFL501x series range",
    "src": "ds",
    "loc": "Doc 987 \"Weight\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 987-1 (p. 1) electrical table, row XFL5015-421ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 987-1 (p. 1) electrical table, row XFL5015-421ME_, Irms 40 °C rise; note 6"
   },
   "inductance_zero_current_figure_uH": {
    "typ": 0.3996,
@@ -310,6 +322,10 @@
     [
      20.98,
      0.4259
+    ],
+    [
+     28.99,
+     0.4493
     ],
     [
      37.33,

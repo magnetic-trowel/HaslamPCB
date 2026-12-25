@@ -39,8 +39,8 @@
  "package": {
   "name": "SOT23-6 (JEDEC MO-178 variation AB), no exposed pad",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.45
   ],
   "pins": {
@@ -96,7 +96,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 15 Package Information SOT23-6: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [width 1.6 nominal, length 2.9 nominal, height 1.45 max]), lead span 2.60-3.00, lead width 0.30-0.50, pitch 0.95 BSC. Recommended Land Pattern: pads 0.60 typ wide x 1.20 typ long, 0.95 pitch, rows 2.60 typ centre to centre (pad centres at +/-1.30). Pin map p. 2 top view. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+  "loc": "p. 15 Package Information SOT23-6: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [length 2.9 nominal, width 1.6 nominal, height 1.45 max]), lead span 2.60-3.00, lead width 0.30-0.50, pitch 0.95 BSC. Recommended Land Pattern: pads 0.60 typ wide x 1.20 typ long, 0.95 pitch, rows 2.60 typ centre to centre (pad centres at +/-1.30). Pin map p. 2 top view. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
  },
  "params": {
   "vin_V": {
@@ -1387,7 +1387,8 @@
    "expr": "fSW fixed 2 MHz (1.6-2.4 MHz); no RT or SYNC pin; pulse skipping at light load; frequency fold-back at start-up",
    "src": "ds",
    "loc": "p. 4 EC Oscillator Frequency; p. 1 Description; p. 7 Pulse Skipping Mode",
-   "check": "fixed; at 2 MHz the 100 ns minimum on time gives D_min = 0.20, e.g. VOUT >= 0.2 x VIN (36 V to 7.2 V) before pulse skipping (computed, typical values)"
+   "check": "fixed; at 2 MHz the 100 ns minimum on time gives D_min = 0.20, e.g. VOUT >= 0.2 x VIN (36 V to 7.2 V) before pulse skipping (computed, typical values)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = VFB*(R1 + R2)/R2; R2 = R1/(VOUT/0.8 V - 1); R1 about 124 kohm (R1 also sets loop bandwidth with the internal compensation)",

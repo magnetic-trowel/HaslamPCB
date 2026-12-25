@@ -6,7 +6,11 @@
  "status": "research record",
  "summary": "15 µH ±20 % shielded composite-core power inductor (XAL7070), 7.2 × 7.5 × 7 mm, DCR 25.67/29.52 mOhm typ/max at 25 °C, Isat 7 A at 30 % drop, Irms 5.4/7.4 A at 20/40 °C rise, SRF 9.7 MHz.",
  "family": "XAL7070",
- "variants": ["XAL7070-153MEC (Sn-Ag over Cu, 7-inch reel)", "XAL7070-153MED (13-inch reel, factory order)", "special-order T (Sn-Ag-Cu) or S (Sn-Pb) terminations"],
+ "variants": [
+  "XAL7070-153MEC (Sn-Ag over Cu, 7-inch reel)",
+  "XAL7070-153MED (13-inch reel, factory order)",
+  "special-order T (Sn-Ag-Cu) or S (Sn-Pb) terminations"
+ ],
  "sources": [
   {
    "id": "ds",
@@ -43,14 +47,33 @@
  ],
  "package": {
   "name": "XAL7070",
-  "body_mm": [7.2, 7.5, 7.0],
+  "body_mm": [
+   7.5,
+   7.2,
+   7.0
+  ],
   "pins": {
    "1": "winding start (short lead, marked by the top bar)",
    "2": "winding end"
   },
-  "lands_mm": [[1, -2.41, 0, 1.92, 6.5], [2, 2.41, 0, 1.92, 6.5]],
+  "lands_mm": [
+   [
+    1,
+    -2.41,
+    0,
+    1.92,
+    6.5
+   ],
+   [
+    2,
+    2.41,
+    0,
+    1.92,
+    6.5
+   ]
+  ],
   "src": "ds",
-  "loc": "Doc 856-1 (p. 1) mechanical drawing and Recommended Land Pattern (1.92 × 6.50 mm pads, 4.82 mm centre to centre); body 7.2 ±0.5 (terminal axis) × 7.5 ±0.5 mm, height 7.0 mm max"
+  "loc": "Doc 856-1 (p. 1) mechanical drawing and Recommended Land Pattern (1.92 × 6.50 mm pads, 4.82 mm centre to centre); body 7.2 ±0.5 (terminal axis) × 7.5 ±0.5 mm, height 7.0 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -182,13 +205,102 @@
    "src": "spice",
    "loc": "Document 267-2 row XAL7070-153: R1 19 ohm, R2 0.02567 ohm, C 19.36 pF, k1 3.20E-05, k2 1.4, k3 15, k4 7.97E-02, k5 4.93E-04; model range 0.1-30 MHz; evaluated with numpy; Re Z(500 kHz) - R2",
    "method": "model"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 856-2 (p. 2) electrical table, row XAL7070-153ME_ Isat column; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 856-2 (p. 2) electrical table, row XAL7070-153ME_ Irms 40°C rise column; note 6"
   }
  },
  "curves": {
   "inductance_vs_current": {
    "x": "current_A",
    "y": "inductance_uH",
-   "points": [[0.0, 14.778], [0.5, 14.825], [1.0, 14.606], [1.5, 14.34], [2.0, 14.027], [2.5, 13.68], [3.0, 13.315], [3.5, 12.943], [4.0, 12.563], [4.5, 12.173], [5.0, 11.784], [5.5, 11.495], [6.0, 11.119], [6.5, 10.74], [7.0, 10.367], [7.5, 10.004], [8.0, 9.654], [8.5, 9.32], [9.0, 9.005]],
+   "points": [
+    [
+     0.0,
+     14.778
+    ],
+    [
+     0.5,
+     14.825
+    ],
+    [
+     1.0,
+     14.606
+    ],
+    [
+     1.5,
+     14.34
+    ],
+    [
+     2.0,
+     14.027
+    ],
+    [
+     2.5,
+     13.68
+    ],
+    [
+     3.0,
+     13.315
+    ],
+    [
+     3.5,
+     12.943
+    ],
+    [
+     4.0,
+     12.563
+    ],
+    [
+     4.5,
+     12.173
+    ],
+    [
+     5.0,
+     11.784
+    ],
+    [
+     5.5,
+     11.495
+    ],
+    [
+     6.0,
+     11.119
+    ],
+    [
+     6.5,
+     10.74
+    ],
+    [
+     7.0,
+     10.367
+    ],
+    [
+     7.5,
+     10.004
+    ],
+    [
+     8.0,
+     9.654
+    ],
+    [
+     8.5,
+     9.32
+    ],
+    [
+     9.0,
+     9.005
+    ]
+   ],
    "cond": "25 °C, DC bias, typical vendor curve",
    "src": "ds",
    "loc": "Doc 856-4 (p. 4) \"L vs Current\", 15 µH panel",
@@ -199,7 +311,16 @@
   "inductance_drop_vs_current": {
    "x": "current_A",
    "y": "drop_fraction",
-   "points": [[0, 0], [7.0, 0.3]],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     7.0,
+     0.3
+    ]
+   ],
    "cond": "25 °C, DC; drop relative to the zero-current inductance",
    "src": "ds",
    "loc": "Doc 856-2 (p. 2) electrical table, row XAL7070-153ME_ Isat column; note 5",
@@ -208,7 +329,20 @@
   "temperature_rise_vs_current": {
    "x": "current_A",
    "y": "temperature_rise_K",
-   "points": [[0, 0], [5.4, 20], [7.4, 40]],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     5.4,
+     20
+    ],
+    [
+     7.4,
+     40
+    ]
+   ],
    "cond": "25 °C ambient, DC, vendor test board; reference only (note 6). The 0 A point is definitional.",
    "src": "ds",
    "loc": "Doc 856-2 (p. 2) electrical table, row XAL7070-153ME_ Irms columns; note 6",
@@ -217,7 +351,76 @@
   "ac_resistance_vs_frequency": {
    "x": "frequency_kHz",
    "y": "resistance_mohm",
-   "points": [[100, 228.18], [150, 389.96], [200, 580.15], [300, 1031.85], [400, 1565.02], [500, 2169.56], [600, 2839.12], [700, 3569.49], [800, 4357.82], [1000, 6101.54], [1200, 8062.97], [1500, 11415.99], [2000, 18177.28], [2500, 26647.01], [3000, 37275.32], [4000, 68120.44], [5000, 121725.95]],
+   "points": [
+    [
+     100,
+     228.18
+    ],
+    [
+     150,
+     389.96
+    ],
+    [
+     200,
+     580.15
+    ],
+    [
+     300,
+     1031.85
+    ],
+    [
+     400,
+     1565.02
+    ],
+    [
+     500,
+     2169.56
+    ],
+    [
+     600,
+     2839.12
+    ],
+    [
+     700,
+     3569.49
+    ],
+    [
+     800,
+     4357.82
+    ],
+    [
+     1000,
+     6101.54
+    ],
+    [
+     1200,
+     8062.97
+    ],
+    [
+     1500,
+     11415.99
+    ],
+    [
+     2000,
+     18177.28
+    ],
+    [
+     2500,
+     26647.01
+    ],
+    [
+     3000,
+     37275.32
+    ],
+    [
+     4000,
+     68120.44
+    ],
+    [
+     5000,
+     121725.95
+    ]
+   ],
    "cond": "0 A DC bias, small signal (impedance analyser level), de-embedded; Re of the terminal impedance including R2 = DCR",
    "src": "spice",
    "loc": "Document 267-2 row XAL7070-153: R1 19 ohm, R2 0.02567 ohm, C 19.36 pF, k1 3.20E-05, k2 1.4, k3 15, k4 7.97E-02, k5 4.93E-04; model range 0.1-30 MHz; evaluated with numpy",
@@ -227,7 +430,80 @@
   "inductance_vs_frequency": {
    "x": "frequency_MHz",
    "y": "inductance_uH",
-   "points": [[0.1, 14.684], [0.15, 14.65], [0.2, 14.627], [0.3, 14.597], [0.4, 14.579], [0.5, 14.57], [0.6, 14.567], [0.7, 14.569], [0.8, 14.577], [1.0, 14.604], [1.2, 14.649], [1.5, 14.744], [2.0, 14.979], [2.5, 15.314], [3.0, 15.758], [4.0, 17.04], [5.0, 19.034], [6.0, 22.128]],
+   "points": [
+    [
+     0.1,
+     14.684
+    ],
+    [
+     0.15,
+     14.65
+    ],
+    [
+     0.2,
+     14.627
+    ],
+    [
+     0.3,
+     14.597
+    ],
+    [
+     0.4,
+     14.579
+    ],
+    [
+     0.5,
+     14.57
+    ],
+    [
+     0.6,
+     14.567
+    ],
+    [
+     0.7,
+     14.569
+    ],
+    [
+     0.8,
+     14.577
+    ],
+    [
+     1.0,
+     14.604
+    ],
+    [
+     1.2,
+     14.649
+    ],
+    [
+     1.5,
+     14.744
+    ],
+    [
+     2.0,
+     14.979
+    ],
+    [
+     2.5,
+     15.314
+    ],
+    [
+     3.0,
+     15.758
+    ],
+    [
+     4.0,
+     17.04
+    ],
+    [
+     5.0,
+     19.034
+    ],
+    [
+     6.0,
+     22.128
+    ]
+   ],
    "cond": "0 A DC bias, small signal; Im Z/(2 pi f) of the vendor model, to 0.7 SRF",
    "src": "spice",
    "loc": "Document 267-2 row XAL7070-153: R1 19 ohm, R2 0.02567 ohm, C 19.36 pF, k1 3.20E-05, k2 1.4, k3 15, k4 7.97E-02, k5 4.93E-04; model range 0.1-30 MHz; evaluated with numpy",
@@ -236,7 +512,116 @@
   "impedance_vs_frequency": {
    "x": "frequency_MHz",
    "y": "impedance_ohm",
-   "points": [[0.1, 9.229], [0.15, 13.813], [0.2, 18.39], [0.3, 27.534], [0.4, 36.675], [0.5, 45.824], [0.6, 54.989], [0.7, 64.178], [0.8, 73.399], [1.0, 91.965], [1.2, 110.7], [1.5, 139.4], [2.0, 189.1], [2.5, 242.0], [3.0, 299.4], [4.0, 433.6], [5.0, 610.2], [6.0, 864.2], [7.0, 1272.0], [8.0, 2019.9], [9.0, 3378.1], [10.0, 3639.5], [12.0, 1706.2], [15.0, 902.5], [20.0, 529.2], [25.0, 384.1], [30.0, 304.7]],
+   "points": [
+    [
+     0.1,
+     9.229
+    ],
+    [
+     0.15,
+     13.813
+    ],
+    [
+     0.2,
+     18.39
+    ],
+    [
+     0.3,
+     27.534
+    ],
+    [
+     0.4,
+     36.675
+    ],
+    [
+     0.5,
+     45.824
+    ],
+    [
+     0.6,
+     54.989
+    ],
+    [
+     0.7,
+     64.178
+    ],
+    [
+     0.8,
+     73.399
+    ],
+    [
+     1.0,
+     91.965
+    ],
+    [
+     1.2,
+     110.7
+    ],
+    [
+     1.5,
+     139.4
+    ],
+    [
+     2.0,
+     189.1
+    ],
+    [
+     2.5,
+     242.0
+    ],
+    [
+     3.0,
+     299.4
+    ],
+    [
+     4.0,
+     433.6
+    ],
+    [
+     5.0,
+     610.2
+    ],
+    [
+     6.0,
+     864.2
+    ],
+    [
+     7.0,
+     1272.0
+    ],
+    [
+     8.0,
+     2019.9
+    ],
+    [
+     9.0,
+     3378.1
+    ],
+    [
+     10.0,
+     3639.5
+    ],
+    [
+     12.0,
+     1706.2
+    ],
+    [
+     15.0,
+     902.5
+    ],
+    [
+     20.0,
+     529.2
+    ],
+    [
+     25.0,
+     384.1
+    ],
+    [
+     30.0,
+     304.7
+    ]
+   ],
    "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range",
    "src": "spice",
    "loc": "Document 267-2 row XAL7070-153: R1 19 ohm, R2 0.02567 ohm, C 19.36 pF, k1 3.20E-05, k2 1.4, k3 15, k4 7.97E-02, k5 4.93E-04; model range 0.1-30 MHz; evaluated with numpy",
@@ -282,7 +667,14 @@
    "reason": "Not published in the datasheet."
   }
  ],
- "notes": ["M15 reference-stage option (tools/research/converter/stage15.py uses 15 µH with 40 mOhm and a 6 A choke limit; audit finding A2 in docs/research/physics/converter-synthesis-audit.md). Chosen for 15 µH: no Coilcraft or Würth 15 µH part found with DCR near 40 mOhm and Isat >= 6 A; XAL6060-153 (39.77/43.75 mOhm; alt-xal60xx row XAL6060-153ME_) misses with Isat 5.8 A and XGL6060-153 (28.2/31.1 mOhm; alt-xgl6060 row XGL6060-153ME_) with 5.8 A at 30 %. XAL7070-153 meets the current (7.0 A at 30 % drop) with 25.67 mOhm, lower than the 40 mOhm assumption.", "At the stage15 6 A choke limit the vendor curve is at 11.12 µH, 24.8 % below its 0 A value: L is not constant over the M15 operating range.", "SPICE model: Coilcraft Document 267 lumped model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f). Coilcraft: no DC bias applied; elements fitted to an average of de-embedded measurements with a 50 ohm impedance analyser; individual elements are not physical parameters. The model SRF 9.56 MHz agrees with the table 9.7 MHz. Model DC resistance R2 equals the typical DCR.", "Isat and Irms are 25 °C ratings; Irms is reference only and depends on the board. Electrical specifications at 25 °C.", "Package: bottom terminations 1.45 ±0.10 mm wide, 3.37 ±0.25 mm apart (inner edges), 6.0 mm long typ. Lands 1.92 × 6.50 mm on 4.82 mm centres (6.74 × 6.50 mm copper area). A bar on the top marks the terminal direction and start lead (connect SW there for lowest EMI). Pin numbers are this record's convention.", "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200. Packaging 150/7-inch reel, 750/13-inch reel; packaging code B = less than full reel."],
+ "notes": [
+  "M15 reference-stage option (tools/research/converter/stage15.py uses 15 µH with 40 mOhm and a 6 A choke limit; audit finding A2 in docs/research/physics/converter-synthesis-audit.md). Chosen for 15 µH: no Coilcraft or Würth 15 µH part found with DCR near 40 mOhm and Isat >= 6 A; XAL6060-153 (39.77/43.75 mOhm; alt-xal60xx row XAL6060-153ME_) misses with Isat 5.8 A and XGL6060-153 (28.2/31.1 mOhm; alt-xgl6060 row XGL6060-153ME_) with 5.8 A at 30 %. XAL7070-153 meets the current (7.0 A at 30 % drop) with 25.67 mOhm, lower than the 40 mOhm assumption.",
+  "At the stage15 6 A choke limit the vendor curve is at 11.12 µH, 24.8 % below its 0 A value: L is not constant over the M15 operating range.",
+  "SPICE model: Coilcraft Document 267 lumped model: R2 in series with (RVAR1 + LVAR) || (R1 + C) || RVAR2, RVAR1 = k1*sqrt(f), RVAR2 = k2*sqrt(f), LVAR[µH] = k3 - k4*ln(k5*f). Coilcraft: no DC bias applied; elements fitted to an average of de-embedded measurements with a 50 ohm impedance analyser; individual elements are not physical parameters. The model SRF 9.56 MHz agrees with the table 9.7 MHz. Model DC resistance R2 equals the typical DCR.",
+  "Isat and Irms are 25 °C ratings; Irms is reference only and depends on the board. Electrical specifications at 25 °C.",
+  "Package: bottom terminations 1.45 ±0.10 mm wide, 3.37 ±0.25 mm apart (inner edges), 6.0 mm long typ. Lands 1.92 × 6.50 mm on 4.82 mm centres (6.74 × 6.50 mm copper area). A bar on the top marks the terminal direction and start lead (connect SW there for lowest EMI). Pin numbers are this record's convention.",
+  "Soldering: max three 40 s reflows at +260 °C; MSL 1; AEC-Q200. Packaging 150/7-inch reel, 750/13-inch reel; packaging code B = less than full reel."
+ ],
  "stock": [
   {
    "distributor": "JLCPCB",

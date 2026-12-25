@@ -3,7 +3,8 @@
 """What partgen_coilcraft.py cannot read by itself, per data sheet: read from the rendered pages.
 
 cols     table columns after the part number: L, tol, dt dm (DCR typ, max), srf (typ) or srfmin, i10 i20 i30 (Isat at 10/20/30 % drop), r20 r40 (Irms at 20/40 °C rise)
-package  {pattern of the part number: _pads(body L, W, H max, pad width, pad length, pad centre distance, where)}; L and the pads lie along the terminal axis
+package  {pattern of the part number: _pads(body L, W, H, pad width, pad length, pad centre distance, where)}; L and the pads lie along the terminal axis (the record puts the longer side first);
+         a height the drawing prints with a tolerance is nominal here and made the maximum by HEIGHT
 axes     {page: {panel number: (value in the panel, x (first, last, step[, 'log'[, tolerance]]), y (...)[, kind])}} for panels whose labels are outlines or misplaced; x None keeps the printed axes; 'skip' leaves one out
          a name may be (value, 'XEL4014') when two sizes share the value; names of one level in rising order
 crop     right edge, points, of a table that has the notes printed beside it
@@ -228,3 +229,19 @@ SERIES = {
    heads=('SER2915L','SER2915H','SER2918H'),axes={3:{0:(None,None,None,'li'),2:([33,22,15,10,6.8,4.7,3.3],None,None,'li'),4:(None,None,None,'li')}},
    package={h:_front(27.9,27.94,H,5.33,5.59,4.82,6.35,5.28,5.08,11.56,(5.33,5.59,2.41,6.35,5.28,5.08,11.56),False,size=' max including the leads') for h,H in (('SER2915L',15.36),('SER2915H',15.36),('SER2918H',17.78))}),
 }
+
+# The drawing prints these heights with a tolerance: nominal, plus, minus, what its footnote adds to the height for the terminations; body_mm takes the largest
+HEIGHT = {'LPS3010':(.9,.1,.1,.13),'LPS3015':(1.4,.1,.1,.13),'LPS3314':(1.3,.1,.15,0),'LPS5010':(.9,.1,.1,.13),'LPS5015':(1.4,.1,.1,.13),'LPS6225':(2.4,.1,.1,.13),
+ 'MSS1038':(3.8,.2,.2,0),'MSS1048':(4.8,.3,.3,0),'MSS1210':(10.0,.2,.2,0),'MSS1246':(4.6,.2,.2,0),'MSS1260':(6.0,.2,.2,0),'MSS1278':(7.8,.25,.25,0),
+ 'MSS6122':(1.85,.35,.15,0),'MSS6132':(2.85,.35,.35,0),'SER1360':(5.45,.35,.35,0)}
+for _name,(_nom,_up,_down,_add) in HEIGHT.items():
+    _p = SERIES[_name]['package'][_name]
+    _tol = f'±{_up:g}' if _up==_down else f'+{_up:g}/-{_down:g}'
+    _old = f"height {_nom} mm nominal"+(' (±0.35)' if _name=='SER1360' else '')
+    if _p['body'][2]!=_nom or not _p['loc'].endswith(_old):
+        raise ValueError(f'{_name}: height declared twice with different numbers')
+    _p.setdefault('printed',(*_p['body'],*_p.get('pads',())))
+    _p['body'] = (*_p['body'][:2],round(_nom+_up+_add,3))
+    _p['loc'] = _p['loc'][:-len(_old)]+f"height {_nom} {_tol} mm; body_mm holds the maximum height"+(' including the terminations' if _add else '')
+    _p['thick'] = dict(min=round(_nom-_down,3),typ=_nom,max=round(_nom+_up+_add,3),
+        cond=f'height {_nom} {_tol} mm'+(f'; the maximum adds the {_add} mm the sheet gives for the terminations' if _add else ''))

@@ -78,6 +78,7 @@ def main(argv=None):
     ap.add_argument('pdf')
     ap.add_argument('parts',nargs='*')
     ap.add_argument('--out',default=str(partlib.ROOT/'inductor'))
+    ap.add_argument('--again',action='store_true',help='rewrite records that exist already')
     a = ap.parse_args(argv)
     pdf = Path(a.pdf)
     table = read(pdf)
@@ -86,7 +87,7 @@ def main(argv=None):
     failed = 0
     for mpn in (a.parts or list(table)):
         path = Path(a.out)/partlib.filename(mpn)
-        if mpn not in table or path.exists():
+        if mpn not in table or (path.exists() and not a.again):
             if a.parts:
                 print(mpn,'FAILED:','record exists' if path.exists() else 'not in the sheet'); failed += 1
             continue

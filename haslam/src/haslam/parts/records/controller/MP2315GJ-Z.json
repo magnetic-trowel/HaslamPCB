@@ -39,8 +39,8 @@
  "package": {
   "name": "TSOT23-8 (JEDEC MO-193 variation BA), no exposed pad",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.0
   ],
   "pins": {
@@ -112,7 +112,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 18 Package Information: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [width 1.6 nominal, length 2.9 nominal, height 1.00 max]), lead span 2.60-3.00, lead width 0.30-0.50, pitch 0.65 BSC. Recommended Land Pattern: pads 0.40 max wide x 1.20 typ long, 0.65 pitch, rows 2.60 typ centre to centre (pad centres at +/-1.30). Pin map p. 2 top view. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+  "loc": "p. 18 Package Information: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [length 2.9 nominal, width 1.6 nominal, height 1.00 max]), lead span 2.60-3.00, lead width 0.30-0.50, pitch 0.65 BSC. Recommended Land Pattern: pads 0.40 max wide x 1.20 typ long, 0.65 pitch, rows 2.60 typ centre to centre (pad centres at +/-1.30). Pin map p. 2 top view. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
  },
  "params": {
   "vin_V": {
@@ -1113,7 +1113,8 @@
    "expr": "fSW fixed 500 kHz (420-620 kHz); no RT resistor. Optional external clock 0.2-2 MHz on EN/SYNC (high > 2 V, low < 0.4 V, high pulse < 1.6 us, low pulse < 6 us), applied from 2 ms after VOUT is set; fSW folds back to 0.5*fSW when VFB < 0.4 V",
    "src": "ds",
    "loc": "p. 3 EC fSW, fSYNC; p. 10 Enable/SYNC control",
-   "check": "Default: 500 kHz typ (EC at VFB 750 mV). A 1 MHz SYNC clock has a 1 us period, so its high pulse must stay below 1.6 us (any duty up to 100 %) and its low pulse below 6 us."
+   "check": "Default: 500 kHz typ (EC at VFB 750 mV). A 1 MHz SYNC clock has a 1 us period, so its high pulse must stay below 1.6 us (any duty up to 100 %) and its low pulse below 6 us.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R2 = R1/(VOUT/0.8 V - 1), R1 VOUT to the T-network node, R2 node to GND, Rt node to FB (T-type network recommended); VOUT = 0.8*(1 + R1/R2)",

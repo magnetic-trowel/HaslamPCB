@@ -24,7 +24,7 @@ A new or changed board record, and a new full record of a controller, MOSFET or 
 6. A P-channel or PNP part stores magnitudes; `polarity` carries the sign.
 7. Values computed from a curve (Qoss from Coss) have `method` `computed` and say how in `loc`.
 8. Never settle a doubt silently. Two sheets, a figure and a table, or two versions of a part that disagree: put both in `ambiguities` with what was used and why. A family name whose versions differ gets the range.
-9. A switch current limit is `current_limit_A`, never `iout_max_A`; the feedback reference is `reference_V`, never `vout_V`; a clock set by a resistor needs `clock_range_kHz` beside the test point.
+9. A switch current limit is `current_limit_A`, never `iout_max_A`; the feedback reference is `reference_V`, never `vout_V`; a clock that a resistor, capacitor, pin or register sets (`set_by` of `clock_setting`) needs `clock_range_kHz` beside the test point. A boost's switch is `switch_low_side_mohm`, its rectifier `switch_high_side_mohm`. Every land in `lands_mm`, the exposed pad too, has its net in `package.pins`.
 10. Hosts: one connection, 2 to 3 s between requests, `robots.txt` respected, every download cached, at most 2 retries, none against a host that refuses.
 
 ## Steps
@@ -34,7 +34,7 @@ A new or changed board record, and a new full record of a controller, MOSFET or 
 3. **Read** the tables with `pdftotext -layout`, and look at the pages for pin-out, land pattern and figures (`pdftoppm`). `python tools/parts/figvec.py FILE.pdf PAGE` lists the curves of vector figures with calibrated axes.
 4. **Describe** the part in the generator of its class ([table](#generators)): one line per fact, `name|page|min/typ/max|factor|condition`. The generator looks up each number on the page named and refuses the part if it is not printed there. Copy the entry of a similar part of the same maker.
 5. **Generate**: `python partgen_X.py CACHE MPN` in `tools/parts`. It writes the record and compares figures with table values; read what it prints. A refusal names the fact to correct. Do not edit generated records by hand: change the entry and run again.
-6. **Check** by eye: pins against the drawing, land pattern orientation, the ends of each curve against the figure, the order of magnitude of each value.
+6. **Check** by eye: pins against the drawing, land pattern orientation, the ends of each curve against the figure, the order of magnitude of each value. `python tools/parts/check_columns.py <cache> <MPN>...` lists values that seem to be printed under another of MIN, TYP and MAX than the one stored; look at each in the page image.
 7. **Finish**:
 
 ```bash
@@ -74,6 +74,7 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_vishay_diode.py` | Vishay diodes from data sheets and models |
 | `partgen_murata.py` | Murata ceramic capacitors from SimSurfing data |
 | `partgen_ihlp.py` | Vishay IHLP inductors |
+| `capesl.py`, `ratings.py` | not generators: `capesl.put` writes `esl_nH` of a capacitor from its curves, `ratings.define` the drop and rise criteria of an inductor's current ratings |
 
 `rowgen.py` is shared by the generators of the classes added last (gate_driver on): declared rows whose numbers must stand together on the page named, curves chosen by a point they pass through, TI land patterns checked against their drawing. `--show` prints the line each row was found on.
 
@@ -90,7 +91,7 @@ In `tools/parts`; each reads cached downloads only.
 | Fault | Seen as |
 |---|---|
 | milliamperes read as amperes on a figure axis | `library.check` refuses a regulator curve past 5 times the rated current |
-| land pattern mirrored or written y up | pin numbers must run counterclockwise in the top view (y down) |
-| maximum stored as `typ` | the simulation is pessimistic without saying so |
+| land pattern mirrored or written y up | pin numbers run counterclockwise in the top view (y down); where they do not, look at the top view of the pin-out and at the board layout and follow the drawing |
+| maximum stored as `typ`, or any value under the wrong limit | the simulation is pessimistic without saying so; `check_columns.py` finds most of them |
 | two parts of one family with different data (clock, pin order, package) sharing a record | one record per orderable part; `variants` only for codes with the same facts |
 | dual parts: rating of the package taken for one transistor | say `per transistor` or `package` in `cond` |

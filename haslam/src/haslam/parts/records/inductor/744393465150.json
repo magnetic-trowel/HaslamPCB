@@ -26,14 +26,33 @@
  ],
  "package": {
   "name": "WE-XHMI 6060",
-  "body_mm": [6.4, 6.6, 6.1],
+  "body_mm": [
+   6.6,
+   6.4,
+   6.1
+  ],
   "pins": {
    "1": "start of winding (dot marking)",
    "2": "winding end"
   },
-  "lands_mm": [[1, -2.0, 0, 1.45, 5.5], [2, 2.0, 0, 1.45, 5.5]],
+  "lands_mm": [
+   [
+    1,
+    -2.0,
+    0,
+    1.45,
+    5.5
+   ],
+   [
+    2,
+    2.0,
+    0,
+    1.45,
+    5.5
+   ]
+  ],
   "src": "ds",
-  "loc": "p. 1 Recommended Land Pattern: pads 5.5 × 1.45 mm, 2.55 mm gap (rotated so the pad axis is x); Dimensions: body 6.4 ±0.3 × 6.6 ±0.3, 6.1 max"
+  "loc": "p. 1 Recommended Land Pattern: pads 5.5 × 1.45 mm, 2.55 mm gap (rotated so the pad axis is x); Dimensions: body 6.4 ±0.3 × 6.6 ±0.3, 6.1 max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -133,13 +152,102 @@
    "loc": "p. 3 \"Typical Impedance vs. Frequency\", curve maximum",
    "method": "digitized",
    "uncertainty": "±1 % of a decade on each log axis: vector path from the PDF scaled to the decade grid lines; typical curve of one sample"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Saturation Current @ 30%"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Properties table, Performance Rated Current IRP,40K (footnote 1)"
   }
  },
  "curves": {
   "inductance_vs_current": {
    "x": "current_A",
    "y": "inductance_uH",
-   "points": [[0.0, 15.0], [0.5, 14.987], [1.0, 14.913], [1.5, 14.792], [2.0, 14.635], [2.5, 14.446], [3.0, 14.224], [3.5, 13.966], [4.0, 13.676], [4.5, 13.354], [5.0, 13.0], [5.5, 12.606], [6.0, 12.171], [6.5, 11.706], [7.0, 11.237], [7.5, 10.786], [8.0, 10.363], [8.5, 9.971], [9.0, 9.608]],
+   "points": [
+    [
+     0.0,
+     15.0
+    ],
+    [
+     0.5,
+     14.987
+    ],
+    [
+     1.0,
+     14.913
+    ],
+    [
+     1.5,
+     14.792
+    ],
+    [
+     2.0,
+     14.635
+    ],
+    [
+     2.5,
+     14.446
+    ],
+    [
+     3.0,
+     14.224
+    ],
+    [
+     3.5,
+     13.966
+    ],
+    [
+     4.0,
+     13.676
+    ],
+    [
+     4.5,
+     13.354
+    ],
+    [
+     5.0,
+     13.0
+    ],
+    [
+     5.5,
+     12.606
+    ],
+    [
+     6.0,
+     12.171
+    ],
+    [
+     6.5,
+     11.706
+    ],
+    [
+     7.0,
+     11.237
+    ],
+    [
+     7.5,
+     10.786
+    ],
+    [
+     8.0,
+     10.363
+    ],
+    [
+     8.5,
+     9.971
+    ],
+    [
+     9.0,
+     9.608
+    ]
+   ],
    "cond": "typical, DC bias (temperature not stated; electrical test conditions +20 °C)",
    "src": "ds",
    "loc": "p. 2 \"Typical Inductance vs. Current Characteristics\"",
@@ -150,7 +258,20 @@
   "inductance_drop_vs_current": {
    "x": "current_A",
    "y": "drop_fraction",
-   "points": [[0, 0], [4.3, 0.1], [7.8, 0.3]],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     4.3,
+     0.1
+    ],
+    [
+     7.8,
+     0.3
+    ]
+   ],
    "cond": "typical; |ΔL/L| relative to the zero-current inductance",
    "src": "ds",
    "loc": "p. 1 Electrical Properties table, Saturation Current @ 10% and @ 30%",
@@ -159,7 +280,60 @@
   "temperature_rise_vs_current": {
    "x": "current_A",
    "y": "temperature_rise_K",
-   "points": [[0.0, 0.0], [1, 0.47], [2, 1.86], [3, 4.22], [4, 7.64], [5, 12.21], [6, 18.1], [7, 25.51], [8, 34.76], [9, 46.24], [10, 60.55], [11, 78.54], [11.94, 100.0]],
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1,
+     0.47
+    ],
+    [
+     2,
+     1.86
+    ],
+    [
+     3,
+     4.22
+    ],
+    [
+     4,
+     7.64
+    ],
+    [
+     5,
+     12.21
+    ],
+    [
+     6,
+     18.1
+    ],
+    [
+     7,
+     25.51
+    ],
+    [
+     8,
+     34.76
+    ],
+    [
+     9,
+     46.24
+    ],
+    [
+     10,
+     60.55
+    ],
+    [
+     11,
+     78.54
+    ],
+    [
+     11.94,
+     100.0
+    ]
+   ],
    "cond": "typical, DC, IEC 62024-2-2024 Class D test board (40 mm wide, 1000 µm copper)",
    "src": "ds",
    "loc": "p. 2 \"Typical Temperature Rise vs. Current Characteristics\"",
@@ -170,7 +344,112 @@
   "impedance_vs_frequency": {
    "x": "frequency_MHz",
    "y": "impedance_ohm",
-   "points": [[0.02, 1.831], [0.05, 4.546], [0.1, 9.058], [0.2, 18.07], [0.5, 45.19], [1, 91.37], [2, 192.1], [3, 314.1], [5, 716.1], [6, 1112.0], [7, 1816.0], [7.5, 2253.0], [8, 2542.0], [8.5, 2498.0], [9, 2199.0], [10, 1570.0], [11, 1181.0], [12, 946.5], [15, 610.1], [20, 400.1], [25, 304.3], [30, 247.9], [40, 182.2], [50, 144.0], [70, 99.89], [100, 70.52]],
+   "points": [
+    [
+     0.02,
+     1.831
+    ],
+    [
+     0.05,
+     4.546
+    ],
+    [
+     0.1,
+     9.058
+    ],
+    [
+     0.2,
+     18.07
+    ],
+    [
+     0.5,
+     45.19
+    ],
+    [
+     1,
+     91.37
+    ],
+    [
+     2,
+     192.1
+    ],
+    [
+     3,
+     314.1
+    ],
+    [
+     5,
+     716.1
+    ],
+    [
+     6,
+     1112.0
+    ],
+    [
+     7,
+     1816.0
+    ],
+    [
+     7.5,
+     2253.0
+    ],
+    [
+     8,
+     2542.0
+    ],
+    [
+     8.5,
+     2498.0
+    ],
+    [
+     9,
+     2199.0
+    ],
+    [
+     10,
+     1570.0
+    ],
+    [
+     11,
+     1181.0
+    ],
+    [
+     12,
+     946.5
+    ],
+    [
+     15,
+     610.1
+    ],
+    [
+     20,
+     400.1
+    ],
+    [
+     25,
+     304.3
+    ],
+    [
+     30,
+     247.9
+    ],
+    [
+     40,
+     182.2
+    ],
+    [
+     50,
+     144.0
+    ],
+    [
+     70,
+     99.89
+    ],
+    [
+     100,
+     70.52
+    ]
+   ],
    "cond": "typical |Z|, no DC bias",
    "src": "ds",
    "loc": "p. 3 \"Typical Impedance vs. Frequency\"",
@@ -217,7 +496,14 @@
    "reason": "Not published in the datasheet."
   }
  ],
- "notes": ["M15 reference-stage option (stage15.py uses 15 µH with 40 mOhm and a 6 A choke limit; audit finding A2). Second 15 µH choice: RDC 28.6 mOhm typ with ISAT,30% 7.8 A. The WE-XHMI 6030 15 µH (744393445150, 3.1 mm max height) has ISAT,30% 6.5 A but RDC 61.8/72 mOhm, far above the 40 mOhm assumption (source alt-we6030 p. 1); no 15 µH part with about 40 mOhm and >= 6 A was found.", "At the stage15 6 A choke limit the vendor curve is at 12.17 µH, 18.9 % below its 0 A value.", "Electrical properties are specified at +20 °C, 33 % rH (Coilcraft uses 25 °C); RDC is at 20 °C. IRP,40K is the Performance Rated Current per IEC 62024-2-2024 Class D: the datasheet states a test PCB with 40 mm copper width and 1000 µm copper thickness. That is much thicker copper than typical 35-70 µm PCB foil, so expect a higher rise at IRP on an ordinary board.", "Package (size 6060): body 6.4 ±0.3 mm along the terminal axis × 6.6 ±0.3 mm, 6.1 mm max high; two bottom terminations 1.25 ±0.2 mm wide, 2.8 ±0.3 mm apart, 5.0 mm long typ. Recommended land: two 5.5 × 1.45 mm pads with a 2.55 mm gap (centres 4.0 mm apart, 5.45 × 5.5 mm copper area); solder resist and \"no vias and traces in restricted area\" between the pads. A dot marks the start of winding. Pin numbers are this record's convention (pin 1 = start of winding).", "AEC-Q200; MSL 1; storage < 40 °C, < 75 % rH in original packaging. Datasheet retrieved with the WebFetch tool (plain curl was refused by the we-online.com CDN with HTTP 403); sha256 is of the bytes received.", "Würth does not state whether the L vs I curve is incremental or secant inductance."],
+ "notes": [
+  "M15 reference-stage option (stage15.py uses 15 µH with 40 mOhm and a 6 A choke limit; audit finding A2). Second 15 µH choice: RDC 28.6 mOhm typ with ISAT,30% 7.8 A. The WE-XHMI 6030 15 µH (744393445150, 3.1 mm max height) has ISAT,30% 6.5 A but RDC 61.8/72 mOhm, far above the 40 mOhm assumption (source alt-we6030 p. 1); no 15 µH part with about 40 mOhm and >= 6 A was found.",
+  "At the stage15 6 A choke limit the vendor curve is at 12.17 µH, 18.9 % below its 0 A value.",
+  "Electrical properties are specified at +20 °C, 33 % rH (Coilcraft uses 25 °C); RDC is at 20 °C. IRP,40K is the Performance Rated Current per IEC 62024-2-2024 Class D: the datasheet states a test PCB with 40 mm copper width and 1000 µm copper thickness. That is much thicker copper than typical 35-70 µm PCB foil, so expect a higher rise at IRP on an ordinary board.",
+  "Package (size 6060): body 6.4 ±0.3 mm along the terminal axis × 6.6 ±0.3 mm, 6.1 mm max high; two bottom terminations 1.25 ±0.2 mm wide, 2.8 ±0.3 mm apart, 5.0 mm long typ. Recommended land: two 5.5 × 1.45 mm pads with a 2.55 mm gap (centres 4.0 mm apart, 5.45 × 5.5 mm copper area); solder resist and \"no vias and traces in restricted area\" between the pads. A dot marks the start of winding. Pin numbers are this record's convention (pin 1 = start of winding).",
+  "AEC-Q200; MSL 1; storage < 40 °C, < 75 % rH in original packaging. Datasheet retrieved with the WebFetch tool (plain curl was refused by the we-online.com CDN with HTTP 403); sha256 is of the bytes received.",
+  "Würth does not state whether the L vs I curve is incremental or secant inductance."
+ ],
  "stock": [
   {
    "distributor": "JLCPCB",

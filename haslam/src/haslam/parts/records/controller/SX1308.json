@@ -35,8 +35,8 @@
  "package": {
   "name": "SOT23-6 / TSOT23-6 (body 2.80-3.00 x 1.50-1.70 mm, lead span 2.60-3.00 mm, 1.45 mm max seated height, 0.95 mm pitch)",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.45
   ],
   "pins": {
@@ -92,7 +92,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "body_mm = [x, y, height] with mid-tolerance body 1.60 x 2.90 and 1.45 max height (Figure 4 p. 7). Lands from Figure 4 Recommended Land Pattern: 0.60 x 1.20 mm pads (\"TYP\"), 0.95 mm pitch (BSC), rows 2.60 mm apart centre to centre (\"TYP\"). Pins from the p. 2 pin-out and Pin Description (pin 1 SW, 2 GND, 3 FB on one side; 4 EN, 5 IN, 6 NC opposite)."
+  "loc": "body_mm = [length, width, height] with mid-tolerance body 1.60 x 2.90 and 1.45 max height (Figure 4 p. 7). Lands from Figure 4 Recommended Land Pattern: 0.60 x 1.20 mm pads (\"TYP\"), 0.95 mm pitch (BSC), rows 2.60 mm apart centre to centre (\"TYP\"). Pins from the p. 2 pin-out and Pin Description (pin 1 SW, 2 GND, 3 FB on one side; 4 EN, 5 IN, 6 NC opposite)."
  },
  "params": {
   "vin_V": {
@@ -615,7 +615,8 @@
    "expr": "f_SW = 1.2 MHz fixed (internal oscillator, no RT pin); automatic PFM at light load.",
    "src": "ds",
    "loc": "Features p. 1; Electrical Characteristics p. 3; p. 5 Freq VS Vin",
-   "check": "EC gives 1.2 MHz typ at VIN 5 V (no tolerance) but the p. 5 curve reads 1.008 MHz at 5 V and never exceeds 1.125 MHz (16 V): the curve is 16 % below the table value at the table condition. Inconsistent."
+   "check": "EC gives 1.2 MHz typ at VIN 5 V (no tolerance) but the p. 5 curve reads 1.008 MHz at 5 V and never exceeds 1.125 MHz (16 V): the curve is 16 % below the table value at the table condition. Inconsistent.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = V_REF*(1 + R1/R2), V_REF = 0.6 V, R1 from VOUT to FB, R2 from FB to GND",

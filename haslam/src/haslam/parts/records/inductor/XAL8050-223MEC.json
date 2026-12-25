@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "22 µH ±20 % shielded composite-core power inductor (XAL8050), 8.1 × 8.6 × 5 mm, DCR 50.4/71 mOhm typ/max at 25 °C, Isat 2.5/4.2/6.2 A at 10/20/30 % drop, Irms 3.7/5.2 A at 20/40 °C rise, SRF 7.5 MHz; 60 V; AEC-Q200.",
+ "summary": "22 µH ±20 % shielded composite-core power inductor (XAL8050), 8.6 × 8.1 × 5 mm, DCR 50.4/71 mOhm typ/max at 25 °C, Isat 2.5/4.2/6.2 A at 10/20/30 % drop, Irms 3.7/5.2 A at 20/40 °C rise, SRF 7.5 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL8050, shielded, composite core, power inductor",
  "variants": [
   "XAL8050-223MEC (7-inch reel)",
@@ -21,10 +21,10 @@
   }
  ],
  "package": {
-  "name": "8050 (8.1 x 8.6 mm, XAL8050)",
+  "name": "8050 (8.6 x 8.1 mm, XAL8050)",
   "body_mm": [
-   8.1,
    8.6,
+   8.1,
    5.0
   ],
   "pins": {
@@ -48,7 +48,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.78 × 7.0 mm, 5.16 mm centre to centre; body 8.1 mm along the terminal axis × 8.6 mm (nominal), height 5.0 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.78 × 7.0 mm, 5.16 mm centre to centre; body 8.1 mm along the terminal axis × 8.6 mm (nominal), height 5.0 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -163,6 +163,18 @@
    "src": "ds",
    "loc": "Doc 1493 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 1493-1 (p. 1) electrical table, row XAL8050-223ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 1493-1 (p. 1) electrical table, row XAL8050-223ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 22.34,
    "cond": "25 °C, typical curve at 0 A",
@@ -212,6 +224,10 @@
     [
      2.973,
      19.69
+    ],
+    [
+     3.503,
+     18.68
     ],
     [
      4.412,

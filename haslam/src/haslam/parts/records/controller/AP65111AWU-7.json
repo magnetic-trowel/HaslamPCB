@@ -29,8 +29,8 @@
  "package": {
   "name": "TSOT26 (WU), 6 leads, 0.95 mm pitch, 1.0 mm max height",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.0
   ],
   "pins": {
@@ -86,7 +86,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 12 Package Outline Dimensions TSOT26 (D 2.800-3.000 typ 2.900, E1 1.500-1.700 typ 1.600, E 2.800 BSC, A 1.00 max, A1 0.010-0.100, A2 0.840-0.900, e 0.950 BSC, b 0.300-0.450, L 0.30-0.50) and Suggested Pad Layout (C 0.950, X 0.700, Y 1.000, Y1 3.199; pad centres +/-1.10 mm). body_mm = [E1, D, A]. Lands drawn KiCad-style: pins 1-3 down the left column (y down), pins 4-6 up the right column. Pin map p. 1-2."
+  "loc": "p. 12 Package Outline Dimensions TSOT26 (D 2.800-3.000 typ 2.900, E1 1.500-1.700 typ 1.600, E 2.800 BSC, A 1.00 max, A1 0.010-0.100, A2 0.840-0.900, e 0.950 BSC, b 0.300-0.450, L 0.30-0.50) and Suggested Pad Layout (C 0.950, X 0.700, Y 1.000, Y1 3.199; pad centres +/-1.10 mm). body_mm = [D, E1, A]. Lands drawn KiCad-style: pins 1-3 down the left column (y down), pins 4-6 up the right column. Pin map p. 1-2."
  },
  "params": {
   "vin_V": {
@@ -739,7 +739,8 @@
    "expr": "Fixed 500 kHz internal oscillator (400-600 kHz); no frequency-setting pin or sync input",
    "src": "ds",
    "loc": "p. 4 EC fSW; p. 8 Theory of Operation",
-   "check": "Not adjustable; at 500 kHz the 90 ns minimum on-time corresponds to VOUT 0.81 V from VIN 18 V and 0.54 V from VIN 12 V (computed)"
+   "check": "Not adjustable; at 500 kHz the 90 ns minimum on-time corresponds to VOUT 0.81 V from VIN 18 V and 0.54 V from VIN 12 V (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2*(VOUT/0.8 V - 1); R1 VOUT-to-divider tap, R2 tap-to-GND, optional series RT tap-to-FB",

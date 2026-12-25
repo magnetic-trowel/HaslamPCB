@@ -219,16 +219,51 @@ def sparse(points,limit):
     return [points[k] for k in sorted(keep)]
 
 
+def _off(p,q,x,y,limit):
+    """Distance of a drawn point from the straight line p-q, in plain x or in log x, whichever is worse, over limit(y)."""
+    (a,b),(c,d) = p,q
+    ts = [(x-a)/(c-a)]+([math.log(x/a)/math.log(c/a)] if a>0 else [])
+    return max(abs(b+(d-b)*t-y) for t in ts)/limit(y)
+
+
+def _fine(raw):
+    """The drawn curve with more points along its straight strokes, at most 1/60 decade apart."""
+    out = [raw[0]]
+    for (a,b),(c,d) in zip(raw,raw[1:]):
+        n = math.ceil(60*math.log10(c/a)) if a>0 else 20
+        out += [(a+(c-a)*i/n,b+(d-b)*i/n) for i in range(1,n)]+[(c,d)]
+    return out
+
+
+def fill(points,raw,limit,put=lambda x,y:[x,y]):
+    """The stored points and as many more of the drawn curve as it takes to read it both by straight lines in x and by straight lines in log x
+    within limit(y), the accuracy of the reading (a tenth is kept for rounding). A piece that starts at x = 0 can be read in plain x only."""
+    fine = _fine(raw)
+    def between(p,q):
+        inside = [(x,y) for x,y in fine if p[0]<x<q[0]]
+        if not inside:
+            return []
+        far = [_off(p,q,x,y,limit) for x,y in inside]
+        k = max(range(len(far)),key=far.__getitem__)
+        new = put(*inside[k])
+        if far[k]<=.9 or not p[0]<new[0]<q[0]:
+            return []
+        return between(p,new)+[new]+between(new,q)
+    out = [points[0]]
+    for p,q in zip(points,points[1:]):
+        out += between(p,q)+[q]
+    return out
+
+
 def refuse_far(points,raw,limit,what):
-    """ValueError when straight lines between the stored points leave the drawn curve by more than the uncertainty the record states, limit(y)."""
+    """ValueError when straight lines between the stored points, in x or in log x, leave the drawn curve by more than the uncertainty the record states, limit(y)."""
     i,worst = 0,(0,None)
-    for x,y in raw:
+    for x,y in _fine(raw):
         if not points[0][0]<=x<=points[-1][0]:
             continue
         while points[i+1][0]<x:
             i += 1
-        (a,b),(c,d) = points[i],points[i+1]
-        worst = max(worst,(abs(b+(d-b)*(x-a)/(c-a)-y)/limit(y),x),key=lambda w:w[0])
+        worst = max(worst,(_off(points[i],points[i+1],x,y,limit),x),key=lambda w:w[0])
     if worst[0]>1:
         raise ValueError(f'{what}: the stored points are {worst[0]:.2g} times the stated uncertainty off the drawn curve at {worst[1]:.4g}')
 

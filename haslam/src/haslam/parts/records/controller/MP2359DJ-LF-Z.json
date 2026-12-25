@@ -43,8 +43,8 @@
  "package": {
   "name": "TSOT23-6 (JEDEC MO-193 variation AB), MP2359DJ; no exposed pad",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.0
   ],
   "pins": {
@@ -100,7 +100,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 10 Package Information TSOT23-6: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [width 1.6 nominal, length 2.9 nominal, height 1.00 max]), lead span 2.60-3.00, lead width 0.30-0.50, pitch 0.95 BSC. Recommended Land Pattern: pads 0.60 typ wide x 1.20 typ long, 0.95 pitch, rows 2.60 typ centre to centre (pad centres at +/-1.30). Pin map p. 2 top view. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm). The SOT23-6 (MP2359DT) land pattern p. 11 prints the same 0.60/1.20/0.95/2.60 values."
+  "loc": "p. 10 Package Information TSOT23-6: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [length 2.9 nominal, width 1.6 nominal, height 1.00 max]), lead span 2.60-3.00, lead width 0.30-0.50, pitch 0.95 BSC. Recommended Land Pattern: pads 0.60 typ wide x 1.20 typ long, 0.95 pitch, rows 2.60 typ centre to centre (pad centres at +/-1.30). Pin map p. 2 top view. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm). The SOT23-6 (MP2359DT) land pattern p. 11 prints the same 0.60/1.20/0.95/2.60 values."
  },
  "params": {
   "vin_V": {
@@ -798,7 +798,8 @@
    "expr": "fSW fixed 1.4 MHz (1.2-1.7 MHz); no RT or SYNC pin. Fold-back to 460 kHz typ when VFB < 250 mV (short circuit)",
    "src": "ds",
    "loc": "p. 3 EC fSW and Fold-back Frequency; p. 3 FB pin; p. 6 Figure 1 (oscillator 1.4MHz/460KHz)",
-   "check": "Default 1.4 MHz typ at VFB 0.6 V; curve clock_vs_temperature reads 1.44 MHz at 25 C die and 1.407-1.450 MHz over -41..125 C."
+   "check": "Default 1.4 MHz typ at VFB 0.6 V; curve clock_vs_temperature reads 1.44 MHz at 25 C die and 1.407-1.450 MHz over -41..125 C.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R2 = R1/(VOUT/0.81 V - 1), R1 VOUT to FB, R2 FB to GND; VOUT = 0.81*(1 + R1/R2). R1 also sets loop bandwidth with the internal compensation",

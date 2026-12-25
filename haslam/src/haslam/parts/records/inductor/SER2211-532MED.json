@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "5.3 µH ±20 % shielded ferrite power inductor (SER2211), 19.2 × 22.5 × 10.5 mm, DCR 1.63/1.8 mOhm typ/max at 25 °C, Isat 15.8/18/19 A at 10/20/30 % drop, Irms 19.8/26 A at 20/40 °C rise, SRF 24 MHz; AEC-Q200.",
+ "summary": "5.3 µH ±20 % shielded ferrite power inductor (SER2211), 22.5 × 19.2 × 10.5 mm, DCR 1.63/1.8 mOhm typ/max at 25 °C, Isat 15.8/18/19 A at 10/20/30 % drop, Irms 19.8/26 A at 20/40 °C rise, SRF 24 MHz; AEC-Q200.",
  "family": "Coilcraft SER2211, shielded, ferrite core, power inductor",
  "variants": [
   "SER2211-532MED (13-inch reel)"
@@ -20,10 +20,10 @@
   }
  ],
  "package": {
-  "name": "2211 (19.2 x 22.5 mm, SER2211)",
+  "name": "2211 (22.5 x 19.2 mm, SER2211)",
   "body_mm": [
-   19.2,
    22.5,
+   19.2,
    10.5
   ],
   "pins": {
@@ -55,7 +55,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 4.25 × 5.5 mm, one above the other with 7.8 mm between them; 11.0 mm across to pad 3, 4.25 × 5.5 mm. Origin at the centre of the land pattern. Body 19.2 × 22.5 mm max, height 10.5 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 4.25 × 5.5 mm, one above the other with 7.8 mm between them; 11.0 mm across to pad 3, 4.25 × 5.5 mm. Origin at the centre of the land pattern. Body 19.2 × 22.5 mm max, height 10.5 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -164,6 +164,18 @@
    "cond": "SER2211 series range",
    "src": "ds",
    "loc": "Doc 1084 \"Weight\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 1084-1 (p. 1) electrical table, row SER2211-532MED, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 1084-1 (p. 1) electrical table, row SER2211-532MED, Irms 40 °C rise; note 6"
   },
   "inductance_zero_current_figure_uH": {
    "typ": 5.014,
@@ -311,6 +323,10 @@
     [
      1.296,
      4.945
+    ],
+    [
+     4.182,
+     5.188
     ],
     [
      10.87,

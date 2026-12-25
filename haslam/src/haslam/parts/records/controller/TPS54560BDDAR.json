@@ -1771,7 +1771,8 @@
    "expr": "RT(kohm) = 101756 / f_SW(kHz)^1.008 (Eq. 7); f_SW(kHz) = 92417 / RT(kohm)^0.991 (Eq. 8)",
    "src": "ds",
    "loc": "7.3.9 Equations 7-8",
-   "check": "RT 200 k: 92417/200^0.991 = 485 kHz (computed; EC 450/500/550 kHz); 400 kHz: RT 243.6 k (Eq. 27, 243 k chosen)"
+   "check": "RT 200 k: 92417/200^0.991 = 485 kHz (computed; EC 450/500/550 kHz); 400 kHz: RT 243.6 k (Eq. 27, 243 k chosen)",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R_HS = R_LS x (V_OUT/0.8 V - 1) (Eq. 3)",
@@ -1831,8 +1832,8 @@
  "package": {
   "name": "DDA0008B (HSOIC-8 PowerPAD, 1.7 mm max)",
   "body_mm": [
-   3.9,
    4.9,
+   3.9,
    1.7
   ],
   "pins": {

@@ -44,8 +44,8 @@
  "package": {
   "name": "SOT23-6 (Silergy outline: body 2.82-3.02 x 1.50-1.70 mm, lead span 2.70-2.90 mm, 1.30 mm max, 0.95 mm pitch)",
   "body_mm": [
-   1.6,
    2.92,
+   1.6,
    1.3
   ],
   "pins": {
@@ -101,7 +101,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "body_mm = [x, y, height] with mid-tolerance body 1.60 x 2.92 and 1.30 max height (p. 11 outline). Lands from p. 11 Recommended Pad Layout: 0.60 x 1.00 mm pads, 0.95 mm pitch (1.90 mm between outer pads), 2.40 mm between row centres; pins from the p. 2 pin-out (pin 1 BS top left, pins 1-3 down the left side, 4-6 up the right side)."
+  "loc": "body_mm = [length, width, height] with mid-tolerance body 1.60 x 2.92 and 1.30 max height (p. 11 outline). Lands from p. 11 Recommended Pad Layout: 0.60 x 1.00 mm pads, 0.95 mm pitch (1.90 mm between outer pads), 2.40 mm between row centres; pins from the p. 2 pin-out (pin 1 BS top left, pins 1-3 down the left side, 4-6 up the right side)."
  },
  "params": {
   "vin_V": {
@@ -530,7 +530,8 @@
    "expr": "f_SW_kHz = 500 (fixed, internal; no RT pin). Instant PWM runs at a pseudo-constant frequency in CCM and reduces frequency at light load (pulse skipping implied by the light-load efficiency claim; the mode is not specified).",
    "src": "ds",
    "loc": "General Description p. 1; Electrical Characteristics p. 4",
-   "check": "EC fSW 500 kHz typ at VIN 12 V, VOUT 3.3 V, IOUT 1 A; no tolerance and no dependence on VIN, VOUT or load is published."
+   "check": "EC fSW 500 kHz typ at VIN 12 V, VOUT 3.3 V, IOUT 1 A; no tolerance and no dependence on VIN, VOUT or load is published.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R_H/R_L); R_L = 0.6 V/(V_OUT - 0.6 V)*R_H, R_H and R_L 10 kohm-1 Mohm",

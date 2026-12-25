@@ -32,8 +32,8 @@
  "package": {
   "name": "XAL8080",
   "body_mm": [
-   8.1,
    8.6,
+   8.1,
    8.0
   ],
   "pins": {
@@ -57,7 +57,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "Doc 839-2 (p. 3) mechanical drawing and Recommended Land Pattern (1.78 × 7.0 mm pads, 5.16 mm centre to centre, dimension drawn between pad centre lines); body 8.10 ±0.2 mm along the terminal axis × 8.60 ±0.2 mm, height 8.0 mm max"
+  "loc": "Doc 839-2 (p. 3) mechanical drawing and Recommended Land Pattern (1.78 × 7.0 mm pads, 5.16 mm centre to centre, dimension drawn between pad centre lines); body 8.10 ±0.2 mm along the terminal axis × 8.60 ±0.2 mm, height 8.0 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -175,6 +175,18 @@
    "loc": "Doc 839-2 (p. 3) \"L vs Frequency\", curve labelled 6.8 µH",
    "method": "digitized",
    "uncertainty": "±1 % in log f and log L (one vector path per value, log-log axes mapped to the decade grid lines of the PDF); curve identified by its 0.1 MHz level and the order of the legend labels; smoothed typical vendor curve"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-682ME_, Isat column (30 % drop typ, note 5); note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 839-1 (p. 1) electrical table, row XAL8080-682ME_, Irms 40°C rise column; note 6"
   }
  },
  "curves": {

@@ -128,7 +128,7 @@
    "typ": 4.7,
    "cond": "the suggested value, with 1 uF at the input",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics table"
+   "loc": "p. 7 output capacitor"
   },
   "psrr_dB": {
    "typ": 80.0,
@@ -141,6 +141,15 @@
    "cond": "frequency of psrr_dB",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 21.0,
+   "max": 6100.0,
+   "cond": "stable at every point of the figure: VOUT 1.2 V, at 100 kHz; the plan for 5 V has 10 ohm from 1 to 22 uF",
+   "src": "ds",
+   "loc": "p. 12 Figure 21 stability plan",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
   }
  },
  "curves": {
@@ -165,6 +174,56 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
    "method": "table"
+  },
+  "esr_max_vs_cout": {
+   "x": "cout_uF",
+   "y": "esr_ohm",
+   "points": [
+    [
+     3.3,
+     6.1
+    ],
+    [
+     22,
+     6.3
+    ]
+   ],
+   "cond": "VOUT 1.2 V, at 100 kHz; the plan for 5 V has 10 ohm from 1 to 22 uF",
+   "src": "ds",
+   "loc": "p. 12 Figure 21 stability plan",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  },
+  "esr_min_vs_cout": {
+   "x": "cout_uF",
+   "y": "esr_ohm",
+   "points": [
+    [
+     1,
+     0.02
+    ],
+    [
+     2.2,
+     0.021
+    ],
+    [
+     4.7,
+     0.0143
+    ],
+    [
+     10,
+     0.0177
+    ],
+    [
+     22,
+     0.0117
+    ]
+   ],
+   "cond": "VOUT 5 V, at 100 kHz, 10 mA to 1.2 A; the plan for 1.2 V lies within 10 % of it and starts at 3.3 uF",
+   "src": "ds",
+   "loc": "p. 12 Figure 20 stability plan",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
   }
  },
  "package": {
@@ -182,10 +241,6 @@
   {
    "key": "dropout_mV",
    "reason": "the sheet gives no dropout for outputs of 2.5 V and less; the input must be at least 2.6 V"
-  },
-  {
-   "key": "cout_esr_mohm",
-   "reason": "given only as stability plots (figures 20 and 21, bitmaps): about 20 mohm to several ohm"
   },
   {
    "key": "dropout_vs_current",

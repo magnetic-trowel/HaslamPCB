@@ -555,6 +555,14 @@
    "src": "ds",
    "loc": "p. 29 Input and Output Capacitor Selection",
    "method": "computed"
+  },
+  "clock_range_kHz": {
+   "min": 500,
+   "max": 750,
+   "cond": "the two settings of the FREQ register, nominal; 520 and 750 typ measured",
+   "src": "ds",
+   "loc": "p. 25 CTL1 Register",
+   "method": "text"
   }
  },
  "curves": {
@@ -1541,7 +1549,8 @@
    "expr": "fSW_kHz = 500 if FREQ == 0b00 (default) else 750 if FREQ == 0b01 (10 and 11 reserved); FREQ = CTL1 D[3:2], written over I2C or held in OTP. No RT resistor: COT buck / constant off-time boost with internal timers giving a quasi-fixed frequency",
    "src": "ds",
    "loc": "p. 25 CTL1 Register; p. 1 Features; p. 18 Operation",
-   "check": "Default FREQ = 00 selects the 500 kHz setting, which the EC table measures as fS1 = 520 kHz typ (+/-20 %, 416-624 kHz) at TJ = 25 C; FREQ = 01 gives fS2 = 750 kHz typ (p. 7)."
+   "check": "Default FREQ = 00 selects the 500 kHz setting, which the EC table measures as fS1 = 520 kHz typ (+/-20 %, 416-624 kHz) at TJ = 25 C; FREQ = 01 gives fS2 = 750 kHz typ (p. 7).",
+   "set_by": "register"
   },
   "output_setting": {
    "expr": "VOUT_V = VREF_V*(1 + R1_ohm/R2_ohm), R1 from VOUT to FB tap, R2 from FB tap to GND; datasheet form R1 = (VOUT - VREF)/VREF*R2; VREF = 1.000 V default",

@@ -125,14 +125,14 @@
    "max": 200.0,
    "cond": "new chip; the legacy chip needs 2.2 uF",
    "src": "ds",
-   "loc": "p. 4 electrical characteristics table"
+   "loc": "p. 4 output capacitor"
   },
   "cout_esr_mohm": {
    "min": 0.0,
    "max": 1000.0,
    "cond": "new chip",
    "src": "ds",
-   "loc": "p. 4 electrical characteristics table"
+   "loc": "p. 4 output capacitor"
   },
   "en_high_V": {
    "min": 1.6,
@@ -388,12 +388,6 @@
    "note": "LP2985-33.LIB, transient PSpice model; readable, values in the model_ parameters and curves"
   }
  ],
- "notes": [
-  "TI ships two chips under this number. The record holds the new-chip rows; the legacy chip has more dropout (280 typ, 350 mV max at 150 mA) and 45 dB of ripple rejection.",
-  "Dropout at 0.15 A: data sheet 180.0 typ / 254.0 max mV, maker's model 200 mV. The data sheet is used.",
-  "Ripple rejection at 1000 Hz: data sheet 78.0 dB, maker's model 49.6 dB.",
-  "The models describe the legacy chip: compare their dropout with 280 mV and their ripple rejection with 45 dB, the legacy rows of the table."
- ],
  "package": {
   "name": "SOT-23-5 (DBV0005A)",
   "body_mm": [
@@ -461,5 +455,21 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency_model"
+   ],
+   "says": "Ripple rejection at 1000 Hz: data sheet 78.0 dB, maker's model 49.6 dB.",
+   "used": "the data sheet value; the curve of the model is kept beside it"
+  }
+ ],
+ "notes": [
+  "TI ships two chips under this number. The record holds the new-chip rows; the legacy chip has more dropout (280 typ, 350 mV max at 150 mA) and 45 dB of ripple rejection.",
+  "Dropout at 0.15 A: data sheet 180.0 typ / 254.0 max mV, maker's model 200 mV. The data sheet is used.",
+  "The models describe the legacy chip: compare their dropout with 280 mV and their ripple rejection with 45 dB, the legacy rows of the table."
  ]
 }

@@ -32,7 +32,7 @@
   "body_mm": [
    6.0,
    6.0,
-   4.2
+   4.5
   ],
   "pins": {
    "1": "winding terminal (the part is not polarity marked; pin numbering is this record's convention)",
@@ -55,7 +55,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Recommended Layout: two 5.1 × 1.8 mm pads, 6.5 mm overall (centres 4.7 mm apart, 2.9 mm gap), rotated so the terminal axis is x; Product Dimensions: 6.0 ±0.3 × 6.0 ±0.3 mm, height 4.2 ±0.3 mm, terminals 4.8 ±0.3 mm wide × 1.9 ±0.3 mm deep"
+  "loc": "p. 1 Recommended Layout: two 5.1 × 1.8 mm pads, 6.5 mm overall (centres 4.7 mm apart, 2.9 mm gap), rotated so the terminal axis is x; Product Dimensions: 6.0 ±0.3 × 6.0 ±0.3 mm, height 4.2 ±0.3 mm, terminals 4.8 ±0.3 mm wide × 1.9 ±0.3 mm deep; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -157,6 +157,26 @@
    "loc": "p. 2 \"Temperature Rise vs. Current\", curve 4R7M",
    "method": "digitized",
    "uncertainty": "±0.3 °C in y and ±0.05 A in x: vector path from the PDF (pdftocairo SVG) mapped piecewise-linearly between the 1 A and 8 °C grid lines; typical curve"
+  },
+  "body_thickness_mm": {
+   "min": 3.9,
+   "typ": 4.2,
+   "max": 4.5,
+   "cond": "height 4.2 ±0.3 mm",
+   "src": "ds",
+   "loc": "p. 1 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-4R7M, Isat (A) Typ. column; General Specifications"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-4R7M, Irms (A) Typ. column; General Specifications"
   }
  },
  "curves": {

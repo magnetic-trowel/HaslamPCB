@@ -143,12 +143,12 @@
    "loc": "p. 5 Specifications"
   },
   "current_limit_A": {
-   "typ": 1.5,
+   "min": 1.5,
    "cond": "high side, VIN 5 V, TJ 25 C",
    "src": "ds",
    "loc": "p. 5 Specifications",
    "type": "peak (high side)",
-   "note": "typical only"
+   "note": "minimum only"
   },
   "clock_kHz": {
    "typ": 1500.0,
@@ -298,7 +298,8 @@
    "src": "ds",
    "loc": "p. 5 fSW; p. 6 overview",
    "method": "text",
-   "check": "1500 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 240 ns without the switch and diode drops (computed)"
+   "check": "1500 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 240 ns without the switch and diode drops (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R1/R2); R2 at most 200 kohm (R1 from V_OUT to FB, R2 from FB to ground)",
@@ -330,6 +331,9 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "notes": [
+  "The vendor model sets the switch resistances by partly closing VSWITCH elements with a control voltage that follows VIN; that gives a value only inside PSpice, so no model_switch_ value is recorded. Use the data-sheet resistances."
  ],
  "package": {
   "name": "SOT-23-5 (DBV0005A)",
@@ -384,19 +388,5 @@
   ],
   "src": "ds",
   "loc": "p. 26 DBV0005A land pattern"
- },
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [
-    "current_limit_A",
-    "model_current_limit_A"
-   ],
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "current_limit_A: the data sheet gives typ 1.5 (high side, VIN 5 V, TJ 25 C; p. 5 Specifications), the maker's model typ 2 (the peak-current command stops at 2 A; the 1.2 V COMP clamp alone would allow 2.36 A)."
-  }
- ],
- "notes": [
-  "The vendor model sets the switch resistances by partly closing VSWITCH elements with a control voltage that follows VIN; that gives a value only inside PSpice, so no model_switch_ value is recorded. Use the data-sheet resistances."
- ]
+ }
 }

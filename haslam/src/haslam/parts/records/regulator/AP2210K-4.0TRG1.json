@@ -95,10 +95,10 @@
    "loc": "p. 4 thermal data"
   },
   "cout_min_uF": {
-   "typ": 2.2,
-   "cond": "the value the table is specified with; the sheet states no lower limit",
+   "min": 1.0,
+   "cond": "without a bypass capacitor; 2.2 uF with 100 pF at BYP, the largest bypass capacitor allowed",
    "src": "ds",
-   "loc": "p. 5 electrical characteristics table"
+   "loc": "p. 23 output capacitor"
   },
   "iout_max_A": {
    "min": 0.3,
@@ -124,7 +124,7 @@
    "method": "computed",
    "note": "printed as /1/6 mV; times 1/.2999"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "typ": 0.45,
    "max": 0.9,
    "cond": "output at ground",
@@ -184,6 +184,15 @@
    "cond": "frequency of psrr_dB",
    "src": "ds",
    "loc": "p. 15 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 133.0,
+   "max": 13000.0,
+   "cond": "stable at every point of the figure: COUT 1 uF, no bypass capacitor",
+   "src": "ds",
+   "loc": "p. 22 ESR vs. output current, COUT 1 uF",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
   }
  },
  "curves": {
@@ -273,6 +282,92 @@
    "loc": "p. 15 electrical characteristics table",
    "method": "table"
   },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.001009,
+     99.93
+    ],
+    [
+     0.01284,
+     95.97
+    ],
+    [
+     0.0315,
+     78.93
+    ],
+    [
+     0.03922,
+     68.54
+    ],
+    [
+     0.04939,
+     49.93
+    ],
+    [
+     0.05402,
+     45.75
+    ],
+    [
+     0.08734,
+     28.74
+    ],
+    [
+     0.1061,
+     21.94
+    ],
+    [
+     0.1203,
+     18.42
+    ],
+    [
+     0.1351,
+     15.88
+    ],
+    [
+     0.155,
+     13.88
+    ],
+    [
+     0.185,
+     12.98
+    ],
+    [
+     0.3,
+     12.98
+    ]
+   ],
+   "cond": "COUT 1 uF, no bypass capacitor",
+   "src": "ds",
+   "loc": "p. 22 ESR vs. output current, COUT 1 uF",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
+  "esr_min_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.001009,
+     0.1328
+    ],
+    [
+     0.01001,
+     0.03292
+    ],
+    [
+     0.3,
+     0.03292
+    ]
+   ],
+   "cond": "COUT 1 uF, no bypass capacitor",
+   "src": "ds",
+   "loc": "p. 22 ESR vs. output current, COUT 1 uF",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+  },
   "ground_current_table_vs_current": {
    "x": "iout_A",
    "y": "ground_current_uA",
@@ -360,8 +455,8 @@
  },
  "gaps": [
   {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
   },
   {
    "key": "psrr_vs_frequency",

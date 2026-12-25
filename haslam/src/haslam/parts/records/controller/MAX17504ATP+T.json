@@ -545,7 +545,8 @@
    "expr": "R_RT_kohm ~= 21e3/f_SW_kHz - 1.7 (RT to SGND; RT open gives 500 kHz); inverse f_SW_kHz = 21e3/(R_RT_kohm + 1.7)",
    "src": "ds",
    "loc": "p. 17 Setting the Switching Frequency (RT)",
-   "check": "EC rows: 210k -> 99.2 kHz (EC 90/100/110), 102k -> 202.5 kHz (180/200/220), 40.2k -> 501.2 kHz (475/500/525), 8.06k -> 2152 kHz (1950/2200/2450); Table 1 400 kHz -> 50.8k (table 49.9k), 1000 kHz -> 19.3k (19.1k)."
+   "check": "EC rows: 210k -> 99.2 kHz (EC 90/100/110), 102k -> 202.5 kHz (180/200/220), 40.2k -> 501.2 kHz (475/500/525), 8.06k -> 2152 kHz (1950/2200/2450); Table 1 400 kHz -> 50.8k (table 49.9k), 1000 kHz -> 19.3k (19.1k).",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R4 = R3*0.9/(VOUT - 0.9) (R3 VOUT to FB, R4 FB to SGND), i.e. VOUT = 0.9*(1 + R3/R4); R3_kohm = 216e3/(fC_kHz*COUT_uF) with fC = fSW/9 for fSW <= 500 kHz else 55 kHz",

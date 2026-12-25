@@ -107,7 +107,7 @@ PARTS = {
     package=dict(name='SMPC (TO-277A), Vishay outline',body_mm=[4.35,6.15,1.2],pins={'1':'A (anode, right lead)','2':'A (anode, left lead)','3':'K (cathode, large pad)'},
         lands_mm=[[1,1.04,2.765,1.4,1.27],[2,-1.04,2.765,1.4,1.27],[3,0,-1.04,4.8,4.72]],
         loc='p.4 Mounting Pad Layout: cathode pad 4.80 x 4.72 mm MIN, anode pads 1.40 x 1.27 mm MIN with centres 1.04 mm either side of the centre line, overall 6.80 mm; outline body 4.25-4.35 x 6.05-6.15 x 1.00-1.20 mm',
-        note='Drawn as in the data sheet: cathode up, pins 2 and 1 left and right at the bottom. Origin at the centre of the land pattern extent (6.80 mm). The sheet labels the cathode K; 3 is assigned here. Join both anode leads on the board.'),
+        note='Drawn as in the data sheet: cathode up, pins 2 and 1 left and right at the bottom. Origin at the centre of the land pattern extent (6.80 mm). The sheet labels the cathode K; 3 is assigned here. Join both anode leads on the board. body_mm lists outline maxima.'),
     rows=[('vrrm_V',dict(max=100),1,'repetitive peak reverse voltage',R+'VRRM'),
         ('if_avg_A',dict(max=8),1,'DC forward current, mounted on 30 x 30 mm pad areas, aluminium PCB; Fig. 1: 8 A to a mount temperature of 154 C, then linear to 0 at 175 C',R+'IF(AV) (1); p.3 Fig. 1'),
         ('if_free_air_A',dict(max=3.7),1,'DC forward current, free air, recommended pad area',R+'IF(AV) (2)'),

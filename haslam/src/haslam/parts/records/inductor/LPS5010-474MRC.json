@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "470 µH ±20 % shielded ferrite power inductor (LPS5010), 4.8 × 4.8 × 0.9 mm, DCR 12700 mOhm max at 25 °C, Isat 0.09/0.11/0.11 A at 10/20/30 % drop, Irms 0.11/0.15 A at 20/40 °C rise, SRF 4.5 MHz.",
+ "summary": "470 µH ±20 % shielded ferrite power inductor (LPS5010), 4.8 × 4.8 × 1.13 mm, DCR 12700 mOhm max at 25 °C, Isat 0.09/0.11/0.11 A at 10/20/30 % drop, Irms 0.11/0.15 A at 20/40 °C rise, SRF 4.5 MHz.",
  "family": "Coilcraft LPS5010, shielded, ferrite core, power inductor",
  "variants": [
   "LPS5010-474MRC (7-inch reel)",
@@ -33,7 +33,7 @@
   "body_mm": [
    4.8,
    4.8,
-   0.9
+   1.13
   ],
   "pins": {
    "1": "winding terminal",
@@ -84,7 +84,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: each pad is a bracket opening towards the centre, both inside 5.51 × 5.51 mm with cut corners; spines 3.4 mm apart, arm ends 1.52 mm apart, arms 3.4 mm apart, straight outer side 3.4 mm. lands_mm holds three rectangles for each pad computed from these; the chamfers are left out. Body 4.8 × 4.8 mm (case without terminations), height 0.9 mm nominal"
+  "loc": "mechanical drawing and Recommended Land Pattern: each pad is a bracket opening towards the centre, both inside 5.51 × 5.51 mm with cut corners; spines 3.4 mm apart, arm ends 1.52 mm apart, arms 3.4 mm apart, straight outer side 3.4 mm. lands_mm holds three rectangles for each pad computed from these; the chamfers are left out. Body 4.8 × 4.8 mm (case without terminations), height 0.9 ±0.1 mm; body_mm holds the maximum height including the terminations"
  },
  "params": {
   "inductance_uH": {
@@ -192,6 +192,26 @@
    "cond": "LPS5010 series range",
    "src": "ds",
    "loc": "Doc 536 \"Weight\""
+  },
+  "body_thickness_mm": {
+   "min": 0.8,
+   "typ": 0.9,
+   "max": 1.13,
+   "cond": "height 0.9 ±0.1 mm; the maximum adds the 0.13 mm the sheet gives for the terminations",
+   "src": "ds",
+   "loc": "Doc 536-2 (p. 2) side view"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 536-1 (p. 1) electrical table, row LPS5010-474MR_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 536-1 (p. 1) electrical table, row LPS5010-474MR_, Irms 40 °C rise; note 6"
   },
   "srf_model_MHz": {
    "typ": 4.746,

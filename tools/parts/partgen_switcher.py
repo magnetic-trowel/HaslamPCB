@@ -27,7 +27,7 @@ PEAK = dict(type='peak')
 F = {}
 F['SY8089AAAC'] = dict(file='C78988',maker='Silergy',revision='AN_SY8089/A Rev. 0.9A',printed='SY8089AAAC',family='SY8089A (SY8089A1AAC is a later 1.5 MHz part with its own sheet)',
  summary='2.7 to 5.5 V input, 2 A (3 A peak) synchronous buck, 110/80 mohm switches, 1 MHz, internal compensation, hiccup short-circuit protection, 100 % duty, SOT23-5',
- pins='EN GND LX IN FB',package=dict(name='SOT23-5',body_mm=[1.6,2.95,1.3],
+ pins='EN GND LX IN FB',package=dict(name='SOT23-5',body_mm=[2.95,1.6,1.3],
   lands_mm=[[1,-1.2,-.95,.8,.55],[2,-1.2,0.,.8,.55],[3,-1.2,.95,.8,.55],[4,1.2,.95,.8,.55],[5,1.2,-.95,.8,.55]],
   loc='p. 9 "Recommended Pad Layout": pads 0.80 x 0.55 mm, 0.95 pitch, rows 2.40 apart centre to centre; body at mid tolerance, highest height. Pins from p. 2'),
  rows='''vin_V|2|2.7//5.5|1|recommended operating conditions
@@ -145,7 +145,7 @@ ncp3170('B','1 MHz','clock_kHz|4|900/1000/1100|1|B version\nduty_max_pct|4|90//9
  [(0,12,'Figure 24',((5,94.47),(3.3,92.16),(1.8,82.33),(1.2,75.45))),(1,5,'Figure 25',((3.3,91.56),(1.8,82.6),(1.2,77.65)))])
 F['AP3441SHE-7B'] = dict(file='C2070918',maker='Diodes Incorporated',revision='DS39754 Rev. 3 - 2',printed='AP3441SHE-7B',family='AP3441 (AP3441L latches off after a short circuit or an overvoltage)',
  summary='2.7 to 5.5 V input, 3 A synchronous buck, 72/53 mohm switches, 1 MHz, pulse skipping at light load, internal compensation, hiccup, 100 % duty, power good, U-DFN2020-8',
- pins='FB PG VIN PGND NC LX EN SGND',package=dict(name='U-DFN2020-8 (Type E)',body_mm=[2.,2.,.6],
+ pins='FB PG VIN PGND NC LX EN SGND',tab=('EP','no connection inside, to the ground plane for heat'),package=dict(name='U-DFN2020-8 (Type E)',body_mm=[2.,2.,.6],
   lands_mm=[[i+1,(i-1.5 if i<4 else 5.5-i)*.5,.9 if i<4 else -.9,.35,.5] for i in range(8)]+[['EP',0,0,1.8,1.]],
   loc='p. 12 "Suggested Pad Layout": X 0.35, Y 0.5, C 0.5, X1 1.8, Y1 1.0, Y2 2.3. Pins from p. 2; the pad has no connection inside'),
  rows='''vin_V|4|2.7//5.5|1|recommended operating conditions
@@ -189,7 +189,7 @@ switch_leakage_uA|4|/0.1/10|1|VIN 18 V, EN 0
 current_limit_A|4|1.8/2.4/|1|switch current limit
 clock_kHz|4|1.1/1.4/1.7|1000|TA 25 C; 460 kHz typ in a short circuit
 duty_max_pct|4|/90/|1|VFB 0.6 V
-on_time_min_ns|4|//100|1|minimum on time
+on_time_min_ns|4|/100/|1|minimum on time
 soft_start_ms|4|/200/|0.001|internal
 en_high_V|4|1.5//|1|enabled
 en_low_V|4|//0.4|1|disabled
@@ -221,9 +221,9 @@ switch_low_side_mohm|4|/100/170|1|N-channel switch
 switch_high_side_mohm|4|/150/250|1|P-channel synchronous rectifier
 current_limit_A|4|/3/|1|RSET open or above 200 kohm; 1.5 at 100 kohm, 1 at 66 kohm; by design
 precharge_current_A|4|/500/|0.001|while VOUT + 0.5 V is below VIN
-switch_leakage_uA|4|/0.1/2|1|LX
-en_high_V|4|/1.5/|1|VIN 3.3 V; 0.8 at 0.9 V
-en_low_V|4|/0.2/|1|VIN above 1.2 V
+switch_leakage_uA|4|0.1//2|1|LX; the sheet prints 0.1 under MIN
+en_high_V|4|1.5//|1|VIN 3.3 V; 0.8 at 0.9 V
+en_low_V|4|//0.2|1|VIN above 1.2 V
 tsd_C|4|/160/|1|50 C hysteresis
 tj_max_C|3|-40//125|1|recommended operating conditions
 theta_ja_K_W|3|//180|1|MSOP-8
@@ -260,7 +260,7 @@ def record(mpn,cache):
                           uncertainty=f'read from the vector drawing through its grid, thinned to within {tol:.1%} of the frame height; reading error about 0.3 % of full scale')
     pins = {str(i+1):x for i,x in enumerate(f['pins'].split())}
     if 'tab' in f:
-        pins[f['tab'][0]] = f['tab'][1]+' (tab)'
+        pins[f['tab'][0]] = f['tab'][1]+(' (exposed pad)' if f['tab'][0]=='EP' else ' (tab)')
     package = dict(f['package'],pins=pins,src='ds')
     why = dict(f.get('gaps',{}),**({} if 'lands_mm' in package else {'package.lands_mm':RT}),spice_model=NOMODEL)
     eq = lambda t:dict(expr=t[0],src='ds',loc=t[1],check=t[2])

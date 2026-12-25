@@ -1,9 +1,11 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 import json
+import re
 import tempfile
 import unittest
 from copy import deepcopy
+from math import pi
 from pathlib import Path
 from haslam.parts import library as partlib
 
@@ -69,6 +71,30 @@ class PartLib(unittest.TestCase):
         r['ambiguities'][0]['keys'] = ['nothing_V']
         self.assertTrue(partlib.check(r))
 
+    def test_every_land_has_a_net(self):
+        r = fix(example())
+        r['package']['pins'] = {'1':'A','2':'B'}
+        self.assertEqual(partlib.check(r),[])
+        r['package']['lands_mm'].append(['EP',0,0,1,1])
+        self.assertTrue(any('land EP' in b for b in partlib.check(r)))
+        r['package']['lands_mm'][-1][0] = '1-2'
+        self.assertTrue(partlib.check(r))                                      # one land, two nets
+        r['package']['pins'] = {'1':'A','2':'A'}
+        self.assertEqual(partlib.check(r),[])
+
+    def test_what_sets_the_clock(self):
+        by = lambda expr: partlib.clock_setter(dict(equations=dict(clock_setting=dict(expr=expr))))
+        self.assertEqual([by(x) for x in ('Fixed internal oscillator; no setting pin','R_RT (kohm) = 48000/f_SW(kHz)','C_T = 4e-5*t_on','No clock: hysteretic','sent single pulses')],
+                         ['fixed','resistor','capacitor','none',None])
+        r = next(x for x in partlib.records().values() if x['class']=='controller' and x['equations'].get('clock_setting',{}).get('set_by')=='fixed')
+        r = deepcopy(r)
+        r['params'].pop('clock_range_kHz',None)
+        self.assertEqual(partlib.check(r),[])
+        r['equations']['clock_setting']['set_by'] = 'resistor'                 # then the clock of the test circuit is no clock of a board
+        self.assertTrue(any('clock_range_kHz' in b for b in partlib.check(r)))
+        del r['equations']['clock_setting']['set_by']
+        self.assertTrue(any('set_by' in b for b in partlib.check(r)))
+
     def test_records_have_their_ambiguities_written_out(self):
         for path,rec in partlib.records().items():
             with self.subTest(path.name):
@@ -96,6 +122,39 @@ class PartLib(unittest.TestCase):
         r = deepcopy(base)
         r['gaps'] = []
         self.assertEqual(sorted(partlib.missing(r)),['irms_A','isat_A','srf_MHz','temperature_max_C'])
+
+    def test_curves_state_their_gate_drive(self):
+        r = fix(example())
+        r['class'],r['polarity'] = 'mosfet','N'
+        curve = dict(r['curves']['inductance_vs_current'],x='tj_C',y='rds_on_ratio')
+        for cond,ok in (('VGS 4.5 V, ID 3 A; normalized to 25 C',True),('normalized; the figure states no VGS or ID',True),
+                        ('drives as labelled, curve 1 of 2 from the top',False)):
+            r['curves'] = {'rds_on_vs_temperature':dict(curve,cond=cond)}
+            self.assertEqual(not any('must state VGS' in p for p in partlib.check(r)),ok,cond)
+
+    def test_a_gap_names_the_related_fact(self):
+        r = fix(example())
+        r['params']['theta_jl_K_W'] = dict(typ=30,cond='',src='ds',loc='table')
+        for reason,ok in (('Not published.',False),('Only theta_jl_K_W is published.',True)):
+            r['gaps'] = [dict(key='theta_jc_K_W',reason=reason)]
+            self.assertEqual(partlib.check(r)==[],ok)
+
+    def test_conventions_of_passive_parts(self):
+        r = fix(example())
+        fact = dict(cond='',src='ds',loc='t')
+        r['params']['isat_A'] = dict(fact,typ=4.)
+        self.assertTrue(any('isat_drop_pct' in b for b in partlib.check(r)))      # the current without its criterion
+        r['params']['isat_drop_pct'] = dict(fact,typ=30)
+        self.assertEqual(partlib.check(r),[])
+        r['params']['ac_resistance_1000kHz_mohm'] = dict(fact,typ=9.)
+        self.assertTrue(any('_1MHz' in b for b in partlib.check(r)))
+        r = fix(example())
+        r['class'] = 'capacitor'
+        curve = dict(fact,x='dc_bias_V',y='capacitance_change_pct',points=[[0,0],[5,-40]],method='vendor-data')
+        r['curves'] = dict(capacitance_vs_dc_bias=curve)
+        self.assertTrue(any('capacitance_uF' in b for b in partlib.check(r)))
+        curve['y'] = 'capacitance_uF'
+        self.assertFalse(any('capacitance_uF' in b for b in partlib.check(r)))
 
     def test_stock(self):
         base = fix(example())
@@ -145,6 +204,26 @@ class PartLib(unittest.TestCase):
             self.assertRaises(ValueError,partlib.load,p)
             p.write_text('{"a": NaN}')
             self.assertRaises(ValueError,partlib.load,p)
+
+    def test_esl_agrees_with_the_self_resonance(self):
+        # Im Z/w just above resonance still holds -1/(w^2 C) and is far below the series inductance. Tantalum and polymer
+        # parts are left out: their C falls with frequency and their |Z| minimum is not the zero of Im Z.
+        def slope(name,rec,f):
+            return partlib.interpolate(rec,name,f,logx=True,logy=True)
+        checked = 0
+        for path in sorted((partlib.ROOT/'capacitor').glob('*.json')):
+            r = partlib.load(path)
+            p = r['params']
+            if 'esl_nH' not in p or re.search('tantalum|polymer|alumin',r['family']+r['summary'],re.I):
+                continue
+            srf = p.get('srf_model_MHz',p.get('srf_MHz'))['typ']*1e6
+            f = max(.3*srf,r['curves']['impedance_vs_frequency']['points'][0][0])
+            x = (slope('impedance_vs_frequency',r,f)**2-slope('esr_vs_frequency',r,f)**2)**.5*1e-3
+            c = (1-(f/srf)**2)/(2*pi*f*x)
+            with self.subTest(path.stem):
+                self.assertLess(abs(1/(2*pi*(p['esl_nH']['typ']*1e-9*c)**.5)/srf-1),.15)
+            checked += 1
+        self.assertGreater(checked,100)
 
     def test_repository_records(self):
         for path,rec in partlib.records().items():

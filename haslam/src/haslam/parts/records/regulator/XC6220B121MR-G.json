@@ -103,7 +103,7 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.18,
    "cond": "output at ground",
    "src": "ds",
@@ -121,12 +121,6 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
   },
-  "cout_min_uF": {
-   "min": 4.7,
-   "cond": "the smallest output capacitor the sheet tests with; it states no lower limit",
-   "src": "ds",
-   "loc": "p. 13 electrical characteristics table"
-  },
   "vout_V": {
    "min": 1.18,
    "typ": 1.2,
@@ -134,6 +128,19 @@
    "cond": "high-speed mode",
    "src": "ds",
    "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_300mA_mV": {
+   "typ": 150.0,
+   "max": 215.0,
+   "cond": "0.3 A, the only current with a typical value",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 47.0,
+   "cond": "recommended with 10 uF at the input; 22 uF with 22 uF there, 47 uF with 4.7 uF",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
   },
   "psrr_dB": {
    "typ": 50.0,
@@ -148,17 +155,36 @@
    "loc": "p. 6 electrical characteristics table"
   },
   "dropout_mV": {
-   "typ": 150.0,
-   "max": 215.0,
-   "cond": "typ and max of the voltage chart",
+   "max": 460.0,
+   "cond": "voltage chart",
    "src": "ds",
    "loc": "p. 7 electrical characteristics table"
   },
   "dropout_at_A": {
-   "typ": 0.3,
+   "typ": 1.0,
    "cond": "load current of dropout_mV",
    "src": "ds",
    "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.3,
+     215.0
+    ],
+    [
+     1.0,
+     460.0
+    ]
+   ],
+   "cond": "voltage chart",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
   }
  },
  "notes": [
@@ -179,7 +205,7 @@
  "gaps": [
   {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet states no limit; it calls the output stable with low-ESR capacitors (p. 9)"
   },
   {
    "key": "tj_max_C",

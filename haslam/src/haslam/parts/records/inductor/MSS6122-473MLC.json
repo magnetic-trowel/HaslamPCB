@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "47 µH ±20 % shielded ferrite power inductor (MSS6122), 6.1 × 6.1 × 1.85 mm, DCR 680 mOhm max at 25 °C, Isat 0.47/0.55/0.6 A at 10/20/30 % drop, Irms 0.63/0.9 A at 20/40 °C rise, SRF 18 MHz; AEC-Q200.",
+ "summary": "47 µH ±20 % shielded ferrite power inductor (MSS6122), 6.1 × 6.1 × 2.2 mm, DCR 680 mOhm max at 25 °C, Isat 0.47/0.55/0.6 A at 10/20/30 % drop, Irms 0.63/0.9 A at 20/40 °C rise, SRF 18 MHz; AEC-Q200.",
  "family": "Coilcraft MSS6122, shielded, ferrite core, power inductor",
  "variants": [
   "MSS6122-473MLC (7-inch reel)",
@@ -33,7 +33,7 @@
   "body_mm": [
    6.1,
    6.1,
-   1.85
+   2.2
   ],
   "pins": {
    "1": "winding terminal",
@@ -84,7 +84,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: two 6.0 × 2.0 mm strips at the ends of a 6.0 mm square with a 4.85 mm circle cut out (drawn one above the other; this record puts the terminal axis on x). lands_mm holds three rectangles for each pad inside the copper, computed from these numbers. Body 6.1 × 6.1 mm (case without terminations), height 1.85 mm nominal"
+  "loc": "mechanical drawing and Recommended Land Pattern: two 6.0 × 2.0 mm strips at the ends of a 6.0 mm square with a 4.85 mm circle cut out (drawn one above the other; this record puts the terminal axis on x). lands_mm holds three rectangles for each pad inside the copper, computed from these numbers. Body 6.1 × 6.1 mm (case without terminations), height 1.85 +0.35/-0.15 mm; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -185,6 +185,26 @@
    "cond": "component; tape and reel -40 to +80 °C",
    "src": "ds",
    "loc": "Doc 640-1 (p. 1) \"Storage temperature\""
+  },
+  "body_thickness_mm": {
+   "min": 1.7,
+   "typ": 1.85,
+   "max": 2.2,
+   "cond": "height 1.85 +0.35/-0.15 mm",
+   "src": "ds",
+   "loc": "Doc 640-2 (p. 2) side view"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 640-1 (p. 1) electrical table, row MSS6122-473ML_, Isat 30 % drop; note 4"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 640-1 (p. 1) electrical table, row MSS6122-473ML_, Irms 40 °C rise; note 5"
   },
   "srf_model_MHz": {
    "typ": 19.72,

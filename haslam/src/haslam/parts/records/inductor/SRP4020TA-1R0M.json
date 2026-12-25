@@ -4,7 +4,7 @@
  "manufacturer": "Bourns",
  "class": "inductor",
  "status": "research record",
- "summary": "1 µH ±20 % shielded carbonyl-powder molded power inductor (SRP4020TA), 4.45 × 4.06 × 1.8 mm, DCR 22/27 mΩ typ/max at 25 °C, Isat 8.5 A at 20 % drop, Irms 5 A at 40 °C rise, SRF 65 MHz typ; L against current and temperature rise from the sheet's figure.",
+ "summary": "1 µH ±20 % shielded carbonyl-powder molded power inductor (SRP4020TA), 4.45 × 4.06 × 2 mm, DCR 22/27 mΩ typ/max at 25 °C, Isat 8.5 A at 20 % drop, Irms 5 A at 40 °C rise, SRF 65 MHz typ; L against current and temperature rise from the sheet's figure.",
  "family": "Bourns SRP4020TA, shielded carbonyl-powder molded, power inductor",
  "variants": [
   "SRP4020TA-1R0M (only orderable form)"
@@ -24,7 +24,7 @@
   "body_mm": [
    4.45,
    4.06,
-   1.8
+   2.0
   ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Recommended Layout: two 1.5 × 2.4 mm pads, 5.2 mm overall, 2.2 mm gap between inner edges (centres 3.7 mm apart; the 2.2 dimension's extension lines sit on the pads' inner edges); Product Dimensions (Lead Frame Terminal): 4.45 ±0.25 mm along the terminal axis × 4.06 ±0.25 mm, height 1.8 ±0.2 mm, terminals 2.0 ±0.2 mm wide, 0.76 ±0.3 mm on the bottom"
+  "loc": "p. 1 Recommended Layout: two 1.5 × 2.4 mm pads, 5.2 mm overall, 2.2 mm gap between inner edges (centres 3.7 mm apart; the 2.2 dimension's extension lines sit on the pads' inner edges); Product Dimensions (Lead Frame Terminal): 4.45 ±0.25 mm along the terminal axis × 4.06 ±0.25 mm, height 1.8 ±0.2 mm, terminals 2.0 ±0.2 mm wide, 0.76 ±0.3 mm on the bottom; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -131,6 +131,26 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "body_thickness_mm": {
+   "min": 1.6,
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "height 1.8 ±0.2 mm",
+   "src": "ds",
+   "loc": "p. 1 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-1R0M, Isat (A) column; General Specifications"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRP4020TA-1R0M, Irms (A) column; General Specifications"
   }
  },
  "curves": {

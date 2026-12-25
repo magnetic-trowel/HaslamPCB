@@ -87,7 +87,7 @@
    "method": "computed",
    "note": "printed as /8/40 mV; times 1/.2999"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 0.4,
    "typ": 0.63,
    "max": 0.9,
@@ -109,10 +109,10 @@
    "loc": "p. 5 thermal data"
   },
   "cout_min_uF": {
-   "typ": 1.0,
-   "cond": "the value the table is specified with; the sheet states no lower limit",
+   "min": 1.0,
+   "cond": "required for stability, low-ESR ceramic",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics table"
+   "loc": "p. 10 output capacitor"
   },
   "en_high_V": {
    "min": 1.2,
@@ -288,8 +288,12 @@
  },
  "gaps": [
   {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet states no limit; it is designed for low-ESR ceramic capacitors and says that a high resistance may cause oscillation (p. 10)"
   },
   {
    "key": "psrr_vs_frequency",

@@ -187,20 +187,20 @@
    "loc": "p. 4 electrical characteristics"
   },
   "switch_leakage_uA": {
-   "typ": 0.1,
+   "min": 0.1,
    "max": 2.0,
-   "cond": "LX",
+   "cond": "LX; the sheet prints 0.1 under MIN",
    "src": "ds",
    "loc": "p. 4 electrical characteristics"
   },
   "en_high_V": {
-   "typ": 1.5,
+   "min": 1.5,
    "cond": "VIN 3.3 V; 0.8 at 0.9 V",
    "src": "ds",
    "loc": "p. 4 electrical characteristics"
   },
   "en_low_V": {
-   "typ": 0.2,
+   "max": 0.2,
    "cond": "VIN above 1.2 V",
    "src": "ds",
    "loc": "p. 4 electrical characteristics"
@@ -336,7 +336,8 @@
    "expr": "f_SW = 1 MHz fixed",
    "src": "ds",
    "loc": "p. 4 oscillator frequency",
-   "check": "0.8 to 1.2 MHz."
+   "check": "0.8 to 1.2 MHz.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",

@@ -4,7 +4,7 @@
  "manufacturer": "Bourns",
  "class": "inductor",
  "status": "research record",
- "summary": "330 µH ±10 % shielded ferrite drum power inductor (SRR1260), 12.5 × 12.5 × 6 mm, DCR max 580 mΩ, Isat 1.1 A at 25 % drop, Irms 1.15 A at 40 °C rise; core loss against ripple from the sheet's figure and K-factor.",
+ "summary": "330 µH ±10 % shielded ferrite drum power inductor (SRR1260), 12.5 × 12.5 × 6.5 mm, DCR max 580 mΩ, Isat 1.1 A at 25 % drop, Irms 1.15 A at 40 °C rise; core loss against ripple from the sheet's figure and K-factor.",
  "family": "Bourns SRR1260, shielded ferrite drum, power inductor",
  "variants": [
   "SRR1260-331K (only orderable form)"
@@ -24,7 +24,7 @@
   "body_mm": [
    12.5,
    12.5,
-   6.0
+   6.5
   ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Product Dimensions: 12.5 ±0.3 × 12.5 ±0.3 mm, height 6.0 ±0.5 mm (body_mm holds nominal values); p. 2 Recommended Layout: two 2.9 × 5.4 mm (ref.) pads, 6.8 mm (ref.) gap (centres 9.7 mm apart)"
+  "loc": "p. 1 Product Dimensions: 12.5 ±0.3 × 12.5 ±0.3 mm, height 6.0 ±0.5 mm (body_mm: length and width nominal, height maximum); p. 2 Recommended Layout: two 2.9 × 5.4 mm (ref.) pads, 6.8 mm (ref.) gap (centres 9.7 mm apart)"
  },
  "params": {
   "inductance_uH": {
@@ -136,6 +136,26 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "body_thickness_mm": {
+   "min": 5.5,
+   "typ": 6.0,
+   "max": 6.5,
+   "cond": "height 6 ±0.5 mm",
+   "src": "ds",
+   "loc": "p. 1 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 25,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-331K, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRR1260-331K, Irms column"
   }
  },
  "curves": {
@@ -157,7 +177,7 @@
    "loc": "p. 1 Electrical Specifications table, row SRR1260-331K, Isat column; General Specifications",
    "method": "table"
   },
-  "core_loss_1000kHz_vs_ripple": {
+  "core_loss_1MHz_vs_ripple": {
    "x": "ripple_pp_A",
    "y": "core_loss_mW",
    "points": [
@@ -981,7 +1001,7 @@
   "method": "fit",
   "src": "ds",
   "loc": "p. 2 \"Core Loss vs. Flux Density\" and p. 1 K-Factor 8",
-  "note": "Large-signal core loss: least squares on ln P of P_mW = 0.000722*(f/1 MHz)**1.393*(Bp-p/1 gauss)**2.394 to the seven curves from 100 gauss up; the fit is -21% to +29% from the curves, rms 10%; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2640 gauss per A. Below 100 gauss use the curves (curves.core_loss_*kHz_vs_ripple). Copper loss is not in it: add I_rms**2 times dcr_mohm; the sheet has no AC resistance, so winding loss at the ripple frequency is a gap."
+  "note": "Large-signal core loss: least squares on ln P of P_mW = 0.000722*(f/1 MHz)**1.393*(Bp-p/1 gauss)**2.394 to the seven curves from 100 gauss up; the fit is -21% to +29% from the curves, rms 10%; flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: 2640 gauss per A. Below 100 gauss use the curves (curves.core_loss_*_vs_ripple). Copper loss is not in it: add I_rms**2 times dcr_mohm; the sheet has no AC resistance, so winding loss at the ripple frequency is a gap."
  },
  "ambiguities": [
   {

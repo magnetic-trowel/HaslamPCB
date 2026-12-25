@@ -713,7 +713,8 @@
    "expr": "f_SW = 500 kHz internally fixed (no RT pin, no sync input); MCP1640B runs PWM only and skips pulses at light load (Figure 2-12)",
    "src": "ds",
    "loc": "Sections 4.1.2, 4.2.2; DC Characteristics fSW",
-   "check": "DC table 425/500/575 kHz; Figure 2-11 anchors 505.6 kHz at 0 C, 500.1 kHz at 25 C, 484.5 kHz at 90 C"
+   "check": "DC table 425/500/575 kHz; Figure 2-11 anchors 505.6 kHz at 0 C, 500.1 kHz at 25 C, 484.5 kHz at 90 C",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R_TOP = R_BOT*(V_OUT/V_FB - 1), V_FB = 1.21 V (R_TOP from VOUT to VFB, R_BOT from VFB to GND); a ~100 pF capacitor across R_TOP adds a zero that reduces spikes",

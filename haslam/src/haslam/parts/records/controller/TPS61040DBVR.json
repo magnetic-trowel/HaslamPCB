@@ -267,8 +267,8 @@
   },
   "inductor_uH": {
    "min": 2.2,
-   "max": 10,
-   "cond": "recommended range",
+   "typ": 10,
+   "cond": "recommended range; 10 is printed under NOM, no maximum",
    "src": "ds",
    "loc": "5.3 Recommended Operating Conditions"
   },
@@ -492,7 +492,8 @@
    "expr": "PFM, no clock: f_S(max) = V_IN(min)*(V_OUT - V_IN)/(I_P*L*V_OUT); f_S(I_load) = 2*I_load*(V_OUT - V_IN + V_d)/(I_P^2*L), V_d ~ 0.3 V; I_P = I_LIM + V_IN/L*100 ns; keep f_S <= 1 MHz",
    "src": "ds",
    "loc": "7.2.2.1 Equations 1-3; 5.3",
-   "check": "VIN 1.8 V, VOUT 18 V, L 10 uH: I_P 0.418 A, f_S(max) 388 kHz, f_S at 10 mA 189 kHz (computed)."
+   "check": "VIN 1.8 V, VOUT 18 V, L 10 uH: I_P 0.418 A, f_S(max) 388 kHz, f_S at 10 mA 189 kHz (computed).",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 1.233 V*(1 + R1/R2); R2 <= 200 kohm, R1 <= 2.2 Mohm for battery use",

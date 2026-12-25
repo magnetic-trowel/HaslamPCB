@@ -261,7 +261,8 @@
    "expr": "Fixed by the version letter: B 1 MHz, C 2.1 MHz. The clock slows down when the on or off time would go below its minimum",
    "src": "ds",
    "loc": "p. 7 oscillator",
-   "check": "2100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 131 ns without the switch and diode drops (computed)"
+   "check": "2100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 131 ns without the switch and diode drops (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = V_REF*(1 + RFBT/RFBB) (RFBT from the output to FB, RFBB from FB to ground)",
@@ -290,8 +291,8 @@
  "package": {
   "name": "VQFN-HR-12 (RNX0012B)",
   "body_mm": [
-   2,
    3,
+   2,
    0.9
   ],
   "pins": {

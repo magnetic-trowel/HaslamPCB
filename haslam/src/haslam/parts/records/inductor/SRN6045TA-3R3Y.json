@@ -4,7 +4,7 @@
  "manufacturer": "Bourns",
  "class": "inductor",
  "status": "research record",
- "summary": "3.3 µH ±30 % semi-shielded ferrite drum power inductor (SRN6045TA), 6 × 6 × 4.2 mm, DCR 21 mΩ ±20 % at 25 °C, Isat 7.8 A at 30 % drop, Irms 5 A at 40 °C rise, SRF 45 MHz typ; L against current from the sheet's figure.",
+ "summary": "3.3 µH ±30 % semi-shielded ferrite drum power inductor (SRN6045TA), 6 × 6 × 4.5 mm, DCR 21 mΩ ±20 % at 25 °C, Isat 7.8 A at 30 % drop, Irms 5 A at 40 °C rise, SRF 45 MHz typ; L against current from the sheet's figure.",
  "family": "Bourns SRN6045TA, semi-shielded ferrite drum, power inductor",
  "variants": [
   "SRN6045TA-3R3Y (only orderable form)"
@@ -24,7 +24,7 @@
   "body_mm": [
    6.0,
    6.0,
-   4.2
+   4.5
   ],
   "pins": {
    "1": "winding terminal (the part is not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Recommended Layout: two 5.1 × 1.8 mm pads, 6.5 mm overall (centres 4.7 mm apart, 2.9 mm gap), rotated so the terminal axis is x; Product Dimensions: 6.0 ±0.3 × 6.0 ±0.3 mm, height 4.2 ±0.3 mm, terminals 4.8 ±0.3 mm wide × 1.9 ±0.3 mm deep"
+  "loc": "p. 1 Recommended Layout: two 5.1 × 1.8 mm pads, 6.5 mm overall (centres 4.7 mm apart, 2.9 mm gap), rotated so the terminal axis is x; Product Dimensions: 6.0 ±0.3 × 6.0 ±0.3 mm, height 4.2 ±0.3 mm, terminals 4.8 ±0.3 mm wide × 1.9 ±0.3 mm deep; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -133,6 +133,26 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "body_thickness_mm": {
+   "min": 3.9,
+   "typ": 4.2,
+   "max": 4.5,
+   "cond": "height 4.2 ±0.3 mm",
+   "src": "ds",
+   "loc": "p. 1 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-3R3Y, Isat (A) Typ. column; General Specifications"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications @ 25 °C table, row SRN6045TA-3R3Y, Irms (A) Typ. column; General Specifications"
   }
  },
  "curves": {

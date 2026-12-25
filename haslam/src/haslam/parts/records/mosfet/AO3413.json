@@ -80,7 +80,7 @@
   },
   "id_A": {
    "max": 3.0,
-   "cond": "continuous, TA 25 C, RthJA for t <= 10 s",
+   "cond": "continuous, TA 25 C",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -98,7 +98,7 @@
   },
   "pd_W": {
    "max": 1.4,
-   "cond": "TA 25 C, RthJA for t <= 10 s",
+   "cond": "TA 25 C",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -329,33 +329,6 @@
      1.0
     ],
     [
-     53.12,
-     1.115
-    ],
-    [
-     121.9,
-     1.379
-    ],
-    [
-     150.0,
-     1.496
-    ]
-   ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     24.99,
-     1.0
-    ],
-    [
      49.99,
      1.1
     ],
@@ -368,7 +341,61 @@
      1.463
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4.5 V, ID 3 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_2V5": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     24.99,
+     1.0
+    ],
+    [
+     53.12,
+     1.115
+    ],
+    [
+     121.9,
+     1.379
+    ],
+    [
+     150.0,
+     1.496
+    ]
+   ],
+   "cond": "VGS 2.5 V, ID 2.6 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_1V8": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     24.99,
+     1.0
+    ],
+    [
+     49.99,
+     1.095
+    ],
+    [
+     121.9,
+     1.353
+    ],
+    [
+     150.0,
+     1.461
+    ]
+   ],
+   "cond": "VGS 1.8 V, ID 1 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",

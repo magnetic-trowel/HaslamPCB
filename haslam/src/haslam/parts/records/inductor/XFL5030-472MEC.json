@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "4.7 µH ±20 % shielded composite-core power inductor (XFL5030), 5.28 × 5.48 × 3.1 mm, DCR 18.5/22 mOhm typ/max at 25 °C, Isat 2.5/3.1/3.3 A at 10/20/30 % drop, Irms 6.2/8.7 A at 20/40 °C rise, SRF 24.5 MHz; 20 V; AEC-Q200.",
+ "summary": "4.7 µH ±20 % shielded composite-core power inductor (XFL5030), 5.48 × 5.28 × 3.1 mm, DCR 18.5/22 mOhm typ/max at 25 °C, Isat 2.5/3.1/3.3 A at 10/20/30 % drop, Irms 6.2/8.7 A at 20/40 °C rise, SRF 24.5 MHz; 20 V; AEC-Q200.",
  "family": "Coilcraft XFL5030, shielded, composite core, power inductor",
  "variants": [
   "XFL5030-472MEC (7-inch reel)",
@@ -21,10 +21,10 @@
   }
  ],
  "package": {
-  "name": "5030 (5.28 x 5.48 mm, XFL5030)",
+  "name": "5030 (5.48 x 5.28 mm, XFL5030)",
   "body_mm": [
-   5.28,
    5.48,
+   5.28,
    3.1
   ],
   "pins": {
@@ -48,7 +48,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.18 × 4.7 mm, 3.31 mm centre to centre; body 5.28 mm along the terminal axis × 5.48 mm (nominal), height 3.1 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.18 × 4.7 mm, 3.31 mm centre to centre; body 5.28 mm along the terminal axis × 5.48 mm (nominal), height 3.1 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -163,6 +163,18 @@
    "cond": "XFL5030 series range",
    "src": "ds",
    "loc": "Doc 791 \"Weight\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 791-1 (p. 1) electrical table, row XFL5030-472ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 791-1 (p. 1) electrical table, row XFL5030-472ME_, Irms 40 °C rise; note 6"
   },
   "inductance_zero_current_figure_uH": {
    "typ": 4.641,

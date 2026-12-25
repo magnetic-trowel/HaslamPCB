@@ -110,7 +110,7 @@
   },
   "pdsm_W": {
    "max": 2.5,
-   "cond": "TA 25 C, RthJA for t <= 10 s",
+   "cond": "TA 25 C",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -120,15 +120,15 @@
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
-  "ias_A": {
+  "iar_A": {
    "max": 12.0,
-   "cond": "L 0.1 mH, TJ 25 C before the pulse",
+   "cond": "repetitive, L 0.1 mH, TJ 25 C before the pulse",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
-  "eas_J": {
+  "ear_J": {
    "max": 0.023,
-   "cond": "L 0.1 mH, TJ 25 C before the pulse",
+   "cond": "repetitive, L 0.1 mH, TJ 25 C before the pulse",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -351,33 +351,6 @@
     ],
     [
      104.5,
-     1.511
-    ],
-    [
-     117.7,
-     1.604
-    ],
-    [
-     150.0,
-     1.848
-    ]
-   ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 1 of 2 from the top (the sheet labels them by gate voltage)",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
-  },
-  "rds_on_vs_temperature_2": {
-   "x": "temperature_C",
-   "y": "rds_on_normalized_ratio",
-   "points": [
-    [
-     25.0,
-     1.0
-    ],
-    [
-     104.5,
      1.482
     ],
     [
@@ -389,7 +362,34 @@
      1.79
     ]
    ],
-   "cond": "drives as labelled in the figure; normalized to 25 C, curve 2 of 2 from the top (the sheet labels them by gate voltage)",
+   "cond": "VGS 4.5 V, ID 8 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     25.0,
+     1.0
+    ],
+    [
+     104.5,
+     1.511
+    ],
+    [
+     117.7,
+     1.604
+    ],
+    [
+     150.0,
+     1.848
+    ]
+   ],
+   "cond": "VGS 10 V, ID 12 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
@@ -574,6 +574,10 @@
     [
      11.88,
      48.64
+    ],
+    [
+     17.25,
+     43.86
     ],
     [
      30.0,

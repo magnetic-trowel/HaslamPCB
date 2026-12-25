@@ -149,7 +149,7 @@
    "typ": 2.2,
    "cond": "the value the table is specified with; the sheet states no lower limit",
    "src": "ds",
-   "loc": "p. 5 electrical characteristics table"
+   "loc": "p. 5 output capacitor"
   },
   "theta_ja_K_W": {
    "typ": 165.0,
@@ -277,6 +277,24 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
    "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     60.0
+    ],
+    [
+     1000.0,
+     60.0
+    ]
+   ],
+   "cond": "0.5 Vpp ripple, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
   }
  },
  "notes": [
@@ -287,23 +305,21 @@
   "pins": {
    "1": "GND",
    "2": "IN",
-   "3": "OUT"
+   "3": "OUT",
+   "TAB": "IN"
   },
   "src": "ds",
-  "loc": "p. 3"
+  "loc": "p. 3",
+  "note": "the tab is one piece with the middle lead"
  },
  "gaps": [
   {
    "key": "current_limit_A",
-   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+   "reason": "the sheet gives no current limit; iout_max_A is the current at which the output has fallen by 2 %"
   },
   {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
-  },
-  {
-   "key": "psrr_vs_frequency",
-   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+   "reason": "the sheet states no limit; it says only that ceramic capacitors can be used"
   },
   {
    "key": "package.lands_mm",

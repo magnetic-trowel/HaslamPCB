@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Shape and Dimensions, type 12060: B 13.8 max (length along the terminals) × A 12.6 ±0.2 mm, C 6 max (height); body_mm holds A nominal, B maximum and C maximum; Recommended Pattern: A 5.5 (pad length across the terminal axis) × C 4 (pad width) mm, B 10.5 mm read as the pad centre distance from the drawing"
+  "loc": "p. 1 Shape and Dimensions, type 12060: B 13.8 max (length along the terminals) × A 12.6 ±0.2 mm, C 6 max (height); body_mm holds A nominal, B maximum and the maximum height; Recommended Pattern: A 5.5 (pad length across the terminal axis) × C 4 (pad width) mm, B 10.5 mm read as the pad centre distance from the drawing"
  },
  "params": {
   "inductance_uH": {
@@ -117,6 +117,18 @@
    "cond": "absolute maximum voltage, DC",
    "src": "ds",
    "loc": "table notes, \"Absolute maximum voltage 30VDC\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 22 electrical table of MHCC12060, row MHCC12060-150M-R7A, Isat (A) Typ. column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 22 electrical table of MHCC12060, row MHCC12060-150M-R7A, Irms (A) Typ. column"
   }
  },
  "curves": {
@@ -197,6 +209,10 @@
     [
      4.001,
      14.9
+    ],
+    [
+     5.004,
+     22.0
     ],
     [
      6.002,

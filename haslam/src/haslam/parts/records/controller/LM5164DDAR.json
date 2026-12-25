@@ -50,8 +50,8 @@
  "package": {
   "name": "DDA0008B (HSOIC-8 PowerPAD, 1.7 mm max)",
   "body_mm": [
-   3.9,
    4.9,
+   3.9,
    1.7
   ],
   "pins": {
@@ -251,13 +251,13 @@
    "loc": "5.5 Electrical Characteristics, p. 5"
   },
   "en_standby_rising_V": {
-   "typ": 1.1,
+   "max": 1.1,
    "cond": "shutdown threshold, rising",
    "src": "ds",
    "loc": "5.5 Electrical Characteristics, p. 5"
   },
   "en_standby_falling_V": {
-   "typ": 0.45,
+   "min": 0.45,
    "cond": "shutdown threshold, falling",
    "src": "ds",
    "loc": "5.5 Electrical Characteristics, p. 5"
@@ -1748,7 +1748,8 @@
    "expr": "RRON(kohm) = V_OUT(V)*2500/f_SW(kHz) (Eq. 12); t_ON(us) = RRON(kohm)/(V_IN(V)*2.5) (Eq. 11). CCM only",
    "src": "ds",
    "loc": "6.3.1 Equation 1; 6.3.5 Equations 11-12",
-   "check": "V_OUT 12 V, RRON 100 k: 300 kHz (data sheet example); 75 k at 6 V: 5.0 us (EC 5000 ns); 25 k at 12 V: 833 ns (EC 830 ns)"
+   "check": "V_OUT 12 V, RRON 100 k: 300 kHz (data sheet example); 75 k at 6 V: 5.0 us (EC 5000 ns); 25 k at 12 V: 833 ns (EC 830 ns)",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "RFB2 = RFB1*1.2 V/(V_OUT - 1.2 V) (Eq. 10)",
@@ -1799,6 +1800,10 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the data sheet prints only the upper end, 1 MHz (5.3)"
   }
  ],
  "ambiguities": [

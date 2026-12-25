@@ -31,11 +31,13 @@ One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>
 | `curves{name}` | `x`, `y` as `quantity_unit`, `points`, `cond`, `method`, `src`, `loc`; `uncertainty` is required when `method` is `digitized` |
 | `equations{name}` | setting formula as text, `src`, `loc`, and a worked `check` |
 | `loss_model` | inductor core-loss fit: `expr`, `coefficients`, `valid` range, `method`, `src`, `loc` |
-| `package` | `name`, `body_mm` [L, W, H], `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
+| `package` | `name`, `body_mm` [L, W, H] (L the longer side of the moulded body, without leads), `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
 | `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed |
-| `gaps[]` | `{key, reason}` for every required fact that could not be sourced |
+| `gaps[]` | `{key, reason}` for every required fact that could not be sourced; where the record holds the fact under a related key (`theta_jl_K_W` for `theta_jc_K_W`, `t_off_ns` for `storage_time_ns`, `cib_vs_veb` for `cib_pF`) the reason names that key, or `library.check` refuses it |
 | `ambiguities[]` | `{kind, keys, says, used}`: where the sources do not agree or a value can be misread ([ambiguities](#ambiguities)) |
 | `notes` | modelling caveats |
+
+The `cond` of every MOSFET `rds_on_vs_temperature*` curve states its VGS and ID, or that the figure states no VGS; `library.check` refuses it otherwise.
 
 ### Ambiguities
 
@@ -51,9 +53,19 @@ Read `ambiguities` before using a value it names. `keys` are the params, curves 
 
 `library.annotate(record)` writes the first three from the record's own params and notes; `library.write` (used by every generator) calls it. `library.check` refuses a `model_` value outside the data sheet without an entry.
 
-Land orientation check: top-view pin numbers run counterclockwise, so the signed area of the numbered land centres taken in pin order is negative in y-down coordinates. A positive area means the record was written y up (or mirrored). Pins of equal function (two anode leads) make the test meaningless.
+Land orientation check: top-view pin numbers run counterclockwise, so the signed area of the numbered land centres taken in pin order is negative in y-down coordinates. A positive area means the record was written y up (or mirrored), or a package that really is numbered clockwise (TPS61230A, RNS0007A): the drawing decides, never the rule. Pins of equal function (two anode leads) make the test meaningless.
 
-Units: the name of every quantity ends in a unit token from `library.UNITS` (`dcr_mohm`, `theta_ja_K_W`, `inductance_uH`, `esr_mohm`, `frequency_Hz`).
+Units: the name of every quantity ends in a unit token from `library.UNITS` (`dcr_mohm`, `theta_ja_K_W`, `inductance_uH`, `esr_mohm`, `frequency_Hz`). A frequency inside a name is in kHz below 1 MHz and in MHz from there: `esr_500kHz_mohm`, `esr_1MHz_mohm`, never `_1000kHz`; the checker refuses the other spelling.
+
+### Passive parts and diodes
+
+| Fact | Convention |
+|---|---|
+| `isat_A`, `irms_A`, `isat_rated_A`, `irms_rated_A` | makers rate at different inductance drops and temperature rises. The criterion stands beside each: `isat_drop_pct`, `irms_rise_K`, `isat_rated_drop_pct`, `irms_rated_rise_K` (`typ`). The checker demands it; compare ratings only at equal criteria |
+| `irms_ambient_max_C`, `irms_105C_A`, `irms_125C_A` | where the sheet derates by ambient temperature: up to where `irms_A` holds, and the rating above it |
+| `capacitance_vs_dc_bias` and its variants | always `capacitance_uF`, checked; `note` says when the maker prints percent or a fraction. `capacitance_vs_temperature` still has three units: read its `y` |
+| `esl_nH`, `esl_100MHz_nH` | series inductance with the reactance of the capacitance taken out: from 1.2 to 2 times the self-resonant frequency, and at 100 MHz (smaller in large ceramic parts). `tools/parts/capesl.py` computes both; the tests compare every record with it |
+| `body_mm` | the height is the maximum for inductors and diodes, also where length and width are nominal; `loc` or `note` says which. `body_thickness_mm` holds minimum, nominal and maximum where the sheet gives a tolerance. Capacitors still hold the nominal height in `body_mm`: take the maximum from `body_thickness_mm` |
 
 Curve methods:
 
@@ -72,7 +84,7 @@ Curve methods:
 | Class | Required facts |
 |---|---|
 | controller | `vin_V`, `clock_kHz`, `reference_V`, `current_limit_A`, `on_time_min_ns`, `quiescent_uA`, `tj_max_C`, `theta_ja_K_W`, `equations.clock_setting`, `equations.output_setting` |
-| regulator | `vin_V`, `vout_V`, `iout_max_A`, `dropout_mV` (with `dropout_at_A`), `quiescent_uA`, `current_limit_A`, `line_regulation_mV_V`, `load_regulation_mV_A`, `psrr_dB` (with `psrr_at_Hz`), `cout_min_uF`, `cout_esr_mohm`, `tj_max_C`, `theta_ja_K_W`, `dropout_vs_current`, `ground_current_vs_current`, `psrr_vs_frequency`; `equations.output_setting` when the record has a `reference_V` or `set_current_uA` |
+| regulator | `vin_V`, `vout_V`, `iout_max_A`, `dropout_mV` (with `dropout_at_A`), `quiescent_uA`, `current_limit_A`, `line_regulation_mV_V`, `load_regulation_mV_A`, `psrr_dB` (with `psrr_at_Hz`), `cout_min_uF`, `cout_esr_mohm`, `tj_max_C`, `theta_ja_K_W`, `dropout_vs_current`, `ground_current_vs_current`, `psrr_vs_frequency`; `equations.output_setting` when the record has a `reference_V` or `set_current_uA`. `current_limit_A` is the limit while the output is still up; a value measured with the output at ground is `current_short_A`, never the limit. `cout_min_uF` holds as `min` only what the sheet demands (a mere test value is `typ`), `cout_esr_mohm` the allowed series resistance of the output capacitor in milliohms; where the sheet draws the stable region, its borders are the curves `esr_min_vs_current`, `esr_max_vs_current`, `esr_min_vs_cout`, `esr_max_vs_cout` (`esr_ohm`) and `cout_min_vs_esr` |
 | inductor | `inductance_uH`, `dcr_mohm`, `isat_A`, `irms_A`, `srf_MHz`, `temperature_max_C`, `inductance_vs_current`, `loss_model` |
 | capacitor | `capacitance_uF`, `rated_V`, `temperature_max_C`, `esl_nH`, `capacitance_vs_dc_bias`, `esr_vs_frequency`, `impedance_vs_frequency`, `capacitance_vs_temperature` |
 | mosfet | `vds_max_V`, `vgs_max_V`, `vgs_th_V`, `rds_on_mohm`, `qg_nC`, `qgs_nC`, `qgd_nC`, `qoss_nC`, `qrr_nC`, `rg_ohm`, `body_diode_vf_V`, `tj_max_C`, `theta_jc_K_W`, `rds_on_vs_temperature`, `capacitance_vs_vds` |
@@ -85,6 +97,12 @@ Curve methods:
 | load_switch | `channels_count`, `vin_V`, `vin_abs_max_V`, `iout_max_A`, `rds_on_mohm` (at 25 C and `vin_at_V`; of one path in a multiplexer), `quiescent_uA`, `shutdown_uA`, `current_limit_A`, `rise_time_us`, `discharge_ohm`, `reverse_leakage_uA` (switch off, output above the input), `tj_max_C`, `theta_ja_K_W`, curves `rds_on_vs_vin`, `rds_on_vs_temperature`; `equations.current_limit_setting` and `equations.rise_time_setting` when a pin sets them |
 | reference | `reference_V` and `tolerance_pct` (at 25 C), `tempco_ppm_C` or `reference_deviation_mV`, `load_capacitance_uF` (stable range), `tj_max_C`, `theta_ja_K_W`, curve `reference_vs_temperature`; shunt: `cathode_min_mA`, `cathode_max_mA`, `dynamic_impedance_ohm`, curve `impedance_vs_frequency`; adjustable shunt besides: `cathode_max_V`, `reference_input_uA`, `reference_vs_cathode_mV_V` (printed negative: `min` is the largest magnitude), curves `gain_vs_frequency`, `phase_vs_frequency`, `equations.output_setting`; series: `vin_V`, `dropout_mV`, `quiescent_uA`, `iout_max_mA`, `line_regulation_ppm_V`, `load_regulation_ppm_mA`, `noise_uV`. Curves `stable_current_vs_load_vka*` give the cathode current above which a load capacitor is stable, by cathode voltage |
 | optocoupler | `channels_count`, `input_vf_V`, `input_abs_max_mA`, `isolation_kV` (rms, one minute), `isolation_capacitance_pF`, `creepage_mm`, `ambient_max_C`; transistor output: `ctr_pct` (range of the grade at `ctr_at_mA` and 25 C), `vce_sat_V`, `vceo_V`, `collector_max_mA`, `dark_current_nA`, `rise_time_us`, `fall_time_us`, `switching_load_ohm`, `bandwidth_kHz`, curves `ctr_vs_current`, `ctr_vs_temperature` (axis `ctr_pct`, or `ctr_ratio` to the value at `ctr_at_mA` and 25 C); logic output (a pin `VCC`): `supply_V`, `input_threshold_mA`, `quiescent_uA`, `output_low_V`, `output_max_mA`, `propagation_delay_on_ns`, `propagation_delay_off_ns`, `switching_load_ohm`, `dvdt_immunity_V_ns` |
+
+`equations.clock_setting.set_by` of a controller: `fixed`, `resistor`, `capacitor`, `pin`, `register`, or `none` (no clock: hysteretic). Any but `fixed` and `none` needs `clock_range_kHz` or a
+gap for it: `clock_kHz` then holds for the data sheet's test circuit only. `library.annotate` fills it where the text is plain.
+
+`en_high_V`, `en_low_V` stand in the column the sheet prints. A sheet gives either the level to apply (high: a `min`, low: a `max`) or the spread of the
+threshold (high: up to `max`, low: down to `min`); the part is surely on above the largest number of `en_high_V`.
 
 Records add any further facts under their own names (for example `switch_low_side_mohm`, `current_limit_valley_A`, `isat_30pct_A`, `inductance_vs_current_125C`).
 
@@ -103,8 +121,8 @@ Classes: those of the full records and `driver` (any chip that drives motors or 
 
 | Evaluator fact | From | Rule |
 |---|---|---|
-| `f_sw_Hz` | `clock_range_kHz` when a part on the board sets the clock, else `clock_kHz` with `clock_buck_kHz`, `clock_boost_kHz`, `clock_buck_boost_kHz` | the value, [least, largest] or [least, typ, largest]; none when only the clock at the data sheet's test resistor is known |
-| `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `switch_low_side_mohm`; MOSFETs `rds_on_mohm` with `rds_on_10V_mohm` | same |
+| `f_sw_Hz` | `clock_range_kHz` when a part on the board, a pin or a register sets the clock (`set_by`), else `clock_kHz` with `clock_buck_kHz`, `clock_boost_kHz`, `clock_buck_boost_kHz` | the value, [least, largest] or [least, typ, largest]; none when the clock is settable and no range is published |
+| `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `switch_low_side_mohm` (a boost: low side first, its high side is the rectifier); MOSFETs `rds_on_mohm` with `rds_on_10V_mohm` | same |
 | `c_sw_F` | `coss_pF` | same |
 | `cj_F` | `cj_pF` of a diode and its `cj_vs_vr` from 1 V | same |
 | `v_sw_max_V` | `sw_abs_max_V` | the upper limit |

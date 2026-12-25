@@ -1581,7 +1581,8 @@
    "expr": "R_T(kohm) = 32537 * f_SW(kHz)^-1.045 (Eq. 5/8); RT/SYNC pin must not float or short; SYNC: falling-edge PLL, 250 kHz-2.3 MHz, high >= 1.7 V, low <= 0.5 V, pulse > 30 ns; low-impedance clock via 10 pF + 50 ohm termination in parallel with RT",
    "src": "ds",
    "loc": "6.3.8 Equation 5, Table 6-1, Figure 6-5; 7.2.2.2 Equation 8",
-   "check": "500 kHz: R_T = 49.2 k (text 49.2 k, 49.9 k used); Table 6-1: 200 kHz 127 k (Eq. 128 k), 1000 kHz 23.7 k (Eq. 23.8 k), 2200 kHz 10.5 k (Eq. 10.5 k)"
+   "check": "500 kHz: R_T = 49.2 k (text 49.2 k, 49.9 k used); Table 6-1: 200 kHz 127 k (Eq. 128 k), 1000 kHz 23.7 k (Eq. 23.8 k), 2200 kHz 10.5 k (Eq. 10.5 k)",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R_FBT = (V_OUT - 0.75)/0.75 * R_FBB (Eq. 1/7); R_FBB 10-100 kohm, 1 %, <= 100 ppm/C",
@@ -1653,8 +1654,8 @@
  "package": {
   "name": "DDA0008B (HSOIC-8 PowerPAD, 1.7 mm max)",
   "body_mm": [
-   3.9,
    4.9,
+   3.9,
    1.7
   ],
   "pins": {

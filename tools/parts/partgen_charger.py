@@ -57,7 +57,7 @@ def mcp(chip,code,pack):
     lo,mid,hi = again
     return dict(rows=rows,calc={'recharge_drop_V':(dict(min=v*(1-hi/100),typ=v*(1-mid/100),max=v*(1-lo/100)),f'regulated voltage less the recharge threshold; the sheet gives the threshold as {lo:g}/{mid:g}/{hi:g} % of it','p. 4')},
         pins={'OT':'STAT VSS VBAT VDD PROG','MC':'VDD VDD VBAT VBAT STAT VSS NC PROG EP'}[pack],
-        package=SOT5(11) if pack=='OT' else dict(name='DFN-8 (MC), 2 x 3 mm',body_mm=[2,3,.9],loc='p. 21 recommended land pattern C04-2123B',
+        package=SOT5(11) if pack=='OT' else dict(name='DFN-8 (MC), 2 x 3 mm',body_mm=[3,2,.9],loc='p. 21 recommended land pattern C04-2123B',
             lands_mm=[[str(i+1),-.75+.5*i,1.45,.3,.75] for i in range(4)]+[[str(i+5),.75-.5*i,-1.45,.3,.75] for i in range(4)]+[['9',0,0,1.45,1.75]]),
         gaps={} if vth else dict(vprecharge_V='this option has no preconditioning: the fast charge current flows from 0 V'),
         what=f"{v:g} V, {'no preconditioning' if not vth else '10 % preconditioning'}, {'push-pull' if chip=='MCP73831' else 'open-drain'} status output")
@@ -77,7 +77,7 @@ battery_leakage_uA|{p}|/1/2|1|out of the battery, VCC 0 V
 quiescent_uA|{p}|/150/500|1|charging, without the charge current
 tj_max_C|2|//145|1|absolute maximum junction temperature'''
 F['C16581'] = dict(TOP,family='TP4056',revision='REV_2.4',summary='1 A linear charger for one lithium cell, {what}',
- parts={'TP4056-42-ESOP8':dict(what='4.2 V, thermal regulation, battery temperature input, two status outputs',pins='TEMP PROG GND VCC BAT STDBY CHRG CE',package=dict(name='ESOP-8 with thermal pad',loc='p. 7 pin functions'),
+ parts={'TP4056-42-ESOP8':dict(what='4.2 V, thermal regulation, battery temperature input, two status outputs',pins='TEMP PROG GND VCC BAT STDBY CHRG CE',pad='GND (exposed pad)',package=dict(name='ESOP-8 with thermal pad',loc='p. 7 pin functions; pad to ground: thermal considerations'),
   rows=TOPROWS.format(p=5,q=5)+'''
 vin_V|5|4.0/5/8.0|1|input supply
 vin_abs_max_V|2|//8|1|VCC
@@ -92,7 +92,7 @@ tj_reg_C|5|/145/|1|the charge current falls to hold this junction temperature
 theta_ja_K_W|12|/125/|1|value the sheet assumes in its worked example''')},
  current=('I_BAT = V_PROG/R_PROG*1100, V_PROG = 1 V','p. 7','R_PROG 1.1 kohm: 1000 mA'),notes=['Page 2 lists 145 C both as the absolute maximum and, on page 5, as the regulated temperature. Many other makers sell a chip under this number with other constants.'])
 F['C725790'] = dict(maker='UMW',family='TP4056',revision='May.2025',summary='1 A linear charger for one lithium cell, {what}',
- parts={'TP4056':dict(what='4.2 V, thermal regulation, reverse battery protection, battery temperature input, two status outputs',pins='TEMP PROG GND VCC BAT STDBY CHRG CE',package=dict(name='ESOP-8 with thermal pad',loc='p. 2 pin description'),
+ parts={'TP4056':dict(what='4.2 V, thermal regulation, reverse battery protection, battery temperature input, two status outputs',pins='TEMP PROG GND VCC BAT STDBY CHRG CE',pad='thermal pad (the data sheet does not say to which net)',package=dict(name='ESOP-8 with thermal pad',loc='p. 2 pin description'),
   rows='''vreg_V|6|4.17/4.2/4.263|1|0 to 85 C
 vin_V|6|4//6.5|1|input supply
 vin_abs_max_V|4|-0.3//6.5|1|VCC
@@ -107,8 +107,9 @@ recharge_drop_V|7|/50/100|.001|regulated voltage less the recharge threshold
 quiescent_uA|6|/240/500|1|charging, without the charge current
 standby_uA|6|/50/100|1|charge complete
 battery_leakage_uA|6|0//1|1|out of the battery, VCC 0 V
-pd_W|4|//1500|.001|maximum power dissipation''')},
- current=('I_BAT = 1200 V/R_PROG','p. 12','R_PROG 1.2 kohm: 1000 mA'),gaps=dict({k:'not in the data sheet' for k in ('rds_on_mohm','tj_max_C','theta_ja_K_W')},tj_reg_C='the sheet names thermal regulation without a temperature',icharge_vs_tj='the sheet names thermal regulation without a temperature'))
+tj_reg_C|11|/135/|1|the charge current falls above this junction temperature
+pd_W|4|//1500|.001|maximum power dissipation''',where=dict(tj_reg_C='p. 11 thermal limiting, also p. 13'))},
+ current=('I_BAT = 1200 V/R_PROG','p. 12','R_PROG 1.2 kohm: 1000 mA'),gaps=dict({k:'not in the data sheet' for k in ('rds_on_mohm','tj_max_C','theta_ja_K_W')},icharge_vs_tj='the sheet gives the regulated junction temperature only'))
 SMALL = '''
 vin_V|3|4.0/5/9.0|1|input supply
 uvlo_rising_V|3|3.4/3.6/3.8|1|VCC rising; hysteresis 200 mV
@@ -249,7 +250,7 @@ tj_max_C|10|//125|1|operating range of the table heading
 tsd_C|13|/155/|1|thermal shutdown
 theta_ja_K_W|11|/44.5/|1|JEDEC board
 theta_jb_K_W|11|/17.2/|1|JEDEC board''')
-RGTB = dict(package=dict(name='VQFN-16 (RGT0016B)',loc='p. 7 pin configuration'))
+RGTB = dict(package=dict(name='VQFN-16 (RGT0016B)',loc='p. 7 pin configuration'),gaps={'package.lands_mm':'the sheet draws the land pattern of the C outline only (RGT0016C, p. 53); this part has the B outline'})
 F['bq24075'] = dict(maker='Texas Instruments',family='bq24072 to bq24079',revision='SLUS810N – SEPTEMBER 2008 – REVISED OCTOBER 2021',summary='1.5 A linear charger for one lithium cell, {what}',
  parts={'BQ24073RGTR':bq2407('TS BAT BAT CE EN2 EN1 PGOOD VSS CHG OUT OUT ILIM IN TMR TD ISET PAD','6.4/6.6/6.8','4.35//6.6','4.4 V',**RGTB),
   'BQ24074RGTR':bq2407('TS BAT BAT CE EN2 EN1 PGOOD VSS CHG OUT OUT ILIM IN TMR ITERM ISET PAD','10.2/10.5/10.8','4.35//10.5','4.4 V',**RGTB),
@@ -289,7 +290,9 @@ theta_jb_K_W|5|/34.7/|1|JEDEC board''')},
 
 
 F['C462648'] = dict(maker='Analog Devices (Linear Technology)',family='LTC4054-4.2',revision='405442xf',summary='800 mA linear charger for one lithium cell, {what}',
- parts={'LTC4054ES5-4.2#TRPBF':dict(what='4.2 V, trickle charge, thermal regulation, one status output',pins='CHRG GND BAT VCC PROG',printed='LTC4054ES5-4.2',package=dict(name='TSOT-23-5 (S5)',loc='p. 2 pin configuration'),rows='''vin_V|2|4.25//6.5|1|input supply
+ parts={'LTC4054ES5-4.2#TRPBF':dict(what='4.2 V, trickle charge, thermal regulation, one status output',pins='CHRG GND BAT VCC PROG',printed='LTC4054ES5-4.2',package=dict(name='TSOT-23-5 (S5)',body_mm=[2.9,1.625,1.],
+  lands_mm=[[str(i+1),-1.31,(i-1)*.95,1.22,.62] for i in range(3)]+[['4',1.31,.95,1.22,.62],['5',1.31,-.95,1.22,.62]],
+  loc='p. 15 "Recommended solder pad layout": pads 1.22 x 0.62 mm (the largest width), 0.95 pitch, rows 2.62 apart centre to centre; body at mid tolerance, highest height. Pins from p. 2'),rows='''vin_V|2|4.25//6.5|1|input supply
 vin_abs_max_V|2|-0.3//10|1|VCC
 uvlo_rising_V|2|3.7/3.8/3.92|1|VCC rising; hysteresis 200 mV
 vreg_V|2|4.158/4.2/4.242|1|40 mA, 0 to 85 C
@@ -361,6 +364,8 @@ def record(mpn,cache):
     P = declared(pdf,q['rows'])
     for k,(v,cond,loc) in q.get('calc',{}).items():
         P[k] = dict(**{a:sig(b,3) for a,b in v.items()},cond=cond,src='ds',loc=loc,method='computed')
+    for k,loc in q.get('where',{}).items():          # a number of the running text
+        P[k].update(loc=loc,method='text')
     if 'ratio' in f:
         P['iprecharge_ratio'] = dict(typ=sig(f['ratio']['typ'],3),cond=f['ratio']['cond'],src='ds',loc=f['ratio']['loc'],method='computed')
     P = {k:P[k] for k in sorted(P,key=lambda k:partlib.REQUIRED['charger'].index(k) if k in partlib.REQUIRED['charger'] else 99)}
@@ -375,6 +380,8 @@ def record(mpn,cache):
         C['icharge_vs_rprog'] = dict(x='rprog_kohm',y='icharge_A',points=f['fixed_table'],cond='typical values of the table',src='ds',loc='p. 3 electrical characteristics',method='table')
     expr,loc,check = f['current']
     pins = {str(i+1):x for i,x in enumerate(q['pins'].split())}
+    if 'pad' in q:
+        pins['EP'] = q['pad']
     why = {**f.get('gaps',{}),**q.get('gaps',{})}
     if q.get('ti'):
         drawing,name,body,lands,numbers = PACKAGE[q['ti']]
@@ -386,7 +393,7 @@ def record(mpn,cache):
     else:
         package = dict(q['package'],pins=pins,src='ds')
         if 'lands_mm' not in package:
-            why['package.lands_mm'] = RT
+            why.setdefault('package.lands_mm',RT)
     url = DS.format(file) if ti else pdf.with_suffix('.url').read_text().strip()
     src = dict(id='ds',kind='datasheet',url=url,revision=f['revision'],retrieved=datetime.date.fromtimestamp(pdf.stat().st_mtime).isoformat(),sha256=hashlib.sha256(pdf.read_bytes()).hexdigest())
     if not ti:

@@ -408,10 +408,6 @@
    "note": "TLV73312P_TRANS.LIB, transient PSpice model; readable, values in the model_ parameters and curves"
   }
  ],
- "notes": [
-  "Dropout at 0.3 A: data sheet - typ / 450.0 max mV, maker's model no value (its table ends at 0.14 A with 330 mV). The data sheet is used.",
-  "Ripple rejection at 100 Hz: data sheet 68.0 dB, maker's model 77.0 dB."
- ],
  "package": {
   "name": "SOT-23-5 (DBV0005A)",
   "body_mm": [
@@ -479,5 +475,19 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency_model"
+   ],
+   "says": "Ripple rejection at 100 Hz: data sheet 68.0 dB, maker's model 77.0 dB.",
+   "used": "the data sheet value; the curve of the model is kept beside it"
+  }
+ ],
+ "notes": [
+  "Dropout at 0.3 A: data sheet - typ / 450.0 max mV, maker's model no value (its table ends at 0.14 A with 330 mV). The data sheet is used."
  ]
 }

@@ -39,8 +39,8 @@
  "package": {
   "name": "SOT-23-6L (D 2.82-3.02 x E 1.50-1.70 mm body, lead span E1 2.65-2.95 mm, A 1.05-1.25 mm height, 0.95 mm pitch)",
   "body_mm": [
-   1.6,
    2.92,
+   1.6,
    1.25
   ],
   "pins": {
@@ -52,7 +52,7 @@
    "6": "NC"
   },
   "src": "ds",
-  "loc": "body_mm = [x, y, height] using mid-tolerance E 1.60 and D 2.92 and maximum A 1.25 (p. 6 package table). Pins from the p. 2 pin configuration and pin description tables. No land pattern is published."
+  "loc": "body_mm = [length, width, height] using mid-tolerance E 1.60 and D 2.92 and maximum A 1.25 (p. 6 package table). Pins from the p. 2 pin configuration and pin description tables. No land pattern is published."
  },
  "params": {
   "vin_V": {
@@ -407,7 +407,8 @@
    "expr": "f_SW = 1.2 MHz fixed internal oscillator (no RT pin); automatic PWM/PFM switching at light load",
    "src": "ds",
    "loc": "Features p. 1; block diagram p. 3 (OSC 1.2 MHz); electrical characteristics p. 4",
-   "check": "Typical only (IOUT 1.2 A); no tolerance and no frequency curve."
+   "check": "Typical only (IOUT 1.2 A); no tolerance and no frequency curve.",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = V_FB*(1 + R1/R2), V_FB = 0.6 V; R1 from VOUT to FB in the hundreds of kohm",

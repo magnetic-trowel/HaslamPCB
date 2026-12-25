@@ -121,7 +121,14 @@
    "min": 1.0,
    "cond": "for up to 250 mA",
    "src": "ds",
-   "loc": "p. 12 electrical characteristics table"
+   "loc": "p. 12 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 2000.0,
+   "cond": "tantalum, electrolytic or ceramic",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
   },
   "iout_max_A": {
    "min": 0.2,
@@ -195,10 +202,6 @@
   {
    "key": "current_limit_A",
    "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
-  },
-  {
-   "key": "cout_esr_mohm",
-   "reason": "p. 12 gives the range as a text for tantalum, electrolytic and ceramic types that was not taken over"
   },
   {
    "key": "dropout_vs_current",

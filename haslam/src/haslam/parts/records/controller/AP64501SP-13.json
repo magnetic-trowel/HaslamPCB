@@ -34,8 +34,8 @@
  "package": {
   "name": "SO-8EP (SP), 8 leads, 1.27 mm pitch, exposed pad (pin 9, GND)",
   "body_mm": [
-   3.9,
    4.9,
+   3.9,
    1.5
   ],
   "pins": {
@@ -115,7 +115,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 25 Package Outline Dimensions SO-8EP (D 4.85-4.95 typ 4.90, E 3.80-3.90 typ 3.85, E1 5.90-6.10 typ 6.00, A 1.40-1.50, b 0.30-0.50, e 1.27, F 2.75-3.35 typ 3.05, H 2.11-2.71 typ 2.41, L 0.62-0.82) and Suggested Pad Layout (C 1.270, X 0.802, X1 3.502, X2 4.612, Y 1.505, Y1 2.613, Y2 6.500). Lead lands 1.505 x 0.802 at x = +/-(Y2 - Y)/2 = +/-2.4975; exposed-pad land 2.613 x 3.502 (X1 along the lead rows). Drawn KiCad-style: pins 1-4 down the left column (y down), pins 5-8 up the right column. body_mm = [E max, D typ, A max]. Pin map p. 1 Pin Assignments."
+  "loc": "p. 25 Package Outline Dimensions SO-8EP (D 4.85-4.95 typ 4.90, E 3.80-3.90 typ 3.85, E1 5.90-6.10 typ 6.00, A 1.40-1.50, b 0.30-0.50, e 1.27, F 2.75-3.35 typ 3.05, H 2.11-2.71 typ 2.41, L 0.62-0.82) and Suggested Pad Layout (C 1.270, X 0.802, X1 3.502, X2 4.612, Y 1.505, Y1 2.613, Y2 6.500). Lead lands 1.505 x 0.802 at x = +/-(Y2 - Y)/2 = +/-2.4975; exposed-pad land 2.613 x 3.502 (X1 along the lead rows). Drawn KiCad-style: pins 1-4 down the left column (y down), pins 5-8 up the right column. body_mm = [D typ, E max, A max]. Pin map p. 1 Pin Assignments."
  },
  "params": {
   "vin_V": {
@@ -1470,7 +1470,8 @@
    "expr": "Fixed internal oscillator, 570 kHz typ (510-630 kHz), +/-6 % spread spectrum; no RT or synchronisation input",
    "src": "ds",
    "loc": "p. 6 EC fSW; p. 11 section 1; p. 12 section 4",
-   "check": "Figure 13 reads 544-598 kHz in CCM (0.25-5 A)"
+   "check": "Figure 13 reads 544-598 kHz in CCM (0.25-5 A)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1 = R2*(VOUT/0.8 V - 1) (Eq. 6); R1 VOUT-FB, R2 FB-GND",

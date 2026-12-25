@@ -39,8 +39,8 @@
  "package": {
   "name": "TSOT23-8 (JEDEC MO-193 variation BA), no exposed pad",
   "body_mm": [
-   1.6,
    2.9,
+   1.6,
    1.0
   ],
   "pins": {
@@ -112,7 +112,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 13 Package Information TSOT23-8: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [width 1.6 nominal, length 2.9 nominal, height 1.00 max]), lead span 2.60-3.00, lead width 0.20-0.40, pitch 0.65 BSC. Recommended Land Pattern: pads 0.30 typ wide x 1.20 typ long, 0.65 pitch, rows 2.60 typ (pad centres taken at +/-1.30, as in the other MPS TSOT23 records). Note 7: pin 1 is the lower-left pin when the top mark reads left to right. Pin map p. 2 / p. 7. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
+  "loc": "p. 13 Package Information TSOT23-8: body 2.80-3.00 x 1.50-1.70 mm (body_mm = [length 2.9 nominal, width 1.6 nominal, height 1.00 max]), lead span 2.60-3.00, lead width 0.20-0.40, pitch 0.65 BSC. Recommended Land Pattern: pads 0.30 typ wide x 1.20 typ long, 0.65 pitch, rows 2.60 typ (pad centres taken at +/-1.30, as in the other MPS TSOT23 records). Note 7: pin 1 is the lower-left pin when the top mark reads left to right. Pin map p. 2 / p. 7. Rows run along y, pin 1 upper left, y grows downward (as catalog13 lands_mm)."
  },
  "params": {
   "vin_V": {
@@ -1672,7 +1672,8 @@
    "expr": "Constant on-time with input feed-forward: TON = VOUT/VIN*0.667 us, so fSW ~= 1/0.667 us = 1.5 MHz (computed) nearly independent of VIN and VOUT; no RT or SYNC pin; minimum off time 60 ns; 100 % duty in dropout; DCM (ZCD) at light load",
    "src": "ds",
    "loc": "p. 9 Constant On-time Control; p. 3 EC TON, Fs",
-   "check": "VIN 5 V, VOUT 1.2 V: formula gives TON 160 ns vs EC 185 ns typ (245 ns at VIN 3.6 V vs 222 ns formula); 1.2 V/(5 V*185 ns) = 1.30 MHz before losses (computed)"
+   "check": "VIN 5 V, VOUT 1.2 V: formula gives TON 160 ns vs EC 185 ns typ (245 ns at VIN 3.6 V vs 222 ns formula); 1.2 V/(5 V*185 ns) = 1.30 MHz before losses (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "VOUT = 0.6 V*(1 + R1/R2), R1 = upper resistor (VOUT to FB) 120-200 kohm; R2 = R1/(VOUT/0.6 - 1)",

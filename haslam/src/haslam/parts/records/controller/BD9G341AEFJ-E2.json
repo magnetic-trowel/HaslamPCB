@@ -47,7 +47,7 @@
   "name": "HTSOP-J8 (thermal pad = GND)",
   "body_mm": [
    4.9,
-   6.0,
+   3.9,
    1.0
   ],
   "pins": {
@@ -62,7 +62,7 @@
    "9": "thermal pad (connect to GND)"
   },
   "src": "ds",
-  "loc": "p. 1 Package(s): HTSOP-J8 4.90 mm x 6.00 mm x 1.00 mm (as printed, 6.00 includes the leads); pins from p. 2 Pin Description. The p. 26 outline is a raster image and the data sheet has no land pattern."
+  "loc": "p. 1 Package(s): HTSOP-J8 4.90 mm x 6.00 mm x 1.00 mm (as printed, 6.00 includes the leads); pins from p. 2 Pin Description. The data sheet has no land pattern. Body 4.9 x 3.9 mm, 1.0 max height, 6.0 over the leads: p. 26 drawing."
  },
  "params": {
   "vin_V": {
@@ -1988,7 +1988,8 @@
    "expr": "RT_ohm = (1/f_Hz - 400e-9)/96.48e-12; inverse f_Hz = 1/(RT_ohm*96.48e-12 + 400e-9)",
    "src": "ds",
    "loc": "p. 13 Frequency setting formula, Fig.29",
-   "check": "f 200 kHz: RT = 47.68 kohm (text: 47 kohm); RT 47 kohm gives 202.7 kHz vs EC 180/200/220 kHz"
+   "check": "f 200 kHz: RT = 47.68 kohm (text: 47 kohm); RT 47 kohm gives 202.7 kHz vs EC 180/200/220 kHz",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "V_OUT = 1.0 V*(R1 + R2)/R2, R1 from VOUT to FB, R2 from FB to GND",

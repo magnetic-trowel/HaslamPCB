@@ -131,6 +131,11 @@ def filename(mpn):
     return mpn.replace('/','_')+'.json'
 
 
+# Makers rate an inductor at 20, 30 or 50 % inductance drop and 20, 30 or 40 K rise: a record with the current also holds its criterion
+CRITERIA = {'isat_A':'isat_drop_pct','isat_rated_A':'isat_rated_drop_pct','irms_A':'irms_rise_K','irms_rated_A':'irms_rated_rise_K'}
+THOUSANDS = re.compile(r'_\d{4,}kHz')    # one frequency has one spelling in keys: kHz below 1 MHz, MHz from there
+
+
 def unit_ok(name):
     """A quantity name ends in a unit token: 'dcr_mohm', 'theta_ja_K_W', 'inductance_uH'."""
     parts = name.split('_')
@@ -179,6 +184,20 @@ def match_problem(pattern):
     return None
 
 
+GATE_DRIVE = re.compile(r'VGS\s*=?\s*\d|states no VGS|VGS not printed',re.I)
+# A required fact and the keys that hold the same thing in another form: a gap has to name what the record does hold.
+RELATED = {'theta_jc_K_W':('theta_jl_','theta_jf_','theta_js_','theta_jsp_'),'storage_time_ns':('t_off_ns',),'fall_time_ns':('t_off_ns',),
+           'vbe_on_V':('vbe_on_',),'cob_pF':('cob_',),'cib_pF':('cib_',),'qoss_nC':('qoss_',),'qrr_nC':('qrr_',)}
+
+
+def gap_problem(gap,held):
+    """Why a gap says less than the record knows, or None: it must name a related key the record holds."""
+    near = [k for k in held if k.startswith(RELATED.get(gap.get('key'),())) and k!=gap['key'] and 'model' not in k]
+    if near and not any(k in str(gap.get('reason')) for k in near):
+        return f"gap {gap['key']}: the record holds {near[0]}; name it in the reason"
+    return None
+
+
 def check(record,path=None):
     """Return a list of schema problems. Missing facts belong in record['gaps']."""
     bad = []
@@ -205,6 +224,8 @@ def check(record,path=None):
                  all(not number(p.get(n)) or p[n]>=0 for n in NUMBERS),
                  f'params.{k}: MOSFET values are magnitudes; polarity carries the sign')
         for k,c in (record.get('curves') or {}).items():
+            need(not k.startswith('rds_on_vs_temperature') or not isinstance(c,dict) or GATE_DRIVE.search(str(c.get('cond'))),
+                 f'curves.{k}: cond must state VGS (and ID), or that the figure states no VGS')
             if isinstance(c,dict) and isinstance(c.get('points'),list):
                 for axis,name in enumerate((c.get('x'),c.get('y'))):
                     need(name not in ('vds_V','vgs_V','id_A','vsd_V','coss_pF','ciss_pF','crss_pF','gate_charge_nC')
@@ -273,9 +294,14 @@ def check(record,path=None):
         need(isinstance(x.get('loc'),str) and x['loc'],f'{where}: loc (table, figure, page or equation)')
     params = record.get('params',{})
     need(isinstance(params,dict),'params must be an object')
+    if kind=='inductor' and not board and isinstance(params,dict):
+        for k,name in CRITERIA.items():
+            p = params.get(name)
+            need(k not in params or isinstance(p,dict) and number(p.get('typ')) and p['typ']>0,f'params.{name}: typ, the criterion {k} is rated at')
     for k,p in (params.items() if isinstance(params,dict) else []):
         w = 'params.'+k
         need(unit_ok(k),f'{w}: name must end in a unit token')
+        need(not THOUSANDS.search(k),f'{w}: write a frequency of 1 MHz or more in MHz (_1MHz)')
         need(isinstance(p,dict),f'{w}: object')
         if not isinstance(p,dict):
             continue
@@ -292,6 +318,7 @@ def check(record,path=None):
     need(isinstance(curves,dict),'curves must be an object')
     for k,c in (curves.items() if isinstance(curves,dict) else []):
         w = 'curves.'+k
+        need(not THOUSANDS.search(k),f'{w}: write a frequency of 1 MHz or more in MHz (_1MHz)')
         need(isinstance(c,dict),f'{w}: object')
         if not isinstance(c,dict):
             continue
@@ -308,6 +335,7 @@ def check(record,path=None):
         if c.get('method')=='digitized':
             need(isinstance(c.get('uncertainty'),str) and c['uncertainty'],f'{w}: digitized curves state uncertainty')
         cited(w,c)
+        need(kind!='capacitor' or not k.startswith('capacitance_vs_dc_bias') or c.get('y')=='capacitance_uF',f'{w}: y must be capacitance_uF')
     lm = record.get('loss_model')
     if lm is not None:
         need(isinstance(lm,dict) and isinstance(lm.get('expr'),str) and isinstance(lm.get('coefficients'),dict)
@@ -324,6 +352,10 @@ def check(record,path=None):
         need(isinstance(e,dict) and isinstance(e.get('expr'),str) and e['expr'],f'{w}: expr')
         if isinstance(e,dict):
             need(isinstance(e.get('check'),str) and e['check'],f'{w}: check (one worked example, with result)')
+            if k=='clock_setting' and record.get('class')=='controller':
+                need(e.get('set_by') in CLOCK_SETTERS,f'{w}: set_by, one of {", ".join(CLOCK_SETTERS)}')
+                need(e.get('set_by') in ('fixed','none') or 'clock_range_kHz' in record.get('params',{}) or 'clock_range_kHz' in gap_keys(record),
+                     f"{w}: a clock set by a {e.get('set_by')} needs clock_range_kHz, or a gap for it")
             cited(w,e)
     pkg = record.get('package')
     need(board and pkg is None or isinstance(pkg,dict) and isinstance(pkg.get('name'),str) and pkg['name'],'package.name')
@@ -336,6 +368,8 @@ def check(record,path=None):
                  all(isinstance(r,list) and len(r)==5 and isinstance(r[0],(int,str)) and
                      all(number(x) for x in r[1:]) and r[3]>0 and r[4]>0 for r in pkg['lands_mm']),
                  'package.lands_mm rows [pin, x, y, w, h]')
+            unnamed = [i for i in {str(r[0]) for r in pkg['lands_mm'] if isinstance(r,list) and r} if not _named(i,pkg.get('pins'))]
+            need(not unnamed,f"package.pins: no net for land {', '.join(sorted(unnamed))}")
             need(pkg.get('src') in ids and isinstance(pkg.get('loc'),str),'package: src and loc for lands')
         if 'pins' in pkg:
             need(isinstance(pkg['pins'],dict) and all(isinstance(v,str) for v in pkg['pins'].values()),
@@ -363,6 +397,10 @@ def check(record,path=None):
     gaps = record.get('gaps',[])
     need(isinstance(gaps,list) and all(isinstance(g,dict) and isinstance(g.get('key'),str) and
          isinstance(g.get('reason'),str) and g['reason'] for g in gaps),'gaps: [{key, reason}]')
+    held = {**(params if isinstance(params,dict) else {}),**(curves if isinstance(curves,dict) else {})}
+    for g in gaps if isinstance(gaps,list) else []:
+        why = gap_problem(g,held) if isinstance(g,dict) and isinstance(g.get('key'),str) else None
+        need(why is None,why)
     doubts = record.get('ambiguities',[])
     need(isinstance(doubts,list) and doubts!=[] or 'ambiguities' not in record,'ambiguities: a list, absent when empty')
     for a in doubts if isinstance(doubts,list) else []:
@@ -412,11 +450,35 @@ def _published(p):
     return '/'.join(f'{n} {p[n]:g}' for n in ('min','typ','max') if n in p)
 
 
+# What sets a converter's clock (`set_by` of equations.clock_setting); 'none' is a part without a clock (hysteretic, or a frequency that
+# follows from the inductor and the load). Any but 'fixed' and 'none' means that the data sheet's clock_kHz holds for its
+# test circuit or default only, and that clock_range_kHz (or a gap) must say what a board may choose.
+CLOCK_SETTERS = ('fixed','resistor','capacitor','pin','register','none')
+
+
+def clock_setter(record):
+    """What the text of equations.clock_setting says sets the clock, or None when the text leaves it open."""
+    e = record.get('equations',{}).get('clock_setting',{}).get('expr','')
+    if re.match(r'no clock\b',e,re.I):
+        return 'none'
+    none = re.search(r'\bno (?:external )?(?:RT|frequency|clock|setting|resistor|pin|sync|adjust|oscillator|programming|f_?SW)|not (?:adjustable|settable|programmable)|\bfixed\b|t_?on = V_?OUT/',e,re.I)
+    rest = re.sub(r'\bno (?:external )?(?:\w+[/ -])?(?:RT|resistor)[\w/ -]*','',e,flags=re.I)
+    if re.search(r'\bR_?(?:T|RT|OSC|FREQ|FS|FSET|FADJ|FA|F|ON|TON|FSW|fSW|SET|CLK|RON|RC)(?:_k?ohm)?\b|\bRT\b|resistor',rest,re.I):
+        return None if none else 'resistor'
+    if re.search(r'\bC_?(?:T|OSC)\b|timing cap',rest,re.I):
+        return None if none else 'capacitor'
+    return 'fixed' if none else None
+
+
 def annotate(record):
     """Write the `ambiguities` a record's own content shows: a model value outside the data sheet's range, and every note that
     reports a disagreement (a note of the record moves there; one on a param or curve is copied). Entries of the kinds
-    variant and condition, and any other written by hand, stay. Running it again changes nothing. Returns the record."""
+    variant and condition, and any other written by hand, stay. Also names
+    what sets a converter's clock where its text is plain. Running it again changes nothing. Returns the record."""
     params,curves = record.get('params',{}),record.get('curves',{})
+    clock = record.get('equations',{}).get('clock_setting')
+    if record.get('class')=='controller' and clock and 'set_by' not in clock and clock_setter(record):
+        clock['set_by'] = clock_setter(record)
     new = []
     for k,m in model_pairs(record):
         if differs(params[k],params[m]):
@@ -545,6 +607,21 @@ INDEX_COLUMNS['load_switch'] = [('ch','channels_count'),('VIN V','vin_V'),('IOUT
 INDEX_COLUMNS['reference'] = [('VREF V','reference_V'),('tol %','tolerance_pct'),('TC ppm/K','tempco_ppm_C'),('dev mV','reference_deviation_mV'),('IK min mA','cathode_min_mA'),
                               ('IK max mA','cathode_max_mA'),('Z Ω','dynamic_impedance_ohm'),('VK max V','cathode_max_V'),('VIN V','vin_V'),('IQ µA','quiescent_uA'),('IOUT mA','iout_max_mA')]
 INDEX_COLUMNS['optocoupler'] = [('CTR %','ctr_pct'),('at mA','ctr_at_mA'),('VCEO V','vceo_V'),('IF on mA','input_threshold_mA'),('VCC V','supply_V'),('fc kHz','bandwidth_kHz'),('Viso kV','isolation_kV')]
+
+
+def _named(land,pins):
+    """Does the pin map name the net of a land? Its id is a pin, or '1-3' for pins 1 to 3 that share one land and one net."""
+    if not isinstance(pins,dict) or land in pins:
+        return True
+    first,_,last = land.partition('-')
+    span = [pins.get(str(i)) for i in range(int(first),int(last)+1)] if first.isdigit() and last.isdigit() else []
+    return bool(span) and None not in span and len(set(span))==1
+
+
+def gap_keys(record):
+    """Names of the facts a record lists as not published."""
+    gaps = record.get('gaps',[])
+    return {g.get('key') for g in gaps if isinstance(g,dict)} if isinstance(gaps,list) else set(gaps)
 
 
 def topology(summary):

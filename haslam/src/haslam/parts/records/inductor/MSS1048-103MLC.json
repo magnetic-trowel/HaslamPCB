@@ -43,7 +43,7 @@
   "body_mm": [
    10.2,
    10.0,
-   4.8
+   5.1
   ],
   "pins": {
    "1": "winding terminal",
@@ -66,7 +66,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "Doc 462-2 (p. 2) mechanical drawing and Recommended Land Pattern: two 3.56 × 1.78 mm pads on 9.40 mm centres (drawn one above the other; this record puts the terminal axis on x, so each land is 1.78 mm along x and 3.56 mm along y). Body 10.2 ±0.3 mm along the terminal axis × 10.0 ±0.3 mm (case without terminations; add 0.13 mm for them), height 4.8 ±0.3 mm"
+  "loc": "Doc 462-2 (p. 2) mechanical drawing and Recommended Land Pattern: two 3.56 × 1.78 mm pads on 9.40 mm centres (drawn one above the other; this record puts the terminal axis on x, so each land is 1.78 mm along x and 3.56 mm along y). Body 10.2 ±0.3 mm along the terminal axis × 10.0 ±0.3 mm (case without terminations; add 0.13 mm for them), height 4.8 ±0.3 mm; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -231,6 +231,26 @@
    "src": "spice",
    "loc": "Document 267-2 row MSS1048-103: R1 82 ohm, R2 0.026 ohm, C 6.60 pF, k1 2.50E-04, k2 3.2, k3 10, k4 0.068, k5 9.70E-06; model range 0.1-30 MHz; evaluated with numpy",
    "method": "model"
+  },
+  "body_thickness_mm": {
+   "min": 4.5,
+   "typ": 4.8,
+   "max": 5.1,
+   "cond": "height 4.8 ±0.3 mm",
+   "src": "ds",
+   "loc": "p. 2 side view"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 462-1 (p. 1) electrical table, row MSS1048-103ML_, Isat 30% drop column; note 4"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 462-1 (p. 1) electrical table, row MSS1048-103ML_, Irms 40°C rise column; note 5"
   }
  },
  "curves": {

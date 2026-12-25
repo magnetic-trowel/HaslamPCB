@@ -241,14 +241,14 @@
   },
   "qoss_nC": {
    "typ": 0.122,
-   "cond": "VDS 19.972 V, VGS 0 V; not tabulated",
+   "cond": "VDS 20 V, VGS 0 V; not tabulated",
    "method": "computed",
    "src": "ds",
-   "loc": "integral of the Coss curve (p. 4) from 0 to 19.972 V; the curve starts at 0.058 V and is held constant below"
+   "loc": "integral of the Coss curve (p. 4) from 0 to 20 V; the curve starts at 0.058 V and is held constant below"
   },
   "eoss_nJ": {
    "typ": 1.02,
-   "cond": "VDS 19.972 V, VGS 0 V",
+   "cond": "VDS 20 V, VGS 0 V",
    "method": "computed",
    "src": "ds",
    "loc": "integral of Coss*V over the same curve; the curve starts at 0.058 V and is held constant below"
@@ -272,7 +272,26 @@
      1.931
     ]
    ],
-   "cond": "VGS 4.5 and 10 V (one curve printed for both), ID 0.2 A; normalized to 25 C",
+   "cond": "VGS 4.5 V, ID 0.2 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 6. On-Resistance Variation with Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     24.94,
+     0.9998
+    ],
+    [
+     149.3,
+     1.805
+    ]
+   ],
+   "cond": "VGS 10 V, ID 0.2 A; normalized to 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 6. On-Resistance Variation with Temperature\"",
@@ -328,7 +347,7 @@
    "src": "ds",
    "loc": "p. 4, \"Figure 7. Capacitance Variation\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 19.972 V reads 24.5 against 24.5 typ in the table"
+   "note": "at 20 V reads 24.5 against 24.5 typ in the table"
   },
   "capacitance_vs_vds": {
    "x": "vds_V",
@@ -404,7 +423,7 @@
    "src": "ds",
    "loc": "p. 4, \"Figure 7. Capacitance Variation\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 19.972 V reads 4.11 against 4.2 typ in the table"
+   "note": "at 20 V reads 4.11 against 4.2 typ in the table"
   },
   "crss_vs_vds": {
    "x": "vds_V",
@@ -460,7 +479,7 @@
    "src": "ds",
    "loc": "p. 4, \"Figure 7. Capacitance Variation\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 19.972 V reads 2.22 against 2.2 typ in the table"
+   "note": "at 20 V reads 2.22 against 2.2 typ in the table"
   },
   "rds_on_vs_vgs_25C": {
    "x": "vgs_V",
@@ -515,14 +534,14 @@
      1070.0
     ]
    ],
-   "cond": "drain current as stated in the figure, 25 C",
+   "cond": "ID 0.2 A, 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 5. On-Resistance vs. Gate-to-Source Voltage\"",
    "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 10 V reads 1.07e+03 against 1190 typ in the table (-10%: the figure and the table disagree) (table at ID 0.5 A)"
+   "note": "at 4.5 V reads 1.33e+03 against 1330 typ in the table"
   },
-  "rds_on_vs_vgs_125C": {
+  "rds_on_vs_vgs_25C_0A5": {
    "x": "vgs_V",
    "y": "rds_on_mohm",
    "points": [
@@ -603,11 +622,12 @@
      1183.0
     ]
    ],
-   "cond": "drain current as stated in the figure, 125 C",
+   "cond": "ID 0.5 A, 25 C",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 5. On-Resistance vs. Gate-to-Source Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 10 V reads 1.18e+03 against 1190 typ in the table"
   },
   "body_diode_85C": {
    "x": "vsd_V",
@@ -806,16 +826,6 @@
   {
    "key": "spice_model",
    "reason": "onsemi serves no SPICE library under this part name (its /download/models/lib/ address returns the documentation page)."
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "figure",
-   "keys": [
-    "rds_on_vs_vgs_25C"
-   ],
-   "says": "rds_on_vs_vgs_25C: at 10 V reads 1.07e+03 against 1190 typ in the table (-10%: the figure and the table disagree) (table at ID 0.5 A)",
-   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": []

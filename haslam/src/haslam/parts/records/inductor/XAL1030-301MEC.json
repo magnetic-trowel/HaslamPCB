@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "0.3 µH ±20 % shielded composite-core power inductor (XAL1030), 10 × 11.3 × 3.1 mm, DCR 1.55/1.7 mOhm typ/max at 25 °C, Isat 68 A at 30 % drop, Irms 25.5/35 A at 20/40 °C rise, SRF 78 MHz; 60 V; AEC-Q200.",
+ "summary": "0.3 µH ±20 % shielded composite-core power inductor (XAL1030), 11.3 × 10 × 3.1 mm, DCR 1.55/1.7 mOhm typ/max at 25 °C, Isat 68 A at 30 % drop, Irms 25.5/35 A at 20/40 °C rise, SRF 78 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL1030, shielded, composite core, power inductor",
  "variants": [
   "XAL1030-301MEC (7-inch reel)",
@@ -29,10 +29,10 @@
   }
  ],
  "package": {
-  "name": "1030 (10 x 11.3 mm, XAL1030)",
+  "name": "1030 (11.3 x 10 mm, XAL1030)",
   "body_mm": [
-   10.0,
    11.3,
+   10.0,
    3.1
   ],
   "pins": {
@@ -56,7 +56,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 2.38 × 9.0 mm, 6.65 mm centre to centre; body 10.0 mm along the terminal axis × 11.3 mm (nominal), height 3.1 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 2.38 × 9.0 mm, 6.65 mm centre to centre; body 10.0 mm along the terminal axis × 11.3 mm (nominal), height 3.1 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -160,6 +160,18 @@
    "src": "ds",
    "loc": "Doc 962 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 962-1 (p. 1) electrical table, row XAL1030-301ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 962-1 (p. 1) electrical table, row XAL1030-301ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 0.2916,
    "cond": "25 °C, typical curve at 0 A",
@@ -232,6 +244,10 @@
     [
      22.42,
      0.2715
+    ],
+    [
+     29.47,
+     0.2604
     ],
     [
      39.07,

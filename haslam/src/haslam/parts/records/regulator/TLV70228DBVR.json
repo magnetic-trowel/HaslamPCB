@@ -136,7 +136,13 @@
    "typ": 1.0,
    "cond": "0.1 uF effective is the minimum for stability; a 1 uF X5R or X7R part is recommended",
    "src": "ds",
-   "loc": "p. 13 electrical characteristics table"
+   "loc": "p. 13 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 200.0,
+   "cond": "less than",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
   },
   "dropout_mV": {
    "typ": 260.0,
@@ -334,10 +340,6 @@
   "loc": "p. 35 DBV0005A land pattern"
  },
  "gaps": [
-  {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
-  },
   {
    "key": "psrr_vs_frequency",
    "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"

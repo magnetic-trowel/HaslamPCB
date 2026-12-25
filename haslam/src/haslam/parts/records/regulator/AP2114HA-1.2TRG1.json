@@ -83,7 +83,7 @@
    "typ": 4.7,
    "cond": "stable with 4.7 uF ceramic, tantalum or aluminium",
    "src": "ds",
-   "loc": "p. 1 electrical characteristics table"
+   "loc": "p. 1 output capacitor"
   },
   "iout_max_A": {
    "min": 1.0,
@@ -116,7 +116,7 @@
    "src": "ds",
    "loc": "p. 8 electrical characteristics table"
   },
-  "short_circuit_A": {
+  "current_short_A": {
    "typ": 0.05,
    "cond": "output at ground",
    "src": "ds",
@@ -165,6 +165,24 @@
   }
  },
  "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     68.0
+    ],
+    [
+     1000.0,
+     68.0
+    ]
+   ],
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "table"
+  },
   "ground_current_vs_current": {
    "x": "iout_A",
    "y": "ground_current_uA",
@@ -222,7 +240,7 @@
   },
   {
    "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
+   "reason": "the sheet states no limit; it calls the part stable with 4.7 uF of ceramic, tantalum or aluminium (p. 1)"
   },
   {
    "key": "tj_max_C",
@@ -231,10 +249,6 @@
   {
    "key": "dropout_vs_current",
    "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
-  },
-  {
-   "key": "psrr_vs_frequency",
-   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
   },
   {
    "key": "package.lands_mm",

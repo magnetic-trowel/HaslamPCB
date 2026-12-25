@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "10 µH ±20 % shielded composite-core power inductor (XAL7070), 7.2 × 7.5 × 7 mm, DCR 17.54/20.17 mOhm typ/max at 25 °C, Isat 7.5 A at 30 % drop, Irms 7/9.3 A at 20/40 °C rise, SRF 11.5 MHz; 60 V; AEC-Q200.",
+ "summary": "10 µH ±20 % shielded composite-core power inductor (XAL7070), 7.5 × 7.2 × 7 mm, DCR 17.54/20.17 mOhm typ/max at 25 °C, Isat 7.5 A at 30 % drop, Irms 7/9.3 A at 20/40 °C rise, SRF 11.5 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL7070, shielded, composite core, power inductor",
  "variants": [
   "XAL7070-103MEC (7-inch reel)",
@@ -29,10 +29,10 @@
   }
  ],
  "package": {
-  "name": "7070 (7.2 x 7.5 mm, XAL7070)",
+  "name": "7070 (7.5 x 7.2 mm, XAL7070)",
   "body_mm": [
-   7.2,
    7.5,
+   7.2,
    7.0
   ],
   "pins": {
@@ -56,7 +56,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.92 × 6.5 mm, 4.82 mm centre to centre; body 7.2 mm along the terminal axis × 7.5 mm (nominal), height 7.0 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.92 × 6.5 mm, 4.82 mm centre to centre; body 7.2 mm along the terminal axis × 7.5 mm (nominal), height 7.0 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -160,6 +160,18 @@
    "src": "ds",
    "loc": "Doc 856 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 856-2 (p. 2) electrical table, row XAL7070-103ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 856-2 (p. 2) electrical table, row XAL7070-103ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 10.51,
    "cond": "25 °C, typical curve at 0 A",
@@ -242,12 +254,20 @@
      9.436
     ],
     [
+     4.158,
+     9.029
+    ],
+    [
      4.971,
      8.601
     ],
     [
      5.146,
      8.592
+    ],
+    [
+     6.18,
+     8.044
     ],
     [
      7.565,
@@ -321,6 +341,10 @@
     [
      0.6478,
      10.49
+    ],
+    [
+     1.381,
+     10.7
     ],
     [
      2.587,

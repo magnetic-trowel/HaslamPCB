@@ -640,7 +640,8 @@
    "src": "ds",
    "loc": "7.3.3 Switching Frequency; 6.5 fSW; model SLVMCZ3 TPS61022_TRANS.lib subckt U3_U10 (on-time block)",
    "check": "VOUT 5 V, ideal D = 1 - VIN/VOUT: model 1012/1009/1005/1000/994/986/968/953/913 kHz at VIN 1.8/2.2/2.6/3.0/3.3/3.6/4.0/4.2/4.49 V against Figure 6-12 1120/1110/1100/1090/1070/1050/990/950/853 kHz (model 4-10 % low above 1.8 V, 7 % high at 4.49 V); at VIN 1 V the model gives 531 kHz against the EC 600 kHz.",
-   "method": "model"
+   "method": "model",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "R1_ohm = (V_OUT_V/V_REF_V - 1)*R2_ohm, V_REF 0.600 V (PWM), R1 VOUT to FB, R2 FB to GND; keep R2 < 300 kohm",

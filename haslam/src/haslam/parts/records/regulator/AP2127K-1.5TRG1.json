@@ -116,7 +116,7 @@
    "min": 1.0,
    "cond": "X7R or X5R ceramic, 1 uF or higher",
    "src": "ds",
-   "loc": "p. 12 electrical characteristics table"
+   "loc": "p. 12 output capacitor"
   },
   "en_high_V": {
    "min": 1.5,
@@ -179,6 +179,15 @@
    "cond": "load current of dropout_mV",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 270.0,
+   "max": 50000.0,
+   "cond": "stable at every point of the figure: COUT 1 uF",
+   "src": "ds",
+   "loc": "p. 11 Region of stable COUT ESR vs. output current, COUT 1 uF",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
   }
  },
  "curves": {
@@ -203,12 +212,62 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
    "method": "table"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     50
+    ],
+    [
+     0.01,
+     50
+    ],
+    [
+     0.02,
+     75
+    ],
+    [
+     0.03,
+     75
+    ],
+    [
+     0.04,
+     200
+    ],
+    [
+     0.3,
+     200
+    ]
+   ],
+   "cond": "COUT 1 uF",
+   "src": "ds",
+   "loc": "p. 11 Region of stable COUT ESR vs. output current, COUT 1 uF",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  },
+  "esr_min_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     0.27
+    ],
+    [
+     0.3,
+     0.27
+    ]
+   ],
+   "cond": "COUT 1 uF; 0.09 ohm with 4.7 uF",
+   "src": "ds",
+   "loc": "p. 11 Region of stable COUT ESR vs. output current, COUT 1 uF",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
   }
  },
- "notes": [
-  "The current limit folds back to about 50 mA into a short.",
-  "The dropout row of this voltage reflects the 2.5 V minimum input."
- ],
  "package": {
   "name": "SOT-23-5",
   "pins": {
@@ -264,10 +323,6 @@
    "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
   },
   {
-   "key": "cout_esr_mohm",
-   "reason": "the data sheet gives no range for the series resistance of the output capacitor in the pages read"
-  },
-  {
    "key": "dropout_vs_current",
    "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
   },
@@ -279,5 +334,21 @@
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cout_esr_mohm",
+    "cout_min_uF",
+    "esr_min_vs_current"
+   ],
+   "says": "p. 12 asks for an X7R or X5R ceramic capacitor of 1 uF or more; the stable region on p. 11 starts at 0.27 ohm with 1 uF and at 0.09 ohm with 4.7 uF, far above the resistance of such a capacitor.",
+   "used": "both, as printed; the figure gives the limits in cout_esr_mohm"
+  }
+ ],
+ "notes": [
+  "The current limit folds back to about 50 mA into a short.",
+  "The dropout row of this voltage reflects the 2.5 V minimum input."
  ]
 }

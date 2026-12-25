@@ -582,6 +582,13 @@
    "src": "ds",
    "loc": "p. 12 Table 2",
    "method": "table"
+  },
+  "clock_range_kHz": {
+   "min": 20,
+   "max": 2000,
+   "cond": "set by R_fSW and V_OUT, ultrasonic mode on; the text of p. 6 gives 100 kHz to 2 MHz depending on V_IN and V_OUT",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications fsw"
   }
  },
  "curves": {
@@ -1273,7 +1280,8 @@
    "expr": "f_SW = V_OUT/(1.9e-10*R_fSW); R_fSW = V_OUT/(1.9e-10*f_SW) (p. 6 prints 190e-12); actual fsw falls below this at very low load and low duty, so use a lower R_fSW",
    "src": "ds",
    "loc": "p. 11 Switching Frequency Selection; p. 6 Control Scheme",
-   "check": "VOUT 5 V, 500 kHz: R_fSW = 52.63 kohm (computed; Fig. 10, 500 kHz / 5 V, lists 52.3 kohm parts)"
+   "check": "VOUT 5 V, 500 kHz: R_fSW = 52.63 kohm (computed; Fig. 10, 500 kHz / 5 V, lists 52.3 kohm parts)",
+   "set_by": "resistor"
   },
   "output_setting": {
    "expr": "R_FB_H = R_FB_L*(V_OUT - V_FB)/V_FB, V_FB 0.8 V, R_FB_L <= 10 kohm (prevents no-load drift)",

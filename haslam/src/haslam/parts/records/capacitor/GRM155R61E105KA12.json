@@ -404,14 +404,14 @@
    "loc": "Re Z of netlist",
    "method": "model"
   },
-  "esr_1000kHz_mohm": {
+  "esr_1MHz_mohm": {
    "typ": 20.09,
    "cond": "1000 kHz, 0 V DC, 25 C",
    "src": "net_dc0",
    "loc": "Re Z of netlist",
    "method": "model"
   },
-  "esr_2000kHz_mohm": {
+  "esr_2MHz_mohm": {
    "typ": 14.3,
    "cond": "2000 kHz, 0 V DC, 25 C",
    "src": "net_dc0",
@@ -419,18 +419,18 @@
    "method": "model"
   },
   "esl_nH": {
-   "typ": 0.239,
-   "cond": "Im(Z)/(2 pi f) at 30 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)",
+   "typ": 0.37,
    "src": "net_dc0",
-   "loc": "computed from all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 3 curve points from 15.4 to 20.5 MHz (0.354 to 0.376 nH), C = 0.452 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 12.3 MHz against the SRF of 11.8 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
   },
   "esl_100MHz_nH": {
-   "typ": 0.235,
-   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4)",
+   "typ": 0.241,
    "src": "net_dc0",
-   "loc": "computed from all netlist elements",
-   "method": "model"
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only (Murata removes land pattern and via holes, meas p. 4): (Im Z + 1/(2 pi f C))/(2 pi f) with C = 0.452 uF"
   },
   "srf_model_dc3p3V_MHz": {
    "typ": 13.5,
@@ -2046,7 +2046,7 @@
    "src": "net_dc0",
    "loc": "Re Z(f) from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 100 kHz-100 MHz: max deviation |Z| 0.23 % (at 9.94 MHz), ESR 0.17 % (at 3.55 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.23 % (at 9.94 MHz), ESR 0.17 % (at 3.55 MHz)"
   },
   "impedance_vs_frequency": {
    "x": "frequency_Hz",
@@ -2445,7 +2445,7 @@
    "src": "net_dc0",
    "loc": "|Z(f)| from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 100 kHz-100 MHz: max deviation |Z| 0.23 % (at 9.94 MHz), ESR 0.17 % (at 3.55 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.23 % (at 9.94 MHz), ESR 0.17 % (at 3.55 MHz)"
   },
   "esr_vs_frequency_dc3p3V": {
    "x": "frequency_Hz",
@@ -4440,7 +4440,7 @@
    "src": "net_dc12",
    "loc": "Re Z(f) from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 100 kHz-100 MHz: max deviation |Z| 0.59 % (at 19.5 MHz), ESR 0.32 % (at 39.8 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.59 % (at 19.5 MHz), ESR 0.32 % (at 39.8 MHz)"
   },
   "impedance_vs_frequency_dc12V": {
    "x": "frequency_Hz",
@@ -4839,7 +4839,7 @@
    "src": "net_dc12",
    "loc": "|Z(f)| from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 100 kHz-100 MHz: max deviation |Z| 0.59 % (at 19.5 MHz), ESR 0.32 % (at 39.8 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.59 % (at 19.5 MHz), ESR 0.32 % (at 39.8 MHz)"
   },
   "esr_vs_frequency_dc24V": {
    "x": "frequency_Hz",
@@ -5659,6 +5659,7 @@
  "notes": [
   "Class II AC-level dependence: at 0 V and 25 C the catalogue condition (1kHz, 1 Vrms) curve gives 1.082 uF, the 0.01 Vrms curve 0.5326 uF. Converter ripple of tens of mV is nearer the small-signal condition (engineering judgement, not a vendor statement): use the *_smallsignal_uF params and the netlist ESR/|Z| curves for ripple.",
   "Small-signal capacitance at DC bias (25 C, 0.01 Vrms): 3.3 V 0.4204 uF, 5 V 0.3186 uF, 9 V 0.1895 uF, 12 V 0.1477 uF, 16 V 0.1172 uF, 24 V 0.07291 uF.",
+  "Murata marks this part \"Volt. & temp. derating recommended product\" (tech p. 1, below the rating row). The sheet gives no derating figures: run it below its rated voltage and its maximum temperature.",
   "Netlists are static small-signal models per DC bias and temperature; they do not model large-signal ripple, ageing or tolerance. They describe the component alone: add the land, via and plane inductance of the real board.",
   "Murata guarantees no ripple-current rating and recommends a self-heating limit of 20 K (meas p. 11); ripple_current_20K_* are the currents at that limit on Murata's board.",
   "Generated by partgen_murata.py."

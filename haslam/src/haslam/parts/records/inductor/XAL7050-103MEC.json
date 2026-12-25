@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "10 µH ±20 % shielded composite-core power inductor (XAL7050), 7.2 × 7.5 × 5 mm, DCR 25/29 mOhm typ/max at 25 °C, Isat 7.1 A at 30 % drop, Irms 6.3/8.5 A at 20/40 °C rise, SRF 12.1 MHz; 60 V; AEC-Q200.",
+ "summary": "10 µH ±20 % shielded composite-core power inductor (XAL7050), 7.5 × 7.2 × 5 mm, DCR 25/29 mOhm typ/max at 25 °C, Isat 7.1 A at 30 % drop, Irms 6.3/8.5 A at 20/40 °C rise, SRF 12.1 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL7050, shielded, composite core, power inductor",
  "variants": [
   "XAL7050-103MEC (7-inch reel)",
@@ -21,10 +21,10 @@
   }
  ],
  "package": {
-  "name": "7050 (7.2 x 7.5 mm, XAL7050)",
+  "name": "7050 (7.5 x 7.2 mm, XAL7050)",
   "body_mm": [
-   7.2,
    7.5,
+   7.2,
    5.0
   ],
   "pins": {
@@ -48,7 +48,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.92 × 6.5 mm, 4.82 mm centre to centre; body 7.2 mm along the terminal axis × 7.5 mm (nominal), height 5.0 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.92 × 6.5 mm, 4.82 mm centre to centre; body 7.2 mm along the terminal axis × 7.5 mm (nominal), height 5.0 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -152,6 +152,18 @@
    "src": "ds",
    "loc": "Doc 1492 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 1492-1 (p. 1) electrical table, row XAL7050-103ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 1492-1 (p. 1) electrical table, row XAL7050-103ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 10.38,
    "cond": "25 °C, typical curve at 0 A",
@@ -189,6 +201,10 @@
     [
      3.205,
      9.619
+    ],
+    [
+     3.94,
+     9.139
     ],
     [
      5.134,

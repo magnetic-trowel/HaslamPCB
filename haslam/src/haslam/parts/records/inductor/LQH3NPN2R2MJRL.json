@@ -158,15 +158,27 @@
   },
   "irms_A": {
    "max": 2.2,
-   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated)",
+   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated); for ambient temperatures up to 85 °C, the sheet derates it above",
    "src": "ds",
    "loc": "p. 1 ratings table, row LQH3NPN2R2MJRL; list column rated_current_temp"
   },
   "irms_40K_rise_A": {
    "max": 2.2,
-   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated)",
+   "cond": "rated current based on temperature rise: self-heating 40 °C (board not stated); for ambient temperatures up to 85 °C, the sheet derates it above",
    "src": "ds",
    "loc": "p. 1 ratings table, row LQH3NPN2R2MJRL; list column rated_current_temp"
+  },
+  "irms_ambient_max_C": {
+   "max": 85,
+   "cond": "highest ambient temperature at which irms_A holds",
+   "src": "ds",
+   "loc": "p. 1 ratings table, column heading"
+  },
+  "irms_105C_A": {
+   "max": 0.98,
+   "cond": "self-heating at most 20 °C, ambient temperature 85 to 105 °C",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH3NPN2R2MJRL, column Ambient temperature 105 °C"
   },
   "isat_A": {
    "max": 1.8,
@@ -263,6 +275,18 @@
    "src": "net",
    "loc": "nodal analysis of the netlist",
    "method": "model"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH3NPN2R2MJRL; list column rated_current_sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQH3NPN2R2MJRL; list column rated_current_temp"
   }
  },
  "curves": {
@@ -1299,7 +1323,7 @@
   {
    "kind": "spice",
    "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQH3NPN2R2MJR",
-   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-1 2.013e-06; L2 1-2 1.771e-07; L3 2-3 1.806e-07; R1 port1-1 2553.11; R2 1-2 1.2175; R3 2-3 40.4309; R4 3-port2 0.068; CP port1-2 2.8107e-12. Evaluated: L(100 kHz) 2.369 µH, |Z| peak 2575 ohm at 66.83 MHz, Re Z(500 kHz) 302 mΩ (measured 278.9). Against the measured |Z| up to half the resonance the largest difference is +39 %."
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-1 2.013e-06; L2 1-2 1.771e-07; L3 2-3 1.806e-07; R1 port1-1 2553.11; R2 1-2 1.2175; R3 2-3 40.4309; R4 3-port2 0.068; CP port1-2 2.8107e-12. Evaluated: L(100 kHz) 2.369 µH, |Z| peak 2575 ohm at 66.83 MHz, Re Z(500 kHz) 302 mΩ (measured 278.9). Against the measured |Z| up to half the resonance the largest difference is +39 %. It leaves the measured curve by more than 10 % from 18.2367 MHz: use the impedance curve, not the netlist, from there up."
   }
  ],
  "gaps": [

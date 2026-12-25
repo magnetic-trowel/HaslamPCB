@@ -854,7 +854,8 @@
    "expr": "f_SW = 1.5 MHz fixed by the internal oscillator (no RT pin, no synchronisation)",
    "src": "ds",
    "loc": "p. 7 Switching Frequency; p. 3 EC fO",
-   "check": "EC 1.2/1.5/1.8 MHz (+/-20 %); tON_MIN 100 ns is 15 % of the 667 ns period, so VOUT/VIN below about 0.15 skips pulses at 1.5 MHz (computed: 3.3 V from 24 V needs D 0.1375)"
+   "check": "EC 1.2/1.5/1.8 MHz (+/-20 %); tON_MIN 100 ns is 15 % of the 667 ns period, so VOUT/VIN below about 0.15 skips pulses at 1.5 MHz (computed: 3.3 V from 24 V needs D 0.1375)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_O = 0.8*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",

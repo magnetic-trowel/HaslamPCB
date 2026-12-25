@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Shape and Dimensions, type 04020: B 4.6 ±0.2 (under the header 'B Max') (length along the terminals) × A 4.1 ±0.2 mm, C 2 max (height); body_mm holds A nominal, B nominal and C maximum; Recommended Pattern: A 2.5 (pad length across the terminal axis) × C 1.5 (pad width) mm, B 3.7 mm read as the pad centre distance from the drawing"
+  "loc": "p. 1 Shape and Dimensions, type 04020: B 4.6 ±0.2 (under the header 'B Max') (length along the terminals) × A 4.1 ±0.2 mm, C 2 max (height); body_mm holds A nominal, B nominal and the maximum height; Recommended Pattern: A 2.5 (pad length across the terminal axis) × C 1.5 (pad width) mm, B 3.7 mm read as the pad centre distance from the drawing"
  },
  "params": {
   "inductance_uH": {
@@ -117,6 +117,18 @@
    "cond": "absolute maximum voltage, DC",
    "src": "ds",
    "loc": "table notes, \"Absolute maximum voltage 30VDC\""
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 4 electrical table of MHCI04020, row MHCI04020-R22M-R8, Isat (A) Typ. column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 4 electrical table of MHCI04020, row MHCI04020-R22M-R8, Irms (A) Typ. column"
   }
  },
  "curves": {
@@ -179,7 +191,7 @@
    "kind": "document",
    "keys": [],
    "says": "package.body_mm: the dimension table prints B 4.6 ±0.2 mm under the header \"B Max\".",
-   "used": "body_mm holds the printed number; the largest size is the number plus its tolerance"
+   "used": "body_mm holds B as printed, and the height with its tolerance added: the larger reading"
   }
  ],
  "notes": [

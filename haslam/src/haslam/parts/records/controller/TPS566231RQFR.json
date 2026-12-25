@@ -158,7 +158,7 @@
    "loc": "p. 5 Specifications"
   },
   "off_time_min_ns": {
-   "max": 100.0,
+   "typ": 100.0,
    "cond": "VFB 0.5 V, by design",
    "src": "ds",
    "loc": "p. 5 Specifications"
@@ -228,7 +228,8 @@
    "src": "ds",
    "loc": "p. 5 switching frequency",
    "method": "table",
-   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)",
+   "set_by": "fixed"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R_UPPER/R_LOWER), R_UPPER from V_OUT to FB, R_LOWER from FB to ground",
