@@ -30,6 +30,7 @@ commander owns. Deterministic; seconds on top of a status (without solved what-i
 from __future__ import annotations
 
 import dataclasses
+import itertools
 import math
 
 from haslam.excite import harm as HA
@@ -1249,20 +1250,40 @@ def splice(ev, part):
     return vals, missing
 
 
+class OtherPoints(ValueError):
+    """A targeted re-solve made at other operating points than the evaluation it was to be spliced into."""
+
+
+def _same_points(ev, part, srcs, edits, brief):
+    """Refuse a re-solve made at other corners than the evaluation's: its values would stand beside corners they do not belong to. The turn-off
+    current may differ where the edit names an inductor, whose value sets the ripple."""
+    coils = {p["ref"] for p in (brief.get("parts") or {}).values() if p.get("kind") == "inductor"}
+    own = {"I_pk_A"} if any(ref in coils for e in edits for ref in e.split(":")[1:]) else set()
+    for s in srcs:
+        a, b = ev["corners"][s], (part.get("corners") or {}).get(s) or []
+        for k, (x, y) in enumerate(itertools.zip_longest(a, b, fillvalue={})):
+            off = sorted(n for n in (set(x) | set(y)) - own if n not in x or n not in y or not math.isclose(x[n], y[n], rel_tol=1e-6))
+            if off:
+                n = off[0]
+                raise OtherPoints(f"{s}: the re-solve's operating points are not this evaluation's (point {k}: {n} {x.get(n)} stored, {y.get(n)} now): "
+                                  f"an older haslam or other facts made it. Evaluate the board again (haslam.excite.evaluate), then solve")
+
+
 def solve_entry(entry, ev, intent, brief, intent_path=None, base_edits=(), log=None, pitch=None):
     """Re-solve the aggressors an entry's edit touches (haslam.excite.evaluate, sources=...), splice the result
     into the evaluation and price it: the entry gets an `estimate` with confidence 'solved'. Minutes of CPU."""
     import time
     from haslam.excite import evaluate as EV
-    from haslam.excite.beliefs import load_intent
+    from haslam.excite.beliefs import EXTRA_POINTS, load_intent
     sol = entry.get("solve") or dict(edits=entry.get("edit") or [], sources=None)
     srcs = sol.get("sources") or sorted({ob["scope"]["source"] for ob in ev["observations"]
                                          if (ob.get("scope") or {}).get("source") in (ev.get("corners") or {})})
-    n = len(next(iter(ev["corners"].values()))) - 3
+    n = len(next(iter(ev["corners"].values()))) - EXTRA_POINTS
     t0 = time.time()
     part = EV.evaluate(ev["board"], pitch=pitch or ev.get("pitch", 0.25), intent=load_intent(intent_path) if
                        intent_path else None, n_corners=n, seed=ev.get("seed", 0), log=log or (lambda m: None),
                        edits=list(base_edits) + list(sol["edits"]), sources=srcs)
+    _same_points(ev, part, srcs, sol["edits"], brief)
     pr = _Pricer(ev, intent, brief)
     vals, missing = splice(ev, part)
     st, key = pr.price(vals)

@@ -106,8 +106,11 @@ def _advise(s, solves=0):
     ev, it, brief, board = _ctx(s)
 
     def solve(e):
-        AD.solve_entry(e, ev, it, brief, intent_path=s.dir / "intent.json", base_edits=s.state["edits"],
-                       log=lambda m: None)
+        try:
+            AD.solve_entry(e, ev, it, brief, intent_path=s.dir / "intent.json", base_edits=s.state["edits"],
+                           log=lambda m: None)
+        except AD.OtherPoints as x:                              # the entry keeps its bound and says why
+            e["confidence"] = dict(e.get("confidence") or {}, basis=f"not solved: {x}")
         s.state["used"]["solves"] += 1
     adv = AD.advise(ev, it, brief, board=board, edits=s.state["edits"], solve_budget=solves, solve=solve,
                     decisions=it.get("decisions") or [])
@@ -206,8 +209,11 @@ def cmd_solve(a):
     if not (e.get("solve") or e.get("edit")):
         raise SystemExit(f"{a.id} ({e.get('kind')}) has no circuit edit to solve")
     ev, it, brief, _ = _ctx(s)
-    AD.solve_entry(e, ev, it, brief, intent_path=s.dir / "intent.json", base_edits=s.state["edits"],
-                   log=lambda m: print(m, file=sys.stderr))
+    try:
+        AD.solve_entry(e, ev, it, brief, intent_path=s.dir / "intent.json", base_edits=s.state["edits"],
+                       log=lambda m: print(m, file=sys.stderr))
+    except AD.OtherPoints as x:
+        raise SystemExit(f"{a.id}: {x}") from None
     s.state["used"]["solves"] += 1
     s.write_advice(adv)
     s.save()
@@ -347,14 +353,14 @@ def cmd_verify(a):
     """A full evaluation of the board with every adopted edit (one solve), the status diff against the
     round's start, each decision's prediction against it, and the next round's advice."""
     from haslam.excite import evaluate as EV
-    from haslam.excite.beliefs import load_intent
+    from haslam.excite.beliefs import EXTRA_POINTS, load_intent
     s = Session(a.session)
     ev0, it, brief, _ = _ctx(s)
     vd = s.rdir() / "verify"
     vd.mkdir(exist_ok=True)
     ip = s.dir / "intent.json"
     r = EV.evaluate(s.state["board"], pitch=ev0.get("pitch", 0.25), intent=load_intent(str(ip)),
-                    n_corners=len(next(iter(ev0["corners"].values()))) - 3, seed=ev0.get("seed", 0),
+                    n_corners=len(next(iter(ev0["corners"].values()))) - EXTRA_POINTS, seed=ev0.get("seed", 0),
                     log=lambda m: print(m, file=sys.stderr), edits=s.state["edits"] + s.state["pending"])
     (vd / "excite.json").write_text(json.dumps(r, default=str))
     ev1 = json.loads((vd / "excite.json").read_text())

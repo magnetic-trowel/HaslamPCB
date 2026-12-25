@@ -349,3 +349,55 @@ def test_a_cells_assumed_value_is_priced_though_its_source_has_another_name():
     ev["observations"][0]["values"] = AD.peak_values(ev["observations"][0], still)
     ev["corners"] = {"cell:cell:buck:U3": still}
     assert asked() == []                    # a corner at 0 A stores no ripple: its turn-off current at another load is not known
+
+
+def test_a_targeted_re_solve_and_a_sessions_verify_take_the_evaluations_own_points(monkeypatch, tmp_path):
+    """Another number of samples is another set of points: the spliced values would belong to other corners than those beside them."""
+    import argparse
+    import json
+    from haslam.excite import evaluate as EV
+    from haslam.excite.beliefs import n_points
+    from haslam.intent import session as SN
+    asked = []
+
+    class Asked(Exception):
+        pass
+
+    def evaluate(board, **kw):
+        asked.append(kw["n_corners"])
+        raise Asked
+    monkeypatch.setattr(EV, "evaluate", evaluate)
+    corners = (CORNERS * 7)[:n_points(16)]
+    ev = _ev(_ob(0.0, 0.05j, corners))
+    ev["corners"] = {"cell:buck:U3": corners}
+    with pytest.raises(Asked):
+        AD.solve_entry(dict(edit=["remove:C1"]), ev, INTENT, BRIEF)
+    (tmp_path / "ev.json").write_text(json.dumps(ev))
+    (tmp_path / "intent.json").write_text(json.dumps(INTENT))
+    (tmp_path / "session.json").write_text(json.dumps(dict(board="b", eval=str(tmp_path / "ev.json"), round=1, edits=[], pending=[])))
+    monkeypatch.setattr(SN, "_ctx", lambda s: (ev, INTENT, BRIEF, None))
+    with pytest.raises(Asked):
+        SN.cmd_verify(argparse.Namespace(session=str(tmp_path)))
+    assert asked == [16, 16]
+
+
+@pytest.mark.parametrize("name, value, edit, refused", [("t_i_s", 5e-9, "remove:C1", True), ("I_pk_A", 9.0, "remove:C1", True),
+                                                        ("I_pk_A", 9.0, "value:L1:22u", False)])
+def test_a_re_solve_at_other_corners_is_refused(name, value, edit, refused, monkeypatch):
+    """An evaluation of 19 points is asked for 14 samples and gets 19 other points: as many values, of other corners."""
+    from haslam.excite import evaluate as EV
+    corners = [dict(c, I_pk_A=c["I_A"] * 1.2) for c in (CORNERS * 7)[:19]]
+    ob = dict(_ob(0.0, 0.05j, corners), scope=dict(_ob(0.0, 0.05j)["scope"], source="cell:buck:U3"))
+    ev = _ev(ob)
+    ev["corners"] = {"cell:buck:U3": corners}
+    moved = [dict(c) for c in corners]
+    brief = dict(BRIEF, parts={**BRIEF.get("parts", {}), "l": dict(ref="L1", kind="inductor")})
+    part = dict(observations=[dict(ob, values=[1.0] * 19)], corners={"cell:buck:U3": moved}, partial=dict(sources=["cell:buck:U3"]))
+    monkeypatch.setattr(EV, "evaluate", lambda board, **kw: part)
+    assert AD.solve_entry(dict(edit=[edit]), ev, INTENT, brief)["confidence"]["level"] == "solved"
+    moved[7][name] = value
+    if refused:
+        with pytest.raises(AD.OtherPoints, match=f"point 7: {name} .*Evaluate the board again"):
+            AD.solve_entry(dict(edit=[edit]), ev, INTENT, brief)
+    else:
+        AD.solve_entry(dict(edit=[edit]), ev, INTENT, brief)
