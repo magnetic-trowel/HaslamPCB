@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "diode",
  "status": "research record",
- "summary": "1N5818G: 30 V 1 A Schottky rectifier, axial DO-41; VF 0.55 V max (IF 1.0 A), IR 1000 uA max at 25 C, CJ 107 pF, maker SPICE model evaluated.",
+ "summary": "1N5818G: 30 V 1 A Schottky rectifier, axial DO-41; VF 0.55 V max (IF 1.0 A), IR 1000 uA max at 25 C, CJ 107 pF.",
  "family": "onsemi 1N5817G, 1N5818G, 1N5819G",
  "variants": [],
  "sources": [
@@ -15,14 +15,6 @@
    "revision": "1N5817/D, August 2021, Rev. 11",
    "retrieved": "2026-12-22",
    "sha256": "f8a3de689612b8b860b2ec45c711aa739a478cc7139050824b635aa58da83ff3"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/1n5818.lib",
-   "revision": "onsemi PSpice library, .model D1n5818, as served",
-   "retrieved": "2026-12-22",
-   "sha256": "7fe589002298e196302452d362cb79c315dd744261e4a573b5f0d5f0718433f9"
   }
  ],
  "package": {
@@ -163,41 +155,6 @@
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
    "method": "fit"
-  },
-  "model_is_A": {
-   "typ": 4.4214e-05,
-   "cond": ".model D1n5818: IS (EG 0.6, XTI 0.5, BV 30, IBV 0.001)",
-   "src": "model",
-   "loc": ".model D1n5818",
-   "method": "model"
-  },
-  "model_n_ratio": {
-   "typ": 1.37435,
-   "cond": ".model D1n5818: N",
-   "src": "model",
-   "loc": ".model D1n5818",
-   "method": "model"
-  },
-  "model_rs_ohm": {
-   "typ": 0.0531374,
-   "cond": ".model D1n5818: RS",
-   "src": "model",
-   "loc": ".model D1n5818",
-   "method": "model"
-  },
-  "model_cjo_pF": {
-   "typ": 198.376,
-   "cond": ".model D1n5818: CJO (VJ 1.5, M 0.54046)",
-   "src": "model",
-   "loc": ".model D1n5818",
-   "method": "model"
-  },
-  "model_tt_ns": {
-   "typ": 26.273,
-   "cond": ".model D1n5818: TT",
-   "src": "model",
-   "loc": ".model D1n5818",
-   "method": "model"
   }
  },
  "curves": {
@@ -653,159 +610,13 @@
    "src": "ds",
    "loc": "p. 6 Figure 10",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vf_vs_if_model": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.0202,
-     0.2215
-    ],
-    [
-     0.1228,
-     0.2906
-    ],
-    [
-     0.2517,
-     0.3228
-    ],
-    [
-     0.409,
-     0.3483
-    ],
-    [
-     0.5595,
-     0.3674
-    ],
-    [
-     1.058,
-     0.4163
-    ],
-    [
-     1.402,
-     0.4446
-    ],
-    [
-     1.894,
-     0.4813
-    ],
-    [
-     3.664,
-     0.5987
-    ]
-   ],
-   "cond": "TJ 25 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model D1n5818"
-  },
-  "vf_vs_if_model_100C": {
-   "x": "if_A",
-   "y": "vf_V",
-   "points": [
-    [
-     0.0201,
-     0.1248
-    ],
-    [
-     0.1288,
-     0.2104
-    ],
-    [
-     0.3618,
-     0.2681
-    ],
-    [
-     0.4594,
-     0.2838
-    ],
-    [
-     0.5967,
-     0.3027
-    ],
-    [
-     1.008,
-     0.3476
-    ],
-    [
-     2.067,
-     0.4356
-    ],
-    [
-     4.993,
-     0.6301
-    ]
-   ],
-   "cond": "TJ 100 C, maker's model by PSpice's diode equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model D1n5818"
-  },
-  "cj_vs_vr_model": {
-   "x": "vr_V",
-   "y": "cj_pF",
-   "points": [
-    [
-     0.4066,
-     174.3
-    ],
-    [
-     0.9176,
-     153.3
-    ],
-    [
-     1.214,
-     144.0
-    ],
-    [
-     1.616,
-     133.6
-    ],
-    [
-     2.343,
-     119.3
-    ],
-    [
-     3.26,
-     106.3
-    ],
-    [
-     4.597,
-     92.97
-    ],
-    [
-     6.428,
-     80.67
-    ],
-    [
-     9.079,
-     69.02
-    ],
-    [
-     12.95,
-     58.32
-    ],
-    [
-     18.5,
-     48.92
-    ],
-    [
-     29.56,
-     38.56
-    ]
-   ],
-   "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the maker's model",
-   "method": "model",
-   "src": "model",
-   "loc": ".model D1n5818"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/1n5818.lib",
-   "note": ".model D1n5818; values in params model_*, evaluated curves *_model. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -822,17 +633,8 @@
    "reason": "No distributor listing looked up."
   }
  ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves. VF at 25 C, 1 A: model 411 mV, curve 415 mV; largest gap from 2 % to 200 % of that current -30 mV at 1.894 A. VF at 100 C, 1 A: model 347 mV, curve 372 mV; largest gap from 2 % to 200 % of that current -25 mV at 1.008 A. CJ up to +21% off the curve (at 29.56 V); junction charge 1.96 nC against 1.93 nC.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
-  }
- ],
  "notes": [
   "The forward figure draws the 25 C and 100 C curves on top of each other between about 1.5 and 5 A; both are recorded to 5 A.",
-  "Forward curves: the three parts share one forward figure, while their limits differ; the vf rows are this part's own.",
-  "The model leaks 39 uA at 29.86 V, 25 C against 297.3 uA on the curve: take leakage from ir_vs_vr, not from the model."
+  "Forward curves: the three parts share one forward figure, while their limits differ; the vf rows are this part's own."
  ]
 }

@@ -32,7 +32,7 @@ One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>
 | `equations{name}` | setting formula as text, `src`, `loc`, and a worked `check` |
 | `loss_model` | inductor core-loss fit: `expr`, `coefficients`, `valid` range, `method`, `src`, `loc` |
 | `package` | `name`, `body_mm` [L, W, H] (L the longer side of the moulded body, without leads), `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
-| `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed |
+| `models[]` | vendor SPICE, IBIS, S-parameter or thermal models: `kind`, `url`, `note`; vendor files are never committed. A file with a proprietary licence notice (listed by hash in `parts/marked_models.json`) is linked only: `library.write` takes its values out and `library.check` refuses them |
 | `gaps[]` | `{key, reason}` for every required fact that could not be sourced; where the record holds the fact under a related key (`theta_jl_K_W` for `theta_jc_K_W`, `t_off_ns` for `storage_time_ns`, `cib_vs_veb` for `cib_pF`) the reason names that key, or `library.check` refuses it |
 | `ambiguities[]` | `{kind, keys, says, used}`: where the sources do not agree or a value can be misread ([ambiguities](#ambiguities)) |
 | `notes` | modelling caveats |

@@ -15,14 +15,6 @@
    "revision": "NUP2105L/D, December 2026, Rev. 13",
    "retrieved": "2026-12-23",
    "sha256": "e0cf95a4eb5ceef0744aeeaf82063a3535d3bc1f8676c90ef4d0426a52a48ca6"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/nup2105l.lib",
-   "revision": "onsemi PSpice library, .SUBCKT nup2105lt1, generated Apr 8, 10",
-   "retrieved": "2026-12-23",
-   "sha256": "a94d6f1c5b718de016cdf5a83c0959a98776720666091e2a14198ba1c5f86135"
   }
  ],
  "package": {
@@ -354,73 +346,19 @@
    "src": "ds",
    "loc": "p. 3 figure",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
-  },
-  "vclamp_vs_ipp_model": {
-   "x": "ipp_A",
-   "y": "vclamp_V",
-   "points": [
-    [
-     0.01,
-     28.61
-    ],
-    [
-     0.1,
-     28.88
-    ],
-    [
-     0.5,
-     29.74
-    ],
-    [
-     1,
-     30.76
-    ],
-    [
-     2,
-     32.77
-    ],
-    [
-     4,
-     36.77
-    ],
-    [
-     8,
-     44.73
-    ],
-    [
-     16,
-     60.64
-    ],
-    [
-     20,
-     68.6
-    ]
-   ],
-   "cond": "line to GND, 25 C",
-   "method": "model",
-   "src": "model",
-   "loc": ".SUBCKT nup2105l-tvs"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/nup2105l.lib",
-   "note": ".SUBCKT nup2105lt1 (pins 1 and 2 lines, 3 ground); clamping voltage evaluated in vclamp_vs_ipp_model; get the file from the maker. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the table, typical: 38.8 V against 33 V at 5 A, 44.7 V against 37 V at 8 A (8/20 us). The model has no heating and more resistance than the TLP figure (60.6 V against 43.6 V at 16 A).",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
   }
  ]
 }

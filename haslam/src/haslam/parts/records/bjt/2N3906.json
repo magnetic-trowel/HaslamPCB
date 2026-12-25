@@ -5,7 +5,7 @@
  "class": "bjt",
  "polarity": "P",
  "status": "research record",
- "summary": "2N3906: 40 V 200 mA PNP switching transistor in TO-92; hFE 100-300 (IC 10 mA), VCE(sat) 0.25 V max (IC 10 mA, IB 1.0 mA), maker SPICE model evaluated.",
+ "summary": "2N3906: 40 V 200 mA PNP switching transistor in TO-92; hFE 100-300 (IC 10 mA), VCE(sat) 0.25 V max (IC 10 mA, IB 1.0 mA).",
  "family": "onsemi 2N3906",
  "variants": [],
  "sources": [
@@ -16,14 +16,6 @@
    "revision": "2N3906/D, February 2010, Rev. 4",
    "retrieved": "2026-12-23",
    "sha256": "8b819e9c17197ed58f62523327ae71cb1c119974d6cb266ed5e97e5092300a54"
-  },
-  {
-   "id": "model",
-   "kind": "model",
-   "url": "https://www.onsemi.com/download/models/lib/2n3906.lib",
-   "revision": "onsemi PSpice library, .model q2n3906, as served",
-   "retrieved": "2026-12-23",
-   "sha256": "8d53e9c478e2f6c8c19fadcea97a01d0ed3e3ea7af3299160d1f550ba3080b5b"
   }
  ],
  "package": {
@@ -222,55 +214,6 @@
    "cond": "VCC 3.0 V, IC 10 mA, IB1 = IB2 = 1.0 mA",
    "src": "ds",
    "loc": "p. 2 Electrical characteristics"
-  },
-  "model_is_A": {
-   "typ": 7.75521e-12,
-   "cond": ".model q2n3906: IS",
-   "src": "model",
-   "loc": ".model q2n3906",
-   "method": "model"
-  },
-  "model_bf_ratio": {
-   "typ": 194.093,
-   "cond": ".model q2n3906: BF",
-   "src": "model",
-   "loc": ".model q2n3906",
-   "method": "model"
-  },
-  "model_tf_ns": {
-   "typ": 0.521843,
-   "cond": ".model q2n3906: TF",
-   "src": "model",
-   "loc": ".model q2n3906",
-   "method": "model"
-  },
-  "model_tr_ns": {
-   "typ": 430.605,
-   "cond": ".model q2n3906: TR",
-   "src": "model",
-   "loc": ".model q2n3906",
-   "method": "model"
-  },
-  "model_cje_pF": {
-   "typ": 6.11928,
-   "cond": ".model q2n3906: CJE",
-   "src": "model",
-   "loc": ".model q2n3906",
-   "method": "model"
-  },
-  "model_cjc_pF": {
-   "typ": 6.85007,
-   "cond": ".model q2n3906: CJC",
-   "src": "model",
-   "loc": ".model q2n3906",
-   "method": "model"
-  },
-  "model_hfe_ratio": {
-   "typ": 118.0,
-   "cond": "IC 10 mA, VCE 1.0 V, 25 C; evaluated from the maker's model",
-   "src": "model",
-   "loc": ".model q2n3906",
-   "method": "model"
   }
  },
  "curves": {
@@ -925,303 +868,13 @@
    "src": "ds",
    "loc": "p. 4 Figure 3",
    "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
-  },
-  "vbe_on_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vbe_V",
-   "points": [
-    [
-     0.01006,
-     0.7511
-    ],
-    [
-     0.02042,
-     0.7817
-    ],
-    [
-     0.02712,
-     0.7951
-    ],
-    [
-     0.05564,
-     0.8337
-    ],
-    [
-     0.07398,
-     0.8516
-    ],
-    [
-     0.1463,
-     0.9051
-    ],
-    [
-     0.1965,
-     0.9362
-    ]
-   ],
-   "cond": "VCE 1 V, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model q2n3906"
-  },
-  "vce_sat_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vce_V",
-   "points": [
-    [
-     0.0102,
-     0.08802
-    ],
-    [
-     0.02154,
-     0.1131
-    ],
-    [
-     0.03625,
-     0.1501
-    ],
-    [
-     0.04271,
-     0.1669
-    ],
-    [
-     0.06759,
-     0.2322
-    ],
-    [
-     0.08487,
-     0.2777
-    ],
-    [
-     0.1141,
-     0.3547
-    ],
-    [
-     0.145,
-     0.4359
-    ],
-    [
-     0.1816,
-     0.5318
-    ],
-    [
-     0.1997,
-     0.5791
-    ]
-   ],
-   "cond": "IC/IB 10, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model q2n3906"
-  },
-  "vbe_sat_vs_ic_model": {
-   "x": "ic_A",
-   "y": "vbe_V",
-   "points": [
-    [
-     0.01001,
-     0.7615
-    ],
-    [
-     0.01692,
-     0.7879
-    ],
-    [
-     0.02729,
-     0.8157
-    ],
-    [
-     0.04158,
-     0.8444
-    ],
-    [
-     0.05599,
-     0.8675
-    ],
-    [
-     0.1035,
-     0.9253
-    ],
-    [
-     0.198,
-     1.005
-    ]
-   ],
-   "cond": "IC/IB 10, 25 C, maker's model by the Gummel-Poon equations",
-   "method": "model",
-   "src": "model",
-   "loc": ".model q2n3906"
-  },
-  "cob_vs_vcb_model": {
-   "x": "vcb_V",
-   "y": "c_pF",
-   "points": [
-    [
-     0.1022,
-     6.429
-    ],
-    [
-     0.1371,
-     6.309
-    ],
-    [
-     0.188,
-     6.152
-    ],
-    [
-     0.2983,
-     5.864
-    ],
-    [
-     0.407,
-     5.632
-    ],
-    [
-     0.5276,
-     5.417
-    ],
-    [
-     0.8163,
-     5.023
-    ],
-    [
-     1.218,
-     4.638
-    ],
-    [
-     1.538,
-     4.41
-    ],
-    [
-     2.02,
-     4.145
-    ],
-    [
-     2.765,
-     3.846
-    ],
-    [
-     3.451,
-     3.641
-    ],
-    [
-     4.788,
-     3.351
-    ],
-    [
-     6.565,
-     3.087
-    ],
-    [
-     8.113,
-     2.918
-    ],
-    [
-     9.926,
-     2.765
-    ],
-    [
-     12.04,
-     2.625
-    ],
-    [
-     14.12,
-     2.515
-    ],
-    [
-     20.11,
-     2.283
-    ],
-    [
-     25.6,
-     2.137
-    ],
-    [
-     39.02,
-     1.903
-    ]
-   ],
-   "cond": "depletion capacitance of the maker's model, without package capacitance",
-   "method": "model",
-   "src": "model",
-   "loc": ".model q2n3906"
-  },
-  "cib_vs_veb_model": {
-   "x": "veb_V",
-   "y": "c_pF",
-   "points": [
-    [
-     0.1025,
-     5.782
-    ],
-    [
-     0.1371,
-     5.687
-    ],
-    [
-     0.1937,
-     5.547
-    ],
-    [
-     0.2968,
-     5.33
-    ],
-    [
-     0.3542,
-     5.226
-    ],
-    [
-     0.445,
-     5.08
-    ],
-    [
-     0.5836,
-     4.892
-    ],
-    [
-     0.8564,
-     4.603
-    ],
-    [
-     1.065,
-     4.43
-    ],
-    [
-     1.271,
-     4.288
-    ],
-    [
-     1.619,
-     4.09
-    ],
-    [
-     2.194,
-     3.843
-    ],
-    [
-     3.069,
-     3.575
-    ],
-    [
-     4.146,
-     3.342
-    ],
-    [
-     5.09,
-     3.189
-    ]
-   ],
-   "cond": "depletion capacitance of the maker's model, without package capacitance",
-   "method": "model",
-   "src": "model",
-   "loc": ".model q2n3906"
   }
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://www.onsemi.com/download/models/lib/2n3906.lib",
-   "note": ".model q2n3906; key values in params model_*, terminal curves evaluated in curves *_model; get the whole card from the maker. Not committed."
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
   }
  ],
  "gaps": [
@@ -1240,14 +893,6 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [],
-   "says": "Maker's model against the data sheet curves, 25 C. VBE on: largest gap from 0.1 % to 100 % of rated IC at 0.1965 A, model 0.936, curve 0.968. VCE(sat): largest gap from 0.1 % to 100 % of rated IC at 0.1141 A, model 0.355, curve 0.269. VBE saturated: largest gap from 0.1 % to 100 % of rated IC at 0.1035 A, model 0.925, curve 0.902. Cob: up to -22% (at 39.02 V). Cib: up to -7% (at 0.1025 V). hFE at the table's 0.01 A, 1 V: model 118, inside the limits.",
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
   }
  ],
  "notes": [
