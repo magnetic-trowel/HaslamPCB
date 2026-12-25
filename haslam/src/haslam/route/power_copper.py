@@ -842,6 +842,7 @@ def lay_ground_vias(sp, pads, fills, necks, o, cache=None, owner="pc-via"):
 # ----------------------------------------------------------------------------- the pass
 class PowerCopper:
     """Plans the copper for one board: `widen()`, `ground_vias()`, `stitch()`, then `write(dst)`."""
+    pin_victims = {}        # {net: its reference grounds} of the victims known by their pins, not by the brief
 
     def __init__(self, board_path, opts=None, info=None, brief=None, fills=None, log=print, project=None):
         from haslam.board import pcbnew_io
@@ -868,6 +869,11 @@ class PowerCopper:
             fills = fills_of(self.path)
         self.fills = fills
         self.power, self.ground, self.switch, self.victims = classify(brief, self.board.nets)
+        from haslam.excite import models, receivers
+        self.model = models.build(self.board, brief if "parts" in brief else None)    # the evaluator's circuit
+        self.pin_victims = {n: g for n, g in receivers.sensitive_nets(self.model, brief).items()
+                            if n not in self.victims | self.power | self.ground | self.switch}
+        self.victims |= set(self.pin_victims)
         self.antenna_fps = {s.get("part") for s in brief.get("structures") or [] if s.get("kind") == "antenna"}
         cu = self.sp.cu
         z = self.sp.z
@@ -1139,9 +1145,11 @@ class PowerCopper:
         return float(i) ** 2 * (MAT.RHO_CU_OHM_MM / MAT.CU_1OZ_MM) / max(t.width * max(cap, t.width), 1e-9)
 
     # ---------------------------------------------------------------- spacing
-    def _extra(self, it, layer, own_layer):
+    def _extra(self, it, layer, own_layer, own=None):
         """Extra spacing (mm, edge to edge) grown power copper keeps from item `it`, None when the
-        board's clearance is all (same group, or not a signal)."""
+        board's clearance is all (same group, or not a signal). own: the net of the grown copper. A victim known
+        only by its pins (pin_victims) keeps a signal's gap from its own reference ground, and never less than a
+        signal's from other copper."""
         net = it.net or ""
         if it.kind not in ("track", "via", "pad"):
             return None
@@ -1151,12 +1159,16 @@ class PowerCopper:
             return None
         if net in self.switch:
             return self.o["victim_gap_max"]
-        if net in self.victims:
-            return victim_gap(self.h[own_layer], self.o["victim_k"], self.o["victim_gap_min"], self.o["victim_gap_max"])
+        gap = None
+        if net in self.victims and own not in self.pin_victims.get(net, ()):
+            gap = victim_gap(self.h[own_layer], self.o["victim_k"], self.o["victim_gap_min"], self.o["victim_gap_max"])
+            if net not in self.pin_victims:
+                return gap
         if layer != own_layer:
-            return None
+            return gap
         base = self.sp.need(it, "__power__", "track", layer) or 0.0
-        return signal_gap(base, it.width if it.kind == "track" else 0.0, self.o["signal_clr_mult"], self.o["signal_w_mult"])
+        plain = signal_gap(base, it.width if it.kind == "track" else 0.0, self.o["signal_clr_mult"], self.o["signal_w_mult"])
+        return max(plain, gap or 0.0)
 
     def _constraints(self, net, layer, geom, reach, ignore):
         """[(geometry, radius, required gap, share f, floor)] around `geom` for grown copper of `net` on `layer`.
@@ -1193,7 +1205,7 @@ class PowerCopper:
                     continue
                 if it.net == net and it.kind in ("track", "via", "pad"):
                     continue                # own copper (a switch node's own pads are no victim of it)
-                ex = self._extra(it, l, layer)
+                ex = self._extra(it, l, layer, net)
                 floor = None
                 if l == layer:
                     nd = self.sp.need(it, net, "track", layer)
