@@ -188,9 +188,29 @@ class _Circuit:
             c.elems = saved
         return sol["J"], sol["V"][o.b] - sol["V"][o.a]
 
-    def carried(self, specs, src_name, f):
+    def solve_all(self, specs, want, carry):
+        """An edit's solutions with one factorization of the circuit a frequency, however many right-hand sides: ({(observer name, f): the
+        pattern {pad: A}}, {(source name, f): {element: A} at 1 A}) for want {f: {name: observer}} and carry {f: source names}."""
+        c = self.bd.circuit
+        J, I = {}, {}
+        saved = self._apply(specs)
+        try:
+            for f in {**want, **carry}:
+                adj = {}
+                for name, o in want.get(f, {}).items():
+                    adj[name] = c.src(f"adj:{name}", o.a, o.b, o.pa, o.pb, kind="adjoint")
+                    c.sources.remove(adj[name])
+                ag = [s for s in self.srcs if s.name in carry.get(f, ())]
+                sol = c.solve(f, [*adj.values(), *ag])
+                J.update({(name, f): sol[s.name]["J"] for name, s in adj.items()})
+                I.update({(s.name, f): sol[s.name]["I"] for s in ag})
+        finally:
+            c.elems = saved
+        return J, I
+
+    def carried(self, specs, src_name, f, known=None):
         """The largest share of an aggressor's 1 A (ideal copper, band f) through the parts an edit adds,
-        moves or changes: above CARRY_MAX the first-order what-if does not hold."""
+        moves or changes: above CARRY_MAX the first-order what-if does not hold. known: solve_all's currents, if solved."""
         s = next((x for x in self.srcs if x.name == src_name), None)
         if s is None:
             return 0.0
@@ -202,12 +222,7 @@ class _Circuit:
                 names.update(f"whatif:{f_[1]}:{f_[2]}-{f_[3]}#{k}" for k in range(2, 9))
             elif f_[0] in ("move", "series", "value"):
                 names.add(f_[1])
-        c = self.bd.circuit
-        saved = self._apply(specs)
-        try:
-            I = c.solve(f, [s])[s.name]["I"]
-        finally:
-            c.elems = saved
+        I = (known or self.solve_all(specs, {}, {f: {src_name}})[1])[src_name, f]
         return max((abs(I.get(n, 0.0)) for n in names), default=0.0)
 
     def cap(self, name, pa, pb, C):
@@ -279,14 +294,15 @@ def _ratio(J, dv, zj):
     return (num / zj if abs(zj) > 0 else 1.0), cov
 
 
-def _edited(ob, cir, o, edit, corners):
-    """New per-corner values of one observation under a circuit edit at its node, and the worst coverage."""
+def _edited(ob, cir, o, edit, corners, solved=None):
+    """New per-corner values of one observation under a circuit edit at its node, and the worst coverage. solved: the edit's patterns
+    (_Circuit.solve_all), if solved."""
     zs, cov = {}, 1.0
     for band in ("fund", "edge"):
         tr = ob["transfer"][band]
         if "dv" not in tr:
             return None, 0.0
-        J, _ = cir.pattern(o, tr["f_Hz"], edit)
+        J = solved[o.name, tr["f_Hz"]] if solved else cir.pattern(o, tr["f_Hz"], edit)[0]
         r, c = _ratio(J, tr["dv"], _cx(tr["zj"]))
         zs[band] = _cx(tr["z"]) * r
         cov = min(cov, c)
@@ -364,20 +380,36 @@ class _WhatIf:
         """(status, key, coverage, carried) of the edit on the named observers' observations; status None
         when an observation has no stored potentials."""
         vals, cov = {}, 1.0
+        J, I = self._solve(specs, observers)
         for name in observers:
             o = self.cir.obs.get(name)
             if o is None or o.kind not in ("victim", "supply"):
                 continue
             for i in self.by_observer.get(name, []):
                 ob = self.obs[i]
-                v, c = _edited(ob, self.cir, o, list(specs), self.corners[ob["scope"]["source"]])
+                v, c = _edited(ob, self.cir, o, list(specs), self.corners[ob["scope"]["source"]], J)
                 if v is None:
                     return None, None, 0.0, 0.0
                 vals[i] = v
                 cov = min(cov, c)
         st, key = self.pr.price(vals)
         self.last = vals
-        return st, key, cov, self.carried(specs, observers)
+        return st, key, cov, self.carried(specs, observers, I)
+
+    def _solve(self, specs, observers):
+        """The patterns and the aggressors' currents a run of the edit reads (_Circuit.solve_all)."""
+        want, carry = {}, {}
+        for name in observers:
+            o = self.cir.obs.get(name)
+            for i in self.by_observer.get(name, []):
+                ob = self.obs[i]
+                for band in ("fund", "edge"):
+                    f = ob["transfer"][band]["f_Hz"]
+                    if o is not None and o.kind in ("victim", "supply"):
+                        want.setdefault(f, {})[name] = o
+                    if tuple(specs) not in self._carry:
+                        carry.setdefault(f, set()).add(ob["scope"]["source"])
+        return self.cir.solve_all(list(specs), want, carry)
 
     def unpriced(self, specs, observers):
         """[(observer, worst before, worst after)] of unpriced observers under a first-order edit."""
@@ -392,8 +424,8 @@ class _WhatIf:
                                 after=max(max(self.last[i]) for i in idx)))
         return out
 
-    def carried(self, specs, observers):
-        """The largest share of a priced aggressor's current through the edited parts (ideal copper)."""
+    def carried(self, specs, observers, known=None):
+        """The largest share of a priced aggressor's current through the edited parts (ideal copper). known: _solve's currents."""
         k = tuple(specs)
         if k not in self._carry:
             worst = 0.0
@@ -406,7 +438,7 @@ class _WhatIf:
                         continue
                     seen.add(s)
                     for band in ("fund", "edge"):
-                        worst = max(worst, self.cir.carried(list(specs), s, ob["transfer"][band]["f_Hz"]))
+                        worst = max(worst, self.cir.carried(list(specs), s, ob["transfer"][band]["f_Hz"], known))
             self._carry[k] = worst
         return self._carry[k]
 

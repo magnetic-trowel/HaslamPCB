@@ -255,6 +255,25 @@ def test_a_part_that_carries_the_aggressors_current_needs_a_solve():
     assert cir.carried(["add:C:U7.3:U7.4:1nF"], "core:U9:OUT", F_EDGE) < AD.CARRY_MAX
 
 
+def test_a_what_if_solved_together_equals_its_solves_one_by_one():
+    """The patterns and the carried currents of an edit take one factorization a frequency, with the same numbers to the last bit."""
+    from haslam.excite.circuit import Source
+    cir, o = _toy_ff()
+    bd = cir.bd
+    for p, n in {"U9.1": "OUT", "U9.2": "GND"}.items():
+        bd.net_of[p] = n
+        bd.pads_of.setdefault(n, []).append(p)
+    cir.srcs = [Source("core:U9:OUT", "GND", "OUT", "U9.2", "U9.1")]
+    spec, real, n = ["move:C1:U9.1:U9.2"], bd.circuit.solve, []
+    one = {f: (cir.pattern(o, f, spec)[0], cir.carried(spec, "core:U9:OUT", f)) for f in (1e6, F_EDGE)}
+    bd.circuit.solve = lambda f, *a, **k: n.append(f) or real(f, *a, **k)
+    J, I = cir.solve_all(spec, {f: {o.name: o} for f in one}, {f: {"core:U9:OUT"} for f in one})
+    assert sorted(n) == sorted(one)
+    for f, (pattern, share) in one.items():
+        assert J[o.name, f] == pattern and cir.carried(spec, "core:U9:OUT", f, I) == share
+    assert sorted(n) == sorted(one)                         # the known currents are not solved again
+
+
 def test_splice_takes_a_targeted_re_solve_into_the_evaluation():
     a = _ob(0j, 0.05j)
     b = _ob(0j, 0.05j, source="core:U9:OUT")
