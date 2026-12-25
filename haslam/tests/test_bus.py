@@ -104,7 +104,7 @@ def test_limits_keyed_by_controller_and_generation():
     # DDR3 with a recognised controller is keyed to that controller; unrecognised falls back to a marked assumption
     part = {'U1': fpd('MT41K256M16TW', 'dram'), 'U2': fpd('XC7A100T', 'fpga')}
     lim = L.for_bus(row, part)
-    assert lim.skew_mm == 0.5 and not lim.keyed
+    assert lim.skew_mm == 1.0 and not lim.keyed        # Micron's +/-0.5 mm, against longest less shortest
     # an AM62x is keyed by the memory's generation: DDR4 2 ps within byte, LPDDR4 150 ps (per-bit deskew)
     part = {'U1': fpd('MT40A512M16LY', 'dram'), 'U2': fpd('AM625x', 'mcu')}
     assert L.for_bus(row, part).keyed and L.for_bus(row, part).skew_mm == 0.3
@@ -113,9 +113,21 @@ def test_limits_keyed_by_controller_and_generation():
     assert L.for_bus(dict(kind='connector_ribbon'), {}).skew_mm is None
     assert L.dram_generation('MT40A512M16LY') == 'ddr4'
     assert L.for_bus(dict(kind='pair', iface='USB3'), {}).skew_mm == 0.127
-    # via counts as the interface docs give them: PCIe at most 2 (TI AM65x), SATA 0 (TI SoC)
+    # +/- tolerances are stored as the total range the scorecard measures
+    part = {'U1': fpd('MT41K256M16TW', 'dram'), 'U2': fpd('TMS320C6678', 'mcu')}
+    assert L.for_bus(row, part).skew_mm == 0.508 and L.for_bus(row, part).keyed          # +/-10 mil
+    part = {'U1': fpd('MT40A512M16LY', 'dram'), 'U2': fpd('MPF300T', 'fpga')}
+    assert L.for_bus(row, part).skew_mm == 7.4 and L.for_bus(row, part).keyed            # +/-25 ps
+    # via counts as the interface docs give them: at most 2, but none at TI's first SoC families only
     assert L.for_bus(dict(kind='pair', iface='PCIE'), {}).via_max == 2
-    assert L.for_bus(dict(kind='pair', iface='SATA'), {}).via_max == 0
+    assert L.for_bus(dict(kind='pair', iface='SATA'), {}).via_max == 2
+    am57 = {'U1': fpd('AM5728BABCXA', 'mcu'), 'U3': fpd('AM6548', 'mcu')}
+    for iface in ('SATA', 'PCIE', 'HDMI'):
+        assert L.for_bus(dict(kind='pair', iface=iface, a='J1', b='U1'), am57).via_max == 0
+        assert L.for_bus(dict(kind='pair', iface=iface, a='J1', b='U3'), am57).via_max == 2
+    assert L.for_bus(dict(kind='pair', iface='USB2', a='J1', b='U1'), am57).via_max == 4
+    # HDMI's 0.15 Tbit is the transmitter's allowance, so it is not a keyed board budget
+    assert not L.for_bus(dict(kind='pair', iface='HDMI'), {}).keyed
     # RGMII: the PHY's board budget (DP83867: 11 ps), not the spec's 500 ps transmitter skew (74 mm)
     rg = L.for_bus(dict(kind='eth_mii', names=['RGMII_TXD0', 'RGMII_TXD1']), {})
     assert rg.skew_mm == pytest.approx(11 / L.PS_PER_MM, abs=0.05) and not rg.keyed
