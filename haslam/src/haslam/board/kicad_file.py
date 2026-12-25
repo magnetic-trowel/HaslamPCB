@@ -598,7 +598,9 @@ class _Reader:
             opens, rings = pieces_on("Edge.Cuts")
             fp.edge_cuts = [LineString(p) for p in opens + rings if len(p) >= 2]
         fp.graphics = self._graphics(fp, by_layer, lib)
-        fp.silk, fp.silk_text = self._silk(fp, node, by_layer, lib, frot, s)
+        fp.silk, texts = self._silk(fp, node, by_layer, lib, frot, s)
+        fp.silk_text = {ly: t for ly, t in texts.items() if not ly.endswith(".Cu")}
+        fp.cu_text = {ly: t for ly, t in texts.items() if ly.endswith(".Cu")}
         if not fp.courtyard:
             fp.body = self._body(fp, pieces_on, by_layer)
         k0, z0 = len(self.keepouts), len(self.zones)
@@ -738,8 +740,8 @@ class _Reader:
     def _silk(self, fp, node, by_layer, lib, frot, s):
         """Silkscreen of a footprint, library frame (KiCad's silk_overlap and silk_over_copper):
         F/B.SilkS graphics stroked, and the visible texts on a silk layer (Reference, Value,
-        user texts; ${REFERENCE} expanded) as their estimated boxes (_text_box).
-        ({layer: [Polygon]} graphics, {layer: [Polygon]} texts)."""
+        user texts; ${REFERENCE} expanded) as their estimated boxes (_text_box). Texts on F/B.Cu too:
+        copper without a net. ({layer: [Polygon]} graphics, {layer: [Polygon]} texts)."""
         out, texts = {}, {}
         for ly in SILK_LAYERS:
             shapes = []
@@ -758,7 +760,7 @@ class _Reader:
         subst = {"${REFERENCE}": fp.ref, "${VALUE}": fp.value}
         for t in list(kids(node, "property")) + list(kids(node, "fp_text")):
             ly = value(t, "layer")
-            if ly not in ("F.SilkS", "B.SilkS"):
+            if ly not in ("F.SilkS", "B.SilkS", "F.Cu", "B.Cu"):
                 continue
             eff = first(t, "effects")
             if flag(t, "hide") or (eff is not None and flag(eff, "hide")):
@@ -774,7 +776,7 @@ class _Reader:
             a = float(at[3]) if len(at) > 3 and type(at[3]) is str and _NUM.match(at[3]) else 0.0
             a -= frot           # a footprint's text angle is saved absolute; it turns with the part
             box_ = _text_box(["gr_text", txt, ["at", str(u), str(v), str(a)]] +
-                             ([eff] if eff is not None else []))
+                             ([eff] if eff is not None else []) + [first(t, "layer")])
             if box_ is None:
                 continue
             if s < 0:
@@ -1288,6 +1290,27 @@ def _net_copper(tree, tol, rd):
     return {n: {ly: p for ly, p in ((ly, _polys(s)) for ly, s in d.items()) if p} for n, d in by.items()}
 
 
+def _netless_copper(tree, tol, rd):
+    """Board-level copper without a net, per layer: gr_* shapes (artwork, marks) and texts (as their boxes)."""
+    by = {}
+    for g in tree:
+        if type(g) is not list or not g or not (g[0] == "gr_text" or g[0] in GR_SHAPES and not rd.net(g)):
+            continue
+        for ly in _shape_layers(g):
+            if not ly.endswith(".Cu"):
+                continue
+            try:
+                if g[0] == "gr_text":
+                    b = _text_box(g)
+                    s = [b] if b is not None else []
+                else:
+                    s = _stroked(g, *shape_pieces(g, tol))
+            except (TypeError, ValueError, IndexError):
+                continue
+            by.setdefault(ly, []).extend(s)
+    return {ly: p for ly, p in ((ly, _polys(s)) for ly, s in by.items()) if p}
+
+
 def _outline_pieces(tree, tol, warnings):
     opens, rings = [], []
     for g in tree:
@@ -1427,4 +1450,5 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
                  keepouts=rd.keepouts, zones=rd.zones, tracks=tracks, vias=vias, stackup=rd.stackup,
                  rules=rules_obj, generator=f"{gen} {gv}".strip() if gv else gen,
                  layers=dict(rd.layer_types), thickness=rd.stackup.thickness, warnings=rd.warnings,
-                 graphics=_board_graphics(tree, arc_tol, rd.warnings), copper=_net_copper(tree, arc_tol, rd))
+                 graphics=_board_graphics(tree, arc_tol, rd.warnings), copper=_net_copper(tree, arc_tol, rd),
+                 netless=_netless_copper(tree, arc_tol, rd))

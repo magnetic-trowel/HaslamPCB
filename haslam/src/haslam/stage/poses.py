@@ -364,6 +364,8 @@ class Scene:
         for n, by_layer in (board.copper or {}).items():
             for g in (by_layer or {}).get(self.layer) or []:
                 add(g, "copper", n or "", RB.item("Graphic", n), ("copper", n))
+        for g in (getattr(board, "netless", None) or {}).get(self.layer) or []:     # artwork, marks, texts
+            add(g, "copper", "", RB.item("Graphic", ""), ("copper", ""))
         # other nets' zones: a moved pad must not land on another net's pour; their KiCad fill when given (an outline
         # overstates a zone that higher-priority zones cut), else their outline
         if fills is not None:
