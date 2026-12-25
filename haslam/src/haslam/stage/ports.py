@@ -24,7 +24,9 @@ from __future__ import annotations
 
 import math
 
-RHO_CU = 1.72e-8            # ohm m
+from haslam import materials as MAT
+
+RHO_CU = MAT.RHO_CU_OHM_MM * 1e-3   # ohm m
 CU_T_MM = 0.035             # 1 oz outer copper unless the stackup says otherwise
 
 

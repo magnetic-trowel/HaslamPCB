@@ -44,7 +44,9 @@ import re
 
 import numpy as np
 
-EPS0 = 8.8541878128e-12
+from haslam import materials as MAT
+
+EPS0 = MAT.EPS0_F_M
 C0 = 299792458.0
 CONN_RING = 2.0              # mm around a connector's courtyard that counts as its cable attachment
 MAX_CELLS = 250_000          # raster cells per layer before the pitch is coarsened

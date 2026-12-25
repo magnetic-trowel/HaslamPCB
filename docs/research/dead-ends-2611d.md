@@ -109,9 +109,10 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 
 ## 11. Copper resistivity from its conductivity (IEC 60028) and one EPS0
 
-**Parked** (needs a physics re-evaluation); branch `materials-values`, 2026-11-15.
+**Reopened and built, 2026-12-25** (was parked: needed a physics re-evaluation): the evaluator had been re-scored for
+other reasons (score versions 16 and 17), and every module now reads `haslam.materials`. Old branch `materials-values`, 2026-11-15.
 
-- **Tried:** `haslam/src/haslam/materials.py`: `RHO_CU_OHM_MM = 1e3 / SIGMA_CU` (1.7241e-5 Ω·mm, IACS / IEC 60028) instead of 1.72e-5, so DC drops (em.mesh bridge gaps, the intent copper price) and the field solver use the same copper (0.24 % apart); `physics.kernels`, `sim.extract` and `physics.jit` warm-up take `MAT.EPS0_PF_MM` (CODATA 2018). Main defines `MAT.EPS0_PF_MM` but `physics/kernels.py` (8.8541878e-3) and `sim/extract.py` (8.854e-3) still carry their own; `RHO_CU_OHM_MM` is still 1.72e-5 on main and on every live branch.
+- **Tried:** `haslam/src/haslam/materials.py`: `RHO_CU_OHM_MM = 1e3 / SIGMA_CU` (1.7241e-5 Ω·mm, IACS / IEC 60028) instead of 1.72e-5, so DC drops (em.mesh bridge gaps, the intent copper price) and the field solver use the same copper (0.24 % apart); `physics.kernels`, `sim.extract` and `physics.jit` warm-up take `MAT.EPS0_PF_MM` (CODATA 2018).
 - **Evidence** [C]: behaviour change only, not run: resistances +0.24 %, `sim.extract` capacitances +2e-5 relative.
 - **Why parked:** a scoring change below the noise of every A/B; needed a re-scored baseline before merging.
 - **Reopen if:** the evaluator's baseline is re-scored for another reason (fold this in then).

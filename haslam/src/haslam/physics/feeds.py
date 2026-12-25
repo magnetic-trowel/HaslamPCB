@@ -25,7 +25,7 @@ import math
 
 from haslam import materials as MAT
 
-RHO_OHM_MM = 1.72e-5            # copper at 20 C (as haslam.stage.ports.RHO_CU, ohm m)
+RHO_OHM_MM = MAT.RHO_CU_OHM_MM  # copper at 20 C (as haslam.stage.ports.RHO_CU, ohm m)
 CU_T_MM = MAT.CU_1OZ_MM         # 1 oz outer copper unless the stackup says otherwise
 IPC_EXP = 0.725                 # IPC-2221: I = k dT^0.44 A^0.725, A in mil^2, k = 0.048 on outer layers
 IPC_K = 0.048

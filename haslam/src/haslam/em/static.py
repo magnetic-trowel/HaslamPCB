@@ -32,8 +32,9 @@ import scipy.fft as sfft
 from scipy.special import j0
 
 from haslam import budget
+from haslam import materials as MAT
 
-EPS0 = 8.8541878128e-12
+EPS0 = MAT.EPS0_F_M
 MM = 1e-3
 WORKERS = int(os.environ.get("HASLAM_EM_THREADS", "8"))
 NEAR = 3                    # offsets (cells) whose smooth remainder is averaged over the source panel

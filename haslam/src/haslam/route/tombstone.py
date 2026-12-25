@@ -62,6 +62,8 @@ def judge(a, b, pad_w_mm):
 
 import math  # noqa: E402 - the physics half of the module
 
+from haslam import materials as MAT  # noqa: E402
+
 K_CU = 390.0             # W/(m K), haslam.materials.K_CU
 CV_CU = 3.45e6           # J/(m^3 K) copper
 K_FR4 = 0.30             # W/(m K) through-plane FR-4
@@ -226,7 +228,7 @@ def judge_by(model, a, b, pad_w_mm, part=None, env=None):
 
 # ----------------------------------------------------------------------------------------------- the balance neck
 RISE_K = 10.0            # K: the physics width verdict's default rise limit (board.trace_rise_c)
-RHO_CU = 1.72e-8         # ohm m
+RHO_CU = MAT.RHO_CU_OHM_MM * 1e-3   # ohm m
 J_MAX = 280.0            # A/mm^2: width_check's fusing density (Onderdonk, 1 s from 50 C)
 MIL = 0.0254
 

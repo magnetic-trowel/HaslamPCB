@@ -42,6 +42,8 @@ import math
 import numpy as np
 import scipy.sparse.linalg as sla
 
+from haslam import materials as MAT
+
 from . import models as M
 from .circuit import Circuit
 
@@ -60,7 +62,7 @@ MOUNT_PRIOR_NH = 1.0    # nH added to a capacitor's ESL where no geometry gave i
 CAVITY_TOL = 0.10       # decoupling-pdn.md PDN-11: a clock harmonic within +-10 % of a mode
 CAVITY_HARMONICS = (1, 3, 5, 7)
 C0 = 299792458.0
-EPS0 = 8.8541878128e-12
+EPS0 = MAT.EPS0_F_M
 LOAD_SKIP = ("die",)    # an IC's die capacitance: inside the package, above F_HI
 # What feeds a rail is a stand-in on every board (haslam.excite.models: a regulator's output R + L, a cable to
 # the host, a module's decoupling; or the screen's own when the model has none). A real regulator above its

@@ -191,10 +191,11 @@ def test_fill_drop_floor(vertical, split):
     tracks = [_track(xy(x), xy(y), .25) for x, y in zip(points, points[1:])]
     fill = box(-.2, 0, .2, 30) if vertical else box(0, -.2, 30, .2)
     args = ("P", tracks, [], pads, {"F.Cu": [fill]}, {"A": 1, "B": -1})
+    mv = 1e3 * 28e-3 * 3 / (58 * 0.4 * 0.035)         # rho L I / (w t), copper 1/58 ohm mm^2/m: 103.45 mV
     r = wc.physics_net(*args, 3, 10, v_allow=0.025)
-    assert r["drop_floor_mv"] == pytest.approx(103.2)
+    assert r["drop_floor_mv"] == pytest.approx(mv, abs=0.01)
     assert "drop" in r["physics_fail"]
-    assert wc.fill_drop_floor_mv(*args, 3, {"F.Cu": 0.07}) == pytest.approx(51.6)
+    assert wc.fill_drop_floor_mv(*args, 3, {"F.Cu": 0.07}) == pytest.approx(mv / 2, abs=0.01)
     assert wc.fill_drop_floor_mv(*args[:4], {"B.Cu": [fill]}, args[5], 3, {}) is None
 
 
