@@ -20,7 +20,7 @@ passed everything.
 | board | sch_to_board.py at the chosen outline (size stage's best, else board.json) | board written |
 | preflight | preflight.py --probe | 0 FAIL (incl. board.fab: the fab profile) |
 | size | size_search.py (resumable; may need several calls; density options pass through; board.json "outline_required" tries only that outline) | a fitting outline exists: one that passed, or failed only locally (starved_thermal, <= 3 router clearance slips, 0 unconnected) |
-| layout | layout.sh, HASLAM_EVAL=0, one seed per call | >= SEEDS seeds routed; best passes DRC (0/0) and width_check |
+| layout | layout.sh, HASLAM_EVAL=0, one seed per call | >= SEEDS seeds routed; best passes DRC (0/0), width_check and edge_check |
 | physics | haslam.excite.evaluate + haslam.intent status + haslam.physics.return_path on every passing seed; saves each seed as it finishes and keeps the best physics rank; compares tj_<ref> design calcs with haslam's junction temperatures | that seed: evaluation complete, no hard term violated or untested (--return-gate: no return-path warning on a net the intent states t_r_s for) |
 | warnings | DRC warnings of the physics stage's seed by type, plus tombstone_risk (tombstone_check.py) | every type listed in DESIGN_DIR/drc_warnings.json with a reason |
 | review | an independent review | DESIGN_DIR/REVIEW.md newer than design.py and parts.py, with header lines `Reviewer: <who>` and `Independent: yes` |
@@ -236,7 +236,7 @@ def st_layout(c, a):
     hint = shrink_hint(extent(best / f"{c.slug}.kicad_pcb")) if best else None
     if hint:
         print(f"  {hint}")
-    return c.record("layout", ok, f"{len(runs)}/{SEEDS} seeds, {len(passing)} passing DRC and width"
+    return c.record("layout", ok, f"{len(runs)}/{SEEDS} seeds, {len(passing)} passing DRC, width and edge parts"
                     + ("" if len(runs) >= SEEDS else f": run `layout` {SEEDS - len(runs)} more time(s)")
                     + (f"; {hint}" if hint else ""),
                     seeds=res, best=str(best) if best else None, passing=[str(r) for r in passing], shrink_hint=hint)

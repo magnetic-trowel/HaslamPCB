@@ -447,13 +447,47 @@ def fixed_rot(f, pads, bbox):
     if "face" not in f or "rot" in f:
         return float(f.get("rot", 0))
     bs = _board_spec()
-    f0 = f.get("face_at_rot0")
-    if not f0 and pads and bbox:
-        ext = [(p.x - p.extents()[0], p.y - p.extents()[1], p.x + p.extents()[0], p.y + p.extents()[1]) for p in pads]
-        x0, y0 = min(e[0] for e in ext), min(e[1] for e in ext)
-        x1, y1 = max(e[2] for e in ext), max(e[3] for e in ext)
-        f0 = bs.face_from_gaps({"north": y0 - bbox[1], "south": bbox[3] - y1, "west": x0 - bbox[0], "east": bbox[2] - x1})
+    f0 = f.get("face_at_rot0") or _face0(bs, pads, bbox)
     return float(bs.rot_for_face(f0, f["face"])) if f0 and f["face"] in bs.DIRS else 0.0
+
+
+@functools.lru_cache(maxsize=None)
+def footprint_edge_mark(path):
+    """board_spec.edge_mark of a .kicad_mod file: the board edge its own drawing shows, or None."""
+    node = sexpr.loads(open(path).read())
+    texts, lines = [], []
+    for it in node:
+        if not isinstance(it, list) or not it or it[0] not in ("fp_text", "fp_line"):
+            continue
+        if it[0] == "fp_text":
+            texts.append(str(it[2]))
+        elif str((sexpr.find(it, "layer") or ["", ""])[1]) == "Dwgs.User":
+            a, b = sexpr.find(it, "start"), sexpr.find(it, "end")
+            lines.append((_num(a[1]), _num(a[2]), _num(b[1]), _num(b[2])))
+    return _board_spec().edge_mark(texts, lines, [(p.x, p.y) for p in footprint_geometry(path)[0]])
+
+
+def faces(path, f, rot):
+    """The board side a top-side fixed part's mating face points to at `rot`, or None when its entry and footprint do
+    not say: board.json "face", else "face_at_rot0", the footprint's drawn board edge, or its body's overhang."""
+    if f.get("side", "top") != "top":
+        return None
+    if f.get("face"):
+        return f["face"]
+    bs = _board_spec()
+    pads, bbox = footprint_geometry(path, unnamed=True)
+    f0 = f.get("face_at_rot0") or (footprint_edge_mark(path) or (None,))[0] or _face0(bs, pads, bbox)
+    return bs.facing(f0, rot) if f0 else None
+
+
+def _face0(bs, pads, bbox):
+    """board_spec.face_from_gaps for a footprint's pads and courtyard box at rot 0."""
+    if not pads or not bbox:
+        return None
+    ext = [(p.x - p.extents()[0], p.y - p.extents()[1], p.x + p.extents()[0], p.y + p.extents()[1]) for p in pads]
+    x0, y0 = min(e[0] for e in ext), min(e[1] for e in ext)
+    x1, y1 = max(e[2] for e in ext), max(e[3] for e in ext)
+    return bs.face_from_gaps({"north": y0 - bbox[1], "south": bbox[3] - y1, "west": x0 - bbox[0], "east": bbox[2] - x1})
 
 
 def _placed(pads, bbox, rot, x=0.0, y=0.0):
