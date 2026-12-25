@@ -19,6 +19,14 @@ STRIP = (0.5, 15.0, 59.5, 19.0)     # across the 60 x 40 mm fixture, between the
 pytestmark = pytest.mark.usefixtures("work_budget")
 
 
+def _load(path):
+    """The board without its rule areas: those that forbid tracks bring region tables of their own
+    (haslam.place.reach), beside the ones under test."""
+    b = load(path)
+    b.keepouts = []
+    return b
+
+
 def _board(tmp_path, net=None):
     """The fixture with a filled rectangle on In1.Cu (net-less, or on `net`)."""
     s = FIXTURE.read_text()
@@ -30,7 +38,7 @@ def _board(tmp_path, net=None):
     i = s.rstrip().rfind(")")
     f = tmp_path / "inner.kicad_pcb"
     f.write_text(s[:i] + rect + s[i:])
-    return load(f)
+    return _load(f)
 
 
 def _put_pad(P, st, ref, k, x, y):
@@ -52,7 +60,7 @@ def _drilled_on_strip(P, st, i):
 
 
 def test_a_board_without_inner_copper_is_unchanged():
-    P = Problem.build(load(FIXTURE))
+    P = Problem.build(_load(FIXTURE))
     assert P.inner_copper == [] and P.thru_tabs == []
     assert all(r.g_thru == () for p in P.parts for r in p.rots)
 
