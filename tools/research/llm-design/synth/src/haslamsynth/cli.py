@@ -47,16 +47,20 @@ def cmd_jlc(a):
     if not a.design:
         print("haslamsynth jlc: give design.py path(s) or --search QUERY ...", file=sys.stderr)
         return 2
+    failures = []
     for path in a.design:
         d = load_design(path).finalize()
         cache = Path(path).resolve().parent / "jlc.json"
         print(f"{d.slug}: looking up generic passives and carded LCSC codes -> {cache}")
-        jlc.resolve(d, cache, suggest_basic=not a.no_basic)
+        jlc.resolve(d, cache, suggest_basic=not a.no_basic, failures=failures)
         left = jlc.apply(d, cache)
         print(f"{d.slug}: {len(left)} generic parts without an LCSC number"
               + (": " + ", ".join(f"{r} ({k})" for r, k in left) if left else ""))
         jlc.stock_findings(d, cache, lambda chk, sev, msg, objs=(): print(f"  {sev:7s} {chk}: {msg}"))
-    return 0
+    if failures:
+        print(f"haslamsynth jlc: FAILED: no answer from JLC for {len(failures)} parts ({', '.join(failures[:8])}"
+              f"{' ...' if len(failures) > 8 else ''}): their stock, and what their codes are, is as last recorded or unknown")
+    return 1 if failures else 0
 
 
 def cmd_ds(a):
