@@ -204,6 +204,17 @@ def _own_ground(pins):
     return nets if len(nets) == 1 else set()
 
 
+def _linear_charger(bd, pads):
+    """Whether a charger's pads show a linear one: every pad is named, none is a switch pin and no inductor is on any
+    of its nets. A pad without a name, or with a number for one, leaves it unknown: False."""
+    from haslam.circuit.roles import SW_PIN, _sw_name
+    names = [clean_fn(bd.pin_fn.get(t, "")) for t in pads]
+    coil = any((bd.part_kind.get(u.rsplit(".", 1)[0]) or ("",))[0] == "inductor"
+               for t in pads if bd.net_of.get(t) not in bd.grounds for u in bd.pads_of.get(bd.net_of.get(t), ()))
+    return bool(names) and not coil and not any(re.fullmatch(r"(P|PIN|PAD)?_?\d*", f) for f in names) \
+        and not any(SW_PIN.match(f) or _sw_name(f) for f in names)
+
+
 def sensitive_nets(bd, brief=None):
     """{net: its reference grounds} of the nets, neither rail nor ground, that a reference, ADC, oscillator or other
     analog pin receives, by the pins' own names (pin_class); a pin with a logic and an analog function counts where the
@@ -217,18 +228,23 @@ def sensitive_nets(bd, brief=None):
     ground it is: more with faster edges and a return further below, less with a capacitor on the net. Nothing here
     prices it; the net keeps an ordinary signal's gap against it.
     Not a ground that a switching stage returns through (a commutation cell in the brief, or a part of
-    roles.SWITCHING_SUBS): its copper carries the stage's pulsed current, and the drop along it stands between the
-    copper beside the net and the pin's return. A ground that a converter meets only at its output's return pin (an
-    isolated module: its pulsed loop closes on the input side) carries the load current, like any other. A stage
-    whose part has no known type and no cell in the brief is not seen. None for an oscillator pin, whose crystal the
-    added capacitance detunes."""
+    roles.SWITCHING_SUBS, save a charger whose pins show a linear one): its copper carries the stage's pulsed
+    current, and the drop along it stands between the copper beside the net and the pin's return. A ground that a
+    converter meets only at its output's return pin (an isolated module: its pulsed loop closes on the input side)
+    carries the load current, like any other. A stage whose part has no known type and no cell in the brief is not
+    seen. None for an oscillator pin, whose crystal the added capacitance detunes."""
     from haslam.circuit.roles import ANALOG_NET, SWITCHING_SUBS
     pins, noisy = {}, {s.get("gnd") for s in (brief or {}).get("structures") or [] if s.get("kind") == "commutation_cell"}
+    pads = {}
+    for tok in bd.net_of:
+        pads.setdefault(tok.rsplit(".", 1)[0], []).append(tok)
+    linear = {ref for ref, t in pads.items() if (bd.part_kind.get(ref) or ("", None))[1] == "charger" and _linear_charger(bd, t)}
     for tok, net in bd.net_of.items():
         if net in bd.grounds:
             ref = tok.rsplit(".", 1)[0]
             pins.setdefault(ref, []).append((clean_fn(bd.pin_fn.get(tok, "")), net))
-            if (bd.part_kind.get(ref) or ("", None))[1] in SWITCHING_SUBS and not OUT_RETURN.match(bd.pin_fn.get(tok, "")):
+            if (bd.part_kind.get(ref) or ("", None))[1] in SWITCHING_SUBS and ref not in linear \
+                    and not OUT_RETURN.match(bd.pin_fn.get(tok, "")):
                 noisy.add(net)
     out = {}
     for net, toks in bd.pads_of.items():

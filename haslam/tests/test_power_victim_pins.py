@@ -27,9 +27,10 @@ def circuit(pins, subs=None, grounds=("GND",)):
     for tok, (net, _) in pins.items():
         pads.setdefault(net, []).append(tok)
     refs = {t.split(".")[0] for t in pins}
+    kinds = {"C": "capacitor", "L": "inductor", "R": "resistor"}
     return NS(pads_of=pads, net_of={k: v[0] for k, v in pins.items()}, pin_fn={k: v[1] for k, v in pins.items()},
               rails={"+3V3": 3.3}, grounds=set(grounds),
-              part_kind={r: ("capacitor", None, "") if r[0] == "C" else ("ic", (subs or {}).get(r, "mcu"), "") for r in refs})
+              part_kind={r: (kinds[r[0]], None, "") if r[0] in kinds else ("ic", (subs or {}).get(r, "mcu"), "") for r in refs})
 
 
 def test_nets_that_feed_a_reference_an_adc_or_an_oscillator_are_sensitive():
@@ -72,7 +73,7 @@ def test_an_isolated_converters_output_return_leaves_its_ground_quiet(pin, want)
     assert quiet(both, {"U3": "regulator_module"}) == set()
 
 
-@pytest.mark.parametrize("sub", ["charger", "charge_pump", "regulator_module", "pmic", "led_driver"])
+@pytest.mark.parametrize("sub", ["charge_pump", "regulator_module", "pmic", "led_driver"])
 def test_every_kind_of_switching_part_makes_its_ground_noisy(sub):
     assert quiet({"U1.2": ("GND", "GND"), "U3.1": ("GND", "GND")}, {"U3": sub}) == set()
 
@@ -84,6 +85,34 @@ def test_every_kind_of_switching_part_makes_its_ground_noisy(sub):
     ("GNDA", "GNDB", set()), ("AVSS1", "AVSS2", set())])      # the sides of an isolator; two analog grounds
 def test_an_ic_on_several_grounds_refers_an_analog_pin_to_its_analog_ground(one, two, want):
     assert quiet({"U1.2": ("GND", one), "U1.3": ("PGND", two)}) == want
+
+
+# the pins of a linear charger (Microchip MCP73871) and of a switching one (TI BQ25306), each on a net of its own
+MCP73871 = ("OUT VPCC SEL PROG2 THERM ~{PG} STAT2 STAT1/~{LBO} ~{TE} VSS VSS PROG3 PROG1 VBAT VBAT VBAT_SENSE CE IN IN "
+            "OUT VSS").split()
+BQ25306 = "VBUS REGN STAT ICHG POL EN TS FB_GND FB BAT GND GND SW SW BTST PMID EPAD".split()
+
+
+def charger(names, **more):
+    """The ground beside U1's reference, with a charger U3 of these pins on it; more: further pads {token: net}."""
+    pins = {"U1.2": ("GND", "GND")}
+    for i, n in enumerate(names, 1):
+        pins[f"U3.{i}"] = ("GND" if n in ("VSS", "GND", "EPAD") else f"/U3_{i}", n)
+    pins.update({t.replace("_", "."): (net, "") for t, net in more.items()})
+    return quiet(pins, {"U3": "charger"})
+
+
+def test_a_linear_charger_leaves_its_ground_quiet_and_a_switching_one_does_not():
+    assert charger(MCP73871) == {"GND"}
+    assert charger(BQ25306) == set()                                                  # its SW pin
+    renamed = ["X" if n == "SW" else n for n in BQ25306]
+    assert charger(renamed, L1_1="/U3_13", L1_2="/U3_10") == set()                    # the inductor alone tells
+
+
+def test_a_charger_whose_pins_do_not_tell_is_taken_to_switch():
+    assert charger([n if n != "PROG1" else "" for n in MCP73871]) == set()            # one unnamed pin
+    assert charger([""] * 8 + ["VSS"]) == set()
+    assert charger(["1", "2", "PIN_3", "VSS"]) == set()                               # numbers, not names
 
 
 def test_a_chargers_loop_gets_no_filter_without_a_known_switching_stage():
