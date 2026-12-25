@@ -100,7 +100,7 @@ def two_phase(I1, I2, load, vin2="VIN", facts=None, series=None, source=None, ct
     pl, P = build(pads, kind, nets, cells, cellI={"c1": I1, "c2": I2},
                   facts={"nets": {"VIN": {"V_V": 12.0}}, "parts": {"U2": {"I_A": load}}, **(facts or {})},
                   elems=[NS(name=f"{r}:L", kind="L", pa=f"{r}.1", pb=f"{r}.2") for r in ("L1", "L2")] +
-                        ([NS(name="X1:R", kind="R", pa="X1.1", pb="X1.2")] if series else []))
+                        ([NS(name="X1:R", kind="R", pa="X1.1", pb="X1.2", z=lambda f: 0.01)] if series else []))
     return pl, P, corner(pl, P, D={"cell:c1": 1 / 12, "cell:c2": 1 / 12})
 
 
