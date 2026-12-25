@@ -80,7 +80,7 @@ Parts: [overview and decision rules](pcb-cooling.md) · [thermal vias, pours, co
     Near-vacuum boards cool only by radiation and by conduction to the mount.
 14. **Trace heating:** vendors quote IPC-2152 as allowing about 1.5-2× the current of IPC-2221 for the same rise [18][V]. That holds against the *internal* chart, or with a plane near the trace. For a lone outer trace the Brooks-Adam fit of IPC-2152 is the hotter one above 1.25 A (0.41 mm, 1 oz, 10 K): ×1.65 the width at 5 A, ×2.11 at 10 A ([anchors-2611](anchors-2611.md#check-3-result-track-heating)). A plane close under
     the trace is the biggest modifier: an example multiplier of 0.47 on the required cross-section for a 1 oz plane
-    0.5 mm away. The old IPC-2221 "internal" chart is really the free-air worst case. [10][M], [18][V]
+    0.5 mm away. The old IPC-2221 "internal" chart is really the free-air worst case. [10][M], [18][V] Inner widths by copper weight: [high-current](../../topics/rules/power/high-current.md#inner-layer-track-width).
 
 ---
 

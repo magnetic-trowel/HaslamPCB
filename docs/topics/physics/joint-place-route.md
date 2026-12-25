@@ -7,7 +7,7 @@ Keys: joint P&R, place-then-route, PROXI, Independence, IPR, SimPLR, Ripple, Xpl
 - Staged flow fails for three measurable reasons: proxies do not rank routed outcomes where it matters, the router cannot move parts, and the deciding physics (loop L, plane cuts, coupling) exists only with copper (§1).
 - Truly simultaneous P&R works but costs per move (PROXI: 8–15% better delay at 6–11× CPU); what scaled couples at the right granularity: global routing or topology inside placement (IPR, SimPLR, Ripple) or cell moves with partial reroute (Starfish). Commercial PCB tools run placement × router matrices, not joint search (§2).
 - Recommended: joint over placement and topology, staged only for geometry: state = poses + per-net homotopy class, layer plan, via sites; geometry derived; part moves re-tighten bands with no rip-up until a topological event; congestion prices and physics gradients are placement forces; LNS windows destroy and repair parts and copper together.
-- Physics is the shared objective that makes this work: hot-loop L, return continuity and via count pull placement and routing the same way; thermal spreading, isolation and density are the real conflicts (§6).
+- Physics as the shared objective is an argument, not a result (its effect in the experiment was 0.99 [0.93, 1.05]) [I]: hot-loop L, return continuity and via count pull placement and routing the same way; thermal spreading, isolation and density are the real conflicts (§6).
 - PoC: joint refines a sequential start 10/10 (−18%) and ties an equal-CPU restart portfolio 5/10 → [experiment](joint-place-route-experiment.md) [C].
 
 ## 1. Why staged place-then-route gets stuck

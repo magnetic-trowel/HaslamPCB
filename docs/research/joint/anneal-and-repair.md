@@ -64,7 +64,7 @@ dev6, v5, seed 0 ([pnr_cpsat/RESULTS.md](../../../tools/research/pnr_cpsat/RESUL
 
 ## Verdict
 
-- **anneal: worked** (1 seed): more legal and clean boards, 8% less copper; best use is the finishing stage of `combo`.
+- **anneal: partial** (1 seed): 8% less copper; legal +2 boards and clean +1 of 33, inside seed noise; best use is the finishing stage of `combo`.
 - **repair: worked as a stage**: strong on completion (dev6 0.921), fastest fix for a specific unrouted net; on ab33 alone close to anneal.
 - **cpsat: did not work.** The exact model cannot route the window in the time a heuristic routes the whole board; pose choices then follow search noise and grid artefacts. Proposed (not done): exact joint choice among a few candidate poses per part with pair costs measured by the engine's router (a small quadratic assignment).
 - Caveats: single seed; v5-only numbers (v6 fixed DRC classes).

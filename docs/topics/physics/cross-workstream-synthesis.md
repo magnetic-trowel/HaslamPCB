@@ -102,7 +102,7 @@ Physics-first layout needs these kernels, not hundreds of rules or dozens of too
 | Rohm vs MPS: copper under the inductor | shield class: −0.2% L shielded, ~6% open drum cores (PW46) |
 | Minimize loop area vs loop length | plane distance: close plane → L ∝ height × squares; no plane → area ([pdn-and-commutation](pdn-and-commutation.md)) |
 | Thermal reliefs: balance vs inductance | process decides (TM42); reflow balance depends on what the pad's plane carries, not the relief (TM39) |
-| "Keep high current away" vs dense placement | loops over a close plane: height dominates distance; wide dv/dt copper: height barely helps, use distance or bury the victim ([lens-sy](lens-sy.md)) |
+| "Keep high current away" vs dense placement | loops over a close plane: height first, then distance; wide dv/dt copper: height barely helps, use distance or bury the victim ([lens-sy](lens-sy.md)) |
 | Pours vs routing space | cut along streamlines, priced by ψ (S2) |
 | Keep-out distance | which field couples, and where its null points (S3, S5) |
 

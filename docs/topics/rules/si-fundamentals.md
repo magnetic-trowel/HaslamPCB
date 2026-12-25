@@ -1,7 +1,7 @@
 # SI fundamentals: return paths, reference planes, rise time, crosstalk
 
 Scope: return paths, reference planes and discontinuities, rise time / critical length / termination / stubs, crosstalk. Not here: diff-pair specifics -> [diff-pairs.md](diff-pairs.md); stackup -> [stackup.md](stackup.md); checkers -> [checkers-si-emi.md](checkers-si-emi.md).
-Keys: return path, reference plane, split, slot, antipad, return via, stitching capacitor, rise time, t_r, critical length, t_r/6, t_r/2, termination, via stub, backdrill, 0.3/Gbps, quarter-wave, crosstalk, NEXT, FEXT, K = 1/(1+(D/H)²), guard trace, ground fill, knee frequency
+Keys: return path, reference plane, split, slot, antipad, return via, stitching capacitor, rise time, t_r, critical length, t_r/6, t_r/2, termination, via stub, backdrill, 0.3/Gbps, quarter-wave, crosstalk, NEXT, FEXT, K = 1/(1+(D/H)²), guard trace, ground fill, two-layer board, knee frequency
 Tags: [P] primary (app note, author article, code), [S] snippet/secondary, [V] unverified vendor/project claim, [I] inference. VR statuses (from `verification_rules.md`, which overrides the catalogs): VERIFIED = number matches; +CTX = matches but a condition was dropped; CORRECTED = source says otherwise; CONTESTED = primary sources disagree; NOT RETR. = not retrievable.
 
 ## SI design rules
@@ -25,6 +25,14 @@ Tags: [P] primary (app note, author article, code), [S] snippet/secondary, [V] u
 | Differential pairs | They are not self-returning; each leg returns under itself. In a 2.5 Gb/s XAUI case, a pair on a power plane with its SMA grounds on ground gave a "horrible" eye. The fix was a ground island under the connectors (6 mil gap, pair about 12 mil apart at the crossing) | [Johnson](https://www.sigcon.com/Pubs/edn/ReturnCurrentMatters.htm) [P] |
 | Common mode | A via that changes reference planes "greatly magnif[ies]" common-mode current | [Archambeault](https://www.sigcon.com/Pubs/edn/ReducingEmissions.htm) [P] |
 | Loop area | The return follows least inductance at MHz and least resistance at kHz. "Radiation is NOT proportional to loop area": well-designed long lines need not radiate | [LearnEMC](https://learnemc.com/the-most-important-emc-design-guidelines) [P] |
+
+## Two-layer boards: the return path
+- **Rule:** pour ground on both outer layers and stitch it; a continuous, stitched pour is the return plane ([R27](../physics/rule-genealogy-routing-style-dfm.md)). Under a fast trace keep the opposite pour unbroken, and run supply over ground ([GND-11](../verification/checklist-full-power-ground-hs-rf-emc.md)).
+- **Above about 40 kHz** (1 oz, h = 1.6 mm) the return runs under the trace, but spread over ±3h ≈ 5 mm: a cut that near counts, and coupling is far above a four-layer board's.
+- **haslam** pours after routing, which costs no routing room, then ties islands with vias and adds a stitching lattice where an edge rate is known (`haslam.route.ref_planes`, since 2026-12-17). A board kept by a portfolio or by `restart.py --finish` gets no such pour, because those finish without the `planes` part ([finish stage](../routing/finish-stage.md)).
+- **Measured** (2026-12-25, one seed, own placements, estimated fill): signal track with ground directly opposite 0.623 against the human's 0.612 on the 48 boards where the human poured ground, +0.010 [−0.043, +0.064]: undecided. It is coverage, not physics or emission.
+- **Not merged:** pricing tracks off the ground side while routing raised that share (+0.156 [+0.122, +0.194] at 4×) and lost finished boards ([dead end](../../research/dead-ends-2612-router.md)). Laying a ground skeleton first was dropped on stored data ([dead end](../../research/dead-ends-2611.md#14-ground-skeleton-first-on-boards-without-a-plane)).
+- **Slot formulas fail here:** at h = 1.5 mm they read 1.6–16× high ([limits](../physics/verification-and-limits.md#6-closed-forms-by-regime-where-they-stop-being-valid)).
 
 ## Discontinuities: splits, slots, voids, reference changes
 - **Bogatin's "trifecta" for a split:**
@@ -117,7 +125,7 @@ Tags: [P] primary (app note, author article, code), [S] snippet/secondary, [V] u
   - Cross-check [I]: with w ≈ 2h, a 2W gap means D = 6h, and K ≈ 2.7%. The three rules agree within about a third, so encode Johnson's closed form.
 - **Johnson, broadside pairs:** in a 20.5 mil cavity, moving traces from 6 to 4 mil above the plane (7→5 mil wide) cut crosstalk from 220 to 143 mV at 13 mil pitch and from 38 to 25 mV at 19 mil pitch, about 35% less [P].
 - **Guard traces** (CORRECTED; see [myths-and-contested.md](myths-and-contested.md)): stripline only, end-shorted and length-matched; never in microstrip.
-- **Ground fill** on multilayer boards with planes does nothing and modulates Z0; on a two-layer board without a plane it helps ([Johnson](https://www.sigcon.com/Pubs/edn/GroundFill.htm) [P]). Without a plane the stitched fill is the return path, and haslam pours and stitches it (`haslam.route.ref_planes`).
+- **Ground fill** on multilayer boards with planes does nothing and modulates Z0; without a plane it is the return path ([Johnson](https://www.sigcon.com/Pubs/edn/GroundFill.htm) [P]; [two-layer boards](#two-layer-boards-the-return-path)).
 - **I/O coupling:** fast nets near I/O nets drive cable common mode (LearnEMC; this is also a HyperLynx rule).
 - **Adjacent signal layers:**
   - TI: route them "at a 90° offset" ([SPRAAR7J p.14](https://www.ti.com/lit/pdf/spraar7) [P; VR FOUND]); HD3SS3220 says the same.
