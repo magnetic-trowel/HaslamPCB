@@ -605,7 +605,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     c = f["cell"]
                     # the input current enters at the cell's input: a boost's inductor (its input is the inductor's
                     # current), else the controller's input pins (or an external-FET leg's high side)
-                    ent = (c.get("ext") or {}).get("in_high") or (c["ind"] if _top(c) in ("boost", "boost_led") else None)
+                    boost = _top(c) in ("boost", "boost_led")
+                    ent = (c.get("ext") or {}).get("in_high") or (c["ind"] if boost else None)
+                    if not ent and c["cls"] != "buckboost" and not _top(c).startswith("inverting") and external_switches(pads, c, c["vin"], grounds)["high"]:
+                        ent = c["high"]
                     f["entry"] = on(ent, c["vin"]) if ent and on(ent, c["vin"]) else on(c["ctrl"], c["vin"])
                     f["gnd"] = gnd_pads(c["ctrl"])
                 else:
@@ -1036,14 +1039,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 if ref:
                     pl.dc_pads |= {f"{ref}.{n}" for n, net, _, _ in pads.get(ref, [])
                                    if net in rails or net in grounds or net in (c["sw"], c.get("sw2"))}
-            if live and not any(nt == c["sw"] for _, nt, _, _ in pads.get(c["ctrl"], [])):
-                # an external switch FET carries the switch current (injections()): its drain, source and input pads
-                if _top(c) in ("boost", "boost_led") and c.get("low"):
-                    pl.dc_pads |= set(tok(c["low"], [n for n, nt, _, _ in pads.get(c["low"], []) if nt == c["sw"]]))
-                    pl.dc_pads |= set(_fet_source(pads, c["low"], c["sw"]))
-                elif _top(c) not in ("boost", "boost_led") and c.get("high"):
-                    pl.dc_pads |= set(tok(c["high"], [n for n, nt, _, _ in pads.get(c["high"], [])
-                                                      if nt in (c["sw"], c["vin"])]))
+            if live and not c.get("ext") and c["cls"] != "buckboost" and not _top(c).startswith("inverting"):
+                # the external switch FETs carry the switch current (injections())
+                far = r if _top(c) in ("boost", "boost_led") else c["vin"]
+                for ends in external_switches(pads, c, far, grounds).values():
+                    pl.dc_pads |= {t for end in ends or () for t in end}
             if _top(c) == "inverting_buck_boost" and c.get("ind"):
                 pl.dc_pads |= {f"{c['ind']}.{n}" for n, net, _, _ in pads.get(c["ind"], []) if net in grounds}
     pl.pads = pads
@@ -1455,6 +1455,7 @@ def injections(pl, cv, lost=None):
             xin = x * _ratio(pl, r, cv)                         # the input current (the cell's duty, or P_out / eta)
             sw, ins, gs = on(ctrl, c["sw"]), on(ctrl, rin), gnd(ctrl)
             boost = top in ("boost", "boost_led")
+            ext = external_switches(pl.pads, c, r if boost else rin, pl.grounds)
             if top == "inverting_buck_boost":
                 # TI SLVA721: the high side carries I_in = D I_L from the input pins into the switch node, the low side
                 # (1 - D) I_L = |I_out| from the negative rail (the IC's reference pins, or the rectifier, which conducts
@@ -1503,27 +1504,28 @@ def injections(pl, cv, lost=None):
                 elif boost:
                     IL = xin                                        # the input current flows in the inductor
                     sw_p, ret = sw, gs
-                    if not sw_p and c.get("low") and c["low"] != ctrl:
+                    if ext["low"]:
                         # an external switch FET (an LT3754's, a MAX1771's): D I_L enters at its drain on the switch
                         # node and leaves at its source, to ground or through the current-sense resistor (lumped) to it
-                        sw_p, ret = on(c["low"], c["sw"]), _fet_source(pl.pads, c["low"], c["sw"])
+                        sw_p, ret = ext["low"]
                     add(sw_p, -(IL - x) * m, f"{r}: {c['id']} switch")          # the switch: D I_L from the switch node
                     add(ret, (IL - x) * m, f"{r}: {c['id']} switch return")     # to ground
-                    if not c["rect"]:                               # synchronous: the rectifier inside too
-                        add(sw, -x * m, f"{r}: {c['id']} rectifier")
-                        add(on(ctrl, r), x * m, f"{r}: {c['id']} rectifier")
+                    if not c["rect"]:                               # synchronous: the rectifier inside, or a FET of its own
+                        rec_sw, rec_out = ext["high"] or (sw, on(ctrl, r))
+                        add(rec_sw, -x * m, f"{r}: {c['id']} rectifier")
+                        add(rec_out, x * m, f"{r}: {c['id']} rectifier")
                     ins = []                                        # the input feeds the inductor (lumped)
                 else:
-                    hs_sw = sw
-                    if not hs_sw and c.get("high") and c["high"] != ctrl:
+                    hs_sw, (ls_sw, ls_ret) = sw, ext["low"] or (sw, gs)
+                    if ext["high"]:
                         # an external high-side FET: the input current enters it at its drain, D I_out leaves its source
-                        ins, hs_sw = on(c["high"], rin), on(c["high"], c["sw"])
+                        hs_sw, ins = ext["high"]
                     add(ins, -s_in, f"{r}: {c['id']} input")                    # the input: D I_out / eta (the power balance)
                     add(hs_sw, D * x * m, f"{r}: {c['id']} high side")          # the high side: D I_out into the switch node
                     add(gs, (xin - D * x) * m, f"{r}: {c['id']} losses")        # the cell's own losses, back through its ground
                     if not c["rect"]:
-                        add(gs, -(1 - D) * x * m, f"{r}: {c['id']} low side")   # the low side: the rest of I_out from ground
-                        add(sw, (1 - D) * x * m, f"{r}: {c['id']} low side")
+                        add(ls_ret, -(1 - D) * x * m, f"{r}: {c['id']} low side")   # the low side: the rest of I_out from ground
+                        add(ls_sw, (1 - D) * x * m, f"{r}: {c['id']} low side")
             if f.get("flow_external") or rin in pl.feeds:
                 # the input current from its rail's feed, or, where that rail has none (flow_external), entering at
                 # the cell's input (plan's mark_unfed: an external-FET leg's high side, a boost's inductor, else the
@@ -1717,6 +1719,29 @@ def planned_injections(board, intent, brief=None, heat=None, sources=None, per_n
             for t in list(ld.get("sup") or []) + list(ld.get("gnd") or []):
                 sources.setdefault(t, set()).add(src_of.get(ld.get("key"), "prior"))
     return {k: float(v) for k, v in inj.items() if v}
+
+
+def external_switches(pads, c, rail, grounds=()):
+    """{"high": (its pads on the switch node, its pads on `rail`), "low": (its pads on the switch node, the pads its
+    current leaves by)} of cell c's discrete switches, None where the controller holds the switch or the FET's pads do
+    not say. `rail` is where the high side's far end sits: a buck's input, a boost's output. A controller of discrete
+    FETs usually has pins on the switch node and the input rail too (the bootstrap reference, the current sense, its own
+    supply): none of the stage's current goes through them. Read as the switches, they drew a buck's whole input and
+    output current through the traces to the controller, and the FETs' copper carried nothing."""
+    def off_controller(k):
+        q = c.get(k)
+        return q if q and q not in (c["ctrl"], c.get("rect")) else None
+
+    def on(q, net):
+        return [f"{q}.{n}" for n, nt, _, _ in pads.get(q, []) if nt == net]
+    hi, lo = off_controller("high"), off_controller("low")
+    high = (on(hi, c["sw"]), on(hi, rail)) if hi else None
+    low = (on(lo, c["sw"]), _fet_source(pads, lo, c["sw"])) if lo else None
+    if lo and lo == hi:
+        # both switches in one package: its unnamed pads off the switch node are the input's, the gates' and the source's
+        low = (low[0], [f"{lo}.{n}" for n, nt, _, _ in pads[lo] if nt in grounds] or
+               [t for t in low[1] if t not in on(lo, rail)])
+    return dict(high=high if high and all(high) else None, low=low if low and all(low) else None)
 
 
 def _fet_source(pads, ref, drain_net):
