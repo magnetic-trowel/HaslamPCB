@@ -94,8 +94,9 @@ def test_one_ground_needs_nothing_off_the_board(tmp_path):
 
 
 def test_a_supply_connector_behind_a_fuse_delivers_at_the_fuse(tmp_path):
-    """biscay without its operating facts: the brief finds +BATT's source as P1 through the fuse F1, P1 has no pad on
-    +BATT, and the feed delivered at no pad: U1's draw from +BATT had no way in. It now enters at F1's pad on +BATT."""
+    """biscay without its operating facts: P1 feeds +BATT through the fuse F1, P1 has no pad on +BATT, and the feed
+    delivered at no pad: U1's draw from +BATT had no way in. The net ahead of the fuse is a rail too (a supply path), so
+    the draw enters at P1, passes the copper to the fuse and leaves it at F1's pad on +BATT."""
     nets = ["Net-(F1-Pad1)", "GND", "+BATT", "OUT"]
     fps = [_fp("P1", "6V PWR", "Connector:Header_1x02", 5, [_pad("1", 0, 1, "Net-(F1-Pad1)"), _pad("2", 1, 2, "GND")], 1),
            _fp("F1", "2A poly", "Fuse_Holders_and_Fuses:Fuse_SMD1206_Reflow", 15,
@@ -106,13 +107,15 @@ def test_a_supply_connector_behind_a_fuse_delivers_at_the_fuse(tmp_path):
     b = _board(tmp_path, nets, fps)
     pl, _, br, _ = _plan(b)
     src = br["nets"]["+BATT"]["source"]
-    assert (src.get("ref"), src.get("path_ref")) == ("P1", ["F1"])
-    f = pl.feeds["+BATT"]
-    assert (f["kind"], f["ref"], f["out"], f["gnd"]) == ("external", "P1", ["F1.2"], ["P1.2"])
+    assert (src.get("ref"), src.get("upstream")) == ("F1", "Net-(F1-Pad1)")
+    f, g = pl.feeds["+BATT"], pl.feeds["Net-(F1-Pad1)"]
+    assert (f["kind"], f["ref"], f["rin"], f["out"], f["inp"]) == ("linear", "F1", "Net-(F1-Pad1)", ["F1.2"], ["F1.1"])
+    assert (g["kind"], g["ref"], g["out"], g["gnd"]) == ("external", "P1", ["P1.1"], ["P1.2"])
     assert [ld["ref"] for ld in pl.loads] == ["U1"]
     inj = DC.injections(pl, _typical(pl, {}))
     assert all(abs(v) < 1e-12 for v in _piece_sums(pl, inj).values()), inj
     assert inj["F1.2"] > 0
+    assert inj["P1.1"] == -inj["F1.1"] == pytest.approx(inj["F1.2"])       # ahead of the fuse too
 
 
 def test_a_switching_regulator_without_a_ground_pad_returns_its_loss_at_the_connectors(tmp_path):
