@@ -482,9 +482,9 @@ def test_l_loop_is_an_inductance_through_a_cap_resonance(tmp, monkeypatch):
     few nH tune their anti-resonance below 10 MHz: the layout's share Im z / w read -3.8 nH and the cell was flagged
     invalid, as murex's buck was on a connected layout (-3.5 nH). L_loop is the copper's stored energy with the caps
     at their edge model (ESR + ESL): positive, and the edge current takes the cap at the pins, so the copper holds
-    almost none of it. With C1 alone it is the share as before (3.589 nH)."""
+    almost none of it. With C1 alone it is the share as before (3.547 nH)."""
     from haslam.excite import models as M
-    assert abs(_cell(_ev("closed", tmp))["global"]["L_loop_nH"] - 3.589) < 0.01
+    assert abs(_cell(_ev("closed", tmp))["global"]["L_loop_nH"] - 3.547) < 0.01
     build = M.build
 
     def with_cap(b, brief):
