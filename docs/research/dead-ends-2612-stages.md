@@ -39,7 +39,8 @@ Keys: board-aware stage search, stage pick by board trial, sf-sprint, planned he
   beam without reserved exits.
 - **Reopen if:** stage picking by board trials comes back. Apply both fixes, then run the `sf-sprint` boards that have
   stage cells against current main. `stage/interface.py` lives on in PR #280.
-- **Code:** tag `archive/board-aware-stage-search` f34c0cde02253b5bb356f9b14104aec5e4fa1ef3. Host-only:
+- **Code:** tag `archive/board-aware-stage-search` f34c0cde02253b5bb356f9b14104aec5e4fa1ef3 (#240); `archive/claude/board-aware-stage-search`
+  4d5ecf705dea9adbf885ddc497e8c8672065d779 (#236, same work on an older base). Host-only:
   `~/haslam-baselines/experiments/sf-sprint/`, `2026-12-10-stage-fanout/DEBUG-physics.md`.
 
 ## 2. Searched switch-node gap, and edge coupling onto rails
