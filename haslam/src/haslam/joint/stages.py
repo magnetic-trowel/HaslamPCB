@@ -102,6 +102,7 @@ STAGE_KEYS = frozenset({
                           # held on the placed board takes these instead (reported: which menu, how many had a legal pose)
     "stage_judge",        # K > 0: K candidates spread along the front are held, placed around and judged by the
                           # evaluator before the pick (one cell; costs K placements and K evaluations)
+    "pose_tier", "pose_source",  # diagnostic only: a class of parts held at poses given from outside (haslam.place.pose_tiers)
     # evaluation
     "drc_timeout",
 })
@@ -211,7 +212,15 @@ class HaslamStages:
         from haslam.place.pipeline import place
         t0 = clock_now()
         board = self._load(self.input)
-        self.locked = {fp.uuid for fp in board.footprints if fp.locked}
+        from haslam.place.pose_tiers import held_poses
+        held = held_poses(board, self.opts)     # empty unless the pose-transplant diagnostic is on
+        if held:
+            src = self.wd / "pose-input.kicad_pcb"
+            self._write_poses(self.input, src, held)
+            self.input = src
+            board = self._load(src)
+            self.log(f"place: pose_tier={self.opts['pose_tier']}: {len(held)} parts held at given poses")
+        self.locked = {fp.uuid for fp in board.footprints if fp.locked} | set(held)
         self.edge_parts = {fp.uuid for fp in board.footprints if fp.edge_cuts}
         # exact_repack's time comes from the stages after placement: the run's budget less the placement's
         opts = dict(self.opts)
@@ -232,7 +241,8 @@ class HaslamStages:
                     opts["stage_feeds"] = feeds
         res = place(board, seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"), workers=1,
                     log=lambda m: self.log(f"place: {m}"), edge_mate=bool(self.opts.get("edge_mate")),
-                    angle_step=self.opts.get("angle_step") or None, board_path=str(self.input), opts=opts)
+                    angle_step=self.opts.get("angle_step") or None, board_path=str(self.input), opts=opts,
+                    **(dict(fixed=set(held)) if held else {}))
         out = self._path(0, "placed")
         if res.poses:
             self._write_poses(self.input, out, res.poses)
