@@ -89,7 +89,7 @@ def backed_slot_l(l_slot, d_left, d_right, t_mm):
     (l_slot is both faces, equal), the face toward the other plane as a plane pair, mu0 t per square over
     N = (2 / pi) ln(1 + l / t) squares round a slit of length l from its middle (conformal map of a slit; the current
     enters over a footprint of the plane spacing). Against the raster solver (haslam.em, 12 x 0.6 mm slot, trace 0.2 mm
-    above): 1.33 for 1.36 nH at t = 1 mm, 0.56 for 0.57 at 0.2. No via between the planes is assumed: a pair of them 1-2
+    above): 1.26 for 1.36 nH at t = 1 mm, 0.55 for 0.57 at 0.2. No via between the planes is assumed: a pair of them 1-2
     mm from the crossing lowers the solver's value by a quarter to a half."""
     if l_slot <= 0 or t_mm <= 0:
         return 0.0

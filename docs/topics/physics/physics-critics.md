@@ -117,7 +117,8 @@ Build it before any optimizer uses a critic; report detection, false alarms and 
 | caffeinated-labs/AFTONSPARV (ESP32) | USB D+ and D− only 46% and 30% over the near reference; 4 small voids near the connector (0.07–0.36 nH each) | low at USB FS edge rates |
 | m1geo/Pi5_PCIe | PCIe TX/RX/CLK: zero voids, RPQF 1.01–1.09. Sidebands (WAKE#, SMCLK, SMDAT, CLKREQ#, PRSNT2#): 11 void crossings; In2 GND plane 48 mm foreign track, 45 mm slot (half-wave ≈ 2.0 GHz) | no: fast pairs kept clean, slow nets over the voids |
 
-Self-test with fast-net roles: M-SLOT 12/12, M-TRACE-IN-PLANE 12/12, M-DEL-RETURN-VIA 4/4, M-SWAP-REF 3/3 (any change in reference findings counts). Benign twins: 0/3 far slots, 0/4 extra GND vias fired. Blind spots a red team would exploit:
+Self-test with fast-net roles: M-SLOT 12/12, M-TRACE-IN-PLANE 12/12, M-DEL-RETURN-VIA 4/4, M-SWAP-REF 3/3 (any change in reference findings counts). Benign twins: 0/3 far slots, 0/4 extra GND vias fired. Reproduced 2026-12-25 (31/31, 0/7). These operators test RET-COV, RET-HOP, RET-VIA and RET-REFNET,
+which §7 ports; none plants an antipad row or a neck, so the figure says nothing about PLANE-PERF. Blind spots a red team would exploit:
 - an own-antipad exclusion hides slots under a same-net pad unless limited to antipad-sized voids (≤ 2 mm);
 - via reference tests fail inside the via's own antipad.
 
@@ -144,9 +145,23 @@ Severity: the step a return detour puts on the signal, as a share of its swing,
 | Kind | Hazard code | L_x |
 |---|---|---|
 | void: no reference copper w/2 + h inside the trace edge on the nearest layer | `return_path_void` | L'(w,h) len + slot-line stubs to the void's ends (100 ohm; one stub when the void is open on one side); open on both sides: (L'(w, sqrt(h^2+d^2)) - L'(w,h)) len, d to the nearest copper |
-| hop: the void is backed by copper on another layer | `return_path_void` | (L'(w,h2) - L'(w,h1)) len |
+| hop: the void is backed by copper on another layer, t behind the near one | `return_path_void` | (L'(w,h2) - L'(w,h1)) len + the detour on both faces of the cut plane in parallel: 1 / (1 / (2 L_slot) + 1 / (mu0 t N)), N = (2/pi) ln(1 + l/t), L_slot the unbacked slot's (`backed_slot_l`) |
 | return_via: both references the same net, no via or through pad of it spanning them nearby | `return_via_missing` | mu0 t / pi ln(d/r), plane-pair spreading from the via (radius r) to the nearest return d |
 | ref_change: references of different nets | `return_reference_change` | plane pair to the nearest two-pad part between them + 1 nH mounting |
+
+Field-solver check (2026-12-25, `haslam.em` at the inductive limit, 0.2 mm trace shorted to the plane at its far end; added
+loop L against the same plane uncut) [C]:
+
+| Cut in the near plane | Solver nH | `return_path` nH |
+|---|---|---|
+| h 0.1 mm, one plane: slot 3 / 6 / 12 x 0.6 mm | 0.65 / 1.13 / 1.93 | 0.59 / 0.99 / 1.81 |
+| the same, slot 12 x 0.2 / 12 x 2 mm | 1.38 / 3.31 | 1.69 / 2.23 |
+| the same, ten 0.9 mm antipads at 0.8 mm (merged row) | 1.57 | 1.34 |
+| h 0.2 mm (0.2 mm raster), slot 12 x 0.6, second plane 1.0 mm behind; planes joined only at the corners / 1 mm from the crossing | 1.36 / 0.84 | 1.47 (0.21 before 2026-12-25) |
+| the same, second plane 0.2 mm behind | 0.57 / 0.31 | 0.63 (0.08 before) |
+
+Until 2026-12-25 a hop carried only its first term, so slots in the inner planes of 4-layer boards fell under the reporting
+floor: the mutation benchmark (`haslam/tests/plane_mutants.py`) found 0 of 6 planted on one, then 6 of 6.
 
 A `return_via` finding carries `return_within_mm`: the d that gives dV/V = 0.01, clamped to 0.3–10 mm; the finish
 part `return_vias` uses it (§8).
