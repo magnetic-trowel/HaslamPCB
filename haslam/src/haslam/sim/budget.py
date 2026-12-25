@@ -175,7 +175,8 @@ def prior_of(brief, sid):
     # the switch stands off the bus's magnitude: a -12 V cell's budget is a +12 V one's; an inverting cell's
     # bus is V_in + |V_out| (PR.cell_bus)
     v, _ = PR.cell_bus_v_in(s, lambda n: (nets.get(n) or {}).get("volts"))
-    return PR.hot_loop_budget(s.get("class") or "unknown", v, t_sw_ns=ex.get("t_sw_ns"), v_abs=PR.budget_v_abs(ex)).value
+    return PR.hot_loop_budget(s.get("class") or "unknown", v, t_sw_ns=ex.get("t_sw_ns"), v_abs=PR.budget_v_abs(ex),
+                              i_out=ex.get("I")).value
 
 
 def write(budgets, path, board_sha="", testbench_sha=""):

@@ -135,7 +135,7 @@ def test_a_negative_bus_cell_gets_the_positive_ones_hot_loop_prior():
 
     def prior(V, where="excite", v_abs=None):
         st = {"id": "c1", "kind": "commutation_cell", "class": "buck", "rail": "BUS",
-              "excite": dict({"V": V} if where == "excite" else {}, I=1.0, f_sw_Hz=1e6, t_sw_ns=2.0, V_abs=v_abs)}
+              "excite": dict({"V": V} if where == "excite" else {}, I=0.01, f_sw_Hz=1e6, t_sw_ns=2.0, V_abs=v_abs)}     # so small that the edge's step decides
         return prior_of({"structures": [st], "nets": {"BUS": {"volts": V}}}, "c1")
     assert prior(-12.0) == pytest.approx(prior(12.0)) == pytest.approx(prior(1.0))   # the rating nothing states goes with V
     assert prior(-12.0, v_abs=15.0) == pytest.approx(prior(12.0, v_abs=15.0))         # a 15 V part on 12 V
