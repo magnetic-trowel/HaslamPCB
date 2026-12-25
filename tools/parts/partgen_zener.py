@@ -45,8 +45,8 @@ F['C82088'] = dict(maker='onsemi',revision='MMSZ5221BT1/D, March 2015, Rev. 14',
  what='500 mW Zener diode',package=dict(name='SOD-123 (onsemi CASE 425)',body_mm=S425['body_mm'],pins=KA,lands_mm=TWO(3.275,.91,1.22)),
  land='p. 7 case outline 425 soldering footprint: pads 0.91 x 1.22 mm, gap 2.36 mm, 4.19 mm over both; body maxima',
  rows='''pd_W|1|//500|.001|lead at 75 C; derate 6.7 mW/K above
-theta_ja_K_W|1|/340/|1|FR-5 board, minimum footprint
-theta_K_W|1|/150/|1|junction to lead
+theta_ja_K_W|1|//340|1|FR-5 board, minimum footprint
+theta_K_W|1|//150|1|junction to lead
 tj_max_C|1|-55//150|1|junction and storage
 vf_V|3|//0.9|1|10 mA, 25 C
 vf_at_mA|3|//10|1|test current of vf_V''',
@@ -57,7 +57,7 @@ F['C894530'] = dict(maker='onsemi',revision='MM3Z2V4T1/D, September 2014, Rev. 1
  what='300 mW Zener diode',package=dict(name='SOD-323 (onsemi CASE 477)',body_mm=[1.8,1.35,1.0],pins=KA,lands_mm=TWO(2.225,.63,.83)),
  land='p. 5 case outline 477 soldering footprint: pads 0.63 x 0.83 mm, gap 1.60 mm, 2.85 mm over both; body maxima',
  rows='''pd_W|1|//300|.001|FR-4 board, 25 C; derate 2.4 mW/K above
-theta_ja_K_W|1|/416/|1|FR-4 board, 1 cm2 pad, single sided
+theta_ja_K_W|1|//416|1|FR-4 board, 1 cm2 pad, single sided
 tj_max_C|1|-65//150|1|junction and storage
 vf_V|2|//0.9|1|10 mA, 25 C
 vf_at_mA|2|//10|1|test current of vf_V''',
