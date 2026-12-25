@@ -466,11 +466,8 @@ def board_severities(board_path):
     return ((_project(board_path).get("board") or {}).get("design_settings") or {}).get("rule_severities") or {}
 
 
-def setting(name, board_path=None, opts=None):
-    """One of our own limits (DEFAULTS): the run's override (haslam.settings: --set on the command line, whichever
-    options dict reached this caller), else the project's HASLAM_<NAME> text variable, else opts[name], else the
-    default. Numbers come back as floats; a word (plane_strict_share "odd") as it is, where the default is one too
-    (a word for a numeric limit is skipped)."""
+def _stated(name, board_path=None, opts=None):
+    """(whether the run, the project or opts state the limit `name`, its value: the default where none does)."""
     from haslam.settings import notice, overrides
     run = overrides("").get(name)
     tv = (_project(board_path).get("text_variables") or {}).get("HASLAM_" + name.upper()) if board_path else None
@@ -482,18 +479,27 @@ def setting(name, board_path=None, opts=None):
         if v in (None, ""):
             continue
         try:
-            return float(v)
+            return True, float(v)
         except (TypeError, ValueError):
             if isinstance(DEFAULTS[name], str):
-                return v
-    return DEFAULTS[name]
+                return True, v
+    return False, DEFAULTS[name]
+
+
+def setting(name, board_path=None, opts=None):
+    """One of our own limits (DEFAULTS): the run's override (haslam.settings: --set on the command line, whichever
+    options dict reached this caller), else the project's HASLAM_<NAME> text variable, else opts[name], else the
+    default. Numbers come back as floats; a word (plane_strict_share "odd") as it is, where the default is one too
+    (a word for a numeric limit is skipped)."""
+    return _stated(name, board_path, opts)[1]
 
 
 def setting_env(name, board_path=None, opts=None):
-    """setting(), with env HASLAM_<NAME> where neither the project nor opts set it."""
+    """setting(), with env HASLAM_<NAME> where neither the run, the project nor opts state it. A stated value counts
+    also where it equals the default (an A/B's control states it so that no environment can make it the other arm)."""
     import os
-    v = setting(name, board_path, opts)
-    if v == DEFAULTS[name]:
+    stated, v = _stated(name, board_path, opts)
+    if not stated:
         e = os.environ.get("HASLAM_" + name.upper())
         if e not in (None, ""):
             try:
