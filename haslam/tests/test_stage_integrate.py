@@ -598,3 +598,22 @@ def test_the_hold_judges_a_stage_by_the_boards_own_rules(tmp_path, monkeypatch):
     r = SI.hold(src, tmp_path / "held.kicad_pcb", [("a.module.json", mod)], log=lambda *_: None)
     assert seen == [0.0] and r["skipped"]
     assert (tmp_path / "held.kicad_pro").exists()          # the held board keeps the project too
+
+
+def test_a_held_part_without_a_courtyard_is_not_held_with_its_pad_on_a_neighbours(tmp_path):
+    """conflicts compared courtyards only: a held part whose footprint draws none (fabiansteiner's DRV8837) was held
+    with its pins on a neighbour's pad of another net, a short the routed board could not lose."""
+    from critical_fixtures import write_board
+    from haslam.board import transform as T
+    from haslam.board.kicad_file import load
+    b = load(write_board(tmp_path / "b"))
+    fps = sorted((f for f in b.footprints if len(f.pads) == 2 and all(q.net for q in f.pads)), key=lambda f: f.ref)
+    held, other = fps[0], next(f for f in fps[1:] if not {q.net for q in f.pads} & {q.net for q in fps[0].pads})
+    held.courtyard, held.body = [], []
+    q, p = held.pads[0], other.pads[0]
+    # the held part's first pad onto the other part's first pad (another net): held at its own rotation and side
+    hx, hy = T.to_board(q.lx, q.ly, 0.0, 0.0, held.rot, held.side)
+    plan = dict(moves={held.uuid: (p.x - hx, p.y - hy, held.rot, held.side)}, zones=[], vias=[])
+    assert any(f"{other.ref}.{p.number} on a held" in w for w in SI.conflicts(b, plan))
+    far = dict(plan, moves={held.uuid: (held.x, held.y, held.rot, held.side)})        # where it stands: no conflict
+    assert not any("on a held" in w for w in SI.conflicts(b, far))
