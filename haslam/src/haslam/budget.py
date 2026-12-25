@@ -118,6 +118,10 @@ RATES = {
                                 # 3.2e-4 on a 6-layer one, 1.3-1.6e-4 on synthetic tracks only, 2026-11-18).
                                 # Uncharged before: a net re-joined 205 times grew its copper
                                 # until a pass took most of a turn's 50 wall s, to the run's wall ceiling
+    # pushing copper aside (haslam.route.shove), CPU s on three boards (299-931 pieces of copper, 2026-12-25, loaded host)
+    "shove_list": 2.7e-5,       # one pair of the far list built (shapely queries, the rules' distances): 1.8-3.2e-5
+    "shove_near": 3.4e-7,       # one pair of that list tested for the near list: 3.1-3.6e-7
+    "shove_pair": 7e-8,         # one near pair in one relaxation pass, compiled: 6.5e-8 without the compile time
     # the critical-copper grid router (haslam.route.critical_grid; the joint module stage, haslam.route.critical),
     # calibrated 2026-11-11 on three boards (178-814 pads, 6 module-stage runs in time mode; shared host, so less
     # exact than the above). Before it was charged, a module stage in work mode cost no budget at all

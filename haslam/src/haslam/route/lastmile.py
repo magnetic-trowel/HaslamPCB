@@ -309,8 +309,10 @@ def _conflicts(sp, it, new):
     return True
 
 
-def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True):
+def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True, push=None):
     """One route from `src` to the other parts: (route, new items, ripped items) or None.
+    `push(net, src, others, widths, window)` (close's `shove`), when given, is asked after the free
+    windows and before any rip-up, and answers (route, new items, []) or None.
     `hist` {net: times ripped} prices a net's copper RIP_COST * (1 + HIST_WEIGHT * times)
     per cell (PathFinder's history cost) and leaves it alone after HIST_MAX rip-ups. `soft`:
     uuids of locked copper (critical copper) that a last rip-up tier may take out too, at
@@ -322,6 +324,11 @@ def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True)
         got = _try(gr, sp, net, src, others, win, widths)
         if got is not None:
             return got[0], got[1], []
+    if push is not None:
+        for m in RIP_MARGINS:
+            got = push(net, src, others, widths, _window(src, others, m))
+            if got is not None:
+                return got
     if not rip:
         return None
     tiers = [(m, False) for m in RIP_MARGINS] + ([(m, True) for m in RIP_MARGINS] if soft else [])
@@ -386,7 +393,7 @@ def round_robin(nets, reached):
 
 
 def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=print, max_parts=8, soft=(),
-          max_joins=MAX_JOINS, deadline=None, rip=True, txn=True):
+          max_joins=MAX_JOINS, deadline=None, rip=True, txn=True, shove=False):
     """Join the parts of the open nets of `board` (`nets`, default every net with more
     than one part; see the module docstring) and write the result to `out`, the new copper
     locked. `board` has its project files beside it; `fills`: pcbnew_io.zone_fills(board)
@@ -395,11 +402,13 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     physics). `max_joins` bounds the joins (None: no bound), `deadline` (clock_now())
     the time: no join starts after it; `rip` False: joins around everything only, nothing is
     ripped. Rip-up works in transactions (see below); `txn` False keeps every join (for a caller
-    that reroutes the ripped nets afterwards). Copper of the nets that reaches no pad (stranded:
+    that reroutes the ripped nets afterwards); `shove` True: before a rip-up, a join may press between
+    other nets' unlocked copper and move it aside (haslam.route.shove; also with `rip` False: nothing
+    is opened). Copper of the nets that reaches no pad (stranded:
     left by a rip-up here or by an earlier stage) is taken out, not joined. Returns {joined, failed,
     ripped: [uuid], ripped_soft: [uuid], pruned: [uuid] (stranded copper taken out), rerouted: [net],
     added: [uuid], nets: {net: status}, undone, reached: [net] (the nets that had a turn, as `nets`
-    names them; see round_robin)}."""
+    names them; see round_robin), moved: board tracks and vias replaced by moved ones, shove: its counts}."""
     import time
     cap = max_joins if max_joins is not None else float("inf")
 
@@ -431,6 +440,20 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     # until the run's wall ceiling, delivering 26 open where earlier builds left 3)
     best, stale = {}, {}
     rep["reached"] = []      # the nets that had a turn, in order, named as the caller named them
+    moves = []               # (items gone, items come) of the pushes of the join in hand
+    push_stats = {}
+
+    def push(net, src, others, widths, win):
+        from .shove import squeeze
+        got = squeeze(sp, fp, net, src, others, widths, win,
+                      lambda it: _own(it) or (it.owner == "existing" and not it.locked and it.uuid not in fixed),
+                      deadline=deadline, stats=push_stats)
+        if got is None:
+            return None
+        rt, new, gone, came = got
+        moves.append((gone, came))
+        return rt, new, []
+
     # rip-up as transactions: an open net's join, and the re-joins of the nets it rips (and of
     # the nets those rip), are kept only when the nets touched end with fewer missing connections
     # than before; otherwise the new copper goes and the ripped copper comes back. A greedy
@@ -466,13 +489,13 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
                 stuck |= {id(n.item) for n in small}
                 continue
             rest = [p for p in ps if p is not small]
-            got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
+            got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip, push if shove else None)
             if got is None and not sp.via_in_pad:
                 # a pad walled in by its own footprint (a microphone's centre pad inside its
                 # ring) is left only through a via in the pad, as the human boards do it
                 sp.via_in_pad = True
                 try:
-                    got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
+                    got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip, push if shove else None)
                 finally:
                     sp.via_in_pad = False
                 if got is not None:
@@ -489,6 +512,10 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
                 it.owner = ("lastmile", joins)
             added += new
             removed += ripped
+            for gone, came in moves:
+                removed += gone
+                added += came
+            moves.clear()
             hit = set()
             for n in dict.fromkeys(it.net for it in ripped):
                 # a rip that cuts a net leaves a side of it reaching no pad (a via ripped between
@@ -535,6 +562,7 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
             continue
         mine = {id(it) for it in added}
         sp.remove(added)
+        moves.clear()
         _restore(sp, [it for it in removed if id(it) not in mine])
         hist.clear(); hist.update(saved[0])
         ripped_ids.clear(); ripped_ids.update(saved[1])
@@ -548,7 +576,12 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     rep["rerouted"] = sorted(n for n in set(ripped_ids.values())
                              if len([p for p in parts(sp, fp, n) if _relevant(p)]) < 2)
     rep["pruned"] = sorted(pruned_ids)
-    rep["added"] = _write(sp, board, out, remove=rep["ripped"] + rep["pruned"])
+    here = {it.uuid for it in sp.existing}
+    gone = {t.uuid for t in b.tracks} | {v.uuid for v in b.vias}
+    pushed = [it for it in sp.existing if it.uuid not in gone]          # moved copper is still the router's: not locked
+    rep["moved"] = sorted(gone - here - set(rep["ripped"]) - set(rep["pruned"])) if shove else []
+    rep["shove"] = push_stats
+    rep["added"] = _write(sp, board, out, remove=rep["ripped"] + rep["pruned"] + rep["moved"], pushed=pushed)
     # which join laid each new item: a caller may take out the joins KiCad's DRC faults
     rep["join_of"] = {it.uuid: it.owner[1] for it in sp.routed if _own(it)}
     boxes = {}
@@ -590,13 +623,16 @@ def drop_joins(board, out, rep, report, types=None):
     return bad
 
 
-def _write(sp, board, out, remove=(), locked=True, lock=frozenset()):
+def _write(sp, board, out, remove=(), locked=True, lock=frozenset(), pushed=()):
     """`out` = `board` without `remove` (uuids) plus the space's new copper (`locked` or not;
-    the uuids in `lock` locked whatever `locked` says); returns the new copper's uuids."""
+    the uuids in `lock` locked whatever `locked` says) and `pushed` (moved copper, never locked); returns the new copper's uuids."""
     tracks = [(it.net, next(iter(it.layers)), it.width, tuple(it.geom.coords[0]), tuple(it.geom.coords[-1]),
                it.uuid, locked or it.uuid in lock) for it in sp.routed if it.kind == "track"]
     vias = [(it.net, it.geom.x, it.geom.y, it.width, it.drill, it.uuid, locked or it.uuid in lock)
             for it in sp.routed if it.kind == "via"]
+    tracks += [(it.net, next(iter(it.layers)), it.width, tuple(it.geom.coords[0]), tuple(it.geom.coords[-1]), it.uuid, False)
+               for it in pushed if it.kind == "track"]
+    vias += [(it.net, it.geom.x, it.geom.y, it.width, it.drill, it.uuid, False) for it in pushed if it.kind == "via"]
     W.edit(board, out, remove=list(remove)) if remove else W.edit(board, out)
     if tracks or vias:
         W.append_items(out, out, tracks=tracks, vias=vias)

@@ -120,6 +120,7 @@ DEFAULT_OPTS = dict(
                              # rip-up (haslam.route.lastmile; repair._last_mile). On by default since the
                              # A+B k=3 suite at 57487e6: cp1 0.727 -> 0.909, cpk 0.818 -> 0.970, 0 errors
     last_mile_reserve_s=90.0,  # with last_mile: the repair rounds stop this much before the deadline
+    last_mile_shove=False,   # ... and, before it rips, press between unlocked copper and move it aside (haslam.route.shove)
     last_mile_free_first=True,  # one last-mile round before those that joins without ripping anything
     stitch_pours=True,       # before and after the last mile: through vias where the fill of a net's part KiCad
                              # sees apart lies over another part's fill (haslam.route.pour_stitch; repair.stitch_pours),

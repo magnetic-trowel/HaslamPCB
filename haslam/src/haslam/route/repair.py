@@ -1349,6 +1349,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
             r = lastmile.close(staged, info, plan, fills, cand, sev=sev,
                                nets=lastmile.round_robin(lastmile.open_nets(cur_rep), reached),
                                fixed=fixed, log=log, soft=soft, rip=rip, txn=not greedy, max_joins=None,
+                               shove=bool(opts.get("last_mile_shove")),
                                deadline=clock_now() + max(LAST_MILE_MIN_S / 2, 0.5 * (left() - LAST_MILE_MIN_S)))
         except Exception as e:  # noqa: BLE001 - the repaired board stays
             rec["error"] = f"{type(e).__name__}: {e}"
@@ -1356,7 +1357,8 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
                 spokes["used"] = False   # never judged: loop()'s spokes-only round may still try them
             break
         rec.update(joined=r["joined"], failed=r["failed"], added=len(r["added"]), ripped=len(r["ripped"]),
-                   ripped_soft=len(r.get("ripped_soft") or ()), pruned=len(r.get("pruned") or ()))
+                   ripped_soft=len(r.get("ripped_soft") or ()), pruned=len(r.get("pruned") or ()),
+                   moved=len(r.get("moved") or ()), shove=r.get("shove") or {})
         reached.update((n, j) for n in r.get("reached") or ())
         soft -= set(r["ripped"])
         if not r["joined"] and with_spokes:
@@ -1419,7 +1421,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
                 rec["kept"] = False
                 soft = set()
                 continue
-        log(f"last mile {j}: joined {r['joined']}, ripped {len(r['ripped'])}"
+        log(f"last mile {j}: joined {r['joined']}, ripped {len(r['ripped'])}{', moved ' + str(rec['moved']) if rec['moved'] else ''}"
             f"{', stranded copper taken out ' + str(len(r['pruned'])) if r.get('pruned') else ''}"
             f"{', spokes ' + str(rec['spokes']) if rec.get('spokes') else ''}: {s_['errors']} errors {s_['by_type']}, "
             f"{s_['unconnected']} unconnected ({'kept' if rec['kept'] else 'not better'})")
