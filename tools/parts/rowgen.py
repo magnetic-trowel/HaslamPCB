@@ -186,7 +186,7 @@ def record(kind,F,mpn,cache,show=False):
     table = {l.split('|')[0]:l for l in (f['rows']+'\n'+q.get('rows','')).splitlines() if l}
     P = rows(pdf,'\n'.join(l for l in table.values() if l.split('|')[2]),show)
     for k,(v,cond,loc) in {**f.get('calc',{}),**q.get('calc',{})}.items():
-        P[k] = dict(**v,cond=cond,src='ds',loc=loc,method='computed')
+        P[k] = dict(v,cond=cond,src='ds',loc=loc,method=v.get('method','computed'))
     order = partlib.REQUIRED[kind]
     C = dict(curve(pdf,x) for x in [*f.get('figures',[]),*q.get('figures',[])])
     C.update({k:dict(v,src='ds') for k,v in {**f.get('curves',{}),**q.get('curves',{})}.items()})
