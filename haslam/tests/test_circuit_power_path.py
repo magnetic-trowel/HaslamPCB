@@ -111,3 +111,9 @@ def test_narrow_copper_and_unstated_currents_are_reported():
     assert codes == ['load_clearance_unproven']         # rated 250 V, 0.2 mm; the current is stated by the relay
     bd = board(relay_board())
     assert 'load_current_unstated' in [x['code'] for x in B.load_hazards(Rules(), build(bd), 'x.kicad_pcb', bd)]
+
+
+def test_a_supply_return_is_as_wide_as_its_rail():
+    from haslam.route.constraints import _path_rails
+    bd = board([conn('J1', 'VIN', 'BATN'), R('R9', '0.01', 'BATN', 'GND', lib='Resistor_SMD:R_2512_6332Metric'), ldo(), mcu(), *caps()])
+    assert _path_rails(bd, build(bd), {'VIN': (1.0, 0.5), '+3V3': (0.5, 0.2)}) == {'BATN': {'VIN'}}
