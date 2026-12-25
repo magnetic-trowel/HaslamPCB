@@ -110,7 +110,8 @@ Default exchange rates (`neutral/1` extension): 1 mW_eq per mW of stage loss; EM
 
 **What the hold checks** (opt-in: `stage_modules`; `haslam.stage.integrate.hold`, `haslam.module.plan`):
 - Every board the hold writes keeps the project beside it, so `front` and `conflicts` read the same clearances.
-- A back-side stage's copper, tracks and ports are written in the anchor's front-side-up frame, layer names included; `module.plan` flips them once.
+- A module's coordinates and layer names are both in the anchor's front-side-up frame, which the file states (`frame`). For a back-side anchor `module.plan` mirrors the whole layer stack, inner layers included. A back-side export that does not state its frame (files older than 2026-12-25) is refused with a log line: its copper could be on the far side from its parts.
+- A thermal pad's paste openings have no copper: the module's own vias under them stay.
 - A held part's pads are checked against its neighbours' pads in their real shape, at the clearance and tolerance of the placer (`haslam.place.exact`), not only courtyard against courtyard.
 - A held pad that held pours of other nets seal in on every layer it could leave on gets a lane: class track width plus clearance on each side, along the way that crosses the least held copper. The net's track is held along it. Without it the pin stays open and the run falls back to the board without the stage.
 - No lane is cut for a through-hole pad with an open layer, nor for a pour that one of the module's own vias joins to its plane or to an open layer. Lanes go round the module's vias; a via is dropped only for a pad with no other way out.

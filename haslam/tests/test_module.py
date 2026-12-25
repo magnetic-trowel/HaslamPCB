@@ -468,3 +468,17 @@ def test_a_fine_pitch_pin_finds_its_way_wherever_the_raster_falls(x):
     (e,) = _exits(b, pour, {"uuid-U1": (x, 15.0, 0.0, "F")}, held, None)[1]
     track = LineString(e["path"]).buffer(0.1)
     assert min(track.distance(g) for n, g in held if n == "SW") >= 0.2 - 1e-4
+
+
+def test_a_paste_opening_is_no_pad_of_another_net():
+    """A thermal pad's paste openings are pads without a copper layer and without a net: every via of the module under
+    one was dropped as standing on another net's pad (a boost converter kept 4 of its 16)."""
+    ep, paste = pad("9", "GND", 0.0, 0.0, 2.0, 2.0), pad("", "", 0.5, 0.5, 0.8, 0.8)
+    ep.layers, paste.layers = ["F.Cu", "F.Mask"], ["F.Paste"]
+    u = fp("U1", [ep, paste], x=10, y=20)
+    mod = dict(anchor=dict(pins={"9": "gnd"}), slots=[], vias=[dict(net="gnd", x=0.5, y=0.5, size=0.5, drill=0.3)],
+               copper=[dict(layer="F.Cu", net="gnd", outline=[[-1, -1], [1, -1], [1, 1], [-1, 1]])])
+    p = M.plan(board(u), mod, "U1")
+    assert len(p["vias"]) == 1 and p["vias_dropped"] == 0
+    paste.layers = ["F.Cu"]                             # a bare copper pad there does take its place
+    assert M.plan(board(u), mod, "U1")["vias"] == []
