@@ -3,6 +3,8 @@
 Scope: why haslam's switching-converter layouts lose to human ones, and the stage line that treats a converter's power stage as one object: principle, ledger, objective, synthesis, macro, ports, rank. Not here: library, primitives, search and emission (PST10–PST18) -> [power-stage-human-parity](power-stage-human-parity.md); what the evaluator measures -> [hot-loop-evaluation](../physics/hot-loop-evaluation.md); hot-loop router fixes R1–R5 -> [haslam-hot-loops](../../research/routing/haslam-hot-loops.md); converter currents -> [converter-currents](../physics/converter-currents.md); objective currency -> [intent-driven-objectives](intent-driven-objectives.md).
 Keys: power-stage synthesis, power stage macro, stage ledger, stage objective, stage watts, stage scoreboard, synthesized module, judge picks, PST1, PST2, PST3, PST4, PST5, PST6, PST7, PST8, PST9, port negotiation, stage ports, port price curve, stage_modules, haslam.stage, switching converter layout, buck layout, hot loop synthesis, commutation cell synthesis
 
+Original design, with the parts not built: [design of 2026-11-29](power-stage-design-2611.md).
+
 Status at HEAD (2026-12-25): built as opt-in research code in `haslam/src/haslam/stage/` and `tools/research/power/`; the default flow never calls it. `haslam.joint.cli run --set stage_modules=DIR` holds stages from a folder, `stage_modules=auto` builds the menu inside the run. The line is still being worked on: no adopt or drop verdict exists, and its interim results stay with its experiments, not here. Never done: hardware measurement (P5).
 
 **Results**

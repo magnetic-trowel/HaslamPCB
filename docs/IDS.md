@@ -464,7 +464,7 @@ Use: `grep -w XD113 docs/IDS.md`.
 | PST5 | Physics-aware board rank | [architecture/power-stage-synthesis#8-pst5-physics-in-the-delivered-board-key](topics/architecture/power-stage-synthesis.md#8-pst5-physics-in-the-delivered-board-key) |
 | PST6 | Converter scoreboard | [architecture/power-stage-synthesis#9-pst6-converter-scoreboard](topics/architecture/power-stage-synthesis.md#9-pst6-converter-scoreboard) |
 | PST7 | Staged plan | [architecture/power-stage-synthesis#10-pst7-staged-plan-with-kill-criteria](topics/architecture/power-stage-synthesis.md#10-pst7-staged-plan-with-kill-criteria) |
-| PST8 | Active-line map | [architecture/power-stage-synthesis#11-pst8-relation-to-active-lines](topics/architecture/power-stage-synthesis.md#11-pst8-relation-to-active-lines) |
+| PST8 | Active-line map | [architecture/power-stage-synthesis#10-pst7-staged-plan-with-kill-criteria](topics/architecture/power-stage-synthesis.md#10-pst7-staged-plan-with-kill-criteria) |
 | PST9 | Port negotiation | [architecture/power-stage-synthesis#7-pst9-port-negotiation-between-stage-placer-and-router](topics/architecture/power-stage-synthesis.md#7-pst9-port-negotiation-between-stage-placer-and-router) |
 | PST10 | Library dominance | [architecture/power-stage-human-parity#2-the-parity-principle](topics/architecture/power-stage-human-parity.md#2-the-parity-principle) |
 | PST11 | Chip library and retrieval | [architecture/power-stage-human-parity#3-work-items](topics/architecture/power-stage-human-parity.md#3-work-items) |
