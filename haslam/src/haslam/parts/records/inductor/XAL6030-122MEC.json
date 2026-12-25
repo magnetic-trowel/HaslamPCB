@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "1.2 µH ±20 % shielded composite-core power inductor (XAL6030), 6.36 × 6.56 × 3.1 mm, DCR 6.82/7.5 mOhm typ/max at 25 °C, Isat 22 A at 30 % drop, Irms 12/16 A at 20/40 °C rise, SRF 43 MHz; 60 V; AEC-Q200.",
+ "summary": "1.2 µH ±20 % shielded composite-core power inductor (XAL6030), 6.56 × 6.36 × 3.1 mm, DCR 6.82/7.5 mOhm typ/max at 25 °C, Isat 22 A at 30 % drop, Irms 12/16 A at 20/40 °C rise, SRF 43 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL6030, shielded, composite core, power inductor",
  "variants": [
   "XAL6030-122MEC (7-inch reel)",
@@ -29,10 +29,10 @@
   }
  ],
  "package": {
-  "name": "6030 (6.36 x 6.56 mm, XAL6030)",
+  "name": "6030 (6.56 x 6.36 mm, XAL6030)",
   "body_mm": [
-   6.36,
    6.56,
+   6.36,
    3.1
   ],
   "pins": {
@@ -56,7 +56,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.43 × 5.5 mm, 4.04 mm centre to centre; body 6.36 mm along the terminal axis × 6.56 mm (nominal), height 3.1 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.43 × 5.5 mm, 4.04 mm centre to centre; body 6.36 mm along the terminal axis × 6.56 mm (nominal), height 3.1 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -160,6 +160,18 @@
    "src": "ds",
    "loc": "Doc 887 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 887-1 (p. 1) electrical table, row XAL6030-122ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 887-1 (p. 1) electrical table, row XAL6030-122ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 1.162,
    "cond": "25 °C, typical curve at 0 A",
@@ -238,8 +250,20 @@
      1.03
     ],
     [
+     12.25,
+     0.9911
+    ],
+    [
      14.42,
      0.9497
+    ],
+    [
+     18.84,
+     0.8613
+    ],
+    [
+     22.06,
+     0.7958
     ],
     [
      25.33,

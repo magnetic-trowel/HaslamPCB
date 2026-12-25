@@ -4,7 +4,7 @@
  "manufacturer": "Bourns",
  "class": "inductor",
  "status": "research record",
- "summary": "82 µH ±20 % semi-shielded ferrite drum power inductor (SRN8040TA), 8 × 8 × 3.7 mm, DCR 230 mΩ ±20 % at 25 °C, Isat 1.6 A at 30 % drop, Irms 1.4 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "summary": "82 µH ±20 % semi-shielded ferrite drum power inductor (SRN8040TA), 8 × 8 × 4 mm, DCR 230 mΩ ±20 % at 25 °C, Isat 1.6 A at 30 % drop, Irms 1.4 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
  "family": "Bourns SRN8040TA, semi-shielded ferrite drum, power inductor",
  "variants": [
   "SRN8040TA-820M (only orderable form)"
@@ -24,7 +24,7 @@
   "body_mm": [
    8.0,
    8.0,
-   3.7
+   4.0
   ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 1 Product Dimensions: 8.0 ±0.3 × 8.0 ±0.3 mm, height 4.2 ±0.3 mm max for R50Y and 3.7 ±0.3 mm max for 1R0Y to 471M, printed with both a tolerance and MAX. (body_mm holds the numbers without the tolerance); Recommended Layout: two 2.8 × 6.6 mm pads, 8.5 mm overall (centres 5.7 mm apart)"
+  "loc": "p. 1 Product Dimensions: 8.0 ±0.3 × 8.0 ±0.3 mm, height 4.2 ±0.3 mm max for R50Y and 3.7 ±0.3 mm max for 1R0Y to 471M, printed with both a tolerance and MAX. (body_mm: length and width nominal, height with the tolerance added); Recommended Layout: two 2.8 × 6.6 mm pads, 8.5 mm overall (centres 5.7 mm apart)"
  },
  "params": {
   "inductance_uH": {
@@ -133,6 +133,26 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 1 General Specifications, Storage Temperature"
+  },
+  "body_thickness_mm": {
+   "min": 3.4,
+   "typ": 3.7,
+   "max": 4.0,
+   "cond": "height 3.7 ±0.3 mm; printed with both a tolerance and MAX., the maximum here is the larger reading",
+   "src": "ds",
+   "loc": "p. 1 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN8040TA-820M, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN8040TA-820M, Irms column"
   }
  },
  "curves": {

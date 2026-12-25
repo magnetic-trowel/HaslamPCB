@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "0.8 µH ±20 % shielded composite-core power inductor (XAL5030), 5.28 × 5.48 × 3.1 mm, DCR 5.14/5.65 mOhm typ/max at 25 °C, Isat 18.5 A at 30 % drop, Irms 10/13 A at 20/40 °C rise, SRF 63 MHz; 60 V; AEC-Q200.",
+ "summary": "0.8 µH ±20 % shielded composite-core power inductor (XAL5030), 5.48 × 5.28 × 3.1 mm, DCR 5.14/5.65 mOhm typ/max at 25 °C, Isat 18.5 A at 30 % drop, Irms 10/13 A at 20/40 °C rise, SRF 63 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL5030, shielded, composite core, power inductor",
  "variants": [
   "XAL5030-801MEC (7-inch reel)",
@@ -29,10 +29,10 @@
   }
  ],
  "package": {
-  "name": "5030 (5.28 x 5.48 mm, XAL5030)",
+  "name": "5030 (5.48 x 5.28 mm, XAL5030)",
   "body_mm": [
-   5.28,
    5.48,
+   5.28,
    3.1
   ],
   "pins": {
@@ -56,7 +56,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.18 × 4.7 mm, 3.31 mm centre to centre; body 5.28 mm along the terminal axis × 5.48 mm (nominal), height 3.1 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1.18 × 4.7 mm, 3.31 mm centre to centre; body 5.28 mm along the terminal axis × 5.48 mm (nominal), height 3.1 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -160,6 +160,18 @@
    "src": "ds",
    "loc": "Doc 908 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 908-1 (p. 1) electrical table, row XAL5030-801ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 908-1 (p. 1) electrical table, row XAL5030-801ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 0.7904,
    "cond": "25 °C, typical curve at 0 A",
@@ -240,6 +252,10 @@
     [
      10.93,
      0.6752
+    ],
+    [
+     13.63,
+     0.6307
     ],
     [
      17.14,

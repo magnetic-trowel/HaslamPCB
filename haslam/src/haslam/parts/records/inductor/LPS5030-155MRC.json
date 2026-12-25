@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "1500 µH ±20 % shielded ferrite power inductor (LPS5030), 4.8 × 4.8 × 2.9 mm, DCR 7600 mOhm max at 25 °C, Isat 0.068/0.08/0.089 A at 10/20/30 % drop, Irms 0.15/0.21 A at 20/40 °C rise, SRF 2 MHz.",
+ "summary": "1500 µH ±20 % shielded ferrite power inductor (LPS5030), 4.8 × 4.8 × 3.13 mm, DCR 7600 mOhm max at 25 °C, Isat 0.068/0.08/0.089 A at 10/20/30 % drop, Irms 0.15/0.21 A at 20/40 °C rise, SRF 2 MHz.",
  "family": "Coilcraft LPS5030, shielded, ferrite core, power inductor",
  "variants": [
   "LPS5030-155MRC (7-inch reel)",
@@ -33,7 +33,7 @@
   "body_mm": [
    4.8,
    4.8,
-   2.9
+   3.13
   ],
   "pins": {
    "1": "winding terminal",
@@ -84,7 +84,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "Doc 581-2 (p. 2) mechanical drawing and Recommended Land Pattern. Each pad is a bracket-shaped polygon opening towards the centre, both pads inside a 5.51 × 5.51 mm octagon: inner spine faces 3.40 mm apart, arm tips 1.52 mm apart, arm outer corners 3.40 mm apart, outer straight edge 3.40 mm long, arm inner edges 3.40 mm apart, inner spine face 1.689 mm long. lands_mm approximates each pad by three rectangles from those dimensions (spine 1.055 × 3.40 mm, two arms 0.94 × 1.055 mm); the 45-degree chamfers are not represented (notes give the polygon). Body 4.80 ±0.076 mm square (case without terminations; add 0.13 mm for them), height 2.9 ±0.1 mm"
+  "loc": "Doc 581-2 (p. 2) mechanical drawing and Recommended Land Pattern. Each pad is a bracket-shaped polygon opening towards the centre, both pads inside a 5.51 × 5.51 mm octagon: inner spine faces 3.40 mm apart, arm tips 1.52 mm apart, arm outer corners 3.40 mm apart, outer straight edge 3.40 mm long, arm inner edges 3.40 mm apart, inner spine face 1.689 mm long. lands_mm approximates each pad by three rectangles from those dimensions (spine 1.055 × 3.40 mm, two arms 0.94 × 1.055 mm); the 45-degree chamfers are not represented (notes give the polygon). Body 4.80 ±0.076 mm square (case without terminations; add 0.13 mm for them), height 2.9 ±0.1 mm; body_mm holds the maximum height including the terminations"
  },
  "params": {
   "inductance_uH": {
@@ -192,6 +192,26 @@
    "cond": "LPS5030 series range",
    "src": "ds",
    "loc": "Doc 581 \"Weight\""
+  },
+  "body_thickness_mm": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.13,
+   "cond": "case 2.9 ±0.1 mm; the maximum adds the 0.13 mm the sheet gives for the terminations",
+   "src": "ds",
+   "loc": "p. 2 side view and its footnote"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 581-1 (p. 1) electrical table, row LPS5030-155MR_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 581-1 (p. 1) electrical table, row LPS5030-155MR_, Irms 40 °C rise; note 6"
   },
   "srf_model_MHz": {
    "typ": 1.912,

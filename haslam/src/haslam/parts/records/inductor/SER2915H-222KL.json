@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "2.2 µH ±10 % shielded ferrite power inductor (SER2915H), 27.9 × 27.94 × 15.36 mm, DCR 1.86/2.05 mOhm typ/max at 25 °C, Isat 100 A at 10 % drop, Irms 20/30 A at 20/40 °C rise, SRF 40 MHz; AEC-Q200.",
+ "summary": "2.2 µH ±10 % shielded ferrite power inductor (SER2915H), 27.94 × 27.9 × 15.36 mm, DCR 1.86/2.05 mOhm typ/max at 25 °C, Isat 100 A at 10 % drop, Irms 20/30 A at 20/40 °C rise, SRF 40 MHz; AEC-Q200.",
  "family": "Coilcraft SER2915H, shielded, ferrite core, power inductor",
  "variants": [
   "SER2915H-222KL"
@@ -20,10 +20,10 @@
   }
  ],
  "package": {
-  "name": "2915 (27.9 x 27.94 mm, SER2915H)",
+  "name": "2915 (27.94 x 27.9 mm, SER2915H)",
   "body_mm": [
-   27.9,
    27.94,
+   27.9,
    15.36
   ],
   "pins": {
@@ -55,7 +55,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 5.33 × 5.59 mm with 4.82 mm between them, inner edges 11.56 mm from the centre line of the body; pad 3 6.35 × 5.28 mm on the other side, inner edge 5.08 mm from it. Origin on that centre line. Body 27.9 × 27.94 mm max including the leads, height 15.36 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 5.33 × 5.59 mm with 4.82 mm between them, inner edges 11.56 mm from the centre line of the body; pad 3 6.35 × 5.28 mm on the other side, inner edge 5.08 mm from it. Origin on that centre line. Body 27.9 × 27.94 mm max including the leads, height 15.36 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -152,6 +152,18 @@
    "src": "ds",
    "loc": "Doc 644 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 644-1 (p. 1) electrical table, row SER2915H-222KL, Isat 10 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 644-1 (p. 1) electrical table, row SER2915H-222KL, Irms 40 °C rise; note 6"
+  },
   "inductance_1MHz_figure_uH": {
    "typ": 2.435,
    "cond": "typical curve, 1 MHz, 0 Adc",
@@ -224,8 +236,16 @@
      2.463
     ],
     [
+     8.017,
+     2.58
+    ],
+    [
      12.23,
      2.741
+    ],
+    [
+     15.94,
+     2.915
     ],
     [
      19.98,

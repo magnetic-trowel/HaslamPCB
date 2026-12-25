@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "10 µH ±20 % shielded composite-core power inductor (XAL1510), 15.2 × 16.2 × 10 mm, DCR 6.8/9 mOhm typ/max at 25 °C, Isat 26.3 A at 30 % drop, Irms 16/22 A at 20/40 °C rise, SRF 10.1 MHz; 60 V; AEC-Q200.",
+ "summary": "10 µH ±20 % shielded composite-core power inductor (XAL1510), 16.2 × 15.2 × 10 mm, DCR 6.8/9 mOhm typ/max at 25 °C, Isat 26.3 A at 30 % drop, Irms 16/22 A at 20/40 °C rise, SRF 10.1 MHz; 60 V; AEC-Q200.",
  "family": "Coilcraft XAL1510, shielded, composite core, power inductor",
  "variants": [
   "XAL1510-103MED (13-inch reel)"
@@ -28,10 +28,10 @@
   }
  ],
  "package": {
-  "name": "1510 (15.2 x 16.2 mm, XAL1510)",
+  "name": "1510 (16.2 x 15.2 mm, XAL1510)",
   "body_mm": [
-   15.2,
    16.2,
+   15.2,
    10.0
   ],
   "pins": {
@@ -55,7 +55,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 3.18 × 13.2 mm, 10.6 mm centre to centre; body 15.2 mm along the terminal axis × 16.2 mm (nominal), height 10.0 mm max"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 3.18 × 13.2 mm, 10.6 mm centre to centre; body 15.2 mm along the terminal axis × 16.2 mm (nominal), height 10.0 mm max; body_mm puts the longer side first"
  },
  "params": {
   "inductance_uH": {
@@ -159,6 +159,18 @@
    "src": "ds",
    "loc": "Doc 947 \"Weight\""
   },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 947-1 (p. 1) electrical table, row XAL1510-103ME_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 947-1 (p. 1) electrical table, row XAL1510-103ME_, Irms 40 °C rise; note 6"
+  },
   "inductance_zero_current_figure_uH": {
    "typ": 9.688,
    "cond": "25 °C, typical curve at 0 A",
@@ -237,8 +249,16 @@
      9.084
     ],
     [
+     11.38,
+     8.877
+    ],
+    [
      13.95,
      8.567
+    ],
+    [
+     17.61,
+     8.089
     ],
     [
      22.32,

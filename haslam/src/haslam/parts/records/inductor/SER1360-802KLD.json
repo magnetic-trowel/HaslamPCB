@@ -4,7 +4,7 @@
  "manufacturer": "Coilcraft",
  "class": "inductor",
  "status": "research record",
- "summary": "8 µH ±10 % shielded ferrite power inductor (SER1360), 12.7 × 12.6 × 5.45 mm, DCR 9.83/10.81 mOhm typ/max at 25 °C, Isat 7.5/8.5/9 A at 10/20/30 % drop, Irms 5.5/7.6 A at 20/40 °C rise, SRF 26 MHz; AEC-Q200.",
+ "summary": "8 µH ±10 % shielded ferrite power inductor (SER1360), 12.7 × 12.6 × 5.8 mm, DCR 9.83/10.81 mOhm typ/max at 25 °C, Isat 7.5/8.5/9 A at 10/20/30 % drop, Irms 5.5/7.6 A at 20/40 °C rise, SRF 26 MHz; AEC-Q200.",
  "family": "Coilcraft SER1360, shielded, ferrite core, power inductor",
  "variants": [
   "SER1360-802KLD (13-inch reel)"
@@ -24,7 +24,7 @@
   "body_mm": [
    12.7,
    12.6,
-   5.45
+   5.8
   ],
   "pins": {
    "1": "winding terminal",
@@ -55,7 +55,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 2.26 × 3.07 mm, one above the other with 4.14 mm between them; 8.38 mm across to pad 3, 2.26 × 2.77 mm. Origin at the centre of the land pattern. Body 12.7 × 12.6 mm, height 5.45 mm nominal (±0.35)"
+  "loc": "mechanical drawing and Recommended Land Pattern: pads 1 and 2 2.26 × 3.07 mm, one above the other with 4.14 mm between them; 8.38 mm across to pad 3, 2.26 × 2.77 mm. Origin at the centre of the land pattern. Body 12.7 × 12.6 mm, height 5.45 ±0.35 mm; body_mm holds the maximum height"
  },
  "params": {
   "inductance_uH": {
@@ -164,6 +164,26 @@
    "cond": "SER1360 series range",
    "src": "ds",
    "loc": "Doc 290 \"Weight\""
+  },
+  "body_thickness_mm": {
+   "min": 5.1,
+   "typ": 5.45,
+   "max": 5.8,
+   "cond": "height 5.45 ±0.35 mm",
+   "src": "ds",
+   "loc": "Doc 290-2 (p. 2) side view"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "Doc 290-1 (p. 1) electrical table, row SER1360-802KL_, Isat 30 % drop; note 5"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "Doc 290-1 (p. 1) electrical table, row SER1360-802KL_, Irms 40 °C rise; note 6"
   },
   "inductance_zero_current_figure_uH": {
    "typ": 8.019,

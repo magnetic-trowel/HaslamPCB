@@ -4,7 +4,7 @@
  "manufacturer": "Bourns",
  "class": "inductor",
  "status": "research record",
- "summary": "15 µH ±20 % shielded carbonyl-powder molded lead-frame power inductor (SRP7028A), 7.3 × 6.6 × 2.8 mm, DCR 107/123 mΩ typ/max at 25 °C, Isat 4 A at 20 % drop, Irms 3 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "summary": "15 µH ±20 % shielded carbonyl-powder molded lead-frame power inductor (SRP7028A), 7.3 × 6.6 × 3 mm, DCR 107/123 mΩ typ/max at 25 °C, Isat 4 A at 20 % drop, Irms 3 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
  "family": "Bourns SRP7028A, shielded carbonyl-powder molded lead-frame, power inductor",
  "variants": [
   "SRP7028A-150M (only orderable form)"
@@ -24,7 +24,7 @@
   "body_mm": [
    7.3,
    6.6,
-   2.8
+   3.0
   ],
   "pins": {
    "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
@@ -47,7 +47,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p. 2 Product Dimensions (Lead Frame Terminal): 7.3 ±0.3 × 6.6 ±0.3 mm, height 2.8 ±0.2 mm, terminals 3.0 ±0.3 mm wide × 1.8 ±0.3 mm on the bottom; Recommended Layout: pads 3.5 mm wide, 8.4 mm overall, 2.5 mm gap, so 2.95 mm long each (centres 5.45 mm apart); body_mm holds nominal values"
+  "loc": "p. 2 Product Dimensions (Lead Frame Terminal): 7.3 ±0.3 × 6.6 ±0.3 mm, height 2.8 ±0.2 mm, terminals 3.0 ±0.3 mm wide × 1.8 ±0.3 mm on the bottom; Recommended Layout: pads 3.5 mm wide, 8.4 mm overall, 2.5 mm gap, so 2.95 mm long each (centres 5.45 mm apart); body_mm holds the maximum height, length and width nominal"
  },
  "params": {
   "inductance_uH": {
@@ -137,6 +137,26 @@
    "cond": "rated voltage",
    "src": "ds",
    "loc": "p. 1 General Specifications, Rated Voltage"
+  },
+  "body_thickness_mm": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "height 2.8 ±0.2 mm",
+   "src": "ds",
+   "loc": "p. 2 Product Dimensions"
+  },
+  "isat_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-150M, Isat column"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRP7028A-150M, Irms column"
   }
  },
  "curves": {

@@ -22,6 +22,7 @@ from pathlib import Path
 
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
+from ratings import define
 import bourns_figures
 
 BASE = 'https://www.bourns.com/docs/product-datasheets/'
@@ -37,41 +38,41 @@ COMMON_GAPS = [
 S = {}
 S['srp7028a'] = dict(series='SRP7028A',case='7028',tech='shielded carbonyl-powder molded lead-frame',cols='L tol q srf dcr dcrmax irms isat',dcr_unit='mohm',
     ftest=100,vtest=1.0,drop=20,isat_mark='column not marked typ or max',irms_mark='column not marked typ or max',tmax=150,tmin=-55,smin=-55,smax=150,vmax=50,
-    body=(7.3,6.6),height=lambda c:2.8,lands=(2.725,2.95,3.5),rev='REV. 11/26 (PDF created 2026-11-12), 5 pages',
-    dimloc='p. 2 Product Dimensions (Lead Frame Terminal): 7.3 ±0.3 × 6.6 ±0.3 mm, height 2.8 ±0.2 mm, terminals 3.0 ±0.3 mm wide × 1.8 ±0.3 mm on the bottom; Recommended Layout: pads 3.5 mm wide, 8.4 mm overall, 2.5 mm gap, so 2.95 mm long each (centres 5.45 mm apart); body_mm holds nominal values',
+    body=(7.3,6.6),height=lambda c:(2.8,.2),lands=(2.725,2.95,3.5),rev='REV. 11/26 (PDF created 2026-11-12), 5 pages',
+    dimloc='p. 2 Product Dimensions (Lead Frame Terminal): 7.3 ±0.3 × 6.6 ±0.3 mm, height 2.8 ±0.2 mm, terminals 3.0 ±0.3 mm wide × 1.8 ±0.3 mm on the bottom; Recommended Layout: pads 3.5 mm wide, 8.4 mm overall, 2.5 mm gap, so 2.95 mm long each (centres 5.45 mm apart); body_mm holds the maximum height, length and width nominal',
     qcond='100 kHz / 1 V',qmark='min',notes=['Rated voltage 50 V (General Specifications).'],OVERRIDE={})
 S['srn5040ta'] = dict(series='SRN5040TA',case='5040',tech='semi-shielded ferrite drum',cols='L tol q srf dcr irms isat',dcr_unit='ohm',dcr_tol=20,
     ftest=100,vtest=1.0,drop=30,isat_mark='typical',irms_mark='typical',tmax=125,tmin=-55,smin=-55,smax=125,vmax=None,
-    body=(4.95,4.95),height=lambda c:3.9 if c in('R60M','1R0M','1R5M','2R2M','3R3M','4R7M','6R8M','100M') else 3.8,lands=(1.8,1.5,4.2),rev='REV. 06/24, 5 pages',
-    dimloc='p. 1 Product Dimensions: 4.95 ±0.2 × 4.95 ±0.2 mm, height 3.9 ±0.2 mm for R60M to 100M and 3.8 ±0.2 mm for 150M to 101K (body_mm holds nominal values); Recommended Layout: two 1.5 × 4.2 mm pads, 2.1 mm gap (centres 3.6 mm apart)',
+    body=(4.95,4.95),height=lambda c:(3.9 if c in ('R60M','1R0M','1R5M','2R2M','3R3M','4R7M','6R8M','100M') else 3.8,.2),lands=(1.8,1.5,4.2),rev='REV. 06/24, 5 pages',
+    dimloc='p. 1 Product Dimensions: 4.95 ±0.2 × 4.95 ±0.2 mm, height 3.9 ±0.2 mm for R60M to 100M and 3.8 ±0.2 mm for 150M to 101K (body_mm: length and width nominal, height maximum); Recommended Layout: two 1.5 × 4.2 mm pads, 2.1 mm gap (centres 3.6 mm apart)',
     qcond='100 kHz / 1 V',qmark='min',notes=[],OVERRIDE={})
 S['srn5020ta'] = dict(series='SRN5020TA',case='5020',tech='semi-shielded ferrite drum',cols='L tol q srf dcr irms isat',dcr_unit='ohm',dcr_tol=20,
     ftest=100,vtest=1.0,drop=30,isat_mark='typical',irms_mark='typical',tmax=125,tmin=-55,smin=-55,smax=125,vmax=None,
-    body=(5.0,5.0),height=lambda c:1.8,lands=(1.8,1.5,4.7),rev='REV. 06/24, 5 pages',
-    dimloc='p. 1 Product Dimensions: 5.0 ±0.2 × 5.0 ±0.2 mm, height 1.8 ±0.2 mm (body_mm holds nominal values; note 1: without the termination, add 0.1 mm for the maximum overall size); Recommended Layout: two 1.5 × 4.7 mm pads, 2.1 mm gap (centres 3.6 mm apart)',
+    body=(5.0,5.0),height=lambda c:(1.8,.2,.1),lands=(1.8,1.5,4.7),rev='REV. 06/24, 5 pages',
+    dimloc='p. 1 Product Dimensions: 5.0 ±0.2 × 5.0 ±0.2 mm, height 1.8 ±0.2 mm (note 1: without the termination, add 0.1 mm for the maximum overall size; body_mm: length and width nominal, height maximum including the termination); Recommended Layout: two 1.5 × 4.7 mm pads, 2.1 mm gap (centres 3.6 mm apart)',
     qcond='100 kHz / 1 V',qmark='min',notes=[],OVERRIDE={'6R8M':(6.8,20,15,46,0.09,1.90,2.10)})
 S['srn4018ta'] = dict(series='SRN4018TA',case='4018',tech='semi-shielded ferrite drum',cols='L tol srf dcr irms isat',dcr_unit='ohm',dcr_tol=20,
     ftest=100,vtest=1.0,drop=30,isat_mark='typical',irms_mark='typical',tmax=125,tmin=-55,smin=-55,smax=125,vmax=None,
-    body=(4.0,4.0),height=lambda c:1.8,lands=(1.4,1.4,4.2),rev='REV. 06/25, 5 pages',
+    body=(4.0,4.0),height=lambda c:(1.8,),lands=(1.4,1.4,4.2),rev='REV. 06/25, 5 pages',
     dimloc='p. 1 Product Dimensions: 4.0 ±0.2 × 4.0 ±0.2 mm, height 1.8 mm max (body_mm: length and width nominal, height maximum); Recommended Layout: two 1.4 × 4.2 mm pads, 4.2 mm overall (centres 2.8 mm apart)',
     qcond=None,qmark=None,notes=['The sheet says the series is available but not recommended for new designs (possible alternative: SRN4018BTA).','Isat and Irms are equal in most rows, as printed.'],
     OVERRIDE={'4R7M':(4.7,20,50,.07,2,2),'6R8M':(6.8,20,40,.098,1.7,1.7),'220M':(22,20,20,.29,.9,.9),'330M':(33,20,12,.405,.75,.75)})
 S['srn8040ta'] = dict(series='SRN8040TA',case='8040',tech='semi-shielded ferrite drum',cols='L tol q srf dcr irms isat',dcr_unit='mohm',dcr_tol=20,
     ftest=1000,vtest=1.0,drop=30,isat_mark='typical',irms_mark='typical',tmax=125,tmin=-55,smin=-55,smax=125,vmax=None,
-    body=(8.0,8.0),height=lambda c:4.2 if c=='R50Y' else 3.7,lands=(2.85,2.8,6.6),rev='REV. 10/25, 6 pages',
-    dimloc='p. 1 Product Dimensions: 8.0 ±0.3 × 8.0 ±0.3 mm, height 4.2 ±0.3 mm max for R50Y and 3.7 ±0.3 mm max for 1R0Y to 471M, printed with both a tolerance and MAX. (body_mm holds the numbers without the tolerance); Recommended Layout: two 2.8 × 6.6 mm pads, 8.5 mm overall (centres 5.7 mm apart)',
+    body=(8.0,8.0),height=lambda c:(4.2 if c=='R50Y' else 3.7,.3),lands=(2.85,2.8,6.6),rev='REV. 10/25, 6 pages',
+    dimloc='p. 1 Product Dimensions: 8.0 ±0.3 × 8.0 ±0.3 mm, height 4.2 ±0.3 mm max for R50Y and 3.7 ±0.3 mm max for 1R0Y to 471M, printed with both a tolerance and MAX. (body_mm: length and width nominal, height with the tolerance added); Recommended Layout: two 2.8 × 6.6 mm pads, 8.5 mm overall (centres 5.7 mm apart)',
     qcond='1 MHz',qmark='min',notes=['SRN8040TA-471M prints an Isat (0.60 A) below its Irms (0.63 A).'],
     OVERRIDE={'R50Y':(.5,30,20,165,5.5,12.0,17.0),'1R0Y':(1.0,30,15,85,8.2,8.5,13.8),'3R3Y':(3.3,30,15,48,15,6.6,8.0),'3R6Y':(3.6,30,15,42,15,6.4,7.6),
               '8R2M':(8.2,20,15,27,30,4.8,5.3),'560M':(56,20,12,10.5,160,1.75,1.9),'181M':(180,20,10,6.5,490,.91,1.04),'221M':(220,20,10,5.5,610,.85,.99)})
 S['srn1060'] = dict(series='SRN1060',figures=False,case='1060',tech='semi-shielded ferrite drum',cols='L tol q qfreq srf dcrmax irms isat',dcr_unit='ohm',
     ftest=100,vtest=1.0,drop=30,isat_mark='column not marked typ or max',irms_mark='column not marked typ or max',tmax=125,tmin=-40,smin=-40,smax=125,vmax=None,
-    body=(9.8,10.0),height=lambda c:6.0,lands=(3.55,3.0,10.2),rev='REV. 05/25, 3 pages',
-    dimloc='p. 1 Product Dimensions: 9.8 ±0.3 × 10.0 ±0.3 mm, height 6.0 mm max (body_mm: length and width nominal, height maximum); Recommended Layout: two 3.0 × 10.2 mm (ref.) pads, 4.1 mm (ref.) gap (centres 7.1 mm apart)',
+    body=(10.0,9.8),height=lambda c:(6.0,),lands=(3.55,3.0,10.2),rev='REV. 05/25, 3 pages',
+    dimloc='p. 1 Product Dimensions: 9.8 ±0.3 × 10.0 ±0.3 mm, height 6.0 mm max (body_mm: length and width nominal, longer side first, height maximum); Recommended Layout: two 3.0 × 10.2 mm (ref.) pads, 4.1 mm (ref.) gap (centres 7.1 mm apart)',
     qcond='reference value, at the test frequency of the row',qmark='ref',notes=[],OVERRIDE={'471M':(470,20,13,0.796,2,0.95,0.80,0.80)})
 S['srr1260'] = dict(series='SRR1260',figures=False,at='',case='1260',tech='shielded ferrite drum',cols='L tol q qfreq srf dcrmax irmsmax isat kfac',dcr_unit='mohm',
     ftest=None,vtest=0.1,drop=25,isat_mark='typical',irms_mark='maximum',tmax=125,tmin=-40,smin=-40,smax=125,vmax=None,
-    body=(12.5,12.5),height=lambda c:6.0,lands=(4.85,2.9,5.4),rev='REV. 03/26, 4 pages',
-    dimloc='p. 1 Product Dimensions: 12.5 ±0.3 × 12.5 ±0.3 mm, height 6.0 ±0.5 mm (body_mm holds nominal values); p. 2 Recommended Layout: two 2.9 × 5.4 mm (ref.) pads, 6.8 mm (ref.) gap (centres 9.7 mm apart)',
+    body=(12.5,12.5),height=lambda c:(6.0,.5),lands=(4.85,2.9,5.4),rev='REV. 03/26, 4 pages',
+    dimloc='p. 1 Product Dimensions: 12.5 ±0.3 × 12.5 ±0.3 mm, height 6.0 ±0.5 mm (body_mm: length and width nominal, height maximum); p. 2 Recommended Layout: two 2.9 × 5.4 mm (ref.) pads, 6.8 mm (ref.) gap (centres 9.7 mm apart)',
     qcond='typical, at the test frequency of the row',qmark='typ',notes=['The sheet prints a K-factor for core flux density: Bp-p (gauss) = K x L (µH) x ΔI (A, peak to peak).'],
     OVERRIDE={'680M':(68,20,22,2.52,7.43,110.0,2.10,2.10,17),'151K':(150,10,20,0.796,5.00,260.0,1.55,1.55,11),'331K':(330,10,22,0.796,3.20,580.0,1.15,1.10,8),'681K':(680,10,18,0.796,2.20,1150.0,0.80,0.75,5)})
 
@@ -173,7 +174,12 @@ def build(cfg,code,vals,source,fig=None,loss=None):
     if cfg['vmax']:
         P['voltage_max_V'] = dict(max=cfg['vmax'],cond='rated voltage',src='ds',loc='p. 1 General Specifications, Rated Voltage')
     w,dp = cfg['body']
-    h = cfg['height'](code)
+    nom,*tol_h = cfg['height'](code)                 # as printed: nominal, tolerance, addition for the termination; or the maximum alone
+    h = round(nom+sum(tol_h),3)
+    if tol_h:
+        P['body_thickness_mm'] = dict(min=round(nom-tol_h[0],3),typ=nom,max=h,cond=f'height {nom:g} ±{tol_h[0]:g} mm'+(f'; the maximum adds the {tol_h[1]:g} mm of note 1 for the termination' if len(tol_h)>1 else '')
+            +('; printed with both a tolerance and MAX., the maximum here is the larger reading' if cfg['series']=='SRN8040TA' else ''),src='ds',loc=cfg['dimloc'][:4]+' Product Dimensions')
+    define(P,drop=drop,rise=40)                      # p. 1 General Specifications: Rated Current (Inductance Drop), Temperature Rise
     px,pw,ph = cfg['lands']
     pk = dict(name=f"{cfg['case']} ({w:g} x {dp:g} mm, {cfg['series']})",body_mm=[w,dp,h],
               pins={'1':"winding terminal (not polarity marked; pin numbering is this record's convention)",'2':'winding terminal'},
@@ -209,14 +215,14 @@ def core_loss(rec,K,L,loss):
     ends = ', '.join(f'{mhz*1000:g} kHz at {sig(pts[-1][0],2):g}' for mhz,pts in curves if pts[-1][0]<900)
     how = f"flux density turned into ripple current with the sheet's Bp-p (gauss) = K x L (µH) x ΔI: {swing:.4g} gauss per A"
     for mhz,pts in curves:
-        rec['curves'][f'core_loss_{mhz*1000:g}kHz_vs_ripple'] = dict(x='ripple_pp_A',y='core_loss_mW',points=[[sig(b/swing),sig(p)] for b,p in pts],
+        rec['curves'][f"core_loss_{f'{mhz:g}MHz' if mhz>=1 else f'{mhz*1000:g}kHz'}_vs_ripple"] = dict(x='ripple_pp_A',y='core_loss_mW',points=[[sig(b/swing),sig(p)] for b,p in pts],
             cond=f"{mhz*1000:g} kHz; core loss only; {how}; waveform, DC bias and temperature not stated",src='ds',loc=f'{where}, curve {mhz*1000:g} kHz; axes log 10-1000 gauss, log 0.01-10000 mW',method='digitized',
             uncertainty=f"±3 % in flux density and ±5 % in loss from the logarithmic axes; straight lines between the points stay within 2 % of the drawn curve in loss; K is printed to {'one digit' if K<10 else 'two or three digits'} (±{.5/K:.1%} in flux density)")
     rec['loss_model'] = dict(expr='P_W = k*(f_Hz/1e6)**a*dI_A**b',coefficients=dict(k=sig(1e-3*f['k']*swing**f['b']),a=sig(f['a']),b=sig(f['b'])),
         valid=f"core loss only; 0.1-1 MHz; peak-to-peak ripple dI_A of {sig(100/swing,3):g}-{sig(1000/swing,3):g} A (100-1000 gauss), but curves end earlier: {ends} gauss, beyond which the fit is an extrapolation; waveform, DC bias and temperature are not stated by the sheet",
         method='fit',src='ds',loc=where,
         note=f"Large-signal core loss: least squares on ln P of P_mW = {sig(f['k'])}*(f/1 MHz)**{sig(f['a'])}*(Bp-p/1 gauss)**{sig(f['b'])} to the seven curves from 100 gauss up; the fit is {f['low']:+.0%} to {f['high']:+.0%} from the curves, "
-             f"rms {f['rms']:.0%}; {how}. Below 100 gauss use the curves (curves.core_loss_*kHz_vs_ripple). Copper loss is not in it: add I_rms**2 times dcr_mohm; the sheet has no AC resistance, so winding loss at the ripple frequency is a gap.")
+             f"rms {f['rms']:.0%}; {how}. Below 100 gauss use the curves (curves.core_loss_*_vs_ripple). Copper loss is not in it: add I_rms**2 times dcr_mohm; the sheet has no AC resistance, so winding loss at the ripple frequency is a gap.")
     rec['gaps'] = [g for g in rec['gaps'] if g['key']!='loss_model']
     rec['notes'] = [n for n in rec['notes'] if n!='Table values only.']
     rec['ambiguities'] = rec.get('ambiguities',[])+[dict(kind='figure',keys=['core_loss_200kHz_vs_ripple','core_loss_300kHz_vs_ripple'],
