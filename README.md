@@ -153,7 +153,7 @@ directory, results in `$HASLAM_RESULTS` (default `~/haslam-baselines`, `tools/ha
 - Every arm runs at the same tag, with the same Freerouting build, on counted-work budgets, side by side.
 - A method's only score is `kicad-cli` on its re-opened output board.
 
-Background: [`docs/INDEX.md`](docs/INDEX.md) (digests, then topic docs; `research_notes/` is raw evidence).
+What the code does by default: [`docs/STATE.md`](docs/STATE.md) (generated). Background: [`docs/INDEX.md`](docs/INDEX.md) (digests, then topic docs; `research_notes/` is raw evidence).
 
 ## License
 
