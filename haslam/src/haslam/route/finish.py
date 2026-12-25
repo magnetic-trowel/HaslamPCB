@@ -168,7 +168,7 @@ def can_start(board_path, parts, time_s, drc_s=None):
     return float(time_s) - safety_margin(board_path) >= min(part_need(p, pads) for p in parts) + part_need("gate", pads)
 
 
-def _pass(part, src, dst, o, wd, timeout, log):
+def _pass(part, src, dst, o, wd, timeout, log, project=None):
     """Run one part with its gate off. Returns its report (with "_entries")."""
     if part == "tails":
         from . import pad_reroute
@@ -189,7 +189,7 @@ def _pass(part, src, dst, o, wd, timeout, log):
         for k in ("tht_neck", "tht_wide"):         # the THT neck's settings (constraints.DEFAULTS)
             if o.get(k) not in (None, ""):
                 po.setdefault(k, o[k])
-        return power_copper.run(src, dst, opts=po, workdir=wd, timeout=timeout, log=log, gate=False)
+        return power_copper.run(src, dst, opts=po, workdir=wd, timeout=timeout, log=log, gate=False, project=project)
     if part == "trim":
         from . import pad_trim
         return pad_trim.run(src, dst, workdir=wd, timeout=timeout, log=log, gate=False)
@@ -359,7 +359,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
             dst = drc.stage_board(cur, project, wd / part / "out")
             try:
                 r = _pass(part, cur, dst, o, wd / part / "work",
-                          timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
+                          timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log, project=project)
             except Exception as e:      # noqa: BLE001 - one part never costs the board
                 import traceback
                 traceback.print_exc()
@@ -410,7 +410,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                 dst = drc.stage_board(cur2, project, wd / "r2" / part / "out")
                 try:
                     rr = _pass(part, cur2, dst, o, wd / "r2" / part / "work",
-                               timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log)
+                               timeout=max(1, int(left() - gate_need)) if deadline else 3600, log=log, project=project)
                 except Exception as e:      # noqa: BLE001
                     r2.setdefault("failed", {})[part] = f"{type(e).__name__}: {e}"[:300]
                     continue

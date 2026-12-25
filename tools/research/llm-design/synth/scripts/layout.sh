@@ -76,6 +76,12 @@ if [ -f "$(dirname "$IN")/fp-lib-table" ] && [ "$(dirname "$IN")" != "$OUTD" ]; 
   sed "s|\${KIPRJMOD}|$(dirname "$IN")|g" "$(dirname "$IN")/fp-lib-table" > "$OUTD/fp-lib-table"
 fi
 OUT=$OUTD/$STEM.kicad_pcb
+# the design's netlist; a design's width_injections.json (beside out/, or in it) supplies current paths the evaluator's DC
+# plan does not model (FRICTION.md #65-66)
+NL=$(dirname "$IN")/netlist.json
+WI=; for f in "$(dirname "$IN")/width_injections.json" "$(dirname "$IN")/../width_injections.json"; do
+  if [ -f "$f" ]; then WI=$f; break; fi
+done
 # haslam's default budget: 8000 s x sqrt(footprints / 40) of counted work, of which restart.py gets 9/40
 NFP=$(grep -c '^\s*(footprint ' "$IN")
 T=${HASLAM_TIME:-$(python3 -c "import math; print(int(8000 * math.sqrt(max($NFP, 1) / 40) * 9 / 40))")}
@@ -132,6 +138,10 @@ python3 "$SCRIPTS/layout_settings.py" "$OUTD" > "$OUTD/eval/settings.txt" 2>&1 |
 # power nets to the board minimum (start_necked, FRICTION.md #59); on obd-solar this took VBAT's 0.127 mm length
 # from 179 to 104 mm with DRC unchanged. HASLAM_POWER_COPPER=0 skips it. The output keeps the board's stem so the
 # post-pass reads the same project rules.
+# the design's declared currents (netlist.json, width_injections.json beside the input) for this stage and the width gate
+# alike: the routed board has no netlist beside it, so power copper sized +3V3 at the DC plan's 0.072 A and left the switch
+# node alone, while the gate judged 0.5 A and 1 A (F7 audit, 2026-12-24)
+if [ -f "$NL" ]; then export HASLAM_POWER_NETLIST=$NL; if [ -n "$WI" ]; then export HASLAM_WIDTH_INJECTIONS=$WI; fi; fi
 stage power_copper
 if [ "${HASLAM_POWER_COPPER:-1}" = 1 ] && [ -f "$OUT" ]; then
   PC=$OUTD/work/power_copper; mkdir -p "$PC"
@@ -188,12 +198,7 @@ stage gates
 "${KPY[@]}" "$SCRIPTS/tombstone_check.py" "$OUT" --json "$OUTD/eval/tombstone.json" \
   > "$OUTD/eval/tombstone.txt" 2>&1 || true
 # copper actually drawn vs each net's current (a net-class width is not a rule: FRICTION.md #31); needs netlist.json
-NL=$(dirname "$IN")/netlist.json
-# judged by each segment's branch current (haslam venv); a design's width_injections.json (beside out/, or in it)
-# supplies current paths the evaluator's DC plan does not model (FRICTION.md #65-66)
-WI=; for f in "$(dirname "$IN")/width_injections.json" "$(dirname "$IN")/../width_injections.json"; do
-  if [ -f "$f" ]; then WI=$f; break; fi
-done
+# judged by each segment's branch current (haslam venv)
 if [ -f "$NL" ]; then
   PYTHONPATH=$SRC/haslam/src "$PY" "$SCRIPTS/width_check.py" "$OUT" "$NL" \
     ${WI:+--injections "$WI"} --json "$OUTD/eval/width.json" > "$OUTD/eval/width.txt" 2>&1 || true

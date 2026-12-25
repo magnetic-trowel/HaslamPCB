@@ -103,8 +103,29 @@ def test_grows_before_a_fit_and_stops_on_width(tmp_path):
     small = rec(run_dir(tmp_path, "40x40", [], unconnected=3), (40, 40))
     assert S.next_step([small], aspect, area, a)[0] == (44, 44)
     narrow = rec(run_dir(tmp_path, "44x44", [], width_fail=["+5V"]), (44, 44))
-    ol, _, why = S.next_step([small, narrow], aspect, area, a)
-    assert ol is None and "too narrow" in why
+    ol, seed, why = S.next_step([small, narrow], aspect, area, a)
+    assert ol == (44, 44) and seed == 2 and "too narrow" in why              # the router's widths: another seed, same size
+    ol, _, why = S.next_step([small, narrow, dict(narrow, seed=2)], aspect, area, a)
+    assert ol is None and "too narrow" in why and "FRICTION" not in why
+
+
+def test_a_width_failure_names_the_net_the_place_and_what_was_tried(tmp_path):
+    """F7 audit, finding 3: the size stage said only 'a larger board will not fix the router's widths (obd-solar
+    FRICTION.md #47)'."""
+    r = run_dir(tmp_path, "71x36", [], width_fail=["/PWR/SW"])
+    (r / "eval" / "width.json").write_text(json.dumps({"fail": ["/PWR/SW"], "nets": {"/PWR/SW": dict(
+        i_max=1.0, margin=0.9, physics_fail=["heat"], hot_rise_c=12.51, rise_limit_c=10.0, min_mm=0.35,
+        hot_at=dict(x=43.856, y=27.551, layer="F.Cu"))}}))
+    (r / "eval" / "power_copper.json").write_text(json.dumps({"widths": {"lines": [
+        "/PWR/SW: still fails the width gate at 1 A; routed 0.35 mm, needs 0.5 mm; widened 3 mm of track"]}}))
+    rows = [rec(r, (71, 36), s) | {"detail": {"width": S.gates(r)["width"][1]}} for s in (1, 2)]
+    ol, _, why = S.next_step(rows, 2.0, 1000.0, opts())
+    assert ol is None
+    for s in ("/PWR/SW at 1 A", "12.51 C rise at (43.86, 27.55) F.Cu", "narrowest track 0.35 mm", "needs 0.5 mm"):
+        assert s in why
+    assert S.next_step(rows[:1], 2.0, 1000.0, opts(outline=[71, 36]))[1] == 2
+    ol, _, why = S.next_step(rows, 2.0, 1000.0, opts(outline=[71, 36]))
+    assert ol is None and "/PWR/SW at 1 A" in why
 
 
 def test_max_density_ends_the_shrink(tmp_path):

@@ -10,7 +10,7 @@
 The bridge routes every net at its net-class width and only ever narrows; it never adds ground
 vias. This pass changes only routing, and only on power and ground nets:
 
-1. Widen. Each straight track of a rail or ground net (never a switch node) is cut into runs and
+1. Widen. Each straight track of a rail or ground net (a switch node: see below) is cut into runs and
    each run is widened to the widest ladder step its surroundings allow (`width_ladder`). Copper
    only grows in place: no track moves and no other net is touched, so signals are never pushed.
    Beyond the board's own clearance, the grown copper keeps `signal_gap` from ordinary signal
@@ -19,7 +19,9 @@ vias. This pass changes only routing, and only on power and ground nets:
    nodes, antennas), on its own layer and on the adjacent ones. A net whose routed copper
    dissipates under widen_min_loss_uW at the DC plan's typical point (`quiet_nets`) is not
    widened (it would save less than that), and nothing grows inside the rule areas the
-   minimal_copper setting names (haslam.route.constraints.DEFAULTS). Rule sources: the crosstalk
+   minimal_copper setting names (haslam.route.constraints.DEFAULTS). A switch node whose design
+   states a current (netlist.json) and whose routed copper fails the width gate is the exception:
+   it grows to the narrowest width at which that gate passes (`rated_widths`). Rule sources: the crosstalk
    budget K = 1/(1+(D/h)^2) of docs/topics/rules/si-fundamentals.md (D = h*sqrt(1/K-1)), the
    power-copper waveform classes of docs/topics/physics/power-copper.md (pour freely on quiet
    nodes, keep SW copper small).
@@ -841,13 +843,14 @@ def lay_ground_vias(sp, pads, fills, necks, o, cache=None, owner="pc-via"):
 class PowerCopper:
     """Plans the copper for one board: `widen()`, `ground_vias()`, `stitch()`, then `write(dst)`."""
 
-    def __init__(self, board_path, opts=None, info=None, brief=None, fills=None, log=print):
+    def __init__(self, board_path, opts=None, info=None, brief=None, fills=None, log=print, project=None):
         from haslam.board import pcbnew_io
         from haslam.board.kicad_file import load
         from .critical_space import Space
         from .bridge import severities
         t0 = clock_now()
         self.path = Path(board_path).resolve()
+        self.project = Path(project).resolve() if project else self.path     # its folder holds the netlist
         self.o = _settings.merge("power_copper", DEFAULTS, opts)
         self.log = log
         self.board = load(self.path)
@@ -876,7 +879,7 @@ class PowerCopper:
             nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
         self.current = net_currents(op, nets_of, self.power, self.ground) if op else {}
         self.current_src = {n: "operating" for n in self.current}
-        declared = design_currents(self.path, op, nets_of, self.power, self.ground)   # + the design's rated loads
+        declared = design_currents(self.project, op, nets_of, self.power, self.ground)   # + the design's rated loads
         for n, a in declared.items():
             if a > self.current.get(n, 0.0):
                 self.current[n], self.current_src[n] = a, "declared"
@@ -884,6 +887,8 @@ class PowerCopper:
         self.track_amps = {}      # {track uuid: A} through each routed track under the plan (branch_currents)
         if self.o.get("plan_currents", True):
             self._plan_currents(op)
+        self._gate_currents()
+        self.rated = {}           # {net: what the width gate asks of a net that is no rail or ground} (rated_widths)
         opt = self.o.get("optimization")
         if opt in (None, "auto"):
             from .copper_opt import auto_policy
@@ -933,7 +938,7 @@ class PowerCopper:
         if self.min_cu_names:
             self.stats["minimal_copper_areas"] = self.min_cu_names
         self.t_setup = clock_now() - t0
-        if self.plan_inj:
+        if any(s != "operating" for s in self.current_src.values()):
             self.stats["currents_from_plan"] = {n: [round(self.current[n], 4), self.current_src[n]]
                                                 for n in sorted(self.current) if self.current_src[n] != "operating"}
         if self.stranded:
@@ -979,6 +984,79 @@ class PowerCopper:
                 self.current[n] = a
                 self.current_src[n] = "plan" if known.get(n) else "plan (assumed)"
 
+    def _gate_currents(self):
+        """With a design netlist: the currents the width gate will judge each rail and return at
+        (haslam.physics.width_check.netlist_with_estimates), so both stages use one current per net. A low-confidence
+        estimate (a part rating) only warns there and changes nothing here."""
+        from haslam.physics import width_check as WC
+        from .electrical import netlist
+        nl = netlist(self.project)
+        if not nl:
+            return
+        try:
+            nets = WC.netlist_with_estimates(self.path, json.loads(nl.read_text()))["nets"]
+        except Exception as e:      # noqa: BLE001 - the gate then has no estimate either
+            self.log(f"[power-copper] no gate currents ({type(e).__name__}: {e})")
+            return
+        for d in nets:
+            n, a = d.get("name"), float(d.get("i_max") or 0.0)
+            if (n in self.power or n in self.ground) and d.get("confidence") != "low" and a > self.current.get(n, 0.0):
+                self.current[n], self.current_src[n] = a, f"width gate ({d.get('tier', 'declared')})"
+
+    def rated_widths(self):
+        """{net: dict(amps, from_mm, to_mm)} of the nets with a declared current that are neither rail nor ground (a
+        converter's switch node) and whose routed copper fails the width gate: the narrowest ladder width at which
+        the gate passes (to_mm None: none does, the net gets the widest). A switch node takes no more copper than that:
+        its area couples into its neighbours. widen() then grows it where the board has room."""
+        from dataclasses import replace
+        from haslam.physics import width_check as WC
+        from .electrical import injections, loads, netlist
+        amps = {n: a for n, a in loads(self.project).items() if n not in self.power | self.ground}
+        amps = {n: a for n, a in amps.items() if any(t.net == n for t in self.board.tracks)}
+        if not amps:
+            return {}
+        nl = netlist(self.project)
+        inj = injections(self.project, nl)
+        inj = json.loads(inj.read_text()) if inj else None
+        routed, out = self.board.tracks, {}
+
+        def fails(nets, w=0.0):
+            self.board.tracks = [replace(t, width=max(t.width, w)) if t.net in nets else t for t in routed]
+            try:
+                return set(WC.check(self.path, nl, injections=inj, pc=self, nets=nets)["fail"])
+            finally:
+                self.board.tracks = routed
+        try:
+            todo = fails(set(amps))
+            for n in todo:
+                out[n] = dict(amps=amps[n], from_mm=min(t.width for t in routed if t.net == n), to_mm=None)
+            for w in sorted(w for w in self.o["ladder"] if w <= self.o["current_cap"]):
+                if not todo:
+                    break
+                if w <= min(out[n]["from_mm"] for n in todo) + 1e-6:
+                    continue
+                left = fails(todo, w)
+                for n in todo - left:
+                    out[n]["to_mm"] = w
+                todo = left
+        except Exception as e:      # noqa: BLE001 - the gate itself says why it cannot judge this board
+            self.log(f"[power-copper] rated nets not judged ({type(e).__name__}: {e})")
+            return {}
+        return out
+
+    def beside(self, net, x, y, layer):
+        """(text, gap mm) of the nearest copper or keepout of another net to (x, y) on `layer`, or None."""
+        best = None
+        reach = self.o["max_width"]
+        for it in self.sp.query(layer, (x, y, x, y), reach) if layer in self.sp.items else ():
+            if it.net == net:
+                continue
+            d = it.geom.distance(Point(x, y)) - it.r
+            if best is None or d < best[1]:
+                own = f" {it.owner[0]}.{it.owner[1]}" if it.kind == "pad" and isinstance(it.owner, tuple) else ""
+                best = (f"{it.kind}{own}" + (f" of {it.net}" if it.net else ""), d)
+        return best
+
     def _plan_pads(self, nets):
         """{net: [(token, geometry, layers)]} of the pads of `nets` (branch_currents' pads)."""
         pads = {}
@@ -1006,7 +1084,13 @@ class PowerCopper:
             except Exception as e:      # noqa: BLE001 - a net the solve cannot take keeps its net current
                 self.log(f"[power-copper] {net}: no branch currents ({type(e).__name__}: {e})")
                 continue
-            out.update(st.get("by_uuid") or {})
+            k = 1.0
+            if self.current_src.get(net, "operating") not in ("operating", "plan", "plan (assumed)"):
+                # the plan gives the shape; the net's current is the declared one (or the gate's), above the plan's
+                total = sum(a for tok, _g, _l in {p[0]: p for p in pads[net]}.values()
+                            if (a := self.plan_inj.get(tok, 0.0)) > 0)
+                k = max(1.0, self.current[net] / total) if total > 0 else 1.0
+            out.update({u: k * a for u, a in (st.get("by_uuid") or {}).items()})
         return out
 
     def pour_rails(self, mode):
@@ -1209,11 +1293,13 @@ class PowerCopper:
         return out
 
     # ---------------------------------------------------------------- 1. widen
-    def widen(self):
+    def widen(self, only=None):
+        """only: these nets alone (rated_widths' nets), before the rails take the room."""
         sp = self.sp
-        extra = self._class_nets()
-        self.stats["class_nets"] = len(extra)
-        nets = ((self.power | self.ground) - set(self.quiet_nets())) | extra
+        extra = self._class_nets() if only is None else set(only)
+        if only is None:
+            self.stats["class_nets"] = len(extra)
+        nets = ((self.power | self.ground) - set(self.quiet_nets())) | extra if only is None else extra
         by_uuid = {it.uuid: it for it in sp.existing if it.kind == "track"}
         ladder = self.o["ladder"]
         if self.plan_inj and not self.track_amps:
@@ -1296,6 +1382,8 @@ class PowerCopper:
         if t.net in self.power or t.net in self.ground:
             return self.sp.clamp_width(t.net, t.layer, width_cap(self.o["max_width"], self.current.get(t.net),
                                                                   self.o["current_margin"], self.o["current_cap"]))
+        if t.net in self.rated:
+            return self.rated[t.net]["to_mm"] or self.o["current_cap"]
         return self.sp.width_limits(t.net, t.layer)[1]
 
     def _class_nets(self):
@@ -2372,6 +2460,9 @@ class PowerCopper:
     def vector_or_widen(self):
         if self.neck_mode == "selective":
             self.select_necks()
+        self.rated = self.rated_widths()
+        if self.rated:
+            self.widen(only=set(self.rated))
         if self.o.get("optimization") is not None:
             from .copper_opt import optimize
             self.optimized = optimize(self, self.o["optimization"])
@@ -2557,7 +2648,7 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
     wd = Path(workdir or tempfile.mkdtemp(prefix="haslam-pc-"))
     wd.mkdir(parents=True, exist_ok=True)
     staged = W.stage(inp, wd / "in", "board")
-    pc = PowerCopper(staged, o, log=log)
+    pc = PowerCopper(staged, o, log=log, project=project or inp)
     vec = o.get("mode") == "vector"
     for k, f in (("widen", pc.vector_or_widen), ("vias", pc.ground_vias), ("stitch", pc.stitch)):
         if o[k]:
@@ -2667,6 +2758,9 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
             final = None
     if final is None:
         kinds = []
+    widths = width_report(pc, electrical, skip if final is not None else None)
+    for line in widths["lines"]:
+        log(f"[power-copper] {line}")
     out = Path(output_path)
     if final is not None:
         shutil.copy2(cand, out)
@@ -2690,10 +2784,48 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
             decision["status"] = ("recheck after electrical rollback" if electrical and not electrical["accepted"]
                                   else "recheck after DRC rollback")
     return dict(board=str(inp), planned=pc.stats, kept=kept, kinds=kinds, reverted=len(skip), hazards=pc.land_hazards() + pc.tht_hazards(), tht=pc.tht_stats(),
-                drc_in=base, drc_out=final or base, rounds=rounds, electrical=electrical,
+                drc_in=base, drc_out=final or base, rounds=rounds, electrical=electrical, widths=widths,
                 nets=dict(power=sorted(pc.power), ground=sorted(pc.ground), switch=sorted(pc.switch),
                           victims=sorted(pc.victims)),
                 plan_s=round(t_plan, 2), total_s=round(clock_now() - t0, 2))
+
+
+def width_report(pc, electrical, skip):
+    """What this pass did about the nets the width gate judges: {"rated": {net: rated_widths' row + widened, reverted
+    mm}, "fail": {net: row}, "lines": [text]}. `electrical`: Gate.check's result on the written board; skip: the
+    groups its DRC rollback left out (None: the whole pass was rolled back)."""
+    rated = {}
+    for n, r in pc.rated.items():
+        grown = {u: sum(math.dist(p[0], p[1]) for p in ps if p[2] > r["from_mm"] + 1e-6)
+                 for u, ps in pc.edits.items() if any(t.uuid == u and t.net == n for t in pc.board.tracks)}
+        kept = {u: mm for u, mm in grown.items() if skip is not None and u not in skip}
+        rated[n] = dict(r, widened_mm=round(sum(kept.values()), 2),
+                        reverted_mm=round(sum(grown.values()) - sum(kept.values()), 2))
+    e = electrical or {}
+    rows = (e.get("after_rows") if e.get("accepted") else e.get("before_rows")) or {}
+    fail, lines = {}, []
+    for n, row in rows.items():
+        at = row.get("j_at" if row.get("physics_fail") == ["current_density"] else "hot_at") or {}
+        near = pc.beside(n, at["x"], at["y"], at["layer"]) if at.get("layer") else None
+        fail[n] = dict(row, at=at, **(dict(beside=near[0], gap_mm=round(near[1], 3)) if near else {}))
+    for n in sorted(set(rated) | set(fail)):
+        r, f = rated.get(n), fail.get(n)
+        t = f"{n}: {'still fails' if f else 'passes'} the width gate at {(r or f).get('amps', (f or {}).get('i_max')):g} A"
+        if r:
+            t += (f"; routed {r['from_mm']:g} mm, needs {r['to_mm']:g} mm" if r["to_mm"] else
+                  f"; routed {r['from_mm']:g} mm, no width up to {pc.o['current_cap']:g} mm passes")
+            t += f"; widened {r['widened_mm']:g} mm of track" + (
+                f", {r['reverted_mm']:g} mm undone for DRC" if r["reverted_mm"] else "")
+        elif f:
+            own = {x.uuid for x in pc.board.tracks if x.net == n}
+            t += (f"; {len(own & set(pc.edits))} of its {len(own)} tracks widened" if own else
+                  "; all of its copper is pours, which this stage does not widen")
+        if f and f.get("at"):
+            t += f"; worst at ({f['at']['x']:.2f}, {f['at']['y']:.2f}) {f['at']['layer']}"
+            if f.get("beside"):
+                t += f", {f['gap_mm']:g} mm from {f['beside']}"
+        lines.append(t)
+    return dict(rated=rated, fail=fail, lines=lines)
 
 
 def hook(output_path, project_board, workdir, opts=None, timeout=900, log=print):
@@ -2742,13 +2874,14 @@ def main(argv=None):
     ap.add_argument("--neck-via", choices=("own", "track"), default=DEFAULTS["neck_via"])
     ap.add_argument("--optimization", help="auto (default), off, or a JSON file prescribing objective and per-net limits")
     ap.add_argument("--operating", help="operating facts JSON (default: HASLAM_OPERATING of the .kicad_pro)")
+    ap.add_argument("--project", help="the design's board whose folder holds netlist.json (default: INPUT)")
     ap.add_argument("--workdir")
     ap.add_argument("--report")
     ap.add_argument("--timeout", type=int, default=1800)
     a = ap.parse_args(argv)
     rep = run(a.input, a.output, dict(widen=not a.no_widen, vias=not a.no_vias, stitch=not a.no_stitch,
                                       max_width=a.max_width, current_cap=a.current_cap, mode=a.mode, optimization=a.optimization,
-                                      into_pours=a.into_pours, neck="none" if a.no_neck else (a.neck or "all"), to_class=a.to_class, neck_via=a.neck_via, share=not a.no_share, vector_out=a.vector_out, operating=a.operating), workdir=a.workdir, timeout=a.timeout)
+                                      into_pours=a.into_pours, neck="none" if a.no_neck else (a.neck or "all"), to_class=a.to_class, neck_via=a.neck_via, share=not a.no_share, vector_out=a.vector_out, operating=a.operating), workdir=a.workdir, timeout=a.timeout, project=a.project)
     txt = json.dumps(rep, indent=1)
     if a.report:
         Path(a.report).write_text(txt)
