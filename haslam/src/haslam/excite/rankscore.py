@@ -9,14 +9,15 @@ first element that differs by more than the margin decides; "log" flags the elem
 whose difference is compared with ln(1 + margin) instead of their ratio with the margin):
 - rail: the worst rail resistance in mOhm of the routed copper (haslam.route.critical_recheck.board_physics "_rails",
   the joint scorecard's worst_rail_mohm): power copper drawn narrow or long reads high (obd-solar FRICTION #55, W4);
-  null when a load's rail is not routed to it;
+  "open" when a load has no copper path and KiCad's DRC report beside the board (drc.json, as the judge leaves it) lists
+  that net as unconnected; null when only this copper model finds no path, or there is no report;
 - cell: haslam.excite.cellquote's score, {cell: ln L + ln R of its hot-loop window, null without a quote}; restart.py
   sums the cells both boards have a quote for;
 - refplane: haslam.physics.return_path's score, the sum of dV/V = L_x / (Z0 t_r) over the return-path findings (voids
   under a net, layer changes without a return via or across reference nets, each at the net's edge rate); null when
   the board has no reference fill to judge. Not in the default parts: name it (--parts rail,cell,refplane) for a
   sprint arm until an A/B shows it picks better boards.
-A part that cannot be measured is null; restart.py then keeps the incumbent (no decision from a missing value)."""
+A part that cannot be measured is null and decides nothing; "open" is worse than any number (restart.py best_scored)."""
 from __future__ import annotations
 
 import argparse
@@ -26,14 +27,19 @@ import sys
 
 
 def rail_mohm(path):
+    from haslam import drc_items
     from haslam.board.kicad_file import load
     from haslam.circuit.brief import build
     from haslam.route.critical_recheck import board_physics
+    from .evaluate import load_drc
     b = load(path)
     ph = board_physics(b, brief=build(b), kinds=("cell",))
-    loads = [v for res in (ph.get("_rails") or {}).values() if isinstance(res, dict) for v in res.values()]
-    if None in loads:
-        return None       # a load its rail does not reach has no resistance: the worst of the rest read lower for it
+    rails = {net: list(res.values()) for net, res in (ph.get("_rails") or {}).items() if isinstance(res, dict)}
+    unreached = {net for net, vs in rails.items() if None in vs}
+    if unreached:         # a load its rail does not reach has no resistance: the worst of the rest read lower for it
+        shown = drc_items.open_nets(load_drc(path)[0])
+        return "open" if unreached & set(drc_items.board_nets(shown, rails)) else None
+    loads = [v for vs in rails.values() for v in vs]
     worst = [v for v in loads if isinstance(v, (int, float)) and math.isfinite(v)]
     return round(max(worst), 3) if worst else None
 

@@ -1274,9 +1274,8 @@ def best_scored(scores, margin, logs=None):
     - the numbers, summed over the items closed on all: boards worse than the best by more than `margin` of the larger
       magnitude (at least 1e-9) leave.
     An element is a number, "open", null, or one of these per item ({cell: value}, haslam.excite.cellquote).
-    haslam.excite.rankscore says "open" for cells but null for a rail that does not reach a load, as for a rail that it could
-    not compute: the list does not tell the two apart, so here such a rail is unknown. It cannot win on the board's
-    cells, but an open rail on the first board does not count against it either.
+    haslam.excite.rankscore's rail is "open" when a load has no copper path and the judge's drc.json lists its net as
+    unconnected; a load that only its copper model does not reach leaves the rail unknown.
 
     An element flagged in `logs` (the score file's "log" list) is a sum of logarithms, so its difference is already
     a log ratio and is compared with ln(1 + margin): a relative margin on a log would depend on the units

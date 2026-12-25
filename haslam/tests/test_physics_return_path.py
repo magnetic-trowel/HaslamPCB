@@ -108,6 +108,36 @@ def test_rankscore_rail_is_null_when_a_load_is_not_reached(monkeypatch):
     assert rankscore.rail_mohm("full") == 80.0 and rankscore.rail_mohm("cut") is None
 
 
+def test_rankscore_rail_is_open_where_kicad_lists_the_net_too(monkeypatch, tmp_path):
+    """A load without a copper path is an open rail when the DRC report beside the board lists its net as unconnected; without
+    a report, or when only other nets are listed, it is a value the copper model could not give."""
+    import json
+    from haslam.board import kicad_file
+    from haslam.circuit import brief
+    from haslam.excite import rankscore
+    from haslam.route import critical_recheck
+    monkeypatch.setattr(kicad_file, "load", lambda p: p)
+    monkeypatch.setattr(brief, "build", lambda b: {})
+    rails = {"+5V": {"U1": 12.0, "U2": None}, "+3V3": {"U3": 5.0}}
+    monkeypatch.setattr(critical_recheck, "board_physics", lambda b, **k: {"_rails": rails})
+    board, report = str(tmp_path / "board.kicad_pcb"), tmp_path / "drc.json"
+
+    def listed(*nets):
+        report.write_text(json.dumps(dict(violations=[], unconnected_items=[
+            dict(items=[dict(description=f"Pad 1 [{n}] of U2 on F.Cu"), dict(description=f"Track [{n}] on F.Cu, length 1 mm")])
+            for n in nets])))
+        return rankscore.rail_mohm(board)
+    assert rankscore.rail_mohm(board) is None                  # no report
+    assert listed("+5V") == "open" and listed("GND", "+5V") == "open"
+    assert listed() is None and listed("GND", "+3V3") is None  # another net open: says nothing about this load
+    rails["+5V"]["U2"] = 80.0
+    assert listed("+5V") == 80.0                               # every load reached: the open item is elsewhere on the net
+    out = tmp_path / "s.json"
+    rails["+5V"]["U2"] = None
+    listed("+5V")
+    assert rankscore.main([board, "--score-out", str(out), "--parts", "rail"]) == 0 and json.loads(out.read_text())["score"] == ["open"]
+
+
 def test_rankscore_refplane_part(monkeypatch, tmp_path):
     import json
     from haslam.excite import rankscore
