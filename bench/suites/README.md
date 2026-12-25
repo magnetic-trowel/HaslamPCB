@@ -61,6 +61,8 @@ TraceMaker hybrid, not the bridge: on `mech/bga-pitch-0.4` it left 15.2 fewer op
   those settings (`haslamres method add ... --kind route`) and give that id to `--control-method`. The stored runs of `hybrid-bga-w47` are of w47 code and are not reused:
   the hybrid at main runs in your campaign and is stored for later experiments on the same main.
 
+Experiments on held converter stages (`stage_modules`) use `stage-held.txt`: 27 boards on which stages were held or tried and released in 2026-12.
+
 Every campaign records a CPU-h cap at submit (`--cpu-cap`, default 40; over it is recorded as an override). `haslamres exp report` and
 `haslamres exp watchdog NAME` project the total from finished jobs and cancel the queued jobs past the cap. The
 reason goes to `WATCHDOG.md` in the experiment folder. To have it checked hourly: `haslamres exp install-timer NAME`.
