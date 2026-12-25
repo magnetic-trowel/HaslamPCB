@@ -163,6 +163,8 @@ Router-introduced faults that DRC does not see [C]: thin power tracks (PWR-TRACE
 5. Rank hot-loop fixes by counterfactual after a closure test; plane order is the largest lever where it applies; boosts and discrete half-bridges need body models; calibrate before using nanohenries.
 6. Rank pours with convex floors, not Beckmann.
 
+Status at 2026-12-25: 1, 4 and 6 not built as stated (no conductor passports in the package; the evaluator reports rail resistance and drop); 2 built (`haslam.circuit.roles` with evidence); 3 in part (planned currents by rail); 5's plane order is built as plane choice per board, physics 0.74 [0.66, 0.83] on the 30 boards its threshold was fitted on ([routing](../../research/routing/README.md)).
+
 ## Open questions
 
 - **Calibration.** No number is calibrated. The HF model over-estimates narrow strips (×1.5 at w/h = 5); DC grids coarsen to 0.47–0.63 mm on the largest boards, under-resolving thin tracks.

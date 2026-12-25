@@ -41,7 +41,7 @@ role model + budgets (frozen per task) ─┐
 ```
 
 - **Inputs:** routed board and stackup; role model (net roles, edge rates, currents, rails, connector classes, voltage classes); budgets from the IR (`intent.yaml` in [physics-ir](physics-ir.md); [I1/I2](../../ideas/original/intent-and-why.md)). Roles and budgets are frozen and installed by the scorer, like DRC rules, so a method cannot relabel a clock as slow.
-- **BPM:** built once, read by every critic; removes the commonest checker field failure, re-implementations disagreeing with KiCad ([field-failure-modes](../ux/field-failure-modes.md)).
+- **BPM:** built once, read by every critic.
 - **Tiers** per [solver-ladder](solver-ladder.md) and [evaluation-stack](../verification/evaluation-stack.md): F0/F1 on every candidate, F2 at stage gates, F3 on sampled findings and for calibration.
 - **Critic contract:** `critic(bpm, roles, budgets) -> (rows, markers, coverage)`. Rows are continuous values with attribution, each a `Belief` with exactness E0–E5 and its reference model ([physics-core-v2-api](physics-core-v2-api.md)). Coverage says per object whether the critic ran and whether its proxy was inside its calibrated range.
 
@@ -56,7 +56,7 @@ role model + budgets (frozen per task) ─┐
  "fix": ["add a GND-referenced path: route both segments on layers over GND", "or add a stitching cap within 1.5 mm"]}
 ```
 
-**Budget rows** = the I1 ledger in the code-only `ledger.json` of [physics-ir](physics-ir.md): `{budget_id, limit, unit, source, spent, utilization, top_spenders: [{object, amount}]}`. Example: 5 nH hot-loop budget spent as 1.1 nH input-cap vias, 0.9 nH SW copper, 2.6 nH return through In2.
+**Budget rows** = the I1 ledger in the code-only `ledger.json` of [physics-ir](physics-ir.md): `{budget_id, limit, unit, source, spent, utilization, top_spenders: [{object, amount}]}`.
 
 **Physics scorecard**, one per board, beside the DRC score, compared lexicographically with no weighted sum (a blended number invites trading a creepage failure for twenty good return paths):
 1. **Coverage:** share of required checks that ran; share of nets with roles and budgets. Low coverage cannot earn a good score.
@@ -72,12 +72,12 @@ Unbudgeted quantities show "unbudgeted" rather than invented limits (many budget
 Status at 2026-12-25: one critic is built (§7); the suite is not. There is no critic suite, BPM, `ledger.json`, `scorecard.json`, `haslambench physics`, `physics-report` or mutation benchmark (§5) in `haslam/src`, `bench/src` or `tools/haslamres`; the code is the prototype `pc_refplane.py` and the suite runner `suite_physics.py` under `tools/research/physics/`. Physics beside the score is reported by `tools/haslamres/physics_board.py` (routed module total) and, outside haslamres, `haslam.excite.evaluate` + `haslam.intent` ([functional-evaluation](functional-evaluation.md#1-the-current-evaluator-m)). Critic-by-critic status: [catalog](physics-critics-catalog.md).
 
 Physics never enters `score.py`, `potential()` or cp1/cpk (CLAUDE.md).
-- **Separate tool first** (plan) (later `haslambench physics`, own commit): walks `haslam-work/results/<run>/<adapter>/<kind>/<id>/attempt-N/`, reads `attempt.json` (skipping invalid attempts) and `output/board.kicad_pcb`; copies the board with the reference `.kicad_pro`/`.kicad_dru` into `attempt-N/physics/`, refills and saves zones there, runs critics, writes `ledger.json` (observed values, spend, markers) and `scorecard.json` (critic version, BPM hash, coverage).
+- **Separate tool first** (plan): walks `haslam-work/results/<run>/<adapter>/<kind>/<id>/attempt-N/`, reads `attempt.json` (skipping invalid attempts) and `output/board.kicad_pcb`; copies the board with the reference `.kicad_pro`/`.kicad_dru` into `attempt-N/physics/`, refills and saves zones there, runs critics, writes `ledger.json` (observed values, spend, markers) and `scorecard.json` (critic version, BPM hash, coverage).
 - **Must refill itself:** route tasks start with zones unfilled and the scorer refills inside `kicad-cli` without saving; neither `output/` nor `score/` holds the fills ([harness](../verification/harness.md)).
 - **Roles and budgets per task:** `haslam-work/tasks/<id>/physics/intent.yaml`, generated from reference board, schematic, datasheets; human-confirmed; frozen.
-- **Human reference:** the `reference` adapter scored once per task and cached, so reports show regressions vs human copper.
+
 - **Report:** `physics-report <run> <baseline>` prints per adapter and split: cp1 and cpk (copied unchanged from `results.jsonl`), completion, error counts, then hard-budget pass@1, median margin, critic coverage, new findings vs human, PLANE-PERF foreign length on declared planes, RET-COV void crossings, RET-VIA findings. Optional "cpk-phys" (best clean attempt by physics) is a separate column, never replacing cpk.
-- **Comparisons:** same KiCad version, manifest, suite; same critic version and role files.
+
 
 ## 5. The "DRC-clean but physically wrong" benchmark
 
@@ -103,7 +103,7 @@ Build it before any optimizer uses a critic; report detection, false alarms and 
 6. Score per critic: detection at the site (recall), false alarms on twins and originals, rank agreement of estimate vs oracle delta.
 
 **Router audit:** run the critics on every routed attempt and the reference; count *router-induced* findings (absent from the human board on the same task); publish next to the cp1/cpk table (qualified suite, Freerouting vs reference). Predictions to test [I]:
-- Plane perforation on 4+-layer boards: KiCad's Freerouting guide says only `power`-typed layers are withheld from routing ([KiCad guide](https://git.fossee.in/KiCad-eSim/.git/plain/pcbnew/dialogs/dialog_freeroute_exchange_help.html) [S]); all four sampled 4-layer boards type their planes `signal`. Source is an old guide and forum reports; untested on the harness. A layer-type-hygiene adapter variant (PC44) measures it, as a method change with a new run name.
+- Plane perforation on 4+-layer boards: KiCad's Freerouting guide says only `power`-typed layers are withheld from routing ([KiCad guide](https://git.fossee.in/KiCad-eSim/.git/plain/pcbnew/dialogs/dialog_freeroute_exchange_help.html) [S]); all four sampled 4-layer boards type their planes `signal`. Untested on the harness (PC44).
 - More RET-VIA findings than the human board (router adds layer changes without return vias).
 
 ## 6. Prototype results
@@ -121,7 +121,7 @@ Self-test with fast-net roles: M-SLOT 12/12, M-TRACE-IN-PLANE 12/12, M-DEL-RETUR
 - an own-antipad exclusion hides slots under a same-net pad unless limited to antipad-sized voids (≤ 2 mm);
 - via reference tests fail inside the via's own antipad.
 
-Next: productionize pc_refplane.py into a small package under `tools/` with tests on synthetic unit boards; build the BPM, refill contract and the six cheap critics (RET-COV, RET-VIA, PLANE-PERF, PWR-TRACE, DECAP-L, HOTLOOP-L); calibrate F1 proxies (FastHenry, openEMS slices, `sl_loop_peec.py`, `pw_peec.py`, `fe_peec_plane.py`, `fe_cavity.py`, [validation coupons](validation-coupons.md)) and record a trust range before any reward use.
+Not built of the six cheap critics: PLANE-PERF, PWR-TRACE, DECAP-L, HOTLOOP-L (the evaluator covers the last two in part). Record a trust range before any reward use.
 
 ## 7. Package critic: haslam.physics.return_path
 
@@ -155,12 +155,13 @@ Calibration on the three prepared human boards (2026-12-04; thresholds unchanged
 
 | Board | Findings | Reading |
 |---|---|---|
-| can485 (4-layer, GND/VCC/GND inner) | 14 void + 5 ref_change, all info (dV/V ≤ 0.021); 218 below info | a careful 4-layer board: no warning |
-| TFT bonnet (2-layer, GND pours both sides) | MOSI, SCLK warn (dV/V 0.13-0.15 at an assumed 2 ns SPI edge): both cross the slot the 40-pin header row cuts in the B.Cu pour | real for a 2-layer board; the edge is assumed |
+| can485 (4-layer, GND/VCC/GND inner) | 14 void + 5 ref_change, all info (dV/V ≤ 0.021) | no warning |
+| TFT bonnet (2-layer, GND pours both sides) | MOSI, SCLK warn (dV/V 0.13-0.15 at an assumed 2 ns SPI edge): both cross the slot the 40-pin header row cuts in the B.Cu pour | the crossings are real; the size is overstated (below) and the edge assumed |
 | ubertooth-one | not judged: its zones carry no net (`summary.no_reference_copper`) | the summary says so instead of a clean pass |
 
-Three boards fix no threshold. Before any of this gates or steers a method, record finding counts on the sprint
-suites' reference boards and a routed run, and check the warn line against them.
+Limits of the closed forms, against sheet PEEC [C] ([errors by regime](verification-and-limits.md#6-closed-forms-by-regime-where-they-stop-being-valid)): the void term holds within about 20% for narrow slots at h ≤ 0.2 mm, reads wide voids up to 32% low there, and at h = 1.5 mm reads 1.6–16× high, so the bonnet's 0.13–0.15 is an upper bound, not a finding about 2-layer boards. r in ln(d/r) is the pad radius (`v.size / 2`), not the barrel's: 0.3 for 0.15 mm reads L_x 20–43% low at d 0.7–5 mm and `return_within_mm` too long (`ref_planes` has the same, open 2026-12-25). dV/V is the voltage across L_x; the reflected wave is half.
+
+Status at 2026-12-25: critic and return vias built and default; no routed A/B of return vias alone was found, and the thresholds are still uncalibrated. Before any of this gates a method, record finding counts on the sprint suites' reference boards and a routed run.
 
 Decision inputs, each off until a sprint (or, for the pipeline, a calibration) says otherwise:
 - ranking at equal KiCad rank: `haslam.excite.rankscore` part `refplane` (the summed dV/V; `--rank-score

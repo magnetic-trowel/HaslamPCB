@@ -108,6 +108,8 @@ Commands: `python jpr_joint_vs_sequential.py --n 30 --seed 0 --util 0.6 --tp 10 
 - Require the equal-CPU sequential portfolio as control in the bench harness (JPR46); `kicad-cli` DRC on re-opened boards replaces our referee [I].
 - Score hot loops by MS2 or height × squares near a plane; this area term fits only the 2-layer far-plane case [I].
 
+Status at 2026-12-25: restarts are the portfolio's method (`route/portfolio.py`); on real boards repair windows of up to 6 parts did not work ([dead-ends-2611 § 13](../../research/dead-ends-2611.md)). Successive halving is undecided: opens −1.6%, inside the noise ([restart screen](../../research/joint/restart-screen-2611.md)).
+
 ## Open questions
 
 - **Not a real-board result:** no clearance geometry, diff pairs, pours, 4+ layers or DRC; nets have 2–4 pins; router always completed. Open test: do via and loop gains survive Freerouting realization and `kicad-cli` DRC on PCBWorld D3?

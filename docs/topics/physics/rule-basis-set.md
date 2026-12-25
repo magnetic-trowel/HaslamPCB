@@ -9,6 +9,8 @@ Keys: basis set, basis quantities, L, M, Cm, R, Z, Bal, Vcm, Res, Ins, Th, Mech,
 - Proxy words are overloaded, some for the worse; most conflicts are two rules optimising different quantities, or one quantity in different regimes.
 - Cheap to evaluate: 143 of 160 rules are replaceable by closed form, lookup, 2-D solve, PEEC, thermal network or SPICE; only a few need full-wave or FEM. Rules stay useful as **priors for synthesis**, not as the judge.
 
+Status at 2026-12-25: the package prices L, R, M, C, heat and cable CM directly; rule records with regime predicates (rule packs) are not built, and replacing rules by quantities was never tested as such ([unbuilt, row 9](../../research/unbuilt-2612.md)).
+
 ## The basis set
 
 | Code | Quantity | Unit | Governing relation (examples) | Where the budget lives | Cheapest adequate solver | Rules |

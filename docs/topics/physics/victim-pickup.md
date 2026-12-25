@@ -5,6 +5,8 @@ Keys: pickup.peak, victim, receiver, haslam.excite.receivers, rx_budget_V, rx_f_
 
 Tags: [C] computed by the code named; [P] primary source (datasheet); [I] inference.
 
+Status at 2026-12-25: built in the evaluator (`excite.receivers`); the placer's coupling term still compares the raw peak ([place-terms § 10](place-terms.md#10-priors-that-matter-and-open-questions)).
+
 ## 1. The criterion
 
 The pickup at a victim pad, from one aggressor, is two terms (`haslam.excite.harm.peak`):
