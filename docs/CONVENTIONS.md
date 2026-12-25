@@ -11,6 +11,7 @@ docs/
   INDEX.md                 map: areas, task -> doc table (short)
   SUBJECTS.md              subject index: one line per term -> doc#section (generated)
   IDS.md                   idea id -> defining line (generated)
+  STATE.md                 versions, default flow and switches of the code at HEAD (generated)
   CONVENTIONS.md           this file
   digests/<cluster>.md     <= 800 words; one line per statement, each links to its topic doc
   topics/<area>/<topic>.md reference docs (surveys, physics, rules, architecture)
@@ -23,7 +24,10 @@ research_notes/            raw evidence; topic docs cite it; not rewritten
 Find things: `grep -i '<term>' docs/SUBJECTS.md`, then open the linked section.
 Idea ids: `grep -w XD113 docs/IDS.md`. Both files are generated from `Keys:` lines and
 `- **ID** ...` definition lines by `python3 tools/docs/subjects.py`; re-run it after editing
-docs (`--check` fails when they are stale).
+docs (`--check` fails when they are stale). STATE.md comes from the source by
+`python3 tools/docs/state.py`; re-run it, then subjects.py, after changing a default, a version
+or the default flow (`tools/docs/tests/test_state.py` fails when it is stale). Link to STATE.md
+instead of writing "the current score version is N" on a page.
 
 ## Doc template
 

@@ -6,7 +6,7 @@ Scope: for an LLM writing `design.py` (haslamsynth) or a `<board>.haslam_intent.
 section into facts, terms and relations without overriding haslam's physics. Read this before writing any `d.place`
 relation. Not here: the relation vocabulary -> [llm-relations](../placement/llm-relations.md); fact fields ->
 [intent-file-fields](intent-file-fields.md); the derivation of each rule -> the genealogy rows linked below.
-Keys: datasheet layout guidelines, layout intent, proxy rules, decap distance, CIN close, feedback divider, physics not distances, when to write a relation, requested, facts not distances
+Keys: datasheet layout guidelines, layout intent, proxy rules, decap distance, CIN close, feedback divider, physics not distances, when to write a relation, requested, facts not distances, package stress, reference layout, module certification, symmetric input caps
 
 Before layout, adapt the [power policy examples](../../../tools/research/llm-design/synth/examples/usb-led/README.md).
 Choose cost or efficiency and specify current paths, AC frequency, parallel vias, plane stitching and via-in-pad permissions.
@@ -50,6 +50,15 @@ Write `d.place` relations only for what physics cannot see or the user decided:
    regions, `thermal_isolate(..., area=, req=)`).
 5. **Evidence**: a physics term demonstrably mis-prices a case on this board (an evaluation shows it); say so in the
    relation's note and record it as a haslam issue, so the physics gets fixed rather than overridden forever.
+6. **Facts only the datasheet has**, where the rule is not a proxy for anything haslam computes:
+   - package stress and contamination: no copper or vias under the sensor, screw holes more than 2 mm away (ST TN0018),
+     distance to mounting points and push-buttons (Bosch BME280 HS006): an `area:` keep-out and a `keep_away` naming the clause;
+   - certification: a module's grant that requires the host's antenna trace "in strict compliance with the OEM instructions"
+     (Espressif ESP8685-WROOM-07): copy the reference geometry, do not optimize it;
+   - field cancellation: input caps mirrored on both sides of the IC: a symmetry statement, since one loop's nH cannot say it;
+   - internal pin facts (which PVIN/PGND pair commutates, pins the datasheet says to tie): the part card, not a relation.
+
+A published loop inductance (TI SLAA896 Table 2) goes in directly as `L_nH`.
 
 Never write `strength="required"` for a datasheet distance: required is hard in every placement stage
 ([llm-relations](../placement/llm-relations.md)).

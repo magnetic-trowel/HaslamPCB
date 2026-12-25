@@ -1,7 +1,7 @@
 # KiCad Python bindings: kicad-python (kipy) and legacy SWIG pcbnew
 
 Scope: kipy versions, methods, traps; SWIG `pcbnew` helpers, hazards and the plugins that break in KiCad 11. Not here: IPC capability matrix -> [ipc-api-10-vs-11.md](ipc-api-10-vs-11.md#coverage-matrix); file data loss -> [file-format-and-version-hazards.md](file-format-and-version-hazards.md#silent-data-loss-on-write).
-Keys: kipy, kicad-python, PyPI 0.8.0, 0.9.0.dev0, set_net_classes, orientation setter drops 3D models, Footprint3DModel, Track.length, AS_TOKEN_MISMATCH, SWIG pcbnew, deprecated, removed in 11, LoadBoard, SaveBoard, ExportSpecctraDSN, ImportSpecctraSES, WriteDRCReport, ZONE_FILLER segfault, ActionPlugin, ADR-0007
+Keys: kipy, kicad-python, PyPI 0.8.0, 0.9.0.dev0, set_net_classes, orientation setter drops 3D models, Footprint3DModel, Track.length, AS_TOKEN_MISMATCH, SWIG pcbnew, deprecated, removed in 11, KiCad 11 smoke check, KiCad 11 migration, scripts that break in KiCad 11, LoadBoard, SaveBoard, ExportSpecctraDSN, ImportSpecctraSES, WriteDRCReport, ZONE_FILLER segfault, ActionPlugin, ADR-0007
 
 ## kicad-python (kipy)
 | Item | Value |
@@ -28,7 +28,7 @@ Depend on kipy from PyPI; gate features on the released version and KiCad point 
 Never call kipy whole-object setters on a user's file; use native IPC operations (e.g. `FlipItems`) or a byte-preserving splice; snapshot and re-attach 3D models if an orientation write is unavoidable [I, from MCP]. Never rely on mocks; test against real KiCad ([testing](mcp-server-testing-practices.md)) [I].
 
 ## SWIG pcbnew
-- **Status:** "Deprecated as of KiCad 9.0… The current plan is to remove the SWIG bindings in KiCad 11.0"; "a raw binding layer over KiCad rather than a true API"; "unstable" between majors [P] ([dev-docs](https://dev-docs.kicad.org/en/apis-and-binding/pcbnew/)).
+- **Status:** "Deprecated as of KiCad 9.0… The current plan is to remove the SWIG bindings in KiCad 11.0"; "a raw binding layer over KiCad rather than a true API"; "unstable" between majors [P] ([dev-docs](https://dev-docs.kicad.org/en/apis-and-binding/pcbnew/)). Removed in 11.0.0-RC1 ([smoke check](#kicad-1100-rc1-smoke-check)).
 - **10.0 stand-alone helpers:** `LoadBoard`/`SaveBoard`, `ExportSpecctraDSN(BOARD*, path)`, `ImportSpecctraSES(BOARD*, path)`, `WriteDRCReport(board, file, units, …)` [P] ([pcbnew_scripting_helpers.h](https://gitlab.com/kicad/code/kicad/-/blob/10.0/pcbnew/python/scripting/pcbnew_scripting_helpers.h)). 10.0.6 fixed DSN-export quoting, duplicate-reference and layer-name bugs.
 
 | Hazard | Detail [P] |
@@ -45,6 +45,25 @@ Never call kipy whole-object setters on a user's file; use native IPC operations
 - **Breaks in KiCad 11:** DeepPCB's KiCad plugin (SWIG `ActionPlugin`); Freerouting's SWIG path ("legacy KiCad SWIG support will be removed in the next release"); KRT's External Plugin; the Freerouting PCM plugin (SWIG runtime) [P].
 - **PRO policy:** "There is no SWIG fallback", enforced by `scripts/check_no_pcbnew.py` (ADR-0007) [P].
 - **Licence vs longevity:** under GPL-3.0-or-later, linking SWIG is licence-compatible; the problem is that SWIG plugins break in KiCad 11. Keep SWIG strictly in a short-lived helper process for DSN/SES on 10.x: it isolates crashes and segfaults and disappears in KiCad 11 [I].
+
+## KiCad 11.0.0-RC1 smoke check
+Run 2026-12-24 in the official image `kicad/kicad:11.0.0-rc1` against 10.0.7 on two boards of this repo (`power_width_bench/boards/buck_tssop`, `haslam/tests/data/board/fixture`) [C].
+
+- **`import pcbnew` fails** (`ModuleNotFoundError`; the image holds no `pcbnew.py` and `_pcbnew.kiface` has no Python entry point). kipy is not in the image either. So everything that imports it stops at its first line:
+
+| Where | Files |
+|---|---|
+| haslam's board layer, used by placement, routing, joint and stage | `haslam/src/haslam/board/kicad_scripts/pcbnew_bridge.py`: all operations (extract, write-poses, resave, export-dsn, import-ses, edit-routing, zone-fills, text-shapes, copper-items, worker) |
+| benchmark preparation and scoring | `bench/src/haslambench/kicad_scripts/pcbnew_ops.py`: all operations |
+| design pipeline (`tools/research/llm-design/synth/scripts/`) | `sch_to_board.py`, `finish_board.py`, `refill.py`, `silk_refs.py`, `review_render.py`, `tombstone_check.py` |
+| embedded in a string | `tools/haslamres/mfg_board.py` (zone refill); start-up probes that then refuse to run: `haslam.board.pcbnew_io`, `haslam.place.writer`, `haslambench/tools.py`, `haslamres.py`, the pipeline's `preflight.py` |
+| research tools | `tools/research/`: `kicad-io/` (2), `pnr/kicad_io.py`, `collapse_pour/kicad_dump.py`, `pcbworld/transplant_v9.py`, `routing/` (4) |
+
+- **`kicad-cli` works.** `pcb drc --format json --severity-all --refill-zones` keeps its flags and its JSON keys; unconnected items are equal (37 and 21) and every 10.0.7 violation recurs. New warnings: `line_width` (44; silkscreen under the board's minimum) and `copper_outside_board` (3). Counts of warnings are not comparable between versions; no error count changed.
+- **DSN export needs no Python:** `kicad-cli pcb export specctra`. Its output differs from 10.0.7's `ExportSpecctraDSN`: a zone is `(wire (polygon ...) (type protect))` instead of `(plane NET (polygon ...))`, the board edge adds keepouts, and rounded pads carry the exact radius. A router tuned on the old text sees another board: re-measure, do not assume.
+- **No `kicad-cli` SES import**; it needs the IPC call ([DSN/SES](specctra-freerouting-integration.md#kicad-side-dsnses)). `kicad-cli api-server --socket PATH BOARD` starts headless and listens; no call over it was tried.
+- **Files:** 11 writes format 20261031, which 10.0.7 refuses to open; `kicad-cli pcb downgrade --target 10.0` gives a file it reads.
+- **To port, in order of what it blocks** [I]: `pcbnew_bridge.py` and `pcbnew_ops.py` (each is one process boundary with a fixed list of operations, so callers stay); then the pipeline scripts. Until then the KiCad pin stays on 10.0.x ([STATE](../../STATE.md#versions)).
 
 ## Open questions
 - Which kipy version first exposes each method against 10.0.x vs 11 nightlies is known only from the proto diff.

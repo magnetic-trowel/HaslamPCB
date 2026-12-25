@@ -72,6 +72,7 @@ Keys: decoupling, bypass, PDN, PDN screener, haslam.excite.pdn, Z(f), Z0, peak Q
   - 0402/0603 X7R at 50–60% of rated V loses 30–50%; 1206/1210 lose 10–20%.
   - A 10 µF 6.3 V 0402 X5R ≈ 1.5 µF at 5 V.
   - Use the part's vendor DC-bias curve (SimSurfing, K-SIM); 50% voltage derating is only a starting point. Delivered C can be 30–70% below nominal ([Octopart](https://octopart.com/pulse/p/breaking-down-mlcc-surprises); [Ultra Librarian](https://www.ultralibrarian.com/2026/03/05/mlcc-capacitor-selection-ulc)).
+  - haslam's fallback model (`haslam.excite.models.mlcc_bias_factor`) was fitted at 3.3 and 5 V; at 12–48 V it is an extrapolation with no comparison data. State the derated C from the part's curve there [C].
 - **Ferrite beads** (ADI, [Analog Dialogue 50-02](https://www.analog.com/media/en/analog-dialogue/volume-50/number-1/articles/ferrite-beads-demystified.pdf)) [P], VERIFIED:
   - Use at ~20% of rated DC current (the rating is a temperature limit). At 50%, L drops by up to 90% (TDK MPZ1608S101A: 100 Ω → 10 Ω at 100 MHz).
   - Bead + 10 nF resonated at ~2.5 MHz: **+10 dB** at a 2.4 MHz ripple.
