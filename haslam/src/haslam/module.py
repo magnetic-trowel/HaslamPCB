@@ -414,18 +414,17 @@ def _exit_path(o, held, near, hull, blocked, inside, pitch, goal=None):
     from shapely import contains_xy
     from shapely.ops import unary_union
     minx, miny, maxx, maxy = unary_union([hull, o.buffer(pitch)] + ([goal] if goal is not None else [])).bounds
-    xs = np.arange(minx - pitch, maxx + 2 * pitch, pitch)
-    ys = np.arange(miny - pitch, maxy + 2 * pitch, pitch)
+    # `o` is a raster point: rounded to the nearest one, a fine-pitch pin's start fell into its neighbour's clearance
+    j0, i0 = math.ceil((o.x - minx) / pitch) + 1, math.ceil((o.y - miny) / pitch) + 1
+    xs = o.x + pitch * (np.arange(j0 + math.ceil((maxx - o.x) / pitch) + 2) - j0)
+    ys = o.y + pitch * (np.arange(i0 + math.ceil((maxy - o.y) / pitch) + 2) - i0)
     xx, yy = np.meshgrid(xs, ys)
     cop = contains_xy(near, xx, yy)
     bad = contains_xy(blocked, xx, yy) if blocked is not None and not blocked.is_empty else np.zeros_like(cop)
     if inside is not None:
         bad |= ~contains_xy(inside, xx, yy)
     out = ~contains_xy(hull, xx, yy) if goal is None else contains_xy(goal, xx, yy)
-    i0, j0 = int(round((o.y - ys[0]) / pitch)), int(round((o.x - xs[0]) / pitch))
     ny, nx = cop.shape
-    if not (0 <= i0 < ny and 0 <= j0 < nx):
-        return None
     best = {(i0, j0): (0.0, 0.0)}
     prev = {}
     q = [(0.0, 0.0, i0, j0)]
@@ -439,7 +438,6 @@ def _exit_path(o, held, near, hull, blocked, inside, pitch, goal=None):
             while (i, j) in prev:
                 i, j = prev[(i, j)]
                 path.append((xs[j], ys[i]))
-            path[-1] = (o.x, o.y)
             return c, d, path[::-1]
         for di, dj, L in steps:
             a_, b_ = i + di, j + dj

@@ -5,7 +5,7 @@ import math
 from types import SimpleNamespace as NS
 
 import pytest
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, box
 
 from haslam import module as M
 from haslam.board import transform as T
@@ -450,3 +450,21 @@ def test_a_lane_keeps_clear_of_the_modules_own_tracks():
     held = [LineString([t["a"], t["b"]]) for t in p["tracks"] if t["net"] == "VIN"]
     lane = [LineString([t["a"], t["b"]]) for t in p["tracks"] if t["net"] == "FB"]
     assert lane and min(g.distance(h) for g in lane for h in held) >= 0.15 + 0.15 + 0.15 / 2 - 1e-3
+
+
+@pytest.mark.parametrize("x", [20.0 + 0.0125 * k for k in range(12)])
+def test_a_fine_pitch_pin_finds_its_way_wherever_the_raster_falls(x):
+    """0.5 mm pitch, 0.25 mm pads, 0.2 mm clearance and track: 0.075 mm of room each side of the lane between the
+    neighbours. The raster was laid from the held copper's corner, so the pin's own point rounded into a neighbour's
+    clearance on some positions and the pin counted as having no way out."""
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    u1 = fp("U1", "IC", [("1", "SW", -0.5, 0.0, 0.25, 1.0), ("2", "FB", 0.0, 0.0, 0.25, 1.0),
+                         ("3", "SW", 0.5, 0.0, 0.25, 1.0)], x, 15.0)
+    b = board([u1, fp("R1", "R", [("1", "FB", 0.0, 0.0, 0.5, 0.5)], 35.0, 15.0)], size=(40.0, 30.0), layers=2, planes=())
+    b.rules.clearance = b.rules.track_min = 0.2
+    held = [(q.net, box(x + q.lx - 0.125, 14.5, x + q.lx + 0.125, 15.5)) for q in u1.pads]
+    pour = [dict(layer="F.Cu", net="SW", outline=[[16.03, 11.07], [24, 11.07], [24, 19], [16.03, 19]], holes=[])]
+    (e,) = _exits(b, pour, {"uuid-U1": (x, 15.0, 0.0, "F")}, held, None)[1]
+    track = LineString(e["path"]).buffer(0.1)
+    assert min(track.distance(g) for n, g in held if n == "SW") >= 0.2 - 1e-4
