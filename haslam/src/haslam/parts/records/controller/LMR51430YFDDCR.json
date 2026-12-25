@@ -83,13 +83,6 @@
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
-  "quiescent_uA": {
-   "typ": 40.0,
-   "max": 65.0,
-   "cond": "EN 3 V, PFM versions, not switching",
-   "src": "ds",
-   "loc": "p. 5 Specifications"
-  },
   "shutdown_uA": {
    "typ": 3.0,
    "max": 15.0,
@@ -271,6 +264,10 @@
   {
    "key": "spice_model",
    "reason": "the product page lists no simulation model"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the data sheet prints it for the PFM versions only; this version runs in forced PWM and draws its switching current at no load"
   },
   {
    "key": "stock",

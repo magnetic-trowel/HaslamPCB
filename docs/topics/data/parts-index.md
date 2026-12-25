@@ -145,11 +145,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LMR36015ARNXR` | Texas Instruments | RNX0012 | sync buck | 4.2/–/60 | 340/400/460 | 2/2.4/2.8 | 0.985/1/1.015 | –/55/83 |  | 10/10 | 3 |
 | `LMR51430XDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 450/500/560 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
 | `LMR51430YDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
-| `LMR51430YFDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
+| `LMR51430YFDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 9/10 | 0 |
 | `LMR54406DBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.85/1.1/1.3 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
-| `LMR54406FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.85/1.1/1.3 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
+| `LMR54406FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.85/1.1/1.3 | 0.79/0.8/0.81 | 60 |  | 9/10 | 2 |
 | `LMR54410DBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 1.25/1.6/1.9 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
-| `LMR54410FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 1.25/1.6/1.9 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
+| `LMR54410FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 1.25/1.6/1.9 | 0.79/0.8/0.81 | 60 |  | 9/10 | 2 |
 | `LMR62014XMF/NOPB` | Texas Instruments | SOT-23-5 | async boost | 2.7/–/14 | 1000/1600/1850 | 1.8/2/– | 1.205/1.23/1.255 |  |  | 9/10 | 1 |
 | `TLV62565DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1500 | 1.5/1.7/– | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TLV62568DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/5.5 | 1500 | ≥1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
@@ -170,7 +170,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS54620RHLR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/– | 0.792/0.8/0.808 | –/94/135 |  | 10/10 | 1 |
 | `TPS55340PWPR` | Texas Instruments | PWP0014K | async boost/SEPIC | 2.9/–/32 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 | extended C43862 | 10/10 | 4 |
 | `TPS560200DBVR` | Texas Instruments | SOT-23-5 | sync buck | 4.5/–/17 | 600 | 0.55/0.65/0.775 | 0.789/0.8/0.811 |  |  | 9/10 | 1 |
-| `TPS560430X3FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 |  | 60 |  | 9/10 | 5 |
+| `TPS560430X3FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 |  | 60 |  | 8/10 | 5 |
 | `TPS560430XDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 | 0.985/1/1.015 | 60 |  | 10/10 | 5 |
 | `TPS562201DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 580 | 2.4/3.2/4 | 0.749/0.768/0.787 |  | extended C90061 | 9/10 | 1 |
 | `TPS563200DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 650 | 3.5/4.2/5.3 | 0.758/0.765/0.772 |  | extended C97253 | 9/10 | 1 |
@@ -5200,7 +5200,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `UCC27524DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 4.5/12/18 | 3.8/4.1/4.4 | 5 | 5 | –/17/27 | –/6/10 | 1.8 |  |  |  | 17/17 | 1 |
 | `UCC27524DR` | Texas Instruments | SOIC-8 | 2 | 4.5/12/18 | 3.8/4.1/4.4 | 5 | 5 | –/17/27 | –/6/10 | 1.8 |  |  |  | 17/17 | 1 |
 | `UCC27524DSDR` | Texas Instruments | WSON-8 | 2 | 4.5/12/18 | 3.7/4.2/4.65 | 5 | 5 | 6/13/23 | –/7/18 | 1.8 |  |  |  | 16/17 | 1 |
-| `UCC27611DRVR` | Texas Instruments | WSON-6 | 1 | 4/12/18 | 3.55/3.8/4.15 | 4 | 6 | –/14/25 | 5 | 1 |  |  |  | 15/17 | 1 |
+| `UCC27611DRVR` | Texas Instruments | WSON-6 | 1 | 4/12/18 | 3.55/3.8/4.15 | 4 | 6 | –/14/25 | 5 | 1 |  |  |  | 16/17 | 1 |
 | `UCC27614DR` | Texas Instruments | SOIC-8 | 1 | 4.5/12/26 | 3.8/4.1/4.4 | 10 | 10 | –/17.5/27 | –/4.5/6 | 1.8 |  |  |  | 17/17 | 1 |
 | `UCC27614DSGR` | Texas Instruments | WSON-8 | 1 | 4.5/12/26 | 3.8/4.1/4.4 | 10 | 10 | –/17.5/27 | –/4.5/6 | 1.8 |  |  |  | 17/17 | 1 |
 | `UCC27710DR` | Texas Instruments | SOIC-8 | 2 | 10/–/17 | 8/8.9/9.8 | 0.5 | 1 | 100/140/190 | –/35/75 | 1 | -11/–/600 |  |  | 16/17 | 1 |
@@ -5237,10 +5237,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AP22913CN4-7` | Diodes Incorporated | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/54/70 | 5 |  | –/1.4/7 | –/0.1/1 | 660 | –/150/200 | 136 |  | 13/15 | 0 |
 | `AP22913W6-7` | Diodes Incorporated | SOT-23-6 | 1 | 1.4/–/5.5 | ≤2 | –/84/100 | 5 |  | –/1.4/7 | –/0.1/1 | 660 | –/150/200 | 165 |  | 13/15 | 0 |
 | `AP22966DC8-7` | Diodes Incorporated | DFN-14 | 2 | 0.8/–/5.5 | ≤6 | –/17/24 | 5 |  | –/60/110 | ≤2 | 1720 | –/220/300 | 47 |  | 12/15 | 0 |
-| `AP22980FCF10-7` | Diodes Incorporated | QFN-10 | 1 | 0.285/–/5.5 | ≤6 | 5.1 | 5 |  | 60 | ≤3.5 | 350 | 40/50/60 | 55 |  | 12/15 | 0 |
+| `AP22980FCF10-7` | Diodes Incorporated | QFN-10 | 1 | 0.285/–/5.5 | ≤6 | 5.1 | 5 |  | 60 | ≤3.5 | 350 | 40/50/60 | 55 |  | 13/15 | 0 |
 | `SY6280AAC` | Silergy | SOT-23-5 | 1 | 2.4/–/5.5 |  | 80 | 5 | 0.75/1/1.25 | 25 | –/0.1/1 |  | 150 | 250 |  | 10/15 | 0 |
 | `LM66100DCKR` | Texas Instruments | SC70-6 | 1 | 1.5/–/5.5 | ≤1.5 | –/79/95 | 5 |  | –/0.15/0.3 | –/0.12/0.3 |  |  | 192 |  | 12/15 | 1 |
-| `LM66200DRLR` | Texas Instruments | SOT-563-8 | 2 | 1.6/–/5.5 | ≤2.5 | –/37/46 | 5 |  | 1.32 | 0.1 | 1700 |  | 111.5 |  | 10/15 | 1 |
+| `LM66200DRLR` | Texas Instruments | SOT-563-8 | 2 | 1.6/–/5.5 | ≤2.5 | –/37/46 | 5 |  | 1.32 | 0.1 | 1700 |  | 111.5 |  | 11/15 | 1 |
 | `LM74700QDBVRQ1` | Texas Instruments | SOT-23-6 | 1 | 4/–/60 |  |  |  |  | –/80/130 | –/0.9/1.5 |  |  | 189.8 |  | 8/15 | 0 |
 | `LM74700QDDFRQ1` | Texas Instruments | SOT-23-8 thin | 1 | 4/–/60 |  |  |  |  | –/80/130 | –/0.9/1.5 |  |  | 133.8 |  | 8/15 | 0 |
 | `TPS2000CDGKR` | Texas Instruments | VSSOP-8 | 1 | 4.5/–/5.5 | ≤2 | –/72/84 | 5 | 2.35/2.9/3.4 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 205.5 |  | 14/15 | 0 |
