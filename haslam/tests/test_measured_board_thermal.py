@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Anchor check 4: haslam.em.thermal on the 15 measured regulator boards of TI SLVAE85A.
 
-The model reads low against the measurement (docs/research/physics/anchors-2611.md, check 4). No test here bounds that
+The predicted junction-to-ambient resistance is below TI's on 13 of the 15, by 30 to 44 % on four of the five TO-252
+boards (docs/research/physics/anchors-2611.md, check 4). That is no statement about the copper's temperature: part of the
+gap must lie in the package path or in the measurement, and against another TI tab part (TL1963A) the same solver reads
+27 to 56 % above. Only the copper temperature measured beside the tab would separate the causes. No test here bounds the
 error: they hold the data, the board drawings and the order, and pin the model's own values, so a change of the thermal
 model shows up here and is judged against the measurement again (run the script at 0.25 mm, update the page)."""
 import importlib.util
