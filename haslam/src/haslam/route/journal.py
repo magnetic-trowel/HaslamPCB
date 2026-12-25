@@ -36,7 +36,7 @@ set KiCad has judged no worse: never worse than the input by type, nor in unconn
 """
 from __future__ import annotations
 
-from haslam.budget import now as clock_now
+from haslam.budget import left as time_left, now as clock_now
 import json
 import math
 import re
@@ -607,7 +607,7 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
     rounds = []
 
     def left():
-        return 3600.0 if deadline is None else deadline - clock_now()
+        return 3600.0 if deadline is None else time_left(deadline)
 
     # one KiCad DRC of this board (drc.need_s: the fitted DRC rates at their largest per-board ratio): a probe round
     # starts only with that much left, and a DRC started gets at least that long

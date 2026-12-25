@@ -107,6 +107,8 @@ Keys: hazards, `hazard_summary`, `blocked`, `--fail-on`, exit 4, `exit_status`, 
 | `placement_illegal` | block, assembly | `haslam place` `legal: false` (exit 3): overlaps or outline violations remain |
 | `relation_conflict` / `relation_unmet` / `relation_check_failed` | warn / warn (required) or info (soft) / warn; block only with `category: safety` | `haslam place --intent`: a relation the pre-checks prove unmeetable, or one tied with place terms and unmet; a relation the oracle finds unmet on the written board; `fix` is the first relaxation ([llm-relations](../placement/llm-relations.md#status-conflicts-and-hazards)) |
 | `rules_not_modelled`, `rule_errors` | warn, data | the bridge's plan: custom-rule functions the router does not model, rules it could not evaluate |
+| `rule_not_held_*` (`creepage`, `physical`, `physical_area`, `disallow_area`, `disallow_via`) | warn (`physical` info); electrical, `creepage` safety | custom rules KiCad's DRC checks and the plan holds in part or not at all (`constraints.unheld_rules`) |
+| `repair_not_run` | warn, data | the repair stage ended without a KiCad DRC of the board it hands on (`bridge.no_verdict`) |
 | `hard_term_violated` / `hard_term_unchecked` / `noise_prediction_capped` | block / warn / warn (info when no hard term is on it) | `haslam.em.pnr --intent` (`haslam.intent.route.Policy.hazards`): a hard term the field solve finds violated; one the router did not compute; a supply-noise prediction beyond half its rail, priced at the evaluator's cap ([intent-driven-objectives-build](intent-driven-objectives-build.md)), whose hard terms are unverified rather than violated |
 
 ### Codes added by single stages

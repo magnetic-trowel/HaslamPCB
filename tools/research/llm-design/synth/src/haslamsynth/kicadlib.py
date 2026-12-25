@@ -17,6 +17,15 @@ DEFAULT_ROOTS = ("/usr/share/kicad", "/usr/local/share/kicad",
                  "/Applications/KiCad/KiCad.app/Contents/SharedSupport")
 
 
+def need(path, envs):
+    """`path`, or the one line that says how to set KiCad's libraries up (a fresh clone has them in no default place)."""
+    if path is None:
+        raise SystemExit(f"KiCad's libraries not found: ${envs[0]} is not set and none of {', '.join(DEFAULT_ROOTS)} "
+                         "exists. Run `source ${HASLAM_HOME:-~/.cache/haslambench}/env.sh` (bench/scripts/setup.sh writes "
+                         f"it), or set {envs[0]} to the folder.")
+    return path
+
+
 def _dir(envs, sub):
     for e in envs:
         v = os.environ.get(e)
@@ -60,6 +69,16 @@ class LibSymbol:
 
     def pins_of(self, unit):
         return [p for p in self.pins if p.unit in (0, unit)]
+
+    def alternates(self):
+        """{pin number: [alternate function names]}: 'USB_DM (PA11)', 'USART1_TX'."""
+        out = {}
+        for sub in sexpr.find_all(self.node, "symbol"):
+            for p in sexpr.find_all(sub, "pin"):
+                names = [str(a[1]) for a in sexpr.find_all(p, "alternate")]
+                if names:
+                    out.setdefault(str(sexpr.find(p, "number")[1]), []).extend(names)
+        return out
 
     def bbox(self, unit):
         """(xmin, ymin, xmax, ymax) in library coordinates, body graphics plus pin ends."""

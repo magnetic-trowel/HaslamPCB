@@ -40,7 +40,7 @@ It is deterministic (no seeds) and bounded by `deadline`. Lengths are mm.
 from __future__ import annotations
 from haslam import settings as _settings
 
-from haslam.budget import now as clock_now
+from haslam.budget import now as clock_now, passed
 import math
 import time
 
@@ -413,7 +413,7 @@ def diagnose(board, info, plan, fills, report, sev=None, input_ids=(), deadline=
         widths = LM.widths_of(sp, net)
         wmin = min(widths)
         for k in range(len(ps) - 1, 0, -1):
-            if n >= max_conns or (deadline is not None and clock_now() > deadline):
+            if n >= max_conns or passed(deadline):
                 out["undiagnosed"] += 1
                 continue
             n += 1

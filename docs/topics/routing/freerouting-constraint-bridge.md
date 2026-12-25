@@ -54,7 +54,10 @@ Class = routing class: nets with the same net class, diff-pair membership, width
 | Zone connectivity (fill cut by other nets) | Planes | Planes replaced by the fill pieces of the net's main part; then planes dropped |
 | Locked tracks and vias (pre-routes) | Fixed wiring `(type fix)` | Kept byte-identical; never ripped, widened or unlocked |
 | Zones named `haslam-crit:…` | Fill pieces as pins of their net at the zone's clearance (hard obstacles), plus the plane | — |
-| Length, skew, via count, `disallow` | Not translated (of 17 corpus rule files one uses `length`, none the others) | Reported by DRC |
+| `physical_clearance`, `physical_hole_clearance` (custom) | Between nets: part of the copper and hole clearance above; within one net or limited to an area: not held, hazard `rule_not_held_physical` / `_physical_area` | Reported by DRC as `clearance` / `hole_clearance` |
+| `disallow` (custom) | Tracks of a net on a layer: the class keeps off it; vias of a net, or tracks and vias in an area the condition names: not held, hazard `rule_not_held_disallow_via` / `_disallow_area` | Reported by DRC |
+| `creepage` | Not held: hazard `rule_not_held_creepage` | Reported by DRC |
+| Length, skew, via count | Not translated | Reported by DRC |
 
 Plumbing [P]: KiCad names DSN layers by user names ("GND" for In1.Cu), bridged by a map; a board whose copper layers are all "power" exports none as signal, so the bridge makes them signal (Freerouting refuses such a board and 2.5.0 hangs); bare net names with `|` fail the whole SES import, so names are quoted → [specctra-freerouting-integration](../kicad/specctra-freerouting-integration.md).
 
@@ -117,13 +120,12 @@ Splits A+B (33 boards), k=1, 600 s per board, KiCad 10.0.7, Freerouting 2.5.0; s
 - Pre-routes enter as locked tracks and vias; pours that must stay intact are zones named `haslam-crit:…`.
 - Keep fanout off: stock 2.5.0 narrows below the minimum with it on; the neck-width retry recovers the needed cases (completion 0.955 fanout off vs 0.956 fanout on first route only). On the fork, which floors every neck-down, `--fanout` is undecided: opens ×0.961 [0.900, 1.027] ([settings sweep](../../research/routing/freerouting-settings-2611.md)).
 
-## Known gaps (audit 2026-12-24; fixes on open `audit/router-*` branches)
+## Known gaps
+
+From the 2026-12-24 audit; its other findings here are fixed on main (#334).
 
 - Custom clearance rules between two named nets (`A.NetName == 'X' && B.NetName == 'Y'`) can miss the class matrix: on one board 55 of 2,556 net pairs were routed at 0.15 mm where the rule asks 0.6 mm. KiCad's DRC still reports them.
-- `physical_clearance`, `physical_hole_clearance`, `creepage` and `disallow via` rules never reach the router, and no notice says so.
 - A layer rule can overwrite the via clearances inside the fork.
-- A setting stated at its default value loses to an environment variable (`constraints.setting`).
-- With the wall-clock reserve for finishing already spent, some stages see an infinite clock and stop at once.
 
 ## Open questions
 

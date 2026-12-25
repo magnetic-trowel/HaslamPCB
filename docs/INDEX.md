@@ -39,6 +39,7 @@ Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20
 | Encoding rules for one interface or converter | `topics/rules/interfaces/<iface>.md`, `topics/rules/power/<topology>.md`; start at [hot loops](topics/rules/power/hot-loops.md#hot-loop-rules-all-topologies) |
 | Writing a checker | [SI/EMI](topics/rules/checkers-si-emi.md#custom-checker-specifications), [power](topics/rules/checkers-power.md#checker-design-rules), [critic stack](topics/verification/critic-stack.md#critic-tiers) |
 | Evaluating results | [evaluation stack](topics/verification/evaluation-stack.md#tiers), [benchmarks](topics/verification/benchmarks.md#benchmark-conclusions), [benchmark plan](topics/verification/benchmark-plan.md#benchmark-tracks) |
+| Changing haslam and measuring the change | [agents/improve-haslam](agents/improve-haslam.md) |
 | Running the benchmark harness | [bench/README](../bench/README.md), [harness](topics/verification/harness.md#pipeline-stages), [haslamq queue](../tools/haslamq/README.md), [haslamres results](../tools/haslamres/README.md) |
 | Laying out one board with every flow (code pinned behind main) | [maxeffort](../tools/maxeffort/README.md) |
 | Sizing an experiment (which boards, how much CPU, which baseline) | [experiment tiers](topics/verification/experiment-tiers.md#tiers), [suites](../bench/README.md#experiment-tier-suites) |
@@ -59,7 +60,7 @@ Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20
 | Looking up a part's data, or adding a part | [parts library](topics/data/parts-library.md#layout), [adding parts](topics/workflow/adding-parts.md#steps), [parts index](topics/data/parts-index.md) |
 | Generating schematics from a description | [landscape](topics/synthesis/schematic-generation-landscape.md#papers-and-benchmarks-20242026), [part selection](topics/synthesis/part-selection-and-verification.md#schematic-verification-beyond-erc-q3), [haslamsynth](research/llm-design/README.md) |
 | Getting or using board corpora | [local corpus (~14k boards)](topics/data/local-board-corpus.md#getting-the-corpus), [open sources](topics/data/open-board-sources.md#pointer-manifest), [wide corpus](topics/data/wide-board-corpus.md#corpus-at-a-glance), [corpus research](research/data/README.md) |
-| Taking a new design from a brief to a placed, routed, physics-scored board | [workflow/brief-to-board](topics/workflow/brief-to-board.md) |
+| Taking a new design from a brief to a placed, routed, physics-scored board | [agents/design-a-board](agents/design-a-board.md) (setup, stage table), then [workflow/brief-to-board](topics/workflow/brief-to-board.md) |
 | Reviewing an LLM design's schematic (REVIEW.md) | [workflow/design-review-checklist](topics/workflow/design-review-checklist.md) |
 | Planning the agent's workflow | [state machine](topics/workflow/expert-state-machine.md#state-table), [trust](topics/workflow/trust-requirements.md#the-11-trust-requirements-practitioners-words) |
 | Choosing the overall architecture | [system design](topics/architecture/system-design.md#packages), [hybrid options](topics/architecture/hybrid-architecture-options.md#comparison), [status 2026-10-25](topics/architecture/status-2026-10-25.md#results-at-handoff) |

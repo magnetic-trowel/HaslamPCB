@@ -42,6 +42,7 @@ Sources: [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)
 
 ## JLCPCB detail
 Incl. V-cut, castellation and panel geometry; [interface_rule_packs.md § 10](../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md) [P]:
+- **haslamsynth's board profiles** (`tools/research/llm-design/synth/src/haslamsynth/fab/`, page read again 2026-12-24) are chosen from the board's layers and outer copper: `jlc-2layer-1oz`, `jlc-4layer-1oz` (any multilayer), `jlc-2layer-2oz`, `jlc-4layer-2oz`. They differ in minimum track, PTH ring (0.18 / 0.15 / 0.254 / 0.254 mm), hole to inner copper and mask bridge (0.10 mm at 1 oz, 0.20 mm at 2 oz in every colour). A weight without a profile (2.5 oz and up) is a build error. `haslam.route.fab` knows only the 1 oz limits.
 - **Copper weight → min track/space:** 2 oz 0.16 (2L) / 0.15 mm (ML); 2.5 oz 0.20; 3.5 oz 0.25; 4.5 oz 0.30 mm (2L only). Available weights: 2L 1/2/2.5/3.5/4.5 oz; ML outer 1–2 oz, inner 0.5 oz default.
 - **Tolerances:** track width ±20%. PTH annular ring at 2 oz ≥0.254 mm; NPTH ring ≥0.45 mm.
 - **Vias:** ≥0.15 mm hole / 0.25 mm diameter (0.1/0.2 only for ≤1 mm boards with ENIG/OSP); diameter = hole + 0.1 (0.15 preferred); "Preferred Min. Via hole size: 0.2mm". Drill range 0.15–6.3 mm.
