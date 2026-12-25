@@ -478,6 +478,33 @@ def test_only_rigid_violations_are_inherited_where_parts_move():
     assert len(tools.split_drc(rep, rep)["inherited"]) == 5                          # route tasks: parts never move
 
 
+def test_text_variables_of_the_input_are_inherited():
+    """A footprint's text ("Footprint text of U$23") is not of a part called "text", and KiCad reports an unresolved
+    variable of a drawing-sheet text without any item: both were held against every method (3 boards were never clean)."""
+    refs = _refs("U$23", "R1")
+    text = _u("unresolved_variable", ("Footprint text of U$23 (${REV})", "t1"))
+    bare = dict(type="unresolved_variable", severity="error", description="Unresolved text variable", items=[])
+    rigid = lambda v: tools.rigid_violation(v, refs)      # noqa: E731
+    assert tools.drc_item_refs(text) == ({"U$23"}, 0) and tools.drc_item_refs(_u("x", ("Footprint R1", "r"))) == ({"R1"}, 0)
+    base = dict(violations=[text, bare, bare])
+    sp = tools.split_drc(dict(violations=[text, bare, bare, bare]), base, fixed=rigid)
+    assert sp["inherited"] == [text, bare, bare] and sp["own"] == [bare]     # one more than the input has: the method's
+    # another type without an item is never forgiven, even when the input has one like it
+    odd = dict(type="track_width", severity="error", description="Track width", items=[])
+    assert tools.split_drc(dict(violations=[odd]), dict(violations=[odd]), fixed=rigid)["own"] == [odd]
+
+
+def test_a_task_without_an_outline_is_defective_not_clean():
+    v = dict(type="invalid_outline", severity="error", description="Board has malformed outline (no edges found on Edge.Cuts layer)",
+             items=[dict(description="PCB", uuid="p1"), dict(description="Rule Area on F.Cu", uuid="z")])
+    refs, rep = _refs("R1"), dict(violations=[v])
+    assert score.blocking_errors(rep, refs) == {"invalid_outline": 1}
+    assert tools.split_drc(rep, rep, fixed=lambda x: tools.rigid_violation(x, refs))["own"] == [v]
+    # an outline that exists but does not close keeps the rule of every other type
+    gap = _u("invalid_outline", ("Segment on Edge.Cuts", "e1"), ("Segment on Edge.Cuts", "e2"))
+    assert score.blocking_errors(dict(violations=[gap]), refs) == {}
+
+
 def test_placement_errors_beyond_the_human_layout_item_by_item():
     refs = _refs("SW1", "SW2", "R1", "R2")
     human = dict(violations=[_u("courtyards_overlap", ("Footprint SW1", "s1"), ("Footprint SW2", "s2"))])
