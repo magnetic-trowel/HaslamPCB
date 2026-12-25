@@ -149,13 +149,15 @@ def test_cpl_rotations_against_tape_quadrants():
 
     def judge(name):
         m = fo.match_rotation("Lib:" + name, table)
-        return m and m[2], fo.rotation_doubt("Lib:" + name, m and m[2], quads)
+        return m and m[2], fo.rotation_doubt("Lib:" + name, m and m[2], quads, fo.load_rotations())
     for name, want in (("SOT-23", 180), ("SOT-23-5", 180), ("TSOT-23-6", 180), ("SOIC-8_3.9x4.9mm_P1.27mm", 270),
-                       ("TSSOP-16_4.4x5mm_P0.65mm", 270), ("SOT-223-3_TabPin2", 180), ("SSOP-8_2.95x2.8mm_P0.65mm", 180),
-                       ("VSSOP-8_3x3mm_P0.65mm", 270), ("VSSOP-8_2.3x2mm_P0.5mm", 180)):
+                       ("TSSOP-16_4.4x5mm_P0.65mm", 270), ("SOT-223-3_TabPin2", 180), ("VSSOP-8_2.3x2mm_P0.5mm", 180)):
         assert judge(name) == (want, None), name
     corr, why = judge("QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm")
-    assert corr == 270 and "differs between parts" in why
+    assert corr == 0 and "differs between parts" in why
+    for name, want in (("SSOP-8_2.95x2.8mm_P0.65mm", 180), ("VSSOP-8_3x3mm_P0.65mm", 270)):     # ours, against the plugin's
+        corr, why = judge(name)
+        assert corr == want and "where the plugin's table has" in why
     assert "differs between parts" in judge("SOT-23-6")[1] and "would be 0" in judge("LQFP-64_10x10mm_P0.5mm")[1]
     assert judge("D_SMA") == (None, "no correction known for this package")
     assert judge("CP_Elec_8x10")[1] == "correction from the plugin's table only"

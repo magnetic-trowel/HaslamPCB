@@ -10,6 +10,6 @@
 # Columns as the upstream table: regex on the footprint name, rotation, delta X, delta Y, then the source.
 "Regex To Match","Rotation","Delta X","Delta Y","Source"
 "^USB_C_Receptacle_HRO_TYPE-C-31-M-12",180,0,0,"matthewlai/JLCKicadTools cpl_rotations_db.csv (master, retrieved 2026-12-05)"
-"^(QFN|qfn)-",270,0,0,"matthewlai/JLCKicadTools cpl_rotations_db.csv and INTI-CMNB/KiBot (both 270); the 90 of haslamsynth's table is quadrant Q4, which none of the leadless parts in jlc_tape_quadrants.csv uses. Q2 parts need 0: listed for the preview"
+"^(QFN|qfn)-",0,0,0,"tape quadrant Q2, the commoner one (jlc_tape_quadrants.csv: TI QFN, VQFN and WQFN parts are Q2 123, Q1 54), and what VQFN and WQFN get without a row. Q1 parts need 270, the value of JLCKicadTools and KiBot; the 90 of haslamsynth's table is Q4, which none uses. Always listed for the preview"
 "^VSSOP-8_3(\.0)?x3",270,0,0,"tape quadrant Q1 (jlc_tape_quadrants.csv, TI DGK); haslamsynth's table has it after its general VSSOP-8 row, which matches first"
 "^SSOP-8_2\.95x2\.8mm",180,0,0,"tape quadrant Q3 (jlc_tape_quadrants.csv, TI DCT)"

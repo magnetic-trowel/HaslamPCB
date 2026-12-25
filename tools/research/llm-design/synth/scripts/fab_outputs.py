@@ -29,9 +29,9 @@ else $HASLAM_KICAD_WRAP kicad-cli. The board's .kicad_pro/.kicad_dru (and the pr
    first matching regex on the footprint name), after the cited rows of jlc_cpl_rotations_extra.csv (beside this
    script). JLC's zero orientation is the part's orientation in its tape, so jlc_tape_quadrants.csv (pin-1 quadrant per
    package, from manufacturers' tape tables) tells which corrections have evidence: SOT-23 is 180, not the -90 of
-   JLCKicadTools' table; a QFN has no single value, its quadrant depends on the part. The report lists every corrected
+   JLCKicadTools' table; a QFN has no single value (its quadrant depends on the part). The report lists every corrected
    part, and in `check_in_jlc_preview`, each with its `why`, the parts to look at in JLC's placement preview: a
-   correction the quadrants do not confirm, and a polarised part (3+ pads, diodes, LEDs, electrolytics) with none.
+   correction the quadrants do not confirm or that differs from the plugin's, and a polarised part (3+ pads, diodes, LEDs, electrolytics) with none.
 6. OUTDIR/<stem>-bom.csv (Comment, Designator, Footprint, LCSC Part #) grouped by value, footprint and LCSC
    number, from the footprints' fields; parts marked DNP, excluded from the BOM, board-only, or with an
    "Assembly" field saying they are not JLC's (a plug-in module) are left out and listed in the report.
@@ -155,9 +155,9 @@ def load_quadrants(path=TAPE_TABLE):
     return [(re.compile(r[0]), tuple(r[1].split()), r[2]) for r in csv.reader(lines[1:])]
 
 
-def rotation_doubt(fpid, correction, quadrants):
+def rotation_doubt(fpid, correction, quadrants, plugin=None):
     """Why a CPL rotation needs a look in JLC's placement preview, or None when the package's tape quadrant confirms the
-    correction (None: no correction was applied)."""
+    correction (None: no correction was applied) and the plugin's own table (its rows, `plugin`) does not say otherwise."""
     name = fpid.rpartition(":")[2]
     row = next((r for r in quadrants if r[0].search(name)), None)
     if row is None:
@@ -167,6 +167,9 @@ def rotation_doubt(fpid, correction, quadrants):
         return f"tape orientation differs between parts of this package ({', '.join(quads)}: {src})"
     if QUADRANT_CORRECTION[quads[0]] != (correction or 0.0) % 360:
         return f"{correction or 0:g} applied, but tape quadrant {quads[0]} would be {QUADRANT_CORRECTION[quads[0]]:g} ({src})"
+    theirs = match_rotation(fpid, plugin or [])
+    if theirs and theirs[2] % 360 != (correction or 0.0) % 360:
+        return f"{correction or 0:g} from tape quadrant {quads[0]} ({src}), where the plugin's table has {theirs[2]:g}"
     return None
 
 
@@ -311,7 +314,8 @@ def main(argv=None):
         if why:
             left_out[ref] = why
         return why is not None
-    table = load_rotations(ROT_EXTRA) + load_rotations()
+    plugin = load_rotations()
+    table = load_rotations(ROT_EXTRA) + plugin
     cpl = out / f"{stem}-cpl.csv"
     quadrants = load_quadrants()
     corrected, unchecked = [], []
@@ -326,7 +330,7 @@ def main(argv=None):
             if hit:
                 corrected.append(rec)
             if hit or polarised(f["ref"], f["fpid"], f.get("npads", 0)):
-                why = rotation_doubt(f["fpid"], rec.get("correction"), quadrants)
+                why = rotation_doubt(f["fpid"], rec.get("correction"), quadrants, plugin)
                 if why:
                     unchecked.append(dict(rec, why=why))
     groups = {}
