@@ -17,4 +17,5 @@ Run one from this directory with the haslam package's Python (numpy, scipy): `PY
 | `pdn_target.py` | \|Z\| ≤ Z_t on 400 random rail networks | target impedance |
 | `heat.py` | IPC-2221 and 2152 against finite volumes, via K/W, fin K₀ | track rise, fin |
 | `cable.py` | Ott's field with its cap, Z_cm | cable |
-| `loss_skin.py` | loss per mm at 2.44 GHz, slab skin factor | feed loss, skin |
+| `loss_skin.py` | loss per mm at 2.44 GHz, slab skin factor F alone | feed loss, skin |
+| `skin_filaments.py` | F alone and F/F₂ on two filaments per column, 0.15–3 mm tracks | skin (both rows) |

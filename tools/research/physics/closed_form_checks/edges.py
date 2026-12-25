@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Overshoot closed form against the ODE of an erf edge; L I / t_i against an LC tank under a current ramp; dV/V in a matched line."""
+"""Overshoot closed form against the ODE of an erf edge; L I / t_i against an LC tank under an erf current edge and under a sharp-cornered ramp; dV/V in a matched line."""
 import numpy as np, math
 from scipy.integrate import quad
 from scipy.special import erf
@@ -27,12 +27,14 @@ for cl,v,c,t in (("buck",12,None,None),("buck",5,None,None),("buck",24,None,None
     for _ in range(40):
         mid=math.sqrt(lo*hi); lo,hi=(mid,hi) if f(mid)<0 else (lo,mid)
     print("   L by ODE",round(lo,3),"closed/ODE",round(b.value/lo,2))
-print("== evaluator's L I/t_i vs LC tank driven by a current ramp of length t_i (Q=8): peak / (L I / t_i)")
-def tank(x,Q=8.):   # x=t_i/T
-    T=1.;w=2*math.pi;n=60000;t=np.linspace(0,x+4,n);dt=t[1]-t[0];src=(t<x)/x; a=w/2/Q;wd=math.sqrt(w*w-a*a);h=w*w/wd*np.exp(-a*t)*np.sin(wd*t)
+print("== evaluator's L I/t_i vs LC tank driven by a current edge of length t_i (Q=8, 3): peak / (L I / t_i), ramp then erf edge")
+def tank(x,Q=8.,erf_edge=False):   # x=t_i/T
+    T=1.;w=2*math.pi;n=60000;t=np.linspace(0,(4*x if erf_edge else x)+4,n);dt=t[1]-t[0];s=x/2.563
+    src=np.exp(-((t-5*s)/s)**2/2)/s/math.sqrt(2*math.pi) if erf_edge else (t<x)/x; a=w/2/Q;wd=math.sqrt(w*w-a*a);h=w*w/wd*np.exp(-a*t)*np.sin(wd*t)
     m=1<<18; v=np.fft.irfft(np.fft.rfft(src,m)*np.fft.rfft(h,m),m)[:n]*dt   # v/(L I) in 1/T units
     return v.max()*x
 print([(x,round(tank(x),2),round(tank(x,3.),2)) for x in (.05,.1,.16,.25,.5,.75,1,2,5)])
+print([(x,round(tank(x,erf_edge=True),2),round(tank(x,3.,True),2)) for x in (.05,.1,.16,.25,.35,.5,.75,1,2,4)])
 for L in (.3,1,2.5): print("L",L,"nH C 100/500 pF: T",[round(2*math.pi*math.sqrt(L*c*1e-3),2) for c in (100,500)])
 print("== dV/V = L/(Z0 t_r) (return_path) vs exact: series L in a matched 50 ohm line, ramp 0-100 % t_r")
 for L in (.3,1,3,10):
