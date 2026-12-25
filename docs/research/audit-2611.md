@@ -7,6 +7,7 @@ Keys: bug audit, utilization double count, relax_bodies, 499 cap, uncapped uncon
 
 **Status:** worked. About 50 confirmed bugs fixed with a regression test each; the post-audit baselines
 improve haslam staged (−4.6 % open, physics −13 % on load-stable boards; [post-audit-baselines](routing/post-audit-baselines.md)).
+**Later audits:** [audit-2611b](audit-2611b.md) (2026-11-20), [math audit](math-audit-2612.md) (2026-12-04). This page is a dated record.
 **First published:** 2026-11-04. The fixes reached main through branch `place-escape-keepouts` (21bc53d,
 merged with `thermal-heatsinks-merge`, PR #24).
 

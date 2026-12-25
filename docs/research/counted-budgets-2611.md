@@ -6,7 +6,7 @@
 Scope: making `HASLAM_BUDGET=work` repeatable on large boards, Freerouting's own work budget, the refitted prices, where work ran unbudgeted, and the board-quality regression the budget caused. Not here: why wall-clock budgets were dropped -> [host-load drift](benchmark-drift-2611.md).
 Keys: counted budget, work budget, HASLAM_BUDGET, RATES, max_work, autorouter.max_work, WORK_BUDGET, work_fill_weight, work_optimizer_step_weight, FillWorkMeter, fr_work, HASLAM_FR_WORK_BUDGET, HASLAM_BUDGET_GAP, HASLAM_BUDGET_PROFILE, budget gap reporter, DRC determinism, canonical unconnected, canonical_copper_order, shuffle test, twin runs, starved_thermal, starved thermal, spokes, SPOKES_MIN_S, close_loop, greedy legaliser, exact_pair, Freerouting pin, haslam-freerouting.pin
 
-**Status:** merged (haslam #97, #101, #102, #103, #105, #110, #113, #114; freerouting #12, #13, #14). Freerouting's per-step price spread is open.
+**Status:** merged (haslam #97, #101, #102, #103, #105, #110, #113, #114; freerouting #12, #13, #14). The spread found later in Freerouting's per-step cost was largely search tree work, metered and priced since 2026-12-18 (§ Open).
 
 Follows [host-load drift](benchmark-drift-2611.md), which introduced `HASLAM_BUDGET=work`. Over the next week (2026-11-11
 to 11-19), budgets were made repeatable on large boards, prices were refitted, and Freerouting got a work budget of
@@ -64,7 +64,7 @@ With these settings unset, sessions and boards are byte-identical to the fork's 
 start-up and DSN size. `HASLAM_FR_WORK_BUDGET=0` turns the hook off for any build, and the run is then charged like
 d137fd1.
 
-The pinned build moved d137fd1 → 9a5512d → f1c41d3 → 37b1a8b (`~/.cache/haslambench/haslam-freerouting.pin`; each old
+The pinned build moved d137fd1 → 9a5512d → f1c41d3 → 37b1a8b (November), then 2a91dc0 (2026-12-17) and 2f6c369 (2026-12-18) (`bench/freerouting.ref`; `~/.cache/haslambench/haslam-freerouting.pin`; each old
 pin is kept as `.bak`). The control is now fork master plus the work budget. Runs on d137fd1 are not comparable with
 runs on these builds.
 
@@ -150,16 +150,21 @@ No other error type changed. Of the 11 left:
 
 ## Open
 
-- **Freerouting's per-step cost varies 0.25–3.2× across boards** (25 boards, 8,358 passes). No model in pins, layers
-  or zones does better than a factor of 2.5. The JVM heap is not the cause (2 GB on 2 CPUs and 6 GB on 1 CPU gave the
-  same time). In joint-loop windows Freerouting is still undercharged about 2.3×. On a board at the size cap it is
-  overcharged 3.3×. A better work count in the fork is in progress in another session.
+- **Freerouting's per-step cost** varied 0.25–3.2× across boards (25 boards, 8,358 passes) because steps missed the
+  search tree work. The fork meters tree nodes since 2f6c369 (`work_tree_weight`), and haslam prices them apart from
+  the steps (#312, #318): seconds = 5.35e-7 · min(3, (pins/430)^1.43) · steps + 5.94e-8 · tree nodes, pooled R² 0.987
+  on 497 segments of 10 boards (547–3,063 pins), against 0.681 for steps alone; actual / model per board and mode 0.66–1.26. Builds without the
+  meter keep the steps-only price in the table above. Constants: `haslam.route.freerouting` `FR_STEP_SHARE_TREE`, `FR_TREE_S`.
+- **First-pass bound.** Fork 2f6c369 also bounds each first-pass connection by its share of the work left. Experiment
+  `frtree` (19 large boards, 18 of them with a first pass cut by the budget, 2 seeds, against main 4f316e5 on fork 2a91dc0):
+  route unconnected 13,383 → 5,035, joint-fixed 21,666 → 10,595, clean boards 2 → 3 of 19 (route, seed 0). Measured
+  before the price was corrected in #318.
 - **The critical router on large boards:** `critical_grid._within` (`shapely.contains_xy`) takes 111–597 s per raster
   on an 821-pin board. That is a performance problem, not a price.
-- **Measured CPU is still about 2× the charged time** in the loop-win smokes, mostly from the Freerouting spread.
+- **Measured CPU was about 2× the charged time** in the November loop-win smokes, mostly from the Freerouting spread;
+  not re-measured with tree work priced.
 
-Arms on the same code and board stay comparable. Absolute budgets do not hold across boards until the Freerouting
-spread is fixed.
+Arms on the same code and board stay comparable.
 
 ## Sources
 

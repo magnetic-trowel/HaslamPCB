@@ -5,7 +5,7 @@ Keys: haslam bridge, bridge.route, rule port, rules.py, EvalRules, strictest(), 
 
 **Status:** worked.
 **First published:** 2026-10-23, commit [d28e7de](https://github.com/magnetic-trowel/HaslamPCB/commit/d28e7de1e031ceb3475000ab47c777d56ab9a198) on branch `claude/vigilant-mayer-i91rrr` (runner and rule port from [bde4bc4](https://github.com/magnetic-trowel/HaslamPCB/commit/bde4bc4ac8f15c6dfe21aee47d4b14a868c0d9da), 2026-10-22).
-**Merit method:** engine of **"haslam bridge (restarts)"** (`haslam.route.cli route`, in `tools/haslamres/experiments/merit-restart.sh` on main). 500-board comparison (merit-500r3 / merit-500r3k): pending.
+**Merit method:** engine of **"haslam bridge (restarts)"** (`haslam.route.cli route`, in `tools/haslamres/experiments/merit-restart.sh` on main). 500-board comparison: never written up ([research README](../README.md#the-500-board-comparison)).
 
 Freerouting is an inner engine; KiCad's own DRC stays the only judge. The bridge computes every KiCad rule for every pair of items, reduces them to what a Specctra DSN can carry (classes, class-pair clearance matrix, pin classes, keepouts), stops Freerouting from narrowing tracks, and repairs the rest with DRC. Split C (79 boards): clean-on-first-attempt 0.051 (stock Freerouting 2.5.0) → 0.532.
 

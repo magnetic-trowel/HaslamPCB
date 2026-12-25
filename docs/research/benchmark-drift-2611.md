@@ -60,8 +60,8 @@ how to register a replicate (same recipe plus `--param replicate=<tag>`); `--reu
 Side-by-side arms only make comparisons fair; each result still depends on the load during the run, so
 numbers from different weeks never compare and seed noise is inflated. Hardware cycle counters are not
 available to users on this host, so budgets count work. `HASLAM_BUDGET=work` (with `PYTHONHASHSEED=0` and
-`HASLAM_WORKERS=1`) makes `--time` mean nominal seconds of counted work (`haslam.budget`, branch `work-budget`);
-the default stays wall time.
+`HASLAM_WORKERS=1`) makes `--time` mean nominal seconds of counted work (`haslam.budget`);
+the package's default stays wall time (`HASLAM_BUDGET=time`), the benchmark's methods run with `work`.
 
 | stage | counted | nominal seconds per unit |
 |---|---|---|

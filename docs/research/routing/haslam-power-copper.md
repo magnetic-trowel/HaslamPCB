@@ -1,8 +1,8 @@
 # haslam power copper: widen rails and grounds into free space, ground vias at decoupling pads
 
-**Status:** not finished (smoke test on 10 boards, physics better on all; no A/B through the router yet).
+**Status:** worked as part of finish (default); power copper alone was never A/B tested. First test: 10 boards, physics better on all.
 **First published:** 2026-11-02, branch `power-copper` (off `thermal-heatsinks-merge`).
-Status at HEAD (2026-12-03): runs by default as the `power` part of the finish stage (`haslam/src/haslam/route/finish.py`, `PARTS` = tails, taut, power; on in `haslam.route.cli route`, `haslam.route.portfolio` and `tools/haslamres/restart.py --finish`; A/Bs: [route-finish-ab](../../../bench/results/2026-11-11-route-finish-ab.md), [confirm-default-ab](../../../bench/results/2026-11-13-confirm-default-ab.md)). Finish passes `zone_above_a` = 5 A (rails above it as pours). Options added since, in `power_copper.DEFAULTS`: `neck` all | none | selective (default all), `to_class` (prototype, off); `widen_min_loss_uW` and `minimal_copper` in `constraints.DEFAULTS`.
+Status at HEAD (2026-12-25): runs by default as the `power` part of the finish stage (`haslam/src/haslam/route/finish.py`, `PARTS` = tails, taut, power, planes, return_vias; on in `haslam.route.cli route`, `haslam.route.portfolio` and `tools/haslamres/restart.py --finish`; A/Bs: [route-finish-ab](../../../bench/results/2026-11-11-route-finish-ab.md), [confirm-default-ab](../../../bench/results/2026-11-13-confirm-default-ab.md)). Finish passes `zone_above_a` = 5 A (rails above it as pours). The joint and staged flows run it once on the kept board (`loop.final_power_copper`, #260). Since 2026-12: currents from the DC plan and widths by a loss-against-area search on every rail (`optimization` = `auto`, #243, #257), pours on every loaded rail (`pour_rails` = `loaded`, #260), plane stitching and via rows (#270), rails inside a signal's crosstalk gap grown away from it (#273). Mechanism: [power-copper](../../topics/physics/power-copper.md), [STATE § power_copper](../../STATE.md#switches-power_copper). Options added earlier, in `power_copper.DEFAULTS`: `neck` all | none | selective (default all), `to_class` (prototype, off); `widen_min_loss_uW` and `minimal_copper` in `constraints.DEFAULTS`.
 
 The bridge routes every net at its net-class width and only ever narrows. Over 99 boards of a routing A/B (human layout vs `haslam-bridge-main-final`, same placement) the median power-track width was 0.39 mm for the human boards and 0.20 mm for haslam, and none of haslam's track length was 0.4 mm or wider (human: a median 13.5%). Copper loss was 1.69x, and haslam dropped most ground vias (2651 vs 715 over 107 boards). `haslam.route.power_copper` is a post-pass on a routed board that changes routing only, on power and ground nets only, and keeps a change only where KiCad's DRC is no worse.
 
@@ -159,7 +159,9 @@ On the routed bme4 board (widening re-planned on the final copper, vias and stit
 
 ## Verdict
 
-Not finished. Every board's physics total fell and DRC was never worse, but this is ten boards, one routed attempt each, model-measured physics (no lab measurement), and the router never saw the copper. Next: an A/B through the router's final stage (`power_copper=True`) on the 99-board set with cp1/cpk, and a look at the aifryz +BATT term.
+- 2026-11-02 smoke: every board's physics total fell and DRC was never worse; ten boards, one routed attempt each, model-measured physics (no lab measurement), and the router never saw the copper.
+- Finish as a whole (tails, taut, power copper; 213 boards, 2026-11-11): copper loss and rail drop 0.65× the arm without it → [report](../../../bench/results/2026-11-11-route-finish-ab.md). No run separates power copper from the other parts on that set.
+- Not looked at: the aifryz +BATT supply term that got worse.
 
 ## Code
 
