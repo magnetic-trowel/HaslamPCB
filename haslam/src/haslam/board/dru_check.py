@@ -40,10 +40,8 @@ from haslam import proc
 RANGE = "range"            # (min v) (opt v) (max v)
 FORMS = {"via_dangling": "none", "bridged_mask": "none", "disallow": "disallow",
          "zone_connection": "zone_connection", "min_resolved_spokes": "int", "assertion": "string"}
-UNITLESS = {"via_count", "min_resolved_spokes"}
-TIME_OK = {"length", "skew"}
-ANGLE = {"track_angle"}
 UNITS = {"mm", "mil", "in", "deg", "ps", "fs"}
+DIMENSION = {None: "a bare number", "ps": "time", "fs": "time", "deg": "angle"}     # the other units: length
 REPLACEMENTS = {"insidearea": "enclosedByArea/intersectsArea", "insidecourtyard": "intersectsCourtyard",
                 "insidefrontcourtyard": "intersectsFrontCourtyard",
                 "insidebackcourtyard": "intersectsBackCourtyard", "memberof": "memberOfGroup"}
@@ -57,7 +55,14 @@ SEVERITIES: set = set()
 FUNCTIONS: set = set()
 DEPRECATED_FUNCTIONS: dict = {}
 MASTER_ONLY_FUNCTIONS: set = set()
+NEEDS_ARGUMENT: set = set()
 PROPERTIES: set = set()
+AB_PROPERTIES: set = set()  # only on A. and B., not AB. or L.
+UNITLESS: set = set()       # constraints whose values take no unit
+IMPLIED_DEGREES: set = set()   # constraints whose bare values are degrees
+TIME_OK: set = set()        # constraints that take ps and fs
+LONE_NUMBER_NEEDS_UNIT = True   # an expression's only number needs a unit
+ASSERTION_ERRORS_REJECT = False  # a broken expression in an assertion rejects the file, as one in a condition does
 BOARD_LAYERS: set = set()   # a board's own layer names (user names such as "L1_TOP.Cu"), see board_layers()
 
 
@@ -75,6 +80,8 @@ def use_vocab(label: str | None = None) -> str:
     """Load the vocabulary for `label` (e.g. '10.0'); default: the newest release label."""
     global VOCAB_LABEL, CONSTRAINTS, DEPRECATED_CONSTRAINTS, MASTER_ONLY_CONSTRAINTS, DISALLOW_ITEMS
     global ZONE_CONNECTIONS, SEVERITIES, FUNCTIONS, DEPRECATED_FUNCTIONS, MASTER_ONLY_FUNCTIONS, PROPERTIES
+    global AB_PROPERTIES, UNITLESS, IMPLIED_DEGREES, TIME_OK, LONE_NUMBER_NEEDS_UNIT, NEEDS_ARGUMENT
+    global ASSERTION_ERRORS_REJECT
     from haslam.board import dru_vocab
     have = dru_vocab.labels()
     releases = sorted((l for l in have if re.fullmatch(r"\d+\.\d+", l)), key=lambda l: tuple(map(int, l.split("."))))
@@ -89,7 +96,12 @@ def use_vocab(label: str | None = None) -> str:
     FUNCTIONS = {f.lower() for f in v["functions"]}
     DEPRECATED_FUNCTIONS = {f.lower(): REPLACEMENTS.get(f.lower(), "a current function")
                             for f in v["deprecated_functions"]}
-    PROPERTIES = {p.lower() for p in v["properties"]}
+    NEEDS_ARGUMENT = {f.lower() for f, args in v["function_args"].items() if args != "()"}
+    PROPERTIES = {p.lower() for p in (*v["properties"], *v["property_aliases"])}
+    AB_PROPERTIES = {p.lower() for p in v["ab_properties"]}
+    UNITLESS, IMPLIED_DEGREES = set(v["unitless_constraints"]), set(v["implied_degree_constraints"])
+    TIME_OK, LONE_NUMBER_NEEDS_UNIT = set(v["time_constraints"]), v["lone_number_needs_unit"]
+    ASSERTION_ERRORS_REJECT = v["assertion_errors_reject"]
     MASTER_ONLY_CONSTRAINTS, MASTER_ONLY_FUNCTIONS = set(), set()
     if "master" in have and label != "master":
         m = dru_vocab.load("master")
@@ -117,7 +129,7 @@ _LAYER = re.compile(r"(F|B)\.(Cu|Adhes|Adhesive|Paste|SilkS|Silkscreen|Mask|CrtY
                     r"|In([1-9]|[12][0-9]|30)\.Cu|Dwgs\.User|Cmts\.User|Eco[12]\.User"
                     r"|User\.(Drawings|Comments|Eco[12]|[1-9][0-9]?)|Edge\.Cuts|Margin|outer|inner"
                     r"|[?*]\.(Cu|Adhes|Adhesive|Paste|SilkS|Silkscreen|Mask|CrtYd|Courtyard|Fab)")
-_VALUE = re.compile(r"^(-?(?:\d+\.?\d*|\.\d+))(mm|mil|in|deg|ps|fs)?$")
+_VALUE = re.compile(r"^([-+]?\d+(?:[.,]\d*)?)( ?)(mm|mil|in|deg|ps|fs)?$")
 
 
 @dataclass
@@ -231,23 +243,36 @@ def _head(node) -> str:
 
 
 # ---------------------------------------------------------------- condition expressions
-_TOK = re.compile(r"\s*(?:(?P<str>'(?:[^'\\]|\\.)*')|(?P<num>\d+\.?\d*(?:mm|mil|in|deg|ps|fs)?)"
+_TOK = re.compile(r"\s*(?:(?P<str>'(?:[^'\\]|\\.)*')|(?P<num>\d+(?:[.,]\d*)?(?:\s*(?:mm|mil|in|deg|ps|fs)(?![A-Za-z0-9]))?)"
                   r"|(?P<id>[A-Za-z_][A-Za-z_0-9.]*)|(?P<op>&&|\|\||==|!=|>=|<=|[<>!+\-*/(),])"
                   r"|(?P<bad>\S))")
 
 
-def _check_expr(expr: str, where: tuple, rule: str, issues: list):
-    line, col = where
-    if not expr.strip():
-        return
-    if '"' in expr:
-        issues.append(Issue(line, col, "error", "double quote inside a condition; quote strings "
-                                                "with single quotes: A.NetName == '/USB_DP'", rule))
-    if "${" in expr:
-        issues.append(Issue(line, col, "warning", "${...} is substituted before parsing; an undefined "
-                                                  "or object-dependent variable (e.g. ${LAYER}) rejects the file", rule))
-    toks = []
-    pos = 0
+_BINARY = {"&&", "||", "==", "!=", ">=", "<=", "<", ">", "+", "-", "*", "/"}
+
+
+def _unit(num: str) -> str | None:
+    """The unit of a number token."""
+    m = re.search(r"[a-z]+$", num)
+    return m.group() if m else None
+
+
+def _lone_bare_number(toks: list) -> str | None:
+    """KiCad's compiler counts the numbers of an expression, function arguments included, and rejects it when there
+    is exactly one and it has no unit, whatever it is compared with (libeval_compiler.cpp generateUCode:
+    `numericValueCount == 1`). A minus sign without a left-hand side is 0 - x: a second number."""
+    nums = [t for k, t in toks if k == "num"]
+    if len(nums) != 1 or _unit(nums[0]):
+        return None
+    for (_, prev), (_, t) in zip([("op", "(")] + toks, toks):
+        if t == "-" and (prev in _BINARY or prev in ("(", ",", "-", "!")):
+            return None
+    return nums[0]
+
+
+def _tokens(expr: str) -> list:
+    """(kind, text) tokens of an expression, up to an unterminated string."""
+    toks, pos = [], 0
     while pos < len(expr):
         m = _TOK.match(expr, pos)
         if not m or m.end() == pos:
@@ -257,6 +282,21 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list):
         toks.append((kind, m.group(kind)))
         if kind == "bad" and m.group(kind) == "'":
             break  # unterminated string: the rest is its contents
+    return toks
+
+
+def _check_expr(expr: str, where: tuple, rule: str, issues: list, value_of: str = ""):
+    """`value_of`: the expression is the (min/opt/max) value of this constraint, not a condition."""
+    line, col = where
+    if not expr.strip():
+        return
+    if '"' in expr:
+        issues.append(Issue(line, col, "error", "double quote inside a condition; quote strings "
+                                                "with single quotes: A.NetName == '/USB_DP'", rule))
+    if "${" in expr:
+        issues.append(Issue(line, col, "warning", "${...} is substituted before parsing; an undefined "
+                                                  "or object-dependent variable (e.g. ${LAYER}) rejects the file", rule))
+    toks = _tokens(expr)
     depth = 0
     for k, t in toks:
         if k == "bad":
@@ -292,8 +332,9 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list):
             continue
         parts = t.split(".")
         if len(parts) == 1:
-            issues.append(Issue(line, col, "warning", f"bare name '{t}': KiCad loads it, but write A.{t}/B.{t} "
-                                                      f"or quote it as a string unless you know it resolves", rule))
+            if t not in ("A", "B", "AB", "L"):
+                issues.append(Issue(line, col, "error", f"bare name '{t}': KiCad rejects it (Unrecognized item); write "
+                                                        f"A.{t}/B.{t}, or quote it as a string", rule))
             continue
         obj, name = parts[0], ".".join(parts[1:])
         if len(parts) > 2 and obj in ("A", "B", "AB"):
@@ -301,7 +342,7 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list):
                                                     f"properties (footprint properties such as Reference are "
                                                     f"inherited: write A.{parts[-1]} or A.memberOfFootprint('J1'))", rule))
             continue
-        if obj not in ("A", "B", "AB"):
+        if obj not in ("A", "B", "AB", "L"):
             issues.append(Issue(line, col, "error", f"'{obj}.' is not an object; use A., B. or AB.", rule))
             continue
         is_call = idx + 1 < len(toks) and toks[idx + 1][1] == "("
@@ -317,9 +358,14 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list):
                 close = [f for f in FUNCTIONS if f[:5] == nl[:5]]
                 hint = f"; did you mean {close[0]}()?" if close else ""
                 issues.append(Issue(line, col, "error", f"unknown function {name}(){hint}", rule))
+            elif nl in NEEDS_ARGUMENT and toks[idx + 2:idx + 3] == [("op", ")")]:
+                issues.append(Issue(line, col, "error", f"{name}() needs an argument; KiCad rejects the file "
+                                                        f"without one", rule))
             elif obj == "AB" and nl != "iscoupleddiffpair":
                 issues.append(Issue(line, col, "warning", f"AB.{name}(): only isCoupledDiffPair() "
                                                           f"is a pair function", rule))
+        elif obj in ("AB", "L") and nl in AB_PROPERTIES:
+            issues.append(Issue(line, col, "error", f"'{t}': {name} is a property of A or B, not of {obj}", rule))
         elif nl not in PROPERTIES and difflib.get_close_matches(nl, PROPERTIES, 1, 0.8):
             near = difflib.get_close_matches(nl, PROPERTIES, 1, 0.8)[0]
             issues.append(Issue(line, col, "error", f"unknown property '{name}'; did you mean '{near}'? "
@@ -330,10 +376,25 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list):
             issues.append(Issue(line, col, "error", f"'{name}' is not among the {len(PROPERTIES)} properties "
                                                     f"KiCad {VOCAB_LABEL} accepts{hint}; KiCad rejects the "
                                                     f"whole file", rule))
+    if value_of in UNITLESS:
+        united = next((t for k, t in toks if k == "num" and _unit(t)), None)
+        if united:
+            issues.append(Issue(line, col, "error", f"{value_of} takes a bare "
+                                f"{'number of degrees' if value_of == 'track_angle' else 'count'} in KiCad "
+                                f"{VOCAB_LABEL}, not '{united}'", rule))
+    elif LONE_NUMBER_NEEDS_UNIT and value_of not in IMPLIED_DEGREES:
+        bare = _lone_bare_number(toks)
+        if bare and value_of:
+            issues.append(Issue(line, col, "error", f"'{expr}' has no unit; KiCad rejects a bare number here "
+                                                    f"(write e.g. {bare}mm)", rule))
+        elif bare:
+            issues.append(Issue(line, col, "error",
+                                f"'{bare}' has no unit; KiCad rejects a condition whose only number is bare: write "
+                                f"{bare}mm for a length, {bare}deg for an angle, A.Locked or !A.Locked for a yes/no "
+                                f"property, '{bare}' in quotes for text", rule))
     if toks and toks[-1] == ("bad", "'"):
         return  # unterminated string: structure checks would only repeat that warning
     # operand/operator alternation: catches dangling or doubled operators and missing ones
-    BIN = {"&&", "||", "==", "!=", ">=", "<=", "<", ">", "+", "*", "/"}
     want_operand, prev = True, None
     for k, t in toks:
         if k == "bad":
@@ -349,9 +410,9 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list):
         elif t in ("!",):
             if not want_operand:
                 issues.append(Issue(line, col, "error", "'!' after an operand; did you mean '!='?", rule))
-        elif t == "-":
+        elif t == "-" or (t == "+" and want_operand):
             want_operand = True
-        elif t in BIN:
+        elif t in _BINARY - {"-"}:
             if want_operand:
                 issues.append(Issue(line, col, "error", f"operator {t!r} has no left-hand side", rule))
             want_operand = True
@@ -381,36 +442,50 @@ def _check_expr(expr: str, where: tuple, rule: str, issues: list):
 
 
 # ---------------------------------------------------------------- rule structure
-def _value(atom, ctype, rule, issues):
-    if not isinstance(atom, Atom):
-        issues.append(Issue(atom.line, atom.col, "error", "expected a value, found a list", rule))
-        return
-    m = _VALUE.match(atom.text)
-    if not m and re.fullmatch(r"-?\d+,\d+(mm|mil|in|deg|ps|fs)?", atom.text):
-        issues.append(Issue(atom.line, atom.col, "warning", f"decimal comma in '{atom.text}'; KiCad loads the "
-                                                            f"file but the value it reads is unverified: use '.'", rule))
-        return
-    if not m:
-        u = re.sub(r"^-?[\d.]+", "", atom.text)
-        msg = (f"unit '{u}' not accepted; use one of {', '.join(sorted(UNITS))}" if u and u != atom.text
-               else f"'{atom.text}' is not a number with a unit (e.g. 0.2mm)")
-        issues.append(Issue(atom.line, atom.col, "error", msg, rule))
-        return
-    unit = m.group(2)
-    if ctype in UNITLESS:
-        if unit:
-            issues.append(Issue(atom.line, atom.col, "error", f"{ctype} takes a bare count, not '{atom.text}'", rule))
-        return
-    if unit is None:
-        issues.append(Issue(atom.line, atom.col, "error",
-                            f"'{atom.text}' has no unit; KiCad rejects bare numbers here (write e.g. {atom.text}mm)", rule))
-    elif unit in ("ps", "fs") and ctype not in TIME_OK:
-        issues.append(Issue(atom.line, atom.col, "error", f"time unit '{unit}' only allowed in length and skew", rule))
-    elif unit == "deg" and ctype not in ANGLE:
-        issues.append(Issue(atom.line, atom.col, "error", f"'deg' is only for track_angle", rule))
-    elif ctype in ANGLE and unit != "deg":
-        issues.append(Issue(atom.line, atom.col, "error", "track_angle values take 'deg'", rule))
-    return unit
+def _flat(items: list) -> str:
+    """The text of a value's atoms and lists, one space between tokens (as KiCad's parseExpression joins them)."""
+    return " ".join(x.text if isinstance(x, Atom) else f"( {_flat(x.items)} )" for x in items)
+
+
+def _value(node: Node, ctype: str, rule: str, issues: list) -> tuple | None:
+    """Check the value of a (min ...), (opt ...) or (max ...): (number or None for an expression, unit), or None
+    when KiCad rejects it."""
+    h, text = node.items[0].text, _flat(node.items[1:])
+
+    def add(severity, message):
+        issues.append(Issue(node.line, node.col, severity, message, rule))
+    if not text.strip():
+        return add("error", f"({h} ...) takes one value with its unit attached, e.g. ({h} 0.2mm)")
+    n = len(issues)
+    m = _VALUE.match(text)
+    odd = re.fullmatch(r"[-+]?[\d.]+ ?([A-Za-z\"]+)", text)
+    if re.match(r"[-+]?\.\d", text):
+        add("error", f"'{text}': KiCad needs a digit before the point (0{text.lstrip('+-')})")
+    elif odd and odd.group(1) not in UNITS:
+        add("error", f"unit '{odd.group(1)}' not accepted; use one of {', '.join(sorted(UNITS))}")
+    else:
+        _check_expr(text, (node.line, node.col), rule, issues, value_of=ctype)
+    if any(i.severity == "error" for i in issues[n:]):
+        return None
+    if m:
+        num, unit = float(m.group(1).replace(",", ".")), m.group(3)
+        if "," in text:
+            add("warning", f"decimal comma in '{text}'; KiCad loads the file but the value it reads is "
+                           f"unverified: use '.'")
+        if m.group(2):
+            add("warning", f"write the unit attached: ({h} {m.group(1)}{unit})")
+    else:
+        units = [_unit(t) for k, t in _tokens(text) if k == "num"]
+        num, unit = None, next((u for u in reversed(units) if u), None)
+        add("warning", f"'{text}' is an expression: KiCad evaluates it, haslam's rule readers do not; write the result")
+    if unit in ("ps", "fs") and ctype not in TIME_OK:
+        add("error", f"time unit '{unit}' only allowed in {', '.join(sorted(TIME_OK))}")
+        return None
+    angle = ctype in IMPLIED_DEGREES
+    if unit == "deg" and not angle or angle and unit not in ("deg", None):
+        add("warning", f"'{text}': KiCad loads the file but reads the number in the wrong unit; "
+                       f"{ctype} takes {'degrees' if angle else 'a length'}")
+    return num, unit
 
 
 def _check_constraint(node: Node, rule: str, issues: list) -> str:
@@ -434,28 +509,25 @@ def _check_constraint(node: Node, rule: str, issues: list) -> str:
         issues.append(Issue(it[1].line, it[1].col, "error", f"unknown constraint '{ctype}'{hint}", rule))
         return ctype
     args = it[2:]
-    if form == RANGE:
-        seen, vals = set(), {}
+    if form == "none" and args:
+        issues.append(Issue(node.line, node.col, "warning", f"{ctype} takes no value; KiCad loads one and ignores it",
+                            rule))
+    if form == RANGE or form == "none" and args:
+        seen, vals, last_kind = set(), {}, None
         for a in args:
             h = _head(a)
             if h in ("min", "opt", "max"):
                 if h in seen:
                     issues.append(Issue(a.line, a.col, "warning", f"repeated ({h} ...); KiCad loads it, keep one", rule))
                 seen.add(h)
-                if (len(a.items) == 3 and all(isinstance(x, Atom) for x in a.items[1:])
-                        and a.items[2].text in UNITS):
-                    issues.append(Issue(a.line, a.col, "warning",
-                                        f"write the unit attached: ({h} {a.items[1].text}{a.items[2].text})", rule))
-                    a = Node([a.items[0], Atom(a.items[1].text + a.items[2].text, False, a.line, a.col)],
-                             a.line, a.col)
-                elif len(a.items) != 2:
-                    issues.append(Issue(a.line, a.col, "error",
-                                        f"({h} ...) takes one value with its unit attached, e.g. ({h} 0.2mm)", rule))
+                got = _value(a, ctype, rule, issues)
+                if got is None:
                     continue
-                _value(a.items[1], ctype, rule, issues)
-                m = _VALUE.match(a.items[1].text) if isinstance(a.items[1], Atom) else None
-                if m:
-                    vals[h] = (float(m.group(1)), m.group(2))
+                kind = DIMENSION.get(got[1], "length")
+                if last_kind not in (None, kind):
+                    issues.append(Issue(a.line, a.col, "error", f"{last_kind} and {kind} mixed in one constraint; "
+                                                                f"KiCad rejects mixed units", rule))
+                vals[h], last_kind = got, kind
             elif h == "within_diff_pairs" and ctype == "skew":
                 if len(a.items) != 1:
                     issues.append(Issue(a.line, a.col, "error", "(within_diff_pairs) takes no arguments", rule))
@@ -466,14 +538,13 @@ def _check_constraint(node: Node, rule: str, issues: list) -> str:
         if not seen:
             issues.append(Issue(node.line, node.col, "warning", f"{ctype} has no (min/opt/max); KiCad loads it "
                                                                 f"(useful only with a severity such as ignore)", rule))
-        if "min" in vals and "max" in vals and vals["min"][1] == vals["max"][1] and vals["min"][0] > vals["max"][0]:
+        if ("min" in vals and "max" in vals and vals["min"][1] == vals["max"][1]
+                and None not in (vals["min"][0], vals["max"][0]) and vals["min"][0] > vals["max"][0]):
             issues.append(Issue(node.line, node.col, "warning", "min is larger than max", rule))
-    elif form == "none":
-        if args:
-            issues.append(Issue(node.line, node.col, "error", f"{ctype} takes no arguments", rule))
     elif form == "disallow":
         if not args:
-            issues.append(Issue(node.line, node.col, "error", "disallow needs item types", rule))
+            issues.append(Issue(node.line, node.col, "warning", "disallow without item types: KiCad loads it and "
+                                                                "it forbids nothing", rule))
         for a in args:
             if not isinstance(a, Atom) or a.text not in DISALLOW_ITEMS:
                 bad = a.text if isinstance(a, Atom) else "(...)"
@@ -484,13 +555,26 @@ def _check_constraint(node: Node, rule: str, issues: list) -> str:
             issues.append(Issue(node.line, node.col, "error", "zone_connection takes one of solid, "
                                                               "thermal_reliefs, none", rule))
     elif form == "int":
-        if len(args) != 1 or not isinstance(args[0], Atom) or not re.fullmatch(r"[0-4]", args[0].text):
+        if (len(args) != 1 or not isinstance(args[0], Atom) or args[0].quoted
+                or not re.fullmatch(r"[-+]?\d+(\.\d*)?", args[0].text)):
             issues.append(Issue(node.line, node.col, "error", f"{ctype} takes a bare integer 0-4", rule))
+        elif not re.fullmatch(r"[0-4]", args[0].text):
+            issues.append(Issue(node.line, node.col, "warning", f"{ctype} {args[0].text}: KiCad loads it, but a "
+                                                                f"relief has 0-4 spokes", rule))
     elif form == "string":
-        if len(args) != 1 or not isinstance(args[0], Atom) or not args[0].quoted:
+        if len(args) != 1 or not isinstance(args[0], Atom):
             issues.append(Issue(node.line, node.col, "error", "assertion takes one quoted expression", rule))
         else:
-            _check_expr(args[0].text, (args[0].line, args[0].col), rule, issues)
+            found: list = []
+            _check_expr(args[0].text, (args[0].line, args[0].col), rule, found)
+            for i in found:
+                # a lone bare number in an assertion loads in every version measured (10.0.7, 11.0.0-rc1)
+                if i.severity == "error" and (not ASSERTION_ERRORS_REJECT or "whose only number is bare" in i.message):
+                    i.severity = "warning"
+                    i.message += " [in an assertion KiCad loads the file, but the assertion cannot work]"
+            issues += found
+            if not args[0].quoted:
+                issues.append(Issue(node.line, node.col, "warning", "quote the assertion's expression", rule))
     return ctype
 
 

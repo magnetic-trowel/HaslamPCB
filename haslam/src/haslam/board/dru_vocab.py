@@ -9,10 +9,12 @@ verified against a running KiCad; haslam.board.dru_check reads it.
 
 Sources read (relative to a KiCad checkout):
     pcbnew/drc/drc_rule_parser.cpp   constraint types, deprecated aliases, disallow items,
-                                     zone connections, severities, layer keywords
+                                     zone connections, severities, layer keywords, which
+                                     constraints take bare numbers, implied degrees or times
     pcbnew/pcbexpr_functions.cpp     condition functions (RegisterFunc), deprecated ones
     pcbnew/**, common/** *.cpp       properties (PROPERTY<...>( _HKI( "Name" ) ))
-    pcbnew/pcbexpr_evaluator.cpp     fast-path properties, accepted-units message
+    pcbnew/pcbexpr_evaluator.cpp     fast-path properties, renamed ones, accepted-units message
+    common/libeval_compiler/*.cpp    the check that an expression's only number has a unit
 
 --verify asks the installed kicad-cli about every function and property (one probe each,
 haslam.board.dru_check.kicad_check) and keeps only those KiCad accepts; candidates it rejects
@@ -41,11 +43,25 @@ def _cases(block: str) -> list[str]:
     return re.findall(r"case\s+T_(\w+)\s*:", block)
 
 
+def _flagged(parser: str, name: str, types: dict) -> list[str]:
+    """The constraints for which the parser's bool `name` ("unitless", "allowsTimeDomain") is true: the
+    `c.m_Type == X_CONSTRAINT` terms of its assignment, and those of the other bools it is made of."""
+    m = re.search(rf"\b{name} = ([^;]*c\.m_Type ==[^;]*);", parser)
+    if not m:
+        return []
+    enums = set(re.findall(r"c\.m_Type == (\w+)", m.group(1)))
+    out = {t for t, e in types.items() if e in enums}
+    for other in re.findall(r"(?<![\w.])([a-z]\w*)(?=\s*(?:\|\||$))", re.sub(r"c\.m_Type == \w+", "", m.group(1))):
+        out.update(_flagged(parser, other, types))
+    return sorted(out)
+
+
 def extract(src: Path) -> dict:
     """Vocabulary from a KiCad source checkout (no KiCad needed)."""
     src = Path(src)
     p = _read(src, "pcbnew/drc/drc_rule_parser.cpp")
-    constraints = re.findall(r"case\s+T_(\w+)\s*:\s*c\.m_Type\s*=", p)
+    types = dict(re.findall(r"case\s+T_(\w+)\s*:\s*c\.m_Type\s*=\s*(\w+)", p))
+    constraints = list(types)
     deprecated = dict(re.findall(r'reportDeprecation\(\s*wxT\(\s*"(\w+)"\s*\)\s*,\s*wxT\(\s*"(\w+)"\s*\)', p))
     dis = p[p.index("DISALLOW_CONSTRAINT )"):]
     disallow = [t for t in _cases(dis[:dis.index("T_EOF")]) if t != "EOF"]
@@ -65,6 +81,8 @@ def extract(src: Path) -> dict:
             props.update(re.findall(r'PROPERTY(?:_ENUM)?\s*<[^;]*?>\s*\(\s*(?:_HKI|wxT)\(\s*"([^"]+)"', s, re.S))
     e = _read(src, "pcbnew/pcbexpr_evaluator.cpp")
     fast = re.findall(r'aField\.CmpNoCase\(\s*wxT\(\s*"(\w+)"\s*\)\s*\)', e)
+    aliases = re.findall(r'field\.CmpNoCase\(\s*wxT\(\s*"([^"]+)"\s*\)\s*\)\s*\)\s*field = wxT\(\s*"([^"]+)"', e)
+    compiler = _read(src, "common/libeval_compiler/libeval_compiler.cpp")
     units = re.search(r'return _\(\s*"must be ([^"]+)"\s*\)', e)
     return {
         "constraints": sorted(set(constraints)),
@@ -77,7 +95,14 @@ def extract(src: Path) -> dict:
         "deprecated_functions": sorted(set(dep_funcs)),
         "function_args": dict(sorted(sigs.items())),
         "properties": sorted({x.replace(" ", "_") for x in props} | set(fast)),
+        "ab_properties": sorted(set(fast)),
+        "property_aliases": {a.replace(" ", "_"): b.replace(" ", "_") for a, b in sorted(aliases)},
         "units_message": units.group(1) if units else "",
+        "unitless_constraints": _flagged(p, "unitless", types),
+        "implied_degree_constraints": _flagged(p, "impliedDegrees", types),
+        "time_constraints": _flagged(p, "allowsTimeDomain", types),
+        "lone_number_needs_unit": bool(re.search(r"missingUnitsMsg\.IsEmpty\(\) && numericValueCount == 1\b", compiler)),
+        "assertion_errors_reject": bool(re.search(r"if\(\s*!c\.m_Test->Compile\(", p)),
     }
 
 

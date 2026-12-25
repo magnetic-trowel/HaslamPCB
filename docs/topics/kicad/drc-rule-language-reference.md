@@ -14,8 +14,8 @@ Keys: dru-check, dru_vocab, silent rejection, sentinel rule, #25848, 91358c2230,
 - **Properties rejected by 10.0.7 although registered or documented:** `Value` (use `A.getField('Value')`), `Priority`, `Minimum_Island_Area`, `Angle`, colour properties, and any hyphenated name (`-` parses as minus) [C]. Verified list: `haslam/src/haslam/board/dru_vocab/10.0.json`.
 
 ## Keeping the checker in sync with KiCad
-- Vocabulary per KiCad version: `haslam/src/haslam/board/dru_vocab/<major.minor>.json` (constraints, functions, properties, disallow items, severities, units), generated from KiCad's source by `python -m haslam.board.dru_vocab` and verified against the installed `kicad-cli`; `master.json` (source only) gives the "only in master" messages. Argument forms stay hand-written in `dru_check.FORMS`.
-- On a KiCad bump: `pytest haslam/tests/test_board_dru_check.py`. Drift tests fail when the installed version has no vocabulary, when any of the ~55 measured cases changes verdict, or when a listed function/property stops loading.
+- Vocabulary per KiCad version: `haslam/src/haslam/board/dru_vocab/<major.minor>.json` (constraints, functions, properties, disallow items, severities, units; which constraints take bare numbers, implied degrees or times; whether an expression's only number needs a unit), generated from KiCad's source by `python -m haslam.board.dru_vocab` and verified against the installed `kicad-cli`; `master.json` (source only) gives the "only in master" messages. Argument forms stay hand-written in `dru_check.FORMS`.
+- On a KiCad bump: `pytest haslam/tests/test_board_dru_check.py`. Drift tests fail when the installed version has no vocabulary, when any of the ~100 measured cases changes verdict, or when a listed function/property stops loading.
 - Then: `python -m haslam.board.dru_vocab fetch <tag>`; `... diff <src> <major.minor>` (exit 1 lists added/removed names; e.g. 10.0.8 adds four dimension properties); `... sync <src> <major.minor> --verify`; update this doc's measured lists and `MEASURED_ON` in the test.
 
 ## Grammar and evaluation
