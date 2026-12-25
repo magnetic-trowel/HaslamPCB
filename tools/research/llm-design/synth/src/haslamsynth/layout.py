@@ -262,13 +262,15 @@ def _escape_room(a, b, w):
 
 
 def pitch_of(pads):
-    """Smallest centre distance between two SMD pads of a footprint (inf if fewer than two)."""
+    """Smallest centre distance between two SMD pads of a footprint (inf if fewer than two). Pads at one place (a USB-C
+    receptacle's joined A1/B12) are one land, not a pitch of 0."""
     smd = [p for p in pads if p.smd]
     best = math.inf
     for i, a in enumerate(smd):
         for b in smd[i + 1:]:
             if a.number != b.number:
-                best = min(best, math.hypot(a.x - b.x, a.y - b.y))
+                d = math.hypot(a.x - b.x, a.y - b.y)
+                best = min(best, d) if d > 1e-6 else best
     return best
 
 

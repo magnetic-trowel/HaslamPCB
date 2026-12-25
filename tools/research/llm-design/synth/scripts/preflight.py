@@ -156,7 +156,8 @@ def check_drc(board):
             bad.append(f"{v['type']}: {'; '.join(it.get('description', '')[:60] for it in v['items'])}")
     rec("board.fixed", "PASS" if not bad else "FAIL",
         f"{len(bad)} DRC errors among locked parts and the edge" + (": " + " | ".join(bad[:4]) if bad else ""),
-        "move the fixed parts in board.json (edge clearance, courtyards, keepouts)")
+        "correct the position, side or rotation (the way it faces) of the parts named, where the design fixes them: "
+        "d.place.fixed in design.py, or its hand-written board.json")
 
 
 def check_stackup(board):
@@ -277,7 +278,7 @@ def probe(board):
         status, msg = relations_verdict(rel, _load(board.with_suffix(".haslam_intent.json")), side)
         rec("probe.place", status, f"placed in {elapsed:.1f} s (60 s requested)" + (f"; {msg}" if msg else ""),
             "a relation that restates a requirement and stays unmet in a 60 s probe needs room or a different "
-            "relation: read the conflicts above, then `haslam place` for longer (S6b smoke) before the campaign")
+            "relation: " + ("read the conflicts above, then " if rel and _ids(rel, "conflicts") else "") + "`haslam place` for longer (S6b smoke) before the campaign")
         total = open_connections(placed)
         t0 = time.monotonic()
         r = run([sys.executable, "-m", "haslam.route.cli", "route", str(placed), str(routed), "--time", "120"],

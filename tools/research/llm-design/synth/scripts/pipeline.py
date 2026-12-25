@@ -86,6 +86,11 @@ class Ctx:
 
 
 def sh(cmd, log=None, env=None, cwd=None):
+    if os.sep in str(cmd[0]) and not Path(cmd[0]).exists():           # a fresh clone: no venv yet
+        txt = f"{cmd[0]} is not there: run bench/scripts/setup.sh --all\n"
+        if log:
+            Path(log).write_text(txt)
+        return 127, txt
     with (open(log, "w") if log else open(os.devnull, "w")) as f:
         r = subprocess.run(cmd, stdout=f if log else subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                            env=env or os.environ, cwd=cwd or REPO)
@@ -209,8 +214,19 @@ def st_size(c, a):
                     not_size=bool(done) and done[-1].get("class", "") == "width")
 
 
-def _seed_runs(c):
+def _seed_dirs(c):
     return sorted(p for p in (c.work / "layout").glob("s*") if (p / "eval").exists())
+
+
+def _seed_runs(c):
+    """The seeds that ran to their end: layout.sh removes RESULT at its start and writes it last (OK or FAILED). Its
+    eval/ exists from the start: a seed still running counted as routed ('PASS 3/3 seeds, 1 passing', F7 audit)."""
+    return [p for p in _seed_dirs(c) if (p / "RESULT").exists()]
+
+
+def _next_seed(c):
+    """One past the highest seed folder, a running one included."""
+    return max([int(r.name[1:]) for r in _seed_dirs(c) if r.name[1:].isdigit()] + [0]) + 1
 
 
 def _gates(run):
@@ -223,12 +239,13 @@ def st_layout(c, a):
     if not c.gate_ok("board") or c.status["board"].get("outline") != list(outline(c)):
         return c.record("layout", False, "board stage is stale for the chosen outline: run `board` (and `preflight`) again")
     if not a.collect:                                   # --collect: only re-judge the seeds already routed
-        seed = a.seed or (len(_seed_runs(c)) + 1)
+        seed = a.seed or _next_seed(c)
         run = c.work / "layout" / f"s{seed}"
         env = dict(os.environ, HASLAM_EVAL="0", **({"HASLAM_TIME": str(a.time)} if a.time else {}))
         sh(["bash", str(HERE / "layout.sh"), str(c.out / f"{c.slug}.kicad_pcb"), str(run), str(seed)],
            c.work / f"layout-s{seed}.log", env=env)
     runs = _seed_runs(c)
+    unfinished = [r.name for r in _seed_dirs(c) if r not in runs]
     res = {r.name: {k: v[1] for k, v in _gates(r).items()} for r in runs}
     passing = [r for r in runs if all(ok for ok, _ in _gates(r).values())]
     best = passing[0] if passing else None          # the physics stage evaluates every passing seed and picks
@@ -237,6 +254,7 @@ def st_layout(c, a):
     if hint:
         print(f"  {hint}")
     return c.record("layout", ok, f"{len(runs)}/{SEEDS} seeds, {len(passing)} passing DRC and width"
+                    + (f"; not counted, still running or stopped: {', '.join(unfinished)}" if unfinished else "")
                     + ("" if len(runs) >= SEEDS else f": run `layout` {SEEDS - len(runs)} more time(s)")
                     + (f"; {hint}" if hint else ""),
                     seeds=res, best=str(best) if best else None, passing=[str(r) for r in passing], shrink_hint=hint)
@@ -730,9 +748,15 @@ def st_review(c, a):
     return c.record("review", ok, detail)
 
 
+def blocking_open(rep):
+    """Whether report.md says blocking questions are open (emit/report.py). Before, the stage looked for a phrase the
+    report never writes, so such a question never stopped it."""
+    return re.search(r"^\| Ready for fabrication \| NO \S+ \d+ blocking", rep, re.M) is not None
+
+
 def st_fab(c, a):
     rep = (c.out / "report.md").read_text() if (c.out / "report.md").exists() else ""
-    blocking = "BLOCKING" in rep and "not ready for fabrication" in rep.lower()
+    blocking = blocking_open(rep)
     best = Path(c.status["physics"]["best"])
     fab = c.work / "fab"
     if fab.exists():
