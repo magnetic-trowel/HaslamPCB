@@ -48,6 +48,7 @@ from pathlib import Path
 
 from haslam.board import pcbnew_io
 from haslam.drc_items import item_nets
+from haslam.proc import publish
 
 from . import constraints, drc, freerouting, specctra, translate
 from .quantize import DSN, fit
@@ -908,7 +909,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
             f"({'kept' if rec['kept'] else 'discarded'})")
         if rec["kept"]:
             hazards += rec.get("hazards") or []
-            shutil.copy2(cand, output_path)
+            publish(cand, output_path)
             best, best_rep, best_dir = s_, rep, rdir / "drc"
             level, fails, region_tries = 0, 0, 0
         else:
@@ -1006,7 +1007,7 @@ def _spokes_round(output_path, input_path, rdir, spokes, fixed, check, no_worse,
         f"{s_['unconnected']} unconnected ({'kept' if kept else 'discarded'})")
     if not kept:
         return None
-    shutil.copy2(cand, output_path)
+    publish(cand, output_path)
     return s_, rep, Path(rdir) / "drc"
 
 
@@ -1075,7 +1076,7 @@ def stitch_pours(input_path, board, rdir, info, plan, opts, deadline, best, best
     if not rec["kept"]:
         return None
     rec["final"] = s_
-    shutil.copy2(cand, board)
+    publish(cand, board)
     return s_, rep, rdir / "drc", uuids
 
 
@@ -1429,7 +1430,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
                 pre_soft = dict(board=wd / "pre_soft.kicad_pcb", best=best, best_rep=best_rep,
                                 fixed=set(fixed) - set(r["added"]))
                 shutil.copy2(output_path, pre_soft["board"])
-            shutil.copy2(cand, output_path)
+            publish(cand, output_path)
             best, best_rep = s_, rep
             rec["final"] = s_
         fails = 0 if rec["kept"] else fails + rip
@@ -1447,7 +1448,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
         log(f"last mile: the final board against the one before the soft tier: {why}"
             f"{'' if ok else '; back to that board, then the last mile without the soft tier'}")
         if not ok:
-            shutil.copy2(pre_soft["board"], output_path)
+            publish(pre_soft["board"], output_path)
             best, best_rep = pre_soft["best"], pre_soft["best_rep"]
             rounds[-1]["final"] = best          # the caller reads the board kept from the rounds
             if best["unconnected"] and left() > LAST_MILE_MIN_S:

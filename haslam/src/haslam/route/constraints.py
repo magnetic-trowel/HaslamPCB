@@ -663,6 +663,14 @@ def via_notice(rep, nets=None):
 
 
 # ----------------------------------------------------------------------------- planning
+def _no_widths(what, e):
+    """Record that `what` failed, so tracks keep their net class's width: the route goes on, the report says so."""
+    from haslam.settings import notice
+    notice("current_widths_unknown", f"{what} failed ({type(e).__name__}: {e})"[:200] + ": the tracks it would have "
+           "widened for their current keep their net class's width", evidence=dict(error=type(e).__name__),
+           severity="warn")
+
+
 def current_widths(board_path, opts, copper):
     """{net: {layer: mm}}: the IPC-2221 width of width_current_margin x each net's DC-plan current (the sum of the
     current the plan injects into the net's pads), outer or inner copper by layer; {} when off or without a plan."""
@@ -674,17 +682,23 @@ def current_widths(board_path, opts, copper):
     from . import power_copper as PC
     try:
         board = load(board_path)
-    except Exception:           # noqa: BLE001 - no board model: class widths as before, never a failed route
+    except Exception as e:      # noqa: BLE001 - no board model: class widths, never a failed route
+        _no_widths("reading the board for the current of its nets", e)
         return {}
     try:
         facts = None
         try:
             from haslam.excite.beliefs import board_facts
             facts = board_facts(PC._operating(board_path), str(board_path))
-        except Exception:       # noqa: BLE001 - no facts: the plan's class priors
+        except Exception as e:  # noqa: BLE001 - no facts: the plan's class priors
+            from haslam.settings import notice
             facts = None
+            notice("operating_facts_unread", f"reading the board's operating facts failed ({type(e).__name__}: {e})"[:200]
+                   + ": track widths rest on class priors for the currents", evidence=dict(error=type(e).__name__),
+                   severity="warn")
         inj = DC.planned_injections(board, facts) or {}
-    except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+    except Exception as e:      # noqa: BLE001 - no plan: class widths, never a failed route
+        _no_widths("the DC plan of the nets' currents", e)
         inj = {}
     stated = (opts or {}).get("stage_feeds")    # held power stages state their nets' currents (haslam.stage.integrate)
     if stated:
@@ -724,13 +738,15 @@ def drop_targets(board_path, opts, copper):
         brief = build(board)
         T = Terms(board, brief, knobs=Knobs(distribution=True, jit='off'))
         tn = rail_targets(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
-    except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+    except Exception as e:      # noqa: BLE001 - no plan: class widths, never a failed route
+        _no_widths("the drop and heat width of the rails", e)
         return {}, {}, []
     try:
         from haslam.physics.distribution import ground_needs
         gnd = {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") == "ground"}
         gn = ground_needs(board, gnd) if gnd else {}
-    except Exception:           # noqa: BLE001 - no DC plan: grounds without a need, as before
+    except Exception as e:      # noqa: BLE001 - no DC plan: grounds without a need
+        _no_widths("the heat width of the grounds", e)
         gn = {}
     cap = PC.DEFAULTS["current_cap"]
     need = {n: min(cap, nd) for n, (_, nd) in tn.items()}
@@ -765,7 +781,8 @@ def role_nets(board_path, opts):
         from haslam.circuit.brief import build
         board = load(board_path)
         brief = build(board)
-    except Exception:           # noqa: BLE001 - no brief: class widths as before
+    except Exception as e:      # noqa: BLE001 - no brief: class widths
+        _no_widths("the circuit brief that names rails, grounds and switch nodes", e)
         return {}
     poured = {}
     if not float(setting("width_role_floor_poured", board_path, opts)):
