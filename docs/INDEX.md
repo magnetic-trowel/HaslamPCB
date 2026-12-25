@@ -1,14 +1,15 @@
 # Docs index
 
 Scope: entry point: lookup, digests, task table, area maps. Not here: facts (linked docs hold them); authoring rules -> [CONVENTIONS.md](CONVENTIONS.md).
-Keys: docs index, entry point, where to start, digests, by task, topic areas, idea inventories, research map, SUBJECTS.md, IDS.md
+Keys: docs index, entry point, where to start, digests, by task, topic areas, idea inventories, research map, SUBJECTS.md, IDS.md, STATE.md, dead ends list
 
 ## How to look things up
 
 1. Term: `grep -i '<term>' docs/SUBJECTS.md`, open the first link (one section).
-2. Idea id (XD113, OP38, N7): `grep -w <id> docs/IDS.md`.
-3. Otherwise read one digest (one linked line per conclusion), then the one section it points to.
-4. Raw evidence: [research notes](../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/), only via a topic doc's `Sources`.
+2. What the code does now (versions, default flow, switches): [STATE](STATE.md), generated from the code. What was tried and dropped: dead ends [2611](research/dead-ends-2611.md), [b](research/dead-ends-2611b.md), [c](research/dead-ends-2611c.md), [d](research/dead-ends-2611d.md), [2612](research/dead-ends-2612.md).
+3. Idea id (XD113, OP38, N7): `grep -w <id> docs/IDS.md`.
+4. Otherwise read one digest (one linked line per conclusion), then the one section it points to.
+5. Raw evidence: [research notes](../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/), only via a topic doc's `Sources`.
 
 Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20PCB%20placement%20and%20routing.md), [physics-first layout](../reports/Physics-first%20PCB%20layout.md).
 

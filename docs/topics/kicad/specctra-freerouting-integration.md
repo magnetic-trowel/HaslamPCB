@@ -6,7 +6,7 @@ Keys: Specctra, DSN, SES, ExportSpecctraDSN, ImportSpecctraSES, SES destructive,
 ## KiCad side (DSN/SES)
 | | 10.0 | master (KiCad 11) |
 |---|---|---|
-| DSN export | GUI `pcbnew.EditorControl.exportSpecctraDSN`, `RunAction`, SWIG `ExportSpecctraDSN(board, path)`; 10.0.6 fixed quoting, duplicate-reference, layer-name bugs | `kicad-cli pcb export specctra` (2026-10-14); IPC `RunBoardJobExportSpecctraDsn` |
+| DSN export (11 writes zones differently: [smoke check](kipy-and-swig-bindings.md#kicad-1100-rc1-smoke-check)) | GUI `pcbnew.EditorControl.exportSpecctraDSN`, `RunAction`, SWIG `ExportSpecctraDSN(board, path)`; 10.0.6 fixed quoting, duplicate-reference, layer-name bugs | `kicad-cli pcb export specctra` (2026-10-14); IPC `RunBoardJobExportSpecctraDsn` |
 | SES import | GUI `importSpecctraSession`, `RunAction`, SWIG `ImportSpecctraSES` | IPC `ImportSpecctraSession` ("Since 11.0") |
 | SES semantics | **Deletes all unlocked tracks, vias and DRC markers; re-adds locked ones; applies the SES placement (moves and flips footprints)**. The 10.0 doc NOTE ("only adds routing; it does not modify footprints") is wrong (corrected, VK) ([pcbnew_importing.adoc](https://gitlab.com/kicad/services/kicad-doc/-/blob/10.0/src/pcbnew/pcbnew_importing.adoc)) | proto comment matches the code |
 | Partial failure | 10.0.0 aborted on an unknown reference ("Reference '%s' not found."). **10.0.7 skips any place, wire or via with an unknown reference, layer or padstack, logs only a warning, reports success**; wires on an unknown net land on net 0 | – |

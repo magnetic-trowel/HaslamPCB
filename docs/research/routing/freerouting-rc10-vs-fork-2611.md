@@ -41,4 +41,4 @@ Did not work: the nightly fails rules 1 and 2 (more opens, fewer clean boards); 
 - haslambench's `freerouting_cmd` picked RC10 by name sort from 2026-11-09; fixed in PR #62 (`HASLAM_FREEROUTING`, else the pin file, else an error; the router binary's sha256 is recorded). An audit found no stored run affected. Set `HASLAM_FREEROUTING` / `HASLAM_BRIDGE_FREEROUTING` explicitly in every recipe.
 
 ## Open questions
-- Whether the 2.6.0 release, at a longer budget (upstream's own benchmark gave 360 min), changes the big-board result.
+- Whether the 2.6.0 release (2026-11-25, after this test; self-reported numbers: [freerouting](../../topics/routing/freerouting.md#nightly-benchmark)), at a longer budget (upstream's own benchmark gave 360 min), changes the big-board result.
