@@ -261,6 +261,10 @@ haslamsynth fp-fetch C580689 --design ../designs/<slug> --name LTC3115_FE20 --ch
 "reverse_polarity", "load_dump", "overvoltage")` require a protector of the matching category on
 that net. `i_max` drives current checks and net-class track widths. A part that carries less than its net's current
 declares `i_through=` (amps, or `{pin: amps}` per winding/pin).
+A differential pair of a known interface (by its net names), or in a class named for an impedance (`netclass="USB_85R"`),
+gets a class `<domain>_DIFF90R` with width and gap from the board's stackup, on boards with a whole inner plane, when that width can leave the pair's pads; `width_mm`,
+`netclass` or `i_max` >= 0.5 A on the net keeps what the design states
+([method](../../../../docs/topics/rules/stackup.md#pair-width-and-gap-from-the-stackup)).
 
 ### Placement relations (`d.place.*`; ordinal magnitudes, never coordinates)
 
@@ -514,6 +518,9 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `haslam_intent.thermal_prior` | warning | a converter controller (a `d.haslam.cell`) with no stated `theta_jb_C_W`: haslam takes a class prior |
 | `haslam_intent.fsw_prior` | warning | a commutation cell with no `f_sw_Hz` on the cell, its controller's facts or haslam's part table: haslam takes a 1 MHz prior |
 | `layout.fab_profile` | error/info | a board `min_track_mm`/`min_clearance_mm` below the fab profile's limit (error); the profile in use (info) |
+| `layout.impedance` | info/warning | a pair's width and gap derived from the stackup (info, with the finished-width tolerance); a stated width that misses the interface's window (warning; the width is kept) |
+| `layout.impedance_unmet` | warning | a pair with a target and no class: no plane, a plane on part of its layer only, no width that meets the target, or one that cannot leave the pair's pads: the reason and the length from which it matters, no width |
+| `layout.impedance_unchecked` | info | haslam is not importable: no width derived |
 | `haslam_intent.invalid` | error | the `<slug>.haslam_intent.json` haslam's own loader rejects, or names that are not in the design |
 | `haslam_intent.relation_infeasible`, `layout.relation` | error/warn/info | a relation for haslam that board.json's fixed parts already break, or that the footprints' courtyards (pad centres, quarter turns, both on one side) or the 0.5 mm copper-to-edge clearance make impossible (error, with the distance to loosen to), or allow only with courtyards touching (warning, above 90 %); relations whose sides are all fixed are dropped from the intent file (info) |
 | `haslam_intent.relation_unused` | warning | a `d.place` relation haslam has no reader for (each with the reason: a physics term, a board rule, `board.json`, no placer term yet) |

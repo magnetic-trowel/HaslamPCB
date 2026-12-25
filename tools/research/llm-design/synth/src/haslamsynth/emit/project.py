@@ -48,7 +48,8 @@ def ipc2221_width_mm(amps, rise_c=10.0, oz=1.0, external=True):
 class NetClasses:
     """Derive one net class per (domain, current bucket); clearance from in-domain voltage."""
 
-    def __init__(self, design, checker=None):
+    def __init__(self, design, checker=None, pairs=None):
+        self.pairs = pairs      # haslamsynth.impedance.Pairs: controlled-impedance pairs get a class of their own
         self.d = design
         self.ck = checker or Checker(design)
         self.classes = {}       # name -> dict
@@ -97,17 +98,37 @@ class NetClasses:
                 if not n.netclass:
                     cls = f"{base}_W{str(n.width_mm).replace('.', 'p')}"
             clr = max(floor, ipc2221b_spacing(worst.get(n, 0), col))
+            geo = self._pair_geometry(n, lambda x: max(floor, ipc2221b_spacing(worst.get(x, 0), col)))
+            if geo:
+                cls, width = f"{base}_DIFF{geo[0]:g}R", geo[1].width
+                if self.classes.get(cls, {}).get("diff_pair_gap", geo[1].gap) != geo[1].gap:      # another clearance
+                    cls += f"_{geo[1].gap:g}".replace(".", "p")
             c = self.classes.setdefault(cls, {"name": cls, "clearance": floor, "track_width": 0.25,
                                               "domain": dom.name if dom else None, "nets": []})
             if clr > c["clearance"] and n in self.worst_with:
                 # the pair behind the class clearance (layout's rules.pin_escape / pad_gap name it: doorman-bus-gw test
                 c["set_by"] = (n, *self.worst_with[n])
             c["clearance"] = max(c["clearance"], clr)
-            if width:
+            if geo:
+                c.update(track_width=width, diff_pair_width=width, diff_pair_gap=geo[1].gap)
+            elif width:
                 c["track_width"] = max(c["track_width"], width)
             c["nets"].append(n)
             self.assign[kicad_net_name(n)] = cls
         return self
+
+    def _pair_geometry(self, n, clearance):
+        """(ohm, Geometry) of a pair's net whose width nobody stated, else None."""
+        if self.pairs is None or n not in self.pairs.targets:
+            return None
+        other = self.pairs.targets[n][0]
+        if any(x.netclass or x.width_mm or (x.i_max or 0) >= 0.5 for x in (n, other)):
+            return None
+        g = self.pairs.geometry(n, max(clearance(n), clearance(other)))
+        return (self.pairs.targets[n][2][0], g) if g.ok else None
+
+    def assign_of(self, net):
+        return self.assign[kicad_net_name(net)]
 
     def project_json(self, template):
         pro = json.loads(json.dumps(template))
@@ -120,7 +141,8 @@ class NetClasses:
                 continue
             classes.append({"name": c["name"], "clearance": c["clearance"], "track_width": c["track_width"],
                             "via_diameter": max(0.6, round(c["track_width"] * 0.8 + 0.3, 2)),
-                            "via_drill": max(0.3, round(c["track_width"] * 0.4, 2)), "priority": i})
+                            "via_drill": max(0.3, round(c["track_width"] * 0.4, 2)), "priority": i,
+                            **{k: c[k] for k in ("diff_pair_width", "diff_pair_gap") if k in c}})
         ns["classes"] = classes
         ns["meta"] = {"version": 4}
         ns["netclass_patterns"] = [{"netclass": cls, "pattern": name}

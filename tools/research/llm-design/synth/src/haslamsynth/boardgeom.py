@@ -153,6 +153,16 @@ def outline_size(polygon):
     return (W, H) if corner and abs(area - W * H) < 1e-6 * W * H else (None, None)
 
 
+def stackup_over(spec):
+    """What the board spec changes in its fab's stackup (board_spec.stackup): board.json's "stackup"."""
+    st = {}
+    if abs(spec.thickness_mm - 1.6) > 1e-9:
+        st["thickness_mm"] = spec.thickness_mm
+    if abs(spec.copper_oz - 1.0) > 1e-9:
+        st["copper_mm"] = round(0.035 * spec.copper_oz, 4)
+    return st
+
+
 def board_json(design, board=None, notes=None):
     """(board.json dict, [problems]) from the design's board spec and d.place.fixed relations; {} when the design
     declares no outline. `notes`: a list for what board.json leaves out (holes sch_to_board cannot drill,
@@ -235,11 +245,7 @@ def board_json(design, board=None, notes=None):
         out["outline_required"] = spec.outline_required
     if keepouts:
         out["keepouts"] = keepouts
-    st = {}
-    if abs(spec.thickness_mm - 1.6) > 1e-9:
-        st["thickness_mm"] = spec.thickness_mm
-    if abs(spec.copper_oz - 1.0) > 1e-9:
-        st["copper_mm"] = round(0.035 * spec.copper_oz, 4)
+    st = stackup_over(spec)
     if st:
         out["stackup"] = st
     return out, problems

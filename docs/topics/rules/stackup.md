@@ -1,7 +1,7 @@
 # Stackup selection
 
-Scope: stackup choice: Ott objectives, Hartley/Hubing prohibitions, candidate library, impedance rules of thumb, fibre weave, reference stacks, selection algorithm. Not here: return-path physics -> [si-fundamentals.md](si-fundamentals.md); fab stack limits -> [dfm-fab-limits.md](dfm-fab-limits.md); contested stripline -> [myths-and-contested.md](myths-and-contested.md).
-Keys: stackup, stack-up, layer count, plane, reference plane, Ott objectives, Hartley, S/P/G/S, G/S/G/P/S/G, 6-layer, 8-layer, microstrip, stripline, Z0, 150 ps/in, fibre weave, glass weave, 1080, 2116, 7628, JLCPCB Dk, backdrill, unstated stackup, assumed stackup, no requirement stackup, KiCad default stackup, 1.51 mm
+Scope: stackup choice: Ott objectives, Hartley/Hubing prohibitions, candidate library, impedance rules of thumb, pair width and gap from the stackup, fibre weave, reference stacks, selection algorithm. Not here: return-path physics -> [si-fundamentals.md](si-fundamentals.md); fab stack limits -> [dfm-fab-limits.md](dfm-fab-limits.md); contested stripline -> [myths-and-contested.md](myths-and-contested.md).
+Keys: stackup, stack-up, layer count, plane, reference plane, Ott objectives, Hartley, S/P/G/S, G/S/G/P/S/G, 6-layer, 8-layer, microstrip, stripline, Z0, 150 ps/in, fibre weave, glass weave, 1080, 2116, 7628, JLCPCB Dk, backdrill, controlled impedance, pair width, pair gap, pair_geometry, line2d, boundary element, solder mask, etch factor, DIFF90R, unstated stackup, assumed stackup, no requirement stackup, KiCad default stackup, 1.51 mm
 Tags: [P] primary, [S] snippet, [I] inference; VR statuses as in [si-fundamentals.md](si-fundamentals.md).
 
 ## Ott stackup objectives
@@ -122,6 +122,48 @@ haslam reads such a board as the build JLCPCB makes when an order asks for none 
 
 9. Store each layer's reference plane and the via spans that change reference; return-path, via-stub and crosstalk checkers consume them ([checkers-si-emi.md](checkers-si-emi.md)).
 10. Store fab stack options (cores, prepregs) as data (only the default builds above so far).
+
+## Pair width and gap from the stackup
+`haslam.physics.pair_geometry` turns an impedance target and the board's stackup into a width and gap; `haslam.physics.line2d` solves the cross-section (2-D electrostatic boundary elements, no fitted constant). haslamsynth writes the result as a net class; `static_hazards` reports it for any other board ([hazards](../architecture/hazards.md#static-project-hazards)). The router does not read it as an impedance: it sees only the class's width and clearance.
+
+- **Target:** a class named for an impedance (`USB_85R`, `DIFF100`), else the interface's Zdiff and window (`haslam.circuit.roles.ZDIFF`). Neither: no target, nothing emitted.
+- **Cross-section:** the stated stackup, else JLCPCB's build, marked assumed. Solder mask 1.2 mil on the laminate, 0.6 mil on copper, εr 3.8; the track's top 0.7 mil narrower than its base (JLCPCB impedance calculator guide [P]). On a 90 Ω pair over 7628, mask is −2.5 % and etch +2.5 %.
+- **Gap:** the clearance the class already holds, which gives the narrowest pair. Where the narrowest allowed track is still below the target there, the gap widens until it is met (100 Ω on JLCPCB's 6-layer build at 0.15 mm clearance: 0.127 mm tracks, 0.2 mm gap). Refused only when no gap is enough.
+- **Reference:** one net's copper on an inner layer, under the pair's whole length, from zone outlines less higher-priority zones and pour keep-outs. Tested under the pair's tracks; unrouted, between its pins (marked assumed when the plane does not cover the board); parts not placed, over the whole board. Copper under part of the way, or not known to be under all of it, gives a reason and no width. haslamsynth places nothing yet, so a layer shared by two nets or poured in a rectangle is no plane for it. No zone and no track on any inner layer: the planes the default flow makes (`haslam.route.ref_planes`), marked assumed. The outline is not the fill: tracks and vias on the plane layer cut it unseen here.
+- **Pads:** the width must leave the pair's own surface-mount pads along their long side, clear of the pads beside and of the partner's track (pads on the layer the pair runs on); else a reason and no class (a plane only on In2 of a 4-layer board asks for 0.5 mm, which 0.5 mm pitch pads cannot take). A board can still neck the pair at the pins by hand.
+- **Layer:** the one that carries most of the pair's tracks, else the outer layer of its pins.
+- **Precedence:** a stated width, gap or net class is kept and judged, never replaced.
+- **Example:** 4 layers, 0.2104 mm of 7628 (εr 4.4), 1 oz, gap 0.15 mm, 90 Ω: width about 0.24 mm.
+
+Solver error, zero-thickness cases against closed forms, the rest against other solvers [M 2026-12-25]:
+
+| Case | Reference | Difference |
+|---|---|---|
+| Stripline, single and coupled | Cohn, exact | ≤ 0.25 % |
+| Microstrip, single | Hammerstad–Jensen | 0.2–0.4 % |
+| Microstrip, coupled | Kirschning–Jansen | ≤ 1.5 %, falling to 0.3 % with finer panels |
+| Masked pairs on JLCPCB stacks, one single line | [indieRF](https://www.indierf.com/notes/usb-90-ohm-differential-pair-width) field solver | ≤ 0.1 % |
+| Masked, coplanar, inner stripline, 2-layer | finite elements (`fe_field2d`, extrapolated) | ≤ 0.6 % |
+
+Closed forms with a flat mask read 3–7 % high on the same pairs (indieRF). `haslam.em.static` at its 0.1 mm raster reads about 11 % high and has no copper thickness, so it is not a reference here.
+
+The stack is less certain than the solver: JLCPCB's guide is quoted with 7.1 mil for outer 7628 where its stack drawings give 0.2104 mm (8.3 mil), 3 % of the impedance; and ±20 % finished width without ordered impedance control moves a 90 Ω pair on 7628 to 76–104 Ω.
+
+**Two layers, 1.6 mm:** no width is emitted. With ground poured beside the pair 0.29–0.37 mm at a 0.15 mm gap does solve to 90 Ω (0.50 mm without the pour), but only over an unbroken pour on the far side, which the other tracks cut, and ±20 % of width moves it to 70–108 Ω. The finding states the length from which the mismatch matters, t_r/(2·delay), with t_r from `haslam.circuit.edges`: 43 mm at t_r 0.5 ns, 26 mm at 0.3 ns.
+
+**What human boards do** (census of 2400 tagged routed corpus boards, 1200 with inner layers and 1200 with two; 1678 have a high-speed pair) [M 2026-12-25]:
+
+| Boards | Pairs with no width/gap rule | Drawn copper inside the interface's window |
+|---|---|---|
+| Inner layers, stackup stated (529 with pairs, 4819 pairs) | 2741 (57 %); 260 more keep KiCad's default pair | 276 of 498 boards on every pair, 117 on none; USB 2.0 75 %, USB3 88 %, PCIe 82 %, MIPI 66 % of pairs |
+| Inner layers, stackup assumed (381 with pairs, 1788 pairs) | 1130 (63 %); 37 more keep KiCad's default pair | 129 of 346 boards on every pair, 159 on none; USB 2.0 52 %, median 1.11× the target |
+| Two layers (768 with pairs, 1085 pairs) | 814 (75 %); 32 more keep KiCad's default pair | 73 of 644 boards on every pair, 550 on none; USB 2.0 14 %, 83 % too high, median 1.32× the target |
+
+Two-layer pairs are measured where a pour lies under them, so the figures flatter the board. USB 2.0 pairs there are 17 mm long at the median; 83 % of 863 are shorter than the 43 mm (t_r 0.5 ns) from which the mismatch acts, 68 % shorter than the 26 mm at 0.3 ns.
+
+Width and gap stated by the pair's own class are inside the window for 74 % of 1137 pairs that run on an outer layer over the plane next to it, stackup stated (60 % of 129 when assumed). An assumed stackup can itself be the miss.
+
+**Against the class width the pairs have now** (192 of the multilayer boards, 148 with target pairs) [M 2026-12-25]: of 242 pairs with a derived width and no stated one, the derived width is wider for 120, narrower for 36 and within 2 % for 86; median 1.01×, 90th percentile 1.72×. This is what the hazard proposes, on 64 boards; no board's routed width changes, since only haslamsynth writes the class.
 
 ## Open questions
 - **Common 6-layer (LF/G/HF/HF/P/LF).** Ott says it is acceptable with careful decoupling; Hartley says it is "even worse". The selector should be plane separation and edge rate.
