@@ -1,0 +1,285 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSS1583-123MED",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "12 µH ±20 % shielded ferrite power inductor (MSS1583), 15 × 15 × 8.6 mm, DCR 14/17 mOhm typ/max at 25 °C, Isat 11.7/13.3/14.2 A at 10/20/30 % drop, Irms 4.4/6.3 A at 20/40 °C rise, SRF 14.5 MHz; 400 V; AEC-Q200.",
+ "family": "Coilcraft MSS1583, shielded, ferrite core, power inductor",
+ "variants": [
+  "MSS1583-123MED (13-inch reel)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/fbfe8ea7-f5d8-4484-859e-2285f427326d/mss1583.pdf",
+   "revision": "Document 1111-1 to 1111-2 (Shielded Power Inductors - MSS1583), Revised 09/04/24",
+   "retrieved": "2026-12-24",
+   "sha256": "dba193babcbf95881cc8995479ca6e99bb7ad9a431f2d6e8ce8a893cf2802d3f"
+  }
+ ],
+ "package": {
+  "name": "1583 (15 x 15 mm, MSS1583)",
+  "body_mm": [
+   15.0,
+   15.0,
+   8.6
+  ],
+  "pins": {
+   "1": "winding terminal",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -5.75,
+    0,
+    3.8,
+    6.0
+   ],
+   [
+    2,
+    5.75,
+    0,
+    3.8,
+    6.0
+   ]
+  ],
+  "src": "ds",
+  "loc": "mechanical drawing and Recommended Land Pattern: two 6.0 × 3.8 mm pads on 11.5 mm centres (drawn one above the other; this record puts the terminal axis on x). Body 15.0 mm along the terminal axis × 15.0 mm (nominal), height 8.6 mm max"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 12.0,
+   "cond": "100 kHz, 0.1 Vrms, 0 Adc, 25 °C; tolerance ±20 %",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_; note 2"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "100 kHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100.0,
+   "cond": "0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1111-1 note 2"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "cond": "rms test signal, 100 kHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1111-1 note 2"
+  },
+  "dcr_mohm": {
+   "typ": 14.0,
+   "max": 17.0,
+   "cond": "25 °C, micro-ohmmeter",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_; note 3"
+  },
+  "srf_MHz": {
+   "typ": 14.5,
+   "cond": "typical; Agilent/HP 4191A or equivalent",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_; note 4"
+  },
+  "isat_A": {
+   "typ": 14.2,
+   "cond": "DC current at 25 °C causing a 30 % drop from the zero-current inductance (same value as isat_30pct_A)",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Isat 30 % drop; note 5"
+  },
+  "isat_10pct_A": {
+   "typ": 11.7,
+   "cond": "DC, 25 °C, 10 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Isat 10 % drop; note 5"
+  },
+  "isat_20pct_A": {
+   "typ": 13.3,
+   "cond": "DC, 25 °C, 20 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Isat 20 % drop; note 5"
+  },
+  "isat_30pct_A": {
+   "typ": 14.2,
+   "cond": "DC, 25 °C, 30 % inductance drop",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Isat 30 % drop; note 5"
+  },
+  "irms_A": {
+   "typ": 6.3,
+   "cond": "DC current giving 40 °C rise from 25 °C ambient; reference only (same value as irms_40K_rise_A)",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Irms 40 °C rise; note 6"
+  },
+  "irms_20K_rise_A": {
+   "typ": 4.4,
+   "cond": "20 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Irms 20 °C rise; note 6"
+  },
+  "irms_40K_rise_A": {
+   "typ": 6.3,
+   "cond": "40 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Irms 40 °C rise; note 6"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature = ambient + self-heating",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) \"Maximum part temperature\""
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "with (40°C rise) Irms current",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) \"Ambient temperature\""
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "component; tape and reel -40 to +80 °C",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) \"Storage temperature\""
+  },
+  "voltage_max_V": {
+   "max": 400.0,
+   "cond": "series operating voltage",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) \"Operating voltage\""
+  },
+  "mass_g": {
+   "min": 3.7,
+   "max": 4.4,
+   "cond": "MSS1583 series range",
+   "src": "ds",
+   "loc": "Doc 1111 \"Weight\""
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0,
+     12.0
+    ],
+    [
+     11.7,
+     10.8
+    ],
+    [
+     13.3,
+     9.6
+    ],
+    [
+     14.2,
+     8.4
+    ]
+   ],
+   "cond": "25 °C, DC; table knots scaled to the nominal inductance",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Inductance and Isat 10/20/30 % drop columns; note 5",
+   "method": "computed",
+   "note": "Computed: nominal inductance × (1 - drop) at the table Isat currents; the shape between the knots and beyond the last one is not published."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     11.7,
+     0.1
+    ],
+    [
+     13.3,
+     0.2
+    ],
+    [
+     14.2,
+     0.3
+    ]
+   ],
+   "cond": "25 °C, DC; drop relative to the zero-current inductance",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Isat columns; note 5",
+   "method": "table",
+   "note": "Table knots. The 0 A point is definitional."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     4.4,
+     20
+    ],
+    [
+     6.3,
+     40
+    ]
+   ],
+   "cond": "25 °C ambient, DC; reference only, the maker's test board is not described (note 6). The 0 A point is definitional.",
+   "src": "ds",
+   "loc": "Doc 1111-1 (p. 1) electrical table, row MSS1583-123ME_, Irms columns; note 6",
+   "method": "table"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.coilcraft.com/coreloss",
+   "kind": "loss-tool",
+   "note": "Core and winding loss calculator named by Coilcraft; answers automated requests with HTTP 403, nothing extracted."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "inductance_vs_current_figure",
+   "reason": "Doc 1111 draws no L against current curve for this value."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Doc 1111 draws no L against frequency curve that can be assigned to this value."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "No SPICE model: Coilcraft's web address for the SPICE table of this series answers 404, and the model pages of the site refuse automated requests."
+  },
+  {
+   "key": "loss_model",
+   "reason": "Coilcraft's web address for the SPICE table of this series answers 404, and the model pages of the site refuse automated requests; the sheet has no core-loss data."
+  },
+  {
+   "key": "core_loss_large_signal",
+   "reason": "Coilcraft publishes loss against ripple current and DC bias only through its web calculator (www.coilcraft.com/coreloss), which answers automated requests with HTTP 403; no large-signal loss numbers."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "Doc 1111 gives the saturation data at 25 °C only; its temperature derating is on a web page that answers automated requests with HTTP 403."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in Doc 1111."
+  }
+ ],
+ "notes": [
+  "Isat and Irms are typical 25 °C values; Irms depends on the board. Pin numbers are this record's convention."
+ ]
+}

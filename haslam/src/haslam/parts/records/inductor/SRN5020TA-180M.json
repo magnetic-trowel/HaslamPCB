@@ -1,0 +1,334 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRN5020TA-180M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "18 µH ±20 % semi-shielded ferrite drum power inductor (SRN5020TA), 5 × 5 × 1.8 mm, DCR 190 mΩ ±20 % at 25 °C, Isat 1.2 A at 30 % drop, Irms 1.17 A at 40 °C rise; L against current and temperature rise from the sheet's figure.",
+ "family": "Bourns SRN5020TA, semi-shielded ferrite drum, power inductor",
+ "variants": [
+  "SRN5020TA-180M (only orderable form)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srn5020ta.pdf",
+   "revision": "SRN5020TA Series data sheet, REV. 06/24, 5 pages",
+   "retrieved": "2026-12-24",
+   "sha256": "5b95582646e4dcadc805e0ac723b1911452993794f30377686491ea7ec5df646"
+  }
+ ],
+ "package": {
+  "name": "5020 (5 x 5 mm, SRN5020TA)",
+  "body_mm": [
+   5.0,
+   5.0,
+   1.8
+  ],
+  "pins": {
+   "1": "winding terminal (not polarity marked; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.8,
+    0,
+    1.5,
+    4.7
+   ],
+   [
+    2,
+    1.8,
+    0,
+    1.5,
+    4.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 Product Dimensions: 5.0 ±0.2 × 5.0 ±0.2 mm, height 1.8 ±0.2 mm (body_mm holds nominal values; note 1: without the termination, add 0.1 mm for the maximum overall size); Recommended Layout: two 1.5 × 4.7 mm pads, 2.1 mm gap (centres 3.6 mm apart)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 18.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, L column",
+   "cond": "100 kHz, 1 V, 0 A DC, 25 °C; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, Tol. column",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "1 V test signal",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "cond": "test signal at 100 kHz (rms not stated)",
+   "src": "ds",
+   "loc": "p. 1 table header / General Specifications"
+  },
+  "q_ratio": {
+   "min": 15.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, Q column",
+   "cond": "minimum quality factor at 100 kHz / 1 V"
+  },
+  "dcr_mohm": {
+   "min": 152.0,
+   "typ": 190.0,
+   "max": 228.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, DCR column",
+   "cond": "25 °C; table value is nominal with ±20 % tolerance (column header \"DCR ±20 %\"); min and max computed from that tolerance",
+   "method": "computed"
+  },
+  "srf_MHz": {
+   "typ": 28.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, SRF Typ. column",
+   "cond": "typical"
+  },
+  "irms_A": {
+   "typ": 1.17,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, Irms column",
+   "cond": "DC current for 40 °C temperature rise (General Specifications \"Temperature Rise ... 40 °C at rated Irms\"); typical; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 1.17,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, Irms column",
+   "cond": "typical, 40 °C rise; test board not stated"
+  },
+  "isat_A": {
+   "typ": 1.2,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, Isat column",
+   "cond": "DC current at which inductance drops 30 % (General Specifications); 25 °C; typical"
+  },
+  "isat_30pct_A": {
+   "typ": 1.2,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, Isat column",
+   "cond": "30 % inductance drop, 25 °C"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature"
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.2,
+     0.3
+    ]
+   ],
+   "cond": "25 °C; drop relative to the zero-current inductance; typical Isat",
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications table, row SRN5020TA-180M, Isat column; General Specifications",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     17.75
+    ],
+    [
+     0.4222,
+     17.13
+    ],
+    [
+     0.5695,
+     16.8
+    ],
+    [
+     0.6934,
+     16.45
+    ],
+    [
+     0.8477,
+     15.9
+    ],
+    [
+     0.9843,
+     15.32
+    ],
+    [
+     1.131,
+     14.59
+    ],
+    [
+     1.292,
+     13.7
+    ]
+   ],
+   "cond": "DC bias, typical curve; temperature of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel SRN5020TA-180M, blue curve (left axis)",
+   "method": "digitized",
+   "uncertainty": "±0.17 µH and ±0.009 A: vector path, axis running evenly between the frame edges; the grid lines between are drawn up to 0.7% of the axis off, which is the accuracy taken",
+   "note": "Curve ends at 1.292 A, 13.7 µH (22.9% below its own 0 A value of 17.75 µH, which is -1.4% from nominal). 10 % below at 0.829 A. 20 % below at 1.2 A. At the table's Isat (1.2 A for 30 %) the curve is 19.9% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.03487,
+     0.352
+    ],
+    [
+     0.138,
+     0.656
+    ],
+    [
+     0.2389,
+     1.2
+    ],
+    [
+     0.4013,
+     2.62
+    ],
+    [
+     0.556,
+     4.6
+    ],
+    [
+     0.6448,
+     6.04
+    ],
+    [
+     0.7304,
+     7.63
+    ],
+    [
+     0.8125,
+     9.38
+    ],
+    [
+     0.891,
+     11.3
+    ],
+    [
+     0.9657,
+     13.3
+    ],
+    [
+     1.036,
+     15.4
+    ],
+    [
+     1.103,
+     17.6
+    ],
+    [
+     1.165,
+     19.8
+    ],
+    [
+     1.223,
+     22.1
+    ],
+    [
+     1.293,
+     25.3
+    ]
+   ],
+   "cond": "DC; ambient and test board not stated",
+   "src": "ds",
+   "loc": "p. 3, panel SRN5020TA-180M, red curve (right axis)",
+   "method": "digitized",
+   "uncertainty": "±0.41 °C and ±0.009 A: vector path, right axis taken evenly between the frame edges",
+   "note": "Curve ends at 1.293 A, 25.3 °C. The 0 A point is definitional. At the table's Irms (1.17 A for 40 °C) the curve shows 20 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The sheet prints no core-loss, AC-resistance or impedance data; the bourns.com product pages refused the fetcher (HTTP 403, 2026-12-18), so no vendor model was retrieved."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published in the sheet; no vendor model was retrieved (bourns.com product pages refused the fetcher, HTTP 403, 2026-12-18)."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "The sheet prints one L against current curve per value, without a temperature."
+  },
+  {
+   "key": "inductance_vs_frequency",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in the sheet."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Irms is tabulated; the plotted temperature rise is in curves.temperature_rise_vs_current."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No rated or operating voltage is stated in the sheet."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "irms_A",
+    "temperature_rise_vs_current"
+   ],
+   "says": "At the table's Irms (1.17 A, defined at 40 °C rise) the plotted temperature rise is 20 °C; the sheet states no test board for either.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's Isat (1.2 A, defined at 30 % drop) the plotted curve is only 19.9% below its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Isat: typical, 30 % inductance drop; Irms: typical, 40 °C rise. Electrical specifications at 25 °C.",
+  "Pin numbers are this record's convention; the sheet's drawing shows no start-of-winding mark.",
+  "The plotted curves are smoothed typical curves (one to three Bezier pieces each): do not extrapolate past their ends."
+ ]
+}

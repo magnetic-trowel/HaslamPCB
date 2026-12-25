@@ -57,6 +57,8 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_fet.py` | MOSFETs of several makers from data-sheet tables and vector figures |
 | `partgen_onsemi_diode.py` | diodes of onsemi, Diodes Inc, Nexperia and other makers |
 | `partgen_murata_inductor.py` | Murata inductors from SimSurfing data, netlist and reference sheet |
+| `partgen_coilcraft.py` | Coilcraft power inductors from the table, the vector L against current and frequency figures (`figpanels.py`) and the published SPICE table; axes and lands that are not text are declared in `partgen_coilcraft_series.py` |
+| `partgen_bourns.py`, `partgen_bourns_series.py`, `partgen_chilisin.py` | Bourns SRP, SRN and SRR and Chilisin MHCC/MHCI inductors from their tables, L and temperature rise against current from the sheets' panels (`bourns_figures.py`), SRR1260 core loss from its flux figure and K-factor |
 | `partgen_yuden.py` | Taiyo Yuden NR / NRS / NRH / NRV inductors from the catalogue table |
 | `partgen_regulator.py` | linear regulators from data-sheet tables, vector figures and the LDO models of TI |
 | `partgen_bjt.py` | bipolar transistors of onsemi, JSCJ and Diodes Incorporated from data-sheet tables, vector figures and the maker's models |
