@@ -39,6 +39,8 @@ def flat(v):
         o["quote L", k], o["quote R", k] = L, R
     if "loss_mW" in (v.get("loss") or {}):
         o["rail loss mW", ""] = v["loss"]["loss_mW"]
+        for k, x in (v["loss"].get("nets") or {}).items():
+            o["rail loss mW, net", k] = x
     e = v.get("field") or {}
     for k, (st, L, R, os_, _) in (e.get("cells") or {}).items():
         o["cell L", k], o["cell R", k], o["cell overshoot", k] = L, R, os_
@@ -76,7 +78,7 @@ def ln(a, b, q):
     """ln(b / a), None when one is missing or below the quantity's floor."""
     if a is None or b is None or not a > 0 or not b > 0:
         return None
-    lo = FLOOR["rail"] if "mOhm" in q or q in ("cell R", "quote R") else FLOOR["loss"] if q == "rail loss mW" else 0
+    lo = FLOOR["rail"] if "mOhm" in q or q in ("cell R", "quote R") else FLOOR["loss"] if q.startswith("rail loss mW") else 0
     lo = FLOOR["harm"] if q.startswith(("harm", "u ")) else lo
     return math.log(b / a) if max(a, b) >= lo else None
 

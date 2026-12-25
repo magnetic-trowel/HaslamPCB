@@ -143,16 +143,20 @@ def quote(path, fills):
 
 
 def loss(path, fills):
-    """Rail loss as the power pass's own optimization ends it (the measure of the rail experiments)."""
+    """Rail loss as the power pass's own optimization ends it (the measure of the rail experiments).
+
+    A net it cannot solve has no loss: it is named in "unsolved", never counted as 0 in a comparison of two layouts."""
     from haslam.route.power_copper import PowerCopper
     pc = PowerCopper(path, {}, log=lambda *a, **k: None, fills=fills)
     pc.vector_or_widen()
-    per = {}
+    per, unsolved = {}, {}
     for net, rep in (pc.stats.get("optimization") or {}).items():
         sel = (rep or {}).get("selected") or {}
         if sel.get("loss_mw") is not None:
             per[str(net)] = float(sel["loss_mw"]) + float(sel.get("side_mw") or 0.0)
-    return dict(loss_mW=sum(per.values()), nets=per)
+        else:
+            unsolved[str(net)] = ((rep or {}).get("original") or {}).get("fail")
+    return dict(loss_mW=sum(per.values()), nets=per, unsolved=unsolved)
 
 
 def field(path, fills, scope):
