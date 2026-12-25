@@ -388,6 +388,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             log(f"fat pins: {report['fat_pins']}")
         report["permuted"] = translate.permute(tree, seed)
         report["plan"] = plan_summary(p)
+        report.setdefault("hazards", []).extend(p.unheld_rules)
         dsn = wd / "board.dsn"
         specctra.write(tree, dsn)
         translate.write_rules(p, dsn)
