@@ -539,7 +539,8 @@ def _reference_changes(board, brief, gnd, rail, pwr_layer, gnd_layer):
         if p_n <= 0 or not dia:
             continue
         d = min((math.dist(c, q) for c in caps for q in pts), default=RP.RAY_MM)
-        x = RP.dv(RP.plane_pair_l(max(t_pp, 0.02), d, dia / 2) + RP.MOUNT_L, float(edges[n]["t_r_ns"]))
+        r = (_via_drill(board, n) or dia) / 2        # the return spreads from the barrel, not from the pad
+        x = RP.dv(RP.plane_pair_l(max(t_pp, 0.02), d, r) + RP.MOUNT_L, float(edges[n]["t_r_ns"]))
         m, mwhy = _io_margin(board, brief, n, (bnets.get(n) or {}).get("edge") or {})
         out.append(dict(net=n, u=p_n * x / m, dv=round(x, 4), margin=round(m, 4), p_change=round(p_n, 3),
                         cap_mm=round(d, 2), why=mwhy))
@@ -616,12 +617,22 @@ def plane_choice(path, board, brief, gnd, free, mode="choose"):
 
 
 def _via_dia(board, net):
+    """The pad diameter (mm) of a via of the net's class."""
+    return _class_via(board, net, "via_diameter")
+
+
+def _via_drill(board, net):
+    """The hole diameter (mm) of a via of the net's class."""
+    return _class_via(board, net, "via_drill")
+
+
+def _class_via(board, net, key):
     from haslam.board.kicad_file import netclass_of
     r = board.rules
     if r is None:
         return None
     cs = [r.netclasses.get(netclass_of(r, net)), r.netclasses.get("Default")]
-    return next((float(c.via_diameter) for c in cs if c is not None and getattr(c, "via_diameter", None)), None)
+    return next((float(getattr(c, key)) for c in cs if c is not None and getattr(c, key, None)), None)
 
 
 def belov_fp(a_mm, r_mm, er):
