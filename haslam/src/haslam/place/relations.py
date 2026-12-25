@@ -936,7 +936,7 @@ class Bundle:
     # -------------------------------------------------------------- magnitudes
     def target_mm(self, x, fp_a=None):
         """The distance a near or keep_away relation asks for, mm: a length as written (Q1), else the
-        magnitude: 0402 decaps by the corpus priors (centre to centre), others by s = sqrt(courtyard
+        magnitude: 0402 decaps by the corpus priors (pad centre to pad centre), others by s = sqrt(courtyard
         area of the smaller member): tight max(gap_min, 0.5 s), close 2 s, loose 6 s (edge gaps)."""
         kind, v = x.mag
         if kind == "mm":

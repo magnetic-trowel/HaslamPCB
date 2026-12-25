@@ -285,7 +285,7 @@ DEFAULTS = dict(
                                    # its culprit moves alone (haslam.place.exact.move_block); 0 off until its A/B
     finish_return_vias=0.0,        # route finish: 1 adds the `return_vias` part (haslam.route.return_vias: a reference-
                                    # net via next to each signal layer change haslam.physics.return_path finds without
-                                   # one); 0 off until its sprint A/B
+                                   # one) to a part list that lacks it; finish.PARTS, the default list, has it
     place_untangle_x_mm=2.0,       # placement: mm of weighted HPWL one removed crossing may cost in untangle
     place_margin=-1.0,             # placement: routing room between movable parts, mm (Problem.set_margin);
                                    # negative = auto (Problem.auto_margin: 2 x (0.7 - utilization), 0..1 mm).
@@ -408,7 +408,7 @@ DEFAULTS = dict(
                                    # physics; 'tie': relations keep their strength (still a conflict when unmet)
     relations_block="safety",      # Q5 (answered 2026-11-22): an unmet relation blocks only with category 'safety'; 'required' also blocks
                                    # unmet required ones; 'never'
-    rel_tight_decap=2.5,           # mm centre to centre, a 0402 decap near its pin: corpus median, p90, loose
+    rel_tight_decap=2.5,           # mm, pad centre to pad centre, a 0402 decap to its pin: corpus median, p90, loose
     rel_close_decap=4.9,           # (measured-priors.md, decoupling distance priors)
     rel_loose_decap=15.0,
     rel_gap_min=0.5,               # mm: the tightest gap 'tight' asks of other parts

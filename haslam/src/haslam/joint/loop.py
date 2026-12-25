@@ -20,9 +20,10 @@ routed-physics recheck). Every later iteration:
    (stop "no improvement (cycle k)").
 3. **Repair.** stages.repair: re-place the window's parts, rip up the nets touching it, redo
    its modules, re-route with everything else locked.
-4. **Judge.** scorecard.accept against the incumbent: legality, completion and DRC must not
-   get worse, routed physics must not get worse, and something must get better. Otherwise
-   the incumbent stays (revert).
+4. **Judge.** scorecard.accept against the incumbent: the better board rank wins
+   (haslam.rank.board_rank: legal, clean, fewer unconnected items, fewer DRC errors, in that
+   order, so fewer open connections win whatever they cost in DRC errors); on an equal rank
+   routed physics must improve. Otherwise the incumbent stays (revert).
 
 Stops when the board is clean with nothing flagged, no window is left, `max_iters` (if set)
 is reached, or the time left (minus a reserve for the final write and DRC) is below what an

@@ -36,7 +36,7 @@ Nothing here runs in the default flow.
    zone's attach window (constraints stage_ports). Rounds stop when the choice repeats (converged) or at the round
    bound (a compute bound, labelled as such); the delivered board is the best by stage_key.
 5. Rank (PST5): stage_key, the board rank with the stages' physics (haslam.stage.rankstage) either as a tie-break of
-   equal KiCad rank ("tiebreak", restart.py --rank-score's order on branch plx/rank-physics) or in
+   equal KiCad rank ("tiebreak", restart.py --rank-score's order) or in
    haslam.rank.physics_board_rank's order ("pst5": hard physics before clean).
 """
 from __future__ import annotations
@@ -1917,7 +1917,7 @@ def port_round(board_path, modules, cells, state, margin=1.0, feeds=None):
 # ---------------------------------------------------------------------------- rank (PST5)
 def stage_key(board_path, unconnected, new_errors, illegal=0, mode="tiebreak", score=None, log=lambda *a: None):
     """(key, physics score) of a routed board: mode "tiebreak" = haslam.rank.board_rank + (hard, open cells, stage
-    watts) (restart.py --rank-score's order, branch plx/rank-physics); "pst5" = haslam.rank.physics_board_rank."""
+    watts) (restart.py --rank-score's order); "pst5" = haslam.rank.physics_board_rank."""
     from haslam import rank
     from haslam.stage.rankstage import score as physics
     s = score if score is not None else physics(board_path, log=log)

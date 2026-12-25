@@ -127,8 +127,8 @@ def track_width(current_a, dT=10.0, t_mm=0.035, internal=False, law=None):
 def via_current(drill, plating=T_PLATE, dT=10.0):
     """Current (A) one through via carries at a rise dT: IPC-2221's internal-conductor curve on the
     barrel's cross-section pi (d + t) t. It reproduces TI SLVA959 Table 3-1 (IPC-2152, 1 oz, 10 C:
-    0.55 / 0.81 / 0.84 / 1.1 A at 8 / 10 / 12 / 16 mil) within 13 % at 20 um plating (0.62 / 0.72 /
-    0.80 / 0.98 A here), so it is high-current.md's 0.8 A default per 12-mil via, for every drill
+    0.55 / 0.81 / 0.84 / 1.1 A at 8 / 10 / 12 / 16 mil) within 13 % at 20 um plating (0.62 / 0.71 /
+    0.81 / 0.99 A here), so it is high-current.md's 0.8 A default per 12-mil via, for every drill
     and plating. TI's "one via per amp" (SLYT614) is the optimistic side of it for drills under
     0.45 mm; Brooks and Adam (2019) measured a via running cooler than the trace feeding it."""
     A = MAT.barrel_area_mm2(drill, plating) / 0.0254 ** 2

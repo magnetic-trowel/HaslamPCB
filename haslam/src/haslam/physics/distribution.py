@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Place term (g) distribution: the track copper a rail needs to keep its loads within their drop budget,
-from where its source and loads sit (docs/ideas/physics-first/power-distribution.md §1.2-1.3, PD1).
+from where its source and loads sit.
 
 Physics. A track of width w and length d drops R_s I d / w (R_s = rho / t, the sheet resistance). Holding drop
 dV over a load path needs w >= R_s I d / dV, so the copper is d w = R_s I d^2 / dV: quadratic in distance. With
@@ -395,8 +395,8 @@ def rail_targets(terms, poses):
     The drop budget sets a floor, not the target. Least copper for a rail whose every load holds the drop budget dV,
     with one width per net: the same current density J in every net, J = dV / (R_s L_max), L_max the longest
     source-to-load path's routed length estimate (the budget spent evenly along the longest path: the area optimum for
-    loads at equal distance and within a few % otherwise; docs/ideas/physics-first/power-distribution.md §1.2; Boyd,
-    Vandenberghe, El Gamal 2001). A net needs I_net / J, and at least the heat width of its current.
+    loads at equal distance and within a few % otherwise; Boyd, Vandenberghe,
+    El Gamal 2001). A net needs I_net / J, and at least the heat width of its current.
 
     Where there is room, a current-carrying rail is better wider: its resistance falls, and its capacitance to the
     return plane is decoupling, not a cost. The target is the feed width, the width of the pads it feeds (the

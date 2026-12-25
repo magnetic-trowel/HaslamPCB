@@ -44,7 +44,8 @@ def j_fuse(t_s=FUSE_S, t0=T_AMB_C, t1=T_MELT_C):
     return math.sqrt(CV_CU * lnr / (RHO_CU * ALPHA_CU * t_s)) / 1e6
 
 
-MARGIN = 0.9          # physics verdict fails at 0.9 x each limit (corpus-combo REPLY.md: 11 nets passed within 10 %)
+MARGIN = 0.9          # physics verdict fails at 0.9 x each limit (corpus-combo: 11 nets passed within 10 %;
+                      # REPLY.md at commit abf6edd3d)
 J_MAX = j_fuse()       # A/mm^2
 
 

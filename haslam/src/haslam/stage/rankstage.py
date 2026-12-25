@@ -9,7 +9,7 @@ OUT.json: {"score": [hard, open, watts], "cells": {...}}, lower better element b
   1/0.85 of the derated line; junction temperature above the part's class rating);
 - open: commutation cells whose hot loop does not close (they cannot be priced);
 - watts: layout watts of all closed cells at the typical point (haslam.stage.terms.cost_W).
-This is the score `tools/haslamres/restart.py --rank-score` takes (branch plx/rank-physics: attempts of equal KiCad
+This is the score `tools/haslamres/restart.py --rank-score` takes (attempts of equal KiCad
 rank are ranked by it), and haslam.rank.physics_board_rank's physics fields.
 """
 import argparse

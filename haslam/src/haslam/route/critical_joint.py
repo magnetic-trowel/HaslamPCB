@@ -12,8 +12,8 @@ to any angle, while its copper is routed; every candidate is judged on the route
    routed module (an IC that is both a cell's switch and a decap's load keeps the placer's
    pose). Heatsink-mount packages (TO-220, TO-247, TO-3P, TO-218, TO-264, TO-126 with a
    tab hole) move but keep right angles; a part on a described heatsink is in `locked`.
-2. **Candidates.** Small translations (0.25-2 mm), rotations (15-180 degrees), and the
-   physics-aligned pose: a two-terminal part turned so its terminals face their partners
+2. **Candidates.** Small translations (0.25-2 mm), rotations (15, 30, 45 and 90 degrees either
+   way, and 180), and the physics-aligned pose: a two-terminal part turned so its terminals face their partners
    (a decap's rail pad toward the power pin and its ground pad toward the ground pin) and
    slid along the line to them.
 3. **Legality, exact.** Courtyards at the actual angle (haslam.board.transform.courtyard, with

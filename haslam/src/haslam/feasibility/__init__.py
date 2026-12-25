@@ -20,7 +20,9 @@ Checks (haslam.feasibility.core):
    each net class's via (the one the routers lay) against the board's own via rules (hole, annular ring,
    diameter), with the smallest legal via;
 3. the human reference (when given): where it is closer than the task's clearance and the gap it uses;
-4. placement density (movable parts): courtyard area against board area per side.
+4. placement density (movable parts): courtyard area against board area per side;
+5. pins no copper can reach (`pins_cannot_escape`): pads that neither the narrowest legal track nor the smallest legal
+   through via can touch while keeping the clearance to the copper fixed around them.
 
 docs/topics/architecture/feasibility-check.md describes the report and the override loop.
 """

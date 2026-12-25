@@ -22,7 +22,7 @@ it moved members 0 to 2 mm farther from their targets on average for at most 0.0
 (blocked directions mostly leave the board and fall back to the nearest pose), so it is not the default. Which knobs
 are best is not judged here: the search (tools/research/power/search.py) asks the copper-aware quote and the
 evaluator. (A pad-to-pad fast loop model scored poses here until its loop L was found to rank trials against the
-evaluator; tag archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed before it;
+evaluator; commit 93f51d402 has it.) Members are placed in loop order, each seeing the ones placed before it;
 when one finds no room (an earlier member took it), the stage is placed again with that member first. `poses(...)`
 returns ({uuid: (x, y, rot, side)}, notes); notes list the members still without a legal pose (they keep their pose on
 the input board and the caller decides), the order when it changed, and the members unplaced by the first pass.

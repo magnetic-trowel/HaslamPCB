@@ -12,9 +12,8 @@ nearest legal spot within that distance (critical_space.Space: clearances, holes
 already covers half the via's land on both reference layers (so the planes reach the barrel), nearest first. A finding with no legal
 spot is reported (`unfixed`) and left.
 
-Off by default: it runs only when `return_vias` is in finish's parts (bridge option finish_parts), until a sprint A/B
-shows it does not cost completion or DRC. In finish it runs with gate=False and its vias go through finish's one DRC
-gate as journal entries, one per signal via; standalone it gates itself (DRC by type and unconnected, all or nothing).
+On by default as the last part of finish (finish.PARTS). There it runs with gate=False and its vias go through
+finish's one DRC gate as journal entries, one per signal via; standalone it gates itself (DRC by type and unconnected, all or nothing).
 """
 from __future__ import annotations
 from haslam import settings as _settings

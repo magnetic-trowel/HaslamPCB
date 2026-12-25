@@ -282,8 +282,9 @@ def low_confidence_warns(r):
             if r.get(k) == "fail":
                 r[k] = "warn"
     # drop alone on an estimated i_max (any tier but `declared`) warns too: on 170 human corpus layouts 33 of 40
-    # medium-confidence fails were drop only, on 3 x a class-prior current over copper that runs cool (W11.2,
-    # placement-approach REPLY.md). Heat and current density fail on any tier: they are what a router's neck breaks.
+    # medium-confidence fails were drop only, on 3 x a class-prior current over copper that runs cool (W11.2:
+    # tools/haslamres/experiments/wgc/REPORT.md; the split by cause: REPLY.md at commit 2703247dc). Heat and
+    # current density fail on any tier: they are what a router's neck breaks.
     elif (r.get("tier", "declared") != "declared" and r.get("physics_verdict") == "fail"
           and set(r.get("physics_fail") or ()) == {"drop"}):
         r["physics_verdict"] = "warn"
