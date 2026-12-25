@@ -75,6 +75,7 @@ class Result:
 
 
 SA_U_SAT = 3.0   # see place(): utilization saturates beyond this in the annealer's terms
+ANNEAL_LENGTH = 4  # planned moves, times the schedule's own (engine.FastAnnealer.run), in time of their own
 SILK_W = 1.0     # the annealer's silkscreen term (silk_on projects): overlap / mean part area
 
 
@@ -624,6 +625,8 @@ def _place(board, seed=0, time_s=300.0, physics=True, brief=None, workers=None, 
     r1 = _place_rung(board, time_s=t_strict - res1, brief=brief, severity="strict", relax="off",
                      hard_end=t0 + t_strict - res1, max_util=LADDER_MAX_UTIL, **kw)
     aborted = r1.report.get("aborted")
+    end += r1.report.get("anneal_extra_s", 0.0)
+    t_strict += r1.report.get("anneal_extra_s", 0.0)
     if src is not None:
         r1.report["brief"]["source"] = src
     if aborted:
@@ -1297,7 +1300,16 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         seed_terms = ann.terms_report()
         cpu = max(1.0, 0.6 * (deadline - clock_now() - 3.0))
         # wall clock too: on a loaded host CPU seconds lag behind the caller's timeout
-        arep = ann.run(cpu_s=cpu, deadline=deadline - 0.1 * budget)
+        ta = clock_now()
+        arep = ann.run(cpu_s=ANNEAL_LENGTH * cpu, moves_per_part=ANNEAL_LENGTH * 4000,
+                       max_per_part=ANNEAL_LENGTH * 20000,
+                       deadline=deadline - 0.1 * budget + (ANNEAL_LENGTH - 1) * cpu)
+        # what the longer schedule took is its own: the stages after it keep the time they had
+        extra = (clock_now() - ta) * (1 - 1 / ANNEAL_LENGTH)
+        deadline += extra
+        if hard_end is not None:
+            hard_end += extra
+        rep["anneal_extra_s"] = round(extra, 1)
         q = float(setting_env("place_anneal_quench", board_path, opts))
         if q > 0 and ann.leg_total > 0:
             # the anneal ended with overlaps: raise the legality weight on its own cost before the

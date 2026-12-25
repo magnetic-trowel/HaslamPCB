@@ -20,7 +20,7 @@ Source [`haslam/src/haslam/place/`](../../../haslam/src/haslam/place/), entry `h
 | Silk pass | Moves the smaller part of each silk conflict within +3% physics and +10% local HPWL | `exact.fix_silk` | same |
 | KiCad loop | kicad-cli DRC on the written board; findings become constraints; repair; rewrite; up to 6 rounds | `cli._kicad_loop`, `exact.kicad_feedback` | same |
 
-- Budget: finish in min(0.85·time − 10 s, 20 s + 3 s per movable part); annealer counts CPU seconds; CP-SAT wall seconds with `--workers` threads; split C median 11.7k moves/s ([split C sweep](../../../bench/results/2026-10-23-place-split-c-e171267.md)) [C].
+- Budget: finish in min(0.85·time − 10 s, 20 s + 3 s per movable part); annealer counts CPU seconds, and its schedule is `ANNEAL_LENGTH` (4) times that share, in time added to the placement and to the run, so no later stage loses any; CP-SAT wall seconds with `--workers` threads; split C median 11.7k moves/s ([split C sweep](../../../bench/results/2026-10-23-place-split-c-e171267.md)) [C].
 - Each numba kernel gets the engine's state tuple by value: every extra field costs move rate (12 fields ≈ 10%), so label and silk data are packed into two arrays [C].
 
 ## Defaults decided in 2026-11

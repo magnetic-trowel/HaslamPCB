@@ -249,6 +249,8 @@ class JointLoop:
             lay = st.place(derive_seed(seed, 0), time_s=max(20.0, o["place_share"] * time_s))
         else:
             lay = st.layout_from(start)
+        # the longer anneal's time is the placement's own: routing and finish keep what they had
+        deadline += ((lay.info or {}).get("place") or {}).get("anneal_extra_s") or 0.0
         t_place = clock_now() - t
         left0 = left()
         if o.get("modules", True):

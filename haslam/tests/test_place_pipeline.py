@@ -18,7 +18,7 @@ FIXTURE = DATA / "fixture.kicad_pcb"
 
 def _copy(tmp_path):
     p = tmp_path / "in" / "board.kicad_pcb"
-    p.parent.mkdir()
+    p.parent.mkdir(parents=True)
     shutil.copy(FIXTURE, p)
     for ext in (".kicad_pro", ".kicad_dru"):
         shutil.copy(FIXTURE.with_suffix(ext), p.with_suffix(ext))
@@ -519,3 +519,21 @@ def test_placement_does_not_depend_on_what_the_process_placed_before(monkeypatch
         budget.set_mode("time")
     assert seen[0] == seen[1] == seen[2] == 0.0
     assert alone and second == alone and third == alone
+
+
+def test_the_longer_anneal_has_time_of_its_own(tmp_path, monkeypatch):
+    """4x the moves shorten the wire on most boards; taken out of the placement's budget they would leave the
+    legalizer and the exact repair nothing."""
+    from haslam import budget
+    from haslam.place import pipeline
+    monkeypatch.setenv("HASLAM_BUDGET", "work")
+    out = {}
+    for k in (1, pipeline.ANNEAL_LENGTH):
+        monkeypatch.setattr(budget, "_clock", None)
+        monkeypatch.setattr(pipeline, "ANNEAL_LENGTH", k)
+        out[k] = pipeline.place(kicad_file.load(_copy(tmp_path / f"k{k}")), seed=1, time_s=60, workers=1).report
+    monkeypatch.setattr(budget, "_clock", None)
+    one, four = out[1], out[4]
+    assert four["anneal"]["planned_moves"] >= 3 * one["anneal"]["planned_moves"] and four["legal_grid"]
+    assert one["anneal_extra_s"] == 0
+    assert four["anneal_extra_s"] == pytest.approx(0.75 * four["stages"]["anneal"], rel=0.1)

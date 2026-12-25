@@ -797,9 +797,11 @@ class Annealer:
         """Labelled parts beyond their label's dead zone."""
         return sum(1 for i in self.labels if self._lab([i]) > 0)
 
-    def run(self, cpu_s, moves_per_part=4000, max_moves=None, log_every=0.25, deadline=None, t0_scale=1.0):
+    def run(self, cpu_s, moves_per_part=4000, max_moves=None, log_every=0.25, deadline=None, t0_scale=1.0,
+            max_per_part=None):
         """Anneal for at most cpu_s CPU seconds (and, with `deadline`, until that
-        clock_now(): under CPU contention wall time runs ahead of CPU time)."""
+        clock_now(): under CPU contention wall time runs ahead of CPU time). `max_per_part` is the compiled
+        engine's (its plan grows with its speed); this one keeps to moves_per_part."""
         n = len(self.active)
         if n == 0:
             return self.report(0.0)
