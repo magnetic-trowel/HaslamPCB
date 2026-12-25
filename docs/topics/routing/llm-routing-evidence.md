@@ -4,7 +4,7 @@ Scope: evidence on LLMs routing PCBs directly vs through relations; the routing 
 Keys: OmniRouting, NRR, PRR, Multi-Scale Graph Similarity, RAC, Relational Agent Contract, relation bundle, ordinal magnitudes, admissible relaxations, clean-pass, PCB-Bench, BWEI, plan-pcb-routing, relational planner, route_class, pair, match_group, corridor, order, keepout, lock, return_vias, layer_pref, via_limit
 
 **Results**
-1. LLMs should not emit copper. OmniRouting: best LMM 12.60% net routability zero-shot, 27.98% agentic, vs PcbRouter 56.20%, humans 93.58%; PCBWorld engine-free 0.02.
+1. Mid-2026 LLMs should not emit copper segment by segment (later agents that write their own code: [RealPCB](../landscape/measured-tool-comparisons.md#place-and-route-benchmarks-with-outside-graders)). OmniRouting: best LMM 12.60% net routability zero-shot, 27.98% agentic, vs PcbRouter 56.20%, humans 93.58%; PCBWorld engine-free 0.02.
 2. Relations beat coordinates across 9 models (RAC): relation bundles 90.9% clean-pass vs 23.2% direct coordinates; a Python sandbox does not rescue coordinates (21.0%).
 3. Use ordinal magnitudes (tight/close/loose) fixed solver-side, submit relations as one bundle (90.9% vs 62.4% sequential), return conflicting constraints + admissible relaxations.
 4. Relations survive geometry change: re-solve after resizes 89.5% vs 65.6% for coordinate reuse: persist relations as the intent artifact.
