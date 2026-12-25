@@ -6,8 +6,8 @@ Such a drawing joins no net and can break no copper, courtyard or hole rule, so 
 the placer leaves it out (haslam.place.problem) and `settle` places it last, on the finished board, where it can be read.
 
 - A drawing (`is_drawing`) is known by what the footprint holds: silkscreen, and no pad, courtyard, board edge, copper or
-  mask graphic, rule area or zone. Library and reference names are not looked at. A footprint without silkscreen (a body
-  drawn on the fab layer alone) is a part, as before.
+  mask graphic, rule area or zone. Library and reference names are not looked at. A footprint that draws a body on a fab
+  layer (a lid, the outline of a module that plugs into sockets) is a part, as before.
 - Clear means, at the board's silk clearance: off every solder mask opening of its side (pads, untented vias, mask
   graphics and zones: the fab clips legend there), off all other silkscreen (either could not be read), inside the board
   edge and off Margin lines.
@@ -20,8 +20,9 @@ the placer leaves it out (haslam.place.problem) and `settle` places it last, on 
 - Of the clear spots, one no part's body hides and no other thing stands within the drawing's hull comes first. It keeps
   its side of the board and its angle (upright as its side is read, when it had no place yet); it is turned by 90
   degrees only when it is clear at no spot unturned. Size and text never change.
-- Without a clear spot it goes where the least of its ink is lost, and is reported (`drawing_no_room`). One larger than
-  the board stays where the input has it (`drawing_off_board`). None is deleted, hidden or shrunk.
+- Without a clear spot it goes where the least of its ink is lost, and is reported (`drawing_no_room`); so is one a part partly
+  covers (`drawing_under_part`). One larger than the board stays where the input has it (`drawing_off_board`). None is
+  deleted, hidden or shrunk.
 - A locked drawing never moves, and one beside a board whose parts are all placed is a note the designer left there.
 
 The search is exhaustive: the ink against everything it must miss, for every position on a 0.1 mm grid, as correlations
@@ -56,7 +57,7 @@ def _areas(board):
 def is_drawing(fp, area_owners=()):
     """fp holds silkscreen and nothing a part or a rule could meet."""
     return bool(any((fp.silk or {}).values()) or any((fp.silk_text or {}).values())) and not (
-        fp.pads or fp.courtyard or fp.courtyard_back or fp.edge_cuts or any((fp.graphics or {}).values())
+        fp.pads or fp.courtyard or fp.courtyard_back or fp.fab or fp.edge_cuts or any((fp.graphics or {}).values())
         or fp.uuid in area_owners)
 
 
@@ -431,7 +432,7 @@ def settle(path, project, placed=(), log=None):
             dx = dy = 0.0                                    # nowhere better than where the designer had it
             new, lost = ink, sc.lost(ink)
         if lost > 0:
-            rep["crowded"].update({r: round(lost, 3) for r in refs})
+            rep["crowded"].update({r: round(lost, 5) for r in refs})
         else:
             rep["placed"] += len(q)
         if best[0][1] > 0:
@@ -482,6 +483,13 @@ def hazards(rep):
                      "and the board edge. It is where the least of it is lost, not fully readable."),
             objects=refs, evidence=dict(ink_lost_mm2=rep["crowded"]),
             fix="Make the artwork smaller, move it to the other side, or take it off the board."))
+    if rep.get("hidden"):
+        refs = sorted(rep["hidden"])
+        out.append(dict(
+            code="drawing_under_part", severity="info", category="manufacturing",
+            message=(f"{', '.join(refs[:8])}: silkscreen artwork partly under a part: its side has no spot that is clear "
+                     "and open. It prints, but the assembled board covers some of it."),
+            objects=refs, evidence=dict(), fix="Make the artwork smaller, or move it to the other side."))
     if rep.get("off_board"):
         refs = sorted(rep["off_board"])
         out.append(dict(

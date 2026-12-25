@@ -63,7 +63,7 @@ def _lost(p, ref):
 def test_a_drawing_is_known_by_its_contents(tmp_path):
     p = _board(tmp_path, _fp("ART", 110, 125, 3, 2), _fp("R99", 120, 126, 3, 2), _fp("LOGO1", 130, 125, 3, 2, extra=PAD),
                _fp("LOGO2", 130, 128, 3, 2, ("SilkS", "CrtYd")), _fp("LOGO3", 135, 125, 3, 2, ("SilkS", "Cu")),
-               _fp("LOGO4", 135, 128, 3, 2, ("SilkS", "Mask")), _fp("LOGO5", 105, 125, 3, 2, ("Fab",)))
+               _fp("LOGO4", 135, 128, 3, 2, ("SilkS", "Mask")), _fp("LOGO5", 105, 125, 3, 2, ("Fab",)), _fp("MODULE", 105, 128, 3, 2, ("SilkS", "Fab")))
     assert sorted(f.ref for f in D.drawings(load(p))) == ["ART", "R99"]
 
 
@@ -164,7 +164,13 @@ def test_no_clear_spot_is_reported_and_nothing_is_dropped(tmp_path):
     at = _by_ref(out)
     assert at["WIDE"].on_board and rep["drawings"]["crowded"]["WIDE"] > 0
     assert (at["HUGE"].x, at["HUGE"].y) == (200, 130) and rep["drawings"]["off_board"] == ["HUGE"]
-    assert {h["code"]: h["objects"] for h in rep["hazards"]} == {"drawing_no_room": ["WIDE"], "drawing_off_board": ["HUGE"]}
+    assert {h["code"]: h["objects"] for h in rep["hazards"]} == \
+        {"drawing_no_room": ["WIDE"], "drawing_under_part": ["WIDE"], "drawing_off_board": ["HUGE"]}
+
+
+def test_what_a_part_covers_is_told():
+    rep = dict(crowded={}, hidden=["ART"], off_board=[])
+    assert [(h["code"], h["severity"], h["objects"]) for h in D.hazards(rep)] == [("drawing_under_part", "info", ["ART"])]
 
 
 def test_a_note_beside_a_finished_layout_and_a_locked_drawing_stay(tmp_path):
