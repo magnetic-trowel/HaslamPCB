@@ -36,7 +36,7 @@ from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
 from .part_limits import MOTOR_TABLE, limits, table_row
-from .roles import cells_flag, inverting_ic, inverting_output, inverting_rectifier
+from .roles import _rail_sources, cells_flag, inverting_ic, inverting_output, inverting_rectifier
 from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
                     cap_class)
 
@@ -2810,6 +2810,11 @@ def _pmid_feeds(b: _B, cells):
 def find_structures(nl: Netlist, roles: Roles) -> dict:
     b = _B(nl, roles)
     cells = commutation_cells(b)
+    boosts = {c['sw']: (c['rail'], next((x for x in (c['switches']['rectifier'], c['switches']['high'], c['controller'])
+                                         if x and nl.parts[x].pins_on(c['rail'])), c['inductor']))
+              for c in cells if c['class'] == 'boost' and not c.get('topology') and c.get('inductor')}
+    if boosts:
+        _rail_sources(nl, roles, boosts)
     _pmid_feeds(b, cells)
     b.cell_parts = {x for c in cells for x in [c.get('inductor')] + list((c.get('switches') or {}).values()) if x and x != c.get('controller')}
     groups = _decap_groups(b, cells)
