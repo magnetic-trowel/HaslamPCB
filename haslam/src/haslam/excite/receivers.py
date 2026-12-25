@@ -157,6 +157,60 @@ def pin_kind(fn, sub, cls, on_ground=False):
     return "amplifier"
 
 
+PORT_FN = re.compile(r"^([PR][A-K]\d|P\d|PIO|GPIO|IO\d|GP\d)")   # a port pin: logic, or an ADC channel
+ANALOG_SUPPLY = re.compile(r"^(A(VDD|VCC)|(VDD|VCC)_?A)(?!\w*IO)", re.I)     # AVDD, AVCC, VDDA, VCCA: an analog supply
+ANALOG_FN = re.compile(r"^A?V?REF|(^|_)(ADC|AIN)_?\d|^(XTAL|EXTAL|XIN|XOUT|XI$|XO$|OSC)")   # beside roles.ANALOG_PIN
+LOGIC_SUBS = ("logic", "memory", "motor_driver", "gate_driver", "load_switch")    # AIN1 of a bridge driver is logic (roles)
+
+
+def _analog(fn, sub):
+    """Whether pin name fn (cleaned) lists a reference, ADC, sense or oscillator function."""
+    from haslam.circuit.roles import ANALOG_PIN
+    return sub not in LOGIC_SUBS and any(ANALOG_FN.search(x) or ANALOG_PIN.match(x) for x in [fn] + fn.split("/") if x)
+
+
+def pin_class(fn, sub):
+    """What a named IC pin receives, for a net no victim structure names: "logic", "sensitive" (a reference, ADC,
+    oscillator, analog-supply, loop or comparator pin), "either" (a port pin, or one whose name lists an analog
+    function beside a logic one), "unknown" (no name, or one no pattern knows), None (no receiver)."""
+    fn = clean_fn(fn)
+    if not fn:
+        return "unknown"
+    if ANALOG_SUPPLY.match(fn):
+        return "sensitive"
+    kind = pin_kind(fn, sub, None)
+    if kind is None:
+        return None
+    names = [x for x in fn.split("/") if x]
+    select = sub not in POWER_SUBS + AMP_SUBS and any(re.match(r"^CS[NP]$", x) for x in names)    # a chip select
+    if any(PORT_FN.match(x) for x in names) or select:
+        return "either"
+    if kind in ("logic", "enable"):
+        return "either" if _analog(fn, sub) else "logic"
+    return "sensitive" if _analog(fn, sub) or kind != "amplifier" else "unknown"
+
+
+def sensitive_nets(bd):
+    """The nets, neither rail nor ground, that a reference, ADC, oscillator or other analog pin receives, by the pins'
+    own names (pin_class); a pin with a logic and an analog function counts where the designer gave the net an analog
+    name. The brief gives a net the role "signal" when its evidence stops short of "analog" (an MCU's AREF or VREF+
+    with its capacitor)."""
+    from haslam.circuit.roles import ANALOG_NET
+    out = set()
+    for net, toks in bd.pads_of.items():
+        if not net or net in bd.rails or net in bd.grounds:
+            continue
+        named = not net.startswith("Net-(") and bool(ANALOG_NET.search(net.rsplit("/", 1)[-1].upper()))
+        for tok in toks:
+            kind, sub, _ = bd.part_kind.get(tok.rsplit(".", 1)[0]) or ("unknown", None, "")
+            fn = bd.pin_fn.get(tok, "")
+            if kind in ("ic", "module") and (
+                    (c := pin_class(fn, sub)) == "sensitive" or c == "either" and named and _analog(clean_fn(fn), sub)):
+                out.add(net)
+                break
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ the model
 @dataclass
 class Receiver:
