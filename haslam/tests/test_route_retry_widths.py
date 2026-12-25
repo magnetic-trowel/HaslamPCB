@@ -125,3 +125,40 @@ def test_a_grounds_need_is_also_its_width(monkeypatch):
     widths, need, assumed = C.drop_targets("b.kicad_pcb", {}, ["F.Cu", "B.Cu"])
     assert widths["GND"] == {"F.Cu": 0.302, "B.Cu": 0.302} and widths["V"] == {"F.Cu": 0.5, "B.Cu": 0.5}
     assert need == {"V": 0.4, "GND": 0.302} and assumed == ["GND"]
+
+
+def test_each_layers_width_is_for_its_own_copper(monkeypatch):
+    # inner copper of 15.2 um against 35 um outside: the drop and the heat width fix a cross-section, so the inner width
+    # is 35 / 15.2 times the outer one; the widening toward the feed width stops at the feed width on every layer
+    from types import SimpleNamespace as NS
+    import haslam.board.kicad_file as KF
+    import haslam.circuit.brief as BR
+    import haslam.physics.distribution as D
+    import haslam.physics.place_terms as PT
+    from haslam.route import constraints as C
+    cu, tcu = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"], [0.035, 0.0152, 0.035, 0.035]
+    board = NS(footprints=[], stackup=NS(copper=cu, cu_thickness=tcu))
+
+    def terms(amps, length, feed):
+        t = NS(net="V")
+        comp = NS(hops=[(t, t)], lengths=lambda st: [length], net_currents=lambda: {"V": amps})
+        monkeypatch.setattr(D, "_feed_mm", lambda terms, t: feed)
+        return NS(board=board, st=None, total=lambda poses: 0.0,
+                  structs=[NS(kind="distribution", comps=[comp], info={"dV": 0.1, "dT": 10.0})])
+    monkeypatch.setattr(C, "setting", lambda k, bp, o: 1.0)
+    monkeypatch.setattr(KF, "load", lambda p: board)
+    monkeypatch.setattr(BR, "build", lambda b: {"nets": {"GND": {"role": "ground"}, "V": {"role": "rail"}}})
+    monkeypatch.setattr(D, "ground_needs", lambda board, gnd: {"GND": (0.302, False)})
+    for amps, length in ((1.0, 100.0), (1.0, 5.0)):         # the drop sets the width, then the heat
+        monkeypatch.setattr(PT, "Terms", lambda *a, **k: terms(amps, length, 0.0))
+        widths, need, _ = C.drop_targets("b.kicad_pcb", {}, cu)
+        w = max(D.RHO * length * amps / (0.1 * 0.035), D.ipc_width_mm(amps, 10.0, 0.035))
+        assert widths["V"] == pytest.approx({l: w * 0.035 / t for l, t in zip(cu, tcu)})
+        for l, t in zip(cu, tcu):                           # every layer holds the drop budget and the heat law
+            assert D.RHO * length * amps / (widths["V"][l] * t) <= 0.1 + 1e-9
+            assert widths["V"][l] >= D.ipc_width_mm(amps, 10.0, t) - 1e-9
+        assert widths["GND"] == pytest.approx({l: 0.302 * 0.035 / t for l, t in zip(cu, tcu)})
+        assert need == pytest.approx({"V": w, "GND": 0.302})        # the fork's one retry width: the outer copper's
+    monkeypatch.setattr(PT, "Terms", lambda *a, **k: terms(1.0, 100.0, 1.5))
+    widths = C.drop_targets("b.kicad_pcb", {}, cu)[0]
+    assert widths["V"] == pytest.approx({l: 1.5 for l in cu})        # each need is under the 1.5 mm pad: all reach it

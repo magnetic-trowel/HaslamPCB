@@ -710,20 +710,30 @@ def drop_targets(board_path, opts, copper):
     """({net: {layer: mm}}, {net: mm}, [net]): drop_widths; each rail's need (rail_targets: its drop and heat width,
     without the widening toward its feed width) and each ground's (distribution.ground_needs: the heat width of the
     current the DC plan returns through it, which is also its width), all within power_copper's current_cap;
-    and the grounds whose current rests on a class prior (assumed). ({}, {}, []) when off."""
+    and the grounds whose current rests on a class prior (assumed). ({}, {}, []) when off.
+
+    Each layer's width is for that layer's own copper: the drop and heat widths both fix a cross-section, so 15.2 um
+    inner copper takes 2.3x the width of 35 um outer copper. The need is one number per net, on the outer copper: the
+    fork's retry takes the smaller of it and the class width on every layer, so a larger one (the inner copper's)
+    would leave the outer layers at the class width that just failed and send the connection to the neck."""
     if not float(setting("width_drop", board_path, opts)) or board_path is None:
         return {}, {}, []
     from . import power_copper as PC
     try:
         from haslam.board.kicad_file import load
         from haslam.circuit.brief import build
-        from haslam.physics.distribution import rail_targets
+        from haslam.physics.distribution import layer_cu_mm, outer_cu_mm, rail_targets
         from haslam.physics.place_terms import Terms
         from haslam.physics.priors import Knobs
         board = load(board_path)
         brief = build(board)
         T = Terms(board, brief, knobs=Knobs(distribution=True, jit='off'))
-        tn = rail_targets(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
+        poses = {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints}
+        tn = rail_targets(T, poses)
+        t_out, t_cu = outer_cu_mm(board), layer_cu_mm(board, copper)
+        on = {t_out: tn}                # {copper thickness: rail targets on it}
+        for t in set(t_cu.values()) - {t_out}:
+            on[t] = rail_targets(T, poses, t)
     except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
         return {}, {}, []
     try:
@@ -734,12 +744,12 @@ def drop_targets(board_path, opts, copper):
         gn = {}
     cap = PC.DEFAULTS["current_cap"]
     need = {n: min(cap, nd) for n, (_, nd) in tn.items()}
-    widths = {n: {l: min(cap, w) for l in copper} for n, (w, _) in tn.items()}
+    widths = {n: {l: min(cap, on[t_cu[l]][n][0]) for l in copper} for n in tn}
     for n, (nd, _) in gn.items():
         if n not in need:
             # a ground's width is its need: the return current's heat width (no drop budget of its own here)
             need[n] = min(cap, nd)
-            widths[n] = {l: need[n] for l in copper}
+            widths[n] = {l: min(cap, nd * t_out / t_cu[l]) for l in copper}     # the same cross-section
     return (widths, need,
             sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
 

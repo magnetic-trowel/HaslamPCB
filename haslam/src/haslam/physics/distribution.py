@@ -144,6 +144,13 @@ def outer_cu_mm(board):
     return min(tc[0], tc[-1]) if tc else 0.035
 
 
+def layer_cu_mm(board, layers):
+    """{layer: mm}: the copper thickness of each of `layers` by the board's stackup; outer_cu_mm where it names none."""
+    st = getattr(board, 'stackup', None)
+    tc = dict(zip(getattr(st, 'copper', None) or [], getattr(st, 'cu_thickness', None) or []))
+    return {l: tc.get(l) or outer_cu_mm(board) for l in layers}
+
+
 def ipc_width_mm(i_a, dT, t_mm=0.035):
     """IPC-2221 external width (mm) that carries i_a at a dT rise: I = k dT^0.44 A^0.725, A in mil^2 (the
     evaluator's own law, haslam.excite.dc.K_IPC)."""
@@ -387,9 +394,9 @@ def rail_widths(terms, poses):
     return {n: t for n, (t, _) in rail_targets(terms, poses).items()}
 
 
-def rail_targets(terms, poses):
+def rail_targets(terms, poses, t_cu=None):
     """{net: (target mm, need mm)}: rail_widths' target, and the width the net's current asks for: the drop width and
-    the heat width on the board's thinnest outer copper (outer_cu_mm), without the widening toward the feed width (the routing plan's retry width, at which a connection
+    the heat width on copper `t_cu` mm thick (None: the board's thinnest outer copper, outer_cu_mm), without the widening toward the feed width (the routing plan's retry width, at which a connection
     that fails at the target is retried before the board minimum).
 
     The drop budget sets a floor, not the target. Least copper for a rail whose every load holds the drop budget dV,
@@ -407,7 +414,8 @@ def rail_targets(terms, poses):
     free space. Switch nodes (in their converter modules) and quiet or sensitive nets are not rails and keep their
     class width. `terms`: a haslam.physics.place_terms.Terms built with Knobs(distribution=True)."""
     terms.total(poses)                       # the term state at these poses
-    t_cu = outer_cu_mm(getattr(terms, "board", None))   # the routed copper's own thickness (the term prices 1 oz, R_S)
+    if t_cu is None:                         # the routed copper's own thickness (the term prices 1 oz, R_S)
+        t_cu = outer_cu_mm(getattr(terms, "board", None))
     out = {}
     for s in terms.structs:
         if s.kind != 'distribution':
@@ -416,7 +424,7 @@ def rail_targets(terms, poses):
         L = max(comp.lengths(terms.st) or [0.0])
         if L <= 0:
             continue
-        J = inf['dV'] * t_cu / (RHO * L)     # A per mm of width, on the board's thinnest outer copper
+        J = inf['dV'] * t_cu / (RHO * L)     # A per mm of width, on this copper
         feed = {}
         for ta, tb in comp.hops:
             n = tb.net
