@@ -126,7 +126,7 @@ on every board-seed of every test.
 ## Data and code
 - **Plans and results:** `tools/research/placement/crowded-ab4/` on main; `crowded-ab`, `crowded-ab2`, `crowded-ab3`
   (each `PLAN.md`, `RESULT.md` where run, addenda, scripts) only on the archive tags below; `chan-room` on the
-  `chan-util-gate` branch.
+  tag `archive/chan-util-gate` a48690d46.
 - **Branches** (superseded by `crowded-pinclear`; tag = branch tip, pre-rename `kae` paths):
   - crowded-ab: tag [`archive/crowded-fixes`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/crowded-fixes/tools/research/placement/crowded-ab)
     2b7e75e5a2688f2f8c089632e1193306703c2c48 (the three helps: ce093dc4);
