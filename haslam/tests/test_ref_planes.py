@@ -8,6 +8,7 @@ import pytest
 from shapely.geometry import LineString, box
 from shapely.ops import unary_union
 
+from haslam.board import pcbnew_io
 from haslam.route import ref_planes as R
 
 
@@ -241,8 +242,9 @@ def test_relieve_reference_leaves_a_board_without_pre_route_planes(tmp_path, mon
 
 
 def test_relieve_starved_cuts_the_pour_out_of_a_mask_opening_over_another_nets_copper(tmp_path, monkeypatch):
-    """A drawn mask opening that exposes another net's pad is cut from the pour once KiCad reports the pour bridged in it;
-    an opening over the pour alone (a bare ground patch) stays."""
+    """A drawn mask opening that exposes another net's pad is cut from the pour once KiCad reports a bridge in it. The
+    report is KiCad 10.0.7's (test_kicad_keeps_the_pour_...): it names the opening and the pad, not the pour. An opening
+    KiCad does not report stays, whether over the pour alone or over a pad too."""
     import critical_fixtures as F
     from shapely.geometry import Point
     from haslam.board import pcbnew_io
@@ -252,6 +254,7 @@ def test_relieve_starved_cuts_the_pour_out_of_a_mask_opening_over_another_nets_c
     b = load(p)
     pads = [(q, l) for fp in b.footprints for q in fp.pads for l in ("F.Cu",) if q.net and l in q.layers]
     other = next(q for q, _l in pads if q.net != "GND")
+    quiet = next(q for q, _l in pads if q.net != "GND" and abs(q.x - other.x) + abs(q.y - other.y) > 4)
     x0, y0, x1, y1 = b.outline[0].bounds
     ring = lambda x, y, r: [[(x + dx * r, y + dy * r) for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]]
     allpads = unary_union([Point(q.x, q.y).buffer(max(q.size)) for q, _l in pads]
@@ -259,12 +262,14 @@ def test_relieve_starved_cuts_the_pour_out_of_a_mask_opening_over_another_nets_c
                           + [LineString([t.start, t.end]).buffer(1) for t in b.tracks])
     free = b.outline[0].buffer(-1.5).difference(allpads).representative_point()
     info = dict(pads=[], settings=dict(mask_to_copper=0.0), mask_openings=[
-        dict(layer="F.Mask", owner="", cls="PCB_SHAPE", polys=[ring(other.x, other.y, 1.0)]),
-        dict(layer="F.Mask", owner="", cls="PCB_SHAPE", polys=[ring(free.x, free.y, 0.2)])])
+        dict(layer="F.Mask", owner="", cls="PCB_SHAPE", uuid="50447a5a", polys=[ring(other.x, other.y, 1.0)]),
+        dict(layer="F.Mask", owner="", cls="PCB_SHAPE", uuid="quiet", polys=[ring(quiet.x, quiet.y, 0.5)]),
+        dict(layer="F.Mask", owner="", cls="PCB_SHAPE", uuid="free", polys=[ring(free.x, free.y, 0.2)])])
     monkeypatch.setattr(pcbnew_io, "export_dsn", lambda *a, **k: info)
-    bridge = [dict(type="solder_mask_bridge", items=[
-        dict(description="Circle on F.Mask", pos=dict(x=other.x, y=other.y)),
-        dict(description=f"Zone '{R.NAME}GND' [GND] on F.Cu, priority 0", pos=dict(x=x0, y=y0))])]
+    bridge = [dict(type="solder_mask_bridge", severity="error",
+                   description="Front solder mask aperture bridges items with different nets", items=[
+                       dict(description="Circle on F.Mask", pos=dict(x=other.x, y=other.y), uuid="50447a5a"),
+                       dict(description=f"Pad 8 [{other.net}] of U2 on F.Cu", pos=dict(x=other.x, y=other.y), uuid="pad")])]
     calls = []
     monkeypatch.setattr(drc, "run", lambda path, out, timeout=None: calls.append(path) or {})
     monkeypatch.setattr(drc, "errors", lambda report: bridge if len(calls) == 1 else [])
@@ -279,7 +284,29 @@ def test_relieve_starved_cuts_the_pour_out_of_a_mask_opening_over_another_nets_c
     assert rep["mask_openings_cut"] == 1 and rep["starved_relieved"] == 0 and len(calls) == 2
     assert not got["F.Cu"].intersects(box(other.x - 1, other.y - 1, other.x + 1, other.y + 1))
     assert got["F.Cu"].contains(Point(free.x, free.y).buffer(0.2))
+    assert got["F.Cu"].contains(Point(quiet.x, quiet.y))
     assert got["B.Cu"].equals(polys[0])
+
+
+@pytest.mark.skipif(not pcbnew_io.available(), reason="no Python with pcbnew")
+def test_kicad_keeps_the_pour_beside_a_mask_opening_over_another_nets_pad(tmp_path):
+    """The whole part with KiCad itself: an opening drawn over U2's +3V3 pad costs the pour that opening, not the pour."""
+    import critical_fixtures as F
+    from shapely.geometry import Point
+    from haslam.board.kicad_file import load
+    from haslam.route import critical_write as W
+    p = F.write_board(tmp_path)
+    x, y = 126.475, 120.095                       # U2 pad 8
+    assert any(q.net == "+3V3" and abs(q.x - x) + abs(q.y - y) < 0.01 for fp in load(p).footprints for q in fp.pads)
+    text = p.read_text(encoding="utf-8")
+    i = text.rindex("\t(embedded_fonts no)")
+    p.write_text(text[:i] + f"\t(gr_circle (center {x} {y}) (end {x + 1.5} {y}) (stroke (width 0) (type solid)) (fill yes) "
+                 f'(layer "F.Mask") (uuid "{W.new_uuid()}"))\n' + text[i:], encoding="utf-8")
+    rep = R.run(p, tmp_path / "out.kicad_pcb", workdir=tmp_path / "w", log=lambda *_: None)
+    assert rep["mask_openings_cut"] == 1 and rep["kept"] == rep["planned"] > 0
+    assert rep["drc_out"]["by_type"].get("solder_mask_bridge", 0) == 0
+    pour = [z for z in load(tmp_path / "out.kicad_pcb").zones if (z.name or "").startswith(R.NAME)]
+    assert pour and not any("F.Cu" in z.layers and z.outline.intersects(Point(x, y).buffer(1.5)) for z in pour)
 
 
 def test_fill_layers_fill_inner_layers_without_a_plane_below_rail_pours():
