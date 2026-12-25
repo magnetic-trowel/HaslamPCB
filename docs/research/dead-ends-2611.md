@@ -63,6 +63,7 @@ Keys: dead ends 2611, place_phys_hinge, satisficing physics, part slides, cut ov
 - **Why dead:** little within-board variance to learn, and one feature already captures it.
 - **Reopen if:** labels exist per connection on haslam placements (connection ledger). Net-level signal is real: within-board AUC 0.847 vs 0.804 for MST length (+0.043 [+0.015, +0.074]), +0.115 [+0.063, +0.167] on 2-3 pad signal nets, human placement only.
 - **Condition met (2026-12-25):** `starts-16` holds 1,626 placements with a cause for 4,595 of 4,706 open connections; nobody has fitted a model to them ([unbuilt](unbuilt-2612.md)).
+- **Reopened and run 2026-12-25** with labels per connection: the open connection is found, a better start is not -> [open connections](placement/open-connections-2612.md).
 - **Code:** tag `archive/d5-stage0-tools` c7b00198179cde24dec413c071cfadc6769caed3 (`tools/research/diagnostics/placement_rank.py`).
 
 ## 5. Pin and gate swaps as a search variable
@@ -74,6 +75,7 @@ Keys: dead ends 2611, place_phys_hinge, satisficing physics, part slides, cut ov
 - **Why parked:** the premise (pin-outs co-adapted to the human placement, so our placements invert buses) is not supported; whether inversion causes opens is undecided. **Not refuted for FPGA boards:** there the pin-out is a free choice inside banks, swap groups are far larger than the census's classes, and few merit boards carry one.
 - **Reopen if:** the connection ledger shows opens tied to inversion (board as a random effect), or an FPGA/CPLD suite is built.
 - **Now testable (2026-12-25):** the open connections of `starts-16` now carry causes, so the inversion test can be run; it has not been ([unbuilt](unbuilt-2612.md)).
+- **Tested 2026-12-25:** opens go with inversion between connections, not for the same connection over starts; still undecided -> [pin order](placement/open-connections-2612.md#pin-order-and-open-connections).
 - **Code:** tag `archive/d5-stage0-tools` c7b00198179cde24dec413c071cfadc6769caed3 (`tools/research/diagnostics/bus_inversions.py`).
 
 ## 6. LLM diagnosis-from-report test on past A/Bs
