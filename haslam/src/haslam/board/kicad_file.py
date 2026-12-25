@@ -1360,7 +1360,8 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
     # outline: board-level Edge.Cuts decide what is on the board; on-board footprints'
     # Edge.Cuts (cut-outs, card edges) join the outline as pcbnew does
     opens, rings = _outline_pieces(tree, arc_tol, rd.warnings)
-    base, info = geom.polygons(opens, rings, eps=CHAIN_EPS) if (opens or rings) else \
+    unclosed = []
+    base, info = geom.polygons(opens, rings, eps=CHAIN_EPS, unclosed=unclosed) if (opens or rings) else \
         ([], dict(open_ends=0, degenerate=0))
     dangling, degenerate = info["open_ends"], info["degenerate"]
     region = unary_union([Polygon(p.exterior) for p in base]) if base else None
@@ -1385,7 +1386,8 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
             fp.on_board = bool(bbox.intersects(_extent(fp)))
     fp_edges = [pl for fp in fps if fp.on_board and fp.edge_cuts for pl in _place_edges(fp)]
     if fp_edges:
-        outline, info = geom.polygons(opens + fp_edges, rings, eps=CHAIN_EPS)
+        unclosed = []
+        outline, info = geom.polygons(opens + fp_edges, rings, eps=CHAIN_EPS, unclosed=unclosed)
         dangling, degenerate = info["open_ends"], info["degenerate"]
     else:
         outline = base
@@ -1421,6 +1423,7 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
     gv = value(tree, "generator_version")
     charge("board_mb", len(text) / 1e6)    # counted work: parsing, footprints' silk and pads into shapes
     return Board(path=str(path), version=rd.version, footprints=fps, nets=nets, outline=outline,
+                 open_edges=[LineString(c) for c in unclosed],
                  keepouts=rd.keepouts, zones=rd.zones, tracks=tracks, vias=vias, stackup=rd.stackup,
                  rules=rules_obj, generator=f"{gen} {gv}".strip() if gv else gen,
                  layers=dict(rd.layer_types), thickness=rd.stackup.thickness, warnings=rd.warnings,

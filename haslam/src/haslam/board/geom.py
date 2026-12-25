@@ -112,7 +112,7 @@ def bezier_points(p0, p1, p2, p3, tol=ARC_TOL):
     return pts
 
 
-def _chain_kicad(opens, eps):
+def _chain_kicad(opens, eps, unclosed=None):
     """Chain open polylines into closed contours as KiCad's ConvertOutlineToPolygon does:
     start at the first unused piece (list order) from its start, then repeatedly take an
     unused piece with an endpoint exactly at the chain's end, else the nearest endpoint of
@@ -121,7 +121,7 @@ def _chain_kicad(opens, eps):
     and its end is within eps of its start.
 
     Returns (contours, open_ends, gap): open_ends counts chains that did not close, gap is
-    the largest endpoint distance bridged."""
+    the largest endpoint distance bridged. `unclosed`: a list the chains that did not close go to."""
     n = len(opens)
     used = [False] * n
     at = {}
@@ -184,6 +184,8 @@ def _chain_kicad(opens, eps):
                 contours.append(chain if chain[0] == chain[-1] else chain + [chain[0]])
             else:
                 open_ends += 1
+                if unclosed is not None:
+                    unclosed.append(chain)
             break
     return contours, open_ends, gap
 
@@ -248,18 +250,19 @@ def _parts(g):
     return out
 
 
-def polygons(opens, rings, eps=0.01):
+def polygons(opens, rings, eps=0.01, unclosed=None):
     """Closed regions from open polylines and closed rings (lists of (x, y)).
 
     Returns (polygons, info): shapely Polygons (with holes) and info = {open_ends:
     chains that do not close (KiCad: malformed), gap: the largest endpoint gap bridged,
     overlap: outlines that overlap or touch each other (KiCad then keeps the raw contours
     and does not deflate a courtyard; we return their union), degenerate: closed contours
-    without area (fewer than 3 distinct points or collinear), dropped}.
+    without area (fewer than 3 distinct points or collinear), dropped}. `unclosed`: a list the
+    chains that do not close are appended to.
     """
     opens = [pl if isinstance(pl, ArcPiece) else [tuple(p) for p in pl] for pl in opens if len(pl) >= 2]
     rings = [[tuple(p) for p in r] for r in rings if len(r) >= 4]
-    chained, open_ends, gap = _chain_kicad(opens, eps) if opens else ([], 0, 0.0)
+    chained, open_ends, gap = _chain_kicad(opens, eps, unclosed) if opens else ([], 0, 0.0)
     info = dict(open_ends=open_ends, gap=gap, overlap=False, degenerate=0)
     polys = _nest(rings + chained, info)
     if open_ends and not polys:
