@@ -73,7 +73,7 @@ def couplings(b, bm, bd, brief, srcs, log=print):
             if n != a and -q > MIN_C:
                 out.append((a, n, -q))
     log(f"capacitive: {len(agg)} aggressor nets, {len(out)} couplings above {MIN_C * 1e15:.0f} fF "
-        f"({'stackup from the file' if b.stackup.source == 'file' else 'default stackup, FR4'}), "
+        f"({'stackup from the file' if b.stackup.source == 'file' else 'assumed stackup, FR4'}), "
         f"CG {its} in {time.time() - t0:.1f}s")
     return out, world
 

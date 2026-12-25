@@ -367,7 +367,7 @@ def static_solve(m, stack, zs, sw_net, es=None, tol=1e-9, q0=None):
     for l in range(es.L):
         Q = np.zeros(m.lab.shape)
         Q[l, jc, ic] = 1.0
-        Pd[l] = es.apply(Q)[l, jc, ic]
+        Pd[l] = es.apply(Q)[l, jc, ic] - es.t_own[l, jc, ic]            # a full cell's, whatever sits there
     return Static(es=es, idx=idx, t0=t0, sw=sw, q=q, C=float(q[m.lab[idx] == sw].sum()), Pd=Pd,
                   seconds=time.time() - t)
 

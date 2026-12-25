@@ -24,7 +24,7 @@ def test_a_pad_between_rows_of_centres_is_painted():
 def test_a_track_ending_on_the_pad_edge_connects():
     m = _mesh()
     pad = box(1.55, 0.875, 2.45, 1.125)
-    m.paint_connected(0, "A", pad)
+    m.paint(0, "A", pad)
     m.paint_line(0, "A", [(1.686, 1.0), (1.686, 0.1)], 0.25)       # enters the pad at its end, not its centre
     m.terminal("pad", 0, geom=pad, net="A")
     m.terminal("far", 0, xy=(1.686, 0.1), net="A")
@@ -35,8 +35,8 @@ def test_a_track_ending_on_the_pad_edge_connects():
 def test_neighbouring_pads_of_other_nets_stay_apart():
     m = _mesh()
     a, b = box(1.55, 0.875, 2.45, 1.125), box(1.55, 1.375, 2.45, 1.625)    # 0.5 mm pitch, 0.25 mm apart
-    m.paint_connected(0, "A", a)
-    m.paint_connected(0, "B", b)
+    m.paint(0, "A", a)
+    m.paint(0, "B", b)
     m.terminal("a", 0, geom=a, net="A")
     m.terminal("b", 0, geom=b, net="B")
     net = ES.Network(m)

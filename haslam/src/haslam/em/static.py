@@ -185,6 +185,7 @@ class Electrostatic:
         self.Ny = sfft.next_fast_len(2 * m.ny - 1, real=True)
         self.Nx = sfft.next_fast_len(2 * m.nx - 1, real=True)
         self.Kh = self._kernels()
+        self.near = self._near()
 
     def table(self, l, ls):
         """T[dj, di] (V per C): the potential at cell centres of layer l of a unit charge spread over
@@ -230,6 +231,47 @@ class Electrostatic:
                 budget.charge("em_kernel", (2 * m.ny - 1) * (2 * m.nx - 1))   # units: Green's-function table entries
         return K
 
+    def _near(self):
+        """The cells whose copper is not a full p x p panel (Mesh.panel, a thin track's; Mesh.cov, a polygon's edge),
+        against the panels the FFT holds: a sparse correction to P over the flattened raster (haslam.em.near). A partly
+        covered cell keeps its place and gets its own area's self potential."""
+        import scipy.sparse as sp
+        from . import near as NR
+        m, p = self.m, self.p
+        cells = np.argwhere(m.lab >= 0)
+        n = len(cells)
+        sh = np.zeros((n, 7))
+        sh[:, 0] = m.x0 * MM + (cells[:, 2] + 0.5) * p
+        sh[:, 1] = m.y0 * MM + (cells[:, 1] + 0.5) * p
+        sh[:, 2], sh[:, 4], sh[:, 5] = 1.0, p, p
+        seg = np.full(n, -1, np.int64)
+        at = np.full(m.lab.shape, -1, np.int64)
+        at[tuple(cells.T)] = np.arange(n)
+        cov = m.cov[tuple(cells.T)]
+        own = np.where((cov > 0) & (cov < 0.999), cov, 1.0) ** -0.5 - 1.0        # equal-area square
+        es = np.array([self.stack.eps_at(z) for z in self.z])
+        full = NR._square_potential() / p
+        C = sp.diags(own * full).tocsr()
+        items = [(at[k], v) for k, v in getattr(m, "panel", {}).items() if at[k] >= 0]
+        if items:
+            q = np.array([a for a, _ in items])
+            v = np.array([v for _, v in items], float)
+            sh[q, :6], seg[q] = v[:, :6], v[:, 6].astype(np.int64)
+            sh[q[:, None], [0, 1, 4, 5]] *= MM
+            narrow = seg >= 0
+            C = C + NR.potential(p, self.z, m.lab.shape, cells, sh, narrow, seg)
+        # each pair in the mean of its two sheets' permittivities (they differ little, and P stays symmetric)
+        C = C.tocoo()
+        le = es[cells[:, 0]]
+        v = C.data / (4 * np.pi * EPS0 * (le[C.row] + le[C.col]) / 2)
+        keep = v != 0
+        flat = np.ravel_multi_index(tuple(cells.T), m.lab.shape)
+        N = m.lab.size
+        self.t_own = np.zeros(m.lab.shape)               # the diagonal, for the preconditioner
+        d = keep & (C.row == C.col)
+        self.t_own.ravel()[flat[C.row[d]]] = v[d]
+        return sp.csr_matrix((v[keep], (flat[C.row[keep]], flat[C.col[keep]])), shape=(N, N))
+
     def apply(self, Q):
         """Potentials (V) on every cell of every layer for cell charges Q (L, ny, nx), C."""
         m = self.m
@@ -237,7 +279,8 @@ class Electrostatic:
         G[:, :m.ny, :m.nx] = Q
         F = sfft.rfft2(G, workers=WORKERS)
         Y = np.einsum("ls...,s...->l...", self.Kh, F)
-        return sfft.irfft2(Y, s=(self.Ny, self.Nx), workers=WORKERS)[:, :m.ny, :m.nx]
+        V = sfft.irfft2(Y, s=(self.Ny, self.Nx), workers=WORKERS)[:, :m.ny, :m.nx]
+        return V + (self.near @ np.asarray(Q, float).ravel()).reshape(V.shape) if self.near.nnz else V
 
     def capacitance(self, drive, tol=1e-6, maxiter=2000):
         """Maxwell columns: for each net in `drive`, the charge (C) on every net with it at 1 V and every
@@ -265,7 +308,7 @@ class Electrostatic:
         """P q = v on the copper cells, preconditioned conjugate gradients (P symmetric positive definite);
         Jacobi preconditioner from each layer's self term; q0 a starting guess (else the diagonal's)."""
         m = self.m
-        dinv = 1.0 / t0[idx[0]]
+        dinv = 1.0 / (t0[idx[0]] + self.t_own[idx])
 
         def A(q):
             Q = np.zeros(m.lab.shape)

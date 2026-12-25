@@ -77,13 +77,12 @@ def test_a_wide_hairpins_inductance_converges_to_the_partial_inductance():
     assert all(abs(L / ref - 1) < 0.03 for L in Ls), (Ls, ref)
 
 
-@pytest.mark.parametrize("w, lo, hi", [(0.15, -0.04, 0.0), (0.25, -0.01, 0.01), (0.5, 0.05, 0.09), (0.7, 0.11, 0.15)])
-def test_a_narrow_tracks_inductance_and_the_rasters_known_bias(w, lo, hi):
+@pytest.mark.parametrize("w, lo, hi", [(0.15, -0.04, 0.0), (0.25, -0.01, 0.01), (0.5, -0.01, 0.01), (0.7, -0.01, 0.01)])
+def test_a_narrow_tracks_inductance_meets_the_closed_form(w, lo, hi):
     """A track narrower than 3 cells is a chain of cells carrying its true width (haslam.em.mesh.paint_line; the
-    evaluator's tracks under 0.75 mm at 0.25 mm). Its self term is corrected to the true width, its neighbours'
-    mutual terms are not: up to one cell wide it meets the closed form (-2.5 % .. 0 %); 2 and 2.8 cells wide it reads
-    7 % and 13 % high. That is the band the evaluator's mesh note states (-3 % .. +16 %); this test pins it, so a change
-    to the raster shows here."""
+    evaluator's tracks under 0.75 mm at 0.25 mm), its self and near mutual terms those of the strip as drawn
+    (haslam.em.near): it meets the closed form at every width. With the mutual terms of whole cells, 2 and 2.8 cells
+    wide read 7 % and 13 % high."""
     _, L = _hairpin(0.25, w, "line")
     err = L / _hairpin_L(20.0, 3.0, w) - 1
     assert lo <= err <= hi, err
