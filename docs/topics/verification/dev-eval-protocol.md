@@ -25,7 +25,8 @@ Status at HEAD (2026-12-25): the protocol below is the 2026-10-21 text; the rule
 **Statistics:**
 - The board is the unit, paired across methods.
 - Exact McNemar for binary outcomes; sign-flip permutation for fractional ones.
-- 95% CIs by bootstrap clustered by repo.
+- 95% CIs by bootstrap clustered by repo. A description, not a test: where a few boards carry the variance (errors, unconnected) it excludes 0 too often. Verdicts use the sign-flip p, Holm-adjusted over every endpoint and arm (`haslamres exp report`, Paired endpoints), beside the control's own second attempt as the null.
+- Physics is compared over modules closed on both boards; open modules are an endpoint of their own (an open loop measures as a straight strip, better than most copper).
 - One primary per experiment; secondaries Holm-corrected.
 - Every comparison lists the flipped boards and their error types.
 - Minimum claimable effect = max(MDE, 2 × the A/A flip rate).

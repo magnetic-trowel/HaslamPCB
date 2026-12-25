@@ -18,7 +18,7 @@ Status at 2026-12-25, by grep of `haslam/src`: no critic exists under its ID. Qu
 | DECAP-L | `critical_recheck` decap modules; `haslam.physics.place_terms` (b) |
 | PDN-Z | `haslam.excite.pdn` (lumped Z(f) vs target; ideal copper + mounting loops) |
 | IR-DROP | `drop.rail`, `loss.copper` (`haslam.excite.dc`) |
-| J-MAX (partly) | `heat.track` (IPC-2221 rise per track), `haslam.physics.width_check` (bare track pieces against a density limit, sheet heat of pours and vias) |
+| J-MAX (partly) | `heat.track` (rise per track, IPC-2221 outer, IPC-2152 inner), `haslam.physics.width_check` (bare track pieces against a density limit, sheet heat of pours and vias) |
 | SW-AREA | `loss.swnode` (C_sw from `haslam.em.static`) |
 | SENSE-M | `pickup.peak` (`haslam.excite.observe`, `excite.capacitive`) |
 | CM-V | `cable_cm.v`, `emission.cable_E` |

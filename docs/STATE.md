@@ -8,7 +8,7 @@ Keys: state at HEAD, current state, default flow, what is on by default, main sw
 | What | Value | Where |
 |---|---|---|
 | Task spec | task spec 12: every task starts from the circuit and the outline: the copper … | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
-| Score version | score v17: added zones are judged by their filled copper (an outline past … | [bench/src/haslambench/score.py](../bench/src/haslambench/score.py) |
+| Score version | score v18: two kinds of input errors 16 missed are inherited: a footprint … | [bench/src/haslambench/score.py](../bench/src/haslambench/score.py) |
 | Headline task kind | `joint-fixed` | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
 | Freerouting fork (the freerouting pin) | `2f6c369` | [bench/freerouting.ref](../bench/freerouting.ref) |
 | KiCad version (container) | 10.0.7 | [bench/scripts/setup.sh](../bench/scripts/setup.sh) |

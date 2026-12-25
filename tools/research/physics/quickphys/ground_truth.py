@@ -13,7 +13,7 @@ Three synthetic geometries, each built once as a list of copper items and given 
   the port gap, at 10 kHz. Reference: Grover's filaments at the barrel's GMD (radius), 2 (L_tube - M), plus the stubs.
 The references count exactly the copper the models give inductance to (pads are equipotentials in both models).
 
-Raster: haslam.em.mesh.Mesh painted as haslam.em.kicad.BoardMesh paints a board (polygons by paint_connected, tracks
+Raster: haslam.em.mesh.Mesh painted as haslam.em.kicad.BoardMesh paints a board (polygons by paint, tracks
 narrower than 3 cells by paint_line, vias by Mesh.via), the pads as terminals, solved by
 haslam.em.solve.potentials_many with the two-pad port; L = stored_inductance (the evaluator's L_loop) at --raster-pitch
 (0.0625 mm). Strips: haslam.em.strips at P 0.5 and 0.25 (the plane's pitch) and refine(P 0.5) (nested, P 0.25 in effect).
@@ -157,7 +157,7 @@ def raster(c, pitch):
         for layer in li:
             geo.setdefault(layer, []).append(Point(x, y).buffer(size / 2, quad_segs=8))
     for layer, gs in geo.items():
-        m.paint_connected(li[layer], NET, unary_union(gs))
+        m.paint(li[layer], NET, unary_union(gs))
     for layer, pts, w in thin:
         m.paint_line(li[layer], NET, pts, w)
     m.bridge_gaps()

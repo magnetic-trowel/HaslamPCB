@@ -940,9 +940,9 @@ def stored_inductance(net, op, I):
 
 def potentials(mesh, injections, f, read=None, tol=TOL, net=None, op=None):
     """Terminal potentials (V) for currents injected at terminals ({terminal: A}, summing to zero on
-    each connected island), at frequency f. A terminal on an island without injection reads nan:
-    its potential is undefined (only differences within an island, or sums weighted by
-    island-balanced patterns, are physical). Returns ({terminal: complex}, info)."""
+    each connected island), at frequency f. Each island's potential is relative to a ground node of its own:
+    only differences within an island, or sums weighted by island-balanced patterns (open_pattern), are
+    physical. Returns ({terminal: complex}, info)."""
     net = net or Network(mesh)
     op = op or Operator(net)
     sysm = System(op, f)
@@ -984,6 +984,20 @@ def open_islands(net, injections, open_):
     return sorted(out, key=lambda d: -abs(d["current"]))
 
 
+def open_pattern(net, injections, leak=1e-3):
+    """The islands an injection pattern leaves unbalanced by more than `leak` of its largest entry, as an info dict
+    (unbalanced, open_terms, open_islands): potentials_many's rule, for an observer's pattern too. J^T v is defined
+    only when J balances on every island: each island's potential has a free constant."""
+    bal = {}
+    for t, cur in injections.items():
+        c = net.comp[net.term_node[t]]
+        bal[c] = bal.get(c, 0) + cur
+    big = max((abs(c) for c in injections.values()), default=1.0) or 1.0
+    open_ = [c for c, b in bal.items() if abs(b) > leak * big]
+    return dict(unbalanced=len(open_), open_terms=[t for t in injections if net.comp[net.term_node[t]] in open_],
+                open_islands=open_islands(net, injections, open_))
+
+
 def potentials_many(mesh, inj_list, f, read=None, tol=TOL, net=None, op=None, warm=None, light=False, system=None,
                     x0=None, leak=1e-3, keep_state=False, skip_open=False):
     """potentials() for several injection sets at once (one batched COCG). Returns a list of
@@ -1003,16 +1017,7 @@ def potentials_many(mesh, inj_list, f, read=None, tol=TOL, net=None, op=None, wa
     leaks = list(leak) if isinstance(leak, (list, tuple)) else [leak] * len(inj_list)
     if skip_open:
         # every set open (a window whose copper leaves the loop open): no system, no solve, the same verdicts
-        res = []
-        for injections, leak_ in zip(inj_list, leaks):
-            bal = {}
-            for t, cur in injections.items():
-                c = net.comp[net.term_node[t]]
-                bal[c] = bal.get(c, 0) + cur
-            big = max((abs(c) for c in injections.values()), default=1.0) or 1.0
-            open_ = [c for c, b in bal.items() if abs(b) > leak_ * big]
-            res.append(dict(unbalanced=len(open_), open_terms=[t for t in injections if net.comp[net.term_node[t]] in open_],
-                            open_islands=open_islands(net, injections, open_)))
+        res = [open_pattern(net, injections, leak_) for injections, leak_ in zip(inj_list, leaks)]
         if all(r["unbalanced"] for r in res):
             return [(None, r) for r in res]
     op = op or Operator(net)

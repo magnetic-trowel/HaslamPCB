@@ -23,7 +23,7 @@ F22) that copper keep-outs leave free.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 STRIP_EDGE_MM = 0.2          # an edge strip's keep-out starts this far inside the outline (KiCad's edge rule)
 STRIP_OVERLAP_MM = 1.0       # and reaches this far past the slot on either side
@@ -141,6 +141,18 @@ def fixed_refs(design):
             and getattr(parts.get(r["obj"]), "defn", None) is not None and parts[r["obj"]].defn.category != "mechanical"]
 
 
+def outline_size(polygon):
+    """(W, H) of an outline polygon, which overrides the spec's width and height; (None, None) when it is not a
+    rectangle with its corner at the origin."""
+    if any(len(p) != 2 for p in polygon):       # a third value (an arc's bulge): not a straight-sided rectangle
+        return None, None
+    pts = [(float(x), float(y)) for x, y in polygon]
+    W, H = max(x for x, _ in pts), max(y for _, y in pts)
+    area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2
+    corner = abs(min(x for x, _ in pts)) < 1e-6 and abs(min(y for _, y in pts)) < 1e-6
+    return (W, H) if corner and abs(area - W * H) < 1e-6 * W * H else (None, None)
+
+
 def board_json(design, board=None, notes=None):
     """(board.json dict, [problems]) from the design's board spec and d.place.fixed relations; {} when the design
     declares no outline. `notes`: a list for what board.json leaves out (holes sch_to_board cannot drill,
@@ -148,6 +160,13 @@ def board_json(design, board=None, notes=None):
     spec = design.boards.get(board) if board else design.board_spec
     problems = []
     notes = problems if notes is None else notes
+    if spec is not None and spec.outline:
+        W, H = outline_size(spec.outline)
+        if W is None:
+            notes.append("d.board(outline=) is a polygon, and board.json carries only a W x H rectangle with its "
+                         "corner at the origin: this geometry is not written to out/board.json. Draw the board's "
+                         "outline by hand, or give width_mm and height_mm alone if the rectangle is meant")
+        spec = replace(spec, width_mm=W, height_mm=H)
     if spec is None or not (spec.width_mm and spec.height_mm):
         return {}, problems
     W, H = float(spec.width_mm), float(spec.height_mm)

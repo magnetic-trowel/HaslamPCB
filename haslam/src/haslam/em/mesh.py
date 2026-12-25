@@ -11,8 +11,11 @@ Vias are vertical barrels joining their own net's cells on each layer they pass.
 branches (a part between two terminals: R, L, C in series) carry no mutual inductance.
 
 The square grid is a finite-volume discretization of the sheet current: a square network is
-isotropic in the continuum limit, so diagonal copper is represented, with an O(p) staircase
-error at its edges. Conductors narrower than about 3 p are under-resolved; `Mesh.check` says so.
+isotropic in the continuum limit, so diagonal copper is represented. At its edges the face between
+two cells carries the copper that crosses it (`Mesh.bars`), so a boundary at any angle or offset
+conducts at its true width. A track narrower than 3 p is a chain of cells whose bars stand for the
+track as drawn: its width and length in R, and its true strip in the near field (haslam.em.near),
+so its inductance does not depend on its angle to the grid. The current across it is taken uniform.
 """
 from __future__ import annotations
 
@@ -21,6 +24,8 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from haslam import materials as MAT
+
+from . import near as NR
 
 MM = 1e-3
 SIGMA_CU = MAT.SIGMA_CU   # S/m, annealed copper at T_REF_C (haslam.materials)
@@ -87,6 +92,65 @@ class Lumped:
         return z
 
 
+@NR.njit(cache=True)
+def _flood(ok, seed):
+    """The samples of ok (bool, 2-D) reached from seed's through 4-neighbours."""
+    ny, nx = ok.shape
+    out = seed & ok
+    grew = True
+    while grew:
+        grew = False
+        for j in range(ny):
+            for i in range(nx):
+                if ok[j, i] and not out[j, i] and ((j > 0 and out[j - 1, i]) or (j + 1 < ny and out[j + 1, i])
+                                                   or (i > 0 and out[j, i - 1]) or (i + 1 < nx and out[j, i + 1])):
+                    out[j, i] = grew = True
+    return out
+
+
+@NR.njit(cache=True)
+def _main_piece(sub):
+    """Per cell (n, s, s) of samples: its largest connected piece, the copper its node stands for."""
+    out = np.zeros(sub.shape, np.bool_)
+    s = sub.shape[1]
+    for q in range(sub.shape[0]):
+        left = sub[q].copy()
+        best = 0
+        for j in range(s):
+            for i in range(s):
+                if left[j, i]:
+                    seed = np.zeros((s, s), np.bool_)
+                    seed[j, i] = True
+                    piece = _flood(left, seed)
+                    n = piece.sum()
+                    if n > best:
+                        best = n
+                        out[q] = piece
+                    left &= ~piece
+    return out
+
+
+@NR.njit(cache=True)
+def _joined(sub, main, ka, kb, horizontal):
+    """Per bar between cells ka and kb (rows of sub; -1: all copper), kb next to ka along x (horizontal) or y: do their
+    main pieces join within the two cells?"""
+    s = sub.shape[1]
+    out = np.ones(ka.size, np.bool_)
+    for q in range(ka.size):
+        ok, seed, goal = np.ones((s, 2 * s), np.bool_), np.zeros((s, 2 * s), np.bool_), np.zeros((s, 2 * s), np.bool_)
+        for j in range(s):
+            for i in range(s):
+                u, v = (j, i) if horizontal else (i, j)            # the pair laid along the second axis
+                if ka[q] >= 0:
+                    ok[u, v] = sub[ka[q], j, i]
+                seed[u, v] = ka[q] < 0 or main[ka[q], j, i]
+                if kb[q] >= 0:
+                    ok[u, v + s] = sub[kb[q], j, i]
+                goal[u, v + s] = kb[q] < 0 or main[kb[q], j, i]
+        out[q] = (_flood(ok, seed) & goal).any()
+    return out
+
+
 @dataclass
 class Mesh:
     x0: float
@@ -106,6 +170,10 @@ class Mesh:
     def __post_init__(self):
         self.lab = np.full((len(self.layers), self.ny, self.nx), -1, np.int32)
         self.thin = {}          # (layer, orientation, j, i) -> (width mm, length scale): sub-cell tracks
+        self.strip = {}         # same keys: the strip of track each such bar stands for (haslam.em.near): (x, y centre,
+        #                         ux, uy direction, length mm, width mm, |cos| to the bar's axis, segment number)
+        self.panel = {}         # (layer, j, i) of a thin track's cell -> the strip its charge sits on, likewise
+        self.n_seg = 0          # straight thin-track segments painted so far
         self.bridges = []       # thin tracks' skipped cells: (layer, net, cell a, cell b, length mm, width mm)
         self.ends = []          # thin tracks' ends: (layer, net, point, chain cell | None, other point | None,
         #                         length mm from the point to the cell (or to the other point), width mm)
@@ -113,6 +181,9 @@ class Mesh:
         #                         distance along the track from the end cell (mm), the track's other end point,
         #                         its length mm); None for a track with no cell of its own
         self.cov = np.zeros(self.lab.shape)    # copper coverage of each cell (0..1), for edge cells
+        # the copper fraction of each cell's face to the next cell along x and y; nan: not known (bars)
+        self.face = {o: np.full(self.lab.shape, np.nan, np.float32) for o in ("x", "y")}
+        self.face_at = {o: np.zeros(self.lab.shape, np.float32) for o in ("x", "y")}      # its middle, cells off centre
 
     @classmethod
     def over(cls, x0, y0, x1, y1, pitch, layers, **kw):
@@ -156,14 +227,52 @@ class Mesh:
         return out
 
     SUB = 4                # sub-samples per cell side for the coverage of edge cells
-    MIN_COV = 0.25         # a cell less covered than this stays empty
+    FACE = 16              # sample points along a cell face for its copper aperture
+    MIN_COV = 0.25         # a thin track's chain may take a cell another net covers less than this (paint_line)
+
+    def _sampled(self, geom):
+        """(window (j0, j1, i0, i1), cov, sub, at) of a shapely geometry (mm): each window cell's covered fraction; for
+        the cells its outline passes, their SUB x SUB samples sub[at[j, i]] (at: -1 for the other cells, which are all
+        copper or none). None off the grid. The outline itself is walked, so a slot narrower than a cell is seen also
+        where every cell centre around it lies in copper, and a pad between two rows of centres covers half of each."""
+        import shapely
+        p = self.pitch
+        j0, j1, i0, i1 = self._window(geom, 2)
+        if i0 >= i1 or j0 >= j1:
+            return None
+        X, Y = np.meshgrid(self.x0 + (np.arange(i0, i1) + 0.5) * p, self.y0 + (np.arange(j0, j1) + 0.5) * p)
+        shapely.prepare(geom)
+        cov = shapely.contains_xy(geom, X, Y).astype(float)
+        xy = shapely.get_coordinates(shapely.segmentize(shapely.boundary(geom), p / 4))
+        ii = np.floor((xy[:, 0] - self.x0) / p).astype(np.int64) - i0
+        jj = np.floor((xy[:, 1] - self.y0) / p).astype(np.int64) - j0
+        ok = (ii >= 0) & (ii < i1 - i0) & (jj >= 0) & (jj < j1 - j0)
+        edge = np.zeros(cov.shape, bool)
+        edge[jj[ok], ii[ok]] = True
+        at = np.full(cov.shape, -1, np.int64)
+        jj, ii = np.nonzero(edge)
+        at[jj, ii] = np.arange(len(jj))
+
+        def samples(j, i, n):
+            off = (np.arange(n) + 0.5) / n - 0.5
+            oy, ox = np.meshgrid(off, off, indexing="ij")
+            s = shapely.contains_xy(geom, X[j, i][:, None] + ox.ravel()[None] * p, Y[j, i][:, None] + oy.ravel()[None] * p)
+            return np.asarray(s, bool).reshape(-1, n, n)
+        n = self.SUB
+        sub = samples(jj, ii, n)
+        if len(jj):
+            cov[jj, ii] = sub.mean(axis=(1, 2))
+            # a cell the outline passes and no sample hits holds a corner or a sliver (its face can still pass a tenth
+            # of the copper of a track at 45 degrees): looked at n times finer
+            q = np.nonzero(~sub.any(axis=(1, 2)))[0]
+            fine = samples(jj[q], ii[q], n * n)
+            cov[jj[q], ii[q]] = fine.mean(axis=(1, 2))
+            sub[q] = fine.reshape(-1, n, n, n, n).any(axis=(2, 4))
+        return (j0, j1, i0, i1), cov, sub, at
 
     def coverage(self, geom=None, rect=None):
         """(ny, nx) fraction of each cell covered by the copper: exact 0/1 away from its edge, sampled
-        on SUB x SUB points per cell along it. Every cell the copper reaches is sampled, also where no
-        cell centre lies inside it (a 0.25 mm pad between two rows of centres at 0.25 mm pitch, whose
-        edges fall on the centres: it covers half of each row, not nothing)."""
-        from scipy import ndimage
+        on SUB x SUB points per cell along it (_sampled)."""
         if rect is not None:
             X, Y = self.centres()
             x0, y0, x1, y1 = rect
@@ -171,75 +280,133 @@ class Mesh:
             fx = np.clip((np.minimum(X + p / 2, x1) - np.maximum(X - p / 2, x0)) / p, 0, 1)
             fy = np.clip((np.minimum(Y + p / 2, y1) - np.maximum(Y - p / 2, y0)) / p, 0, 1)
             return fx * fy
-        import shapely
         cov = np.zeros((self.ny, self.nx))
         if geom is None or geom.is_empty:
             return cov
-        # only the cells under the geometry's bounds (and a ring around them) are looked at
-        p = self.pitch
-        j0, j1, i0, i1 = self._window(geom, 2)
-        if i0 >= i1 or j0 >= j1:
-            return cov
-        X, Y = np.meshgrid(self.x0 + (np.arange(i0, i1) + 0.5) * p, self.y0 + (np.arange(j0, j1) + 0.5) * p)
-        shapely.prepare(geom)
-        inside = shapely.contains_xy(geom, X, Y)
-        # a cell the copper reaches has its centre within half a cell diagonal of it
-        reach = geom.buffer(p * 0.7072, join_style="mitre")
-        shapely.prepare(reach)
-        near = shapely.contains_xy(reach, X, Y)
-        sub = inside.astype(float)
-        edge = near & ~ndimage.binary_erosion(inside, structure=np.ones((3, 3), bool))
-        jj, ii = np.nonzero(edge)
-        if len(jj):
-            n = self.SUB
-            off = (np.arange(n) + 0.5) / n - 0.5
-            ox, oy = np.meshgrid(off, off)
-            px = X[jj, ii][:, None] + ox.ravel()[None] * p
-            py = Y[jj, ii][:, None] + oy.ravel()[None] * p
-            sub[jj, ii] = shapely.contains_xy(geom, px, py).mean(axis=1)
-        cov[j0:j1, i0:i1] = sub
+        s = self._sampled(geom)
+        if s is not None:
+            j0, j1, i0, i1 = s[0]
+            cov[j0:j1, i0:i1] = s[1]
         return cov
+
+    def claim(self, layer, cells, net_id):
+        """Give the cells (a (ny, nx) mask or one (j, i)) of `layer` to a net; what was known of a cell that changes
+        hands (its faces' apertures, a thin track in it) is forgotten."""
+        take = np.zeros((self.ny, self.nx), bool)
+        take[cells] = True
+        new = take & (self.lab[layer] != net_id)
+        ax, ay = self.face["x"][layer], self.face["y"][layer]
+        ax[new] = np.nan
+        ax[:, :-1][new[:, 1:]] = np.nan
+        ay[new] = np.nan
+        ay[:-1][new[1:]] = np.nan
+        self.lab[layer][take] = net_id
+        if self.panel or self.thin:                    # and so are the thin tracks that ran there
+            for j, i in np.argwhere(new):
+                self.panel.pop((layer, j, i), None)
+                for key in ((layer, "x", j, i), (layer, "x", j, i - 1), (layer, "y", j, i), (layer, "y", j - 1, i)):
+                    self.thin.pop(key, None), self.strip.pop(key, None)
 
     def paint(self, layer, net, geom=None, mask=None, cov=None):
         """Label the cells of `geom` (shapely, mm) or `mask` on layer index `layer` with `net`, keeping
         each cell's copper coverage (edge cells: partial). Later paint wins where it covers a cell at
-        least as much. Partly covered cells carry their true width (Network)."""
+        least as much. The copper crossing the face between two cells sets their bar's width (_faces)."""
         k = self.net_id(net)
+        shape = None
         if mask is not None and cov is None:
             cov = mask.astype(float)
         elif cov is None:
-            cov = self.coverage(geom)
-        m = cov >= self.MIN_COV
+            cov = np.zeros((self.ny, self.nx))
+            shape = self._sampled(geom) if geom is not None and not geom.is_empty else None
+            if shape is not None:
+                j0, j1, i0, i1 = shape[0]
+                cov[j0:j1, i0:i1] = shape[1]
+        # every cell the copper covers any of: a wide track at 45 degrees loses 14 % of its conductance with the cells
+        # it covers less than a quarter of
+        m = cov > 0
         own = self.lab[layer] == k
         take = m & (own | (cov >= self.cov[layer] * 0.999) | (self.lab[layer] < 0))
         self.cov[layer][take] = np.where(own[take], np.maximum(self.cov[layer][take], cov[take]), cov[take])
-        self.lab[layer][take] = k
+        self.claim(layer, take, k)
+        if shape is not None:
+            self._faces(layer, k, geom, shape)
         return int(take.sum())
 
-    def paint_connected(self, layer, net, geom):
-        """paint(), then keep the copper connected: a connected piece of geom (a pour with a thermal spoke, a
-        neck narrower than MIN_COV of a cell) that the raster splits gets its lightly covered cells too, with
-        their true coverage (the neck's bars then carry its true, small width)."""
-        from scipy import ndimage
-        self.paint(layer, net, geom)
-        k = self.net_id(net)
-        mine = self.lab[layer] == k
-        _, n_raster = ndimage.label(mine)
-        pieces = list(getattr(geom, "geoms", [geom]))
-        if n_raster <= len(pieces):
-            return
-        for g in pieces:
-            if g.is_empty or g.area <= 0:
+    def _faces(self, layer, k, geom, shape):
+        """The aperture (0..1) of the faces between net k's neighbouring cells where geom's outline passes: the
+        fraction of the shared face inside the copper, which is what an in-plane current crosses (a cut-cell finite
+        volume's face). The smaller of the two cells' coverages, used before, read a wide 45 degree track's DC
+        resistance up to a third high (its edge cells are half covered while the face between them is not) and an
+        empty slot along a face as copper. It is 0, no bar, where the copper of the two cells does not join within
+        them (a slot through a cell leaves its faces whole)."""
+        import shapely
+        (j0, j1, i0, i1), cov, sub, at = shape
+        p = self.pitch
+        mine = self.lab[layer, j0:j1, i0:i1] == k
+        off = (np.arange(self.FACE) + 0.5) / self.FACE - 0.5
+        main = _main_piece(sub)
+        for o in ("x", "y"):
+            a, b = (np.s_[:, :-1], np.s_[:, 1:]) if o == "x" else (np.s_[:-1], np.s_[1:])
+            sel = mine[a] & mine[b] & ((at[a] >= 0) | (at[b] >= 0)) & (cov[a] > 0) & (cov[b] > 0)
+            jj, ii = np.nonzero(sel)
+            if not len(jj):
                 continue
-            cov = self.coverage(g)
-            sel = (cov > 0) & (cov < self.MIN_COV)
-            lab_g, n_g = ndimage.label(mine & (cov > 0))
-            if n_g <= 1 or not sel.any():
-                continue
-            take = sel & ((self.lab[layer] < 0) | (self.lab[layer] == k))
-            self.cov[layer][take] = np.maximum(self.cov[layer][take], cov[take])
-            self.lab[layer][take] = k
-            mine = self.lab[layer] == k
+            x, y = self.x0 + (i0 + ii) * p, self.y0 + (j0 + jj) * p      # the lower cell's corner
+            if o == "x":
+                px, py = np.broadcast_arrays((x + p)[:, None], (y + p / 2)[:, None] + off[None] * p)
+            else:
+                px, py = np.broadcast_arrays((x + p / 2)[:, None] + off[None] * p, (y + p)[:, None])
+            hit = np.asarray(shapely.contains_xy(geom, px, py), float)
+            ap = hit.mean(axis=1)
+            mid = (hit @ off) / np.maximum(hit.sum(axis=1), 1.0)
+            ap[~_joined(sub, main, at[a][jj, ii], at[b][jj, ii], o == "x")] = 0.0
+            f, c = self.face[o][layer], self.face_at[o][layer]
+            jj, ii = j0 + jj, i0 + ii
+            up = ~(f[jj, ii] >= ap)                                # painted twice: the wider copper
+            f[jj[up], ii[up]], c[jj[up], ii[up]] = ap[up], mid[up]
+
+    def bars(self, layer, o):
+        """(width mm, length scale), each (ny, nx - 1) for o = "x" or (ny - 1, nx) for "y": the copper joining each cell
+        to its next one along o (0: none). The one definition of what conducts in plane, current and heat alike: a thin
+        track's own width and path length (paint_line), else the aperture of the face the two cells share (paint), else
+        (cells painted by mask) the smaller of their coverages. Two thin tracks of one net in neighbouring cells join
+        only where their copper touches."""
+        lab, cov = self.lab[layer], self.cov[layer]
+        a, b = (np.s_[:, :-1], np.s_[:, 1:]) if o == "x" else (np.s_[:-1], np.s_[1:])
+        same = (lab[a] >= 0) & (lab[a] == lab[b])
+        cv = np.minimum(cov[a], cov[b])
+        w = np.where(cv > 0, np.minimum(cv, 1.0), 1.0)
+        f = self.face[o][layer][a]
+        w = np.where(same, np.where(np.isnan(f), w, f), 0.0) * self.pitch
+        apart = self._tracks_apart(layer, o, same)
+        w[apart] = 0.0
+        scale = np.ones(w.shape)
+        thin = [(j, i) + v for (l, o_, j, i), v in self.thin.items() if l == layer and o_ == o]
+        if thin:
+            T = np.array(thin, float)
+            j, i = T[:, 0].astype(np.int64), T[:, 1].astype(np.int64)
+            use = same[j, i] & ~(f[j, i] * self.pitch >= T[:, 2])          # over wider copper of its net: that
+            w[j[use], i[use]], scale[j[use], i[use]] = T[use, 2], T[use, 3]
+        return w, scale
+
+    def _tracks_apart(self, layer, o, same):
+        """(j, i) of the neighbouring cells of one net along o that hold two thin tracks with a gap between them (the
+        turns of a coil, a track folded back at less than a cell)."""
+        import shapely
+        dj, di = (0, 1) if o == "x" else (1, 0)
+        at = {(j, i): v for (l, j, i), v in self.panel.items() if l == layer}
+        pairs = [(j, i, v, at[(j + dj, i + di)]) for (j, i), v in at.items()
+                 if (j + dj, i + di) in at and same[j, i] and at[(j + dj, i + di)][6] != v[6]]
+        if not pairs:
+            return np.zeros(0, np.int64), np.zeros(0, np.int64)
+        a, b = np.array([p[2] for p in pairs]), np.array([p[3] for p in pairs])
+
+        def line(s):
+            h = s[:, 2:4] * s[:, 4:5] / 2
+            return shapely.linestrings(np.stack([s[:, :2] - h, s[:, :2] + h], axis=1))
+        gap = shapely.distance(line(a), line(b)) - (a[:, 5] + b[:, 5]) / 2
+        ji = np.array([p[:2] for p in pairs])[gap > 1e-6]
+        return ji[:, 0], ji[:, 1]
 
     def paint_line(self, layer, net, pts, width):
         """A track narrower than a few cells: a 4-connected chain of cells along its centre line, so it
@@ -270,11 +437,16 @@ class Mesh:
                         dist = lambda q: abs((cx(q)[0] - xa) * dy - (cx(q)[1] - ya) * dx)
                         cells.append(min(cand, key=dist))
                     cells.append(c)
+            # the strip of the segment each bar of the chain stands for (haslam.em.near)
+            strips, panels = self._strips_of(cells, (xa, ya), (xb, yb), width)
+            # each bar's share of the track's length: of the whole segment's bars, not only of those on the grid (a track
+            # that left a cell window at once carried its whole length's resistance on the few bars inside)
+            scale = seg / (max(len(cells) - 1, 1) * p)
             cells = [(j, i) for j, i in cells if 0 <= j < self.ny and 0 <= i < self.nx]
             if len(cells) < 2:
                 for j, i in cells:
-                    if lab[j, i] < 0 or lab[j, i] == k:
-                        lab[j, i] = k
+                    if self._free(layer, (j, i), k):
+                        self.claim(layer, (j, i), k)
                         if carry is None:
                             lead = ((j, i), total)
                         carry, gap = (j, i), 0.0
@@ -284,11 +456,10 @@ class Mesh:
                 if carry is not None and not (cells and carry == cells[-1]):
                     gap += seg
                 continue
-            scale = seg / ((len(cells) - 1) * p)
             pre = {c: lab[c] == k for c in cells}
             # a cell another net's copper owns is not taken (a fine-pitch neighbour shares the raster cell):
             # the chain skips it and the cells either side are joined by a bridge (bridge_gaps)
-            mine = [lab[c] < 0 or lab[c] == k for c in cells]
+            mine = [self._free(layer, c, k) for c in cells]
             for q, c in enumerate(cells):
                 if q > 0:
                     total += p * scale
@@ -303,6 +474,9 @@ class Mesh:
                 carry, gap = c, 0.0
                 if not chain or chain[-1][0] != c:
                     chain.append((c, total))
+            for q, c in enumerate(cells):
+                if mine[q]:
+                    self.claim(layer, c, k)
             for q in range(len(cells) - 1):
                 if not (mine[q] and mine[q + 1]):
                     continue
@@ -313,9 +487,12 @@ class Mesh:
                 key = (layer, o, min(j0, j1), min(i0, i1))
                 if key not in self.thin or self.thin[key][0] < width:
                     self.thin[key] = (width, scale)
+                    self.strip[key] = strips[key[1:]]
             for q, (j, i) in enumerate(cells):
                 if mine[q]:
-                    lab[j, i] = k
+                    key = (layer, j, i)
+                    if not pre[(j, i)] or (key in self.panel and self.panel[key][5] < width):
+                        self.panel[key] = panels[(j, i)]
                     self.cov[layer][j, i] = 1.0
         # the track's ends as its chain reached them: a chain that starts or stops short of its end point (the
         # cells there are another net's) is joined to the copper at that point by bridge_gaps; a track with no
@@ -328,6 +505,34 @@ class Mesh:
             self.ends.append((layer, net, tuple(pts[-1]), carry, None, gap, width))
             self.end_chains.append(([(c, t - chain[0][1]) for c, t in chain], tuple(pts[-1]), total))
             self.end_chains.append(([(c, chain[-1][1] - t) for c, t in reversed(chain)], tuple(pts[0]), total))
+
+    def _free(self, layer, c, k):
+        """May a thin track of net k run through cell c: empty, its own, or barely touched by another net's copper (a
+        clearance that ends inside the cell)."""
+        return self.lab[layer][c] < 0 or self.lab[layer][c] == k or self.cov[layer][c] < self.MIN_COV
+
+    def _strips_of(self, cells, a, b, width):
+        """{(o, j, i): strip} for the bars of a chain `cells` along the straight segment a-b (mm): each x bar takes an
+        equal share of the segment for the segment's x-directed current, each y bar one for the y-directed current."""
+        self.n_seg += 1
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        seg = float(np.hypot(dx, dy))
+        steps = [("x" if c0[0] == c1[0] else "y", min(c0[0], c1[0]), min(c0[1], c1[1]))
+                 for c0, c1 in zip(cells[:-1], cells[1:])]
+        out = {}
+        for o, d in (("x", abs(dx)), ("y", abs(dy))):
+            bars = [s for s in steps if s[0] == o]
+            for q, key in enumerate(bars):
+                t = (q + 0.5) / len(bars)
+                # a nearly perpendicular segment has few bars of this direction, each for a long share: the share is
+                # kept within the corrected neighbourhood, its moment (length x |cos|) unchanged
+                ln = min(seg / len(bars), (NR.NEAR_CELLS + 1) * self.pitch)
+                out[key] = (a[0] + t * dx, a[1] + t * dy, dx / seg, dy / seg, ln, width,
+                            d / len(bars) / ln, self.n_seg)
+        u, n = (dx / seg, dy / seg) if seg > 0 else (1.0, 0.0), len(cells)
+        panels = {c: (a[0] + (q + 0.5) / n * dx, a[1] + (q + 0.5) / n * dy, *u, max(seg / n, width / 4), width, self.n_seg)
+                  for q, c in enumerate(cells)}
+        return out, panels
 
     RHO_CU_OHM_MM = MAT.RHO_CU_OHM_MM
     THIN_L_H_PER_MM = 1.0e-9          # a thin track's partial self inductance, about 1 nH/mm
@@ -574,12 +779,12 @@ class Mesh:
         L, ny, nx = self.lab.shape
         idx = np.arange(L * ny * nx).reshape(L, ny, nx)
         rows, cols = [], []
-        for dj, di in ((0, 1), (1, 0)):
-            a = self.lab[:, : ny - dj, : nx - di]
-            b = self.lab[:, dj:, di:]
-            same = (a >= 0) & (a == b)
-            rows.append(idx[:, : ny - dj, : nx - di][same])
-            cols.append(idx[:, dj:, di:][same])
+        for l in range(L):
+            for o in ("x", "y"):
+                a, b = (np.s_[l, :, :-1], np.s_[l, :, 1:]) if o == "x" else (np.s_[l, :-1], np.s_[l, 1:])
+                j = self.bars(l, o)[0] > 0
+                rows.append(idx[a][j])
+                cols.append(idx[b][j])
 
         def chain(cells):
             if len(cells) > 1:
@@ -640,9 +845,9 @@ class Mesh:
         return out
 
     def check(self):
-        """Resolution warnings: copper features narrower than 3 cells (per net) on any layer. Their R and self
-        inductance are exact (paint_line: a sub-cell track's bars carry its width and length); their coupling,
-        the return current under them and their edges are resolved only to a cell."""
+        """Resolution warnings: copper features narrower than 3 cells (per net) on any layer. Their R, self
+        inductance and near coupling are those of the track as drawn (paint_line, haslam.em.near); the crowding of
+        the current at their edges and the return current under them are resolved only to a cell."""
         out = []
         for l, lay in enumerate(self.layers):
             occ = self.lab[l] >= 0
@@ -655,24 +860,11 @@ class Mesh:
         return out
 
 
-def _thin_dL(p, w, lscale, t):
-    """Self partial inductance of a bar p*lscale long and w wide minus that of the p x p bar the raster
-    holds (H); 0 where w is nan (an ordinary bar)."""
-    from .kernels import bar_mutual
-    out = np.zeros(len(w))
-    k = np.isfinite(w)
-    if k.any():
-        ww, ls = w[k], lscale[k]
-        Lt = bar_mutual((0, p * ls, 0, ww, 0, t), (0, p * ls, 0, ww, 0, t))
-        Lr = bar_mutual((0, p, 0, p, 0, t), (0, p, 0, p, 0, t))
-        out[k] = Lt - Lr
-    return out
-
-
 class Network:
     """The branch network of a mesh: nodes, filaments, via segments, lumped parts."""
 
     def __init__(self, m: Mesh):
+        import scipy.sparse as sp
         self.m = m
         L, ny, nx = m.lab.shape
         p = m.pitch * MM
@@ -732,47 +924,69 @@ class Network:
         for l, ss in enumerate(sub_of):
             self.layer_of_sub[ss] = l
 
-        # bars -> filaments, per orientation: arrays (s, j, i, a, b, R)
+        # bars -> filaments, per orientation: arrays (s, j, i, a, b, R), and the bar (a layer's stack) each belongs to
         self.fil = {}
+        n_bar = 0
+        near = []                  # per orientation: the bars' inductance corrections (haslam.em.near)
+        tm = [(lay.z * MM, lay.t * MM) for lay in m.layers]
         for o, (dj, di) in (("x", (0, 1)), ("y", (1, 0))):
-            S, J, I, A, B, R, LC = [], [], [], [], [], [], []
+            S, J, I, A, B, R, BAR = [], [], [], [], [], [], []
+            cells, shape, seg, narrow = [], [], [], []
+            thin = {}
+            for (l, o_, j, i), st in m.strip.items():
+                if o_ == o:
+                    thin.setdefault(l, []).append((j, i) + m.thin[(l, o_, j, i)] + st)
             for l, lay in enumerate(m.layers):
-                lab = m.lab[l]
-                a = lab[: ny - dj, : nx - di]
-                b = lab[dj:, di:]
-                same = (a >= 0) & (a == b)
-                jj, ii = np.nonzero(same)
+                bw, bs = m.bars(l, o)
+                jj, ii = np.nonzero(bw > 0)
                 na = node[l, jj, ii]
                 nb = node[l, jj + dj, ii + di]
                 keep = na != nb                       # inside one terminal: shorted
                 jj, ii, na, nb = jj[keep], ii[keep], na[keep], nb[keep]
-                wfac = np.ones(len(jj))
-                lscale = np.ones(len(jj))
-                thin_w = np.full(len(jj), np.nan)
-                # an edge bar of partly covered cells: its width is the smaller coverage times p
-                cv = np.minimum(m.cov[l, jj, ii], m.cov[l, jj + dj, ii + di])
-                part = (cv > 0) & (cv < 0.999)
-                thin_w[part] = cv[part] * m.pitch
-                wfac[part] = 1.0 / cv[part]
-                if m.thin:
-                    for q, (j_, i_) in enumerate(zip(jj, ii)):
-                        th = m.thin.get((l, o, int(j_), int(i_)))
-                        if th:
-                            thin_w[q], lscale[q] = th
-                            wfac[q] = m.pitch / th[0]
-                # a narrow bar's self-inductance correction belongs to the whole bar (its stack of nsub filaments):
-                # the same value c couples every pair of the stack (Network.Lc_off), so a uniform current sees
-                # c I^2 at any nsub (a per-filament self correction alone gave the stack c / nsub)
-                dL = _thin_dL(m.pitch * MM, thin_w * MM, lscale, lay.t * MM)
+                width, lscale = bw[jj, ii], bs[jj, ii]
+                wfac = m.pitch / width
+                edge_w = np.where(width < 0.999 * m.pitch, width, np.nan)
+                # what each bar stands for in the near field: its cell-wide self, or a thin track's strip
+                sh = np.zeros((len(jj), 7))
+                sh[:, 0] = m.x0 + (ii + 0.5 + di / 2) * m.pitch
+                sh[:, 1] = m.y0 + (jj + 0.5 + dj / 2) * m.pitch
+                sh[:, 2], sh[:, 3], sh[:, 4], sh[:, 5], sh[:, 6] = di, dj, m.pitch, m.pitch, 1.0
+                sg = np.full(len(jj), -1, np.int64)
+                part = np.isfinite(edge_w)            # an edge bar: the copper of its face, where it is
+                at_ = m.face_at[o][l, jj, ii] * m.pitch
+                sh[:, 0] += np.where(part, di == 0, 0) * at_
+                sh[:, 1] += np.where(part, dj == 0, 0) * at_
+                sh[part, 5] = edge_w[part]
+                if l in thin:
+                    at = np.full((ny, nx), -1, np.int64)
+                    at[jj, ii] = np.arange(len(jj))
+                    T = np.array(thin[l], float)
+                    q = at[T[:, 0].astype(np.int64), T[:, 1].astype(np.int64)]
+                    ok = (q >= 0) & (width[q] == T[:, 2])          # not over wider copper of its net (bars)
+                    T, q = T[ok], q[ok]
+                    part[q] = True
+                    sh[q], sg[q] = T[:, 4:11], T[:, 11].astype(np.int64)
+                cells.append(np.c_[np.full(len(jj), l), jj, ii])
+                shape.append(sh), seg.append(sg), narrow.append(part)
                 for s in sub_of[l]:
-                    zb, ts = subs[s]
+                    ts = subs[s][1]
                     S.append(np.full(len(jj), s))
                     J.append(jj), I.append(ii), A.append(na), B.append(nb)
                     R.append(wfac * lscale / (m.sigma * ts))     # p / (sigma w t), times the path's length scale
-                    LC.append(dL)
+                    BAR.append(n_bar + np.arange(len(jj)))
+                n_bar += len(jj)
             cat = (lambda xs, dt: np.concatenate(xs).astype(dt) if xs else np.zeros(0, dt))
             self.fil[o] = dict(s=cat(S, np.int64), j=cat(J, np.int64), i=cat(I, np.int64),
-                               a=cat(A, np.int64), b=cat(B, np.int64), R=cat(R, float), Lc=cat(LC, float))
+                               a=cat(A, np.int64), b=cat(B, np.int64), R=cat(R, float), bar=cat(BAR, np.int64))
+            sh = np.concatenate(shape)
+            sh[:, [0, 1, 4, 5]] *= MM
+            near.append(NR.inductance(p, tm, m.lab.shape, np.concatenate(cells), sh, np.concatenate(seg),
+                                      np.concatenate(narrow), o == "x"))
+        near = sp.block_diag(near, format="csr")
+        near.eliminate_zeros()
+        own = near.diagonal()
+        for f in self.fil.values():
+            f["Lc"] = own[f["bar"]]
         # via segments between consecutive landings
         vs = []
         for v, land in zip(m.vias, self.via_nodes):
@@ -802,40 +1016,13 @@ class Network:
         self.br_a, self.br_b = a, b
         self.R = np.concatenate([self.fil["x"]["R"], self.fil["y"]["R"], self.vseg[:, 7] if len(self.vseg) else [],
                                  np.zeros(len(self.lump))])
-        # self-inductance correction of sub-cell tracks (the FFT operator sees p-wide bars)
+        # the bars' inductance corrections: a filament's own on the diagonal (Lc), the rest (its stack's other
+        # filaments, the bars near a thin track) in Lc_off
         self.Lc = np.concatenate([self.fil["x"]["Lc"], self.fil["y"]["Lc"], np.zeros(len(self.vseg) + len(self.lump))])
-        self.Lc_off = self._stack_coupling()
+        bar = np.concatenate([self.fil["x"]["bar"], self.fil["y"]["bar"],
+                              np.full(len(self.vseg) + len(self.lump), -1, np.int64)])
+        self.Lc_off = NR.Stack(near, bar, self.Lc) if near.nnz else None
         self._components()
-
-    def _stack_coupling(self):
-        """(n_br, n_br) sparse: the narrow bars' correction c between the different filaments of one stack (same
-        orientation, layer and cell); None when every layer has one filament or no bar is narrow."""
-        import scipy.sparse as sp
-        rows, cols, vals = [], [], []
-        layer_of = self.layer_of_sub
-        for o in ("x", "y"):
-            f = self.fil[o]
-            k = np.nonzero(f["Lc"] != 0)[0]
-            if not len(k):
-                continue
-            key = (layer_of[f["s"][k]] * (self.m.ny + 1) + f["j"][k]) * (self.m.nx + 1) + f["i"][k]
-            order = np.argsort(key, kind="stable")
-            ks = key[order]
-            starts = np.r_[0, np.nonzero(np.diff(ks))[0] + 1]
-            sizes = np.diff(np.r_[starts, len(k)])
-            for size in np.unique(sizes):
-                if size < 2:
-                    continue
-                grp = k[order[starts[sizes == size][:, None] + np.arange(size)[None]]]     # (n stacks, size)
-                a = np.repeat(grp, size, axis=1).ravel()
-                b = np.tile(grp, (1, size)).ravel()
-                off = a != b
-                rows.append(self.off[o] + a[off]), cols.append(self.off[o] + b[off])
-                vals.append(f["Lc"][a[off]])
-        if not rows:
-            return None
-        return sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
-                             shape=(self.n_br, self.n_br))
 
     def Lc_apply(self, I):
         """The narrow bars' inductance correction times branch currents I ((n_br,) or (n_br, P))."""

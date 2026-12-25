@@ -112,7 +112,7 @@ The table is the state before the build; what exists now is in the Status line.
 | Placer | simulated annealing on `place_terms` (loop, decap, coupling, crystal, thermal, ESD, common-mode; closed forms) | allocations -> prices |
 | Critical router | A* on length × cell multipliers; physics = discrete choice among quoted candidates (widths, layers, via sites, poses), each quoted by a closed-form `Loop` over zone outlines | price fields in search; slots; coupling |
 | Bulk routing (Freerouting) | no physics beyond 4× plane-layer cost and locked critical copper | cost-map hook |
-| Score | `physics_total`: routed u per module, capped at 5, missing module = 3; haslambench scores no physics | T2 + SPICE (M6) |
+| Score | `physics_total`: routed u per module, capped at 5, missing module = 3 (comparisons use only modules closed on both boards, #337); haslambench scores no physics | T2 + SPICE (M6) |
 
 **Placement** (decides most of every loop and separation): keep terms and delta evaluation (22–40 µs per move); W replaces priors; loop L = body floor (`cell_body_floor`, [critical_recheck](../../../haslam/src/haslam/route/critical_recheck.py)) + predicted path. Smooth closed-form kernels keep a gradient placer possible.
 
