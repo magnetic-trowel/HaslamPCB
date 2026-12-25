@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.intent/1",
+ "generation": 1,
+ "currency": "mW_eq",
+ "defaults": "neutral/1",
+ "terms": [],
+ "relations": [
+  {
+   "id": "edge-J1",
+   "kind": "on_edge",
+   "part": "J1",
+   "edge": "edge:west",
+   "why": "design.py d.place.edge",
+   "source": "design"
+  },
+  {
+   "id": "near-C101-U101.1",
+   "kind": "near",
+   "a": "C101",
+   "b": "U101.1",
+   "mag": "tight",
+   "why": "design.py d.place.near",
+   "source": "design"
+  },
+  {
+   "id": "group-led",
+   "kind": "group",
+   "members": [
+    "Q201",
+    "R201",
+    "R202",
+    "D201",
+    "J201"
+   ],
+   "mag": "close",
+   "why": "design.py d.place.group",
+   "source": "design"
+  },
+  {
+   "id": "near-C102-U101.5",
+   "kind": "near",
+   "a": "C102",
+   "b": "U101.5",
+   "mag": "tight",
+   "why": "decoupling +3V3 (haslamsynth: the only IC power pin on the rail in block power)",
+   "source": "auto"
+  }
+ ],
+ "facts": {
+  "nets": {},
+  "parts": {},
+  "cells": {},
+  "requirements": {
+   "thermal": {
+    "T_amb_C": [
+     0,
+     40
+    ]
+   }
+  }
+ }
+}
