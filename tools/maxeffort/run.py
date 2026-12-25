@@ -272,6 +272,12 @@ def stage_menu(plan, seed, cd, logf):
     (cd / "modules").mkdir(exist_ok=True)
 
 
+# the intent's status of an evaluation, run in the plan's own environment: EVAL OUT [INTENT]
+STATUS = ("import sys, json\nfrom haslam.intent import objective as OB\nfrom haslam.intent.facts import brief_of\n"
+          "ev = json.load(open(sys.argv[1])); it = sys.argv[3] or None\n"
+          "json.dump(OB.evaluate(ev, it, brief_of(ev, it)), open(sys.argv[2], 'w'), default=str)")
+
+
 def judge(plan, cd, out):
     """The one judge: KiCad rank as the harness judges (restart.judge), then the physics evaluation and the intent's
     status. Returns the result dict (status files kept beside)."""
@@ -304,10 +310,7 @@ def judge(plan, cd, out):
         r = subprocess.run(cmd, env=env, stdout=lf, stderr=subprocess.STDOUT)
         st = cd / "status.json"
         if not r.returncode:
-            code = ("import sys, json\nfrom haslam.intent import objective as OB\nfrom haslam.intent.__main__ import _brief\n"
-                    "ev = json.load(open(sys.argv[1])); it = sys.argv[3] or None\n"
-                    "json.dump(OB.evaluate(ev, it, _brief(ev, it)), open(sys.argv[2], 'w'), default=str)")
-            r = subprocess.run([plan["python"], "-c", code, str(ev), str(st), str(intent) if intent.exists() else ""],
+            r = subprocess.run([plan["python"], "-c", STATUS, str(ev), str(st), str(intent) if intent.exists() else ""],
                                env=env, stdout=lf, stderr=subprocess.STDOUT)
     if r.returncode:
         res["note"] = "physics judge failed (judge.log)"

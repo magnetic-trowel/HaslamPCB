@@ -82,22 +82,11 @@ class Session:
         return e
 
 
-def _brief(ev, intent):
-    """The board's brief with the intent's facts when this haslam reads facts (haslam.intent.facts)."""
-    from haslam.board.kicad_file import load
-    from haslam.circuit import brief as B
-    try:
-        from . import facts as F
-    except ImportError:
-        return B.build(load(ev["board"]))
-    return B.build(load(ev["board"]), facts=F.facts_of(OB.load(intent)) or None)
-
-
 def _ctx(s):
-    from haslam.board.kicad_file import load
+    from .facts import board_of, brief_of
     ev = json.loads(Path(s.state["eval"]).read_text())
     it = s.intent()
-    return ev, it, _brief(ev, it), load(ev["board"])
+    return ev, it, brief_of(ev, it), board_of(ev)
 
 
 def _advise(s, solves=0):
@@ -240,7 +229,7 @@ def _predict(s, specs, observer_hint=None):
     from . import advise as AD
     ev, it, brief, board = _ctx(s)
     pr = AD._Pricer(ev, it, brief)
-    cir = AD._Circuit(board, brief, s.state["edits"])
+    cir = AD._Circuit(board, brief, s.state["edits"], it)
     obs, corners = ev["observations"], ev["corners"]
     ok = {i for i, ob in enumerate(obs) if ob.get("id") in ("pickup.peak", "supply.peak")
           and AD._reproduces(ob, corners.get(ob["scope"]["source"], []))}

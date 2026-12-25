@@ -401,3 +401,62 @@ def test_a_re_solve_at_other_corners_is_refused(name, value, edit, refused, monk
             AD.solve_entry(dict(edit=[edit]), ev, INTENT, brief)
     else:
         AD.solve_entry(dict(edit=[edit]), ev, INTENT, brief)
+
+
+def test_every_reader_of_an_evaluation_sees_the_evaluators_circuit(tmp_path, monkeypatch):
+    """An inverting converter on a board whose file carries no pin names (the evaluation's `pins` do): the session and
+    the status's own brief left out the pins or the inverting cells, so the evaluation's source had no cell there."""
+    from hotloop_fixtures import write_inverting_board
+    from haslam.board.kicad_file import load
+    from haslam.intent import sections as SE
+    from haslam.intent import session as SS
+    p = write_inverting_board(tmp_path)
+    pins = {}
+    for fp in load(str(p)).footprints:
+        pins[fp.ref] = {str(q.number): [q.pintype or "", q.pinfunction or ""] for q in fp.pads if q.number}
+    p.write_text(re.sub(r'\s*\((?:pinfunction|pintype) "[^"]*"\)', "", p.read_text()))
+    assert not any(q.pintype or q.pinfunction for fp in load(str(p)).footprints for q in fp.pads)
+    ev = {"board": str(p), "pins": pins, "observations": [], "corners": {}, "total": {"complete": True}}
+    (tmp_path / "ev.json").write_text(json.dumps(ev))
+    cell = "cell:inverting:U1"
+
+    class Session:
+        state = {"eval": str(tmp_path / "ev.json"), "edits": []}
+
+        def intent(self):
+            return OB.load(None)
+    _, _, brief, board = SS._ctx(Session())
+    assert cell in [s["id"] for s in brief["structures"]]
+    assert "SW" in [q.pinfunction for fp in board.footprints for q in fp.pads]
+    seen = []
+    real = SE.from_brief
+    monkeypatch.setattr(OB.SE, "from_brief", lambda b: seen.append(b) or real(b))
+    OB.evaluate(ev)
+    assert cell in [s["id"] for s in seen[0]["structures"]]
+    # the brute-force tool's status step runs as a program of its own
+    import subprocess
+    import sys
+    from pathlib import Path
+    tool = (Path(__file__).resolve().parents[2] / "tools" / "maxeffort" / "run.py").read_text()
+    scope = {}
+    exec(re.search(r"^STATUS = \(.*?\"\)$", tool, re.S | re.M).group(0), scope)
+    subprocess.run([sys.executable, "-c", scope["STATUS"], str(tmp_path / "ev.json"), str(tmp_path / "st.json"), ""], check=True)
+    assert json.loads((tmp_path / "st.json").read_text())["schema"] == OB.evaluate(ev)["schema"]
+
+
+def test_a_sessions_prediction_reads_the_circuit_with_the_intents_facts(monkeypatch):
+    from haslam.intent import session as SS
+    asked = []
+
+    class Stop(Exception):
+        pass
+
+    def circuit(board, brief, edits=(), intent=None):
+        asked.append(intent)
+        raise Stop
+    monkeypatch.setattr(AD, "_Circuit", circuit)
+    ev = _ev(_ob(0.0, 0.05j))
+    monkeypatch.setattr(SS, "_ctx", lambda s: (ev, INTENT, BRIEF, None))
+    with pytest.raises(Stop):
+        SS._predict(type("S", (), {"state": {"edits": []}})(), ["remove:C1"])
+    assert asked == [INTENT]

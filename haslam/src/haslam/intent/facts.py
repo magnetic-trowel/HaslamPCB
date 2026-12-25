@@ -102,6 +102,24 @@ def for_board(board_path):
     return (doc, p) if doc is not None else (None, None)
 
 
+def board_of(ev):
+    """The board of an evaluation as its circuit was built: the file with the pin facts of that evaluation."""
+    from haslam.board import pinfacts as PF
+    from haslam.board.kicad_file import load
+    b = load(ev["board"])
+    PF.apply(b, ev.get("pins"))
+    return b
+
+
+def brief_of(ev, intent=None):
+    """The brief of an evaluation's board as the evaluator built it (haslam.excite.evaluate): its pin facts, its
+    inverting cells and the intent's facts, or without an intent those of the board's own intent file."""
+    from haslam.circuit import brief as B
+    from haslam.circuit.roles import cells_inverting
+    from .objective import load
+    return B.build(board_of(ev), facts=facts_of(load(intent)) or None if intent else None, inverting=cells_inverting(True))
+
+
 def facts_of(doc):
     """The facts of an intent: a haslam.intent/1 document's `facts`, or a bare facts dict, with deprecated
     spellings read as their replacements (`normalize`)."""

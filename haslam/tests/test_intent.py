@@ -519,7 +519,7 @@ def _status_json(monkeypatch, tmp_path, argv):
     from haslam.intent import __main__ as M
     ev = dict(WIDE, board=str(tmp_path / "b.kicad_pcb"))
     (tmp_path / "ev.json").write_text(json.dumps(ev))
-    monkeypatch.setattr(M, "_brief", lambda ev, intent=None: BRIEF)
+    monkeypatch.setattr(M, "brief_of", lambda ev, intent=None: BRIEF)
     out = tmp_path / "st.json"
     assert M.main(["status", str(tmp_path / "ev.json"), "--no-advice", "-o", str(out)] + argv) == 0
     return json.loads(out.read_text())

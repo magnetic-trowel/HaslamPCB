@@ -48,17 +48,6 @@ VARIANTS = {
 TERMS = ("T-FB", "T-FB3")
 
 
-def _brief(ev, intent_path):
-    from haslam.board.kicad_file import load
-    from haslam.circuit import brief as B
-    from haslam.intent import objective as OB
-    try:
-        from haslam.intent import facts as F
-    except ImportError:                       # a haslam without intent facts
-        return B.build(load(ev["board"]))
-    return B.build(load(ev["board"]), facts=F.facts_of(OB.load(intent_path)) or None)
-
-
 def measured(screen_dir, name):
     p = Path(screen_dir) / name / "status.json"
     if not p.exists():
@@ -76,14 +65,14 @@ def main(argv=None):
     ap.add_argument("--solve", nargs="*", default=[], help="variants also estimated by a targeted re-solve")
     ap.add_argument("-o")
     a = ap.parse_args(argv)
-    from haslam.board.kicad_file import load
     from haslam.intent import advise as AD
     from haslam.intent import objective as OB
+    from haslam.intent.facts import board_of, brief_of
     ev = json.loads(Path(a.eval).read_text())
     intent = OB.load(a.intent)
-    brief = _brief(ev, a.intent)
+    brief = brief_of(ev, a.intent)
     pr = AD._Pricer(ev, intent, brief)
-    cir = AD._Circuit(load(ev["board"]), brief)
+    cir = AD._Circuit(board_of(ev), brief, intent=intent)
     obs, corners = ev["observations"], ev["corners"]
     ok = {i for i, ob in enumerate(obs) if ob.get("id") in ("pickup.peak", "supply.peak")
           and AD._reproduces(ob, corners.get(ob["scope"]["source"], []))}

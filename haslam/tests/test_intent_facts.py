@@ -94,17 +94,17 @@ def test_explicit_intent_facts_reach_the_brief(monkeypatch, tmp_path):
     """evaluate/status/pnr given --intent build the brief with that intent's facts, not only the sidecar's
     (solar-small: an eval with --intent and no sidecar priced U101 at the 0.3-3 MHz prior, not its 1.2 MHz)."""
     import haslam.circuit.brief as B
-    import haslam.intent.__main__ as M
+    import haslam.intent.facts as M
     seen = {}
     monkeypatch.setattr(B, "build", lambda board, **kw: seen.setdefault("facts", kw.get("facts")))
     monkeypatch.setattr("haslam.board.kicad_file.load", lambda p: p)
     doc = {"schema": "haslam.intent/1", "facts": {"parts": {"U1": {"f_sw_Hz": 1.2e6}}}}
     p = tmp_path / "i.json"
     p.write_text(__import__("json").dumps(doc))
-    M._brief({"board": "x.kicad_pcb"}, str(p))
+    M.brief_of({"board": "x.kicad_pcb"}, str(p))
     assert seen["facts"] == {"parts": {"U1": {"f_sw_Hz": 1.2e6}}}
     seen.clear()
-    M._brief({"board": "x.kicad_pcb"})
+    M.brief_of({"board": "x.kicad_pcb"})
     assert seen["facts"] is None                      # no intent: the board's own intent file
 
 
