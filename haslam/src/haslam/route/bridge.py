@@ -255,7 +255,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     """Route `input_path` into `output_path`; returns the report. `task_input`: the board the task gave, when
     `input_path` already carries copper an earlier stage of ours wrote: the diagnosis (haslam.route.blocked) calls
     only the task's own copper the input's. None: `input_path` is that board."""
-    t0 = clock_now()
+    t0 = _budget.start()
     fork = stepcache.fork_context(input_path, seed, time_s, opts)   # HASLAM_STEP_CACHE: fork points
     opts = _settings.merge("bridge", DEFAULT_OPTS, opts)
     input_path, output_path = Path(input_path).resolve(), Path(output_path).resolve()
@@ -421,13 +421,13 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             # Freerouting (t0 moves by the clock it spent less that share; under counted work, haslam.budget,
             # it charges nothing, so t0 moves back by the share)
             run = None
-            tb = clock_now()
+            tb = _budget.start()
             out = wd / "tracemaker" / "out.kicad_pcb"
             report["router"] = tm = tracemaker.route(
                 input_path, out, wd / "tracemaker", seconds=opts["tm_seconds"], threads=opts["tm_threads"],
                 seed=seed, extra=tm_layer_args(p, info, opts), bin_spec=opts.get("tracemaker"), log=log,
                 clock=opts.get("tm_clock") or "wall")
-            t0 += (clock_now() - tb) - budget
+            t0 += _budget.elapsed(tb) - budget      # finite, also where its wall time spent the keep
             tm["router_share_s"] = round(budget, 1)
             from .critical_write import routing
             if tm["ok"]:

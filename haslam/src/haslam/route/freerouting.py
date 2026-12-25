@@ -22,6 +22,7 @@ import re
 from haslam import budget, proc
 import fcntl
 import json
+import math
 import os
 import re
 import shutil
@@ -490,6 +491,10 @@ def route(dsn, ses, workdir, *, passes=0, settings=None, budget_s=600.0, margin_
         return run
     rates = budget.clock().rates
     settings = dict(settings or {})
+    if not math.isfinite(budget_s):
+        # a deadline computed on the infinite clock (budget.now() past a wall limit): no time is left, not endless time
+        budget.event("router_budget_not_finite", budget_s=str(budget_s))
+        budget_s = 0.0
     unit = None
     if has_work_budget():
         tree = tree_metered()

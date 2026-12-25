@@ -562,6 +562,44 @@ def test_power_copper_runs_last_in_its_own_budget_and_is_judged_no_worse():
     assert not [c for c in st3.calls if c[0] == "power_copper"]
 
 
+@pytest.fixture
+def spent_keep(tmp_path):
+    """A counted-work clock on which the power copper's kept wall is spent as the loop starts: the run has room for
+    that pass's need (77 s) at the counted rates, but this process's KiCad DRCs took 300 x their charge so far."""
+    from haslam import budget
+    from haslam.route import finish
+    board = tmp_path / "in.kicad_pcb"
+    board.write_text("(kicad_pcb " + "(pad 1)" * 2000 + ")")
+    c = budget.set_mode("work", rates={"poll": 0.0})
+    row = c.ledger["evaluate/kicad-drc"]
+    row["wall"], row["charged"] = 3000.0, {"drc": 10.0}
+    budget.set_ceiling(100.0)
+    assert 77.0 < budget.room() < 300 * finish.safety_margin(board)      # what the real keep then holds back
+    yield board
+    budget.set_mode("time")
+
+
+def test_a_loop_begun_on_an_infinite_clock_has_no_time_for_windows(spent_keep):
+    """Its deadline was inf and its time left nan, which no `left < estimate` stops: it went on through the windows."""
+    st = PowerStages(broken=("R1", "R2"))
+    st.input = spent_keep
+    rep = JointLoop(st, opts=dict(min_iter_s=5.0, reserve=0.0, finish=False)).run("out.kicad_pcb", time_s=30.0, seed=0)
+    assert rep["iterations"][0]["unconnected"] == 2
+    assert not [c for c in st.calls if c[0] == "repair"] and rep["stop"].startswith("time")
+    assert abs(rep["seconds"]) < 100.0                   # -inf once the keep was left
+
+
+def test_the_last_diagnosis_gets_its_need_not_the_whole_room_after_a_loop_begun_on_an_infinite_clock(spent_keep):
+    st = PowerStages(broken=("R1",))
+    st.input, given = spent_keep, []
+    st.diagnose = lambda best, drc, it, t: given.append(t) or {}
+    JointLoop(st, opts=dict(min_iter_s=5.0, reserve=0.0, finish=False, max_iters=0)).run("out.kicad_pcb", time_s=30.0,
+                                                                                         seed=0)
+    from haslam.route import blocked
+    from haslam.route.finish import size_of
+    assert given == [pytest.approx(max(30.0, blocked.need_s(size_of(spent_keep)["pads"], 1)), abs=1.0)]
+
+
 def test_carry_pc_zones_appends_only_power_copper_pours(tmp_path):
     from haslam.joint.stages import carry_pc_zones
     src = tmp_path / "src.kicad_pcb"
