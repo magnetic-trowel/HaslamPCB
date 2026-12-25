@@ -71,3 +71,39 @@ def test_the_repair_loop_sees_the_same(tmp_path):
     s = _Space({}, info, plan)
     assert s.fits_geom("FA", "F.Cu", LineString([(X - 0.5, Y), (X - 3, Y)]).buffer(w / 2))
     assert not s.fits_geom("FA", "F.Cu", LineString([(X, Y - 2), (X, Y + 2)]).buffer(w / 2))
+
+
+def _clear(plan):
+    return max(v[0] for o in plan.obstacles if o.why.startswith("copper") for v in plan.obstacle_classes[o.cls].values.values())
+
+
+@pytest.mark.parametrize("past", [0.05, 0.1, 0.12, 0.22, 0.28, 0.4])
+def test_a_bar_drawn_past_its_pad_keeps_its_clearance_to_every_other_net(tmp_path, past):
+    """+3V3 has the tied nets' netclass, FB is the tie's other net: neither gains what FA does."""
+    _, plan, sp, w = _tie(tmp_path, box=(-0.75 - past, -0.25, 0.5, 0.25))
+    clr, tip = _clear(plan), X - 0.75 - past
+    third = next(n for n in sp.plan.net_class if n not in ("FA", "FB") and
+                 sp.plan.classes[sp.plan.net_class[n]].netclass == sp.plan.classes[sp.plan.net_class["FA"]].netclass)
+    for net in (third, "FB"):
+        for gap in (0.03, clr / 2, clr - 0.02):
+            x = tip - gap - w / 2
+            assert _hits(sp, net, w, (x, Y - 2), (x, Y + 2)), (net, gap)
+    x = tip - clr - w / 2 - w           # beside it, with room, they pass
+    assert not _hits(sp, third, w, (x, Y - 2), (x, Y + 2))
+    assert not _hits(sp, "FA", w, (X - 0.5, Y), (X - 0.5, Y - 3))       # FA still leaves its pad, off the bar
+
+
+def test_a_bar_wider_than_its_pads_keeps_its_clearance_to_other_nets(tmp_path):
+    _, plan, sp, w = _tie(tmp_path, box=(-0.5, -0.4, 0.5, 0.4))
+    clr = _clear(plan)
+    third = next(n for n in sp.plan.net_class if n not in ("FA", "FB"))
+    for gap in (0.03, clr - 0.02):
+        y = Y - 0.4 - gap - w / 2
+        assert _hits(sp, third, w, (X - 2, y), (X + 2, y)), gap
+
+
+def test_only_a_net_tie_board_gets_classes_of_its_own(tmp_path):
+    _, plan, _, _ = _tie(tmp_path)
+    assert plan.classes[plan.net_class["FA"]].nets == ["FA"] and plan.classes[plan.net_class["FB"]].nets == ["FB"]
+    _, plan, _, _ = _tie(tmp_path, net_tie=False)
+    assert plan.net_class["FA"] == plan.net_class["FB"]
