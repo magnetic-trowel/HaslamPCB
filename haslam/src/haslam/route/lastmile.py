@@ -312,7 +312,8 @@ def _conflicts(sp, it, new):
 def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True, push=None):
     """One route from `src` to the other parts: (route, new items, ripped items) or None.
     `push(net, src, others, widths, window)` (close's `shove`), when given, is asked after the free
-    windows and before any rip-up, and answers (route, new items, []) or None.
+    windows and before any rip-up, and answers (route, new items, ripped items) or None; with
+    `cross=True` in its call it may rip what the path crosses.
     `hist` {net: times ripped} prices a net's copper RIP_COST * (1 + HIST_WEIGHT * times)
     per cell (PathFinder's history cost) and leaves it alone after HIST_MAX rip-ups. `soft`:
     uuids of locked copper (critical copper) that a last rip-up tier may take out too, at
@@ -331,6 +332,11 @@ def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True,
                 return got
     if not rip:
         return None
+    if push is not None:
+        for m in RIP_MARGINS:
+            got = push(net, src, others, widths, _window(src, others, m), cross=True)
+            if got is not None:
+                return got
     tiers = [(m, False) for m in RIP_MARGINS] + ([(m, True) for m in RIP_MARGINS] if soft else [])
     for m, with_soft in tiers:
         win = _window(src, others, m)
@@ -443,16 +449,24 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     moves = []               # (items gone, items come) of the pushes of the join in hand
     push_stats = {}
 
-    def push(net, src, others, widths, win):
+    def push(net, src, others, widths, win, cross=False):
         from .shove import squeeze
+
+        def price(it):
+            n = hist.get(it.net, 0)
+            return RIP_COST * (1.0 + HIST_WEIGHT * n) if n < HIST_MAX else float("inf")
         got = squeeze(sp, fp, net, src, others, widths, win,
                       lambda it: _own(it) or (it.owner == "existing" and not it.locked and it.uuid not in fixed),
-                      deadline=deadline, stats=push_stats)
+                      deadline=deadline, stats=push_stats, cross=price if cross else None)
         if got is None:
             return None
-        rt, new, gone, came = got
+        rt, new, gone, came, ripped = got
         moves.append((gone, came))
-        return rt, new, []
+        left = {id(it) for it in ripped}
+        owners = {it.owner for it in ripped if _own(it)}        # an earlier join goes as a whole, outside the window too
+        rest = [it for it in sp.routed if _own(it) and it.owner in owners and id(it) not in left]
+        sp.remove(rest)
+        return rt, new, ripped + rest
 
     # rip-up as transactions: an open net's join, and the re-joins of the nets it rips (and of
     # the nets those rip), are kept only when the nets touched end with fewer missing connections

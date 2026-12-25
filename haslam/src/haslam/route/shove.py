@@ -19,6 +19,10 @@ it have room behind them. `squeeze` does that for one connection:
    via_violations), and no net may have more parts than before. If the relaxation does not settle, everything is put
    back, the path's cells next to what stayed too tight get dearer, and the search looks for another gap (TRIES times).
 
+A board can be sealed: tracks across every way, which no push opens. With `cross`, the path may cross a movable track at the
+last mile's price of a rip; only the pieces it crosses are ripped (the last mile rips all the path's clearance touches), the
+rest is pushed, and the caller joins the ripped nets again, by the same means.
+
 An item that already sat closer than the space's requirement (a stored board KiCad passes: the space rounds pads
 outwards) keeps the distance it had.
 
@@ -63,9 +67,10 @@ HIST = 20.0         # cost added per cell, per failed try, where a path stayed t
 class _ThreadRouter(GridRouter):
     """GridRouter that may press against `movable` items but not cross their centre lines."""
 
-    def __init__(self, sp, movable, **kw):
+    def __init__(self, sp, movable, cross=None, **kw):
         super().__init__(sp, **kw)
         self.movable = movable
+        self.cross = cross      # None: never across; else item -> cost per cell of its centre line (inf: never)
         self.hist = []          # (layer, x, y, radius): dearer after a failed try
 
     def _tree(self, layer):
@@ -76,8 +81,8 @@ class _ThreadRouter(GridRouter):
         return got[layer]
 
     def _press(self, grid, net, layer, w, kind):
-        """(crossing cells, the largest displacement share asked at each cell) on `layer`."""
-        wall = np.zeros((grid.ny, grid.nx), bool)
+        """(the price of crossing, the largest displacement share asked at each cell) on `layer`."""
+        wall = np.zeros((grid.ny, grid.nx))
         share = np.zeros((grid.ny, grid.nx))
         for it in self.movable:
             if layer not in it.layers:
@@ -86,7 +91,9 @@ class _ThreadRouter(GridRouter):
             if nd is None:
                 continue
             full = w / 2 + nd + it.r + TOL
-            grid.within(it.geom, 0.75 * grid.res, wall)      # an 8-connected path cannot pass this band
+            m = np.zeros(wall.shape, bool)
+            grid.within(it.geom, 0.75 * grid.res, m)         # an 8-connected path cannot pass this band
+            wall[m] += np.inf if self.cross is None else self.cross(it)
             i0, i1, j0, j1 = grid._span(it.geom.bounds, full)
             if i0 > i1 or j0 > j1:
                 continue
@@ -105,8 +112,7 @@ class _ThreadRouter(GridRouter):
                 m = np.zeros(c.shape, bool)
                 grid.within(Point(x, y), r, m)
                 c[m] += HIST * layer_factor
-        c[wall] = np.inf
-        return c
+        return c + wall * layer_factor
 
     def via_allowed(self, grid, net, layers_all):
         ok = super().via_allowed(grid, net, layers_all)
@@ -129,17 +135,18 @@ class _ThreadRouter(GridRouter):
         def depth(a, b):
             seg = LineString([a, b])
             if tree is None:
-                return 0.0
-            worst = 0.0
+                return 0.0, set()
+            worst, over = 0.0, set()
             for k in tree.query(seg.buffer(w / 2 + sp.max_need + 0.5)):
                 it = its[int(k)]
                 nd = sp.need(it, net, "track", layer)
                 if nd is not None:
                     d = it.geom.distance(seg)
                     if d < TOUCH:
-                        return math.inf
+                        over.add(id(it))
+                        continue
                     worst = max(worst, 1.0 - d / (w / 2 + nd + it.r + TOL))
-            return worst
+            return worst, over
         here = [depth(a, b) for a, b in zip(pts[:-1], pts[1:])]
         out, i, n = [pts[0]], 0, len(pts)
         while i < n - 1:
@@ -148,8 +155,10 @@ class _ThreadRouter(GridRouter):
             while j > i + 1:
                 a, b = pts[i], pts[j]
                 seg = LineString([a, b])
+                deep, over = depth(a, b)
                 if (all(g.distance(seg) >= r - 1e-6 for g, r in keep)
-                        and depth(a, b) <= max(max(here[i:j]), 0.0) + 1e-9
+                        and deep <= max(h[0] for h in here[i:j]) + 1e-9
+                        and over <= set().union(*(h[1] for h in here[i:j]))
                         and not sp.track_violations(net, layer, w, a, b, first=True, tol=tol)):
                     best = j
                     break
@@ -747,9 +756,10 @@ def _already(sp, items):
     return had
 
 
-def squeeze(sp, fills, net, src, others, widths, win, ok, deadline=None, stats=None):
+def squeeze(sp, fills, net, src, others, widths, win, ok, deadline=None, stats=None, cross=None):
     """Join `src` to the nearest of `others` inside `win` by pressing between other nets' copper and moving it.
-    (route, the route's items, items gone, items come) committed in `sp`, or None with `sp` as it was."""
+    (route, the route's items, items gone, items come, items ripped) committed in `sp`, or None with `sp` as it was.
+    `cross(item)`: the price per cell of crossing a track or via, which is then ripped (None: nothing is)."""
     st = stats if stats is not None else {}
     cand = movable(sp, net, win, ok)
     dst = [a for p in others for a in LM._anchors(p, max(widths) / 2 + 0.02, clip=win)]
@@ -765,7 +775,7 @@ def squeeze(sp, fills, net, src, others, widths, win, ok, deadline=None, stats=N
     sp.remove(cand)
     done = False
     try:
-        gr = _ThreadRouter(sp, cand)
+        gr = _ThreadRouter(sp, cand, cross)
         from .critical_grid import Anchor
         grid = gr.window([Anchor(win, tuple(sp.cu))], margin=0.0)
         for w in widths:
@@ -794,19 +804,27 @@ def squeeze(sp, fills, net, src, others, widths, win, ok, deadline=None, stats=N
                     vc = LM.VIA_COSTS[-1]       # its own vias crowd each other: once more with vias dearer
                     continue
                 sp.remove(new)          # its items are part of the state; the space keeps what is fixed
-                state = _State(sp, net, cand, new, room)
+                rip = _crossed(cand, new) if cross is not None else []
+                if len(rip) > LM.MAX_RIP:
+                    st["many"] = st.get("many", 0) + 1
+                    break
+                ids = {id(it) for it in rip}
+                stay = [it for it in cand if id(it) not in ids]
+                state = _State(sp, net, stay, new, room)
                 worst, tight = state.relax(deadline)
                 st["relax"] = st.get("relax", 0) + 1
                 if not tight:
                     gone, came = state.copper()
                     ids = {id(it) for it in gone}
-                    keep = [it for it in cand if id(it) not in ids]
+                    keep = [it for it in stay if id(it) not in ids]
                     LM._restore(sp, keep + came)
-                    if _legal(sp, came, had) and all(LM._open_count(sp, fills, n) <= v for n, v in before.items()):
+                    cut = {it.net for it in rip}
+                    if _legal(sp, came, had) and all(LM._open_count(sp, fills, n) <= v for n, v in before.items()
+                                                     if n not in cut):
                         news = [it for it in came if it.net == net]
                         done = True
                         st["closed"] = st.get("closed", 0) + 1
-                        return rt, news, [it for it in gone if it.net != net], [it for it in came if it.net != net]
+                        return rt, news, [it for it in gone if it.net != net], [it for it in came if it.net != net], rip
                     st["illegal"] = st.get("illegal", 0) + 1
                     sp.remove(keep + came)
                     return None
@@ -816,6 +834,17 @@ def squeeze(sp, fills, net, src, others, widths, win, ok, deadline=None, stats=N
     finally:
         if not done:
             LM._restore(sp, cand)
+
+
+def _crossed(cand, new):
+    """The movable items the new route's copper centre lines cross, each earlier join of the last mile whole."""
+    out = {}
+    for it in cand:
+        if any(it.layers & n.layers and it.geom.distance(n.geom) < TOUCH for n in new):
+            out[id(it)] = it
+    joins = {it.owner for it in out.values() if LM._own(it)}
+    out.update({id(it): it for it in cand if LM._own(it) and it.owner in joins})
+    return list(out.values())
 
 
 def _blame(rt, tight, r):

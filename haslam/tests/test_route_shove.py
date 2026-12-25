@@ -97,6 +97,18 @@ def test_a_push_never_crosses_a_track(tmp_path):
     assert rep["failed"] >= 1 and rep["moved"] == [] and not rep["ripped"]
 
 
+def test_with_rip_up_only_the_crossed_track_goes_and_the_rest_moves(tmp_path):
+    """The gate with its via, and an unlocked track right across the way behind it on both layers: the path rips one of the
+    two and pushes the via aside, where the last mile would rip the via's net too."""
+    p, info, via, low = _gate(tmp_path, 0.85)
+    wall = {l: W.new_uuid() for l in ("F.Cu", "B.Cu")}
+    W.append_items(p, p, tracks=[("Net-(U1-BST)", l, 0.25, (115.1, 100.6), (115.1, 129.4 if l == "F.Cu" else 120.2), u, False)
+                                 for l, u in wall.items()])
+    rep = LM.close(p, info, _space(p, info).plan, [], tmp_path / "out.kicad_pcb", nets=[NET], log=lambda *a: None, shove=True)
+    assert rep["failed"] == 0 and via in rep["moved"] and set(rep["ripped"]) <= set(wall.values()) and rep["ripped"]
+    _legal(_space(tmp_path / "out.kicad_pcb", info), (NET, "+3V3"))
+
+
 def test_compiled_passes_equal_the_python_ones():
     if SH._kernel() is SH._passes:
         pytest.skip("numba not installed")

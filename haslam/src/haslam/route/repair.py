@@ -1315,6 +1315,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
     # no bound on the open connections or rounds: joins stop at their deadline, rounds after FAILS in
     # a row not better (a bound of 40 open skipped transistorfet z280's last mile, 2 minutes unused)
     fails = 0
+    tried_push = False
     reached = {}     # net -> the last round whose close() gave it a turn (lastmile.round_robin)
     for j in range(1, AUTO_ROUNDS + 1):
         rip = not (free_first and j == 1)
@@ -1323,7 +1324,10 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
         # undone unless they leave fewer open connections on the grid alone (heypcb kestrel:
         # transactions throughout 31/22/14 open, greedy with the reroute 18/2/2; fm4dd i2c24io:
         # a greedy cascade with no reroute after it 5 -> 30 open)
-        greedy = left() > GREEDY_MIN_S
+        # with the push (last_mile_shove), the first rip-up round stays on the grid: it rips only what a path crosses and
+        # pushes the rest, so its re-joins mostly fit, for a fraction of a reroute's time
+        greedy = left() > GREEDY_MIN_S and not (opts.get("last_mile_shove") and not tried_push and rip)
+        tried_push |= rip
         if (drc.excess(cur_sum, base) > drc.excess(best, base) or not cur_sum["unconnected"] or fails >= FAILS
                 or left() < LAST_MILE_MIN_S):
             break
