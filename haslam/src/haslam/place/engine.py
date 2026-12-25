@@ -17,9 +17,10 @@ over the bins it covers, pins add escape demand at their bin; a move re-adds onl
 touched and prices the bins in between); the order rules of the moved parts.
 
 Moves of parts that no physics term touches (and that are not macro members) run entirely
-in the compiled loop (`FastAnnealer.run` hands it batches); physics parts and macro moves are
-proposed in Python, priced by Terms.delta, and evaluated by the same compiled move function.
-Aggressor-loop members, whose Terms.delta is the costliest, are sampled at half rate.
+in the compiled loop (`FastAnnealer.run` hands it batches). Moves of physics parts and whole
+macros run in a second compiled loop (haslam.place.slowmoves) on the terms' arrays
+(haslam.physics.flat), draw for draw the same as the Python methods here (`_propose_python`,
+`_try_python`), which take over when the terms have no compiled form (`FastAnnealer.python_why`).
 """
 from __future__ import annotations
 
@@ -1589,7 +1590,9 @@ class FastAnnealer:
         self.swap_ptr, self.swap_ids = ptr, np.array(ids or [0], np.int64)
         self.phys = a.phys
         self.poses = a.poses
-        self.dt = {}                  # measured Terms.delta seconds per part (EMA)
+        self.dt = {}                  # measured Terms.delta seconds per part (EMA), Python path only
+        self._compiled = None         # slowmoves.SlowMoves, False when Python prices (python_why says why)
+        self.python_why = None
         self.delta_budget = DELTA_BUDGET
         self.w = a.w
         self.stats = dict(moves=0, accepted=0, by_move={})
@@ -1677,7 +1680,39 @@ class FastAnnealer:
         a.phys = self.phys
         return a.evaluate(st)
 
-    # ------------------------------------------------------------------ Python-side moves
+    # ------------------------------------------------------------------ moves of physics parts and macros
+    def _slowmoves(self):
+        """The compiled loop for these moves, or None: the terms have no compiled form."""
+        if self._compiled is None:
+            from .slowmoves import SlowMoves
+            sm = SlowMoves(self)
+            self._compiled = sm if sm.terms is not None else False
+            if sm.why:
+                self.python_why = sm.why
+                self.log(f"anneal: physics moves in Python ({sm.why})")
+        return self._compiled or None
+
+    def _slow_batch(self, n, T, lam, r, only=(), ups=0):
+        """n moves of physics parts and macros (or one move of each part of `only`); with `ups`, n moves of physics
+        parts whose uphill deltas are returned (at most `ups`)."""
+        sm = self._slowmoves()
+        if sm is not None:
+            return sm.run(n, T, lam, r, only=only, ups=ups)
+        out = []
+        for k in range(len(only) or n):
+            mv = self._propose_slow(r, i=only[k]) if len(only) else self._propose_slow(r) if ups else self._propose_python(r)
+            if mv is None:
+                continue
+            _, d = self._try_python(mv[0], mv[1], T, lam, mv[2])
+            if 0 < d < HARD and len(out) < ups:
+                out.append(d)
+        return out
+
+    def _flush(self):
+        """The compiled loop's counts and poses into `stats` and `poses`."""
+        if self._compiled:
+            self._compiled.flush()
+
     def _pick_slow(self):
         """A part for a Python-side move. Parts whose Terms.delta is costly (aggressor loops,
         coupling and cable common-mode terms on big boards cost milliseconds) are sampled at
@@ -1818,6 +1853,8 @@ class FastAnnealer:
             return self.report(0.0)
         N = max_moves or moves_per_part * n
         adaptive = max_moves is None
+        if self.slow or self.mac_np:
+            self._slowmoves()                   # loaded, or on a fresh cache compiled, before the clock starts
         t0 = cpu_now()
         r0 = max(2, int(0.25 * self.ann._span()))
         ups = np.zeros(400)
@@ -1826,14 +1863,8 @@ class FastAnnealer:
             m = sample_uphill(self.E, self.fast, self.swap_ptr, self.swap_ids, min(200, 20 * n), self.lam0, r0, ups)
         ups = sorted(ups[:m].tolist())
         if not ups and self.slow:
-            for _ in range(min(200, 20 * n)):
-                mv = self._propose_slow(r0)
-                if mv is None:
-                    continue
-                acc, d = self._try_python(mv[0], mv[1], 1e-12, self.lam0, mv[2])
-                if 0 < d < HARD:
-                    ups.append(d)
-            ups.sort()
+            ups = sorted(self._slow_batch(min(200, 20 * n), 1e-12, self.lam0, r0, ups=200))
+            self._flush()
         T0 = (ups[len(ups) // 2] / math.log(1 / 0.3) if ups else 1e-3) * t0_scale   # t0_scale < 1: a refinement
         T1 = T0 * 1e-4
         self.T0 = T0
@@ -1877,11 +1908,8 @@ class FastAnnealer:
                 charge("anneal_move", nf)
                 if self.E.ip[I_OVERFLOW]:
                     self._rebuild()
-            for _ in range(batch - nf if py_moves else 0):
-                mv = self._propose_python(r)
-                if mv is None:
-                    continue
-                self._try_python(mv[0], mv[1], T, lam, mv[2])
+            if py_moves and batch > nf:
+                self._slow_batch(batch - nf, T, lam, r)
             charge("anneal_move_py", batch - nf if py_moves else 0)
             done += batch
             if adaptive and done == 4 * batch:
@@ -1905,11 +1933,10 @@ class FastAnnealer:
                     run_batch(self.E, self.fast, self.swap_ptr, self.swap_ids, nf, T1, self.lam1, 1, fstats)
                     charge("anneal_move", nf)
                 charge("anneal_move_py", min(200, batch - nf) if py_moves else 0)
-                for _ in range(min(200, batch - nf) if py_moves else 0):
-                    mv = self._propose_python(1)
-                    if mv is not None:
-                        self._try_python(mv[0], mv[1], T1, self.lam1, mv[2])
+                if py_moves and batch > nf:
+                    self._slow_batch(min(200, batch - nf), T1, self.lam1, 1)
                 done += batch
+        self._flush()
         for k, name in enumerate(("shift", "rotate", "swap")):
             bm = self.stats["by_move"].setdefault(name, [0, 0])
             bm[0] += int(fstats[2 * k])
@@ -1969,16 +1996,15 @@ class FastAnnealer:
                     charge("anneal_move", batch)
                     if self.E.ip[I_OVERFLOW]:
                         self._rebuild()
-                for i in sv:
-                    mv = self._propose_slow(r, i=i)
-                    if mv is not None:
-                        self._try_python(mv[0], mv[1], T, lam, mv[2])
+                if sv:
+                    self._slow_batch(len(sv), T, lam, r, only=sv)
                 charge("anneal_move_py", len(sv))
                 k += batch
                 rep["moves"] += batch + len(sv)
             rep[f"leg_after_x{f}"] = self.leg_total
             if self.leg_total == 0:
                 break
+        self._flush()
         rep["leg_end"] = self.leg_total
         return rep
 

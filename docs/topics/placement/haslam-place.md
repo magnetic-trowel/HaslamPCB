@@ -13,7 +13,7 @@ Source [`haslam/src/haslam/place/`](../../../haslam/src/haslam/place/), entry `h
 | Brief | Net roles (ground ×0.1, power ×0.2) and, with physics, structures: decaps, hot loops, crystals, protection chains ([comprehension](../physics/comprehension.md)) | `stubs.py`, `haslam.circuit` | [brief](../../research/placement/haslam-comprehension-brief.md) |
 | Macros | Each structure's top-K rigid layouts (CP-SAT), protection-order rules of connector chains | `clusters.py` | placer § 3 |
 | Seed | Quadratic placement, connectors anchored to the nearest edge, spreading; CP-SAT floorplan (NoOverlap2D, 4 rotations, macros with their layouts, HPWL + small displacement) up to `FLOORPLAN_MAX_ITEMS`, bisection spread above | `seed.py`, `cpsat.py` | placer § 1, 2, 4 |
-| Anneal | Numba engine (Python reference `anneal.py`): HPWL, place terms (utilization priced linearly, saturated at 3× budget), legality ramp, displacement, protection order, soft silk/channel grids, label anchors | `engine.py`, `anneal.py` | placer § 5 |
+| Anneal | Numba engine (Python reference `anneal.py`): HPWL, place terms (utilization priced linearly, saturated at 3× budget), legality ramp, displacement, protection order, soft silk/channel grids, label anchors | `engine.py`, `slowmoves.py`, `anneal.py` | placer § 5 |
 | Legalize | Windowed CP-SAT, greedy fallback, then the exact model | `legalize.py`, `_fastlegal.py` | placer § 6 |
 | Exact closed loop | Per-part polygon check; repair moves each offender to the nearest grid-free, exactly clean spot, with eviction, re-seed and lookahead escalation | `exact.py` | [exact legality](../../research/placement/haslam-exact-legality.md) |
 | Order pass | Puts protection parts back between connector and protected part within a physics bound | `exact.fix_order` | same |
@@ -21,6 +21,7 @@ Source [`haslam/src/haslam/place/`](../../../haslam/src/haslam/place/), entry `h
 | KiCad loop | kicad-cli DRC on the written board; findings become constraints; repair; rewrite; up to 6 rounds | `cli._kicad_loop`, `exact.kicad_feedback` | same |
 
 - Budget: finish in min(0.85·time − 10 s, 20 s + 3 s per movable part); annealer counts CPU seconds; CP-SAT wall seconds with `--workers` threads; split C median 11.7k moves/s ([split C sweep](../../../bench/results/2026-10-23-place-split-c-e171267.md)) [C].
+- Moves of physics parts and macros are compiled too: `haslam.physics.flat` holds the place terms as arrays, `place/slowmoves.py` draws, prices and decides on them, draw for draw what the Python methods of `FastAnnealer` do. 40 boards (44-904 pads, 1,000 moves per part, 2026-12-24): identical final placement, 64 µs per such move instead of 211 µs (pooled CPU), anneal 2.4x as fast. A term class without a form in `flat.py`, or one whose arrays disagree with `Terms` at the start pose, leaves the whole run to Python (`FastAnnealer.python_why`, logged): a new or changed component in `structures.py` needs its form there [C].
 - Each numba kernel gets the engine's state tuple by value: every extra field costs move rate (12 fields ≈ 10%), so label and silk data are packed into two arrays [C].
 
 ## Defaults decided in 2026-11
