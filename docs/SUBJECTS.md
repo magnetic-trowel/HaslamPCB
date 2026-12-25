@@ -240,7 +240,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Altium Situs: [routing/topological-routing#altium-situs](topics/routing/topological-routing.md#altium-situs); [landscape/commercial-incumbents-and-startups](topics/landscape/commercial-incumbents-and-startups.md)
 - always-visible core: [kicad/mcp-tool-surface-spec](topics/kicad/mcp-tool-surface-spec.md)
 - AM-GM: [physics/foundations-derivations](topics/physics/foundations-derivations.md)
-- AM62x: [rules/interfaces/mipi#d-phy-rules-by-vendor](topics/rules/interfaces/mipi.md#d-phy-rules-by-vendor)
+- AM62x: [rules/interfaces/mipi#qualcomm-d-phy-length-vs-rate-and-cable-loss](topics/rules/interfaces/mipi.md#qualcomm-d-phy-length-vs-rate-and-cable-loss)
 - AM62x LPDDR4 skew: [research/math-audit-2612](research/math-audit-2612.md) (2026-12)
 - ambiguities: [data/parts-library#ambiguities](topics/data/parts-library.md#ambiguities)
 - ambiguity: [data/parts-library#commands](topics/data/parts-library.md#commands)
@@ -715,7 +715,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - C_b: [rules/interfaces/i2c-spi-qspi#i2c-rise-time-and-bus-capacitance-limits](topics/rules/interfaces/i2c-spi-qspi.md#i2c-rise-time-and-bus-capacitance-limits)
 - C_boot: [rules/power/gate-drive-bootstrap#gate-drive-checks-to-emit](topics/rules/power/gate-drive-bootstrap.md#gate-drive-checks-to-emit); [digests/rules-power-rf-analog-dfm#corrections-to-carry-forward](digests/rules-power-rf-analog-dfm.md#corrections-to-carry-forward)
 - C_ext: [physics/lens-ct#2-derivation-map](topics/physics/lens-ct.md#2-derivation-map); [ideas/physics-first/lens-ct#b-the-boardworld-cut-and-external-cycles](ideas/physics-first/lens-ct.md#b-the-boardworld-cut-and-external-cycles)
-- C_F: [rules/precision-sensing#precision-rule-ids](topics/rules/precision-sensing.md#precision-rule-ids)
+- C_F: [rules/precision-sensing#photodiode-tia-high-speed](topics/rules/precision-sensing.md#photodiode-tia-high-speed)
 - C_FLT: [rules/power/led-drivers#led-driver-rules](topics/rules/power/led-drivers.md#led-driver-rules)
 - C_L: [rules/crystals-clocks#crystal-rule-table](topics/rules/crystals-clocks.md#crystal-rule-table)
 - C_sw prior: [research/physics/evaluator-audit-2611#13-typical-point-only-c](research/physics/evaluator-audit-2611.md#13-typical-point-only-c) (2026-12)
@@ -4608,7 +4608,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - perturbative refinement: [workflow/expert-state-machine#practitioner-placement-procedures-s3s8-in-practice](topics/workflow/expert-state-machine.md#practitioner-placement-procedures-s3s8-in-practice)
 - Pfeil: [routing/bga-routing-survey#6-commercial-practice](topics/routing/bga-routing-survey.md#6-commercial-practice)
 - PGND: [rules/power/buck#buck-order-and-cin](topics/rules/power/buck.md#buck-order-and-cin)
-- pH: [rules/power/class-d-audio#class-d-evidence-by-source](topics/rules/power/class-d-audio.md#class-d-evidence-by-source)
+- pH: [rules/power/class-d-audio#class-d-checks-to-emit](topics/rules/power/class-d-audio.md#class-d-checks-to-emit)
 - phase field: [physics/copper-shape-synthesis#methods-worth-borrowing](topics/physics/copper-shape-synthesis.md#methods-worth-borrowing)
 - phi(u): [architecture/intent-driven-objectives](topics/architecture/intent-driven-objectives.md); [research/placement/haslam-physics-terms#idea-and-how-it-works](research/placement/haslam-physics-terms.md#idea-and-how-it-works) (worked, 2026-10)
 - PHI_SLOPE_CAP: [architecture/intent-driven-objectives#failure-of-score-set-priorities](topics/architecture/intent-driven-objectives.md#failure-of-score-set-priorities)
@@ -6130,7 +6130,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - snubber: [rules/power/buck#buck-switch-node](topics/rules/power/buck.md#buck-switch-node); [physics/derivation-audit#nine-short-derivations](topics/physics/derivation-audit.md#nine-short-derivations); [rules/power/class-d-audio#class-d-evidence-by-source](topics/rules/power/class-d-audio.md#class-d-evidence-by-source); [ideas/physics-first/power#e-commutation-cells](ideas/physics-first/power.md#e-commutation-cells)
 - snubber tuning: [physics/verification-and-limits#1-claims-verified-by-an-independent-method](topics/physics/verification-and-limits.md#1-claims-verified-by-an-independent-method)
 - SNVA054 AN-1229: [workflow/sub-workflows-power-bga-ddr](topics/workflow/sub-workflows-power-bga-ddr.md)
-- SNVA419: [rules/power/ldo#ldo-rules](topics/rules/power/ldo.md#ldo-rules); [rules/thermal#ti-snva419c-rules](topics/rules/thermal.md#ti-snva419c-rules)
+- SNVA419: [rules/thermal#ti-snva419c-rules](topics/rules/thermal.md#ti-snva419c-rules); [rules/power/ldo#ldo-rules](topics/rules/power/ldo.md#ldo-rules)
 - SNVA731: [rules/power/hot-loops#hot-loop-membership-by-topology](topics/rules/power/hot-loops.md#hot-loop-membership-by-topology); [rules/power/boost#boost-rules](topics/rules/power/boost.md#boost-rules)
 - SNVA803: [rules/power/hot-loops#hot-loop-rules-all-topologies](topics/rules/power/hot-loops.md#hot-loop-rules-all-topologies); [llm/function-to-recipe-mapping#vendor-numbers](topics/llm/function-to-recipe-mapping.md#vendor-numbers)
 - soap film: [research/joint/pour-models](research/joint/pour-models.md) (did not work, 2026-10)
@@ -6230,7 +6230,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - SPRA953D: [rules/thermal#thermal-metrics](topics/rules/thermal.md#thermal-metrics)
 - SPRAAR7: [rules/interfaces/usb2#usb2-rules-table](topics/rules/interfaces/usb2.md#usb2-rules-table)
 - SPRABI1D: [rules/interfaces/ddr#ddr3-ti-keystone-rules](topics/rules/interfaces/ddr.md#ddr3-ti-keystone-rules)
-- SPRAD06C: [rules/interfaces/ddr#ddr4-ti-am62xam62lx-rules](topics/rules/interfaces/ddr.md#ddr4-ti-am62xam62lx-rules)
+- SPRAD06C: [rules/interfaces/ddr#ddr-policy](topics/rules/interfaces/ddr.md#ddr-policy)
 - spread spectrum: [rules/crystals-clocks](topics/rules/crystals-clocks.md)
 - spread_footprints: [landscape/open-source-placers#engines](topics/landscape/open-source-placers.md#engines)
 - spreading L: [ideas/physics-first/power#g-pdn-and-power-islands](ideas/physics-first/power.md#g-pdn-and-power-islands)
@@ -7311,7 +7311,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 ## Θ
 
 - θ = ωℓ/v: [architecture/physics-frequency-coverage#1-what-the-range-has-to-cover](topics/architecture/physics-frequency-coverage.md#1-what-the-range-has-to-cover); [physics/lens-ls#1-principles](topics/physics/lens-ls.md#1-principles)
-- θ_JC: [rules/thermal#thermal-rules](topics/rules/thermal.md#thermal-rules)
+- θ_JC: [rules/thermal#ti-snva419c-rules](topics/rules/thermal.md#ti-snva419c-rules)
 
 ## Κ
 
