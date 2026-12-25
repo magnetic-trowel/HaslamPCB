@@ -1957,7 +1957,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - fast router: [research/joint/engine#fast-router-pnr_fast-2026-10-26](research/joint/engine.md#fast-router-pnr_fast-2026-10-26)
 - fast vs PEEC: [physics/exact-physics-options#3-decision-flips](topics/physics/exact-physics-options.md#3-decision-flips)
 - Fast-SA: [placement/algorithm-families#families-overview](topics/placement/algorithm-families.md#families-overview)
-- FastAnnealer: [research/placement/haslam-placer#idea-and-how-it-works](research/placement/haslam-placer.md#idea-and-how-it-works); [placement/haslam-place](topics/placement/haslam-place.md)
+- FastAnnealer: [research/placement/haslam-placer#idea-and-how-it-works](research/placement/haslam-placer.md#idea-and-how-it-works); [placement/haslam-place#pipeline](topics/placement/haslam-place.md#pipeline)
 - fastcand: [research/joint/tree-search#idea-and-how-it-works](research/joint/tree-search.md#idea-and-how-it-works)
 - FastCap2: [physics/open-solvers#licence-verdicts](topics/physics/open-solvers.md#licence-verdicts)
 - FasterCap: [physics/open-solvers#licence-verdicts](topics/physics/open-solvers.md#licence-verdicts)
