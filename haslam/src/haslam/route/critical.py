@@ -84,7 +84,7 @@ DEFAULTS = dict(
                            # IPC width is a hazard with its rise (high-current.md "How haslam applies these")
     rail_over_cap=False,   # A/B arm (decide C2): ladders start at the IPC width above the cap, the cap only a floor
     via_A=0.0,             # current per rail via (0: from its drill and plating, critical_physics.via_current)
-    via_plating_mm=0.0,    # via plating (0: IPC-6012 class 2's 20 um, haslam.materials)
+    via_plating_mm=0.0,    # via plating (0: the board's fab's, haslam.route.fab.via_plating)
     entry_guard=False,     # with rule-D pad entries: each physics module is routed with them and with the old
                            # entries, and the old routing kept only when it quotes lower and has no acute entry
                            # (critical_modules._entry_guard); off: it doubles the stage's time and kept
@@ -155,6 +155,8 @@ class Session:
             doc = for_board(self.path)[0]
             if doc:
                 self.opts = {**_settings.merge("critical", DEFAULTS, opts, intent_opts(doc)), "intent_source": "board"}
+        from .fab import via_plating
+        self.opts["via_plating_mm"] = via_plating(self.opts, self.path)
         self.log = log
         self.board = board or load(self.path)
         if brief is None:

@@ -44,7 +44,7 @@ Sources: [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)
 Incl. V-cut, castellation and panel geometry; [interface_rule_packs.md § 10](../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md)) [P]:
 - **Copper weight → min track/space:** 2 oz 0.16 (2L) / 0.15 mm (ML); 2.5 oz 0.20; 3.5 oz 0.25; 4.5 oz 0.30 mm (2L only). Available weights: 2L 1/2/2.5/3.5/4.5 oz; ML outer 1–2 oz, inner 0.5 oz default.
 - **Tolerances:** track width ±20%. PTH annular ring at 2 oz ≥0.254 mm; NPTH ring ≥0.45 mm.
-- **Vias:** ≥0.15 mm hole / 0.25 mm diameter (0.1/0.2 only for ≤1 mm boards with ENIG/OSP); diameter = hole + 0.1 (0.15 preferred); "Preferred Min. Via hole size: 0.2mm". Drill range 0.15–6.3 mm.
+- **Vias:** ≥0.15 mm hole / 0.25 mm diameter (0.1/0.2 only for ≤1 mm boards with ENIG/OSP); diameter = hole + 0.1 (0.15 preferred); "Preferred Min. Via hole size: 0.2mm". Drill range 0.15–6.3 mm. Average hole plating 18 µm (`via_plating` in `haslam.route.fab`; the critical router counts vias with it).
 - **Clearances:**
   - pad-to-track 0.1 (0.09 at BGA); SMD pad-to-pad (different nets) 0.15 mm; min SMD pad 0.25 × 0.25;
   - via-to-track 0.2; PTH-to-track 0.28 (0.35 recommended); NPTH-to-track 0.2;

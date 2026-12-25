@@ -14,7 +14,8 @@ parameter may take, in mm, 1 oz copper:
 - via_in_pad: True where filled and capped vias in pads are part of the class (a number: from
   that many copper layers on).
 `multilayer` keys apply to boards of 4 or more copper layers, `two_layer` to 1-2; a class
-missing from a fab's table is one the fab does not publish (ask it). Which fab: the board's
+missing from a fab's table is one the fab does not publish (ask it). `via_plating` is the average hole-wall
+copper the fab states, where it states one (via_plating()). Which fab: the board's
 HASLAM_FAB text variable, opts["fab"] (--set fab=...), else constraints.DEFAULTS["fab"];
 opts["fab_profiles"] adds or replaces whole profiles (same shape).
 """
@@ -37,6 +38,7 @@ CLASSES = ("standard", "advanced", "hdi")
 PROFILES = {
     "jlcpcb": dict(
         name="JLCPCB",
+        via_plating=0.018,      # "Average Hole Plating Thickness: 18um" (capabilities page, read 2026-12-24)
         multilayer=dict(
             standard=dict(track=0.09, space=0.09, pad_track=0.10, via=(0.45, 0.20), via_in_pad=6,
                           cost="no surcharge (via-in-pad free from 6 layers)"),
@@ -87,6 +89,14 @@ def profile(name=None, opts=None, board_path=None):
     if key not in table:
         raise KeyError(f"unknown fab profile {name!r} (known: {', '.join(sorted(table))})")
     return dict(table[key], key=key)
+
+
+def via_plating(opts=None, board_path=None):
+    """Hole-wall copper (mm) to size vias with: opts via_plating_mm when given, else what the board's fab states,
+    else IPC-6012 class 2's average (haslam.materials), which JLCPCB's 18 um is 10 % under."""
+    from haslam.materials import VIA_PLATING_MM
+    return float((opts or {}).get("via_plating_mm") or profile(opts=opts, board_path=board_path).get("via_plating")
+                 or VIA_PLATING_MM)
 
 
 def classes(prof, layers):

@@ -7,7 +7,8 @@ terms agree (docs/topics/rules/thermal.md, docs/topics/rules/power/high-current.
 
     VIA_PLATING_MM   0.020 mm   via hole-wall copper: the IPC-6012 class 2 average (class 3 is
                                 25 um). A board that orders class 3, or a fab that states its
-                                plating, overrides it (opts via_plating_mm); 25 um is the
+                                plating (haslam.route.fab, for the critical router's via
+                                counts), overrides it (opts via_plating_mm); 25 um is the
                                 optimistic side for every check that uses it (less resistance,
                                 more current per via, more heat through a via).
     barrel_area_mm2  pi (d + t) t, with d the finished hole (the hole a KiCad via names) and t

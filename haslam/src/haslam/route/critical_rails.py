@@ -36,7 +36,7 @@ the router in (critical-net-routing.md). It is reported as an 'info' hazard.
 
 Vias carrying a rail's current between layers (zone vias, ground vias) are counted by
 `critical_physics.vias_needed` for the via's drill and plating (opts via_A: a fixed current
-per via instead; via_plating_mm: the plating, IPC-6012 class 2's 20 um by default).
+per via instead; via_plating_mm: the plating, by default what the board's fab states, haslam.route.fab.via_plating).
 
 Copper narrower than its current asks (the rail_max_mm cap, a branch left to the general
 router at the class width, too few vias) gets a hazard in the rail's report, with its rise
@@ -396,7 +396,7 @@ def _nominal(rl):
 
 
 def _plating(ctx):
-    """Via plating (mm): opts via_plating_mm, else IPC-6012 class 2's 20 um (haslam.materials)."""
+    """Via plating (mm): opts via_plating_mm (the Session puts the fab's there), else IPC-6012 class 2's 20 um."""
     return float(ctx.opts.get("via_plating_mm") or T_PLATE)
 
 

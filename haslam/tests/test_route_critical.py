@@ -1273,6 +1273,16 @@ def test_via_current_reproduces_slva959_and_counts_vias():
     assert vias_needed(20.0, 0.3) > 20.0 / via_current(0.3)            # equal cross-section binds
 
 
+def test_vias_are_counted_at_the_fabs_plating():
+    """JLCPCB states 18 um of hole plating, under IPC-6012 class 2's 20 um: a 10 A hop needs 15 vias of 0.3 mm, not 13.
+    A stated via_plating_mm wins; a fab that states none gets 20 um."""
+    from haslam.route import fab
+    from haslam.route.critical_physics import vias_needed
+    assert fab.via_plating() == 0.018 and fab.via_plating(dict(fab="oshpark")) == 0.020
+    assert fab.via_plating(dict(via_plating_mm=0.025)) == 0.025
+    assert (vias_needed(10.0, 0.3, 0.018), vias_needed(10.0, 0.3, 0.020)) == (15, 13)
+
+
 def test_track_rise_by_ipc2221_and_ipc2152():
     from haslam.route.critical_physics import ipc2152_dT, ipc2221_dT, ipc2221_width
     assert ipc2221_dT(1.0, ipc2221_width(1.0)) == pytest.approx(10.0, rel=1e-6)
