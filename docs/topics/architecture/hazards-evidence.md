@@ -5,11 +5,11 @@
 Scope: evidence and detailed rules behind [hazards](hazards.md): how often projects switch safety checks off, what the forced-safety recheck found on 12 boards, its cost, how guessed part values are read. Not here: the contract, codes and severities -> [hazards](hazards.md).
 Keys: severity downgrade counts, `ignored_checks`, recheck cost, scorer time percentiles, `value_guessed`, thousands separator, capacitor code, 1.57× Z_t, `supply_stand_in`
 
-Status: measured in November 2026 on KiCad 10.0.7 with Freerouting 2.5.0 outputs; the raw outputs are not in the results store, so the counts were not recomputed on 2026-12-25.
+Status: measured in November 2026 on KiCad 10.0.7 with Freerouting 2.5.0 outputs; the raw outputs are not in the results store, so the recheck and cost numbers were not rerun. The severity counts were recomputed from the local corpus on 2026-12-25 and match.
 
 ## Projects that switch safety checks off
 
-Of the 7,226 project files of the corpus as it was then [M]:
+Counted over the local [board corpus](../data/local-board-corpus.md) [M]: 7,226 project files in November; the same counts on 2026-12-25 over 7,347 files, 126 of which set no severities.
 
 | Check | `ignore` | `warning` |
 |---|---|---|
@@ -21,7 +21,7 @@ Of the 7,226 project files of the corpus as it was then [M]:
 | `courtyards_overlap` | 318 | 202 |
 | `unconnected_items` | 7 | 5 |
 
-6,519 of them ignore `pth_inside_courtyard` and `npth_inside_courtyard` (the default of KiCad 6–9), which is why those two are only `info`; a real part-to-part conflict also shows as `courtyards_overlap`.
+6,519 of them ignore `pth_inside_courtyard` and 6,513 `npth_inside_courtyard` (the default of KiCad 6–9), which is why those two are only `info`; a real part-to-part conflict also shows as `courtyards_overlap`.
 
 ## What the recheck found
 
