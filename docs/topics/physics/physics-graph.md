@@ -11,7 +11,7 @@ Status at HEAD (2026-12-03): the operators, sensitivity cards and glyphs are voc
 |---|---|---|---|
 | `widen_to_pour` | Body | R↓, L↓ (logarithmic), ΔT↓; C↑ (bad on dv/dt nodes) | zone with current-shaped outline |
 | `shrink_node` | Node | C↓, E-field↓; R↑ | pad-only copper, max-area zone |
-| `fold_loop_vertical` | Loop | L ∝ h: SNVA803 2 mm², <0.5 nH; EPC about 65% below the best lateral loop ([hot-loops](../rules/power/hot-loops.md)) | via reservations, return zone on the next layer |
+| `fold_loop_vertical` | Loop | L ∝ h: SNVA803 2 mm², <0.5 nH; EPC about 65% below the best conventional loop (simulated) ([hot-loops](../rules/power/hot-loops.md)) | via reservations, return zone on the next layer |
 | `overlap_return` | Loop, Channel | go/return mutual↑, L_loop↓, field confined | return conductor on the adjacent layer |
 | `stitch` / `fence` | Reference pair, Channel | cavity Q↓, transitions bridged; pitch ≤ λ_g/20 | via arrays |
 | `bridge` | Discontinuity | detour↓ | via or stitching capacitor site |

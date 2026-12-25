@@ -1,7 +1,7 @@
 # Measured layout priors from human boards
 
 Scope: decoupling-distance and routing-style priors measured on 128 permissive human boards, and how to use them as soft constraints. Not here: decoupling physics and datasheet rules -> [../rules/decoupling-pdn.md](../rules/decoupling-pdn.md); relation vocabulary -> [../llm/interfaces-relations-vs-coordinates.md](../llm/interfaces-relations-vs-coordinates.md).
-Keys: decap distance, decoupling prior, same side, GND zone, track width, power/signal ratio, decap_stats.py, prior tables, soft constraint
+Keys: decap distance, decoupling prior, same side, GND zone, track width, power/signal ratio, decap_stats.py, prior tables, soft constraint, decap median, decap distance median
 
 ## Method (note author's measurement)
 

@@ -22,14 +22,14 @@ PEEC filaments with a perfect image plane (inductive limit), validated against c
 | Through-board vertical | 0.79 / 1.58 mm | 1.35 / 2.31 (+71%) |
 | w = 6 mm, l = 3 mm: internal vertical vs lateral | 0.1 mm | 0.072 vs 0.645 |
 
-**Anchors.** Measured values and sources: [hot-loops](../rules/power/hot-loops.md#lateral-vs-vertical-loops) (SNVA803, EPC WP010) and [AN-139 Table 1](../rules/power/hot-loops.md#measured-loop-inductance-vs-plane-distance). Our model on the same cases:
+**Published values.** Sources and what each measured (SNVA803's nH have no stated method, EPC's inductances are simulated, so agreement with them is not validation): [hot-loops](../rules/power/hot-loops.md#lateral-vs-vertical-loops) (SNVA803, EPC WP010) and [AN-139 Table 1](../rules/power/hot-loops.md#measured-loop-inductance-vs-plane-distance). Our model on the same cases:
 
-| Anchor | Our model | Agreement |
+| Case | Our model | Published |
 |---|---|---|
-| SNVA803 ~20 mm² lateral, plane under | 1.0–1.1 nH (18–24 mm², plane 0.1 mm) | matches |
-| SNVA803 vertical "2 mm²" | 0.27–0.46 nH (h 0.1–0.2 mm) | matches |
-| EPC internal vertical vs best conventional | 71% lower | EPC ~65% |
-| EPC vertical loop, 31 → 62 mil board | +71% | EPC up to +80% |
+| SNVA803 ~20 mm² lateral, plane under | 1.0–1.1 nH (18–24 mm², plane 0.1 mm) | ">1 nH", no method |
+| SNVA803 vertical "2 mm²" | 0.27–0.46 nH (h 0.1–0.2 mm) | "<500 pH", no method |
+| EPC internal vertical vs best conventional | 71% lower | ~65%, simulated |
+| EPC vertical loop, 31 → 62 mil board | +71% | up to +80%, simulated |
 | AN-139 100 mm loop vs plane distance, ratio to 0.12 mm (none / 1.5 / 0.5 / 0.27) | 17.5 / 6.2 / 3.0 / 1.9 (3 mm trace) | measured 14.4 / 3.2 / 1.8 / 1.6. A 3 mm trace is not the fixture (open loop 338 vs 187 nH); a 13.5–16 mm equivalent trace plus a 10 nH fixture term fits the plane rows within 14 %: shape only ([anchors-2611](../../research/physics/anchors-2611.md#check-1-result-an-139)) |
 
 **Scaling laws** [C, `pw_peec.py scaling`, `pw_sheet.py terminal`]:
