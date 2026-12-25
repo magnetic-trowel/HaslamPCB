@@ -31,7 +31,7 @@ Keys: joint place-and-route, pnr, pnr line, ab33, dev6, phys10, v5 era, v7 era, 
 | [pour-models.md](pour-models.md) | minimal-partition pours, pour-damage maps (T4) (`collapse_pour`, `xf_pour`) | did not work; pour-damage maps worked on physics on ab33, no gain on the merit boards |
 | [untested-ideas.md](untested-ideas.md) | T3, T5–T12, untested catalog ideas | untested |
 | [haslam-staged.md](haslam-staged.md) | haslam place, then Freerouting bridge + last mile (`haslam/src/haslam/joint/cli.py` `--max-iters 0 --no-modules`) | worked; the benchmark's control; leaves more opens than the bridge on the human placement |
-| [haslam-joint-loop.md](haslam-joint-loop.md) | haslam joint loop (`haslam/src/haslam/joint/`, `tools/research/joint/`) | worked; undecided against staged on clean boards, more opens |
+| [haslam-joint-loop.md](haslam-joint-loop.md) | haslam joint loop (`haslam/src/haslam/joint/`, `tools/research/joint/`) | undecided against staged on clean boards, more opens |
 | [window-outcomes-2611.md](window-outcomes-2611.md) | how the joint loop's windows end; J3 skip windows on DRC types no move can change | J3 did not work: futile windows gone, freed time unused |
 | [window-budget-2611.md](window-budget-2611.md) | joint-loop windows at 1–4 budgets; fixes J2, J4, J5, J14; compute-matched vs restarts | windows pay only with extra compute; J2/J4/J5 did not work; J14 (`first_last_mile`) worked; restarts beat windows at equal CPU |
 | [restart-screen-2611.md](restart-screen-2611.md) | `restart.py --screen` on the joint method (j1-screen) | undecided: opens −1.6 %, confidence sequence [−0.062, +0.087]; not extended |

@@ -65,7 +65,7 @@ Store every row as a rule record with `origin`, `basis`, `regime_predicate`, `re
 
 | ID | Rule | Orig | Physics | Verdict | Replacement [cost] |
 |---|---|---|---|---|---|
-| P31 | IPC-2221 width (0.30 mm/A at 1 A, 10 °C) | Hb (1956 NBS tests; internal = ½ external, untested [S]) | **Th** fit I=k·ΔT^0.44·A^0.725; **R** ignored | A for IR drop: 1 A over 20 mm drops 33 mV = 3.3% of 1 V [C §F]; C internal near planes (IPC-2152). A laminate fin reproduces the chart within ~20% (7–8 K for 0.3 mm at 1 A [C da §A]) | width = max(IR budget % of rail, thermal network) [CF/TN] |
+| P31 | IPC-2221 width (0.30 mm/A at 1 A, 10 °C) | Hb (1956 NBS tests; internal = ½ external, untested [S]) | **Th** fit I=k·ΔT^0.44·A^0.725; **R** ignored | A for IR drop: 1 A over 20 mm drops 33 mV = 3.3% of 1 V [C §F]; C internal, with or without planes ([widths](../rules/power/high-current.md#inner-layer-track-width)). A laminate fin reproduces the chart within ~20% (7–8 K for 0.3 mm at 1 A [C da §A]) | width = max(IR budget % of rail, thermal network) [CF/TN] |
 | P32 | Rohm >1 mm/A | Sp | **R**, **Th** | C except ≤1 V rails | same [CF] |
 | P33 | Power traces ≥3× signal width | Hb | none | X (LearnEMC) | current-derived [CF] |
 | P34 | Copper weight by dissipation (1/2/4 oz at 3/6 W) | Sp | **Th**: lateral conductance ∝ t | R order | network [TN] |

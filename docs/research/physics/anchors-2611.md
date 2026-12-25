@@ -133,7 +133,7 @@ Run: `PYTHONPATH=haslam/src python tools/research/physics/anchors/track_heating.
 | 40 K, 1 oz | 3.44 A (0.71 mm) | ×1.14, ×1.47 | ×0.50 |
 | 10 K, 2 oz | 0.97 A (0.14 mm) | ×1.80, ×2.31 | ×0.79 |
 
-Inner layers: IPC-2221 internal (k = 0.024) asks for 0.78 / 7.2 / 18.7 mm at 1 / 5 / 10 A (10 K, 1 oz), wider than the external-chart fit (0.28 / 4.6 / 15.2 mm).
+Inner layers: IPC-2221 internal (k = 0.024) asks for 0.78 / 7.2 / 18.7 mm at 1 / 5 / 10 A (10 K, 1 oz), wider than the external-chart fit (0.28 / 4.6 / 15.2 mm). On 0.5 oz, JLC's inner default, the chart doubles; a solve needs about half of it: [inner-layer track width](../../topics/rules/power/high-current.md#inner-layer-track-width).
 
 Changes:
 - `haslam.excite.dc`: the comment now says where each formula is the hotter; `ipc2152_dT` added beside `ipc_dT`. The heating observer still reports IPC-2221 (an evaluator is not changed by a check).
