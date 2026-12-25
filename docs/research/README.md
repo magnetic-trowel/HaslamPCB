@@ -46,6 +46,8 @@ Each page gives what was tried, the evidence, why it stopped, what would reopen 
 | [dead-ends-2612-router](dead-ends-2612-router.md) | December triage of router branches: ground-side price, pin-first access, router patience, last-mile undo |
 | [dead-ends-2612-placer](dead-ends-2612-placer.md) | December triage of placer branches: rail clear, channel gate for unfit parts, pose transplant, room plan (parked) |
 | [dead-ends-2612-trunks](dead-ends-2612-trunks.md) | December triage of the long-lived trunk branches: Freerouting end-of-job width sweep (parked), last-mile width steps, hand-set default current terms, open end-to-end findings |
+| [dead-ends-2612-power-width](dead-ends-2612-power-width.md) | December triage of the power-width branches: placement term for power-pin approaches, move-and-repair of necks, width floors, class-width widening, bench-only router arms, chip-land copper balance (parked) |
+| [dead-ends-2612-elastic](dead-ends-2612-elastic.md) | December triage around the elastic engine: wide default track rule, warm-start repairs (parked), pause and resume (parked), folding copper graphics into footprints |
 | `dead-ends-2612-<name>.md` | December lines written up one file each; `ls docs/research/dead-ends-2612-*.md` |
 
 ## Areas

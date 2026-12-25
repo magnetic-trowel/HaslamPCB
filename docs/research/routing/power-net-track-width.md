@@ -105,7 +105,7 @@ Status at HEAD (2026-12-25): the branches named below (`obd-solar-e2e`, `width/m
    unfinished runs are its dense_cross seed 3, still trying after 40 min. A sprint would need a rails-first method (the
    sprint control routes with Freerouting, where it keeps nothing) and a wall-time budget for the tries (today a count,
    `tries` = 4). Earlier 2-seed probes:
-   [power_width_bench, haslam-placed arms](../../../tools/research/routing/power_width_bench/README.md#haslam-placed-arms-branch-widthplacement-approach-obd_u301-probes-only-bench-not-run).
+   [power_width_bench, haslam-placed arms](../../../tools/research/routing/power_width_bench/README.md#haslam-placed-arms-branch-widthplacement-approach).
 
 ## W5. Post-route widening and pours (FRICTION.md #61, #63-64, #68)
 
