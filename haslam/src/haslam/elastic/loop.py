@@ -250,8 +250,7 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         end = min(end, deadline)
     rep = dict(rounds=[], draws=[], budget=budget)
     body_refs = [tuple(b.refs) for b in design.bodies]
-    reuse_seed = bool(initial_poses and len(initial_poses) == len(body_refs)
-                      and set(body_refs) == initial_poses.keys())
+    reuse_seed = False   # experiment arm: keep the stage pick's layout choice, seed the placement as without a pick
     with clock.span("elastic.seed"):
         if reuse_seed:
             restore(design, [initial_poses[refs] for refs in body_refs])
