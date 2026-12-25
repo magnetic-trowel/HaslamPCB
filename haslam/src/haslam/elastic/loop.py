@@ -179,14 +179,16 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         end = min(end, deadline)
     rep = dict(rounds=[], draws=[], budget=budget)
     body_refs = [tuple(b.refs) for b in design.bodies]
-    reuse_seed = bool(initial_poses and len(initial_poses) == len(body_refs)
-                      and set(body_refs) == initial_poses.keys())
+    reuse_seed = False   # experiment: keep the pick's module choice, seed the placement as main does
     with clock.span("elastic.seed"):
         if reuse_seed:
             restore(design, [initial_poses[refs] for refs in body_refs])
-            # the pick's trial ran only a short relax (24 iterations): give the reused poses the control's full
-            # final relax, so the physics pull (decaps to their loads, protection chains) acts as in the default seed
-            relax.relax(design, seed=seed, final=True)
+            if not illegal(design):
+                ph = getattr(design, "physics", None)
+                if ph is not None:
+                    ph.refresh(design)
+            else:
+                relax.relax(design, seed=seed, final=True, _tries=False)
         else:
             relax.seed(design, seed=seed)
             relax.relax(design, seed=seed, final=True)
