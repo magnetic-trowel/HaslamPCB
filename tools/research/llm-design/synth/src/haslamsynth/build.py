@@ -257,7 +257,7 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
                                 f"{len(prof.get('dru', {}))} custom rules written ({prof.get('source', '')})"))
     from . import impedance
     hand = Path(design_path).resolve().parent / "board.json" if not isinstance(design_path, Design) else None
-    pairs = impedance.Pairs(d, json.loads(hand.read_text()) if hand and hand.exists() else None)
+    pairs = impedance.Pairs(d, json.loads(hand.read_text()) if hand and hand.exists() else None, fplibs)
     netclasses = NetClasses(d, checker, pairs).build()
     pairs.findings(netclasses, lambda chk, sev, msg, objs=(): findings.append(Finding(chk, sev, msg, list(objs))))
     dru_info = {}

@@ -29,8 +29,8 @@ def design(layers=4, names=("USB_DP", "USB_DM"), board=None, **net):
     return d
 
 
-def classes(d, hand=None):
-    pairs = Pairs(d, hand)
+def classes(d, hand=None, fplibs=None):
+    pairs = Pairs(d, hand, fplibs)
     nc = NetClasses(d, pairs=pairs).build()
     out = []
     pairs.findings(nc, lambda *a: out.append(a))
@@ -81,3 +81,47 @@ def test_slow_pairs_and_plain_nets_have_no_target():
     d = design(names=("ETH_MDI0_P", "ETH_MDI0_N"))
     assert classes(d)[1].assign["ETH_MDI0_P"] == "A_DIFF100R"
     json.dumps(classes(d)[0])
+
+
+class Libs:
+    """A footprint library of one part: four pads in a row, `pitch` apart."""
+
+    def __init__(self, tmp, pitch):
+        self.file = tmp / f"p{pitch}.kicad_mod"          # (the reader caches by path)
+        pads = "".join(f'(pad "{i}" smd rect (at {i * pitch} 0) (size {0.6 * pitch} 1.2) (layers "F.Cu"))' for i in range(1, 5))
+        self.file.write_text(f'(footprint "p" {pads})')
+
+    def has(self, name):
+        return True
+
+    def path(self, name):
+        return self.file
+
+
+def zone(layer, net="GND", **k):
+    return dict(net=net, layer=layer, name=net + layer, **k)
+
+
+def test_no_class_when_the_width_cannot_leave_the_pads(tmp_path):
+    far = dict(zones=[zone("In2.Cu")])                         # the only plane is a core away: about 0.5 mm wide
+    got, nc, notes = classes(design(board=far), fplibs=Libs(tmp_path, 0.5))
+    assert not [c for c in got if "DIFF" in c]
+    assert notes[0][0] == "layout.impedance_unmet" and "PHY" not in notes[0][2] and "pad" in notes[0][2]
+    assert "A_DIFF90R" in classes(design(board=far), fplibs=Libs(tmp_path, 1.27))[0]
+    assert "A_DIFF90R" in classes(design(), fplibs=Libs(tmp_path, 0.5))[0]
+
+
+def test_a_plane_on_part_of_the_layer_is_no_reference():
+    for zones in ([zone("In1.Cu", rect=[0, 0, 10, 10])], [zone("In1.Cu"), zone("In1.Cu", "+5V", rect=[0, 0, 10, 10])]):
+        got, nc, notes = classes(design(board=dict(zones=zones)))
+        assert not [c for c in got if "DIFF" in c] and "In1.Cu" in notes[0][2], zones
+    assert "A_DIFF90R" in classes(design(board=dict(zones=[zone("In1.Cu")])))[0]
+    assert "A_DIFF90R" not in classes(design(), dict(zones=[zone("In1.Cu", rect=[0, 0, 10, 10])]))[0]            # board.json's
+    hole = dict(rect=[0, 0, 5, 5], layers=["In1.Cu"], no=["pours"])
+    assert "A_DIFF90R" not in classes(design(board=dict(zones=[zone("In1.Cu")], keepouts=[hole])))[0]
+
+
+def test_the_gap_widens_where_the_class_clearance_is_too_close():
+    got, nc, notes = classes(design(6, names=("ETH_MDI0_P", "ETH_MDI0_N")))
+    c = got["A_DIFF100R"]
+    assert c["diff_pair_gap"] > c["clearance"] == 0.15 and c["track_width"] >= 0.127

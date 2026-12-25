@@ -112,8 +112,10 @@ Source: Ott [P], annotated with Hartley; VR verified Figs. 3b, 6, 9 and 11.
 
 - **Target:** a class named for an impedance (`USB_85R`, `DIFF100`), else the interface's Zdiff and window (`haslam.circuit.roles.ZDIFF`). Neither: no target, nothing emitted.
 - **Cross-section:** the stated stackup, else JLCPCB's build, marked assumed. Solder mask 1.2 mil on the laminate, 0.6 mil on copper, εr 3.8; the track's top 0.7 mil narrower than its base (JLCPCB impedance calculator guide [P]). On a 90 Ω pair over 7628, mask is −2.5 % and etch +2.5 %.
-- **Gap:** the clearance the class already holds, which gives the narrowest pair. The width is the only unknown.
-- **Reference:** an inner layer kept as a plane, next to the pair's layer. Outer layers only are derived.
+- **Gap:** the clearance the class already holds, which gives the narrowest pair. Where the narrowest allowed track is still below the target there, the gap widens until it is met (100 Ω on JLCPCB's 6-layer build at 0.15 mm clearance: 0.127 mm tracks, 0.2 mm gap). Refused only when no gap is enough.
+- **Reference:** one net's copper on an inner layer, under the pair's whole length, from zone outlines less higher-priority zones and pour keep-outs. Tested under the pair's tracks; unrouted, between its pins (marked assumed when the plane does not cover the board); parts not placed, over the whole board. Copper under part of the way, or not known to be under all of it, gives a reason and no width. haslamsynth places nothing yet, so a layer shared by two nets or poured in a rectangle is no plane for it. No zone and no track on any inner layer: the planes the default flow makes (`haslam.route.ref_planes`), marked assumed. The outline is not the fill: tracks and vias on the plane layer cut it unseen here.
+- **Pads:** the width must leave the pair's own surface-mount pads along their long side, clear of the pads beside and of the partner's track; else a reason and no class (a plane only on In2 of a 4-layer board asks for 0.5 mm, which 0.5 mm pitch pads cannot take). A board can still neck the pair at the pins by hand.
+- **Layer:** the one that carries most of the pair's tracks, else the outer layer of its pins.
 - **Precedence:** a stated width, gap or net class is kept and judged, never replaced.
 - **Example:** 4 layers, 0.2104 mm of 7628 (εr 4.4), 1 oz, gap 0.15 mm, 90 Ω: width about 0.24 mm.
 
@@ -131,16 +133,16 @@ Closed forms with a flat mask read 3–7 % high on the same pairs (indieRF). `ha
 
 The stack is less certain than the solver: JLCPCB's guide is quoted with 7.1 mil for outer 7628 where its stack drawings give 0.2104 mm (8.3 mil), 3 % of the impedance; and ±20 % finished width without ordered impedance control moves a 90 Ω pair on 7628 to 76–104 Ω.
 
-**Two layers, 1.6 mm:** no width is emitted. With ground poured beside the pair 0.29–0.37 mm at a 0.15 mm gap does solve to 90 Ω (0.50 mm without the pour), but only over an unbroken pour on the far side, which the other tracks cut, and ±20 % of width moves it to 70–108 Ω. The finding states the length from which the mismatch matters, t_r/(2·delay): about 43 mm for USB 2.0 high speed (t_r 0.5 ns).
+**Two layers, 1.6 mm:** no width is emitted. With ground poured beside the pair 0.29–0.37 mm at a 0.15 mm gap does solve to 90 Ω (0.50 mm without the pour), but only over an unbroken pour on the far side, which the other tracks cut, and ±20 % of width moves it to 70–108 Ω. The finding states the length from which the mismatch matters, t_r/(2·delay), with t_r from `haslam.circuit.edges`: 43 mm at t_r 0.5 ns, 26 mm at 0.3 ns.
 
-**What human boards do** (census of tagged routed corpus boards, 150 read, all with inner layers; 115 have a high-speed pair) [M]:
+**What human boards do** (census of tagged routed corpus boards, the first 520 read, all with inner layers; 392 have a high-speed pair) [M 2026-12-25]:
 
 | Boards | Pairs with no width/gap rule | Drawn copper inside the interface's window |
 |---|---|---|
-| Stackup stated (71 with pairs, 855 pairs) | 473 (55 %); 56 more keep KiCad's default pair | 31 of 70 boards on every pair, 14 on none; USB 2.0 82 %, USB3 90 %, PCIe 72 %, MIPI 64 % of pairs |
-| Stackup assumed (44 with pairs, 99 pairs) | 58 (59 %); 2 more keep KiCad's default pair | 13 of 40 boards on every pair, 21 on none; USB 2.0 40 %, median 1.16× the target |
+| Stackup stated (237 with pairs, 2181 pairs) | 1226 (56 %); 70 more keep KiCad's default pair | 126 of 225 boards on every pair, 47 on none; USB 2.0 76 %, USB3 86 %, PCIe 85 %, MIPI 74 % of pairs |
+| Stackup assumed (155 with pairs, 656 pairs) | 382 (58 %); 17 more keep KiCad's default pair | 56 of 142 boards on every pair, 60 on none; USB 2.0 50 %, median 1.14× the target |
 
-Pairs whose own class does state a geometry are inside the window 46 % of the time on layer 1 with a stated stackup (262 pairs, median 91 Ω; a class drawn for an inner layer also counts as a miss here). An assumed stackup can itself be the miss.
+Width and gap stated by the pair's own class are inside the window for 70 % of 516 pairs that run on an outer layer over the plane next to it, stackup stated (58 % of 62 when assumed). An assumed stackup can itself be the miss.
 
 ## Open questions
 - **Common 6-layer (LF/G/HF/HF/P/LF).** Ott says it is acceptable with careful decoupling; Hartley says it is "even worse". The selector should be plane separation and edge rate.
