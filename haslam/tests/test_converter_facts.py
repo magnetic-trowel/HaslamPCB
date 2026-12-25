@@ -132,6 +132,23 @@ def test_a_boost_part_is_a_boost_whatever_its_pins_are_called():
     assert c['class'] == 'boost' and c['rail'] == '+5V' and c['vin'] == 'VHI'
 
 
+def test_a_lockout_divider_on_an_unnamed_pin_does_not_turn_a_boost_into_a_buck():
+    # a TPS61202 drawn without pin names: VOUT 2, L 3, VIN 5, EN 6, UVLO 7 on a divider from the battery, PS 8, FB 10
+    def parts(value):
+        return [IC('U1', value, 'Package_SON:VSON-10', [
+                    ('1', '', 'NAUX', ''), ('2', '', 'BATT5V', ''), ('3', '', 'NLX', ''), ('4', '', 'GND', ''), ('5', '', 'VBATT', ''),
+                    ('6', '', 'VBATT', ''), ('7', '', 'NUV', ''), ('8', '', 'VBATT', ''), ('9', '', 'GND', ''), ('10', '', 'BATT5V', '')]),
+                L('L1', '2.2uH', 'VBATT', 'NLX'), C('C1', '10uF', 'VBATT', 'GND'), C('C2', '1uF', 'VBATT', 'GND'),
+                C('C3', '100nF', 'NAUX', 'GND'), C('C4', '10uF', 'BATT5V', 'GND'), C('C5', '1uF', 'BATT5V', 'GND'),
+                R('R1', '3.4M', 'VBATT', 'NUV'), R('R2', '250k', 'NUV', 'GND'), _jack('VBATT'),
+                fp('J2', 'Load', 'Connector:Screw', [('1', 'BATT5V', '', 'passive'), ('2', 'GND', '', 'passive')])]
+    c = _cells(parts('TPS61202'))[1]['U1', 'L1']
+    assert c['class'] == 'boost' and c['rail'] == 'BATT5V' and c['vin'] == 'VBATT'
+    # the same nets with a step-down part: there the divider is the feedback and the other net the input
+    c = _cells(parts('TPS62000'))[1]['U1', 'L1']
+    assert c['class'] == 'buck' and c['rail'] == 'BATT5V' and c['vout'] == 'VBATT'
+
+
 def test_the_input_is_the_pin_the_switch_draws_from_not_the_bias_pin():
     parts = _buck('LM25576', vin='BAT_IN')
     parts[0] = IC('U1', 'LM25576', 'Package_SO:TSSOP-20', [

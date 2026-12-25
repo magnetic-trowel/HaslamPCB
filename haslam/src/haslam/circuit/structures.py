@@ -826,6 +826,11 @@ def _cell_ground(b: _B, ctrl, other_hint=None):
     return other_hint or b.r.gnd
 
 
+# makers' number series of step-up and step-down converters (LMR6xxxx is TI's step-up series, other LMRs step down)
+BOOST_PART = re.compile(r'boost|step.?up|TPS61|TLV61|MT3608|SX1308|LM2731|LM27313|LM2735|LT1373|LT8364|XL6009|MCP16[45]|AP3012|AP3015|ME21[08]8|LMR6|HT77', re.I)
+BUCK_PART = re.compile(r'buck|step.?down|TPS5|TPS62|TLV62|LMR(?!6)\d|LM259|LM257|MP1584|MP2\d|AP63|AP62|AP3441|MT2492|SY8|XL4|TPSM|LMZ|MPM', re.I)
+
+
 def _converter(b: _B, L, lpart, swn, other):
     nv = b.nl.nets[swn]
     evs = [ev('topology', f"power inductor {L} ({lpart.value}) between '{b.short(swn)}' and '{b.short(other)}'", MODERATE)]
@@ -920,7 +925,17 @@ def _converter(b: _B, L, lpart, swn, other):
     ctrl_in_on_other = ctrl and not any(p.net == other for p in own_out) and \
         any(p.net == other and b.r.sem(p) == 'supply' and not SW_PIN.match(p.fn) for p in b.nl.parts[ctrl].active_pins())
     sb, eb, sbo, ebo = 0.0, [], 0.0, []
-    if vin_pins:
+    # what the part is, by its data sheet's title in the parts library, else by its maker's number series
+    txt = b.nl.parts[ctrl].text() if ctrl else ''
+    tops = limits(txt).get('topologies') or frozenset()
+    by_sheet = bool(tops) and ('buck' in tops) != ('boost' in tops) and 'buck-boost' not in tops
+    is_boost, is_buck = ('boost' in tops, 'buck' in tops) if by_sheet else (bool(BOOST_PART.search(txt)), bool(BUCK_PART.search(txt)))
+    # a pin without a name is taken for the input, and a divider on one for the feedback, because of the nets they sit
+    # on. A boost's output pin sits on a decoupled net too, and so does the lockout divider on its input: such a
+    # reading is a guess, and says nothing where the part itself says what it is (a TPS61202 read as a buck into its battery)
+    part_says = is_boost != is_buck
+    stated = lambda p: bool(p is not None and p.fn and p.fn != p.number)
+    if vin_pins and (stated(vin_pins[0]) or not part_says):
         sb += 2.0
         eb.append(ev('pinfunction', f"{ctrl} input pin {vin_pins[0].label} on '{b.short(vin_pins[0].net)}' (not the inductor's far end)", 2.0))
     if hs and hs_rail != other:
@@ -951,6 +966,8 @@ def _converter(b: _B, L, lpart, swn, other):
         # what the controller regulates: the net its feedback divider hangs on is its output
         reg = sorted({n for n in b.nl.parts[ctrl].nets | {other} | ({d_boost[1]} if d_boost else set())
                       if n not in b.g and n != swn and _senses_output(b, ctrl, n)})
+        if part_says:
+            reg = [n for n in reg if stated(_divider_tap(b, ctrl, n))]
         if reg == [other]:
             sb += 3.0
             eb.append(ev('topology', f"{ctrl}'s feedback divider senses the inductor's far end '{b.short(other)}'", 3.0))
@@ -958,23 +975,13 @@ def _converter(b: _B, L, lpart, swn, other):
                 sum(ctrl in {p.ref for p in b.nl.pins(n)} for n, d in b.r.switch_nodes.items() if d.get('kind') == 'inductor') == 1:
             sbo += 3.0
             ebo.append(ev('topology', f"{ctrl}'s feedback divider senses '{b.short(reg[0])}', not the inductor's far end", 3.0))
-    txt = b.nl.parts[ctrl].text() if ctrl else ''
-    tops = limits(txt).get('topologies') or frozenset()
-    if tops and ('buck' in tops) != ('boost' in tops) and 'buck-boost' not in tops:
-        # what the part is, by its data sheet: worth more than the family patterns below
-        if 'buck' in tops:
-            sb += 3.0
-            eb.append(ev('table', f"{ctrl} ({b.nl.parts[ctrl].value}) is a step-down converter (parts library)", 3.0))
-        else:
-            sbo += 3.0
-            ebo.append(ev('table', f"{ctrl} ({b.nl.parts[ctrl].value}) is a step-up converter (parts library)", 3.0))
-        txt = ''
-    if re.search(r'boost|step.?up|TPS61|TLV61|MT3608|SX1308|LM2731|LM27313|LM2735|LT1373|LT8364|XL6009|MCP16[45]|AP3012|AP3015|ME21[08]8|LMR6|HT77', txt, re.I):
-        sbo += 1.5
-        ebo.append(ev('table', f"boost part number in '{b.nl.parts[ctrl].value}'", 1.5))
-    if re.search(r'buck|step.?down|TPS5|TPS62|TLV62|LMR(?!6)\d|LM259|LM257|MP1584|MP2\d|AP63|AP62|AP3441|MT2492|SY8|XL4|TPSM|LMZ|MPM', txt, re.I):
-        sb += 1.5
-        eb.append(ev('table', f"buck part number in '{b.nl.parts[ctrl].value}'", 1.5))
+    w, src = (3.0, 'parts library') if by_sheet else (1.5, 'by its part number')
+    if is_buck:
+        sb += w
+        eb.append(ev('table', f"{ctrl} ({b.nl.parts[ctrl].value}) is a step-down converter ({src})", w))
+    if is_boost:
+        sbo += w
+        ebo.append(ev('table', f"{ctrl} ({b.nl.parts[ctrl].value}) is a step-up converter ({src})", w))
     if sb == 0 and sbo == 0:
         return None
     kind = 'buck' if sb >= sbo else 'boost'
@@ -1009,7 +1016,9 @@ def _converter(b: _B, L, lpart, swn, other):
     else:
         rail = d_boost[1] if d_boost else (next((p.net for p in out_pins if p.net != other), None)
                                            or (hs_rail if hs_rail and hs_rail != other else None)
-                                           or (next((p.net for p in _out_pins(b, ctrl, {swn, other})), None) if ctrl else None))
+                                           or (next((p.net for p in _out_pins(b, ctrl, {swn, other})), None) if ctrl else None)
+                                           # no pin named: the decoupled net it is on besides its input's is its output
+                                           or (vin_pins[0].net if vin_pins and not stated(vin_pins[0]) else None))
         out = rail
     if rail is None:
         return None
