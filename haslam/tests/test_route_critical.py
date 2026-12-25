@@ -912,7 +912,7 @@ def test_decap_fallback_budget_is_per_pin_not_divided_again(tmp_path):
     m.spec = dict(m.spec, power_pins=["1", "2", "3", "4"])
     a = allocation(s.ctx, m)
     b = PR.decap_budget(s.ctx.volts(m.spec.get("rail")) or 3.3, s.ctx.npins(m.spec.get("ic")), 4,
-                        function=m.spec.get("function"))
+                        function=m.spec.get("function"), n_ic_power_pins=s.ctx.power_pins(m.spec.get("ic")))
     assert abs(a.value - b.value) < 1e-9
 
 
