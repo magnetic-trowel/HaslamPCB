@@ -6,8 +6,15 @@
 
 A model may be of another part, or wrong in one quantity, and still look like a curve of this part. `contradictions` reads each such
 curve at the condition of every table row it can be compared with and reports a difference beyond LIMIT: from a typical value either
-way, from a lone maximum above it, from a lone minimum below it. The generators call `state` when they store a model's curves. The
-evaluators read the sheet only (haslam.parts.switches, haslam.parts.board).
+way, from a lone maximum above it, from a lone minimum below it. `state` writes the outcome into the curve (`table_check`: agrees or
+contradicts, and the params compared; absent when no row of the table can be compared) and each contradiction into `ambiguities`. The
+generators call it when they store a model's curves. haslam.parts.switches reads a model's curve only where it agrees and the sheet has
+neither the row nor the figure.
+
+LIMIT is wider than the 5 % from a lone value at which library.differs marks a model's *parameter*. That entry only puts two numbers
+side by side, and the record keeps using the sheet's. A curve that contradicts is taken out of use as a whole, and what is left then is a
+bound from another row of the table, often much further off, or nothing. A quarter is also where spicefet notes a typical value that its
+run of the model misses; both use this constant.
 """
 import json
 import math
@@ -21,9 +28,10 @@ import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from haslam.parts.switches import condition
 
-LIMIT = .3
+LIMIT = .25
 CLASSES = ('mosfet','bjt','diode','zener','protection')
-USED = 'the data sheet: its table, and its own figure where the record holds one. The curve of the model is kept for comparison only; no evaluator reads it.'
+USED = 'the data sheet: its table, and its own figure where the record holds one. This curve of the model is kept for comparison only; no evaluator reads a curve that contradicts the table.'
+SAYS = "run from the maker's model, contradicts the data sheet"
 _TAG = re.compile(r'_(?:model|spice|pspice)(?=_|$)')
 
 
@@ -85,14 +93,20 @@ def contradictions(record):
                 unit = k.rsplit('_',1)[-1]
                 says.append(f"at {at} {'A' if at[0]=='I' else 'V'} the curve reads {got:.4g} {unit} against {k} {bound} {p[bound]:g} {unit} of the sheet ({got/p[bound]-1:+.0%}; {p['loc']})")
         if keys:
-            out.append(dict(kind='model',keys=[name,*keys],says=f"{name}, run from the maker's model, contradicts the data sheet: "+'; '.join(says)+'.',used=USED))
+            out.append(dict(kind='model',keys=[name,*keys],says=f'{name}, {SAYS}: '+'; '.join(says)+'.',used=USED))
     return out
 
 
 def state(record):
-    """Write the contradictions into the record's ambiguities; what an earlier run wrote is replaced. Returns the record."""
-    kept = [a for a in record.get('ambiguities',[]) if a['used']!=USED]
-    found = kept+contradictions(record)
+    """Write the outcome into the model's curves and the contradictions into the ambiguities; what an earlier run wrote is replaced. Returns the record."""
+    kept = [a for a in record.get('ambiguities',[]) if SAYS not in a['says']]
+    wrong = contradictions(record)
+    for name,c in record.get('curves',{}).items():
+        c.pop('table_check',None)
+        compared = [k for k,_,_ in rows(record,name,c)] if _TAG.search(name) else []
+        if compared:
+            c['table_check'] = dict(result='contradicts' if any(a['keys'][0]==name for a in wrong) else 'agrees',rows=compared)
+    found = kept+wrong
     record.pop('ambiguities',None)
     if found:
         record['ambiguities'] = found

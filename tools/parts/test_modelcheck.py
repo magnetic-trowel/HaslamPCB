@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Curves of maker's models against the sheet, and figures of discrete parts against their own table."""
 import copy
-import json
+import inspect
 import math
 import re
 import unittest
@@ -10,10 +10,12 @@ import unittest
 import numpy as np
 
 import _haslam  # noqa: F401
+from haslam.parts import board
 from haslam.parts import library as partlib
 from haslam.parts import switches
 
 import modelcheck
+import spicefet
 
 
 def load(cls,mpn):
@@ -32,21 +34,22 @@ def drop(record,name,amps):
 
 
 class Models(unittest.TestCase):
-    def test_every_record_states_its_contradictions(self):
+    def test_every_record_holds_the_outcome(self):
+        """In its model's curves and in its ambiguities: running it again changes nothing."""
         for cls in modelcheck.CLASSES:
             for path in sorted((partlib.ROOT/cls).glob('*.json')):
                 record = partlib.load(path)
-                stated = [a for a in record.get('ambiguities',[]) if a['used']==modelcheck.USED]
-                self.assertCountEqual(stated,modelcheck.contradictions(record),path.name)
+                self.assertEqual(modelcheck.state(copy.deepcopy(record)),record,path.name)
 
-    def test_a_contradiction_is_found_and_written_once(self):
+    def test_a_contradiction_is_found(self):
         r = dict(params=dict(coss_pF=dict(typ=100.,cond='VDS 15 V, VGS 0 V',loc='p. 2')),
-                 curves=dict(coss_vs_vds_model=dict(points=[[0,400],[15,131],[30,60]],cond='25 C')))
+                 curves=dict(coss_vs_vds_model=dict(points=[[0,400],[15,126],[30,60]],cond='25 C'),crss_vs_vds_model=dict(points=[[0,40],[30,6]],cond='25 C')))
         self.assertEqual(modelcheck.contradictions(r)[0]['keys'],['coss_vs_vds_model','coss_pF'])
-        r['curves']['coss_vs_vds_model']['points'][1][1] = 129
+        r['curves']['coss_vs_vds_model']['points'][1][1] = 124
         self.assertEqual(modelcheck.contradictions(r),[])
-        r = load('mosfet','CSD17581Q3A')
-        self.assertEqual(modelcheck.state(copy.deepcopy(r)),r)
+        modelcheck.state(r)
+        self.assertEqual(r['curves']['coss_vs_vds_model']['table_check'],dict(result='agrees',rows=['coss_pF']))
+        self.assertNotIn('table_check',r['curves']['crss_vs_vds_model'])          # no row to compare it with
 
     def test_a_maximum_is_contradicted_from_above_only(self):
         r = dict(params=dict(coss_pF=dict(max=100.,cond='VDS 15 V',loc='p. 2')),curves=dict(coss_vs_vds_model=dict(points=[[0,40],[30,40]],cond='25 C')))
@@ -54,32 +57,62 @@ class Models(unittest.TestCase):
         r['curves']['coss_vs_vds_model']['points'] = [[0,140],[30,140]]
         self.assertEqual(len(modelcheck.contradictions(r)),1)
 
-    def test_switches_read_the_sheet_only(self):
-        """The same result with the model's curves taken out, for every transistor."""
+    def test_one_limit_for_curves_and_parameters(self):
+        self.assertEqual(inspect.signature(spicefet.disagreements).parameters['limit'].default,modelcheck.LIMIT)
+
+    def test_switches_use_a_model_only_where_it_agrees_and_the_sheet_is_silent(self):
+        """For every transistor: a curve that contradicts or was not compared has no effect; one that agrees never displaces the sheet and is named."""
+        used = set()
         for path in sorted((partlib.ROOT/'mosfet').glob('*.json')):
             record = partlib.load(path)
-            if not any('_model' in k for k in record['curves']):
+            if not any(modelcheck._TAG.search(k) for k in record['curves']):
                 continue
-            bare = dict(record,curves={k:c for k,c in record['curves'].items() if '_model' not in k},
-                        params={k:p for k,p in record['params'].items() if '_model' not in k})
-            for f,values in ((switches.on_resistance,(4.5,7.,10.)),(switches.gate_charge,(4.5,7.,10.)),(switches.output_charge,(5.,12.))):
+            keep = lambda ok:dict(record,curves={k:c for k,c in record['curves'].items() if ok(k,c)},params={k:p for k,p in record['params'].items() if '_model' not in k})
+            bare = keep(lambda k,c:not modelcheck._TAG.search(k))
+            good = keep(lambda k,c:not modelcheck._TAG.search(k) or c.get('table_check',{}).get('result')=='agrees')
+            for f,values in ((switches.on_resistance,(2.5,4.5,6.,7.,8.,10.,12.)),(switches.gate_charge,(2.5,4.5,6.,7.,8.,10.,12.)),(switches.output_charge,(5.,12.,24.,40.,60.))):
                 for v in values:
                     def run(r):
                         try:
                             return f(r,v)
                         except ValueError as e:
                             return str(e)
-                    self.assertEqual(run(record),run(bare),(record['mpn'],f.__name__,v))
+                    got,sheet = run(record),run(bare)
+                    self.assertEqual(got,run(good),(record['mpn'],f.__name__,v))
+                    if isinstance(got,tuple) and switches.MODEL in got[-1]:
+                        self.assertTrue(sheet is None or 'upper bound' in sheet[-1],(record['mpn'],f.__name__,v,sheet))
+                        used.add((record['mpn'],f.__name__))
+                    else:
+                        self.assertEqual(got,sheet,(record['mpn'],f.__name__,v))
+        for pair in (('FQP27P06','output_charge'),('FQP30N06L','output_charge'),('CSD18533Q5A','output_charge'),('CSD25404Q3','gate_charge'),('FDN337N','gate_charge'),('2N7002','on_resistance')):
+            self.assertIn(pair,used)
+        for pair in (('FDN337N','output_charge'),('CSD17313Q2','gate_charge'),('FDS8449','on_resistance'),('CSD17581Q3A','gate_charge')):
+            self.assertNotIn(pair,used)
+
+    def test_the_loss_names_the_terms_that_rest_on_a_model(self):
+        card = lambda mpn:dict(switches=[switches.switch(load('mosfet',mpn),p,(12.,12.),10.) for p in ('in_high','in_low')])
+        for mpn,terms in (('FQP30N06L',4),('CSD19502Q5B',0)):
+            loss,unpriced,modelled = switches.switching_loss(card(mpn),'buck',12.,5.,3e5)
+            self.assertGreater(loss,0)
+            self.assertEqual([len(modelled),[u for u in unpriced if 'recovery' not in u]],[terms,[]],(modelled,unpriced))
 
     def test_the_four_with_another_parts_model(self):
-        for mpn,qoss,volts in (('CSD17581Q3A','qoss_nC',15.),('CSD17581Q5A','qoss_nC',15.),('CSD19502Q5B','qoss_nC',40.),('CSD19532Q5B','qoss_nC',50.)):
+        for mpn,volts in (('CSD17581Q3A',15.),('CSD17581Q5A',15.),('CSD19502Q5B',40.),('CSD19532Q5B',50.)):
             r = load('mosfet',mpn)
             self.assertTrue(modelcheck.contradictions(r))
             for k,p in r['params'].items():
                 if re.fullmatch(r'qg(_\w+V)?_nC',k):
-                    self.assertAlmostEqual(switches.gate_charge(r,switches.condition(p,'VGS'))*1e9,p['typ'])
+                    q,basis = switches.gate_charge(r,switches.condition(p,'VGS'))
+                    self.assertEqual([round(q*1e9,6),basis],[p['typ'],'table'])
             self.assertEqual(switches.on_resistance(r,10.)[1],'table')
-            self.assertAlmostEqual(switches.output_charge(r,volts)[0]*1e9,r['params'][qoss]['typ'],delta=.1*r['params'][qoss]['typ'])
+            q,_,basis = switches.output_charge(r,volts)
+            self.assertTrue(basis.startswith('capacitance_vs_vds'))
+            self.assertAlmostEqual(q*1e9,r['params']['qoss_nC']['typ'],delta=.1*r['params']['qoss_nC']['typ'])
+
+    def test_the_lookup_keeps_the_sheets_value_free_of_doubt(self):
+        text = board.sources(load('mosfet','CSD18510Q5B'))['c_sw_F']
+        self.assertIn("The data sheet's value holds; model curve left out: coss_vs_vds_model",text)
+        self.assertNotIn('AMBIGUOUS',text)
 
 
 class Figures(unittest.TestCase):

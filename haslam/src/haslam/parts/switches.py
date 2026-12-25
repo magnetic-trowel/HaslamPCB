@@ -13,12 +13,15 @@ at that voltage and its charges. Records hold magnitudes; `polarity` decides the
 
 In both cases the body diode conducts from the lower node to the higher one and blocks
 the rail. A P-channel low-side switch would need a gate voltage below ground and is refused.
-Nothing is assumed when a record lacks a number: it is raised, or listed in `unpriced`. Only the data sheet's table and figures
-are read, never a curve or value run from the maker's SPICE model (`*_model*`): some are of another part.
+Nothing is assumed when a record lacks a number: it is raised, or listed in `unpriced`. The order
+for each quantity is: the exact row of the data sheet's table; the sheet's own figure; a curve run from the maker's SPICE model
+(`*_model*`), only where it was compared with the table and agrees (`table_check` of the curve, written by tools/parts/modelcheck.py:
+some models are of another part); the bound a neighbouring table row gives; nothing. The basis returned with each value says which
+one it was.
 """
 import re
 import numpy as np
-from .library import interpolate,check
+from .library import check
 
 
 def require(ok,why):
@@ -28,6 +31,7 @@ def require(ok,why):
 # Order of card['ron_typ_ohm'] for each stage kind.
 POSITIONS = dict(diode=('low',),sync=('low','high'),four=('in_high','in_low','out_low','out_high'))
 HIGH = ('high','in_high','out_high')
+MODEL = ", maker's model"       # ends the basis of a value read from a model's curve
 
 
 def condition(param,name):
@@ -47,39 +51,53 @@ def table(record,names,quantity='VGS'):
     return out
 
 
+def curves(record,figures,models):
+    """(basis, curve) in the order of use: the sheet's figures, then the model's curves that agree with the sheet's table."""
+    for name in figures:
+        if name in record['curves']:
+            yield name,record['curves'][name]
+    for name in models:
+        c = record['curves'].get(name,{})
+        if c.get('table_check',{}).get('result')=='agrees':
+            yield name+MODEL,c
+
+
 def on_resistance(record,vgs):
     """Typical 25 C on-resistance in ohm at a gate drive of |VGS| = vgs, and where it came from."""
     rows = table(record,[k for k in record['params'] if re.fullmatch(r'rds_on(_\w+V\w?)?_mohm',k)])
     require(rows and vgs>=min(rows),f"{record['mpn']}: no rated on-resistance at or below VGS {vgs:g} V")
     if vgs in rows:
         return rows[vgs]*1e-3,'table'
-    for name in ('rds_on_vs_vgs_25C','rds_on_vs_vgs'):
-        c = record['curves'].get(name)
-        if c and c['x']=='vgs_V' and c['y']=='rds_on_mohm' and c['points'][0][0]<=vgs<=c['points'][-1][0]:
-            return interpolate(record,name,vgs)*1e-3,name
+    for basis,c in curves(record,('rds_on_vs_vgs_25C','rds_on_vs_vgs'),('rds_on_vs_vgs_model_25C',)):
+        if c['x']=='vgs_V' and c['y']=='rds_on_mohm' and c['points'][0][0]<=vgs<=c['points'][-1][0]:
+            return float(np.interp(vgs,*np.array(c['points']).T))*1e-3,basis
     # On-resistance falls with gate drive, so the next lower rated voltage is an upper bound.
     lower = max(v for v in rows if v<vgs)
-    return rows[lower]*1e-3,f'table at {lower:g} V'
+    return rows[lower]*1e-3,f'upper bound: table at {lower:g} V'
 
 
 def gate_charge(record,vgs):
+    """(Qg in C to a gate drive of |VGS| = vgs, where it came from), or None."""
     rows = table(record,[k for k in record['params'] if re.fullmatch(r'qg(_\w+V\w?)?_nC',k)])
     if vgs in rows:
-        return rows[vgs]*1e-9
-    c = record['curves'].get('gate_charge')
-    if c and c['x']=='gate_charge_nC' and c['y']=='vgs_V':
-        q,v = np.array(c['points']).T
-        if v[0]<=vgs<=v[-1]:
-            return float(np.interp(vgs,np.maximum.accumulate(v),q))*1e-9
+        return rows[vgs]*1e-9,'table'
+    for basis,c in curves(record,('gate_charge',),('gate_charge_model',)):
+        if c['x']=='gate_charge_nC' and c['y']=='vgs_V':
+            q,v = np.array(c['points']).T
+            if v[0]<=vgs<=v[-1]:
+                return float(np.interp(vgs,np.maximum.accumulate(v),q))*1e-9,basis
+    # The charge grows with gate drive, so the next higher rated voltage is an upper bound.
     higher = [v for v in rows if v>vgs]
-    return rows[min(higher)]*1e-9 if higher else None
+    return (rows[min(higher)]*1e-9,f'upper bound: table at {min(higher):g} V') if higher else None
 
 
 def output_charge(record,volts):
-    """(Qoss in C, Eoss in J) at VDS = volts, or None. The curve gives the shape; the rated Qoss,
+    """(Qoss in C, Eoss in J, where they came from) at VDS = volts, or None. The curve gives the shape; the rated Qoss,
     where there is one, sets the scale."""
-    c = record['curves'].get('capacitance_vs_vds')
-    if not c or c['y']!='coss_pF' or c['points'][-1][0]<volts:
+    for basis,c in curves(record,('capacitance_vs_vds',),('coss_vs_vds_model',)):
+        if c['y']=='coss_pF' and c['points'][-1][0]>=volts:
+            break
+    else:
         return None
     x,y = np.array(c['points']).T
     if x[0]>0:
@@ -96,8 +114,8 @@ def output_charge(record,volts):
     for v,nc in rated.items():
         if v<=x[-1]:
             scale = nc*1e-9/integral(v)[0]
-            return q*scale,e*scale
-    return q,e
+            return q*scale,e*scale,basis+', scaled to the rated Qoss'
+    return q,e,basis
 
 
 def switch(record,position,rail_V,drive_V):
@@ -133,7 +151,7 @@ def external(card,fets,drive_V,vin,vout):
 
 
 def switching_loss(card,mode,vin,vout,fs):
-    """(W, list of terms the records cannot price) for the half bridges that switch in `mode`.
+    """(W, terms the records cannot price, terms priced from a maker's model) for the half bridges that switch in `mode`.
 
     Per period a hard-switched half bridge at V, with positive inductor current, loses the control
     switch's Eoss, Qoss*V - Eoss and Qrr*V of the synchronous one, and Qg*drive of each gate. The
@@ -144,25 +162,27 @@ def switching_loss(card,mode,vin,vout,fs):
         pairs.append(('in_high','in_low',vin))
     if mode in ('boost','crossing'):
         pairs.append(('out_low','out_high',vout) if 'out_low' in s else ('low','high',vout))
-    energy,unpriced = 0.,[]
-    def add(value,name,what):
+    energy,unpriced,modelled = 0.,[],[]
+    def add(value,name,what,basis=''):
         nonlocal energy
         if value is None:
             unpriced.append(f"{s[name]['mpn']} {what}")
         else:
             energy += value
+            if MODEL in basis:
+                modelled.append(f"{s[name]['mpn']} {what}: {basis}")
     for control,sync,v in pairs:
         for n in (control,sync):
             if n in s:
                 drive = abs(s[n]['vgs_on_V'])
                 q = gate_charge(s[n]['record'],drive)
-                add(None if q is None else q*drive,n,'gate charge')
+                add(q and q[0]*drive,n,'gate charge',q[1] if q else '')
         c = output_charge(s[control]['record'],v)
-        add(c and c[1],control,'output charge')
+        add(c and c[1],control,'output charge',c[2] if c else '')
         if sync in s:
             c = output_charge(s[sync]['record'],v)
-            add(c and c[0]*v-c[1],sync,'output charge')
+            add(c and c[0]*v-c[1],sync,'output charge',c[2] if c else '')
             q = s[sync]['record']['params'].get('qrr_nC',{})
             q = q.get('typ',q.get('max'))
             add(None if q is None else q*1e-9*v,sync,'reverse recovery')
-    return energy*fs,unpriced
+    return energy*fs,unpriced,modelled

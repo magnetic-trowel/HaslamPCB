@@ -2185,7 +2185,14 @@
    "cond": "ID 17 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "rds_on_mohm",
+     "rds_on_10V_mohm"
+    ]
+   }
   },
   "rds_on_vs_vgs_model_125C": {
    "x": "vgs_V",
@@ -2423,7 +2430,13 @@
    "cond": "VGS 0 V, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "body_diode_vf_V"
+    ]
+   }
   },
   "body_diode_vf_model_125C": {
    "x": "if_A",
@@ -2571,7 +2584,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "ciss_pF"
+    ]
+   }
   },
   "coss_vs_vds_model": {
    "x": "vds_V",
@@ -2673,7 +2692,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "coss_pF"
+    ]
+   }
   },
   "crss_vs_vds_model": {
    "x": "vds_V",
@@ -2775,7 +2800,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "contradicts",
+    "rows": [
+     "crss_pF"
+    ]
+   }
   },
   "gate_charge_model": {
    "x": "gate_charge_nC",
@@ -2949,7 +2980,14 @@
    "cond": "VDS 20 V, ID 17 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD18504Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "qg_nC",
+     "qg_10V_nC"
+    ]
+   }
   }
  },
  "loss_model": {
@@ -3017,7 +3055,7 @@
     "crss_pF"
    ],
    "says": "crss_vs_vds_model, run from the maker's model, contradicts the data sheet: at VDS 20 V the curve reads 21.91 pF against crss_pF typ 8 pF of the sheet (+174%; 4.1 Electrical Characteristics, p. 3).",
-   "used": "the data sheet: its table, and its own figure where the record holds one. The curve of the model is kept for comparison only; no evaluator reads it."
+   "used": "the data sheet: its table, and its own figure where the record holds one. This curve of the model is kept for comparison only; no evaluator reads a curve that contradicts the table."
   },
   {
    "kind": "model",

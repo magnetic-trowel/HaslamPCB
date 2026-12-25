@@ -28,7 +28,7 @@ One JSON file per orderable part: `haslam/src/haslam/parts/records/<class>/<MPN>
 | `topology` | protectors only, required: `elements` rows [kind, pin, pin], `lines`, `reference` and, with steering diodes, `supply`. Kinds: `avalanche` [cathode, anode], `bidirectional` [pin, pin], `steering` [anode, cathode]. Pins with the same function name are one node |
 | `sources[]` | `id`, `kind` (datasheet, model, web, characterization, application-note, errata, other), `url` (https), `revision` as printed, `retrieved` date, `sha256` of the fetched bytes |
 | `params{name_unit}` | `{min, typ, max}` as published, `cond` (test conditions), `src`, `loc`; optional `type` (peak, valley, ...), `method`, `note`, `uncertainty` |
-| `curves{name}` | `x`, `y` as `quantity_unit`, `points`, `cond`, `method`, `src`, `loc`; `uncertainty` is required when `method` is `digitized` |
+| `curves{name}` | `x`, `y` as `quantity_unit`, `points`, `cond`, `method`, `src`, `loc`; `uncertainty` is required when `method` is `digitized`; `table_check` {`result`: agrees or contradicts, `rows`: params compared} on a curve run from a maker's model, written by `tools/parts/modelcheck.py`. `switches` reads such a curve only where it agrees and the sheet has neither the row nor the figure |
 | `equations{name}` | setting formula as text, `src`, `loc`, and a worked `check` |
 | `loss_model` | inductor core-loss fit: `expr`, `coefficients`, `valid` range, `method`, `src`, `loc` |
 | `package` | `name`, `body_mm` [L, W, H] (L the longer side of the moulded body, without leads), `pins` {pin: function}, `lands_mm` rows [pin, x, y, w, h] about the package centre, top view, x right, y down (KiCad), `src`, `loc` |
@@ -46,7 +46,7 @@ Read `ambiguities` before using a value it names. `keys` are the params, curves 
 | `kind` | Disagreement | What the record holds |
 |---|---|---|
 | `model` | the maker's SPICE or netlist model lies outside the data sheet: 1 % beyond its limits, or 5 % from a lone value | data-sheet value under the plain name, model value under the `model_` name |
-| `model` | a curve run from the maker's model misses a row of the data sheet's table by more than 30 % (`tools/parts/modelcheck.py`) | both; `switches` and `board` read the data sheet only |
+| `model` | a curve run from the maker's model misses a row of the data sheet's table by more than 25 % (`tools/parts/modelcheck.py`) | both; no evaluator reads that curve |
 | `figure` | a figure against a table or another figure | both: table in `params`, figure in `curves` |
 | `document` | two places of the documents | each value as printed at its `loc` |
 | `variant` | parts that share a name (LMR51430X at 500 kHz, Y at 1.1 MHz) | the range over the versions, or the version `cond` names |
