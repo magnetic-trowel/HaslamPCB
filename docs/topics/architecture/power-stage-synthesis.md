@@ -110,7 +110,8 @@ Default exchange rates (`neutral/1` extension): 1 mW_eq per mW of stage loss; EM
 
 **What the hold checks** (opt-in: `stage_modules`; `haslam.stage.integrate.hold`, `haslam.module.plan`):
 - Every board the hold writes keeps the project beside it, so `front` and `conflicts` read the same clearances.
-- A back-side stage's copper, tracks and ports are written in the anchor's front-side-up frame, layer names included; `module.plan` flips them once.
+- A module's coordinates and layer names are both in the anchor's front-side-up frame, which the file states (`frame`). For a back-side anchor `module.plan` mirrors the whole layer stack, inner layers included. A back-side export that does not state its frame (files older than 2026-12-25) is refused with a log line: its copper could be on the far side from its parts.
+- A thermal pad's paste openings have no copper: the module's own vias under them stay.
 
 Because the region is reserved before routing, the failure that ended cells-first round 3 (cells laid after placement walled in kestrel's gate nets) cannot occur in that form. Another can replace it: the board does not fit. That is measured as a placement legality and area problem, upstream of routing, where it is visible.
 

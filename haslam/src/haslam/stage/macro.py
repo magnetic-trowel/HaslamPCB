@@ -34,6 +34,7 @@ from __future__ import annotations
 from haslam.board import transform
 
 SCHEMA = "haslam.module/1"
+FRAME = "anchor front side up"         # haslam.module.FRAME
 
 
 def _roles(info):
@@ -80,7 +81,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
         return roles.get(net) or (f"n{pad}" if pad is not None else (pin_role.get(net) or net or ""))
     members = movable(b, cell, info, bootstrap=bootstrap, driven=driven)   # bootstrap: the bootstrap capacitor too
 
-    m = dict(schema=SCHEMA, source=dict(board=str(board_path), cell=cell.get("id"), anchor=anchor.ref),
+    m = dict(schema=SCHEMA, frame=FRAME, source=dict(board=str(board_path), cell=cell.get("id"), anchor=anchor.ref),
              anchor=dict(ref=anchor.ref, lib_id=anchor.lib_id,
                          pins={p.number: role(p.net, p.number) for p in anchor.pads if p.net}),
              slots=[], copper=[], vias=[], ports=[],

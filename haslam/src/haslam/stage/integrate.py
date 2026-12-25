@@ -391,7 +391,11 @@ class StagePose:
         if a is None:
             self.why = "anchor not on the board"
             return
-        p0 = plan(board, module, self.anchor)
+        try:
+            p0 = plan(board, module, self.anchor)
+        except ValueError as e:
+            self.why = str(e)
+            return
         if p0["unmatched"]:
             self.why = f"{len(p0['unmatched'])} slot(s) unmatched"
             return
@@ -1004,6 +1008,7 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
             sp = StagePose(board, m, immovable, feeds, exclude, blocked)
             if sp.why:
                 row["why"] = sp.why
+                log(f"stage {cell}: {name} not tried ({sp.why})")
                 continue
             area = sp.area()
             pf = pose_front(sp, modes if sp.anchors else ("track",), stop=stop)
@@ -1275,6 +1280,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
             why = conflicts(b, p)
         except ValueError as e:
             rep["skipped"].append(dict(cell=cell, why=str(e)))
+            log(f"stage {cell}: not held ({e})")
             continue
         if p["unmatched"]:
             rep["skipped"].append(dict(cell=cell, why=[f"{len(p['unmatched'])} slot(s) unmatched"] + why[:8]))
@@ -1586,7 +1592,8 @@ def _soft_zones(board, module):
             role_net.setdefault(r, p.net)
     for r, n in (module.get("nets") or {}).items():     # roles no anchor pad carries (haslam.module.plan does the same)
         role_net.setdefault(r, n)
-    flip = (lambda l: {"F.Cu": "B.Cu", "B.Cu": "F.Cu"}.get(l, l)) if T.side_sign(a.side) < 0 else (lambda l: l)
+    n_cu = len(board.stackup.copper) if board.stackup and board.stackup.copper else 2
+    flip = (lambda l: T.flip_layer(l, n_cu)) if T.side_sign(a.side) < 0 else (lambda l: l)
     edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
     inside = unary_union(board.outline).buffer(-edge) if board.outline else None
     out = []
