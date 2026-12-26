@@ -102,22 +102,75 @@ def _offsets(cop, fill, width, gap, web):
                     yield dict(a=a, b=b)
 
 
-def _parallel_spoke(pad, fill, a, b, width):
-    """A second pad-to-pour contact must land on the already connected island.
+def _connected_copper(board, fills, net, layer, pad):
+    """Same-net copper already reachable from this pad before adding a spoke.
 
-    The zone defines the spoke width. A connection to a separate island or
-    an unconnected pad would be a new feed and needs the rail's full width.
+    Only cross layers through existing through barrels with positive annular
+    overlap. Omit unsupported arcs and blind vias rather than infer a link.
+    """
+    from .critical_recheck import pad_poly
+    layers = board.stackup.copper
+    shapes = {face: [] for face in layers}
+    for zone in fills:
+        if zone["net"] == net:
+            for face in layers:
+                shapes[face].extend(C._poly(r) for r in zone["layers"].get(face, ()))
+    for t in board.tracks:
+        if t.net == net and not t.mid:
+            shapes[t.layer].append(sh.LineString([t.start,t.end]).buffer(t.width/2))
+    for fp in board.footprints:
+        for p in fp.pads:
+            if p.net == net:
+                for face in layers:
+                    if face in p.layers or "*.Cu" in p.layers:
+                        shapes[face].append(pad_poly(fp,p,face))
+    rings = []
+    for v in board.vias:
+        if v.net == net and v.type == "through" and v.size > v.drill > 0:
+            point = sh.Point(v.x,v.y)
+            rings.append(point.buffer(v.size/2).difference(point.buffer(v.drill/2)))
+    pieces = []
+    reached = set()
+    for face, items in shapes.items():
+        for piece in sh.get_parts(sh.union_all(items)):
+            if face == layer and piece.intersection(pad).area > 0:
+                reached.add(len(pieces))
+            pieces.append((face, piece))
+    # Rays ending on a separate polygon can still be parallel paths if
+    # tracks or a stitched plane connect both ends without this addition.
+    tree = sh.STRtree([p for _,p in pieces])
+    groups = [{i for i in tree.query(ring) if pieces[i][1].intersection(ring).area > 0}
+              for ring in rings]
+    while True:
+        count = len(reached)
+        for group in groups:
+            if group & reached:
+                reached.update(group)
+        if count == len(reached):
+            return sh.union_all([p for i,(face,p) in enumerate(pieces) if face == layer and i in reached])
+
+
+def _parallel_spoke(pad, fill, a, b, width, connected=None):
+    """A spoke below trunk width must close an existing conductive path.
+
+    During placement require a single fill island. A routed board can also
+    prove continuity across islands through existing copper on other layers.
+    A new feed still needs the rail's full width.
     """
     if not pad.covers(sh.Point(a).buffer(width / 2)):
         return False
     end = sh.Point(b)
     copper = sh.LineString([a, b]).buffer(width / 2)
     touched = [p for p in sh.get_parts(fill) if p.intersects(copper)]
-    return (len(touched) == 1 and touched[0].contains(end)
-            and touched[0].intersection(pad).area > 0)
+    if not any(p.contains(end) for p in touched):
+        return False
+    if len(touched) == 1 and touched[0].intersection(pad).area > 0:
+        return True
+    return (connected is not None and any(p.intersection(pad).area > 0 for p in touched)
+            and all(connected.covers(p.representative_point()) for p in touched))
 
 
-def _spokes(report, info, fills, board, plan, sp, listing, stop, *, offset=False, held=False):
+def _spokes(report, info, fills, board, plan, sp, listing, stop, *, offset=False, held=False, routed=False):
     rough = None if offset else repair._Space({t["uuid"]: t for t in listing}, info, plan)
     tracks = []
     for pad, zone, layer, cop, description in _thermal(report, info, fills):
@@ -161,11 +214,17 @@ def _spokes(report, info, fills, board, plan, sp, listing, stop, *, offset=False
                     ranked.append((line.length, -fresh, t["a"], t["b"]))
             elif fresh > critical_space.TOL:
                 ranked.append((-fresh, line.length, t["a"], t["b"]))
+        connected = None
         for _, _, a, b in sorted(ranked):
             if stop():
                 return tracks
             if parallel and not _parallel_spoke(cop, islands, a, b, width):
-                continue
+                if not routed:
+                    continue
+                if connected is None:
+                    connected = _connected_copper(board, fills, net, layer, cop)
+                if not _parallel_spoke(cop, islands, a, b, width, connected):
+                    continue
             if sp.track_violations(net, layer, width, a, b, first=True):
                 continue
             sp.add_track(net, layer, width, tuple(a), tuple(b))
@@ -408,7 +467,7 @@ def _challenge(source, target, wd, result, stop, log, phase_seconds=None):
                 tracks = _spokes(before, info, zones, original, plan, sp, listing, expired, held=True)
             if phase == "offsets":
                 added = _spokes(trial, info, fills, load(path) if tracks else original, plan, sp,
-                                listing, expired, offset=True, held=True)
+                                listing, expired, offset=True, held=True, routed=True)
                 if not added:
                     continue
                 tracks.extend(added)

@@ -71,6 +71,32 @@ def test_held_relief_uses_zone_width_only_for_a_verified_second_contact(monkeypa
     assert not propose(1)
 
 
+def test_parallel_contact_requires_existing_path_across_both_barrels(monkeypatch):
+    monkeypatch.setattr(tc.C, "_poly", lambda g: g)
+    pad = sh.box(-.5, -.5, .5, .5)
+    left, right = sh.box(-2, -.6, .1, .6), sh.box(1, -.6, 3, .6)
+    plane = sh.box(-2, -1, 3, 1)
+    rings = {"F.Cu": [left, right], "B.Cu": [plane]}
+    zones = [dict(net="G", layers=rings)]
+    board = NS(stackup=NS(copper=list(rings)), tracks=[], footprints=[], vias=[])
+    def parallel():
+        existing = tc._connected_copper(board, zones, "G", "F.Cu", pad)
+        return tc._parallel_spoke(pad, left.union(right), (0,0), (1.5,0), .5, existing)
+    assert not parallel()
+    board.vias = [NS(x=x, y=0, size=.6, drill=.3, type="through", net="G") for x in (-1,2)]
+    assert parallel()
+    board.vias[1].net = "other"
+    assert not parallel()
+    board.vias[1].net = "G"
+    board.vias[1].type = "blind"
+    assert not parallel()
+    board.vias[1].type = "through"
+    rings["B.Cu"] = [left, right]
+    assert not parallel()
+    board.tracks = [NS(layer="B.Cu", start=(-1,0), end=(2,0), width=.4, mid=None, net="G")]
+    assert parallel()
+
+
 def test_no_new_warning_or_shifted_hazard():
     original = report(fault("a"), fault("b"))
     assert tc._improved(original, report(fault("b")))
