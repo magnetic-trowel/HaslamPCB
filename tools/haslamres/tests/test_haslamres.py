@@ -134,6 +134,80 @@ def test_the_experiments_task_of_a_board_with_a_repaired_rules_file_is_the_one_i
     assert haslamres.exp_task_id(e, "b1", "route") == haslamres.task_id_of(sha, 12, row, None, "route", "10.0.7")
 
 
+def test_pin_facts_written_into_the_input_make_another_task(tmp_path, monkeypatch):
+    # the schematic's pin types reached the physics evaluator and not the method: from task spec 13 on they are in the
+    # task, so a run without them counts only where the prepared files are the same (on_task)
+    monkeypatch.setattr(haslamres, "STORE", tmp_path)
+    monkeypatch.setattr(haslamres, "CORPUS", tmp_path / "corpus")
+    d = haslamres.board_dir("b1")
+    d.mkdir(parents=True)
+    (tmp_path / "corpus" / "b1").mkdir(parents=True)
+    (tmp_path / "corpus" / "b1" / "board.kicad_pcb").write_text("(kicad_pcb)")
+    row = dict(path="b1")
+    ids = lambda spec: haslamres.task_id_of("s", spec, haslamres.task_row("b1", row, spec), None, "route", "10.0.7")
+    old, bare = ids(12), ids(13)
+    (d / "pintypes.json").write_text('{"refs": {"U1": {"1": {"type": "power_in", "name": "VIN"}}}}')
+    assert ids(12) == old and ids(13) != bare
+    (d / "pintypes.json").write_text('{"refs": {}}')
+    haslamres.link_board_files("b1", row, tmp_path / "src")
+    assert sorted(p.name for p in (tmp_path / "src").iterdir()) == ["board.kicad_pcb", "pintypes.json"]
+
+
+def _rules_store(tmp_path, monkeypatch, imported=True):
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "store")
+    monkeypatch.setattr(haslamres, "CORPUS", tmp_path / "corpus")
+    c = tmp_path / "corpus" / "b1"
+    c.mkdir(parents=True)
+    (c / "board.kicad_pcb").write_text("(kicad_pcb)")
+    (c / "drc.json").write_text("{}")
+    if imported:
+        (c / "source.brd").write_text("<eagle/>")
+    d = haslamres.board_dir("b1")
+    d.mkdir(parents=True)
+    return dict(path="b1"), d / "design-rules.json"
+
+
+def test_the_designs_rules_are_the_tasks_by_default_and_the_original_is_another_task(tmp_path, monkeypatch):
+    # an import ran under KiCad's defaults unless an experiment asked for --overrides, which `sprint` cannot
+    row, own = _rules_store(tmp_path, monkeypatch)
+    tid = lambda spec, rules=None: haslamres.task_id_of("s", spec, haslamres.task_row("b1", row, spec, rules), None, "route", "10.0.7")
+    read_from_source = tid(13)
+    assert tid(12) == tid(12, "original") and tid(13, "original") != read_from_source
+    own.write_text('{"changes": []}')
+    recorded = tid(13)
+    assert len({read_from_source, recorded, tid(13, "original")}) == 3
+    recipe = haslamres.task_recipe("s", 13, haslamres.task_row("b1", row, 13, "original"), None, "route", "10.0.7")
+    assert haslamres.task_rules(recipe) == "original" and haslamres.facts_changed("b1", row, recipe) == []
+    recipe = haslamres.task_recipe("s", 13, haslamres.task_row("b1", row, 13), None, "route", "10.0.7")
+    assert haslamres.task_rules(recipe) is None and haslamres.facts_changed("b1", row, recipe) == []
+    own.write_text('{"changes": [], "note": "decided anew"}')
+    assert haslamres.facts_changed("b1", row, recipe) == ["design_rules"]
+
+
+def test_a_kicad_board_without_recorded_rules_is_one_task_either_way(tmp_path, monkeypatch):
+    row, _own = _rules_store(tmp_path, monkeypatch, imported=False)
+    assert haslamres.task_row("b1", row, 13, "original") == haslamres.task_row("b1", row, 13) == row
+
+
+def test_the_folder_a_job_prepares_from_holds_the_source_and_the_recorded_rules(tmp_path, monkeypatch):
+    import json
+    row, own = _rules_store(tmp_path, monkeypatch)
+    own.write_text('{"changes": []}')
+    ws = tmp_path / "ws"
+    haslamres.link_board_files("b1", row, ws / "src" / "b1")
+    assert sorted(p.name for p in (ws / "src" / "b1").iterdir()) == ["board.kicad_pcb", "design-rules.json", "source.brd"]
+    assert haslamres.rules_workspace(ws, "b1", row, None) == ws      # the job's own rules
+    w = haslamres.rules_workspace(ws, "b1", row, "original")
+    assert w != ws and json.loads((w / "src" / "b1" / "design-rules.json").read_text()) == dict(rules="original")
+    assert own.read_text() == '{"changes": []}'                     # the store is not written through a link
+    # two tasks of one board never share a cached preparation
+    monkeypatch.setattr(haslamres, "harness_task_spec", lambda c: 13)
+    monkeypatch.setattr(haslamres, "kicad_version", lambda: "10.0.7")
+    monkeypatch.setenv("HASLAMRES_TASK_CACHE", str(tmp_path / "cache"))
+    dirs = {haslamres.task_cache_dir("b1", "h", ["route"], x / "src" / "b1") for x in (ws, w)}
+    assert len(dirs) == 2
+
+
 def test_a_place_run_is_clean_only_if_its_placement_is_legal(tmp_path):
     """Parts left off the outline are no DRC error: a clean probe route did not make an illegal placement clean."""
     import json
@@ -393,6 +467,8 @@ def test_rephysics_job_fails_when_no_run_could_be_rebuilt(tmp_path, monkeypatch,
     d.mkdir(parents=True)
     r = dict(run="r1", harness_commit="h" * 40, task_id="t", attempt=0, method_id="m")
     monkeypatch.setattr(haslamres, "corpus_rows", lambda: {"b1": dict(path="boards/b1")})
+    monkeypatch.setattr(haslamres, "CORPUS", tmp_path / "corpus")
+    (tmp_path / "corpus" / "boards" / "b1").mkdir(parents=True)
     monkeypatch.setattr(haslamres, "evaluators_for", lambda h, k, kc: dict(physics="pid"))
     monkeypatch.setattr(haslamres, "kicad_version", lambda: "10.0.7")
     monkeypatch.setattr(haslamres, "_rephysics_todo", lambda bid, mids, pid: [(d, r)])
