@@ -201,13 +201,28 @@ supply = d.block("supply")
 buck = supply.power_module(cards, vin="BAT", vout="CORE", gnd="GND")
 ```
 
-Continue with `pipeline.py designs/my-board build` and the usual gates. The
+Continue with `pipeline.py designs/my-board run` to build and evaluate the board. The
 pipeline supplies the recipe to the schematic, verifies the unplaced board and
 offers fresh module alternatives to the host placer during sizing and layout. Research
 footprints are geometry references only. Use verified host footprints with matching
 lands. A mismatch stops binding. The host may decline a stage during legalization.
 Check the routed result and host physics before relying on the module's estimates.
 For alternatives run `choices18g.py` on the `search` directory beside the recipe.
+
+### Run the battery buck example
+
+In the Linux layout environment, use a new design directory. The first command
+selects a converter recipe and generates a two-layer test fixture with a
+resistive load. The second uses the same pipeline as other host designs.
+
+```sh
+python tools/research/converter/benchmark19b.py --example designs/battery-buck
+python tools/research/llm-design/synth/scripts/pipeline.py designs/battery-buck run
+```
+
+The example uses research footprints and incomplete part ratings. Use it to
+check integration. It requires independent component and mechanical review
+before fabrication. To resume, repeat only the second command.
 
 
 For a **nonisolated 1.8 V battery buck**, translate the prompt into a copy of

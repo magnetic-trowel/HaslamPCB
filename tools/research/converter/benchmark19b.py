@@ -19,8 +19,9 @@ SCRIPTS = HERE.parent/"llm-design/synth/scripts"
 PY = sys.executable
 
 
-def prepare(host):
-    host.mkdir()
+def prepare_inputs(host):
+    """Generate a standalone research design that runs through the normal CLI."""
+    host.mkdir(parents=True, exist_ok=False)
     shutil.copy(HERE/"power19.json",host/"power.json")
     shutil.copy(HERE/"fixture19b.py",host/"design.py")
     subprocess.run([PY,SCRIPTS/"pipeline.py",host,"power"],check=True)
@@ -29,6 +30,12 @@ def prepare(host):
     recipe = Path(Ctx(host).status["power"]["recipe"])
     env = dict(os.environ,HASLAM_POWER_RECIPE=str(recipe))
     subprocess.run([PY,host/"design.py"],env=env,check=True)
+    return recipe
+
+
+def prepare(host):
+    recipe = prepare_inputs(host)
+    env = dict(os.environ,HASLAM_POWER_RECIPE=str(recipe))
     subprocess.run(["haslamsynth","build",host/"design.py","-v"],env=env,check=True)
     subprocess.run([os.environ["HASLAM_KICAD_PYTHON"],SCRIPTS/"sch_to_board.py",host/"out",host/"board.json"],check=True)
     board = host/"out"/(host.name+".kicad_pcb")
@@ -88,10 +95,19 @@ def rescore(folder, recipe):
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
+    p.add_argument("--example", action="store_true",
+                   help="create one battery buck design in a new directory for pipeline.py run")
     p.add_argument("--budget",type=int,default=100)
     p.add_argument("--seeds",type=int,nargs="+",default=[47,53])
     a = p.parse_args()
     root = a.root.resolve()
+    if a.example:
+        import re
+        if root.exists() or not re.fullmatch(r"[a-z][a-z0-9-]*", root.name):
+            p.error("use a new design directory with a lowercase slug, e.g. battery-buck")
+        prepare_inputs(root)
+        print(f"Research inputs ready in {root}. Use pipeline.py with this directory and the run stage.")
+        sys.exit(0)
     root.mkdir(parents=True)
     for name in ("edge","split"):
         board = prepare(root/name)
