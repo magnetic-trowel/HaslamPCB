@@ -946,59 +946,6 @@ tj_max_C|3|//150|1|absolute maximum""",curves=tab(4,'3.3:120 5:95','typical, 1 A
           ('SG-13','GND IN IN EN FLG OUT OUT NC',dpk('SOIC-8 (SO-8)',14,[4.9,3.9,1.75],rowgen.dual(8,5.4,1.27,1.55,.6),'0.60 1.55 5.4 1.27'),'110','SO-8, FR-4 board with 2 oz copper'),
           ('MPG-13','GND IN IN EN FLG OUT OUT NC',dpk('MSOP-8 with pad (MSOP-8EP)',14,[3,3,1.1],rowgen.dual(8,3.95,.65,1.35,.45,pad=(1.7,2)),'0.650 0.450 2.000 1.350 1.700 5.300'),'60','MSOP-8EP, 2 x 2 inch FR-4 board with 2 oz copper'))})
 
-# --- Silergy, Aerosemi
-F['silergy/SY6280'] = dict(maker='Silergy',family='Silergy SY6280, load switch',revision='SY6280 Rev. 0.3',summary='2.4 to 5.5 V, 80 mOhm P-channel power switch with adjustable current limit to 2 A, reverse blocking when off and output discharge',
- rows="""channels_count|2|/1/|1|one switch|~
-vin_V|3|2.4//5.5|1|
-vin_abs_max_V|2|//6|1|all pins
-rds_on_mohm|3|/80/|1|VIN 5 V, 25 C
-vin_at_V|3|/5/|1|input of rds_on_mohm|~
-quiescent_uA|3|/25/|1|VIN 5 V, no load, 25 C
-shutdown_uA|3|/0.1/1|1|VIN 5 V, no load, 25 C
-en_high_V|3|2.4//|1|VIN 4.2 to 5.5 V; 2 V below 4.2 V
-en_low_V|3|//0.8|1|
-current_limit_A|3|0.75/1/1.25|1|RSET 6.8 kohm
-current_limit_set_A|3|0.13//2|1|range of the setting|~
-turn_on_us|3|/120/|1|VIN 5 V, 10 ohm, 1 uF
-discharge_ohm|3|/150/|1|
-uvlo_rising_V|3|//2.3|1|
-uvlo_hysteresis_V|3|/0.1/|1|
-tsd_C|3|/130/|1|
-tsd_hysteresis_C|3|/20/|1|
-tj_max_C|2|-40//125|1|recommended operating junction temperature
-theta_ja_K_W|2|/250/|1|SOT23-5, one-layer JEDEC board
-theta_jc_K_W|2|/130/|1|SOT23-5, at pin 2""",
- gaps=dict(iout_max_A='The sheet gives no current rating; the current limit can be set to 2 A at most.',rise_time_us='The sheet gives the turn-on time only (120 us).',reverse_leakage_uA='The sheet says that a switched off part blocks the reverse current and gives no value.',
-           rds_on_vs_vin='The sheet gives one value.',rds_on_vs_temperature='The sheet gives one value.'),
- equations={'current_limit_setting':('ILIM (A) = 6800/RSET (ohm)','p. 2 pin description','6.8 kohm gives 1 A, as in the table')},
- notes=['The sheet is marked preliminary and has no limits for most rows. An earlier edition (AN_SY6280 Rev. 0.1) gives 200 K/W, a smallest limit of 0.4 A and one enable threshold of 2 V.'],
- parts={'SY6280AAC':dict(pkg=dpk('SOT-23-5 (SOT23-5)',4,[2.95,1.6,1.3],rowgen.dual(5,2.4,.95,.8,.55,left=3),'0.55 2.40 0.80 0.95'),pins='OUT GND ISET EN IN')})
-F['lcsc/C89855'] = dict(maker='Aerosemi',family='Aerosemi MT9700, USB power switch',revision='MT9700 Rev1.0',summary='2.4 to 5.5 V, 80 mOhm P-channel power switch with adjustable current limit and reverse blocking when off',
- rows="""channels_count|1|/1/|1|one switch|~
-vin_V|3|2.4//5.5|1|
-vin_abs_max_V|2|-0.3//7|1|VIN
-iout_max_A|6|//2|1|rating named under power dissipation
-rds_on_mohm|3|/80/100|1|VIN 5 V, -40 to 85 C
-rds_on_hot_mohm|3|//100|1|VIN 5 V, -40 to 85 C
-vin_at_V|3|/5/|1|input of rds_on_mohm|~
-quiescent_uA|3|/15/25|1|VIN 5 V, no load, -40 to 85 C
-shutdown_uA|3|//1|1|VIN 5.5 V, -40 to 85 C
-en_high_V|3|2//|1|
-en_low_V|3|//0.8|1|
-current_limit_A|3|/1/|1|RSET 6.8 kohm|~
-current_limit_set_A|6|600//2000|0.001|table of settings, RSET 11.3 to 3.4 kohm|~
-limit_response_us|3|/1/|1|VIN 5 V
-uvlo_hysteresis_V|3|/0.1/|1|
-tsd_C|3|/150/|1|
-tsd_hysteresis_C|3|/20/|1|
-tj_max_C|2|//150|1|absolute maximum
-theta_ja_K_W|2|/250/|1|SOT23-5
-theta_jc_K_W|2|/130/|1|SOT23-5""",
- curves=tab(3,'3:90 5:80','typical'),
- gaps=dict(rise_time_us='The sheet shows the turn-on as an oscilloscope picture without a number.',discharge_ohm='The data sheet describes no output discharge.',reverse_leakage_uA='The sheet says that a switched off part blocks the reverse current and gives no value.',
-           rds_on_vs_temperature='The sheet gives no resistance against temperature.'),
- equations={'current_limit_setting':('ISET (A) = 6.8/RSET (kohm)','p. 6 current limit threshold setting','6.8 kohm gives 1 A, as in both tables')},
- parts={'MT9700':dict(pkg=dict(name='SOT-23-5 (SOT23-5)',body_mm=[2.9,1.6,1.35],loc='p. 8 package outline'),pins='VOUT GND SET EN VIN')})
 
 
 # unencrypted models of Texas Instruments: literature number, title, parts, what ngspice made of them
