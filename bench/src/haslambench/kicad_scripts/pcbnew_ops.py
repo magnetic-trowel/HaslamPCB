@@ -104,6 +104,25 @@ def _anchored(fp):
     return fp.IsLocked() or any(g.GetLayer() == pcbnew.Edge_Cuts for g in fp.GraphicalItems())
 
 
+def _is_artwork(fp):
+    """A footprint that is only silkscreen (a logo, a label, a certification mark): no pad, rule area or zone, and no
+    graphic on another layer, so no circuit or rule says anything about where it goes. By contents, never by name; the
+    same reading as haslam.board.drawings.is_drawing. One that draws a body on a fab or user layer (a lid, the outline
+    of a module that plugs into sockets) is a part."""
+    if fp.Pads() or fp.Zones():
+        return False
+    silk = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+    drawn = list(fp.GraphicalItems())
+    texts = [g for g in drawn if g.GetClass() == "PCB_TEXT"]
+    shapes = [g for g in drawn if g.GetClass() != "PCB_TEXT"]
+    if any(g.GetLayer() not in silk for g in shapes) or any(
+            pcbnew.IsCopperLayer(g.GetLayer()) or g.GetLayer() in (pcbnew.F_Mask, pcbnew.B_Mask) for g in texts):
+        return False
+    texts += list(fp.GetFields())
+    return bool(shapes) or any(
+        t.GetLayer() in silk and t.IsVisible() and t.GetShownText(False) for t in texts)
+
+
 def _placement(board):
     # "inside" = every pad centre lies within the board outline; "pads_outside" counts the
     # pad centres that do not (edge connectors may overhang).
@@ -386,7 +405,8 @@ def given_copper(path):
 
 def strip_placement(src, dst):
     """Strip all routing and move every footprint that is not anchored to a staging grid right
-    of the board.
+    of the board, except artwork (_is_artwork): it stays where the designer drew it, as the same drawing made of
+    board-level silkscreen does, and is not locked, so a method may move it out of the way.
 
     Anchored footprints stay where the designer put them, and the scorer requires them
     unmoved: locked ones are part of the task (mounting holes, connectors), and ones carrying
@@ -402,7 +422,9 @@ def strip_placement(src, dst):
     col_h = max(bb.GetHeight(), int(50 * NM))
     x, y, col_w = x0, y0, 0
     moved = 0
-    fps = [fp for fp in board.GetFootprints() if not _anchored(fp)]
+    free = [fp for fp in board.GetFootprints() if not _anchored(fp)]
+    fps = [fp for fp in free if not _is_artwork(fp)]
+    artwork = len(free) - len(fps)
     fps.sort(key=lambda f: f.GetReference())
     for fp in fps:
         fp.SetOrientationDegrees(0)
@@ -419,7 +441,7 @@ def strip_placement(src, dst):
         moved += 1
     removed, given = _strip_routing(board, False, given)
     _save(board, dst)
-    _out(dict(ok=True, path=dst, removed=removed, moved=moved, given_copper=given))
+    _out(dict(ok=True, path=dst, removed=removed, moved=moved, artwork=artwork, given_copper=given))
 
 
 def _mech_row(fp):
