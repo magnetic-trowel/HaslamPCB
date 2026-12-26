@@ -35,6 +35,47 @@ def factor(hz, thickness):
     return max(1.0, slab(hz, thickness * 1e-3, 1e3 / mat.RHO_CU_OHM_MM))
 
 
+def _sustained_density(pts, area, current, incumbent=0.0):
+    """Maximum 0.1 mm neighborhood RMS over all triangle centroids.
+
+    A center below the incumbent may have a stronger neighborhood. Only
+    discard centers whose entire neighborhood cannot beat the incumbent.
+    Return no index when this layer cannot improve the previous maximum.
+    """
+    peak = int(np.argmax(current))
+    if current[peak] <= incumbent:
+        return incumbent, None
+    tree = cKDTree(pts)
+    radius = 0.1
+    energy = area * current**2
+    initial = tree.query_ball_point(pts[peak], radius)
+    best = math.sqrt(energy[initial].sum() / area[initial].sum())
+    index = peak if best > incumbent else None
+    best = max(best, incumbent)
+    high = np.flatnonzero(current > best)
+    if not len(high):
+        return best, index
+    # Bound memory even at a heavily tessellated contact. For dense fields
+    # enumerating every center once costs less than building a second tree.
+    if len(high) * 4 < len(pts):
+        candidates = np.flatnonzero(cKDTree(pts[high]).query_ball_point(
+            pts, radius, return_length=True))
+    else:
+        candidates = np.arange(len(pts))
+    for i in range(0, len(candidates), 128):
+        ids = candidates[i:i + 128]
+        rows = tree.query_ball_point(pts[ids], radius)
+        edges = np.cumsum([len(row) for row in rows])
+        starts = np.r_[0, edges[:-1]]
+        neighbors = np.concatenate(rows)
+        rms2 = np.add.reduceat(energy[neighbors], starts) / np.add.reduceat(area[neighbors], starts)
+        j = int(np.argmax(rms2))
+        value = math.sqrt(rms2[j])
+        if value > best:
+            best, index = value, int(ids[j])
+    return best, index
+
+
 def _axis(start, stop, pitch, features):
     """Halve intervals near contact edges, corners and width transitions."""
     lo = np.arange(start, stop, pitch)
@@ -371,18 +412,9 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             dissipated += float(watts.sum())
             continue
         np.add.at(heat, ix, (watts / 3)[:, None])
-        # A sharp corner can have a singular point peak. Look for the
-        # strongest *sustained* RMS density, including the straight neck
-        # next to the corner. Stop once the remaining upper bound is low.
-        tree = cKDTree(pts)
-        for k in np.argsort(-J)[:128]:
-            if J[k] <= density * (1 + 1e-8):
-                break
-            near = tree.query_ball_point(pts[k], 0.1)
-            local = math.sqrt(np.average(J[near] ** 2, weights=area[near]))
-            if local > density:
-                density = local
-                where = (*pts[k], l)
+        density, k = _sustained_density(pts, area, J, density)
+        if k is not None:
+            where = (*pts[k], l)
     barrel_loss = []
     currents = []
     for (a, b, A, L, x, y, l), amp in zip(barrels, branch):
