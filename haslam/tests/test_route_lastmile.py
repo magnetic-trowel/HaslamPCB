@@ -37,6 +37,22 @@ def test_fill_landings_follow_attempted_width_on_both_sides(monkeypatch):
     assert attempts == [.4, .2]
 
 
+def test_shortcut_preserves_negotiated_detour_and_allows_paid_crossings():
+    from types import SimpleNamespace
+    from shapely.geometry import LineString
+
+    space = SimpleNamespace(need=lambda *args: .15, track_violations=lambda *a, **kw: [])
+    router = LM._SoftRouter(space)
+    path = [(0, 0), (0, 1), (2, 1), (2, 0)]
+    wall = SimpleNamespace(layers=["F.Cu"], geom=LineString([(1, -.5), (1, .5)]), r=.1)
+    router.soft = [(wall, LM.RIP_COST)]
+    result = router._pull(NET, "F.Cu", .2, path)
+    assert LineString(result).distance(wall.geom) >= .35
+    assert router._pull(NET, "B.Cu", .2, path) == [path[0], path[-1]]
+    wall.geom = LineString([(1, -.5), (1, 2)])
+    assert router._pull(NET, "F.Cu", .2, path) == [path[0], path[-1]]
+
+
 def test_parts_follow_kicads_joins(tmp_path):
     """A track joins copper only where an end lies on it: a track crossing a pad's net
     neighbour mid-body leaves them apart."""

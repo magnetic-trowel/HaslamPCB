@@ -42,7 +42,7 @@ from haslam import settings as _settings
 from haslam.budget import charge, left as time_left, now as clock_now, passed
 import numpy as np
 from shapely import STRtree
-from shapely.geometry import Polygon, box
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
 from haslam.board.kicad_file import load
@@ -50,7 +50,7 @@ from haslam.board.kicad_file import load
 from . import critical_write as W
 from .constraints import pad_join
 from .critical_grid import Anchor, GridRouter
-from .critical_space import Space
+from .critical_space import Space, TOL
 from .quantize import fit
 
 MARGINS = (1.0, 3.0, 8.0)       # mm around a part and the nearest other part: search windows
@@ -208,6 +208,25 @@ class _SoftRouter(GridRouter):
         super().__init__(sp, **kw)
         self.soft = []
         self.soft_grow = 0.0     # mm more around soft copper (a via of the net reaches further than a track)
+
+    def _pull(self, net, layer, w, pts, tol=TOL, keep=()):
+        """Do not shortcut across copper the negotiated path paid to avoid.
+
+        Soft items are absent from Space during this search. Leave crossings
+        already chosen by the grid negotiable, including unavoidable rip-ups.
+        """
+        if self.soft and len(pts) > 2:
+            path = LineString(pts)
+            bounds = path.envelope
+            keep = list(keep)
+            for it, cost in self.soft:
+                if cost <= 0 or layer not in it.layers:
+                    continue
+                gap = self.sp.need(it, net, "track", layer) or 0.
+                radius = it.r + gap + w / 2
+                if bounds.distance(it.geom) < radius <= path.distance(it.geom):
+                    keep.append((it.geom, radius))
+        return super()._pull(net, layer, w, pts, tol, keep=keep)
 
     def cost_layer(self, grid, net, layer, w, layer_factor=1.0, skip=()):
         c = super().cost_layer(grid, net, layer, w, layer_factor, skip)
