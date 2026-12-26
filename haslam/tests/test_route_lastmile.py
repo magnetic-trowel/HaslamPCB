@@ -17,6 +17,26 @@ def _space(p, info):
     return Space(b, info, plan=CN.plan(info, p, {}))
 
 
+def test_fill_landings_follow_attempted_width_on_both_sides(monkeypatch):
+    from types import SimpleNamespace
+    from shapely.geometry import box
+
+    def island(x):
+        return [LM._Node("fill", None, ["F.Cu"], box(x, 0, x + .6, 1), "F.Cu")]
+
+    attempts = []
+    def connect(net, src, dst, width, layers, **kwargs):
+        attempts.append(width)
+        for point, x in ((src[0], 0), (dst[0], 2)):
+            assert abs(point.geom.bounds[0] - x - width / 2 - .02) < 1e-6
+
+    gr = SimpleNamespace(window=lambda *a, **kw: SimpleNamespace(nx=4, ny=4), connect=connect)
+    sp = SimpleNamespace(cu=["F.Cu"], width_limits=lambda *args: (.2, 1., None))
+    monkeypatch.setattr(LM, "charge", lambda *args: None)
+    LM._try(gr, sp, NET, island(0), [island(2)], box(-1, -1, 4, 2), [1., .4, .2, .1])
+    assert attempts == [.4, .2]
+
+
 def test_parts_follow_kicads_joins(tmp_path):
     """A track joins copper only where an end lies on it: a track crossing a pad's net
     neighbour mid-body leaves them apart."""

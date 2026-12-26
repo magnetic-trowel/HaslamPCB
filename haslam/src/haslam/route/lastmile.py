@@ -291,21 +291,27 @@ def _window(src, others, margin):
     return box(x0 - margin, y0 - margin, x1 + margin, y1 + margin)
 
 
-def _try(gr, sp, net, src, others, win, widths):
-    """A route from `src` to the other parts' copper inside `win`, committed: (route, new
+def _try(gr, sp, net, part, others, win, widths, *, fixed_src=None):
+    """A route from `part` to the other parts' copper inside `win`, committed: (route, new
     items) or None. A route whose own vias crowd each other (the search checks a via only
     against committed copper) is searched again with vias dearer."""
-    dst = [a for p in others for a in _anchors(p, max(widths) / 2 + 0.02, clip=win)]
-    if not dst:
-        return None
-    charge("lastmile_try")
-    grid = gr.window([Anchor(win, tuple(sp.cu))], margin=0.0)
+    grid = None
     for w in widths:
         # only the layers whose rules allow this width (sdi-mipi: ddr3 0.2 mm outside, at most
         # 0.162 mm inside; one width for all layers made 50 track_width errors)
         cu = [l for l in sp.cu if _width_ok(sp, net, l, w)]
         if not cu:
             continue
+        # A narrow tongue of a pour may accept only the smaller legal widths.
+        # Recompute both landing regions without changing any width limits.
+        inset = w / 2 + 0.02
+        src = _anchors(part, inset) if fixed_src is None else fixed_src
+        dst = [a for p in others for a in _anchors(p, inset, clip=win)]
+        if not src or not dst:
+            continue
+        if grid is None:
+            charge("lastmile_try")
+            grid = gr.window([Anchor(win, tuple(sp.cu))], margin=0.0)
         for vc in VIA_COSTS:
             rt = gr.connect(net, src, dst, w, cu, via=len(cu) > 1, window=grid, via_cost=vc)
             # one search's rasters (each layer's costs over the window) cost by the window's cells
@@ -362,17 +368,18 @@ def _conflicts(sp, it, new):
     return True
 
 
-def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True):
-    """One route from `src` to the other parts: (route, new items, ripped items) or None.
+def _join(gr, sp, net, part, others, widths, fixed, hist=None, soft=(), rip=True):
+    """One route from `part` to the other parts: (route, new items, ripped items) or None.
     `hist` {net: times ripped} prices a net's copper RIP_COST * (1 + HIST_WEIGHT * times)
     per cell (PathFinder's history cost) and leaves it alone after HIST_MAX rip-ups. `soft`:
     uuids of locked copper (critical copper) that a last rip-up tier may take out too, at
     SOFT_FACTOR times the price, when nothing else lets the join through."""
     hist = hist if hist is not None else {}
+    src = _anchors(part, min(widths) / 2 + 0.02)
     x0, y0, x1, y1 = _bounds(src)
     wide = box(x0 - WIDE, y0 - WIDE, x1 + WIDE, y1 + WIDE)    # every direction, not only the nearest part's
     for win in [_window(src, others, m) for m in MARGINS] + [wide]:
-        got = _try(gr, sp, net, src, others, win, widths)
+        got = _try(gr, sp, net, part, others, win, widths)
         if got is not None:
             return got[0], got[1], []
     if not rip:
@@ -399,7 +406,7 @@ def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True)
         gr.soft = [(it, RIP_COST * (1.0 + HIST_WEIGHT * hist.get(it.net, 0)) * (SOFT_FACTOR if it.uuid in soft else 1.0))
                    for it in cand]
         try:
-            got = _try(gr, sp, net, src, others, win, widths)
+            got = _try(gr, sp, net, part, others, win, widths)
         finally:
             gr.soft = []
         if got is None:
@@ -541,16 +548,15 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
             small = cand[-1]
             if small is ps[0]:
                 return False                        # only the largest part is left untried
-            src = _anchors(small, max(widths) / 2 + 0.02)
-            if not src:
+            if not _anchors(small, min(widths) / 2 + 0.02):
                 status.append("no anchors")
                 stuck |= {id(n.item) for n in small}
                 continue
             rest = [p for p in ps if p is not small]
-            got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
+            got = _join(gr, sp, net, small, rest, widths, fixed, hist, soft, rip)
             if got is None and edge_retry and more():
                 edge = _EdgeRouter(sp, res=gr.res / 2, max_cells=gr.max_cells)
-                got = _join(edge, sp, net, src, rest, widths, fixed, hist, soft, rip=False)
+                got = _join(edge, sp, net, small, rest, widths, fixed, hist, soft, rip=False)
                 if got is not None:
                     status.append("land edge retry")
             if got is None and not sp.via_in_pad and pad_retry:
@@ -561,7 +567,7 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
                     protected = repair_pins(b, board)
                 with _pad_retry(sp, net, protected) as retry:
                     if retry:
-                        got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
+                        got = _join(gr, sp, net, small, rest, widths, fixed, hist, soft, rip)
                     else:
                         status.append("stage via in pad forbidden")
                 if got is not None:
@@ -832,7 +838,7 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
             for m in margins:
                 x0, y0, x1, y1 = _bounds(src)
                 win = box(x0 - m, y0 - m, x1 + m, y1 + m)
-                got = _try(gr, sp, net, src, planes, win, widths)
+                got = _try(gr, sp, net, p, planes, win, widths)
                 if got is not None:
                     break
             if got is None:

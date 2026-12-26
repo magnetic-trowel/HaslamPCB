@@ -115,10 +115,10 @@ def _region(gr, sp, fp, net, src, others, margin, rippable, deadline=None, log=N
                     ps = wparts(n)
                     if len(ps) < 2:
                         break
-                    s_ = _anchors(ps[-1], max(widths[n]) / 2 + 0.02)
-                    got = _try(gr, sp, n, s_, ps[:-1], rwin, widths[n]) if s_ else None
+                    got = _try(gr, sp, n, ps[-1], ps[:-1], rwin, widths[n])
                     if got is None:
                         if log and REGION_DEBUG:
+                            s_ = _anchors(ps[-1], min(widths[n]) / 2 + 0.02)
                             log(f"    no route {n}: {len(ps)} parts, src {[(a.kind, [round(v, 2) for v in a.geom.bounds]) for a in s_][:3]}, "
                                 f"widths {widths[n]}")
                         break
