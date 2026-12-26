@@ -1623,6 +1623,11 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - dr_switch_cell_budget.py: [physics/schematic-to-physics#budgets-from-sensitivities](topics/physics/schematic-to-physics.md#budgets-from-sensitivities)
 - Dragon EX: [routing/bga-routing-survey#6-commercial-practice](topics/routing/bga-routing-survey.md#6-commercial-practice)
 - drain node: [rules/power/flyback-offline](topics/rules/power/flyback-offline.md)
+- drawing-only footprint: [placement/haslam-place](topics/placement/haslam-place.md)
+- drawing_no_room: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive)
+- drawing_off_board: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive)
+- drawing_under_part: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive)
+- drawings: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive); [placement/haslam-place#defaults-decided-in-2026-11](topics/placement/haslam-place.md#defaults-decided-in-2026-11); [code board/drawings.py](../haslam/src/haslam/board/drawings.py) Footprints that are only silkscreen (a logo, a label, a certification mark): which they are, and where they ...
 - drc: [STATE#switches-bridge](STATE.md#switches-bridge); [kicad/ipc-api-10-vs-11#10x-backend-recipe](topics/kicad/ipc-api-10-vs-11.md#10x-backend-recipe); [verification/evaluation-stack](topics/verification/evaluation-stack.md); [research/counted-budgets-2611#repeatability-on-large-boards](research/counted-budgets-2611.md#repeatability-on-large-boards) (2026-11); [code route/drc.py](../haslam/src/haslam/route/drc.py) KiCad DRC with kicad-cli, the way haslambench scores (zones refilled, all severities, mm). kicad-cli is found ...
 - -drc: [routing/freerouting#interfaces](topics/routing/freerouting.md#interfaces)
 - DRC box: [routing/routing-cross-domain-and-math#2-vlsi-detailed-routing-windows-with-fixed-boundaries](topics/routing/routing-cross-domain-and-math.md#2-vlsi-detailed-routing-windows-with-fixed-boundaries)
@@ -3571,6 +3576,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - log-odds evidence: [physics/comprehension](topics/physics/comprehension.md)
 - logarithmic capacity: [physics/lens-vp#3-derivations](topics/physics/lens-vp.md#3-derivations)
 - logarithmic in pitch: [physics/pdn-and-commutation](topics/physics/pdn-and-commutation.md)
+- logo: [placement/haslam-place#defaults-decided-in-2026-11](topics/placement/haslam-place.md#defaults-decided-in-2026-11)
 - long_joint: [physics/joint-place-route-experiment#setup-c](topics/physics/joint-place-route-experiment.md#setup-c)
 - longer budgets: [research/routing/haslam-routing-dead-ends#1-longer-budgets-did-not-work](research/routing/haslam-routing-dead-ends.md#1-longer-budgets-did-not-work) (did not work, 2026-10)
 - longest common interval: [routing/escape-routing#simultaneous-and-bus-aware-escape](topics/routing/escape-routing.md#simultaneous-and-bus-aware-escape)
@@ -5982,6 +5988,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - silk_refs: [workflow/brief-to-board#p2-failures-met-on-bme280-array-and-the-check-that-catches-each](topics/workflow/brief-to-board.md#p2-failures-met-on-bme280-array-and-the-check-that-catches-each)
 - silk_text_at: [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10)
 - silkscreen: [verification/checklist-full-silk-hv-outputs-panel-flex#checklist-items](topics/verification/checklist-full-silk-hv-outputs-panel-flex.md#checklist-items); [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10); [workflow/brief-to-board#p-failures-met-on-the-way-and-the-check-that-catches-each](topics/workflow/brief-to-board.md#p-failures-met-on-the-way-and-the-check-that-catches-each)
+- silkscreen artwork: [placement/haslam-place#defaults-decided-in-2026-11](topics/placement/haslam-place.md#defaults-decided-in-2026-11)
 - SIM: [ideas/physics-first/README#theme-files](ideas/physics-first/README.md#theme-files)
 - Sim.* fields: [architecture/intent-interchange](topics/architecture/intent-interchange.md)
 - SIM1 evaluator contract: [research/physics/physics-ir-and-core](research/physics/physics-ir-and-core.md) (not finished, 2026-12)
