@@ -162,6 +162,7 @@ DEFAULT_OPTS = dict(
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
                              # reach to that fill with a short stub and via (lastmile.plane_escapes),
                              # unlocked: the plane connections the human boards make first
+    stage_feeders=False,     # trial extra unlocked connections to placed power stages after short escapes
     ball_escapes=True,       # with them, whole-package escape plans for ball grids (escape.run): dog-bones,
                              # escapes, and the certificate of balls no routing can escape (report "blocked")
     escape_share=0.15,       # of the time left: the plane escapes' and escape plans' share at most

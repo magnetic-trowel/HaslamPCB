@@ -123,6 +123,39 @@ def test_tracks_and_pads_join_where_their_copper_touches():
     other = _Sp([_pad(2, 5), _pad(8, 5, net="M")], [_track((2, 5), (14, 5))])
     assert len(LM.parts(other, {}, "N")) == 1 and len(LM.parts(other, {}, "M")) == 1
 
+def test_feeder_widths_follow_rotated_pad_and_retain_rule_choices():
+    from shapely.affinity import rotate
+    from shapely.geometry import box
+    choices = [2., .2]
+    for angle in (0, 22.5, 90):
+        assert LM._feeder_widths(rotate(box(0, 0, 2, .6), angle), choices) == [.6, 2., .2]
+    assert LM._feeder_widths(box(0, 0, 1, .1), choices) == [.2, 2.]
+    assert LM._feeder_widths(box(0, 0, 3, 4), choices) == choices
+
+
+def test_stage_feeders_only_extend_held_nets_and_leave_new_tracks_movable(tmp_path):
+    p = F.write_board(tmp_path)
+    info = F.synth_info(load(p))
+    sp = _space(p, info)
+    out = tmp_path / "trial.kicad_pcb"
+    ring = [(110, 124), (114, 124), (114, 126), (110, 126)]
+    for name, enabled in [("plain", True), ("haslam-pst:test:spread", True),
+                          ("haslam-pst:test:vin", False), ("haslam-pst:test:vin", True)]:
+        fills = [dict(name=name, net=NET, layers={"F.Cu": [[ring]]})]
+        result = LM.plane_escapes(p, info, sp.plan, fills, out, balls=False,
+                                  escape_opts=dict(stage_feeders=enabled))
+        if not enabled or not name.endswith(":vin"):
+            assert "stage_feeders" not in result
+            assert not result["added"]
+            continue
+        attempts = result["stage_feeders"]["attempts"]
+        assert result["escaped"] == sum(a["joined"] for a in attempts) > 0
+        assert result["escaped"] + result["failed"] == 3
+        routed = _space(out, info)
+        assert routed.existing and all(not it.locked for it in routed.existing)
+        assert len(LM.parts(routed, LM._fill_polys(fills), NET)) < 4
+
+
 def test_close_joins_every_part_legally(tmp_path):
     p = F.write_board(tmp_path)
     info = F.synth_info(load(p))

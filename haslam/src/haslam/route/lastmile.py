@@ -799,6 +799,55 @@ ESCAPE_MARGINS = (0.5, 1.5)        # mm windows for a pad's escape to its plane:
                                    # took a channel on fm4dd i2c24io: 5 -> 10 open)
 
 
+def _feeder_widths(geom, widths):
+    """Try the terminal's short dimension before flooding adjacent pad access.
+
+    Keep every original width. The per-layer checks in _try still apply.
+    """
+    from math import dist
+    rect = geom.minimum_rotated_rectangle
+    if rect.is_empty or rect.geom_type != "Polygon":
+        return widths
+    corners = list(rect.exterior.coords)
+    span = min(dist(a, b) for a, b in zip(corners, corners[1:]))
+    w = fit(span, min(widths), max(widths))
+    return widths if w is None else [w] + [v for v in widths if v != w]
+
+
+def _stage_feeders(gr, sp, fp, pending, rep, deadline):
+    """Spend remaining escape time on lone host terminals of held stage nets.
+
+    Rebuild connectivity after successes so later pads can branch off these
+    routes. A detour allowance proportional to the gap avoids searching the
+    entire board. GridRouter.window enforces its usual cell budget.
+    """
+    stats = rep["stage_feeders"] = dict(attempts=[], pending=len(pending))
+    current = None
+    for net, pad in pending:
+        if passed(deadline):
+            break
+        stats["pending"] -= 1
+        if current != net:
+            groups = parts(sp, fp, net)
+            planes = [g for g in groups if any(n.kind == "fill" for n in g)]
+            current = net
+        part = next((g for g in groups if len(g) == 1 and g[0].item is pad), None)
+        if not part or not planes:
+            continue
+        gap = min(pad.geom.distance(n.copper) for g in planes for n in g)
+        win = _window(_anchors(part, 0), planes, max(max(ESCAPE_MARGINS), gap / 2))
+        widths = _feeder_widths(pad.geom, widths_of(sp, net))
+        got = _try(gr, sp, net, part, planes, win, widths)
+        stats["attempts"].append(dict(net=net, pad=pad.owner, gap_mm=gap, joined=got is not None,
+                                      widths_mm=sorted({it.width for it in got[1] if it.kind == "track"}) if got else []))
+        if got is not None:
+            current = None
+            rep["nets"][net][0] += 1
+            rep["nets"][net][1] -= 1
+            rep["escaped"] += 1
+            rep["failed"] -= 1
+
+
 def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=None, margins=ESCAPE_MARGINS,
                   balls=True, escape_opts=None):
     """Join every pad of a plane net (a net with zone fill) that the fill does not reach to
@@ -807,8 +856,9 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
     plane next to it); with `balls`, the ball grids' escape plans first (escape.run: dog-bones
     and escapes, `escape_opts`).
     `board` is the unrouted input with its project files beside it, `fills` its refilled
-    zones (pcbnew_io.zone_fills). Searches stay within `margins` of the pad (no rip-up;
-    what does not fit is left to the router). The new copper is written unlocked to `out`
+    zones (pcbnew_io.zone_fills). Short searches stay within `margins` of the pad.
+    Optional stage_feeders then tries longer joins without rip-up.
+    The new copper is written unlocked to `out`
     (the router may move or rip it). Returns {escaped, failed, nets: {net: [escaped,
     failed]}, added, escape (escape.run's report), dog_bones: (vias laid, balls planned)}."""
     import time
@@ -834,6 +884,11 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
     from . import constraints as CN
     if fp and CN.setting_env("escape_ground_vias", board, escape_opts):
         rep["ground_vias"] = ground_vias(sp, b, plan, fp, log=log)
+    pending, stage_nets = [], set()
+    if (escape_opts or {}).get("stage_feeders"):
+        from .hotloop import STAGE_PREFIX, hard_zone
+        stage_nets = {z["net"] for z in fills or [] if z.get("net") and
+                      (z.get("name") or "").startswith(STAGE_PREFIX) and hard_zone(z["name"])}
     for net in sorted(fp):
         if passed(deadline):
             break
@@ -863,9 +918,13 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
             if got is None:
                 st[1] += 1
                 rep["failed"] += 1
+                if net in stage_nets and len(p) == 1:
+                    pending.append((net, p[0].item))
                 continue
             st[0] += 1
             rep["escaped"] += 1
+    if pending:
+        _stage_feeders(gr, sp, fp, pending, rep, deadline)
     # unlocked: ordinary copper the router may move or rip where a signal needs the room (locked,
     # one escape on fm4dd i2c24io took a channel: 5 -> 10 open)
     # arm E's ground vias and their pad-to-via tracks are written locked: a reserved site, fixed
