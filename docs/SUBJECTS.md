@@ -1823,7 +1823,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - entry point: [INDEX](INDEX.md)
 - entry_guard: [STATE#switches-critical](STATE.md#switches-critical)
 - ENTRY_OFFSET_MM: [research/routing/tombstone-land-balance#b4-remedies-neck-the-heavy-land-widen-the-light-land-or-both-tombstoneplan_remedy-haslamroutepad_balance](research/routing/tombstone-land-balance.md#b4-remedies-neck-the-heavy-land-widen-the-light-land-or-both-tombstoneplan_remedy-haslamroutepad_balance)
-- env.sh: [agents/design-a-board#setup-ubuntu-or-ubuntu-under-wsl-2-on-windows-no-sudo-needed](agents/design-a-board.md#setup-ubuntu-or-ubuntu-under-wsl-2-on-windows-no-sudo-needed)
+- env.sh: [agents/design-a-board#setup-ubuntu-no-sudo](agents/design-a-board.md#setup-ubuntu-no-sudo)
 - ENV_DEPENDENT_CHECKS: [verification/harness](topics/verification/harness.md)
 - envelope: [landscape/quilter#architecture-and-data](topics/landscape/quilter.md#architecture-and-data)
 - envelope theorem: [research/joint/forces-and-fields#pin-tension-ideas-2-3-26](research/joint/forces-and-fields.md#pin-tension-ideas-2-3-26) (did not work, 2026-10); [ideas/original/joint-pnr#a-one-market-for-parts-and-wires-negotiation](ideas/original/joint-pnr.md#a-one-market-for-parts-and-wires-negotiation); [ideas/physics-first/lens-vp#a-floors-and-certificates](ideas/physics-first/lens-vp.md#a-floors-and-certificates)
@@ -5900,7 +5900,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - SetOrientation: [kicad/transform-math-pitfalls#rotation-pads-and-text-angle-spelling-rounding](topics/kicad/transform-math-pitfalls.md#rotation-pads-and-text-angle-spelling-rounding)
 - settings: [STATE](STATE.md); [code settings.py](../haslam/src/haslam/settings.py) A run's settings: one validated set of overrides, read by every module whatever options dict reaches it. The ...
 - settings precedence: [routing/freerouting-constraint-bridge#freerouting-250-behaviour-the-translation-relies-on](topics/routing/freerouting-constraint-bridge.md#freerouting-250-behaviour-the-translation-relies-on)
-- setup: [agents/design-a-board#setup-ubuntu-or-ubuntu-under-wsl-2-on-windows-no-sudo-needed](agents/design-a-board.md#setup-ubuntu-or-ubuntu-under-wsl-2-on-windows-no-sudo-needed)
+- setup: [agents/design-a-board#setup-ubuntu-no-sudo](agents/design-a-board.md#setup-ubuntu-no-sudo)
 - setup catch-22: [workflow/autorouter-distrust#root-causes](topics/workflow/autorouter-distrust.md#root-causes)
 - setup complexity: [routing/autorouter-skepticism](topics/routing/autorouter-skepticism.md)
 - setup failure: [landscape/commercial-architecture-patterns](topics/landscape/commercial-architecture-patterns.md)

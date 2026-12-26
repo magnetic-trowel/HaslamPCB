@@ -8,7 +8,9 @@ Keys: agent guide, design a board, stage table, canonical stage list, setup, env
 No step calls an LLM: you write the circuit, the tools do the geometry, and every decision is a command with a
 traceable result. Paths are relative to the repository root.
 
-## Setup (Ubuntu, or Ubuntu under WSL 2 on Windows; no sudo needed)
+## Setup (Ubuntu, no sudo)
+
+Ubuntu 22.04 or 24.04, x86-64; on Windows, Ubuntu under WSL 2.
 
 ```bash
 bench/scripts/setup.sh --all                 # KiCad 10 (apt with sudo, else Apptainer), the Freerouting fork of

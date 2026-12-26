@@ -30,7 +30,7 @@ Haslam runs on Windows, Linux and Mac:
 |---|---|
 | **Windows 10 or 11** | Install Ubuntu with `wsl --install -d Ubuntu-24.04` in PowerShell, open it, and follow the steps below there. |
 | **Ubuntu 22.04 or 24.04** | Follow the steps below. |
-| **Mac, or another Linux** | Use [Docker](#docker). On Macs with Apple chips it has to emulate an Intel processor, so expect it to be slower; we have not tested that yet. |
+| **Mac, or another Linux** | Use [Docker](#docker). We have not tested it on a Mac yet. Apple chips have to emulate an Intel processor, so expect it to be slower. |
 
 ```bash
 git clone https://github.com/magnetic-trowel/HaslamPCB
@@ -72,7 +72,7 @@ Your file is not changed. The result goes in `my-board-routed/`. This takes minu
 ### Docker
 
 ```bash
-docker run --rm -it -v "$PWD:/work" ghcr.io/magnetic-trowel/haslampcb
+docker run --rm -it --platform linux/amd64 -v "$PWD:/work" ghcr.io/magnetic-trowel/haslampcb
 ./quickstart.sh /work/quickstart
 ```
 
