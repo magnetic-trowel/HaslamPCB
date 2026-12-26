@@ -18,7 +18,7 @@ Heat, per corner of the ledger (the DC band's operating point, haslam.excite.dc)
                  a cell whose rail has no load at all (not a charger, whose load is its battery): V_in I_q
                  at the controller (its quiescent draw, NOLOAD_IQ_A or the facts' parts.<ctrl>.I_A), no inductor
                  current, no switching or hot-loop loss
-    load         V I of every load at its pads (an export through a connector leaves the board)
+    load         V I of every load at its pads (an export through a connector or a stated port leaves the board)
     ac           each part's loss from the switching harmonics (haslam.excite.spectrum), when given
 
 Each dissipating part is a junction node of the board's conduction network (haslam.em.thermal), its heat put there
@@ -220,7 +220,7 @@ def params(bd, dcp, P, intent=None):
         elif _rng(hs.get("h_W_m2K")):
             out.append(Param(f"heat:sink{k}", "h_W_m2K", *_rng(hs["h_W_m2K"]), "W/m^2/K", "intent",
                              f"extra surface cooling over a region of the {hs.get('side', 'top')} face ({why})"))
-    hot = {ld["ref"] for ld in dcp.loads if bd.part_kind.get(ld["ref"], ("",))[0] != "connector"}
+    hot = {ld["ref"] for ld in dcp.loads if bd.part_kind.get(ld["ref"], ("",))[0] != "connector" and not ld.get("off_board")}
     hot |= {sl["ref"] for sl in getattr(dcp, "self_loads", [])}
     for f in dcp.feeds.values():
         # a cell's inductor heats by its winding's DC loss (lumped_heat): its R_jp is a prior like any part's (it
@@ -313,7 +313,7 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
     xs = DC.load_currents(dcp, cv)
     for ld, x in zip(dcp.loads, xs):
         pk = bd.part_kind.get(ld["ref"], ("", None))
-        if pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
+        if pk[0] != "connector" and not ld.get("off_board") and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
             add(ld["ref"], x * DC.load_volts(dcp, ld), loss=False)
     for sl in getattr(dcp, "self_loads", []):
         # a part powered from off the board (its own USB): its own draw at its rail's voltage, all heat

@@ -793,6 +793,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if a <= 0:
                 continue
             ld = dict(ref=ref, rail=r, sup=supply(ref, r), gnd=g, prior=a)
+            if port and (kind == "capacitor" or len({nt for _, nt, _, _ in pp}) == 1):
+                # its current leaves the board there: a part with one terminal, or a capacitor standing for the stage's
+                # output, turns none of V I into heat (haslam.excite.heat)
+                ld["off_board"] = True
             if ret:
                 ld["ret"] = ret          # its return rail: its current leaves there, into that rail's feed
             # the intent states a part's whole current: on several rails it is split by their share of the part's
@@ -1376,7 +1380,7 @@ def load_currents(pl, cv):
     """Each load's current at one corner: its own parameter, scaled down where a rail on its chain would
     carry more than its feed delivers (a source's rating, a cell's top operating current: it current-limits). A
     limit the facts do not state is a class prior: it never scales a rail below the currents they do state on it."""
-    stated = {(p.subject, p.name) for p in pl.params if p.source == "intent"}
+    stated = {(p.subject, p.name) for p in getattr(pl, "params", ()) if p.source == "intent"}
     xs = [cv.get(ld["key"], 0.0) for ld in pl.loads]
     # each rail's total, through the chain's conversion ratios
     tot, floor = {}, {}

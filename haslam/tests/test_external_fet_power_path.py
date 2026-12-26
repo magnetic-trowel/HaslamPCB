@@ -64,6 +64,21 @@ def test_the_charge_current_flows_from_the_panel_to_the_battery_stud():
     assert inj["J1.1"] == pytest.approx(-inj["Q1.2"]) and 0.2 * I < inj["J1.1"] < 0.3 * I
 
 
+def test_a_battery_stud_does_not_turn_the_charging_power_into_heat():
+    """Its V I leaves the board (read as the stud's own loss, a 15 A, 3.35 V battery made it a 50 W heater)."""
+    from types import SimpleNamespace as NS
+    from haslam.excite import heat as H
+    hole = 'MountingHole:MountingHole_4.3mm_M4_Pad_Via'
+    parts = [p for p in _parts() if p.ref not in ("H1", "H2")] + \
+        [fp('H1', 'BAT+', hole, [('1', 'BAT+', '', 'passive')]), fp('H2', 'BAT-', hole, [('1', 'GND', '', 'passive')])]
+    pl = DC._nominal_plan(board(parts), FACTS, None)[1]
+    (ld,) = [ld for ld in pl.loads if ld["ref"] == "H1"]
+    assert ld.get("off_board")
+    bd = NS(part_kind={"H1": ("mounting_hole", None)})
+    one = NS(loads=[ld], self_loads=[], feeds={}, volts={"BAT+": 3.6}, params=[])
+    assert H.part_heat(bd, one, {ld["key"]: I}, {}, {}) == {}
+
+
 def test_external_fets_heat_by_their_own_on_resistance():
     b = build(board(_parts()), facts=False)
     fets = PA.switch_fets(_cell(b), b)
