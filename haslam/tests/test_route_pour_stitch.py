@@ -221,3 +221,21 @@ def test_a_failing_stitch_round_leaves_the_board_and_says_why(tmp_path, monkeypa
     got = repair.stitch_pours(p, p, tmp_path / "st", {}, None, {}, 1e9, dict(errors=0, unconnected=1, by_type={}),
                               zone_rep, rounds, "stitch0", log=lambda *a: None)
     assert got is None and "zone-fills failed" in rounds[0]["error"] and p.read_text() == before
+
+
+def test_the_references_stitching_keeps_the_boards_custom_rules(tmp_path, monkeypatch):
+    """ref_planes plans its vias on a copy in a temporary folder: a .kicad_dru clearance beside the board holds there
+    too (read after the folder was gone, the rules were silently none)."""
+    from haslam.board import pcbnew_io
+    from haslam.route import critical_recheck, ref_planes
+    wall = ("+3V3", "F.Cu", 0.5, (133.0, 121.0), (139.0, 121.0), W.new_uuid(), False)
+    p, _info, _items = _board(tmp_path, extra_tracks=[wall])
+    p.with_suffix(".kicad_dru").write_text(
+        "(version 1)\n(rule far (condition \"A.NetName == '+3V3'\") (constraint clearance (min 1.5mm)))\n")
+    monkeypatch.setattr(pcbnew_io, "export_dsn", lambda b, _dsn: F.synth_info(load(b)))
+    monkeypatch.setattr(critical_recheck, "fills_of", lambda _p: {"GND": {"F.Cu": [FRONT], "B.Cu": [BACK]}})
+    monkeypatch.setattr(ref_planes, "relieve_starved", lambda path, board, net, planned, zones, vias, rep, *a: (zones, vias, rep))
+    _zones, vias, rep = ref_planes.plan(p, log=lambda *a: None)
+    assert rep["net"] == "GND" and vias
+    for _n, x, y, D, *_ in vias:
+        assert abs(y - 121.0) - 0.25 - D / 2 >= 1.5 - 1e-6 or not 133.0 - 1.5 <= x <= 139.0 + 1.5

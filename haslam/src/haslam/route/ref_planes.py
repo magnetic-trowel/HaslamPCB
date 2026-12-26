@@ -943,11 +943,12 @@ def plan(board_path, opts=None, log=print, deadline=None):
             fills = fills_of(probe)
             info = pcbnew_io.export_dsn(probe, Path(d) / "board.dsn")
             pboard = load(probe)
+            # while the probe exists: the space reads the custom rules and the nets' currents beside it
+            sp = Space(pboard, info, sev=severities(path), opts=dict(no_corridors=False))
         pieces = _fill_pieces(fills, net)
         if sum(1 for gs in pieces.values() if gs) < 2:
             rep["stitch"] = "the reference has fill on fewer than two layers"
             return []
-        sp = Space(pboard, info, sev=severities(path), opts=dict(no_corridors=False))
         fix_space_arcs(sp, pboard.tracks)
         D, dr = sp.via_size(net)
         rv = D / 2.0
