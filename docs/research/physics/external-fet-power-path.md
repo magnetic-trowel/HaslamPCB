@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # External-FET converters: the power path in the brief, the DC plan, the heat model and the copper widths (2026-12)
 
-**Status:** on branch `fix/external-fet-power-path`, from main 83377eb8; unit tests pass, A/B runs queued (§ 5).
+**Status:** on branch `fix/external-fet-power-path`, from main 83377eb8; measured on one board and a corpus plan scan (§ 5).
 **First published:** 2026-12-25 on that branch.
 Scope: four faults found on a 15 A solar charger (a buck charger controller with four external FETs, a blocking FET, a charge shunt and an output fuse), and their general fixes. Not here: the plan's earlier bugs -> [evaluator-dc-heat-fixes](evaluator-dc-heat-fixes.md); the converter equations -> [converter-currents](../../topics/physics/converter-currents.md#1-equations-ccm-steady-state); the width post-pass itself -> [haslam-power-copper](../routing/haslam-power-copper.md#idea-and-how-it-works).
 Keys: external FET, discrete FET, controller, high-side FET drain, blocking FET, charge shunt, sense pin, R_on_ohm, switch_fets, fet_on_resistance, pass_transistor, far_rail, stated_net_currents, nets I_A, switch node width, thermal runaway, FUSE_V, charger, MPPT, power path
@@ -28,6 +28,7 @@ Keys: external FET, discrete FET, controller, high-side FET drain, blocking FET,
 - **Stated beats prior.** A class-prior converter rating no longer scales down a load the facts state. A stated `parts.<ref>.I_A` that finds no place in the plan is named in the plan's notes.
 - **On-resistance** (`excite/params.py` `fet_on_resistance`), first that exists: `parts.<ref>.R_on_ohm`; the library record; the part and package class, ×0.5 to ×2, marked as a prior. Each switch heats by its own value and its own share of the duty (`excite/heat.py`); C_sw is the sum of the FETs' C_oss.
 - **Fuse resistance**: 0.1 V at the rated current (`excite/models.py` `FUSE_V`), so a 20 A fuse is 5 mΩ and not 0.1 Ω.
+- **Stated ports**: a one-terminal part (a battery stud) or a capacitor with a stated current passes its power off the board; none of V I is its loss (`off_board`).
 
 ## 4. The router's widths
 
@@ -49,7 +50,24 @@ DC plan of the charger at its stated 14.9 A (typical point), before (main 83377e
 
 Router width need: before, 0.07 mm on the battery rail and nothing on the rest; after, 3.0 mm (the cap) on the five 14.9 A nets and 1.14 mm on the two input nets.
 
-Queued, not in yet: the full test suite on both trees, the plan of 1500 corpus boards on both trees, the evaluator on two routed versions of the charger, and layouts of it at three seeds per tree.
+Layouts of the charger (4 layers, 64 footprints, default recipe, 3 seeds per tree), every board scored by the fixed evaluator at 14.9 A (`--no-cells --scope losses`).
+
+| | before s1 / s2 / s3 | after s1 / s2 / s3 |
+|---|---|---|
+| copper loss (budget 0.50 W) | 20.7 / 7.6 (a) / 12.2 W | 1.74 / 2.48 / **0.48 W** |
+| `heat.track`, median over corners | 1651 / 148 (a) / 569 K | 39 / 69 / 5.9 K |
+| unconnected items | 2 / 2 / 3 | 4 / 2 / 2 |
+| DRC errors | 0 / 0 / 0 | 0 / 0 / 0 |
+
+(a) Thermal runaway at several corners: no steady state, so its loss is without the copper's heating. The rises above some hundred K only say that the trace fails.
+
+The old evaluator read `heat.track` under 1 K on the same kind of board (15 A in 0.25 mm). On a board without FET facts it reported a thermal runaway and withheld the heat terms; the fixed one completes.
+
+Corpus, plan only (1500 boards drawn at random, 35 with an external-FET cell): 171 boards' plan or width need changed, 0 new errors. The cell's input rail changed on 6 boards, each to the high-side FET's drain. Planned current fell on 9; of the two traced, one now takes a rail's current through its converter's shunt (so the cell's assumed load caps it), the other lost a load that had been on the wrong input rail.
+
+Test suite on both trees: one new failure, fixed. 14 tests fail on both.
+
+Not settled: three seeds per arm on one board show the width gain, not whether completion changes. The part temperatures rest on prior inductor and fuse resistances and junction-to-pad resistances.
 
 ## 6. Code and tests
 
