@@ -24,7 +24,7 @@ Haslam never calls an AI model. It is free, open source, and runs on your own co
 
 ## Try it
 
-Haslam runs on Windows, Linux and Mac:
+Haslam runs on Windows and Linux, and should run on a Mac through Docker:
 
 | Your computer | How to run it |
 |---|---|
@@ -39,7 +39,7 @@ bench/scripts/setup.sh --all     # installs KiCad 10, the router and the Python 
 ./quickstart.sh                  # lays out a small USB LED board
 ```
 
-On a 4-core cloud machine that already had KiCad, the setup took about 4 minutes and the board 6. Then open
+On a 4-core cloud machine, on Windows or Linux, the setup took about 5 minutes and the board 7 to 9. Then open
 `haslam-work/quickstart/routed/usb-led.kicad_pcb` in KiCad.
 
 On Windows, keep the `HaslamPCB` folder in Ubuntu's own home folder, not under `/mnt/c`, which is much slower. You can open
