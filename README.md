@@ -24,7 +24,13 @@ Haslam never calls an AI model. It is free, open source, and runs on your own co
 
 ## Try it
 
-You need Ubuntu 22.04 or 24.04 on a 64-bit Intel or AMD computer. On anything else, use [Docker](#docker).
+Haslam runs on Windows and Linux, and should run on a Mac through Docker:
+
+| Your computer | How to run it |
+|---|---|
+| **Windows 10 or 11** | Install Ubuntu with `wsl --install -d Ubuntu-24.04` in PowerShell, open it, and follow the steps below there. |
+| **Ubuntu 22.04 or 24.04** | Follow the steps below. |
+| **Mac, or another Linux** | Use [Docker](#docker). We have not tested it on a Mac yet. Apple chips have to emulate an Intel processor, so expect it to be slower. |
 
 ```bash
 git clone https://github.com/magnetic-trowel/HaslamPCB
@@ -33,8 +39,11 @@ bench/scripts/setup.sh --all     # installs KiCad 10, the router and the Python 
 ./quickstart.sh                  # lays out a small USB LED board
 ```
 
-On a 4-core cloud machine that already had KiCad, the setup took about 4 minutes and the board 6. Then open
+On a 4-core cloud machine, on Windows or Linux, the setup took about 5 minutes and the board 7 to 9. Then open
 `haslam-work/quickstart/routed/usb-led.kicad_pcb` in KiCad.
+
+On Windows, keep the `HaslamPCB` folder in Ubuntu's own home folder, not under `/mnt/c`, which is much slower. You can open
+the results with KiCad for Windows: Ubuntu's files appear under **Linux** in File Explorer.
 
 ### Design your own board with Claude Code
 
@@ -63,7 +72,7 @@ Your file is not changed. The result goes in `my-board-routed/`. This takes minu
 ### Docker
 
 ```bash
-docker run --rm -it -v "$PWD:/work" ghcr.io/magnetic-trowel/haslampcb
+docker run --rm -it --platform linux/amd64 -v "$PWD:/work" ghcr.io/magnetic-trowel/haslampcb
 ./quickstart.sh /work/quickstart
 ```
 

@@ -44,6 +44,7 @@ DO_3D=0
 KICAD_APT_VERSION="${KICAD_APT_VERSION:-}"
 KICAD_IMAGE_TAG="${KICAD_IMAGE_TAG:-10.0.7}"
 APPTAINER_VERSION="1.5.4"
+UV_VERSION="0.14.0"
 APPTAINER_INSTALLER_SHA256="a097956eafa6ab3dd843ee429d0b774ed029753bfadf013b8046556228fac6f2"
 # the magnetic-trowel/freerouting fork build that is the control, the fork main's control runs (haslamres sprint reads
 # it at origin/main): first non-comment line of bench/freerouting.ref (the same sha
@@ -71,6 +72,10 @@ run() { if [ "$DRY" = 1 ]; then echo "+ $*"; else "$@"; fi; }
 mkdir -p "$HASLAM_HOME"
 if [ "$(id -u)" -eq 0 ]; then SUDO=""; HAVE_SUDO=1
 elif sudo -n true 2>/dev/null; then SUDO="sudo"; HAVE_SUDO=1
+# a person at a terminal is asked for the password; scripts and agents (no terminal) get the install without sudo
+elif [ "$DRY" = 0 ] && [ "${HASLAM_SETUP_LIB:-0}" != 1 ] && [ -t 0 ] && command -v sudo >/dev/null &&
+     echo "Installing KiCad and Python packages with apt needs your password (Ctrl-D to go on without it)." &&
+     sudo -v; then SUDO="sudo"; HAVE_SUDO=1
 else SUDO=""; HAVE_SUDO=0
 fi
 ENV_FILE="$HASLAM_HOME/env.sh"
@@ -309,8 +314,12 @@ make_venv() {
     run "$dir/bin/pip" install -q "$@"
   else
     local uv; uv="$(command -v uv || echo "$HOME/.local/bin/uv")"
+    # Ubuntu 22.04: its Python 3.10 makes the bench venv but is too old for haslam's; that venv's pip brings uv
+    if [ ! -x "$uv" ] && [ -x "$VENV/bin/pip" ]; then
+      run "$VENV/bin/pip" install -q "uv==$UV_VERSION" && uv="$VENV/bin/uv"
+    fi
     [ -x "$uv" ] || { echo "python3-venv (Python >= $pymin) is missing and cannot be installed, and there is no uv." \
-      "Install uv yourself (https://docs.astral.sh/uv/, e.g. curl -LsSf https://astral.sh/uv/install.sh | sh) and re-run." >&2
+      "Run 'sudo apt install python3-venv', or install uv (https://docs.astral.sh/uv/), and re-run." >&2
       exit 1; }
     echo "python3-venv (Python >= $pymin) is missing and cannot be installed: using uv for $dir"
     run "$uv" venv -q --python 3.12 "$dir"
