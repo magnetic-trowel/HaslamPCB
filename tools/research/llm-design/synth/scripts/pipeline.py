@@ -1043,6 +1043,32 @@ def audit_layout(c, board):
         return dict(ok=False, reason=str(exc))
 
 
+def layout_groups(rows):
+    """Report repeated KiCad content without substituting one seed's evidence for another."""
+    from haslam.board import sexpr
+
+    def without_ids(item):
+        if not isinstance(item, list):
+            return item
+        return [without_ids(x) for x in item if not (isinstance(x, list) and x[:1] == ["uuid"])]
+
+    groups, unknown = {}, []
+    for name, row in rows.items():
+        try:
+            board = sexpr.parse(Path(row["board"]).read_text(encoding="utf-8"))
+        except (ValueError, IndexError):
+            unknown.append(name)
+            continue
+        if board[:1] != ["kicad_pcb"] or len(board) < 2:
+            unknown.append(name)
+            continue
+        # Top-level routing items may arrive in UUID order. Keep duplicates,
+        # polygon vertex order, arc midpoints, zone fills and all rule fields.
+        items = sorted(DI.digest(without_ids(item)) for item in board[1:])
+        groups.setdefault(DI.digest(items), []).append(name)
+    return dict(groups=list(groups.values()), unclassified=unknown)
+
+
 def layout_menu(c):
     """A compact, read-only view of the same archive accepted by --select-layout."""
     paths, evolution = archived_layouts(c)
@@ -1062,7 +1088,8 @@ def layout_menu(c):
                                   return_warnings=seed["return_path"])
             if run.name in evidence:
                 rows[run.name]["specialist"] = evidence[run.name]
-    return dict(schema="haslam.layouts/1", selected=Path(physics["best"]).name, layouts=rows)
+    return dict(schema="haslam.layouts/1", selected=Path(physics["best"]).name, layouts=rows,
+                board_content=layout_groups(rows))
 
 
 def st_physics(c, a):

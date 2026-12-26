@@ -126,7 +126,11 @@ specialist use and `eval/status.json` for the electrical verdict.
 
 For an LLM, `python "$pipeline" path/to/design layouts` returns JSON with the
 current selection and passing alternatives. It checks the archived files
-without running another search. The host cost uses the design's pricing
+without running another search. Use `board_content.groups` to spot seeds
+that produced the same board after ignoring UUID fields and top-level item
+order. Compare one representative per group first. Every ID retains its own
+evidence and can still be selected. Grouping does not establish electrical
+equivalence. The host cost uses the design's pricing
 model. Specialist frontier flags compare layouts within each search group.
 Mesh ranges show observed variation across sampled meshes. They do not
 bound physical error. Follow the receipt path for model assumptions and

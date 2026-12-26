@@ -189,6 +189,21 @@ def test_a_stage_whose_inputs_moved_while_it_ran_does_not_pass(b):
     assert b.run("board") == 1 and "changed while the stage ran" in b.status["board"]["detail"]
 
 
+def test_layout_groups_keep_geometry_fill_and_multiplicity(b, tmp_path):
+    arc = '(arc (start 1 0) (mid 0 1) (end -1 0) (uuid "abc"))'
+    zone = '(zone (net "GND") (filled_polygon (pts (xy 0 0) (xy 1 0) (xy 0 1))))'
+    rows = {}
+    for name, contents in [
+        ("a", arc + zone), ("b", zone + arc.replace("abc", "def")),
+        ("c", zone + arc.replace("mid 0 1", "mid 0 -1")),
+        ("d", zone.replace("xy 0 1", "xy 0 2") + arc), ("e", zone + arc + arc),
+    ]:
+        board = tmp_path / name
+        board.write_text(f"(kicad_pcb {contents})")
+        rows[name] = dict(board=str(board))
+    assert b.pl.layout_groups(rows) == dict(groups=[["a", "b"], ["c"], ["d"], ["e"]], unclassified=[])
+
+
 def test_layout_mesh_ranges_preserve_missing_data_and_zero(b):
     proof = dict(cycle_meshes={"a": dict(axes=dict(loss=0., noise=None)),
                                "b": dict(axes=dict(loss=.4, noise=float("nan")))})

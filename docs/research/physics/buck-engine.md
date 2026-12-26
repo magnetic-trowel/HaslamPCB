@@ -5348,13 +5348,26 @@ Warning resolution, independent review and fabrication remain separate gates.
    an ID with `physics --select-layout`. Recheck the files and rerun physics
    for that ID before accepting it. Apply pickup limits only when supplied.
 
-**Acceptance evidence.** The battery example retained the converter on
-three routed seeds and three descendants. Independent KiCad zone refill,
-connectivity, netlist and part checks passed on all six. All three
-descendants had unresolved mesh sensitivity. Their lower host costs
-do not establish a converged converter improvement. The ordinary USB
-example passed three seeds after restart ranking included mechanical
-checks. Both examples exercised explicit alternative selection.
+**Acceptance evidence.** For the corrected battery example, six passing
+records represented **three distinct board files after normalization**.
+All three seeds reached the same placement and routing. Two descendants
+also matched each other. The three groups differed in pours or traces.
+The comparison includes zone fills and ignores UUID fields and top-level
+item order. The ordinary USB example produced three distinct boards.
+
+| Battery layout IDs | Host cost (mW_eq) | Unresolved mesh sensitivity |
+| --- | ---: | --- |
+| s1, s2, s3 | 0.0383 | No |
+| s1-p0, s2-p0 | 0.0315 | Yes |
+| s3-p0 | 0.0381 | Yes |
+
+The host cost is a weighted score. These results do not establish a
+converged efficiency improvement. The runner retains every ID and its
+evidence, and reports matching records in `layouts` under
+`board_content.groups`. Recheck with `layouts --audit`. KiCad zone refill,
+connectivity, netlist, parts and mechanical checks passed on all nine
+records. Each battery layout retained the selected converter. Both
+examples exercised explicit alternative selection and revalidation.
 
 **Correction to the initial battery runs.** The host evaluator could not
 read the passive part numbers and substituted 10 µH and two 100 nF
@@ -5368,9 +5381,19 @@ winding resistance. The 4.7 µF and 22 µF parts give about 3.36 µF and
 These are nominal operating estimates. The host retains a class estimate
 for capacitor ESR. The specialist's broadband model has separate evidence.
 
-**Remaining work.** Reserve host branch access before surrounding copper
-closes the corridor. The 97 × 67 mm solar replay retained both modules
-but still had one VBAT open and three thermal relief errors. Verify all
-host connections after refill and refine unstable axes before claiming
-that any candidate dominates another. Continue hardware correlation
-separately from numerical checks.
+**Remaining work.** Diversify repeated placements before spending further
+search effort on the same geometry. Preserve alternatives and their
+independent verification when search histories coincide. Refine unstable
+axes before claiming dominance. Continue hardware correlation separately.
+
+On the 97 × 67 mm solar replay, the experimental
+`bridge.stage_feeders` setting reserves unlocked routes from external
+terminals to held copper. The longer joint run connected the previously
+open VBAT branch and retained both modules, but left a controller timing
+resistor open and three thermal relief errors. Extending the trial to
+locked signal breakouts connected the timing resistor in a routing-only
+replay, where another control net remained open. Keep this option off
+by default while investigating competing access to the same corridors.
+Use the held checkpoint separately from the delivered board when the
+ordinary routing comparison wins. Neither a checkpoint nor a reduction
+in the number of opens qualifies an incomplete board for selection.
