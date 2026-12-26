@@ -56,6 +56,7 @@ Artwork, marks and texts on copper carry no net: every net, the drills and the b
 | Texts in a footprint | `Footprint.cu_text`, per quarter turn as silkscreen | same | same, as boxes |
 
 - Function is not guessed: copper without a net is an obstacle whether it is a logo or an antenna. Copper inside a footprint keeps its place in the footprint. A footprint with copper and no pads is placed like any part; lock it, and it stays.
+- A footprint's text wholly beside the board (a sheet's note, a frame) is no edge error, as in KiCad; one longer than the board holds no room on it.
 - Not read: text boxes, tables, dimensions and bar codes on copper (the router and KiCad's DRC see them).
 - Test boards: `bench/suites/mech/netless-copper.txt`.
 

@@ -86,6 +86,31 @@ def test_a_footprint_s_text_on_copper_keeps_clearance_from_other_pads(tmp_path):
     assert any(v["detail"].startswith("copper graphic near pad") for v in exact_check(P, st, parts=[p.i, r.i]))
 
 
+def test_a_footprint_s_copper_text_beside_the_board_is_no_edge_error(tmp_path):
+    """A drawing sheet's note: KiCad reports no edge clearance for copper that lies wholly beside the board, and no
+    room on the board is held for a text longer than the board. One the edge cuts is an error."""
+    text = ('(fp_text user "{t}" (at 0 {y}) (layer "F.Cu") (uuid "00000000-0000-4000-8000-0000000009b3")'
+            ' (effects (font (size 2 2) (thickness 0.3))))')
+    x0, y0, x1, y1 = Problem.build(load(FIXTURE)).outline.bounds
+
+    def edge(dy, t="HH"):
+        b = _board(tmp_path, text.format(t=t, y=dy), into="U1")
+        P = Problem.build(b)
+        p = next(q for q in P.parts if q.ref == "U1")
+        st = State(P)
+        ys = shapely.union_all(P_text(p, st)).bounds
+        return P, p, ys, [v for v in exact_check(P, st, parts=[p.i]) if v["detail"].startswith("copper graphic")]
+    P, p, b0, _ = edge(0)
+    sgn = 1 if edge(1)[2][1] > b0[1] else -1
+    P, p, b, bad = edge(sgn * (y1 - b0[1] + 10))
+    assert b[1] > y1 + 5 and not bad
+    P, p, b, bad = edge(sgn * (y1 - (b0[1] + b0[3]) / 2))
+    assert b[1] < y1 < b[3] and bad
+    own = [q.rots[0].own for q in (p, next(q for q in edge(sgn * (y1 - b0[1] + 10), "H" * 200)[0].parts if q.ref == "U1"),
+                                   next(q for q in Problem.build(load(FIXTURE)).parts if q.ref == "U1"))]
+    assert own[1] == own[2] != own[0]
+
+
 def P_text(p, st):
     from haslam.board import transform
     from haslam.place.exact import cu_text_at

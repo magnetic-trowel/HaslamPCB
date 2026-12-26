@@ -935,8 +935,11 @@ class Problem:
         # copper and mask graphics (logos, mask apertures): copper keeps clearance from other
         # copper, a mask aperture may not expose another part's pads (solder_mask_bridge)
         gr = dict(getattr(fp, "graphics", None) or {})
+        size = sorted(np.subtract(self.outline.bounds[2:], self.outline.bounds[:2]))
         for ly, texts in (getattr(fp, "cu_text", None) or {}).items():
-            gr[ly] = list(gr.get(ly, ())) + list(texts)
+            # a text longer than the board is a drawing sheet's note beside it: no room on the board is its
+            gr[ly] = list(gr.get(ly, ())) + [
+                t for t in texts if (np.sort(np.subtract(t.bounds[2:], t.bounds[:2])) <= size).all()]
         g_near = _cluster_rects([rect_grow(polys_lib_rect([g]), self.clr_min / 2)
                                  for ly in ("F.Cu", "F.Mask") for g in gr.get(ly, ()) if not g.is_empty], max_n=4)
         g_far = _cluster_rects([rect_grow(polys_lib_rect([g]), self.clr_min / 2)

@@ -349,6 +349,7 @@ class ExactModel:
                 continue
             bs = si if ly.startswith("F.") else 1 - si
             gfx[kind][bs] += [transform.place_geom(g, x, y, rot, side) for g in polys if not g.is_empty]
+        n_cu = {b: len(v) for b, v in gfx["cu"].items()}      # what follows in a side's list are the texts
         for ly, polys in cu_text_at(p, rot).items():      # the part's own texts on copper (no net)
             gfx["cu"][si if ly.startswith("F.") else 1 - si] += [
                 transform.place_geom(g, x, y, rot, side) for g in polys if not g.is_empty]
@@ -366,7 +367,7 @@ class ExactModel:
             env = (b[:, 0].min() - r, b[:, 1].min() - r, b[:, 2].max() + r, b[:, 3].max() + r)
         else:
             env = (x, y, x, y)
-        return dict(cy=cy, pads=pads, holes=holes, side=si, cuts=cuts, kos=kos, gfx=gfx, env=env, silk=silk)
+        return dict(cy=cy, pads=pads, holes=holes, side=si, cuts=cuts, kos=kos, gfx=gfx, n_cu=n_cu, env=env, silk=silk)
 
     def outside_ok(self, i):
         """Entries of part i's pads that may lie outside the board (Problem._straddle_check)."""
@@ -501,7 +502,9 @@ class ExactModel:
             elif margin is not None and geom.distance(margin) < max(e - self.tol, 0.0) + 1e-9:
                 add("copper_edge_clearance", [i], f"{pd.number} {geom.distance(margin):.3f}<{e} from a Margin edge")
         for side in (0, 1) if edge_on else ():
-            for g in A["gfx"]["cu"][side]:
+            for k, g in enumerate(A["gfx"]["cu"][side]):
+                if k >= A["n_cu"][side] and outline.disjoint(g) and g.distance(boundary) >= e - etol:
+                    continue        # a sheet's or frame's text beside the board: no copper of it, and no DRC item
                 if not outline.contains(g):
                     add("copper_edge_clearance", [i], "copper graphic crosses the edge")
                 elif e > 0 and g.distance(boundary) < e - etol:
