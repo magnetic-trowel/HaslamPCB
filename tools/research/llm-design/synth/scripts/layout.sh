@@ -158,7 +158,7 @@ rc=0
 # --rank-score: attempts of equal KiCad rank go to the routed physics (worst rail mOhm, then the hot-loop quote);
 # plx sprint-quality, 80 boards: worst rail -10.3 mOhm, physics_total -0.16, routing unchanged, CPU +12 %; that arm
 # also let running attempts finish after the first clean board (--rank-wait), so there is something to rank
-(cd "$OUTD/work" && env HASLAM_BUDGET=work "$PY" "$SRC/tools/haslamres/restart.py" --input "$INP" --output "$OUT" \
+(cd "$OUTD/work" && env HASLAM_BUDGET=work PYTHONPATH="$SRC/haslam/src" "$PY" "$SRC/tools/haslamres/restart.py" --check-assembly --input "$INP" --output "$OUT" \
   --time "$T" --seed "$SEED" --parallel "$PARALLEL" --first-s 300 --scale-first --slack 1.15 --resume 0.5 --check-placement --absolute-drc \
   --rank-score "$E -m haslam.excite.rankscore @BOARD@ --score-out @OUT@" --rank-wait \
   --final "$E -m haslam.route.cli lastmile @IN@ @BEST@ @OUT@ --seed @SEED@ --time @TIME@" \

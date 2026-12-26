@@ -81,15 +81,21 @@ def gates(run, require_modules=False):
         import hashlib
         data = json.loads(receipt.read_text())
         boards = list(run.glob("*.kicad_pcb"))
-        ok = (data.get("schema")=="haslam.modules/1" and data.get("complete") and
-              data.get("implementation")=="M19m+M19n" and
+        current = (data.get("schema")=="haslam.modules/1" and data.get("implementation")=="M19m+M19n"
+                   and len(boards)==1 and hashlib.sha256(boards[0].read_bytes()).hexdigest()==data.get("output_sha256"))
+        mechanics = data.get("mechanics") or {}
+        ok = (current and data.get("complete") and mechanics.get("clear", True) and
               all(not c.get("used") or (c.get("study",{}).get("complete") and
                   c["study"].get("track_check")==TRACK_CHECK and
                   "components_sha256" in data and "components_sha256" in c["study"] and
                   c["study"]["components_sha256"]==data["components_sha256"])
-                  for c in data["cells"]) and len(boards)==1 and
-              hashlib.sha256(boards[0].read_bytes()).hexdigest()==data.get("output_sha256"))
-        g["modules"] = (bool(ok), "module audit complete" if ok else "module audit missing or stale")
+                  for c in data["cells"]))
+        detail = "module audit complete" if ok else "module audit missing or stale"
+        if current and mechanics.get("clear") is False:
+            causes = ["overlap " + "/".join(row["pair"]) for row in mechanics.get("overlap", [])]
+            causes.extend(f"{key} {ref}" for key in ("moved", "outside", "pad_only") for ref in mechanics.get(key, []))
+            detail = "mechanical audit failed" + (": " + ", ".join(causes) if causes else "")
+        g["modules"] = (bool(ok), detail)
     drc = run / "eval" / "drc.json"
     if drc.exists():
         d = json.loads(drc.read_text())

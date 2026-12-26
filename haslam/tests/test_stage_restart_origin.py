@@ -5,6 +5,25 @@ import json
 from haslam.stage import dispatch
 
 
+def test_restart_prefers_assembly_clear_board_before_physics(tmp_path, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+    from haslam.board import kicad_file
+    from haslam.stage import mechanics
+    path = Path(__file__).resolve().parents[2] / "tools/haslamres/restart.py"
+    spec = importlib.util.spec_from_file_location("restart_assembly", path)
+    restart = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(restart)
+    monkeypatch.setattr(restart, "drc", lambda *args: dict(types={}, unconnected=0))
+    monkeypatch.setattr(kicad_file, "load", lambda path: path.name)
+    monkeypatch.setattr(mechanics, "anchor_parts", lambda original: original)
+    monkeypatch.setattr(mechanics, "inspect", lambda b, a: dict(clear=b == "clear" and a == "input"))
+    def rank(name, assembly=True):
+        return restart.judge(tmp_path / name, tmp_path / "input", {}, 60, assembly=assembly)
+    assert rank("clear") < rank("overlap")
+    assert rank("clear") == rank("overlap", False)
+
+
 def test_interrupted_restart_preserves_only_bound_incumbent(tmp_path, monkeypatch):
     import importlib.util
     from pathlib import Path

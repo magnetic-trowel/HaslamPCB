@@ -58,6 +58,20 @@ def run_dir(tmp, name, violations=(), unconnected=0, width_fail=()):
     return r
 
 
+def test_mechanical_failure_identifies_current_layout_only(tmp_path):
+    import hashlib
+    run = run_dir(tmp_path, "trial")
+    board = run / "test.kicad_pcb"
+    board.write_bytes(b"board")
+    receipt = dict(complete=False, schema="haslam.modules/1", implementation="M19m+M19n",
+                   output_sha256=hashlib.sha256(board.read_bytes()).hexdigest(), cells=[],
+                   mechanics=dict(clear=False, overlap=[dict(pair=["C1", "U1"])]))
+    (run / "eval/modules.json").write_text(json.dumps(receipt))
+    assert S.gates(run, True)["modules"] == (False, "mechanical audit failed: overlap C1/U1")
+    board.write_bytes(b"changed")
+    assert S.gates(run, True)["modules"] == (False, "module audit missing or stale")
+
+
 def test_production_requires_current_track_and_component_receipts(tmp_path):
     import hashlib
     run=run_dir(tmp_path,"trial")

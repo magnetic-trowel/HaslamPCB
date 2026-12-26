@@ -599,7 +599,7 @@ def input_allowance(report, absolute):
     return {} if absolute else (report or {})
 
 
-def judge(board, inp, base, timeout, placement=False, base_pairs=()):
+def judge(board, inp, base, timeout, placement=False, base_pairs=(), assembly=False):
     """Rank key (lower is better, haslam.rank.board_rank) in the harness's order: legal, clean, then fewer
     unconnected, then fewer DRC errors beyond the input's own (per type). With `placement`, parts outside the
     outline, or parts on top of each other that the input (`base_pairs`) does not already have,
@@ -611,6 +611,19 @@ def judge(board, inp, base, timeout, placement=False, base_pairs=()):
     out = outside(board) if placement else 0
     if placement:
         out += len(set(map(tuple, d.get("overlaps", ()))) - set(map(tuple, base_pairs)))
+    if assembly:
+        # A project may downgrade courtyard errors. Use the final layout
+        # audit here too, before discarding other routed attempts.
+        from haslam.board.kicad_file import load
+        from haslam.stage.mechanics import anchor_parts, inspect
+        try:
+            checks = inspect(load(board), anchor_parts(load(inp)))
+        except (OSError, ValueError) as exc:
+            log(f"cannot verify assembly of {board.name}: {exc}")
+            return None
+        if not checks["clear"]:
+            log(f"assembly conflicts in {board.name}: {json.dumps(checks)}")
+            out += 1
     return RANK.board_rank(d["unconnected"], new, out)
 
 
@@ -1059,7 +1072,7 @@ def _one_pass(a, kind, command, best, inp, base, wd, end, b, judge_est, meter, s
         info["step_cache"] = SC.charges(info["charge"])
     info["wall_s"] = round(time.monotonic() - t, 1)
     c0, w0 = child_cpu(), time.monotonic()
-    rank = None if TERM else judge(o, inp, base, max(10.0, end - w0 - 5), a.check_placement, base_pairs)
+    rank = None if TERM else judge(o, inp, base, max(10.0, end - w0 - 5), a.check_placement, base_pairs, a.check_assembly)
     info.update(rank=rank, judge_cpu_s=child_cpu() - c0, judge_wall_s=time.monotonic() - w0)
     info["kept"] = rank is not None and (rank <= tuple(best["rank"]) if keep_equal else rank < tuple(best["rank"]))
     log(f"{kind} pass rc {p.returncode} {rank}: {'kept' if info['kept'] else 'not better'}")
@@ -1344,6 +1357,8 @@ def main():
     ap.add_argument("--growth", type=float, default=2.0)
     ap.add_argument("--scale-first", action="store_true",
                     help="first-s x sqrt(footprints / 40) when above 1: big boards need longer single attempts")
+    ap.add_argument("--check-assembly", action="store_true",
+                    help="use HaslamPCB's final mechanical audit during selection (requires haslam on PYTHONPATH)")
     ap.add_argument("--check-placement", action="store_true",
                     help="methods that place: unlocked parts outside the outline, or parts on top of each other "
                          "(courtyards, pad-to-pad shorts) beyond the input's, make an attempt illegal")
@@ -1601,7 +1616,7 @@ def main():
                 info["not_judged"] = "time"
             else:
                 rank = judge(info["out"], inp, base, max(10.0, end - w0 - 5), a.check_placement,
-                             (b0 or {}).get("overlaps", ()))
+                             (b0 or {}).get("overlaps", ()), a.check_assembly)
                 judge_est = 0.0 if WORK else max(judge_est, time.monotonic() - w0)
             judge_cpu += child_cpu() - c0
             judge_wall += time.monotonic() - w0
@@ -1799,7 +1814,7 @@ def run_policy(ap, a):
             if line.startswith("HASLAM_WORK "):
                 work = json.loads(line[len("HASLAM_WORK "):])
         c0 = child_cpu()
-        rank = judge(o, inp, base, a.time, placement=a.check_placement, base_pairs=base_pairs) if o.exists() and not TERM else None
+        rank = judge(o, inp, base, a.time, a.check_placement, base_pairs, a.check_assembly) if o.exists() and not TERM else None
         log(f"policy phase {k}: rc {r.returncode}, rank {rank}")
         return dict(k=k, seed=seed, out=o, dir=d, rank=rank, work=work or {}, command=command[:200],
                     policy_judge_cpu_s=round(child_cpu() - c0, 1))
@@ -1825,7 +1840,7 @@ def run_policy(ap, a):
                            stderr=subprocess.STDOUT)
         cpu = child_cpu() - c0       # the command and every descendant it waited for (rusage)
         c0 = child_cpu()
-        rank = judge(o, inp, base, a.time, placement=a.check_placement, base_pairs=base_pairs) if o.exists() else None
+        rank = judge(o, inp, base, a.time, a.check_placement, base_pairs, a.check_assembly) if o.exists() else None
         judge_cpu = child_cpu() - c0
         log(f"policy phase {k}: rc {rc}, rank {rank}")
         used = time.monotonic() - w0
