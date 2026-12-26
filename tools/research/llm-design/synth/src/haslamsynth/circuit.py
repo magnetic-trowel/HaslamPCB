@@ -794,6 +794,8 @@ class CircuitChecks:
     def _check_input(self, p, r):
         rng = r.params.get("vin_V") or {}
         lo, hi = rng.get("min"), rng.get("max")
+        if hi is None:                  # some sheets print no operating range, only the absolute maximum (AMS1117)
+            hi = (r.params.get("vin_abs_max_V") or {}).get("max")
         for x, n in self.supply_pins(p)[:1]:
             nom = self.nominal(n) if n is not None else None
             if n is not None and nom is None and self.top(n):
