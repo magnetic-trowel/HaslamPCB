@@ -189,6 +189,12 @@ def run(a):
                 f.unlink(missing_ok=True)       # the comparison is in the report; only the delivered board stays
     # what the run did over KiCad's own values because a setting said so (haslam.settings.notice)
     rep.setdefault("hazards", []).extend(S.notices())
+    if out.exists() and rep.get("status") in ("ok", "partial"):
+        # last, on the delivered board: silkscreen artwork into the room parts and copper leave (nothing else moves)
+        from haslam.board import drawings
+        rel = getattr(stages, "relations", None)
+        drawings.finish(rep, out, a.input, placed=rel.named() if rel is not None else (), log=_log)
+        _recount(rep, out, a.input)
     from haslam.board_hazards import finish
     finish(rep, str(out), a.input, kind="joint", mode=a.recheck, deadline=t0 + float(a.time), log=_log)
     from haslam.budget import clock
@@ -198,6 +204,29 @@ def run(a):
         Path(a.report).write_text(text + "\n")
     print(text, flush=True)
     return 0 if rep.get("status") in ("ok", "partial") else 2
+
+
+def _recount(rep, out, input_path):
+    """The final card's errors counted again on the board with its artwork settled. The loop judged it before: where the
+    board makes silkscreen findings errors, what artwork of the input lay on then is still in the count, and starts are
+    compared by it (haslam.joint.starts). Only a card with such errors on a board whose artwork moved is judged again; a
+    failed check leaves it as it was."""
+    f, d = rep.get("final"), rep.get("drawings") or {}
+    if not isinstance(f, dict) or not any(k.startswith("silk_") for k in f.get("errors_by_type") or {}) \
+            or not (d.get("placed") or d.get("crowded")):
+        return
+    from haslam.route import drc as D
+
+    from .starts import _drc
+    try:
+        with tempfile.TemporaryDirectory(prefix="haslam-recount-", dir=Path(out).parent) as t:
+            s = D.summary(_drc(out, input_path, Path(t) / "drc"))
+    except Exception as e:  # noqa: BLE001 - the loop's own count stands
+        _log(f"drawings: errors not counted again ({type(e).__name__}: {e})")
+        return
+    if s["errors"] != f.get("errors"):
+        _log(f"drawings: {f.get('errors')} -> {s['errors']} errors with the artwork settled")
+    f.update(errors=s["errors"], errors_by_type=s["by_type"])
 
 
 def _stopped(a, rep, wd=None):
