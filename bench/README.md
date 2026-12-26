@@ -14,7 +14,7 @@ scored against, never part of the input (task spec 12). Beating the human (fewer
 `route` (the human placement, no copper) and `place` / `place-fixed` (no copper) are diagnostics for the router
 alone and the placer alone. Reports list `joint-fixed` first.
 
-## Setup (Ubuntu 22.04/24.04)
+## Setup (Ubuntu 22.04/24.04, also under WSL 2)
 
 ```bash
 git clone https://github.com/magnetic-trowel/HaslamPCB

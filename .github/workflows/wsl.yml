@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The README's steps on Windows: a new Ubuntu under WSL 2, an ordinary user whose sudo asks for a password, in a terminal.
+name: wsl
+on:
+  pull_request:
+    paths: [quickstart.sh, bench/scripts/setup.sh, bench/freerouting.ref, .github/workflows/wsl.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wsl:
+    runs-on: windows-2025
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [Ubuntu-24.04, Ubuntu-22.04]
+    env:
+      WSL_UTF8: 1
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: Install ${{ matrix.distro }}
+        run: |
+          wsl --set-default-version 2
+          wsl --install ${{ matrix.distro }} --no-launch --web-download
+          wsl -d ${{ matrix.distro }} -u root -- bash .github/workflows/wsl/user.sh
+          wsl --list --verbose
+      - name: Set up
+        run: wsl -d ${{ matrix.distro }} -u maker --cd ~ -- python3 HaslamPCB/.github/workflows/wsl/terminal.py HaslamPCB/bench/scripts/setup.sh --all
+      - name: Lay out the quickstart board
+        run: wsl -d ${{ matrix.distro }} -u maker --cd ~ -- HaslamPCB/quickstart.sh

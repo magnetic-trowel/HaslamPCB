@@ -24,7 +24,13 @@ Haslam never calls an AI model. It is free, open source, and runs on your own co
 
 ## Try it
 
-You need Ubuntu 22.04 or 24.04 on a 64-bit Intel or AMD computer. On anything else, use [Docker](#docker).
+Haslam runs on Windows, Linux and Mac:
+
+| Your computer | How to run it |
+|---|---|
+| **Windows 10 or 11** | Install Ubuntu with `wsl --install -d Ubuntu-24.04` in PowerShell, open it, and follow the steps below there. |
+| **Ubuntu 22.04 or 24.04** | Follow the steps below. |
+| **Mac, or another Linux** | Use [Docker](#docker). On Macs with Apple chips it has to emulate an Intel processor, so expect it to be slower; we have not tested that yet. |
 
 ```bash
 git clone https://github.com/magnetic-trowel/HaslamPCB
@@ -35,6 +41,9 @@ bench/scripts/setup.sh --all     # installs KiCad 10, the router and the Python 
 
 On a 4-core cloud machine that already had KiCad, the setup took about 4 minutes and the board 6. Then open
 `haslam-work/quickstart/routed/usb-led.kicad_pcb` in KiCad.
+
+On Windows, keep the `HaslamPCB` folder in Ubuntu's own home folder, not under `/mnt/c`, which is much slower. You can open
+the results with KiCad for Windows: Ubuntu's files appear under **Linux** in File Explorer.
 
 ### Design your own board with Claude Code
 
