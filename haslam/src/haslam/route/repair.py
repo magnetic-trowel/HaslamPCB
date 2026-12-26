@@ -750,7 +750,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
         except (drc.DrcError, ValueError, KeyError, OSError) as e:
             rounds[0]["junctions"] = dict(kept=False, error=str(e))
         if rounds[0].get("junctions", {}).get("kept"):
-            shutil.copy2(candidate, output_path)
+            publish(candidate, output_path)
             best, best_rep, best_dir = drc.summary(checked), checked, wd / "junctions" / "drc"
             log(f"repair: {len(changes)} width transitions cleared, {best['errors']} errors remain")
     level, fails, split_failed, region_tries = 0, 0, False, 0
