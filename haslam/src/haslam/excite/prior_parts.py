@@ -44,6 +44,7 @@ def parts_on_priors(board, intent=None):
     F.check_facts(facts)
     b = load(str(board)) if isinstance(board, (str, Path)) else board
     PF.apply(b, facts.get("pins"))
+    F.name_parts(b, facts)
     brief = B.build(b, facts=facts or None)
     bd = M.build(b, brief)
     bd.radios = dict(facts.get("radios") or {})

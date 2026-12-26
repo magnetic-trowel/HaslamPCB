@@ -1,7 +1,9 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslam.intent.advise: what-ifs re-priced through the intent, the node edit exact against Thevenin."""
+import json
 import math
+import re
 
 import pytest
 
@@ -253,6 +255,25 @@ def test_a_part_that_carries_the_aggressors_current_needs_a_solve():
     assert cir.carried(["add:C:U7.3:U7.4:1nF"], "core:U9:OUT", F_EDGE) < AD.CARRY_MAX
 
 
+def test_a_what_if_solved_together_equals_its_solves_one_by_one():
+    """The patterns and the carried currents of an edit take one factorization a frequency, with the same numbers to the last bit."""
+    from haslam.excite.circuit import Source
+    cir, o = _toy_ff()
+    bd = cir.bd
+    for p, n in {"U9.1": "OUT", "U9.2": "GND"}.items():
+        bd.net_of[p] = n
+        bd.pads_of.setdefault(n, []).append(p)
+    cir.srcs = [Source("core:U9:OUT", "GND", "OUT", "U9.2", "U9.1")]
+    spec, real, n = ["move:C1:U9.1:U9.2"], bd.circuit.solve, []
+    one = {f: (cir.pattern(o, f, spec)[0], cir.carried(spec, "core:U9:OUT", f)) for f in (1e6, F_EDGE)}
+    bd.circuit.solve = lambda f, *a, **k: n.append(f) or real(f, *a, **k)
+    J, I = cir.solve_all(spec, {f: {o.name: o} for f in one}, {f: {"core:U9:OUT"} for f in one})
+    assert sorted(n) == sorted(one)
+    for f, (pattern, share) in one.items():
+        assert J[o.name, f] == pattern and cir.carried(spec, "core:U9:OUT", f, I) == share
+    assert sorted(n) == sorted(one)                         # the known currents are not solved again
+
+
 def test_splice_takes_a_targeted_re_solve_into_the_evaluation():
     a = _ob(0j, 0.05j)
     b = _ob(0j, 0.05j, source="core:U9:OUT")
@@ -292,3 +313,200 @@ def test_a_supply_pin_with_noise_beyond_a_tenth_of_its_rail_is_suspect():
     assert AD._suspect([ob], [0], {}, it)
     assert not AD._suspect([dict(ob, values=[0.2])], [0], {}, it)
     assert not AD._suspect([ob], [0], {}, {})                  # no voltage known: not judged
+
+
+def test_a_converters_stored_transfer_gives_its_own_values_with_the_turn_off_current():
+    """The evaluator's edge has the current the switch turns off (I_pk_A), so the advisor's must too: without it no observation of a
+    converter was reproduced, and none was advised on."""
+    corners = [dict(I_A=1.0, I_pk_A=1.4, D=0.3, t_i_s=3e-9, f_sw_Hz=5e5), dict(I_A=2.0, I_pk_A=2.4, D=0.4, t_i_s=1e-9, f_sw_Hz=5e5)]
+    tr = dict(fund=dict(f_Hz=5e5, z=[0.0, 0.01]), edge=dict(f_Hz=1e7, z=[0.0, 0.2]))
+    Le = 0.2 / (2 * math.pi * 1e7)
+    ob = dict(transfer=tr, values=[HA.pair_u("victim", 1.0, 0.01j, Le, c)[1]["volts"] for c in corners])
+    assert AD._reproduces(ob, corners)
+    assert not AD._reproduces(ob, [dict(c, I_pk_A=c["I_A"]) for c in corners])
+
+
+@pytest.mark.parametrize("topology, Vin, Vout", [("buck", 12.0, 3.3), ("boost", 5.0, 24.0), ("inverting", 12.0, 5.0)])
+def test_a_pinned_current_or_duty_moves_the_turn_off_current_through_either_conduction_mode(topology, Vin, Vout):
+    """The ripple by hand from the volts across the inductor while the switch is on, V_in - V_out of a buck and V_in of the others, over
+    D / f; the turn-off current: I + dI / 2, or sqrt(2 I dI) once the valley would be below zero."""
+    L, f = 10e-6, 5e5
+    D, on = {"buck": (Vout / Vin, Vin - Vout), "boost": (1 - Vin / Vout, Vin), "inverting": (Vout / (Vin + Vout), Vin)}[topology]
+    swing = {"buck": Vin, "boost": Vout, "inverting": Vin + Vout}[topology]             # held while the duty is pinned, as in the corners
+
+    def pk(I, D1=D):
+        dI = (on if D1 == D else swing * (1 - D1)) * D1 / (f * L)
+        return I + dI / 2 if dI <= 2 * I else math.sqrt(2 * I * dI)
+    for I0 in (0.05, 3.0):                 # the corner discontinuous, continuous
+        for I1 in (0.02, 0.1, 2.0):
+            assert AD._pinned(dict(I_A=I0, I_pk_A=pk(I0), D=D), "I_A", I1)["I_pk_A"] == pytest.approx(pk(I1), rel=1e-9)
+        for D1 in (0.1, 0.6):
+            assert AD._pinned(dict(I_A=I0, I_pk_A=pk(I0), D=D), "D", D1)["I_pk_A"] == pytest.approx(pk(I0, D1), rel=1e-9)
+    assert "I_pk_A" not in AD._pinned(dict(I_A=1.0, D=D), "I_A", 2.0)
+    assert AD._pinned(dict(I_A=1.0, I_pk_A=1.0, D=D), "I_A", 2.0)["I_pk_A"] == 2.0        # no ripple in the corner: none at the pinned current
+
+
+def test_the_edges_share_of_a_peak_has_the_turn_off_current():
+    c = dict(I_A=1.0, I_pk_A=3.0, D=0.3, t_i_s=3e-9, f_sw_Hz=5e5)
+    ob = dict(transfer=dict(fund=dict(f_Hz=5e5, z=[0.01, 0.0]), edge=dict(f_Hz=1e7, z=[0.0, 0.2])))
+    V, _, ve = HA.peak(0.01, 0.2 / (2 * math.pi * 1e7), 1.0, 0.3, 3e-9, 3.0)
+    assert AD._edge_share(ob, [c]) == pytest.approx(ve / V) and AD._edge_share(ob, [c]) != AD._edge_share(ob, [dict(c, I_pk_A=1.0)])
+
+
+def test_a_cells_assumed_value_is_priced_though_its_source_has_another_name():
+    """The evaluator's ledger names a cell by its id (cell:buck:U3), its corners by the source's name (cell:cell:buck:U3)."""
+    q = dict(subject="cell:buck:U3", name="t_i_s", lo=1e-9, hi=1e-8, unit="s", basis="prior class range")
+    ev = _ev(_ob(0.0, 0.05j, source="cell:cell:buck:U3"), questions=[q])
+    ev["corners"] = {"cell:cell:buck:U3": CORNERS}
+    fq = next(a for a in AD.advise(ev, INTENT, BRIEF) if a["kind"] == "facts.question")
+    assert fq["decide"]["needs"][0]["field"] == "facts.cells.cell:buck:U3.t_i_s"
+    assert fq["decide"]["tradeoff"]["total_if_lo"] > fq["decide"]["tradeoff"]["total_if_hi"]
+    ev["questions"] = [dict(q, name="I_A", lo=0.1, hi=3.0)]
+    asked = lambda: [a["key"] for a in AD.advise(ev, INTENT, BRIEF) if a["kind"] == "facts.question"]                        # noqa: E731
+    assert asked() == ["facts.question:cell:buck:U3:I_A"]
+    still = [dict(CORNERS[0], I_A=0.0, I_pk_A=0.0)] + CORNERS[1:]
+    ev["observations"][0]["values"] = AD.peak_values(ev["observations"][0], still)
+    ev["corners"] = {"cell:cell:buck:U3": still}
+    assert asked() == []                    # a corner at 0 A stores no ripple: its turn-off current at another load is not known
+
+
+def test_a_targeted_re_solve_and_a_sessions_verify_take_the_evaluations_own_points(monkeypatch, tmp_path):
+    """Another number of samples is another set of points: the spliced values would belong to other corners than those beside them."""
+    import argparse
+    import json
+    from haslam.excite import evaluate as EV
+    from haslam.excite.beliefs import n_points
+    from haslam.intent import session as SN
+    asked = []
+
+    class Asked(Exception):
+        pass
+
+    def evaluate(board, **kw):
+        asked.append(kw["n_corners"])
+        raise Asked
+    monkeypatch.setattr(EV, "evaluate", evaluate)
+    corners = (CORNERS * 7)[:n_points(16)]
+    ev = _ev(_ob(0.0, 0.05j, corners))
+    ev["corners"] = {"cell:buck:U3": corners}
+    with pytest.raises(Asked):
+        AD.solve_entry(dict(edit=["remove:C1"]), ev, INTENT, BRIEF)
+    (tmp_path / "ev.json").write_text(json.dumps(ev))
+    (tmp_path / "intent.json").write_text(json.dumps(INTENT))
+    (tmp_path / "session.json").write_text(json.dumps(dict(board="b", eval=str(tmp_path / "ev.json"), round=1, edits=[], pending=[])))
+    monkeypatch.setattr(SN, "_ctx", lambda s: (ev, INTENT, BRIEF, None))
+    with pytest.raises(Asked):
+        SN.cmd_verify(argparse.Namespace(session=str(tmp_path)))
+    assert asked == [16, 16]
+
+
+@pytest.mark.parametrize("name, value, edit, refused", [("t_i_s", 5e-9, "remove:C1", True), ("I_pk_A", 9.0, "remove:C1", True),
+                                                        ("I_pk_A", 9.0, "value:L1:22u", False)])
+def test_a_re_solve_at_other_corners_is_refused(name, value, edit, refused, monkeypatch):
+    """An evaluation of 19 points is asked for 14 samples and gets 19 other points: as many values, of other corners."""
+    from haslam.excite import evaluate as EV
+    corners = [dict(c, I_pk_A=c["I_A"] * 1.2) for c in (CORNERS * 7)[:19]]
+    ob = dict(_ob(0.0, 0.05j, corners), scope=dict(_ob(0.0, 0.05j)["scope"], source="cell:buck:U3"))
+    ev = _ev(ob)
+    ev["corners"] = {"cell:buck:U3": corners}
+    moved = [dict(c) for c in corners]
+    brief = dict(BRIEF, parts={**BRIEF.get("parts", {}), "l": dict(ref="L1", kind="inductor")})
+    part = dict(observations=[dict(ob, values=[1.0] * 19)], corners={"cell:buck:U3": moved}, partial=dict(sources=["cell:buck:U3"]))
+    monkeypatch.setattr(EV, "evaluate", lambda board, **kw: part)
+    assert AD.solve_entry(dict(edit=[edit]), ev, INTENT, brief)["confidence"]["level"] == "solved"
+    moved[7][name] = value
+    if refused:
+        with pytest.raises(AD.OtherPoints, match=f"point 7: {name} .*Evaluate the board again"):
+            AD.solve_entry(dict(edit=[edit]), ev, INTENT, brief)
+    else:
+        AD.solve_entry(dict(edit=[edit]), ev, INTENT, brief)
+
+
+def test_every_reader_of_an_evaluation_sees_the_evaluators_circuit(tmp_path, monkeypatch):
+    """An inverting converter on a board whose file carries no pin names (the evaluation's `pins` do): the session and
+    the status's own brief left out the pins or the inverting cells, so the evaluation's source had no cell there."""
+    from hotloop_fixtures import write_inverting_board
+    from haslam.board.kicad_file import load
+    from haslam.intent import sections as SE
+    from haslam.intent import session as SS
+    p = write_inverting_board(tmp_path)
+    pins = {}
+    for fp in load(str(p)).footprints:
+        pins[fp.ref] = {str(q.number): [q.pintype or "", q.pinfunction or ""] for q in fp.pads if q.number}
+    p.write_text(re.sub(r'\s*\((?:pinfunction|pintype) "[^"]*"\)', "", p.read_text()))
+    assert not any(q.pintype or q.pinfunction for fp in load(str(p)).footprints for q in fp.pads)
+    ev = {"board": str(p), "pins": pins, "observations": [], "corners": {}, "total": {"complete": True}}
+    (tmp_path / "ev.json").write_text(json.dumps(ev))
+    cell = "cell:inverting:U1"
+
+    class Session:
+        state = {"eval": str(tmp_path / "ev.json"), "edits": []}
+
+        def intent(self):
+            return OB.load(None)
+    _, _, brief, board = SS._ctx(Session())
+    assert cell in [s["id"] for s in brief["structures"]]
+    assert "SW" in [q.pinfunction for fp in board.footprints for q in fp.pads]
+    seen = []
+    real = SE.from_brief
+    monkeypatch.setattr(OB.SE, "from_brief", lambda b: seen.append(b) or real(b))
+    OB.evaluate(ev)
+    assert cell in [s["id"] for s in seen[0]["structures"]]
+    # the brute-force tool's status step runs as a program of its own
+    import subprocess
+    import sys
+    from pathlib import Path
+    tool = (Path(__file__).resolve().parents[2] / "tools" / "maxeffort" / "run.py").read_text()
+    scope = {}
+    exec(re.search(r"^STATUS = \(.*?\"\)$", tool, re.S | re.M).group(0), scope)
+    subprocess.run([sys.executable, "-c", scope["STATUS"], str(tmp_path / "ev.json"), str(tmp_path / "st.json"), ""], check=True)
+    assert json.loads((tmp_path / "st.json").read_text())["schema"] == OB.evaluate(ev)["schema"]
+
+
+def test_a_sessions_prediction_reads_the_circuit_with_the_intents_facts(monkeypatch):
+    from haslam.intent import session as SS
+    asked = []
+
+    class Stop(Exception):
+        pass
+
+    def circuit(board, brief, edits=(), intent=None):
+        asked.append(intent)
+        raise Stop
+    monkeypatch.setattr(AD, "_Circuit", circuit)
+    ev = _ev(_ob(0.0, 0.05j))
+    monkeypatch.setattr(SS, "_ctx", lambda s: (ev, INTENT, BRIEF, None))
+    with pytest.raises(Stop):
+        SS._predict(type("S", (), {"state": {"edits": []}})(), ["remove:C1"])
+    assert asked == [INTENT]
+
+
+@pytest.mark.parametrize("source,name", [("core:U9:OUT", "I_A"), ("core:U9:OUT", "t_i_s"), ("cell:buck:U3", "t_i_s"),
+                                         ("cell:buck:U3", "D")])
+def test_a_question_names_facts_that_replace_the_assumed_value(source, name):
+    """A core's question asked for parts.<ref>.I_A (the part's supply draw, not its core's step) and parts.<ref>.t_i_s
+    (its cells'), a duty's for cells.<id>.D, which the facts refuse: an answer changed nothing or was an error."""
+    from haslam.excite import params as PA
+    from haslam.excite.beliefs import Ledger
+    from haslam.intent.facts import check_facts
+    lo, hi = {"I_A": (0.1, 3.0), "t_i_s": (1e-9, 1e-8), "D": (0.1, 0.5)}[name]
+    q = dict(subject=source, name=name, lo=lo, hi=hi, unit="", basis="prior class range")
+    a = _ob(0.05, 0.05j, source=source)
+    ev = _ev(a, questions=[q])
+    ev["corners"] = {source: CORNERS}
+    fq = next(e for e in AD.advise(ev, INTENT, BRIEF) if e["kind"] == "facts.question")
+    fields = [n["field"].split(".") for n in fq["decide"]["needs"]]
+    facts = {}
+    for _, sec, key, field in fields:
+        facts.setdefault(sec, {}).setdefault(key, {})[field] = 0.5
+    check_facts(facts)
+    if source.startswith("core"):
+        class Core:
+            meta, kind = {"ref": "U9"}, "core"
+            name = source
+        P = PA.generic(Ledger(), Core(), "core", facts)
+        assert [p.source for p in P.values() if p.name == name] == ["intent"]
+    elif name == "D":
+        from haslam.physics import converter as CV
+        cc = CV.from_intent({**facts["cells"][source], "V_in_V": 12.0, "V_out_V": 3.3}, "buck")
+        assert cc.D is not None and set(facts["cells"][source]) == {"V_in_V", "V_out_V", "I_out_A"}

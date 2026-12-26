@@ -30,6 +30,7 @@ commander owns. Deterministic; seconds on top of a status (without solved what-i
 from __future__ import annotations
 
 import dataclasses
+import itertools
 import math
 
 from haslam.excite import harm as HA
@@ -89,19 +90,36 @@ def _cx(p):
     return complex(p[0], p[1])
 
 
+def _pinned(c, name, value):
+    """A corner with one parameter at `value`. A converter's turn-off current I_pk_A follows its average current and its duty: the ripple of
+    continuous conduction, dI = V D (1 - D) / (L f), is recovered from the corner's own pair and taken through haslam.physics.converter again, so a
+    stage that turns discontinuous (or stops being it) peaks as the evaluator has it. A corner without ripple peaks at its current."""
+    from haslam.physics import converter as CV
+    val = dict(c, **{name: value})
+    I, pk, D = c.get("I_A"), c.get("I_pk_A"), c.get("D", 0.5)
+    if name not in ("I_A", "D") or pk is None:
+        return val
+    if not I or pk <= I:
+        return dict(val, I_pk_A=val["I_A"])
+    dI = 2 * (pk - I) if pk <= 2 * I else pk ** 2 / (2 * I)
+    if name == "D" and 0 < D < 1:
+        dI *= value * (1 - value) / (D * (1 - D))
+    val["I_pk_A"] = CV.turnoff_current(val["I_A"], CV.inductor_ripple(val["I_A"], dI))
+    return val
+
+
 def peak_values(ob, corners, zf=None, ze=None, pin=None):
     """An observation's per-corner peak (haslam.excite.harm.peak) from its stored transfer, or with the transfer
-    replaced (zf, ze: complex, V per A) or one parameter pinned (pin: (name, value))."""
+    replaced (zf, ze: complex, V per A) or one parameter pinned (pin: (name, value)). The edge has the current a converter turns off,
+    I_pk_A, where its corners give one."""
     tr = ob["transfer"]
     zf = _cx(tr["fund"]["z"]) if zf is None else zf
     ze = _cx(tr["edge"]["z"]) if ze is None else ze
     Le = ze.imag / (2 * math.pi * tr["edge"]["f_Hz"])
     out = []
     for c in corners:
-        val = dict(c)
-        if pin:
-            val[pin[0]] = pin[1]
-        out.append(HA.peak(zf, Le, val["I_A"], val.get("D", 0.5), val["t_i_s"])[0])
+        val = _pinned(c, *pin) if pin else c
+        out.append(HA.peak(zf, Le, val["I_A"], val.get("D", 0.5), val["t_i_s"], val.get("I_pk_A"))[0])
     return out
 
 
@@ -170,9 +188,29 @@ class _Circuit:
             c.elems = saved
         return sol["J"], sol["V"][o.b] - sol["V"][o.a]
 
-    def carried(self, specs, src_name, f):
+    def solve_all(self, specs, want, carry):
+        """An edit's solutions with one factorization of the circuit a frequency, however many right-hand sides: ({(observer name, f): the
+        pattern {pad: A}}, {(source name, f): {element: A} at 1 A}) for want {f: {name: observer}} and carry {f: source names}."""
+        c = self.bd.circuit
+        J, I = {}, {}
+        saved = self._apply(specs)
+        try:
+            for f in {**want, **carry}:
+                adj = {}
+                for name, o in want.get(f, {}).items():
+                    adj[name] = c.src(f"adj:{name}", o.a, o.b, o.pa, o.pb, kind="adjoint")
+                    c.sources.remove(adj[name])
+                ag = [s for s in self.srcs if s.name in carry.get(f, ())]
+                sol = c.solve(f, [*adj.values(), *ag])
+                J.update({(name, f): sol[s.name]["J"] for name, s in adj.items()})
+                I.update({(s.name, f): sol[s.name]["I"] for s in ag})
+        finally:
+            c.elems = saved
+        return J, I
+
+    def carried(self, specs, src_name, f, known=None):
         """The largest share of an aggressor's 1 A (ideal copper, band f) through the parts an edit adds,
-        moves or changes: above CARRY_MAX the first-order what-if does not hold."""
+        moves or changes: above CARRY_MAX the first-order what-if does not hold. known: solve_all's currents, if solved."""
         s = next((x for x in self.srcs if x.name == src_name), None)
         if s is None:
             return 0.0
@@ -184,12 +222,7 @@ class _Circuit:
                 names.update(f"whatif:{f_[1]}:{f_[2]}-{f_[3]}#{k}" for k in range(2, 9))
             elif f_[0] in ("move", "series", "value"):
                 names.add(f_[1])
-        c = self.bd.circuit
-        saved = self._apply(specs)
-        try:
-            I = c.solve(f, [s])[s.name]["I"]
-        finally:
-            c.elems = saved
+        I = (known or self.solve_all(specs, {}, {f: {src_name}})[1])[src_name, f]
         return max((abs(I.get(n, 0.0)) for n in names), default=0.0)
 
     def cap(self, name, pa, pb, C):
@@ -261,14 +294,15 @@ def _ratio(J, dv, zj):
     return (num / zj if abs(zj) > 0 else 1.0), cov
 
 
-def _edited(ob, cir, o, edit, corners):
-    """New per-corner values of one observation under a circuit edit at its node, and the worst coverage."""
+def _edited(ob, cir, o, edit, corners, solved=None):
+    """New per-corner values of one observation under a circuit edit at its node, and the worst coverage. solved: the edit's patterns
+    (_Circuit.solve_all), if solved."""
     zs, cov = {}, 1.0
     for band in ("fund", "edge"):
         tr = ob["transfer"][band]
         if "dv" not in tr:
             return None, 0.0
-        J, _ = cir.pattern(o, tr["f_Hz"], edit)
+        J = solved[o.name, tr["f_Hz"]] if solved else cir.pattern(o, tr["f_Hz"], edit)[0]
         r, c = _ratio(J, tr["dv"], _cx(tr["zj"]))
         zs[band] = _cx(tr["z"]) * r
         cov = min(cov, c)
@@ -346,20 +380,36 @@ class _WhatIf:
         """(status, key, coverage, carried) of the edit on the named observers' observations; status None
         when an observation has no stored potentials."""
         vals, cov = {}, 1.0
+        J, I = self._solve(specs, observers)
         for name in observers:
             o = self.cir.obs.get(name)
             if o is None or o.kind not in ("victim", "supply"):
                 continue
             for i in self.by_observer.get(name, []):
                 ob = self.obs[i]
-                v, c = _edited(ob, self.cir, o, list(specs), self.corners[ob["scope"]["source"]])
+                v, c = _edited(ob, self.cir, o, list(specs), self.corners[ob["scope"]["source"]], J)
                 if v is None:
                     return None, None, 0.0, 0.0
                 vals[i] = v
                 cov = min(cov, c)
         st, key = self.pr.price(vals)
         self.last = vals
-        return st, key, cov, self.carried(specs, observers)
+        return st, key, cov, self.carried(specs, observers, I)
+
+    def _solve(self, specs, observers):
+        """The patterns and the aggressors' currents a run of the edit reads (_Circuit.solve_all)."""
+        want, carry = {}, {}
+        for name in observers:
+            o = self.cir.obs.get(name)
+            for i in self.by_observer.get(name, []):
+                ob = self.obs[i]
+                for band in ("fund", "edge"):
+                    f = ob["transfer"][band]["f_Hz"]
+                    if o is not None and o.kind in ("victim", "supply"):
+                        want.setdefault(f, {})[name] = o
+                    if tuple(specs) not in self._carry:
+                        carry.setdefault(f, set()).add(ob["scope"]["source"])
+        return self.cir.solve_all(list(specs), want, carry)
 
     def unpriced(self, specs, observers):
         """[(observer, worst before, worst after)] of unpriced observers under a first-order edit."""
@@ -374,8 +424,8 @@ class _WhatIf:
                                 after=max(max(self.last[i]) for i in idx)))
         return out
 
-    def carried(self, specs, observers):
-        """The largest share of a priced aggressor's current through the edited parts (ideal copper)."""
+    def carried(self, specs, observers, known=None):
+        """The largest share of a priced aggressor's current through the edited parts (ideal copper). known: _solve's currents."""
         k = tuple(specs)
         if k not in self._carry:
             worst = 0.0
@@ -388,7 +438,7 @@ class _WhatIf:
                         continue
                     seen.add(s)
                     for band in ("fund", "edge"):
-                        worst = max(worst, self.cir.carried(list(specs), s, ob["transfer"][band]["f_Hz"]))
+                        worst = max(worst, self.cir.carried(list(specs), s, ob["transfer"][band]["f_Hz"], known))
             self._carry[k] = worst
         return self._carry[k]
 
@@ -1066,7 +1116,7 @@ def _edge_share(ob, cs):
     tr = ob["transfer"]
     Le = _cx(tr["edge"]["z"]).imag / (2 * math.pi * tr["edge"]["f_Hz"])
     c = cs[0]
-    V, _, ve = HA.peak(_cx(tr["fund"]["z"]), Le, c["I_A"], c.get("D", 0.5), c["t_i_s"])
+    V, _, ve = HA.peak(_cx(tr["fund"]["z"]), Le, c["I_A"], c.get("D", 0.5), c["t_i_s"], c.get("I_pk_A"))
     return ve / V if V else 0.0
 
 
@@ -1077,47 +1127,59 @@ def _assumed_load_advice(ev):
     for q in ev.get("questions") or []:
         if q.get("kind") != "assumed_load":
             continue
+        alt = f" (or each load's {q['also']})" if q["also"] else ""
         out.append(dict(kind="facts.question", key=f"facts.load:{q['cell']}", source=q["cell"],
                         mechanism=f"{q['cell']} runs at an assumed {q['assumed_A']:.3g} A ({q['basis']})",
-                        remedy=f"state {q['field']} (or each load's {q['also']}): its loss, temperature and noise "
+                        remedy=f"state {q['field']}{alt}: its loss, temperature and noise "
                                f"terms follow the stated load",
                         confidence=dict(level="unpriced", basis="every term of the stage moves with its load"),
-                        decide=dict(by="llm", question=q["ask"], needs=[_need(q["field"], f"{q['rail']}'s whole current",
-                                                                               "A", known=q["assumed_A"])]),
+                        decide=dict(by="llm", question=q["ask"],
+                                    needs=[_need(q["field"], f"{q['rail'] or q['cell']}'s whole current", "A",
+                                                 known=q["assumed_A"])]),
                         applies="facts (intent)"))
     return out
 
 
+DUTY_FACTS = (("V_in_V", "V"), ("V_out_V", "V"), ("I_out_A", "A"))
+
+
 def _facts_advice(pr, ev, obs, ok, corners):
     """For every ledger prior behind a priced peak harm: the total with it pinned low and high."""
+    from .facts import fact_field
     out = []
     qs = {(q["subject"], q["name"]): q for q in ev.get("questions") or []}
     for (subj, name), q in qs.items():
-        if subj not in corners or name not in ("I_A", "t_i_s", "D"):
+        src = subj if subj in corners else f"cell:{subj}"           # a cell's ledger subject is its id, its source cell:<id>
+        if src not in corners or name not in ("I_A", "t_i_s", "D"):
             continue
-        idx = [i for i in ok if obs[i]["scope"]["source"] == subj]
+        idx = [i for i in ok if obs[i]["scope"]["source"] == src]
         if not idx:
             continue
+        if name == "I_A" and any(not c["I_A"] and "I_pk_A" in c for c in corners[src]):
+            continue                # a stage at 0 A stores no ripple, so its turn-off current at another load is not known here
         res = {}
         for end in ("lo", "hi"):
-            vals = {i: peak_values(obs[i], corners[subj], pin=(name, q[end])) for i in idx}
+            vals = {i: peak_values(obs[i], corners[src], pin=(name, q[end])) for i in idx}
             res[end] = pr.price(vals)
         lo, hi = res["lo"][1][1], res["hi"][1][1]
         swing = abs(hi - lo)
         if swing < MIN_SHARE * (pr.key0[1] or 1e-30):
             continue
         better = "lo" if lo < hi else "hi"
-        cell = subj.split(":", 1)[1] if subj.startswith("cell:cell:") else subj
-        field = f"facts.cells.{cell}.{name}" if cell.startswith("cell:") else f"facts.parts.{subj.split(':')[1]}.{name}"
+        # a duty is no fact of its own: the cell's operating point gives it (haslam.physics.converter.from_intent)
+        needs = [_need(f, f"{subj}'s {n}", u) for n, u in (DUTY_FACTS if name == "D" else ((name, q["unit"]),))
+                 for f in [fact_field(subj, n)] if f]
+        if not needs:
+            continue
         e = _entry(pr, res[better][0], res[better][1], kind="facts.question", key=f"facts.question:{subj}:{name}",
-                   source=subj,
+                   source=src,
                    mechanism=f"{subj} {name} is a prior {q['lo']:.3g}..{q['hi']:.3g} {q['unit']} ({q['basis'][:80]})",
                    remedy=f"answer Q-{subj}-{name}: the datasheet's value (facts), or a part whose {name} is known",
                    confidence=dict(level="exact", basis="the stored transfers re-priced at the pinned value; DC and "
                                    "heat bands keep their own corners"),
                    decide=dict(by="llm", question=f"what is {subj}'s {name}?",
                                tradeoff=dict(total_if_lo=round(lo, 4), total_if_hi=round(hi, 4), swing=round(swing, 4)),
-                               needs=[_need(field, f"{subj}'s {name}", q["unit"])]),
+                               needs=needs),
                    applies="facts (intent)")
         # a question's estimate is a band, not a gain: ranked by its swing, as an expected gain of half of it
         e["estimate"]["delta"] = round(-swing / 2, 4)
@@ -1229,20 +1291,40 @@ def splice(ev, part):
     return vals, missing
 
 
+class OtherPoints(ValueError):
+    """A targeted re-solve made at other operating points than the evaluation it was to be spliced into."""
+
+
+def _same_points(ev, part, srcs, edits, brief):
+    """Refuse a re-solve made at other corners than the evaluation's: its values would stand beside corners they do not belong to. The turn-off
+    current may differ where the edit names an inductor, whose value sets the ripple."""
+    coils = {p["ref"] for p in (brief.get("parts") or {}).values() if p.get("kind") == "inductor"}
+    own = {"I_pk_A"} if any(ref in coils for e in edits for ref in e.split(":")[1:]) else set()
+    for s in srcs:
+        a, b = ev["corners"][s], (part.get("corners") or {}).get(s) or []
+        for k, (x, y) in enumerate(itertools.zip_longest(a, b, fillvalue={})):
+            off = sorted(n for n in (set(x) | set(y)) - own if n not in x or n not in y or not math.isclose(x[n], y[n], rel_tol=1e-6))
+            if off:
+                n = off[0]
+                raise OtherPoints(f"{s}: the re-solve's operating points are not this evaluation's (point {k}: {n} {x.get(n)} stored, {y.get(n)} now): "
+                                  f"an older haslam or other facts made it. Evaluate the board again (haslam.excite.evaluate), then solve")
+
+
 def solve_entry(entry, ev, intent, brief, intent_path=None, base_edits=(), log=None, pitch=None):
     """Re-solve the aggressors an entry's edit touches (haslam.excite.evaluate, sources=...), splice the result
     into the evaluation and price it: the entry gets an `estimate` with confidence 'solved'. Minutes of CPU."""
     import time
     from haslam.excite import evaluate as EV
-    from haslam.excite.beliefs import load_intent
+    from haslam.excite.beliefs import EXTRA_POINTS, load_intent
     sol = entry.get("solve") or dict(edits=entry.get("edit") or [], sources=None)
     srcs = sol.get("sources") or sorted({ob["scope"]["source"] for ob in ev["observations"]
                                          if (ob.get("scope") or {}).get("source") in (ev.get("corners") or {})})
-    n = len(next(iter(ev["corners"].values()))) - 3
+    n = len(next(iter(ev["corners"].values()))) - EXTRA_POINTS
     t0 = time.time()
     part = EV.evaluate(ev["board"], pitch=pitch or ev.get("pitch", 0.25), intent=load_intent(intent_path) if
                        intent_path else None, n_corners=n, seed=ev.get("seed", 0), log=log or (lambda m: None),
                        edits=list(base_edits) + list(sol["edits"]), sources=srcs)
+    _same_points(ev, part, srcs, sol["edits"], brief)
     pr = _Pricer(ev, intent, brief)
     vals, missing = splice(ev, part)
     st, key = pr.price(vals)
