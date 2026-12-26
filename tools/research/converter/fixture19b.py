@@ -29,6 +29,8 @@ def build():
     folder = Path(__file__).resolve().parent
     split = folder.name == 'split'
     d = Design(folder.name, title="Battery buck load fixture")
+    d.board(width_mm=29, height_mm=20, layers=2, copper_oz=1.0, fab="jlc-2layer-1oz",
+            zones=[dict(net="GND", layer="B.Cu", name="GND_POUR")])
     d.domain("LV",ref="GND",kind="selv")
     g = d.net("GND",domain="LV",kind="ground",v=0)
     v = d.net("BAT",domain="LV",kind="power",v=(2,4.3),i_max=.1,external=True)

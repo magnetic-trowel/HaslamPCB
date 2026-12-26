@@ -4,6 +4,7 @@
 """Adapter from a selected power recipe to the normal schematic and intent IR."""
 import json
 import os
+import re
 from pathlib import Path
 
 from .ir import DesignError
@@ -34,7 +35,19 @@ def wire(block, cards, vin, vout, gnd, recipe, facts):
             if role not in rails:
                 rails[role] = block.net(f"{anchor}_{role}", kind="switching" if role == "SW" else "signal")
             connections[pad["number"]] = rails[role]
-        block.wire(cards[item["value"]], item["ref"], connections)
+        part = block.wire(cards[item["value"]], item["ref"], connections)
+        if item["ref"] == anchor:
+            # Match circuit.structures' channel convention on the resolved
+            # switch function. Package pin 5 can carry SW1, SWB or plain SW.
+            channels = set()
+            for pin in part.pins:
+                if "SW" in rails and connections.get(pin.number) is rails["SW"]:
+                    suffix = re.search(r"(\d|[AB])$", pin.name.upper())
+                    channels.add(suffix[1] if suffix else "")
+            if len(channels) > 1:
+                raise DesignError(f"ambiguous switch channels for {anchor}")
+            if channels:
+                block.design.haslam.cell_channels[f"cell:buck:{anchor}"] = channels.pop()
 
     profile = data["profile"]
     currents = [row["mA"] / 1000 for row in profile["loads"]]

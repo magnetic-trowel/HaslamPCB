@@ -165,9 +165,9 @@ def bind(board, recipe):
     # Legalization and the loop solver use the brief's full ID, unlike intent.
     from haslam.circuit.brief import build
     prefix = 'cell:'+recipe.get('cell_kind','buck')+':'+a['ref']
-    switch = {p['number'] for p in a['pads'] if roles.get(p['net'])=='sw'}
     matches = [s['id'] for s in build(board,facts=False)['structures']
-               if s['id']==prefix or s['id'] in {prefix+':'+n for n in switch}]
+               if s['id']==prefix or (s['id'].startswith(prefix+':') and
+                                      s.get('sw') and s['sw']==names.get('sw'))]
     if len(matches)>1:
         raise ValueError('ambiguous converter cell '+prefix)
     cell = matches[0] if matches else prefix

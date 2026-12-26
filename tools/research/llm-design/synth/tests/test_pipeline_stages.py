@@ -40,11 +40,20 @@ def test_converter_fixture_preserves_passive_and_single_channel_roles(tmp_path, 
                                                  loads=[dict(mA=50, fraction=1)]))))
     monkeypatch.setenv("HASLAM_POWER_RECIPE", str(path))
     design = fixture.build()
+    assert design.board_spec.fab == "jlc-2layer-1oz"
+    assert any(z["net"] == "GND" and z["layer"] == "B.Cu" for z in design.board_spec.zones)
     by_ref = {p.ref: p for p in design.all_parts()}
     assert by_ref["C301"].defn.category == "capacitor_ceramic"
     assert by_ref["L301"].defn.category == "inductor"
     assert [p.name for p in by_ref["U301"].pins][-2:] == ["SW", "SENSE"]
     assert set(design.haslam.cells) == {"cell:buck:U301"}
+    assert set(design.haslam.document()[0]["facts"]["cells"]) == {"cell:buck:U301"}
+    pin = fixture.PinDef
+    for name in ("SW1", "SWB"):
+        monkeypatch.setattr(fixture, "PinDef", lambda num, label: pin(num, name if label == "SW" else label))
+        channel = fixture.build()
+        assert set(channel.haslam.cells) == {"cell:buck:U301"}
+        assert set(channel.haslam.document()[0]["facts"]["cells"]) == {"cell:buck:U301:" + name[-1]}
 
 
 def test_only_width_blocked_ground_can_retry_and_stale_child_cannot_pass(tmp_path,monkeypatch):

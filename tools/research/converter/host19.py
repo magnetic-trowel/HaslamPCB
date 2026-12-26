@@ -48,8 +48,8 @@ def bind_host(board, recipe, dest):
     data = json.loads(recipe.read_text(encoding='utf8'))
     check_recipe(data)
     module = bind(load(board), data)
-    # The host's intent initially uses the controller ID. Normalize it to the
-    # discovered switch-pin cell once the actual board exists.
+    # The schematic owns this input. Binding must never rewrite a hashed
+    # build artifact, even if a channel name is missing.
     intent = board.with_suffix('.haslam_intent.json')
     if intent.exists():
         doc = json.loads(intent.read_text(encoding='utf8'))
@@ -60,8 +60,7 @@ def bind_host(board, recipe, dest):
         if key != old and old in cells:
             if key in cells:
                 raise ValueError('duplicate converter operating facts')
-            cells[key] = cells.pop(old)
-            intent.write_text(json.dumps(doc,indent=1)+'\n',encoding='utf8')
+            raise ValueError(f'converter channel mismatch: rebuild intent for {key} instead of {old}')
         if key not in cells:
             raise ValueError('missing converter operating facts '+key)
     from haslam.stage.battery_host import deck
