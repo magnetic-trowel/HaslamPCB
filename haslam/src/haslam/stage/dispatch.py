@@ -524,9 +524,12 @@ def measure(board, module):
     missing = sorted(expected.symmetric_difference(p["refs"]))
     # Segment splitting and power widening are legal. Every original trace
     # envelope must still be covered by matching net/layer track copper.
-    traces = {}
+    from haslam.board.geom import track_line
+    traces = {(t["net"], t["layer"]): [] for t in p["tracks"]}
     for t in board.tracks:
-        traces.setdefault((t.net,t.layer),[]).append(sh.LineString([t.start,t.end]).buffer(t.width/2))
+        group = traces.get((t.net, t.layer))
+        if group is not None:
+            group.append(track_line(t, tol=eps / 2).buffer(t.width / 2))
     shapes = {k:sh.union_all(v).buffer(eps) for k,v in traces.items()}
     lost = 0
     for t in p["tracks"]:

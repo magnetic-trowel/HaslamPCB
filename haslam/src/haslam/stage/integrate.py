@@ -2087,6 +2087,7 @@ def feed_copper(board, modules, cells, feeds, modes=None, *, share_returns=False
     stage's heat-spreading copper: written after routing (add_soft extra=), they yield to every part and every
     other net's copper. The router's own track stays: the pour is in parallel with it."""
     from shapely.geometry import LineString
+    from haslam.board.geom import track_line
     from shapely.ops import unary_union
     from haslam.circuit.names import GND_RE
     from haslam.physics import feeds as FE
@@ -2134,7 +2135,7 @@ def feed_copper(board, modules, cells, feeds, modes=None, *, share_returns=False
             routed = {}
             for t in board.tracks:
                 if t.net == net:
-                    routed.setdefault(t.layer, []).append(LineString([t.start, t.end]).buffer(w_net / 2))
+                    routed.setdefault(t.layer, []).append(track_line(t).buffer(w_net / 2))
             for layer, gs in sorted(routed.items()):
                 put(net, layer, unary_union(gs), f"haslam-pst:{cell}:feed:{net}:{layer}{SOFT_SUFFIX}")
             for i, j, L, amp, w in edges:
@@ -2265,10 +2266,10 @@ def _rprime(board, net):
 
 def routed_detour(board, region, net, straight_mm):
     """Routed length of `net`'s tracks outside the stage region over the straight length of its feed tree (>= 1)."""
-    from shapely.geometry import LineString
     if not straight_mm or straight_mm < 1e-6:
         return 1.0
-    L = sum(LineString([t.start, t.end]).difference(region).length for t in board.tracks if t.net == net)
+    from haslam.board.geom import track_line
+    L = sum(track_line(t).difference(region).length for t in board.tracks if t.net == net)
     return max(1.0, L / straight_mm) if L > 0 else 1.0
 
 

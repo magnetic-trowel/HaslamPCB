@@ -5,6 +5,7 @@
 import heapq
 import math
 import shapely as sh
+from haslam.board.geom import track_line
 from .commutation import cycles
 
 
@@ -20,7 +21,7 @@ def path(board, net, a, b):
                     parts.append((pad_poly(f,p,layer),layers if getattr(p,"drill",0) else {layer},0.,f.ref,None))
     for i,t in enumerate(board.tracks):
         if t.net==net:
-            line=sh.LineString([t.start,t.end])
+            line=track_line(t)
             # Relative partial inductance proxy. Do not count this as measured L.
             cost=line.length*math.log1p(2*line.length/t.width)
             parts.append((line.buffer(t.width/2),{t.layer},cost,None,i))

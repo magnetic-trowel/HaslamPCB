@@ -111,6 +111,13 @@ def test_survival_and_independent_removal_controls(tmp_path,monkeypatch):
     monkeypatch.setattr(module,"plan",lambda *a,**k:p)
     m = dict(anchor={"ref":"U1"},slots=[{"ref":"L1"}],tracks=p["tracks"],vias=p["vias"],copper=p["zones"])
     assert D.measure(b,m)["retained"]
+    # Same endpoints, but the routed semicircle leaves the required span bare.
+    changed = copy.deepcopy(b)
+    changed.tracks[0].mid = (.5, .5)
+    assert not D.measure(changed,m)["retained"]
+    from haslam.stage.copper import _track_geom
+    copper = _track_geom(changed.tracks[0])
+    assert copper.contains(sh.Point(.5, .5)) and not copper.contains(sh.Point(.5, 0))
     for key in ("tracks","vias","zones"):
         changed = copy.deepcopy(b)
         getattr(changed,key).clear()

@@ -357,7 +357,7 @@ def _layer_copper(board, layer, window, roles):
     """{role: geometry} of copper on `layer` inside `window`: zone outlines (higher priority first, less what is
     already taken and less other nets' pads and tracks), plus tracks and pads, by net role ('other' for nets
     outside the stage)."""
-    from shapely.geometry import LineString
+    from haslam.board.geom import track_line
     from shapely.ops import unary_union
     from haslam.route.critical_recheck import pad_poly
     clr = float(getattr(board.rules, "clearance", 0.2) or 0.2) if board.rules else 0.2
@@ -365,7 +365,7 @@ def _layer_copper(board, layer, window, roles):
     for t in board.tracks:
         if t.layer != layer or not t.net:
             continue
-        g = LineString([t.start, t.end]).buffer(t.width / 2, cap_style=1)
+        g = track_line(t).buffer(t.width / 2, cap_style=1)
         if g.intersects(window):
             items.setdefault(t.net, []).append(g)
     for fp in board.footprints:
