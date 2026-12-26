@@ -358,6 +358,11 @@ def build(board, brief=None):
                 bd.assumptions.append(f"{ref} ({kind} in the brief) is named '{part.value} {part.lib_id}': taken as a connector")
             continue                 # no circuit inside the board: the world is outside
         _part(bd, ref, part, pins, kind, sub, role, rec, in_cell)
+    for ref, part in nl.parts.items():
+        if ref not in bd.inductors and "facts.parts.DCR_ohm" in (getattr(part, "fields", None) or {}):
+            kind = bd.part_kind.get(ref, ("part that is not fitted",))[0]
+            bd.assumptions.append(f"{ref}: the stated parts.{ref}.DCR_ohm is not used: the circuit has no inductor {ref} between two nets "
+                                  f"(it reads {ref} as: {kind})")
     from haslam.board import transform
     for fp in board.footprints:
         for p in fp.pads:
@@ -563,7 +568,13 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
             bd.assumptions.append(f"{ref}: {L * 1e6:.3g} uH from its {how}")
         a, b = tw
         side, sbasis = (getattr(bd, "_sides", None) or {}).get(ref) or body_side(part.lib_id)
-        d = inductor_dcr(L, text, side, sbasis)
+        said = (getattr(part, "fields", None) or {}).get("facts.parts.DCR_ohm")      # haslam.intent.facts.name_parts
+        if said is not None:
+            from haslam.intent.facts import interval
+            R, lo, hi = interval(said, f"facts.parts.{ref}.DCR_ohm")
+            d = dict(DCR=R, lo=lo, hi=hi, source="intent", basis=f"parts.{ref}.DCR_ohm (the intent file)")
+        else:
+            d = inductor_dcr(L, text, side, sbasis)
         bd.inductors[ref] = dict(d, L=L)
         if d["source"]=="part_table":
             bd.assumptions.append(f"{ref}: winding {d['DCR']:.6g} ohm from {d['basis']}")
