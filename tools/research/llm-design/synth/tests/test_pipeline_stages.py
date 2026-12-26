@@ -496,6 +496,26 @@ def test_run_resumes_after_gate_and_reuses_finished_seeds(tmp_path, monkeypatch,
     assert P.main(args + ["--fresh"]) == 0 and calls[count:] == ["physics"]
 
 
+def test_run_rebuilds_board_on_the_selected_outline(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "REPO", tmp_path)
+    design = tmp_path / "example"
+    design.mkdir()
+    (design / "board.json").write_text(json.dumps(dict(outline=[30, 20])))
+    calls = []
+
+    def stage(c, a):
+        calls.append((a.stage, P.outline(c)))
+        return c.record(a.stage, True, "ok", **({"best": [23, 15]} if a.stage == "size" else {}))
+
+    for name in P.RUN:
+        monkeypatch.setitem(P.RUN, name, stage)
+    args = [str(design), "run", "--through", "size"]
+    assert P.main(args) == 0
+    assert calls == [(s, [30, 20]) for s in ("build", "board", "preflight", "size")] + [
+        ("board", [23, 15]), ("preflight", [23, 15])]
+    assert P.main(args) == 0 and len(calls) == 6
+
+
 def test_optional_power_stage(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(P, "REPO", tmp_path)
     dd = tmp_path / "example"

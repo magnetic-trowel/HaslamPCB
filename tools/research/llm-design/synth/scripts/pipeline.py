@@ -1274,11 +1274,6 @@ def run_design(c, a):
         return run_stage(c, args)
 
     for stage in c.stages:
-        if stage == "layout" and not c.holds("board"):
-            # The size search can replace the starting outline.
-            for earlier in ("board", "preflight"):
-                if not c.holds(earlier) and invoke(earlier):
-                    return 1
         if not c.gate_ok(stage) or (stage == "physics" and a.fresh):
             if stage == "layout":
                 # Recheck finished seeds before paying for another route.
@@ -1293,6 +1288,12 @@ def run_design(c, a):
                         return 1
             elif invoke(stage):
                 return 1
+            if stage == "size" and c.holds("size"):
+                # The new outline invalidates the initial board. Rebuild it
+                # before checking the combined verdict, even for --through size.
+                for earlier in ("board", "preflight"):
+                    if not c.holds(earlier) and invoke(earlier):
+                        return 1
             if not c.gate_ok(stage):
                 print(f"Stopped at {stage}. Check status before resuming.")
                 return 1
