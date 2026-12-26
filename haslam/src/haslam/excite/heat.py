@@ -302,7 +302,13 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
     xs = DC.load_currents(dcp, cv)
     for ld, x in zip(dcp.loads, xs):
         pk = bd.part_kind.get(ld["ref"], ("", None))
-        if not ld.get("pass_through") and pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
+        if ld.get("series_R"):
+            remaining = x * DC.load_volts(dcp, ld)
+            for ref, ohms in ld["series_R"].items():
+                add(ref, x*x*ohms)
+                remaining -= x*x*ohms
+            add(ld["ref"], remaining, loss=False)
+        elif not ld.get("pass_through") and pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
             add(ld["ref"], x * DC.load_volts(dcp, ld), loss=False)
     # One switch conducts on each physical output. A paired winding
     # contributes two half paths, never a full HS+LS path per output.

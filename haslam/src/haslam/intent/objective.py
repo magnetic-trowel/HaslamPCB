@@ -593,6 +593,11 @@ def _questions(ev, intent, obs, rows):
                            f"(the evaluation's questions, kind export_current); state parts.<ref>.I_A for any that "
                            f"carry more."))
     for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load")][:8]:
+        if q.get("kind") == "series_current":
+            qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", kind=q["kind"], field=q["field"],
+                           ask=q["ask"], basis=q["basis"], band_A=[q["lo"], q["hi"]],
+                           schema={"type": "number", "minimum": 0, "maximum": q["hi"]}))
+            continue
         qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", ask=f"{q['subject']} {q['name']}: is it known? "
                        f"(assumed {q['lo']:.3g}..{q['hi']:.3g} {q['unit']}; {q['basis'][:80]})",
                        schema={"type": "number"}))

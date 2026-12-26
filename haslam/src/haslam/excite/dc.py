@@ -359,6 +359,62 @@ def terminal_bias(table, pads, rail, linear_input=False):
             " + ".join(x[3] for x in selected)), True
 
 
+def series_loads(pads, parts, rails, grounds, occupied):
+    """Unbranched positive-rail strings of resistors and one LED, optionally NMOS switched.
+
+    Follow numbered pad connections, including the intermediate copper. Never
+    infer polarity from footprint order or treat a gate as a power terminal.
+    """
+    from collections import defaultdict
+    from haslam.circuit.values import resistance
+    nodes = defaultdict(list)
+    for ref, pins in pads.items():
+        for pin in pins:
+            if pin[1]:
+                nodes[pin[1]].append((ref, pin))
+    for rail in sorted(rails):
+        for first, entering in nodes[rail]:
+            ref, seen, led, switch = first, set(), None, None
+            links, resistors = [], {}
+            start = first + "." + entering[0]
+            while ref not in seen and ref not in occupied:
+                seen.add(ref)
+                part, pins = parts.get(ref, {}), pads[ref]
+                kind = part.get("kind")
+                def role(pin):
+                    return re.sub(r"_\d+$", "", (pin[3] or "").upper())
+                if kind == "resistor" and len(pins) == 2:
+                    ohms = resistance(part.get("value") or "")
+                    if not ohms or ohms <= 0:
+                        break
+                    resistors[ref] = ohms
+                    other = pins[1] if pins[0] == entering else pins[0]
+                elif kind == "led" and not led and len(pins) == 2 and role(entering) in ("A", "ANODE"):
+                    led = ref
+                    other = next((p for p in pins if role(p) in ("K", "CATHODE")), None)
+                elif part.get("subtype") == "nmos" and not switch and len(pins) == 3 and role(entering) == "D":
+                    switch = ref
+                    other = next((p for p in pins if role(p) == "S" and p[1] in grounds), None)
+                else:
+                    break
+                if not other or not other[1] or other[1] == entering[1]:
+                    break
+                end = ref + "." + other[0]
+                net = other[1]
+                if net in grounds:
+                    if led and resistors:
+                        yield dict(ref=led, rail=rail, sup=[start], gnd=[end], links=links,
+                                   series_R=resistors, series_switch=switch)
+                    break
+                if net in rails or len(nodes[net]) != 2:
+                    break
+                nxt = [(r, p) for r, p in nodes[net] if r != ref]
+                if len(nxt) != 1:
+                    break
+                ref, entering = nxt[0]
+                links.append((end, ref + "." + entering[0]))
+
+
 def _floating_load(st, c, pads, kinds, conducting, intent, params):
     """Identify a two-terminal export. No virtual sink to board ground."""
     sid=c["id"]
@@ -725,6 +781,32 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 pl.notes.append(f"{r}: source {src_ref} reaches it through {', '.join(path)}; its current enters at "
                                 f"{path[0]}'s pad on {r}")
             pl.feeds[r] = dict(kind="external", ref=src_ref, out=out, gnd=gnd_pads(src_ref))
+    # A DC-conducting series part is not an independent supply. Walk the
+    # brief back to the input so the connector-side copper carries current.
+    for r, feed in list(pl.feeds.items()):
+        if feed["kind"] != "external" or r in over:
+            continue
+        node, seen = r, set()
+        while node not in seen:
+            seen.add(node)
+            if node in over:
+                break
+            src = (nets.get(node) or {}).get("source") or {}
+            link = ref_of.get(src.get("part"))
+            upstream = src.get("upstream")
+            if (src.get("kind") != "derived" or link not in conducting or
+                    upstream not in pl.feeds or not on(link, node) or not on(link, upstream)):
+                break
+            node = upstream
+        else:
+            continue  # ambiguous cycle
+        incoming = pl.feeds[node]
+        if node == r:
+            continue
+        if (incoming["kind"] == "external" and gnd_pads(incoming["ref"])
+                and (parts.get(uuid_of.get(incoming["ref"])) or {}).get("kind") == "connector"):
+            pl.feeds[r] = dict(incoming)
+            pl.notes.append(f"{r}: DC supply at {incoming['ref']} through passive path from {node}")
     # feeds that feed each other in a cycle (AMP_VDD from PCM_AVDD through U2, PCM_AVDD from AMP_VDD through U2: an
     # intent fact read the regulator backwards) have no way in for their current, and the DC flow cannot close.
     # Power cannot circulate among regulators, so one link is wrong: the one whose part's pins least say it outputs on
@@ -1003,6 +1085,34 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if kind == "connector" and p.source == "prior":
                 pl.exports_assumed.append(dict(ref=ref, rail=r, key=ld["key"], rating_A=rating, assumed_A=a,
                                                lo_A=p.lo, hi_A=p.hi))
+    occupied = set(cell_parts) | {ld["ref"] for ld in pl.loads}
+    for ld in series_loads(pads, {p["ref"]: p for p in parts.values()}, pl.feeds, grounds, occupied):
+        ref, r = ld["ref"], ld["rail"]
+        voltage = volts(r)
+        if not voltage or voltage <= 0:
+            continue
+        limit = voltage / sum(ld["series_R"].values())
+        iv = ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A")
+        if iv is None:
+            # The non-resistive load dissipates I(V-IR), maximized at V/(2R).
+            # Bracket the off and shorted limits without guessing a forward voltage.
+            typ, lo, hi = limit / 2, 0., limit
+            ld["stress_limit_A"] = limit
+            why = (f"{ref}: series load stress envelope at {voltage:g} V, off to V/R. "
+                   f"Reference maximizes combined LED and switch heat, not predicted brightness or duty. "
+                   f"State parts.{ref}.I_A for operating current.")
+        else:
+            typ, lo, hi = fact_interval(iv, f"facts.parts.{ref}.I_A")
+            if lo < 0 or hi > limit:
+                raise ValueError(f"{ref}: series current outside 0 to V/R ({limit:g} A)")
+            why = f"{ref}: series current from parts.{ref}.I_A"
+        if ld["series_switch"]:
+            why += " Residual load heat is lumped at the LED, switch junction unresolved."
+        pl.notes.append(why)
+        p = Param(f"dc:{ref}@{r}", "I_A", typ, lo, hi, "A", "intent" if iv is not None else "prior", why)
+        pl.params.append(p)
+        ld.update(prior=typ, key=(p.subject, p.name), part_share=1.)
+        pl.loads.append(ld)
     # the converter stages' loads where the facts state none (haslam.excite.loads): their outputs' loads are scaled
     # to the stage's default (or stated nets.<rail>.I_A) current, or its power connector carries it
     def export_load(ref, r):
@@ -1251,6 +1361,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
                             f"regulator fed from it); the cell's DC flow is not modelled")
     pl.dc_pads = {t for ld in pl.loads for t in ld["sup"] + ld["gnd"] + [x for xs in ld.get("through") or () for x in xs]} \
         | {t for sl in pl.self_loads for t in sl["pads"]}
+    pl.dc_pads.update(t for ld in pl.loads for pair in ld.get("links", ()) for t in pair)
     for r, f in pl.feeds.items():
         # a cell carries current only when something draws from its rail; the pads only its current uses (an
         # external FET's, an unfed input's entry and return) join the DC terminals only then: a terminal no current
@@ -1389,6 +1500,13 @@ def assumed_load_questions(pl):
     """{(subject, name): fields} of each stage the plan assumed a load for: the push-back to the design LLM
     (haslam.excite.evaluate adds them to `questions`, haslam.intent status lists them first)."""
     out = {}
+    for ld in getattr(pl, "loads", ()):
+        if "stress_limit_A" in ld:
+            ref = ld["ref"]
+            out[ld["key"]] = dict(kind="series_current", field=f"parts.{ref}.I_A",
+                                  ask=f"What operating current does {ref} draw in amperes? "
+                                      "The stress envelope uses the resistor-limited current range. "
+                                      "Its reference point maximizes residual load heat.")
     for a in getattr(pl, "assumed_loads", None) or []:
         if a.get("source") != "prior":
             continue
@@ -1825,6 +1943,9 @@ def injections(pl, cv, lost=None):
         s = _sign(pl, ld["rail"]) * x
         add(ld["sup"], -s, f"{ld['rail']}: load {ld['ref']}")
         add(ld["gnd"], s, f"{ld['rail']}: load {ld['ref']} return")
+        for left, right in ld.get("links", ()):
+            add([left], s, f"{ld['ref']} series path")
+            add([right], -s, f"{ld['ref']} series path")
         if ld.get("through"):
             # a charge path (plan's charge sinks): the series part passes the current on into the source's rail, and
             # the source (a battery) takes it at its feed pads
