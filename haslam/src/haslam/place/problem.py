@@ -1250,16 +1250,20 @@ class Problem:
                 r.g_boards_exact = r.g_boards
         self.margin = 0.0
 
-    def relax_bodies(self):
-        """Relax only unmodelled occupancy. A through-hole part with a body
-        can obstruct assembly just as a surface mount part can. Assume no
-        clearance underneath it without explicit height information."""
+    def relax_bodies(self, *, raised=()):
+        """Relax unmodelled occupancy and explicitly raised through-hole bodies.
+
+        Pass footprint UUIDs in raised only where the assembly has room
+        underneath. Automatic crowding relief has no such evidence. Keep
+        pads, courtyards, artwork and surface-mounted bodies in either case.
+        """
+        raised = set(raised)
         out = []
         g = self.g
         fixed_relaxed = False
         for p in self.parts:
             if (p.has_courtyard or getattr(p, "relaxed", False) or p.uuid in self.drawings
-                    or (p.fp.pads and p.fp.body)):
+                    or (p.fp.pads and p.fp.body and (not p.tht or p.uuid not in raised))):
                 continue
             if p.fp.pads and all(pd.kind in ("smd", "connect") for pd in p.fp.pads):
                 continue                 # a surface-mount body sits on the board: nothing goes under it

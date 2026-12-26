@@ -468,7 +468,8 @@ def test_relaxing_bodies_frees_a_locked_module_too():
     fp.body = [sbox(-8, -8, 8, 8)]
     P = Problem.build(b)
     big = sum((o.g[1] - o.g[0]) * (o.g[3] - o.g[2]) for o in P.obstacles if "U6" in o.why)
-    assert P.relax_bodies()
+    assert "U6" not in P.relax_bodies()
+    assert "U6" in P.relax_bodies(raised={fp.uuid})
     small = sum((o.g[1] - o.g[0]) * (o.g[3] - o.g[2]) for o in P.obstacles if "U6" in o.why)
     assert 0 < small < 0.5 * big
 
