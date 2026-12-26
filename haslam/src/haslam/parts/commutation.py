@@ -15,7 +15,7 @@ V is what drives the gate: turning off, the gate's own voltage, (V_th + V_platea
 on, the driver's supply less these. No part is shorter than its charge over the driver's peak current. The current's part is also no
 shorter than the driver's published output edge takes for the same gate voltage: its sheet shows it no faster, though with a load that
 may be larger than the gate. That gate voltage has a least value too (WEAK), so a small current does not commutate in no time. Either
-current edge (`off`, `on`) rings the hot loop, the turn-on's at most by the bus voltage, which is all that stands across the loop then without reverse recovery
+current edge (`off`, `on`) rings the hot loop. The bus voltage limits how fast the turn-on's current can rise, not how far the node rings after it
 (haslam.excite.harm.ring_edge). All four parts together are the time in which the switch carries current and voltage at once (`overlap`).
 
 Q2 is what the sheet prints for that stretch (Qgs2, Qsw - Qgd or Qgs - Qg(th)), else C_iss (V_plateau - V_th), else Qgs - C_iss V_th, else

@@ -37,9 +37,10 @@ def peak(Zf, Le, I, D, ti, I_off=None):
 
 def ring_edge(val, L_loop):
     """The current edge (s) that rings a cell's hot loop at one point of its intervals: the turn-off (t_i_s), or the turn-on (t_on_s, known for
-    a switch outside its controller) where that is faster. At turn-on the loop and the switch share the bus voltage, so its copper
-    L_loop alone sees at most the bus: L I / t <= V. At turn-off nothing bounds it so. Not counted: the other switch's reverse
-    recovery, and the node's voltage step, which rings the loop with that switch's C_oss (the node can then reach twice the bus)."""
+    a switch outside its controller) where that is faster. While the current rises at turn-on, the loop and the switch share the bus voltage,
+    so its slope is at most V / L_loop: L I / t <= V. That bounds the slope, NOT the ring. The ring follows when the other switch lets go of
+    the node: the loop then rings with that switch's C_oss and carries its reverse recovery current. Neither is counted here, and the
+    ring can exceed the bus voltage: TI SLYT465 measures 18 V at the node on an 8 V bus. So this edge can read far too low."""
     if "t_on_s" not in val or not val.get("V_V"):
         return val["t_i_s"]
     return min(val["t_i_s"], max(val["t_on_s"], abs(L_loop) * abs(val.get("I_pk_A", val["I_A"])) / abs(val["V_V"])))
@@ -129,7 +130,8 @@ def supply_hazard(cell, objects, vals, bus_known=True, holds_to=None):
 
 def bus_limit(Zf, Le, val, L_loop=None):
     """The highest bus voltage (V) at which a cell's peak stays within its derated rating with this layout's ring, the other values of the point
-    kept; None without a rating. L_loop: ring_edge's (default Le). The ring grows with the bus where the turn-on makes it (ring_edge)."""
+    kept; None without a rating. L_loop: ring_edge's (default Le). The estimated ring grows with the bus only where
+    the bus limits the turn-on's slope (ring_edge); the real one grows with it at every turn-on, so this voltage can be too high."""
     if not val.get("V_max_V"):
         return None
     line, lo = CR.OVERSHOOT_DERATE * val["V_max_V"], 0.0

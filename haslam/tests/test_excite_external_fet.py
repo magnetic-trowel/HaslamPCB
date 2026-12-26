@@ -319,14 +319,14 @@ def test_the_switching_loss_holds_both_edges_and_the_voltages_transition():
     assert "t_ov" not in inside and H.switching_loss(12.0, 2.0, v) == pytest.approx(v["f_sw_Hz"] * (24.0 * v["t_i_s"] + v["C_sw_F"] * 144.0))
 
 
-def test_the_faster_edge_rings_the_loop_and_a_turn_on_by_the_bus_voltage_at_most():
+def test_the_faster_edge_rings_the_loop_and_the_bus_limits_the_slope_of_a_turn_on():
     from haslam.excite import harm
     val = dict(t_i_s=4e-9, t_on_s=1e-9, I_A=2.0, V_V=12.0)
     assert harm.ring_edge(val, 3e-9) == 1e-9                                                    # 6 V over 3 nH
     t = harm.ring_edge(val, 9e-9)
-    assert 9e-9 * 2.0 / t == pytest.approx(12.0)                                                # 18 V cannot stand across it
+    assert 9e-9 * 2.0 / t == pytest.approx(12.0)                                                # 18 V cannot drive its current; no bound on the ring
     assert harm.ring_edge(dict(val, V_V=-12.0), 9e-9) == t
-    assert harm.ring_edge(dict(val, t_i_s=0.5e-9), 9e-9) == 0.5e-9                              # a turn-off has no such bound
+    assert harm.ring_edge(dict(val, t_i_s=0.5e-9), 9e-9) == 0.5e-9                              # a turn-off's slope has no such bound
     assert harm.ring_edge({k: v for k, v in val.items() if k != "t_on_s"}, 9e-9) == 4e-9        # a switch inside its converter
 
 
