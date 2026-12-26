@@ -179,6 +179,14 @@
    "method": "digitized",
    "uncertainty": "±0.3 % of full scale in x and y: the drawn vector path, axes fitted to the grid lines of the labels (largest grid residual 0.00% of an axis); the vendor curve is a smoothed typical curve"
   },
+  "inductance_1MHz_figure_uH": {
+   "typ": 0.4158,
+   "cond": "typical curve, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1302, p. 3, \"L vs Frequency\", curve labelled 0.33 µH; axes log 0.1-1005 MHz, log 0.01-10.02 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.05% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve"
+  },
   "srf_model_MHz": {
    "typ": 123.7,
    "cond": "0 A DC, small signal; first zero crossing of Im Z",
@@ -317,12 +325,100 @@
    "loc": "Doc 1302-1 (p. 1) electrical table, row XEL4020-331ME_, Irms columns; note 6",
    "method": "table"
   },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1002,
+     0.3751
+    ],
+    [
+     0.1342,
+     0.3864
+    ],
+    [
+     0.178,
+     0.3949
+    ],
+    [
+     0.3066,
+     0.4061
+    ],
+    [
+     0.546,
+     0.4128
+    ],
+    [
+     0.9915,
+     0.4158
+    ],
+    [
+     9.212,
+     0.4129
+    ],
+    [
+     18.13,
+     0.423
+    ],
+    [
+     29.63,
+     0.4466
+    ],
+    [
+     40.56,
+     0.4801
+    ],
+    [
+     47.2,
+     0.5079
+    ],
+    [
+     53.51,
+     0.5417
+    ],
+    [
+     60.73,
+     0.5913
+    ],
+    [
+     69.71,
+     0.6678
+    ],
+    [
+     73.46,
+     0.6883
+    ],
+    [
+     76.5,
+     0.6897
+    ],
+    [
+     79.67,
+     0.672
+    ],
+    [
+     82.69,
+     0.6352
+    ],
+    [
+     85.67,
+     0.5824
+    ]
+   ],
+   "cond": "0 Adc, small signal, 25 °C; typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 1302, p. 3, \"L vs Frequency\", curve labelled 0.33 µH; axes log 0.1-1005 MHz, log 0.01-10.02 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.05% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve",
+   "note": "The plotted curve ends at 85.67 MHz, 0.5824 µH (table SRF 124 MHz)."
+  },
   "inductance_vs_frequency_model": {
    "x": "frequency_MHz",
    "y": "inductance_uH",
    "points": [
     [
-     1,
+     1.0,
      0.3397
     ],
     [
@@ -334,7 +430,7 @@
      0.3392
     ],
     [
-     2,
+     2.0,
      0.3389
     ],
     [
@@ -342,67 +438,83 @@
      0.3387
     ],
     [
-     3,
+     3.0,
      0.3385
     ],
     [
-     4,
+     4.0,
      0.3383
     ],
     [
-     5,
+     5.0,
      0.3383
     ],
     [
-     6,
+     6.0,
      0.3383
     ],
     [
-     7,
+     7.0,
      0.3384
     ],
     [
-     8,
+     8.0,
      0.3385
     ],
     [
-     9,
+     9.0,
      0.3388
     ],
     [
-     10,
+     9.62671,
+     0.3389
+    ],
+    [
+     10.0,
      0.3391
     ],
     [
-     12,
+     12.0,
      0.3398
     ],
     [
-     15,
+     15.0,
      0.3414
     ],
     [
-     20,
+     20.0,
      0.345
     ],
     [
-     25,
+     24.0466,
+     0.349
+    ],
+    [
+     25.0,
      0.35
     ],
     [
-     30,
+     30.0,
      0.3565
     ],
     [
-     40,
+     40.0,
      0.3742
     ],
     [
-     50,
+     44.8589,
+     0.3855
+    ],
+    [
+     50.0,
      0.3996
     ],
     [
-     70,
+     56.9172,
+     0.4228
+    ],
+    [
+     70.0,
      0.4829
     ]
    ],
@@ -416,35 +528,67 @@
    "y": "resistance_mohm",
    "points": [
     [
-     1000,
+     1000.0,
      29.297
     ],
     [
-     1200,
+     1200.0,
      36.554
     ],
     [
-     1500,
+     1277.36,
+     39.53
+    ],
+    [
+     1471.85,
+     47.38
+    ],
+    [
+     1500.0,
      48.559
     ],
     [
-     2000,
+     1729.05,
+     58.55
+    ],
+    [
+     2000.0,
      71.227
     ],
     [
-     2500,
+     2081.98,
+     75.23
+    ],
+    [
+     2500.0,
      96.849
     ],
     [
-     3000,
+     2600.15,
+     102.3
+    ],
+    [
+     2960.87,
+     122.8
+    ],
+    [
+     3000.0,
      125.12
     ],
     [
-     4000,
+     3433.75,
+     151.6
+    ],
+    [
+     4000.0,
      188.8
     ],
     [
-     5000,
+     4077.32,
+     194.1
+    ],
+    [
+     5000.0,
      261.03
     ]
    ],
@@ -459,7 +603,7 @@
    "y": "impedance_ohm",
    "points": [
     [
-     1,
+     1.0,
      2.1344
     ],
     [
@@ -467,11 +611,23 @@
      2.5598
     ],
     [
+     1.21417,
+     2.59
+    ],
+    [
      1.5,
      3.1975
     ],
     [
-     2,
+     1.51399,
+     3.227
+    ],
+    [
+     1.96108,
+     4.177
+    ],
+    [
+     2.0,
      4.2596
     ],
     [
@@ -479,87 +635,223 @@
      5.3212
     ],
     [
-     3,
+     2.68939,
+     5.723
+    ],
+    [
+     3.0,
      6.3827
     ],
     [
-     4,
+     3.25297,
+     6.92
+    ],
+    [
+     4.0,
      8.5058
     ],
     [
-     5,
+     4.04086,
+     8.593
+    ],
+    [
+     5.0,
      10.63
     ],
     [
-     6,
+     5.21425,
+     11.09
+    ],
+    [
+     6.0,
      12.758
     ],
     [
-     7,
+     7.0,
      14.889
     ],
     [
-     8,
+     7.09652,
+     15.09
+    ],
+    [
+     8.0,
      17.025
     ],
     [
-     9,
+     8.51856,
+     18.14
+    ],
+    [
+     9.0,
      19.167
     ],
     [
-     10,
+     10.0,
      21.316
     ],
     [
-     12,
+     10.4617,
+     22.31
+    ],
+    [
+     12.0,
      25.639
     ],
     [
-     15,
+     13.2957,
+     28.46
+    ],
+    [
+     15.0,
      32.201
     ],
     [
-     20,
+     17.5527,
+     37.87
+    ],
+    [
+     20.0,
      43.41
     ],
     [
-     25,
+     24.5339,
+     53.96
+    ],
+    [
+     25.0,
      55.075
     ],
     [
-     30,
+     29.6751,
+     66.52
+    ],
+    [
+     30.0,
      67.344
     ],
     [
-     40,
+     36.7225,
+     85.09
+    ],
+    [
+     40.0,
      94.389
     ],
     [
-     50,
+     46.3165,
+     113.8
+    ],
+    [
+     50.0,
      126.28
     ],
     [
-     70,
+     52.3138,
+     134.6
+    ],
+    [
+     59.5391,
+     163.6
+    ],
+    [
+     68.0205,
+     205.1
+    ],
+    [
+     70.0,
      216.36
     ],
     [
-     100,
+     78.0065,
+     269.6
+    ],
+    [
+     83.5364,
+     315.7
+    ],
+    [
+     89.7995,
+     380.3
+    ],
+    [
+     97.2695,
+     478.9
+    ],
+    [
+     100.0,
      521.35
     ],
     [
-     150,
+     110.283,
+     694.5
+    ],
+    [
+     115.436,
+     759.1
+    ],
+    [
+     119.9,
+     779.0
+    ],
+    [
+     119.913,
+     779.0
+    ],
+    [
+     124.563,
+     759.4
+    ],
+    [
+     129.888,
+     702.2
+    ],
+    [
+     144.49,
+     518.8
+    ],
+    [
+     150.0,
      464.77
     ],
     [
-     200,
+     154.146,
+     430.3
+    ],
+    [
+     163.199,
+     369.8
+    ],
+    [
+     172.129,
+     325.1
+    ],
+    [
+     191.48,
+     259.4
+    ],
+    [
+     200.0,
      239.05
     ],
     [
-     300,
+     211.393,
+     217.0
+    ],
+    [
+     232.489,
+     186.8
+    ],
+    [
+     253.753,
+     165.1
+    ],
+    [
+     300.0,
      134.54
     ]
    ],
-   "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range",
+   "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range; points so that straight lines between them stay within 2 % of the model",
    "src": "spice",
    "loc": "Document 267 table row XEL4020-331: R1 55.0 ohm, R2 5.180E-03 ohm, C 5.20 pF, k1 1.34E-06, k2 0.20, k3 0.35, k4 1.120E-03, k5 1.0E-02; model range 1-300 MHz; evaluated with numpy",
    "method": "model"
@@ -731,10 +1023,6 @@
  ],
  "gaps": [
   {
-   "key": "inductance_vs_frequency",
-   "reason": "Doc 1302 draws no L against frequency curve that can be assigned to this value."
-  },
-  {
    "key": "core_loss_large_signal",
    "reason": "Coilcraft publishes loss against ripple current and DC bias only through its web calculator (www.coilcraft.com/coreloss), which answers automated requests with HTTP 403; no large-signal loss numbers. loss_model is the small-signal SPICE-model fit."
   },
@@ -756,6 +1044,15 @@
    ],
    "says": "inductance_vs_current, figure vs table: at the table saturation currents 15.7 A (30 %) the curve is down 26.9 % from its 0 A value. The table (isat_30pct_A) is the typical rating.",
    "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "inductance_vs_frequency",
+    "inductance_1MHz_figure_uH"
+   ],
+   "used": "the curve as drawn, not scaled; inductance_uH holds the table value",
+   "says": "inductance_vs_frequency, figure vs table: the curve labelled 0.33 µH stands at 0.416 µH at 1 MHz, +26% from the 0.33 µH of the table; the other curves of the figure lie within 25 % of theirs."
   }
  ],
  "notes": [

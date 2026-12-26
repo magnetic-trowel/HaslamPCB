@@ -184,6 +184,14 @@
    "loc": "Doc 281, p. 2, \"L vs Current\", curve labelled 1 µH; axes log 0.1-100.1 A, log 0.1-9972 µH",
    "method": "digitized",
    "uncertainty": "±2.0 % in L and ±1.1 % in current: logarithmic axes fitted to the grid lines of the labels (largest residual 0.03% of an axis); vector path; smoothed typical vendor curve"
+  },
+  "inductance_1MHz_figure_uH": {
+   "typ": 0.988,
+   "cond": "typical curve, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 281, p. 2, \"L vs Frequency\", curve labelled 1 µH; axes log 0.01-10.01 MHz, log 0.1-9969 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.05% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve"
   }
  },
  "curves": {
@@ -295,6 +303,26 @@
    "src": "ds",
    "loc": "Doc 281-1 (p. 1) electrical table, row MSS1260-102NL_, Irms columns; note 6",
    "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.01001,
+     0.988
+    ],
+    [
+     9.994,
+     0.988
+    ]
+   ],
+   "cond": "0 Adc, small signal, 25 °C; typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 281, p. 2, \"L vs Frequency\", curve labelled 1 µH; axes log 0.01-10.01 MHz, log 0.1-9969 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.05% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve",
+   "note": "The plotted curve ends at 9.994 MHz, 0.988 µH (table SRF 100 MHz)."
   }
  },
  "models": [
@@ -305,10 +333,6 @@
   }
  ],
  "gaps": [
-  {
-   "key": "inductance_vs_frequency",
-   "reason": "Doc 281 draws no L against frequency curve that can be assigned to this value."
-  },
   {
    "key": "ac_resistance_vs_frequency",
    "reason": "No SPICE model: the Document 267 row (k3 1.0 µH, R2 0.010 ohm) does not fit the table (L 1 µH, DCR 5.8 mOhm)."

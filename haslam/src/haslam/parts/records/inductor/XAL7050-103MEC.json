@@ -171,6 +171,14 @@
    "loc": "Doc 1492, p. 2, \"L vs Current\", panel labelled 10 µH; axes linear 0-12 A, 0-20 µH",
    "method": "digitized",
    "uncertainty": "±0.3 % of full scale in x and y: the drawn vector path, axes fitted to the grid lines of the labels (largest grid residual 0.00% of an axis); the vendor curve is a smoothed typical curve"
+  },
+  "inductance_1MHz_figure_uH": {
+   "typ": 10.14,
+   "cond": "typical curve, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1492, p. 2, \"L vs Frequency\", curve labelled 10 µH; axes log 0.1-100 MHz, log 1-1000 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.10% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve"
   }
  },
  "curves": {
@@ -274,6 +282,86 @@
    "src": "ds",
    "loc": "Doc 1492-1 (p. 1) electrical table, row XAL7050-103ME_, Irms columns; note 6",
    "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.09987,
+     10.16
+    ],
+    [
+     1.186,
+     10.15
+    ],
+    [
+     2.244,
+     10.38
+    ],
+    [
+     3.501,
+     10.96
+    ],
+    [
+     4.494,
+     11.7
+    ],
+    [
+     5.075,
+     12.29
+    ],
+    [
+     5.707,
+     13.11
+    ],
+    [
+     6.378,
+     14.21
+    ],
+    [
+     6.721,
+     14.9
+    ],
+    [
+     7.233,
+     16.13
+    ],
+    [
+     7.742,
+     17.61
+    ],
+    [
+     8.396,
+     20.05
+    ],
+    [
+     9.036,
+     23.03
+    ],
+    [
+     9.362,
+     23.84
+    ],
+    [
+     10.17,
+     23.02
+    ],
+    [
+     10.61,
+     23.13
+    ],
+    [
+     10.93,
+     23.5
+    ]
+   ],
+   "cond": "0 Adc, small signal, 25 °C; typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 1492, p. 2, \"L vs Frequency\", curve labelled 10 µH; axes log 0.1-100 MHz, log 1-1000 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.10% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve",
+   "note": "The plotted curve ends at 10.93 MHz, 23.5 µH (table SRF 12.1 MHz)."
   }
  },
  "models": [
@@ -284,10 +372,6 @@
   }
  ],
  "gaps": [
-  {
-   "key": "inductance_vs_frequency",
-   "reason": "Doc 1492 draws no L against frequency curve that can be assigned to this value."
-  },
   {
    "key": "ac_resistance_vs_frequency",
    "reason": "No SPICE model: Coilcraft's web address for the SPICE table of this series answers 404, and the model pages of the site refuse automated requests."

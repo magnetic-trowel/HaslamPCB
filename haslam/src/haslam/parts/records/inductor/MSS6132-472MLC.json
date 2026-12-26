@@ -221,6 +221,14 @@
    "method": "digitized",
    "uncertainty": "±1.3 % in L and ±1.1 % in current: logarithmic axes fitted to the grid lines of the labels (largest residual 0.04% of an axis); vector path; smoothed typical vendor curve"
   },
+  "inductance_1MHz_figure_uH": {
+   "typ": 5.5,
+   "cond": "typical curve, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 641, p. 2, \"L vs Frequency\", curve labelled 4.7 µH; axes log 0.01-10.01 MHz, log 1-1007 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.07% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve"
+  },
   "srf_model_MHz": {
    "typ": 64.16,
    "cond": "0 A DC, small signal; first zero crossing of Im Z",
@@ -379,6 +387,26 @@
    "loc": "Doc 641-1 (p. 1) electrical table, row MSS6132-472ML_, Irms columns; note 5",
    "method": "table"
   },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.01002,
+     5.5
+    ],
+    [
+     9.995,
+     5.5
+    ]
+   ],
+   "cond": "0 Adc, small signal, 25 °C; typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 641, p. 2, \"L vs Frequency\", curve labelled 4.7 µH; axes log 0.01-10.01 MHz, log 1-1007 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.07% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve",
+   "note": "The plotted curve ends at 9.995 MHz, 5.5 µH (table SRF 65 MHz)."
+  },
   "inductance_vs_frequency_model": {
    "x": "frequency_MHz",
    "y": "inductance_uH",
@@ -420,7 +448,11 @@
      4.522
     ],
     [
-     1,
+     0.945269,
+     4.508
+    ],
+    [
+     1.0,
      4.503
     ],
     [
@@ -432,7 +464,7 @@
      4.468
     ],
     [
-     2,
+     2.0,
      4.443
     ],
     [
@@ -440,59 +472,79 @@
      4.425
     ],
     [
-     3,
+     3.0,
      4.41
     ],
     [
-     4,
+     3.2504,
+     4.404
+    ],
+    [
+     4.0,
      4.389
     ],
     [
-     5,
+     5.0,
      4.376
     ],
     [
-     6,
+     6.0,
      4.368
     ],
     [
-     7,
+     7.0,
      4.365
     ],
     [
-     8,
+     8.0,
      4.365
     ],
     [
-     9,
+     9.0,
      4.369
     ],
     [
-     10,
+     10.0,
      4.376
     ],
     [
-     12,
+     12.0,
      4.399
     ],
     [
-     15,
+     12.2531,
+     4.403
+    ],
+    [
+     15.0,
      4.456
     ],
     [
-     20,
+     18.201,
+     4.544
+    ],
+    [
+     20.0,
      4.607
     ],
     [
-     25,
+     24.8595,
+     4.828
+    ],
+    [
+     25.0,
      4.836
     ],
     [
-     30,
+     30.0,
      5.16
     ],
     [
-     40,
+     32.1061,
+     5.33
+    ],
+    [
+     40.0,
      6.203
     ]
    ],
@@ -506,71 +558,143 @@
    "y": "resistance_mohm",
    "points": [
     [
-     100,
+     100.0,
      117.69
     ],
     [
-     150,
+     125.817,
+     134.4
+    ],
+    [
+     150.0,
      151.02
     ],
     [
-     200,
+     159.96,
+     158.1
+    ],
+    [
+     200.0,
      187.92
     ],
     [
-     300,
+     206.579,
+     193.0
+    ],
+    [
+     273.838,
+     248.3
+    ],
+    [
+     300.0,
      271.23
     ],
     [
-     400,
+     321.932,
+     291.0
+    ],
+    [
+     383.444,
+     349.4
+    ],
+    [
+     400.0,
      365.7
     ],
     [
-     500,
+     467.564,
+     435.2
+    ],
+    [
+     500.0,
      470.01
     ],
     [
-     600,
+     586.741,
+     567.7
+    ],
+    [
+     600.0,
      583.19
     ],
     [
-     700,
+     700.0,
      704.48
     ],
     [
-     800,
+     773.726,
+     798.8
+    ],
+    [
+     800.0,
      833.32
     ],
     [
-     1000,
+     911.993,
+     986.0
+    ],
+    [
+     1000.0,
      1111.8
     ],
     [
-     1200,
+     1103.39,
+     1266.0
+    ],
+    [
+     1200.0,
      1415.5
     ],
     [
-     1500,
+     1388.26,
+     1723.0
+    ],
+    [
+     1500.0,
      1914.0
     ],
     [
-     2000,
+     1585.89,
+     2065.0
+    ],
+    [
+     1845.06,
+     2545.0
+    ],
+    [
+     2000.0,
      2846.1
     ],
     [
-     2500,
+     2203.34,
+     3258.0
+    ],
+    [
+     2500.0,
      3890.8
     ],
     [
-     3000,
+     2721.99,
+     4388.0
+    ],
+    [
+     3000.0,
      5036.7
     ],
     [
-     4000,
+     3533.68,
+     6362.0
+    ],
+    [
+     4000.0,
      7602.1
     ],
     [
-     5000,
+     4143.48,
+     7998.0
+    ],
+    [
+     5000.0,
      10501.0
     ]
    ],
@@ -589,24 +713,52 @@
      2.9554
     ],
     [
+     0.121915,
+     3.59
+    ],
+    [
      0.15,
      4.3998
+    ],
+    [
+     0.1528,
+     4.48
+    ],
+    [
+     0.199618,
+     5.824
     ],
     [
      0.2,
      5.8353
     ],
     [
+     0.275609,
+     7.994
+    ],
+    [
      0.3,
      8.6876
+    ],
+    [
+     0.336009,
+     9.71
     ],
     [
      0.4,
      11.522
     ],
     [
+     0.42113,
+     12.12
+    ],
+    [
      0.5,
      14.343
+    ],
+    [
+     0.550166,
+     15.75
     ],
     [
      0.6,
@@ -617,12 +769,24 @@
      19.954
     ],
     [
+     0.759604,
+     21.62
+    ],
+    [
      0.8,
      22.747
     ],
     [
-     1,
+     0.921814,
+     26.14
+    ],
+    [
+     1.0,
      28.315
+    ],
+    [
+     1.15534,
+     32.63
     ],
     [
      1.2,
@@ -633,83 +797,203 @@
      42.154
     ],
     [
-     2,
+     1.5024,
+     42.22
+    ],
+    [
+     2.0,
      55.91
+    ],
+    [
+     2.07433,
+     57.95
     ],
     [
      2.5,
      69.615
     ],
     [
-     3,
+     2.51729,
+     70.09
+    ],
+    [
+     3.0,
      83.284
     ],
     [
-     4,
+     3.14049,
+     87.12
+    ],
+    [
+     4.0,
      110.58
     ],
     [
-     5,
+     4.06511,
+     112.4
+    ],
+    [
+     5.0,
      137.87
     ],
     [
-     6,
+     5.51012,
+     151.8
+    ],
+    [
+     6.0,
      165.24
     ],
     [
-     7,
+     6.59497,
+     181.6
+    ],
+    [
+     7.0,
      192.73
     ],
     [
-     8,
+     8.0,
      220.41
     ],
     [
-     9,
+     8.0774,
+     222.6
+    ],
+    [
+     9.0,
      248.33
     ],
     [
-     10,
+     10.0,
      276.54
     ],
     [
-     12,
+     10.1704,
+     281.4
+    ],
+    [
+     12.0,
      334.02
     ],
     [
-     15,
+     13.2867,
+     371.9
+    ],
+    [
+     15.0,
      423.71
     ],
     [
-     20,
+     18.0096,
+     519.3
+    ],
+    [
+     20.0,
      586.39
     ],
     [
-     25,
+     21.3576,
+     634.3
+    ],
+    [
+     25.0,
      773.46
     ],
     [
-     30,
+     25.5626,
+     796.5
+    ],
+    [
+     30.0,
      997.5
     ],
     [
-     40,
+     30.8788,
+     1042.0
+    ],
+    [
+     34.0164,
+     1217.0
+    ],
+    [
+     37.6459,
+     1459.0
+    ],
+    [
+     40.0,
      1645.4
     ],
     [
-     50,
+     41.6626,
+     1795.0
+    ],
+    [
+     46.3209,
+     2323.0
+    ],
+    [
+     48.7295,
+     2679.0
+    ],
+    [
+     50.0,
      2898.1
     ],
     [
-     70,
+     51.5001,
+     3188.0
+    ],
+    [
+     54.6796,
+     3933.0
+    ],
+    [
+     60.2356,
+     5569.0
+    ],
+    [
+     62.4977,
+     6095.0
+    ],
+    [
+     64.58,
+     6274.0
+    ],
+    [
+     66.6627,
+     6106.0
+    ],
+    [
+     68.8481,
+     5662.0
+    ],
+    [
+     70.0,
      5376.8
     ],
     [
-     100,
+     74.8025,
+     4220.0
+    ],
+    [
+     78.692,
+     3504.0
+    ],
+    [
+     85.4977,
+     2672.0
+    ],
+    [
+     92.8921,
+     2124.0
+    ],
+    [
+     100.0,
      1780.8
     ]
    ],
-   "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range",
+   "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range; points so that straight lines between them stay within 2 % of the model",
    "src": "spice",
    "loc": "Document 267 table row MSS6132-472: R1 25 ohm, R2 0.056 ohm, C 1.48 pF, k1 9.00E-05, k2 0.830, k3 4.7, k4 0.084, k5 9.82E-06; model range 0.1-100 MHz; evaluated with numpy",
    "method": "model"
@@ -907,10 +1191,6 @@
   {
    "key": "dcr_typical",
    "reason": "Doc 641 gives only the maximum DCR."
-  },
-  {
-   "key": "inductance_vs_frequency",
-   "reason": "Doc 641 draws no L against frequency curve that can be assigned to this value."
   },
   {
    "key": "core_loss_large_signal",
