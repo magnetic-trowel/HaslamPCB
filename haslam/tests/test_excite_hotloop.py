@@ -487,8 +487,8 @@ def test_l_loop_is_an_inductance_through_a_cap_resonance(tmp, monkeypatch):
     assert abs(_cell(_ev("closed", tmp))["global"]["L_loop_nH"] - 3.547) < 0.01
     build = M.build
 
-    def with_cap(b, brief):
-        bd = build(b, brief)
+    def with_cap(b, brief, intent=None):
+        bd = build(b, brief, intent)
         bd.circuit.z("Cx", "GND", "VIN", M._rlc(0.005, 0.3e-9, 150e-9), pa="U1.4", pb="U1.3", kind="C")
         return bd
     monkeypatch.setattr(M, "build", with_cap)
