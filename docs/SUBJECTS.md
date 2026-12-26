@@ -3338,7 +3338,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - L4 EVM extraction oracle: [ideas/original/learning-and-data](ideas/original/learning-and-data.md)
 - L5 git-history repair pairs: [ideas/original/learning-and-data](ideas/original/learning-and-data.md)
 - L6 fab-query memory: [ideas/original/learning-and-data](ideas/original/learning-and-data.md)
-- L_c: [physics/place-terms#1-one-currency](topics/physics/place-terms.md#1-one-currency)
+- L_c: [physics/place-terms#3-decoupling-b](topics/physics/place-terms.md#3-decoupling-b)
 - L_eff: [physics/copper-shape-synthesis#one-operator-three-physics](topics/physics/copper-shape-synthesis.md#one-operator-three-physics)
 - L_est: [rules/checkers-power#constraint-schema-example](topics/rules/checkers-power.md#constraint-schema-example); [ideas/original/priority-agents-and-negotiation#n7-hot-loop-micro-placer-minimizing-estimated-nanohenries--new](ideas/original/priority-agents-and-negotiation.md#n7-hot-loop-micro-placer-minimizing-estimated-nanohenries--new)
 - L_G bound: [rules/power/gate-drive-bootstrap](topics/rules/power/gate-drive-bootstrap.md)

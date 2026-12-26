@@ -759,7 +759,8 @@ def _unowned(s):
 def _decap(ctx, s, Struct, pool):
     """A decap spec's structures. pairing 'pin' (and briefs without a pairing): one
     structure per power-pin cluster, its paired capacitors and the spec's other owned ones
-    in parallel; 'nearest_pin': one structure per owned capacitor, charged its loop to the
+    in parallel, and with several under pairing 'pin' one per capacitor beside it, which then
+    carries the price (_each_cap); 'nearest_pin': one structure per owned capacitor, charged its loop to the
     nearest of the IC's pin clusters at the current poses. Unowned capacitors (caps_p <
     0.5) go to `pool`, the nearest-load decaps."""
     side = _decap_side(ctx, s)
@@ -839,12 +840,36 @@ def _decap(ctx, s, Struct, pool):
             pair = _loop_comp(ctx, [tp, ra, ca, tg, cb, rb], False, 'decap')
             comps.append(DecapPairLoop(comps[a], comps[b], pair))
             labels.append(f'{la}|{lb}')
+        a = cluster_alloc(ks)
+        each = [] if s.get('pairing') != 'pin' or len(use) < 2 else \
+            _each_cap(ctx, s, Struct, use, comps, weights, a, per_pin, sid, dict(
+                rail=rail, pins=[P.pad_num[k] for k in ks], pairing='each', pour_pairs=[f'{x}/{y}' for x, y, _ in pairs],
+                function=s.get('function')))
+        out.extend(each)
+        # with a structure per capacitor the network keeps its value (the routed check reads its budget) and prices
+        # nothing: it is never above its lowest loop, so capacitors within their own budgets put it within its own
         out.append(Struct(id=sid + (f'#{gi}' if len(groups) > 1 else ''),
-                          kind='decap', conf=ctx.conf(s) * max(weights), alloc=cluster_alloc(ks), comps=comps,
+                          kind='decap', conf=0.0 if each else ctx.conf(s) * max(weights), alloc=a, comps=comps,
                           reduce='loopnet', labels=labels,
                           info=dict(rail=rail, pins=[P.pad_num[k] for k in ks], pairing=s.get('pairing') or 'pin',
                                     pour_pairs=[f'{x}/{y}' for x, y, _ in pairs],
                                     ownership=max(weights), function=s.get('function'), _careful=per_pin)))
+    return out
+
+
+def _each_cap(ctx, s, Struct, use, comps, weights, a, per_pin, sid, info):
+    """One structure per capacitor of a power pin with several, each its own loop to the pin against the budget of its
+    own band (priors.decap_band_budget). As one parallel network the nearest capacitor takes the current and the others
+    have no pull at all (a 10 nF capacitor 13.7 mm from VDDA behind a 1 uF one beside it), although each serves the band the
+    others cannot: the smallest up to the package's handover, a larger one up to where the next smaller takes over."""
+    parts = ctx.bv.parts
+    farads = [_cap_farads(parts[i]) for i, _, _ in use]
+    out = []
+    for (i, _, _), lp, w, c in zip(use, comps, weights, farads):
+        smaller = [x for x in farads if x and c and x < 0.99 * c]
+        b = PR.decap_band_budget(a, sum(x for x in smaller if x > 0.99 * max(smaller))) if smaller and per_pin else a
+        out.append(Struct(id=f'{sid}|{parts[i].ref}', kind='decap', conf=ctx.conf(s) * w, alloc=b, comps=[lp],
+                          reduce='single', labels=[parts[i].ref], info=dict(info, ownership=w, _careful=per_pin)))
     return out
 
 
