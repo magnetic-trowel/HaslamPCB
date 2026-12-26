@@ -1232,15 +1232,14 @@ class Problem:
         self.margin = 0.0
 
     def relax_bodies(self):
-        """Footprints without a courtyard keep only their pads (plus the courtyard excess) as
-        occupancy: KiCad does not check bodies, and on a full board a body standing above
-        others (a display on headers) must be allowed to. Surface-mount parts keep their body:
-        it sits on the board. Returns the parts relaxed."""
+        """Relax only unmodelled occupancy. A through-hole part with a body
+        can obstruct assembly just as a surface mount part can. Assume no
+        clearance underneath it without explicit height information."""
         out = []
         g = self.g
         fixed_relaxed = False
         for p in self.parts:
-            if p.has_courtyard or getattr(p, "relaxed", False):
+            if p.has_courtyard or getattr(p, "relaxed", False) or (p.fp.pads and p.fp.body):
                 continue
             if p.fp.pads and all(pd.kind in ("smd", "connect") for pd in p.fp.pads):
                 continue                 # a surface-mount body sits on the board: nothing goes under it

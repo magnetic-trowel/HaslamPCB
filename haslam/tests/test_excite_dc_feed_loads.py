@@ -299,3 +299,11 @@ def test_a_stated_current_on_a_capacitor_is_a_port():
     assert any("C4 (capacitor) is a load by the facts" in n for n in pl.notes)
     # the input capacitor, a part of the cell, is a port only when the facts say so too
     assert not [ld for ld in pl.loads if ld["ref"] == "C1"]
+
+
+def test_grounded_load_uses_resistance_and_explicit_current_takes_priority():
+    parts = _buck()+[R("R9","33","+3V3","GND")]
+    for facts,amps in [({},.1),({"R9":{"I_A":.02}},.02)]:
+        pl,P,srcs = _plan(parts,{"nets":{"+3V3":{"V_V":3.3}},"parts":facts})
+        assert _param(pl,"dc:R9@+3V3").typ == pytest.approx(amps)
+        assert _balanced(pl,P,srcs)["R9.1"] == pytest.approx(-amps)

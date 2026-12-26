@@ -27,6 +27,8 @@ import re
 from dataclasses import dataclass, field
 
 from haslam.circuit import values as V
+from haslam.circuit.roles import normally_open
+from .dc import GND_FN, ground_terminals
 
 from .circuit import Circuit
 
@@ -88,7 +90,6 @@ DIE_C = {"logic": 1e-9, "memory": 5e-9, "mcu": 5e-9, "fpga": 50e-9, "opamp": 20e
 R_DRIVER = 40.0                 # CMOS output, ohm
 C_PIN = 5e-12                   # input pin capacitance
 R_ANALOG_IN = 10e6
-GND_FN = re.compile(r"^(A|D|P|S)?(GND|VSS|VEE|EP|EPAD|PAD|THERMAL|SGND|PGND|AGND|DGND|GNDA|GNDD|0V|COM)\d*([_-].*)?$")
 SUP_FN = re.compile(r"^(A|D|P)?(VDD|VCC|VIN|VBAT|VBUS|VS|VDDIO|VDDA|AVDD|DVDD|PVDD|VCCA|VCCIO|VDD\d|VCC\d|V\+|PVIN|VM)\w*$")
 SW_FN = re.compile(r"^(SW|LX|PH|PHASE|SWN?\d?)$")
 # a part the brief left unclassified, or called a jumper, that is a connector by its value or footprint:
@@ -170,6 +171,14 @@ def inductor_dcr(L, text, side=None, side_basis=""):
         R = float(m.group(1)) * {"m": 1e-3, "u": 1e-6, "µ": 1e-6}.get((m.group(2) or "").lower(), 1.0)
         if R > 0:
             return dict(DCR=R, lo=R, hi=R, source="board", basis=f"DCR in its value or fields ('{m.group(0)}')")
+    from .beliefs import lookup
+    model = lookup(text or "")
+    if "DCR_ohm" in model:
+        typ,lo,hi,src = model["DCR_ohm"]
+        return dict(DCR=typ,lo=lo,hi=model.get("DCR_max_ohm",(hi,))[0],source="part_table",basis=src)
+    if "DCR_max_ohm" in model:
+        maximum,_,_,src = model["DCR_max_ohm"]
+        return dict(DCR=maximum,lo=maximum,hi=maximum,source="part_table",basis="Worst-case DCR only. "+src)
     k_lo, k, k_hi = DCR_K
     if side:
         return dict(DCR=k * L / side ** 2, lo=k_lo * L / side ** 2, hi=k_hi * L / side ** 2, source="prior",
@@ -232,6 +241,7 @@ class Board:
     #                                                switches, its loop's parts, hot-side caps, inductor, snubbers)
     inductors: dict = field(default_factory=dict)  # ref -> its winding's DC resistance (inductor_dcr's dict: DCR, lo,
     #                                                hi, source, basis, L), the circuit's R of the part
+    switch_returns: dict = field(default_factory=dict)  # (controller, SW net) -> (ground net, emitter node, pins)
 
 
 R_SHUNT, L_SHUNT = 0.02, 5e-9   # a jumper shunt on a 2.54 mm header: contact resistance, its loop over the pins
@@ -319,6 +329,17 @@ def build(board, brief=None):
             bd.pin_fn[tok] = p.fn or ""
             bd.pads_of.setdefault(p.net, []).append(tok)
         in_cell = uuid_of.get(ref) in cell_parts
+        st = cell_parts.get(uuid_of.get(ref), {})
+        if (st.get("class") == "boost" and st.get("controller") == uuid_of.get(ref)
+                and st.get("integrated_switches") is not False and st.get("sw")):
+            from haslam.circuit.roles import switch_emitter
+            gnd = st.get("gnd") or bd.ground
+            pins_e = sorted({p.number for p in pins if p.net == gnd and switch_emitter(p.fn)})
+            if pins_e and any(p.net == st["sw"] for p in pins):
+                bd.switch_returns[ref, st["sw"]] = (gnd, f"{ref}:emitter", pins_e)
+        if kind == "jumper" and (sub == "normally_open" or normally_open(part)):
+            bd.assumptions.append(f"{ref}: normally open jumper, no bridge fitted")
+            continue
         link = header_link(bd, kind, pins)
         if link:
             # a 2-pin header between two rails of one voltage, no ground pin: a jumper (duanestorey's J10, 12V_OUT ->
@@ -529,6 +550,10 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
     elif kind == "inductor" and len(tw) == 2:
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
         L, how = inductance_of(part.value, text)
+        from .beliefs import lookup
+        model = lookup(text)
+        if "L_H" in model and how!="value":
+            L,how = model["L_H"][0],"part_table"
         if L is None:
             # a part number for a value with no "R" code (XAL4020-222MEC) reads as nothing: the stand-in sets the
             # cell's ripple and so its peak current and AC losses, and was assumed without a word
@@ -540,6 +565,8 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         side, sbasis = (getattr(bd, "_sides", None) or {}).get(ref) or body_side(part.lib_id)
         d = inductor_dcr(L, text, side, sbasis)
         bd.inductors[ref] = dict(d, L=L)
+        if d["source"]=="part_table":
+            bd.assumptions.append(f"{ref}: winding {d['DCR']:.6g} ohm from {d['basis']}")
         if d["source"] == "prior":
             bd.assumptions.append(f"{ref}: winding {d['DCR'] * 1e3:.3g} mOhm ({d['lo'] * 1e3:.3g} .. {d['hi'] * 1e3:.3g}): "
                                   f"{d['basis']}")
@@ -623,7 +650,16 @@ def _ic(bd, ref, part, pins, sub, role):
     c = bd.circuit
     g = f"{ref}:gnd"
     nodes = {"g": g}
-    gpins = [p for p in pins if p.net in bd.grounds or GND_FN.match(p.fn or "")]
+    emitters = []
+    for (ctrl, _), (net, node, numbers) in bd.switch_returns.items():
+        if ctrl == ref:
+            for n in numbers:
+                c.z(f"{ref}.{n}:pkg", net, node, _rl(PKG_R, PKG_L), f"{ref}.{n}", None, "pkg")
+            emitters.extend(numbers)
+    # Keep explicit reference pins on floating supplies as candidates, but
+    # never turn a grounded input into a parallel low-impedance package lead.
+    gpins = ground_terminals((p, p.ptype, p.fn) for p in pins if p.number not in emitters and
+                             (p.net in bd.grounds or GND_FN.match(p.fn or "")))
     if not gpins:
         bd.assumptions.append(f"{ref}: no ground pin found; its signal pins reference the board ground")
         g = bd.ground
@@ -632,11 +668,15 @@ def _ic(bd, ref, part, pins, sub, role):
         c.z(f"{ref}.{p.number}:pkg", p.net, g, _rl(PKG_R, PKG_L), f"{ref}.{p.number}", None, "pkg")
     dc = DIE_C.get(sub, DIE_C[""])
     for p in pins:
-        if p in gpins:
+        if p in gpins or p.number in emitters:
             continue
         t = f"{ref}.{p.number}"
         fn = p.fn or ""
-        if p.net in bd.rails and (p.ptype in ("power_in", "") or SUP_FN.match(fn)) and not SW_FN.match(fn):
+        if (ref, p.net) in bd.switch_returns:
+            # The off-state switch capacitance closes at its emitter, not logic ground.
+            emitter = bd.switch_returns[ref, p.net][1]
+            c.z(f"{t}:sw", p.net, emitter, _rlc(1.0, PKG_L, 200e-12), t, None, "sw_off")
+        elif p.net in bd.rails and (p.ptype in ("power_in", "") or SUP_FN.match(fn)) and not SW_FN.match(fn):
             v = f"{ref}:{p.net}"
             if v not in nodes.values():
                 nodes[p.net] = v
@@ -655,8 +695,8 @@ def _ic(bd, ref, part, pins, sub, role):
 
 
 def _switch_fet(bd, ref, pins):
-    """A discrete switch in a commutation cell: its drain-source path conducts (the source of the cell
-    is placed across it by haslam.excite.sources)."""
+    """Discrete switch parasitics. haslam.excite.sources adds the driven
+    channel and, for a proven synchronous pair, its conducting partner."""
     c = bd.circuit
     by = {}
     for p in pins:

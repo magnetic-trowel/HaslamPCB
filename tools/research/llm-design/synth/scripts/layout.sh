@@ -22,6 +22,7 @@
 #   HASLAM_EVAL=0         DRC and the gates but no physics evaluation (size_search.py and pipeline.py's layout stage)
 #   HASLAM_LAYOUT_SET, HASLAM_POWER_COPPER(_ARGS), HASLAM_FINISH_BOARD, HASLAM_SILK_REF/_VALUE, HASLAM_REVIEW,
 #   HASLAM_CELL_PITCH, HASLAM_LAYOUT_FREEZE: see the stage they belong to below.
+#   HASLAM_LAYOUT_WARM=0  skip the shared placement kernel warm-up before frozen layout attempts
 # KiCad comes from $HASLAM_HOME/env.sh (HASLAM_KICAD_WRAP, or HASLAM_KICAD_PYTHON/HASLAM_KICAD_CLI for a native KiCad).
 # The run executes a frozen copy of its code (OUTDIR/frozen: this script, the scripts it calls, restart.py and
 # haslam/src), so editing the checkout while a run is going cannot change it: bash reads a script by byte offset as
@@ -35,6 +36,8 @@ if [ -z "${HASLAM_LAYOUT_FROZEN:-}" ] && [ "${HASLAM_LAYOUT_FREEZE:-1}" = 1 ]; t
   FZ=$(realpath -m "$2")/frozen
   rm -rf "$FZ" && mkdir -p "$FZ/haslam" "$FZ/tools/haslamres" "$FZ/tools/research/llm-design/synth"
   tar -C "$REPO/haslam" --exclude=__pycache__ -cf - src | tar -C "$FZ/haslam" -xf -
+  python3 "$FZ/haslam/src/haslam/place/warm.py" --stamp-snapshot "$FZ" || echo "[layout] using archive timestamps" >&2
+  cp -r "$REPO/tools/research/power" "$FZ/tools/research/"
   cp "$REPO/tools/haslamres/restart.py" "$FZ/tools/haslamres/"
   cp -r "$(dirname "$(realpath "$0")")" "$FZ/tools/research/llm-design/synth/scripts"
   rm -rf "$FZ/tools/research/llm-design/synth/scripts/__pycache__"
@@ -89,7 +92,9 @@ T=${HASLAM_TIME:-$(python3 -c "import math; print(int(8000 * math.sqrt(max($NFP,
 # shows where it is and what each stage cost (FRICTION.md #33)
 T0=$(date +%s); : > "$OUTD/eval/timing.tsv"
 stage() { local n=$(( $(date +%s) - T0 )); echo "[layout] +${n}s $1"; printf '%s\t%s\n' "$1" "$n" >> "$OUTD/eval/timing.tsv"; }
-echo "[layout] $STEM, $NFP footprints, seed $SEED; place-and-route budget ${T} s of counted work (restart.py, 4 attempts in parallel) -> $OUT"
+PARALLEL=${HASLAM_LAYOUT_PARALLEL:-4}
+[[ $PARALLEL =~ ^[1-9][0-9]*$ ]] || fail 1 "HASLAM_LAYOUT_PARALLEL must be a positive integer"
+echo "[layout] $STEM, $NFP footprints, seed $SEED; place-and-route budget ${T} s of counted work (restart.py, $PARALLEL attempts in parallel) -> $OUT"
 E="env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 OMP_NUM_THREADS=1 HASLAM_BRIDGE_FREEROUTING=$FORK PYTHONPATH=$SRC/haslam/src NUMBA_CACHE_DIR=$OUTD/numba $PY"
 # HASLAM_LAYOUT_SET="k=v k=v": settings for every haslam command this script runs (e.g. bridge.neckdown=1 for a recipe
 # variant), so a variant needs no edit of this script: checked once by haslam.settings and exported as HASLAM_SET, which
@@ -99,6 +104,16 @@ E="env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 OMP_NUM_THREADS=1 HA
 if [ -n "${HASLAM_LAYOUT_SET:-}" ]; then
   # shellcheck disable=SC2086 # one KEY=VALUE per word
   HASLAM_SET=$(PYTHONPATH=$SRC/haslam/src "$PY" -m haslam.settings $HASLAM_LAYOUT_SET) || fail 1 "layout: HASLAM_LAYOUT_SET: see above"
+  export HASLAM_SET
+fi
+# Discover once for the whole restart portfolio. Every policy sees the same candidates.
+dispatch() { PYTHONPATH="$SRC/haslam/src" "$PY" -m haslam.stage.dispatch "$1" "$IN" "$OUTD" "${@:2}"; }
+if [ "${EVAL_ONLY:-0}" != 1 ] && [ "${HASLAM_STAGE_DELIVERY:-0}" != 1 ]; then
+  stage modules
+  HASLAM_POWER_MODULES=$(dispatch prepare) || fail 1 "module dispatch failed (see eval/modules.json)"
+fi
+if [ -n "${HASLAM_POWER_MODULES:-}" ]; then
+  HASLAM_SET=$(PYTHONPATH="$SRC/haslam/src" "$PY" -c 'import json,sys; from haslam.settings import use; print(json.dumps(use(["stages.stage_modules="+sys.argv[1]])))' "$HASLAM_POWER_MODULES") || fail 1 "layout: invalid converter module setting"
   export HASLAM_SET
 fi
 python3 -c 'import json, sys; print(json.dumps(dict(HASLAM_LAYOUT_SET=sys.argv[1], HASLAM_SET=json.loads(sys.argv[2] or "{}")), indent=1))' \
@@ -115,13 +130,30 @@ if [ "${EVAL_ONLY:-0}" != 1 ]; then
 # each Freerouting run's log and result file (with its settings snapshot) for layout_settings.py: restart.py points
 # this at each attempt's own folder, so this one catches the rest (open-alt phase, resumes); logging only
 export HASLAM_FR_RAW_DIR=$OUTD/work/fr-raw
+if [ "${HASLAM_STAGE_DELIVERY:-0}" = 1 ]; then
+  # The population service has already routed a board and bound the selected offers.
+  # Every downstream operation, including both module checks, still runs.
+  stage population_delivery
+  [ -s "$OUT" ] && [ -s "$OUTD/eval/modules.json" ] && [ -s "$OUTD/work/restarts/report.json" ] \
+    || fail 1 "layout: missing population delivery evidence"
+else
+if [ -n "${HASLAM_LAYOUT_FROZEN:-}" ] && [ "${HASLAM_LAYOUT_WARM:-1}" = 1 ]; then
+  # Cold compilation in each parallel attempt can exhaust the time reserved
+  # for DRC. Warm the frozen code once, with its cost visible in timing.tsv.
+  stage placement_kernels
+  if ! env PYTHONPATH="$SRC/haslam/src" PYTHONHASHSEED=0 HASLAM_WORKERS=1 OMP_NUM_THREADS=1 \
+      "$PY" -m haslam.place.warm "$HOME/.cache/haslampcb-placement" "$OUTD/numba" \
+      >"$OUTD/eval/placement-kernels.log" 2>&1; then
+    echo "[layout] kernel warm-up unavailable, using local compilation (see eval/placement-kernels.log)" >&2
+  fi
+fi
 stage place_route
 rc=0
 # --rank-score: attempts of equal KiCad rank go to the routed physics (worst rail mOhm, then the hot-loop quote);
 # plx sprint-quality, 80 boards: worst rail -10.3 mOhm, physics_total -0.16, routing unchanged, CPU +12 %; that arm
 # also let running attempts finish after the first clean board (--rank-wait), so there is something to rank
 (cd "$OUTD/work" && env HASLAM_BUDGET=work "$PY" "$SRC/tools/haslamres/restart.py" --input "$INP" --output "$OUT" \
-  --time "$T" --seed "$SEED" --parallel 4 --first-s 300 --scale-first --slack 1.15 --resume 0.5 --check-placement \
+  --time "$T" --seed "$SEED" --parallel "$PARALLEL" --first-s 300 --scale-first --slack 1.15 --resume 0.5 --check-placement --absolute-drc \
   --rank-score "$E -m haslam.excite.rankscore @BOARD@ --score-out @OUT@" --rank-wait \
   --final "$E -m haslam.route.cli lastmile @IN@ @BEST@ @OUT@ --seed @SEED@ --time @TIME@" \
   --alt "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0; fi" \
@@ -129,11 +161,19 @@ rc=0
   -- "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0 --no-modules; fi") || rc=$?
 [ -s "$OUT" ] || fail 1 "layout: restart.py exit $rc wrote no board (see $OUTD/work/restarts/)"
 [ "$rc" = 0 ] || echo "layout.sh: restart.py exit $rc, but it wrote a board: scoring it" >&2
+fi
 # the board as scored: the input's rules beside it, not what a method left there
 for e in kicad_pro kicad_dru; do if [ -f "${IN%.kicad_pcb}.$e" ]; then cp "${IN%.kicad_pcb}.$e" "$OUTD/$STEM.$e"; fi; done
 stage settings
 # which Freerouting settings each stage actually ran with (eval/settings.json, .txt)
 python3 "$SCRIPTS/layout_settings.py" "$OUTD" > "$OUTD/eval/settings.txt" 2>&1 || true
+if [ "${EVAL_ONLY:-0}" != 1 ] && [ "${HASLAM_STAGE_DELIVERY:-0}" != 1 ] && grep -q '(name "haslam-pst:' "$OUT"; then
+  stage host_close
+  # Temporary routing guards have left. Only KiCad-confirmed improvements
+  # to open nets with unchanged held copper can replace the routed board.
+  $E -m haslam.route.host_close "$OUT" "$OUTD/eval/host_close.json" > "$OUTD/eval/host_close.log" 2>&1 \
+    || echo "host_close skipped after failure (see eval/host_close.log)" >&2
+fi
 # widen power copper into the space the routing left (haslam.route.power_copper, DRC-gated): Freerouting necks whole
 # power nets to the board minimum (start_necked, FRICTION.md #59); on obd-solar this took VBAT's 0.127 mm length
 # from 179 to 104 mm with DRC unchanged. HASLAM_POWER_COPPER=0 skips it. The output keeps the board's stem so the
@@ -164,6 +204,8 @@ fi
 # unless that splits a net, and move flagged silkscreen references clear of pads, silk and the edge, else to Fab; OUT
 # is kept only when KiCad's DRC is no worse (FRICTION.md #49). HASLAM_FINISH_BOARD=0 skips it; HASLAM_SILK_REF
 # (place|fab|hide|keep) and HASLAM_SILK_VALUE (keep|fab|hide) choose the silkscreen policy.
+stage module_refine
+dispatch refine "$OUT" || fail 1 "switching host refinement failed"
 # place: haslam.board.ref_labels moves the labels first, each to a spot nearer its own part than any other
 # (finish_board.py's own search does not look at the neighbours: a label ended up beside another part), and
 # finish_board.py sends what is still flagged to Fab. If ref_labels fails, finish_board.py places them as before.
@@ -189,15 +231,31 @@ if [ "${HASLAM_FINISH_BOARD:-1}" = 1 ] && [ -f "$OUT" ]; then
     cp "$OUT" "$OUTD/work/$STEM.before_finish.kicad_pcb" && cp "$FB/$STEM.kicad_pcb" "$OUT"
   fi
 fi
+if [ "${EVAL:-1}" != 1 ]; then
+stage module_audit
+dispatch audit "$OUT" || fail 1 "module verification incomplete (see eval/modules.json for retention and study results)"
+fi
 [ "${EVAL:-1}" = 1 ] || { stage done; echo "OK $OUT (not scored: EVAL=0)" | tee "$RESULT"; exit 0; }
 fi
 [ -s "$OUT" ] || fail 1 "layout: no board at $OUT to score"
 
 # S8: KiCad on the re-opened board (a router's log is not a score), then the gates and the physics under one intent
 stage drc
-( ulimit -v 40000000; "${CLI[@]}" pcb drc --format json --severity-all --schematic-parity --refill-zones \
+# A failed retry must not inherit gate results from another layout.
+rm -f -- "$OUTD/eval/width.json" "$OUTD/eval/tombstone.json"
+: > "$OUTD/eval/drc.json"
+( ulimit -v 40000000; "${CLI[@]}" pcb drc --all-track-errors --format json --severity-all --schematic-parity --refill-zones \
     -o "$OUTD/eval/drc.json" "$OUT" ) > "$OUTD/eval/drc.log" 2>&1 || true
 [ -s "$OUTD/eval/drc.json" ] || fail 3 "eval: KiCad DRC wrote no report (see $OUTD/eval/drc.log)"
+PYTHONPATH="$SRC/haslam/src" "$PY" - "$OUTD/eval/drc.json" <<'PY' || fail 3 "eval: invalid DRC report"
+import json, sys
+from pathlib import Path
+from haslam.drc_items import TRACK_CHECK
+path = Path(sys.argv[1])
+report = json.loads(path.read_text())
+report["track_check"] = TRACK_CHECK
+path.write_text(json.dumps(report))
+PY
 stage review
 # review images of every routed board (eval/review-top.png, review-bottom.png: pads, tracks, courtyards, references,
 # pours outlined; FRICTION.md #51); HASLAM_REVIEW=0 skips them
@@ -207,14 +265,24 @@ fi
 stage gates
 # fills in the file for the width gate (routers and power_copper leave zones unfilled)
 "${KPY[@]}" "$SCRIPTS/refill.py" "$OUT" > /dev/null 2>&1 || true
+# KiCad may write project defaults while refilling. Keep declared input
+# rules byte-identical for later host certification.
+for e in kicad_pro kicad_dru; do if [ -f "${IN%.kicad_pcb}.$e" ]; then cp "${IN%.kicad_pcb}.$e" "$OUTD/$STEM.$e"; fi; done
 # small two-terminal parts with asymmetric pad copper (solid pour on one pad only: tombstoning in reflow, FRICTION.md
 # #68); pipeline.py's warnings gate and fab_outputs.py read eval/tombstone.json
 "${KPY[@]}" "$SCRIPTS/tombstone_check.py" "$OUT" --json "$OUTD/eval/tombstone.json" \
   > "$OUTD/eval/tombstone.txt" 2>&1 || true
+# Check the union of copper across the pad boundary, including host pours and through tracks.
+if [ -s "$OUTD/eval/tombstone.json" ]; then
+  PYTHONPATH="$SRC/haslam/src" "$PY" -m haslam.route.land_balance "$OUT" "$OUTD/eval/tombstone.json" \
+    >> "$OUTD/eval/tombstone.txt" 2>&1 || echo "land balance unavailable (see eval/tombstone.txt)" >&2
+fi
 # copper actually drawn vs each net's current (a net-class width is not a rule: FRICTION.md #31); needs netlist.json
 # judged by each segment's branch current (haslam venv)
+INT=${HASLAM_EVAL_INTENT:-${IN%.kicad_pcb}.haslam_intent.json}
+[ -f "$INT" ] || INT=
 if [ -f "$NL" ]; then
-  PYTHONPATH=$SRC/haslam/src "$PY" "$SCRIPTS/width_check.py" "$OUT" "$NL" \
+  PYTHONPATH=$SRC/haslam/src "$PY" "$SCRIPTS/width_check.py" "$OUT" "$NL" ${INT:+--intent "$INT"} \
     ${WI:+--injections "$WI"} --json "$OUTD/eval/width.json" > "$OUTD/eval/width.txt" 2>&1 || true
 fi
 # parts that belong on a board edge reach it and nothing stands in their mating direction (edge_check.py): KiCad's DRC
@@ -227,16 +295,22 @@ PYTHONPATH=$SRC/haslam/src "$PY" "$SCRIPTS/edge_check.py" "$OUT" ${BJ:+"$BJ"} --
   > "$OUTD/eval/edge.txt" 2>&1 || true
 [ -s "$OUTD/eval/edge.json" ] || echo '{"parts": {}, "fail": ["edge_check.py did not run (eval/edge.txt)"], "unknown": []}' \
   > "$OUTD/eval/edge.json"
+# Gather independent gate diagnostics even when opens block the module
+# study. The failed audit still stops the run before physics or delivery.
+if [ "${EVAL_ONLY:-0}" != 1 ]; then
+stage module_audit
+dispatch audit "$OUT" || fail 1 "module verification incomplete (see eval/modules.json for retention and study results)"
+fi
 export PYTHONPATH=$SRC/haslam/src
 # HASLAM_EVAL=0 skips the physics evaluation (tens of minutes): size_search.py judges each size on DRC and width
 # first and scores physics once, at the chosen size
-INT=${HASLAM_EVAL_INTENT:-${IN%.kicad_pcb}.haslam_intent.json}
-[ -f "$INT" ] || INT=
 if [ "${HASLAM_EVAL:-1}" = 1 ]; then
 stage physics
+COMPONENTS=()
+if [ -f "${IN%.kicad_pcb}.components.json" ]; then COMPONENTS=(--components "${IN%.kicad_pcb}.components.json"); fi
 # cell windows at 0.125 mm (HASLAM_CELL_PITCH): the default 0.0625 mm window of a spread-out cell needed > 8.5 GB and
 # the OOM killer ended the obd-solar evaluation; 0.125 mm took 84 s and 3 GB on the same window (FRICTION.md #52)
-"$PY" -u -W ignore -m haslam.excite.evaluate "$OUT" ${INT:+--intent "$INT"} --cell-pitch "${HASLAM_CELL_PITCH:-0.125}" \
+"$PY" -u -W ignore -m haslam.excite.evaluate "$OUT" ${INT:+--intent "$INT"} "${COMPONENTS[@]}" --cell-pitch "${HASLAM_CELL_PITCH:-0.125}" \
     -o "$OUTD/eval/excite.json" > "$OUTD/eval/excite.txt" 2> "$OUTD/eval/excite.log" \
   || fail 3 "eval: haslam.excite.evaluate exit $? ($(tail -1 "$OUTD/eval/excite.log")); board $OUT"
 "$PY" -u -W ignore -m haslam.intent status "$OUTD/eval/excite.json" ${INT:+--intent "$INT"} --detailed \
@@ -252,14 +326,17 @@ for v in errs:
     by[v["type"]] = by.get(v["type"], 0) + 1
 line = (f"drc_errors={len(errs)} unconnected={len(d.get('unconnected_items') or [])} "
         f"parity={len(d.get('schematic_parity') or [])} by_type={json.dumps(by, separators=(',', ':'))}")
-if os.path.exists(sys.argv[2]) and os.environ.get("HASLAM_EVAL", "1") == "1":
+if os.environ.get("HASLAM_EVAL", "1") == "1":
     s = json.load(open(sys.argv[2]))
+    receipt = s.get("capabilities") or {}
+    if receipt.get("schema") != "haslam.physics/1" or not receipt.get("complete") or not s.get("complete"):
+        sys.exit(f"Physics incomplete: {s.get('why_incomplete') or receipt.get('missing') or 'no evidence'}")
     st = {k: s[k] for k in ("complete", "why_incomplete", "tiers") if k in s}
     line += f" intent={json.dumps(st, separators=(',', ':'))}"
 else:
     line += " intent=not-scored(HASLAM_EVAL=0)"
 print(line)
 EOF
-) || fail 3 "eval: reports unreadable ($OUTD/eval)"
+) || fail 3 "eval: incomplete physics or unreadable reports ($OUTD/eval)"
 stage done
 echo "OK $OUT $SUMMARY" | tee "$RESULT"

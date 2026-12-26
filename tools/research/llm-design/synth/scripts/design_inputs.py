@@ -75,7 +75,10 @@ def seed_inputs(out, slug, board_json, outline):
         geo.pop(k, None)
     return dict(route=dict(circuit=digest(circuit(nl)), geometry=digest(_no_notes(geo)),
                            outline=digest([float(v) for v in outline or []]), rules=digest(_rules(out, slug)),
-                           footprints=digest(_footprints(out.parent))),
+                           footprints=digest(_footprints(out.parent)),
+                           modules=digest([file_hash(out.parent / n) for n in ("modules.json", "power.json")]
+                                          + [file_hash(out / (slug + suffix)) for suffix in
+                                             (".power.json", ".synth-power.json", ".components.json")])),
                 judge=digest([nl, load(out / "width_injections.json") or load(out.parent / "width_injections.json")]),
                 intent=file_hash(out / f"{slug}.haslam_intent.json"))
 

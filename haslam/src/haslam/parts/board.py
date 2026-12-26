@@ -38,6 +38,7 @@ from functools import lru_cache
 from math import sqrt
 from pathlib import Path
 import re
+import json
 
 from . import library
 
@@ -210,7 +211,13 @@ def _join(values):
     return lo if lo==hi else [lo,typ.pop(),hi] if len(typ)==1 else [lo,hi]
 
 
-def lookup(text,best):
+@lru_cache(maxsize=1)
+def supplements():
+    """Sourced scalar estimates pending full library review. Never override a library fact."""
+    return json.loads(ROOT.with_name("converter_supplements.json").read_text())
+
+
+def lookup(text,best,*,supplement=None):
     """{fact: (value, source)} for a board's text; `best` is the entry of table() that names the text best, or None."""
     paths,exact,word = full(text)
     out = {}
@@ -236,6 +243,9 @@ def lookup(text,best):
                           ', '.join(f'{m} {x}' for m,x,_ in have)+'. '+have[0][2])
     for k,v in (best['data'] if best else {}).items():
         out.setdefault(k,(v,best['sources'][k]))
+    if supplement:
+        for key,value in supplement["data"].items():
+            out.setdefault(key,(value,supplement["source"]))
     if 'I_out_max_A' in out:
         out.pop('I_sw_max_A',None)                      # the output rating is the tighter, published answer
     return out

@@ -248,6 +248,8 @@ def main(argv=None):
             ev = json.load(open(a.eval))
             brief = _brief(ev, a.intent)
             st = OB.evaluate(ev, a.intent, brief)
+            if (ev.get("capabilities") or {}).get("plan",{}).get("diagnostic"):
+                st.update(complete=False,why_incomplete="Diagnostic scope only")
             st["intent"] = dict(path=a.intent, source=src)
             if not a.no_advice:
                 from haslam.board.kicad_file import load
@@ -260,6 +262,8 @@ def main(argv=None):
             evs = [json.load(open(p)) for p in a.evals]
             brief = _brief(evs[0], a.intent)       # versions of one board share its parts and structures
             sts = [OB.evaluate(ev, a.intent, brief) for ev in evs]
+            from haslam.physics.coverage import comparable
+            comparable(evs)
             common = OB.common_terms(sts)          # only the terms every layout computed
             dropped = sorted({r["id"] for s in sts for r in s["terms"]} - common)
             if dropped:

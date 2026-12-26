@@ -14,6 +14,24 @@ from shapely.geometry import box  # noqa: E402
 from haslam.physics import width_check as wc  # noqa: E402
 
 
+def test_report_compares_actual_screen_limits(monkeypatch, capsys):
+    limits = wc._screen_limits(.9, 10., 279.7, .05)
+    assert limits == pytest.approx(dict(rise_c=9., j_a_mm2=251.73, drop_mv=45.))
+    assert wc._screen_limits(1., 10., 279.7)["drop_mv"] is None
+    row = dict(verdict="fail", physics_verdict="fail", ipc_verdict="pass",
+               physics_fail=["current_density"], i_max=3., j_a_mm2=252.4,
+               basis="branch", tier="declared", confidence="high", screen_limits=limits,
+               drop_mv=8., drop_load="L1", drop_allow_mv=50., hot_at={"x": 1}, hot_rise_c=8.,
+               need_max_mm=.5, min_mm=.5, short_mm=0., total_mm=1., exempt_mm=0., poured_mm=1.)
+    monkeypatch.setattr(wc, "check", lambda *a: dict(nets={"SW": row}, unresolved_inputs=[],
+                        fail=["SW"], warn=[], fail_physics=["SW"], fail_ipc=[], margin=.9,
+                        verdict="physics", rise_limit_c=10, rise_c=10, j_limit_a_mm2=279.7,
+                        basis="branch", heat_law="ipc2221"))
+    assert wc.main(["example"]) == 1
+    text = capsys.readouterr().out
+    assert "J 252.4 of 251.73" in text and "8 of 45 mV" in text and "8 of 9 C" in text
+
+
 def _pad(tok, x, y, w=2.0, h=2.0):
     return (tok, box(x - w / 2, y - h / 2, x + w / 2, y + h / 2), ["F.Cu"])
 
@@ -122,6 +140,15 @@ _RAILS = {"VIN": {"J1.1": 3.5, "F1.1": -3.5}, "VBAT": {"F1.2": 3.5, "U1.1": -3.5
 _PINS = {"J1": {"GND": ["J1.2"]}, "U1": {"GND": ["U1.3", "U1.4"]}, "J2": {"GND": ["J2.2"]}, "F1": {},
          "U9": {"GND": ["U9.2"]}, "U8": {"GND": ["U8.2"]}}
 _PLAN = {"U9.2": 0.05, "U8.2": -0.05}
+
+
+def test_unbalanced_input_cannot_supply_a_derived_return_through_a_fuse():
+    rails = {"input": {"J1.1": 3.5, "F1.1": -0.05},
+             "filtered": {"F1.2": 3.5, "U1.1": -3.5}}
+    inj, notes = wc.derive_ground("GND", rails, _PINS)
+    assert not inj
+    assert any("input: unbalanced rail" in note for note in notes)
+    assert any("filtered: no ground pin" in note for note in notes)
 
 
 def test_derive_ground_mirrors_the_rails():
@@ -285,6 +312,22 @@ def test_sheet_cache_and_load_scaling():
     assert load(1, 0, 0.07)["resistance_ohm"] == pytest.approx(0.5 * a["resistance_ohm"])
     with pytest.raises(ValueError):
         load(1, -1, 0.035)
+
+
+def test_tangent_via_roundoff_keeps_barrel():
+    from haslam.board.model import Via
+    from haslam.physics.copper_sheet import evaluate
+
+    # A nominally tangent pad missed the via by 4.4e-16 mm on a rotated buck.
+    via = Via("v", "P", 0, 0, 0.6, 0.3, ["F.Cu", "B.Cu"])
+    fills = {"F.Cu": [box(-2, -1, 1, 1)], "B.Cu": [box(-1, -1, 4, 1)]}
+
+    def loss(edge):
+        pads = [("A", box(-1, -.5, edge, .5), ["F.Cu"]), ("B", box(3, -.5, 4, .5), ["B.Cu"])]
+        return evaluate("P", [], [via], pads, fills, {"A": 1, "B": -1}, {}, 1.6,
+                        dict.fromkeys(fills, .001), electrical_only=True)["power"]
+
+    assert loss(-.3 - 4.44e-16) == pytest.approx(loss(-.3), rel=1e-6)
 
 
 def test_via_in_pad_and_multiple_loads():

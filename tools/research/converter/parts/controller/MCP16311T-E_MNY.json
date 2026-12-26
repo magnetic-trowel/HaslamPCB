@@ -1,0 +1,1205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP16311T-E/MNY",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MCP16311: 4.4-30 V input, 1 A synchronous step-down regulator with integrated NMOS high side (0.3 ohm, bootstrapped) and NMOS low side (0.17 ohm), fixed 500 kHz peak current mode, internal compensation and soft start, automatic PFM at light load (44 uA IQ), 2x3 mm TDFN-8 with exposed pad.",
+ "family": "MCP16311/2 (one data sheet DS20005255C; MCP16311 = PFM/PWM, MCP16312 = PWM only; MSOP-8 MS or 2x3 TDFN-8 MNY)",
+ "variants": [
+  {
+   "mpn": "MCP16311T-E/MNY",
+   "note": "TDFN-8 2x3 mm with 1.4 x 1.3 mm exposed pad (this record); thetaJA 52.5 C/W"
+  },
+  {
+   "mpn": "MCP16311T-E/MS",
+   "note": "MSOP-8, no exposed pad, same electrical table; thetaJA 211 C/W; JLC C627024 extended, 1777 in stock on 2026-12-18"
+  },
+  {
+   "mpn": "MCP16311-E/MS",
+   "note": "MSOP-8 in tube; JLC C107454, 0 stock on 2026-12-18"
+  },
+  {
+   "mpn": "MCP16312T-E/MNY",
+   "note": "PWM-only version (no PFM, IQ_PWM 3.8 mA typ); not on the JLC search page for MCP16311"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c84924c0d1a6d285f8d0987528b6686e.pdf?productCode=C627024",
+   "revision": "Microchip DS20005255C (Revision C, July 2019), 40 pp., LCSC distributor mirror",
+   "retrieved": "2026-12-18",
+   "sha256": "1372ef5f231632880c99dc97b07c83b235d4d4bfdd5b09d06f8d61b7943129ed",
+   "note": "LCSC mirror of the Microchip data sheet (linked from the JLC part page); ww1.microchip.com and www.microchip.com returned HTTP 403 to this client on 2026-12-18"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C510882",
+   "revision": "JLCPCB assembly parts library search \"MCP16311\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "d3722118aa92250fd3aae939b3787c5b481bb6e6a5f7d9c0ee16e50992a31d40",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "TDFN-8 2x3 mm, 0.5 mm pitch, 1.4 x 1.3 mm exposed pad (Microchip MNY, JEDEC WDFN)",
+  "body_mm": [
+   2.0,
+   3.0,
+   0.8
+  ],
+  "pins": {
+   "1": "VFB",
+   "2": "VCC (internal 5 V LDO output, 1 uF to GND)",
+   "3": "EN (no internal pull; do not float)",
+   "4": "VIN",
+   "5": "PGND",
+   "6": "SW",
+   "7": "BOOST (100 nF to SW)",
+   "8": "AGND",
+   "EP": "exposed thermal pad (pin 9)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.45,
+    -0.75,
+    0.85,
+    0.25
+   ],
+   [
+    2,
+    -1.45,
+    -0.25,
+    0.85,
+    0.25
+   ],
+   [
+    3,
+    -1.45,
+    0.25,
+    0.85,
+    0.25
+   ],
+   [
+    4,
+    -1.45,
+    0.75,
+    0.85,
+    0.25
+   ],
+   [
+    5,
+    1.45,
+    0.75,
+    0.85,
+    0.25
+   ],
+   [
+    6,
+    1.45,
+    0.25,
+    0.85,
+    0.25
+   ],
+   [
+    7,
+    1.45,
+    -0.25,
+    0.85,
+    0.25
+   ],
+   [
+    8,
+    1.45,
+    -0.75,
+    0.85,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.5,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "Recommended land pattern, drawing C04-129-MNY Rev. B, p. 33: contact pitch E 0.50, contact pad spacing C 2.90 (row centres +/-1.45), pads X1 0.25 x Y1 0.85 max, optional centre pad X2 1.60 x Y2 1.50 max, thermal vias 0.30 mm on 1.00 mm pitch. The drawing has the rows horizontal; here rotated so the rows are vertical (pins 1-4 at x = -1.45, pin 1 at y = -0.75). body_mm = [D 2.00, E 3.00, A max 0.80] from p. 32. Pins from Table 3-1 p. 11."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.4,
+   "max": 30,
+   "cond": "input voltage; must exceed VOUT plus headroom (note 1); boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 32,
+   "cond": "VIN, SW",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "boost_abs_max_V": {
+   "min": -0.5,
+   "max": 38,
+   "cond": "BOOST - GND",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "boost_sw_abs_max_V": {
+   "min": -0.5,
+   "max": 6.0,
+   "cond": "BOOST - SW",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "fb_abs_max_V": {
+   "min": -0.5,
+   "max": 6.0,
+   "cond": "VFB",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "vout_V": {
+   "min": 2.0,
+   "max": 24,
+   "cond": "output voltage adjust range (notes 2, 3); above 12 V output current is limited below 1 A; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "iout_max_A": {
+   "min": 1,
+   "cond": "IOUT (notes 1-3, Figure 2-7)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "VFB, IOUT 5 mA; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "fb_bias_nA": {
+   "typ": 10,
+   "max": 250,
+   "cond": "IFB; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "line_regulation_pct_V": {
+   "min": -0.15,
+   "typ": 0.01,
+   "max": 0.15,
+   "cond": "(dVFB/VFB)/dVIN, VIN 7-30 V, IOUT 50 mA; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "load_regulation_pct": {
+   "typ": 0.25,
+   "cond": "dVFB/VFB, IOUT 5 mA to 1 A, MCP16312",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "quiescent_uA": {
+   "typ": 44,
+   "max": 60,
+   "cond": "IQ non-switching, VFB = 0.9 V; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "quiescent_pfm_uA": {
+   "typ": 85,
+   "cond": "IQ_PFM switching, IOUT = 0 (MCP16311)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "quiescent_pwm_mA": {
+   "typ": 3.8,
+   "max": 8,
+   "cond": "IQ_PWM switching, IOUT = 0 (MCP16312 PWM-only part, not this one); boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "shutdown_uA": {
+   "typ": 3,
+   "max": 9,
+   "cond": "IQ_SHDN, VOUT = EN = 0 V; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.1,
+   "max": 4.4,
+   "cond": "UVLOSTRT, VIN rising; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "uvlo_falling_V": {
+   "min": 3.18,
+   "typ": 3.6,
+   "cond": "UVLOSTOP, VIN falling; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.2,
+   "typ": 0.5,
+   "max": 1,
+   "cond": "UVLOHYS; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "clock_kHz": {
+   "min": 425,
+   "typ": 500,
+   "max": 575,
+   "cond": "fSW; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "duty_max_pct": {
+   "min": 85,
+   "typ": 94,
+   "cond": "DCMAX (note 3: by characterization)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "duty_min_pct": {
+   "typ": 2,
+   "cond": "DCMIN (note 4: ensured by design)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "on_time_min_ns": {
+   "typ": 40,
+   "cond": "derived: DCMIN 2 % typ x 1/fSW typ (2 us)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4 DCMIN; fSW",
+   "method": "computed",
+   "note": "the data sheet gives no minimum on-time; 40 ns is DCMIN 2 % (by design) times the 2 us period at 500 kHz typ, not a published on-time"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300,
+   "cond": "RDS(ON) high-side NMOS, VBOOST - VSW = 5 V; typical, by characterization, not production tested (note 3)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170,
+   "cond": "RDS(ON) synchronous NMOS; typical, by characterization, not production tested (note 3)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "current_limit_A": {
+   "typ": 1.8,
+   "cond": "I(MAX) buck NMOS switch current limit, VBOOST - VSW = 5 V; typical, by characterization, not production tested (note 3)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4",
+   "type": "peak (high-side switch), cycle by cycle",
+   "note": "typical only; front page: cycle-by-cycle peak current limit"
+  },
+  "en_high_V": {
+   "min": 1.85,
+   "cond": "VIH; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIL; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "en_leakage_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "IENLK, VEN = 5 V; boldface in the table, so min/max apply over TA -40 to 125 C",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "soft_start_us": {
+   "typ": 300,
+   "cond": "tSS, EN low to high, to 90 % of VOUT",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "TSD; typical, by characterization, not production tested (note 3)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25,
+   "cond": "TSDHYS; typical, by characterization, not production tested (note 3)",
+   "src": "ds",
+   "loc": "DC Characteristics table pp. 3-4"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature, steady state (150 C transient max)",
+   "src": "ds",
+   "loc": "Temperature Characteristics p. 4"
+  },
+  "theta_ja_K_W": {
+   "typ": 52.5,
+   "cond": "8L 2x3 TDFN, EIA/JESD51-3 standard",
+   "src": "ds",
+   "loc": "Temperature Characteristics p. 4",
+   "note": "Example 5-7 (p. 22) uses 68 C/W for the DFN package; MSOP-8: 211 C/W"
+  },
+  "theta_ja_msop_K_W": {
+   "typ": 211,
+   "cond": "8L-MSOP (MCP16311T-E/MS), EIA/JESD51-3 standard",
+   "src": "ds",
+   "loc": "Temperature Characteristics p. 4"
+  },
+  "vcc_V": {
+   "typ": 5.0,
+   "cond": "internal VCC LDO output",
+   "src": "ds",
+   "loc": "Sections 4.1.4, 5.8",
+   "method": "text"
+  },
+  "vcc_current_limit_mA": {
+   "typ": 50,
+   "cond": "VCC current limit (short-circuit protection threshold 150 mA)",
+   "src": "ds",
+   "loc": "Sections 4.1.4, 5.8",
+   "method": "text"
+  },
+  "pfm_threshold_mV": {
+   "typ": 810,
+   "cond": "PFM output comparator reference (10 mV hysteresis)",
+   "src": "ds",
+   "loc": "Section 4.2.4",
+   "method": "text"
+  },
+  "slope_comp_K_V_uH": {
+   "min": 0.2,
+   "typ": 0.22,
+   "max": 0.24,
+   "cond": "K = VOUT/L to keep half the inductor down-slope constant (internal slope compensation)",
+   "src": "ds",
+   "loc": "Section 5.3 Equation 5-3, Table 5-1",
+   "method": "table",
+   "note": "Table 5-1 K values 0.20-0.24 V/uH for VOUT 2-24 V"
+  },
+  "cin_min_uF": {
+   "min": 2.2,
+   "cond": "CIN ceramic X5R/X7R",
+   "src": "ds",
+   "loc": "Table 5-2"
+  },
+  "cout_min_uF": {
+   "min": 20,
+   "cond": "COUT ceramic (range limited by internal compensation)",
+   "src": "ds",
+   "loc": "Table 5-2"
+  },
+  "cboost_nF": {
+   "typ": 100,
+   "cond": "bootstrap capacitor X5R/X7R",
+   "src": "ds",
+   "loc": "Section 5.7",
+   "method": "text"
+  },
+  "cvcc_uF": {
+   "min": 1,
+   "cond": "VCC capacitor X7R",
+   "src": "ds",
+   "loc": "Section 5.8",
+   "method": "text"
+  },
+  "esd_hbm_V": {
+   "max": 1000,
+   "cond": "HBM, all pins",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  }
+ },
+ "curves": {
+  "max_iout_vs_vin_3v3": {
+   "x": "vin_V",
+   "y": "iout_max_mA",
+   "points": [
+    [
+     5.0,
+     1506.5
+    ],
+    [
+     6.0,
+     1504.3
+    ],
+    [
+     7.0,
+     1510.9
+    ],
+    [
+     8.0,
+     1498.9
+    ],
+    [
+     10.0,
+     1486.9
+    ],
+    [
+     12.0,
+     1476.8
+    ],
+    [
+     14.0,
+     1450.8
+    ],
+    [
+     16.0,
+     1427.7
+    ],
+    [
+     18.0,
+     1386.2
+    ],
+    [
+     20.0,
+     1354.7
+    ],
+    [
+     22.0,
+     1316.1
+    ],
+    [
+     24.0,
+     1280.1
+    ],
+    [
+     26.0,
+     1254.1
+    ],
+    [
+     28.0,
+     1212.4
+    ],
+    [
+     30.0,
+     1176.3
+    ]
+   ],
+   "cond": "VOUT 3.3 V; VIN = EN = 7 V, CIN = COUT = 2 x 10 uF, L 22 uH, VOUT 5 V, ILOAD 100 mA, TA 25 C, MSOP-8, unless the figure says otherwise",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-7, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  },
+  "max_iout_vs_vin_5v": {
+   "x": "vin_V",
+   "y": "iout_max_mA",
+   "points": [
+    [
+     6.0,
+     1392.9
+    ],
+    [
+     7.0,
+     1439.5
+    ],
+    [
+     8.0,
+     1452.5
+    ],
+    [
+     9.0,
+     1441.2
+    ],
+    [
+     10.0,
+     1443.2
+    ],
+    [
+     12.0,
+     1442.5
+    ],
+    [
+     14.0,
+     1392.9
+    ],
+    [
+     16.0,
+     1383.9
+    ],
+    [
+     18.0,
+     1342.9
+    ],
+    [
+     20.0,
+     1298.1
+    ],
+    [
+     22.0,
+     1254.1
+    ],
+    [
+     24.0,
+     1218.5
+    ],
+    [
+     26.0,
+     1182.2
+    ],
+    [
+     28.0,
+     1140.2
+    ],
+    [
+     30.0,
+     1106.1
+    ]
+   ],
+   "cond": "VOUT 5 V; VIN = EN = 7 V, CIN = COUT = 2 x 10 uF, L 22 uH, VOUT 5 V, ILOAD 100 mA, TA 25 C, MSOP-8, unless the figure says otherwise",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-7, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  },
+  "max_iout_vs_vin_12v": {
+   "x": "vin_V",
+   "y": "iout_max_mA",
+   "points": [
+    [
+     14.0,
+     1243.5
+    ],
+    [
+     15.0,
+     1222.4
+    ],
+    [
+     16.0,
+     1210.3
+    ],
+    [
+     18.0,
+     1170.2
+    ],
+    [
+     20.0,
+     1164.2
+    ],
+    [
+     22.0,
+     1140.2
+    ],
+    [
+     24.0,
+     1106.1
+    ],
+    [
+     26.0,
+     1076.1
+    ],
+    [
+     28.0,
+     1050.1
+    ],
+    [
+     30.0,
+     1022.1
+    ]
+   ],
+   "cond": "VOUT 12 V; VIN = EN = 7 V, CIN = COUT = 2 x 10 uF, L 22 uH, VOUT 5 V, ILOAD 100 mA, TA 25 C, MSOP-8, unless the figure says otherwise",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-7, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.0,
+     0.79336
+    ],
+    [
+     -30.0,
+     0.79377
+    ],
+    [
+     -20.0,
+     0.79387
+    ],
+    [
+     -10.0,
+     0.79398
+    ],
+    [
+     0.0,
+     0.7941
+    ],
+    [
+     10.0,
+     0.7942
+    ],
+    [
+     20.0,
+     0.79431
+    ],
+    [
+     30.0,
+     0.79439
+    ],
+    [
+     40.0,
+     0.79447
+    ],
+    [
+     50.0,
+     0.79418
+    ],
+    [
+     60.0,
+     0.79425
+    ],
+    [
+     70.0,
+     0.79433
+    ],
+    [
+     80.0,
+     0.7944
+    ],
+    [
+     90.0,
+     0.7945
+    ],
+    [
+     100.0,
+     0.79433
+    ],
+    [
+     110.0,
+     0.79449
+    ],
+    [
+     120.0,
+     0.79469
+    ],
+    [
+     125.0,
+     0.79485
+    ]
+   ],
+   "cond": "VIN 7 V, VOUT 3.3 V, IOUT 100 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-8, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale; y axis 1 mV per gridline, so about +/-0.05 mV",
+   "note": "reads 0.7943 V at 25 C, below the 0.800 V typ but inside the 0.784-0.816 V limits"
+  },
+  "rds_on_low_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_low_side_ohm",
+   "points": [
+    [
+     -40.0,
+     0.11119
+    ],
+    [
+     -30.0,
+     0.11723
+    ],
+    [
+     -20.0,
+     0.12595
+    ],
+    [
+     -10.0,
+     0.13473
+    ],
+    [
+     0.0,
+     0.14345
+    ],
+    [
+     10.0,
+     0.15289
+    ],
+    [
+     20.0,
+     0.16253
+    ],
+    [
+     30.0,
+     0.17206
+    ],
+    [
+     40.0,
+     0.18188
+    ],
+    [
+     50.0,
+     0.19231
+    ],
+    [
+     60.0,
+     0.20287
+    ],
+    [
+     70.0,
+     0.21279
+    ],
+    [
+     80.0,
+     0.22432
+    ],
+    [
+     90.0,
+     0.23486
+    ],
+    [
+     100.0,
+     0.24537
+    ],
+    [
+     110.0,
+     0.25703
+    ],
+    [
+     120.0,
+     0.26857
+    ],
+    [
+     125.0,
+     0.27458
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, IOUT 500 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-9, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  },
+  "rds_on_high_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_high_side_ohm",
+   "points": [
+    [
+     -40.0,
+     0.23615
+    ],
+    [
+     -30.0,
+     0.2453
+    ],
+    [
+     -20.0,
+     0.25478
+    ],
+    [
+     -10.0,
+     0.26649
+    ],
+    [
+     0.0,
+     0.27859
+    ],
+    [
+     10.0,
+     0.28983
+    ],
+    [
+     20.0,
+     0.30254
+    ],
+    [
+     30.0,
+     0.31543
+    ],
+    [
+     40.0,
+     0.32879
+    ],
+    [
+     50.0,
+     0.34312
+    ],
+    [
+     60.0,
+     0.35739
+    ],
+    [
+     70.0,
+     0.37235
+    ],
+    [
+     80.0,
+     0.38842
+    ],
+    [
+     90.0,
+     0.40393
+    ],
+    [
+     100.0,
+     0.42059
+    ],
+    [
+     110.0,
+     0.43758
+    ],
+    [
+     120.0,
+     0.45543
+    ],
+    [
+     125.0,
+     0.4663
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, IOUT 500 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-9, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  },
+  "uvlo_rising_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_rising_V",
+   "points": [
+    [
+     -40.0,
+     4.0886
+    ],
+    [
+     -30.0,
+     4.0548
+    ],
+    [
+     -20.0,
+     4.0647
+    ],
+    [
+     -10.0,
+     4.0592
+    ],
+    [
+     0.0,
+     4.0668
+    ],
+    [
+     10.0,
+     4.0979
+    ],
+    [
+     20.0,
+     4.1087
+    ],
+    [
+     30.0,
+     4.1075
+    ],
+    [
+     40.0,
+     4.1112
+    ],
+    [
+     50.0,
+     4.131
+    ],
+    [
+     60.0,
+     4.1343
+    ],
+    [
+     70.0,
+     4.1432
+    ],
+    [
+     80.0,
+     4.1559
+    ],
+    [
+     90.0,
+     4.1671
+    ],
+    [
+     100.0,
+     4.1698
+    ],
+    [
+     110.0,
+     4.1831
+    ],
+    [
+     120.0,
+     4.1887
+    ],
+    [
+     125.0,
+     4.4992
+    ]
+   ],
+   "cond": "UVLO START",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-10, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale",
+   "note": "the last plotted vertex jumps from 4.19 V at 120 C to 4.50 V at 125 C, above the 4.4 V max; kept as drawn"
+  },
+  "uvlo_falling_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_falling_V",
+   "points": [
+    [
+     -40.0,
+     3.5425
+    ],
+    [
+     -30.0,
+     3.5441
+    ],
+    [
+     -20.0,
+     3.5489
+    ],
+    [
+     -10.0,
+     3.5518
+    ],
+    [
+     0.0,
+     3.5558
+    ],
+    [
+     10.0,
+     3.5575
+    ],
+    [
+     20.0,
+     3.5607
+    ],
+    [
+     30.0,
+     3.563
+    ],
+    [
+     40.0,
+     3.5648
+    ],
+    [
+     50.0,
+     3.5667
+    ],
+    [
+     60.0,
+     3.5709
+    ],
+    [
+     70.0,
+     3.5729
+    ],
+    [
+     80.0,
+     3.5735
+    ],
+    [
+     90.0,
+     3.5758
+    ],
+    [
+     100.0,
+     3.5734
+    ],
+    [
+     110.0,
+     3.5794
+    ],
+    [
+     120.0,
+     3.5793
+    ],
+    [
+     125.0,
+     3.5795
+    ]
+   ],
+   "cond": "UVLO STOP",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-10, p. 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.0,
+     468.15
+    ],
+    [
+     -30.0,
+     473.89
+    ],
+    [
+     -20.0,
+     480.57
+    ],
+    [
+     -10.0,
+     486.56
+    ],
+    [
+     0.0,
+     492.0
+    ],
+    [
+     10.0,
+     496.25
+    ],
+    [
+     20.0,
+     500.02
+    ],
+    [
+     30.0,
+     502.52
+    ],
+    [
+     40.0,
+     504.41
+    ],
+    [
+     50.0,
+     504.86
+    ],
+    [
+     60.0,
+     503.83
+    ],
+    [
+     70.0,
+     502.69
+    ],
+    [
+     80.0,
+     500.47
+    ],
+    [
+     90.0,
+     497.85
+    ],
+    [
+     100.0,
+     493.17
+    ],
+    [
+     110.0,
+     487.42
+    ],
+    [
+     120.0,
+     480.34
+    ],
+    [
+     125.0,
+     476.54
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, IOUT 200 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2-20, p. 8",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the figure gridlines (gridline fit residual < 0.1 % of span); about +/-0.5 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz internally fixed (no RT pin, no sync input); MCP16311 enters PFM at light load (frequency then varies with load and VIN)",
+   "src": "ds",
+   "loc": "Section 4.1, 4.2.3; DC Characteristics fSW",
+   "check": "DC table 425/500/575 kHz; Figure 2-20 reads 501 kHz at 25 C, 468-505 kHz over -40 to 125 C"
+  },
+  "output_setting": {
+   "expr": "R_TOP = R_BOT*(V_OUT/V_FB - 1), V_FB = 0.8 V (R_TOP from VOUT to VFB, R_BOT from VFB to AGND); R_BOT 10 kohm recommended",
+   "src": "ds",
+   "loc": "Section 5.2 Equation 5-1, Examples 5-1 to 5-3",
+   "check": "R_BOT 10 kohm: V_OUT 3.3 V gives R_TOP 31.25 kohm (31.6k standard gives 3.328 V); 5.0 V gives 52.5 kohm (52.3k gives 4.984 V); 12 V gives 140 kohm"
+  },
+  "inductor_selection": {
+   "expr": "L = V_OUT/K with K = 0.22 V/uH (Table 5-1: 2 V 10 uH, 3.3 V 15 uH, 5 V 22 uH, 12 V 56 uH, 15 V 68 uH, 24 V 100 uH); dI_L = (V_IN - V_OUT)/L*t_ON, I_LPK = dI_L/2 + I_OUT",
+   "src": "ds",
+   "loc": "Section 5.3 Equation 5-3, Table 5-1; Section 5.6 Equations 5-4, 5-5, Example 5-4",
+   "check": "3.3 V/15 uH: K = 0.22; Example 5-4 (12 V to 3.3 V, 800 mA): ripple 319 mA, peak 960 mA"
+  },
+  "duty_cycle": {
+   "expr": "D = (V_OUT + I_LSW*R_DSONL)/(V_IN - I_HSW*R_DSONH)",
+   "src": "ds",
+   "loc": "Section 5.3 Equation 5-2",
+   "check": "12 V to 5 V at 1 A with 0.3/0.17 ohm: D = 5.17/11.7 = 0.442 (computed)",
+   "method": "text"
+  },
+  "losses": {
+   "expr": "P_DIS = V_OUT*I_OUT/Efficiency - V_OUT*I_OUT; P_L = I_OUT**2*L_DCR; device dissipation about P_DIS - P_L; T_J rise = thetaJA*(P_DIS - P_L)",
+   "src": "ds",
+   "loc": "Section 5.10 Equation 5-7, Examples 5-6 and 5-7",
+   "check": "Example 5-6 (MSOP, 12 V to 5 V, 0.8 A, 92.5 %): 324 mW total, 96 mW inductor, 228 mW device, 211 C/W gives +48.1 C; Example 5-7 (DFN, 3.3 V, 90 %): 197 mW at 68 C/W gives +13.4 C"
+  },
+  "led_driver": {
+   "expr": "R_B = V_FB/I_LED, P_LOSS = V_FB*I_LED (MCP16312 as constant-current LED driver)",
+   "src": "ds",
+   "loc": "Section 5.9 Equation 5-6, Example 5-5",
+   "check": "I_LED 400 mA: R_B 2 ohm, 0.32 W"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "current_limit_min_max",
+   "reason": "only a typical 1.8 A switch current limit, by characterization; no min/max"
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "no minimum off-time published; DCMAX 85 % min / 94 % typ only"
+  },
+  {
+   "key": "ea_gm",
+   "reason": "error amplifier and compensation are internal; no values published"
+  },
+  {
+   "key": "model",
+   "reason": "no vendor model checked: www.microchip.com (product page) and ww1.microchip.com returned HTTP 403 to this client on 2026-12-18; the data sheet names no model"
+  }
+ ],
+ "notes": [
+  "Synchronous NMOS/NMOS buck; the high-side gate is driven from a 100 nF bootstrap capacitor charged from the internal 5 V VCC LDO through an internal diode (BOOST - SW max 6 V).",
+  "Peak current mode at a fixed 500 kHz with internal slope compensation (half the inductor down-slope); for slope matching the inductor scales with VOUT (L = VOUT/0.22 V/uH), so the inductor value is not free.",
+  "MCP16311 runs PFM at light load (comparator at 810 mV, 10 mV hysteresis; IQ 44 uA sleeping); MCP16312 is the PWM-only (pulse-skipping) part. PFM/PWM thresholds: Figures 2-17 and 2-18.",
+  "Current limit 1.8 A typ peak, cycle by cycle, by characterization only; Figure 2-23 shows the short-circuit response. Output short circuit is rated continuous (Absolute Maximum Ratings).",
+  "The TDFN thetaJA is given as 52.5 C/W (JESD51-3) in the temperature table but 68 C/W in Example 5-7; the MSOP is 211 C/W, which limits the MSOP to a few hundred mW.",
+  "Figure 2-8 reads VFB about 0.794 V at 25 C (VOUT 3.3 V), about 0.7 % below the 0.800 V typ.",
+  "Snubber suggested against SW-node jitter near the boundary-conduction threshold: 680 pF + 430 ohm (Section 4.2.2).",
+  "Overtemperature shutdown at 150 C, restart at 125 C; recommended maximum continuous TJ 125 C.",
+  "Not in catalog13.json or library13.json."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C510882",
+   "library": "extended",
+   "count": 2706,
+   "url": "https://jlcpcb.com/partdetail/C510882",
+   "retrieved": "2026-12-18",
+   "note": "MCP16311T-E/MNY TDFN-8-EP(2x3); MSOP version MCP16311T-E/MS is C627024 (1777)"
+  }
+ ]
+}

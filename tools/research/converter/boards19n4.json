@@ -1,0 +1,201 @@
+{
+  "analog1": {
+    "id": "89mods-lvdc-temperaturemonitor",
+    "schematic_sha256": "4b93a4c70b450ba59c565495e1a1bb3407ad3162cef35396de54500a6b0748e7",
+    "family": "sensor and comparator",
+    "ref": "U2",
+    "value": "LM397",
+    "pins": [],
+    "bias": [
+      "U1",
+      "U2"
+    ],
+    "roles": {
+      "U1": "sensor",
+      "U2": "opamp",
+      "U3": "logic"
+    }
+  },
+  "analog2": {
+    "id": "open-source-modular-tile-active-multiple-buffered-multiple",
+    "schematic_sha256": "2937e1d24a8c1c547f74590b662dea39c83dcc2413763477202da0363f61d5c2",
+    "family": "quad op amp",
+    "ref": "U1",
+    "value": "TL074",
+    "pins": [],
+    "bias": [
+      "U1"
+    ],
+    "roles": {
+      "U1": "opamp"
+    }
+  },
+  "boost4": {
+    "id": "solderedelectronics-ultrasonic-sensor-with-easyc-hardware-design-ultrasonic-sensor-with-easyc",
+    "schematic_sha256": "e818ca88a50c29ebfb7d8fd897599725f2633db648c96a06a233ffebc5f1b9f7",
+    "family": "boost",
+    "ref": "U2",
+    "value": "TPS613222A",
+    "pins": [
+      "SW"
+    ],
+    "bias": [
+      "U1"
+    ],
+    "roles": {
+      "U1": "mcu",
+      "U2": "regulator_switching"
+    }
+  },
+  "boost5": {
+    "id": "jamesb-wood-uniqhw-display",
+    "schematic_sha256": "f67b9af0472df0935b55fab74b46c159f6c960fd9fb2fe1b3a181964d01ed753",
+    "family": "boost",
+    "ref": "U1",
+    "value": "MCP1664T-E/OT",
+    "pins": [
+      "SW"
+    ],
+    "roles": {
+      "U1": "regulator_switching"
+    }
+  },
+  "buck2": {
+    "id": "dodokamel2005-eps-bac-eps-ltm8062-charger-module-v1",
+    "schematic_sha256": "86e56a6f26afafe0b4ff8d75773116e359ae8b348d9dfcfbfdac3bd5c78980a6",
+    "family": "sealed buck",
+    "ref": "U101",
+    "value": "LTM8062AEV-PBF",
+    "pins": [
+      "VIN"
+    ],
+    "roles": {
+      "U101": "regulator_module"
+    }
+  },
+  "buck5": {
+    "id": "julianschuler-esp-led-dimmer-esp-led-dimmer",
+    "schematic_sha256": "511a47df83a8d739c05870f4623b4f2547e8fb9aca0169da068212badfef9f28",
+    "family": "buck",
+    "ref": "U1",
+    "value": "TPS5430DDA",
+    "pins": [
+      "PH"
+    ],
+    "roles": {
+      "U1": "regulator_switching"
+    }
+  },
+  "buck6": {
+    "id": "stephendade-xt30powermodule-xt30powerv2",
+    "schematic_sha256": "d0b8cc4436ca0e729f8fd2026c54dfeb98ca5d15e17d7a23ad32d22b296ebe88",
+    "family": "buck",
+    "ref": "U7",
+    "value": "TPS565201DDCR",
+    "pins": [
+      "SW"
+    ],
+    "bias": [
+      "U3"
+    ],
+    "roles": {
+      "U7": "regulator_switching",
+      "U3": "current_sense"
+    }
+  },
+  "motor3": {
+    "id": "will946-cocktail-machine-tb6612fng",
+    "schematic_sha256": "e25d0efad6ac5ac80424d04f832d26fb9068db6f0b4215e5e0f6d83f9f5f6454",
+    "family": "bridge",
+    "ref": "U1.B1",
+    "value": "TB6612FNG_C_8_EL",
+    "pins": [
+      "AO1",
+      "AO2",
+      "BO1",
+      "BO2"
+    ],
+    "bias": [
+      "U1.B1"
+    ],
+    "roles": {
+      "U1.B1": "motor_driver"
+    }
+  },
+  "motor4": {
+    "id": "jana-marie-mini-motor-controller-mini-motor-controller",
+    "schematic_sha256": "d37020fed50407a7bbe13797cc6af05c55949382ff2a5acbe146eb69c6327881",
+    "family": "bridge",
+    "ref": "U3",
+    "value": "STSPIN220",
+    "pins": [
+      "OUTA1",
+      "OUTA2",
+      "OUTB1",
+      "OUTB2"
+    ],
+    "bias": [
+      "U1",
+      "U2",
+      "U3"
+    ],
+    "roles": {
+      "U1": "regulator_linear",
+      "U2": "mcu",
+      "U3": "motor_driver"
+    }
+  },
+  "motor5": {
+    "id": "fabiansteiner-openvalve-pg-attiny404",
+    "schematic_sha256": "ce73d214b121dbad54858cc1c7d9d8849ad6549bbc9faaf0a4b0ff7fd8b52b5c",
+    "family": "bridge",
+    "ref": "U2",
+    "value": "DRV8837DSGR",
+    "pins": [
+      "OUT1",
+      "OUT2"
+    ],
+    "bias": [
+      "U1",
+      "U2",
+      "U5"
+    ],
+    "roles": {
+      "U1": "mcu",
+      "U2": "motor_driver",
+      "U4": "current_sense",
+      "U5": "regulator_linear"
+    }
+  },
+  "power0": {
+    "id": "valeronm-li-po-charger-li-po-charger",
+    "schematic_sha256": "09a54226884bc67c162346a01416669488a0eba7804a8e71e552b5d7be113374",
+    "family": "linear charger",
+    "ref": "U3",
+    "value": "TP4056-42-ESOP8",
+    "pins": [],
+    "bias": [
+      "U1",
+      "U2"
+    ],
+    "roles": {
+      "U1": "battery_monitor",
+      "U2": "regulator_linear",
+      "U3": "charger"
+    }
+  },
+  "usb1": {
+    "id": "69series-attiny85-usb-hid-t85-usb",
+    "schematic_sha256": "481e04c406fc9c70252c8d2fed885fe2b874cf79797bef7c5f92db378aab9ec0",
+    "family": "USB microcontroller",
+    "ref": "U1",
+    "value": "ATtiny85-20S",
+    "pins": [],
+    "bias": [
+      "U1"
+    ],
+    "roles": {
+      "U1": "mcu"
+    }
+  }
+}

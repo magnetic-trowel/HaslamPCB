@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 
+import pytest
+
 SCRIPTS = Path(__file__).parents[1] / "scripts"
 
 
@@ -19,6 +21,31 @@ def _load(name):
 
 
 P = _load("pipeline")
+
+
+def test_only_width_blocked_ground_can_retry_and_stale_child_cannot_pass(tmp_path,monkeypatch):
+    c=argparse.Namespace(slug="demo",out=tmp_path/"out")
+    run=tmp_path/"layout/s9"
+    child=tmp_path/"recovery/s9"
+    (run/"eval").mkdir(parents=True)
+    (child/"eval").mkdir(parents=True)
+    pcb=child/"demo.kicad_pcb"
+    pcb.write_text("refilled")
+    (run/"eval/modules.json").write_text(json.dumps(dict(cells=[dict(used=True,nets=dict(gnd="REF"))])))
+    width=run/"eval/width.json"
+    width.write_text(json.dumps(dict(fail=["REF"])))
+    monkeypatch.setattr(P,"_gates",lambda p:dict(width=(p==child,"checked"),drc=(True,"ok")))
+    def search(*args,**kwargs):
+        assert kwargs["recover"]
+        (tmp_path/"recovery.json").write_text(json.dumps(dict(accepted=str(child),output=P.digest(pcb))))
+        return tmp_path,None,0,""
+    monkeypatch.setattr(P,"_run_population",search)
+    assert P._return_candidate(c,run,True)==child
+    assert P._return_candidate(c,run,False)==child
+    (child/"demo.kicad_dru").write_text("changed clearance")
+    assert P._return_candidate(c,run,False)==run
+    width.write_text(json.dumps(dict(fail=["BAT+"])))
+    assert P._return_candidate(c,run,True)==run
 
 
 # ---------------------------------------------------------------------------------------------------------- size
@@ -141,6 +168,85 @@ def test_tj_calcs_against_haslam_junction_temperatures(tmp_path):
     assert P.junction_temps(tmp_path / "none.json", st) == {"U1": 151.4, "D1": 117.4}
 
 
+def test_population_gate_preserves_parent_and_requires_certified_copper(tmp_path, monkeypatch):
+    parent = tmp_path / "s2"
+    board = parent / "x.kicad_pcb"
+    (parent / "eval").mkdir(parents=True)
+    (parent / "eval/modules.json").write_text(json.dumps(dict(complete=True, cells=[dict(used=True)])))
+    board.write_text("parent")
+    c = argparse.Namespace(out=tmp_path, work=tmp_path, slug="x", power=tmp_path/"power.json")
+    monkeypatch.setattr(P, "_gates", lambda run: {"drc":(True,"clean"),"width":(True,"clean")})
+    args = argparse.Namespace(evolution_rounds=1,evolution_seconds=0)
+    def fake_sh(cmd, log, env):
+        assert cmd[1].endswith("population_stage.py") and cmd[3]==str(parent)
+        root=Path(cmd[4])
+        challenger=root/"delivered/s2-p0"
+        challenger.mkdir(parents=True)
+        other=challenger/"x.kicad_pcb"
+        other.write_text("child")
+        receipt=dict(assurance={"complete":True},representative="final-p0",front=["final-p0"],
+                     runs={"incumbent":str(parent),"final-p0":str(challenger)},rejected={},
+                     certified={"incumbent":P.digest(board),"final-p0":P.digest(other)})
+        if args.evolution_rounds==3:
+            receipt["front"].append("incumbent")
+            receipt["preference"]=dict(tag="incumbent",reason="unresolved numerical sensitivity")
+        if args.evolution_rounds==2:
+            receipt["interface_failures"]={"incumbent":["0.14"]}
+            receipt["assurance"]["members"]={"incumbent":{"interface_failures":["0.14"]}}
+        (root/"delivery.json").write_text(json.dumps(receipt))
+        if args.evolution_seconds:
+            other.write_text("changed after certification")
+        return 0,""
+    monkeypatch.setattr(P,"sh",fake_sh)
+    runs,reports,preferred=P._evolve(c,[str(parent)],args)
+    assert runs[0]==str(parent) and len(runs)==2 and preferred=={"s2-p0"}
+    assert reports["s2"]["representative"]=="final-p0"
+    args.evolution_rounds=3
+    runs,reports,preferred=P._evolve(c,[str(parent)],args)
+    assert len(runs)==2 and preferred=={"s2"}
+    args.evolution_rounds=2
+    runs,reports,preferred=P._evolve(c,[str(parent)],args)
+    assert [Path(path).name for path in runs]==["s2-p0"]
+    assert reports["s2"]["interface_failures"]=={"incumbent":["0.14"]}
+    args.evolution_seconds=100
+    with pytest.raises(ValueError,match="changed certified output"):
+        P._evolve(c,[str(parent)],args)
+
+
+def test_physics_choice_and_changed_delivery_evidence(tmp_path, monkeypatch):
+    monkeypatch.setattr(P,"REPO",tmp_path)
+    ctx=P.Ctx(tmp_path/"design")
+    ctx.out.mkdir(parents=True)
+    parent,child=tmp_path/"s1",tmp_path/"s1-p0"
+    for run in (parent,child):
+        run.mkdir()
+        (run/"design.kicad_pcb").write_text(run.name)
+    for stage in ctx.stages[:ctx.stages.index("layout")]:
+        ctx.record(stage, True, "fixture")
+    ctx.record("layout", True, "fixture", passing=[str(parent)])
+    monkeypatch.setattr(P,"_evolve",lambda *args:([str(parent),str(child)],{"s1":{"front":["p0"]}},{child.name}))
+    monkeypatch.setattr(P,"_return_path",lambda *args,**kw:None)
+    scores={parent:1,child:1}
+    def evaluate(c,run,refresh):
+        return dict(complete=True,tiers=dict(hard=0,limit=0,cost=scores[run])),None
+    monkeypatch.setattr(P,"_evaluate",evaluate)
+    args=argparse.Namespace(fresh=False)
+    assert P.st_physics(ctx,args)==0 and ctx.status["physics"]["best"]==str(child)
+    assert ctx.gate_ok("physics")
+    ctx.record("warnings",True,"ok",inputs=P.physics_inputs(ctx,child))
+    assert ctx.gate_ok("warnings")
+    scores[parent]=0
+    assert P.st_physics(ctx,args)==0 and ctx.status["physics"]["best"]==str(parent)
+    assert not ctx.gate_ok("warnings")
+    (parent/"eval").mkdir()
+    (parent/"eval/status.json").write_text("{}")
+    assert not ctx.gate_ok("physics")
+    (parent/"eval/status.json").unlink()
+    assert ctx.gate_ok("physics")
+    (ctx.out/"design.components.json").write_text("{}")
+    assert not ctx.gate_ok("physics")
+
+
 def test_evaluate_reuses_saved_seed_and_ignores_half_written(tmp_path, monkeypatch):
     """A seed whose eval/ files were made from its board and intent is not evaluated again (a rerun after a killed
     stage, the doorman-bus-gw test, 2026-12-05); a half-written excite.json is."""
@@ -153,7 +259,9 @@ def test_evaluate_reuses_saved_seed_and_ignores_half_written(tmp_path, monkeypat
     def fake_sh(cmd, log=None, env=None, cwd=None):
         calls.append(cmd[cmd.index("-m") + 1])
         out = Path(cmd[cmd.index("-o") + 1])
-        out.write_text(json.dumps(_status("140 C", "10 C", hard=0) if "status" in cmd else {"observations": []}))
+        result = _status("140 C", "10 C", hard=0) if "status" in cmd else {"observations":[]}
+        result["capabilities"] = dict(schema=P.PHYSICS_SCHEMA,complete=True,plan={},observed={"loss.copper":1})
+        out.write_text(json.dumps(result))
         return 0, ""
     monkeypatch.setattr(P, "sh", fake_sh)
     c = argparse.Namespace(slug="x", work=tmp_path)
@@ -163,6 +271,18 @@ def test_evaluate_reuses_saved_seed_and_ignores_half_written(tmp_path, monkeypat
     calls.clear()
     st, _ = P._evaluate(c, run)
     assert calls == [] and st["complete"]
+    ex = run / "eval" / "excite.json"
+    altered = json.loads(ex.read_text())
+    altered["observations"] = [{"id":"loss.loop"}]
+    ex.write_text(json.dumps(altered))
+    os.utime(ex,(0,(run / "eval" / "status.json").stat().st_mtime))
+    P._evaluate(c,run)
+    assert calls == ["haslam.intent"]
+    calls.clear()
+    (run / "eval" / "excite.json").write_text('{"observations":[]}')
+    P._evaluate(c, run)
+    assert calls == ["haslam.excite.evaluate","haslam.intent"]
+    calls.clear()
     (run / "eval" / "excite.json").write_text('{"observations": [')           # killed mid-write (old layout)
     later = (run / "eval" / "status.json").stat().st_mtime + 5
     os.utime(run / "eval" / "excite.json", (later, later))
@@ -172,11 +292,47 @@ def test_evaluate_reuses_saved_seed_and_ignores_half_written(tmp_path, monkeypat
     (run / "x.kicad_pcb").write_text("{ }")                                    # another board with an older file time
     os.utime(run / "x.kicad_pcb", (1e9, 1e9))
     P._evaluate(c, run)
-    assert calls == ["haslam.excite.evaluate"]
+    assert calls == ["haslam.excite.evaluate", "haslam.intent"]  # board hash is part of the receipt
     calls.clear()
     (run / "x.haslam_intent.json").write_text("{ }")
     P._evaluate(c, run)
     assert calls == ["haslam.excite.evaluate", "haslam.intent"]
+    for name in ("x.kicad_pcb", "x.haslam_intent.json", "x.kicad_pro", "x.kicad_dru", "x.components.json"):
+        calls.clear()
+        (run/name).write_text("changed")
+        os.utime(run/name, (0, 0))
+        assert P._evaluate(c,run)[0]["complete"]
+        assert calls == ["haslam.excite.evaluate", "haslam.intent"]
+    calls.clear()
+    monkeypatch.setenv("HASLAM_CELL_PITCH", "0.081")
+    assert P._evaluate(c,run)[0]["complete"]
+    assert calls == ["haslam.excite.evaluate", "haslam.intent"]
+    assert json.loads(ex.read_text())["input_key"]["cell_pitch"] == "0.081"
+    sp = run/"eval/status.json"
+    sp.rename(run/"eval/status.part.json")
+    monkeypatch.setattr(P,"sh",lambda *a,**kw:(1,"failed"))
+    assert P._evaluate(c,run)[0] is None
+    assert not sp.exists()
+
+
+def test_return_path_disallows_old_or_partial_evidence(tmp_path, monkeypatch):
+    run=tmp_path/"s2"
+    out=run/"eval/return_path.json"
+    out.parent.mkdir(parents=True)
+    board=run/"x.kicad_pcb"
+    board.write_text("copper")
+    ctx=argparse.Namespace(slug="x",work=tmp_path)
+    def check(cmd, log, **kw):
+        Path(cmd[-1]).write_text('{"findings":[]}')
+        return 0,""
+    monkeypatch.setattr(P,"sh",check)
+    assert P._return_path(ctx,run)["input_key"][board.name] == P.digest(board)
+    monkeypatch.setattr(P,"sh",lambda *a,**kw:(1,"failure"))
+    assert P._return_path(ctx,run)["findings"]==[]
+    board.write_text("modified")
+    os.utime(board,(0,0))
+    assert P._return_path(ctx,run) is None
+    assert not out.exists()
 
 
 # -------------------------------------------------------------------------------------------------------- review
@@ -298,3 +454,72 @@ def test_preflight_cells_flag_part_number_guesses():
              "I = 0.8 [0.05, 1.5] from the intent file x.haslam_intent.json"]
     assert F._guessed_cell_facts(basis) == ["f_sw = 1 MHz for LMR\\d{5}"]
     assert F._guessed_cell_facts(basis + ["f_sw_Hz = 388000 [388000, 388000] from the intent file x"]) == []
+
+
+@ pytest.mark.parametrize("synthesis", [False, True])
+def test_run_resumes_after_gate_and_reuses_finished_seeds(tmp_path, monkeypatch, synthesis):
+    monkeypatch.setattr(P, "REPO", tmp_path)
+    monkeypatch.setattr(P, "SEEDS", 2)
+    design = tmp_path / "test"
+    design.mkdir()
+    if synthesis:
+        (design / "modules.json").write_text(json.dumps({"schema": "haslam.modules/1", "synthesis": {}}))
+    calls = []
+
+    def stage(c, a):
+        calls.append(a.stage)
+        if a.stage == "power":
+            recipe = c.work / "recipe.json"
+            recipe.write_text("{}")
+            return c.record("power", True, "ok", recipe=str(recipe), digest=P.digest(recipe),
+                            request=P.digest(c.power), physics_schema=P.PHYSICS_SCHEMA)
+        if a.stage == "layout":
+            run = c.work / "layout" / f"s{a.seed}"
+            (run / "eval").mkdir(parents=True)
+            (run / "RESULT").write_text("OK")
+            (run / P.DI.SEED_FILE).write_text(json.dumps(c.seed_inputs()))
+            return c.record("layout", a.seed == 2, "seed", passing=[str(run)])
+        if a.stage == "physics":
+            return c.record("physics", True, "ok", best=c.status["layout"]["passing"][0],
+                            physics_schema=P.PHYSICS_SCHEMA)
+        return c.record(a.stage, a.stage != "preflight" or calls.count("preflight") > 1, "check")
+
+    for name in P.RUN:
+        monkeypatch.setitem(P.RUN, name, stage)
+    args = [str(design), "run"]
+    assert P.main(args) == 1
+    assert calls == (["power"] if synthesis else []) + ["build", "board", "preflight"]
+    assert P.main(args) == 0
+    assert calls[-5:] == ["preflight", "size", "layout", "layout", "physics"]
+    count = len(calls)
+    assert P.main(args) == 0 and len(calls) == count
+    assert P.main(args + ["--fresh"]) == 0 and calls[count:] == ["physics"]
+
+
+def test_optional_power_stage(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(P, "REPO", tmp_path)
+    dd = tmp_path / "example"
+    dd.mkdir()
+    assert P.main([str(dd), "status"]) == 0
+    assert "next: build" in capsys.readouterr().out
+    spec = dd / "power.json"
+    spec.write_text("{}")
+    assert P.main([str(dd), "status"]) == 0
+    assert "next: power" in capsys.readouterr().out
+    assert P.main([str(dd), "build", "--provisional"]) == 2
+    ctx = P.Ctx(dd)
+    recipe = ctx.work / "recipe.json"
+    recipe.write_text("{}")
+    ctx.record("power", True, "test", recipe=str(recipe), request=P.digest(spec), digest=P.digest(recipe))
+    assert not ctx.gate_ok("power")
+    ctx.record("power", True, "test", recipe=str(recipe), request=P.digest(spec),
+               digest=P.digest(recipe), physics_schema=P.PHYSICS_SCHEMA)
+    (dd / "design.py").write_text("# create design after selecting parts")
+    assert ctx.gate_ok("power")
+    ctx.record("build", True, "test")
+    assert ctx.gate_ok("build")
+    recipe.write_text("changed")
+    assert not ctx.gate_ok("build")
+    spec.write_text('{"seed": 5}')
+    assert P.Ctx(dd).work != ctx.work
+    assert not P.Ctx(dd).gate_ok("power")

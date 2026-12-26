@@ -162,6 +162,7 @@ def draws_from(pp, net, rails):
 
 
 SIGNAL_PINS = ("input", "output", "bidirectional", "tri_state", "open_collector", "open_emitter")
+GND_FN = re.compile(r"^(A|D|P|S)?(GND|VSS|VEE|EP|EPAD|PAD|THERMAL|SGND|PGND|AGND|DGND|GNDA|GNDD|0V|COM)\d*([_-].*)?$")
 OUT_PIN = re.compile(r"^(V?OUT\w*|VO|VREG|LDO\w*|BAT\w*|VSYS|SYS|CHG\w*)$", re.I)
 K_IPC = 0.048                            # IPC-2221, outer layers: I = k dT^0.44 A^0.725 (A in mil^2)
 
@@ -194,6 +195,7 @@ class Plan:
         self.loads = []         # dict(ref, rail, sup, gnd, key, prior, part_share): each draws its own current (key)
         self.params = []        # Params of the DC band (load currents, efficiencies)
         self.notes = []
+        self.series_limits = []   # conditional linear-regulator limits outside modelled DC paths
         self.dc_pads = set()
         self.self_loads = []    # dict(ref, rail, key, pads): parts that power themselves from off the board (heat only)
         self.exports_assumed = []   # dict(ref, rail, key, rating_A, assumed_A, lo_A, hi_A, only_load): unstated exports
@@ -268,6 +270,59 @@ def _pads(board):
     return out
 
 
+def ground_terminals(entries):
+    """IDs of actual package returns from (ID, pin type, function) on ground.
+
+    An explicitly named ground can be typed as an input. Conversely,
+    grounded controls remain controls even on symbols without pin types.
+    Preserve parallel returns and fall back to untyped lands only when
+    the symbol identifies no return. Shared by the AC and DC models.
+    """
+    from haslam.circuit.roles import BOOTSEL_PIN, EN_PIN, FB_PIN, GND_PIN
+    known, other = [], []
+    for token, typ, raw in entries:
+        fn = (raw or "").split("/", 1)[0].strip().strip("~{}").upper()
+        if (EN_PIN.match(fn) or FB_PIN.match(fn) or BOOTSEL_PIN.match(fn)
+                or re.search(r"(?:^|_)SENSE[+-]?$", fn)):
+            continue
+        if GND_PIN.match(fn) or GND_FN.match(fn) or typ == "power_in":
+            known.append(token)
+        elif typ not in SIGNAL_PINS:
+            other.append(token)
+    return known or other
+
+
+def _path_pads(pads, ref, nets, role):
+    """Power terminals on a known path, excluding control and voltage sense.
+
+    Preserve parallel power pins and unlabeled imports. A logic input tied
+    to ground does not become a return, nor is FB an output on a fixed
+    converter. Match pin functions after stripping KiCad inversion markup.
+    """
+    from haslam.circuit.roles import EN_PIN, FB_PIN, SW_PIN
+    if role == "ground":
+        return ground_terminals((f"{ref}.{n}", pt, fn) for n, net, pt, fn in pads.get(ref, ()) if net in nets)
+    known, other = [], []
+    for n, net, pt, raw in pads.get(ref, ()):
+        if net not in nets:
+            continue
+        fn = (raw or "").strip("~{}")
+        if EN_PIN.match(fn) or FB_PIN.match(fn) or re.search(r"(?:^|_)SENSE[+-]?$", fn, re.I):
+            continue
+        token = f"{ref}.{n}"
+        if role == "input":
+            power = SUPPLY_PIN.match(fn) or VOLT_PIN.match(fn) or pt == "power_in"
+        elif role == "switch":
+            power = SW_PIN.match(fn) or OUT_PIN.match(fn) or pt == "power_out"
+        else:
+            power = OUT_PIN.match(fn) or pt == "power_out"
+        if power:
+            known.append(token)
+        else:
+            other.append(token)
+    return known or other
+
+
 def merge_buckboost(cells):
     """A 4-switch buck-boost (LTC3130, TPS63xxx) as one cell, in place. haslam.circuit finds a buck cell (the input
     switches, SW1) and a boost cell (the output switches, SW2) on one controller and one inductor between the two
@@ -285,6 +340,75 @@ def merge_buckboost(cells):
     return cells
 
 
+def terminal_bias(table, pads, rail, linear_input=False):
+    """Match I_pin_<name>_A once per distinct supply, even with repeated pads.
+
+    Tied supplies add. If no named supply is recognizable, retain the
+    ordinary load inference instead of suppressing an unknown load.
+    """
+    if linear_input and "I_ground_A" in table:
+        return table["I_ground_A"], False
+    by_pin = {k[6:-2]:v for k,v in table.items() if k.startswith("I_pin_") and k.endswith("_A")}
+    if not by_pin:
+        return None, False
+    known = {(net,(fn or "").upper()) for _,net,_,fn in pads if (fn or "").upper() in by_pin}
+    selected = [by_pin[fn] for net,fn in sorted(known,key=str) if net == rail]
+    if not selected:
+        return None, bool(known)
+    return (*[sum(x[i] for x in selected) for i in range(3)],
+            " + ".join(x[3] for x in selected)), True
+
+
+def _floating_load(st, c, pads, kinds, conducting, intent, params):
+    """Identify a two-terminal export. No virtual sink to board ground."""
+    sid=c["id"]
+    pos,neg=c["vout"],st.get("output_return")
+    facts=((intent or {}).get("cells") or {}).get(sid) or {}
+    if not pos or not neg or len({pos,neg,c["vin"],c["sw"]})!=4:
+        raise ValueError(f"{sid}: invalid floating output pair")
+    if any(k not in facts for k in ("I_out_A","V_out_V")):
+        raise ValueError(f"{sid}: floating load requires cells.{sid}.I_out_A and differential V_out_V")
+    voltage=fact_interval(facts["V_out_V"])
+    current=fact_interval(facts["I_out_A"])
+    actual=params["I"]
+    if (actual.typ,actual.lo,actual.hi)!=current:
+        raise ValueError(f"{sid}: commutated current must agree with floating buck I_out_A")
+    if (voltage[1]<=0 or current[1]<0 or params["D"].source=="prior"
+            or voltage[2]>=params["V"].lo or params["V"].lo<=0):
+        raise ValueError(f"{sid}: require positive input above differential output over the operating range")
+    if not 0<c["eta"]<=1:
+        raise ValueError(f"{sid}: invalid floating buck efficiency")
+    def on(ref,net):
+        return [f"{ref}.{n}" for n,nt,_,_ in pads.get(ref,[]) if nt==net]
+    candidates=[]
+    selected=[]
+    for ref in pads:
+        if not (on(ref,pos) and on(ref,neg)):
+            continue
+        if ref in conducting:
+            raise ValueError(f"{sid}: {ref} conducts across floating output, check connector or jumper state")
+        if kinds.get(ref) not in ("connector","led","unknown"):
+            continue
+        candidates.append(ref)
+        by=(((intent or {}).get("parts") or {}).get(ref) or {}).get("I_A_by_rail") or {}
+        if pos in by:
+            if fact_interval(by[pos])!=current:
+                raise ValueError(f"{sid}: {ref} current disagrees with I_out_A")
+            selected.append(ref)
+    choices=selected or candidates
+    if len(choices)!=1 or (not selected and kinds[choices[0]] not in ("connector","led")):
+        raise ValueError(f"{sid}: choose one floating load among {sorted(candidates)} with parts.<ref>.I_A_by_rail.{pos}")
+    ref=choices[0]
+    if not c["shunts"] or not {c["ind"],c["rect"],*c["shunts"]} <= conducting:
+        raise ValueError(f"{sid}: missing conducting shunt, inductor or rectifier")
+    c["positive"]=[pad for r in c["shunts"] for pad in on(r,pos)]
+    c["negative"]=on(c["ind"],neg)
+    if not c["positive"] or not c["negative"]:
+        raise ValueError(f"{sid}: incomplete floating load terminals")
+    return dict(ref=ref,rail=pos,sup=on(ref,pos),gnd=on(ref,neg),differential_V=voltage[0],
+                key=(c["src"],"I_A"),floating_src=c["src"],prior=False,part_share=1.)
+
+
 def plan(board, brief, bd, P, srcs, intent=None):
     """The DC plan from the brief (rails, sources, cells), the circuit model's ground set and the AC
     ledger P ({source name: {param: Param}}) for the cells' operating points."""
@@ -297,6 +421,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
     ref_of = {u: p["ref"] for u, p in parts.items()}
     uuid_of = {p["ref"]: u for u, p in parts.items()}
     pads = _pads(board)
+    pl.bridge_legs = {}
+    for st in brief.get("structures",[]):
+        if st.get("bridge_leg"):
+            ref = ref_of.get(st.get("controller"))
+            if ref:
+                pl.bridge_legs["cell:"+st["id"]] = (ref,st["rail"])
     # a part marked do-not-populate (the footprint's dnp attribute, as haslam.circuit reads it) is not on the
     # assembled board: it neither loads, feeds nor returns current (solar-small's J301 'DNP' header was a
     # 0.3 A connector export, heated as a load to 213 C)
@@ -306,6 +436,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
         pl.notes.append(f"{ref}: do not populate; not in the DC band")
     grounds = bd.grounds
     rails = {n for n, d in nets.items() if (d or {}).get("role") == "rail"}
+    # Both bridge buses carry DC even when an unnamed pin's net was
+    # initially classified as a signal by the per-net recognizer.
+    rails.update(s["rail"] for s in brief.get("structures",())
+                 if s.get("topology")=="buck_boost_4switch" and s.get("rail") in nets)
     # the intent's operating facts may name rails the brief did not classify, with their voltage and
     # their regulator: nets.<rail> = {"source": ref, "from": input net, "kind": "linear"|"switching",
     # "eta": [lo, hi], "V_V": volts}
@@ -321,14 +455,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
         return [f"{ref}.{n}" for n in nums]
 
     def gnd_pads(ref):
-        return tok(ref, [n for n, net, _, _ in pads.get(ref, []) if net in grounds])
+        return _path_pads(pads, ref, grounds, "ground")
 
     def on(ref, net, sel=None):
         return tok(ref, [n for n, nt, pt, fn in pads.get(ref, []) if nt == net and (sel is None or sel(pt, fn))])
 
     def supply(ref, net):
-        s = on(ref, net, lambda pt, fn: pt == "power_in" or SUPPLY_PIN.match(fn))
-        return s or on(ref, net)
+        return _path_pads(pads, ref, {net}, "input")
 
     def volts(net):
         """The rail's voltage with its sign (the operating facts', else the brief's), None unknown."""
@@ -341,6 +474,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
     def sgn(net):
         return -1.0 if (volts(net) or 0.0) < 0 else 1.0
 
+    def connector_candidates(net):
+        return [(-sum(1 for _, nt, _, _ in pp if nt == net), ref) for ref, pp in pads.items()
+                if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector"
+                and any(nt == net for _, nt, _, _ in pp) and gnd_pads(ref)]
+
     def input_connector(r):
         """Where a rail without a source part is fed: the facts state its voltage (V_V or range_V, an input the
         design expects) and a populated connector with a ground pad has a pad on it (the one with the most
@@ -352,13 +490,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
             return None
 
         def conn_on(net):
-            c = [(-sum(1 for _, nt, _, _ in pp if nt == net), ref) for ref, pp in pads.items()
-                 if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector"
-                 and any(nt == net for _, nt, _, _ in pp) and gnd_pads(ref)]
+            c = connector_candidates(net)
             return min(c)[1] if c else None
         if conn_on(r):
             return conn_on(r), None
         for ref, pp in sorted(pads.items()):
+            if (parts.get(uuid_of.get(ref)) or {}).get("subtype")=="normally_open":
+                continue
             if (parts.get(uuid_of.get(ref)) or {}).get("kind") not in SERIES or not any(nt == r for _, nt, _, _ in pp):
                 continue
             for n2 in sorted({nt for _, nt, _, _ in pp} - {r} - set(grounds) - rails):
@@ -373,12 +511,15 @@ def plan(board, brief, bd, P, srcs, intent=None):
 
     # commutation cells: their parts, rails and operating points
     cells = {}
+    floating = {}
     src_of_cell = {s.meta.get("cell"): s.name for s in srcs if s.kind == "cell"}
     for st in brief.get("structures") or []:
         if st.get("kind") != "commutation_cell" or st.get("class") not in ("boost", "buck", "inverting"):
             continue
         sname = src_of_cell.get(st["id"])
         if sname is None or sname not in P:
+            if st.get("topology")=="floating_buck":
+                raise ValueError(f"{st['id']}: missing floating buck excitation")
             continue
         sw = st.get("switches") or {}
         src_ = next((x for x in srcs if x.name == sname), None)
@@ -401,10 +542,31 @@ def plan(board, brief, bd, P, srcs, intent=None):
                  parts={ref_of.get(u) for u, _ in st.get("loop") or []} | {ref_of.get(st.get("controller")),
                                                                          ref_of.get(st.get("inductor"))})
         c["parts"] |= {ref_of.get(u) for u in st.get("caps") or []}
+        ret = getattr(bd, "switch_returns", {}).get((c["ctrl"], c["sw"]))
+        if ret and c["cls"] == "boost":
+            c["switch_return"] = [f"{c['ctrl']}.{n}" for n in ret[2]]
         if sw.get("in_high") and sw.get("out_high"):
             # a 4-switch buck-boost with external FETs: its DC flow enters and leaves at its high-side FETs' drains
             c["ext"] = {k: ref_of.get(sw.get(k)) for k in ("in_high", "in_low", "out_high", "out_low", "shunt")}
         c["parts"].discard(None)
+        high, low = _fet_leg(c)
+        if high or low:
+            limit = ("; Iin > Iout near dropout implies an unqualified reverse freewheel current"
+                     if high and _top(c) == "buck" else "")
+            pl.notes.append(f"{c['id']}: average external switch currents from input/output balance, "
+                            f"including conversion losses; no separate controller bias estimate{limit}")
+        if c["top"]=="floating_buck":
+            # Keep both terminals out of grounded rail inference and add
+            # the paired load after ordinary board feeds have been built.
+            pair={vout_,st.get("output_return")}
+            if pair.intersection(grounds) or any(pair & {x["rail"],x["negative_net"]} for x in floating.values()):
+                raise ValueError(f"{st['id']}: shared or grounded floating terminal")
+            c["shunts"]=[ref_of.get(u) for u in st.get("series_shunt",[])]
+            ld=_floating_load(st,c,pads,{v["ref"]:v.get("kind") for v in parts.values()},conducting,intent,P[sname])
+            ld["negative_net"]=st["output_return"]
+            floating[st["id"]]=ld
+            rails.difference_update(pair)
+            rails.add(vin_)
         cells[st["id"]] = c
     merge_buckboost(cells)
     cell_parts = set().union(*[c["parts"] for c in cells.values()]) if cells else set()
@@ -430,6 +592,16 @@ def plan(board, brief, bd, P, srcs, intent=None):
         d = nets.get(r) or {}
         cell = next((c for c in cells.values() if c["vout"] == r), None)
         src_ref = over.get(r) or ref_of.get((d.get("source") or {}).get("part"))
+        # The recirculating diode also feeds the high bus, but is not an
+        # external supply. Resolve this before assigning connector loads.
+        sinks=[cells[key] for key in floating if cells[key]["vin"]==r]
+        if sinks and cell is None and (not src_ref or any(src_ref in c["parts"] for c in sinks)):
+            matches=connector_candidates(r)
+            if over.get(r) or len(matches)!=1:
+                raise ValueError(f"{r}: need a unique floating buck input source")
+            ref=matches[0][1]
+            pl.feeds[r]=dict(kind="external",ref=ref,out=on(ref,r),gnd=gnd_pads(ref))
+            continue
         if cell is not None:
             pl.feeds[r] = dict(kind="cell", cell=cell, ref=cell["ctrl"])
             # the cell's stated or prior current is its operating range: the most it carries (an upper bound on
@@ -457,6 +629,22 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 pl.feeds[r]["eta"] = Param(f"dc:{cell['ctrl']}", "eta", *fe, "", "intent", "the intent file")
                 pl.params.append(pl.feeds[r]["eta"])
             continue
+        # The brief's undirected winding heuristic can call the far end of
+        # any switch node the converter output. On a boost the inductor
+        # takes current FROM vin. Injecting an external source at its pad
+        # would cancel that current while treating the real input as a load.
+        if src_ref and any(c["vin"] == r and c["ind"] == src_ref and _top(c) in ("boost", "boost_led")
+                           for c in cells.values()):
+            if r in over:
+                raise ValueError(f"facts.nets.{r}.source: {src_ref} is the boost winding, not its source")
+            candidates = connector_candidates(r)
+            if len(candidates) != 1:
+                pl.notes.append(f"{r}: {src_ref} consumes the boost input; no unique grounded input connector; "
+                                f"input path unresolved (state nets.{r}.source)")
+                continue
+            src_ref = candidates[0][1]
+            pl.notes.append(f"{r}: boost input assumed at {src_ref}, the only grounded connector on this rail "
+                            f"(state nets.{r}.source)")
         if src_ref is None or src_ref not in pads:
             fed = input_connector(r)
             if fed is None:
@@ -487,11 +675,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
         if kind in ("ic", "module") and ins:
             # an IC that supplies this rail from another one converts: switching by its class, else linear
             rin = ins[0][1]
-            outs = on(src_ref, r, lambda pt, fn: pt == "power_out" or OUT_PIN.match(fn)) or on(src_ref, r)
+            outs = _path_pads(pads, src_ref, {r}, "output")
             fk = (facts.get(r) or {}).get("kind")
             f = dict(kind=fk if fk in ("linear", "switching") else ("switching" if sub in SWITCHING else "linear"),
                      ref=src_ref, rin=rin, out=outs,
-                     inp=tok(src_ref, [n for n, net in ins if net == rin]), gnd=gnd_pads(src_ref))
+                     inp=supply(src_ref, rin), gnd=gnd_pads(src_ref))
             if f["kind"] == "switching":
                 fe = _eta((facts.get(r) or {}).get("eta"), f"facts.nets.{r}.eta")
                 if fe:
@@ -566,9 +754,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
         f = pl.feeds.pop(r)
         if f["kind"] == "cell":
             f = dict(f, rin=f["cell"]["vin"])
-        conns = [(sum(1 for _, nt, _, _ in pp if nt == r), ref) for ref, pp in pads.items()
-                 if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector" and any(nt == r for _, nt, _, _ in pp)
-                 and gnd_pads(ref)]
+        conns = [(-score, ref) for score, ref in connector_candidates(r)]
         if conns:
             ref = max(conns)[1]
             pl.feeds[r] = dict(kind="external", ref=ref, out=on(ref, r), gnd=gnd_pads(ref))
@@ -610,15 +796,16 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     # the input current enters at the cell's input: a boost's inductor (its input is the inductor's
                     # current), else the controller's input pins (or an external-FET leg's high side)
                     ent = (c.get("ext") or {}).get("in_high") or (c["ind"] if _top(c) in ("boost", "boost_led") else None)
-                    f["entry"] = on(ent, c["vin"]) if ent and on(ent, c["vin"]) else on(c["ctrl"], c["vin"])
-                    f["gnd"] = gnd_pads(c["ctrl"])
+                    ent = ent or _fet_leg(c)[0]
+                    f["entry"] = on(ent, c["vin"]) if ent and on(ent, c["vin"]) else supply(c["ctrl"], c["vin"])
+                    f["gnd"] = _leg_return(pads, c) or gnd_pads(c["ctrl"])
                 else:
                     f["gnd"] = f.get("gnd") or gnd_pads(f["ref"])
                 pl.notes.append(f"{r}: {f['ref']}'s input {rin_of(f)} has no feed; the DC flow enters at {f['ref']}")
     mark_unfed()
     # an external feed returns at its own ground pads, else at the connectors' (the board's way out)
     conn_g = [t for ref, pp in pads.items() if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector"
-              for t in tok(ref, [n for n, net, _, _ in pp if net in grounds])]
+              for t in gnd_pads(ref)]
     # a switching regulator's input current differs from its output current: the difference returns through its
     # ground. One with no ground pad is an inverter whose GND pin is its negative rail (TI SLVA721): the difference
     # (its input current plus its output's magnitude) leaves its switch pin through the inductor to ground, so it
@@ -682,6 +869,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
     # loads: parts that draw from a rail and return at their own ground
     # an export through a connector without a ground pad of its own returns through the board's other connectors'
     # grounds (a stack connector carries the rail, its mate the ground)
+    # Resolve quiescent currents from identified terminals once per part.
+    # A driver rail can carry external load power in addition to local bias.
+    through_rails = set(pl.bridge_legs.values())
+    linear_inputs = {(f["ref"],f.get("rin")) for f in pl.feeds.values() if f["kind"]=="linear"}
+    tables = {p["ref"]: lookup_part(f"{p.get('value') or ''} {p.get('lib_id') or ''}")
+              for p in parts.values() if p.get("kind") in ("ic","module")}
     conn_g_all = conn_g
     for r in sorted(pl.feeds):
         for ref, pp in pads.items():
@@ -691,11 +884,25 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # stage's output capacitor). Their author says the rail's current leaves the copper there: a converter
             # judged without the board it will feed (haslam.stage.alone) delivers its output at its output capacitors.
             # Without it such a part was skipped and its stated current silently ignored
-            port = kind not in LOAD_KINDS and ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A") is not None
-            if ref in feeders and pl.feeds[r]["ref"] == ref or ref in cell_parts and not port or ref in feeders and not consumer(ref) and any(
-                    f.get("rin") == r and f["ref"] == ref for f in pl.feeds.values()):
-                continue
             if not any(net == r for _, net, _, _ in pp):
+                continue
+            iv = ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A")
+            shunt = False
+            if (kind == "resistor" and len(pp)==2 and gnd_pads(ref) and r not in grounds
+                    and not parts[u].get("dnp") and iv is None and not by_rail(ref)):
+                from haslam.circuit.values import resistance
+                ohms = resistance(parts[u].get("value"))
+                voltage = volts(r)
+                if ohms and ohms > 0 and voltage:
+                    iv = abs(voltage)/ohms
+                    shunt = True
+            port = kind not in LOAD_KINDS and iv is not None
+            tab = tables.get(ref, {})
+            through = (ref,r) in through_rails
+            bias, pin_specific = terminal_bias(tab,pp,r,(ref,r) in linear_inputs)
+            if not bias and (ref in feeders and pl.feeds[r]["ref"] == ref or ref in cell_parts and not port or
+                             ref in feeders and not consumer(ref) and any(
+                                 f.get("rin") == r and f["ref"] == ref for f in pl.feeds.values())):
                 continue
             if kind not in LOAD_KINDS and not port:
                 continue
@@ -708,11 +915,6 @@ def plan(board, brief, bd, P, srcs, intent=None):
             ret = None
             split = kind in ("ic", "module") and any(nt in pl.feeds and sgn(nt) < 0 for _, nt, _, _ in pp) and \
                 any(nt in pl.feeds and sgn(nt) > 0 for _, nt, _, _ in pp)
-            if split:
-                # a part across a positive and a negative rail returns at a ground pad only through a ground pin: an
-                # op-amp's non-inverting input tied to ground (a pin typed input) carries no supply current, and read
-                # as its return it sent the op-amp's current into ground instead of into the negative rail
-                g = [t for t, (_, nt, pt, _) in zip(tok(ref, [q[0] for q in pp]), pp) if nt in grounds and pt not in SIGNAL_PINS]
             if not g and split and sgn(r) > 0:
                 # a split-supply part with no ground pin (an op-amp across +-12 V): its current runs from the positive
                 # rail through it into the negative one, and none of it through ground. Without this it was no load.
@@ -723,8 +925,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     g = supply(ref, ret)
             if not g:
                 continue
-            iv = ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A")
-            if port:
+            if shunt:
+                a = iv
+                pl.notes.append(f"{r}: {ref} draws {a:g} A from rail voltage and resistance")
+            elif port:
                 a = fact_interval(iv, f"facts.parts.{ref}.I_A")[0]
                 pl.notes.append(f"{r}: {ref} ({kind}) is a load by the facts' parts.{ref}.I_A (a stated port)")
             elif kind in LOAD_PRIOR:
@@ -734,16 +938,18 @@ def plan(board, brief, bd, P, srcs, intent=None):
             rating = a if kind == "connector" else None
             if kind == "connector":
                 a = EXPORT_SHARE * a                 # an export: 1 % of its rating unless the facts say (EXPORT_SHARE)
+            if bias and iv is None:
+                a = bias[0]
             if a <= 0:
                 continue
-            ld = dict(ref=ref, rail=r, sup=supply(ref, r), gnd=g, prior=a)
+            ld = dict(ref=ref, rail=r, sup=supply(ref, r), gnd=g, prior=a, fixed_resistance=shunt)
             if ret:
                 ld["ret"] = ret          # its return rail: its current leaves there, into that rail's feed
             # the intent states a part's whole current: on several rails it is split by their share of the part's
             # supply pads (an MCU's 3V3 pins carry its current, not its VBUS-detect pin as well); a split-supply
             # part's whole current crosses both its rails
             ld["part_share"] = share = part_share(ref, r, skip=ret)
-            what = f"facts.parts.{ref}.I_A"
+            what = f"{ref} rail voltage / resistance" if shunt else f"facts.parts.{ref}.I_A"
             if r in by_rail(ref):
                 # the facts state this rail's current on its own (a connector exporting 5V and 3V3 to a board that
                 # draws them unequally): no share of the part's whole current. Split by supply pads, J7's 5V and
@@ -752,18 +958,25 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 ld["part_share"] = 1.0
                 ld["by_rail"] = True
             sub = (parts.get(u) or {}).get("subtype")
-            tab = lookup_part(f"{(parts.get(u) or {}).get('value') or ''} {(parts.get(u) or {}).get('lib_id') or ''}") \
-                if kind in ("ic", "module") else {}
+            if bias and iv is None:
+                share = ld["part_share"] = 1.
+            elif through and iv is None:
+                ld["pass_through"] = True
+                pl.notes.append(f"{ref}: {r} current is a load prior, excluded from driver heat")
+            elif pin_specific and iv is None:
+                continue  # e.g. measuring a rail does not make it a supply
             # every load draws its own current, whatever feeds its rail: a converter cell's output is what its
             # loads take (haslam.excite.heat sets its operating current from them), not a current its rail's loads
             # share out (solar-small's LTC2959 coulomb counter, < 1 uA, took the whole LTC3130 output: 1.5 W)
-            if iv is not None:
+            if shunt:
+                p = Param(f"dc:{ref}@{r}", "I_A", iv, iv, iv, "A", "prior", what)
+            elif iv is not None:
                 typ, lo, hi = (x * share for x in fact_interval(iv, what))
                 p = Param(f"dc:{ref}@{r}", "I_A", typ, lo, hi, "A", "intent",
                           "the intent file" + (f" ({share:.0%} of the part's current: its share of supply pads)" if share < 1 else "")
                           + (" (its current on this rail)" if ld.get("by_rail") else ""))
-            elif "I_supply_A" in tab:
-                typ, lo, hi, src = tab["I_supply_A"]
+            elif bias or "I_supply_A" in tab:
+                typ, lo, hi, src = bias or tab["I_supply_A"]
                 p = Param(f"dc:{ref}@{r}", "I_A", typ * share, lo * share, hi * share, "A", "part_table", src)
             elif kind == "ic" and sub in MONITOR_SUB:
                 lo, hi = MONITOR_A
@@ -1021,6 +1234,17 @@ def plan(board, brief, bd, P, srcs, intent=None):
             return True
         return any(drawn(r2, seen + (r,)) for r2, f2 in pl.feeds.items() if r2 != r and
                    (f2["cell"]["vin"] if f2["kind"] == "cell" else f2.get("rin")) == r and not f2.get("flow_external"))
+    for sid,ld in floating.items():
+        c=cells[sid]
+        vin=c["vin"]
+        if vin not in pl.feeds:
+            raise ValueError(f"{sid}: unknown floating buck input source on {vin}")
+        pl.loads.append(ld)
+        pl.feeds[ld["rail"]]=dict(kind="cell",ref=c["ctrl"],cell=c)
+        stated=(((intent or {}).get("cells") or {}).get(sid) or {}).get("eta") is not None
+        pl.notes.append(f"{sid}: differential load at {ld['ref']}, low-side CCM estimate, "
+                        f"conversion loss lumped at controller input with "
+                        f"{'stated' if stated else 'assumed'} typical eta {c['eta']:g}")
     for r, f in pl.feeds.items():
         if f["kind"] == "cell" and not drawn(r):
             pl.notes.append(f"{r}: fed by {f['cell']['id']}, but nothing draws from it (no load with a ground pad, no "
@@ -1036,18 +1260,20 @@ def plan(board, brief, bd, P, srcs, intent=None):
             pl.dc_pads |= set(f.get(k) or [])
         if f["kind"] == "cell":
             c = f["cell"]
+            if live:
+                pl.dc_pads.update(_feed_pads(pl, r, pads))
             for ref in (c["ctrl"], c["rect"], *((c.get("ext") or {}).values())):
                 if ref:
                     pl.dc_pads |= {f"{ref}.{n}" for n, net, _, _ in pads.get(ref, [])
                                    if net in rails or net in grounds or net in (c["sw"], c.get("sw2"))}
-            if live and not any(nt == c["sw"] for _, nt, _, _ in pads.get(c["ctrl"], [])):
-                # an external switch FET carries the switch current (injections()): its drain, source and input pads
-                if _top(c) in ("boost", "boost_led") and c.get("low"):
-                    pl.dc_pads |= set(tok(c["low"], [n for n, nt, _, _ in pads.get(c["low"], []) if nt == c["sw"]]))
-                    pl.dc_pads |= set(_fet_source(pads, c["low"], c["sw"]))
-                elif _top(c) not in ("boost", "boost_led") and c.get("high"):
-                    pl.dc_pads |= set(tok(c["high"], [n for n, nt, _, _ in pads.get(c["high"], [])
-                                                      if nt in (c["sw"], c["vin"])]))
+            if live:
+                high, low = _fet_leg(c)
+                if low:
+                    pl.dc_pads.update(on(low, c["sw"]))
+                    pl.dc_pads.update(_leg_return(pads, c))
+                if high:
+                    pl.dc_pads.update(on(high, c["sw"]))
+                    pl.dc_pads.update(on(high, r if _top(c) in ("boost", "boost_led") else c["vin"]))
             if _top(c) == "inverting_buck_boost" and c.get("ind"):
                 pl.dc_pads |= {f"{c['ind']}.{n}" for n, net, _, _ in pads.get(c["ind"], []) if net in grounds}
     pl.pads = pads
@@ -1055,6 +1281,9 @@ def plan(board, brief, bd, P, srcs, intent=None):
     pl.volts = {r: volts(r) for r in rails}
     pl.volts.update({n: volts(n) or pl.volts.get(r) for n, r in extra_v.items()})
     _offboard(pl, bd, P, cells, {ref for ref in pads if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector"})
+    from .series_supply import inspect
+    pl.series_limits = inspect(pl, parts, facts, _typical(pl, srcs, P))
+    pl.notes.extend(row["note"] for row in pl.series_limits)
     return pl
 
 
@@ -1095,7 +1324,8 @@ def default_loads(pl, srcs, P, export_load):
         return
     cv = _typical(pl, srcs, P)
     params = {(p.subject, p.name): p for p in pl.params}
-    done = set()                       # load keys a stage's default set (downstream first)
+    # A directly grounded resistor draws V/R even if the stage has spare capacity.
+    done = {ld["key"] for ld in pl.loads if ld.get("fixed_resistance")}
     for r, f in sorted(cells, key=lambda x: (-len(_chain(pl, x[0])), x[0])):
         d = by[f["cell"]["src"]].meta["default_load"]
         typ, lo, hi = d["I_out"]
@@ -1227,7 +1457,10 @@ def _offboard(pl, bd, P, cells, connectors):
     off = sorted(off)
     if not off:
         return
-    gp = {ref: [(f"{ref}.{n}", net) for n, net, _, _ in pl.pads[ref] if net in pl.grounds] for ref in sorted(pl.pads)}
+    gp = {}
+    for ref in sorted(pl.pads):
+        returns = set(_path_pads(pl.pads, ref, pl.grounds, "ground"))
+        gp[ref] = [(f"{ref}.{n}", net) for n, net, _, _ in pl.pads[ref] if f"{ref}.{n}" in returns]
     inside = {ref: g for ref, g in gp.items() if ref not in connectors and len({pl.piece[t] for t, _ in g}) > 1}
     pads, how = {}, {}
     for r in off:
@@ -1299,7 +1532,13 @@ def cell_topology(st, nets):
 def load_currents(pl, cv):
     """Each load's current at one corner: its own parameter, scaled down where a rail on its chain would
     carry more than its feed delivers (a source's rating, a cell's top operating current: it current-limits)."""
-    xs = [cv.get(ld["key"], 0.0) for ld in pl.loads]
+    xs = []
+    for ld in pl.loads:
+        if ld.get("floating_src"):
+            v=cv[ld["floating_src"]]
+            xs.append(v["I_A"] if "I_A" in v else v["I"])
+        else:
+            xs.append(cv.get(ld["key"], 0.0))
     # each rail's total, through the chain's conversion ratios
     tot = {}
     for ld, x in zip(pl.loads, xs):
@@ -1323,6 +1562,8 @@ def load_currents(pl, cv):
 def load_volts(pl, ld):
     """The voltage magnitude across a load: its rail's, or a split-supply load's span between its two rails. Every
     rail has a voltage (the brief's, haslam.circuit.resolve)."""
+    if "differential_V" in ld:
+        return ld["differential_V"]
     return rail_mag(pl, ld["rail"]) + (rail_mag(pl, ld["ret"]) if ld.get("ret") else 0.0)
 
 
@@ -1377,6 +1618,25 @@ def _top(c):
     return c.get("top") or c["cls"]
 
 
+def _fet_leg(c):
+    """Discrete power devices, even when the gate driver also has a SW pin.
+
+    Structures reports the IC itself for integrated switches, and the catch
+    diode as a buck's low side. Diodes already conduct in the DC network.
+    """
+    if _top(c) not in ("buck", "boost", "boost_led") or c.get("ext"):
+        return None, None
+    def device(role):
+        ref = c.get(role)
+        return ref if ref not in (c.get("ctrl"), c.get("rect")) else None
+    return device("high"), device("low")
+
+
+def _leg_return(pads, c):
+    low = _fet_leg(c)[1]
+    return _fet_source(pads, low, c["sw"]) if low else []
+
+
 def _cell_in(c, x, D):
     """A cell's input current delivering x (magnitudes; haslam.physics.converter): a boost's its inductor current
     x / (1 - D), D = 1 - V_in eta / V_out holding its losses; an inverting stage's D I_L, I_L = x / (1 - D), its
@@ -1407,7 +1667,7 @@ def injections(pl, cv, lost=None):
         return [f"{ref}.{n}" for n, nt, _, _ in pads.get(ref, []) if nt == net]
 
     def gnd(ref):
-        return [f"{ref}.{n}" for n, nt, _, _ in pads.get(ref, []) if nt in pl.grounds]
+        return _path_pads(pads, ref, pl.grounds, "ground")
 
     def add(toks, a, what):
         if a and not toks and lost is not None:
@@ -1457,8 +1717,18 @@ def injections(pl, cv, lost=None):
             ctrl, rin = c["ctrl"], c["vin"]
             x, top = abs(s), _top(c)
             xin = x * _ratio(pl, r, cv)                         # the input current (the cell's duty, or P_out / eta)
-            sw, ins, gs = on(ctrl, c["sw"]), on(ctrl, rin), gnd(ctrl)
+            sw = _path_pads(pads, ctrl, {c["sw"]}, "switch")
+            ins, gs = _path_pads(pads, ctrl, {rin}, "input"), gnd(ctrl)
             boost = top in ("boost", "boost_led")
+            high, low = _fet_leg(c)
+            if top == "floating_buck":
+                # The winding carries x from the load return to SW. The
+                # DC circuit's diode takes (1-D)x back to the high bus.
+                add(sw,-D*x,f"{r}: low-side switch")
+                add(ins,D*x-xin,f"{r}: converter losses")
+                add(gs,xin,f"{r}: input return")
+                deliver(rin,xin,depth+1)
+                return
             if top == "inverting_buck_boost":
                 # TI SLVA721: the high side carries I_in = D I_L from the input pins into the switch node, the low side
                 # (1 - D) I_L = |I_out| from the negative rail (the IC's reference pins, or the rectifier, which conducts
@@ -1500,34 +1770,43 @@ def injections(pl, cv, lost=None):
                 if c["cls"] == "buckboost":
                     IL = max(x, xin)                                # bucking the output current, boosting the input's
                     add(sw, IL * m, f"{r}: {c['id']} input switches")           # the input switches drive I_L into SW1
-                    add(on(ctrl, c["sw2"]), -IL * m, f"{r}: {c['id']} inductor")  # it comes back through the inductor at SW2
-                    add(on(ctrl, r), x * m, f"{r}: {c['id']} output")           # the output switches deliver the output current
+                    add(_path_pads(pads, ctrl, {c["sw2"]}, "switch"), -IL * m, f"{r}: {c['id']} inductor")
+                    add(_path_pads(pads, ctrl, {r}, "output"), x * m, f"{r}: {c['id']} output")
                     add(ins, -s_in, f"{r}: {c['id']} input")
                     add(gs, (xin - x) * m, f"{r}: {c['id']} losses")
                 elif boost:
                     IL = xin                                        # the input current flows in the inductor
-                    sw_p, ret = sw, gs
-                    if not sw_p and c.get("low") and c["low"] != ctrl:
+                    sw_p, ret = sw, c.get("switch_return") or gs
+                    if low:
                         # an external switch FET (an LT3754's, a MAX1771's): D I_L enters at its drain on the switch
                         # node and leaves at its source, to ground or through the current-sense resistor (lumped) to it
-                        sw_p, ret = on(c["low"], c["sw"]), _fet_source(pl.pads, c["low"], c["sw"])
+                        sw_p, ret = on(low, c["sw"]), _leg_return(pads, c)
                     add(sw_p, -(IL - x) * m, f"{r}: {c['id']} switch")          # the switch: D I_L from the switch node
                     add(ret, (IL - x) * m, f"{r}: {c['id']} switch return")     # to ground
-                    if not c["rect"]:                               # synchronous: the rectifier inside too
-                        add(sw, -x * m, f"{r}: {c['id']} rectifier")
-                        add(on(ctrl, r), x * m, f"{r}: {c['id']} rectifier")
+                    if not c["rect"]:
+                        add(on(high, c["sw"]) if high else sw, -x * m, f"{r}: {c['id']} rectifier")
+                        add(_path_pads(pads, high or ctrl, {r}, "output"), x * m, f"{r}: {c['id']} rectifier")
                     ins = []                                        # the input feeds the inductor (lumped)
                 else:
-                    hs_sw = sw
-                    if not hs_sw and c.get("high") and c["high"] != ctrl:
-                        # an external high-side FET: the input current enters it at its drain, D I_out leaves its source
-                        ins, hs_sw = on(c["high"], rin), on(c["high"], c["sw"])
+                    # The two-terminal external high switch must pass all Iin.
+                    # Assigning only D Iout at its source makes the difference
+                    # travel through the driver's bias/ground copper instead.
+                    hs_sw, ih = sw, D * x
+                    if high:
+                        ins, hs_sw, ih = on(high, rin), on(high, c["sw"]), xin
+                        if xin > x * (1 + EPS):
+                            # Near dropout a duty/efficiency combination may imply
+                            # Iin > Iout. No auxiliary path for that excess was
+                            # specified. Keep the algebraic balance for diagnostics
+                            # but reject this corner through the normal plan gate.
+                            add([], xin - x, f"{r}: {c['id']} unsupported reverse freewheel current "
+                                "(Iin > Iout, check buck duty and efficiency)")
                     add(ins, -s_in, f"{r}: {c['id']} input")                    # the input: D I_out / eta (the power balance)
-                    add(hs_sw, D * x * m, f"{r}: {c['id']} high side")          # the high side: D I_out into the switch node
-                    add(gs, (xin - D * x) * m, f"{r}: {c['id']} losses")        # the cell's own losses, back through its ground
+                    add(hs_sw, ih * m, f"{r}: {c['id']} high side")
+                    add(gs, (xin - ih) * m, f"{r}: {c['id']} losses")
                     if not c["rect"]:
-                        add(gs, -(1 - D) * x * m, f"{r}: {c['id']} low side")   # the low side: the rest of I_out from ground
-                        add(sw, (1 - D) * x * m, f"{r}: {c['id']} low side")
+                        add(_leg_return(pads, c) if low else gs, -(x - ih) * m, f"{r}: {c['id']} low side")
+                        add(on(low, c["sw"]) if low else sw, (x - ih) * m, f"{r}: {c['id']} low side")
             if f.get("flow_external") or rin in pl.feeds:
                 # the input current from its rail's feed, or, where that rail has none (flow_external), entering at
                 # the cell's input (plan's mark_unfed: an external-FET leg's high side, a boost's inductor, else the
@@ -1541,7 +1820,7 @@ def injections(pl, cv, lost=None):
                 if boost and not tgt:
                     tgt = [t for t in on(c["ind"], rin)] if c.get("ind") else []
                 add(tgt or gs, s_in, f"{r}: {c['id']} unfed input")
-                add(gs, -s_in, f"{r}: {c['id']} unfed input return")
+                add(_leg_return(pads, c) or gs, -s_in, f"{r}: {c['id']} unfed input return")
     for ld, x in zip(pl.loads, load_currents(pl, cv)):
         s = _sign(pl, ld["rail"]) * x
         add(ld["sup"], -s, f"{ld['rail']}: load {ld['ref']}")
@@ -1680,7 +1959,7 @@ def _nominal_plan(board, intent, brief):
     return bd, pl, cv
 
 
-def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False):
+def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False, boundaries=None):
     """{"REF.NUM": A} of the DC power flow at the typical point of every parameter, from the plan the
     physics evaluator scores (haslam.excite.evaluate: rails, feeds, regulators, loads and their currents
     under the operating facts `intent`), positive into the copper; {} when the plan has no rail with a
@@ -1688,6 +1967,8 @@ def planned_injections(board, intent, brief=None, heat=None, sources=None, per_n
     filled with {"REF.NUM": set of the sources ("intent", "part_table", "prior") of the load currents at that pad},
     so a caller can tell a stated current from a class prior. per_net: also the current through each series part
     the copper model conducts through, on its pads (element_terminals), so that every net balances on its own.
+    boundaries: an optional set updated with the input pads of cells where a missing upstream feed means
+    current enters directly at the cell. A boundary pad's net injection includes that external contribution.
 
     The brief is built as the evaluator builds it (haslam.excite.evaluate.evaluate): from the operating facts (a
     haslam.intent/1 document's `facts`), with inverting cells. Built from the board
@@ -1713,13 +1994,17 @@ def planned_injections(board, intent, brief=None, heat=None, sources=None, per_n
     bad = imbalance(pl, inj, lost)
     if bad:
         raise ValueError(f"the DC plan's current does not balance: {'; '.join(bad[:4])}")
+    if boundaries is not None:
+        for feed in pl.feeds.values():
+            if feed["kind"] == "cell" and feed.get("flow_external"):
+                boundaries.update(feed["entry"])
     if per_net:
         inj, _ = element_terminals(pl.pads, bd.circuit.elems, inj)
     if sources is not None:
         src_of = {(p.subject, p.name): p.source for p in pl.params}
         for ld in pl.loads:
             for t in list(ld.get("sup") or []) + list(ld.get("gnd") or []):
-                sources.setdefault(t, set()).add(src_of.get(ld.get("key"), "prior"))
+                sources.setdefault(t, set()).add("intent" if ld.get("floating_src") else src_of.get(ld.get("key"), "prior"))
     return {k: float(v) for k, v in inj.items() if v}
 
 
@@ -1741,17 +2026,31 @@ def _fet_source(pads, ref, drain_net):
     return [f"{ref}.{n}" for n, nt, _, _ in pp if nt != drain_net and nt not in gate]
 
 
-def _feed_pads(pl, rail):
-    """The pads where rail's feed delivers its current: a cell's rectifier's (else its controller's) on the rail, any
-    other feed's output pads."""
+def _feed_pads(pl, rail, pads=None):
+    """Where the supply delivers load current, independently of feedback routing."""
+    if pads is None:
+        pads = pl.pads
     f = pl.feeds.get(rail)
     if f is None:
         return []
     if f["kind"] != "cell":
         return list(f["out"])
     c = f["cell"]
-    ref = c["rect"] or c["ctrl"]
-    return [f"{ref}.{n}" for n, nt, _, _ in pl.pads.get(ref, []) if nt == rail]
+    if _top(c)=="floating_buck":
+        return c["positive"]
+    winding = c.get("ind")
+    if winding:
+        nets = {nt for _, nt, _, _ in pads.get(winding, [])}
+        if len(nets) == 2 and rail in nets:
+            other, = nets - {rail}
+            # Older buck plans may name the winding without naming SW.
+            # Require its far side to meet the controller off the supply.
+            if other == c.get("sw") or (not c.get("sw") and _top(c) in ("buck", "inverting_buck")
+                    and other != c.get("vin") and any(nt == other for _, nt, _, _ in pads.get(c["ctrl"], []))):
+                return [f"{winding}.{n}" for n, nt, _, _ in pads[winding] if nt == rail]
+    rect_fet = _fet_leg(c)[0] if _top(c) in ("boost", "boost_led") else None
+    ref = (c.get("ext") or {}).get("out_high") or c["rect"] or rect_fet or c["ctrl"]
+    return _path_pads(pads, ref, {rail}, "output")
 
 
 def _mean(V, toks):
@@ -1764,9 +2063,10 @@ def _load_sources(pl, ld):
     f = pl.feeds[ld["rail"]]
     if f["kind"] == "cell":
         c = f["cell"]
-        src_r = [f"{c['rect']}.{n}" for n, nt, _, _ in pl.pads.get(c["rect"], []) if nt == ld["rail"]] if c["rect"] else \
-            [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt == ld["rail"]]
-        src_g = [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt in pl.grounds]
+        if _top(c)=="floating_buck":
+            return c["positive"],c["negative"]
+        src_r = _feed_pads(pl, ld["rail"])
+        src_g = _leg_return(pl.pads, c) or c.get("switch_return") or _path_pads(pl.pads, c["ctrl"], pl.grounds, "ground")
         if _top(c) == "inverting_buck_boost" and not src_g and c.get("ind"):
             # an inverter's IC has no ground pin (its reference is the negative rail): its ground is where its
             # inductor's current returns
@@ -1797,11 +2097,6 @@ def unpowered_loads(pl, V, info):
         if pl.feeds.get(ld["rail"]) is None:
             return False
         src_r, src_g = _load_sources(pl, ld)
-        f = pl.feeds[ld["rail"]]
-        if not src_r and f["kind"] == "cell" and f["cell"].get("ind"):
-            # a synchronous converter whose IC has no pad on its output rail (dj-bauer dac-pcb's +3.3V buck): the
-            # output current reaches the rail through its inductor, whose pad on the rail is the source's
-            src_r = [f"{f['cell']['ind']}.{n}" for n, nt, _, _ in pl.pads.get(f["cell"]["ind"], []) if nt == ld["rail"]]
         cs, cr = comp(ld["sup"]), comp(src_r)
         if not cs or not cr:
             return False
@@ -1826,7 +2121,10 @@ def unpowered_loads(pl, V, info):
             continue
         if f["kind"] == "cell":
             c = f["cell"]
-            rin, inp = c.get("vin"), [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt == c.get("vin")]
+            rin = c.get("vin")
+            high, low = _fet_leg(c)
+            entry = c.get("ind") if (high or low) and _top(c) in ("boost", "boost_led") else high
+            inp = _path_pads(pl.pads, entry or c["ctrl"], {rin}, "input")
         else:
             rin, inp = f.get("rin"), list(f.get("inp") or [])
         if rin and inp and starved(dict(ref=f.get("ref"), rail=rin, sup=inp, gnd=list(f.get("gnd") or []))):

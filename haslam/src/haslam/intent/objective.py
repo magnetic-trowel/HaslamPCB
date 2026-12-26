@@ -347,6 +347,21 @@ def evaluate(ev, intent=None, brief=None):
     status = dict(schema="haslam.status/1", observedGeneration=intent["generation"], board=ev.get("board"),
                   complete=complete, currency=cur, defaults=intent["defaults"], terms=[], unclaimed=[],
                   questions=[], sections=sorted(secs), not_computed=missing, stackup=ev.get("stackup"))
+    if ("solver_stats" in ev or "ac_loss" in ev) and "capabilities" not in ev:
+        status.update(complete=False, tiers=None, why_incomplete="Re-evaluate board for physics coverage")
+        return status
+    if "capabilities" in ev:
+        from haslam.physics.coverage import audit, verified
+        status["capabilities"] = ev["capabilities"]
+        plan = (ev.get("capabilities") or {}).get("plan") or {}
+        if not verified(ev) and not plan.get("diagnostic"):
+            try:
+                gaps = audit(ev,plan)["missing"]
+            except (KeyError,TypeError,AttributeError,ValueError):
+                gaps = []
+            reason = "Missing physics evidence: "+", ".join(gaps) if gaps else "Invalid or stale physics receipt"
+            status.update(complete=False, tiers=None, why_incomplete=reason)
+            return status
     if intent["defaults"] == "legacy/u":
         if not complete:
             status["tiers"] = None
@@ -436,6 +451,11 @@ def evaluate(ev, intent=None, brief=None):
             # sources that were; it is reported, never priced, and never read as zero
             row.update(incomplete=True, not_computed=gap)
         if not inst:
+            if tier == "hard" and not gap and t["id"] not in lost:
+                # An explicit requirement on a controller cannot be
+                # discharged by an observation on its external switch.
+                row.update(incomplete=True, not_computed=["no matching observation"])
+                status.setdefault("unmatched_hard", []).append(t["id"])
             row.update(note=("every observation it matched is priced by a more specific term" if t["id"] in lost
                              else "matched no observation on this board")
                        + ("" if not gap else " (its sources were not computed)"))
@@ -496,6 +516,10 @@ def evaluate(ev, intent=None, brief=None):
     if missing:
         status["why_incomplete"] = (f"uncomputed sources {missing}: the tiers count only the terms none of those "
                                     f"sources could feed; {status['incomplete_terms']} are reported, not priced")
+    if status.get("unmatched_hard"):
+        status["complete"] = False
+        reason = "No matching observation for hard requirements " + ", ".join(status["unmatched_hard"])
+        status["why_incomplete"] = " ".join(filter(None, (status.get("why_incomplete"), reason)))
     # what nobody asked about, largest against its old reference first
     un = []
     for i, ob in enumerate(obs):
@@ -660,7 +684,7 @@ def key(status, terms=None):
     """The ranking key: hard violations first, then limit cost plus cost (smaller is better). With `terms`
     (ids), only those terms count: comparing layouts of one board on the terms complete for all of them."""
     t = status.get("tiers")
-    if t is None:
+    if t is None or (terms is None and status.get("unmatched_hard")):
         return (math.inf, math.inf)
     if terms is None:
         return (t["hard"], t["limit"] + t["cost"])

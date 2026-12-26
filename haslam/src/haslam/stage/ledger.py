@@ -32,7 +32,7 @@ import os
 import re
 from pathlib import Path
 
-from haslam.intent.facts import CELL_VALUE_KEYS, interval
+from haslam.intent.facts import CELL_VALUE_KEYS, PART_CELL_KEYS, facts_of, four_switch_rails, interval
 
 SOURCES = ("intent", "datasheet", "part table", "schematic inference", "class prior")
 RANK = {s: i for i, s in enumerate(SOURCES)}
@@ -236,7 +236,7 @@ def stage_facts(board, cell, sources=None):
     lib = tuple(lib) if isinstance(lib, (list, tuple)) else library(lib or DEFAULT_LIBRARY)
     if "datasheet" not in use:
         lib = ()
-    intent = (sources.get("intent") or {}) if "intent" in use else {}
+    intent = facts_of(sources.get("intent")) if "intent" in use else {}
     pr = PRIORS
     cls = st.get("class") or ""
     ctrl = st.get("controller")
@@ -244,7 +244,7 @@ def stage_facts(board, cell, sources=None):
     ctext = ctx.text(ctrl) if ctrl else ""
     ds = datasheet_for(ctext, ctx.value(ctrl), lib) if ctrl and lib else None
     fi = dict(((intent.get("parts") or {}).get(ctrl_ref) or {}) if ctrl_ref else {})
-    fi = {k: v for k, v in fi.items() if k in ("f_sw_Hz", "t_i_s", "v_sw_max_V")}
+    fi = {k: v for k, v in fi.items() if k in PART_CELL_KEYS}
     fi.update((intent.get("cells") or {}).get(cid) or {})
     fnets = intent.get("nets") or {}
     out, notes = {}, []
@@ -259,16 +259,25 @@ def stage_facts(board, cell, sources=None):
     from haslam.physics import converter as CV
     structs = brief.get("structures") or []
     if st.get("topology") == "buck_boost_4switch":
-        sib = next((x for x in structs if x.get("topology") == "buck_boost_4switch" and x.get("id") != cid
-                    and x.get("controller") == ctrl), {})
-        in_net, out_net = (st.get("rail"), sib.get("rail")) if cls == "buck" else (sib.get("rail"), st.get("rail"))
+        in_net,out_net = four_switch_rails(st,structs)
     elif cls == "boost":
         in_net, out_net = st.get("vin"), st.get("rail")
     else:
         in_net, out_net = st.get("rail"), st.get("vout")
+    # A sense shunt or filter can separate the winding from the stated
+    # system boundary. Follow the same explicit rail bindings as facts.apply.
+    stated_rails = {}
+    for key in ("vin", "vout"):
+        if key in fi:
+            if fi[key] not in brief.get("nets", {}):
+                raise ValueError(f"{cid}.{key}: unknown rail {fi[key]}")
+            stated_rails[key] = fi[key]
+    in_net = stated_rails.get("vin",in_net)
+    out_net = stated_rails.get("vout",out_net)
     sv = lambda n: (ctx.volts(n) or (None,))[0] if n else None
     top, leg = CV.topology_of(cls, st, sv(out_net), sv(in_net))
-    step_down = top in ("buck", "inverting_buck") or (top is None and cls in ("buck", "half_bridge"))
+    floating = top=="floating_buck"
+    step_down = top in CV.STEP_DOWN or (top is None and cls in ("buck", "half_bridge"))
 
     # ---- V_ref (device): the controller's feedback reference
     vref = None
@@ -323,13 +332,23 @@ def stage_facts(board, cell, sources=None):
         return dv
 
     # ---- V_out
-    vo = stated("V_out_V", "V_out_V") or rail_rec(out_net, "out")
-    if vo is None and ds and step_down:
+    bus = stated("V_V", "V_V")
+    vo = stated("V_out_V", "differential V_out_V" if floating else "V_out_V")
+    if floating:
+        if vo is None:
+            notes.append(f"Missing differential V_out_V across {out_net} and {st.get('output_return')}")
+    elif vo is None:
+        vo = rail_rec(out_net,"out")
+    if top=="boost" and bus and (not vo or vo["source"]!="intent"):
+        vo = dict(bus,basis="boost output bus stated in the intent")
+    if vo is None and ds and step_down and not floating:
         v = ds_value(ds, "V_out_V")
         if v and not _VREF_WORDS.search(v[4]):
             vo = _rec(v[0], v[1], v[2], "datasheet", f"fixed output ({v[4][:80]})", v[3])
     # ---- V_in
     vi = stated("V_in_V", "V_in_V") or rail_rec(in_net, "in")
+    if top in ("buck","floating_buck") and bus and (not vi or vi["source"]!="intent"):
+        vi = dict(bus,basis="buck input bus stated in the intent")
     vin_rng = ds_value(ds, "V_in_max_V") if ds else None
     if vi is None:
         # bounds: (lo or None, hi or None, source, why); the tightest consistent set, datasheet ones dropped on conflict
@@ -379,9 +398,8 @@ def stage_facts(board, cell, sources=None):
     out["V_in_V"], out["V_out_V"] = vi, vo
 
     # ---- V_V: the voltage the switch node swings
-    sv_ = stated("V_V", "V_V")
-    if sv_:
-        out["V_V"] = sv_
+    if bus:
+        out["V_V"] = bus
     elif top == "inverting_buck_boost":
         out["V_V"] = _rec(vi["value"] + abs(vo["value"]), vi["interval"][0] + abs(vo["interval"][0]),
                           vi["interval"][1] + abs(vo["interval"][1]), _weakest(vi, vo),
@@ -400,12 +418,17 @@ def stage_facts(board, cell, sources=None):
                        ("programmable range, set by a resistor the ledger does not read: " if prog else "") + v[4][:100], v[3])
     if rec is None and ctrl and "part table" in use:
         from haslam.excite.beliefs import lookup
-        t = lookup(ctext).get("f_sw_Hz")
+        table = lookup(ctext)
+        t = table.get("f_sw_Hz")
         if t:
             rec = _rec(t[0], t[1], t[2], "part table", t[3][:120])
         elif (st.get("excite") or {}).get("f_sw_Hz"):
             f = float(st["excite"]["f_sw_Hz"])
-            rec = _rec(f, f, f, "part table", "SWITCHER_TABLE (haslam.circuit.structures)")
+            assumed = (st["excite"].get("assumed") or {}).get("f_sw_Hz")
+            if assumed:
+                rec = _rec(f,*assumed["interval"],"class prior",assumed["basis"])
+            elif "f_start_Hz" not in table:
+                rec = _rec(f, f, f, "part table", "SWITCHER_TABLE (haslam.circuit.structures)")
     if rec is None:
         p = pr["f_sw_Hz"]
         rec = _rec(p[1], p[0], p[2], "class prior", "switching frequency unknown (excite.params prior)")
@@ -448,7 +471,7 @@ def stage_facts(board, cell, sources=None):
 
     # ---- eta
     rec = stated("eta", "eta")
-    if rec is None and "intent" in use and out_net and (fnets.get(out_net) or {}).get("eta") is not None:
+    if rec is None and not floating and "intent" in use and out_net and (fnets.get(out_net) or {}).get("eta") is not None:
         t, lo, hi = interval(fnets[out_net]["eta"], f"nets.{out_net}.eta")
         rec = _rec(t, lo, hi, "intent", f"nets.{out_net}.eta stated in the intent")
     if rec is None and ds:
@@ -463,7 +486,7 @@ def stage_facts(board, cell, sources=None):
 
     # ---- I_out: stated, else a fraction of a rating (the datasheet's, the inductor's, the table's), else the class
     rec = stated("I_out_A", "I_out_A")
-    if rec is None and "intent" in use and out_net and (fnets.get(out_net) or {}).get("I_A") is not None:
+    if rec is None and not floating and "intent" in use and out_net and (fnets.get(out_net) or {}).get("I_A") is not None:
         t, lo, hi = interval(fnets[out_net]["I_A"], f"nets.{out_net}.I_A")
         rec = _rec(t, lo, hi, "intent", f"nets.{out_net}.I_A stated in the intent")
     f_lo, f_typ, f_hi = pr["I_frac_of_rating"]
@@ -493,6 +516,8 @@ def stage_facts(board, cell, sources=None):
 
     # ---- commutated current (I_switch_A = I_A): stated, else I_out through the topology at V_in/V_out/eta
     rec = stated("I_switch_A", "I_switch_A") or stated("I_A", "I_A")
+    if rec is not None:
+        rec["stated_key"] = "I_switch_A" if "I_switch_A" in fi else "I_A"
     if rec is None and top:
         ic = {k: [out[k]["interval"][0], out[k]["value"], out[k]["interval"][1]] for k in ("I_out_A", "eta")}
         ic["V_in_V"] = [vi["interval"][0], vi["value"], vi["interval"][1]]
@@ -506,7 +531,7 @@ def stage_facts(board, cell, sources=None):
             notes.append(f"current from the operating point failed: {e}")
         if cc is not None:
             # a buck's switch carries its output current whatever V and eta are; other topologies scale it by them
-            used = [out["I_out_A"]] if top in ("buck", "inverting_buck") else [out["I_out_A"], out["eta"], vi, vo]
+            used = [out["I_out_A"]] if top in CV.STEP_DOWN else [out["I_out_A"], out["eta"], vi, vo]
             rec = _rec(*cc.I, _weakest(*used), f"{top}: " + cc.basis.replace("intent eta", "ledger eta")[:200],
                        derived=True)
     if rec is None:
@@ -568,7 +593,8 @@ def stage_facts(board, cell, sources=None):
     assert set(out) <= set(CELL_VALUE_KEYS)
     return dict(out, cell=cid, controller=ctrl_ref, topology=top, leg=leg, in_net=in_net, out_net=out_net,
                 datasheet=(ds or {}).get("datasheet", {}).get("url") if ds else None,
-                datasheet_part=(ds or {}).get("part") if ds else None, device=dev, notes=notes)
+                datasheet_part=(ds or {}).get("part") if ds else None, device=dev, notes=notes,
+                stated_rails=stated_rails)
 
 
 # ------------------------------------------------------------------ thermal facts (the heat band's, haslam.excite.heat)
@@ -657,14 +683,23 @@ def thermal_facts(board, cell, sources=None):
 INTENT_KEYS = ("V_V", "V_in_V", "V_out_V", "I_out_A", "eta", "f_sw_Hz", "t_i_s", "v_sw_max_V")
 
 
-def to_intent_cells(ledger, include_priors=False, keys=INTENT_KEYS):
+def to_intent_cells(ledger, include_priors=False, keys=None):
     """A haslam.intent facts `cells.<id>` entry from a ledger: [lo, typ, hi] per key, class priors left out unless
     include_priors (the evaluator then keeps its own priors for them). Pass it as
     evaluate(path, intent={"cells": {ledger["cell"]: entry}}) or write it into the board's intent sidecar."""
     out, why = {}, []
+    explicit = ledger.get("I_switch_A",{}).get("stated_key")
+    if keys is None:
+        keys = INTENT_KEYS
+        out.update(ledger.get("stated_rails",{}))
+        if explicit:
+            keys = (*keys, explicit)
     for k in keys:
         r = ledger.get(k)
         if not r or (r["source"] == "class prior" and not include_priors):
+            continue
+        if explicit and k=="I_out_A" and r["source"]!="intent":
+            # A fraction of current rating is not a second, simultaneous load.
             continue
         lo, hi = r["interval"]
         out[k] = r["value"] if lo == hi else [lo, r["value"], hi]

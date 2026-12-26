@@ -48,7 +48,7 @@ def _axis(start, stop, pitch, features):
     return edges[:-1], edges[1:]
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=16)
 def _triangles(poly, pitch, adaptive=False):
     """Clip to a common grid before triangulation so narrow features survive."""
     if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
@@ -80,8 +80,10 @@ def _triangles(poly, pitch, adaptive=False):
     ).round(7)
 
 
-def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False):
+def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, loss_map=False):
     """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
+    if loss_map and not electrical_only:
+        raise ValueError("loss_map requires electrical_only")
     ts = tuple(
         (t.layer, tuple(t.start), tuple(t.end), t.width, tuple(t.mid) if t.mid else None)
         for t in tracks
@@ -93,6 +95,13 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     if not layers or not 0 < pitch < math.inf:
         raise Unsupported("no copper or invalid pitch")
     ps = tuple((tok, g, tuple(ll or ())) for tok, g, ll in pads)
+    # Include bare via-in-pad landings even when the entire route is internal.
+    if vs:
+        faces = {layer for _, _, ll in ps for layer in ll if layer in t_of and layer not in layers}
+        for layer in sorted(faces):
+            if any(layer in ll and g.distance(sh.Point(x, y)) <= size / 2
+                   for _, g, ll in ps for x, y, size, *_ in vs):
+                layers.append(layer)
     if len({p[0] for p in ps}) != len(ps):
         raise Unsupported("duplicate pad tokens")
     flow = tuple(sorted((k, v) for k, v in inj.items() if v))
@@ -106,16 +115,25 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     # A uniform sheet scales exactly with resistivity. Cache only scalar diagnostics.
     uniform = not vs and len({p[1] for p in props}) == 1
     ratio = factor(hz, props[0][1]) if uniform else 1.0
-    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch, electrical_only, adaptive).copy()
+    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch, electrical_only, adaptive, loss_map).copy()
     for key in ("drop", "power") if electrical_only else ("drop", "power", "rise"):
         r[key] *= ratio
+    if loss_map == 'closed':
+        r['moments']=r['moments'].copy()
+    if loss_map == "vectors":
+        r["vectors"] = [(l,x.copy(),j.copy()) for l,x,j in r["vectors"]]
+    if loss_map:
+        r["pad_V"] = {k:v * ratio for k,v in r["pad_V"].items()}
+        if loss_map!="ports":
+            r["loss_map"] = [(layer, xy.copy(), w * ratio) for layer, xy, w in r["loss_map"]]
     return r
 
 
-@lru_cache(maxsize=64)
-def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False):
-    total = sum(v for k, v in flow if v > 0)
-    loads = {k: v / total for k, v in flow}
+@lru_cache(maxsize=12)
+def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_map):
+    """One bounded, immutable-by-convention assembly per geometric net.
+    Excitations and frequency change conductances, not the mesh topology.
+    """
     nodes = {k: i for i, (k, _, _) in enumerate(ps)}
     n = len(nodes)
     blocks, barrels, sinks = [], [], []
@@ -154,7 +172,10 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         if not contacts:
             continue
         contact_shapes = [g for _, g in contacts]
-        i, j = sh.STRtree(contact_shapes).query(contact_shapes, predicate="intersects")
+        # A via tangent to a pad can miss intersects() by one floating-point
+        # ulp after rotating the footprint. Snap only below the 1 nm PCB grid,
+        # before assigning mesh nodes to the common ideal contact.
+        i, j = sh.STRtree(contact_shapes).query(contact_shapes, predicate="dwithin", distance=1e-10)
         if len(i) > len(contacts):
             # A via in a pad shares its ideal contact, but the barrel
             # to the next layer must retain its finite resistance.
@@ -166,10 +187,18 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             contacts = []
             for group in groups.values():
                 ids = sorted(k for k, g in group)
-                if len(ids) > 1 and ids[1] < len(ps):
-                    raise Unsupported("overlapping terminal pads")
-                merged.update((k, ids[0]) for k in ids[1:])
+                # A single same-net via land may touch several terminals.
+                # Unify ideal contacts on this face, never the barrel ends.
+                roots = set()
+                for k in ids:
+                    while k in merged:
+                        k = merged[k]
+                    roots.add(k)
+                rep = min(roots)
+                merged.update((k, rep) for k in roots if k != rep)
                 contacts.append((ids[0], sh.union_all([g for _, g in group])))
+        if not shapes:
+            continue
         metal = sh.union_all(shapes, grid_size=1e-7)
         domain = sh.difference(metal, sh.union_all([g for i, g in contacts]), grid_size=1e-7)
         if domain.is_empty:
@@ -205,12 +234,40 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         if np.any(area <= 0):
             raise Unsupported("degenerate triangle")
         grad = d / (2 * area[:, None, None])
+        if loss_map in ('vectors','closed'):
+            # Rotate opposite edges into signed inward normals.
+            sign = np.sign(d[:,0,0]*d[:,1,1] - d[:,0,1]*d[:,1,0])
+            grad = grad[:,:,::-1] * [-1.,1.] * sign[:,None,None]
         base = (grad @ grad.transpose(0, 2, 1)) * area[:, None, None]
-        blocks.append((ix, base, area, grad, None if electrical_only else tri.mean(axis=1), layer, t, h))
+        blocks.append((ix, base, area, grad, None if electrical_only and not loss_map else (tri if loss_map=='closed' else tri.mean(axis=1)), layer, t, h))
         del tri, d, ids, labels, pts, tree
+    if merged:
+        # Through lands can make an earlier layer's representatives aliases.
+        for k in sorted(merged):
+            merged[k] = merged.get(merged[k], merged[k])
+        if any(i < len(ps) for i in merged):
+            lookup = np.arange(n)
+            for i, root in merged.items():
+                lookup[i] = root
+            blocks = [(lookup[ix], *data) for ix, *data in blocks]
+            sinks = [(merged.get(i, i), h) for i, h in sinks]
+            for k, _, _ in ps:
+                nodes[k] = merged.get(nodes[k], nodes[k])
     barrels = [(merged.get(a, a), merged.get(b, b), *tail) for a, b, *tail in barrels]
     if not blocks or n > 100000:
         raise Unsupported("empty or oversized mesh")
+    return nodes, n, blocks, barrels, sinks, layers, depths
+
+
+@lru_cache(maxsize=64)
+def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False, loss_map=False):
+    ports_only = loss_map=="ports"
+    if ports_only:
+        loss_map=False  # Reuse the DC mesh without caching spatial maps for each port.
+    total = sum(v for k, v in flow if v > 0)
+    loads = {k: v / total for k, v in flow}
+    nodes, n, blocks, barrels, sinks, layers, depths = _mesh(
+        ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_map)
     rows, cols, elec, therm = [], [], [], []
     film = np.zeros(n)
 
@@ -256,7 +313,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     keep[ref] = False
     I = np.zeros(n)
     for k, v in loads.items():
-        I[nodes[k]] = v
+        I[nodes[k]] += v
     rho = mat.RHO_CU_OHM_MM * factor(hz, mat.VIA_PLATING_MM)
     partial = mutual = 0.
     if barrels and hz:
@@ -273,6 +330,21 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     if not np.isfinite(V).all() or (not (barrels and hz) and np.max(abs(G @ V - I)) > 1e-5):
         raise Unsupported("ill-conditioned sheet solve")
     heat = np.zeros(n) if not electrical_only else None
+    samples = []
+    vectors = []
+    if loss_map=='closed':
+        # Ideal land voltage merges distinct vertices. Reconnect their solved
+        # nodal fluxes to a common center, including attached through barrels.
+        origins=np.zeros((len(nodes),3))
+        for i,(k,g,ll) in enumerate(ps):
+            origins[i]=(*g.centroid.coords[0],min((depths[l] for l in layers if l in ll or '*.Cu' in ll),default=0.))
+        for (j,l),index in [(k,i) for k,i in nodes.items() if isinstance(k,tuple)]:
+            origins[index]=(*vs[j][:2],depths[l])
+        moments=[]
+        for i,(k,_,_) in enumerate(ps):
+            if nodes[k]!=i and k in loads:
+                a,b=origins[i],origins[nodes[k]]
+                moments.append(np.r_[(a+b)/2,(b-a)*loads[k]][None,:])
     dissipated = 0.
     density = 0.0
     for ix, base, area, grad, pts, l, t, h in blocks:
@@ -280,6 +352,22 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         J = field / (mat.RHO_CU_OHM_MM * factor(hz, t))
         watts = area * t * field * J
         if electrical_only:
+            if loss_map:
+                if loss_map=='closed':
+                    tri=pts
+                    pts=tri.mean(axis=1)
+                    conduct=t/(mat.RHO_CU_OHM_MM*factor(hz,t))
+                    current=-np.einsum('ni,nij->nj',V[ix],grad)*(area*conduct)[:,None]
+                    moments.append(np.c_[pts,np.full(len(pts),depths[l]),current,np.zeros(len(pts))])
+                    rows,cols=np.nonzero(ix<len(nodes))
+                    start=origins[ix[rows,cols]]
+                    stop=np.c_[tri[rows,cols],np.full(len(rows),depths[l])]
+                    net=np.einsum('ij,ij->i',base[rows,cols],V[ix[rows]])*conduct
+                    moments.append(np.c_[(start+stop)/2,(stop-start)*net[:,None]])
+                samples.append((l, pts, watts))
+                if loss_map == 'vectors':
+                    current = -np.einsum("ni,nij->nj", V[ix], grad) * (area*t/(mat.RHO_CU_OHM_MM*factor(hz,t)))[:,None]
+                    vectors.append((l,pts,current))
             dissipated += float(watts.sum())
             continue
         np.add.at(heat, ix, (watts / 3)[:, None])
@@ -295,9 +383,18 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             if local > density:
                 density = local
                 where = (*pts[k], l)
+    barrel_loss = []
     currents = []
     for (a, b, A, L, x, y, l), amp in zip(barrels, branch):
         if electrical_only:
+            if loss_map:
+                if loss_map=='closed':
+                    ends=np.array([origins[a],[x,y,depths[l]],[x,y,depths[l]+L],origins[b]])
+                    moments.append(np.c_[(ends[:-1]+ends[1:])/2,np.diff(ends,axis=0)*amp])
+                barrel_loss.append((x, y, l, float(abs(amp)**2 * rho * L / A)))
+                pair = layers[layers.index(l):layers.index(l)+2]
+                for side in pair:
+                    samples.append((side, np.array([[x,y]]), np.array([abs(amp)**2*rho*L/(A*len(pair))])))
             dissipated += abs(amp)**2 * rho * L / A
             continue
         j = abs(amp) / A
@@ -316,7 +413,11 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         power = float((I @ V).real)
         if power <= 0 or not math.isclose(dissipated, power, rel_tol=1e-5):
             raise Unsupported("power balance")
-        return dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()))
+        return dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()),
+                    **({"pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if ports_only else {}),
+                    **({'moments':np.vstack(moments)} if loss_map=='closed' else {}),
+                    **({"vectors":vectors} if loss_map == "vectors" else {}),
+                    **({"barrel_loss": tuple(barrel_loss), "loss_map": samples, "pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if loss_map else {}))
     if not math.isclose(float(heat.sum()), float((I @ V).real), rel_tol=1e-5) or density <= 0:
         raise Unsupported("power balance")
     K = matrix(therm) + sparse.diags(film)

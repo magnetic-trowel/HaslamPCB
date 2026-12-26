@@ -68,7 +68,9 @@ def test_the_run_budget_keeps_the_stage_menus_folder(monkeypatch):
     budget: that must not put --set stage_modules=auto back, or the stages would read "auto" as a folder."""
     import types
     from haslam import settings as S
-    monkeypatch.delenv(S.ENV, raising=False)
+    # S.use writes directly to os.environ. Register restoration even when the
+    # variable started absent, so the next route still runs power copper.
+    monkeypatch.setenv(S.ENV, "{}")
     sets = ["stage_modules=auto", "final_power_copper=0", "final_link_repair=0"]
     S.use(sets)
     S.use(["stage_modules=/menu/modules/board"])

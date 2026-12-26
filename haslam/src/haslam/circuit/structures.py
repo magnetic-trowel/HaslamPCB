@@ -35,7 +35,8 @@ from collections import defaultdict
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
-from .roles import cells_flag, inverting_ic, inverting_output, inverting_rectifier
+from .roles import cells_flag, inverting_ic, inverting_output, inverting_rectifier, switch_emitter
+from .roles import diode_side as diode_side
 from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
                     cap_class)
 
@@ -169,19 +170,6 @@ def _struct(kind, sid, evs, conf_cap=1.0, prior=0.0, **kw):
     d = {'id': sid, 'kind': kind, 'confidence': round(c, 3), 'evidence': evs}
     d.update(kw)
     return d
-
-
-def diode_side(part: Part, net: str) -> str | None:
-    """'A' or 'K' for the diode pad on `net`: pin function, else KiCad's convention (pad 1 = K)."""
-    for p in part.pins_on(net):
-        fn = p.fn
-        if fn in ('A', 'ANODE', 'A1', 'A2', '+'):
-            return 'A'
-        if fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-'):
-            return 'K'
-        if len(part.active_pins()) == 2 and p.number in ('1', '2'):
-            return 'K' if p.number == '1' else 'A'
-    return None
 
 
 def fet_terminals(b: _B, ref: str, mid: str):
@@ -564,6 +552,11 @@ def _downstream_of(b: _B, net, ic, depth=4) -> bool:
     return False
 
 
+def _boost_return(b, ctrl, gnd, suffix):
+    emitters = [p for p in b.nl.parts[ctrl].active_pins() if p.net == gnd and switch_emitter(p.fn)]
+    return sorted({p.number for p in emitters or _gnd_pins(b, ctrl, suffix)}, key=_natkey)
+
+
 def _gnd_pins(b: _B, ic: str, suffix: str = '', token: str = ''):
     part = b.nl.parts[ic]
     pins = [p for p in part.active_pins() if p.net in b.g]
@@ -704,6 +697,49 @@ def _cell_ground(b: _B, ctrl, other_hint=None):
     return other_hint or b.r.gnd
 
 
+def _floating_output(b: _B, ctrl, swn, other, diode):
+    """Low-side buck with a sensed high-side shunt and a differential load.
+
+    Its commutating devices look exactly like an asynchronous boost. Distinguish
+    them by tracing both halves of the load circuit, independently of net names.
+    """
+    rect, bus = diode
+    pins = list(b.nl.parts[ctrl].active_pins())
+    feed = [p for p in pins if p.net == bus and IN_PIN.match(p.fn)]
+    if (not feed or other in b.g or b.nl.parts[rect].dnp or not b.caps_on(bus)
+            or not any(p.net in b.g for p in pins) or any(p.net == other for p in pins)):
+        return None
+    taps = defaultdict(set)
+    for p in b.nl.pins(bus):
+        part = b.nl.parts[p.ref]
+        if b.k(p.ref) != 'resistor' or part.dnp:
+            continue
+        out = b.nl.other_net(part, bus)
+        if not out or out in b.g or out in (swn, other):
+            continue
+        ohms = V.resistance(part.value)
+        if (ohms is not None and 0 < ohms <= 1) or b.sub(p.ref) == 'shunt':
+            taps[out].add(p.ref)
+    candidates = []
+    for out, shunts in sorted(taps.items()):
+        sense = [p for p in pins if p.net == out and re.fullmatch(
+            r'(?:I?SET|CS|ISENSE|SENSE|SNS|VSENSE|FB|ISNS)(?:N|P|[+-])?\d*', p.fn, re.I)]
+        if not sense:
+            continue
+        across = {p.ref for p in b.nl.pins(other)
+                  if out in b.nl.parts[p.ref].nets and not b.nl.parts[p.ref].dnp}
+        caps = _hf_order(b.nl, [ref for ref in across if b.k(ref) == 'capacitor' and b.two(ref)])
+        loads = {ref for ref in across if b.k(ref) in ('connector', 'jumper', 'led', 'unknown')
+                 or b.sub(ref) == 'led'}
+        if not caps or not loads:
+            continue
+        candidates.append(dict(vout=out, output_return=other, output_caps=caps, series_shunt=sorted(shunts, key=_refkey),
+                               shunt_sense=dict(positive=bus, negative=out,
+                                                positive_pads=sorted({p.number for p in feed}, key=_natkey),
+                                                negative_pads=sorted({p.number for p in sense}, key=_natkey))))
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def _converter(b: _B, L, lpart, swn, other):
     nv = b.nl.nets[swn]
     evs = [ev('topology', f"power inductor {L} ({lpart.value}) between '{b.short(swn)}' and '{b.short(other)}'", MODERATE)]
@@ -832,7 +868,11 @@ def _converter(b: _B, L, lpart, swn, other):
         eb.append(ev('table', f"buck part number in '{b.nl.parts[ctrl].value}'", 1.5))
     if sb == 0 and sbo == 0:
         return None
-    kind = 'buck' if sb >= sbo else 'boost'
+    floating = (_floating_output(b, ctrl, swn, other, d_boost)
+                if ctrl and d_boost and not fets and not d_catch and len(diodes) == 1 else None)
+    # Select the physical loop first. A floating buck uses the same pad
+    # sequence as a boost, but the diode cathode is on the input bus.
+    kind = 'boost' if floating or sb < sbo else 'buck'
     # a converter commutates: its inductor's current needs a switched way in from the input and a way on when that
     # switch opens. A controller with a pin on the switch node may hold either inside; without one, a buck needs a
     # switch from a supply net to the node (the high side) and a boost a switch to ground and a rectifier out of the
@@ -853,8 +893,16 @@ def _converter(b: _B, L, lpart, swn, other):
                                   f"{'from the input' if kind == 'buck' else 'and rectifier'}): read as a {alt}", MODERATE))
         kind = alt
     margin = abs(sb - sbo)
-    evs += eb if kind == 'buck' else ebo
-    if margin < 1.0:
+    if floating:
+        sense = floating['shunt_sense']
+        evs.append(ev('topology', f"{d_boost[0]} returns to {ctrl} input '{sense['positive']}', "
+                                  f"{', '.join(floating['series_shunt'])} sensed at {ctrl} pads "
+                                  f"{sense['positive_pads']} and {sense['negative_pads']}, "
+                                  f"load and {floating['output_caps'][0]} across '{sense['negative']}' and "
+                                  f"inductor return '{other}' form a floating buck", STRONG))
+    else:
+        evs += eb if kind == 'buck' else ebo
+    if not floating and margin < 1.0:
         evs.append(ev('derived', f"buck {sb:g} vs boost {sbo:g}: topology ambiguous", -1.5))
     if kind == 'buck':
         rail = vin_pins[0].net if vin_pins else hs_rail
@@ -912,21 +960,21 @@ def _converter(b: _B, L, lpart, swn, other):
                 loop += [[ls, b.pad_sel(ls, swn)], [ls, b.pad_sel(ls, ls_ret)]]
             elif ctrl:
                 loop.append([ctrl, b.pads(ctrl, swn)])
-                loop.append([ctrl, sorted({p.number for p in _gnd_pins(b, ctrl, suffix)}, key=_natkey)])
+                loop.append([ctrl, _boost_return(b, ctrl, gnd, suffix)])
         elif hs:
             loop += [[hs, b.pad_sel(hs, rail)], [hs, b.pad_sel(hs, swn)]]
             if ls:
                 loop += [[ls, b.pad_sel(ls, swn)], [ls, b.pad_sel(ls, ls_ret)]]
         elif ctrl:
             loop.append([ctrl, b.supply_pads(ctrl, rail)])
-            loop.append([ctrl, sorted({p.number for p in _gnd_pins(b, ctrl, suffix)}, key=_natkey)])
+            loop.append([ctrl, _boost_return(b, ctrl, gnd, suffix)])
     if hf:
         loop.append([hf, b.cap_pad(hf, gnd if gnd in b.nl.parts[hf].nets else min(b.nl.parts[hf].nets - {rail}))])
     core = loop[1:-1] if hf else loop
     vin_net = rail if kind == 'buck' else other
     V_ = b.volts(rail)
-    exc = _excite(b, ctrl, L, V_, kind)
-    out_caps = _hf_order(b.nl, b.caps_on(out if kind == 'buck' else other))
+    exc = _excite(b, ctrl, L, V_, 'buck' if floating else kind)
+    out_caps = [] if floating else _hf_order(b.nl, b.caps_on(out if kind == 'buck' else other))
     conf_cap = min(b.r.nets[swn].confidence, b.r.parts[L].kind_confidence + 0.2)
     cls_, top_ = kind, None
     if kind == 'buck' and ctrl and cells_flag("HASLAM_CELLS_INVBUCK", getattr(b.r, 'inverting', False)):
@@ -943,7 +991,9 @@ def _converter(b: _B, L, lpart, swn, other):
             evs.append(ev('topology', f"flying capacitor {fly[0]} from {ctrl}'s CP pin to the switch node: an inverting "
                                       f"buck to '{b.short(out)}'", STRONG))
             kind = 'buck'
-    cid = f"cell:{'inverting' if top_ else kind}:{ctrl or L}" + (f":{suffix}" if suffix else '')
+    if floating:
+        cls_, top_, vin_net = 'buck', 'floating_buck', rail
+    cid = f"cell:{cls_}:{ctrl or L}" + (f":{suffix}" if suffix else '')
     return _struct('commutation_cell', cid, evs, conf_cap=conf_cap, prior=-0.5,
                    **{'class': cls_, **({'topology': top_} if top_ else {}), 'loop': loop, 'rail': rail, 'sw': swn,
                       'gnd': gnd, 'excite': exc, 'controller': ctrl, 'inductor': L, 'caps': caps, 'caps_p': cp,
@@ -954,7 +1004,8 @@ def _converter(b: _B, L, lpart, swn, other):
                       'vin': vin_net, 'vout': out if kind == 'buck' else rail, 'output_caps': out_caps[:6] if kind == 'buck' else [],
                       'input_caps': out_caps[:6] if kind == 'boost' else [], 'series_shunt': series_shunt,
                       'integrated_switches': bool(ctrl and not hs and not ls),
-                      'loop_core': core, 'cap_rail': rail, 'cap_gnd': gnd, 'anchor': ctrl or hs or L})
+                      'loop_core': core, 'cap_rail': rail, 'cap_gnd': gnd, 'anchor': ctrl or hs or L,
+                      **(floating or {})})
 
 
 def _inverting(b: _B, L, lpart, swn, gnd):
@@ -1067,6 +1118,64 @@ def _input_leg_first(b: _B, ctrl, swnets):
     return (first + [n for n in swnets if n not in first]) if len(first) == 1 else list(swnets)
 
 
+def converter_cells(brief):
+    """Converter ownership for dispatch, preserving physical loops in the brief.
+
+    Only explicitly identified four-switch legs sharing both controller and
+    winding form one converter. A lone or inconsistent leg remains a reported
+    four-switch problem and cannot fall through to a single-leg adapter.
+    """
+    topology = 'buck_boost_4switch'
+    cells = [c for c in brief['structures'] if c.get('kind') == 'commutation_cell']
+    pairs = defaultdict(list)
+    windings = defaultdict(set)
+    for c in cells:
+        if c.get('topology') == topology:
+            ctrl, winding = c.get('controller'), c.get('inductor')
+            pairs[ctrl, winding].append(c)
+            windings[ctrl].add(winding)
+
+    def ref(key):
+        return brief.get('parts', {}).get(key, {}).get('ref') or key or 'unknown'
+
+    out = []
+    for c in cells:
+        if c.get('topology') != topology:
+            out.append(c)
+            continue
+        ctrl, winding = c.get('controller'), c.get('inductor')
+        pair = pairs.pop((ctrl, winding), None)
+        if not pair:
+            continue
+        suffix = ref(ctrl)
+        if len(windings[ctrl]) > 1:
+            suffix += ':' + ref(winding)
+        legs = {leg['class']: leg for leg in pair}
+        row = {'id': f'cell:{topology}:{suffix}', 'kind': 'commutation_cell', 'class': topology,
+               'topology': topology, 'controller': ctrl, 'inductor': winding,
+               'leg_ids': [s['id'] for s in pair]}
+        out.append(row)
+        if not ctrl or not winding or len(pair) != 2 or set(legs) != {'buck', 'boost'}:
+            row['reason'] = 'missing or ambiguous four-switch leg pair'
+            continue
+        a, b = legs['buck'], legs['boost']
+        terminals = (a.get('rail'), b.get('rail'), a.get('sw'), b.get('sw'), a.get('gnd'))
+        if (not all(terminals) or len(set(terminals)) != 5 or a.get('gnd') != b.get('gnd')
+                or a.get('integrated_switches') != b.get('integrated_switches')
+                or any((leg.get('vin') or terminals[0]) != terminals[0]
+                       or (leg.get('vout') or terminals[1]) != terminals[1] for leg in pair)):
+            row['reason'] = 'inconsistent four-switch terminals or leg construction'
+            continue
+        row.update(leg_ids=[a['id'], b['id']], vin=a['rail'], vout=b['rail'], sw=a['sw'], sw_out=b['sw'],
+                   links={side: leg['power_links'] for side, leg in [('in', a), ('out', b)] if leg.get('power_links')},
+                   gnd=a['gnd'], integrated_switches=a.get('integrated_switches'),
+                   input_caps=list(a.get('caps') or []), output_caps=list(b.get('caps') or []),
+                   bootstrap_caps=[s['bootstrap_cap'] for s in (a, b) if s.get('bootstrap_cap')],
+                   switches={side + '_' + role: device for side, leg in [('in', a), ('out', b)]
+                             for role in ('high', 'low') if (device := (leg.get('switches') or {}).get(role))})
+    return out
+
+
 def _buck_boost(b: _B, L, swnets):
     """A 4-switch buck-boost: one buck cell on the input half-bridge, one boost cell on the output half-bridge."""
     nv = [b.nl.nets[n] for n in swnets]
@@ -1091,6 +1200,11 @@ def _buck_boost(b: _B, L, swnets):
         if len(nets) >= 2 and fed(nets[0]) > fed(nets[1]):
             outs = [p for p in part.active_pins() if p.net == nets[0]]
     vin = _vin_pins(b, ctrl, set(swnets) | {p.net for p in outs[:1]})
+    if vin and not any(p.fn for p in part.active_pins()):
+        # Separate the power input from a local VCC bypass on pad-only imports.
+        inputs = {p.net for p in vin if any(b.k(q.ref)=='connector' for q in b.nl.pins(p.net))}
+        if len(inputs)==1:
+            vin = [p for p in vin if p.net in inputs]
     if not vin and outs:
         return []
     if not outs and vin:
@@ -1272,6 +1386,7 @@ def _buck_boost_ext(b: _B, L, swnets):
                               'excite': _excite(b, ctrl, L, V_, kind), 'controller': ctrl, 'inductor': L,
                               'caps': caps, 'caps_p': cp, 'topology': 'buck_boost_4switch',
                               'integrated_switches': False,
+                              'power_links': dict(shunt=shunt, return_net=lret, series=through, bank_net=cap_rail),
                               'switches': {'high': hs, 'low': ls, 'rectifier': None, 'shunt': shunt,
                                            # both legs' FETs, for the converter's DC feed (haslam.excite.dc)
                                            'in_high': legs[order[0]][0], 'in_low': legs[order[0]][2],
@@ -1443,6 +1558,11 @@ def _decap_groups(b: _B, cells) -> list:
     in_cell = defaultdict(set)
     for c in cells:
         if c.get('controller'):
+            # A shunt-sensing supply pin observes the bus but does not carry
+            # the switched current. It shares the cell's input capacitor.
+            sense = c.get('shunt_sense')
+            if sense:
+                in_cell[(c['controller'], sense['positive'])].update(sense['positive_pads'])
             for t in c.get('loop_core') or []:
                 if t[0] == c['controller']:
                     in_cell[(c['controller'], c['cap_rail'])].update(t[1] if isinstance(t[1], list) else [t[1]])
@@ -2477,6 +2597,9 @@ def heat(b: _B, cells, heat_models=None) -> tuple[list, dict]:
             c = cell_by_ctrl[ref]
             ex = c['excite']
             vout = b.volts(c.get('vout') or '') if c.get('vout') else None
+            if c.get('output_return'):
+                ret = b.volts(c['output_return'])
+                vout = vout - ret if vout is not None and ret is not None else None
             if ex.get('I') and (vout or ex.get('V')):
                 # excite.I is the commutated current: a buck's output current, but a boost's input current and an
                 # inverting stage's I_in + I_out. Priced as output current, a 5 V -> 12 V boost read 2.7x its loss

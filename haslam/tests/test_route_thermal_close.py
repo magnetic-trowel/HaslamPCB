@@ -1,0 +1,183 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+from types import SimpleNamespace as NS
+
+import pytest
+import shapely as sh
+
+from haslam.route import thermal_close as tc
+
+
+def fault(uid, kind="starved_thermal", severity="error"):
+    return dict(type=kind, severity=severity, description="failure on pad",
+                items=[dict(uuid=uid), dict(uuid="zone")])
+
+
+def report(*violations):
+    return dict(violations=list(violations), unconnected_items=[])
+
+
+def test_no_new_warning_or_shifted_hazard():
+    original = report(fault("a"), fault("b"))
+    assert tc._improved(original, report(fault("b")))
+    assert not tc._improved(original, report(fault("other")))
+    assert not tc._improved(original, report(fault("a", "hole_clearance")))
+    assert not tc._improved(original, report(fault("a", "solder_mask_bridge", "warning")))
+    assert not tc._improved(original, original)
+    assert not tc._improved(original, dict(report(), unconnected_items=[dict(items=[
+        dict(description="Pad 5 [GND] of U1 on F.Cu"), dict(description="Pad 1 [GND] of C1 on F.Cu")])]))
+
+
+@ pytest.mark.parametrize("min_w,max_w,current,web,opts", [
+    (.51, None, 0., 0., {}), (.1, .49, 0., 0., {}),
+    (.1, None, .51, 0., {}), (.1, None, 0., .51, {}),
+    (.1, None, 0., 0., {"width_min_mm": {"N": .51}}),
+    (.1, None, 0., 0., {"width_max_mm": {"N": .49}})])
+def test_zone_width_never_overrides_electrical_or_fab_constraints(min_w, max_w, current, web, opts):
+    assert not tc._permitted(.5, (min_w, .8, max_w), current, web, opts, "N")
+    assert tc._permitted(.5, (.15, .8, None), .4, .25, {}, "N")
+
+
+def test_short_existing_spoke_is_not_an_extra_connection(monkeypatch):
+    cop = sh.box(-.5, -.5, .5, .5)
+    zone = dict(name="top", net="G", layers={"F.Cu": [
+        [list(sh.box(.5, -.3, 2., .3).exterior.coords)],
+        [list(sh.box(-.3, -2., .3, -1.).exterior.coords)]]})
+    desc = "thermal relief incomplete (layer F.Cu; zone min spoke count 2; actual 1)"
+    monkeypatch.setattr(tc, "_thermal", lambda *args: [({}, zone, "F.Cu", cop, desc)])
+    monkeypatch.setattr(tc, "_zone_rules", lambda *args: (.5, .5, .25))
+    monkeypatch.setattr(tc.repair, "_Space", lambda *args: None)
+    def choices(*args, width):
+        assert width == .5
+        return [dict(a=(0, 0), b=(1., 0)), dict(a=(0, 0), b=(0, -1.5))]
+    monkeypatch.setattr(tc.repair, "spoke_tracks", choices)
+    sp = NS(opts={}, width_limits=lambda *args: (.15, 2., None),
+            track_violations=lambda *args, **kw: [], add_track=lambda *args: None)
+    tracks = tc._spokes(report(), {}, [], NS(tracks=[]), NS(current_nets={"G": .4}),
+                        sp, [], lambda: False)
+    assert len(tracks) == 1 and tracks[0][4] == (0, -1.5)
+    sp.track_violations = lambda *args, **kw: ["clearance"]
+    assert not tc._spokes(report(), {}, [], NS(tracks=[]), NS(current_nets={}), sp, [], lambda: False)
+
+
+def test_stitch_annulus_needs_two_real_fills_and_legal_space():
+    region = sh.box(-1., -1., 1., 1.).difference(sh.box(-.2, -.2, .2, .2))
+    sp = NS(via_violations=lambda *args, **kw: [])
+    assert not tc._site(region, "G", 2., .3, sp, lambda: False)
+    p = tc._site(region, "G", .6, .3, sp, lambda: False)
+    assert p and region.contains(sh.Point(p).buffer(.3))
+    assert not tc._site(region, "G", .6, .3, sp, lambda: True)
+    sp.via_violations = lambda *args, **kw: ["blocked"]
+    assert not tc._site(region, "G", .6, .3, sp, lambda: False)
+
+
+def test_exact_geometry_required_for_every_prior_item():
+    before = NS(tracks=[NS(uuid="old", width=1.)], vias=[], zones=["zone"], footprints=["part"])
+    after = NS(tracks=list(before.tracks), vias=[NS(uuid="new")], zones=["zone"], footprints=["part"])
+    assert tc._preserved(before, after, {"new"})
+    after.tracks[0] = NS(uuid="old", width=.9)
+    assert not tc._preserved(before, after, {"new"})
+    after.tracks = before.tracks
+    after.vias.append(NS(uuid="new"))
+    assert not tc._preserved(before, after, {"new"})
+    after.vias.pop()
+    after.zones.clear()
+    assert not tc._preserved(before, after, {"new"})
+
+
+def test_expiry_leaves_host_and_old_target_untouched(tmp_path):
+    src = tmp_path/"in.kicad_pcb"
+    dst = tmp_path/"out.kicad_pcb"
+    src.write_text("original")
+    dst.write_text("old")
+    assert not tc.challenge(src, dst, tmp_path/"wd", deadline=-1)["kept"]
+    assert not tc.challenge(src, src, tmp_path/"wd")["kept"]
+    assert src.read_text() == "original" and dst.read_text() == "old"
+
+
+def test_offset_exit_uses_full_width_at_pad_and_minimum_web_at_fill():
+    pad = sh.box(-.6, -.4, .6, .4)
+    narrow = sh.box(1.2, .6, 1.6, .9)
+    tracks = list(tc._offsets(pad, narrow, .5, .5, .25))
+    assert tracks
+    for t in tracks:
+        assert pad.contains(sh.Point(t["a"]).buffer(.25))
+        assert narrow.contains(sh.Point(t["b"]).buffer(.125))
+    assert not list(tc._offsets(pad, narrow, .5, .5, .32))
+    assert not list(tc._offsets(pad, narrow, .5, .5, None))
+    assert not list(tc._offsets(pad, narrow, .9, .5, .25))
+
+
+def test_narrow_island_needs_full_drill_and_opposite_annulus():
+    plane = sh.box(-2., -2., 2., 2.)
+    island = sh.box(-.2, -.6, .2, .6)
+    sp = NS(via_violations=lambda *args, **kw: [])
+    def find(target, source):
+        return tc._site(target, "G", .6, .3, sp, lambda: False, island=source)
+    assert not tc._site(island, "G", .6, .3, sp, lambda: False)
+    p = sh.Point(find(plane, island))
+    assert plane.contains(p.buffer(.3)) and island.contains(p.buffer(.15))
+    assert not find(island, plane)
+    assert not find(plane, island.buffer(-.06))
+    sp.via_violations = lambda *args, **kw: ["blocked"]
+    assert not find(plane, island)
+
+
+def test_spoke_lands_on_plane_and_prefers_the_existing_fragment():
+    cop = sh.box(-.4,-.4,.4,.4)
+    plane = sh.box(-2,-1,2,1)
+    sp = NS(via_violations=lambda *a,**kw: [], track_violations=lambda *a,**kw: [])
+    def link(other, stop=lambda:False):
+        return tc._plane_link(cop,other,"G","F.Cu",.5,.5,.6,.3,sp,stop,
+                              landing=sh.box(1.,-.4,1.5,.4))
+    a,b = link(plane)
+    assert cop.contains(sh.Point(a).buffer(.25))
+    assert plane.contains(sh.Point(b).buffer(.3))
+    assert b[0] > .9
+    assert not link(sh.box(-.2,-.2,.2,.2))
+    assert not link(plane,lambda:True)
+    sp.track_violations = lambda *a,**kw: ["blocked"]
+    assert not link(plane)
+    sp.track_violations = lambda *a,**kw: []
+    sp.via_violations = lambda *a,**kw: ["blocked"]
+    assert not link(plane)
+
+
+def test_offset_escape_respects_obstacles_and_existing_spoke(monkeypatch):
+    cop = sh.box(-.6, -.4, .6, .4)
+    existing = sh.box(-2., -.25, 0., .25)
+    target = sh.box(1.2, .6, 1.6, .9)
+    zone = dict(net="G", layers={"F.Cu": [[list(g.exterior.coords)] for g in (existing, target)]})
+    desc = "thermal relief incomplete (layer F.Cu; zone min spoke count 2; actual 1)"
+    monkeypatch.setattr(tc, "_thermal", lambda *args: [({}, zone, "F.Cu", cop, desc)])
+    monkeypatch.setattr(tc, "_zone_rules", lambda *args: (.5, .5, .25))
+    sp = NS(opts={}, width_limits=lambda *args: (.15, 2., None),
+            track_violations=lambda *args, **kw: [], add_track=lambda *args: None)
+
+    def escape():
+        return tc._spokes(report(), {}, [], NS(tracks=[]), NS(current_nets={"G": .4}),
+                          sp, [], lambda: False, offset=True)
+
+    track, = escape()
+    assert track[2] == .5 and target.contains(sh.Point(track[4]))
+    sp.track_violations = lambda *args, **kw: ["blocked"]
+    assert not escape()
+
+
+def test_shift_keeps_parallel_paths_at_full_width_and_preserves_endpoints():
+    from haslam.route.thermal_shift import proposals
+    from haslam.board.model import Track
+    a = Track("a","bus","F.Cu",.3,(-4.,1.),(4.,1.))
+    b = Track("b","other","F.Cu",.2,(6.,2.),(-6.,2.))
+    board = NS(tracks=[a,b])
+    failures = [("G","F.Cu",sh.box(-.4,-.4,.4,.4),.5,.5,.25)]
+    (removed,added), *_ = proposals(board,failures)
+    assert removed == ("a","b")
+    for t in (a,b):
+        group = [i for i in added if i["net"]==t.net]
+        assert tuple(group[0]["a"])==t.start and tuple(group[-1]["b"])==t.end
+        assert all(x["width"]==t.width and x["layer"]==t.layer for x in group)
+        assert group[1]["a"][1] > t.start[1]
+    b.locked=True
+    assert all(ids==("a",) for ids,_ in proposals(board,failures))
+    assert not list(proposals(board,failures,protected={"bus"}))

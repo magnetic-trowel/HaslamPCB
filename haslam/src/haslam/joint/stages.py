@@ -29,7 +29,9 @@ import math
 import os
 import shutil
 import sys
+import tempfile
 import time
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -38,6 +40,55 @@ from haslam.budget import now as clock_now
 
 from .feedback import PartGeom
 from .scorecard import PLACEMENT_TYPES, Scorecard, open_ids
+from .timing import initial_checks
+
+
+def _checkpoint_stage(output, stage):
+    """Publish the held selection before costly DRC and ordinary-layout comparison."""
+    import hashlib
+    expected = os.environ.get("HASLAM_STAGE_CHECKPOINT")
+    if not expected or output.resolve() != Path(expected).resolve():
+        return
+    summary = (stage or {}).get("summary") or {}
+    if not summary.get("chosen"):
+        return
+    record = dict(status="partial", board=output.name,
+                  checkpoint_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+                  stage=dict(summary=summary))
+    target = output.parent / "stage-checkpoint.json"
+    part = target.with_suffix(".part")
+    part.write_text(json.dumps(record, default=str))
+    os.replace(part, target)
+
+
+def _require_check_room():
+    """A cold placement can consume the entire reservation before KiCad starts."""
+    from haslam import budget
+    from haslam.stage.integrate import OutOfTime
+    if min(budget.room(), budget.kept_room()) <= 0:
+        raise OutOfTime("no time for the stage check before the finish reservation")
+
+
+def _placement_window(stage_report, time_s, opts):
+    """Apply the configured placement share to available wall time as well as work.
+
+    Under counted work, annealing can run out the enclosing wall limit before
+    a specialist has written any copper. Give placement its share of the
+    unreserved wall time. The caller's existing finish reservation stays in
+    force. Exiting the context releases the rest for holding and routing.
+    """
+    from haslam import budget
+    total = opts.get("budget_s")
+    if stage_report is None or not budget.work_mode() or not total or not 0 < time_s < total:
+        return nullcontext()
+    room = budget.room()
+    free = min(room, budget.kept_room())
+    if not math.isfinite(free) or free <= 0:
+        return nullcontext()
+    share = free * time_s / total
+    stage_report.setdefault("placement_windows", []).append(
+        dict(available_wall_s=round(free, 3), placement_wall_s=round(share, 3)))
+    return budget.keep_wall(lambda: room - share)
 
 
 def _log(msg):
@@ -91,7 +142,7 @@ STAGE_KEYS = frozenset({
     "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
     "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
-    "stage_pick_axes",    # M3: the pick's axes, comma list of front.pick_space names (default "W": watts alone);
+    "stage_pick_axes",    # comma list of front.pick_space names. Explicit "W" selects watts alone.
                           # "W,displaced" weighs the routing a candidate displaces against its watts (reference point)
     "stage_soft_out",     # M3: 1: the held stage's pour outside its hot loop (a buck's output, a boost's input) is
                           # soft: other nets may cross it (the router's hard_zone; KiCad's refill cuts it)
@@ -141,6 +192,7 @@ class HaslamStages:
         self._stage_mods = []            # (path, module) of the held power stages (haslam.stage.integrate; opt-in)
         self._stage_cells = set()
         self._stage_locks = set()        # their locked vias: kept locked through every route
+        self._resume_zones = {}
         self.stage_report = {}
         self.relations_error = None
 
@@ -224,15 +276,26 @@ class HaslamStages:
             self.stage_report = dict(modules=[f.name for f in files])
             if files:
                 smods = SI.load_modules(files)
-                menu = SI.menus(smods)          # per cell its variants; the placer's macro is the lowest-watts one's
+                menu = SI.menus(smods)          # preserve every variant for the independent copper hold
                 opts.update(stage_module_dir=str(SI.placer_dir([vs[0][0] for vs in menu.values()], self.wd)),
+                            stage_macro_alternatives={Path(vs[0][0]).name: [(Path(f).name, m) for f,m in vs[1:]]
+                                                      for vs in menu.values()},
                             stage_rigid=True)
-                feeds = SI.stage_feeds(smods)   # the judged loads' per-pad currents, for power_pull's feed term
+                feeds = SI.feed_currents(board, self.input, smods)
                 if feeds:
                     opts["stage_feeds"] = feeds
-        res = place(board, seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"), workers=1,
-                    log=lambda m: self.log(f"place: {m}"), edge_mate=bool(self.opts.get("edge_mate")),
-                    angle_step=self.opts.get("angle_step") or None, board_path=str(self.input), opts=opts)
+                # module.apply always writes through pcbnew. Resolve it while
+                # the full placement window is still available.
+                from haslam.board.pcbnew_io import kicad_python, PcbnewError
+                try:
+                    kicad_python()
+                except PcbnewError as exc:
+                    self.stage_report["hold_error"] = str(exc)
+                    raise DeliverDefault(str(exc), self.stage_report) from exc
+        with _placement_window(self.stage_report if smods else None, time_s, opts):
+            res = place(board, seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"), workers=1,
+                        log=lambda m: self.log(f"place: {m}"), edge_mate=bool(self.opts.get("edge_mate")),
+                        angle_step=self.opts.get("angle_step") or None, board_path=str(self.input), opts=opts)
         out = self._path(0, "placed")
         if res.poses:
             self._write_poses(self.input, out, res.poses)
@@ -242,10 +305,14 @@ class HaslamStages:
         rep = res.report
         self._place_args = (seed, time_s)
         if smods:
-            t_hold = clock_now()
+            from haslam import budget
+            # now() is infinite after a wall deadline. Subtract finite
+            # ledger marks so a missed hold never emits NaN.
+            slot = 1 if budget.work_mode() else 0
+            t_hold = budget.mark()[slot]
             res = self._hold(out, smods, res, seed, time_s, opts, board, menu=menu)
             # the hold's counted seconds, for its need fit (stage_profile: stage.hold_charged_s)
-            self.stage_report["hold_charged_s"] = round(clock_now() - t_hold, 2)
+            self.stage_report["hold_charged_s"] = round(budget.mark()[slot] - t_hold, 2)
             if not self._stage_cells:           # no stage held: the default flow's own result, not a perturbed one
                 raise DeliverDefault("no stage is held", self.stage_report)
             rep = res.report
@@ -286,7 +353,7 @@ class HaslamStages:
         parts locked and the module's footprint keep-outs over its copper), each is judged by the evaluator on its
         own placement (judge: stage watts and every limit's distribution over the corners; the displaced routing
         read again on that placement, the one the router will see), the front is rebuilt from the judged values
-        and the pick made on it. Without it the composed pick is held (reported as not judged). A variant that
+        and the pick made on it. Without it the composed pick is held (reported as not judged). A pose that
         cannot be held is left out and the front made again; a cell with no candidate left goes to the default
         flow. The stage report carries per cell the front, the shortlist, the judged values, the pick with its
         knee and neighbours, how the composed values ranked against the judged ones, and the count of held cells.
@@ -298,6 +365,8 @@ class HaslamStages:
         held = Path(placed).with_name("stage_held.kicad_pcb")
         lg = lambda m: self.log(f"stage: {m}")
         self.stage_report["layouts"] = res.report.get("stage_module_layouts")
+        if "stage_macro_selection" in res.report:
+            self.stage_report["initial_macros"] = res.report["stage_macro_selection"]
         rep0 = res.report or {}
         imm = {f.uuid for f in board.footprints if f.locked}
         imm |= {p.uuid for p in getattr(res.problem, "parts", None) or [] if not p.movable}
@@ -306,9 +375,15 @@ class HaslamStages:
         menu = menu or SI.menus(mods)
         b0 = self._load(placed)
         feeds = SI.feed_currents(b0, placed, mods)
-        modes = SI.FEED_BUILT if self.opts.get("stage_feed_copper") else ("track",)
+        # Specialist offers include the actual host interfaces. Keep ordinary
+        # tracks in competition with both routed pour widths. Explicit user
+        # settings still take precedence.
+        if "stage_feed_copper" not in self.opts and any(m.get("host_poses") for _,m in mods):
+            modes = SI.FEED_MODES
+        else:
+            modes = SI.FEED_BUILT if self.opts.get("stage_feed_copper") else ("track",)
         K = int(self.opts.get("stage_judge") or 0)
-        banned, why_not, cells_rep, state = {}, {}, {}, None
+        tried, why_not, cells_rep, state = {}, {}, {}, None
         dis = None                              # {cell: objective vector} of the default flow, for the pick's scales
         if self.opts.get("stage_disagreement"):
             import json
@@ -319,7 +394,7 @@ class HaslamStages:
 
         # the hold's pose work is counted (budget rates stage_pose, stage_exact). With a fitted need of its own
         # (haslam.budget.stage_need("stage_hold"), from the budget allocation work) it stops there and the run delivers
-        # the default flow (OutOfTime); without one it runs to its end
+        # the default flow (OutOfTime). Always respect the enclosing run budget.
         from haslam import budget as B
         t_hold0 = clock_now()
         need = getattr(B, "stage_need", None)
@@ -329,7 +404,8 @@ class HaslamStages:
         else:
             t_end = None
         self.stage_report["hold_budget_s"] = None if t_end is None else round(t_end - t_hold0, 1)
-        stop = (lambda: clock_now() > t_end) if t_end is not None else None
+        def stop():
+            return (t_end is not None and clock_now() > t_end) or min(B.room(), B.kept_room()) <= 0
         fb_menu, menu_used = {}, {c: "stage_modules" for c in menu}
         if self.opts.get("stage_modules_fallback"):
             try:
@@ -337,22 +413,37 @@ class HaslamStages:
             except Exception as e:  # noqa: BLE001 - reported: no fallback menu
                 self.stage_report["fallback_menu_error"] = f"{type(e).__name__}: {e}"
         self.stage_report["menu"] = menu_used
+        # Preserve the specialist default (loss, loop, exposure). An explicit
+        # "W" is a user request for the loss axis alone.
+        axes = (tuple(a for a in str(self.opts["stage_pick_axes"]).split(",") if a)
+                if self.opts.get("stage_pick_axes") else SI.PICK_AXES)
+        feed_atlas = None
+        if "spatial" in axes:
+            from haslam.stage.spatial import Atlas
+            feed_atlas = Atlas(b0, feeds)
+
+        from haslam.stage.pose_pool import PosePool
+        pool = PosePool(b0, imm, feeds, modes, lg, stop, feed_atlas)
+        if any(m.get("path_cell") for _, m in mods):
+            from haslam.excite.beliefs import board_facts
+            from haslam.stage.path_screen import Context
+            pool.args["path_context"] = Context(b0, feeds, board_facts(None, str(placed)))
 
         def decide():
             """The composed pick of every cell, in turn: ([candidate], {cell: front}). A cell none of whose
             variants has a legal pose here (or could be held) takes the fallback menu's variants instead."""
             picks, fronts, blocked = [], {}, None
             for cell in list(menu):
-                fr = SI.front(b0, {cell: menu[cell]}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg,
-                              stop=stop)[cell]
+                if stop():
+                    raise SI.OutOfTime("the stage pose search reached the run's deadline")
+                fr = pool.front(cell, menu[cell], blocked)
                 if not fr["front"] and menu_used[cell] == "stage_modules" and fb_menu.get(cell):
                     self.stage_report.setdefault("menu_legal", {})[cell] = dict(
                         stage_modules=dict(variants=len(fr["variants"]), with_a_legal_pose=sum(1 for v in fr["variants"] if v["poses"]),
-                                           not_held=sorted(banned.get(cell) or ())))
+                                           not_held=sorted(tried.get(cell) or ())))
                     menu[cell], menu_used[cell] = fb_menu[cell], "stage_modules_fallback"
                     lg(f"{cell}: no variant of the menu can be held here; the fallback menu ({len(fb_menu[cell])} variants)")
-                    fr = SI.front(b0, {cell: menu[cell]}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg,
-                                  stop=stop)[cell]
+                    fr = pool.front(cell, menu[cell], blocked)
                 self.stage_report.setdefault("menu_legal", {}).setdefault(cell, {})[menu_used[cell]] = dict(
                     variants=len(fr["variants"]), with_a_legal_pose=sum(1 for v in fr["variants"] if v["poses"]))
                 fronts[cell] = fr
@@ -360,29 +451,56 @@ class HaslamStages:
                     why_not[cell] = ["no candidate has a legal pose on this board"] + [
                         f"{v['module']}: {v.get('why')}" for v in fr["variants"] if v.get("why")]
                     continue
-                axes = tuple(a for a in str(self.opts.get("stage_pick_axes") or "W").split(",") if a)
+                if "spatial" in fr:
+                    self.stage_report.setdefault("spatial", {})[cell] = fr["spatial"]
                 i, prep = SI.pick(fr["front"], disagreement=(dis or {}).get(cell), axes=axes)
                 c = fr["front"][i]
                 fr["pick"] = dict(index=i, **prep)
                 picks.append(c)
                 g = c["_sp"].footprint(tuple(c["pose"]))
                 blocked = g if blocked is None else unary_union([blocked, g])
+            self.stage_report["pose_reuse"] = dict(cache_hits=pool.hits, rejected=len(pool.rejected))
             return picks, fronts
 
         def hold(cands):
-            if stop is not None and stop():
+            if stop():
                 raise SI.OutOfTime("the stage's hold reached the run's deadline")
             mods_k = [(c["path"], c["_m"]) for c in cands]
             poses = {c["cell"]: tuple(c["pose"]) for c in cands}
             res_k, r = self._hold_once(placed, held, mods_k, res, seed, time_s, opts, imm, poses, lg)
+            if r["held"] and not r["skipped"] and not stop():
+                from haslam.stage import port_escape
+                try:
+                    board = self._load(held)
+                    r["escape"] = {h["cell"]: port_escape.inspect(board, h["locked"]) for h in r["held"]}
+                    if len(menu) == len(r["held"]) == 1 and not r.get("foreign_error"):
+                        h = r["held"][0]
+                        evidence = r["escape"][h["cell"]]
+                        if evidence["trapped"] and not stop():
+                            trial = Path(held).with_name("stage_relieved.kicad_pcb")
+                            relief = port_escape.relieve(held, trial, h["locked"], immovable=imm,
+                                                         report=evidence, stop=stop)
+                            r["port_relief"] = relief
+                            if relief["accepted"]:
+                                os.replace(trial, held)
+                                r["escape"][h["cell"]] = relief["after"]
+                except Exception as exc:  # keep an otherwise legal hold if evidence is unavailable
+                    r["escape_error"] = f"{type(exc).__name__}: {exc}"
             for s_ in r["skipped"]:
                 c = next((c for c in cands if c["cell"] == s_["cell"]), None)
                 if c is not None:
-                    banned.setdefault(c["cell"], set()).add(c["module"])
+                    # Keep the rejected pose and the conflicting items even
+                    # when the next candidate runs out of time.
+                    if s_.get("legal"):
+                        self.stage_report.setdefault("rejected_poses", []).append(
+                            dict(cell=c["cell"],module=c["module"],pose=list(c["pose"]),legal=s_["legal"]))
+                    tried.setdefault(c["cell"], set()).add(c["module"])
+                    pool.reject(c)
                     why_not.setdefault(c["cell"], []).append(
                         f"{c['module']}: " + "; ".join(map(str, s_["why"] if isinstance(s_["why"], list) else [s_["why"]]))[:300])
             return res_k, r, mods_k
 
+        partial = None
         try:
             picks, fronts = decide()
             for cell, fr in fronts.items():
@@ -406,7 +524,15 @@ class HaslamStages:
                 facts = next((m.get("facts") for _f, m in menu[cell] if m.get("facts")), None)
                 judged, kept = [], []
                 for n, c in enumerate(short):
-                    res_k, r, mods_k = hold([c])
+                    if pool.failed(c):
+                        continue
+                    try:
+                        res_k, r, mods_k = hold([c])
+                    except SI.OutOfTime:
+                        if not kept:
+                            raise
+                        self.stage_report["shortlist_incomplete"] = True
+                        break
                     row = dict(SI.public(c), index=fr.index(c), held=cell in SI.held_cells(r), replace=r.get("replace"))
                     if row["held"]:
                         keep = Path(placed).with_name(f"stage_cand{n}.kicad_pcb")
@@ -441,6 +567,10 @@ class HaslamStages:
                 ok = [k_ for k_ in kept if k_[0].get("judged_axes")]
                 if ok:
                     kept = ok
+                accessible = [k for k in kept if k[2].get("escape", {}).get(cell, {}).get("clear")]
+                if accessible and all(k[2].get("escape", {}).get(cell, {}).get("trapped") for k in kept
+                                      if not k[2].get("escape", {}).get(cell, {}).get("clear")):
+                    kept = accessible
                 if kept:
                     jc = [k_[0] for k_ in kept]
                     jf = SI.non_dominated(jc)
@@ -456,26 +586,66 @@ class HaslamStages:
                 else:
                     cells_rep[cell]["judged"] = dict(candidates=judged, pick=None)
             while state is None and picks:              # the composed picks, held together
-                res_k, r, mods_k = hold(picks)
-                if not [s_ for s_ in r["skipped"] if any(c["cell"] == s_["cell"] for c in picks)]:
-                    keep = Path(placed).with_name("stage_pick.kicad_pcb")
-                    shutil.copy2(held, keep)
-                    state = (res_k, r, keep, mods_k, picks)
-                    break
-                picks, fronts = decide()                # without the variants that were not held
+                if not any(pool.failed(c) for c in picks):
+                    res_k, r, mods_k = hold(picks)
+                    if not any(pool.failed(c) for c in picks):
+                        keep = Path(placed).with_name("stage_pick.kicad_pcb")
+                        shutil.copy2(held, keep)
+                        state = (res_k, r, keep, mods_k, picks)
+                        # A legal module may strand a host control pin. Compare one
+                        # alternative at the same reservation, preserving the legal
+                        # board if the trial fails, times out or lacks evidence.
+                        if len(menu) == len(picks) == 1 and not stop():
+                            cell = picks[0]["cell"]
+                            blocked = r.get("escape", {}).get(cell, {}).get("trapped")
+                            alternatives = [c for c in fronts[cell]["front"] if not pool.failed(c)
+                                            and (c["pose"], c["module"]) != (picks[0]["pose"], picks[0]["module"])]
+                            if blocked and alternatives:
+                                i, _ = SI.pick(alternatives, disagreement=(dis or {}).get(cell), axes=axes)
+                                trial = alternatives[i]
+                                attempt = dict(cell=cell, trapped=blocked, pose=list(trial["pose"]), accepted=False)
+                                self.stage_report.setdefault("escape_trials", []).append(attempt)
+                                try:
+                                    res2, r2, mods2 = hold([trial])
+                                    attempt.update(escape=r2.get("escape"), skipped=r2.get("skipped"),
+                                                   error=r2.get("escape_error") or r2.get("foreign_error"))
+                                    if (cell in SI.held_cells(r2) and not r2.get("foreign_error")
+                                            and r2.get("escape", {}).get(cell, {}).get("clear")):
+                                        state = (res2, r2, held, mods2, [trial])
+                                        attempt["accepted"] = True
+                                except Exception as exc:
+                                    attempt["error"] = f"{type(exc).__name__}: {exc}"
+                        break
+                    # A rejected neighbour can consume the rest of the pose
+                    # budget. Save the post-legalization board before retrying.
+                    # The final routing, module and release gates still apply.
+                    survivors = SI.held_cells(r)
+                    if (survivors and not r.get("foreign_error")
+                            and all(h.get("legal") for h in r["held"])
+                            and (partial is None or len(survivors) > len(partial[4]))):
+                        kept = [c for c in picks if c["cell"] in survivors and not pool.failed(c)]
+                        if len(kept) == len(survivors):
+                            keep = Path(placed).with_name("stage_partial.kicad_pcb")
+                            shutil.copy2(held, keep)
+                            partial = (res_k, r, keep, mods_k, kept)
+                picks, fronts = decide()                # without the poses that were not held
                 for cell, fr in fronts.items():
                     cells_rep.setdefault(cell, {}).update(front=[SI.public(c) for c in fr["front"]], pick=fr.get("pick"),
                                            variants=fr["variants"], considered=fr["considered"])
         except Exception as e:  # noqa: BLE001 - opt-in: a failed hold leaves the placed board as the default flow has it
             self.stage_report["hold_error"] = f"{type(e).__name__}: {e}"
-            self.stage_report["summary"] = dict(cells=len(menu), held=0, not_held={
-                c: dict(why=[f"hold failed: {type(e).__name__}: {e}"]) for c in menu})
-            self.log(f"stage: hold failed ({type(e).__name__}: {e}); default flow")
-            return res
+            if not isinstance(e, SI.OutOfTime) or partial is None:
+                self.stage_report["summary"] = dict(cells=len(menu), held=0, not_held={
+                    c: dict(why=[f"hold failed: {type(e).__name__}: {e}"]) for c in menu})
+                self.log(f"stage: hold failed ({type(e).__name__}: {e}); default flow")
+                return res
+            self.stage_report["partial_on_timeout"] = sorted(SI.held_cells(partial[1]))
+            self.log(f"stage: retry timed out, keeping {len(partial[4])} previously held cells")
+            state = partial
         self.stage_report["front"] = cells_rep
         if state is None:
             self.stage_report["summary"] = dict(cells=len(menu), held=0, judged=bool(K), not_held={
-                c: dict(why=why_not.get(c) or ["not held"], variants_tried=sorted(banned.get(c) or ())) for c in menu})
+                c: dict(why=why_not.get(c) or ["not held"], variants_tried=sorted(tried.get(c) or ())) for c in menu})
             return res
         res, r, keep, mods, cands = state
         shutil.copy2(keep, placed)
@@ -492,11 +662,51 @@ class HaslamStages:
                                     snap_mm=next((h.get("snap_mm") for h in r["held"] if h["cell"] == c["cell"]), None),
                                     legal=(r.get("legal") or {}).get(c["cell"]))
                     for c in cands if c["cell"] in self._stage_cells},
-            not_held={c: dict(why=why_not.get(c) or ["not held"], variants_tried=sorted(banned.get(c) or ()))
+            not_held={c: dict(why=why_not.get(c) or ["not held"], variants_tried=sorted(tried.get(c) or ()))
                       for c in menu if c not in self._stage_cells})
         self._stage_mods = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") in self._stage_cells]
         self._stage_locks = {x["uuid"] for x in W.routing(placed) if x["locked"] and x["uuid"] not in before}
         return res
+
+    def _rehold(self, placed, replacement, held, keep, imm, poses, lg, report):
+        """Transfer the *actual* second placement to the bare host before retaining a subset.
+
+        res2.poses may omit locked members, including those of the rejected stage.
+        Reusing the old host loses the moves that cleared surviving modules.
+        Applying again on top of the new host would duplicate their copper.
+        """
+        from haslam.stage import integrate as SI
+        requested = {m["source"]["cell"] for _, m in keep}
+        if replacement and requested:
+            _require_check_room()
+            with tempfile.TemporaryDirectory(prefix="rehold-", dir=Path(held).parent) as tmp:
+                bare = Path(tmp) / "host.kicad_pcb"
+                candidate = Path(tmp) / "held.kicad_pcb"
+                host = self._load(placed)
+                original = self._all_poses(host)
+                target = self._all_poses(self._load(replacement))
+                fixed = set(imm) | {fp.uuid for fp in host.footprints if fp.locked}
+                moved = {u: p for u, p in target.items() if original.get(u) != p}
+                if target.keys() == original.keys() and not fixed.intersection(moved):
+                    self._write_poses(placed, bare, moved)
+                    trial = SI.hold(bare, candidate, keep, log=lg, immovable=imm, poses=poses)
+                    if self.opts.get("stage_soft_out"):
+                        SI.soften_out(candidate, SI.held_cells(trial))
+                    if SI.held_cells(trial) == requested:
+                        b = self._load(candidate)
+                        route = {t.uuid: t for t in host.tracks + host.vias}
+                        copper = b.tracks + b.vias
+                        new_ids = [u for h in trial["held"] for u in h["via_uuids"]]
+                        kept = {t.uuid: t for t in copper if t.uuid in route}
+                        added = [t.uuid for t in copper if t.uuid not in route]
+                        if (self._all_poses(b) == target and kept == route
+                                and len(kept) + len(added) == len(copper)
+                                and len(set(added)) == len(added) and sorted(added) == sorted(new_ids)):
+                            shutil.copy2(candidate, held)
+                            report["reused_placement"] = True
+                            return trial
+        report["reused_placement"] = False
+        return SI.hold(placed, held, keep, log=lg, immovable=imm, poses=poses)
 
     def _hold_once(self, placed, held, mods, res, seed, time_s, opts, imm, poses, lg):
         """One hold of `mods` at `poses` on the placed board into `held` (placed is not changed), the other parts
@@ -508,51 +718,66 @@ class HaslamStages:
             SI.soften_out(held, SI.held_cells(r))
         cells = SI.held_cells(r)
         clash = {h["cell"] for h in r["held"] if h.get("conflicts")}
+        replaced, first_result = None, res
         if clash:
             t0 = clock_now()
             _project(self.input, held)
-            o2 = {k: v for k, v in opts.items() if k not in ("stage_module_dir", "stage_rigid")}
-            res2 = place(self._load(held), seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"),
-                         workers=1, log=lambda m: self.log(f"place (around stages): {m}"),
-                         edge_mate=bool(self.opts.get("edge_mate")), angle_step=self.opts.get("angle_step") or None,
-                         board_path=str(held), opts=o2)
+            o2 = {k: v for k, v in opts.items() if k not in ("stage_module_dir", "stage_rigid", "stage_macro_alternatives")}
+            with _placement_window(self.stage_report, time_s, opts):
+                res2 = place(self._load(held), seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"),
+                             workers=1, log=lambda m: self.log(f"place (around stages): {m}"),
+                             edge_mate=bool(self.opts.get("edge_mate")), angle_step=self.opts.get("angle_step") or None,
+                             board_path=str(held), opts=o2)
             re_ = Path(placed).with_name("stage_replaced.kicad_pcb")
             if res2.poses:
                 self._write_poses(held, re_, res2.poses)
             else:
                 shutil.copy2(held, re_)
+                _project(self.input, re_)
             left = SI.board_conflicts(re_, mods, cells, held_vias={u for h in r["held"] for u in h["via_uuids"]})
             r["replace"] = dict(seconds=round(clock_now() - t0, 1), conflicts_before=sorted(clash),
                                 conflicts_after=left)
             if left:            # still on top of a stage: hold none of the clashing cells
-                keep = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") not in left]
-                r2 = SI.hold(placed, held, keep, log=lg, immovable=imm, poses=poses)
+                survivors = cells - left.keys()
+                keep = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") in survivors]
+                r2 = self._rehold(placed, re_, held, keep, imm, poses, lg, r["replace"])
+                if r["replace"]["reused_placement"]:
+                    res = res2
+                    replaced = re_
                 r["held"], r["skipped"] = r2["held"], r["skipped"] + r2["skipped"] + [
                     dict(cell=c, why=["after placing again: " + w for w in left[c]]) for c in left]
             else:
                 shutil.copy2(re_, held)
                 res = res2
+                replaced = re_
         SI.drop_keepouts(held, held)
         _project(self.input, held)
         if r["held"]:                       # KiCad's verdict on each held stage as placed; synthesized again if not
+            _require_check_room()
             r["legal"] = SI.legalize(held, mods, r, self.wd / "it00" / "stage_legal", log=lg)
         if r["held"]:
             # a stage that splits another net's pads (its vias and pours cutting that net's pour) is not held: the
             # router joins pads through pours and would leave the cut-off ones open
+            _require_check_room()
             try:
                 cuts = SI.foreign_cuts(held, r, self.wd / "it00" / "stage_foreign")
             except Exception as e:  # noqa: BLE001 - reported; the hold stands unchecked
                 cuts, r["foreign_error"] = {}, f"{type(e).__name__}: {e}"[:300]
             if cuts:
                 r["foreign_cuts"] = {c: {n: list(v) for n, v in d.items()} for c, d in cuts.items()}
-                keep = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") not in cuts]
-                r2 = SI.hold(placed, held, keep, log=lg, immovable=imm, poses=poses)
+                survivors = SI.held_cells(r) - cuts.keys()
+                keep = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") in survivors]
+                r["after_foreign_cuts"] = {}
+                r2 = self._rehold(placed, replaced, held, keep, imm, poses, lg, r["after_foreign_cuts"])
+                if not r["after_foreign_cuts"]["reused_placement"]:
+                    res = first_result
                 r["held"], r["skipped"] = r2["held"], r["skipped"] + r2["skipped"] + [
                     dict(cell=c, why=[f"splits {n}'s pads into {a} pieces (without the stage {b})"
                                       for n, (a, b) in sorted(d.items())]) for c, d in cuts.items()]
                 SI.drop_keepouts(held, held)
                 _project(self.input, held)
                 if r["held"]:
+                    _require_check_room()
                     r["legal"] = SI.legalize(held, mods, r, self.wd / "it00" / "stage_legal", log=lg)
         return res, r
 
@@ -617,9 +842,15 @@ class HaslamStages:
                 self.stage_report["feed_copper"] = frep
             except Exception as e:  # noqa: BLE001 - opt-in: no feed pours, reported
                 self.stage_report["feed_copper_error"] = f"{type(e).__name__}: {e}"
-        n = SI.add_soft(new.board, new.board, self._stage_mods, extra=fzones)
         _project(self.input, new.board)
-        opened = self._stage_open(new.board)
+        # Fund the original and the first proposed refill once. Rejected
+        # proposals do not open fresh windows for subsequent attempts.
+        with initial_checks(new.board, "spread", 2, following=2):
+            n, checked = self._stage_spread(new.board, wd, fzones)
+            opened = self._stage_open(new.board, checked)
+        selected = {net for row in self.stage_report["spread_trials"] if row["kept"] for net in row["feed_nets"]}
+        for feed in self.stage_report.get("feed_copper", []):
+            feed["selected_for_spread"] = feed["net"] in selected
         if opened:
             # a stage net the router left open (most often far from the stage: a test point, a connector pin) is an
             # unconnected item like any other: the board is not clean, so cli runs the default flow and delivers
@@ -630,7 +861,61 @@ class HaslamStages:
         new.info["stage"] = self.stage_report
         return new
 
-    def _stage_open(self, board_path):
+    def _stage_spread(self, board_path, wd, feeds):
+        """Optional spreading must not cut the host's return or create new DRC errors.
+
+        If all feeds fail together, first release the largest copper claim,
+        then try module spreading alone. Each trial starts from identical
+        routed copper. Keep that copper on any check failure.
+        """
+        from haslam import proc
+        from haslam.route import drc, journal
+        from haslam.stage import integrate as SI, legal
+
+        trials = self.stage_report["spread_trials"] = []
+        original = None
+        proposals = []
+        if feeds:
+            proposals.append(("combined", feeds))
+            if len({z[0] for z in feeds}) > 1:
+                from shapely.geometry import Polygon
+                area = {}
+                for net, _, rings, *_ in feeds:
+                    area[net] = area.get(net, 0.0) + Polygon(rings[0], rings[1:]).area
+                largest = max(sorted(area), key=area.get)
+                proposals.append(("reduced", [z for z in feeds if z[0] != largest]))
+        proposals.append(("module", ()))
+        for name, extra in proposals:
+            folder = wd / name
+            row = dict(proposal=name, feed_nets=sorted({z[0] for z in extra}), kept=False)
+            trials.append(row)
+            try:
+                staged = drc.stage_board(board_path, self.input, folder)
+                count = SI.add_soft(staged, staged, self._stage_mods, self._stage_cells, extra=extra)
+                row["zones"] = count
+                if not count:
+                    continue
+                if original is None:
+                    original = drc.run(str(board_path), str(wd / "before_spread.json"))
+                candidate = drc.run(str(staged), str(folder / "drc.json"))
+                check = legal.compare(candidate, original)
+                worse = journal.judge([original], candidate)
+                row.update(before=drc.summary(original), after=drc.summary(candidate),
+                           nets_more_open=check["unconnected_nets"], new_errors=check["new_errors"],
+                           new_items=worse)
+                if check["ok"] and not worse:
+                    proc.publish(staged, board_path)
+                    row["kept"] = True
+                    return count, candidate
+                self.log(f"stage: rejected {name} spreading, nets more open {row['nets_more_open']}, "
+                         f"new errors {worse}")
+            except Exception as exc:
+                row["error"] = f"{type(exc).__name__}: {exc}"[:300]
+                self.log(f"stage: spreading skipped: {row['error']}")
+                break
+        return 0, original
+
+    def _stage_open(self, board_path, checked=None):
         """{cell: [net]}: held cells whose own input, switch or output net KiCad's DRC (zone refill) finds unconnected
         on the routed board (ground is left out: an open ground item elsewhere on the board is not the stage's)."""
         from haslam.route import drc
@@ -638,13 +923,17 @@ class HaslamStages:
         try:
             d = self.wd / "it00" / "stage" / "open_check"
             d.mkdir(parents=True, exist_ok=True)
-            _by_type, by_net, _u, _e = summarize(drc.run(str(board_path), str(d / "drc.json")))
+            if checked is None:
+                checked = drc.run(str(board_path), str(d / "drc.json"))
+            else:
+                (d / "drc.json").write_text(json.dumps(checked), encoding="utf-8")
+            _by_type, by_net, _u, _e = summarize(checked)
         except Exception as e:  # noqa: BLE001 - reported; without KiCad's verdict the board is delivered as routed
             self.stage_report["open_check_error"] = f"{type(e).__name__}: {e}"
             return {}
         out = {}
         for _f, m in self._stage_mods:
-            nets = [(m.get("nets") or {}).get(r) for r in ("vin", "sw", "vout")]
+            nets = [(m.get("nets") or {}).get(r) for r in ("vin", "sw", "sw_out", "vout")]
             bad = sorted(n for n in nets if n and by_net.get(n))
             if bad:
                 out[(m.get("source") or {}).get("cell")] = bad
@@ -656,6 +945,24 @@ class HaslamStages:
         shutil.copy2(board_path, out)
         _project(self.input, out)
         b = self._load(out)
+        self._resume_zones = {}
+        if any((z.name or "").startswith("haslam-pst:") for z in b.zones):
+            original = self._load(self.input)
+            def identity(board):
+                return sorted((f.uuid, f.ref, f.lib_id, sorted((p.number, p.net or "") for p in f.pads))
+                              for f in board.footprints)
+            if identity(original) != identity(b):
+                raise ValueError("cannot resume specialist copper on a different circuit")
+            inherited = {z.uuid for z in original.zones}
+            for z in b.zones:
+                if z.uuid in inherited or z.footprint or not (z.name or "").startswith("haslam-pst:"):
+                    continue
+                if not z.uuid or z.uuid in self._resume_zones:
+                    raise ValueError("ambiguous resumed zone identity")
+                self._resume_zones[z.uuid] = z
+            if self._resume_zones:
+                self._stage_locks.update(x.uuid for group in (b.tracks, b.vias) for x in group if x.locked)
+                self.stage_report["resume"] = dict(zones=len(self._resume_zones), locks=len(self._stage_locks))
         self.locked = {fp.uuid for fp in b.footprints if fp.locked}
         self.edge_parts = {fp.uuid for fp in b.footprints if fp.edge_cuts}
         return Layout(board=str(out), poses=self._all_poses(b))
@@ -997,6 +1304,10 @@ class HaslamStages:
             return self._route_portfolio(lay, it, seed, time_s, t0)
         else:
             bopts = dict(keep=bool(self.opts.get("keep")))
+            # The initial attempt stays free to use every lane. On the
+            # resumed placement, compete with pre-route thermal reservations.
+            if it == 0 and self._resume_zones:
+                bopts["reserve_thermals"] = True
             if it > 0 and not finish:
                 # window_router=bridge: the loop's own last mile on the window's nets follows
                 # (and the final board gets the "blocked" diagnosis, not each window)
@@ -1019,6 +1330,8 @@ class HaslamStages:
                 bopts.update(_stage[0])
             rep = BR.route(locked, raw, seed=seed, time_s=time_s, workdir=self.wd / f"it{it:02d}" / "bridge",
                            opts=bopts, log=lambda m: self.log(f"bridge: {m}"), task_input=self.input)
+            if rep.get("thermal_access") and self._resume_zones:
+                self.stage_report["thermal_access"] = rep["thermal_access"]
         out = self._path(it, "routed") if _stage is None else self._path(it, f"routed_s{_stage[1]}")
         src = raw if raw.exists() else locked
         allr = W.routing(src)
@@ -1346,15 +1659,32 @@ class HaslamStages:
         if self._stage_mods:                  # opt-in (M3): the held stage copper and soft pours are output too
             from haslam.stage.integrate import carry_zones
             carry_zones(lay.board, part)
+        elif self._resume_zones:
+            # A restart bypasses placement and hold. Carry only the named
+            # module zones that survived the route on this same circuit.
+            routed = self._load(lay.board)
+            keep = set()
+            for z in routed.zones:
+                prior = self._resume_zones.get(z.uuid)
+                if prior is None:
+                    continue
+                if (z.uuid in keep or (z.name, z.net, z.layers) != (prior.name, prior.net, prior.layers)
+                        or not z.outline.equals(prior.outline)):
+                    raise ValueError("changed resumed specialist zone")
+                keep.add(z.uuid)
+            if keep != self._resume_zones.keys():
+                raise ValueError("route lost resumed specialist copper")
+            carry_pc_zones(lay.board, part, resumed=keep)
         os.replace(part, output)
         out = dict(moved=len(moved), output=str(output))
         if self._stage_mods:
+            _checkpoint_stage(output, self.stage_report)
             out["stage_check"] = self._stage_check(output)
         return out
 
     def _stage_check(self, output):
         """M3: KiCad's verdict on the delivered board as the benchmark judges it (kicad-cli DRC with zone refill, the
-        task's project rules beside a copy in the work directory; the output itself is not touched): unconnected
+        task's project rules beside a copy in the work directory, including any verified bridge): unconnected
         count and errors by type, so a stage run's report states its delivered connectivity, not the route's."""
         import json as _json
         from haslam.route import drc as D
@@ -1367,11 +1697,25 @@ class HaslamStages:
             rep = D.run(str(b), str(d / "drc.json"), cache=False)
         except Exception as e:  # noqa: BLE001 - a check: reported, never changes the output
             return dict(error=f"{type(e).__name__}: {e}")
+        bridges = []
+        if rep.get("unconnected_items") and not any(v.get("severity")=="error" for v in rep.get("violations",())):
+            from haslam.stage.bridges import close
+            try:
+                candidate, added = close(b, rep, D.run)
+                if added:
+                    part = output.with_name(output.name + '.bridge')
+                    shutil.copy2(b, part)
+                    os.replace(part, output)
+                    rep, bridges = candidate, added
+            except Exception as exc:
+                self.log(f"stage bridge unavailable: {exc}")
         errs = {}
         for v in rep.get("violations") or []:
             if v.get("severity") == "error":
                 errs[v["type"]] = errs.get(v["type"], 0) + 1
         res = dict(unconnected=len(rep.get("unconnected_items") or []), errors=sum(errs.values()), errors_by_type=errs)
+        if bridges:
+            res["bridges"] = bridges
         self.log(f"stage: delivered board, KiCad with zone refill: {res['unconnected']} unconnected, "
                  f"{res['errors']} errors {errs}")
         (d / "check.json").write_text(_json.dumps(res))
@@ -1391,14 +1735,20 @@ def power_copper_need(board_path, parts=None):
 CARRIED_ZONES = ('(name "haslam-pc:', '(name "haslam-ref:')
 
 
-def carry_pc_zones(src, dst):
+def carry_pc_zones(src, dst, *, resumed=None):
     """Append to `dst` the copper zones haslam drew on `src`: power copper's (named haslam-pc:...,
     haslam.route.power_copper.zone_sexpr) and the reference planes and pours (haslam-ref:..., haslam.route.ref_planes).
     The joint loop's output is the input plus poses and routing, and these pours are routing a route task may add
     (the scorer transplants added zones). Returns how many were carried."""
-    from haslam.route.critical_write import _blocks, _insert
+    from haslam.route.critical_write import _blocks, _insert, _uuid_of
     st = Path(src).read_text(encoding="utf-8")
-    zs = [st[a:b] for _h, a, b in _blocks(st, ("zone",)) if any(t in st[a:b] for t in CARRIED_ZONES)]
+    blocks = (st[a:b] for _h, a, b in _blocks(st, ("zone",)))
+    if resumed is None:
+        zs = [z for z in blocks if any(t in z for t in CARRIED_ZONES)]
+    else:
+        zs = [z for z in blocks if _uuid_of(z) in resumed]
+        if len(zs) != len(resumed) or {_uuid_of(z) for z in zs} != resumed:
+            raise ValueError("missing or repeated resumed zone block")
     if not zs:
         return 0
     dt = Path(dst).read_text(encoding="utf-8")

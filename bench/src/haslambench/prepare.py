@@ -148,7 +148,10 @@ def _drc(board, out_json):
     """summarize_drc of the board, its unconnected count from pcbnew where the project ignores
     that check (DRC then reports none: a human layout would qualify, and a task start read 0,
     without any check of connectivity; score._uncapped counts outputs the same way)."""
-    drc = tools.summarize_drc(tools.run_drc(board, out_json))
+    report = tools.run_drc(board, out_json)
+    # Preserve the reporting mode for later inherited-violation comparisons.
+    Path(out_json).write_text(json.dumps(report))
+    drc = tools.summarize_drc(report)
     if unconnected_ignored(board):
         drc.update(unconnected=score._uncapped(board, drc["unconnected"])[0], unconnected_by="pcbnew")
     return drc

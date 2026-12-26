@@ -35,6 +35,8 @@ when KiCad's DRC on the re-opened board is better.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+
 from haslam import settings as _settings
 
 from haslam.budget import charge, left as time_left, now as clock_now, passed
@@ -46,6 +48,7 @@ from shapely.ops import unary_union
 from haslam.board.kicad_file import load
 
 from . import critical_write as W
+from .constraints import pad_join
 from .critical_grid import Anchor, GridRouter
 from .critical_space import Space
 from .quantize import fit
@@ -138,8 +141,13 @@ def parts(space, fills, net):
             if j <= i:
                 continue
             b = nodes[j]
-            if a.layers & b.layers and a.copper.distance(b.copper) <= eps:
-                join(i, j)
+            if not a.layers & b.layers or a.copper.distance(b.copper) > eps:
+                continue
+            if a.kind == b.kind == "pad":
+                curved = a.item.conn is not None or b.item.conn is not None
+                if not pad_join(a.copper, b.copper, curved):
+                    continue
+            join(i, j)
     # the connectivity pass is work a budget must see: a net whose joins kept adding copper made
     # each later pass dearer (atrivatech ch32v003: D+ re-joined 205 times, 50 s a turn uncharged)
     charge("lastmile_part_nodes", len(nodes))
@@ -212,6 +220,52 @@ class _SoftRouter(GridRouter):
                     grid.within(it.geom, it.r + nd + w / 2.0 + (self.soft_grow + 0.75 * grid.res if self.soft_grow else 0.0), m)
                     c[m & fin] += k * layer_factor
         return c
+
+
+class _EdgeRouter(_SoftRouter):
+    """Retry raster-blocked pads with contacts along the actual land edge.
+
+    GridRouter already uses free cells inside the pad, then rays through its
+    centre. A legal exit between two obstacles can miss every such ray.
+    Project nearby free cells onto the land and test each short connection
+    exactly. The usual search joins these contacts to the other terminal,
+    including via legality, instead of treating a local exit as a route.
+    """
+
+    def _escapes(self, grid, net, width, a, layer, li, cost, plane):
+        from shapely.geometry import Point
+        from shapely.ops import nearest_points
+
+        found = super()._escapes(grid, net, width, a, layer, li, cost, plane)
+        land = a.geom_on(layer)
+        if land is None or land.is_empty:
+            return found
+        # Keep the centre on copper even where the old escape permits
+        # some overhang. Leave two nanometres against coordinate rounding.
+        inset = max(0., self.sp.pad_overlap - width / 2) + .000002
+        inside = land.buffer(-inset)
+        if inside.is_empty:
+            return found
+        reach = width / 2 + 2 * grid.res
+        i0, i1, j0, j1 = grid._span(land.bounds, reach)
+        if i0 > i1 or j0 > j1:
+            return found
+        available = np.isfinite(cost[li, j0:j1+1, i0:i1+1])
+        known = {k for k, _ in found}
+        for dj, di in zip(*np.nonzero(available)):
+            i, j = int(i0 + di), int(j0 + dj)
+            k = li * plane + j * grid.nx + i
+            if k in known:
+                continue
+            cell = grid.xy(i, j)
+            point = Point(cell)
+            contact = nearest_points(inside, point)[0]
+            if contact.distance(point) > reach:
+                continue
+            start = (contact.x, contact.y)
+            if not self.sp.track_violations(net, layer, width, start, cell, first=True):
+                found.append((k, [start]))
+        return found
 
 
 def _bounds(anchors):
@@ -384,8 +438,33 @@ def round_robin(nets, reached):
     return sorted(nets, key=lambda n: (reached.get(n, -1), n))
 
 
+@contextmanager
+def _pad_retry(sp, net, protected):
+    """Relax only the ordinary SMD via obstacles during the fallback search.
+
+    Both the raster and exact checks consult Item.smd. A global switch
+    alone cannot express a power stage and unrelated parts on one rail.
+    """
+    if not protected:
+        saved = sp.via_in_pad
+        sp.via_in_pad = True
+        try:
+            yield True
+        finally:
+            sp.via_in_pad = saved
+        return
+    relaxed = [it for it in sp.pads if it.net == net and it.smd and it.owner not in protected]
+    for it in relaxed:
+        it.smd = False
+    try:
+        yield bool(relaxed)
+    finally:
+        for it in relaxed:
+            it.smd = True
+
+
 def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=print, max_parts=8, soft=(),
-          max_joins=MAX_JOINS, deadline=None, rip=True, txn=True):
+          max_joins=MAX_JOINS, deadline=None, rip=True, txn=True, pad_retry=True, edge_retry=False):
     """Join the parts of the open nets of `board` (`nets`, default every net with more
     than one part; see the module docstring) and write the result to `out`, the new copper
     locked. `board` has its project files beside it; `fills`: pcbnew_io.zone_fills(board)
@@ -393,7 +472,8 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     locked uuids a last rip-up tier may take out (critical copper; the caller judges the
     physics). `max_joins` bounds the joins (None: no bound), `deadline` (clock_now())
     the time: no join starts after it; `rip` False: joins around everything only, nothing is
-    ripped. Rip-up works in transactions (see below); `txn` False keeps every join (for a caller
+    ripped. `edge_retry` tries a finer raster and off-axis land contacts before any via-in-pad retry.
+    Rip-up works in transactions (see below); `txn` False keeps every join (for a caller
     that reroutes the ripped nets afterwards). Copper of the nets that reaches no pad (stranded:
     left by a rip-up here or by an earlier stage) is taken out, not joined. Returns {joined, failed,
     ripped: [uuid], ripped_soft: [uuid], pruned: [uuid] (stranded copper taken out), rerouted: [net],
@@ -441,10 +521,12 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     joins = 0
     best.update(open_now)
 
+    protected = None
+
     def join_net(net, local, added, removed, before):
         """Join `net`'s parts (at most max_parts joins); nets it rips go to `local`. True when
         parts are still left after max_parts joins (a pour in many pieces)."""
-        nonlocal joins
+        nonlocal joins, protected
         widths = widths_of(sp, net)
         status = rep["nets"].setdefault(net, [])
         # a part that finds no join is passed over and the net's next smaller part tried: one
@@ -466,14 +548,22 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
                 continue
             rest = [p for p in ps if p is not small]
             got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
-            if got is None and not sp.via_in_pad:
+            if got is None and edge_retry and more():
+                edge = _EdgeRouter(sp, res=gr.res / 2, max_cells=gr.max_cells)
+                got = _join(edge, sp, net, src, rest, widths, fixed, hist, soft, rip=False)
+                if got is not None:
+                    status.append("land edge retry")
+            if got is None and not sp.via_in_pad and pad_retry:
                 # a pad walled in by its own footprint (a microphone's centre pad inside its
                 # ring) is left only through a via in the pad, as the human boards do it
-                sp.via_in_pad = True
-                try:
-                    got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
-                finally:
-                    sp.via_in_pad = False
+                if protected is None:
+                    from haslam.stage.via_policy import repair_pins
+                    protected = repair_pins(b, board)
+                with _pad_retry(sp, net, protected) as retry:
+                    if retry:
+                        got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
+                    else:
+                        status.append("stage via in pad forbidden")
                 if got is not None:
                     status.append("via in pad")
             if got is None:

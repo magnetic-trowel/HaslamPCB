@@ -56,15 +56,29 @@ def _pad(bd, net):
     return next((q for q in pads if q.rsplit(".", 1)[0] in bd.ic_nodes), pads[0] if pads else None)
 
 
-def couplings(b, bm, bd, brief, srcs, log=print):
-    """[(aggressor net, other net, C (F))] above MIN_C, and {aggressor: capacitance to the world (F)}."""
+def _solver(b, bm, area_panels):
     from haslam.em.static import Electrostatic
+    if area_panels:
+        from .cap_panels import AreaPanels
+        return AreaPanels(bm.m, *stack_of(bm, b.stackup))
+    return Electrostatic(bm.m, *stack_of(bm, b.stackup))
+
+
+def couplings(b, bm, bd, brief, srcs, log=print, *, area_panels=False, report=None):
+    """Mutual terms above MIN_C and the world row sums in F.
+
+    A supplied report receives the full Maxwell diagonal under self_F.
+    Use the same area_panels option for both this solve and world().
+    """
     t0 = time.time()
+    if report is not None:
+        report.update(area_panels=area_panels, self_F={}, iterations=[])
+        if area_panels:
+            report.update(partial_panels=0, unknown_panels=0, relative_residuals=[])
     agg = {n: w for n, w in aggressors(bd, brief, srcs).items() if n in bm.m.nets}
     if not agg:
         return [], {}
-    st, zs = stack_of(bm, b.stackup)
-    es = Electrostatic(bm.m, st, zs)
+    es = _solver(b, bm, area_panels)
     cols, its = es.capacitance(sorted(agg))
     out, world = [], {}
     for a, col in cols.items():
@@ -72,6 +86,13 @@ def couplings(b, bm, bd, brief, srcs, log=print):
         for n, q in col.items():
             if n != a and -q > MIN_C:
                 out.append((a, n, -q))
+    if report is not None:
+        # Circuit sparsification must not truncate the charging energy.
+        # Caa includes *every* mutual contribution plus the world term.
+        report.update(self_F={a: col[a] for a, col in cols.items()}, iterations=its)
+        if area_panels:
+            report.update(partial_panels=len(es.delta), unknown_panels=es.unknown,
+                          relative_residuals=es.residuals)
     log(f"capacitive: {len(agg)} aggressor nets, {len(out)} couplings above {MIN_C * 1e15:.0f} fF "
         f"({'stackup from the file' if b.stackup.source == 'file' else 'assumed stackup, FR4'}), "
         f"CG {its} in {time.time() - t0:.1f}s")
@@ -94,12 +115,10 @@ def add_to_circuit(bd, coupl):
 Z_CABLE = 150.0         # ohm, a cable's common-mode impedance (as haslam.excite.observe's CISPR line assumes)
 
 
-def world(b, bm, log=print):
+def world(b, bm, log=print, *, area_panels=False):
     """{net: capacitance to the world (F)}: every conductor at 1 V at once, so each net's charge is its
     Maxwell row sum (no cancellation of mutual terms)."""
-    from haslam.em.static import Electrostatic
-    st, zs = stack_of(bm, b.stackup)
-    es = Electrostatic(bm.m, st, zs)
+    es = _solver(b, bm, area_panels)
     m = bm.m
     idx = np.nonzero(m.lab >= 0)
     t0 = np.array([es._t00(l) for l in range(es.L)])

@@ -72,7 +72,14 @@ class Bench:
                 (run / "eval").mkdir(parents=True)
                 (run / "x.kicad_pcb").write_text((self.dd / "out" / "x.kicad_pcb").read_text())
                 (run / "x.haslam_intent.json").write_text((self.dd / "out" / "x.haslam_intent.json").read_text())
-            (run / "eval" / "drc.json").write_text("{}")
+            import hashlib
+            board_hash = hashlib.sha256((run / "x.kicad_pcb").read_bytes()).hexdigest()
+            (run / "eval" / "modules.json").write_text(json.dumps(dict(
+                schema="haslam.modules/1", complete=True, implementation="M19m+M19n",
+                cells=[], output_sha256=board_hash)))
+            (run / "eval" / "drc.json").write_text(json.dumps(dict(
+                violations=[], unconnected_items=[], track_check="all-track-errors/1")))
+            (run / "eval" / "edge.json").write_text(json.dumps(dict(fail=[], unknown=[])))
             (run / "RESULT").write_text("OK")
             (run / "eval" / "width.json").write_text(json.dumps(dict(fail=[], of=nl)))
         if self.during:
@@ -170,7 +177,12 @@ def test_later_stages_lapse_when_physics_picks_another_seed(b, monkeypatch):
             (b.dd / "out/x.haslam_intent.json").read_text())
         return dict(tiers=dict(hard=0, limit=0, cost=cost[run.name]), complete=True, terms=[]), None
     monkeypatch.setattr(b.pl, "_evaluate", evaluate)
-    monkeypatch.setattr(b.pl, "tombstones", lambda run, slug: dict(warnings=[]))
+    def tombstones(run, slug):
+        import hashlib
+        digest = hashlib.sha256((Path(run) / f"{slug}.kicad_pcb").read_bytes()).hexdigest()
+        return dict(warnings=[], land_balance=dict(board_sha256=digest, incomplete=[]))
+
+    monkeypatch.setattr(b.pl, "tombstones", tombstones)
     assert b.run("physics") == 0 and b.run("warnings") == 0
     assert b.ok("physics", "warnings") == [True, True]
     cost["s3"] = 0.5
@@ -217,7 +229,8 @@ def fabbed(b, monkeypatch):
 
     def earlier():
         for s in b.pl.STAGES[:-1]:
-            b.pl.Ctx(b.dd).record(s, True, "", **(dict(best=str(seed)) if s == "physics" else {}))
+            b.pl.Ctx(b.dd).record(s, True, "", **(dict(best=str(seed), physics_schema=b.pl.PHYSICS_SCHEMA)
+                                                 if s == "physics" else {}))
     b.earlier = earlier
     earlier()
     b.zip = b.pl.Ctx(b.dd).work / "fab" / "x-gerbers.zip"

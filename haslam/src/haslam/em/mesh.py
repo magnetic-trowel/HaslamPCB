@@ -166,6 +166,7 @@ class Mesh:
     terminals: dict = field(default_factory=dict)      # name -> list of (layer, j, i)
     ports: list = field(default_factory=list)          # (name, plus terminal, minus terminal)
     internal: list = field(default_factory=list)       # nodes inside parts (an IC's die): no copper
+    exact_coverage: bool = False   # diagnostic: clip polygon boundaries instead of sampling
 
     def __post_init__(self):
         self.lab = np.full((len(self.layers), self.ny, self.nx), -1, np.int32)
@@ -270,9 +271,46 @@ class Mesh:
             sub[q] = fine.reshape(-1, n, n, n, n).any(axis=(2, 4))
         return (j0, j1, i0, i1), cov, sub, at
 
+    def _clip_coverage(self, geom, cov, j0, j1, i0, i1):
+        """Exact area of polygonal input, before occupancy and connectivity rules.
+
+        Test cells against every boundary ring including holes narrower than a
+        pixel. Away from the boundary, the centre test is exact. Limit live
+        GEOS polygons even when a plane spans the whole board.
+        """
+        import shapely
+        boundary = geom.boundary
+        if boundary is None:
+            raise ValueError("exact coverage requires polygonal geometry")
+        shapely.prepare(boundary)
+        p = self.pitch
+        count = (j1 - j0) * (i1 - i0)
+        for start in range(0, count, 4096):
+            j, i = np.divmod(np.arange(start, min(start + 4096, count)), i1 - i0)
+            j += j0
+            i += i0
+            x, y = self.x0 + i * p, self.y0 + j * p
+            cells = shapely.box(x, y, self.x0 + (i + 1) * p, self.y0 + (j + 1) * p)
+            edge = shapely.intersects(boundary, cells)
+            values = shapely.contains_xy(geom, x + p/2, y + p/2).astype(float)
+            if edge.any():
+                area = shapely.area(shapely.intersection(geom, cells[edge]))
+                frac = np.clip(area / (p * p), 0., 1.)
+                # A translated, exactly quarter-filled cell must not flicker
+                # across MIN_COV solely because of coordinate subtraction.
+                tol = 16 * np.finfo(float).eps * max(p, np.abs(x).max(), np.abs(y).max()) / p
+                frac[np.abs(frac - self.MIN_COV) <= tol] = self.MIN_COV
+                values[edge] = frac
+            cov[j, i] = values
+        return cov
+
     def coverage(self, geom=None, rect=None):
         """(ny, nx) fraction of each cell covered by the copper: exact 0/1 away from its edge, sampled
-        on SUB x SUB points per cell along it (_sampled)."""
+        on SUB x SUB points per cell along it by default. Mesh.over(..., exact_coverage=True)
+        clips polygons at cell boundaries instead. The occupancy threshold, thin-track chains,
+        terminal placement and conductor model are unchanged. Sampling also considers cells where no
+        cell centre lies inside it (a 0.25 mm pad between two rows of centres at 0.25 mm pitch, whose
+        edges fall on the centres: it covers half of each row, not nothing)."""
         if rect is not None:
             X, Y = self.centres()
             x0, y0, x1, y1 = rect
@@ -283,6 +321,12 @@ class Mesh:
         cov = np.zeros((self.ny, self.nx))
         if geom is None or geom.is_empty:
             return cov
+        if self.exact_coverage:
+            j0, j1, i0, i1 = self._window(geom, 2)
+            if i0 >= i1 or j0 >= j1:
+                return cov
+            shapely.prepare(geom)
+            return self._clip_coverage(geom, cov, j0, j1, i0, i1)
         s = self._sampled(geom)
         if s is not None:
             j0, j1, i0, i1 = s[0]

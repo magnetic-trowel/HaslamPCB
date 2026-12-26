@@ -89,6 +89,9 @@ def _rewrite(d: dict, ids: _Ids) -> dict:
             out[k] = [[ids(x) for x in grp] for grp in v] if v else v
         elif k in KEYED_FIELDS:
             out[k] = {ids(r): p for r, p in v.items()}
+        elif k == "power_links":
+            out[k] = {role: ids(value) if role in ("series","shunt") else value
+                      for role,value in v.items()}
         elif k in NESTED and isinstance(v, list):          # power_path switches: a list of references
             out[k] = [ids(x) for x in v]
         elif k in NESTED and isinstance(v, dict):

@@ -173,6 +173,12 @@ def run(a):
             stage["default_flow"] = dict(why=(fallback or {}).get("why") or "the held board is not clean",
                                          held_check=held_chk, default_check=alt.get("check"), error=alt.get("error"),
                                          delivered="default flow" if take and alt.get("ok") else "held")
+            # Replacing the report with the cleaner fallback must not erase
+            # evidence that the specialist's host router ran out of time.
+            if rep.get("iterations"):
+                initial = rep["iterations"][0]
+                stage["default_flow"]["held_initial"] = dict(
+                    place_s=initial.get("place_s"), route=(initial.get("stages") or {}).get("route"))
             if take and alt.get("ok"):
                 shutil.copy2(alt["output"], out)
                 sm = dict(stage.get("summary") or {})
@@ -267,11 +273,15 @@ def default_argv(argv, output, alt_out, alt_rep, alt_wd):
     args, i, seen_out = [], 0, False
     while i < len(argv):
         t = argv[i]
-        if t == "--set" and i + 1 < len(argv):
-            k = argv[i + 1].split("=", 1)[0].strip()
-            if not (k.startswith("stage_") or k == "power_pull"):
-                args += [t, argv[i + 1]]
-            i += 2
+        if t.startswith("--set=") or (t == "--set" and i + 1 < len(argv)):
+            # Match default_settings for qualified keys as well. Otherwise an
+            # unclean stage recursively launches itself as its own control.
+            n = 2 if t == "--set" else 1
+            item = argv[i+1] if n==2 else t[len("--set="):]
+            key = item.split("=",1)[0].strip()
+            if default_settings({key:True}):
+                args.extend(argv[i:i+n])
+            i += n
             continue
         if t in ("--report", "--workdir") and i + 1 < len(argv):
             i += 2

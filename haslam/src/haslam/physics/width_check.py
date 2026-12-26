@@ -195,8 +195,19 @@ def derive_ground(gnd, rails, part_pins, depth=4):
     it loads, up to `depth` steps. A regulator is a load on its input rail and a source of its output rail, so its
     ground pins carry input minus output current. A rail whose loads have no pin on `gnd`, or whose source ground
     is not found, adds nothing (noted). part_pins: {ref: {net: [tokens]}}."""
+    import math
+    # Use the sheet solver's conservation criterion here too. Even a rail
+    # without a local return can otherwise invent a path for downstream loads.
+    valid, notes = {}, []
+    for rail, flow in sorted(rails.items()):
+        source = sum(v for v in flow.values() if v > 0)
+        sink = -sum(v for v in flow.values() if v < 0)
+        if not math.isclose(source, sink, rel_tol=1e-7):
+            notes.append(f"{rail}: unbalanced rail ({source:.6g} A in, {sink:.6g} A out)")
+            continue
+        valid[rail] = flow
     loads_of, sources_of = defaultdict(set), defaultdict(dict)
-    for rail, inj in rails.items():
+    for rail, inj in valid.items():
         for tok, v in inj.items():
             ref = tok.rsplit(".", 1)[0]
             if v < 0:
@@ -219,8 +230,8 @@ def derive_ground(gnd, rails, part_pins, depth=4):
                 for g, w in ground_of(s2, seen | {r2}).items():
                     out[g] = out.get(g, 0.0) + w * v / tot
         return out
-    inj, notes = defaultdict(float), []
-    for rail, flow in sorted(rails.items()):
+    inj = defaultdict(float)
+    for rail, flow in valid.items():
         back = 0.0
         add = defaultdict(float)
         for tok, v in flow.items():
@@ -302,6 +313,12 @@ def netlist_with_estimates(board_path, nl, intent_path=None, rise=10.0, margin=M
                                         if d.get("kind") in ("power", "high_current", "ground", "switching")}
     ip = Path(intent_path) if intent_path else Path(board_path).with_suffix(".haslam_intent.json")
     op = json.loads(ip.read_text()) if ip.exists() else None
+    # A replayed DC estimate is not a design declaration. Recompute the
+    # magnitude and the terminal shape together under the current intent.
+    for d in have.values():
+        if d.get("tier")=="dc_plan":
+            for k in ("i_max","i_typ","tier","i_max_src","confidence","shape","shape_src"):
+                d.pop(k,None)
     declared = {n: float(d["i_max"]) for n, d in have.items() if d.get("i_max")}
     if want is not None and want <= set(declared):
         return nl                                   # every current-carrying net states its i_max
@@ -322,6 +339,12 @@ def netlist_with_estimates(board_path, nl, intent_path=None, rise=10.0, margin=M
             if k in e:
                 d[k] = e[k]
     return nl
+
+
+def _screen_limits(margin, rise, density, drop_v=None):
+    """Thresholds before output rounding. Do not change the nominal limits."""
+    return {"rise_c": rise * margin, "j_a_mm2": density * margin,
+            "drop_mv": None if drop_v is None else drop_v * margin * 1000}
 
 
 def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch", injections=None, verdict="physics",
@@ -348,7 +371,7 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     if law is None:
         from haslam.route.critical_physics import heat_law
         law = heat_law()
-    # the intent (limits only: the DC plan keeps pc.op, so both verdicts see the same injections): --intent, else
+    # Use one intent for terminal currents and limits: --intent, else
     # <board>.haslam_intent.json beside the board (as layout.sh's physics stage), else the board's HASLAM_OPERATING
     ip = Path(intent) if intent else Path(board_path).with_suffix(".haslam_intent.json")
     intent = json.loads(ip.read_text()) if ip.exists() else pc.op
@@ -361,13 +384,14 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         for p in fps:
             if p.kind == "pad" and isinstance(p.owner, tuple):
                 pads[p.net].append((f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers))
-    inj_all = {}
+    inj_all, plan_error, boundaries = {}, None, set()
     if basis == "branch":
         try:
-            from haslam.excite import dc as DC
-            inj_all = DC.planned_injections(load(Path(board_path)), pc.op) or {}
+            from haslam.physics.net_current import checked_plan
+            inj_all = checked_plan(load(Path(board_path)), intent, boundaries=boundaries)
         except Exception as e:                      # no intent file, or a plan the evaluator cannot build
-            print(f"width_check: no DC plan ({type(e).__name__}: {e}); nets without --injections use i_max")
+            plan_error = f"{type(e).__name__}: {e}"
+            print(f"width_check: no DC plan ({plan_error}); checking fallback estimates")
     policy = getattr(pc, "o", {}).get("optimization") or {}
     specs = {} if policy.get("auto") else policy.get("nets", {})
     extra = {n: spec["injections"] for n, spec in specs.items() if spec.get("injections")}
@@ -467,6 +491,7 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             ph["ground_rails"] = g_notes
             if g_src == "derived":
                 ph["ground_return_a"] = round(sum(v for v in p_inj.values() if v > 0), 3)
+        ph["screen_limits"] = _screen_limits(MARGIN if margin is None else margin, rise_phys, j_max, allow)
         ph["drop_allow_src"] = allow_src
         ph["physics_basis"] = ph.pop("basis")
         r.update(ph)
@@ -499,7 +524,9 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         out[net] = r
     fails = sorted(n for n, r in out.items() if r["verdict"] == "fail")
     return {"rise_c": rise, "neck_mm": neck, "stub": stub, "basis": basis, "verdict": verdict, "heat_law": law,
+            "plan_error": plan_error, "unresolved_inputs": sorted(boundaries),
             "rise_limit_c": rise_phys, "j_limit_a_mm2": round(j_max, 1), "drop_split": drop_split, "nets": out,
+            "margin": MARGIN if margin is None else margin,
             "fail": fails, "warn": sorted(n for n, r in out.items() if r["verdict"] == "warn"), "fail_ipc": sorted(n for n, r in out.items() if r["ipc_verdict"] == "fail"),
             "fail_physics": sorted(n for n, r in out.items() if r["physics_verdict"] == "fail")}
 
@@ -527,7 +554,7 @@ def main(argv=None):
     ap.add_argument("--margin", type=float, default=MARGIN,
                     help="physics verdict fails at this fraction of each limit (drop, rise, current density); "
                          "default %(default)s: i_max is often a prior, so a net at its limit is not a pass")
-    ap.add_argument("--intent", help="haslam intent file for the limits (default: <board>.haslam_intent.json)")
+    ap.add_argument("--intent", help="haslam intent file for current planning and limits (default: <board>.haslam_intent.json)")
     ap.add_argument("--copper-from", help="estimates read the designer's copper from this file of the same board "
                                           "(the human layout of a router's output); default the board itself")
     ap.add_argument("--no-estimate", action="store_true",
@@ -539,13 +566,16 @@ def main(argv=None):
     inj = json.loads(Path(a.injections).read_text()) if a.injections else None
     res = check(a.board, a.netlist, a.rise, a.neck, a.stub, a.basis, inj, a.verdict, a.heat_law, a.drop_split,
                 a.j_max, a.intent, a.margin, not a.no_estimate, a.copper_from, a.frequency_hz, a.optimization)
+    if res["unresolved_inputs"]:
+        print("width_check: unresolved input wiring at " + ", ".join(res["unresolved_inputs"]))
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1))
     for net, r in sorted(res["nets"].items(), key=lambda kv: (kv[1]["verdict"] != "fail", kv[0])):
-        print(f"{r['verdict']:4} {net}: {r['i_max']:g} A ({r['basis']}; {r['tier']}, {r['confidence']} confidence"
+        print(f"{r['verdict']:4} {net}: {r['i_max']:g} A ({r['basis']}; {r['tier']}, {r['confidence']} input confidence"
               + (f": {r['i_max_src']}" if r.get("i_max_src") else "") + ")")
+        limits = r["screen_limits"]
         if "drop_mv" in r and "drop_allow_mv" in r:
-            drop = f"drop {r['drop_mv']:.0f} of {r['drop_allow_mv']:.0f} mV (to {r['drop_load']})"
+            drop = f"drop {r['drop_mv']:g} of {limits['drop_mv']:g} mV (to {r['drop_load']})"
         elif "drop_mv" in r:
             drop = f"drop {r['drop_mv']:.0f} mV, not judged ({r['drop_allow_src']})"
         else:
@@ -553,14 +583,19 @@ def main(argv=None):
         if "drop_graph_mv" in r:
             drop += f" (copper lower bound, graph gave {r['drop_graph_mv']:g} mV)"
         h = r.get("hot_at") or {}
-        heat = (f"hottest {r['hot_rise_c']:.1f} of {r['rise_limit_c']:g} C at ({h['x']:.2f}, {h['y']:.2f}) "
+        heat = (f"hottest {r['hot_rise_c']:g} of {limits['rise_c']:g} C at ({h['x']:.2f}, {h['y']:.2f}) "
                 f"{h['layer']}, {h['width_mm']:.3f} mm wide stretch of {h['stretch_mm']:.1f} mm, {h['amps']:.2f} A "
-                f"(IPC long-track {h['ipc_rise_c']:.0f} C)") if h and "stretch_mm" in h else (f"sheet rise {r['hot_rise_c']:.2f} C" if h else "unavailable")
-        jd = f"J {r['j_a_mm2']:.0f} of {r['j_limit_a_mm2']:.0f} A/mm^2"
+                f"(IPC long-track {h['ipc_rise_c']:.0f} C)") if h and "stretch_mm" in h else (
+                    f"sheet rise {r['hot_rise_c']:g} of {limits['rise_c']:g} C" if h else "unavailable")
+        jd = f"J {r['j_a_mm2']:g} of {limits['j_a_mm2']:g} A/mm^2"
         if r.get("j_at") and "width_mm" in r["j_at"]:
             jd += f" at ({r['j_at']['x']:.2f}, {r['j_at']['y']:.2f})"
         if r.get("resistance_note"):
             print(f"     {r['resistance_model']}: {r['resistance_note']}")
+        if r.get("ground_injections"):
+            print(f"     return current from {r['ground_injections']}")
+            for note in r.get("ground_rails", ()):
+                print(f"       {note}")
         if "resistance_ohm" in r:
             print(f"     {r['frequency_hz']:g} Hz, {r['resistance_ohm']*1000:.5g} mOhm, {r['loss_w']*1000:.5g} mW")
         why = f" ({', '.join(r['physics_fail'])})" if r["physics_fail"] else ""
@@ -570,7 +605,8 @@ def main(argv=None):
               f"{r['poured_mm']:.1f} mm under pours)")
     print(f"width_check: {len(res['fail'])} net(s) fail, {len(res['warn'])} warn ({res['verdict']} verdict). "
           f"physics {len(res['fail_physics'])}: "
-          f"drop, rise {res['rise_limit_c']:g} C (fins fitted to {res['heat_law']}), "
+          f"screen at {res['margin']:g} times nominal limits for drop, rise {res['rise_limit_c']:g} C "
+          f"(fins fitted to {res['heat_law']}), "
           f"J {res['j_limit_a_mm2']:g} A/mm^2; "
           f"ipc {len(res['fail_ipc'])}: IPC-2221 width at {res['rise_c']:g} C; basis {res['basis']}")
     return 1 if res["fail"] else 0

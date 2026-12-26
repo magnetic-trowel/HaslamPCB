@@ -49,6 +49,38 @@ THETA = 0.3                 # electrical size below which the quasi-static model
 EPS_EFF = 3.5               # FR4 microstrip, for the limit's wave speed
 
 
+def _accounted_channels(bd, dcp, P, source):
+    """Channel watts already included by part_heat for this excitation only.
+
+    A synchronous switch's pulsed I²R already contains its own harmonics.
+    Other sources can still induce current in that device. Keep their loss,
+    and keep all parasitic branches and unmodelled devices.
+    """
+    if source.kind != "cell":
+        return set()
+    covered = set()
+    for feed in dcp.feeds.values():
+        if feed["kind"] != "cell":
+            continue
+        cell = feed["cell"]
+        if not cell["rect"] and source.name in (cell["src"], cell.get("src2")):
+            covered.update(ref for ref, _, _ in HT.switch_parts(cell, .5) if ref)
+    bridge = getattr(dcp, "bridge_legs", {}).get(source.name)
+    if bridge and "R_path" in P.get(source.name, {}):
+        covered.add(bridge[0])
+    return {e.name for e in bd.circuit.elems if e.kind == "sync_on"
+            and e.name.split(":")[0] in covered and source.meta.get("sw") in (e.a, e.b)}
+
+
+def _collect_part_watts(parts, thermal, watts, covered, corner, ncp):
+    """Retain the full AC power balance separately from incremental heat."""
+    for nm, pw in watts.items():
+        parts.setdefault(nm, np.zeros(ncp))[corner] += pw
+        if nm not in covered:
+            ref = nm.split(":")[0].split(".")[0]
+            thermal.setdefault(ref, np.zeros(ncp))[corner] += pw
+
+
 def _ports(srcs, obs, term):
     from .circuit import port
     out = []
@@ -82,7 +114,7 @@ def _wave_params(P, s, val):
 
 
 def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=print, tol=1e-3, capacitive=True,
-             skin=True):
+             skin=True, fills=None):
     from .beliefs import board_facts
     intent = board_facts(intent, path)
     from haslam.board import transform
@@ -97,6 +129,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     t0 = time.time()
     b = load(path)
     brief = B.build(b, facts=intent or None)
+    brief, intent = S.resolved_legs(brief, intent)
     bd = M.build(b, brief)
     srcs = S.add_all(bd, brief, intent=intent)
     obs = O.observers(bd, brief, srcs)
@@ -112,7 +145,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
             x, y = transform.pad_xy(fp, pd)
             xs.append(x), ys.append(y)
     window = (min(xs) - 3, min(ys) - 3, max(xs) + 3, max(ys) + 3)
-    bm = BoardMesh(path, window, pitch, nsub=nsub, b=b)
+    bm = BoardMesh(path, window, pitch, nsub=nsub, b=b, fills=fills)
     from .evaluate import mesh_report
     priced = {bd.net_of.get(q) for x in list(srcs) + list(obs) for q in (x.pa, x.pb) if q} - {None}
     mesh_rep, mesh_notes = mesh_report(bm.m, priced, nsub)
@@ -186,18 +219,34 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     # per corner, per source: the harmonic sums
     cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed) for s in srcs}
     ncp = n_points(n_corners)
+    from haslam.physics.coverage import finish, host_plan
+    baseline = host_plan(b,brief,intent or {},srcs,obs,dcp,ncp)
+    required = {s.name for s in srcs}
+    for axis,source in baseline["required"]:
+        if axis in ("hotloop","unresolved_switch"):
+            required.add(source)
+        if axis=="loss.copper":
+            required.update(("dc","thermal"))
+    if srcs:
+        required.update(("skin","electrostatic"))
+    plan = dict(wideband=True,required=sorted(required|{"reduction"}),corners=ncp,
+                diagnostic=not (skin and capacitive))
+    harmonic_W = {s.name:[] for s in srcs}
     tot = [0.0] * ncp
     U = {}                                          # (observer, source) -> [u per corner]
     worst_f = {}
     ac_cu = np.zeros(ncp)
     above = set()
     parts = {}
+    ac_by_ref, covered_channels = {}, set()
     left = {}
     t1 = time.time()
     cm_amp = {}                                     # cm observer -> {harmonic frequency: summed amplitude} per corner
     ring = {}                                       # cell -> per corner (parameters, switch-node ring peak V)
     rad_amp = [dict() for _ in range(ncp)]          # the board's loop radiation, the same way
     for j, s in enumerate(srcs):
+        covered = _accounted_channels(bd, dcp, P, s)
+        covered_channels.update(covered)
         for c in range(ncp):
             val = {k[1]: v for k, v in cps[s.name][c].items()}
             I, D, tr, fsw = _wave_params(P, s, val)
@@ -205,9 +254,9 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                 above.add(s.name)             # no harmonic inside the model's band: its harms are not computed
                 continue
             r = SP.totals(model, j, rows, I, D, tr, fsw, f_max, ideal=lambda f, s=s: _ideal(bd, s, obs, f))
+            harmonic_W[s.name].append(float(r["copper"]))
             ac_cu[c] += r["copper"]
-            for nm, pw in r["parts"].items():
-                parts.setdefault(nm, np.zeros(ncp))[c] += pw
+            _collect_part_watts(parts, ac_by_ref, r["parts"], covered, c, ncp)
             left[s.name] = max(left.get(s.name, 0.0), r["left_out"])
             for f, e in zip(r["f"], r["E"]):
                 if f >= O.F_CM[0]:
@@ -291,17 +340,18 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                                  + SKIN_VALIDITY] if skin else [f"skin: off; copper R as {nsub} filaments hold it "
                                                                  f"(reads low above ~10 MHz, ring Q high)"])
     dc_rows = _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, log, ac_copper=ac_cu) \
-        if dcp.loads else []
+        if dcp.loads or dcp.self_loads else []
     harms += dc_rows
-    # temperatures: the DC flow's and the parts' heat, with each part's switching-harmonic loss
-    ac_by_ref = {}
-    for nm, v in parts.items():
-        ref = nm.split(":")[0].split(".")[0]
-        ac_by_ref[ref] = ac_by_ref.get(ref, np.zeros(ncp)) + v
+    if covered_channels:
+        notes.append("thermal: own channel harmonics already in switch conduction or efficiency; "
+                     "retained in AC branch powers, excluded from additional heat: " +
+                     ", ".join(sorted(covered_channels)))
     tcr, hazards = {}, []
-    if dcp.loads:
-        harms += HT.evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, intent,
+    thermal_rows = []
+    if dcp.loads or dcp.self_loads:
+        thermal_rows = HT.evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, intent,
                              ac_parts=ac_by_ref, log=log, ledger=ledger, tcr_out=tcr)
+    harms += thermal_rows
     from .evaluate import apply_tcr
     apply_tcr(harms, tcr, tot, notes, hazards)
     harms.sort(key=lambda h: -(h["u_hi"] or 0))
@@ -331,7 +381,8 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                                 where=" (switch-node waveform peak over every harmonic to f_max)")
         if h:
             hazards.append(h)
-    return dict(board=path, pitch=pitch, seconds=round(time.time() - t0, 1), seed=seed, f_max=f_max,
+    result = dict(harmonic_W=harmonic_W,coupling_elements=n_cm,
+                solved_rows=dict(dc=len(dc_rows),thermal=len(thermal_rows)),board=path, pitch=pitch, seconds=round(time.time() - t0, 1), seed=seed, f_max=f_max,
                 model=dict(order=int(model.V.shape[1]), snapshots=model.freqs, estimated_error=est,
                            converged=bool(model.converged) and not uncertain, unconverged_snapshots=model.unconverged,
                            history=model.history, nsub=nsub,
@@ -348,6 +399,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                 + ([f"cable common mode computed to {f_max / 1e6:.0f} MHz of the CISPR band's {O.F_CM[1] / 1e6:.0f} MHz: "
                     f"above, the board is not electrically small and the quasi-static model does not hold"]
                    if f_max < O.F_CM[1] else []))
+    return finish(result,plan)
 
 
 def _model_doubts(model, est, tol):

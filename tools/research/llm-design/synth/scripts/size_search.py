@@ -52,6 +52,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import design_inputs as DI  # noqa: E402
 
+# Standalone pipeline scripts also run without the haslam package installed.
+TRACK_CHECK = "all-track-errors/1"
+INCOMPLETE_DRC = "incomplete DRC report or stale track check"
+
 
 def courtyard_area(design_out):
     m = re.search(r"courtyards ([0-9.]+) mm2 on ([0-9.]+) mm2", (Path(design_out) / "report.md").read_text())
@@ -67,23 +71,53 @@ def outline_for(area, aspect, density):
     return (math.ceil(h * aspect), math.ceil(h))
 
 
-def gates(run):
+def gates(run, require_modules=False):
     """{gate: (ok, detail)} for one routed attempt."""
     g = {}
+    receipt = run / "eval" / "modules.json"
+    if require_modules and not receipt.is_file():
+        g["modules"] = (False, "missing module audit")
+    if receipt.is_file():
+        import hashlib
+        data = json.loads(receipt.read_text())
+        boards = list(run.glob("*.kicad_pcb"))
+        ok = (data.get("schema")=="haslam.modules/1" and data.get("complete") and
+              data.get("implementation")=="M19m+M19n" and
+              all(not c.get("used") or (c.get("study",{}).get("complete") and
+                  c["study"].get("track_check")==TRACK_CHECK and
+                  "components_sha256" in data and "components_sha256" in c["study"] and
+                  c["study"]["components_sha256"]==data["components_sha256"])
+                  for c in data["cells"]) and len(boards)==1 and
+              hashlib.sha256(boards[0].read_bytes()).hexdigest()==data.get("output_sha256"))
+        g["modules"] = (bool(ok), "module audit complete" if ok else "module audit missing or stale")
     drc = run / "eval" / "drc.json"
     if drc.exists():
         d = json.loads(drc.read_text())
-        errs = [v for v in d.get("violations", []) if v.get("severity") == "error"]
-        unc = len(d.get("unconnected_items", []))
-        g["drc"] = (not errs and unc == 0, f"{len(errs)} errors, {unc} unconnected")
+        if (not isinstance(d,dict) or not isinstance(d.get("violations"),list)
+                or not isinstance(d.get("unconnected_items"),list)
+                or ((require_modules or receipt.is_file()) and d.get("track_check")!=TRACK_CHECK)):
+            g["drc"] = (False, INCOMPLETE_DRC)
+        else:
+            errs = [v for v in d["violations"] if v.get("severity") == "error"]
+            unc = len(d["unconnected_items"])
+            g["drc"] = (not errs and unc == 0, f"{len(errs)} errors, {unc} unconnected")
     else:
         g["drc"] = (False, "no eval/drc.json (DRC did not run)")
     w = run / "eval" / "width.json"
     if w.exists():
-        d = json.loads(w.read_text())
-        f = d.get("fail", [])
-        g["width"] = (not f, "too narrow: " + "; ".join(width_failure(n, (d.get("nets") or {}).get(n) or {}, run) for n in f)
-                      if f else "all current-carrying nets wide enough")
+        report = json.loads(w.read_text())
+        f = report.get("fail")
+        if not isinstance(f, list):
+            g["width"] = (False, "incomplete width report")
+            return g
+        detail = ["width check failed on " + "; ".join(width_failure(n, (report.get("nets") or {}).get(n) or {}, run) for n in f) if f else "no width failures reported"]
+        if report.get("warn"):
+            detail.append("warnings on " + ", ".join(report["warn"]))
+        if report.get("plan_error"):
+            detail.append("fallback current model: " + report["plan_error"])
+        if report.get("unresolved_inputs"):
+            detail.append("unresolved input wiring at " + ", ".join(report["unresolved_inputs"]))
+        g["width"] = (not f, ". ".join(detail))
     else:
         g["width"] = (False, "no eval/width.json (width_check did not run)")
     e = run / "eval" / "edge.json"
@@ -143,6 +177,10 @@ def classify(run, allow_local=True):
     g = gates(run)
     if all(ok for ok, _ in g.values()):
         return "pass", []
+    if "modules" in g and not g["modules"][0]:
+        return "size", [g["modules"][1]]
+    if g["drc"][1] == INCOMPLETE_DRC:
+        return "size", [g["drc"][1]]
     drc = run / "eval" / "drc.json"
     if not drc.exists() or not (run / "eval" / "width.json").exists():
         return "size", [d for ok, d in g.values() if not ok]
@@ -329,8 +367,10 @@ def attempt(design_out, board_json, wd, outline, seed, time_s, env):
     with open(d / f"s{seed}.log", "w") as log:
         subprocess.run(["bash", str(HERE / "layout.sh"), str(board), str(run), str(seed)], stdout=log,
                        stderr=subprocess.STDOUT, env=lenv)
-    g = gates(run)
+    g = gates(run, require_modules=True)
     cls, why = classify(run)
+    if not g["modules"][0]:
+        cls, why = "size", [g["modules"][1]]
     # not_size (kept for older readers): a board that routed every connection with only local DRC errors but fails
     # the width gate is not short of room: growing it does not change the widths the router draws (obd-solar 96 x 66)
     return {"outline": [W, H], "seed": seed, "ok": all(ok for ok, _ in g.values()), "stage": "gates",

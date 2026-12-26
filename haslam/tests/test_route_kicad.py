@@ -107,9 +107,11 @@ def test_plan_and_translation(exported, tmp_path):
 
 
 def test_pin_shapes_outside_contain_kicads_pad_copper(exported, tmp_path):
-    """With pad_shapes "outside", every polygon pin of KiCad's DSN contains its pad's copper
-    on its layer (KiCad's own roundrect chords lie inside it), at most max_error + 1 um
-    beyond it; with the default, the DSN keeps KiCad's shapes."""
+    """Check both the installed exporter and a deliberately undersized polygon.
+
+    Recent KiCad exports can already enclose the pad up to coordinate rounding.
+    Exercise the correction even when no natural chord deficit remains.
+    """
     from shapely.geometry import Polygon
     board, info, dsn = exported
     p = constraints.plan(info, board)
@@ -118,7 +120,26 @@ def test_pin_shapes_outside_contain_kicads_pad_copper(exported, tmp_path):
     p.pad_shapes = "outside"
     tree = specctra.read(dsn)
     summary = translate.apply(tree, p, info)["pin_shapes"]
+    assert summary["pin_shapes_kept"] == 0
+    _check_pin_polygons(tree, info)
+
+    tree = specctra.read(dsn)
+    lib = specctra.find(tree, "library")
+    stacks = {str(ps[1]): ps for ps in specctra.findall(lib, "padstack")}
+    name, node = next((name, s[1]) for _, _, name, _, _ in translate.dsn_pins(tree)
+                      for s in specctra.findall(stacks[name], "shape") if s[1][0] == "polygon")
+    v = [float(x) for x in node[3:]]
+    clipped = Polygon(list(zip(v[0::2], v[1::2]))).buffer(-.005 * specctra.unit_scale(tree))
+    assert not clipped.is_empty
+    node[3:] = [specctra.fmt(c) for point in clipped.exterior.coords for c in point]
+    summary = translate.apply(tree, p, info)["pin_shapes"]
+    assert summary["pin_deficit_um_max"] >= 4.9
     assert summary["pin_shapes_circumscribed"] >= 1 and summary["pin_shapes_kept"] == 0
+    _check_pin_polygons(tree, info, corrected=name)
+
+
+def _check_pin_polygons(tree, info, corrected=None):
+    from shapely.geometry import Polygon
     lib = specctra.find(tree, "library")
     stacks = {str(ps[1]): ps for ps in specctra.findall(lib, "padstack")}
     dsn_l = [str(l[1]) for l in specctra.findall(specctra.find(tree, "structure"), "layer")]
@@ -136,10 +157,13 @@ def test_pin_shapes_outside_contain_kicads_pad_copper(exported, tmp_path):
             i = dsn_l.index(str(node[1]))
             layer = info["copper"][len(dsn_l) - 1 - i if side == "back" else i]
             real = translate._pad_copper(pads[(ref, num)], layer)
-            assert g.buffer(1e-6).contains(real), (ref, num, psn)
+            # World and local coordinates each round to KiCad's nanometre
+            # grid (measured 1.92 nm on rotated originals in KiCad 10.0.9).
+            assert g.buffer(1e-6 if psn == corrected else 2e-6).contains(real), (ref, num, psn)
             assert g.hausdorff_distance(real) <= info["settings"]["max_error"] + 0.001
             checked += 1
     assert checked >= 9
+
 
 def test_mask_openings_keep_other_copper_out(exported):
     """A solder-mask opening drawn as a graphic exposes the copper under it: unless it covers

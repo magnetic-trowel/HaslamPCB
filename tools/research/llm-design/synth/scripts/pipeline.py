@@ -20,6 +20,7 @@ present netlist, geometry, outline, rules and footprints (design_inputs.py; layo
 
 | stage | does | gate |
 |---|---|---|
+| power (only with power.json) | host19.py | one selected converter recipe |
 | build | haslamsynth jlc + build | both exit 0 (every part looked up at JLC; 0 unwaived errors, ERC, parity) |
 | board | sch_to_board.py at the chosen outline (size stage's best, else board.json) | board written |
 | preflight | preflight.py --probe | 0 FAIL (incl. board.fab: the fab profile) |
@@ -33,6 +34,8 @@ present netlist, geometry, outline, rules and footprints (design_inputs.py; layo
 from __future__ import annotations
 
 import argparse
+import hashlib
+import tempfile
 import json
 import math
 import os
@@ -49,8 +52,30 @@ import circuit_warnings as CW  # noqa: E402
 import design_inputs as DI  # noqa: E402
 
 REPO = HERE.parents[4]
+PHYSICS_SCHEMA = "haslam.physics/1"
 STAGES = ["build", "board", "preflight", "size", "layout", "physics", "warnings", "review", "fab"]
 SEEDS = int(os.environ.get("HASLAM_PIPELINE_SEEDS", "3"))
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def physics_inputs(c, run, *, include_outputs=True):
+    """Bind later stages to the exact delivered geometry, rules and converter evidence."""
+    source = c.out / f"{c.slug}.kicad_pcb"
+    board = Path(run) / source.name
+    paths = [source.with_suffix(s) for s in (".kicad_pcb", ".kicad_pro", ".kicad_dru",
+                                            ".haslam_intent.json", ".components.json", ".power.json")]
+    paths.append(source.with_suffix(".synth-power.json"))
+    paths.extend((source.parent/"netlist.json",source.parent/"width_injections.json",
+                  source.parent.parent/"width_injections.json"))
+    paths.extend(board.with_suffix(s) for s in (".kicad_pcb", ".kicad_pro", ".kicad_dru", ".haslam_intent.json"))
+    paths.extend(Path(run) / "eval" / name for name in ("modules.json", "drc.json", "width.json", "edge.json"))
+    if include_outputs:
+        paths.extend(Path(run) / "eval" / name for name in ("excite.json", "status.json", "return_path.json"))
+    return dict({str(p): digest(p) for p in paths if p.is_file()},
+                cell_pitch=os.environ.get("HASLAM_CELL_PITCH", "0.125"))
 
 
 class Ctx:
@@ -59,6 +84,25 @@ class Ctx:
         self.slug = self.dd.name
         self.out = self.dd / "out"
         self.work = REPO / "haslam-work" / self.slug / "pipeline"
+        self.spec = self.dd / "modules.json"
+        self.power = self.dd / "power.json"
+        if self.spec.is_file():
+            self.work /= "modules-" + digest(self.spec)[:20]
+            doc = json.loads(self.spec.read_text())
+            if doc.get("schema") != "haslam.modules/1":
+                raise ValueError("unknown modules.json schema")
+            if "synthesis" in doc:
+                if self.power.is_file():
+                    raise ValueError("use modules.json synthesis or power.json, not both")
+                self.work.mkdir(parents=True, exist_ok=True)
+                self.power = self.work / "request.json"
+                # The upstream provider selects a BOM. Host geometry is generated
+                # afresh by stage.dispatch, including for legacy power inputs.
+                request = json.dumps(doc["synthesis"],sort_keys=True)+"\n"
+                if not self.power.exists() or self.power.read_text()!=request:
+                    self.power.write_text(request)
+        if self.power.is_file():
+            self.work /= "power-" + digest(self.power)[:20]
         self.work.mkdir(parents=True, exist_ok=True)
         self.status_p = self.work / "status.json"
         self.status = json.loads(self.status_p.read_text()) if self.status_p.exists() else {}
@@ -87,6 +131,10 @@ class Ctx:
             print(f"{stage}: {'PASS' if ok else 'FAIL'} {detail}")
         return 0 if ok else 1
 
+    @property
+    def stages(self):
+        return (["power"] if self.power.is_file() else []) + STAGES
+
     def build_files(self):
         """{name: hash} of what the build writes and later stages read."""
         return {n: DI.file_hash(self.out / n) for n in ("netlist.json", "board.json", "findings.json", *(
@@ -94,7 +142,7 @@ class Ctx:
 
     def sources(self):
         """{name: hash} of the design's own files (jlc.json is the build stage's: `rests`)."""
-        files = [*self.dd.glob("*.py"), self.dd / "board.json", self.dd / "width_injections.json"]
+        files = [*self.dd.glob("*.py"), self.dd / "board.json", self.dd / "width_injections.json", self.spec, self.dd / "power.json"]
         files += [f for f in (self.dd / "footprints").rglob("*") if f.is_file() and f.suffix not in (".pyc", ".license")]
         return {str(f.relative_to(self.dd)): DI.file_hash(f) for f in files if f.exists()}
 
@@ -110,9 +158,12 @@ class Ctx:
 
         def seed(run):
             run = Path(run)
-            return {n: DI.file_hash(run / n) for n in (pcb, DI.SEED_FILE, "eval/drc.json", "eval/width.json")}
+            return {n: DI.file_hash(run / n) for n in (pcb, DI.SEED_FILE, "eval/drc.json", "eval/width.json", "eval/edge.json", "eval/modules.json")}
+        if stage == "power":
+            return dict(request=DI.file_hash(self.power), schema=PHYSICS_SCHEMA,
+                        recipe=DI.file_hash(Path(st["recipe"])) if st.get("recipe") else None)
         if stage == "build":
-            return dict(sources=self.sources(), jlc=DI.file_hash(self.dd / "jlc.json"), outputs=self.build_files())
+            return dict(sources=self.sources(), power=(self.status.get("power") or {}).get("digest"), jlc=DI.file_hash(self.dd / "jlc.json"), outputs=self.build_files())
         if stage == "size":
             return dict(DI.size_inputs(self.out, self.slug, board_json(self)),
                         required=DI.digest(required_outline(board_json(self))))
@@ -124,7 +175,8 @@ class Ctx:
         if stage == "physics":
             best = st.get("best")
             lay = self.status.get("layout") or {}
-            return dict(intent=DI.file_hash(self.out / f"{self.slug}.haslam_intent.json"),
+            return dict(schema=PHYSICS_SCHEMA, evidence=physics_inputs(self, best) if best else None,
+                        intent=DI.file_hash(self.out / f"{self.slug}.haslam_intent.json"),
                         seeds={Path(r).name: seed(r) for r in lay.get("passing") or []},
                         verdict={n: DI.file_hash(Path(best) / n) for n in ("eval/excite.json", "eval/status.json")}
                         if best else None)
@@ -137,15 +189,15 @@ class Ctx:
             src = {n: h for n, h in self.sources().items() if not n.endswith(".json")}   # the circuit and its parts,
             return dict(src, **{"REVIEW.md": DI.file_hash(self.dd / "REVIEW.md")})         # not the placement by hand
         fab = self.work / "fab"                                          # fab: every earlier verdict, and its files
-        return dict(stages={s: DI.digest((self.status.get(s) or {}).get("rests")) for s in STAGES[:-1]},
+        return dict(stages={s: DI.digest((self.status.get(s) or {}).get("rests")) for s in self.stages[:-1]},
                     report=DI.file_hash(self.out / "report.md"), circuit_warnings=DI.file_hash(self.dd / CW.FILE),
                     files={f.name: DI.file_hash(f) for f in sorted(fab.glob("*")) if f.suffix in (".zip", ".csv", ".kicad_pcb")})
 
     def upstream(self, stage):
         """What the stage is given: it must be the same when the stage ends as when it began."""
-        i = STAGES.index(stage)
-        return dict(sources=self.sources(), outputs=self.build_files() if i else None,
-                    stages={s: DI.digest((self.status.get(s) or {}).get("rests")) for s in STAGES[:i]})
+        i = self.stages.index(stage)
+        return dict(sources=self.sources(), outputs=self.build_files() if stage not in ("power", "build") else None,
+                    stages={s: DI.digest((self.status.get(s) or {}).get("rests")) for s in self.stages[:i]})
 
     def lapsed(self, stage):
         """What changed since the stage's verdict: [] when it still holds."""
@@ -155,12 +207,18 @@ class Ctx:
     def holds(self, stage):
         """The stage's own verdict: passed, on what is still there, and not run past an unmet gate (--provisional)."""
         s = self.status.get(stage)
+        if stage in ("physics", "power") and (s or {}).get("physics_schema") != PHYSICS_SCHEMA:
+            return False
+        if stage == "power" and (not self.power.is_file() or digest(self.power) != s.get("request")
+                                 or not s.get("recipe") or not Path(s["recipe"]).is_file()
+                                 or digest(Path(s["recipe"])) != s.get("digest")):
+            return False
         return bool(s and s["ok"] and not s.get("provisional") and not self.lapsed(stage))
 
     def gate_ok(self, stage):
         """The stage and every one before it hold. After an edit nothing downstream of the build passes until it has run
         again; a later stage whose own inputs came out the same then passes without a rerun."""
-        return all(self.holds(s) for s in STAGES[:STAGES.index(stage) + 1])
+        return all(self.holds(s) for s in self.stages[:self.stages.index(stage) + 1])
 
 
 def sh(cmd, log=None, env=None, cwd=None):
@@ -210,10 +268,44 @@ def outline(c):
 
 
 # ---------------------------------------------------------------------------------------------------- stages
+def st_power(c, a):
+    if c.gate_ok("power"):
+        print(c.status["power"]["detail"])
+        return 0
+    dest = Path(tempfile.mkdtemp(dir=c.work, prefix="search-"))
+    request = digest(c.power)
+    rc, txt = converter_command(c, "power", c.power, dest)
+    recipe = dest / "recipe.json"
+    if rc or not recipe.is_file() or digest(c.power) != request:
+        return c.record("power", False, tail_text(txt))
+    return c.record("power", True, f"{tail_text(txt)} {recipe}", physics_schema=PHYSICS_SCHEMA, recipe=str(recipe),
+                    request=request, digest=digest(recipe))
+
+
+def converter_command(c, log, *args):
+    research = REPO / "tools/research"
+    paths = [str(REPO / "haslam/src"), str(research / "buck"), *filter(None, os.getenv("PYTHONPATH", "").split(os.pathsep))]
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(paths), OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
+    return sh([os.getenv("HASLAM_CONVERTER_PYTHON", sys.executable), str(research / "converter/host19.py"),
+               *map(str, args)], c.work / f"{log}.log", env=env)
+
+
+def bind_power(c):
+    folder = c.work / "modules"
+    rc, txt = converter_command(c, "bind", "--bind", c.out / f"{c.slug}.kicad_pcb",
+                                c.status["power"]["recipe"], folder)
+    if rc:
+        raise ValueError(tail_text(txt))
+    return folder
+
+
 def st_build(c, a):
+    env = os.environ.copy()
+    if c.power.is_file():
+        env["HASLAM_POWER_RECIPE"] = c.status["power"]["recipe"]
     synth = REPO / "tools/research/llm-design/synth/.venv/bin/haslamsynth"
-    jrc, jtxt = sh([str(synth), "jlc", str(c.dd / "design.py")], c.work / "jlc.log")
-    rc, txt = sh([str(synth), "build", str(c.dd / "design.py"), "-v"], c.work / "build.log")
+    jrc, jtxt = sh([str(synth), "jlc", str(c.dd / "design.py")], c.work / "jlc.log", env=env)
+    rc, txt = sh([str(synth), "build", str(c.dd / "design.py"), "-v"], c.work / "build.log", env=env)
     last = txt.strip().splitlines()[-1] if txt.strip() else ""
     problem, rows = CW.open_warnings(c.out, c.dd)
     if rc == 0 and (problem or rows):                    # said now, not after the hours of layout
@@ -227,6 +319,11 @@ def st_board(c, a):
     W, H = outline(c)
     rc, txt = sh(kpy() + [str(HERE / "sch_to_board.py"), str(c.out), str(board_json(c)), "--outline", str(W), str(H)],
                  c.work / "board.log")
+    if rc == 0 and c.power.is_file():
+        try:
+            bind_power(c)
+        except (ValueError, KeyError, OSError) as exc:
+            return c.record("board", False, f"converter binding failed: {exc}")
     return c.record("board", rc == 0, f"{W} x {H} mm" if rc == 0 else tail_text(txt), outline=[W, H])
 
 
@@ -285,10 +382,22 @@ def size_detail(st, req=None):
     return ok, head + tail
 
 
+def layout_env(c):
+    env = dict(os.environ)
+    env.pop("HASLAM_STAGE_DELIVERY", None)
+    if c.power.is_file():
+        env["HASLAM_POWER_MODULES"] = str(bind_power(c))
+    if c.spec.is_file():
+        env["HASLAM_MODULE_SPEC"] = str(c.spec)
+    env.setdefault("HASLAM_STAGE_CACHE", str(c.work / "stage-cache"))
+    return env
+
+
 def st_size(c, a):
     req = required_outline(board_json(c))
     cmd = [sys.executable, str(HERE / "size_search.py"), str(c.out), str(board_json(c)), str(c.work / "size")]
-    rc, txt = sh(cmd + size_args(a, req), c.work / "size.log")
+    env = layout_env(c)
+    rc, txt = sh(cmd + size_args(a, req), c.work / "size.log", env=env)
     st = json.loads((c.work / "size" / "state.json").read_text()) if (c.work / "size" / "state.json").exists() else {}
     ok, detail = size_detail(st, req)
     if ok and DI.changed(st.get("inputs"), DI.size_inputs(c.out, c.slug, board_json(c))):
@@ -341,7 +450,7 @@ def _route_seed(c, seed, a, judge_only=False):
         shutil.rmtree(run)
     (run / DI.SEED_FILE).unlink(missing_ok=True)
     inputs = c.seed_inputs()
-    env = dict(os.environ, HASLAM_EVAL="0", **({"HASLAM_TIME": str(a.time)} if a.time else {}),
+    env = dict(layout_env(c), HASLAM_EVAL="0", **({"HASLAM_TIME": str(a.time)} if a.time else {}),
                **({"EVAL_ONLY": "1"} if judge_only else {}))
     if judge_only:                                       # a crash must not leave the old reports to be read
         for n in ("drc.json", "width.json"):
@@ -354,14 +463,80 @@ def _route_seed(c, seed, a, judge_only=False):
 
 def _gates(run):
     from size_search import gates
-    return gates(run)
+    return gates(run, require_modules=True)
+
+
+def _run_population(c, run, count, seconds, *, recover=False):
+    source = c.out / f"{c.slug}.kicad_pcb"
+    stage = c.work / "population" / run.name
+    stage.mkdir(parents=True, exist_ok=True)
+    root = Path(tempfile.mkdtemp(dir=stage)) / "search"
+    seed = int(run.name.removeprefix("s"))
+    py = os.environ.get("HASLAM_PY", str(REPO / "haslam/.venv/bin/python"))
+    paths = [REPO / "haslam/src", REPO / "tools/research/converter", REPO / "tools/research/buck"]
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)), HASLAM_PY=py,
+               HASLAM_BUDGET="work", HASLAM_WORKERS="1", PYTHONHASHSEED="0")
+    settings = _load_json(run / "eval/layout_set.json") or {}
+    if settings.get("HASLAM_SET"):
+        env["HASLAM_SET"] = json.dumps(settings["HASLAM_SET"])
+    if not env.get("HASLAM_BRIDGE_FREEROUTING"):
+        pin = Path(env.get("HASLAM_HOME", Path.home() / ".cache/haslambench")) / "haslam-freerouting.pin"
+        if pin.is_file():
+            env["HASLAM_BRIDGE_FREEROUTING"] = pin.read_text().strip()
+    log = root.parent / "production.log"
+    rc, msg = sh([py, str(HERE / "population_stage.py"), str(source), str(run), str(root),
+                  "--seed", str(seed), "--count", str(count), "--seconds", str(seconds),
+                  *(["--recover-return"] if recover else []),
+                  *(["--synthesized"] if c.power.is_file() else [])], log, env=env)
+    return root, log, rc, msg
+
+
+def _return_candidate(c, run, fresh):
+    """A cleanly routed specialist can challenge a failed ground width check.
+
+    The failed board remains in the seed archive. Only independently finished
+    and checked copper can replace it in the list sent to physics.
+    """
+    gates = _gates(run)
+    if {k for k,(ok,_) in gates.items() if not ok} != {"width"}:
+        return run
+    width = _load_json(run / "eval/width.json") or {}
+    report = _load_json(run / "eval/modules.json") or {}
+    grounds = {m["nets"]["gnd"] for m in report.get("cells",[]) if m.get("used")}
+    if not width.get("fail") or not set(width["fail"]) <= grounds:
+        return run
+    cache = run / "eval/return-trial.json"
+    inputs = physics_inputs(c,run,include_outputs=False)
+    if fresh:
+        root, log, rc, msg = _run_population(c,run,1,0,recover=True)
+        trial = _load_json(root / "recovery.json") if not rc else None
+        if not trial:
+            print(f"  {run.name}: return trial failed ({log}) {tail_text(msg)}")
+            trial = dict(accepted=None,log=str(log))
+        child = physics_inputs(c,Path(trial["accepted"]),include_outputs=False) if trial.get("accepted") else {}
+        cache.write_text(json.dumps(dict(inputs=inputs,trial=trial,child=child)))
+    stored = _load_json(cache) or {}
+    if stored.get("inputs") != physics_inputs(c,run,include_outputs=False):
+        return run
+    trial = stored["trial"]
+    if trial.get("accepted"):
+        path = Path(trial["accepted"])
+        board = path / f"{c.slug}.kicad_pcb"
+        if (path.name == run.name and board.is_file() and digest(board) == trial.get("output")
+                and stored.get("child")==physics_inputs(c,path,include_outputs=False)
+                and all(ok for ok,_ in _gates(path).values())):
+            return path
+    return run
 
 
 def st_layout(c, a):
     if not c.holds("board"):
         return c.record("layout", False, "board stage is stale for the chosen outline: run `board` (and `preflight`) again")
+    run = None
     if not a.collect:                                   # --collect: only re-judge the seeds already routed
-        _route_seed(c, a.seed or _next_seed(c), a)
+        seed = a.seed or _next_seed(c)
+        run = c.work / "layout" / f"s{seed}"
+        _route_seed(c, seed, a)
     for r in _seed_runs(c):
         if seed_changes(c, r) in (["judge"], ["intent", "judge"]) and r.name[1:].isdigit():
             print(f"  {r.name}: only the width gate's inputs changed: judging the routed board again")
@@ -370,6 +545,7 @@ def st_layout(c, a):
     for name, ch in old.items():
         print(f"  {name}: not counted, routed from other inputs ({', '.join(ch)})")
     unfinished = [r.name for r in _seed_dirs(c) if r not in runs]
+    runs = [_return_candidate(c, r, r == run) for r in runs]
     res = {r.name: {k: v[1] for k, v in _gates(r).items()} for r in runs}
     passing = [r for r in runs if all(ok for ok, _ in _gates(r).values())]
     best = passing[0] if passing else None          # the physics stage evaluates every passing seed and picks
@@ -573,6 +749,12 @@ def _made_from(out, before):
     p.write_text(json.dumps(dict(_load_json(p) or {}, **{out.name: before}), indent=1))
 
 
+def _routed_inputs(board, *extra):
+    files = [board, board.with_suffix(".haslam_intent.json"),
+             board.with_suffix(".kicad_pro"), board.with_suffix(".kicad_dru"), *extra]
+    return {p.name: digest(p) if p.is_file() else None for p in files}
+
+
 def _evaluate(c, run, refresh=False):
     """haslam.excite.evaluate + haslam.intent status of one routed seed, reusing outputs made from its present board
     and intent (`_saved`) unless refresh. Each output is written under a temporary name and renamed when complete, so a stage killed
@@ -582,35 +764,72 @@ def _evaluate(c, run, refresh=False):
     intent = run / f"{c.slug}.haslam_intent.json"
     ex, sp = run / "eval/excite.json", run / "eval/status.json"
     env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
-    py = str(REPO / "haslam/.venv/bin/python")
-    if refresh or not _saved(ex, board, intent):
+    py = os.environ.get("HASLAM_PY", str(REPO / "haslam/.venv/bin/python"))
+    components = getattr(c, "out", run) / f"{c.slug}.components.json"
+    def input_key():
+        return dict(files=_routed_inputs(board, components),
+                    cell_pitch=os.environ.get("HASLAM_CELL_PITCH", "0.125"))
+    key = input_key()
+    facts = key["files"][components.name]
+    cached = _load_json(ex) if not refresh and _saved(ex, board, intent) else None
+    if (not cached or cached.get("input_key") != key or
+            (cached.get("capabilities") or {}).get("schema") != PHYSICS_SCHEMA):
         # 0.125 mm cell windows: the default 0.0625 mm needed > 8.5 GB on obd-solar's spread U301 input loop
         # (FRICTION #52)
         part = ex.with_name("excite.part.json")
+        part.unlink(missing_ok=True)
         before = [DI.file_hash(board), DI.file_hash(intent)]
         rc, _ = sh([py, "-u", "-W", "ignore", "-m", "haslam.excite.evaluate", str(board), "--intent", str(intent),
-                    "--cell-pitch", os.environ.get("HASLAM_CELL_PITCH", "0.125"), "-o", str(part)],
+                    *(["--components", str(components)] if facts else []),
+                    "--cell-pitch", key["cell_pitch"], "-o", str(part)],
                    c.work / f"excite-{run.name}.log", env=env)
         if rc != 0:
             # a negative code is a signal: -9 is SIGKILL, which on a container is usually the OOM killer (the
             # obd-solar evaluation was killed at 13 GB resident on a 15 GB host, FRICTION.md #52)
             why = f"killed by signal {-rc} (SIGKILL: check `dmesg` for the OOM killer)" if rc < 0 else f"exit {rc}"
             return None, f"haslam.excite.evaluate {why}; see {c.work / f'excite-{run.name}.log'}"
-        if part.exists():
-            os.replace(part, ex)
-            _made_from(ex, before)
+        if not part.is_file():
+            return None, "missing fresh physics evaluation"
+        result = _load_json(part)
+        if not result or input_key() != key:
+            return None, "invalid physics output or inputs changed during physics evaluation"
+        result["input_key"] = key
+        result["component_digest"] = facts
+        part.write_text(json.dumps(result))
+        os.replace(part, ex)
+        _made_from(ex, before)
     else:
-        print(f"  {run.name}: reusing the saved evaluation (eval/excite.json was made from this board and intent)")
-    if refresh or not _saved(sp, ex, intent):
+        print(f"  {run.name}: reusing the saved evaluation (eval/excite.json is bound to the same routed inputs)")
+    evaluation = _load_json(ex) or {}
+    receipt = evaluation.get("capabilities") or {}
+    if receipt.get("schema") != PHYSICS_SCHEMA or receipt.get("plan",{}).get("diagnostic"):
+        return None, "Missing full routed-board physics receipt"
+    # A matching timestamp or coverage summary alone cannot bind status to
+    # the numerical arrays which actually went through haslam.intent.
+    cached_status = _load_json(sp) or {}
+    evaluation_digest = digest(ex)
+    if (refresh or not _saved(sp, ex, intent) or cached_status.get("capabilities") != receipt
+            or cached_status.get("evaluation_digest") != evaluation_digest):
         part = sp.with_name("status.part.json")
+        part.unlink(missing_ok=True)
         before = [DI.file_hash(ex), DI.file_hash(intent)]
         sh([py, "-u", "-W", "ignore", "-m", "haslam.intent", "status", str(ex), "--intent", str(intent),
             "--detailed", "-o", str(part)], c.work / f"status-{run.name}.log", env=env)
         if not part.exists():
             return None, None                   # a stale status.json is no verdict on the new evaluation
+        scored = _load_json(part)
+        if not scored or digest(ex) != evaluation_digest or input_key() != key or scored.get("capabilities") != receipt:
+            return None, "Evaluation changed during status calculation or lacks a physics receipt"
+        scored["evaluation_digest"] = evaluation_digest
+        part.write_text(json.dumps(scored,indent=2)+"\n")
         os.replace(part, sp)
         _made_from(sp, before)
-    return _load_json(sp), None
+    status = _load_json(sp)
+    if not status or status.get("capabilities") != receipt:
+        return None, "Physics status does not match evaluation"
+    if not receipt.get("complete"):
+        status.update(complete=False, why_incomplete="missing physics "+str(receipt.get("missing")))
+    return status, None
 
 
 def edge_critical(intent):
@@ -624,20 +843,27 @@ def edge_critical(intent):
 
 
 def _return_path(c, run, refresh=False):
-    """haslam.physics.return_path of one routed seed (eval/return_path.json, reused while made from this board and
-    intent). Returns the result dict, or None when it did not run (the log says why)."""
+    """Reuse return analysis only for matching copper, intent and rules."""
     board = run / f"{c.slug}.kicad_pcb"
-    intent = run / f"{c.slug}.haslam_intent.json"
     out = run / "eval/return_path.json"
-    if refresh or not _saved(out, board, intent):
-        env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
-        before = [DI.file_hash(board), DI.file_hash(intent)]
+    key = _routed_inputs(board)
+    cached = _load_json(out) if not refresh else None
+    if cached and cached.get("input_key") == key:
+        return cached
+    env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
+    py = os.environ.get("HASLAM_PY", str(REPO / "haslam/.venv/bin/python"))
+    part = out.with_name("return_path.part.json")
+    part.unlink(missing_ok=True)
+    rc, _ = sh([py, "-u", "-W", "ignore", "-m", "haslam.physics.return_path",
+                str(board), "-o", str(part)], c.work / f"return-path-{run.name}.log", env=env)
+    result = _load_json(part)
+    if rc or not result or key != _routed_inputs(board):
         out.unlink(missing_ok=True)
-        sh([str(REPO / "haslam/.venv/bin/python"), "-u", "-W", "ignore", "-m", "haslam.physics.return_path",
-            str(board), "-o", str(out)], c.work / f"return-path-{run.name}.log", env=env)
-        if out.exists():
-            _made_from(out, before)
-    return json.loads(out.read_text()) if out.exists() else None
+        return None
+    result["input_key"] = key
+    part.write_text(json.dumps(result))
+    os.replace(part, out)
+    return result
 
 
 def return_verdict(rp, critical):
@@ -651,6 +877,72 @@ def return_verdict(rp, critical):
             bad.setdefault(f["net"], []).append(f)
     return [f"{n}: {len(fs)} return-path warning(s), worst {fs[0]['kind']} at {fs[0]['at']} "
             f"(dV/V {fs[0]['dv']:.3f} at t_r {fs[0]['t_r_ns']:g} ns)" for n, fs in sorted(bad.items())]
+
+
+def _evolve(c, passing, args):
+    """Keep original eligible seeds and challenge their exact finished copper.
+
+    This runs after outline selection. Size trials and provisional diagnostics
+    never trigger generation or consume another route budget.
+    """
+    source = c.out / f"{c.slug}.kicad_pcb"
+    count = getattr(args, "evolution_rounds", 1)
+    seconds = getattr(args, "evolution_seconds", 0)
+    if count < 1 or seconds < 0:
+        raise ValueError("invalid evolution rounds or routing budget")
+    reports = {}
+    nominees = set()
+    extra = []
+    ineligible = set()
+    for path in passing:
+        run = Path(path)
+        modules = _load_json(run / "eval/modules.json")
+        if not modules or not modules.get("complete"):
+            raise ValueError(f"{run.name}: missing or incomplete module audit")
+        if not all(ok for ok, _ in _gates(run).values()):
+            raise ValueError(f"{run.name}: routed gates are stale")
+        if not any(m.get("used") for m in modules.get("cells", [])):
+            if c.power.is_file() or source.with_suffix(".power.json").exists():
+                raise ValueError(f"{run.name}: converter requested but no qualified specialist survived")
+            continue
+        baseline = physics_inputs(c, run)
+        root, log, rc, msg = _run_population(c, run, count, seconds)
+        result = _load_json(root / "delivery.json")
+        if rc or not result or not result.get("assurance"):
+            raise ValueError(f"{run.name}: missing specialist certification ({log}) {tail_text(msg)}")
+        if Path(result["runs"]["incumbent"]) != run.resolve():
+            raise ValueError("changed population parent")
+        if physics_inputs(c, run) != baseline:
+            raise ValueError("host inputs changed during specialist search")
+        failures = result.get("interface_failures", {})
+        preference = result.get("preference", {"tag":result["representative"],"reason":"legacy selection"})
+        if (preference["tag"] not in result["front"] or preference["tag"] in failures or
+                preference["tag"] not in ("incumbent",result["representative"])):
+            raise ValueError("invalid specialist tie-break")
+        if result["representative"] in failures or not failures.keys() <= result["runs"].keys():
+            raise ValueError("invalid interface limit decision")
+        for tag, folder in result["runs"].items():
+            candidate = Path(folder)
+            if digest(candidate / source.name) != result["certified"][tag]:
+                raise ValueError(f"changed certified output {folder}")
+            proof = result["assurance"].get("members", {}).get(tag, {})
+            if proof.get("interface_failures", []) != failures.get(tag, []):
+                raise ValueError("inconsistent interface verification levels")
+            if tag in failures:
+                ineligible.add(candidate.resolve())
+                continue
+            if tag == preference["tag"]:
+                nominees.add(candidate.name)
+            if tag != "incumbent":
+                if not all(ok for ok, _ in _gates(candidate).values()):
+                    raise ValueError(f"failed gates after delivery {folder}")
+                extra.append(str(candidate))
+        reports[run.name] = dict(receipt=str(root / "delivery.json"), front=result["front"],
+                                 interface_failures=failures, preference=preference,
+                                 representative=result["representative"], rejected=result["rejected"])
+        print(f"  {run.name}: specialist certified {len(result['runs'])} candidates, "
+              f"{len(result['rejected'])} rejected ({root / 'delivery.json'})")
+    return [p for p in passing if Path(p).resolve() not in ineligible] + extra, reports, nominees
 
 
 def st_physics(c, a):
@@ -667,7 +959,13 @@ def st_physics(c, a):
         passing = [best] if best else []
     if not passing:
         return c.record("physics", False, "no passing seed")
-    seeds, stats, keys = {}, {}, {}
+    evolution, nominees = {}, set()
+    if not c.provisional:
+        try:
+            passing, evolution, nominees = _evolve(c, passing, a)
+        except (ValueError, OSError) as exc:
+            return c.record("physics", False, f"specialist evolution: {exc}")
+    seeds, stats, keys, scored_inputs = {}, {}, {}, {}
     gate_rp = getattr(a, "return_gate", False)
     for b in passing:
         run = Path(b)
@@ -675,12 +973,16 @@ def st_physics(c, a):
         if now.exists() and DI.file_hash(now) != DI.file_hash(own):
             shutil.copyfile(now, own)
             print(f"  {run.name}: judged under the design's present intent, not the one it was routed with")
+        before = physics_inputs(c, run, include_outputs=False)
         st, err = _evaluate(c, run, refresh=a.fresh)
         if err:
             return c.record("physics", False, f"{run.name}: {err}")
         ok, why, key = physics_verdict(st)
         rwhy = return_verdict(_return_path(c, run, refresh=a.fresh),
                               edge_critical(run / f"{c.slug}.haslam_intent.json"))
+        if physics_inputs(c, run, include_outputs=False) != before:
+            return c.record("physics", False, f"{run.name}: host inputs changed during scoring")
+        scored_inputs[run.name] = physics_inputs(c, run)
         if rwhy and gate_rp:        # off by default: the thresholds are uncalibrated (physics-critics.md §7)
             why = why + rwhy
             ok, key = False, (1,) + tuple(key[1:])
@@ -695,7 +997,12 @@ def st_physics(c, a):
         # it finished; the seed's own eval/ files are what a rerun reuses
         c.record("physics", False, f"in progress: {len(seeds)} of {len(passing)} seeds evaluated",
                  quiet=True, in_progress=True, seeds=seeds)
-    pick = min(passing, key=lambda b: (keys[Path(b).name], Path(b).name))
+    plans = {json.dumps((st.get("capabilities") or {}).get("plan"),sort_keys=True)
+             for st in stats.values() if st.get("complete")}
+    if len(plans)>1:
+        return c.record("physics", False, "Different physics obligations across routed seeds", seeds=seeds)
+    # Explicit engineering intent always precedes the specialist tie-break.
+    pick = min(passing, key=lambda b: (keys[Path(b).name], Path(b).name not in nominees, Path(b).name))
     v = seeds[Path(pick).name]
     st = stats[Path(pick).name]
     tiers = st.get("tiers")
@@ -712,7 +1019,9 @@ def st_physics(c, a):
               + ("" if v["ok"] else f"; {same}" if same else
                  "; route another seed (`layout`) and run `physics` again, or fix the design")
               + "".join(f"; WARN {w}" for w in tj))
-    return c.record("physics", v["ok"], detail, best=str(pick), seeds=seeds, design_issue=same, tj_warnings=tj)
+    return c.record("physics", v["ok"], detail, physics_schema=PHYSICS_SCHEMA, best=str(pick),
+                    seeds=seeds, design_issue=same, tj_warnings=tj, evolution=evolution,
+                    inputs=scored_inputs[Path(pick).name])
 
 
 # ------------------------------------------------------------------------------------- design calcs vs physics
@@ -804,7 +1113,19 @@ def st_warnings(c, a):
         return c.record("warnings", False, "tombstone check did not run (tombstone_check.py, KiCad's Python)")
     for w in ts["warnings"]:
         print(f"  tombstone_risk {w['ref']} ({w['size']}): {w['why']}")
-    table = warning_table(d, ack, {"tombstone_risk": len(ts["warnings"])})
+    measured = ts.get("land_balance")
+    extra = {"tombstone_risk": len(ts["warnings"])}
+    if measured is None:
+        print("  filled copper balance unavailable")
+        extra["land_balance_unavailable"] = 1
+    else:
+        board = Path(best) / f"{c.slug}.kicad_pcb"
+        if measured.get("board_sha256") != hashlib.sha256(board.read_bytes()).hexdigest():
+            return c.record("warnings", False, "copper balance belongs to a different board")
+        for row in measured["incomplete"]:
+            print(f"  unresolved copper balance {row['ref']} ({row['why']})")
+        extra["land_balance_unresolved"] = len(measured["incomplete"])
+    table = warning_table(d, ack, extra)
     for row in table:
         print(f"  {row['type']:24} {row['count']:4}  "
               + (f"acknowledged: {row['reason'][:110]}" if row["reason"] else "UNACKNOWLEDGED (needs a reason in "
@@ -815,7 +1136,7 @@ def st_warnings(c, a):
                     f"{len(table)} warning types ({n} warnings); unacknowledged: "
                     + ", ".join(f"{r['type']} x{r['count']}" for r in table if not r["reason"]) if missing
                     else f"{len(table)} warning types ({n} warnings), each with a reason in drc_warnings.json",
-                    types=table)
+                    types=table, inputs=physics_inputs(c, best))
 
 
 def tombstones(run, slug):
@@ -892,7 +1213,7 @@ def review_verdict(rv, sources):
 
 
 def st_review(c, a):
-    ok, detail = review_verdict(c.dd / "REVIEW.md", [c.dd / f for f in ("design.py", "parts.py")])
+    ok, detail = review_verdict(c.dd / "REVIEW.md", [c.dd / f for f in ("design.py", "parts.py")] + ([p for p in (c.spec,c.dd / "power.json") if p.is_file()]))
     return c.record("review", ok, detail)
 
 
@@ -939,16 +1260,63 @@ def st_fab(c, a):
     return c.record("fab", ok, detail)
 
 
-RUN = {"build": st_build, "board": st_board, "preflight": st_preflight, "size": st_size, "layout": st_layout,
+RUN = {"power": st_power, "build": st_build, "board": st_board, "preflight": st_preflight, "size": st_size, "layout": st_layout,
        "physics": st_physics, "warnings": st_warnings, "review": st_review, "fab": st_fab}
+
+
+def run_design(c, a):
+    """Resume at the first stale gate. Only count seeds of the current design."""
+    from copy import copy
+
+    def invoke(stage, **changes):
+        args = copy(a)
+        vars(args).update(stage=stage, **changes)
+        return run_stage(c, args)
+
+    for stage in c.stages:
+        if stage == "layout" and not c.holds("board"):
+            # The size search can replace the starting outline.
+            for earlier in ("board", "preflight"):
+                if not c.holds(earlier) and invoke(earlier):
+                    return 1
+        if not c.gate_ok(stage) or (stage == "physics" and a.fresh):
+            if stage == "layout":
+                # Recheck finished seeds before paying for another route.
+                if _seed_runs(c):
+                    invoke(stage, collect=True)
+                needed = max(1, SEEDS - len(_current_runs(c)[0]))
+                for _ in range(needed):
+                    if c.gate_ok(stage):
+                        break
+                    seed = _next_seed(c)
+                    if invoke(stage, seed=seed) and c.work / "layout" / f"s{seed}" not in _seed_runs(c):
+                        return 1
+            elif invoke(stage):
+                return 1
+            if not c.gate_ok(stage):
+                print(f"Stopped at {stage}. Check status before resuming.")
+                return 1
+        if stage == "physics":
+            best = Path(c.status[stage]["best"])
+            print(f"Selected board {best / (c.slug + '.kicad_pcb')}")
+            print(f"Evidence {best / 'eval'}")
+        if stage == a.through:
+            return 0
+    return 1
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("design_dir")
-    ap.add_argument("stage", choices=["status"] + STAGES)
+    ap.add_argument("stage", choices=["status", "run", "power"] + STAGES)
+    ap.add_argument("--through", choices=STAGES, default="physics",
+                    help="run: resume through this gate, stopping on failure (default physics)")
     ap.add_argument("--seed", type=int)
     ap.add_argument("--time", type=int, default=0)
+    ap.add_argument("--evolution-seconds", type=int, default=0,
+                    help="physics: optional joint route budget per invocation (default local edits only)")
+    ap.add_argument("--evolution-rounds", type=int, default=1,
+                    help="physics: generations per retained specialist seed (default 1, local unless routing funded)")
     ap.add_argument("--attempts", type=int, default=2, help="size stage: attempts per call")
     ap.add_argument("--start-density", type=float, help="size: first outline's courtyard density (size_search.py)")
     ap.add_argument("--max-density", type=float, help="size: densest outline tried (size_search.py)")
@@ -967,9 +1335,20 @@ def main(argv=None):
                          "as passed, and fab refuses to run on them")
     a = ap.parse_args(argv)
     c = Ctx(a.design_dir)
+    if a.stage == "run":
+        if a.seed is not None or a.collect or a.provisional:
+            ap.error("run manages seeds and requires every gate. Use individual stages for exploratory runs.")
+        return run_design(c, a)
+    return run_stage(c, a)
+
+
+def run_stage(c, a):
+    stages = c.stages
+    if a.stage == "power" and not c.power.is_file():
+        return c.record("power", False, "missing power.json")
     if a.stage == "status":
         nxt = None
-        for s in STAGES:
+        for s in stages:
             st = c.status.get(s)
             ok = c.gate_ok(s)
             mark = "PASS" if ok else ("PROV" if st and st.get("provisional") else
@@ -982,9 +1361,9 @@ def main(argv=None):
                 nxt = s
         print(f"next: {nxt}" if nxt else "all gates pass")
         return 0
-    i = STAGES.index(a.stage)
-    unmet = [s for s in STAGES[:i] if not c.holds(s)]
-    if unmet and (not a.provisional or a.stage == "fab"):
+    i = stages.index(a.stage)
+    unmet = [s for s in stages[:i] if not c.holds(s)]
+    if unmet and ("power" in unmet or not a.provisional or a.stage == "fab"):
         print(f"refused: {a.stage} needs {', '.join(unmet)} to pass first (pipeline.py {c.dd} status)"
               + ("; fab never runs provisionally (use fab_outputs.py --allow-open for a review copy)"
                  if a.provisional and a.stage == "fab" else ""))
@@ -993,7 +1372,12 @@ def main(argv=None):
         c.provisional = True
         print(f"provisional: {a.stage} runs although {', '.join(unmet)} did not pass; its result will not count")
     c.began = c.upstream(a.stage)
-    return RUN[a.stage](c, a)
+    try:
+        return RUN[a.stage](c, a)
+    except ValueError as exc:
+        if c.power.is_file() and a.stage in ("size", "layout"):
+            return c.record(a.stage, False, str(exc))
+        raise
 
 
 if __name__ == "__main__":

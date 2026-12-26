@@ -38,6 +38,30 @@ def run_dir(tmp, name, violations=(), unconnected=0, width_fail=()):
     return r
 
 
+def test_production_requires_current_track_and_component_receipts(tmp_path):
+    import hashlib
+    run=run_dir(tmp_path,"trial")
+    (run/"test.kicad_pcb").write_bytes(b"board")
+    study=dict(complete=True,components_sha256=None,track_check=S.TRACK_CHECK)
+    receipt=dict(complete=True,schema="haslam.modules/1",implementation="M19m+M19n",
+                 output_sha256=hashlib.sha256(b"board").hexdigest(),components_sha256=None,
+                 cells=[dict(used=True,study=study)])
+    path=run/"eval/modules.json"
+    path.write_text(json.dumps(receipt))
+    assert not S.gates(run,True)["drc"][0]
+    assert S.classify(run)[0]=="size"
+    drc=run/"eval/drc.json"
+    drc.write_text(json.dumps(dict(track_check=S.TRACK_CHECK)))
+    assert not S.gates(run,True)["drc"][0]
+    drc.write_text(json.dumps(dict(track_check=S.TRACK_CHECK,violations=[],unconnected_items=[])))
+    assert S.classify(run)[0]=="pass"
+    for k in ("track_check","components_sha256"):
+        old=study.pop(k)
+        path.write_text(json.dumps(receipt))
+        assert not S.gates(run,True)["modules"][0]
+        study[k]=old
+
+
 def rec(run, outline, seed=1):
     cls, why = S.classify(run)
     return {"outline": list(outline), "seed": seed, "ok": cls == "pass", "stage": "gates", "run": str(run),
@@ -48,6 +72,16 @@ def opts(**kw):
     d = dict(no_local=False, local_retries=1, seed=1, outline=None, start_density=0.35, max_density=0.55, shrink=0.85)
     d.update(kw)
     return argparse.Namespace(**d)
+
+
+def test_estimated_currents_keep_uncertainty_in_host_gate(tmp_path):
+    run = run_dir(tmp_path, "trial")
+    path = run / "eval" / "width.json"
+    path.write_text(json.dumps(dict(fail=[], warn=["VIN"], unresolved_inputs=["L7.1"])))
+    ok, detail = S.gates(run)["width"]
+    assert ok and "VIN" in detail and "L7.1" in detail
+    path.write_text("{}")
+    assert not S.gates(run)["width"][0]
 
 
 def test_classify_local_size_width_pass(tmp_path):

@@ -949,6 +949,8 @@ def plan(board_path, opts=None, log=print, deadline=None):
             return []
         sp = Space(pboard, info, sev=severities(path), opts=dict(no_corridors=False))
         fix_space_arcs(sp, pboard.tracks)
+        from .stage_fill import HeldFill
+        held = HeldFill(sp, fills)
         D, dr = sp.via_size(net)
         rv = D / 2.0
         other = unary_union([g for n, by in fills.items() if n != net for gs in by.values() for g in gs])
@@ -964,7 +966,7 @@ def plan(board_path, opts=None, log=print, deadline=None):
                 region = region.difference(other.buffer(rv + sp.max_need))
             if region.is_empty:
                 return []
-            got = PS.spread(region, sp, net, want=want, pitch=2 * D, owner=("ref-stitch", tag))
+            got = PS.spread(region, sp, net, want=want, pitch=2 * D, owner=("ref-stitch", tag), held=held)
             for x, y in got:
                 vias.append((net, x, y, D, dr, W.new_uuid(), False))
             return got
