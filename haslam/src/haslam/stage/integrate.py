@@ -1116,6 +1116,9 @@ def feed_width(mode, amp, length, w_class, pads=0.0):
     return need if mode == "need" else max(need, length + pads)
 
 
+WINDING_AXES = ("winding_rise_C", "winding_density_A_mm2")
+
+
 def non_dominated(cands, resolution=None):
     """The candidates no other dominates on their objective vectors (c["obj"]; haslam.stage.front.archive: only
     dominance prunes, on the point estimates: a difference within the judge's noise is still the better
@@ -1123,7 +1126,7 @@ def non_dominated(cands, resolution=None):
     only for a caller that wants one)."""
     from haslam.stage import front as F
     pts = [c["obj"] for c in cands]
-    for axis in ("trapped_ports","unlaunched_ports"):
+    for axis in ("trapped_ports","unlaunched_ports", *WINDING_AXES):
         if all(axis in p for p in pts) or all(axis not in p for p in pts):
             continue
         # Missing measurements are not zero blockages. Compare like coverage.
@@ -1391,20 +1394,18 @@ def shortlist(fr, k):
     return [fr[i] for i in take]
 
 
-PICK_AXES = ("W",)       # what the pick decides on today: watts (stage + feed). See pick.
+PICK_AXES = ("W",)       # Base choice before specialist evidence. See pick.
 
 
 def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES, *, retry_counts=None):
     """The choice on a front, as a step of its own: (index, report).
 
-    Today the pick decides on watts alone (axes = PICK_AXES: W = W.stage + W.feed, the stage's judged watts and
-    the feed loss at the pose): the candidate of least watts. Every limit's u, the copper area and the displaced
-    routing are carried on each candidate and reported with the front, but they are not pick axes: the price of
-    area and displaced routing is not measured yet (and with them as axes the pick gave up 18-79 mW of feed loss
-    for area on one smoke board), and no variant-level limit differed enough to be decided on a board not yet
-    routed. So the pick is no more than "least stage + feed watts among the legal candidates"; the report shows
-    what that leaves on the table (each limit over its bound, the neighbours' trades). axes=None: every objective,
-    the full reference-point choice described next.
+    The default starts with stage plus feed watts. Screened switching menus also
+    compare loop length, exposure, switch area and shared evidence for path,
+    ripple and winding stress. Winding predictions use rated DC on unfilled
+    tracks and pads. They guide placement while final checks use actual refill.
+    Explicit axes override these preferences. axes=None uses every comparable
+    objective in the reference-point choice described next.
 
     haslam.stage.front.pick in its pick space
     (front.pick_space: the watt terms as one axis W, here W.stage + W.feed; each limit apart; area; displaced): the
@@ -1425,6 +1426,10 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES, *, retry_count
         return None, dict(why="empty front")
     # a term no candidate was judged on is no reason to choose among them (watts are then the feed's alone)
     named = {k for c in fr for k, v in c["obj"].items() if v is not None}
+    # Missing projections cannot be treated as zero in neighbour deltas,
+    # the knee or an explicit choice. The full front retains the evidence.
+    partial = [k for k in WINDING_AXES if k in named and any(c["obj"].get(k) is None for c in fr)]
+    named.difference_update(partial)
     pts = [F.pick_space({k: v for k, v in c["obj"].items() if k in named}) for c in fr]
     d = None
     if disagreement:        # its numbers only (a record may carry notes beside them)
@@ -1436,7 +1441,7 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES, *, retry_count
     risk = axes is PICK_AXES and all("exposure" in p for p in pts)
     if risk:
         axes=(*axes,"loop_mm","exposure","switch_mm2")
-        axes += tuple(k for k in ("path_dc_A2mm", "ripple_mm") if all(k in p for p in pts))
+        axes += tuple(k for k in ("path_dc_A2mm", "ripple_mm", *WINDING_AXES) if all(k in p for p in pts))
     keys = [k for k in all_keys if axes is None or k in axes] or all_keys
     asp, outside = F.limit_aspirations(pts, all_keys)
     asp = {k: v for k, v in asp.items() if k in keys}
@@ -1460,7 +1465,7 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES, *, retry_count
     if det["nash"] is not None:
         det["nash"] = eligible[det["nash"]]
     kn = F.knee(pts, all_keys)
-    rep = dict(rule="reference point on host loss, terminal loop and exposure" if risk else
+    rep = dict(rule="reference point on measured specialist objectives listed in pick_axes" if risk else
                ("least watts (stage + feed) among the legal candidates; limits, area and displaced routing are "
                      "reported per candidate, not decided on (the area price is not measured)") if axes is not None else
                ("reference point (augmented Chebyshev) in front.pick_space; limits on their bounds; watts, area "
@@ -1468,6 +1473,8 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES, *, retry_count
                **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, all_keys),
                no_candidate_inside=outside, unjudged=[q for q in range(len(pts)) if q not in F.judged(pts, keys)], interaction_axes=sorted(k for k in all_keys if interaction(k)),
                over_bound={k: v for k, v in pts[i].items() if k.startswith("u.") and v is not None and v > 1.0})
+    if partial:
+        rep["incomplete_winding_axes"] = partial
     live = [k for k in keys if k in det["span"]]
     val = lambda p: (lambda s_: (max(s_) + F.RHO * sum(s_)) if s_ else 0.0)(
         [(F._v(p, k) - det["aspiration"][k]) / det["span"][k] for k in live])

@@ -14,6 +14,57 @@ from . import powerpack, orient, redistribute, boundary, operating, converter
 from .commutation import switch_nodes
 
 
+def winding_screen(board, cell, drive):
+    """Rated DC stress per distinct switch state on tracks and lands alone.
+
+    The eventual refill can redistribute current. Never count an unfilled
+    zone outline as conducting copper or use this estimate as a sign-off.
+    """
+    from haslam.physics.width import physics_net
+    from haslam.route.critical_recheck import _z_of, pad_poly
+    from haslam.route.critical_physics import heat_law
+    copper, z = _z_of(board)
+    thickness = dict(zip(copper, board.stackup.cu_thickness))
+    rating = cell["winding_limit_A"]
+    rows = []
+    for net in switch_nodes(cell):
+        pads = []
+        for f in board.footprints:
+            for p in f.pads:
+                if p.net != net:
+                    continue
+                layers = [l for l in copper if l in p.layers or "*.Cu" in p.layers]
+                if layers:
+                    land = pad_poly(f, p, layers[0])
+                    if any(not land.equals(pad_poly(f,p,l)) for l in layers[1:]):
+                        raise ValueError(f"layer-dependent land on {net}")
+                    pads.append((f"{f.ref}.{p.number}", land, layers))
+        states = drive[net]
+        seen = set()
+        for i, values in enumerate(zip(*states.values(), strict=True)):
+            inj = {k:float(v) for k,v in zip(states, values) if v}
+            key = tuple(inj.items())
+            if not inj or key in seen:
+                continue
+            seen.add(key)
+            if not math.isclose(sum(inj.values()), 0., abs_tol=1e-10) or not inj.keys() <= {p[0] for p in pads}:
+                raise ValueError(f"incomplete winding contacts on {net}")
+            # Use the width gate's board reference for the film coefficient.
+            rise = float(cell.get("trace_rise_c") or 10.)
+            result = physics_net(net, board.tracks, board.vias, pads, {}, inj, rating, rise,
+                                 outer={copper[0], copper[-1]}, t_of=thickness, z=z,
+                                 board_h=z[copper[-1]], law=heat_law(), precise=True)
+            if result["resistance_model"] != "sheet":
+                raise ValueError(f"{net}: {result.get('resistance_note') or result['resistance_model']}")
+            rows.append(dict(net=net, state=i, rise_C=result["hot_rise_c"], density_A_mm2=result["j_a_mm2"]))
+        if not seen:
+            raise ValueError(f"no active winding state on {net}")
+    axes = {"winding_"+k:max(r[k] for r in rows) for k in ("rise_C", "density_A_mm2")}
+    if not all(math.isfinite(v) and v >= 0 for v in axes.values()):
+        raise ValueError("invalid winding estimate")
+    return axes, rows
+
+
 def winding_clearances(board, cell, routing_A):
     """Use the host's actual pour gap on rated trials, retaining the baseline offer.
 
@@ -502,6 +553,13 @@ def variant(board, cell, seed, store, extra=(), prior=None, *, avoid=False, feed
             metrics["port_ohm"]=sum(g["mean_ohm"] for g in z.values())
             metrics["port_hz"]=feedback["hz"]
         module["screen"]={k:metrics[k] for k in ("loop_mm","switch_mm2","exposure")}
+        if cell.get("winding_limit_A"):
+            try:
+                axes, rows = winding_screen(b, cell, drive)
+                metrics["winding_screen"] = dict(basis="tracks_only_dc", amps=cell["winding_limit_A"], states=rows)
+                module["screen"].update(axes)
+            except Exception as exc:
+                metrics["winding_screen"] = dict(unavailable=str(exc)[:300])
         try:
             evidence=egress.inspect(board,b,drive,attached(board,b))
         except Exception as exc:

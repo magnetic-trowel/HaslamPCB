@@ -13,6 +13,44 @@ from test_stage_port_escape import fixture
 from test_stage_halo_offer import fixture as halo_fixture
 
 
+def test_winding_screen_compares_rated_states_without_claiming_zone_copper():
+    b = fixture()
+    b.stackup = Stackup(["F.Cu","B.Cu"],[.035,.035],[1.53],[4.])
+    for f in b.footprints:
+        f.pads[0].x = f.pads[0].y = 0
+    b.tracks = [Track("t","a","F.Cu",.3,(2,3),(8,3))]
+    drive = {"a":{"U.1":[1.,1.],"J.1":[-1.,-1.]}}
+    cell = dict(nets=dict(sw="a"), winding_limit_A=2.)
+    axes, rows = switching.winding_screen(b,cell,drive)
+    assert len(rows) == 1 and rows[0]["net"] == "a"
+    half, _ = switching.winding_screen(b,dict(cell,winding_limit_A=1.),drive)
+    assert axes["winding_rise_C"] == pytest.approx(4*half["winding_rise_C"])
+    assert axes["winding_density_A_mm2"] == pytest.approx(2*half["winding_density_A_mm2"])
+    b.tracks[0].width = .6
+    wide, _ = switching.winding_screen(b,cell,drive)
+    assert all(0 < wide[k] < axes[k] for k in axes)
+    b.tracks = []
+    with pytest.raises(ValueError):
+        switching.winding_screen(b,cell,drive)
+
+
+def test_rated_winding_front_keeps_tradeoffs_and_unknown_coverage():
+    from haslam.stage import integrate
+    base = dict(loop_mm=5., switch_mm2=1., exposure=0.)
+    cheap = dict(obj={**base, "W.stage":.01, "winding_rise_C":15., "winding_density_A_mm2":300.})
+    cool = dict(obj={**base, "W.stage":.02, "winding_rise_C":5., "winding_density_A_mm2":180.})
+    front = integrate.non_dominated([cheap, cool])
+    assert len(front) == 2
+    assert set(integrate.WINDING_AXES) <= set(integrate.pick(front)[1]["pick_axes"])
+    assert integrate.pick(front, axes=("W",))[0] == 0
+    assert integrate.pick(front, axes=("winding_rise_C",))[0] == 1
+    unknown = dict(obj={**base, "W.stage":.001})
+    mixed = integrate.non_dominated([unknown, cheap, cool])
+    assert len(mixed) == 3
+    report = integrate.pick(mixed)[1]
+    assert set(report["incomplete_winding_axes"]).isdisjoint(report["pick_axes"])
+
+
 def enclosed():
     host=fixture()
     local=deepcopy(host)

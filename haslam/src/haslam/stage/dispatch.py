@@ -49,9 +49,11 @@ def _routing_limits(path, report=None):
     if report is not None and report.get("routing_netlist_sha256", stamp) != stamp:
         raise ValueError("changed routing netlist")
     if raw is None:
-        return None, []
+        return None, [], None
     doc = json.loads(raw)
-    return stamp, doc.get("nets", []) if isinstance(doc, dict) else []
+    if not isinstance(doc, dict):
+        return stamp, [], None
+    return stamp, doc.get("nets", []), (doc.get("board") or {}).get("trace_rise_c")
 
 
 def winding_demand(board, cell, rows):
@@ -296,7 +298,7 @@ def _offers(board,path,folder,cells,trials,feedback):
     from . import halo_offer
     report = dict(schema=SCHEMA, input_sha256=digest(path), cells=cells, complete=False,
                   implementation="M19m+M19n")
-    report["routing_netlist_sha256"], limits = _routing_limits(path)
+    report["routing_netlist_sha256"], limits, rise = _routing_limits(path)
     root = Path(tempfile.mkdtemp(prefix="dispatch-",dir=folder))
     offers = root/"offers"
     offers.mkdir()
@@ -317,6 +319,7 @@ def _offers(board,path,folder,cells,trials,feedback):
                 failures = Counter()
                 rating = winding_demand(board,c,limits) if limits else None
                 c["winding_limit_A"] = rating
+                c["trace_rise_c"] = rise
                 from itertools import chain
                 retries = []
                 # Append capacity trials only for failed or trapped layouts.
