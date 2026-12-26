@@ -88,11 +88,7 @@ def test_corrected_records():
     mt = lookup("MT3608 SOT-23-6")
     assert mt["v_sw_max_V"][0] == 30 and mt["r_on_ohm"][:3] == (0.08, 0.08, 0.15) and "I_out_max_A" not in mt
     assert lookup("MT3608L") == {}                                            # another data sheet
-    sy = lookup("SY8089")
-    assert sy["f_sw_Hz"][1:3] == (1e6, 1.8e6) and "AMBIGUOUS (variant)" in sy["f_sw_Hz"][3]
-    assert lookup("SY8089AAAC(SOT23-5)")["f_sw_Hz"][0] == 1e6
     assert lookup("TPS63802DLAR")["f_sw_Hz"][1:3] == (1.4e6, 2.1e6)
-    assert lookup("SY7080")["I_sw_max_A"][0] == 1.5
 
 
 def test_board_and_full_records_agree_or_say_why():

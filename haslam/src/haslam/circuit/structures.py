@@ -1045,24 +1045,13 @@ def _inverting(b: _B, L, lpart, swn, gnd):
                       'cap_gnd': cap_gnd, 'anchor': ctrl})
 
 
-# 4-switch buck-boost ICs whose input half-bridge is not the first-numbered switch pin: (part regex, the input
-# leg's switch pin function, source). Without a row the input leg is the one named L1 / SW1 / SWA / LX1 (TI's
-# TPS63xxx L1, TPS5528x SW1), else the first switch node found.
-SW_INPUT_LEG = [(r'JW3651', 'SW2', "Joulwatt JW3651 datasheet Rev 0.91, pin description: 'SW1: the VO side power "
-                                   "switching node'; 'SW2: the VIN side power switching node, connects to SW1 through the "
-                                   "inductor'")]
+# the input half-bridge's switch pin of a 4-switch buck-boost: L1 (TI's TPS63xxx), SW1 (TPS5528x), SWA, LX1
 _LEG1 = re.compile(r'^(L1|SW1|SWA|LX1|SW_?IN|LXI)$', re.I)
 
 
 def _input_leg_first(b: _B, ctrl, swnets):
-    """swnets ordered (input leg, output leg) by the controller's switch pins (SW_INPUT_LEG, else _LEG1)."""
+    """swnets ordered (input leg, output leg) by the controller's switch pins (_LEG1), as found where they do not tell."""
     fn_of = {p.net: p.fn for p in b.nl.parts[ctrl].active_pins() if p.net in swnets}
-    text = b.nl.parts[ctrl].text()
-    for rx, pin, _src in SW_INPUT_LEG:
-        if re.search(rx, text, re.I):
-            first = [n for n in swnets if (fn_of.get(n) or '').upper() == pin]
-            if first:
-                return first + [n for n in swnets if n not in first]
     first = [n for n in swnets if _LEG1.match(fn_of.get(n) or '')]
     return (first + [n for n in swnets if n not in first]) if len(first) == 1 else list(swnets)
 
