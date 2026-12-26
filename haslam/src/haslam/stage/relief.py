@@ -143,6 +143,48 @@ def _areas(source, candidate, targets):
     return rows
 
 
+def connect_host(board_path, bare, module, introduced):
+    """Keep zone priorities and try to restore the affected pads' missing spokes."""
+    from haslam import proc
+    from haslam.route import drc, thermal_close as thermal
+    from . import dispatch, legal
+
+    result = dict(ok=False, trials=[])
+    source = Path(board_path)
+    wd = Path(bare).with_suffix(".relief")
+    wd.mkdir(exist_ok=True)
+    try:
+        start = dispatch.digest(source)
+        for phase, path, ids, zones in thermal.held_spokes(source, wd, introduced):
+            row = dict(phase=phase, tracks=ids)
+            result["trials"].append(row)
+            if len(result["trials"]) == 1:
+                reference = drc.run(str(bare), wd / "reference.json", cache=False)
+                before = drc.run(str(source), wd / "before.json", cache=False)
+            proposed = dispatch.digest(path)
+            after = drc.run(path, wd / (phase + ".json"), cache=False)
+            check = legal.compare(after, reference)
+            row["check"] = check
+            if (not check["ok"] or check["thermal_delta"]["introduced"]
+                    or check["thermal_delta"]["unidentified_after"]
+                    or not legal.compare(after, before)["ok"]
+                    or not thermal._hazards(after) <= thermal._hazards(before)):
+                continue
+            if thermal.lost_core(zones, thermal.pcbnew_io.zone_fills(path)["zones"]):
+                continue
+            row["retention"] = dispatch.measure(dispatch.load(path), module)
+            if not row["retention"]["retained"]:
+                continue
+            if dispatch.digest(source) != start or dispatch.digest(path) != proposed:
+                raise ValueError("board changed during relief trial")
+            proc.publish(path, source)
+            result.update(ok=True, tracks=ids, phase=phase, source_sha256=start, candidate_sha256=proposed)
+            break
+    except Exception as exc:
+        result["reason"] = f"{type(exc).__name__}: {exc}"
+    return result
+
+
 def host_first(board_path, bare, cell, module, introduced):
     """Publish only a retained alternative that passes a fresh pair of KiCad checks."""
     from haslam import proc

@@ -297,6 +297,35 @@ def _preserved(old, new, additions):
             and old.zones == new.zones and old.footprints == new.footprints)
 
 
+def held_spokes(source, wd, introduced):
+    """Yield additive repairs for new host relief failures before signal routing.
+
+    Reuse the full-board width, spacing and fill tests. Only the named new
+    errors are in scope. The caller checks the result against the bare host.
+    """
+    board = load(source)
+    info = pcbnew_io.export_dsn(source, wd / "held.dsn")
+    zones = pcbnew_io.zone_fills(source)["zones"]
+    opts = intent_opts(for_board(source)[0])
+    plan = C.plan(info, source, dict(opts, crit_zones=core_zones(zones)))
+    listing = pcbnew_io.edit_routing(source, wd / "listing.kicad_pcb")["routing"]
+    report = dict(violations=[dict(v, severity="error") for v in introduced])
+    for phase in ("spokes", "offsets"):
+        space = critical_space.Space(board, info, plan=plan, opts=opts)
+        with W.seeded_uuids(W.uuid_seed("held_spokes", phase, source.read_bytes())):
+            tracks = _spokes(report, info, zones, board, plan, space, listing,
+                             lambda: False, offset=phase == "offsets")
+        if not tracks:
+            continue
+        path = drc.stage_board(source, source, wd / phase)
+        # These are part of the held connection. Keep them through routing.
+        W.append_items(source, path, tracks=[(*t[:6], True) for t in tracks])
+        ids = {t[5] for t in tracks}
+        if not _preserved(board, load(path), ids):
+            raise ValueError("relief trial changed existing geometry")
+        yield phase, path, sorted(ids), zones
+
+
 def challenge(source, target, wd, *, deadline=None, phase_seconds=None, log=print):
     """Try at most four independent refill checks after the baseline.
 

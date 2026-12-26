@@ -15,6 +15,41 @@ def zone(name, priority, net="GND", layer="F.Cu"):
     return Zone(name, name, net, [layer], box(0, 0, 10, 10), priority=priority)
 
 
+@ pytest.mark.parametrize("fault", [None, "open", "new_pad", "retention", "lost_fill", "changed", "timeout"])
+def test_pre_route_spokes_keep_existing_opens_but_never_trade_failures(tmp_path, monkeypatch, fault):
+    from haslam.route import thermal_close as thermal
+
+    source, bare, trial = [tmp_path / name for name in ("source", "bare", "trial")]
+    for path in (source, bare, trial):
+        path.write_text(path.name)
+    def error(pad):
+        return dict(type="starved_thermal", severity="error", description="layer F.Cu;",
+                    items=[dict(uuid="zone", description="Zone [GND]"), dict(uuid=pad, description="Pad 1 [GND]")])
+    def report(path, *args, **kwargs):
+        assert kwargs["cache"] is False and source.read_text() == "source"
+        issues = [error("prior")]
+        if Path(path) == source:
+            issues.append(error("new"))
+        if Path(path) == trial:
+            if fault == "timeout":
+                raise TimeoutError()
+            if fault == "changed":
+                trial.write_text("stale")
+            if fault == "new_pad":
+                issues = [error("different")]
+        net = "B" if Path(path) == trial and fault == "open" else "A"
+        return dict(violations=issues, unconnected_items=[dict(items=[dict(description=f"Pad 1 [{net}]")])])
+    monkeypatch.setattr(drc, "run", report)
+    monkeypatch.setattr(thermal, "held_spokes", lambda *a: [("spokes", trial, ["track"], [])])
+    monkeypatch.setattr(thermal.pcbnew_io, "zone_fills", lambda *a: {"zones": []})
+    monkeypatch.setattr(thermal, "lost_core", lambda *a: fault == "lost_fill")
+    monkeypatch.setattr(dispatch, "load", lambda p: p)
+    monkeypatch.setattr(dispatch, "measure", lambda *a: {"retained": fault != "retention"})
+    result = relief.connect_host(source, bare, {}, [error("new")])
+    assert result["ok"] == (fault is None), result
+    assert source.read_text() == ("trial" if fault is None else "source")
+
+
 CELL = "cell:buck:U201"
 GROUND = f"haslam-pst:{CELL}:gnd"
 SIGNAL = f"haslam-pst:{CELL}:sw"

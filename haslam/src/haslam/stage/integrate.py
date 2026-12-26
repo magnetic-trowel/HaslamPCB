@@ -1895,9 +1895,15 @@ def legalize(board_path, modules, rep, workdir, log=print):
                                      nets_more_open=v.get("unconnected_nets")))
         if (m and set(v["new_errors"]) == {"starved_thermal"} and not v.get("unconnected_nets")
                 and v.get("thermal_delta", {}).get("introduced")):
-            from .relief import host_first
-            verdict["host_first"] = host_first(board_path, bare, cell, m, v["thermal_delta"]["introduced"])
-        accepted = v["ok"] or verdict.get("host_first", {}).get("ok")
+            from .relief import connect_host, host_first
+            introduced = v["thermal_delta"]["introduced"]
+            trial = verdict["relief"] = connect_host(board_path, bare, m, introduced)
+            if trial["ok"]:
+                # This list owns both tracks and vias for strip_cell.
+                h.setdefault("via_uuids", []).extend(trial["tracks"])
+            else:
+                verdict["host_first"] = host_first(board_path, bare, cell, m, introduced)
+        accepted = v["ok"] or verdict.get("relief", {}).get("ok") or verdict.get("host_first", {}).get("ok")
         if not accepted and m and m.get("knobs"):
             syn = wd / f"{tag}.synth.kicad_pcb"
             _with_project(board_path, syn)
@@ -1925,7 +1931,8 @@ def legalize(board_path, modules, rep, workdir, log=print):
         else:
             h["legal"] = verdict
             keep.append(h)
-            method = "as moved" if v["ok"] else ("after host-first refill" if accepted else "after synthesis at its pose")
+            method = ("as moved" if v["ok"] else "after adding thermal spokes" if verdict.get("relief", {}).get("ok")
+                      else "after host-first refill" if accepted else "after synthesis at its pose")
             log(f"stage {cell}: legal {method}")
         out[cell] = verdict
     rep["held"] = keep
