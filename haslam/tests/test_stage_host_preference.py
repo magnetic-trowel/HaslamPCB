@@ -6,6 +6,31 @@ from haslam.stage.switching import host_preference
 from haslam.stage.opportunities import directed_stitches
 
 
+def test_arc_obstacle_view_covers_original_without_changing_export():
+    from math import cos, sin, pi
+    from types import SimpleNamespace
+    from haslam.board.model import Track
+    from haslam.stage.opportunities import Routing, obstacle_view
+    from shapely.geometry import LineString, Point
+
+    arc = Track("arc", "power", "F.Cu", .4, (5, 0), (-5, 0), (0, -5), True)
+    board = SimpleNamespace(tracks=[arc])
+    case = Routing(board, {}, {}, {}, (), (), (), ())
+    view = obstacle_view(case)
+    assert board.tracks == [arc] and arc.mid == (0, -5)
+    assert all(t.mid is None and t.locked and t.net == arc.net for t in view.board.tracks)
+    assert obstacle_view(view) is view
+    strokes = view.board.tracks
+    line = LineString([strokes[0].start] + [t.end for t in strokes])
+    for i in range(501):
+        theta = -pi*i/500
+        for radius in (4.8, 5.2):
+            assert line.distance(Point(radius*cos(theta), radius*sin(theta))) <= strokes[0].width/2 + 1e-10
+    arc.mid = (0, 0)
+    with pytest.raises(ValueError, match="Degenerate"):
+        obstacle_view(case)
+
+
 def test_delivery_can_improve_without_pruning_a_shared_uncertainty():
     def cases(cost, cooling):
         return [dict(loss=cost, heat=x) for x in cooling]

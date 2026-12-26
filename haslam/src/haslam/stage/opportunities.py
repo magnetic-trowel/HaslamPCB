@@ -334,6 +334,34 @@ REQUIRED = ('paired_landings','loaded_pairs','return_stitches','terminal_pair','
             'one_sided','oblique_bypass','parallel_pour','switch_pour')
 
 
+def obstacle_view(c):
+    """Conservative strokes for linear proposal generators only.
+
+    Bound chord error on both sides. Realization, DRC and field extraction
+    still operate on the original arcs and widths.
+    """
+    from copy import copy
+    from dataclasses import replace
+    from haslam.board.geom import ARC_TOL, arc_points, circle_center
+    if not any(t.mid for t in c.board.tracks):
+        return c
+    board = copy(c.board)
+    board.tracks = []
+    for t in c.board.tracks:
+        if not t.mid:
+            board.tracks.append(t)
+            continue
+        if circle_center(t.start, t.mid, t.end) is None:
+            raise ValueError("Degenerate copper arc " + t.uuid)
+        points = arc_points(t.start, t.mid, t.end, ARC_TOL)
+        # Even a near-full circle of radius below tolerance needs coverage.
+        margin = ARC_TOL * (2 if len(points) == 2 else 1)
+        for i, (a, b) in enumerate(zip(points, points[1:])):
+            board.tracks.append(replace(t, start=a, end=b, mid=None, width=t.width + 2*margin,
+                                        uuid=f"{t.uuid}:chord:{i}"))
+    return replace(c, board=board)
+
+
 def explore(c, evaluate, *, trace=None, extra=None, insist=()):
     """Evaluate against the same parent. The adapter owns DRC, physics and export."""
     unavailable = {}
@@ -345,8 +373,10 @@ def explore(c, evaluate, *, trace=None, extra=None, insist=()):
         unavailable['return'] = 'No return plane designated'
     if not c.switches:
         unavailable['switch'] = 'No switching nets designated'
-    if any(t.mid for t in c.board.tracks):
-        unavailable['linear'] = 'Arc segmentation required for obstacle checks'
+    try:
+        c = obstacle_view(c)
+    except ValueError as exc:
+        unavailable['linear'] = str(exc)
     def operator(name,kind,generate,needs):
         def run(ctx):
             items = generate(ctx)
