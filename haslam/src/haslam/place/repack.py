@@ -612,7 +612,8 @@ def _fixed_copper(P, E):
     touch it, so it is checked per part against the pads of other nets)."""
     cmin = max(0.0, float(getattr(P, "clr_min", 0.0) or 0.0))
     out = {}
-    inner = [(2, gm, net) for gm, net in getattr(P, "inner_copper", None) or ()]   # side 2: inner layers
+    inner = [(2, gm, net) for gm, net in (getattr(P, "inner_copper", None) or []) +
+             (getattr(P, "inner_text", None) or [])]     # side 2: inner layers
     for side, gm, net in (getattr(P, "fixed_copper", None) or []) + inner:
         if gm is None or gm.is_empty:
             continue

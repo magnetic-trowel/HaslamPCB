@@ -349,6 +349,10 @@ class ExactModel:
                 continue
             bs = si if ly.startswith("F.") else 1 - si
             gfx[kind][bs] += [transform.place_geom(g, x, y, rot, side) for g in polys if not g.is_empty]
+        n_cu = {b: len(v) for b, v in gfx["cu"].items()}      # what follows in a side's list are the texts
+        for ly, polys in cu_text_at(p, rot).items():      # the part's own texts on copper (no net)
+            gfx["cu"][si if ly.startswith("F.") else 1 - si] += [
+                transform.place_geom(g, x, y, rot, side) for g in polys if not g.is_empty]
         silk = {"silk": {0: [], 1: []}}
         if any(getattr(self, "silk_on", {}).values()):
             for ly, polys in list((getattr(fp, "silk", None) or {}).items()) + \
@@ -363,7 +367,7 @@ class ExactModel:
             env = (b[:, 0].min() - r, b[:, 1].min() - r, b[:, 2].max() + r, b[:, 3].max() + r)
         else:
             env = (x, y, x, y)
-        return dict(cy=cy, pads=pads, holes=holes, side=si, cuts=cuts, kos=kos, gfx=gfx, env=env, silk=silk)
+        return dict(cy=cy, pads=pads, holes=holes, side=si, cuts=cuts, kos=kos, gfx=gfx, n_cu=n_cu, env=env, silk=silk)
 
     def outside_ok(self, i):
         """Entries of part i's pads that may lie outside the board (Problem._straddle_check)."""
@@ -498,7 +502,9 @@ class ExactModel:
             elif margin is not None and geom.distance(margin) < max(e - self.tol, 0.0) + 1e-9:
                 add("copper_edge_clearance", [i], f"{pd.number} {geom.distance(margin):.3f}<{e} from a Margin edge")
         for side in (0, 1) if edge_on else ():
-            for g in A["gfx"]["cu"][side]:
+            for k, g in enumerate(A["gfx"]["cu"][side]):
+                if k >= A["n_cu"][side] and outline.disjoint(g) and g.distance(boundary) >= e - etol:
+                    continue        # a sheet's or frame's text beside the board: no copper of it, and no DRC item
                 if not outline.contains(g):
                     add("copper_edge_clearance", [i], "copper graphic crosses the edge")
                 elif e > 0 and g.distance(boundary) < e - etol:
@@ -521,6 +527,14 @@ class ExactModel:
                 need = max(self._net_clr(pd.net), self._net_clr(net), _local_clr(pd))
                 if geom.distance(gm) < need - self.tol:
                     add("clearance", [i], f"drilled pad {pd.number} vs inner-layer copper {net or '(no net)'}")
+        seen = set()
+        for gm, txt in (getattr(P, "inner_text_cu", None) or ()) if P.parts[i].movable else ():
+            for geom, k, pd in A["pads"]:
+                if not is_drilled(pd) or (k, txt) in seen:
+                    continue
+                if geom.distance(gm) < max(self._net_clr(pd.net), self._net_clr(""), _local_clr(pd)) - self.tol:
+                    seen.add((k, txt))
+                    add("clearance", [i], f"drilled pad {pd.number} vs inner-layer copper text '{txt[:20]}'")
         # board-level copper text as KiCad draws it (refine_silk_text: pcbnew's glyphs; no net):
         # the pad's clearance, and its mask opening must not expose the text's copper
         s2c_t = float(getattr(getattr(P.board, "rules", None), "mask_to_copper", 0.0) or 0.0)
@@ -1776,18 +1790,27 @@ def silk_text_at(p, rot):
     with the part turned by the nearest quarter turn from its board pose (refine_silk_text;
     KiCad keeps texts readable, so a part turned by 180 degrees does not show its texts
     turned), else the unturned ones."""
-    turns = getattr(p.fp, "silk_text_turns", None)
+    return _text_at(p, rot, "silk_text")
+
+
+def cu_text_at(p, rot):
+    """silk_text_at for the part's texts on copper (Footprint.cu_text)."""
+    return _text_at(p, rot, "cu_text")
+
+
+def _text_at(p, rot, attr):
+    turns = getattr(p.fp, attr + "_turns", None)
     if turns:
         d = int(round(((float(rot) - float(p.rot0)) % 360.0) / 90.0)) % 4 * 90
         if d and d in turns:
             return turns[d]
-    return getattr(p.fp, "silk_text", None) or {}
+    return getattr(p.fp, attr, None) or {}
 
 
 def refine_silk_text(P, log=None):
-    """Silkscreen texts as KiCad draws them: the glyph outlines pcbnew returns (haslam.board
+    """Silkscreen and copper texts as KiCad draws them: the glyph outlines pcbnew returns (haslam.board
     .pcbnew_io.text_shapes) replace the estimated boxes, footprint texts in their library
-    frame (fp.silk_text) and board texts (Board.graphics '<layer>:text'). A box is ~3x the
+    frame (fp.silk_text, fp.cu_text) and board texts (Board.graphics '<layer>:text'). A box is ~3x the
     glyphs' area, so silk checks on boxes see overlaps KiCad does not. Returns a report; with
     no pcbnew the boxes stay."""
     from shapely.geometry import Polygon
@@ -1799,19 +1822,23 @@ def refine_silk_text(P, log=None):
     except Exception as e:      # noqa: BLE001 - no pcbnew: keep the estimates
         return dict(ok=False, error=f"{type(e).__name__}: {str(e)[:160]}")
     by_uuid = {p.uuid: p for p in P.parts}
-    fp_text, board_text, n = {}, {}, 0
+    fp_text, fp_cu, board_text, n = {}, {}, {}, 0
 
     def shapes(rings):
         polys = [Polygon(r[0], r[1:]) for r in rings or [] if r and len(r[0]) >= 3]
         polys = [q if q.is_valid else q.buffer(0) for q in polys]
         return [q for q in polys if not q.is_empty]
-    cu_text = []
+    cu_text, inner = [], []
     for t in res.get("texts", []):
-        if not t.get("owner") and t.get("layer") in ("F.Cu", "B.Cu"):
+        on_cu = str(t.get("layer")).endswith(".Cu")
+        if not t.get("owner") and on_cu:
             # board-level copper text: fixed copper for the exact check (KiCad's glyphs)
-            cu_text += [(0 if t["layer"] == "F.Cu" else 1, q, t.get("text", "")) for q in shapes(t.get("polys"))]
+            if t["layer"] in ("F.Cu", "B.Cu"):
+                cu_text += [(0 if t["layer"] == "F.Cu" else 1, q, t.get("text", "")) for q in shapes(t.get("polys"))]
+            else:
+                inner += [(q, t.get("text", "")) for q in shapes(t.get("polys"))]
             continue
-        ly = _SILK_NAMES.get(t.get("layer"))
+        ly = t["layer"] if t.get("layer") in ("F.Cu", "B.Cu") else _SILK_NAMES.get(t.get("layer"))
         if ly is None:
             continue
         polys = shapes(t.get("polys"))
@@ -1826,23 +1853,24 @@ def refine_silk_text(P, log=None):
             continue
         f = p.fp
         lib_ly = ly if f.side == "F" else tr.flip_layer(ly)
-        mine = fp_text.setdefault(p.uuid, {0: {}})
+        mine = (fp_cu if on_cu else fp_text).setdefault(p.uuid, {0: {}})
         mine[0].setdefault(lib_ly, []).extend(geom_to_lib(q, p.x0, p.y0, p.rot0, f.side) for q in polys)
         # the footprint turned by d: its glyphs back in the library frame of that turn
         for d, rings in (t.get("turns") or {}).items():
             d = int(d)
             mine.setdefault(d, {}).setdefault(lib_ly, []).extend(
                 geom_to_lib(q, p.x0, p.y0, p.rot0 + d, f.side) for q in shapes(rings))
-    P.fixed_text_cu = cu_text
+    P.fixed_text_cu, P.inner_text_cu = cu_text, inner
     for p in P.parts:
-        mine = fp_text.get(p.uuid, {0: {}})
-        p.fp.silk_text = mine[0]
-        p.fp.silk_text_turns = {d: v for d, v in mine.items() if d}
+        for attr, got in (("silk_text", fp_text), ("cu_text", fp_cu)):
+            mine = got.get(p.uuid, {0: {}})
+            setattr(p.fp, attr, mine[0])
+            setattr(p.fp, attr + "_turns", {d: v for d, v in mine.items() if d})
     g = getattr(P.board, "graphics", None)
     if isinstance(g, dict):
         for ly in ("F.SilkS", "B.SilkS"):
             g[ly + ":text"] = board_text.get(ly, [])
-    rep = dict(ok=True, texts=n, copper_texts=len(cu_text), seconds=round(clock_now("exact") - t0, 2))
+    rep = dict(ok=True, texts=n, copper_texts=len(cu_text) + len(inner), seconds=round(clock_now("exact") - t0, 2))
     if log:
         log(f"silk texts: {n} glyph outlines from pcbnew ({rep['seconds']}s)")
     return rep

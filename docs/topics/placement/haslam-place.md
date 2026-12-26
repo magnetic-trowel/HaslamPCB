@@ -1,7 +1,7 @@
 # haslam place: the placer, what works, what did not
 
 Scope: hub for `haslam place`: pipeline stages → modules, budgets, and where each result lives. Not here: mechanism and runs -> research pages linked per section (defensive publications, canonical for numbers).
-Keys: haslam place, logo, silkscreen artwork, drawing-only footprint, physics-first placer, pipeline.py, Problem, brief, macros, seed, CP-SAT floorplan, FastAnnealer, numba engine, legalize, ExactModel, exact closed loop, fix_order, fix_silk, KiCad loop, human gate, labels, --fix-class, mech_rules, routability estimators, probe-select, dense sensor boards, pmw3610
+Keys: haslam place, logo, silkscreen artwork, drawing-only footprint, physics-first placer, pipeline.py, Problem, brief, macros, seed, CP-SAT floorplan, FastAnnealer, numba engine, legalize, ExactModel, exact closed loop, fix_order, fix_silk, KiCad loop, human gate, labels, --fix-class, mech_rules, routability estimators, probe-select, dense sensor boards, pmw3610, copper logos, artwork on copper, netless copper, copper text
 
 ## Pipeline
 
@@ -44,6 +44,22 @@ Source [`haslam/src/haslam/place/`](../../../haslam/src/haslam/place/), entry `h
 - **Rail feed loss** (`power_pull` "i2r", `haslam.physics.build._power_feeds`): I²R of every rail the DC plan feeds and whose voltage is known, each pad at its planned current over the net's minimum spanning tree, against 1 % (`LOSS_SHARE`) of the power delivered; grounds, rails a zone of their own carries and rails too light to matter are left out. Beside the distribution term (`distribution` 1, drop budget), not in its place. rail-place-1 (104 boards, k 2): rail loss of fully connected boards −16.9 % [−25.7, −9.5], clean +3.4 points [+0.5, +6.7], opens, errors and physics sum no worse; with `distribution` 0 no gain (rail loss +10.4 % [−17.6, +21.2]).
 - **Off by default:** RUDY congestion (`place_w_cong` 0, [routability estimators](../../research/placement/haslam-routability-estimators.md)), equal to its old value on A/B placement-decide-staged; escape bands (`escape_band` 0, escape-ab3) -> [escape keep-outs](../../research/placement/escape-keepouts.md); untangle pass (`place_untangle` 0); pad-to-edge channels (`place_chan_edge` 0); edge-header pins, edge slots and the finer grid (`place_edge_headers`, `place_edge_slot`, `place_edge_pose_clear`, `place_edge_header_pairs` 0, `place_fine_grid_util` 0); power-pin room and approach terms (`power_room`, `power_approach` 0, `haslam.place.power_room`); bulk-cap pull (`power_pull` "bulk"); exact repack (`exact_repack` 0, `haslam.place.repack`).
 - **Where settings live:** `haslam.route.constraints.DEFAULTS`; a project text variable `HASLAM_<NAME>` wins over the run's opts, which win over the default (`setting`). `haslam place` has flags only for `--severity` and `--relax-bodies`; annealer weights for experiments go through `--anneal-args`; `python -m haslam.joint.cli` takes any setting as `--set KEY=VALUE`.
+
+## Copper without a net
+
+Artwork, marks and texts on copper carry no net: every net, the drills and the board edge keep their clearance from them. Nothing moves, scales or drops them at board level; mask openings and silkscreen drawn with them stay where they are too.
+
+| Copper | Placer | Router export, last mile, link repair | Module stage |
+|---|---|---|---|
+| Board-level shapes (`gr_*`), on one copper layer or several, with or without mask (`(layers "F.Cu" "F.Mask")`) | `problem.fixed_copper`, `inner_copper` (drilled pads only) | `constraints.plan` obstacles from `pcbnew_bridge.route_info` | `Board.netless` |
+| Board-level texts, knockout included | `fixed_text`, `inner_text`: boxes on the grid, KiCad's outlines in the exact check | same | `Board.netless`, as boxes |
+| Shapes in a footprint | `Footprint.graphics`, moves with the part | same | `stage.copper.footprint_copper` |
+| Texts in a footprint | `Footprint.cu_text`, per quarter turn as silkscreen | same | same, as boxes |
+
+- Function is not guessed: copper without a net is an obstacle whether it is a logo or an antenna. Copper inside a footprint keeps its place in the footprint. A footprint with copper and no pads is placed like any part; lock it, and it stays.
+- A footprint's text wholly beside the board (a sheet's note, a frame) is no edge error, as in KiCad; one longer than the board holds no room on it.
+- Not read: text boxes, tables, dimensions and bar codes on copper (the router and KiCad's DRC see them).
+- Test boards: `bench/suites/mech/netless-copper.txt`.
 
 ## Where the rest lives
 

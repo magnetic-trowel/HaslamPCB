@@ -59,7 +59,7 @@ def is_drawing(fp, area_owners=()):
     """fp holds silkscreen and nothing a part or a rule could meet."""
     return bool(any((fp.silk or {}).values()) or any((fp.silk_text or {}).values())) and not (
         fp.pads or fp.courtyard or fp.courtyard_back or fp.edge_cuts or set(fp.draws or ()) - set(SILK)
-        or any((fp.graphics or {}).values())
+        or any((fp.graphics or {}).values()) or any((fp.cu_text or {}).values())
         or fp.uuid in area_owners)
 
 
