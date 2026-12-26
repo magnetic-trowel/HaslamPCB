@@ -126,6 +126,12 @@ if [ "${HASLAM_NO_INTENT:-0}" = 1 ]; then   # the input without its intent file 
   for e in kicad_pro kicad_dru; do if [ -f "${IN%.kicad_pcb}.$e" ]; then cp "${IN%.kicad_pcb}.$e" "$OUTD/in/$STEM.$e"; fi; done
   INP=$OUTD/in/$STEM.kicad_pcb
 fi
+# Restarts and population delivery both run power copper outside the
+# design directory. Resolve the gate's load inputs before either branch.
+if [ -f "$NL" ]; then
+  export HASLAM_POWER_NETLIST=$NL
+  if [ -n "$WI" ]; then export HASLAM_WIDTH_INJECTIONS=$WI; else unset HASLAM_WIDTH_INJECTIONS; fi
+fi
 if [ "${EVAL_ONLY:-0}" != 1 ]; then
 # each Freerouting run's log and result file (with its settings snapshot) for layout_settings.py: restart.py points
 # this at each attempt's own folder, so this one catches the rest (open-alt phase, resumes); logging only
@@ -147,9 +153,6 @@ if [ -n "${HASLAM_LAYOUT_FROZEN:-}" ] && [ "${HASLAM_LAYOUT_WARM:-1}" = 1 ]; the
     echo "[layout] kernel warm-up unavailable, using local compilation (see eval/placement-kernels.log)" >&2
   fi
 fi
-# Keep the same declared loads in every restart, power copper and the width
-# gate. The restart work directories contain the PCB but no design netlist.
-if [ -f "$NL" ]; then export HASLAM_POWER_NETLIST=$NL; if [ -n "$WI" ]; then export HASLAM_WIDTH_INJECTIONS=$WI; fi; fi
 stage place_route
 rc=0
 # --rank-score: attempts of equal KiCad rank go to the routed physics (worst rail mOhm, then the hot-loop quote);

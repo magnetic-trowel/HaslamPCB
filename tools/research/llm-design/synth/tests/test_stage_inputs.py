@@ -141,7 +141,7 @@ def test_edits_that_change_no_copper_keep_the_seeds(b):
     assert b.ok("build", "layout") == [False, False]                 # not known before the build has run again
     b.run("build")
     assert b.ok("build", "layout") == [True, True]
-    b.design(lcsc="C2", i_max=0.5, intent=2)                          # currents: the width gate judges again
+    b.design(lcsc="C2", intent=2)                                    # ordering edit only
     assert b.ok("layout") == [False]
     for s in ("build", "board", "preflight"):
         b.run(s)
@@ -149,6 +149,16 @@ def test_edits_that_change_no_copper_keep_the_seeds(b):
     assert b.calls.count("layout.sh") == n + 3
     assert json.loads((b.dd / "out/netlist.json").read_text()) == json.loads(json.loads(
         (Path(b.status["layout"]["best"]) / "eval/width.json").read_text())["of"])
+
+
+def test_new_routing_currents_require_new_seeds(b):
+    b.route()
+    seed = Path(b.status["layout"]["best"])
+    b.design(i_max=0.5)
+    assert "route.loads" in b.pl.seed_changes(b.pl.Ctx(b.dd), seed)
+    b.design()
+    (b.dd / "width_injections.json").write_text('{"rail":{"J1.1":1,"U1.1":-1}}')
+    assert "route.loads" in b.pl.seed_changes(b.pl.Ctx(b.dd), seed)
 
 
 def test_inputs_changed_while_a_seed_routes(b):

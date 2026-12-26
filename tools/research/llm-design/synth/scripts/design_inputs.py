@@ -12,7 +12,8 @@ first of them went on to `physics` and `fab` (audit 2026-12-24).
     outline      [W, H]
     rules        <slug>.kicad_pro and .kicad_dru
     footprints   the design's own footprint files
-`judge`: what the width gate reads beyond that (all of netlist.json with its currents, width_injections.json); another
+    loads        rated currents and injection shapes used to plan and grow copper
+`judge`: what the width gate reads beyond that (the rest of netlist.json). Another
 value needs only a new judgement of the routed board.
 `intent`: <slug>.haslam_intent.json: it guides the placer, but a board is judged under the current one, so the physics
 stage copies it to the seed and evaluates again.
@@ -71,15 +72,20 @@ def seed_inputs(out, slug, board_json, outline):
     """{"route": {name: hash}, "judge": hash, "intent": hash} of a build's out/ folder at an outline."""
     out = Path(out)
     nl, geo = load(out / "netlist.json"), dict(load(board_json) or {})
+    injections = out / "width_injections.json"
+    if not injections.is_file():
+        injections = out.parent / "width_injections.json"
+    ratings = {n["name"]: n["i_max"] for n in (nl or {}).get("nets", []) if n.get("i_max")}
     for k in ("outline", "outline_required"):
         geo.pop(k, None)
     return dict(route=dict(circuit=digest(circuit(nl)), geometry=digest(_no_notes(geo)),
+                           loads=digest([ratings, load(injections)]),
                            outline=digest([float(v) for v in outline or []]), rules=digest(_rules(out, slug)),
                            footprints=digest(_footprints(out.parent)),
                            modules=digest([file_hash(out.parent / n) for n in ("modules.json", "power.json")]
                                           + [file_hash(out / (slug + suffix)) for suffix in
                                              (".power.json", ".synth-power.json", ".components.json")])),
-                judge=digest([nl, load(out / "width_injections.json") or load(out.parent / "width_injections.json")]),
+                judge=digest(nl),
                 intent=file_hash(out / f"{slug}.haslam_intent.json"))
 
 
