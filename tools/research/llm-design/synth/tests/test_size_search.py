@@ -20,6 +20,26 @@ def _load(name):
 
 S = _load("size_search")
 
+
+def test_size_seed_keeps_its_own_project_and_current_inputs(tmp_path):
+    out = tmp_path / "design/out"
+    out.mkdir(parents=True)
+    fp = out.parent / "footprints/custom.pretty"
+    fp.mkdir(parents=True)
+    (out / "previous.kicad_pcb").write_text("old")
+    for seed in ("s1", "s2"):
+        (out / "netlist.json").write_text(seed)
+        (fp / "test.kicad_mod").write_text(seed)
+        (out.parent / "width_injections.json").write_text(seed)
+        dest = S.snapshot_inputs(out, tmp_path / seed)
+        assert not (dest / "previous.kicad_pcb").exists()
+        (dest / "board.kicad_pcb").write_text(seed)
+    for seed in ("s1", "s2"):
+        root = tmp_path / seed / "inputs"
+        for name in ("out/board.kicad_pcb", "out/netlist.json", "width_injections.json",
+                     "footprints/custom.pretty/test.kicad_mod"):
+            assert (root / name).read_text() == seed
+
 STARVED = dict(type="starved_thermal", severity="error", description="Thermal relief connection to zone incomplete",
                items=[dict(description="Zone 'GND_F' [GND] on F.Cu, priority 0"),
                       dict(description="Pad 2 [GND] of U3 on F.Cu")])

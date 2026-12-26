@@ -333,20 +333,28 @@ def _local_of(x):
     return x.get("local") or []
 
 
+def snapshot_inputs(design_out, run):
+    """Keep generated board UUIDs and their exact companion files with each seed."""
+    root = run / "inputs"
+    out = root / "out"
+    shutil.copytree(design_out, out, ignore=shutil.ignore_patterns("*.kicad_pcb", "*-backups", "fp-info-cache"))
+    # Keep the project-relative paths used by fp-lib-table and the width gate.
+    fp = Path(design_out).resolve().parent / "footprints"
+    if fp.is_dir():
+        shutil.copytree(fp, root / "footprints")
+    wi = Path(design_out).resolve().parent / "width_injections.json"
+    if wi.is_file():
+        shutil.copy2(wi, root / wi.name)
+    return out
+
+
 def attempt(design_out, board_json, wd, outline, seed, time_s, env):
     W, H = outline
     d = wd / f"{W}x{H}"
-    out = d / "out"
-    if out.exists():
-        shutil.rmtree(out)
-    shutil.copytree(design_out, out, ignore=shutil.ignore_patterns("*.kicad_pcb", "*-backups", "fp-info-cache"))
-    # the copy's fp-lib-table points at ${KIPRJMOD}/../footprints: give it the design's footprints folder
-    fp = Path(design_out).resolve().parent / "footprints"
-    if fp.exists() and not (d / "footprints").exists():
-        os.symlink(fp, d / "footprints")
-    wi = Path(design_out).resolve().parent / "width_injections.json"      # layout.sh's width gate reads it
-    if wi.exists() and not (d / "width_injections.json").exists():
-        os.symlink(wi, d / "width_injections.json")
+    run = d / f"s{seed}"
+    if run.exists():                      # an earlier search's board and reports must not be read as this one's
+        shutil.rmtree(run)
+    out = snapshot_inputs(design_out, run)
     kpy = (env.get("HASLAM_KICAD_PYTHON") or (env.get("HASLAM_KICAD_WRAP", "") + " python3")).split()
     r = subprocess.run(kpy + [str(HERE / "sch_to_board.py"), str(out), str(board_json), "--outline", str(W), str(H)],
                        capture_output=True, text=True, env=env)
@@ -360,9 +368,6 @@ def attempt(design_out, board_json, wd, outline, seed, time_s, env):
         edge = any(ln.startswith("FAIL board.edge") for ln in fails)
         return {"outline": [W, H], "seed": seed, "ok": False, "class": "edge" if edge else "size", "stage": "preflight",
                 "detail": fails[:6]}
-    run = d / f"s{seed}"
-    if run.exists():                      # an earlier search's board and reports must not be read as this one's
-        shutil.rmtree(run)
     lenv = dict(env, HASLAM_EVAL="0", **({"HASLAM_TIME": str(time_s)} if time_s else {}))
     with open(d / f"s{seed}.log", "w") as log:
         subprocess.run(["bash", str(HERE / "layout.sh"), str(board), str(run), str(seed)], stdout=log,
