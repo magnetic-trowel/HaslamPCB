@@ -62,6 +62,26 @@ def test_rule_port_agrees_with_kicads_engine(exported):
     assert not v["unsupported"] and not v["rule_errors"]
 
 
+def test_arc_export_keeps_curvature_and_lock_boundary_on_named_inner_layer(tmp_path):
+    from haslam.route import critical_write as writer
+
+    board = _unrouted_copy(tmp_path)
+    writer.append_items(board, board, tracks=[
+        ("GND", "In1.Cu", .25, (12., 12.), (14., 12.), writer.new_uuid(), True, (13., 13.)),
+        ("GND", "In1.Cu", .25, (14., 12.), (15., 12.), writer.new_uuid(), False)])
+    dsn = tmp_path / "mixed.dsn"
+    info = pcbnew_io.export_dsn(board, dsn, probes=False)
+    tree = specctra.read(dsn)
+    assert translate.restore_arc_wiring(tree, info) == 1
+    wires = specctra.findall(specctra.find(tree, "wiring"), "wire")
+    paths = {specctra.find(w, "type")[1]: specctra.find(w, "path") for w in wires}
+    assert len(wires) == 2 and set(paths) == {"fix", "route"}
+    layer = specctra.findall(specctra.find(tree, "structure"), "layer")[1][1]
+    assert paths["fix"][1] == paths["route"][1] == layer
+    assert min(map(float, paths["fix"][4::2])) < -12999
+    assert paths["route"][3:] == ["14000", "-12000", "15000", "-12000"]
+
+
 def test_export_carries_what_the_dsn_leaves_out(exported):
     board, info, dsn = exported
     assert info["tracks"] == 0

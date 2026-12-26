@@ -455,7 +455,8 @@ class HaslamStages:
                     continue
                 if "spatial" in fr:
                     self.stage_report.setdefault("spatial", {})[cell] = fr["spatial"]
-                i, prep = SI.pick(fr["front"], disagreement=(dis or {}).get(cell), axes=axes)
+                i, prep = SI.pick(fr["front"], disagreement=(dis or {}).get(cell), axes=axes,
+                                  retry_counts=pool.retry_counts(fr["front"]))
                 c = fr["front"][i]
                 fr["pick"] = dict(index=i, **prep)
                 picks.append(c)

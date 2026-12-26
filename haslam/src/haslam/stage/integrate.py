@@ -1394,7 +1394,7 @@ def shortlist(fr, k):
 PICK_AXES = ("W",)       # what the pick decides on today: watts (stage + feed). See pick.
 
 
-def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
+def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES, *, retry_counts=None):
     """The choice on a front, as a step of its own: (index, report).
 
     Today the pick decides on watts alone (axes = PICK_AXES: W = W.stage + W.feed, the stage's judged watts and
@@ -1449,6 +1449,12 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
             if all(p.get("unlaunched_ports") is not None for p in pts):
                 pending=min(pts[j]["unlaunched_ports"] for j in eligible)
                 eligible=[j for j in eligible if pts[j]["unlaunched_ports"]==pending]
+    egress = eligible
+    if retry_counts is not None:
+        # Schedule distinct locations before revisiting an unsuccessful one.
+        # Keep the complete frontier and the user's objective axes intact.
+        fewest = min(retry_counts[j] for j in eligible)
+        eligible = [j for j in eligible if retry_counts[j] == fewest]
     local, det = F.pick([pts[j] for j in eligible], asp, keys, disagreement=d)
     i = eligible[local]
     if det["nash"] is not None:
@@ -1465,8 +1471,11 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
     live = [k for k in keys if k in det["span"]]
     val = lambda p: (lambda s_: (max(s_) + F.RHO * sum(s_)) if s_ else 0.0)(
         [(F._v(p, k) - det["aspiration"][k]) / det["span"][k] for k in live])
-    if len(eligible) < len(pts):
-        rep["pin_egress"] = dict(minimum=pts[i]["trapped_ports"], eligible=eligible)
+    if len(eligible) < len(egress):
+        rep["pose_retry"] = dict(failures=retry_counts[i], eligible=eligible)
+        rep["rule"] = "fewest prior failed holds at this pose, then " + rep["rule"]
+    if len(egress) < len(pts):
+        rep["pin_egress"] = dict(minimum=pts[i]["trapped_ports"], eligible=egress)
         if all(p.get("unlaunched_ports") is not None for p in pts):
             rep["pin_egress"]["unlaunched_ports"]=pts[i]["unlaunched_ports"]
             rep["rule"]="fewest remaining via escapes, then "+rep["rule"]

@@ -8,6 +8,27 @@ from haslam.stage import integrate, pose_pool
 from test_stage_integrate import _variant_board, _variant
 
 
+def test_retry_history_crosses_reservations_without_excluding_alternatives():
+    pool = pose_pool.PosePool(None, (), {}, (), None, None, None)
+    def row(path, x, watts):
+        return dict(cell="c", path=path, pose=[x, 0, 0], obj={"W.stage": watts, "W.feed": 0.})
+    a, b, c = row("a", 1, 1.), row("b", 1, 2.), row("a", 2, 3.)
+    front = [a, b, c]
+    def pick():
+        return integrate.pick(front, retry_counts=pool.retry_counts(front))
+    assert pick()[0] == 0
+    pool.current["c"] = "before"
+    pool.reject(a)
+    pool.reject(a)
+    pool.current["c"] = "after"
+    assert not any(pool.failed(candidate) for candidate in front)
+    assert pool.retry_counts(front) == [1, 1, 0]
+    i, report = pick()
+    assert i == 2 and report["pose_retry"]["eligible"] == [2]
+    pool.reject(c)
+    assert pick()[0] == 0
+
+
 def test_one_rejected_pose_still_allows_the_same_module():
     cell="cell:buck:U1"
     design=_variant("watts",.02,2.,1.)

@@ -21,10 +21,21 @@ class PosePool:
         self.entries = {}
         self.current = {}
         self.rejected = set()
+        self.attempts = Counter()
         self.hits = 0
 
     def reject(self, candidate):
-        self.rejected.add((self.current[candidate["cell"]], pose_key(candidate)))
+        cell = candidate["cell"]
+        key = (self.current[cell], pose_key(candidate))
+        if key not in self.rejected:
+            self.rejected.add(key)
+            # The exact rejection is reservation-specific. A repeated failure
+            # at the same transform is useful search history even when a
+            # neighbouring module changes and all poses become eligible again.
+            self.attempts[cell, tuple(candidate["pose"])] += 1
+
+    def retry_counts(self, front):
+        return [self.attempts[c["cell"], tuple(c["pose"])] for c in front]
 
     def failed(self, candidate):
         return (self.current[candidate["cell"]], pose_key(candidate)) in self.rejected
