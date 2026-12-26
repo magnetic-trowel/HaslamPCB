@@ -187,7 +187,32 @@ def rail_flows(inj_by_net, imax, grounds, shape_nets=()):
     return out
 
 
-def derive_ground(gnd, rails, part_pins, depth=4):
+def _separate_shields(board, grounds):
+    """Exclude shield tabs from inferred DC splits only with a named return on the same part and net."""
+    from haslam.circuit.roles import GND_FN
+    from haslam.circuit.structures import SHIELD_FN
+    excluded = set()
+    for fp in getattr(board, "footprints", ()):
+        ordinary, shields, returns = set(), set(), set()
+        for pad in fp.pads:
+            if pad.net not in grounds:
+                continue
+            fn = (getattr(pad, "pinfunction", "") or "").upper()
+            key = (pad.net, f"{fp.ref}.{pad.number}")
+            # Connector recognition can also interpret labels such as S1
+            # in context. Here we only have the function, so require a
+            # descriptive label rather than guessing from pad numbering.
+            if SHIELD_FN.match(fn) and fn.startswith(("SHIELD", "SHELL", "GND_SHIELD", "GNDSHIELD")):
+                shields.add(key)
+            else:
+                ordinary.add(key)
+                if GND_FN.match(fn) and not fn.startswith(("EP", "PAD")):
+                    returns.add(pad.net)
+        excluded.update(key for key in shields - ordinary if key[0] in returns)
+    return excluded
+
+
+def derive_ground(gnd, rails, part_pins, depth=4, *, unbalanced=None):
     """({token: A} on ground net `gnd`, notes): the return currents of `rails` ({rail: {token: A}}, rail_flows).
     Each load (negative token) injects its current at its part's pins on `gnd` (split evenly); the rail's source
     parts take the rail's returned total out at their pins on `gnd`, in proportion to what they source. A source
@@ -203,6 +228,8 @@ def derive_ground(gnd, rails, part_pins, depth=4):
         source = sum(v for v in flow.values() if v > 0)
         sink = -sum(v for v in flow.values() if v < 0)
         if not math.isclose(source, sink, rel_tol=1e-7):
+            if unbalanced is not None:
+                unbalanced.add(rail)
             notes.append(f"{rail}: unbalanced rail ({source:.6g} A in, {sink:.6g} A out)")
             continue
         valid[rail] = flow
@@ -261,7 +288,7 @@ def derive_ground(gnd, rails, part_pins, depth=4):
     return {p: v for p, v in inj.items() if abs(v) > 1e-12}, notes
 
 
-def ground_injections(gnd, i_net, given, plan, rails, part_pins, shape=None):
+def ground_injections(gnd, i_net, given, plan, rails, part_pins, shape=None, *, unbalanced=None):
     """(injections, source, absolute, notes) of ground net `gnd` for the physics verdict: `given` (--injections) as they
     are; else the DC plan's when its sources cover i_net; else the rails' returns (derive_ground), in amps, scaled up
     to i_net when they total less (a derived total above i_net stands: the loads draw it); else the plan's flow
@@ -273,7 +300,7 @@ def ground_injections(gnd, i_net, given, plan, rails, part_pins, shape=None):
         return given, "given", False, []
     if plan and flows(plan) and sum(v for v in plan.values() if v > 0) >= i_net:
         return plan, "plan", False, []
-    der, notes = derive_ground(gnd, rails, part_pins)
+    der, notes = derive_ground(gnd, rails, part_pins, unbalanced=unbalanced)
     if flows(der):
         tot = sum(v for v in der.values() if v > 0)
         k = i_net / tot if tot < i_net else 1.0
@@ -404,10 +431,12 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     # ground returns for the physics verdict: every net's flow, each part's pins per net
     grounds = {n for n, d in nl_nets.items() if d.get("kind") == "ground"} | set(getattr(pc, "ground", ()) or ())
     part_pins = defaultdict(lambda: defaultdict(list))
+    shields = _separate_shields(pc.board, grounds)
     inj_by_net, used_shape = {}, set()
     for n, lst in pads.items():
         for tk, _g, _l in lst:
-            part_pins[tk.rsplit(".", 1)[0]][n].append(tk)
+            if (n, tk) not in shields:
+                part_pins[tk.rsplit(".", 1)[0]][n].append(tk)
         toks = {tk for tk, _g, _l in lst}
         d = {k: v for k, v in inj_all.items() if k in toks}
         d.update({k: float(v) for k, v in (extra.get(n) or {}).items()})
@@ -479,8 +508,9 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         if basis == "branch" and net in grounds:
             plan_g = {k: v for k, v in inj_all.items() if k in tokens}
             given_g = {k: float(v) for k, v in (extra.get(net) or {}).items()}
+            unbalanced = set()
             p_inj, g_src, p_abs, g_notes = ground_injections(net, i_net, given_g, plan_g, rails, part_pins,
-                                                             shapes.get(net))
+                                                             shapes.get(net), unbalanced=unbalanced)
         ph = physics_net(net, pc.board.tracks, pc.board.vias, pads[net], fills, p_inj, i_net,
                          rise_phys, outer=outer or None, t_of=dict(pc.sp.tcu), stub=stub, law=law, v_allow=allow,
                          board_h=pc.sp.thickness, j_max=j_max, absolute=p_abs,
@@ -490,12 +520,16 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             ph["ground_injections"] = g_src
             ph["ground_rails"] = g_notes
             if g_src == "derived":
+                ph["unbalanced_rails"] = sorted(unbalanced)
+                ph["excluded_shield_tokens"] = sorted(tk for n, tk in shields if n == net)
                 ph["ground_return_a"] = round(sum(v for v in p_inj.values() if v > 0), 3)
         ph["screen_limits"] = _screen_limits(MARGIN if margin is None else margin, rise_phys, j_max, allow)
         ph["drop_allow_src"] = allow_src
         ph["physics_basis"] = ph.pop("basis")
         r.update(ph)
         r["physics_verdict"] = "fail" if r["physics_fail"] else "pass"
+        if r.get("unbalanced_rails") and r["physics_verdict"] == "pass":
+            r["physics_verdict"] = "warn"
         if r.get("resistance_model") == "graph" and r.get("resistance_note") and r["physics_verdict"]=="pass":
             r["physics_verdict"] = "warn"
         # where i_max came from: a low-confidence estimate (a part rating, the net's own copper) only warns

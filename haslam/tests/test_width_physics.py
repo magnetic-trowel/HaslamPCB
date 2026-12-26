@@ -145,10 +145,39 @@ _PLAN = {"U9.2": 0.05, "U8.2": -0.05}
 def test_unbalanced_input_cannot_supply_a_derived_return_through_a_fuse():
     rails = {"input": {"J1.1": 3.5, "F1.1": -0.05},
              "filtered": {"F1.2": 3.5, "U1.1": -3.5}}
-    inj, notes = wc.derive_ground("GND", rails, _PINS)
+    omitted = set()
+    inj, notes = wc.derive_ground("GND", rails, _PINS, unbalanced=omitted)
+    assert omitted == {"input"}
     assert not inj
     assert any("input: unbalanced rail" in note for note in notes)
     assert any("filtered: no ground pin" in note for note in notes)
+
+
+def test_ground_shield_requires_distinct_named_return_on_same_part_and_net():
+    from types import SimpleNamespace as NS
+    def pad(fn, number, net="GND"):
+        return NS(pinfunction=fn, number=number, net=net)
+    pins = [pad("SHIELD_SH", "SH"), pad("SHIELD_SH", "SH"), pad("GND", "1", "ISO")]
+    board = NS(footprints=[NS(ref="J", pads=pins)])
+    assert not wc._separate_shields(board, {"GND", "ISO"})
+    pins.extend([pad("GND_A12", "A12"), pad("S1", "2")])
+    assert wc._separate_shields(board, {"GND"}) == {("GND", "J.SH")}
+    pins.append(pad("GND", "SH"))
+    assert not wc._separate_shields(board, {"GND"})
+
+
+def test_repeated_undriven_lands_do_not_short_the_sheet():
+    from haslam.physics import copper_sheet as sheet
+    def solve(tokens, inj):
+        pads = [_pad(k, x, 0, .5, .5) for k, x in zip(tokens, [0, 2, 8, 10])]
+        return sheet.evaluate("P", [_track((0, 0), (10, 0), .5)], [], pads, {}, inj,
+                              {}, 1.6, {"F.Cu": .0001}, electrical_only=True)
+    flow = {"A": 1, "B": -1}
+    reference = solve(["A", "T1", "T2", "B"], flow)
+    repeated = ["A", "T", "T", "B"]
+    assert solve(repeated, flow) == reference
+    with pytest.raises(sheet.Unsupported, match="duplicate"):
+        solve(repeated, {"T": 1, "B": -1})
 
 
 def test_derive_ground_mirrors_the_rails():

@@ -144,7 +144,15 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
                    for _, g, ll in ps for x, y, size, *_ in vs):
                 layers.append(layer)
     if len({p[0] for p in ps}) != len(ps):
-        raise Unsupported("duplicate pad tokens")
+        from collections import Counter
+        repeated = {k for k, count in Counter(p[0] for p in ps).items() if count > 1}
+        if loss_map or any(inj.get(k) for k in repeated):
+            raise Unsupported("duplicate pad tokens")
+        # An unexcited repeated pad number (e.g. connector shell tabs) does
+        # not imply an ideal short between physically disjoint lands. Only
+        # actual contact can merge them. Keep these internal IDs out of pad_V.
+        ps = tuple((("land", i, k) if k in repeated else k, g, ll)
+                   for i, (k, g, ll) in enumerate(ps))
     flow = tuple(sorted((k, v) for k, v in inj.items() if v))
     if (
         not set(dict(flow)) <= {p[0] for p in ps}
