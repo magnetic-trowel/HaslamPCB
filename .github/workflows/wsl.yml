@@ -28,6 +28,6 @@ jobs:
           wsl -d ${{ matrix.distro }} -u root -- bash .github/workflows/wsl/user.sh
           wsl --list --verbose
       - name: Set up
-        run: wsl -d ${{ matrix.distro }} -u maker --cd ~ -- python3 HaslamPCB/.github/workflows/wsl/terminal.py HaslamPCB/bench/scripts/setup.sh --all
+        run: wsl -d ${{ matrix.distro }} -u maker --cd /home/maker -- python3 HaslamPCB/.github/workflows/wsl/terminal.py ./HaslamPCB/bench/scripts/setup.sh --all
       - name: Lay out the quickstart board
-        run: wsl -d ${{ matrix.distro }} -u maker --cd ~ -- HaslamPCB/quickstart.sh
+        run: wsl -d ${{ matrix.distro }} -u maker --cd /home/maker -- ./HaslamPCB/quickstart.sh
