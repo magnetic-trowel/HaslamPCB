@@ -23,6 +23,30 @@ def _load(name):
 P = _load("pipeline")
 
 
+def test_converter_fixture_preserves_passive_and_single_channel_roles(tmp_path, monkeypatch):
+    source = SCRIPTS.parents[2] / "converter" / "fixture19b.py"
+    spec = importlib.util.spec_from_file_location("fixture19b", source)
+    fixture = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fixture)
+    roles = {"U1": ["GND", "VIN", "SW", "OUT"], "C1": ["VIN", "GND"],
+             "C2": ["OUT", "GND"], "L1": ["SW", "OUT"]}
+    parts = {k: dict(ref=k[0] + "30" + k[1], value="bench-" + k,
+                     pads=[dict(number=str(i), net=n) for i, n in enumerate(nets, 1)])
+             for k, nets in roles.items()}
+    path = tmp_path / "recipe.json"
+    path.write_text(json.dumps(dict(schema="haslam.converter/1", source="fixture",
+                                    parts=parts, clock_MHz=1.5,
+                                    profile=dict(vin_V=[2, 4.3], vout_V=1.8,
+                                                 loads=[dict(mA=50, fraction=1)]))))
+    monkeypatch.setenv("HASLAM_POWER_RECIPE", str(path))
+    design = fixture.build()
+    by_ref = {p.ref: p for p in design.all_parts()}
+    assert by_ref["C301"].defn.category == "capacitor_ceramic"
+    assert by_ref["L301"].defn.category == "inductor"
+    assert [p.name for p in by_ref["U301"].pins][-2:] == ["SW", "SENSE"]
+    assert set(design.haslam.cells) == {"cell:buck:U301"}
+
+
 def test_only_width_blocked_ground_can_retry_and_stale_child_cannot_pass(tmp_path,monkeypatch):
     c=argparse.Namespace(slug="demo",out=tmp_path/"out")
     run=tmp_path/"layout/s9"

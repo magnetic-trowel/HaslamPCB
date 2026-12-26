@@ -39,9 +39,24 @@ def build():
         host.wire(R("72" if split else "36","1206"),f"R{i+1}",{"1":o,"2":g})
     recipe = json.loads(Path(os.environ["HASLAM_POWER_RECIPE"]).read_text())
     cards = {}
-    for item in recipe["parts"].values():
+    # These geometry fixtures carry no reviewed part ratings. Preserve the
+    # recipe roles so the schematic checker sees passives, not extra ICs
+    # whose terminal names happen to contain SW.
+    categories = {"U": "ic", "C": "capacitor_ceramic", "L": "inductor", "R": "resistor"}
+    def pin_label(key, pad):
+        if not key.startswith("U"):
+            return pad["number"]
+        # OUT is the post-inductor sense node in this buck recipe. OUTn
+        # denotes a switching driver to the circuit checker.
+        # A suffix on SW denotes a separate converter channel, not a pin
+        # number. PinDef already carries the physical pin number.
+        return {"SW": "SW", "OUT": "SENSE"}.get(pad["net"], pad["net"] + pad["number"])
+
+    for key, item in recipe["parts"].items():
         cards[item["value"]] = PartDef(mpn=item["value"],footprint="Bench:"+item["ref"],
-            pins=[PinDef(p["number"],p["net"]+p["number"]) for p in item["pads"]])
+            category=categories[key[0]],
+            pins=[PinDef(p["number"],pin_label(key,p))
+                  for p in item["pads"]])
     d.block("supply",domain="LV").power_module(cards,vin=v,vout=o,gnd=g)
     return d
 
