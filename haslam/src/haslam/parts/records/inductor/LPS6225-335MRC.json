@@ -219,6 +219,14 @@
    "src": "ds",
    "loc": "Doc 554-1 (p. 1) electrical table, row LPS6225-335MR_, Irms 40 °C rise; note 6"
   },
+  "inductance_zero_current_figure_uH": {
+   "typ": 3458.0,
+   "cond": "25 °C, typical curve at 0 A",
+   "src": "ds",
+   "loc": "Doc 554, p. 2, \"L vs Current\", curve labelled 3300 µH; axes log 0.01-10.01 A, log 0.991-9905 µH",
+   "method": "digitized",
+   "uncertainty": "±2.3 % in L and ±1.2 % in current: logarithmic axes fitted to the grid lines of the labels (largest residual 0.10% of an axis); vector path; smoothed typical vendor curve"
+  },
   "srf_model_MHz": {
    "typ": 1.215,
    "cond": "0 A DC, small signal; first zero crossing of Im Z",
@@ -261,27 +269,32 @@
    "y": "inductance_uH",
    "points": [
     [
-     0,
-     3300.0
+     0.0,
+     3458.0
     ],
     [
-     0.099,
-     2970.0
+     0.08498,
+     3375.0
     ],
     [
-     0.1,
-     2640.0
+     0.09726,
+     3248.0
     ],
     [
-     0.11,
-     2310.0
+     0.1015,
+     3142.0
+    ],
+    [
+     0.1049,
+     3002.0
     ]
    ],
-   "cond": "25 °C, DC; table knots scaled to the nominal inductance",
+   "cond": "25 °C, DC bias, typical vendor curve",
    "src": "ds",
-   "loc": "Doc 554-1 (p. 1) electrical table, row LPS6225-335MR_, Inductance and Isat 10/20/30 % drop columns; note 5",
-   "method": "computed",
-   "note": "Computed: nominal inductance × (1 - drop) at the table Isat currents; the shape between the knots and beyond the last one is not published."
+   "loc": "Doc 554, p. 2, \"L vs Current\", curve labelled 3300 µH; axes log 0.01-10.01 A, log 0.991-9905 µH",
+   "method": "digitized",
+   "uncertainty": "±2.3 % in L and ±1.2 % in current: logarithmic axes fitted to the grid lines of the labels (largest residual 0.10% of an axis); vector path; smoothed typical vendor curve",
+   "note": "Curve ends at 0.1049 A, 3002 µH. From its own 0 A value (3458 µH, +4.8% from nominal) it drops 10 % at 0.1024 A (table 0.099 A), 20 % not reached (table 0.1 A), 30 % not reached (table 0.11 A)."
   },
   "inductance_drop_vs_current": {
    "x": "current_A",
@@ -425,20 +438,40 @@
      3357.0
     ],
     [
+     0.233402,
+     3389.0
+    ],
+    [
      0.3,
      3471.0
+    ],
+    [
+     0.399261,
+     3649.0
     ],
     [
      0.4,
      3651.0
     ],
     [
+     0.493666,
+     3895.0
+    ],
+    [
      0.5,
      3915.0
     ],
     [
+     0.592868,
+     4264.0
+    ],
+    [
      0.6,
      4296.0
+    ],
+    [
+     0.695411,
+     4827.0
     ],
     [
      0.7,
@@ -459,39 +492,99 @@
    "y": "resistance_mohm",
    "points": [
     [
-     100,
+     100.0,
      34598.0
     ],
     [
-     150,
+     120.763,
+     39130.0
+    ],
+    [
+     146.649,
+     45440.0
+    ],
+    [
+     150.0,
      46316.0
     ],
     [
-     200,
+     179.821,
+     54630.0
+    ],
+    [
+     200.0,
      60837.0
     ],
     [
-     300,
+     223.577,
+     68710.0
+    ],
+    [
+     284.614,
+     92510.0
+    ],
+    [
+     300.0,
      99376.0
     ],
     [
-     400,
+     324.706,
+     111200.0
+    ],
+    [
+     374.579,
+     138700.0
+    ],
+    [
+     400.0,
      154830.0
     ],
     [
-     500,
+     437.541,
+     181800.0
+    ],
+    [
+     475.518,
+     213500.0
+    ],
+    [
+     500.0,
      236860.0
     ],
     [
-     600,
+     518.946,
+     256700.0
+    ],
+    [
+     570.282,
+     320100.0
+    ],
+    [
+     600.0,
      364560.0
     ],
     [
-     700,
+     631.058,
+     418900.0
+    ],
+    [
+     666.139,
+     492200.0
+    ],
+    [
+     700.0,
      578270.0
     ],
     [
-     800,
+     705.125,
+     592900.0
+    ],
+    [
+     749.505,
+     741200.0
+    ],
+    [
+     800.0,
      973890.0
     ]
    ],
@@ -510,119 +603,411 @@
      2073.8
     ],
     [
+     0.12051,
+     2504.0
+    ],
+    [
+     0.148268,
+     3094.0
+    ],
+    [
      0.15,
      3130.8
+    ],
+    [
+     0.188573,
+     3967.0
     ],
     [
      0.2,
      4219.2
     ],
     [
+     0.249985,
+     5352.0
+    ],
+    [
+     0.291429,
+     6335.0
+    ],
+    [
      0.3,
      6544.2
+    ],
+    [
+     0.345425,
+     7693.0
     ],
     [
      0.4,
      9177.3
     ],
     [
+     0.414549,
+     9596.0
+    ],
+    [
      0.5,
      12301.0
+    ],
+    [
+     0.503733,
+     12430.0
+    ],
+    [
+     0.556433,
+     14380.0
     ],
     [
      0.6,
      16201.0
     ],
     [
+     0.617199,
+     16980.0
+    ],
+    [
+     0.687446,
+     20630.0
+    ],
+    [
      0.7,
      21376.0
+    ],
+    [
+     0.765689,
+     25900.0
     ],
     [
      0.8,
      28786.0
     ],
     [
-     1,
+     0.808088,
+     29530.0
+    ],
+    [
+     0.856379,
+     34670.0
+    ],
+    [
+     0.903801,
+     41190.0
+    ],
+    [
+     0.957811,
+     51460.0
+    ],
+    [
+     1.0,
      62972.0
+    ],
+    [
+     1.01085,
+     66690.0
+    ],
+    [
+     1.04062,
+     79200.0
+    ],
+    [
+     1.07126,
+     97360.0
+    ],
+    [
+     1.1028,
+     126100.0
+    ],
+    [
+     1.1166,
+     144300.0
+    ],
+    [
+     1.13527,
+     178400.0
+    ],
+    [
+     1.14948,
+     216600.0
+    ],
+    [
+     1.15905,
+     252200.0
+    ],
+    [
+     1.1687,
+     301200.0
+    ],
+    [
+     1.17356,
+     333200.0
+    ],
+    [
+     1.18333,
+     420400.0
+    ],
+    [
+     1.19318,
+     558700.0
+    ],
+    [
+     1.19814,
+     657500.0
     ],
     [
      1.2,
      700490.0
     ],
     [
+     1.20812,
+     911000.0
+    ],
+    [
+     1.215,
+     1020000.0
+    ],
+    [
+     1.21818,
+     1004000.0
+    ],
+    [
+     1.22324,
+     904200.0
+    ],
+    [
+     1.23342,
+     651500.0
+    ],
+    [
+     1.23855,
+     554000.0
+    ],
+    [
+     1.24369,
+     477500.0
+    ],
+    [
+     1.25405,
+     369800.0
+    ],
+    [
+     1.25926,
+     331200.0
+    ],
+    [
+     1.27502,
+     251100.0
+    ],
+    [
+     1.29097,
+     201400.0
+    ],
+    [
+     1.30713,
+     167900.0
+    ],
+    [
+     1.32349,
+     143900.0
+    ],
+    [
+     1.35121,
+     116000.0
+    ],
+    [
+     1.38524,
+     94050.0
+    ],
+    [
+     1.41426,
+     81190.0
+    ],
+    [
+     1.48025,
+     62310.0
+    ],
+    [
      1.5,
      58337.0
     ],
     [
-     2,
+     1.5429,
+     51350.0
+    ],
+    [
+     1.60822,
+     43600.0
+    ],
+    [
+     1.67629,
+     37820.0
+    ],
+    [
+     1.74725,
+     33350.0
+    ],
+    [
+     1.89045,
+     27120.0
+    ],
+    [
+     2.0,
      23839.0
+    ],
+    [
+     2.03692,
+     22920.0
+    ],
+    [
+     2.18566,
+     19920.0
+    ],
+    [
+     2.33556,
+     17650.0
     ],
     [
      2.5,
      15747.0
     ],
     [
-     3,
+     2.65587,
+     14320.0
+    ],
+    [
+     2.98278,
+     12080.0
+    ],
+    [
+     3.0,
      11986.0
     ],
     [
-     4,
+     3.32226,
+     10440.0
+    ],
+    [
+     3.65465,
+     9245.0
+    ],
+    [
+     4.0,
      8276.4
     ],
     [
-     5,
+     4.36785,
+     7457.0
+    ],
+    [
+     5.0,
      6386.3
     ],
     [
-     6,
+     5.09198,
+     6257.0
+    ],
+    [
+     5.81438,
+     5403.0
+    ],
+    [
+     6.0,
      5221.3
     ],
     [
-     7,
+     6.5572,
+     4744.0
+    ],
+    [
+     7.0,
      4425.0
     ],
     [
-     8,
+     8.0,
      3843.8
     ],
     [
-     9,
+     8.06759,
+     3810.0
+    ],
+    [
+     9.0,
      3399.9
     ],
     [
-     10,
+     9.56236,
+     3193.0
+    ],
+    [
+     10.0,
      3049.2
     ],
     [
-     12,
+     11.1015,
+     2739.0
+    ],
+    [
+     12.0,
      2529.6
     ],
     [
-     15,
+     12.6241,
+     2402.0
+    ],
+    [
+     15.0,
      2016.4
     ],
     [
-     20,
+     15.7263,
+     1922.0
+    ],
+    [
+     18.7953,
+     1606.0
+    ],
+    [
+     20.0,
      1508.6
     ],
     [
-     25,
+     21.9113,
+     1376.0
+    ],
+    [
+     25.0,
      1205.9
     ],
     [
-     30,
+     25.0198,
+     1205.0
+    ],
+    [
+     30.0,
      1004.8
     ],
     [
-     40,
+     31.2977,
+     963.2
+    ],
+    [
+     37.5608,
+     803.1
+    ],
+    [
+     40.0,
      754.33
     ],
     [
-     50,
+     43.7878,
+     689.5
+    ],
+    [
+     50.0,
      604.56
     ]
    ],
-   "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range",
+   "cond": "0 A DC bias, small signal; |Z| of the vendor model over its stated range; points so that straight lines between them stay within 2 % of the model",
    "src": "spice",
    "loc": "Document 267 table row LPS6225-335: R1 45 ohm, R2 21.0 ohm, C 5.30 pF, k1 6.00E-08, k2 1000, k3 3300, k4 17, k5 3.75E-05; model range 0.1-50 MHz; evaluated with numpy",
    "method": "model"
@@ -750,10 +1135,6 @@
    "reason": "Doc 554 gives only the maximum DCR."
   },
   {
-   "key": "inductance_vs_current_figure",
-   "reason": "Doc 554 draws no L against current curve for this value."
-  },
-  {
    "key": "core_loss_large_signal",
    "reason": "Coilcraft publishes loss against ripple current and DC bias only through its web calculator (www.coilcraft.com/coreloss), which answers automated requests with HTTP 403; no large-signal loss numbers. loss_model is the small-signal SPICE-model fit."
   },
@@ -775,6 +1156,15 @@
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
    "says": "srf_MHz: the data sheet gives typ 1.1 (typical; Agilent/HP 8753ES or equivalent; Doc 554-1 (p. 1) electrical table, row LPS6225-335MR_; note 4), the maker's model typ 1.215 (0 A DC, small signal; first zero crossing of Im Z)."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_30pct_A",
+    "inductance_vs_current"
+   ],
+   "says": "inductance_vs_current, figure vs table: at the table saturation currents 0.099 A (10 %), 0.1 A (20 %) the curve is down 7.1 %, 7.9 % from its 0 A value. The table (isat_30pct_A) is the typical rating.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": [

@@ -32,6 +32,7 @@ from pathlib import Path
 import numpy as np
 
 import _haslam  # noqa: F401
+import figcurves
 import figpanels
 import figvec
 from figcurves import thin
@@ -90,6 +91,32 @@ def impedance(e,f):
     lvar = (e['k3']-e['k4']*np.log(e['k5']*f))*1e-6
     a,b,c = e['k1']*np.sqrt(f)+1j*w*lvar,e['R1']+1/(1j*w*e['C']*1e-12),e['k2']*np.sqrt(f)
     return e['R2']+1/(1/a+1/b+1/c),lvar
+
+
+def followed(xs,y,digits=5,peak=None):
+    """The points of xs and as many more as straight lines between them need to stay within 2 % of y (positive, vectorized): a fixed grid alone cuts
+    the resonance peak off. peak: (frequency, value) of the maximum as the record states it, kept as such."""
+    fine = np.unique(np.concatenate([np.geomspace(xs[0],xs[-1],1500),xs,[peak[0]] if peak else []]))
+    more = figcurves.within(list(zip(fine,y(fine))),.02)
+    out = dict(more)
+    out.update((x,sig(float(y(x)),digits)) for x in xs)
+    if peak:            # rounded to four digits it may lie below a point beside it
+        out = {x:v for x,v in out.items() if v<=peak[1]}
+        out[peak[0]] = peak[1]
+    return [[float(x),out[x]] for x in sorted(out)]
+
+
+def model_curves(e,srf,peak=None):
+    """Points of the three curves that are read directly from the model's impedance; peak as in followed()."""
+    within = [x for x in FREQ if e['lo']<=x<=e['hi']]
+    low = [x for x in within if not srf or x<=.7*srf]
+    if peak and peak[0]>within[-1]:         # the last step of the grid would leave the peak out
+        within.append(e['hi'])
+    z = lambda x:impedance(e,np.asarray(x)*1e6)[0]
+    drawn = lambda xs,y,*more:followed(xs,y,*more) if len(xs)>1 else [[x,sig(float(y(x)))] for x in xs]
+    return dict(inductance_vs_frequency_model=drawn(low,lambda x:z(x).imag/(2*np.pi*np.asarray(x)),4),
+        ac_resistance_vs_frequency=[[sig(x*1e3,6),v] for x,v in drawn([x for x in low if x<=5],lambda x:z(x).real*1e3)],
+        impedance_vs_frequency=drawn(within,lambda x:abs(z(x)),5,peak))
 
 
 def ripple_loss(e,f,duty=.5,driven='voltage',share=False):
@@ -151,15 +178,15 @@ def spice_facts(e,raw,key,dcr_is,doc):
     P['model_series_resistance_mohm'] = dict(typ=sig(e['R2']*1e3,5),cond='R2 of the lumped model (DC resistance of the model)',src='spice',loc=f'{doc} row {key}, column R2',method='table')
     for name,x in (('100kHz',1e5),('500kHz',5e5)) if e['lo']<=.1 else (('1MHz',1e6),('2MHz',2e6)):
         P[f'ac_excess_{name}_ohm'] = at(typ=sig(float(impedance(e,x)[0].real)-e['R2']),cond=f"0 A DC, small signal; Re Z({name.replace('k',' k').replace('M',' M')}) - R2")
-    within = [x for x in FREQ if e['lo']<=x<=e['hi']]
-    low = [x for x in within if not srf or x<=.7*srf]
-    C['inductance_vs_frequency_model'] = dict(x='frequency_MHz',y='inductance_uH',points=[[x,sig(float(impedance(e,x*1e6)[0].imag)/(2*np.pi*x))] for x in low],
+    top = P.get('impedance_peak_ohm')
+    drawn = model_curves(e,srf,top and (sig(float(f[k])/1e6),top['typ']))
+    C['inductance_vs_frequency_model'] = dict(x='frequency_MHz',y='inductance_uH',points=drawn['inductance_vs_frequency_model'],
         **at(cond='0 A DC bias, small signal; Im Z/(2 pi f) of the vendor model, to 0.7 SRF'))
-    C['ac_resistance_vs_frequency'] = dict(x='frequency_kHz',y='resistance_mohm',points=[[round(x*1e3),sig(float(impedance(e,x*1e6)[0].real)*1e3,5)] for x in low if x<=5],
+    C['ac_resistance_vs_frequency'] = dict(x='frequency_kHz',y='resistance_mohm',points=drawn['ac_resistance_vs_frequency'],
         **at(cond='0 A DC bias, small signal (impedance analyser level), de-embedded; Re of the terminal impedance including R2'),
         note=(f'R2 in the model is {dcr_is}. ' if dcr_is else '')+'Multiply (Re Z - R2) by |I_n|^2/2 of each inductor-current harmonic only well below SRF; near SRF use the voltage-driven sum of loss_model.')
-    C['impedance_vs_frequency'] = dict(x='frequency_MHz',y='impedance_ohm',points=[[x,sig(float(abs(impedance(e,x*1e6)[0])),5)] for x in within],
-        **at(cond='0 A DC bias, small signal; |Z| of the vendor model over its stated range'))
+    C['impedance_vs_frequency'] = dict(x='frequency_MHz',y='impedance_ohm',points=drawn['impedance_vs_frequency'],
+        **at(cond='0 A DC bias, small signal; |Z| of the vendor model over its stated range; points so that straight lines between them stay within 2 % of the model'))
     # the ripple loss: fundamentals well below the model limit and the resonance
     lo,hi = (.2,1.2) if e['lo']<=.2 else (e['lo'],5*e['lo'])
     hi = min(hi,(srf or e['hi'])/5,e['hi']/5)
@@ -312,7 +339,7 @@ class Figures:
         self.li,self.lf,self.esr,self.trouble = {},{},{},[]
         axes = cfg.get('axes',{})
         for page in range(1 if pages==1 or cfg.get('figures_on_1') else 2,pages+1):
-            for n,panel in enumerate(figpanels.panels(pdf,page)):
+            for n,panel in enumerate(figpanels.panels(pdf,page,page in cfg.get('ribbons',()))):
                 if not panel['curves']:
                     continue
                 said = axes.get(page,{}).get(n)
@@ -362,6 +389,8 @@ class Figures:
         pairs = list(zip(sorted(names,key=lambda v:v[0] if isinstance(v,tuple) else v),sorted(curves,key=level)))
         pairs = [(*((v[0],dict(fig,head=v[1])) if isinstance(v,tuple) else (v,fig)),c) for v,c in pairs]
         far = [] if what=='esr' else [(v,c) for v,_,c in pairs if not .8<=level(c)/v<=1.25]
+        if what=='lf' and len(far)==1 and len(pairs)>4 and .7<=level(far[0][1])/far[0][0]<=1.4:      # its neighbours fit, so it is the printed value's curve, drawn off its level: kept, and said
+            far = []
         for v,c in far:
             self.trouble.append(f"page {fig['page']} panel {fig['n']} {what}: the curve for {v} is at {level(c):.3g}; not used")
         if len(far)>1:              # one odd curve is that curve's fault; more, and the order or the axis is not to be trusted
@@ -584,6 +613,7 @@ class Series:
         if rises:
             C['temperature_rise_vs_current'] = dict(x='current_A',y='temperature_rise_K',points=[[0,0]]+[[r[f'r{d}'],d] for d in rises],
                 cond=f"25 °C ambient, DC; reference only, the maker's test board is not described (note {n['irms']}). The 0 A point is definitional.",src='ds',loc=f"{where}, Irms columns{note('irms')}",method='table')
+        self.level = None
         self.frequency_curves(base,L,P,C,gaps)
         self.doubt = None
         model = self.spice_part(base,L,r,dcr,P,C,gaps,notes)
@@ -631,7 +661,7 @@ class Series:
         rec['gaps'] = gaps
         own = cfg.get('part_notes',{}).get(base,[])
         axis = [t for t in own if ' axis is printed ' in t or "'s inductance axis" in t]
-        doubts = [self.doubt]*bool(self.doubt)+[dict(kind='figure',keys=['inductance_vs_current'],says=t,used='the axis as corrected; everything else as printed') for t in axis]
+        doubts = [d for d in (self.doubt,self.level) if d]+[dict(kind='figure',keys=['inductance_vs_current'],says=t,used='the axis as corrected; everything else as printed') for t in axis]
         if doubts:
             rec['ambiguities'] = doubts
         rec['notes'] = notes+[t for t in own if t not in axis]+cfg.get('say',[])+['Isat and Irms are typical 25 °C values; Irms depends on the board. Pin numbers are this record\'s convention.']
@@ -731,6 +761,10 @@ class Series:
                 note=f'The plotted curve ends at {curve[-1][0]:.4g} MHz, {curve[-1][1]:.4g} µH (table SRF {fmt(self.rows[base].get("srf",self.rows[base].get("srfmin",0)))} MHz).')
             at = interp(curve,1.)
             if at:
+                low = interp(curve,self.figs.test) or curve[0][1]       # below resonance
+                if not .8<=low/L<=1.25:
+                    self.level = dict(kind='figure',keys=['inductance_vs_frequency','inductance_1MHz_figure_uH'],used='the curve as drawn, not scaled; inductance_uH holds the table value',
+                        says=f'inductance_vs_frequency, figure vs table: the curve labelled {name:g} {self.unit} stands at {fmt(sig(low,3))} µH at {fmt(self.figs.test)} MHz, {low/L-1:+.0%} from the {fmt(L)} µH of the table; the other curves of the figure lie within 25 % of theirs.')
                 P['inductance_1MHz_figure_uH'] = dict(typ=sig(at),cond='typical curve, 1 MHz, 0 Adc',src='ds',loc=loc,method='digitized',uncertainty=say)
         else:
             gaps.append(dict(key='inductance_vs_frequency',reason=f'Doc {doc} '+self.cfg.get('lf_gap','draws no L against frequency curve that can be assigned to this value.')))
