@@ -5324,3 +5324,41 @@ See [battery corner checks](battery-corners.md) for charge integration,
 component tolerances, pulse timing and unsupported operating conditions.
 Retain the incumbent until the complete board passes its declared limits
 and the relevant physical improvements survive refinement.
+
+### M20. End-to-end design and selection on the main pathway
+
+The [normal design runner](../../../tools/research/llm-design/synth/scripts/pipeline.py)
+accepts ordinary designs and designs with converter requests. Follow the
+[runner examples](../../../README.md#switching-placement-on-the-main-path)
+for input files and commands. The default `run` stops after routed physics.
+Warning resolution, independent review and fabrication remain separate gates.
+
+1. Synthesize the requested BOM, bind it to the schematic, and recognize
+   switching cells from real host footprints. Keep the input board separate
+   from finished alternatives.
+2. During sizing and placement, generate specialist poses and port options.
+   Compare routed attempts using the final mechanical checks as well as
+   KiCad. Preserve locked host and specialist copper through repair.
+3. Verify the delivered geometry, component binding and specialist evidence.
+   An ordinary fallback cannot claim specialist retention. Evaluate eligible
+   descendants and their parents under the same host obligations.
+4. Report the selected board by default. The `layouts` command checks
+   archived evidence and returns passing alternatives with local frontier
+   membership, observed mesh ranges and assumptions. The LLM can choose
+   an ID with `physics --select-layout`. Recheck the files and rerun physics
+   for that ID before accepting it. Apply pickup limits only when supplied.
+
+**Acceptance evidence.** The battery example retained the converter on
+three routed seeds and three descendants. Independent KiCad zone refill,
+connectivity, netlist and part checks passed on all six. All three
+descendants had unresolved mesh sensitivity. Their lower host costs
+do not establish a converged converter improvement. The ordinary USB
+example passed three seeds after restart ranking included mechanical
+checks. Both examples exercised explicit alternative selection.
+
+**Remaining work.** Reserve host branch access before surrounding copper
+closes the corridor. The 97 × 67 mm solar replay retained both modules
+but still had one VBAT open and three thermal relief errors. Verify all
+host connections after refill and refine unstable axes before claiming
+that any candidate dominates another. Continue hardware correlation
+separately from numerical checks.
