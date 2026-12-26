@@ -1511,6 +1511,7 @@ def main():
         d.mkdir(exist_ok=True)
         o = d / inp.name          # named as the input, so the copy and its project files describe themselves
         (d / "stage-checkpoint.json").unlink(missing_ok=True)
+        (d / "stage-checkpoint.pcb.snapshot").unlink(missing_ok=True)
         s = a.seed * 1000 + k
         src, resume = inp, False
         if frm is not None:

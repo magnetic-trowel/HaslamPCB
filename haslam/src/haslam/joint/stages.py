@@ -52,8 +52,16 @@ def _checkpoint_stage(output, stage):
     summary = (stage or {}).get("summary") or {}
     if not summary.get("chosen"):
         return
-    record = dict(status="partial", board=output.name,
-                  checkpoint_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+    # The comparison can replace output with ordinary routing. Retain the
+    # exact held geometry for diagnosis without creating another selectable
+    # board. Restart recovery still requires output itself to match the hash.
+    data = output.read_bytes()
+    snapshot = output.parent / "stage-checkpoint.pcb.snapshot"
+    part = snapshot.with_suffix(".part")
+    part.write_bytes(data)
+    os.replace(part, snapshot)
+    record = dict(status="partial", board=output.name, snapshot=snapshot.name,
+                  checkpoint_sha256=hashlib.sha256(data).hexdigest(),
                   stage=dict(summary=summary))
     target = output.parent / "stage-checkpoint.json"
     part = target.with_suffix(".part")
@@ -1381,6 +1389,9 @@ class HaslamStages:
                                  router_s=(rep.get("router") or {}).get("seconds"),
                                  errors=fin.get("errors"), unconnected=fin.get("unconnected"),
                                  blocked=rep.get("blocked"))
+        feeders = (rep.get("plane_escapes") or {}).get("stage_feeders")
+        if feeders is not None:
+            new.info["route"]["stage_feeders"] = feeders
         return new
 
     def power_copper_need(self, parts=None):

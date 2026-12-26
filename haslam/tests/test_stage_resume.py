@@ -140,9 +140,10 @@ def test_finish_temporarily_locks_native_arcs_only(tmp_path, monkeypatch):
     def bridge_route(src, dst, **kw):
         assert {r["uuid"]: r["locked"] for r in writer.routing(src)} == {arc: True, track: False}
         shutil.copy2(src, dst)
-        return {}
+        return {"plane_escapes": {"stage_feeders": {"pending": 2, "attempts": []}}}
 
     monkeypatch.setattr(bridge, "route", bridge_route)
     routed = stages.route(stages.layout_from(resume), 1, seed=2, time_s=60., finish=True)
+    assert routed.info["route"]["stage_feeders"] == {"pending": 2, "attempts": []}
     assert {r["uuid"]: r["locked"] for r in writer.routing(routed.board)} == {arc: False, track: False}
     assert next(t for t in load(routed.board).tracks if t.uuid == arc).mid == (114., 104.)

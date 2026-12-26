@@ -41,6 +41,10 @@ def test_interrupted_restart_preserves_only_bound_incumbent(tmp_path, monkeypatc
     _checkpoint_stage(attempt / "ordinary.kicad_pcb", stage)
     assert not restart._checkpoint(attempt)
     _checkpoint_stage(board, stage)
+    record = restart._checkpoint(attempt)
+    snapshot = attempt / record["snapshot"]
+    assert snapshot.read_bytes() == board.read_bytes()
+    assert list(attempt.glob("*.kicad_pcb")) == [board]
     (attempt / "log").write_text("stopped before final report")
     restart.carry_report(attempt, tmp_path)
     from hashlib import sha256
@@ -52,6 +56,7 @@ def test_interrupted_restart_preserves_only_bound_incumbent(tmp_path, monkeypatc
     (attempt / "log").write_text(json.dumps(dict(stage=fallback)))
     assert restart._attempt_report(attempt)["stage"] == fallback
     board.write_bytes(b"changed")
+    assert snapshot.read_bytes() == b"held"
     assert not restart._checkpoint(attempt)
 
 
