@@ -732,6 +732,23 @@ def drop_widths(board_path, opts, copper):
     return drop_targets(board_path, opts, copper)[0]
 
 
+def _rated_widths(board_path, board):
+    """Planning targets for rated conductors, including nets absent from the DC model."""
+    from .electrical import loads
+    ratings = loads(board_path)
+    if not ratings:
+        return {}
+    from haslam.excite import dc
+    from haslam.intent import facts
+    from haslam.physics.distribution import ipc_width_mm, outer_cu_mm
+    doc, _ = facts.for_board(board_path)
+    requirements = (facts.facts_of(doc) or {}).get("requirements") or {}
+    rise = float(requirements.get("dT_max_K") or dc.DT_MAX)
+    thickness = outer_cu_mm(board)
+    nets = {p.net for f in board.footprints for p in f.pads}
+    return {n: ipc_width_mm(a, rise, thickness) for n, a in ratings.items() if n in nets}
+
+
 def drop_targets(board_path, opts, copper):
     """({net: {layer: mm}}, {net: mm}, [net]): drop_widths; each rail's need (rail_targets: its drop and heat width,
     without the widening toward its feed width) and each ground's (distribution.ground_needs: the heat width of the
@@ -740,6 +757,7 @@ def drop_targets(board_path, opts, copper):
     if not float(setting("width_drop", board_path, opts)) or board_path is None:
         return {}, {}, []
     from . import power_copper as PC
+    board = brief = None
     try:
         from haslam.board.kicad_file import load
         from haslam.circuit.brief import build
@@ -750,12 +768,14 @@ def drop_targets(board_path, opts, copper):
         brief = build(board)
         T = Terms(board, brief, knobs=Knobs(distribution=True, jit='off'))
         tn = rail_targets(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
-    except Exception as e:      # noqa: BLE001 - no plan: class widths, never a failed route
+    except Exception as e:      # noqa: BLE001 - retain independent declared loads
         _no_widths("the drop and heat width of the rails", e)
-        return {}, {}, []
+        if board is None:
+            return {}, {}, []
+        tn = {}
     try:
         from haslam.physics.distribution import ground_needs
-        gnd = {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") == "ground"}
+        gnd = {n for n, r in ((brief or {}).get("nets") or {}).items() if (r or {}).get("role") == "ground"}
         gn = ground_needs(board, gnd) if gnd else {}
     except Exception as e:      # noqa: BLE001 - no DC plan: grounds without a need
         _no_widths("the heat width of the grounds", e)
@@ -768,6 +788,12 @@ def drop_targets(board_path, opts, copper):
             # a ground's width is its need: the return current's heat width (no drop budget of its own here)
             need[n] = min(cap, nd)
             widths[n] = {l: need[n] for l in copper}
+    # Rated current is a sizing scenario, not an injection on each branch.
+    # Preserve stronger drop targets. Realized branch currents still need the
+    # post-route field check, including when a pad requires a neck.
+    for n, w in _rated_widths(board_path, board).items():
+        need[n] = max(need.get(n, 0.0), min(cap, w))
+        widths[n] = {l: max(widths.get(n, {}).get(l, 0.0), need[n]) for l in copper}
     return (widths, need,
             sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
 

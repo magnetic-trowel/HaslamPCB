@@ -147,6 +147,9 @@ if [ -n "${HASLAM_LAYOUT_FROZEN:-}" ] && [ "${HASLAM_LAYOUT_WARM:-1}" = 1 ]; the
     echo "[layout] kernel warm-up unavailable, using local compilation (see eval/placement-kernels.log)" >&2
   fi
 fi
+# Keep the same declared loads in every restart, power copper and the width
+# gate. The restart work directories contain the PCB but no design netlist.
+if [ -f "$NL" ]; then export HASLAM_POWER_NETLIST=$NL; if [ -n "$WI" ]; then export HASLAM_WIDTH_INJECTIONS=$WI; fi; fi
 stage place_route
 rc=0
 # --rank-score: attempts of equal KiCad rank go to the routed physics (worst rail mOhm, then the hot-loop quote);
@@ -178,10 +181,6 @@ fi
 # power nets to the board minimum (start_necked, FRICTION.md #59); on obd-solar this took VBAT's 0.127 mm length
 # from 179 to 104 mm with DRC unchanged. HASLAM_POWER_COPPER=0 skips it. The output keeps the board's stem so the
 # post-pass reads the same project rules.
-# the design's declared currents (netlist.json, width_injections.json beside the input) for this stage and the width gate
-# alike: the routed board has no netlist beside it, so power copper sized +3V3 at the DC plan's 0.072 A and left the switch
-# node alone, while the gate judged 0.5 A and 1 A (F7 audit, 2026-12-24)
-if [ -f "$NL" ]; then export HASLAM_POWER_NETLIST=$NL; if [ -n "$WI" ]; then export HASLAM_WIDTH_INJECTIONS=$WI; fi; fi
 stage power_copper
 if [ "${HASLAM_POWER_COPPER:-1}" = 1 ] && [ -f "$OUT" ]; then
   PC=$OUTD/work/power_copper; mkdir -p "$PC"
