@@ -889,10 +889,25 @@ def route_info(board, probes=True):
 
 def export_dsn(path, dsn, out, probes=True):
     board = _load(path)
+    # KiCad exports an arc as its endpoint chord. It can also join a fixed
+    # arc to an unlocked segment in one wire with a single lock state.
+    # Supply the original tracks for just those nets, before export.
+    curved = {t.GetNetname() for t in board.GetTracks() if t.GetClass() == "PCB_ARC"}
+    wiring = []
+    if curved:
+        for t in board.GetTracks():
+            if t.GetClass() == "PCB_VIA" or t.GetNetname() not in curved:
+                continue
+            wiring.append(dict(net=t.GetNetname(), layer=board.GetStandardLayerName(t.GetLayer()),
+                               width=_mm(t.GetWidth()), locked=bool(t.IsLocked()),
+                               start=_xy(t.GetStart()), end=_xy(t.GetEnd()),
+                               mid=_xy(t.GetMid()) if t.GetClass() == "PCB_ARC" else None))
     ok = pcbnew.ExportSpecctraDSN(board, dsn)
     if ok is not True:
         raise RuntimeError("ExportSpecctraDSN failed")
     info = route_info(board, probes=probes)
+    if wiring:
+        info["arc_wiring"] = wiring
     _write(out, dict(ok=True, path=path, dsn=dsn, **info))
     _status(dict(ok=True, pads=len(info["pads"])))
 

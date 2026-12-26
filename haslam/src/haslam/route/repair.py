@@ -847,7 +847,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
         cand = rdir / "cand.kicad_pcb"
         if rip or a["open"]:
             dsn_k = rdir / "kicad.dsn"
-            pcbnew_io.export_dsn(fixed_board, dsn_k, probes=False)
+            exported = pcbnew_io.export_dsn(fixed_board, dsn_k, probes=False)
             tree = specctra.read(dsn_k)
             from .bridge import plane_policy
             plan.plane_policy = plane_policy(opts, free_round_with_open=bool(a["open"]))
@@ -855,7 +855,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
             plan.outer_surcharge = opts.get("outer_surcharge")
             plan.pad_shapes = opts.get("pad_shapes") or "kicad"
             rec["planes"] = plan.plane_policy
-            translate.apply(tree, plan, info)
+            translate.apply(tree, plan, dict(info, arc_wiring=exported.get("arc_wiring")))
             translate.permute(tree, round_seed(opts.get("seed"), k))
             if use_split:
                 now = {u: r for u, r in copper.items() if u not in rip}   # the board as exported

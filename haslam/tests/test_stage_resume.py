@@ -126,3 +126,23 @@ def test_resume_preserves_specialist_locks_and_frees_ordinary_routes(tmp_path, m
     with pytest.raises(ValueError, match="locked specialist"):
         stages.finish(routed, output)
     assert output.read_bytes() == before
+
+
+def test_finish_temporarily_locks_native_arcs_only(tmp_path, monkeypatch):
+    from haslam.route import bridge
+
+    _, resume, stages = _case(tmp_path)
+    arc, track = writer.new_uuid(), writer.new_uuid()
+    writer.append_items(resume, resume, tracks=[
+        ("GND", "F.Cu", .3, (113., 103.), (115., 103.), arc, False, (114., 104.)),
+        ("GND", "F.Cu", .3, (115., 103.), (116., 103.), track, False)])
+
+    def bridge_route(src, dst, **kw):
+        assert {r["uuid"]: r["locked"] for r in writer.routing(src)} == {arc: True, track: False}
+        shutil.copy2(src, dst)
+        return {}
+
+    monkeypatch.setattr(bridge, "route", bridge_route)
+    routed = stages.route(stages.layout_from(resume), 1, seed=2, time_s=60., finish=True)
+    assert {r["uuid"]: r["locked"] for r in writer.routing(routed.board)} == {arc: False, track: False}
+    assert next(t for t in load(routed.board).tracks if t.uuid == arc).mid == (114., 104.)

@@ -1316,7 +1316,10 @@ class HaslamStages:
         t0 = clock_now()
         locked = self._path(it, "route_in") if _stage is None else self._path(it, f"route_in_s{_stage[1]}")
         keep = set(lay.crit) | self._input_locks() | self._stage_locks
-        W.edit(lay.board, locked, lock=sorted(keep) if finish else "all", drop_guards=True)
+        # SES has no faithful round trip for a curved track. Keep the native
+        # arc through this pass and release the temporary lock afterwards.
+        arcs = {r["uuid"] for r in W.routing(lay.board) if r["kind"] == "arc"} if finish else set()
+        W.edit(lay.board, locked, lock=sorted(keep | arcs) if finish else "all", drop_guards=True)
         guards = merge_guards([g for _, gs in sorted(lay.guards.items()) for g in gs])
         if guards:
             W.append_items(locked, locked, zones=guards)
