@@ -945,6 +945,25 @@ def _evolve(c, passing, args):
     return [p for p in passing if Path(p).resolve() not in ineligible] + extra, reports, nominees
 
 
+def archived_layouts(c, selected):
+    """Reopen finished, evaluated layouts only, never a pre-finish module trial."""
+    prior = c.status.get("physics") or {}
+    choices = prior.get("choices") or {}
+    if not c.gate_ok("physics") or not prior.get("seeds", {}).get(selected, {}).get("ok") or selected not in choices:
+        raise ValueError("select a passing layout from a current physics run")
+    paths = []
+    for name, row in choices.items():
+        run = Path(row["run"]).resolve()
+        if run.name != name or not run.is_relative_to(c.work.resolve()):
+            raise ValueError(f"invalid layout location for {name}")
+        if DI.digest(physics_inputs(c, run)) != row["digest"]:
+            raise ValueError(f"layout or evidence changed for {name}")
+        if not all(ok for ok, _ in _gates(run).values()):
+            raise ValueError(f"routed gates failed for {name}")
+        paths.append(str(run))
+    return paths, prior.get("evolution", {})
+
+
 def st_physics(c, a):
     """Evaluate every seed that passed DRC and width (not only the first) and keep the one with the best physics
     rank; the gate passes when that seed's evaluation is complete, has no hard violation and no untested hard term.
@@ -960,13 +979,22 @@ def st_physics(c, a):
     if not passing:
         return c.record("physics", False, "no passing seed")
     evolution, nominees = {}, set()
-    if not c.provisional:
+    selected = getattr(a, "select_layout", None)
+    gate_before = False
+    if selected:
+        try:
+            passing, evolution = archived_layouts(c, selected)
+        except (ValueError, OSError, KeyError) as exc:
+            print(f"Selection refused. {exc}")
+            return 2
+        gate_before = c.status["physics"].get("return_gate", False)
+    elif not c.provisional:
         try:
             passing, evolution, nominees = _evolve(c, passing, a)
         except (ValueError, OSError) as exc:
             return c.record("physics", False, f"specialist evolution: {exc}")
     seeds, stats, keys, scored_inputs = {}, {}, {}, {}
-    gate_rp = getattr(a, "return_gate", False)
+    gate_rp = getattr(a, "return_gate", False) or gate_before
     for b in passing:
         run = Path(b)
         now, own = (d / f"{c.slug}.haslam_intent.json" for d in (c.out, run))
@@ -974,11 +1002,12 @@ def st_physics(c, a):
             shutil.copyfile(now, own)
             print(f"  {run.name}: judged under the design's present intent, not the one it was routed with")
         before = physics_inputs(c, run, include_outputs=False)
-        st, err = _evaluate(c, run, refresh=a.fresh)
+        refresh = a.fresh or run.name == selected
+        st, err = _evaluate(c, run, refresh=refresh)
         if err:
             return c.record("physics", False, f"{run.name}: {err}")
         ok, why, key = physics_verdict(st)
-        rwhy = return_verdict(_return_path(c, run, refresh=a.fresh),
+        rwhy = return_verdict(_return_path(c, run, refresh=refresh),
                               edge_critical(run / f"{c.slug}.haslam_intent.json"))
         if physics_inputs(c, run, include_outputs=False) != before:
             return c.record("physics", False, f"{run.name}: host inputs changed during scoring")
@@ -1001,8 +1030,16 @@ def st_physics(c, a):
              for st in stats.values() if st.get("complete")}
     if len(plans)>1:
         return c.record("physics", False, "Different physics obligations across routed seeds", seeds=seeds)
-    # Explicit engineering intent always precedes the specialist tie-break.
-    pick = min(passing, key=lambda b: (keys[Path(b).name], Path(b).name not in nominees, Path(b).name))
+    if len(seeds) != len(passing) or any(physics_inputs(c, b) != scored_inputs[Path(b).name] for b in passing):
+        return c.record("physics", False, "duplicate layout ID or changed evidence during comparison")
+    if all("no operating model" in (s.get("capabilities") or {}).get("missing", []) for s in stats.values()):
+        return c.record("physics", False,
+                        "No operating model. Check the rail sources, supply and return paths and load currents "
+                        "in the circuit and intent. A current rating alone does not specify an operating load.",
+                        seeds=seeds, design_issue="no operating model", evolution=evolution)
+    # The caller may choose a measured trade-off. Every gate still applies.
+    pick = (next(b for b in passing if Path(b).name == selected) if selected else
+            min(passing, key=lambda b: (keys[Path(b).name], Path(b).name not in nominees, Path(b).name)))
     v = seeds[Path(pick).name]
     st = stats[Path(pick).name]
     tiers = st.get("tiers")
@@ -1020,6 +1057,8 @@ def st_physics(c, a):
                  "; route another seed (`layout`) and run `physics` again, or fix the design")
               + "".join(f"; WARN {w}" for w in tj))
     return c.record("physics", v["ok"], detail, physics_schema=PHYSICS_SCHEMA, best=str(pick),
+                    choices={Path(b).name: dict(run=str(b), digest=DI.digest(scored_inputs[Path(b).name]))
+                             for b in passing}, return_gate=gate_rp, selected=selected,
                     seeds=seeds, design_issue=same, tj_warnings=tj, evolution=evolution,
                     inputs=scored_inputs[Path(pick).name])
 
@@ -1274,7 +1313,7 @@ def run_design(c, a):
         return run_stage(c, args)
 
     for stage in c.stages:
-        if not c.gate_ok(stage) or (stage == "physics" and a.fresh):
+        if not c.gate_ok(stage) or (stage == "physics" and (a.fresh or a.select_layout)):
             if stage == "layout":
                 # Recheck finished seeds before paying for another route.
                 if _seed_runs(c):
@@ -1313,6 +1352,7 @@ def main(argv=None):
     ap.add_argument("--through", choices=STAGES, default="physics",
                     help="run: resume through this gate, stopping on failure (default physics)")
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--select-layout", help="revalidate a passing finished layout by ID from physics.choices")
     ap.add_argument("--time", type=int, default=0)
     ap.add_argument("--evolution-seconds", type=int, default=0,
                     help="physics: optional joint route budget per invocation (default local edits only)")
@@ -1335,6 +1375,9 @@ def main(argv=None):
                     help="run past unmet gates to explore later stages; results are marked provisional, never count "
                          "as passed, and fab refuses to run on them")
     a = ap.parse_args(argv)
+    if a.select_layout and (a.provisional or a.stage not in ("run", "physics") or
+                            (a.stage == "run" and STAGES.index(a.through) < STAGES.index("physics"))):
+        ap.error("--select-layout requires a non-provisional physics or run through at least physics")
     c = Ctx(a.design_dir)
     if a.stage == "run":
         if a.seed is not None or a.collect or a.provisional:

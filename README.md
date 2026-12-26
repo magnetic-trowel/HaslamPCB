@@ -121,6 +121,12 @@ seeds and evaluates the passing layouts. On success it prints the selected
 KiCad board and evidence directory. Inspect `eval/modules.json` for actual
 specialist use and `eval/status.json` for the electrical verdict.
 
+The pipeline's `status.json` records finished layouts under `physics.choices`
+and verdicts under `physics.seeds`. To choose another passing layout, use
+`python "$pipeline" path/to/design physics --select-layout s2` with its ID.
+HaslamPCB checks the archived inputs and reruns physics for that layout.
+Pre-finish module options still need host validation before selection.
+
 If a gate fails, inspect its log, address the cause and repeat the command.
 A size search can need several batches. Use `--attempts N` to change the batch
 size. Use `run --through preflight` for an early check or `run --through fab`

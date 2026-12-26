@@ -167,6 +167,36 @@ def test_a_stage_whose_inputs_moved_while_it_ran_does_not_pass(b):
     assert b.run("board") == 1 and "changed while the stage ran" in b.status["board"]["detail"]
 
 
+def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, monkeypatch):
+    b.route()
+    fresh = []
+
+    def evaluate(c, run, refresh=False):
+        if refresh:
+            fresh.append(run.name)
+        return dict(tiers=dict(hard=0, limit=0, cost=int(run.name[1:])), complete=True, terms=[]), None
+
+    monkeypatch.setattr(b.pl, "_evaluate", evaluate)
+    assert b.run("physics") == 0
+    assert b.run("physics", select_layout="../s2") == 2
+    assert b.run("physics", select_layout="s2") == 0
+    assert fresh == ["s2"]
+    assert Path(b.status["physics"]["best"]).name == "s2"
+    alternative = Path(b.status["physics"]["choices"]["s3"]["run"])
+    (alternative / "x.kicad_dru").write_text("changed")
+    assert b.run("physics", select_layout="s3") == 2
+    assert fresh == ["s2"]
+
+
+def test_no_operating_model_is_not_a_routing_retry(b, monkeypatch):
+    b.route()
+    monkeypatch.setattr(b.pl, "_evaluate", lambda *a, **k: (
+        dict(complete=False, capabilities=dict(missing=["no operating model"])), None))
+    assert b.run("physics") == 1
+    assert b.status["physics"]["design_issue"] == "no operating model"
+    assert "load currents" in b.status["physics"]["detail"]
+
+
 def test_later_stages_lapse_when_physics_picks_another_seed(b, monkeypatch):
     b.route()
     cost = {"s1": 1.0, "s2": 2.0, "s3": 3.0}
