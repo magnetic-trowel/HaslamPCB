@@ -814,6 +814,29 @@ def _feeder_widths(geom, widths):
     return widths if w is None else [w] + [v for v in widths if v != w]
 
 
+def _stage_branches(sp, fp, stage_nets, deadline):
+    """Find a single outstanding host terminal opposite a locked breakout.
+
+    Identify stage parts by their connections to held pours. Leave trees
+    with multiple outstanding terminals to the general router.
+    """
+    refs = {p.owner[0] for p in sp.pads if p.kind == "pad" and p.net in stage_nets}
+    nets = {t.net for t in sp.existing if t.kind == "track" and t.locked and t.net}
+    for net in sorted(nets - fp.keys()):
+        if passed(deadline):
+            break
+        groups = parts(sp, fp, net)
+        if len(groups) != 2:
+            continue
+        for branch, host in (groups, groups[::-1]):
+            if len(host) != 1 or host[0].kind != "pad":
+                continue
+            if (any(n.kind == "track" and n.item.locked for n in branch)
+                    and any(n.kind == "pad" and n.item.owner[0] in refs for n in branch)):
+                yield net, host[0].item
+                break
+
+
 def _stage_feeders(gr, sp, fp, pending, rep, deadline):
     """Spend remaining escape time on lone host terminals of held stage nets.
 
@@ -829,16 +852,18 @@ def _stage_feeders(gr, sp, fp, pending, rep, deadline):
         stats["pending"] -= 1
         if current != net:
             groups = parts(sp, fp, net)
-            planes = [g for g in groups if any(n.kind == "fill" for n in g)]
+            targets = [g for g in groups if any(n.kind == "fill" for n in g)] if net in fp else [
+                g for g in groups if any(n.kind == "track" and n.item.locked for n in g)]
             current = net
         part = next((g for g in groups if len(g) == 1 and g[0].item is pad), None)
-        if not part or not planes:
+        if not part or not targets:
             continue
-        gap = min(pad.geom.distance(n.copper) for g in planes for n in g)
-        win = _window(_anchors(part, 0), planes, max(max(ESCAPE_MARGINS), gap / 2))
+        gap = min(pad.geom.distance(n.copper) for g in targets for n in g)
+        win = _window(_anchors(part, 0), targets, max(max(ESCAPE_MARGINS), gap / 2))
         widths = _feeder_widths(pad.geom, widths_of(sp, net))
-        got = _try(gr, sp, net, part, planes, win, widths)
+        got = _try(gr, sp, net, part, targets, win, widths)
         stats["attempts"].append(dict(net=net, pad=pad.owner, gap_mm=gap, joined=got is not None,
+                                      target="pour" if net in fp else "breakout",
                                       widths_mm=sorted({it.width for it in got[1] if it.kind == "track"}) if got else []))
         if got is not None:
             current = None
@@ -923,6 +948,11 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
                 continue
             st[0] += 1
             rep["escaped"] += 1
+    if stage_nets:
+        for net, pad in _stage_branches(sp, fp, stage_nets, deadline):
+            rep["nets"][net] = [0, 1]
+            rep["failed"] += 1
+            pending.append((net, pad))
     if pending:
         _stage_feeders(gr, sp, fp, pending, rep, deadline)
     # unlocked: ordinary copper the router may move or rip where a signal needs the room (locked,

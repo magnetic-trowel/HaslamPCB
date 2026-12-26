@@ -91,6 +91,22 @@ def _track(a, b, w=0.4, net="N", layer="F.Cu"):
     return it
 
 
+def test_stage_branches_need_locked_breakout_one_remote_pad_and_stage_connection():
+    rail = _pad(0, 0, net="RAIL")
+    driver, remote = _pad(2, 0), _pad(12, 0)
+    rail.owner, driver.owner, remote.owner = ("A", "1"), ("A", "2"), ("B", "3")
+    track = _track((2, 0), (5, 0))
+    sp = _Sp([rail, driver, remote], [track])
+    assert list(LM._stage_branches(sp, {}, {"RAIL"}, None)) == [("N", remote)]
+    assert not list(LM._stage_branches(sp, {}, {"OTHER"}, None))
+    assert not list(LM._stage_branches(sp, {"N": {}}, {"RAIL"}, None))
+    track.locked = False
+    assert not list(LM._stage_branches(sp, {}, {"RAIL"}, None))
+    track.locked = True
+    sp.pads.append(_pad(5, 5))
+    assert not list(LM._stage_branches(sp, {}, {"RAIL"}, None))
+
+
 def _groups(ps):
     return sorted(sorted(n.item.uuid for n in p if n.kind != "fill") for p in ps)
 
