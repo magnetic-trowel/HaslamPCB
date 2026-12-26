@@ -176,6 +176,8 @@ class Ctx:
             best = st.get("best")
             lay = self.status.get("layout") or {}
             return dict(schema=PHYSICS_SCHEMA, evidence=physics_inputs(self, best) if best else None,
+                        **({"receipts": {k: DI.file_hash(Path(v["receipt"]))
+                                         for k, v in st["evolution"].items()}} if st.get("evolution") else {}),
                         intent=DI.file_hash(self.out / f"{self.slug}.haslam_intent.json"),
                         seeds={Path(r).name: seed(r) for r in lay.get("passing") or []},
                         verdict={n: DI.file_hash(Path(best) / n) for n in ("eval/excite.json", "eval/status.json")}
@@ -912,7 +914,9 @@ def _evolve(c, passing, args):
             continue
         baseline = physics_inputs(c, run)
         root, log, rc, msg = _run_population(c, run, count, seconds)
-        result = _load_json(root / "delivery.json")
+        receipt = root / "delivery.json"
+        receipt_hash = digest(receipt) if receipt.is_file() else None
+        result = _load_json(receipt)
         if rc or not result or not result.get("assurance"):
             raise ValueError(f"{run.name}: missing specialist certification ({log}) {tail_text(msg)}")
         if Path(result["runs"]["incumbent"]) != run.resolve():
@@ -942,12 +946,38 @@ def _evolve(c, passing, args):
                 if not all(ok for ok, _ in _gates(candidate).values()):
                     raise ValueError(f"failed gates after delivery {folder}")
                 extra.append(str(candidate))
-        reports[run.name] = dict(receipt=str(root / "delivery.json"), front=result["front"],
+        reports[run.name] = dict(receipt=str(receipt), receipt_sha256=receipt_hash, front=result["front"],
                                  interface_failures=failures, preference=preference,
                                  representative=result["representative"], rejected=result["rejected"])
         print(f"  {run.name}: specialist certified {len(result['runs'])} candidates, "
               f"{len(result['rejected'])} rejected ({root / 'delivery.json'})")
     return [p for p in passing if Path(p).resolve() not in ineligible] + extra, reports, nominees
+
+
+def specialist_evidence(reports):
+    """Map local search tags to finished host IDs without pricing or filtering the alternatives."""
+    summaries = {}
+    for report in reports.values():
+        data = Path(report["receipt"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != report.get("receipt_sha256"):
+            raise ValueError("changed specialist receipt")
+        result = json.loads(data)
+        members = result["assurance"].get("members", {})
+        for tag, folder in result["runs"].items():
+            if tag in report["interface_failures"]:
+                continue
+            proof = members.get(tag, {})
+            name = Path(folder).name
+            if name in summaries:
+                raise ValueError("duplicate specialist layout ID")
+            summaries[name] = dict(
+                tag=tag, frontier=tag in report["front"], preferred=tag == report["preference"]["tag"],
+                unstable=proof.get("unstable"), holdout_escapes=proof.get("holdout_escapes"),
+                phase_escapes=proof.get("phase_escapes"), verification_levels=proof.get("verification_levels"),
+                convergence=proof.get("converter_convergence"),
+                assumptions={key: sorted(fields) for key, fields in proof.get("missing_evidence", {}).items()},
+                profiles=proof.get("battery", []))
+    return summaries
 
 
 def archived_layouts(c, selected):
@@ -1042,10 +1072,19 @@ def st_physics(c, a):
                         "No operating model. Check the rail sources, supply and return paths and load currents "
                         "in the circuit and intent. A current rating alone does not specify an operating load.",
                         seeds=seeds, design_issue="no operating model", evolution=evolution)
+    try:
+        summaries = specialist_evidence(evolution)
+    except (ValueError, OSError) as exc:
+        return c.record("physics", False, f"specialist evidence: {exc}")
+    for name, evidence in summaries.items():
+        seeds[name]["specialist"] = evidence
     # The caller may choose a measured trade-off. Every gate still applies.
     pick = (next(b for b in passing if Path(b).name == selected) if selected else
             min(passing, key=lambda b: (keys[Path(b).name], Path(b).name not in nominees, Path(b).name)))
     v = seeds[Path(pick).name]
+    if v.get("specialist", {}).get("unstable"):
+        print(f"  WARN {Path(pick).name}: unresolved mesh sensitivity. See physics.seeds for affected "
+              "axes and alternatives. The host score does not establish converter superiority.")
     st = stats[Path(pick).name]
     tiers = st.get("tiers")
     n_ok = sum(s["ok"] for s in seeds.values())

@@ -127,6 +127,14 @@ and verdicts under `physics.seeds`. To choose another passing layout, use
 HaslamPCB checks the archived inputs and reruns physics for that layout.
 Pre-finish module options still need host validation before selection.
 
+For a converter, inspect `physics.seeds.<id>.specialist` before recommending a
+layout. It reports the local frontier, mesh sensitivity, assumptions and any
+battery energy profiles with their model boundaries. The host score ranks
+the whole board and can favor a different layout from the specialist's
+preference. When `unstable` is true, check `holdout_escapes` and `phase_escapes`
+before claiming an improvement. The full evidence is in the corresponding
+`physics.evolution` receipt. Changing a receipt invalidates the physics gate.
+
 If a gate fails, inspect its log, address the cause and repeat the command.
 A size search can need several batches. Use `--attempts N` to change the batch
 size. Use `run --through preflight` for an early check or `run --through fab`

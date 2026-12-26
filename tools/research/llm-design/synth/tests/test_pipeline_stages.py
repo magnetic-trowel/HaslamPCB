@@ -223,6 +223,9 @@ def test_population_gate_preserves_parent_and_requires_certified_copper(tmp_path
         if args.evolution_rounds==3:
             receipt["front"].append("incumbent")
             receipt["preference"]=dict(tag="incumbent",reason="unresolved numerical sensitivity")
+            receipt["assurance"]["members"]={"final-p0": dict(unstable=True, holdout_escapes=["drop.rail"],
+                missing_evidence={"heat:U1":{"R_on_ohm":["ohm","prior"]}},
+                battery=[{"cell":"U1","profile_energy":{"mean_loss_W":0.002}}])}
         if args.evolution_rounds==2:
             receipt["interface_failures"]={"incumbent":["0.14"]}
             receipt["assurance"]["members"]={"incumbent":{"interface_failures":["0.14"]}}
@@ -237,6 +240,16 @@ def test_population_gate_preserves_parent_and_requires_certified_copper(tmp_path
     args.evolution_rounds=3
     runs,reports,preferred=P._evolve(c,[str(parent)],args)
     assert len(runs)==2 and preferred=={"s2"}
+    summaries=P.specialist_evidence(reports)
+    assert summaries["s2"]["preferred"]
+    child=summaries["s2-p0"]
+    assert child["unstable"] and child["frontier"] and not child["preferred"]
+    assert child["holdout_escapes"]==["drop.rail"]
+    assert child["assumptions"]=={"heat:U1":["R_on_ohm"]}
+    assert child["profiles"][0]["profile_energy"]["mean_loss_W"]==0.002
+    Path(reports["s2"]["receipt"]).write_text("{}")
+    with pytest.raises(ValueError, match="changed specialist receipt"):
+        P.specialist_evidence(reports)
     args.evolution_rounds=2
     runs,reports,preferred=P._evolve(c,[str(parent)],args)
     assert [Path(path).name for path in runs]==["s2-p0"]
@@ -257,7 +270,12 @@ def test_physics_choice_and_changed_delivery_evidence(tmp_path, monkeypatch):
     for stage in ctx.stages[:ctx.stages.index("layout")]:
         ctx.record(stage, True, "fixture")
     ctx.record("layout", True, "fixture", passing=[str(parent)])
-    monkeypatch.setattr(P,"_evolve",lambda *args:([str(parent),str(child)],{"s1":{"front":["p0"]}},{child.name}))
+    receipt=tmp_path/"delivery.json"
+    original=json.dumps(dict(runs={"incumbent":str(parent),"p0":str(child)},assurance={"members":{}}))
+    receipt.write_text(original)
+    report=dict(front=["p0"],receipt=str(receipt),receipt_sha256=P.digest(receipt),
+                interface_failures={},preference={"tag":"p0"})
+    monkeypatch.setattr(P,"_evolve",lambda *args:([str(parent),str(child)],{"s1":report},{child.name}))
     monkeypatch.setattr(P,"_return_path",lambda *args,**kw:None)
     scores={parent:1,child:1}
     def evaluate(c,run,refresh):
@@ -265,6 +283,9 @@ def test_physics_choice_and_changed_delivery_evidence(tmp_path, monkeypatch):
     monkeypatch.setattr(P,"_evaluate",evaluate)
     args=argparse.Namespace(fresh=False)
     assert P.st_physics(ctx,args)==0 and ctx.status["physics"]["best"]==str(child)
+    receipt.write_text("{}")
+    assert not ctx.gate_ok("physics")
+    receipt.write_text(original)
     assert ctx.gate_ok("physics")
     ctx.record("warnings",True,"ok",inputs=P.physics_inputs(ctx,child))
     assert ctx.gate_ok("warnings")
