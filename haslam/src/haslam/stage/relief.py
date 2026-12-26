@@ -145,7 +145,7 @@ def _areas(source, candidate, targets):
 
 def connect_host(board_path, bare, module, introduced):
     """Keep zone priorities and try to restore the affected pads' missing spokes."""
-    from haslam import proc
+    from haslam import budget, proc
     from haslam.route import drc, thermal_close as thermal
     from . import dispatch, legal
 
@@ -160,7 +160,12 @@ def connect_host(board_path, bare, module, introduced):
             result["trials"].append(row)
             if len(result["trials"]) == 1:
                 reference = drc.run(str(bare), wd / "reference.json", cache=False)
-                before = drc.run(str(source), wd / "before.json", cache=False)
+                # Work-mode KiCad checks canonicalize track order in place.
+                # Keep the live placement untouched until publication.
+                base = drc.stage_board(source, source, wd / "base")
+                before = drc.run(base, wd / "before.json", cache=False)
+            if budget.work_mode():
+                drc.canonical_copper_order(path)
             proposed = dispatch.digest(path)
             after = drc.run(path, wd / (phase + ".json"), cache=False)
             check = legal.compare(after, reference)
@@ -168,6 +173,7 @@ def connect_host(board_path, bare, module, introduced):
             if (not check["ok"] or check["thermal_delta"]["introduced"]
                     or check["thermal_delta"]["unidentified_after"]
                     or not legal.compare(after, before)["ok"]
+                    or thermal.open_counts(after) != thermal.open_counts(before)
                     or not thermal._hazards(after) <= thermal._hazards(before)):
                 continue
             if thermal.lost_core(zones, thermal.pcbnew_io.zone_fills(path)["zones"]):

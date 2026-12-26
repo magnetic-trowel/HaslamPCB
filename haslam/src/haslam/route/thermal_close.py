@@ -102,7 +102,22 @@ def _offsets(cop, fill, width, gap, web):
                     yield dict(a=a, b=b)
 
 
-def _spokes(report, info, fills, board, plan, sp, listing, stop, *, offset=False):
+def _parallel_spoke(pad, fill, a, b, width):
+    """A second pad-to-pour contact must land on the already connected island.
+
+    The zone defines the spoke width. A connection to a separate island or
+    an unconnected pad would be a new feed and needs the rail's full width.
+    """
+    if not pad.covers(sh.Point(a).buffer(width / 2)):
+        return False
+    end = sh.Point(b)
+    copper = sh.LineString([a, b]).buffer(width / 2)
+    touched = [p for p in sh.get_parts(fill) if p.intersects(copper)]
+    return (len(touched) == 1 and touched[0].contains(end)
+            and touched[0].intersection(pad).area > 0)
+
+
+def _spokes(report, info, fills, board, plan, sp, listing, stop, *, offset=False, held=False):
     rough = None if offset else repair._Space({t["uuid"]: t for t in listing}, info, plan)
     tracks = []
     for pad, zone, layer, cop, description in _thermal(report, info, fills):
@@ -115,9 +130,12 @@ def _spokes(report, info, fills, board, plan, sp, listing, stop, *, offset=False
         width, gap, web = _zone_rules(zone, layer, cop, info)
         gap = pad.get("thermal_gap") or gap
         width = pad.get("spoke_width") or width
-        if not _permitted(width, sp.width_limits(net, layer), plan.current_nets.get(net), web, sp.opts, net):
+        need = plan.current_nets.get(net)
+        parallel = held and int(match[2]) > 0 and need and width and width < need
+        if not _permitted(width, sp.width_limits(net, layer), None if parallel else need, web, sp.opts, net):
             continue
         fill = sh.union_all([C._poly(rs) for rs in zone["layers"][layer]])
+        islands = fill
         existing = sh.union_all([fill] + [sh.LineString([t.start, t.end]).buffer(t.width/2)
                                          for t in board.tracks if t.layer == layer and t.net == net and not t.mid])
         if offset:
@@ -146,6 +164,8 @@ def _spokes(report, info, fills, board, plan, sp, listing, stop, *, offset=False
         for _, _, a, b in sorted(ranked):
             if stop():
                 return tracks
+            if parallel and not _parallel_spoke(cop, islands, a, b, width):
+                continue
             if sp.track_violations(net, layer, width, a, b, first=True):
                 continue
             sp.add_track(net, layer, width, tuple(a), tuple(b))
@@ -314,7 +334,7 @@ def held_spokes(source, wd, introduced):
         space = critical_space.Space(board, info, plan=plan, opts=opts)
         with W.seeded_uuids(W.uuid_seed("held_spokes", phase, source.read_bytes())):
             tracks = _spokes(report, info, zones, board, plan, space, listing,
-                             lambda: False, offset=phase == "offsets")
+                             lambda: False, offset=phase == "offsets", held=True)
         if not tracks:
             continue
         path = drc.stage_board(source, source, wd / phase)

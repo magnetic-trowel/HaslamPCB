@@ -28,7 +28,7 @@ def test_pre_route_spokes_keep_existing_opens_but_never_trade_failures(tmp_path,
     def report(path, *args, **kwargs):
         assert kwargs["cache"] is False and source.read_text() == "source"
         issues = [error("prior")]
-        if Path(path) == source:
+        if Path(path).read_text() == "source":
             issues.append(error("new"))
         if Path(path) == trial:
             if fault == "timeout":

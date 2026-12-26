@@ -17,6 +17,38 @@ def report(*violations):
     return dict(violations=list(violations), unconnected_items=[])
 
 
+def test_second_thermal_contact_cannot_become_a_narrow_feed():
+    pad = sh.box(-.5, -.5, .5, .5)
+    pour = sh.box(-1, .4, 2, 2).union(sh.box(1, -1, 2, 1))
+    assert tc._parallel_spoke(pad, pour, (0, 0), (1.5, 0), .5)
+    # No pre-existing contact, point-only contact, or an additional island.
+    assert not tc._parallel_spoke(pad, sh.box(1, -1, 2, 1), (0, 0), (1.5, 0), .5)
+    assert not tc._parallel_spoke(pad, sh.box(.5, 0, 2, 1), (0, 0), (1.5, .1), .5)
+    assert not tc._parallel_spoke(pad, pour.union(sh.box(.6, -.1, .7, .1)), (0, 0), (1.5, 0), .5)
+    assert not tc._parallel_spoke(pad, pour, (.49, 0), (1.5, 0), .5)
+
+
+def test_held_relief_uses_zone_width_only_for_a_verified_second_contact(monkeypatch):
+    pad = sh.box(-.5, -.5, .5, .5)
+    pour = sh.box(-1, .4, 2, 2).union(sh.box(1, -1, 2, 1))
+    zone = dict(net="G", layers={"F.Cu": [[list(pour.exterior.coords)]]})
+    monkeypatch.setattr(tc, "_zone_rules", lambda *args: (.5, .5, .25))
+    monkeypatch.setattr(tc.repair, "_Space", lambda *args: None)
+    monkeypatch.setattr(tc.repair, "spoke_tracks", lambda *args, **kw: [dict(a=(0, 0), b=(1.5, 0))])
+    sp = NS(opts={}, width_limits=lambda *args: (.15, 2., None),
+            track_violations=lambda *args, **kw: [], add_track=lambda *args: None)
+    def propose(count, held=True):
+        desc = f"thermal relief incomplete (layer F.Cu; zone min spoke count 2; actual {count})"
+        monkeypatch.setattr(tc, "_thermal", lambda *args: [({}, zone, "F.Cu", pad, desc)])
+        return tc._spokes(report(), {}, [], NS(tracks=[]), NS(current_nets={"G": 2.}),
+                          sp, [], lambda: False, held=held)
+    assert not propose(0)
+    assert not propose(1, held=False)
+    assert propose(1)[0][2] == .5
+    sp.opts = {"width_min_mm": {"G": .6}}
+    assert not propose(1)
+
+
 def test_no_new_warning_or_shifted_hazard():
     original = report(fault("a"), fault("b"))
     assert tc._improved(original, report(fault("b")))
