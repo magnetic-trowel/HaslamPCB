@@ -551,14 +551,19 @@ def st_layout(c, a):
     best = passing[0] if passing else None          # the physics stage evaluates every passing seed and picks
     ok = len(runs) >= SEEDS and best is not None
     hint = shrink_hint(extent(best / f"{c.slug}.kicad_pcb")) if best else None
-    if hint:
+    pending = (getattr(a, "batch_layout", False) and len(runs) < SEEDS
+               and (a.collect or run in runs))
+    if pending:
+        print(f"layout in progress ({len(runs)}/{SEEDS} seeds evaluated, {len(passing)} passing)")
+    elif hint:
         print(f"  {hint}")
     return c.record("layout", ok, f"{len(runs)}/{SEEDS} seeds, {len(passing)} passing DRC, width and edge parts"
                     + (f"; {len(old)} routed from other inputs not counted ({', '.join(old)})" if old else "")
                     + (f"; not counted, still running or stopped: {', '.join(unfinished)}" if unfinished else "")
                     + ("" if len(runs) >= SEEDS else f": run `layout` {SEEDS - len(runs)} more time(s)")
                     + (f"; {hint}" if hint else ""),
-                    seeds=res, best=str(best) if best else None, passing=[str(r) for r in passing], shrink_hint=hint)
+                    quiet=pending, seeds=res, best=str(best) if best else None,
+                    passing=[str(r) for r in passing], shrink_hint=hint)
 
 
 EXTENT = r'''
@@ -1317,13 +1322,13 @@ def run_design(c, a):
             if stage == "layout":
                 # Recheck finished seeds before paying for another route.
                 if _seed_runs(c):
-                    invoke(stage, collect=True)
+                    invoke(stage, collect=True, batch_layout=True)
                 needed = max(1, SEEDS - len(_current_runs(c)[0]))
                 for _ in range(needed):
                     if c.gate_ok(stage):
                         break
                     seed = _next_seed(c)
-                    if invoke(stage, seed=seed) and c.work / "layout" / f"s{seed}" not in _seed_runs(c):
+                    if invoke(stage, seed=seed, batch_layout=True) and c.work / "layout" / f"s{seed}" not in _seed_runs(c):
                         return 1
             elif invoke(stage):
                 return 1

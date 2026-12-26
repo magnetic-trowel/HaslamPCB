@@ -151,6 +151,18 @@ def test_edits_that_change_no_copper_keep_the_seeds(b):
         (Path(b.status["layout"]["best"]) / "eval/width.json").read_text())["of"])
 
 
+def test_run_reports_partial_seed_count_without_claiming_failure_or_passing_gate(b, capsys):
+    b.route(0)
+    capsys.readouterr()
+    assert b.run("layout", seed=1, batch_layout=True) == 1
+    assert b.ok("layout") == [False]
+    out = capsys.readouterr().out
+    assert "1/3 seeds evaluated" in out and "layout: FAIL" not in out
+    assert b.run("layout", seed=2, batch_layout=True) == 1
+    assert b.run("layout", seed=3, batch_layout=True) == 0
+    assert "layout: PASS" in capsys.readouterr().out
+
+
 def test_new_routing_currents_require_new_seeds(b):
     b.route()
     seed = Path(b.status["layout"]["best"])
