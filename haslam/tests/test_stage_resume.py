@@ -113,3 +113,16 @@ def test_resume_preserves_specialist_locks_and_frees_ordinary_routes(tmp_path, m
     for path in (routed.board, output):
         locks = {r["uuid"]: r["locked"] for r in writer.routing(path)}
         assert locks == {track: True, via: True, ordinary: False}
+
+    from haslam.joint.feedback import Window
+    from haslam.joint.ripup import plan_ripup
+
+    window = Window(rect=(100., 100., 125., 110.), parts=())
+    plan = plan_ripup(load(routed.board), window, set(), {}, {}, also={track, via},
+                      fixed=stages._stage_locks)
+    assert plan.remove == [ordinary]
+    before = output.read_bytes()
+    writer.edit(routed.board, routed.board, remove=[track])
+    with pytest.raises(ValueError, match="locked specialist"):
+        stages.finish(routed, output)
+    assert output.read_bytes() == before

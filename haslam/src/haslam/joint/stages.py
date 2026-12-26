@@ -1153,7 +1153,8 @@ class HaslamStages:
             plan = constraints.plan(info, board, dict(severities=sev))
             fills = pcbnew_io.zone_fills(board)["zones"]
             cand = d / "cand.kicad_pcb"
-            r = lastmile.close(board, info, plan, fills, cand, nets=sorted(nets), sev=sev, fixed=set(crit),
+            r = lastmile.close(board, info, plan, fills, cand, nets=sorted(nets), sev=sev,
+                               fixed=set(crit) | self._stage_locks | self._input_locks(),
                                log=lambda m: None, deadline=deadline)
         except Exception as e:  # noqa: BLE001 - the routed window stands
             return dict(error=f"{type(e).__name__}: {e}", seconds=round(clock_now() - t0, 1))
@@ -1267,7 +1268,8 @@ class HaslamStages:
         d.mkdir(parents=True, exist_ok=True)
         keep = {r["uuid"] for r in W.routing(self.input)}
         inp = d / "placed.kicad_pcb"
-        held = self._input_locks()
+        held = self._input_locks() | self._stage_locks
+        keep.update(held)
         cur = W.routing(lay.board)
         W.edit(lay.board, inp, remove=[r["uuid"] for r in cur if r["uuid"] not in keep],
                unlock=[r["uuid"] for r in cur if r["locked"] and r["uuid"] not in held] if held else "all",
@@ -1313,7 +1315,8 @@ class HaslamStages:
             return self._stage_route(lay, seed, time_s)      # opt-in (M3): held power stages
         t0 = clock_now()
         locked = self._path(it, "route_in") if _stage is None else self._path(it, f"route_in_s{_stage[1]}")
-        W.edit(lay.board, locked, lock=sorted(lay.crit) if finish else "all", drop_guards=True)
+        keep = set(lay.crit) | self._input_locks() | self._stage_locks
+        W.edit(lay.board, locked, lock=sorted(keep) if finish else "all", drop_guards=True)
         guards = merge_guards([g for _, gs in sorted(lay.guards.items()) for g in gs])
         if guards:
             W.append_items(locked, locked, zones=guards)
@@ -1359,7 +1362,6 @@ class HaslamStages:
         out = self._path(it, "routed") if _stage is None else self._path(it, f"routed_s{_stage[1]}")
         src = raw if raw.exists() else locked
         allr = W.routing(src)
-        keep = set(lay.crit) | self._input_locks() | self._stage_locks
         W.edit(src, out, unlock=[r["uuid"] for r in allr if r["locked"] and r["uuid"] not in keep],
                drop_guards=True)
         _project(self.input, out)
@@ -1610,6 +1612,7 @@ class HaslamStages:
         rip_win = _cover_moves(board, window, res.poses)
         new_area = _new_area(board, res.poses)
         plan = plan_ripup(board, rip_win, set(res.poses), lay.owners, self.module_parts,
+                          fixed=self._stage_locks | self._input_locks(),
                           big_pads=int(o.get("big_pads", 20)), max_cross=int(o.get("max_cross", 4)),
                           also={u for sp in window.spots if sp.kind == "error" for u in sp.uuids},
                           supply_nets={n for n, d in ((self.brief or {}).get("nets") or {}).items()
@@ -1699,6 +1702,11 @@ class HaslamStages:
             if keep != self._resume_zones.keys():
                 raise ValueError("route lost resumed specialist copper")
             carry_pc_zones(lay.board, part, resumed=keep)
+        if self._stage_locks:
+            retained = {item["uuid"] for item in W.routing(part) if item["locked"]}
+            missing = self._stage_locks - retained
+            if missing:
+                raise ValueError(f"route lost {len(missing)} locked specialist routing items")
         os.replace(part, output)
         out = dict(moved=len(moved), output=str(output))
         if self._stage_mods:
