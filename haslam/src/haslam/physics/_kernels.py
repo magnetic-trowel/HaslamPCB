@@ -859,10 +859,12 @@ def ind_one(PA, ca, za, PV, cv, zv, h, kind, k1, r0, r1, gt3, gw3, gt6, gw6, sp,
 
 
 @jit
-def cap_one(XA, YA, AA, CA, XV, YV, AV, CV, hh, er, kind, k1, k2, r0, r1):
+def cap_one(XA, YA, AA, CA, XV, YV, AV, CV, hh, er, kind, k1, k2, k3, r0, r1):
     """Capacitive coupling of one target (patch strengths precomputed at hh):
     kind 0, a victim: 1e3 k1 Cm / (Cm + C_self(victim copper) + 5 pF + k2), the charge
-    division of the aggressor's swing k1 (V) into the victim (k2 = t_sw / Z_v, pF), mV;
+    division of the aggressor's swing k1 (V) into the victim (k2 = t_sw / Z_v plus the capacitors on its net, pF),
+    mV; k3 > 0 (2 pi f_rx Z_v, 1/pF): times 1 - exp(-k3 (Cm + C + k2)), what of a spike lasting t_sw + Z_v C passes
+    the victim pin's single pole at f_rx (haslam.em.cprice.rx_gain);
     kind 1, a cable connector: k1 Cm times the window of the gap between the extents."""
     if k1 == 0.0:
         return 0.0
@@ -879,7 +881,9 @@ def cap_one(XA, YA, AA, CA, XV, YV, AV, CV, hh, er, kind, k1, k2, r0, r1):
         for v in range(AV.shape[0]):
             at += AV[v]
         cv = cself(at, hh, er) + 5.0
-        return 1e3 * k1 * cm / (cm + cv + k2)
+        d = cm + cv + k2
+        v = 1e3 * k1 * cm / d
+        return -v * math.expm1(-k3 * d) if k3 > 0.0 else v
     return k1 * w * cm
 
 
@@ -948,7 +952,7 @@ def eng_eval(X, Y, C, S, G, LT_i, LT_xy, L_meta, L_f, NT_i, NT_xya, N_meta, N_w,
     """Coupling sub-terms of the selected pairs at the current poses (one call per delta):
     inductive pairs Lp[p] = (aggressor loop, target loop, kind) with coefficient Lk[p]
     (ind_one), capacitive pairs Cp[p] = (aggressor node, target node, kind) with Ck[p] =
-    (k1, k2) (cap_one). Shapes are laid out once (L_meta: offset, count; L_f: closed, z
+    (k1, k2, k3) (cap_one). Shapes are laid out once (L_meta: offset, count; L_f: closed, z
     extra; N_meta: terminal offset, count, patch offset; N_w: hop width) and evaluated from
     the pose arrays at most once per call (stamp): loop centroid and plane height in Lc,
     node centroid, plane height and the height its strengths PC were computed at in Nc."""
@@ -1003,7 +1007,7 @@ def eng_eval(X, Y, C, S, G, LT_i, LT_xy, L_meta, L_f, NT_i, NT_xya, N_meta, N_w,
         nt_ = N_meta[t, 3]
         out_c[q] = cap_one(PX[oa:oa + na_], PY[oa:oa + na_], PA[oa:oa + na_], PC[oa:oa + na_],
                            PX[ot:ot + nt_], PY[ot:ot + nt_], PA[ot:ot + nt_], PC[ot:ot + nt_], hh, er, Cp[p, 2],
-                           Ck[p, 0], Ck[p, 1], r0, r1)
+                           Ck[p, 0], Ck[p, 1], Ck[p, 2], r0, r1)
 
 
 @jit

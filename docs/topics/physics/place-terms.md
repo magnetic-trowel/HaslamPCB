@@ -18,7 +18,7 @@ with β = 4, u_sat = 10 and c_s = confidence × calibrated ownership; φ is C¹.
 | (a) commutation | loop L (nH), owned input caps in parallel | overshoot: L_max = σ²/(2C_oss ln(1/a′)), σ = t_sw/2.563, a = (0.85V_abs − V_in)/V_in |
 | (a′) power path | loop L (nH) C_in → pass elements → C_out | load step: L ≤ 5%·V·100 ns/I, ≤ 50 nH |
 | (b) decap | loop L (nH) per power-pin cluster or capacitor | n_IC·Z_t/(2π·100 MHz) per pin, held to [L_c, 2L_c]; stability and module caps max(10 nH, L_c) |
-| (c) coupling | noise (mV) = 1e3·M·dI/dt + ΔV·C_m/(C_m + C_v + t_sw/Z_v) | feedback 10, sense 1, analog 1 mV |
+| (c) coupling | noise (mV) = 1e3·M·dI/dt + ΔV·C_m/(C_m + C_v + t_sw/Z_v), each through the victim pin's pole ([victim-pickup §5](victim-pickup.md)) | the pin's receiver budget (a loop 1 % of its reference, an analog input 1 mV); without an IC pin feedback 10, sense 1, analog 1 mV |
 | (d) crystal | pulling (ppm) = S·C′·ℓ/4, S = C1/(2(C0 + C_L)²); C_L 12.5 / 12 pF (32 kHz / MHz), or the board's (`HASLAM_CRYSTAL_CL=board`, [A/B undecided](../../research/physics/component-priors.md#crystal-load-capacitance)) | 5 ppm |
 | (e) thermal | rise above the board mean (K) | sources 20 K; victims by class |
 | (f) world | cable CM (µA); ESD surge path (nH); feed loss (dB) | 3.7 µA peak amplitude (the evaluator's line at 100 MHz, 2.6 µA as a receiver reads it); 5.3 nH; 0.5 dB |

@@ -5275,7 +5275,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - rebase vs refresh: [research/routing/freerouting-rc10-vs-fork-2611](research/routing/freerouting-rc10-vs-fork-2611.md) (did not work, 2026-11)
 - receding image: [physics/lens-vp#3-derivations](topics/physics/lens-vp.md#3-derivations); [physics/lens-ls#10-what-each-conductor-is-doing-across-scales](topics/physics/lens-ls.md#10-what-each-conductor-is-doing-across-scales); [ideas/physics-first/lens-ls](ideas/physics-first/lens-ls.md)
 - receiver: [physics/victim-pickup#2-receiver-classes](topics/physics/victim-pickup.md#2-receiver-classes)
-- receivers: [physics/victim-pickup#1-the-criterion](topics/physics/victim-pickup.md#1-the-criterion); [code excite/receivers.py](../haslam/src/haslam/excite/receivers.py) What a victim pin responds to: the pickup criterion by the pin's physics ...
+- receivers: [physics/victim-pickup#1-the-criterion](topics/physics/victim-pickup.md#1-the-criterion); [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code excite/receivers.py](../haslam/src/haslam/excite/receivers.py) What a victim pin responds to: the pickup criterion by the pin's physics ...
 - Recentive v. Fox: [landscape/patents-watchlist#granted-and-pending-us-patents](topics/landscape/patents-watchlist.md#granted-and-pending-us-patents)
 - --recheck: [architecture/hazards#the-recheck-haslamsrchaslamboard_hazardspy](topics/architecture/hazards.md#the-recheck-haslamsrchaslamboard_hazardspy)
 - recipe: [llm/function-to-recipe-mapping#recipe--recognizer--constraints--checks](topics/llm/function-to-recipe-mapping.md#recipe--recognizer--constraints--checks)
@@ -6999,10 +6999,10 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - via_to_plane: [architecture/constraint-ir#ir-sketch](topics/architecture/constraint-ir.md#ir-sketch)
 - vias: [STATE#switches-power_copper](STATE.md#switches-power_copper); [placement/benchmarks-and-metrics#methods-and-results](topics/placement/benchmarks-and-metrics.md#methods-and-results); [code elastic/grounds/vias.py](../haslam/src/haslam/elastic/grounds/vias.py) Part-attached ground vias (SPEC `vias(=auto|all|plane)`): one mechanism, io.add_ground_slots
 - vibration mode: [physics/hv-and-manufacturing-physics](topics/physics/hv-and-manufacturing-physics.md)
-- victim: [physics/victim-pickup#1-the-criterion](topics/physics/victim-pickup.md#1-the-criterion)
+- victim: [physics/victim-pickup#5-the-placer-reads-the-same-receivers](topics/physics/victim-pickup.md#5-the-placer-reads-the-same-receivers)
 - victim pin class: [physics/victim-pickup](topics/physics/victim-pickup.md)
 - victim_rc: [research/math-audit-2612#confirmed-bugs-in-code](research/math-audit-2612.md#confirmed-bugs-in-code) (2026-12)
-- victims: [STATE#switches-taut](STATE.md#switches-taut)
+- victims: [STATE#switches-taut](STATE.md#switches-taut); [physics/victim-pickup#5-the-placer-reads-the-same-receivers](topics/physics/victim-pickup.md#5-the-placer-reads-the-same-receivers); [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code physics/victims.py](../haslam/src/haslam/physics/victims.py) What a victim pin responds to, for the placer's coupling term (docs/topics/physics/victim-pickup.md). The ...
 - vik-pmw3360: [research/placement/anchor-tight-parts#ab-loop-legal-ab-2026-11-10](research/placement/anchor-tight-parts.md#ab-loop-legal-ab-2026-11-10) (worked, 2026-11)
 - violation type keys: [kicad/drc-report-and-repair-loop](topics/kicad/drc-report-and-repair-loop.md)
 - vision: [ideas/inventory-llm-data-ux#datasheet-and-app-note-extraction](ideas/inventory-llm-data-ux.md#datasheet-and-app-note-extraction)
