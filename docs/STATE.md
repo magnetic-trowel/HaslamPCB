@@ -7,7 +7,7 @@ Keys: state at HEAD, current state, default flow, what is on by default, main sw
 
 | What | Value | Where |
 |---|---|---|
-| Task spec | task spec 12: every task starts from the circuit and the outline: the copper … | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
+| Task spec | task spec 13: the input's pads carry the schematic's pin types and names | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
 | Score version | score v18: two kinds of input errors 16 missed are inherited: a footprint … | [bench/src/haslambench/score.py](../bench/src/haslambench/score.py) |
 | Headline task kind | `joint-fixed` | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
 | Freerouting fork (the freerouting pin) | `2f6c369` | [bench/freerouting.ref](../bench/freerouting.ref) |
@@ -314,6 +314,7 @@ Default shown where the code states one; a variable read in several files is lis
 | Read in | Variables |
 |---|---|
 | [bench/src/haslambench/adapters.py](../bench/src/haslambench/adapters.py) | `HASLAM_SANDBOX_HIDE` |
+| [bench/src/haslambench/cli.py](../bench/src/haslambench/cli.py) | `HASLAM_RESULTS` |
 | [bench/src/haslambench/tools.py](../bench/src/haslambench/tools.py) | `HASLAM_DRC_STALL` = `600`, `HASLAM_DRC_TIMEOUT` = `900` |
 | [board/pcbnew_io.py](../haslam/src/haslam/board/pcbnew_io.py) | `HASLAM_PCBNEW_WORKER` = `1`, `HASLAM_TMPDIR`, `HASLAM_WRITER_KEEP_UPRIGHT` = `0` |
 | [budget.py](../haslam/src/haslam/budget.py) | `HASLAM_BUDGET` = `time`, `HASLAM_BUDGET_GAP`, `HASLAM_BUDGET_PROFILE`, `HASLAM_DEADLINE` |
