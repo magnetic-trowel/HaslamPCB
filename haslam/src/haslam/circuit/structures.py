@@ -35,36 +35,18 @@ from collections import defaultdict
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
-from .roles import cells_flag, inverting_ic, inverting_output, inverting_rectifier
+from .part_limits import MOTOR_TABLE, limits, table_row
+from .roles import _rail_sources, cells_flag, inverting_ic, inverting_output, inverting_rectifier
 from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
                     cap_class)
 
 CTRL_PIN = re.compile(r'^(N?PG|PGOOD|POK|MODE\w*|SYNC\w*|SS\w*|TR|TRK|RT\w*|ILIM\w*|COMP|SEL\w*|CFG\w*|PS|FSW|FREQ|CTRL|'
                       r'DIS|N?SLEEP|N?FAULT|STAT\w*)$', re.I)
+# a cell's current as a share of its weakest part's rating when nobody states its load (haslam.circuit.resolve.I_SHARE)
+I_SHARE_TYP = 0.6
 REGULATOR_SUBS = ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic', 'charger', 'charge_pump')
 LOAD_KINDS = ('ic', 'module', 'oscillator', 'led', 'optocoupler', 'microphone', 'crystal')
 
-# switching frequency (Hz) and rated output current (A) by part-number prefix: datasheet values,
-# typical where the part is programmable (E5 in the brief, with the table as basis)
-SWITCHER_TABLE = [
-    (r'AP6320[35]', 1.1e6, 2.0), (r'AP6320[01]', 500e3, 2.0), (r'AP6330[35]', 1.1e6, 3.0), (r'AP6330[01]', 500e3, 3.0), (r'AP63357', 450e3, 3.5), (r'AP62300', 750e3, 3.0),
-    (r'AP3441', 1.5e6, 1.0), (r'TPS54202', 500e3, 2.0), (r'TPS561201', 580e3, 1.0), (r'TPS56\d', 600e3, 2.0),
-    (r'TPS5430', 500e3, 3.0), (r'TPS6213\d', 2.5e6, 3.0), (r'TPS6216\d', 2.25e6, 1.0), (r'TPS6223\d', 2e6, 0.5),
-    (r'TPS6208\d', 4e6, 0.5), (r'TPS62\d{3}', 2e6, 1.0), (r'TLV6256[89]', 1.5e6, 2.0), (r'TLV6256[5-7]', 1.5e6, 1.0),
-    (r'TLV62\d{3}', 1.5e6, 1.0), (r'TPS6102\d', 1e6, 1.5), (r'TPS6132\d', 1.6e6, 1.0), (r'TPS61\d{3}', 1e6, 1.0),
-    (r'TPS63802', 2.1e6, 2.0), (r'TPS63\d{3}', 2.4e6, 1.0), (r'TPS55340', 1.2e6, 1.0), (r'MP1584', 1.5e6, 3.0),
-    (r'MP2307', 340e3, 3.0), (r'MP2315', 500e3, 3.0), (r'MP23\d\d', 500e3, 2.0), (r'MP1\d{3}', 1e6, 1.0),
-    (r'MPM3683', 1e6, 8.0), (r'MPM54304', 1.2e6, 3.0), (r'MPM\d{4}', 1e6, 2.0), (r'LM2596', 150e3, 3.0),
-    (r'LM2576', 52e3, 3.0), (r'LM267\d', 260e3, 3.0), (r'LM2731', 1.6e6, 0.5), (r'LM27313', 1.6e6, 0.5), (r'LM2735', 1.6e6, 1.0),
-    (r'LM3671', 2e6, 0.6), (r'LM3670', 1e6, 0.35), (r'LMR36006', 2.1e6, 0.6), (r'LMR3801\d', 400e3, 1.0),
-    (r'LMR54406', 1.1e6, 0.6), (r'LMR\d{5}', 1e6, 1.0), (r'LM25119', 400e3, 10.0), (r'LT8364', 1e6, 2.0),
-    (r'LT1373', 250e3, 1.5), (r'MT3608', 1.2e6, 2.0), (r'SX1308', 1.2e6, 2.0), (r'MT2492', 600e3, 2.0),
-    (r'SY8201', 500e3, 1.0), (r'SY8\d{3}', 1e6, 2.0), (r'XL4015', 180e3, 5.0), (r'XL6009', 400e3, 4.0),
-    (r'TPSM863257', 1.2e6, 3.0), (r'TPSM365R\d', 1e6, 0.5), (r'TPSM\d', 1e6, 2.0), (r'FAN5622', 1e6, 0.1),
-    (r'MIC28517', 300e3, 8.0), (r'nPM1300', 3e6, 0.2), (r'TX4138', 380e3, 3.0), (r'MYMGK', 1e6, 5.0), (r'LMZ\d', 1e6, 2.0),
-]
-MOTOR_TABLE = [(r'TMC6300', 1.2), (r'DRV8411', 4.0), (r'DRV8876', 3.5), (r'DRV8426', 1.5), (r'MCF8316', 4.0), (r'DRV8316', 4.0),
-               (r'DRV2603', 0.5), (r'TB6612', 1.2), (r'DRV88\d\d', 2.0), (r'A49\d\d', 2.0), (r'L298', 2.0), (r'TMC2\d{3}', 1.5)]
 VREF_TABLE = [(r'TPS54202', 0.596), (r'TPS561201', 0.768), (r'TLV6256', 0.6), (r'TPS62', 0.8), (r'MP1584', 0.8), (r'MT3608', 0.6),
               (r'SX1308', 0.6), (r'LM2596', 1.23), (r'LM2576', 1.23), (r'LM317', 1.25), (r'1117', 1.25), (r'LMR3600', 1.0), (r'LMR3801', 1.0),
               (r'LM2731', 1.23), (r'LM27313', 1.23), (r'LT8364', 1.6), (r'TPS6102', 0.5), (r'TPS613221', 0.6), (r'TPS63802', 0.5),
@@ -174,7 +156,7 @@ def _struct(kind, sid, evs, conf_cap=1.0, prior=0.0, **kw):
 def diode_side(part: Part, net: str) -> str | None:
     """'A' or 'K' for the diode pad on `net`: pin function, else KiCad's convention (pad 1 = K)."""
     for p in part.pins_on(net):
-        fn = p.fn
+        fn = p.fn or p.number.upper()       # a library may number the pads themselves 'A' and 'K'
         if fn in ('A', 'ANODE', 'A1', 'A2', '+'):
             return 'A'
         if fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-'):
@@ -208,12 +190,30 @@ def fet_terminals(b: _B, ref: str, mid: str):
     return None, None
 
 
+def _drives_fet_on(b: _B, ic: str, net: str) -> bool:
+    """Whether `ic` drives the gate of a discrete transistor that has another terminal on `net`."""
+    for p in b.nl.pins(net):
+        if b.k(p.ref) != 'transistor':
+            continue
+        gate, _ = fet_terminals(b, p.ref, net)
+        if gate and any(q.ref == ic or (b.k(q.ref) == 'resistor' and len(b.nl.parts[q.ref].nets) == 2 and ic in _gate_drivers(b, gate, q.ref))
+                        for q in b.nl.pins(gate)):
+            return True
+    return False
+
+
+def _gate_drivers(b: _B, gate: str, r: str) -> list:
+    """ICs that drive a FET's gate net through the resistor r. Not across a gate pull-up or pull-down: on its far side is
+    a supply or ground, whose ICs drive nothing here."""
+    o = b.nl.other_net(b.nl.parts[r], gate)
+    if not o or o in b.g or o in b.r.rails:
+        return []
+    return [x.ref for x in b.nl.pins(o) if b.k(x.ref) in ('ic', 'module')]
+
+
 def _inductor_current(part: Part) -> float | None:
-    m = re.search(r'(?<![\w.])' + V.NUM + r'\s*A(?![a-zA-Z])', part.value + ' ' + ' '.join(str(v) for v in part.fields.values()))
-    if m:
-        v = float(m.group(1))
-        return v if 0.05 <= v <= 100 else None
-    return None
+    """The inductor's current rating from its value and fields (haslam.circuit.values.current_rating)."""
+    return V.current_rating(part.value, *part.fields.values())
 
 
 def _table(text, table):
@@ -296,6 +296,8 @@ def commutation_cells(b: _B) -> list:
         if d['kind'] == 'bridge_output':
             by_ic[d['ic']].append(net)
     for ic, outs in sorted(by_ic.items(), key=lambda t: _refkey(t[0])):
+        if b.sub(ic) in SWITCHER_SUBS and any(c.get('controller') == ic for c in cells):
+            continue                    # its converter is already a cell: another switch-named net is that stage's
         c = _integrated_bridge(b, ic, sorted(outs))
         if c:
             cells.append(c)
@@ -306,7 +308,11 @@ def commutation_cells(b: _B) -> list:
             c = _module_cell(b, ref)
             if c:
                 cells.append(c)
+    seen = set()
     for c in cells:
+        if c['id'] in seen:             # a PMIC with several converters: every cell its own id, the first keeps the plain one
+            c['id'] = f"{c['id']}:{c.get('inductor') or c.get('sw') or len(seen)}"
+        seen.add(c['id'])
         _cell_members(b, c)
     return cells
 
@@ -457,16 +463,55 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
         one_cap_ok = not any(p.net in far for p in part.active_pins())
         pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude
                 and (p.net in b.r.rails or len(b.r.caps_to.get(p.net, ())) >= 2 or b.r.sem(p) == 'supply'
-                     or (one_cap_ok and _feeds_load(b, p.net, ic) and _divider_tap(b, ic, p.net) is None))
+                     or (one_cap_ok and _feeds_load(b, p.net, ic) and not _senses_output(b, ic, p.net)))
                 and b.r.caps_to.get(p.net) and not FB_PIN.match(p.fn) and not EN_PIN.match(p.fn) and not _downstream_of(b, p.net, ic)]
+        top = _most_pins(p.net for p in pins)
+        if top and b.sub(ic) in SWITCHER_SUBS and not any(p.fn and p.fn != p.number for p in part.active_pins()):
+            # no pin names at all: the input is the net the converter gives most pins to (an AXP209's IPS, a
+            # SOT-23's input with its enable tied to it)
+            pins = [p for p in pins if p.net == top]
         if any(b.r.sem(p) == 'supply' for p in pins):
             pins = [p for p in pins if b.r.sem(p) == 'supply']
     # rank: named PVIN/VIN first, then nets with capacitors
     # a net the controller senses through a divider (its feedback, or an enable/UVLO divider) ranks after one it does
     # not: a boost's own output is never its input, a module's only input may carry an enable divider
-    pins.sort(key=lambda p: (not re.match(r'^P?VIN', p.fn), _divider_tap(b, ic, p.net) is not None,
+    # a bias pin (VCC, AVIN, VDD: the control circuit's supply, often the IC's own internal regulator's capacitor) ranks
+    # after the pin the switch draws from; and a net that feeds nothing but the IC is that regulator's, not an input
+    pins.sort(key=lambda p: (not re.match(r'^P?VIN', p.fn), BIAS_PIN.match(p.fn or '') is not None,
+                             not _feeds_load(b, p.net, ic) and not _source_on(b, p.net), _senses_output(b, ic, p.net),
                              -len(b.r.caps_to.get(p.net, ())), _natkey(p.number)))
     return pins
+
+
+def _most_pins(nets):
+    """The net that occurs most often in `nets` (one per pin), when it is alone in that and has two pins or more."""
+    cnt = defaultdict(int)
+    for n in nets:
+        cnt[n] += 1
+    best = sorted(cnt.values(), reverse=True)
+    if not best or best[0] < 2 or best[1:2] == best[:1]:
+        return None
+    return max(cnt, key=cnt.get)
+
+
+BIAS_PIN = re.compile(r'^(A?VCC|AVIN|A?VDD|VL|VDRV|V?BIAS|INTVCC|VREG)$', re.I)
+
+
+def _source_on(b: _B, net) -> bool:
+    """Whether a connector, a battery or another part's output is on `net`."""
+    return any(b.k(p.ref) in ('connector', 'battery') or b.r.sem(p) == 'supply_out' for p in b.nl.pins(net))
+
+
+def _senses_output(b: _B, ic: str, net: str) -> bool:
+    """Whether the controller regulates `net`: it senses it through a divider at a feedback pin, by the pin's name, or,
+    of a switching regulator without pin names, at any pin. A divider at an enable, an undervoltage lockout or an ADC pin hangs on
+    a net the part watches (its input, a battery), not on its output."""
+    p = _divider_tap(b, ic, net)
+    if p is None:
+        return False
+    if p.fn and p.fn != p.number:
+        return bool(FB_PIN.match(p.fn))
+    return b.sub(ic) == 'regulator_switching'       # (a PMIC or charger senses other nets so too)
 
 
 def _divider_tap(b: _B, ic: str, net: str):
@@ -589,34 +634,105 @@ def integrated_t_sw(V_):
     return t_sw, f"t_sw = {t_sw:g} ns, class default for an integrated converter at {abs(V_):g} V"
 
 
-def _excite(b: _B, ctrl, L, V_, kind):
-    """E5 estimates of the switched voltage, current and edge time, with their basis."""
+# full-scale sine current into the loads a small class-D amplifier drives (4 to 8 ohm speakers), of its bridge's V peak
+SPEAKER_OHM = (4.0, 8.0)
+CORE_SUBS = ('mcu', 'rf', 'fpga')       # a part whose switch pin is the converter of its own core supply
+
+
+def audio_bridge_current(V_):
+    """(I, lo, hi, basis) of a class-D bridge on V_ volts: a sine at full scale is V / (sqrt(2) R) rms, into the 4 to 8
+    ohm speakers these parts are specified for; its peak into 4 ohm bounds it above."""
+    r_lo, r_hi = SPEAKER_OHM
+    typ = abs(V_) / (math.sqrt(2) * math.sqrt(r_lo * r_hi))
+    return typ, abs(V_) / (math.sqrt(2) * r_hi), abs(V_) / r_lo, \
+        f"a full-scale sine from {abs(V_):g} V into a {r_lo:g}-{r_hi:g} ohm speaker"
+
+
+def _core_current(b: _B, ctrl, tab):
+    """(A, why) an MCU's, radio's or FPGA's own core converter carries: its supply current, from the parts library, else
+    the transient class of its pin count (haslam.physics.priors.ic_current_prior)."""
+    if 'I_supply_A' in tab:
+        return tab['I_supply_A'][0], f"its supply current ({tab['I_supply_A'][3][:80]})"
+    from haslam.physics.priors import ic_current_prior
+    n = len(b.nl.parts[ctrl].active_pins())
+    return ic_current_prior(n), f"the supply current class of an IC of {n} pins"
+
+
+def _cell_ratings(b: _B, ctrl, L, kind, tab, text, vin_V, vout_V):
+    """The current ratings that bound a converter's inductor current, as [(A of inductor current, basis)]: the
+    inductor's own text, and the controller's: its rated output current from the parts library, else SWITCHER_TABLE's,
+    else the switch current limit the library states (a bound on the same current). A boost's output rating is
+    referred to its inductor through the duty (haslam.physics.converter) when both rails' volts are known."""
+    from haslam.physics import converter as CV
+    out = []
+    ir = _inductor_current(b.nl.parts[L]) if L else None
+    if ir:
+        out.append((ir, f"the {ir:g} A rating in {L}'s value"))
+    if ctrl:
+        row = table_row(text)
+        io, name = None, None
+        if 'I_out_max_A' in tab:
+            io, name = tab['I_out_max_A'][0], f"{b.nl.parts[ctrl].value or ctrl} ({tab['I_out_max_A'][0]:g} A), parts library"
+        elif row and row[2]:
+            io, name = row[2], f"{b.nl.parts[ctrl].value or ctrl} ({row[2]:g} A), {row[5]}"
+        if io:
+            up = 1.0
+            if kind == 'boost' and vin_V and vout_V and abs(vout_V) > abs(vin_V):
+                up = CV.inductor_from_output('boost', 1.0, CV.duty('boost', vin_V, vout_V))
+            out.append((io * up, f"rated output of {name}" + (f", {up:.2f} x it in the inductor" if up > 1.0 else '')))
+        elif 'I_sw_max_A' in tab:
+            v = tab['I_sw_max_A'][0]
+            out.append((v, f"the switch current limit of {b.nl.parts[ctrl].value or ctrl}, {v:g} A, parts library"))
+        elif row and row[3]:
+            out.append((row[3], f"the switch current limit of {b.nl.parts[ctrl].value or ctrl}, {row[3]:g} A, {row[5]}"))
+    return sorted(out, key=lambda x: x[0])
+
+
+def _excite(b: _B, ctrl, L, V_, kind, external=False, vin_V=None, vout_V=None):
+    """E5 estimates of the switched voltage, current and edge time, with their basis. external: the switches are
+    discrete FETs that `ctrl` only drives, so its own output rating and edge say nothing of them."""
+    from haslam.excite.beliefs import lookup
     basis = []
     text = b.nl.parts[ctrl].text() if ctrl else ''
-    pat, vals = _table(text, SWITCHER_TABLE) if ctrl else (None, None)
-    f_sw = vals[0] if vals else None
+    tab = lookup(text) if ctrl else {}
+    sub = b.r.parts[ctrl].subtype if ctrl else None
+    row = table_row(text) if ctrl else None
+    f_sw, f_src = (tab['f_sw_Hz'][0], 'parts library') if 'f_sw_Hz' in tab else (row[1], row[5]) if row else (None, None)
     I_ = None
-    if L:
-        ir = _inductor_current(b.nl.parts[L])
-        if ir:
-            I_ = round(0.6 * ir, 3)
-            basis.append(f"I = 0.6 x the {ir:g} A rating in {L}'s value")
-    if I_ is None and vals:
-        I_ = vals[1]
-        basis.append(f"I = rated output of {pat} ({vals[1]:g} A)")
-    if I_ is None and ctrl:
-        mpat, mv = _table(text, MOTOR_TABLE)
+    # a regulator whose inductor was not found (a transformer, a fuse in series) is priced as a bridge on its input loop,
+    # at its own rating
+    converts = kind != 'half_bridge' or (sub in SWITCHER_SUBS and not external)
+    ratings = _cell_ratings(b, ctrl, L, kind, tab, text, vin_V, vout_V) if converts else []
+    if ctrl and sub in CORE_SUBS and kind == 'buck' and any(SW_PIN.match(p.fn) for p in b.nl.parts[ctrl].active_pins()):
+        I_, why = _core_current(b, ctrl, tab)
+        basis.append(f"I = {I_:g} A, {ctrl}'s own core converter: {why}")
+    elif ratings:
+        I_ = round(I_SHARE_TYP * ratings[0][0], 3)
+        basis.append(f"I = {I_SHARE_TYP:g} x {ratings[0][1]}")
+        if len(ratings) > 1:
+            basis.append(f"the weakest of the stage's ratings: the {'controller' if 'rating in' in ratings[0][1] else 'inductor'} "
+                         f"allows {ratings[1][0]:g} A")
+    elif kind == 'half_bridge' and ctrl and not external:
+        mv = table_row(text, MOTOR_TABLE)
         if mv:
-            I_ = mv[0]
-            basis.append(f"I = rated output of {mpat} ({mv[0]:g} A)")
+            I_ = round(I_SHARE_TYP * mv[1], 3)
+            basis.append(f"I = {I_SHARE_TYP:g} x rated output of {b.nl.parts[ctrl].value or ctrl} ({mv[1]:g} A), {mv[2]}")
+        elif sub == 'audio_amp' and V_:
+            I_, _, _, why = audio_bridge_current(V_)
+            I_ = round(I_, 3)
+            basis.append(f"I = {I_:g} A, {why}")
+        elif sub == 'motor_driver':
+            r = sorted(x[1] for x in MOTOR_TABLE)[len(MOTOR_TABLE) // 2]
+            I_ = round(I_SHARE_TYP * r, 3)
+            basis.append(f"I = {I_SHARE_TYP:g} x the median rating of an integrated motor driver ({r:g} A), {ctrl}'s own is not known")
     if I_ is None:
         I_ = {'buck': 1.0, 'boost': 0.5, 'half_bridge': 5.0}.get(kind, 1.0)
         basis.append(f"I = class default for {kind} ({I_:g} A), no rating found")
     if f_sw:
-        basis.append(f"f_sw = {V.si(f_sw, 'Hz')} for {pat}")
-    if kind == 'half_bridge' and ctrl and b.r.parts[ctrl].subtype in ('motor_driver', 'audio_amp'):
-        t_sw = 50.0 if b.r.parts[ctrl].subtype == 'motor_driver' else 5.0
-        basis.append(f"t_sw = {t_sw:g} ns, class default for an integrated {b.r.parts[ctrl].subtype}")
+        basis.append(f"f_sw = {V.si(f_sw, 'Hz')} for {b.nl.parts[ctrl].value or ctrl} ({f_src})")
+    if kind == 'half_bridge' and not external and sub in ('motor_driver', 'audio_amp'):
+        t_sw = 50.0 if sub == 'motor_driver' else 5.0
+        basis.append(f"t_sw = {t_sw:g} ns, class default for an integrated {sub}")
     elif kind == 'half_bridge':
         gan = ctrl and re.search(r'EPC|GaN|LMG', text)
         t_sw = 1.0 if gan else 15.0
@@ -632,11 +748,17 @@ def _excite(b: _B, ctrl, L, V_, kind):
     # overshoot criterion's V_abs (haslam.physics.criteria); the lowest stated value when it is a range
     V_abs = None
     if ctrl:
-        from haslam.excite.beliefs import lookup
-        vm = lookup(text).get('v_sw_max_V')
+        vm = tab.get('v_sw_max_V')
+        va = limits(text).get('vin_abs') if kind == 'buck' else None
         if vm:
             V_abs = vm[1]
             basis.append(f"V_abs = {V_abs:g} V, the switch's rating ({vm[3][:80]})")
+        elif va and not external:
+            # a step-down converter's switch pin swings between ground and its input: where its sheet gives no switch
+            # rating of its own, the input's absolute maximum is the one it is rated by (30 of the 31 library bucks
+            # that state both have them within 3 %)
+            V_abs = va[0]
+            basis.append(f"V_abs = {V_abs:g} V, the input's absolute maximum ({va[1]})")
     return {'V': V_, 'I': I_, 't_sw_ns': t_sw, 'f_sw_Hz': f_sw, 'V_abs': V_abs, 'basis': basis}
 
 
@@ -704,6 +826,11 @@ def _cell_ground(b: _B, ctrl, other_hint=None):
     return other_hint or b.r.gnd
 
 
+# makers' number series of step-up and step-down converters (LMR6xxxx is TI's step-up series, other LMRs step down)
+BOOST_PART = re.compile(r'boost|step.?up|TPS61|TLV61|MT3608|SX1308|LM2731|LM27313|LM2735|LT1373|LT8364|XL6009|MCP16[45]|AP3012|AP3015|ME21[08]8|LMR6|HT77', re.I)
+BUCK_PART = re.compile(r'buck|step.?down|TPS5|TPS62|TLV62|LMR(?!6)\d|LM259|LM257|MP1584|MP2\d|AP63|AP62|AP3441|MT2492|SY8|XL4|TPSM|LMZ|MPM', re.I)
+
+
 def _converter(b: _B, L, lpart, swn, other):
     nv = b.nl.nets[swn]
     evs = [ev('topology', f"power inductor {L} ({lpart.value}) between '{b.short(swn)}' and '{b.short(other)}'", MODERATE)]
@@ -728,8 +855,7 @@ def _converter(b: _B, L, lpart, swn, other):
                 if not drv:      # through a gate resistor
                     for p in b.nl.pins(gate):
                         if b.k(p.ref) == 'resistor':
-                            o = b.nl.other_net(b.nl.parts[p.ref], gate)
-                            drv += [x.ref for x in b.nl.pins(o) if b.k(x.ref) in ('ic', 'module')] if o else []
+                            drv += _gate_drivers(b, gate, p.ref)
                 if drv:
                     ctrl = drv[0]
                     evs.append(ev('topology', f"{ctrl} drives the gate of {q}", WEAK))
@@ -753,9 +879,12 @@ def _converter(b: _B, L, lpart, swn, other):
         dpart = b.nl.parts[d]
         side = diode_side(dpart, swn)
         o = b.nl.other_net(dpart, swn)
+        named = any(p.fn or p.number.upper() in ('A', 'K', 'C') for p in dpart.active_pins())
         if side == 'K' and o in b.g:
             d_catch = d
-        elif side == 'A' and o and o not in b.g and o != other:
+        elif o and o not in b.g and o != other and (side == 'A' or not named and b.r.caps_to.get(o)):
+            # a library without pin names may number the anode 1; a diode between the switch node and a decoupled supply
+            # is the boost's rectifier either way (the other direction would short that supply through the switch)
             d_boost = (d, o)
     vin_pins = _vin_pins(b, ctrl, {swn, other}, suffix, token) if ctrl else []
     if ctrl and not vin_pins and not any(p.fn for p in b.nl.parts[ctrl].active_pins()) and \
@@ -796,7 +925,17 @@ def _converter(b: _B, L, lpart, swn, other):
     ctrl_in_on_other = ctrl and not any(p.net == other for p in own_out) and \
         any(p.net == other and b.r.sem(p) == 'supply' and not SW_PIN.match(p.fn) for p in b.nl.parts[ctrl].active_pins())
     sb, eb, sbo, ebo = 0.0, [], 0.0, []
-    if vin_pins:
+    # what the part is, by its data sheet's title in the parts library, else by its maker's number series
+    txt = b.nl.parts[ctrl].text() if ctrl else ''
+    tops = limits(txt).get('topologies') or frozenset()
+    by_sheet = bool(tops) and ('buck' in tops) != ('boost' in tops) and 'buck-boost' not in tops
+    is_boost, is_buck = ('boost' in tops, 'buck' in tops) if by_sheet else (bool(BOOST_PART.search(txt)), bool(BUCK_PART.search(txt)))
+    # a pin without a name is taken for the input, and a divider on one for the feedback, because of the nets they sit
+    # on. A boost's output pin sits on a decoupled net too, and so does the lockout divider on its input: such a
+    # reading is a guess, and says nothing where the part itself says what it is (a TPS61202 read as a buck into its battery)
+    part_says = is_boost != is_buck
+    stated = lambda p: bool(p is not None and p.fn and p.fn != p.number)
+    if vin_pins and (stated(vin_pins[0]) or not part_says):
         sb += 2.0
         eb.append(ev('pinfunction', f"{ctrl} input pin {vin_pins[0].label} on '{b.short(vin_pins[0].net)}' (not the inductor's far end)", 2.0))
     if hs and hs_rail != other:
@@ -823,13 +962,26 @@ def _converter(b: _B, L, lpart, swn, other):
     if ls and not hs and not d_catch:
         sbo += 1.5
         ebo.append(ev('topology', f"low-side switch {ls} only", 1.5))
-    txt = b.nl.parts[ctrl].text() if ctrl else ''
-    if re.search(r'boost|step.?up|TPS61|TLV61|MT3608|SX1308|LM2731|LM27313|LM2735|LT1373|LT8364|XL6009|MCP16[45]|AP3012|AP3015|ME2108|HT77', txt, re.I):
-        sbo += 1.5
-        ebo.append(ev('table', f"boost part number in '{b.nl.parts[ctrl].value}'", 1.5))
-    if re.search(r'buck|step.?down|TPS5|TPS62|TLV62|LMR\d|LM259|LM257|MP1584|MP2\d|AP63|AP62|AP3441|MT2492|SY8|XL4|TPSM|LMZ|MPM', txt, re.I):
-        sb += 1.5
-        eb.append(ev('table', f"buck part number in '{b.nl.parts[ctrl].value}'", 1.5))
+    if ctrl:
+        # what the controller regulates: the net its feedback divider hangs on is its output
+        reg = sorted({n for n in b.nl.parts[ctrl].nets | {other} | ({d_boost[1]} if d_boost else set())
+                      if n not in b.g and n != swn and _senses_output(b, ctrl, n)})
+        if part_says:
+            reg = [n for n in reg if stated(_divider_tap(b, ctrl, n))]
+        if reg == [other]:
+            sb += 3.0
+            eb.append(ev('topology', f"{ctrl}'s feedback divider senses the inductor's far end '{b.short(other)}'", 3.0))
+        elif reg and other not in reg and b.nl.parts[ctrl].pins_on(other) and \
+                sum(ctrl in {p.ref for p in b.nl.pins(n)} for n, d in b.r.switch_nodes.items() if d.get('kind') == 'inductor') == 1:
+            sbo += 3.0
+            ebo.append(ev('topology', f"{ctrl}'s feedback divider senses '{b.short(reg[0])}', not the inductor's far end", 3.0))
+    w, src = (3.0, 'parts library') if by_sheet else (1.5, 'by its part number')
+    if is_buck:
+        sb += w
+        eb.append(ev('table', f"{ctrl} ({b.nl.parts[ctrl].value}) is a step-down converter ({src})", w))
+    if is_boost:
+        sbo += w
+        ebo.append(ev('table', f"{ctrl} ({b.nl.parts[ctrl].value}) is a step-up converter ({src})", w))
     if sb == 0 and sbo == 0:
         return None
     kind = 'buck' if sb >= sbo else 'boost'
@@ -842,9 +994,11 @@ def _converter(b: _B, L, lpart, swn, other):
     on_sw = bool(ctrl) and any(p.net == swn for p in b.nl.parts[ctrl].active_pins())
     feed_sw = bool(hs) or any(o is not None and o not in b.g and o != other and q != ls
                               for q in fets for o in [fet_terminals(b, q, swn)[1]])
-    rect_out = bool(d_boost) or bool(hs) or any(
+    rect_out = bool(d_boost) or (bool(hs) and bool(ls)) or any(
         diode_side(b.nl.parts[d], swn) == 'A' and b.nl.other_net(b.nl.parts[d], swn) not in b.g for d in diodes)
-    can = {'buck': on_sw or feed_sw, 'boost': on_sw or ((bool(ls) or bool(fets)) and rect_out)}
+    # the current must also have a way on when the high side opens: without a controller's own switch, a low side or a
+    # diode on the node (a 2N2222 amplifier into its tuned load is not a buck)
+    can = {'buck': on_sw or (feed_sw and (bool(ls) or bool(diodes) or len(fets) > 1)), 'boost': on_sw or ((bool(ls) or bool(fets)) and rect_out)}
     if not can[kind]:
         alt = 'boost' if kind == 'buck' else 'buck'
         if not can[alt]:
@@ -862,7 +1016,9 @@ def _converter(b: _B, L, lpart, swn, other):
     else:
         rail = d_boost[1] if d_boost else (next((p.net for p in out_pins if p.net != other), None)
                                            or (hs_rail if hs_rail and hs_rail != other else None)
-                                           or (next((p.net for p in _out_pins(b, ctrl, {swn, other})), None) if ctrl else None))
+                                           or (next((p.net for p in _out_pins(b, ctrl, {swn, other})), None) if ctrl else None)
+                                           # no pin named: the decoupled net it is on besides its input's is its output
+                                           or (vin_pins[0].net if vin_pins and not stated(vin_pins[0]) else None))
         out = rail
     if rail is None:
         return None
@@ -925,7 +1081,7 @@ def _converter(b: _B, L, lpart, swn, other):
     core = loop[1:-1] if hf else loop
     vin_net = rail if kind == 'buck' else other
     V_ = b.volts(rail)
-    exc = _excite(b, ctrl, L, V_, kind)
+    exc = _excite(b, ctrl, L, V_, kind, external=bool(hs or ls), vin_V=b.volts(vin_net), vout_V=b.volts(out))
     out_caps = _hf_order(b.nl, b.caps_on(out if kind == 'buck' else other))
     conf_cap = min(b.r.nets[swn].confidence, b.r.parts[L].kind_confidence + 0.2)
     cls_, top_ = kind, None
@@ -1269,7 +1425,7 @@ def _buck_boost_ext(b: _B, L, swnets):
         V_ = b.volts(rail)
         out.append(_struct('commutation_cell', f"cell:{kind}:{ctrl or L}", evs, conf_cap=0.9, prior=-0.5,
                            **{'class': kind, 'loop': [], 'rail': rail, 'sw': swn, 'gnd': gnd,
-                              'excite': _excite(b, ctrl, L, V_, kind), 'controller': ctrl, 'inductor': L,
+                              'excite': _excite(b, ctrl, L, V_, kind, external=True), 'controller': ctrl, 'inductor': L,
                               'caps': caps, 'caps_p': cp, 'topology': 'buck_boost_4switch',
                               'integrated_switches': False,
                               'switches': {'high': hs, 'low': ls, 'rectifier': None, 'shunt': shunt,
@@ -1319,10 +1475,9 @@ def _half_bridge_leg(b: _B, swn, d):
         cand = [p.ref for p in b.nl.pins(gate) if b.k(p.ref) in ('ic', 'module')]
         for p in b.nl.pins(gate):
             if b.k(p.ref) == 'resistor':
-                o = b.nl.other_net(b.nl.parts[p.ref], gate)
-                cand += [x.ref for x in b.nl.pins(o) if b.k(x.ref) in ('ic', 'module')] if o else []
+                cand += _gate_drivers(b, gate, p.ref)
         drv = cand[0] if cand else None
-    exc = _excite(b, drv, None, b.volts(rail), 'half_bridge')
+    exc = _excite(b, drv, None, b.volts(rail), 'half_bridge', external=True)
     return _struct('commutation_cell', f"cell:half_bridge:{hs}+{ls}", evs, conf_cap=b.r.nets[swn].confidence, prior=-0.5,
                    **{'class': 'half_bridge', 'loop': loop, 'rail': rail, 'sw': swn, 'gnd': gnd, 'excite': exc,
                       'controller': drv, 'switches': {'high': hs, 'low': ls}, 'shunt': shunt, 'caps': caps, 'caps_p': cp,
@@ -1332,6 +1487,11 @@ def _half_bridge_leg(b: _B, swn, d):
 
 def _integrated_bridge(b: _B, ic, outs):
     part = b.nl.parts[ic]
+    # a gate driver's phase pins (SHA, PHASE) sense the bridge of the discrete FETs it drives: those legs are cells of
+    # their own (_half_bridge_leg), and no bridge current flows through the driver
+    outs = [n for n in outs if not _drives_fet_on(b, ic, n)]
+    if not outs:
+        return None
     sup = [p for p in part.active_pins() if p.net not in b.g and p.net not in outs and
            re.match(r'^(VM\w*|VMOT\w*|VBB\w*|PVDD\w*|VS\d?|VCC|VIN|PVIN\w*|VBAT|V\+|VDD|AVDD|VPWR)$', p.fn)]
     sup = [p for p in sup if b.r.caps_to.get(p.net)]
@@ -2491,7 +2651,8 @@ def heat(b: _B, cells, heat_models=None) -> tuple[list, dict]:
                 basis = f"conversion loss at 88% efficiency of {pout:.2f} W (I from {ex['basis'][0] if ex['basis'] else '?'}" + \
                     (f"; {share:.2f} of it reaches the output of a {top}" if share != 1.0 else "") + ")"
             model = {'law': 'converter', 'cell': c['id']}
-        elif ref in cell_by_ctrl and cell_by_ctrl[ref]['class'] == 'half_bridge':
+        elif ref in cell_by_ctrl and cell_by_ctrl[ref]['class'] == 'half_bridge' and cell_by_ctrl[ref].get('integrated_switches'):
+            # (a gate driver's external FETs carry the bridge's current, not the driver)
             ex = cell_by_ctrl[ref]['excite']
             if ex.get('I'):
                 P = round(min(3.0, 0.15 * ex['I'] ** 1.5), 3)
@@ -2649,6 +2810,11 @@ def _pmid_feeds(b: _B, cells):
 def find_structures(nl: Netlist, roles: Roles) -> dict:
     b = _B(nl, roles)
     cells = commutation_cells(b)
+    boosts = {c['sw']: (c['rail'], next((x for x in (c['switches']['rectifier'], c['switches']['high'], c['controller'])
+                                         if x and nl.parts[x].pins_on(c['rail'])), c['inductor']))
+              for c in cells if c['class'] == 'boost' and not c.get('topology') and c.get('inductor')}
+    if boosts:
+        _rail_sources(nl, roles, boosts)
     _pmid_feeds(b, cells)
     b.cell_parts = {x for c in cells for x in [c.get('inductor')] + list((c.get('switches') or {}).values()) if x and x != c.get('controller')}
     groups = _decap_groups(b, cells)
@@ -2663,6 +2829,10 @@ def find_structures(nl: Netlist, roles: Roles) -> dict:
     st['rail_groups'] = rail_groups(b, groups, st['decaps'])
     st['uncovered'] = [{'ic': r, 'rail': n, 'pins': k} for r, n, k in getattr(b, 'uncovered', [])]
     st['converters_without_cell'] = converters_without_cell(b, cells)
+    st['cells_not_priced'] = [
+        {'cell': c['id'], 'why': f"no capacitor from '{b.short(c['rail'])}' to its ground closes the hot loop" if not c.get('caps')
+         else f"only {len(c.get('loop') or [])} terminals of its hot loop were found"}
+        for c in cells if not c.get('caps') or len(c.get('loop') or []) < 3]
     st['crystals'] = crystals(b)
     st['oscillators'] = oscillators(b)
     st['chains'] = connector_chains(b)

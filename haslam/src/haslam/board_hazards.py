@@ -200,6 +200,7 @@ def static_hazards(board_path, brief=None, board=None):
     out += capacitor_voltage_hazards(brief)
     out += value_guess_hazards(brief)
     out += converter_without_cell_hazards(brief)
+    out += cell_not_priced_hazards(brief)
     rules = getattr(board, "rules", None) if board is not None else None
     if rules is None:
         try:
@@ -320,6 +321,17 @@ def converter_without_cell_hazards(brief):
             fix="Check the IC's pin names (input/output/ground patterns in haslam.circuit.roles), or state the cell in "
                 "the intent file."))
     return out
+
+
+def cell_not_priced_hazards(brief):
+    """cell_not_priced (warn): a commutation cell the brief built whose hot loop does not close (the brief's
+    summary.cells_not_priced: no input or output capacitor on its rail, or too few of its terminals found). The placer and
+    the router have no loop to price there, so its parts are placed as any others."""
+    return [H.make("cell_not_priced", "warn", "electrical", f"{r['cell']}: {r['why']}; the converter's hot loop is not priced.",
+                   objects=[r["cell"]], evidence=dict(source="haslam.circuit brief"),
+                   fix="Give the converter a capacitor at its input (a boost: output) pins, or check that the capacitor's nets are "
+                       "the switch's own (not behind a filter).")
+            for r in (((brief or {}).get("summary") or {}).get("cells_not_priced")) or []]
 
 
 def value_guess_hazards(brief):

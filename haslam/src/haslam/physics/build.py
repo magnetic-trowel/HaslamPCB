@@ -280,6 +280,9 @@ def build_structures(terms):
                 if st:
                     S.append(st)
                     cells.append((st, s))
+                else:
+                    # said, not skipped in silence: neither the placer nor the router pulls this converter together
+                    terms.warnings.append(f"{s.get('id')}: hot loop not priced: " + _unpriced(ctx, s))
             elif kind == 'power_path':
                 st = _power_path(ctx, s, Struct)
                 if st:
@@ -363,6 +366,15 @@ def build_structures(terms):
 
 
 # ----------------------------------------------------------------------------- (a)
+def _unpriced(ctx, s):
+    """Why _commutation has no loop for a cell: too few members, or a member with no pad on the board."""
+    loop = s.get('loop') or []
+    gone = [f"{(ctx.parts.get(m[0]) or {}).get('ref') or m[0]} pad {m[1]}" for m in loop if ctx.member_term(m) is None]
+    if gone:
+        return f"no such pad on the board: {', '.join(gone)}"
+    return f"its loop has {len(loop)} terminals (no commutation capacitor or switch found on '{s.get('rail')}')"
+
+
 def _commutation(ctx, s, Struct):
     """Hot loop through the candidate input caps (those whose calibrated ownership is at least half the best one's)
     as one network: the switches' path shared, each cap's branch (its body and its hops to the first and last switch

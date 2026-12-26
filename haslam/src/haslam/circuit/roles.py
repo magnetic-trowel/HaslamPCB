@@ -1046,7 +1046,11 @@ def inverting_rectifier(nl: Netlist, roles: Roles, swn, ind_ref=None):
 # usual word}, source). TI TPS65130/1/2/3 (datasheet SLVS493, pin functions): INP the boost's switch node (the
 # inductor from the input), OUTN the inverter's switch node, INN the inverter's power input.
 PIN_ALIAS = [(re.compile(r'TPS6513[0-3]', re.I), {'INP': 'SWP', 'OUTN': 'SWN', 'INN': 'PVINN'},
-              "TI TPS6513x datasheet (SLVS493) pin functions")]
+              "TI TPS6513x datasheet (SLVS493) pin functions"),
+             (re.compile(r'TPS612[02]\d', re.I), {'L': 'SW'}, "TI TPS6120x (SLVS577) and TPS6122x (SLVS776) datasheets, pin "
+                                                              "functions: L, the connection for the inductor"),
+             (re.compile(r'TPS5[13]\d{3}', re.I), {'LL': 'SW'}, "TI TPS53353 datasheet, pin functions: LL, the output of the "
+                                                              "converted power, connected to the inductor")]
 
 
 def _label_pins(nl: Netlist):
@@ -1063,6 +1067,7 @@ def _label_pins(nl: Netlist):
 def _alias_pins(nl: Netlist):
     """Pin functions read through PIN_ALIAS (the parts' own names kept in Pin.function; Pin.fn reads the alias)."""
     _label_pins(nl)
+    _library_pins(nl)
     for part in nl.parts.values():
         text = part.text()
         for rx_, alias, _src in PIN_ALIAS:
@@ -1071,6 +1076,66 @@ def _alias_pins(nl: Netlist):
                     a = alias.get(p.fn)
                     if a:
                         p.__dict__['fn'] = a          # Pin.fn is a cached property: the alias is what it reads
+
+
+GROUND_NAME = rx(r'^([PADS]?GND\w*|GROUND|EARTH|VSS\w*|0V)$')
+_PIN_WORDS = {'FEEDBACK': 'FB', 'GROUND': 'GND', 'ON/OFF': 'EN', 'INPUT': 'VIN'}
+
+
+def _record_pin(text) -> str:
+    """The pin function a parts-library record's pin text states, as one word ('' when it states none): 'BOOT (0.1 uF
+    to PH)' is BOOT, 'OUTPUT (switch node, SW)' the switch pin SW, 'FEEDBACK' FB, an exposed pad ''."""
+    head, _, note = str(text or '').partition('(')
+    head = head.strip().upper()
+    if head in ('OUT', 'OUTPUT') and re.search(r'\bswitch', note, I):
+        return 'SW'
+    if re.match(r'(EXPOSED|THERMAL|POWER ?)\s*PAD|^PAD$|^EP$', head):
+        return 'EP'
+    head = _PIN_WORDS.get(head, head)
+    return head if re.fullmatch(r'[A-Z0-9/+_.-]{1,12}', head) else ''
+
+
+@lru_cache(maxsize=512)
+def _record_pins(text: str):
+    """[(part number, {pad number: function})] of the converters the parts library's full records name for a board's
+    part text (haslam.parts.board.full: the part itself, else its family), () when none."""
+    from haslam.parts import board as PB
+    from haslam.parts import library as PL
+    out = []
+    for path in PB.full(text)[0]:
+        r = PL.load(path)
+        pins = ((r.get('package') or {}).get('pins') or {}) if r.get('class') in ('controller', 'charger') else {}
+        if pins:
+            out.append((r['mpn'], {str(k).upper(): _record_pin(v) for k, v in pins.items()}))
+    return tuple(out)
+
+
+def _library_pins(nl: Netlist):
+    """A converter whose pads carry no pin names (an Eagle, Altium or KiCad 5 import) takes them from the parts
+    library's record of its part number: its package's pin map. Only when the records of the package's pin count
+    agree on every pad (a family is made in several packages, of several orders), and the board's nets do not
+    contradict the map: no input, switch, bootstrap or output pin on a net named ground. The names read as if the
+    board's library had them; the board's own pin names always stand."""
+    for part in nl.parts.values():
+        act = part.active_pins()
+        if len(act) < 3 or len(act) > 64 or any(p.fn and p.fn != p.number for p in act):
+            continue
+        have = {p.number.upper() for p in part.pins if p.number}
+        maps = []
+        for _mpn, m in _record_pins(part_number_text(part)):
+            sig = {k for k, f in m.items() if f != 'EP'}
+            if sig - {'TAB'} <= have and len(have - set(m)) <= 1:        # the board may draw one more pad: the tab or exposed pad
+                maps.append(m)
+        if not maps or any(m != maps[0] for m in maps[1:]):
+            continue
+        m = maps[0]
+        gnd = {n for n in part.nets if n in nl.nets and GROUND_NAME.match(nl.nets[n].short.lstrip('/'))}
+        if any(p.net in gnd and re.match(r'^(P?VIN|IN|SW|LX|PH|BST|BOOT|BS|VOUT)', m.get(p.number.upper()) or '') for p in act):
+            continue
+        for p in part.pins:
+            f = m.get((p.number or '').upper())
+            if f:
+                p.__dict__['fn'] = f
 
 
 def infer_roles(nl: Netlist, inverting: bool = False) -> Roles:
@@ -1518,6 +1583,15 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
             if len(far) == 1 and far[0].ref == alone[0].ref and not roles.caps_to.get(other):
                 evs.append(ev('topology', f"both ends of the inductor are lone pins of switching regulator {alone[0].ref} "
                                           f"({alone[0].label}, {far[0].label}): a 4-switch buck-boost", MODERATE + 1.0))
+        reg = sorted({p.ref for p in alone if roles.parts[p.ref].subtype in SWITCHER_SUBS})
+        rect = [p for p in diodes if (lambda o: o in g or bool(o and o != other and roles.caps_to.get(o)))(
+            nl.other_net(nl.parts[p.ref], net))]
+        if len(reg) == 1 and rect and not caps and not sw_pins:
+            # a switching regulator, its rectifier (to ground, or to a decoupled net) and its inductor meet on a net
+            # without a capacitor to ground: its switch node, whatever the pin is called (an XL1509's, L5973D's or
+            # LM2596's switch pin is OUT)
+            evs.append(ev('topology', f"switching regulator {reg[0]}, rectifier {rect[0].ref} and the inductor meet on it, "
+                                      f"no capacitor to ground", MODERATE + 1.0))
         if net in g:
             evs.append(ev('topology', 'ground', -10))
         return sum(e.weight for e in evs), evs
@@ -2019,14 +2093,33 @@ def _rails(nl: Netlist, roles: Roles):
             nr.subrole = 'rail'
 
 
-def _rail_sources(nl: Netlist, roles: Roles):
+def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
     """Where each rail comes from: a regulator or converter output, a connector or battery, a series part
     from another rail (derived), an IC's own supply output (internal: core LDO, VCAP), or unknown.
     A rail without a stated voltage inherits one through a series part (fuse, bead, 0 ohm, switch;
-    a diode costs ~0.4 V)."""
+    a diode costs ~0.4 V).
+
+    boosts: {switch node: (output rail, the part that delivers it: rectifier, high-side switch or controller)} of the
+    converters recognised as boosts. A boost's inductor runs from its input to the switch node, so it never feeds the
+    rail at its far end. The topology is known only once the cells are (they are found from these roles), so
+    circuit.structures calls this again with them."""
     g = set(roles.grounds)
+    # the supply side's nets as the first call saw them: signal nets get their roles after it, and feed no rail
+    known = roles.__dict__.setdefault('_supply_nets', frozenset(roles.nets) | frozenset(roles.rails))
+    inherited = roles.__dict__.setdefault('_inherited_volts', {})          # {rail: its volts before an earlier call's sources}
+    same_node = {}                      # rail -> the voltage it had through a conductor (no diode)
+    for net, before in inherited.items():
+        nr = roles.rails[net]
+        if (nr.attrs.get('source') or {}).get('via') != 'diode' and 'diode' not in ((nr.attrs.get('source') or {}).get('path_via') or []):
+            same_node[net] = nr.attrs['volts']
+        nr.attrs['volts'] = before
+    inherited.clear()
     ind_out = {}
     for net, d in roles.switch_nodes.items():
+        if net in (boosts or {}):
+            out, by = boosts[net]
+            ind_out[out] = (by, net)
+            continue
         for L in d.get('inductors', []):
             o = nl.other_net(nl.parts[L], net)
             if o:
@@ -2127,7 +2220,7 @@ def _rail_sources(nl: Netlist, roles: Roles):
                 src = {'kind': 'rectifier', 'ref': rect[0].ref, 'pin': rect[0].number}
             elif series.get(net):
                 # OR-ed inputs (two diodes into one node): prefer an upstream rail whose voltage is known
-                up = sorted((x for x in series[net] if x[1] in roles.rails or x[1] in roles.nets),
+                up = sorted((x for x in series[net] if x[1] in known),
                             key=lambda x: (((roles.rails.get(x[1]) or roles.nets[x[1]]).attrs.get('volts') or {}).get('value') is None, x[0]))
                 if up:
                     ref, upn, k = up[0]
@@ -2177,8 +2270,15 @@ def _rail_sources(nl: Netlist, roles: Roles):
                     # from 10 % under v up to the upstream rail's far end (signed: a negative rail's is its lowest)
                     far = max(ub['interval'], key=abs) if ub.get('interval') else v * 1.05
                     lo, hi = sorted((round(v * 0.9, 3), round(far, 3)))
+                    inherited[net] = vb
                     nr.attrs['volts'] = belief(round(v, 3), 'V', f"inherited from '{nl.nets[up].short}' through {src['ref']} ({src['via']})",
                                                lo, hi, lineage=[ub.get('relative_to', '')])
+    # a fuse, bead or closed jumper holds both its rails at one voltage whichever way the current runs: a rail whose
+    # source turned out to be on the other side of it keeps the voltage it had from there
+    for net, v in same_node.items():
+        if (roles.rails[net].attrs.get('volts') or {}).get('value') is None:
+            inherited[net] = roles.rails[net].attrs.get('volts')
+            roles.rails[net].attrs['volts'] = v
 
 
 DEVBOARD = rx(r'breakout|\bPico|XIAO|Arduino|DevKit|\bnano\b|_nano|nano_|WeMos|ProMicro|Pro_?Micro|RP2040.?Zero|SUPERMINI|nice_nano|'
