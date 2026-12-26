@@ -402,10 +402,13 @@ def _challenge(source, target, wd, result, stop, log, phase_seconds=None):
                     return True
                 return False
             if phase == "spokes":
-                tracks = _spokes(before, info, zones, original, plan, sp, listing, expired)
+                # Use the same redundant-contact test as the initial hold.
+                # Only a second contact to the same connected island can
+                # use the zone's spoke width below the trunk requirement.
+                tracks = _spokes(before, info, zones, original, plan, sp, listing, expired, held=True)
             if phase == "offsets":
                 added = _spokes(trial, info, fills, load(path) if tracks else original, plan, sp,
-                                listing, expired, offset=True)
+                                listing, expired, offset=True, held=True)
                 if not added:
                     continue
                 tracks.extend(added)

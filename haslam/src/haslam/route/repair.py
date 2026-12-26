@@ -1305,6 +1305,38 @@ def soft_final_ok(guard, input_path, pre_board, pre_sum, final_board, final_sum,
         return False, f"physics guard failed: {type(e).__name__}: {e}"
 
 
+def _recover_connected_host(cand, project, directory, report, best, base, deadline, rec, log):
+    """Try thermal relief before dropping joins or rejecting a connected stage board.
+
+    Keep the original candidate intact. A recovered board must pass both
+    thermal_close's preservation checks and the normal last-mile comparison.
+    """
+    from . import thermal_close
+    status = drc.summary(report)
+    if (status["unconnected"] or not best["unconnected"] or
+            not status["by_type"].get("starved_thermal") or
+            (_key(status) > _key(best) and errors_no_worse(status, best, base)) or
+            time_left(deadline) <= 0):
+        return None
+    root = directory / "connected"
+    try:
+        source = drc.stage_board(cand, project, root / "source")
+        target = drc.stage_board(cand, project, root / "trial")
+        result = thermal_close.challenge(source, target, root, deadline=deadline, log=log)
+        rec["thermal_trial"] = result
+        if not result["kept"] or time_left(deadline) <= 0:
+            return None
+        checked = drc.run(target, target.parent / "drc.json", cache=False,
+                          timeout=time_left(deadline) if deadline is not None else None)
+        final = drc.summary(checked)
+        if (not final["unconnected"] and thermal_close._improved(report, checked)
+                and _key(final) > _key(best) and errors_no_worse(final, best, base)):
+            return target, checked
+    except (OSError, drc.DrcError) as exc:
+        rec["thermal_trial_error"] = str(exc)
+    return None
+
+
 def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, best, best_rep, fixed, log,
                base=None, spokes=None):
     """Last-mile rounds (haslam.route.lastmile) after the repair rounds: join what is still
@@ -1431,6 +1463,11 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
             except drc.DrcError as e:
                 rec["drc_error"] = str(e)
                 break
+        if any((z.get("name") or "").startswith("haslam-pst:") for z in opts.get("crit_zones") or ()):
+            recovered = _recover_connected_host(cand, input_path, ldir, rep, best, base, deadline, rec, log)
+            if recovered is not None:
+                cand, rep = recovered
+                d = cand.parent
         s_ = drc.summary(rep)
         if not errors_no_worse(s_, best, base) and not sub.get("drc_dir") and left() > 30:
             # a few joins KiCad faults (a track through a pour's spokes) need not cost the round's

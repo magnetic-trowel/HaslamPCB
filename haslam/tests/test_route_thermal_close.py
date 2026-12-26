@@ -17,6 +17,28 @@ def report(*violations):
     return dict(violations=list(violations), unconnected_items=[])
 
 
+def test_recover_connected_host_rechecks_refill_before_acceptance(tmp_path, monkeypatch):
+    from haslam.route import repair
+    cand = tmp_path / "candidate.kicad_pcb"
+    cand.write_bytes(b"original")
+    best = dict(errors=1, unconnected=1)
+    before = report(fault("a"), fault("b"))
+    def challenge(source, target, *args, **kwargs):
+        target.write_bytes(b"corrected")
+        return dict(kept=True)
+    monkeypatch.setattr(tc, "challenge", challenge)
+    def run(checked):
+        monkeypatch.setattr(repair.drc, "run", lambda *a, **kw: checked)
+        return repair._recover_connected_host(cand, cand, tmp_path, before, best, None,
+                                              repair.clock_now() + 60, {}, print)
+    assert run(report(fault("different"))) is None
+    assert run(dict(report(), unconnected_count=1)) is None
+    assert run(before) is None
+    target, checked = run(report(fault("a")))
+    assert target.read_bytes() == b"corrected" and cand.read_bytes() == b"original"
+    assert checked == report(fault("a"))
+
+
 def test_second_thermal_contact_cannot_become_a_narrow_feed():
     pad = sh.box(-.5, -.5, .5, .5)
     pour = sh.box(-1, .4, 2, 2).union(sh.box(1, -1, 2, 1))
