@@ -5356,6 +5356,18 @@ do not establish a converged converter improvement. The ordinary USB
 example passed three seeds after restart ranking included mechanical
 checks. Both examples exercised explicit alternative selection.
 
+**Correction to the initial battery runs.** The host evaluator could not
+read the passive part numbers and substituted 10 µH and two 100 nF
+capacitors. It also used 12 V to estimate the input capacitor's DC bias.
+Those runs establish connectivity and selection behavior only. Discard
+their host electrical scores. The corrected host reads exact library
+identities and uses the input operating profile unless already declared.
+On the same routed board, the host now reads 1 µH and the 75 mΩ maximum
+winding resistance. The 4.7 µF and 22 µF parts give about 3.36 µF and
+15.56 µF at 3.15 V and 1.8 V respectively from their catalog bias curves.
+These are nominal operating estimates. The host retains a class estimate
+for capacitor ESR. The specialist's broadband model has separate evidence.
+
 **Remaining work.** Reserve host branch access before surrounding copper
 closes the corridor. The 97 × 67 mm solar replay retained both modules
 but still had one VBAT open and three thermal relief errors. Verify all
