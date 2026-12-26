@@ -331,6 +331,8 @@ class HaslamStages:
         self.relations_error = rep.get("relations_error")
         legal = bool(rep.get("legal_grid") and not rep.get("exact") and not rep.get("outline_incomplete"))
         b = self._load(out)
+        if self._stage_mods:
+            self._pin_members(b, self._stage_mods)
         info = dict(place=dict(seconds=round(clock_now() - t0, 1), legal=legal, hpwl=rep.get("hpwl"),
                                scorecard=(rep.get("scorecard") or {}).get("total"), budget_s=rep.get("budget_s"),
                                crossings=rep.get("crossings"), untangle=rep.get("untangle"),
@@ -939,6 +941,15 @@ class HaslamStages:
                 out[(m.get("source") or {}).get("cell")] = bad
         return out
 
+    def _pin_members(self, board, modules):
+        """Keep joint repair windows off rigid cells without writing user locks."""
+        refs = set()
+        for _, module in modules:
+            refs.add(module["anchor"]["ref"])
+            refs.update(slot["ref"] for slot in module["slots"])
+        self.locked.update(f.uuid for f in board.footprints if f.ref in refs)
+        return sorted(refs)
+
     def layout_from(self, board_path):
         """A Layout from a placed board (no loop placement: e.g. the human placement)."""
         out = self._path(0, "placed")
@@ -964,6 +975,19 @@ class HaslamStages:
                 self._stage_locks.update(x.uuid for group in (b.tracks, b.vias) for x in group if x.locked)
                 self.stage_report["resume"] = dict(zones=len(self._resume_zones), locks=len(self._stage_locks))
         self.locked = {fp.uuid for fp in b.footprints if fp.locked}
+        if self._resume_zones:
+            # Recover ownership only. Re-running the stage would duplicate its copper.
+            from haslam.stage import integrate as SI
+            names = {z.name for z in self._resume_zones.values()}
+            held = []
+            for key in ("stage_modules", "stage_modules_fallback"):
+                root = self.opts.get(key)
+                if root:
+                    for path, mod in SI.load_modules(SI.module_files(self.input, root)):
+                        cell = SI.cell_of(mod)
+                        if cell and any(n.startswith(f"haslam-pst:{cell}:") for n in names):
+                            held.append((path, mod))
+            self.stage_report["resume"]["pinned"] = self._pin_members(b, held)
         self.edge_parts = {fp.uuid for fp in b.footprints if fp.edge_cuts}
         return Layout(board=str(out), poses=self._all_poses(b))
 

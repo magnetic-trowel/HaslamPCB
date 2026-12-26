@@ -30,6 +30,21 @@ def _case(tmp_path):
     return src, resume, HaslamStages(src, tmp_path / "work")
 
 
+def test_restart_windows_respect_rigid_members_only_for_held_cells(tmp_path, monkeypatch):
+    from haslam.stage import integrate
+    _, resume, stages = _case(tmp_path)
+    stages.opts["stage_modules"] = tmp_path
+    offers = [(None, dict(source=dict(cell="cell:buck:" + ref), anchor=dict(ref=ref),
+                          slots=[dict(ref=slot)]))
+              for ref, slot in (("U1", "L1"), ("U10", "C1"))]
+    monkeypatch.setattr(integrate, "load_modules", lambda files: offers)
+    lay = stages.layout_from(resume)
+    assert stages.stage_report["resume"]["pinned"] == ["L1", "U1"]
+    parts = {p.ref: p for p in stages.geometry(lay)[0].values()}
+    assert parts["L1"].locked and parts["U1"].locked and not parts["C1"].locked
+    assert not stages._stage_mods
+
+
 def test_resume_carries_each_specialist_piece_once_and_ignores_unrelated_additions(tmp_path):
     src, resume, stages = _case(tmp_path)
     lay = stages.layout_from(resume)
