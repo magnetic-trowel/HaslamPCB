@@ -42,7 +42,10 @@ def test_bridge_counts_one_path_per_winding():
 def test_winding_priority_and_replacement():
     d = models.inductor_dcr(4.7e-6,"XFL4020-472MEC")
     assert (d["DCR"],d["hi"]) == (.0522,.0574)
-    assert models.inductor_dcr(2.2e-6,"DFE201612E-2R2M=P2")["DCR"] == .116
+    # The complete record now supplies a typical value as well as the
+    # maximum previously available through the scalar supplement.
+    winding = models.inductor_dcr(2.2e-6, "DFE201612E-2R2M=P2")
+    assert (winding["DCR"], winding["hi"]) == (.097, .116)
     bd = Obj(circuit=Obj(elems=[Obj(name="C1"),Obj(name="L1",kind="L")]),inductors={})
     assert not models.set_inductor_dcr(bd,"L2",d)
     assert models.set_inductor_dcr(bd,"L1",d)
@@ -73,7 +76,16 @@ def test_pinned_library_parts_and_operating_parameters():
             if param["parameter"] in {"R_path_ohm","R_sync_ohm","R_on_ohm","f_sw_Hz"}:
                 ref = param["subject"].split(":")[2 if param["subject"].startswith("cell:") else 1]
                 key = param["parameter"].replace("R_", "r_")
-                assert lookup(board["parts"][ref])[key][0] == pytest.approx(param["typ"])
+                mpn = board["parts"][ref]
+                typ, lo, hi, source = lookup(mpn)[key]
+                # The archived two-point spans used a geometric center. The
+                # reviewed TI record now gives explicit typicals in kHz and mΩ.
+                if mpn == "TPS5430DDA" and key in {"f_sw_Hz", "r_on_ohm"}:
+                    assert param["typ"] == pytest.approx((lo * hi)**.5)
+                    assert "TPS5430DDAR" in source
+                    assert typ == (500e3 if key == "f_sw_Hz" else 100e-3)
+                else:
+                    assert typ == pytest.approx(param["typ"])
 
 
 def test_terminal_currents_follow_connectivity():

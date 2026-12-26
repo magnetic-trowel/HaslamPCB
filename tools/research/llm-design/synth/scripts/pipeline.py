@@ -52,15 +52,24 @@ import circuit_warnings as CW  # noqa: E402
 import design_inputs as DI  # noqa: E402
 
 REPO = HERE.parents[4]
+sys.path.insert(0, str(REPO / "haslam/src"))
 PHYSICS_SCHEMA = "haslam.physics/1"
 # Evaluation semantics change independently of the capability receipt schema.
-PASSIVE_MODEL = "catalog-passives/1"
+PASSIVE_MODEL = "catalog-passives/2"
 STAGES = ["build", "board", "preflight", "size", "layout", "physics", "warnings", "review", "fab"]
 SEEDS = int(os.environ.get("HASLAM_PIPELINE_SEEDS", "3"))
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def passive_records(folder):
+    """Keep the evaluation cache sensitive to edits to the BOM's passive records."""
+    from haslam.parts.board import passive_path
+    parts = (_load_json(folder / "netlist.json") or {}).get("parts", [])
+    records = {passive_path(str(item.get(key) or "")) for item in parts for key in ("value", "mpn")}
+    return {p.name: digest(p) if p.is_file() else None for p in records if p is not None}
 
 
 def physics_inputs(c, run, *, include_outputs=True):
@@ -77,6 +86,7 @@ def physics_inputs(c, run, *, include_outputs=True):
     if include_outputs:
         paths.extend(Path(run) / "eval" / name for name in ("excite.json", "status.json", "return_path.json"))
     return dict({str(p): digest(p) for p in paths if p.is_file()}, passive_model=PASSIVE_MODEL,
+                passive_records=passive_records(c.out),
                 cell_pitch=os.environ.get("HASLAM_CELL_PITCH", "0.125"))
 
 
@@ -779,6 +789,7 @@ def _evaluate(c, run, refresh=False):
     components = getattr(c, "out", run) / f"{c.slug}.components.json"
     def input_key():
         return dict(files=_routed_inputs(board, components), passive_model=PASSIVE_MODEL,
+                    passive_records=passive_records(components.parent),
                     cell_pitch=os.environ.get("HASLAM_CELL_PITCH", "0.125"))
     key = input_key()
     facts = key["files"][components.name]
@@ -1030,8 +1041,11 @@ def layout_menu(c):
         seed = physics["seeds"][run.name]
         if seed["ok"]:
             verdict = _load_json(run / "eval/status.json") or {}
+            passives = (_load_json(run / "eval/excite.json") or {}).get("base_passives")
             rows[run.name] = dict(board=str(run / (c.slug + ".kicad_pcb")), evidence=str(run / "eval"),
                                   host_cost=seed["priced"], currency=verdict.get("currency"),
+                                  fallback_passives=None if passives is None else sorted(
+                                      ref for ref, model in passives.items() if model.get("nominal_source") == "fallback"),
                                   return_warnings=seed["return_path"])
             if run.name in evidence:
                 rows[run.name]["specialist"] = evidence[run.name]

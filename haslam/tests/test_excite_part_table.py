@@ -48,6 +48,14 @@ def test_passive_records_reach_host_circuit_and_respect_overrides():
     assert bd.inductors["L1"]["DCR"] == pytest.approx(.075)
     add("L2", "inductor", "LPS3015-102MRC", "", {"facts.parts.DCR_ohm": .06})
     assert bd.inductors["L2"]["DCR"] == pytest.approx(.06)
+    add("C3", "capacitor", "UNKNOWN", "")
+    add("L3", "inductor", "UNKNOWN", "")
+    from haslam.excite.evaluate import passive_evidence
+    facts = passive_evidence(bd)
+    assert facts["C1"]["nominal_source"] == "part_table" and facts["C1"]["bias_curve"]
+    assert facts["C2"]["nominal_source"] == "board" and not facts["C2"]["bias_curve"]
+    assert facts["L2"]["DCR_source"] == "intent"
+    assert {ref for ref, row in facts.items() if row["nominal_source"] == "fallback"} == {"L3", "C3"}
 
 
 def test_part_table_matches_are_narrow_and_bounded():

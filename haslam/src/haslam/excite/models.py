@@ -519,16 +519,19 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
         record = records.capacitor(text)
         C = V.capacitance(part.value)
+        origin, curve_used = "board", False
         if record:
             nominal = record["params"]["capacitance_uF"]["typ"] * 1e-6
             if C is None or part.value.upper() == record["mpn"].upper():
                 C = nominal
+                origin = "part_table"
                 bd.assumptions.append(f"{ref}: {C * 1e6:g} uF from {records.sources(record)['C_F']}")
             elif not math.isclose(C, nominal):
                 bd.assumptions.append(f"{ref}: capacitance disagrees with {record['mpn']}, using board value without part curve")
                 record = None
         if not C or C < 0:              # unread, or no capacitance at all ('0pF': a placeholder)
             C = 100e-9
+            origin = "fallback"
             bd.assumptions.append(f"{ref}: value '{part.value}' unread; 100 nF assumed")
         C0 = C
         a, b = tw
@@ -546,6 +549,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
             if (vb is not None and pts and curve.get("x") == "dc_bias_V" and curve.get("y") == "capacitance_uF"
                     and pts[0][0] <= vb <= pts[-1][0]):
                 k = library.interpolate(record, "capacitance_vs_dc_bias", vb) * 1e-6 / C
+                curve_used = True
                 why = f"{record['mpn']} DC bias curve at {vb:g} V gives {C*k*1e6:g} uF ({curve.get('cond','')})"
             if k < 0.97 or record:
                 bd.assumptions.append(f"{ref}: {why}; ESR {esr * 1e3:.3g} mOhm (class stand-in)")
@@ -557,7 +561,8 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
                 esl = value * 1e-9
                 bd.assumptions.append(f"{ref}: {value:g} nH ESL from {record['mpn']} component model")
         c.z(ref, a.net, b.net, _rlc(esr, esl, C), tok(a), tok(b), "C",
-            par=dict(C=C, C_nominal=C0, ESR=esr, ESL=esl, polarized=bool(pkg.polarized)))
+            par=dict(C=C, C_nominal=C0, ESR=esr, ESL=esl, polarized=bool(pkg.polarized),
+                     nominal_source=origin, bias_curve=curve_used))
     elif kind == "resistor" and len(tw) == 2:
         R = V.resistance(part.value)
         if R is None:
@@ -594,7 +599,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
             d = dict(DCR=R, lo=lo, hi=hi, source="intent", basis=f"parts.{ref}.DCR_ohm (the intent file)")
         else:
             d = inductor_dcr(L, text, side, sbasis)
-        bd.inductors[ref] = dict(d, L=L)
+        bd.inductors[ref] = dict(d, L=L, nominal_source=how or "fallback")
         if d["source"]=="part_table":
             bd.assumptions.append(f"{ref}: winding {d['DCR']:.6g} ohm from {d['basis']}")
         if d["source"] == "prior":

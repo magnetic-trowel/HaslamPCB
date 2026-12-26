@@ -215,6 +215,19 @@ def coarsen_pitch(window, pitch, n_layers, max_cells):
                    f"scales with the pitch, the same for every layout of this board")
 
 
+def passive_evidence(bd):
+    """Nominal host circuit before any what-if or corner substitution."""
+    rows = {ref: dict(kind="L", L_H=d["L"], DCR_ohm=d["DCR"], DCR_source=d["source"],
+                      nominal_source=d.get("nominal_source"), basis=d["basis"])
+            for ref, d in bd.inductors.items()}
+    for e in bd.circuit.elems:
+        if e.kind == "C" and "C_nominal" in e.par:
+            rows[e.name] = dict(kind="C", nominal_F=e.par["C_nominal"], effective_F=e.par["C"],
+                                ESR_ohm=e.par["ESR"], ESL_H=e.par["ESL"],
+                                nominal_source=e.par.get("nominal_source"), bias_curve=e.par.get("bias_curve"))
+    return rows
+
+
 def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=None, log=print, lumped=True,
              intent=None, n_corners=16, seed=0, dc=True, max_cells=None, cells=True, cell_pitch=None, cell_skin=True,
              drc=None, scope=None, add_parts=(), remove_parts=(), edits=(), sources=None, project=None, controller_evidence=None,
@@ -270,6 +283,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     brief = brief or B.build(b, facts=intent or None, inverting=cells_inverting(True))   # the same facts as the physics
     brief, intent = S.resolved_legs(brief, intent)
     bd = M.build(b, brief)
+    passives = passive_evidence(bd)
     bd.radios = dict((intent or {}).get("radios") or {})        # the operating facts' radios
     added = [apply_edit(bd, b, e) for e in [f"add:{a}" for a in add_parts] + [f"remove:{r}" for r in remove_parts]
              + list(edits)]
@@ -834,7 +848,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 observers=[dict(name=o.name, kind=o.kind, bound=o.bound, basis=o.basis) for o in obs],
                 harms=harms, observations=observations, hazards=hazards, mesh=mesh_rep,
                 corners={s.name: [{k[1]: v for k, v in cp.items()} for cp in cps[s.name]] for s in srcs},
-                capacitive=capacitive, added_parts=added,
+                capacitive=capacitive, added_parts=added, base_passives=passives,
                 partial=(dict(sources=sorted(sources), transfer_probe=transfer_probe) if transfer_probe is not None
                          else dict(sources=sorted(sources)) if sources is not None else None),
                 part_power_W={k: round(v, 6) for k, v in sorted(part_power.items())},

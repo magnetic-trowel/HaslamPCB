@@ -130,7 +130,12 @@ without running another search. The host cost uses the design's pricing
 model. Specialist frontier flags compare layouts within each search group.
 Mesh ranges show observed variation across sampled meshes. They do not
 bound physical error. Follow the receipt path for model assumptions and
-load profiles. A stale archive returns a nonzero exit code.
+load profiles. Each layout's `fallback_passives` lists modeled capacitors
+and inductors whose nominal values had to be assumed. An empty list still
+allows estimated parasitics. Inspect `base_passives` in the evidence folder's
+`excite.json` for nominal values, bias corrections and winding resistance
+before edits or corner sweeps. Changes to matched passive catalog records
+invalidate cached evaluations. A stale archive returns a nonzero exit code.
 
 The pipeline's `status.json` also records finished layouts under `physics.choices`
 and verdicts under `physics.seeds`. To choose another passing layout, use

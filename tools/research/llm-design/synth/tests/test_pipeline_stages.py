@@ -301,6 +301,19 @@ def test_physics_choice_and_changed_delivery_evidence(tmp_path, monkeypatch):
     assert not ctx.gate_ok("physics")
 
 
+def test_passive_model_edits_invalidate_physics_inputs(tmp_path, monkeypatch):
+    from haslam.parts import board
+    record = tmp_path / "coil.json"
+    record.write_text("old")
+    monkeypatch.setattr(board, "passive_path", lambda text: record if text == "coil" else None)
+    (tmp_path / "netlist.json").write_text(json.dumps(dict(parts=[dict(mpn="coil", value="1uH")])))
+    before = P.passive_records(tmp_path)
+    record.write_text("new")
+    assert before and P.passive_records(tmp_path) != before
+    record.unlink()
+    assert P.passive_records(tmp_path) == {"coil.json": None}
+
+
 def test_evaluate_reuses_saved_seed_and_ignores_half_written(tmp_path, monkeypatch):
     """A seed whose eval/ files were made from its board and intent is not evaluated again (a rerun after a killed
     stage, the doorman-bus-gw test, 2026-12-05); a half-written excite.json is."""
