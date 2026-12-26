@@ -83,6 +83,7 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
     from haslam.board.kicad_file import load
     from haslam.circuit import brief as B
     from haslam.em.kicad import BoardMesh, canonical_order
+    from haslam.intent.facts import name_parts
     from haslam.route.critical_recheck import fills_of
     from . import models as M
     from . import observe as O
@@ -92,6 +93,7 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
     b = load(path)
     canonical_order(b)
     PF.apply(b, (intent or {}).get("pins"))
+    name_parts(b, intent or {})
     b.stackup, _, _ = assume_stackup(b)
     brief = B.build(b)
     bd = M.build(b, brief)

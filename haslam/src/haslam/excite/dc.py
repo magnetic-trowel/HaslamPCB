@@ -1760,6 +1760,9 @@ def _nominal_plan(board, intent, brief):
     if (intent or {}).get("schema") == "haslam.intent/1":
         intent = intent.get("facts") or {}
     PF.apply(board, (intent or {}).get("pins"))         # the schematic's pin facts, as the evaluator applies them
+    if intent is not None:
+        from haslam.intent.facts import name_parts
+        name_parts(board, intent)
     brief = brief or B.build(board, facts=intent or None, inverting=cells_inverting(True))
     bd = M.build(board, brief)
     srcs = S.add_all(bd, brief, intent=intent)

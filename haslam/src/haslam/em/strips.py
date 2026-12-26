@@ -1295,11 +1295,13 @@ def prepare(path, intent=None, b=None, fills=None):
     from haslam.excite import observe as O
     from haslam.excite import sources as S
     from haslam.excite.evaluate import assume_stackup, board_window, ledger_for
+    from haslam.intent.facts import name_parts
     from .kicad import canonical_order, layers_of
     if b is None:
         b = load(path)
     canonical_order(b)
     PF.apply(b, (intent or {}).get("pins"))
+    name_parts(b, intent or {})
     b.stackup, _, _ = assume_stackup(b)
     brief = BR.build(b)
     bd = M.build(b, brief)

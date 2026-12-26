@@ -193,3 +193,15 @@ def test_a_cell_around_a_load_switch_is_no_stage():
     st, brief, bd = _stage()
     brief["parts"]["uU1"]["subtype"] = "load_switch"
     assert LD.stage_default("c1", st, brief, bd, {}, "TPS22918", "buck", 5.0, 5.0) is None
+
+
+def test_a_stage_whose_output_net_is_unknown_asks_for_its_own_current():
+    """The brief found no output net: the question names cells.<id>.I_out_A, which the evaluator reads, and no net "None"."""
+    from haslam.intent.advise import _assumed_load_advice
+    st, brief, bd = _stage()
+    st["vout"] = None
+    d = LD.stage_default("c1", st, brief, bd, {}, "TPS5430DDA", "buck", 24.0, 3.3)
+    q = DC.assumed_load_questions(NS(assumed_loads=[dict(d, loads=[])]))[("c1", "I_A")]
+    (e,) = _assumed_load_advice(dict(questions=[q]))
+    assert d["field"] == "cells.c1.I_out_A" == e["decide"]["needs"][0]["field"]
+    assert "None" not in d["ask"] + e["remedy"] + str(e["decide"])
