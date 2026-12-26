@@ -303,6 +303,7 @@ Set one with `--set NAMESPACE.KEY=VALUE`. Listed: settings whose default is a tr
 | `finish_release` | `True` | a second finishing try releases the module copper on open … |
 | `recycle` | `True` | when every window is exhausted and time is left, sample them all … |
 | `patience_cycles` | `2` | stop after this many full cycles over the windows in a row accept … |
+| `starts` | `2` | independent starts of the whole run, the best finished board … |
 | `final_power_copper` | `True` | the kept board's power copper (haslam.route.power_copper through … |
 | `final_link_repair` | `True` | then the module links whose copper fell furthest short of their … |
 
