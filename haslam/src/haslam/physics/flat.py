@@ -58,7 +58,7 @@ H_MEAN, H_TAIL, H_NORM, H_LAM, H_COST, H_NEW = range(6)
 # parts: poses as structures.State's numpy arrays; planes as BoardView's rasters
 Pose = namedtuple("Pose", "f X Y C S G Hf Hb Nf Nb gm mv")
 # terminals (i part, x, y library point; b body, w width, z height, d body length: LoopComp's per-hop data), loops
-# (first terminal, count, ground hop; cos_min, detour, rvia), decaps through pours (loop, first pair, end; r_eff),
+# (first terminal, count, ground hop; detour, rvia), decaps through pours (loop, first pair, end; r_eff),
 # their pairs, components, and pools of ints and floats the components index
 Comp = namedtuple("Comp", "i x y b w z d L Lf D Df Pi Pf Zl Zok t f I F near scr used par order")
 # structures.CouplingEngine's arrays, and scratch
@@ -101,7 +101,7 @@ def _loop(P, C, l):
     b = a + n
     f = P.f
     return loop_core(P.X, P.Y, P.C, P.S, P.G, C.i[a:b], C.x[a:b], C.y[a:b], C.b[a:b], C.w[a:b], C.z[a:b], C.d[a:b], n,
-                     C.L[l, 2], C.Lf[l, 0], f[P_CLR], C.Lf[l, 1], f[P_THICK], C.Lf[l, 2], P.Hf, P.Hb, P.Nf, P.Nb, P.gm,
+                     C.L[l, 2], f[P_CLR], C.Lf[l, 0], f[P_THICK], C.Lf[l, 1], P.Hf, P.Hb, P.Nf, P.Nb, P.gm,
                      f[P_X0], f[P_Y0], f[P_RES], C.scr[0], C.scr[1], C.scr[2], C.scr[3])
 
 
@@ -710,7 +710,7 @@ class _B:
         elif self.gnd != c.gnd_nets:
             raise _Unknown("loops of two ground sets")
         self.L.append((a, c.n, c.g))
-        self.Lf.append((c.cos_min, c.detour, c.rvia))
+        self.Lf.append((c.detour, c.rvia))
         return len(self.L) - 1
 
     def layer(self, ly):
@@ -848,7 +848,7 @@ def _tables(T, st):
              bv.gmask(b.gnd or ()), np.zeros(n, np.int64))
     tm = list(zip(*b.term)) or [[]] * 7
     C = Comp(*(_arr(tm[q], d) for q, d in enumerate((np.int64, float, float, np.bool_, float, float, float))),
-             _arr(b.L, np.int64, 3), _arr(b.Lf, float, 3), _arr(b.D, np.int64, 3), _arr(b.Df, float),
+             _arr(b.L, np.int64, 3), _arr(b.Lf, float, 2), _arr(b.D, np.int64, 3), _arr(b.Df, float),
              _arr(b.Pi, np.int64, 4), _arr(b.Pf, float, 5),
              np.stack([bv.zone_labels(ly)[0] for ly in b.layers]) if b.layers else -np.ones((1, 1, 1), np.int32),
              _arr(b.ok, np.bool_), t, f, _arr(b.I, np.int64), _arr(b.F, float), -np.ones((max(1, nc), 2), np.int64),
