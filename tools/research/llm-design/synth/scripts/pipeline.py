@@ -53,6 +53,8 @@ import design_inputs as DI  # noqa: E402
 
 REPO = HERE.parents[4]
 PHYSICS_SCHEMA = "haslam.physics/1"
+# Evaluation semantics change independently of the capability receipt schema.
+PASSIVE_MODEL = "catalog-passives/1"
 STAGES = ["build", "board", "preflight", "size", "layout", "physics", "warnings", "review", "fab"]
 SEEDS = int(os.environ.get("HASLAM_PIPELINE_SEEDS", "3"))
 
@@ -74,7 +76,7 @@ def physics_inputs(c, run, *, include_outputs=True):
     paths.extend(Path(run) / "eval" / name for name in ("modules.json", "drc.json", "width.json", "edge.json"))
     if include_outputs:
         paths.extend(Path(run) / "eval" / name for name in ("excite.json", "status.json", "return_path.json"))
-    return dict({str(p): digest(p) for p in paths if p.is_file()},
+    return dict({str(p): digest(p) for p in paths if p.is_file()}, passive_model=PASSIVE_MODEL,
                 cell_pitch=os.environ.get("HASLAM_CELL_PITCH", "0.125"))
 
 
@@ -163,7 +165,9 @@ class Ctx:
             return dict(request=DI.file_hash(self.power), schema=PHYSICS_SCHEMA,
                         recipe=DI.file_hash(Path(st["recipe"])) if st.get("recipe") else None)
         if stage == "build":
-            return dict(sources=self.sources(), power=(self.status.get("power") or {}).get("digest"), jlc=DI.file_hash(self.dd / "jlc.json"), outputs=self.build_files())
+            return dict(sources=self.sources(), power=(self.status.get("power") or {}).get("digest"),
+                        **({"profile_rail": 1} if self.power.is_file() else {}),
+                        jlc=DI.file_hash(self.dd / "jlc.json"), outputs=self.build_files())
         if stage == "size":
             return dict(DI.size_inputs(self.out, self.slug, board_json(self)),
                         required=DI.digest(required_outline(board_json(self))))
@@ -774,7 +778,7 @@ def _evaluate(c, run, refresh=False):
     py = os.environ.get("HASLAM_PY", str(REPO / "haslam/.venv/bin/python"))
     components = getattr(c, "out", run) / f"{c.slug}.components.json"
     def input_key():
-        return dict(files=_routed_inputs(board, components),
+        return dict(files=_routed_inputs(board, components), passive_model=PASSIVE_MODEL,
                     cell_pitch=os.environ.get("HASLAM_CELL_PITCH", "0.125"))
     key = input_key()
     facts = key["files"][components.name]

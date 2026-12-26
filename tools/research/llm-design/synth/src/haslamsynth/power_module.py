@@ -50,6 +50,13 @@ def wire(block, cards, vin, vout, gnd, recipe, facts):
                 block.design.haslam.cell_channels[f"cell:buck:{anchor}"] = channels.pop()
 
     profile = data["profile"]
+    # The cell's commutated voltage alone does not set the supply rail's
+    # DC bias. Use the profile only where the host has no operating point.
+    supply = rails["VIN"]
+    if supply.name not in block.design.haslam.nets and supply.v_typ is None:
+        from .converter import _triple
+        lo, typ, hi = _triple(profile["vin_V"], f"{anchor} v_in")
+        block.design.haslam.net(supply.name, typ, range_V=(lo, hi), why=f"{anchor} input operating profile")
     currents = [row["mA"] / 1000 for row in profile["loads"]]
     mean = sum(i * row["fraction"] for i, row in zip(currents, profile["loads"]))
     facts.setdefault("why", f"{parts['U1']['value']} selected for the power.json load profile")
