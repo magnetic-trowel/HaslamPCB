@@ -562,6 +562,7 @@ def test_padless_footprint_and_far_side_lands_take_no_room_on_the_near_side():
     b = load(FIXTURE)
     s1 = next(f for f in b.footprints if f.ref == "S1")
     s1.pads, s1.courtyard, s1.edge_cuts, s1.body = [], [], [], [sbox(-20, -20, 20, 20)]
+    s1.draws = ["F.SilkS", "User.9"]                    # the lid's outline: more than artwork (haslam.board.drawings)
     u1 = next(f for f in b.footprints if f.ref == "U1")
     u1.courtyard = []
     for pd in u1.pads:

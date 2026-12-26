@@ -67,6 +67,8 @@ def main():
     tools.run_ops("convert", fetched["kicad_pcb"], board_path(ref))
     if hasattr(prepare, "restrict_layers"):  # as prepare_board, from task spec 11 on (older harnesses run this too)
         prepare.restrict_layers(ref)
+    if hasattr(prepare, "correct_rules"):    # as prepare_board, from task spec 13 on: the design's own rules
+        prepare.correct_rules(ref, fetched)
     install_rules(ref, inp)
     tools.run_ops("strip-routing", board_path(ref), board_path(inp))
     man = dict(input=str(board_path(inp)), reference=str(board_path(ref)), board_sha256=fetched.get("pcb_sha256"),

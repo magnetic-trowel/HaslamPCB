@@ -196,3 +196,29 @@ def test_a_clean_check_that_fails_asks_for_another_round(run, monkeypatch):
         raise RuntimeError("no KiCad")
     monkeypatch.setattr(starts._Input, "get", boom)
     assert len(run([B(e=1)] * 4, n=2, most=4)[0]["starts"]) == 4
+
+
+def test_a_card_is_counted_again_once_the_artwork_it_judged_has_moved(monkeypatch, tmp_path):
+    """Starts are compared by their final cards: errors of artwork the loop still had where the input has it do not stay."""
+    out = tmp_path / "out.kicad_pcb"
+    out.write_text("board")
+    asked = []
+
+    def drc(board, project, d):
+        asked.append(board)
+        return dict(violations=[dict(type="silk_overlap", severity="error"), dict(type="silk_overlap", severity="warning")],
+                    unconnected_items=[])
+    monkeypatch.setattr(starts, "_drc", drc)
+
+    def card(by, **drawings):
+        rep = dict(final=dict(unconnected=0, errors=sum(by.values()), errors_by_type=by), drawings=drawings)
+        cli._recount(rep, out, "in.kicad_pcb")
+        return rep["final"]["errors"], rep["final"]["errors_by_type"]
+    assert card(dict(silk_overlap=4, silk_over_copper=3), placed=1, crowded={}) == (1, dict(silk_overlap=1))
+    assert len(asked) == 1
+    assert card(dict(silk_overlap=4), placed=0, crowded={})[0] == 4                # nothing moved
+    assert card(dict(clearance=2), placed=1, crowded={})[0] == 2                   # no artwork's error among them
+    assert card({}, placed=0, crowded=dict(G1=0.4))[0] == 0                        # clean: artwork makes no board unclean
+    assert len(asked) == 1
+    monkeypatch.setattr(starts, "_drc", lambda *a: 1 / 0)
+    assert card(dict(silk_overlap=4), placed=1, crowded={})[0] == 4                # a failed check: the loop's count
