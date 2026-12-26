@@ -189,6 +189,13 @@ def test_a_stage_whose_inputs_moved_while_it_ran_does_not_pass(b):
     assert b.run("board") == 1 and "changed while the stage ran" in b.status["board"]["detail"]
 
 
+def test_layout_mesh_ranges_preserve_missing_data_and_zero(b):
+    proof = dict(cycle_meshes={"a": dict(axes=dict(loss=0., noise=None)),
+                               "b": dict(axes=dict(loss=.4, noise=float("nan")))})
+    assert b.pl.mesh_ranges(proof) == dict(loss=dict(low=0., high=.4, samples=2))
+    assert b.pl.mesh_ranges({}) == {}
+
+
 def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, monkeypatch, capsys):
     b.route()
     fresh = []
@@ -206,10 +213,17 @@ def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, m
     assert f"Selected board {best / 'x.kicad_pcb'}" in capsys.readouterr().out
     assert b.pl.main([str(b.dd), "status"]) == 0
     assert f"Evidence {best / 'eval'}" in capsys.readouterr().out
+    assert b.pl.main([str(b.dd), "layouts"]) == 0
+    menu = json.loads(capsys.readouterr().out)
+    assert menu["selected"] == "s2" and set(menu["layouts"]) == {"s1", "s2", "s3"}
+    assert menu["layouts"]["s2"]["board"] == str(best / "x.kicad_pcb")
+    assert "specialist" not in menu["layouts"]["s2"]
     assert fresh == ["s2"]
     assert Path(b.status["physics"]["best"]).name == "s2"
     alternative = Path(b.status["physics"]["choices"]["s3"]["run"])
     (alternative / "x.kicad_dru").write_text("changed")
+    assert b.pl.main([str(b.dd), "layouts"]) == 2
+    assert not capsys.readouterr().out
     assert b.pl.main([str(b.dd), "physics", "--select-layout", "s3"]) == 2
     assert "Selected board" not in capsys.readouterr().out
     assert fresh == ["s2"]

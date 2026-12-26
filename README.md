@@ -124,7 +124,15 @@ The board in the design's `out/` directory is the starting board. Both
 while its gates still pass. Inspect `eval/modules.json` for actual
 specialist use and `eval/status.json` for the electrical verdict.
 
-The pipeline's `status.json` records finished layouts under `physics.choices`
+For an LLM, `python "$pipeline" path/to/design layouts` returns JSON with the
+current selection and passing alternatives. It checks the archived files
+without running another search. The host cost uses the design's pricing
+model. Specialist frontier flags compare layouts within each search group.
+Mesh ranges show observed variation across sampled meshes. They do not
+bound physical error. Follow the receipt path for model assumptions and
+load profiles. A stale archive returns a nonzero exit code.
+
+The pipeline's `status.json` also records finished layouts under `physics.choices`
 and verdicts under `physics.seeds`. To choose another passing layout, use
 `python "$pipeline" path/to/design physics --select-layout s2` with its ID.
 HaslamPCB checks the archived inputs and reruns physics for that layout.

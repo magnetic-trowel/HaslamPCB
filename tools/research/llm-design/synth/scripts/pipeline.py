@@ -954,10 +954,10 @@ def _evolve(c, passing, args):
     return [p for p in passing if Path(p).resolve() not in ineligible] + extra, reports, nominees
 
 
-def specialist_evidence(reports):
+def specialist_evidence(reports, *, compact=False):
     """Map local search tags to finished host IDs without pricing or filtering the alternatives."""
     summaries = {}
-    for report in reports.values():
+    for parent, report in reports.items():
         data = Path(report["receipt"]).read_bytes()
         if hashlib.sha256(data).hexdigest() != report.get("receipt_sha256"):
             raise ValueError("changed specialist receipt")
@@ -977,14 +977,19 @@ def specialist_evidence(reports):
                 convergence=proof.get("converter_convergence"),
                 assumptions={key: sorted(fields) for key, fields in proof.get("missing_evidence", {}).items()},
                 profiles=proof.get("battery", []))
+            if compact:
+                summaries[name].pop("profiles")
+                summaries[name].update(group=parent, receipt=report["receipt"], mesh_ranges=mesh_ranges(proof))
     return summaries
 
 
-def archived_layouts(c, selected):
+def archived_layouts(c, selected=None):
     """Reopen finished, evaluated layouts only, never a pre-finish module trial."""
     prior = c.status.get("physics") or {}
     choices = prior.get("choices") or {}
-    if not c.gate_ok("physics") or not prior.get("seeds", {}).get(selected, {}).get("ok") or selected not in choices:
+    if not c.gate_ok("physics") or not choices:
+        raise ValueError("no current physics run with finished layouts")
+    if selected is not None and (not prior.get("seeds", {}).get(selected, {}).get("ok") or selected not in choices):
         raise ValueError("select a passing layout from a current physics run")
     paths = []
     for name, row in choices.items():
@@ -997,6 +1002,36 @@ def archived_layouts(c, selected):
             raise ValueError(f"routed gates failed for {name}")
         paths.append(str(run))
     return paths, prior.get("evolution", {})
+
+
+def mesh_ranges(proof):
+    """Observed extrema over actual meshes. Missing observations remain missing."""
+    import math
+    samples = {}
+    for mesh in (proof.get("cycle_meshes") or {}).values():
+        for axis, value in (mesh.get("axes") or {}).items():
+            if type(value) in (int, float) and math.isfinite(value):
+                samples.setdefault(axis, []).append(value)
+    return {axis: dict(low=min(v), high=max(v), samples=len(v)) for axis, v in samples.items()}
+
+
+def layout_menu(c):
+    """A compact, read-only view of the same archive accepted by --select-layout."""
+    paths, evolution = archived_layouts(c)
+    physics = c.status["physics"]
+    evidence = specialist_evidence(evolution, compact=True)
+    rows = {}
+    for path in paths:
+        run = Path(path)
+        seed = physics["seeds"][run.name]
+        if seed["ok"]:
+            verdict = _load_json(run / "eval/status.json") or {}
+            rows[run.name] = dict(board=str(run / (c.slug + ".kicad_pcb")), evidence=str(run / "eval"),
+                                  host_cost=seed["priced"], currency=verdict.get("currency"),
+                                  return_warnings=seed["return_path"])
+            if run.name in evidence:
+                rows[run.name]["specialist"] = evidence[run.name]
+    return dict(schema="haslam.layouts/1", selected=Path(physics["best"]).name, layouts=rows)
 
 
 def st_physics(c, a):
@@ -1396,7 +1431,7 @@ def run_design(c, a):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("design_dir")
-    ap.add_argument("stage", choices=["status", "run", "power"] + STAGES)
+    ap.add_argument("stage", choices=["status", "layouts", "run", "power"] + STAGES)
     ap.add_argument("--through", choices=STAGES, default="physics",
                     help="run: resume through this gate, stopping on failure (default physics)")
     ap.add_argument("--seed", type=int)
@@ -1427,6 +1462,13 @@ def main(argv=None):
                             (a.stage == "run" and STAGES.index(a.through) < STAGES.index("physics"))):
         ap.error("--select-layout requires a non-provisional physics or run through at least physics")
     c = Ctx(a.design_dir)
+    if a.stage == "layouts":
+        try:
+            print(json.dumps(layout_menu(c), allow_nan=False, indent=2))
+        except (ValueError, OSError, KeyError) as exc:
+            print(f"Layouts unavailable. {exc}", file=sys.stderr)
+            return 2
+        return 0
     if a.stage == "run":
         if a.seed is not None or a.collect or a.provisional:
             ap.error("run manages seeds and requires every gate. Use individual stages for exploratory runs.")
