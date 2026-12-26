@@ -59,7 +59,12 @@ def test_an_integrated_switch_stays_at_the_controller():
     heat = H.part_heat(BD, _plan(_cell(high=None), False), CV, {}, {})
     assert heat["U1"] > 0 and "Q1" not in heat
     assert H.switch_parts(_cell(high="U1", rect=None, low="U1"), 0.5) == [("U1", 1.0, True)]
-    assert H.switch_parts(_cell(rect=None, low="Q2", ext={"in_high": "Q5"}), 0.5) == [("U1", 1.0, True)]
+
+
+def test_a_four_switch_stage_heats_the_two_fets_in_the_inductors_path():
+    c = _cell(rect=None, low="Q2", ext={"in_high": "Q5", "in_low": "Q6", "out_high": "Q7", "out_low": "Q8"})
+    assert H.switch_parts(c, 0.4) == [("Q5", 0.2, True), ("Q6", 0.3, False), ("Q7", 0.5, False)]
+    assert H.switch_parts(c, 0.4, boosting=True) == [("Q5", 0.5, False), ("Q8", 0.2, True), ("Q7", 0.3, False)]
 
 
 def test_sustained_load_corner_applies_rail_share_and_keeps_other_parameters():

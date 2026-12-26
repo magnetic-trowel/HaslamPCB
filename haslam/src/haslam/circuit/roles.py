@@ -2083,7 +2083,13 @@ def _rail_sources(nl: Netlist, roles: Roles):
                and (OUT_PIN.match(p.fn) or roles.sem(p) == 'supply_out')]
         # a charger's battery pin is its output (MCP73831 VBAT, BQ24075 BAT, TP4056 BAT)
         reg += [p for p in pins if roles.parts[p.ref].subtype == 'charger' and re.match(r'^(V?BAT\w*|BATT?\+?)$', p.fn) and p not in reg]
-        if reg:
+        # a rail joined by a shunt, fuse or bead to the output inductor of a converter takes its current through that part:
+        # a pin the same converter's IC has on it (a charger's BAT or SRN beyond its charge-current shunt) senses it
+        behind = [(ref, up, k) for ref, up, k in series.get(net, ()) if k != 'diode' and up in ind_out and net not in ind_out]
+        if reg and any(p.net == ind_out[up][1] for _, up, _ in behind for p in nl.parts[reg[0].ref].active_pins()):
+            ref, up, k = sorted(behind, key=lambda x: x[0])[0]
+            src = {'kind': 'derived', 'ref': ref, 'upstream': up, 'via': k}
+        elif reg:
             src = {'kind': 'regulator', 'ref': reg[0].ref, 'pin': reg[0].number}
             if roles.parts[reg[0].ref].subtype == 'load_switch':
                 # a load switch passes its input rail through: the output sits at the input's voltage
