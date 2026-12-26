@@ -14,6 +14,18 @@ from . import powerpack, orient, redistribute, boundary, operating, converter
 from .commutation import switch_nodes
 
 
+def winding_clearances(board, cell, routing_A):
+    """Use the host's actual pour gap on rated trials, retaining the baseline offer.
+
+    At a fine pitch lead, extra local clearance can consume much of a
+    winding's exit. KiCad still applies pair rules during refill and DRC.
+    """
+    if routing_A is None or board.rules is None:
+        return {}
+    from .copper import net_clearance
+    return {net: net_clearance(board, net) or .2 for net in switch_nodes(cell)}
+
+
 def terminals(board, cell):
     """Balanced layout probes between switch, winding and capacitor terminals.
 
@@ -425,11 +437,12 @@ def variant(board, cell, seed, store, extra=(), prior=None, *, avoid=False, feed
             for points,watts in samples:
                 np.add.at(heat,np.asarray(ids)[tree.nearest(sh.points(points))],watts)
         zones,_,area = boundary.evolve(state,drive,heat,3,store)
+        gaps = winding_clearances(board, cell, routing_A)
         for z in zones:
             geom = sh.Polygon(z["outline"],z["holes"])
             if geom.is_valid:
                 b.zones.append(SimpleNamespace(net=z["net"],layers=[z["layer"]],outline=geom,
-                    priority=1,clearance=.2,min_thickness=.2,connect="solid"))
+                    priority=1,clearance=gaps.get(z["net"], .2),min_thickness=.2,connect="solid"))
         uid = roles["controller"][0]
         recipe = converter.template(b,1,controller=uid,fixtures=(),
             ports=roles.get("input_caps",[])+roles.get("output_caps",[]),
@@ -463,6 +476,7 @@ def variant(board, cell, seed, store, extra=(), prior=None, *, avoid=False, feed
         metrics["unassigned_lands"]=sorted(f.ref+"."+p.number for f in b.footprints for p in f.pads if not p.net)
         if routing_A is not None:
             metrics["routing_demand_A"] = module["source"]["routing_demand_A"] = routing_A
+            metrics["winding_clearance_mm"] = gaps
             metrics["routing_pitch_mm"] = plan.pitch
         if repack:
             metrics["pad_repack"]=repack

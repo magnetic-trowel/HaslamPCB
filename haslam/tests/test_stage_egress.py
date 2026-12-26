@@ -72,6 +72,19 @@ def test_retry_preserves_parent_and_both_thermal_alternatives(tmp_path, monkeypa
         assert cell["egress_failures"]==[dict(trial=0,error="blocked lead")]
 
 
+def test_winding_pours_follow_per_net_rules_only_in_rated_trials(monkeypatch):
+    from types import SimpleNamespace
+    from haslam.stage import copper
+    cell = dict(nets=dict(sw="A", sw_out="B", vin="C"))
+    board = SimpleNamespace(rules=object())
+    gaps = {"A": .15, "B": .35}
+    monkeypatch.setattr(copper, "net_clearance", lambda b, n: gaps[n])
+    assert switching.winding_clearances(board, cell, None) == {}
+    assert switching.winding_clearances(board, cell, 3) == gaps
+    board.rules = None
+    assert switching.winding_clearances(board, cell, 3) == {}
+
+
 def test_capacity_retries_use_declared_current_and_keep_parent_history(tmp_path, monkeypatch):
     b,m=halo_fixture()
     path=tmp_path/"in.kicad_pcb"
