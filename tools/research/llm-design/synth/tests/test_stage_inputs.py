@@ -218,6 +218,19 @@ def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, m
     assert menu["selected"] == "s2" and set(menu["layouts"]) == {"s1", "s2", "s3"}
     assert menu["layouts"]["s2"]["board"] == str(best / "x.kicad_pcb")
     assert "specialist" not in menu["layouts"]["s2"]
+    checked = []
+    def audit(c, board):
+        name = Path(board).parent.name
+        checked.append(name)
+        return dict(ok=name != "s3", opens=int(name == "s3"))
+    monkeypatch.setattr(b.pl, "audit_layout", audit)
+    assert b.pl.main([str(b.dd), "layouts", "--audit"]) == 1
+    audited = json.loads(capsys.readouterr().out)
+    assert sorted(checked) == ["s1", "s2", "s3"]
+    assert audited["selected"] == "s2" and audited["layouts"]["s3"]["audit"]["opens"] == 1
+    monkeypatch.setattr(b.pl, "audit_layout", lambda c, board: dict(ok=True))
+    assert b.pl.main([str(b.dd), "layouts", "--audit"]) == 0
+    assert json.loads(capsys.readouterr().out)["selected"] == "s2"
     assert fresh == ["s2"]
     assert Path(b.status["physics"]["best"]).name == "s2"
     alternative = Path(b.status["physics"]["choices"]["s3"]["run"])

@@ -1030,6 +1030,19 @@ def mesh_ranges(proof):
     return {axis: dict(low=min(v), high=max(v), samples=len(v)) for axis, v in samples.items()}
 
 
+def audit_layout(c, board):
+    py = os.environ.get("HASLAM_PY", str(REPO / "haslam/.venv/bin/python"))
+    env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
+    cmd = [py, str(HERE / "layout_audit.py"), board, str(c.out / "netlist.json"), *kpy()]
+    try:
+        proc = subprocess.run(cmd, cwd=REPO, env=env, text=True, capture_output=True)
+        if proc.returncode:
+            return dict(ok=False, reason=tail_text(proc.stderr or proc.stdout))
+        return json.loads(proc.stdout)
+    except (OSError, ValueError) as exc:
+        return dict(ok=False, reason=str(exc))
+
+
 def layout_menu(c):
     """A compact, read-only view of the same archive accepted by --select-layout."""
     paths, evolution = archived_layouts(c)
@@ -1450,6 +1463,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("design_dir")
     ap.add_argument("stage", choices=["status", "layouts", "run", "power"] + STAGES)
+    ap.add_argument("--audit", action="store_true", help="rerun KiCad DRC, parts and module checks on finished layouts")
     ap.add_argument("--through", choices=STAGES, default="physics",
                     help="run: resume through this gate, stopping on failure (default physics)")
     ap.add_argument("--seed", type=int)
@@ -1476,13 +1490,22 @@ def main(argv=None):
                     help="run past unmet gates to explore later stages; results are marked provisional, never count "
                          "as passed, and fab refuses to run on them")
     a = ap.parse_args(argv)
+    if a.audit and a.stage != "layouts":
+        ap.error("--audit requires layouts")
     if a.select_layout and (a.provisional or a.stage not in ("run", "physics") or
                             (a.stage == "run" and STAGES.index(a.through) < STAGES.index("physics"))):
         ap.error("--select-layout requires a non-provisional physics or run through at least physics")
     c = Ctx(a.design_dir)
     if a.stage == "layouts":
         try:
-            print(json.dumps(layout_menu(c), allow_nan=False, indent=2))
+            menu = layout_menu(c)
+            if a.audit:
+                for row in menu["layouts"].values():
+                    row["audit"] = audit_layout(c, row["board"])
+                archived_layouts(c)
+            print(json.dumps(menu, allow_nan=False, indent=2))
+            if a.audit and (not menu["layouts"] or not all(r["audit"]["ok"] for r in menu["layouts"].values())):
+                return 1
         except (ValueError, OSError, KeyError) as exc:
             print(f"Layouts unavailable. {exc}", file=sys.stderr)
             return 2
