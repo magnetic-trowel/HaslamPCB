@@ -599,7 +599,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - BoTorch: [solvers/bayesian-tuning#tools-and-evidence](topics/solvers/bayesian-tuning.md#tools-and-evidence)
 - bottleneck length: [routing/autorouter-skepticism](topics/routing/autorouter-skepticism.md)
 - bottom-up routing: [routing/autorouter-skepticism](topics/routing/autorouter-skepticism.md)
-- bound: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule)
+- bound: [architecture/brief-assumptions#how-a-missing-value-is-estimated](topics/architecture/brief-assumptions.md#how-a-missing-value-is-estimated)
 - boundaries: [architecture/intent-driven-objectives#locality-sections-and-boundaries](topics/architecture/intent-driven-objectives.md#locality-sections-and-boundaries)
 - boundary conditions: [physics/design-reasoning-architecture#the-partial-layout-as-boundary-conditions](topics/physics/design-reasoning-architecture.md#the-partial-layout-as-boundary-conditions)
 - boundary Schur complement: [architecture/physics-engine-design#results](topics/architecture/physics-engine-design.md#results)
@@ -4459,6 +4459,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - part table: [data/parts-library](topics/data/parts-library.md)
 - part variants: [data/parts-library](topics/data/parts-library.md)
 - part.stale_mention: [workflow/design-review-checklist#s-after-a-part-swap](topics/workflow/design-review-checklist.md#s-after-a-part-swap)
+- part_limits: [architecture/brief-assumptions#how-a-missing-value-is-estimated](topics/architecture/brief-assumptions.md#how-a-missing-value-is-estimated); [architecture/power-stage-synthesis#3-pst1-stage-ledger-operating-point-and-device-facts](topics/architecture/power-stage-synthesis.md#3-pst1-stage-ledger-operating-point-and-device-facts); [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code circuit/part_limits.py](../haslam/src/haslam/circuit/part_limits.py) What a converter IC can be connected to, from the parts library's records (haslam.parts): its input range, ...
 - partgen: [workflow/adding-parts#generators](topics/workflow/adding-parts.md#generators)
 - partial: [ideas/original/scorecard#methods-place--route](ideas/original/scorecard.md#methods-place--route); [kicad/mcp-tool-surface-spec#state-model](topics/kicad/mcp-tool-surface-spec.md#state-model); [research/README#status-legend](research/README.md#status-legend)
 - partial board: [research/joint/tree-search#idea-and-how-it-works](research/joint/tree-search.md#idea-and-how-it-works) (worked, 2026-10)
