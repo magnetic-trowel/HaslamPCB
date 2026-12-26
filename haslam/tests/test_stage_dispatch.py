@@ -13,6 +13,32 @@ from haslam.stage import dispatch as D
 from haslam.route.hotloop import hard_zone
 
 
+def test_alternative_binds_project_and_board_before_finish(tmp_path):
+    folder = tmp_path / "trial"
+    folder.mkdir()
+    board = folder / "board.kicad_pcb"
+    board.write_text("option")
+    rules = board.with_suffix(".kicad_dru")
+    rules.write_text("rules")
+    item = dict(board=board.name, sha256=D.digest(board), project=D.project_evidence(board))
+    study = dict(complete=True, handoff=dict(alternatives={"one": item}))
+    assert D.verified_alternative(folder, study, "one") == board
+    rules.write_text("different")
+    with pytest.raises(ValueError, match="project"):
+        D.verified_alternative(folder, study, "one")
+    rules.write_text("rules")
+    board.with_suffix(".kicad_pro").write_text("unexpected")
+    with pytest.raises(ValueError, match="project"):
+        D.verified_alternative(folder, study, "one")
+    board.write_text("replaced")
+    with pytest.raises(ValueError, match="board changed"):
+        D.verified_alternative(folder, study, "one")
+    (tmp_path / board.name).write_text("option")
+    item["board"] = "../" + board.name
+    with pytest.raises(ValueError, match="location"):
+        D.verified_alternative(folder, study, "one")
+
+
 def cell(ref="U1"):
     return dict(cell="cell:buck:"+ref, topology="buck", roles=dict(controller=[ref],inductor=["L1"]),
                 nets=dict(vin="BATT"), required=False,origin="inferred",reason=None)

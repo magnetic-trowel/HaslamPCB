@@ -19,6 +19,28 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def project_evidence(board):
+    """Bind both the presence and the contents of the staged project sidecars."""
+    files = (board.with_suffix(ext) for ext in (".kicad_pro", ".kicad_dru", ".haslam_intent.json"))
+    return {p.name: digest(p) if p.is_file() else None for p in files}
+
+
+def verified_alternative(folder, study, key):
+    """Locate an unchanged pre-finish option. It still requires full host validation."""
+    if not study.get("complete"):
+        raise ValueError("incomplete refinement")
+    entry = study["handoff"]["alternatives"][key]
+    root = Path(folder).resolve(strict=True)
+    board = (root / entry["board"]).resolve(strict=True)
+    if not board.is_relative_to(root) or board.name != "board.kicad_pcb":
+        raise ValueError("invalid alternative location")
+    if digest(board) != entry["sha256"]:
+        raise ValueError("alternative board changed")
+    if entry.get("project") != project_evidence(board):
+        raise ValueError("missing or changed alternative project evidence")
+    return board
+
+
 def _routing_limits(path, report=None):
     """Read the same per-net maxima as the width gate, never injection shapes."""
     src = Path(path).with_name("netlist.json")

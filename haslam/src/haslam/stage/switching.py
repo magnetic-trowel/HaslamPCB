@@ -775,11 +775,12 @@ def refine(path, cell, folder, *, components=None, host_cache=None):
     trace["stitch_guidance"] = guidance
     boxes = result["intervals"]
     selected, trace["paired_preference"] = host_preference(result, samples)
-    from .dispatch import digest
+    from .dispatch import digest, project_evidence
     trace["handoff"] = dict(
         scope="pre-finish host refinement", folder_relative_to_offers=folder.name, provisional=selected,
         selection="paired non-regression, then stable ID for incomparable improvements",
         alternatives={k: dict(board=str(paths[k].relative_to(folder)), sha256=digest(paths[k]),
+                              project=project_evidence(paths[k]),
                               via_delta=len(load(paths[k]).vias)-len(b.vias) if k != "host" else 0,
                               improved=[axis for axis, (_, hi) in boxes[k].items() if hi < boxes["host"][axis][0]],
                               worsened=[axis for axis, (lo, _) in boxes[k].items() if lo > boxes["host"][axis][1]])
