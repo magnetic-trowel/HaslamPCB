@@ -189,7 +189,7 @@ def test_a_stage_whose_inputs_moved_while_it_ran_does_not_pass(b):
     assert b.run("board") == 1 and "changed while the stage ran" in b.status["board"]["detail"]
 
 
-def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, monkeypatch):
+def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, monkeypatch, capsys):
     b.route()
     fresh = []
 
@@ -201,12 +201,17 @@ def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, m
     monkeypatch.setattr(b.pl, "_evaluate", evaluate)
     assert b.run("physics") == 0
     assert b.run("physics", select_layout="../s2") == 2
-    assert b.run("physics", select_layout="s2") == 0
+    assert b.pl.main([str(b.dd), "physics", "--select-layout", "s2"]) == 0
+    best = Path(b.status["physics"]["best"])
+    assert f"Selected board {best / 'x.kicad_pcb'}" in capsys.readouterr().out
+    assert b.pl.main([str(b.dd), "status"]) == 0
+    assert f"Evidence {best / 'eval'}" in capsys.readouterr().out
     assert fresh == ["s2"]
     assert Path(b.status["physics"]["best"]).name == "s2"
     alternative = Path(b.status["physics"]["choices"]["s3"]["run"])
     (alternative / "x.kicad_dru").write_text("changed")
-    assert b.run("physics", select_layout="s3") == 2
+    assert b.pl.main([str(b.dd), "physics", "--select-layout", "s3"]) == 2
+    assert "Selected board" not in capsys.readouterr().out
     assert fresh == ["s2"]
 
 

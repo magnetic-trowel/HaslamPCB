@@ -118,7 +118,10 @@ python "$pipeline" path/to/design status
 `run` resumes at the first unmet gate, including optional converter synthesis.
 It builds the schematic, checks the starting board, searches outlines, routes
 seeds and evaluates the passing layouts. On success it prints the selected
-KiCad board and evidence directory. Inspect `eval/modules.json` for actual
+KiCad board and evidence directory. Use that path to open the routed PCB.
+The board in the design's `out/` directory is the starting board. Both
+`status` and successful `physics` selections print the current routed path
+while its gates still pass. Inspect `eval/modules.json` for actual
 specialist use and `eval/status.json` for the electrical verdict.
 
 The pipeline's `status.json` records finished layouts under `physics.choices`

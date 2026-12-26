@@ -1347,6 +1347,12 @@ RUN = {"power": st_power, "build": st_build, "board": st_board, "preflight": st_
        "physics": st_physics, "warnings": st_warnings, "review": st_review, "fab": st_fab}
 
 
+def show_selection(c):
+    best = Path(c.status["physics"]["best"])
+    print(f"Selected board {best / (c.slug + '.kicad_pcb')}")
+    print(f"Evidence {best / 'eval'}")
+
+
 def run_design(c, a):
     """Resume at the first stale gate. Only count seeds of the current design."""
     from copy import copy
@@ -1381,9 +1387,7 @@ def run_design(c, a):
                 print(f"Stopped at {stage}. Check status before resuming.")
                 return 1
         if stage == "physics":
-            best = Path(c.status[stage]["best"])
-            print(f"Selected board {best / (c.slug + '.kicad_pcb')}")
-            print(f"Evidence {best / 'eval'}")
+            show_selection(c)
         if stage == a.through:
             return 0
     return 1
@@ -1427,7 +1431,10 @@ def main(argv=None):
         if a.seed is not None or a.collect or a.provisional:
             ap.error("run manages seeds and requires every gate. Use individual stages for exploratory runs.")
         return run_design(c, a)
-    return run_stage(c, a)
+    rc = run_stage(c, a)
+    if rc == 0 and a.stage in ("status", "physics") and c.gate_ok("physics"):
+        show_selection(c)
+    return rc
 
 
 def run_stage(c, a):
