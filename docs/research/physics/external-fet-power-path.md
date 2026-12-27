@@ -2,10 +2,10 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # External-FET converters: the power path in the brief, the DC plan, the heat model and the copper widths (2026-12)
 
-**Status:** on branch `fix/external-fet-power-path`, from main 83377eb8; measured on one board and a corpus plan scan (§ 5).
+**Status:** §§ 1-5 merged (#354). The follow-ups in § 7 are on branch `fix/power-path-followups`; their routing effect is not measured yet.
 **First published:** 2026-12-25 on that branch.
 Scope: four faults found on a 15 A solar charger (a buck charger controller with four external FETs, a blocking FET, a charge shunt and an output fuse), and their general fixes. Not here: the plan's earlier bugs -> [evaluator-dc-heat-fixes](evaluator-dc-heat-fixes.md); the converter equations -> [converter-currents](../../topics/physics/converter-currents.md#1-equations-ccm-steady-state); the width post-pass itself -> [haslam-power-copper](../routing/haslam-power-copper.md#idea-and-how-it-works).
-Keys: external FET, discrete FET, controller, high-side FET drain, blocking FET, charge shunt, sense pin, R_on_ohm, switch_fets, fet_on_resistance, pass_transistor, far_rail, stated_net_currents, nets I_A, switch node width, thermal runaway, FUSE_V, charger, MPPT, power path
+Keys: external FET, discrete FET, controller, high-side FET drain, blocking FET, charge shunt, sense pin, R_on_ohm, switch_fets, fet_on_resistance, pass_transistor, far_rail, stated_net_currents, nets I_A, switch node width, thermal runaway, FUSE_V, charger, MPPT, power path, pad current share, autorouter.pad_current_shares, rail behind a fuse, controller own draw, gate charge, FOM_RQ, assumed stage load, loop inductance mesh
 
 ## 1. The four faults
 
@@ -35,9 +35,7 @@ Keys: external FET, discrete FET, controller, high-side FET drain, blocking FET,
 - Width need (`route/constraints.py` `drop_targets`) includes switch nodes at their IPC-2221 heating width, and a net's stated `nets.<net>.I_A`; it is capped at the 3 mm of `current_cap`.
 - `route/power_copper.py` widens a switch node to the width its current needs and no further, since its area is an E-field source. A switch node that needs more than 3 mm is poured like a stranded rail.
 
-Limits:
-- A net behind a fuse whose name is not a supply name, on a board where nothing else marks it, is not a rail; the plan only notes the stated load on it.
-- The need is one number per net, so a ground or battery net with one 15 A terminal asks for 3 mm at every pin.
+Two limits of this version, a net behind a fuse without a supply name and one width for a whole net, are removed in § 7.
 
 ## 5. Results
 
@@ -71,6 +69,26 @@ Test suite on both trees: one new failure, fixed. 14 tests fail on both.
 
 Not settled: three seeds per arm on one board show the width gain, not whether completion changes. The part temperatures rest on prior inductor and fuse resistances and junction-to-pad resistances.
 
-## 6. Code and tests
+## 6. Code and tests (§§ 1-5)
 
 `haslam/tests/test_external_fet_power_path.py` (the charger topology end to end), `test_excite_dc.py`, `test_excite_heat_switch_parts.py`, `test_route_power_copper.py`.
+
+## 7. Follow-ups
+
+- **Rails behind a fuse or shunt** (`circuit/roles.py` `_rails_behind`). The far side of a rail's fuse, or of its current-sense shunt (≤ 1 Ω), is a rail whatever its name. A "shunt" into nothing but resistors and an amplifier's inputs carries no current and makes none (a value written `3.3m` for 3.3 MΩ).
+- **Current per pad** (`physics/distribution.py` `pad_shares`, `route/constraints.py` `pad_share_width`). Each pad gets the part of its net's current that can pass through it, from the DC plan's currents over all corners. A sense pin, a divider or a small chip's ground pin then asks for its class width and only the parts on the path ask for the net's. The bridge sends the shares to the router fork as `autorouter.pad_current_shares`; the bridge's own repair and thermal passes use them too. A fork build without that setting routes the whole net at one width, as before.
+- **The controller's own heat** (`excite/heat.py` `own_draw`): quiescent current plus gate charge × f_sw of the external FETs, times the drive supply's voltage. A gate charge that is not stated comes from the FET's on-resistance by the median R_on × Q_g of the library's MOSFETs (`excite/params.py` `FOM_RQ`), marked as a prior. An integrated converter without a stated draw still gets none.
+- **An assumed load is no limit** (`excite/dc.py`, `excite/loads.py`). A converter's guessed load no longer scales down known loads it feeds: only the high end of its rating range does. A supply current from a data sheet counts as given. Loads that are guesses themselves still share the converter's guessed load.
+- **Near dropout** a buck's input current is held to its output current. The balance check of #354 refused two corpus boards whose rail voltages gave a duty above one.
+- **A lone transistor on an inductor**, half of a class-D output, is not planned as a converter; its freewheel current had no pad to return by, and the check refused the board's plan.
+
+Corpus, plan only (1499 boards, 32 with an external-FET cell), main 8ecb35f0 against this branch at da22e4ba0 (before the per-pad widths, the amplifier rule and the last rule): 124 boards changed (rails on 97, width need on 86); boards without a plan 5 → 3, none new.
+
+### Loop inductance: two solvers, one value
+
+A first comparison read the bridge loop of one layout as 3.48 nH in the evaluator and 8.9 nH in the converter research's field solver. Neither was right:
+
+- The evaluator of that day (main fce4f372) closed the loop through the controller, as if the switches were inside it. Since #356 and #362 it closes through the two FETs and the bus capacitors: 5.9 nH.
+- The field solver ran with one bus capacitor and a 3 mm mesh, too coarse for 0.25 mm tracks: 22.5 mΩ on a track that a plain sheet solve puts at 9.4 mΩ. At 0.25 mm it reads 9.45 mΩ.
+
+With the same single capacitor at 10 MHz, the field solver falls from 8.8 (3 mm) to 7.45 (1 mm) and 7.2 nH (0.7 mm, the finest that fits its memory limit); the evaluator's raster reads 6.6 nH at 0.0625 mm and its strips engine 7.4 nH. Check a field-solver mesh by its DC resistance first.

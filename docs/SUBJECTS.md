@@ -358,6 +358,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - assimilation: [physics/validation-program#2-the-first-board-val-1-in27](topics/physics/validation-program.md#2-the-first-board-val-1-in27)
 - assumed: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule)
 - assumed stackup: [rules/stackup](topics/rules/stackup.md)
+- assumed stage load: [research/physics/external-fet-power-path](research/physics/external-fet-power-path.md) (2026-12)
 - assumption literals: [routing/routing-infeasibility-certificates#build-order](topics/routing/routing-infeasibility-certificates.md#build-order)
 - assumptions: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule)
 - assurance: [code stage/assurance.py](../haslam/src/haslam/stage/assurance.py) Separate observations, search decisions and supporting evidence for each board
@@ -402,6 +403,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - autorouter distrust: [workflow/autorouter-distrust](topics/workflow/autorouter-distrust.md); [digests/practice-evaluation](digests/practice-evaluation.md)
 - autorouter skepticism: [routing/autorouter-skepticism](topics/routing/autorouter-skepticism.md)
 - autorouter.max_work: [research/counted-budgets-2611#a-freerouting-work-budget](research/counted-budgets-2611.md#a-freerouting-work-budget) (2026-11)
+- autorouter.pad_current_shares: [research/physics/external-fet-power-path#7-follow-ups](research/physics/external-fet-power-path.md#7-follow-ups) (2026-12)
 - autorouter_stop: [routing/last-mile-and-restarts#why-budgets-do-not-help](topics/routing/last-mile-and-restarts.md#why-budgets-do-not-help)
 - AutoSampler: [solvers/bayesian-tuning#tools-and-evidence](topics/solvers/bayesian-tuning.md#tools-and-evidence)
 - autotb: [architecture/functional-evaluator#1-modules](topics/architecture/functional-evaluator.md#1-modules); [physics/design-reasoning-architecture#the-reasoning-pipeline](topics/physics/design-reasoning-architecture.md#the-reasoning-pipeline); [code sim/autotb.py](../haslam/src/haslam/sim/autotb.py) A default testbench from the board and its brief, with no LLM (testbench.py format). Every number the board ...
@@ -1135,6 +1137,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - control-w48: [verification/experiment-tiers#the-control-is-main](topics/verification/experiment-tiers.md#the-control-is-main)
 - controlled comparison: [verification/benchmark-plan#benchmark-tracks](topics/verification/benchmark-plan.md#benchmark-tracks)
 - controller: [research/physics/external-fet-power-path#1-the-four-faults](research/physics/external-fet-power-path.md#1-the-four-faults) (2026-12)
+- controller own draw: [research/physics/external-fet-power-path](research/physics/external-fet-power-path.md) (2026-12)
 - controller-keyed limits: [research/routing/bus-yardstick-2611](research/routing/bus-yardstick-2611.md) (2026-11)
 - convention: [workflow/what-good-looks-like#taste-vs-physics](topics/workflow/what-good-looks-like.md#taste-vs-physics); [physics/derivation-audit#coverage-c-da_coverage](topics/physics/derivation-audit.md#coverage-c-da_coverage)
 - convention score: [verification/looks-right-metrics#convention-score-rules](topics/verification/looks-right-metrics.md#convention-score-rules)
@@ -1631,7 +1634,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - DisplayPort: [rules/interfaces/hdmi-dp#hdmi-vs-displayport-rules-table](topics/rules/interfaces/hdmi-dp.md#hdmi-vs-displayport-rules-table)
 - dissipation destination: [physics/lens-th#use-in-haslam](topics/physics/lens-th.md#use-in-haslam)
 - distance ratio: [rules/datasheet-to-constraints#datasheet-translation-rules](topics/rules/datasheet-to-constraints.md#datasheet-translation-rules)
-- distribution: [STATE#switches-limits](STATE.md#switches-limits); [code physics/distribution.py](../haslam/src/haslam/physics/distribution.py) Place term (g) distribution: the track copper a rail needs to keep its loads within their drop budget, from ...; [code stage/distribution.py](../haslam/src/haslam/stage/distribution.py) Drive copper growth and return stitching from actual sheet solutions
+- distribution: [STATE#switches-limits](STATE.md#switches-limits); [research/physics/external-fet-power-path#7-follow-ups](research/physics/external-fet-power-path.md#7-follow-ups) (2026-12); [code physics/distribution.py](../haslam/src/haslam/physics/distribution.py) Place term (g) distribution: the track copper a rail needs to keep its loads within their drop budget, from ...; [code stage/distribution.py](../haslam/src/haslam/stage/distribution.py) Drive copper growth and return stitching from actual sheet solutions
 - division of labour: [landscape/commercial-architecture-patterns#shared-division-of-labour](topics/landscape/commercial-architecture-patterns.md#shared-division-of-labour); [llm/design-understanding-pipeline#division-of-labour](topics/llm/design-understanding-pipeline.md#division-of-labour)
 - division of responsibility: [solvers/recommended-stack#division-of-responsibility](topics/solvers/recommended-stack.md#division-of-responsibility)
 - Dk contrast: [physics/rf-geometry#2-origins-of-the-geometry-rules](topics/physics/rf-geometry.md#2-origins-of-the-geometry-rules)
@@ -2282,6 +2285,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - foil: [ideas/original/intent-and-why#i4-constraint-price-tags-and-precomputed-foils--new-for-pcb](ideas/original/intent-and-why.md#i4-constraint-price-tags-and-precomputed-foils--new-for-pcb)
 - foil edge: [physics/hv-and-manufacturing-physics#field-enhancement-at-copper-corners-and-edges](topics/physics/hv-and-manufacturing-physics.md#field-enhancement-at-copper-corners-and-edges)
 - fold_loop_vertical: [physics/physics-graph#operators](topics/physics/physics-graph.md#operators)
+- FOM_RQ: [research/physics/external-fet-power-path#7-follow-ups](research/physics/external-fet-power-path.md#7-follow-ups) (2026-12)
 - footprint: [verification/checklist-full-mechanical-placement-footprints#checklist-items](topics/verification/checklist-full-mechanical-placement-footprints.md#checklist-items)
 - footprint corpora: [licensing/data-rulepacks-weights#tiers-for-board-bundles](topics/licensing/data-rulepacks-weights.md#tiers-for-board-bundles)
 - footprint error: [ux/field-failure-modes](topics/ux/field-failure-modes.md)
@@ -2403,6 +2407,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Gate 1: [workflow/expert-state-machine#state-table](topics/workflow/expert-state-machine.md#state-table)
 - Gate 2: [workflow/expert-state-machine#state-table](topics/workflow/expert-state-machine.md#state-table)
 - Gate 3: [workflow/expert-state-machine#state-table](topics/workflow/expert-state-machine.md#state-table)
+- gate charge: [research/physics/external-fet-power-path#7-follow-ups](research/physics/external-fet-power-path.md#7-follow-ups) (2026-12)
 - gate coverage: [research/routing/power-net-track-width](research/routing/power-net-track-width.md)
 - gate drive: [rules/power/gate-drive-bootstrap#gate-drive-evidence-by-source](topics/rules/power/gate-drive-bootstrap.md#gate-drive-evidence-by-source); [ideas/inventory-rules-power#gate-drive-current-sense-ldo](ideas/inventory-rules-power.md#gate-drive-current-sense-ldo)
 - gate driver: [rules/power/gate-drive-bootstrap#gate-drive-evidence-by-source](topics/rules/power/gate-drive-bootstrap.md#gate-drive-evidence-by-source)
@@ -2734,7 +2739,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - header_link: [research/physics/evaluator-audit-2611](research/physics/evaluator-audit-2611.md) (2026-12)
 - headline findings: [research/README](research/README.md)
 - headline kind: [STATE](STATE.md)
-- heat: [research/physics/evaluator-dc-heat-fixes#3-sweep-the-same-classes-elsewhere](research/physics/evaluator-dc-heat-fixes.md#3-sweep-the-same-classes-elsewhere) (2026-12); [research/physics/evaluator-audit-2611#15-even-splits-e](research/physics/evaluator-audit-2611.md#15-even-splits-e) (2026-12); [research/physics/field-solver-accuracy](research/physics/field-solver-accuracy.md) (partial, 2026-12); [physics/research-gaps](topics/physics/research-gaps.md); [workflow/intent-file-fields#a7-wiring-fixes-haslam-branch-intent-wiring](topics/workflow/intent-file-fields.md#a7-wiring-fixes-haslam-branch-intent-wiring); [code excite/heat.py](../haslam/src/haslam/excite/heat.py) Where the board's power turns into heat, and how hot each part gets (haslam.em.thermal). Heat, per corner of ...; [code place/heat.py](../haslam/src/haslam/place/heat.py) Heat sinks in placement: keep a part sink's body clear, pull hot parts towards cooled regions
+- heat: [research/physics/evaluator-dc-heat-fixes#3-sweep-the-same-classes-elsewhere](research/physics/evaluator-dc-heat-fixes.md#3-sweep-the-same-classes-elsewhere) (2026-12); [research/physics/evaluator-audit-2611#15-even-splits-e](research/physics/evaluator-audit-2611.md#15-even-splits-e) (2026-12); [research/physics/external-fet-power-path#3-the-evaluator](research/physics/external-fet-power-path.md#3-the-evaluator) (2026-12); [physics/research-gaps](topics/physics/research-gaps.md); [workflow/intent-file-fields#a7-wiring-fixes-haslam-branch-intent-wiring](topics/workflow/intent-file-fields.md#a7-wiring-fixes-haslam-branch-intent-wiring); [code excite/heat.py](../haslam/src/haslam/excite/heat.py) Where the board's power turns into heat, and how hot each part gets (haslam.em.thermal). Heat, per corner of ...; [code place/heat.py](../haslam/src/haslam/place/heat.py) Heat sinks in placement: keep a part sink's body clear, pull hot parts towards cooled regions
 - heat balance theorem: [physics/place-terms](topics/physics/place-terms.md)
 - Heat path: [physics/vocabulary#atoms](topics/physics/vocabulary.md#atoms)
 - heat-flux cut penalty: [ideas/physics-first/thermal-hv-mfg](ideas/physics-first/thermal-hv-mfg.md)
@@ -3644,7 +3649,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - load-stable boards: [research/routing/post-audit-baselines](research/routing/post-audit-baselines.md) (worked)
 - load_switch: [data/parts-library#commands](topics/data/parts-library.md#commands); [physics/comprehension#1-interface](topics/physics/comprehension.md#1-interface); [code parts/load_switch.py](../haslam/src/haslam/parts/load_switch.py) Use a load switch record (class `load_switch`): drop, loss, junction temperature, inrush, short circuit
 - LoadBoard: [kicad/kipy-and-swig-bindings#swig-pcbnew](topics/kicad/kipy-and-swig-bindings.md#swig-pcbnew)
-- loads: [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code excite/loads.py](../haslam/src/haslam/excite/loads.py) The operating load of a converter stage whose load the facts do not state
+- loads: [research/physics/external-fet-power-path#7-follow-ups](research/physics/external-fet-power-path.md#7-follow-ups) (2026-12); [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code excite/loads.py](../haslam/src/haslam/excite/loads.py) The operating load of a converter stage whose load the facts do not state
 - local: [code elastic/grounds/local.py](../haslam/src/haslam/elastic/grounds/local.py) Local ground groups (SPEC `local(:oneport)(:keep)`) and return vias (SPEC `retvias`). Ground is split by what ...
 - local failure: [workflow/brief-to-board](topics/workflow/brief-to-board.md)
 - local re-place: [research/joint/haslam-joint-loop#idea-and-how-it-works](research/joint/haslam-joint-loop.md#idea-and-how-it-works) (worked, 2026-10)
@@ -3676,6 +3681,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - loop inductance anchor: [rules/power/hot-loops](topics/rules/power/hot-loops.md)
 - loop inductance budget: [rules/power/class-d-audio](topics/rules/power/class-d-audio.md)
 - loop inductance images: [physics/place-terms](topics/physics/place-terms.md)
+- loop inductance mesh: [research/physics/external-fet-power-path](research/physics/external-fet-power-path.md) (2026-12)
 - loop inductance nH: [digests/rules-power-rf-analog-dfm](digests/rules-power-rf-analog-dfm.md)
 - loop vs node mutual: [research/physics/first-principles-lenses](research/physics/first-principles-lenses.md) (partial, 2026-10)
 - loop-basis attribution: [ideas/physics-first/lens-cd#b-jobs-verbs-and-explanations](ideas/physics-first/lens-cd.md#b-jobs-verbs-and-explanations)
@@ -4476,6 +4482,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - package variant: [ux/field-failure-modes](topics/ux/field-failure-modes.md)
 - packing LNS: [solvers/cp-sat-milp-smt#cp-sat-core-facts](topics/solvers/cp-sat-milp-smt.md#cp-sat-core-facts)
 - PACOR: [routing/cross-domain-routing-transplants#other-physical-design-domains](topics/routing/cross-domain-routing-transplants.md#other-physical-design-domains)
+- pad current share: [research/physics/external-fet-power-path](research/physics/external-fet-power-path.md) (2026-12)
 - pad entry: [routing/routing-stages#2-the-stages](topics/routing/routing-stages.md#2-the-stages)
 - pad exit: [verification/looks-right-metrics](topics/verification/looks-right-metrics.md)
 - pad gaps: [research/placement/haslam-routability-estimators#idea-and-how-it-works](research/placement/haslam-routability-estimators.md#idea-and-how-it-works) (did not work, 2026-12)
@@ -4529,7 +4536,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - paralleled layers: [physics/cross-domain-lessons#l5-proximity-effect-planar-magnetics--paralleled-layers-interleaving](topics/physics/cross-domain-lessons.md#l5-proximity-effect-planar-magnetics--paralleled-layers-interleaving)
 - parallelism: [solvers/performance-and-multifidelity#parallelism-and-gpu](topics/solvers/performance-and-multifidelity.md#parallelism-and-gpu)
 - parametric min-cut: [research/joint/untested-ideas#transformations-from-the-transformation-notes](research/joint/untested-ideas.md#transformations-from-the-transformation-notes) (untested idea, 2026-10)
-- params: [research/math-audit-2612#fixed](research/math-audit-2612.md#fixed) (2026-12); [research/physics/evaluator-dc-heat-fixes#3-sweep-the-same-classes-elsewhere](research/physics/evaluator-dc-heat-fixes.md#3-sweep-the-same-classes-elsewhere) (2026-12); [research/physics/external-fet-power-path#3-the-evaluator](research/physics/external-fet-power-path.md#3-the-evaluator) (2026-12); [code excite/params.py](../haslam/src/haslam/excite/params.py) Each aggressor's parameters as sourced intervals (haslam.excite.beliefs), and the laws that derive some from ...
+- params: [research/physics/external-fet-power-path#3-the-evaluator](research/physics/external-fet-power-path.md#3-the-evaluator) (2026-12); [research/math-audit-2612#fixed](research/math-audit-2612.md#fixed) (2026-12); [research/physics/evaluator-dc-heat-fixes#3-sweep-the-same-classes-elsewhere](research/physics/evaluator-dc-heat-fixes.md#3-sweep-the-same-classes-elsewhere) (2026-12); [code excite/params.py](../haslam/src/haslam/excite/params.py) Each aggressor's parameters as sourced intervals (haslam.excite.beliefs), and the laws that derive some from ...
 - parasitic extraction: [placement/sides-thermal-emc-reuse#methods-and-results](topics/placement/sides-thermal-emc-reuse.md#methods-and-results)
 - Pareto front: [solvers/bayesian-tuning#tuning-recipe](topics/solvers/bayesian-tuning.md#tuning-recipe)
 - Pareto GA: [placement/sides-thermal-emc-reuse](topics/placement/sides-thermal-emc-reuse.md)
@@ -5313,6 +5320,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - radiation: [physics/thermal-physics#heat-transfer-coefficients](topics/physics/thermal-physics.md#heat-transfer-coefficients)
 - radiative boundary: [ideas/physics-first/lens-th#c-heat-paths-are-electrical-elements](ideas/physics-first/lens-th.md#c-heat-paths-are-electrical-elements)
 - radiator inventory: [physics/functional-evaluation#4-excitations-and-radiators-planned](topics/physics/functional-evaluation.md#4-excitations-and-radiators-planned)
+- rail behind a fuse: [research/physics/external-fet-power-path](research/physics/external-fet-power-path.md) (2026-12)
 - rail group: [routing/critical-net-routing#what-is-routed](topics/routing/critical-net-routing.md#what-is-routed)
 - rail groups: [research/placement/haslam-comprehension-brief#idea-and-how-it-works](research/placement/haslam-comprehension-brief.md#idea-and-how-it-works) (worked, 2026-10)
 - rail voltage: [research/placement/haslam-comprehension-brief](research/placement/haslam-comprehension-brief.md) (worked, 2026-10)
@@ -5694,7 +5702,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - ROLE-COVER: [physics/physics-critics-catalog#f-integrity-of-the-critic-run](topics/physics/physics-critics-catalog.md#f-integrity-of-the-critic-run)
 - role-model freeze: [ideas/physics-first/critics#a-shared-infrastructure](ideas/physics-first/critics.md#a-shared-infrastructure)
 - ROLE_WEIGHT analog: [research/dead-ends-2611d](research/dead-ends-2611d.md) (2026-11)
-- roles: [STATE#environment-variables](STATE.md#environment-variables); [research/physics/evaluator-audit-2611#14-classification-d](research/physics/evaluator-audit-2611.md#14-classification-d) (2026-12); [research/physics/evaluator-dc-heat-fixes#3-sweep-the-same-classes-elsewhere](research/physics/evaluator-dc-heat-fixes.md#3-sweep-the-same-classes-elsewhere) (2026-12); [code circuit/roles.py](../haslam/src/haslam/circuit/roles.py) Part and net roles from what a .kicad_pcb states: names, values, footprints, lib ids, pin functions and ...
+- roles: [STATE#environment-variables](STATE.md#environment-variables); [research/physics/external-fet-power-path#2-the-brief-where-the-input-is](research/physics/external-fet-power-path.md#2-the-brief-where-the-input-is) (2026-12); [research/physics/evaluator-audit-2611#14-classification-d](research/physics/evaluator-audit-2611.md#14-classification-d) (2026-12); [code circuit/roles.py](../haslam/src/haslam/circuit/roles.py) Part and net roles from what a .kicad_pcb states: names, values, footprints, lib ids, pin functions and ...
 - rollback: [llm/agent-loop-patterns#loop-design-for-our-system](topics/llm/agent-loop-patterns.md#loop-design-for-our-system)
 - rolling horizon: [research/joint/tree-search](research/joint/tree-search.md) (worked, 2026-10)
 - room: [STATE#switches-ground_grid](STATE.md#switches-ground_grid); [placement/llm-relations-input#r2-vocabulary-v1](topics/placement/llm-relations-input.md#r2-vocabulary-v1)
