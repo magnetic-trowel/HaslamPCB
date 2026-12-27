@@ -995,6 +995,12 @@ def specialist_evidence(reports, *, compact=False):
             if compact:
                 summaries[name].pop("profiles")
                 summaries[name].update(group=parent, receipt=report["receipt"], mesh_ranges=mesh_ranges(proof))
+                if proof.get("objective_bounds"):
+                    summaries[name].update(
+                        objective_bounds=proof["objective_bounds"],
+                        refinement_confirmed=proof.get("refinement_confirmed"),
+                        comparison_context=DI.digest([proof.get(k) for k in
+                            ("operating", "missing_evidence", "physical_loops", "grid_policy", "model_inputs")]))
     return summaries
 
 
@@ -1069,6 +1075,41 @@ def layout_groups(rows):
     return dict(groups=list(groups.values()), unclassified=unknown)
 
 
+def specialist_comparison(rows):
+    """Compare finished layouts across seeds with the specialist's own interval rule."""
+    from haslam.stage.promotion import dominates, ambiguous
+
+    eligible, unranked = {}, {}
+    for name, row in rows.items():
+        s = row.get("specialist")
+        if not s:
+            continue
+        bounds = s.get("objective_bounds")
+        if not bounds or not s.get("comparison_context"):
+            unranked[name] = "no interval receipt"
+        elif s.get("unstable") is not False or s.get("holdout_escapes") or s.get("phase_escapes"):
+            unranked[name] = "mesh sensitivity"
+        elif not s.get("refinement_confirmed"):
+            unranked[name] = "no confirmation mesh"
+        elif not isinstance(bounds, dict) or not all(isinstance(v, (list, tuple)) and len(v)==2
+                     and all(type(x) in (float,int) and math.isfinite(x) for x in v)
+                     and v[0] <= v[1] for v in bounds.values()):
+            raise ValueError(f"invalid objective bounds for {name}")
+        else:
+            eligible[name] = (s["comparison_context"], bounds)
+    groups = {}
+    for name, (context, bounds) in eligible.items():
+        groups.setdefault((context, tuple(sorted(bounds))), {})[name] = bounds
+    comparisons = []
+    for group in groups.values():
+        witnesses = {b: [a for a in group if a != b and dominates(group[a], group[b])] for b in group}
+        comparisons.append(dict(
+            frontier=[n for n in group if not witnesses[n]],
+            dominated_by={n: v for n,v in witnesses.items() if v},
+            unresolved=[[a,b] for a in group for b in group if a < b and ambiguous(group[a], group[b])]))
+    return dict(groups=comparisons, unranked=unranked)
+
+
 def layout_menu(c):
     """A compact, read-only view of the same archive accepted by --select-layout."""
     paths, evolution = archived_layouts(c)
@@ -1088,8 +1129,11 @@ def layout_menu(c):
                                   return_warnings=seed["return_path"])
             if run.name in evidence:
                 rows[run.name]["specialist"] = evidence[run.name]
-    return dict(schema="haslam.layouts/1", selected=Path(physics["best"]).name, layouts=rows,
-                board_content=layout_groups(rows))
+    result = dict(schema="haslam.layouts/1", selected=Path(physics["best"]).name, layouts=rows,
+                  board_content=layout_groups(rows))
+    if evidence:
+        result["specialist_comparison"] = specialist_comparison(rows)
+    return result
 
 
 def st_physics(c, a):

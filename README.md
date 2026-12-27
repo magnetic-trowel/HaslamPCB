@@ -167,6 +167,17 @@ preference. When `unstable` is true, check `holdout_escapes` and `phase_escapes`
 before claiming an improvement. The full evidence is in the corresponding
 `physics.evolution` receipt. Changing a receipt invalidates the physics gate.
 
+In `layouts`, the specialist's `frontier` flag applies within its seed.
+`specialist_comparison` compares finished boards across seeds with matching
+model inputs, operating evidence, loops, grid policy and physical axes.
+`objective_bounds` are empirical refinement intervals, not guaranteed error
+bounds. A layout dominates another only when its upper endpoint is no worse
+than the other's lower endpoint on every axis and strictly better on at
+least one. Check `unresolved` pairs and `unranked` layouts before deciding.
+Older receipts, missing confirmation meshes and sensitivity failures can
+leave layouts unranked. This comparison leaves every passing choice available
+and does not change the host's selection.
+
 If a gate fails, inspect its log, address the cause and repeat the command.
 A size search can need several batches. Use `--attempts N` to change the batch
 size. Use `run --through preflight` for an early check or `run --through fab`

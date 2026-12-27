@@ -204,6 +204,26 @@ def test_layout_groups_keep_geometry_fill_and_multiplicity(b, tmp_path):
     assert b.pl.layout_groups(rows) == dict(groups=[["a", "b"], ["c"], ["d"], ["e"]], unclassified=[])
 
 
+def test_cross_seed_interval_comparison_keeps_unsupported_and_ambiguous_choices(b):
+    def layout(lo,hi,context="same",**kw):
+        return dict(specialist=dict(comparison_context=context, objective_bounds={"loss.copper":[lo,hi]},
+                                    refinement_confirmed=True, unstable=False, **kw))
+    rows = dict(a=layout(1,2), b=layout(1.5,3), c=layout(4,5), d=layout(0,.5,"other"),
+                e=layout(0,.1,holdout_escapes=["loss.copper"]), f=dict(specialist=dict(group="legacy")),
+                g=layout(0,1), h=layout(0,.1))
+    rows["g"]["specialist"]["refinement_confirmed"] = False
+    rows["h"]["specialist"]["objective_bounds"]["pickup.peak"] = [0.,0.]
+    result = b.pl.specialist_comparison(rows)
+    assert result["groups"] == [
+        dict(frontier=["a","b"], dominated_by={"c":["a","b"]}, unresolved=[["a","b"]]),
+        dict(frontier=["d"], dominated_by={}, unresolved=[]),
+        dict(frontier=["h"], dominated_by={}, unresolved=[])]
+    assert set(result["unranked"]) == {"e","f","g"}
+    rows["a"] = layout(2,1)
+    with pytest.raises(ValueError,match="invalid objective bounds"):
+        b.pl.specialist_comparison(rows)
+
+
 def test_layout_mesh_ranges_preserve_missing_data_and_zero(b):
     proof = dict(cycle_meshes={"a": dict(axes=dict(loss=0., noise=None)),
                                "b": dict(axes=dict(loss=.4, noise=float("nan")))})

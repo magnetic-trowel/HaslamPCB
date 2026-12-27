@@ -102,6 +102,8 @@ def record(root,records,result):
     coupled=(root/"power-model.json").is_file()
     deck=json.loads((root/"power-model.json").read_text()) if coupled else None
     selected=result.get("representative")
+    model_inputs = {name: hashlib.sha256((root/name).read_bytes()).hexdigest()
+                    for name in ("power-model.json", "components.json") if (root/name).is_file()}
     members={}
     for row in records:
         tag=row["tag"]
@@ -176,6 +178,10 @@ def record(root,records,result):
             converter_convergence=("mesh sampled" if cycle_meshes else "unchecked") if models else None,
             converter_checksum=receipt["sha256"] if models else None,
             verification_levels=sorted(levels),
+            objective_bounds=result.get("bounds",{}).get(tag),
+            refinement_confirmed=tag in result.get("confirmed",{}),
+            grid_policy=result.get("grid_policy"),
+            model_inputs=model_inputs,
             missing_evidence=evidence.get("requests",{}),
             physical_loops=loops,operating=evidence.get("operating",{}),
             unstable=tag in result.get("unstable",()),

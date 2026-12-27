@@ -41,6 +41,10 @@ def test_receipt_cannot_claim_models_without_coverage(tmp_path):
     state["coverage"]["a"]["0.32"]={"complete":True}
     r=assurance.record(tmp_path,rows,state)
     assert r["members"]["a"]["missing_evidence"]=={"U1":["I_A"]}
+    assert r["members"]["a"]["objective_bounds"] is None
+    state.update(bounds={"a":{"loss.copper":[.09,.11]}},confirmed={"a":{"loss.copper":.1}})
+    member = assurance.record(tmp_path,rows,state)["members"]["a"]
+    assert member["refinement_confirmed"] and member["objective_bounds"] == state["bounds"]["a"]
     assert not r["coupled_model_requested"]
     (tmp_path/"power-model.json").write_text("{}")
     with pytest.raises(ValueError,match="coverage"):
