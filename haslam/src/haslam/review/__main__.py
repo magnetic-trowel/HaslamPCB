@@ -74,10 +74,12 @@ def main(argv=None, *, session=None):
         parser.add_argument("--batch", type=Path, help="ordered JSON array of argument arrays, one report per line")
         parser.add_argument("--frontier", type=Path, help="compare named full reports on explicit physical axes")
     parser.add_argument("--checks", type=Path, help="JSON with suggest, parts, preserve_nets, returns, loops or edits")
+    parser.add_argument("--plan", type=Path, help="local placement search JSON, with move and drive")
     parser.add_argument("--refill-record", type=Path, help="trusted editor refill attestation for the candidate")
     parser.add_argument("board", type=Path, nargs="?")
     parser.add_argument("--report", type=Path, help="read a previous full JSON report without solving again")
     views = parser.add_mutually_exclusive_group()
+    views.add_argument("--actions", action="store_true", help="compact measurements and screened editor actions")
     views.add_argument("--summary", action="store_true", help="show compact findings and evidence IDs")
     views.add_argument("--evidence", help="expand one finding ID")
     parser.add_argument("--limit", type=int, default=5, help="summary rows, 0 for all")
@@ -112,7 +114,11 @@ def main(argv=None, *, session=None):
             parser.error(str(exc))
     def output(report):
         try:
-            view = present(report, limit=args.limit, evidence=args.evidence) if args.summary or args.evidence else report
+            if args.actions:
+                from .actions import compact
+                view = compact(report, args.limit)
+            else:
+                view = present(report, limit=args.limit, evidence=args.evidence) if args.summary or args.evidence else report
         except ValueError as exc:
             parser.error(str(exc))
         print(json.dumps(view, allow_nan=False))
@@ -122,12 +128,12 @@ def main(argv=None, *, session=None):
     if args.limit < 0:
         parser.error("--limit must be nonnegative")
     if args.report:
-        if args.checks or args.refill_record:
+        if args.checks or args.refill_record or args.plan:
             parser.error("check and refill inputs require a board")
         if args.board or args.before or args.loads or args.film or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None or args.probe_width_mm:
             parser.error("--report cannot be combined with board inputs or solver options")
-        if not (args.summary or args.evidence):
-            parser.error("choose --summary or --evidence for --report")
+        if not (args.summary or args.evidence or args.actions):
+            parser.error("choose --summary, --actions or --evidence for --report")
         return output(json.loads(args.report.read_text(encoding="utf-8")))
     if not args.board:
         parser.error("expected a board or --report")
@@ -164,6 +170,12 @@ def main(argv=None, *, session=None):
                      tracks=args.tracks, widths=args.probe_width_mm, film=film, fixed=fixed)
     if args.refill_record:
         report["refill_evidence"] = dict(status="externally asserted, not authenticated", producer=refill["producer"])
+    if args.plan:
+        from .placement import plan
+        try:
+            report["placement"] = plan(board, json.loads(args.plan.read_text(encoding="utf-8")), fixed)
+        except ValueError as exc:
+            parser.error(str(exc))
     if args.checks:
         try:
             report["checks"] = analyze(board, checks, args.pitch, args.refine)

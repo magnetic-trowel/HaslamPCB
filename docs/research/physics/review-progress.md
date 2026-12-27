@@ -167,3 +167,9 @@ with the corresponding fixture directories. A native refill assertion
 requires independent provenance. Never infer one from unchanged islands.
 Blind editor choices prompted a second iteration. The summary identifies
 the highest-loss blocked stroke, and evidence gives the individual reasons.
+
+## R6
+
+[Placement search and paired trials](review-r6.md) extend the skill with
+rotations, joint moves, pre-route alternatives, compact action messages
+and a measured archive with explicit uncertainty.

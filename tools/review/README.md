@@ -1,5 +1,10 @@
 # Haslam Review wheel
 
+Version 0.3 adds an offline placement search and compact edit reports.
+See [the R6 experiment](../../docs/research/physics/review-r6.md) for
+the editor contract, comparisons and limits. The optional native routing
+and verification harness is separate from the wheel.
+
 Build from a trusted checkout with Python 3.11 or newer and setuptools 77+
 installed in the builder. The build stages selected shared modules in a
 temporary directory and uses a separate Python namespace so installing the
