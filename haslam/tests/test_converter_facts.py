@@ -322,13 +322,13 @@ def test_the_output_pads_on_an_inductor_are_the_switch_pin(monkeypatch):
     assert c['class'] == 'buck' and c['rail'] == 'VDC' and c['vout'] == 'NSNS'
 
 
-@pytest.mark.parametrize('out', ['SYS', 'SNS'])
-def test_a_step_up_charger_delivers_to_the_net_with_its_output_capacitors(monkeypatch, out):
+@pytest.mark.parametrize('out, internal', [('SYS', '4.7uF'), ('SNS', '4.7uF'), ('SYS', '100uF')])
+def test_a_step_up_charger_delivers_to_the_net_with_its_output_capacitors(monkeypatch, out, internal):
     # BQ25883 (SYS), BQ25887 (SNS): VBUS passes a FET to PMID, the converter steps PMID up, the battery is behind another FET
     _by_record(monkeypatch, 'BQ25883', {'1': 'VBUS', '2': 'PMID', '3': 'SW', '4': out, '5': 'BAT', '6': 'GND', '7': 'BTST', '8': 'REGN'}, {'boost'})
     parts = [_pads('U1', 'BQ25883', ['VUSB', 'NPMID', 'NSW', 'NSYS', 'NBAT', 'GND', 'NBST', 'NREG']), L('L1', '1uH', 'NPMID', 'NSW'),
              C('C1', '1uF', 'VUSB', 'GND'), C('C2', '10uF', 'NPMID', 'GND'), C('C3', '22uF', 'NSYS', 'GND'), C('C4', '22uF', 'NSYS', 'GND'),
-             C('C5', '10uF', 'NBAT', 'GND'), C('C6', '47nF', 'NBST', 'NSW'), C('C7', '4.7uF', 'NREG', 'GND'), _jack('VUSB'), _load('NBAT')]
+             C('C5', '10uF', 'NBAT', 'GND'), C('C6', '47nF', 'NBST', 'NSW'), C('C7', internal, 'NREG', 'GND'), _jack('VUSB'), _load('NBAT')]
     c = _cells(parts)[1]['U1', 'L1']
     assert c['class'] == 'boost' and c['rail'] == 'NSYS' and c['vin'] == 'NPMID'
 
@@ -577,3 +577,39 @@ def test_a_name_the_board_gives_is_read_as_ever():
              Q('Q3', 'BSS138', '1V8', 'NPPS', 'MPPS', lib='Package_TO_SOT_SMD:SOT-23'), R('R1', '2.2k', '1V8', 'MPPS'), R('R2', '10k', '1V8', 'NRST'),
              C('C1', '1uF', '+3V3', 'GND'), _jack('+3V3')]
     assert '1V8' in _roles(parts).rails
+
+
+@pytest.mark.parametrize('cathode', ('C', 'K'))
+@pytest.mark.parametrize('one, two', (('SW', 'VOUT'), ('VOUT', 'SW')))
+def test_a_diode_with_lettered_pads_tells_its_direction(cathode, one, two):
+    # FAN5331 step-up converter on an Eagle board: the diode's pads are numbered A and C, and carry no names
+    a, k = ('A', cathode)
+    pads = [(a, 'NSW'), (k, 'VOUT')] if one == 'SW' else [(k, 'VOUT'), (a, 'NSW')]
+    parts = [IC('U1', 'FAN5331', 'SOT23-5', [('1', 'SW', 'NSW', ''), ('2', 'GND', 'GND', ''), ('3', 'FB', 'NFB', ''), ('4', 'EN', '+3V3', ''), ('5', 'VIN', '+3V3', '')]),
+             L('L1', '10uH', '+3V3', 'NSW'), fp('D1', 'MBR0540', 'SOD-123', [(n, net, '', '') for n, net in pads]), C('C1', '10uF', '+3V3', 'GND'),
+             C('C2', '10uF', 'VOUT', 'GND'), R('R1', '110k', 'VOUT', 'NFB'), R('R2', '10k', 'NFB', 'GND'), _jack('+3V3'), _load('VOUT')]
+    assert [(c['class'], c['rail'], c['vin']) for c in _cells(parts)[1].values()] == [('boost', 'VOUT', '+3V3')]
+
+
+def test_a_modules_input_behind_a_filter_inductor_is_a_rail(monkeypatch):
+    # R-78E5.0: 33 uH from +12V to its input, no capacitor there: that one is inside
+    _by_record(monkeypatch, 'R-78E5.0', {'1': '+VIN', '2': 'GND', '3': '+VOUT'})
+    parts = [_pads('U4', 'R-78E5.0-0.5', ['NIN', 'GND', '+5V'], 'Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT'), L('L1', '33uH', '+12V', 'NIN'),
+             C('C1', '22uF', '+12V', 'GND'), C('C2', '22uF', '+5V', 'GND'), _jack('+12V'), _load('+5V')]
+    b, _ = _cells(parts)
+    assert b['nets']['NIN']['role'] == 'rail' and b['nets']['NIN']['volts'] == pytest.approx(12)
+
+
+def test_control_drive_and_internal_supply_names():
+    from haslam.circuit.roles import control_pin, internal_supply, unnamed
+    assert all(map(control_pin, ('PROG', 'TEMP', 'NTC', 'THERM', 'DITH', 'TSET', 'DT', 'DTC', 'RTD', 'RSLOPE', 'RFREQ', 'VERR', 'CTL', 'IBAT', 'HDRV', 'LODRV', 'HIDRV', 'DRVH', 'DRVL1')))
+    assert all(map(internal_supply, ('REGN', 'VREG3', 'VREG5', 'BIAS', 'VBIAS', 'BP', 'BP/M', 'BYP', 'V7V')))
+    assert not any(control_pin(n) or internal_supply(n) for n in ('SYS', 'BAT', 'SNS', 'PMID'))
+
+
+def test_an_internal_supply_that_feeds_other_parts_stays_a_rail(monkeypatch):
+    # VREG5 of a TPS51225 also supplies a logic part: two capacitors, as without a record
+    _by_record(monkeypatch, 'TPS51225', {'1': 'VIN', '2': 'GND', '3': 'VREG5', '4': 'EN'})
+    parts = [_pads('U1', 'TPS51225', ['+12V', 'GND', 'NREG', 'NEN']), C('C1', '10uF', '+12V', 'GND'), C('C2', '1uF', 'NREG', 'GND'), C('C3', '100nF', 'NREG', 'GND'),
+             IC('U2', '74LVC1G04', 'SOT23-5', [('5', 'VCC', 'NREG', 'power_in'), ('3', 'GND', 'GND', 'power_in'), ('2', 'A', 'NA', 'input'), ('4', 'Y', 'NY', 'output')]), _jack('+12V')]
+    assert 'NREG' in _roles(parts).rails

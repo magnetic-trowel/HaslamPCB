@@ -36,7 +36,7 @@ from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
 from .part_limits import MOTOR_TABLE, limits, table_row
-from .roles import (_rail_sources, by_record, cells_flag, control_pin, inverting_ic, inverting_output, inverting_rectifier, pin_read, switch_emitter,
+from .roles import (_rail_sources, by_record, cells_flag, control_pin, internal_supply, inverting_ic, inverting_output, inverting_rectifier, pin_read, switch_emitter,
                     unnamed)
 from .roles import diode_side as diode_side
 from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
@@ -593,11 +593,11 @@ def _out_pins(b: _B, ic: str, exclude: set, in_nets=()):
 
 def _delivers(b: _B, ic: str, exclude: set):
     """The net a step-up converter delivers to, where its pins' names say no output (a charger's SYS or SNS): of the
-    decoupled nets on the pins whose names are not read, the one with the most capacitance to ground, for the
+    decoupled nets on the pins whose names are not read (and are no internal supply's, REGN), the one with the most capacitance to ground, for the
     output capacitor carries the load while the inductor charges. None where two are alike."""
     farads = {}
     for p in b.nl.parts[ic].active_pins():
-        if p.fn and p.fn != p.number and not pin_read(p.fn) and not control_pin(p.fn) and not _FEED_PIN.match(p.fn) and p.net and p.net not in b.g and p.net not in exclude:
+        if p.fn and p.fn != p.number and not pin_read(p.fn) and not control_pin(p.fn) and not internal_supply(p.fn) and not _FEED_PIN.match(p.fn) and p.net and p.net not in b.g and p.net not in exclude:
             farads[p.net] = sum(V.capacitance(b.nl.parts[c].value) or 0. for c, _ in b.r.caps_to.get(p.net, ()))
     best = sorted(farads.items(), key=lambda t: -t[1])
     return best[0][0] if best and best[0][1] > 0 and (len(best) == 1 or best[0][1] > best[1][1]) else None
