@@ -6509,7 +6509,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - stub length: [rules/interfaces/can-rs485](topics/rules/interfaces/can-rs485.md)
 - stub_length: [rules/checkers-si-emi#siemi-checker-policy](topics/rules/checkers-si-emi.md#siemi-checker-policy)
 - stubborn tiles: [routing/routing-cross-domain-and-math#2-vlsi-detailed-routing-windows-with-fixed-boundaries](topics/routing/routing-cross-domain-and-math.md#2-vlsi-detailed-routing-windows-with-fixed-boundaries)
-- stubs: [code place/stubs.py](../haslam/src/haslam/place/stubs.py) Stand-ins for haslam.circuit.brief and haslam.physics.place_terms until they land
+- stubs: [physics/place-terms#2-loop-inductance-a-b](topics/physics/place-terms.md#2-loop-inductance-a-b); [code place/stubs.py](../haslam/src/haslam/place/stubs.py) Stand-ins for haslam.circuit.brief and haslam.physics.place_terms until they land
 - study: [research/physics/buck-engine#m19n--shared-operators-and-capability-regression-controls](research/physics/buck-engine.md#m19n--shared-operators-and-capability-regression-controls); [code stage/study.py](../haslam/src/haslam/stage/study.py) General routed-board refinement
 - style channel: [physics/rule-genealogy-routing-style-dfm#dfm-assembly-and-placement-method](topics/physics/rule-genealogy-routing-style-dfm.md#dfm-assembly-and-placement-method)
 - style profile: [verification/looks-right-metrics#convention-score-rules](topics/verification/looks-right-metrics.md#convention-score-rules)
