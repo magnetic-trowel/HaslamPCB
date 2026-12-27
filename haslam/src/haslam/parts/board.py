@@ -32,12 +32,14 @@ when the record gives a typical value and a limit:
 lookup(text, best, amps) answers for a board's text. A text that holds a full record's whole part number gets that record's facts. A
 text that holds only the start of part numbers (`LMR51430`, made at 500 kHz and at 1.1 MHz) gets, for every fact, the range over
 all records of the family, and its source names them: the board does not say which one is fitted. A board record whose own part
-number is the text comes before the family; any other fills in what the full records do not state.
+number is the text comes before the family; any other fills in what the full records do not state. At a current, a diode's drop comes from
+the full records that hold a curve, whatever board record there is. The typical value over a family is the mean of its members' own.
 """
 from bisect import bisect_left
 from functools import lru_cache
-from math import exp, isclose, log, sqrt
+from math import exp, expm1, isclose, log, log1p, sqrt
 from pathlib import Path
+from statistics import median
 import re
 
 from . import library
@@ -57,6 +59,7 @@ FULL_CLASSES = ('controller','mosfet','diode')          # full records with fact
 _SET = re.compile(r'\bR[A-Z]* ?=? ?[\d.]+ ?k[oOΩ]')    # a clock given at a stated setting resistor
 _IF = re.compile(r'\bI_?F *=? *([\d.]+) *(m?)A\b',re.I)    # the forward current a printed drop holds at
 _AT_C = re.compile(r'vf_vs_if(?:_(\d+)C)?$')               # the measured curves from 25 C up; a maker's model has another name
+VT_PER_K = 8.617333e-5                                  # V/K, k/q
 FAMILY_MIN = 5                                          # letters and digits of a text that may name a family by its start
 
 
@@ -105,29 +108,63 @@ def _sources(record):
     return out
 
 
+def _law(v0,i0,n,celsius=25):
+    """The drop of a junction through (i0 A, v0 V) at another current: V = n VT ln(1 + I/Is)."""
+    nvt = n*VT_PER_K*(273.15+celsius)
+    return lambda i: nvt*log1p(i/i0*expm1(v0/nvt))
+
+
+def _below(points,celsius):
+    """The law that carries a curve on below its first point. n fits its lowest factor of three in current and stays between 1 (diffusion in a
+    PN junction, emission over a Schottky barrier) and 2 (recombination in the depletion layer): no conduction of a junction lies outside, so a
+    steeper start is series resistance and a flatter one a reading error."""
+    (i0,v0),end = points[0],min(3*points[0][0],points[-1][0])
+    want = library.interpolate(dict(curves=dict(c=dict(points=points))),'c',end,logx=True)
+    lo,hi = 1.,2.
+    for _ in range(40):
+        n = (lo+hi)/2
+        lo,hi = (n,hi) if _law(v0,i0,n,celsius)(end)<want else (lo,n)
+    return _law(v0,i0,(lo+hi)/2,celsius)
+
+
+def _printed_A(record):
+    """The current the printed drop holds at (A), or None."""
+    at = _IF.search(record['params']['vf_V'].get('cond',''))
+    return float(at[1])*(1e-3 if at[2] else 1) if at else None
+
+
+def _drop(record,name,i):
+    """The drop of a curve at i: logarithmic in the current between its points, _below its first one, held at its last one."""
+    pts = record['curves'][name]['points']
+    if i<pts[0][0]:
+        return _below(pts,int((_AT_C.match(name) or [0,0])[1] or 25))(i)
+    return library.interpolate(record,name,min(i,pts[-1][0]),logx=True)
+
+
 def forward_V(record,amps=None):
     """A diode's forward drop [lowest, typical, highest], or one number, at a forward current (A; None: the one its printed drop holds at).
 
-    typical   the typical curve at 25 C, else the printed typical drop, else the printed maximum
+    typical   the typical curve at 25 C, else the curve of the maximum, else the printed typical drop, else the printed maximum
     lowest    the lowest of the curves from 25 C up: a warm junction drops less
-    highest   the printed maximum: it bounds every smaller current too. Beyond its own current it rises as the typical curve does
+    highest   the curve of the maximum, else the typical curve raised by what the printed maximum lies above it at the printed current
 
-    A curve is read at its end where the current lies outside it: too high a drop below, too low a one above."""
-    printed,curves = record['params']['vf_V'],record.get('curves',{})
-    at = _IF.search(printed.get('cond',''))
-    at = float(at[1])*(1e-3 if at[2] else 1) if at else None
-    i = amps or at
-
-    def read(name,x):
-        pts = curves[name]['points']
-        return library.interpolate(record,name,min(max(x,pts[0][0]),pts[-1][0]))
-    warm = [read(k,i) for k in curves if _AT_C.match(k) and int(_AT_C.match(k)[1] or 25)>=25] if i else []
-    typ = read('vf_vs_if',i) if i and 'vf_vs_if' in curves else None
+    Without a curve, below the printed current: the printed drops fall as the junction law with n = 1, the least any junction falls and so an upper
+    estimate, the lowest one with n = 2. Above it, and above the end of a curve, the drop is held: too low."""
+    printed,curves,at = record['params']['vf_V'],record.get('curves',{}),_printed_A(record)
+    i,curve = amps or at,next((k for k in ('vf_vs_if','vf_max_vs_if') if k in curves),None)
+    warm = [_drop(record,k,i) for k in curves if _AT_C.match(k) and int(_AT_C.match(k)[1] or 25)>=25] if i else []
+    typ = _drop(record,curve,i) if i and curve else None
     if amps is None or typ is None:
         typ = printed.get('typ',typ or printed.get('max',printed.get('min')))
     top = printed.get('max',typ)
-    if amps and at and amps>at and 'vf_vs_if' in curves:
-        top += read('vf_vs_if',amps)-read('vf_vs_if',at)
+    most = next((k for k in ('vf_max_vs_if','vf_max_vs_if_25C') if k in curves),None)
+    if amps and most:
+        top = _drop(record,most,amps)
+    elif amps and at and curve:
+        top += _drop(record,curve,amps)-_drop(record,curve,at)
+    elif amps and at and amps<at:
+        warm.append(_law(typ,at,2)(amps))
+        typ,top = _law(typ,at,1)(amps),_law(top,at,1)(amps)
     lo,hi = min([typ,*warm]),max([typ,top,*warm])
     return typ if lo==hi else [lo,typ,hi]
 
@@ -136,17 +173,19 @@ def _outside(record,amps):
     """What forward_V assumes at a current its record does not reach, for the fact's source; '' where it assumes nothing."""
     if not amps:
         return ''
-    at,curve = _IF.search(record['params']['vf_V'].get('cond','')),record.get('curves',{}).get('vf_vs_if')
+    at,curves = _printed_A(record),record.get('curves',{})
+    curve = curves.get('vf_vs_if') or curves.get('vf_max_vs_if')
     if curve:
         first,last = curve['points'][0][0],curve['points'][-1][0]
         if amps>last:
-            return f' ASSUMED: the typical curve ends at {last:.3g} A; its drop there is taken at {amps:.3g} A, which is too low.'
-        return f' ASSUMED: the typical curve starts at {first:.3g} A; its drop there is taken at {amps:.3g} A, which is too high.' if amps<first else ''
-    amp = float(at[1])*(1e-3 if at[2] else 1) if at else None
-    if amp and abs(amps/amp-1)<.01:
+            return f' ASSUMED: the curve ends at {last:.3g} A; its drop there is taken at {amps:.3g} A, which is too low.'
+        return f" ASSUMED: the curve starts at {first:.3g} A; the drop at {amps:.3g} A follows the junction's exponential law from there." if amps<first else ''
+    if at and abs(amps/at-1)<.01:
         return ''
-    return f" ASSUMED: no curve; the drop printed at {f'{amp:.3g} A' if amp else 'an unstated current'} is taken at {amps:.3g} A" + \
-        (f", which is too {'low' if amps>amp else 'high'}." if amp else '.')
+    if at and amps<at:
+        return f" ASSUMED: no curve; the drop at {amps:.3g} A follows the junction's exponential law from the one printed at {at:.3g} A, an upper estimate."
+    return f" ASSUMED: no curve; the drop printed at {f'{at:.3g} A' if at else 'an unstated current'} is taken at {amps:.3g} A" + \
+        (', which is too low.' if at else '.')
 
 
 def facts(record,amps=None):
@@ -254,6 +293,34 @@ def _read(path,amps=None):
     return r['mpn'],facts(r,amps),sources(r,amps)
 
 
+@lru_cache(maxsize=1)
+def _diodes():
+    """[(kind, average current rating A, record)] of the full diode records: Schottky or PN. Silicon carbide, which drops over a volt, is neither."""
+    out = []
+    for r in map(library.load,sorted((library.ROOT/'diode').glob('*.json'))):
+        text = f"{r['summary']} {r['family']}"
+        rating = r['params'].get('if_avg_A',{})
+        if not re.search(r'\bSiC\b|silicon carbide',text,re.I) and rating:
+            out.append(('Schottky' if re.search('schottky|barrier',text,re.I) else 'PN',rating.get('max',rating.get('typ')),r))
+    return out
+
+
+@lru_cache(maxsize=512)
+def kind_V(kind,amps=None):
+    """(typical, lowest, highest forward drop, number of records) of a diode known by its kind only, Schottky or PN, at the current it carries: over
+    the records rated for that current (the largest ones where none is). The typical one is the median of the different typical drops."""
+    rows = [(a,r) for k,a,r in _diodes() if k==kind]
+    fit = [r for a,r in rows if a>=min(amps or 0,max(a for a,_ in rows))]
+    v = [x if isinstance(x,list) else [x]*3 for x in (forward_V(r,amps) for r in fit)]
+    return median(sorted({x[1] for x in v})),min(x[0] for x in v),max(x[2] for x in v),len(fit)
+
+
+@lru_cache(maxsize=512)
+def _curved(path):
+    """Does the full record hold a diode's measured forward curve?"""
+    return bool({'vf_vs_if','vf_max_vs_if'}&set(library.load(path).get('curves',{})))
+
+
 def _join(values):
     """The range over several records' values of one fact. Its typical value is the geometric mean of the records' own typical values (a record
     without one counts with the middle of its range): the middle of the joint range can lie outside all of them."""
@@ -283,11 +350,13 @@ def lookup(text,best,amps=None):
         whole = best and plain(best['mpn'])==word       # the board record is of the very part the text names: it comes first
         if whole:
             out = {k:(v,best['sources'][k]) for k,v in best['data'].items()}
+            if amps and any(_curved(p) for p in paths):
+                out.pop('vf_V',None)                    # its one printed drop says nothing of another current; a full record's curve does
         # else it is one more member of the family, unless the text says more than its pattern does (LMR16006X)
         wide = best and re.fullmatch(best['match'].replace('(?i)','').rstrip('$'),word,re.I)
         rows = family+([('board record '+best['match'],best['data'],best['sources'])] if wide else [])
         for k in dict.fromkeys(k for _,d,_ in family for k in d):
-            have = [(m,d[k],s[k]) for m,d,s in rows if k in d]
+            have = [(m,d[k],s[k]) for m,d,s in (family if k=='vf_V' and amps and any(_curved(p) for p in paths) else rows) if k in d]
             if k in out:
                 continue
             if all(x==have[0][1] for _,x,_ in have):
