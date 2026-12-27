@@ -1615,6 +1615,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Diode Zener: [synthesis/schematic-generation-landscape#code-first-tools-and-commercial-generators](topics/synthesis/schematic-generation-landscape.md#code-first-tools-and-commercial-generators); [ux/designer-demand-and-trust](topics/ux/designer-demand-and-trust.md)
 - direct-* dataset tags: [data/wide-board-corpus](topics/data/wide-board-corpus.md)
 - direction test: [research/joint/forces-and-fields#pin-tension-ideas-2-3-26](research/joint/forces-and-fields.md#pin-tension-ideas-2-3-26) (did not work, 2026-10)
+- directions: [physics/comprehension#31-part-kinds-and-net-roles](topics/physics/comprehension.md#31-part-kinds-and-net-roles); [code circuit/directions.py](../haslam/src/haslam/circuit/directions.py) Which way current runs through a diode or a linear regulator whose pins may carry no names
 - directive label: [llm/design-understanding-pipeline#pipeline](topics/llm/design-understanding-pipeline.md#pipeline)
 - Director: [physics/schematic-to-physics#susceptibility-from-one-adjoint-solve](topics/physics/schematic-to-physics.md#susceptibility-from-one-adjoint-solve)
 - Dirichlet: [research/physics/first-principles-lenses#idea-and-how-it-works](research/physics/first-principles-lenses.md#idea-and-how-it-works) (partial, 2026-10); [physics/lens-vp#1-the-principles](topics/physics/lens-vp.md#1-the-principles); [ideas/physics-first/lens-vp](ideas/physics-first/lens-vp.md)
@@ -2643,7 +2644,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - haslam.board.model: [architecture/month-plan#contract-1-the-board-model-haslamboardmodel](topics/architecture/month-plan.md#contract-1-the-board-model-haslamboardmodel)
 - haslam.brief/1: [research/placement/haslam-comprehension-brief](research/placement/haslam-comprehension-brief.md) (worked, 2026-10); [physics/comprehension#1-interface](topics/physics/comprehension.md#1-interface)
 - haslam.bus: [research/routing/bus-yardstick-2611#what-it-is](research/routing/bus-yardstick-2611.md#what-it-is) (2026-11)
-- haslam.circuit: [physics/comprehension#1-interface](topics/physics/comprehension.md#1-interface)
+- haslam.circuit: [physics/comprehension#31-part-kinds-and-net-roles](topics/physics/comprehension.md#31-part-kinds-and-net-roles)
 - haslam.circuit.brief: [research/placement/haslam-comprehension-brief#code](research/placement/haslam-comprehension-brief.md#code) (worked, 2026-10)
 - haslam.circuit.resolve: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule)
 - haslam.em: [architecture/physics-driven-build#3b-capacitive-prices-stage-e3](topics/architecture/physics-driven-build.md#3b-capacitive-prices-stage-e3); [research/physics/field-solver-routing-and-intent#what-worked](research/physics/field-solver-routing-and-intent.md#what-worked)
