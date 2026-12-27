@@ -596,6 +596,40 @@ def plan(board, brief, bd, P, srcs, intent=None):
                   if e.kind in DC_KINDS}
     extra_v = {}                    # a connector's net behind a series part: {net: the rail whose voltage it has}
 
+    # a FET that circuit recognises as a reverse-polarity or ideal diode: {the rail behind it: (FET, the net it takes its current from)}
+    blocking = {p["rail_out"]: (ref_of.get(p["switches"][0]), p["rail_in"]) for p in brief.get("structures") or [] if p.get("kind") == "power_path"
+                and p.get("class") in ("reverse_polarity", "ideal_diode") and len(p.get("switches") or []) == 1 and not p.get("group")
+                and p.get("rail_in") not in grounds and p.get("rail_out") not in grounds}
+
+    def behind_input(r, path, conn=None):
+        """The feeds of a rail r that an input connector (or, without conn, another rail) supplies through a diode or a blocking FET: path is the
+        series parts from the rail outwards. Its current then runs through the part, whose drop lowers the rail and heats it (haslam.excite.heat); the
+        other parts of the path must conduct in the copper model. False where the board does not have the path; nothing is changed then."""
+        cur, hops = r, []
+        for q in path:
+            ends = channel(q) if q in {f for f, _ in blocking.values()} else {nt for _, nt, _, _ in pads.get(q, [])}
+            far = [n for n in ends or () if n != cur]
+            if len(far) != 1 or cur not in ends or far[0] in grounds:
+                return False
+            hops.append((q, cur, far[0]))
+            cur = far[0]
+        drops = [h for h in hops if (parts.get(uuid_of.get(h[0])) or {}).get("kind") in ("diode", "transistor")]
+        if not drops or any(h[0] not in conducting for h in hops if h not in drops) or \
+                not (on(conn, cur) if conn else cur in rails):
+            return False
+        rail = r
+        for q, near, far in drops:
+            pl.feeds[rail] = dict(kind="linear", ref=q, rin=far, out=on(q, near), inp=on(q, far), gnd=[])
+            if conn or (q, near, far) != drops[-1]:
+                extra_v[far] = r
+                rail = far
+            else:
+                pl.feeds[rail]["rin"] = cur                     # another rail feeds it, through the parts between
+        if conn:
+            pl.feeds[rail] = dict(kind="external", ref=conn, out=on(conn, cur), gnd=gnd_pads(conn))
+        pl.notes.append(f"{r}: fed at {conn or cur} through {', '.join(h[0] for h in drops)}, whose drop lowers it")
+        return True
+
     # commutation cells: their parts, rails and operating points
     cells = {}
     floating = {}
@@ -680,6 +714,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
         d = nets.get(r) or {}
         cell = next((c for c in cells.values() if c["vout"] == r), None)
         src_ref = over.get(r) or ref_of.get((d.get("source") or {}).get("part"))
+        if r in blocking and r not in over and cell is None and blocking[r][1] not in rails and \
+                ((d.get("source") or {}).get("kind") in (None, "unknown") or "undecided" in (d.get("source") or {}).get("note", "")):
+            q, far = blocking[r]
+            c_ = connector_candidates(far)
+            if c_ and behind_input(r, [q], min(c_)[1]):
+                continue
         # The recirculating diode also feeds the high bus, but is not an
         # external supply. Resolve this before assigning connector loads.
         sinks=[cells[key] for key in floating if cells[key]["vin"]==r]
@@ -751,6 +791,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # Q101 to PV_IN, whose copper carried no DC while its converter's input current entered at the
             # controller)
             conn, via = fed
+            if via and behind_input(r, [via[0]], conn):
+                continue
             if via is None or via[0] in conducting:
                 # on the rail, or behind a part the copper model conducts through (a fuse, a ferrite)
                 pl.feeds[r] = dict(kind="external", ref=conn, out=on(conn, via[1] if via else r), gnd=gnd_pads(conn))
@@ -810,6 +852,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # much as a bead; taken as the board's input, the copper ahead of a fuse carried nothing)
             other = far_rail(src_ref, r)
             if other is None:
+                bs = d.get("source") or {}
+                far = {nt for _, nt, _, _ in pads[src_ref]} - {r}
+                c_ = connector_candidates(next(iter(far))) if len(far) == 1 else []
+                if (bs.get("path_ref") or [None])[0] == src_ref and behind_input(r, bs["path_ref"]) or \
+                        kind in ("diode", "transistor") and c_ and behind_input(r, [src_ref], min(c_)[1]):
+                    continue
+            if other is None:
                 pl.notes.append(f"{r}: series source {src_ref} has no rail on its other side; taken as external")
                 pl.feeds[r] = dict(kind="external", ref=src_ref, out=on(src_ref, r), gnd=gnd_pads(src_ref))
             else:
@@ -827,6 +876,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # pad there. Without it the feed delivered nothing and its loads' current had no way in.
             bs = d.get("source") or {}
             path = (bs.get("path_ref") or []) if ref_of.get(bs.get("part")) == src_ref else []
+            if not out and path and behind_input(r, path, src_ref):
+                continue
             if not out and path and on(path[0], r):
                 out = on(path[0], r)
                 pl.notes.append(f"{r}: source {src_ref} reaches it through {', '.join(path)}; its current enters at "
@@ -1482,11 +1533,47 @@ def plan(board, brief, bd, P, srcs, intent=None):
     pl.grounds = grounds
     pl.volts = {r: volts(r) for r in rails}
     pl.volts.update({n: volts(n) or pl.volts.get(r) for n, r in extra_v.items()})
+    _lower_rails(pl, {p["ref"]: p for p in parts.values()}, board, facts, nets, _typical(pl, srcs, P), intent)
     _offboard(pl, bd, P, cells, {ref for ref in pads if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector"})
     from .series_supply import inspect
     pl.series_limits = inspect(pl, parts, facts, _typical(pl, srcs, P))
     pl.notes.extend(row["note"] for row in pl.series_limits)
     return pl
+
+
+def _lower_rails(pl, parts, board, facts, nets, cv, intent):
+    """A rail behind a diode or a blocking FET lies below what feeds it by the part's drop at the current it carries: what the part takes, a regulator
+    after it does not. pl.volts of such a rail, and of those that parts of the copper model join to it, unless the facts state the rail's
+    voltage (V_V) or the board gives it less already."""
+    from . import heat as H
+    drops = {r: f for r, f in pl.feeds.items() if f["kind"] == "linear" and (parts.get(f["ref"]) or {}).get("kind") in ("diode", "transistor")
+             and pl.volts.get(r) and pl.volts.get(f["rin"]) and _sign(pl, r) == _sign(pl, f["rin"])}
+    if not drops:
+        return
+    inj = injections(pl, cv)
+    given = lambda r: isinstance((facts.get(r) or {}).get("V_V"), (int, float))
+    text = {fp.ref: f"{fp.value} {fp.lib_id}" for fp in board.footprints}
+    fields = {fp.ref: fp.fields for fp in board.footprints}
+    for r in sorted(drops, key=lambda r: len(_chain(pl, r))):       # from the input inwards
+        f = drops[r]
+        i = _sign(pl, r) * sum(inj.get(q, 0.0) for q in f["out"])
+        if i <= 0 or given(r):
+            continue
+        if parts[f["ref"]]["kind"] == "diode":
+            fall = H.forward_drop(f["ref"], intent, text, {f["ref"]: i}, parts[f["ref"]].get("subtype"), fields).typ
+        else:
+            fall = i * (f["ron"][0] if f.get("ron") else H.R_ON[1])
+        inherited = "inherited" in str(((nets.get(r) or {}).get("volts_belief") or {}).get("relative_to", ""))
+        v = _mag(pl, f["rin"]) - fall
+        if v <= 0 or not inherited and not v < _mag(pl, r) <= _mag(pl, f["rin"]):
+            continue                    # (a rail stated above its source is another source's: +5V from USB, or-ed with a battery)
+        was, new = pl.volts[r], _sign(pl, r) * v
+        same = [r]
+        for q in same:
+            same += [x for x, g in pl.feeds.items() if g.get("conducts") and g.get("rin") == q and x not in same and pl.volts.get(x) == was and not given(x)]
+        for q in same:
+            pl.volts[q] = new
+        pl.notes.append(f"{r}: {new:.4g} V behind {f['ref']}, which drops {fall:.3g} V at {i:.3g} A")
 
 
 def _typical(pl, srcs, P):
