@@ -82,6 +82,23 @@ def test_arc_export_keeps_curvature_and_lock_boundary_on_named_inner_layer(tmp_p
     assert paths["route"][3:] == ["14000", "-12000", "15000", "-12000"]
 
 
+def test_curved_net_tracks_are_exported_in_an_order_the_file_does_not_set(tmp_path):
+    from haslam.route import critical_write as writer
+
+    tracks = [("GND", "In1.Cu", .25, (12., 12.), (14., 12.), True, (13., 13.)),
+              ("GND", "In1.Cu", .25, (14., 12.), (15., 12.), False),
+              ("GND", "F.Cu", .25, (15., 12.), (16., 12.), False),
+              ("GND", "In1.Cu", .3, (16., 12.), (18., 12.), False, (17., 11.))]
+    got = []
+    for name, order in (("a", tracks), ("b", tracks[::-1])):
+        d = tmp_path / name
+        d.mkdir()
+        board = _unrouted_copy(d)
+        writer.append_items(board, board, tracks=[(*t[:5], writer.new_uuid(), *t[5:]) for t in order])
+        got.append(pcbnew_io.export_dsn(board, d / "board.dsn", probes=False)["arc_wiring"])
+    assert len(got[0]) == 4 and got[0] == got[1]
+
+
 def test_export_carries_what_the_dsn_leaves_out(exported):
     board, info, dsn = exported
     assert info["tracks"] == 0
