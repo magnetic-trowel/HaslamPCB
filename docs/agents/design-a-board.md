@@ -10,6 +10,8 @@ traceable result. Paths are relative to the repository root.
 
 ## Setup (Ubuntu, no sudo)
 
+Ubuntu 22.04 or 24.04, x86-64; on Windows, Ubuntu under WSL 2.
+
 ```bash
 bench/scripts/setup.sh --all                 # KiCad 10 (apt with sudo, else Apptainer), the Freerouting fork of
                                              # bench/freerouting.ref, bench/haslam/synth venvs, ~/.cache/haslambench/env.sh
