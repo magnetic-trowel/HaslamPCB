@@ -163,7 +163,7 @@ The areas of "Not checked" above, each against an independent calculation; scrip
 3. `excite/dc.py`: the flow of a multi-cell rail is not split between its cells.
 4. `place/exact.py:196` deflates courtyards by the board's `max_error`; `board/transform.py` says KiCad deflates by a fixed 5 µm. They agree only at the default 0.005. Needs KiCad to settle (`nc_exact_courtyard_deflate.py`).
 5. `converter.operating("buck_boost_4switch")` steps at V_in/V_out = 1.1 when η < 1/1.1 (I_L 1.136 -> 1.000 A at η 0.8); `dc.py`'s `max(I_out, I_in)` does not. Controller-dependent, as suspect 1.
-6. haslamsynth: `check_dc_bias` skips capacitors under 1 µF; a directional `VLimit` derates the positive side only; `rating.polarity` allows 1 V reverse on every polarized capacitor.
+6. haslamsynth: `check_dc_bias` skips capacitors under 1 µF; a directional `VLimit` derates the positive side only; `rating.polarity` allows 1 V reverse on every polarized capacitor. **Fixed 2026-12-25:** a small capacitor is reported when its estimate is under half its value, a directional limit is derated on both sides, and reverse voltage up to 1 V is a warning.
 7. `physics/_kernels.py` `loop_mutual_core`'s 512-row scratch has no bounds check under numba (a loop of more than 254 terminals).
 
 ### Verified correct
