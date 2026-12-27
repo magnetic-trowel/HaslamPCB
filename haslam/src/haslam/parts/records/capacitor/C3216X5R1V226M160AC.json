@@ -37,7 +37,7 @@
  ],
  "package": {
   "name": "1206 (3216 metric)",
-  "body_mm": [3.2, 1.6, 1.6]
+  "body_mm": [3.2, 1.6, 1.8]
  },
  "params": {
   "capacitance_uF": {
@@ -212,6 +212,10 @@
   {
    "key": "temperature_rise_vs_ripple_current",
    "reason": "TDK characteristic sheet (403) not available; no ripple data."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The TDK catalogue read here gives no land pattern, and the product page that shows one refuses automated reading (HTTP 403)"
   }
  ],
  "notes": ["In use: buck-332 output bank C6, C7 (two in parallel at 3.32 V). The curves are the inherited M5 read-offs (catalog13.json, caps5.py OUTPUT, identical); they could not be reconciled with TDK data because product.tdk.com refused every request.", "Effective capacitance from the inherited DC-bias fraction: 3.3 V 17 uF, 5 V 13 uF, 9 V 7.48 uF per part. The read-offs stop at 10 V (fraction 0.30), so 12 V and 16 V are not covered; the AC level of the sheet is not recorded.", "Voltage rating: at 35 V this is the highest-rated 22 uF 1206 in the TDK March 2023 C-series catalogue (p. 45: 16, 25 and 35 V columns for 22 uF in 3216; no 50 V), and with Samsung CL32B226KLV6PN (1210 X7R) the only 35 V 22 uF found in 1206/1210. X5R: maximum temperature 85 C, so it suits the M15 stages only if the board stays below 85 C including self-heating.", "The catalogue marks parts not recommended for new designs in grey; the text extraction used here cannot see the colour, so the status of this part in March 2023 is not recorded.", "No lands_mm: the TDK catalogues read here give no land pattern and no other TDK document could be fetched. library13.json carries lands [[1, -1.475, 0, 1.15, 1.8], [2, 1.475, 0, 1.15, 1.8]] for this footprint with no source; for comparison the Samsung MLCC Product Manual reflow footprint for 3216 +-0.20 gives lands at x +-1.475 mm, 1.25 x 1.80 mm (see CL31A226KAHNNNE.json), i.e. the same centres with 0.10 mm longer lands."],

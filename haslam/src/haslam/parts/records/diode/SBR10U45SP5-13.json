@@ -1116,7 +1116,17 @@
    "cond": ".MODEL SBR10U45SP5 evaluated at 25 °C (TNOM 27 °C; IS scaled with EG 0.48 and XTI 3; RS with TRS1)",
    "method": "model",
    "src": "spice",
-   "loc": "computed from the [SBR10U45SP5] .MODEL line"
+   "loc": "computed from the [SBR10U45SP5] .MODEL line",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_V",
+     "vf_8A_V",
+     "vf_1A_V",
+     "vf_3A_V",
+     "vf_5A_V"
+    ]
+   }
   },
   "vf_vs_if_spice_125C": {
    "x": "if_A",
@@ -1174,7 +1184,14 @@
    "cond": "same model at 125 °C",
    "method": "model",
    "src": "spice",
-   "loc": "computed from the [SBR10U45SP5] .MODEL line"
+   "loc": "computed from the [SBR10U45SP5] .MODEL line",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_10A_125C_V",
+     "vf_5A_125C_V"
+    ]
+   }
   },
   "cj_vs_vr_spice": {
    "x": "vr_V",
@@ -1228,7 +1245,14 @@
    "cond": "depletion capacitance CJO/(1 + VR/VJ)^M",
    "method": "model",
    "src": "spice",
-   "loc": "computed from CJO, VJ, M"
+   "loc": "computed from CJO, VJ, M",
+   "table_check": {
+    "result": "contradicts",
+    "rows": [
+     "cj_pF",
+     "cj_10V_pF"
+    ]
+   }
   }
  },
  "models": [
@@ -1258,6 +1282,16 @@
    "keys": [],
    "says": "SPICE vs datasheet at 25 °C: VF(1 A) model 0.275 V vs curve 0.286 V; VF(10 A) 0.422 vs 0.420 V (table typ 0.42); at 125 °C VF(10 A) 0.379 vs curve 0.378 V (table typ 0.38). Cj model 1849 pF vs curve 996 pF at 4 V, 929 vs 539 pF at 10 V: the model CJO is about 2× the curve; use the curve for switching charge.",
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "cj_vs_vr_spice",
+    "cj_pF",
+    "cj_10V_pF"
+   ],
+   "says": "cj_vs_vr_spice, run from the maker's model, contradicts the data sheet: at VR 4 V the curve reads 1849 pF against cj_pF typ 996.5 pF of the sheet (+86%; p.3 Figure 4 Total Capacitance vs. Reverse Voltage (log-log VR 0.1–100 V, CT 1 pF–100 nF), f = 1 MHz); at VR 10 V the curve reads 929.1 pF against cj_10V_pF typ 538.9 pF of the sheet (+72%; p.3 Figure 4 Total Capacitance vs. Reverse Voltage (log-log VR 0.1–100 V, CT 1 pF–100 nF), f = 1 MHz).",
+   "used": "the data sheet: its table, and its own figure where the record holds one. This curve of the model is kept for comparison only; no evaluator reads a curve that contradicts the table."
   }
  ],
  "notes": [

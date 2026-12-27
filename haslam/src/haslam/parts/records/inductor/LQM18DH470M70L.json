@@ -176,6 +176,18 @@
    "src": "ds",
    "loc": "p. 1 ratings table, row LQM18DH470M70L; list column rated_current_temp"
   },
+  "irms_ambient_max_C": {
+   "max": 125,
+   "cond": "highest ambient temperature at which irms_A holds",
+   "src": "ds",
+   "loc": "p. 1 ratings table, column heading"
+  },
+  "irms_150C_A": {
+   "max": 0.01,
+   "cond": "rated current at an ambient temperature of 150 °C",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQM18DH470M70L, column Ambient temperature 150 °C"
+  },
   "isat_A": {
    "max": 0.02,
    "cond": "rated current based on inductance change: L within 50 % of its initial value",
@@ -228,7 +240,7 @@
    "src": "ss_z",
    "loc": "|Z| curve maximum",
    "method": "vendor-data",
-   "min": 10
+   "min": 10.0
   },
   "impedance_peak_ohm": {
    "typ": 14610.0,
@@ -549,6 +561,10 @@
      4030.0
     ],
     [
+     9.41009,
+     4836.0
+    ],
+    [
      10.1945,
      5881.0
     ],
@@ -561,16 +577,36 @@
      11720.0
     ],
     [
+     14.0427,
+     14130.0
+    ],
+    [
+     14.6162,
+     14610.0
+    ],
+    [
      15.2132,
      14600.0
+    ],
+    [
+     15.8346,
+     13800.0
     ],
     [
      17.1545,
      11370.0
     ],
     [
+     19.3435,
+     8210.0
+    ],
+    [
      20.1336,
      7464.0
+    ],
+    [
+     21.8118,
+     6175.0
     ],
     [
      22.7027,
@@ -579,6 +615,10 @@
     [
      25.5997,
      4497.0
+    ],
+    [
+     27.7335,
+     3925.0
     ],
     [
      30.0453,
@@ -721,7 +761,7 @@
      31.98
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -899,6 +939,10 @@
      106.07
     ],
     [
+     12.4536,
+     106.82
+    ],
+    [
      12.9622,
      102.19
     ],
@@ -907,11 +951,15 @@
      89.162
     ],
     [
+     14.0427,
+     67.037
+    ],
+    [
      14.6162,
      31.662
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 68 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 68",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -961,12 +1009,24 @@
      9246.0
     ],
     [
+     2055.61,
+     9180.0
+    ],
+    [
      2139.57,
      9706.0
     ],
     [
+     2226.96,
+     10310.0
+    ],
+    [
      2317.92,
      10540.0
+    ],
+    [
+     2412.59,
+     11530.0
     ],
     [
      2511.13,
@@ -985,6 +1045,10 @@
      16560.0
     ],
     [
+     3323.29,
+     16930.0
+    ],
+    [
      3459.03,
      18770.0
     ],
@@ -997,8 +1061,16 @@
      22510.0
     ],
     [
+     4059.72,
+     23720.0
+    ],
+    [
      4225.54,
      25960.0
+    ],
+    [
+     4398.12,
+     28890.0
     ],
     [
      4577.76,
@@ -1009,12 +1081,20 @@
      38000.0
     ],
     [
+     5161.9,
+     42420.0
+    ],
+    [
      5372.74,
      50250.0
     ],
     [
      5820.59,
      64340.0
+    ],
+    [
+     6058.32,
+     71900.0
     ],
     [
      6305.77,
@@ -1025,8 +1105,16 @@
      124800.0
     ],
     [
+     7110.41,
+     146300.0
+    ],
+    [
      7400.83,
      182300.0
+    ],
+    [
+     7703.11,
+     226500.0
     ],
     [
      8017.73,
@@ -1037,20 +1125,40 @@
      365600.0
     ],
     [
+     8686.06,
+     468500.0
+    ],
+    [
      9040.83,
      603500.0
+    ],
+    [
+     9410.09,
+     812800.0
     ],
     [
      9794.44,
      1063000.0
     ],
     [
+     10194.5,
+     1446000.0
+    ],
+    [
      10610.9,
      1906000.0
     ],
     [
+     11044.3,
+     2548000.0
+    ],
+    [
      11495.3,
      3480000.0
+    ],
+    [
+     11964.9,
+     4665000.0
     ],
     [
      12453.6,
@@ -1061,8 +1169,16 @@
      10550000.0
     ],
     [
+     14042.7,
+     12830000.0
+    ],
+    [
      14616.2,
      14310000.0
+    ],
+    [
+     15213.2,
+     14590000.0
     ],
     [
      15834.6,
@@ -1073,6 +1189,10 @@
      9638000.0
     ],
     [
+     17855.2,
+     7870000.0
+    ],
+    [
      18584.4,
      6485000.0
     ],
@@ -1081,12 +1201,24 @@
      5351000.0
     ],
     [
+     20133.6,
+     4445000.0
+    ],
+    [
      20955.9,
      3733000.0
     ],
     [
+     21811.8,
+     3155000.0
+    ],
+    [
      22702.7,
      2707000.0
+    ],
+    [
+     23630.0,
+     2326000.0
     ],
     [
      24595.1,
@@ -1101,7 +1233,7 @@
      1236000.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 85 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 85",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1140,6 +1272,7 @@
   }
  ],
  "notes": [
+  "Between 125 and 150 °C ambient the sheet derates the rated currents on a straight line; at 150 °C only 0.01 A is left (irms_150C_A), whatever isat_A and irms_A say.",
   "SimSurfing curves are typical vendor measurements, not limits."
  ]
 }

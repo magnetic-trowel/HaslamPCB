@@ -610,14 +610,71 @@ def find_run(bid, method_id, attempt=0, task_id=None):
 # the job stored them under), and test_task_identity fails if a second one appears.
 def task_recipe(board_sha256, task_spec, row, override, kind, kicad):
     """The recipe of a task: the board file (sha256 of the board.kicad_pcb prepared), the harness's TASK_SPEC, the task
-    kind, KiCad, the corpus row's rules repair (dru_fixes.py: another task) and the rule changes it runs under
-    (override_of: dict with the change set's sha256, or None: another task)."""
+    kind, KiCad, the corpus row's rules repair (dru_fixes.py: another task), pin facts and design rules (task_row), and
+    the rule changes it runs under (override_of: dict with the change set's sha256, or None: another task)."""
     recipe = dict(board_sha256=board_sha256, task_spec=task_spec, kind=kind, kicad=kicad)
     if (row or {}).get("dru_fix"):
         recipe["dru_fix"] = row["dru_fix"]["sha256_after"] or "removed"
+    if (row or {}).get("pintypes"):
+        recipe["pintypes"] = row["pintypes"]
+    if (row or {}).get("design_rules"):
+        recipe["design_rules"] = row["design_rules"]
     if override:
         recipe["constraint_override"] = override["sha256"]
     return recipe
+
+
+FACTS_SPEC = 13   # from this task spec on haslambench puts a board's recorded facts into the task: the schematic's pin
+# types on the pads (pintypes.json) and the design's own rules in the project (design-rules.json, else its source file)
+ORIGINAL = "original"   # the rules as imported instead (an experiment's `rules`, a task recipe's `design_rules`)
+
+
+def task_row(bid, row, task_spec, rules=None):
+    """The corpus row as task_recipe reads it, with what a harness of this task spec takes from the board's recorded
+    facts: `pintypes`, the sha256 of its pintypes.json, and `design_rules`, that of its design-rules.json; facts recorded
+    later, or anew, make another task. rules ORIGINAL: `design_rules` says so on a board whose rules could differ (it has
+    recorded changes or an imported source, whose own rules a harness of this spec reads without any recorded change)."""
+    if (task_spec or 0) < FACTS_SPEC:
+        return row
+    pins, own = board_dir(bid) / "pintypes.json", board_dir(bid) / "design-rules.json"
+    row = dict(row or {}, pintypes=sha256_file(pins)) if pins.exists() else row
+    if rules != ORIGINAL:
+        return dict(row or {}, design_rules=sha256_file(own)) if own.exists() else row
+    imported = (row or {}).get("path") and any((CORPUS / row["path"]).glob("source.*"))
+    return dict(row or {}, design_rules=ORIGINAL) if own.exists() or imported else row
+
+
+def task_rules(recipe):
+    """The `rules` choice a stored task's recipe was prepared with: ORIGINAL or None (the design's)."""
+    return ORIGINAL if (recipe or {}).get("design_rules") == ORIGINAL else None
+
+
+def link_board_files(bid, row, src, rules=None):
+    """The folder prepare-dir reads: links of the corpus's files of a board (its source file too: haslambench reads the
+    design's rules from it) and of its recorded facts. rules ORIGINAL: a design-rules.json saying so instead, which also
+    keeps the two tasks apart in the task cache."""
+    src.mkdir(parents=True, exist_ok=True)
+    facts = [p for n in ("pintypes.json", "design-rules.json") if (p := board_dir(bid) / n).exists()]
+    if rules == ORIGINAL and not (src / "design-rules.json").exists():
+        write_json(src / "design-rules.json", dict(rules=ORIGINAL))
+    for p in [*(CORPUS / row["path"]).iterdir(), *facts]:
+        if (p.name.startswith(("board.", "source.")) or p.name in ("row.json", "pintypes.json", "design-rules.json")) \
+                and not (src / p.name).exists():
+            os.symlink(p, src / p.name)
+
+
+RULES_HELP = ("design (default): each board's own rules, from its source file or its recorded design-rules.json, where the "
+              "import left KiCad's defaults; original: the rules as imported (both arms; another task id)")
+
+
+def rules_workspace(ws, bid, row, rules, own=None):
+    """The workspace that prepares board bid under `rules`: ws itself when they are the job's `own`, else a folder of its
+    own in ws, with its board files linked."""
+    if rules == own:
+        return ws
+    w = ws / f"rules-{rules or 'design'}"
+    link_board_files(bid, row, w / "src" / bid, rules)
+    return w
 
 
 def task_id_of(board_sha256, task_spec, row, override, kind, kicad):
@@ -1107,6 +1164,7 @@ def cmd_exp_create(a):
              **({"over_cap": dict(reason=over_cap, boards=guard["over"])} if over_cap else {}),
              # not "overrides": that key holds the session's tier and cap override records (overridden())
              **({"constraint_overrides": a.overrides} if getattr(a, "overrides", None) else {}),
+             **({"rules": ORIGINAL} if getattr(a, "rules", None) == ORIGINAL else {}),
              **(getattr(a, "record", None) or {}))
     if a.tier != "sprint":
         e = overridden(e, f"tier {a.tier}")
@@ -1137,7 +1195,7 @@ def _exp_task_args(e, bid, kind):
     sha = corpus_board_sha(bid)
     if spec is None or sha is None:
         return None
-    return (sha, spec, corpus_rows().get(bid) or {}, override_of(e, bid), kind, e["kicad"])
+    return (sha, spec, task_row(bid, corpus_rows().get(bid) or {}, spec, e.get("rules")), override_of(e, bid), kind, e["kicad"])
 
 
 def corpus_board_sha(bid):
@@ -1175,7 +1233,7 @@ def submit_task_mismatches(e, bid, method_list, human=None):
         spec, sha = harness_task_spec(phc), corpus_board_sha(bid)
         if spec is None or sha is None:
             continue
-        args = prepared_task_args(dict(pcb_sha256=sha, task_spec=spec), corpus_rows().get(bid) or {},
+        args = prepared_task_args(dict(pcb_sha256=sha, task_spec=spec), task_row(bid, corpus_rows().get(bid) or {}, spec, e.get("rules")),
                                   override_of(e, bid), kind, kicad_version() or e["kicad"])
         why = task_mismatch(e, bid, phc, args)
         if why:
@@ -1553,6 +1611,7 @@ def cmd_sprint(a):
                                  + "; ".join(f"{n or 'arm'}:{','.join(common + s)}" for n, s in arms)
                                  + f"); stored runs of the control reused on {len(boards) - len(fill)} boards",
         method=[ctl["id"], *mids], boards=",".join(boards), attempts=attempts, harness=main, haslam=main, env=None,
+        rules=getattr(a, "rules", None),
         reuse_runs=True, tier="sprint", suite=suite, cost_from=ctl["id"], allow_over_cap=a.allow_over_cap,
         arms=len(mids), record=dict(record, arm_methods={(n or "arm"): mid for (n, _), mid in zip(arms, mids)})))
     only = None
@@ -1788,10 +1847,8 @@ def cmd_job(a):
     print(f"{bid}: pid {os.getpid()} job {os.environ.get('HASLAMQ_JOB')} methods {[m for m, _ in todo]}", flush=True)
     ws = Path(os.environ.get("HASLAMQ_SCRATCH") or tempfile.mkdtemp(prefix="haslamres-", dir="/var/tmp"))
     src = ws / "src" / bid
-    src.mkdir(parents=True, exist_ok=True)
-    for p in (CORPUS / row["path"]).iterdir():
-        if (p.name.startswith("board.") or p.name == "row.json") and not (src / p.name).exists():
-            os.symlink(p, src / p.name)
+    a._rules = getattr(a, "rules", None) or (e or {}).get("rules")   # the design's rules (None) or ORIGINAL
+    link_board_files(bid, row, src, a._rules)
     ov = override_of(e, bid)
     _OVERRIDE.clear()
     if ov:
@@ -2013,12 +2070,21 @@ def _prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
     return (task if (task / "task.json").exists() else None), rc, to, starved
 
 
-def fill_old_contents(bid, tids, kicad, method_ids, ws, env, log, steps):
+def facts_changed(bid, row, recipe):
+    """The recorded facts a stored task's recipe names that are not the board's recorded facts now ([]: it can be prepared
+    again as it was)."""
+    now_ = task_row(bid, row, recipe.get("task_spec"), task_rules(recipe)) or {}
+    return [k for k in ("pintypes", "design_rules") if recipe.get(k) != now_.get(k)]
+
+
+def fill_old_contents(bid, tids, kicad, method_ids, ws, env, log, steps, rules=None):
     """Record the content of the older tasks the given methods' runs on this board were made on, as each
     run's own harness prepares them (one prepare per harness commit not yet recorded), so on_task can
     tell which of those runs count on the new tasks tids ({kind: id}). Harnesses whose code is not here
-    are skipped: their runs are not reused."""
-    want = defaultdict(set)  # harness -> {(kind, old task id)}
+    are skipped: their runs are not reused. So are tasks made with recorded facts (task_row) that have changed since:
+    what is prepared now would not be what they held. rules: the job's own (its workspace ws is linked for them)."""
+    want = defaultdict(set)  # (harness, rules) -> {(kind, old task id)}
+    row = corpus_rows().get(bid) or {}
     for _, r in board_runs(bid):
         if r.get("method_id") not in method_ids or r.get("repro_of"):
             continue
@@ -2030,12 +2096,15 @@ def fill_old_contents(bid, tids, kicad, method_ids, ws, env, log, steps):
             continue
         if any((old["recipe"].get(k) != new["recipe"].get(k)) for k in ("board_sha256", "kicad")):
             continue
-        want[phc].add((kind, r["task_id"]))
-    for phc, pairs in sorted(want.items()):
+        if facts_changed(bid, row, old["recipe"]):
+            continue
+        want[phc, task_rules(old["recipe"])].add((kind, r["task_id"]))
+    for (phc, old_rules), pairs in sorted(want.items(), key=str):
         if not (code_dir(phc).with_name(code_dir(phc).name + ".venv") / "bin" / "haslambench").exists():
             print(f"{bid}: harness {phc[:7]} is not here; its runs are not reused", flush=True)
             continue
-        task, _, _, _ = _prepare(bid, phc, sorted({INPUT_KIND.get(k, k) for k, _ in pairs}), ws, env, log, steps, f"prepare-{phc[:8]}")
+        task, _, _, _ = _prepare(bid, phc, sorted({INPUT_KIND.get(k, k) for k, _ in pairs}),
+                                 rules_workspace(ws, bid, row, old_rules, rules), env, log, steps, f"prepare-{phc[:8]}")
         rec = read_json(task / "task.json") if task else None
         for kind, tid in sorted(pairs):
             if rec and rec.get("task_spec") == task_meta(bid, tid)["recipe"].get("task_spec"):
@@ -2090,7 +2159,8 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         lost += [(m["id"], att, "prepare failed") for m, att in items]
         return []
     record = json.loads(tj.read_text())
-    args = {kind: prepared_task_args(record, row, _OVERRIDE, kind, kicad) for kind in kinds}
+    args = {kind: prepared_task_args(record, task_row(bid, row, record.get("task_spec"), getattr(a, "_rules", None)),
+                                     _OVERRIDE, kind, kicad) for kind in kinds}
     if e is not None:
         bad = [m for m in (task_mismatch(e, bid, phc, args[kind]) for kind in kinds) if m]
         if bad:
@@ -2114,7 +2184,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         record_content(bid, tids[kind], phc, task_content(task, kind))
         store_input_drc(bid, tids[kind], task, kind, venv / "bin" / "python", genv, log)
     # runs on older tasks of equal content count on these (on_task): record what those tasks held
-    fill_old_contents(bid, tids, kicad, {m["id"] for m, _ in items}, ws, env, log, steps)
+    fill_old_contents(bid, tids, kicad, {m["id"] for m, _ in items}, ws, env, log, steps, getattr(a, "_rules", None))
     task_id = tids["route"]
     tid = lambda m: tids[m["recipe"]["kind"]]
     _board_json(bid, row)
@@ -2835,7 +2905,8 @@ def cmd_rerun(a):
     print(f"recipe: {json.dumps(m['recipe'])}")
     exp = r.get("experiment")
     cmd = (f"haslamres job --board {r['board']} --method {m['id']} --attempt {r['attempt']} --harness {r['harness_commit']} "
-           f"--haslam {load_exp(exp)['haslam']['commit'] if exp else '<haslam commit>'} --repro")
+           f"--haslam {load_exp(exp)['haslam']['commit'] if exp else '<haslam commit>'} --repro"
+           + (f" --rules {ORIGINAL}" if task_rules((task_meta(r["board"], r["task_id"]) or {}).get("recipe")) else ""))
     print(f"reproduce (writes runs/{r['run']}.repro-<time>/): {cmd}")
     if a.submit:
         py = code_dir(r["harness_commit"]).with_name(code_dir(r["harness_commit"]).name + ".venv") / "bin" / "python"
@@ -3529,6 +3600,8 @@ def _exp_report(a, e):
             f"{meth_h:.1f} CPU-h of it by the methods' runs (cpu_s in results.csv; the arms' CPU-h columns)."]
     rep += ["", f"Tier {e.get('tier', 'sprint')}; CPU cap {f'{cap:g} CPU-h' if cap else 'none'}."
             + (f" Change over main: {ch['base'][:7]}..{ch['commit'][:7]}, {ch['diffstat']}." if ch else "")]
+    if e.get("rules") == ORIGINAL:
+        rep.append("- task rules: as imported (--rules original), not the designs' own")
     rep += [f"- override {o['what']}{': ' + o['reason'] if o.get('reason') else ''} (session {o.get('session') or 'none'}, {o['when']})"
             for o in e.get("overrides", [])]
     if e.get("over_cap"):
@@ -3811,17 +3884,25 @@ def cmd_rephysics_job(a):
     rebuild_errors = []
     groups = defaultdict(list)
     for d, r in todo:  # a method's runs are rebuilt by the harness that scored them; the human layout by this job's
-        groups[a.harness if _is_reference(r) else r["harness_commit"]].append((d, r))
-    for hc, items in groups.items():
+        groups[a.harness if _is_reference(r) else r["harness_commit"],
+               task_rules((task_meta(bid, r["task_id"]) or {}).get("recipe"))].append((d, r))
+    for (hc, rules), items in groups.items():
+        gone = [r["run"] for _, r in items if not _is_reference(r)
+                and "design_rules" in facts_changed(bid, row, (task_meta(bid, r["task_id"]) or {}).get("recipe") or {})]
+        rebuild_errors += [f"{x}: its board's recorded design rules changed since" for x in gone]
+        items = [(d, r) for d, r in items if r["run"] not in gone]
+        if not items:
+            continue
+        rws = rules_workspace(ws, bid, row, rules, "")   # the board's files with the rules the runs' task had
         hv = code_dir(hc).with_name(code_dir(hc).name + ".venv")
-        man_p = ws / f"rebuild-{hc[:8]}.json"
+        man_p = rws / f"rebuild-{hc[:8]}.json"
         rb_py = cd / "tools" / "haslamres" / "rebuild_boards.py"
         if not rb_py.exists():  # harness older than rebuild_boards.py: this haslamres' copy rebuilds the same way
             rb_py = Path(__file__).resolve().with_name("rebuild_boards.py")
         key = {r["run"]: HUMAN_REF if _is_reference(r) else r["run"] for _, r in items}  # every human run: one rebuild
         own = [(d, r) for d, r in items if not _is_reference(r)]
         rc, to = run_logged([hv / "bin" / "python", rb_py,
-                             "--board-dir", CORPUS / row["path"], "--work", ws / f"rb-{hc[:8]}",
+                             "--board-dir", rws / "src" / bid, "--work", rws / f"rb-{hc[:8]}",
                              *[x for d, r in own for x in ("--run", f"{r['run']}={d / 'output.kicad_pcb.gz'}")],
                              *[x for d, r in own if _run_kind(r) in ("joint", "joint-fixed") for x in ("--joint", r["run"])],
                              *(["--reference-run", HUMAN_REF] if len(own) < len(items) else []),
@@ -3844,7 +3925,7 @@ def cmd_rephysics_job(a):
                 rebuild_errors.append(f"{r['run']}: {got['error']}")
         if not boards:
             continue
-        pout = ws / f"physics-{hc[:8]}.json"
+        pout = rws / f"physics-{hc[:8]}.json"
         pb = cd / "tools" / "haslamres" / "physics_board.py"
         run_logged([kv / "bin" / "python", pb, "--input", man["input"],
                     *[x for n, p in boards.items() for x in ("--board", f"{n}={p}")], "--out", pout,
@@ -3937,7 +4018,8 @@ def cmd_rescore_job(a):
     made on (prepared again by the harness that prepared it, from the task cache when it can). A run made under an
     experiment's rule changes (its run.json `constraint_override`) is scored on that task: the same change set,
     checked by its sha256, applied again (apply_override) in a workspace of its own, so tasks without it stay as
-    prepared."""
+    prepared. Likewise a run on a task under the rules as imported (its recipe's `design_rules`); a run whose task held
+    recorded facts that have changed since is not re-scored (facts_changed)."""
     bid = a.board
     row = corpus_rows()[bid]
     eid = evaluators_for(a.harness, a.harness, kicad_version())["drc"]
@@ -3947,10 +4029,7 @@ def cmd_rescore_job(a):
         return 0
     ws = Path(os.environ.get("HASLAMQ_SCRATCH") or tempfile.mkdtemp(prefix="haslamres-", dir="/var/tmp"))
     src = ws / "src" / bid
-    src.mkdir(parents=True, exist_ok=True)
-    for p in (CORPUS / row["path"]).iterdir():
-        if (p.name.startswith("board.") or p.name == "row.json") and not (src / p.name).exists():
-            os.symlink(p, src / p.name)
+    link_board_files(bid, row, src)
     size = board_size_mb(row)
     env = dict(os.environ)
     env.update({k: v for k, v in env_sh().items() if k not in env})
@@ -3965,14 +4044,20 @@ def cmd_rescore_job(a):
     groups = defaultdict(list)
     for d, r in todo:
         ov = (r.get("constraint_override") or {}).get("sha256")
+        recipe = (task_meta(bid, r["task_id"]) or {}).get("recipe") or {}
         if _is_reference(r):  # the human layout: the board as this harness prepares it, on this harness's route task
-            groups[(a.harness, None, "route", ov)].append((d, r))
+            groups[(a.harness, None, "route", ov, task_rules(recipe))].append((d, r))
         else:                 # a method's output: on the task its run was made on, prepared by the harness that prepared it
-            groups[(run_prepared_by(r), r["task_id"], _run_kind(r), ov)].append((d, r))
+            groups[(run_prepared_by(r), r["task_id"], _run_kind(r), ov, task_rules(recipe))].append((d, r))
     written, failed = 0, []
-    for (phc, tid, kind, ovsha), items in groups.items():
+    for (phc, tid, kind, ovsha, rules), items in groups.items():
         steps = {}
-        ov, gws = None, ws
+        if tid is not None and (gone := facts_changed(bid, row, (task_meta(bid, tid) or {}).get("recipe") or {})):
+            failed += [f"{r['run']}: not re-scored: the board's recorded facts changed since its task was made ({', '.join(gone)})"
+                       for _, r in items]
+            continue
+        rws = rules_workspace(ws, bid, row, rules)
+        ov, gws = None, rws
         if ovsha:
             ov = items[0][1]["constraint_override"]
             p = Path(ov.get("path") or "")
@@ -3983,10 +4068,10 @@ def cmd_rescore_job(a):
             if why:
                 failed += [f"{r['run']}: not re-scored: {why}" for _, r in items]
                 continue
-            gws = ws / f"ov-{ovsha[:12]}"   # its own task copy: the change set is written into it
+            gws = rws / f"ov-{ovsha[:12]}"   # its own task copy: the change set is written into it
             gws.mkdir(parents=True, exist_ok=True)
             if not (gws / "src").exists():
-                (gws / "src").symlink_to(ws / "src")
+                (gws / "src").symlink_to(rws / "src")
         task, rc, to, starved = _prepare(bid, phc, sorted({INPUT_KIND.get(kind, kind)}), gws, env, log, steps, f"prepare-{phc[:8]}")
         if task is None:
             failed += [f"{r['run']}: task not prepared (harness {phc[:7]}, rc {rc}, timed out {to}"
@@ -4001,7 +4086,8 @@ def cmd_rescore_job(a):
         scored_on = None
         if tid is None:   # the human runs' group
             rec = read_json(task / "task.json") or {}
-            scored_on = task_id_of(rec.get("pcb_sha256"), rec.get("task_spec"), row, ov, "route", kicad_version())
+            scored_on = task_id_of(rec.get("pcb_sha256"), rec.get("task_spec"), task_row(bid, row, rec.get("task_spec"), rules), ov, "route",
+                                   kicad_version())
             keep = []
             for d, r in items:
                 sha = ((task_meta(bid, r["task_id"]) or {}).get("recipe") or {}).get("board_sha256")
@@ -4014,7 +4100,7 @@ def cmd_rescore_job(a):
                 continue
         store_input_drc(bid, scored_on or tid, task, kind, py, dict(env, PATH=f"{py.parent}:{env.get('PATH', '')}"), log)
         key = {r["run"]: HUMAN_REF if _is_reference(r) else r["run"] for _, r in items}  # every human run: one score
-        man_p = ws / f"rescore-{phc[:8]}-{kind}{'-' + ovsha[:12] if ovsha else ''}.json"
+        man_p = ws / f"rescore-{phc[:8]}-{kind}{'-' + ovsha[:12] if ovsha else ''}{'-' + rules if rules else ''}.json"
         runs = [f"{r['run']}={d / 'output.kicad_pcb.gz'}:{kind}:0" for d, r in items if not _is_reference(r)]
         if len(runs) < len(items):  # as haslambench's reference adapter: its output is the task's reference board
             runs.append(f"{HUMAN_REF}={task / 'reference' / 'board.kicad_pcb'}:route:1")
@@ -4254,6 +4340,7 @@ def main():
     s.add_argument("--overrides", metavar="NAME",
                    help="run each board that has boards/<id>/overrides/NAME.json under those recorded rule changes "
                         "(haslam.feasibility.overrides; another task id, the original task stays); others as they are")
+    s.add_argument("--rules", choices=("design", ORIGINAL), default="design", help=RULES_HELP)
     s.set_defaults(f=cmd_exp_create)
     s = ep.add_parser("submit")
     s.add_argument("name"), s.add_argument("--only"), s.add_argument("--limit", type=int)
@@ -4306,6 +4393,7 @@ def main():
                    "($HASLAM_HOME/haslam-freerouting-fork-SHA) instead of the one its commit pins; part of the arm's identity")
     s.add_argument("--control-method", metavar="ID", help="a stored command method whose recipe, run at main, is the "
                    "control instead of main's --base recipe; the BGA baseline: the TraceMaker hybrid (bench/suites/README.md)")
+    s.add_argument("--rules", choices=("design", ORIGINAL), default="design", help=RULES_HELP)
     s.add_argument("--dry-run", action="store_true", help="register and create, write the job file, submit nothing")
     s.set_defaults(f=cmd_sprint)
     s = sub.add_parser("job", help="one board (what each queued job runs)")
@@ -4314,6 +4402,8 @@ def main():
     s.add_argument("--attempt", type=int, default=0)
     s.add_argument("--harness"), s.add_argument("--haslam")
     s.add_argument("--repro", action="store_true", help="write a reproduction next to the original run")
+    s.add_argument("--rules", choices=(ORIGINAL,), help="the rules as imported (default: the experiment's choice, else each "
+                                                        "design's own)")
     s.add_argument("--content-only", action="store_true",
                    help="only prepare the tasks and record their content and that of the methods' older tasks")
     s.set_defaults(f=cmd_job)

@@ -5,12 +5,18 @@
 
     scan.py run --boards LIST --out DIR [--cache DIR]    # one job's boards: DIR/boards/<id>.json
     scan.py summarize --out DIR [--store ~/haslam-baselines]   # DIR/flagged.csv, DIR/summary.json
+    scan.py rules --boards LIST --out DIR [--corpus ~/haslam-boards] [--sources DIR] [-j N]
+        # are the tasks' rules the designs' own? DIR/rules/<id>.json, DIR/rules.csv, DIR/changes/<id>.json
 
 Per board and task kind, the newest prepared task in the haslamres task cache that holds that kind's input
 (haslamres.task_cache_root(): one folder per board files, harness, KiCad and the inputs a job asked for, so one
 folder may hold only some kinds) is checked as the benchmark runs it:
 - route: route/input, nothing moves, the reference layout (reference/) for check 3;
 - joint-fixed: place-fixed/input, the unlocked parts move.
+rules compares each corpus board's rules with what its author's files state, what its source file says (the corpus's
+source.* file, or SOURCES/<id>/ holding one project file read at the board's pinned commit) and what the human copper
+keeps (haslam.feasibility.mismatch), and writes the correcting change set of every mismatched board, for a person or
+the commanding LLM to look at before it goes into the results store as boards/<id>/overrides/<name>.json.
 summarize lists every board with a blocking finding, its codes, the relaxations proposed with their fab class,
 the check's seconds, and the CPU the stored haslam runs of that board took (what a stop saves per run).
 """
@@ -132,6 +138,54 @@ def summarize(a):
     print(json.dumps(s, indent=1))
 
 
+def _rules_one(job):
+    bid, corpus, sources, out, by = job
+    from haslam.feasibility.mismatch import DIMS, check, correction
+    d = Path(corpus).expanduser() / "boards" / bid
+    row = json.loads((d / "row.json").read_text())
+    board = d / "board.kicad_pcb"
+    src = next(iter(sorted(d.glob("source.*"))), None)
+    where = f"{row['repo']} {row['pcb_path']} at {str(row.get('commit') or row.get('archive_sha256'))[:12]}"
+    if sources and (Path(sources) / bid).is_dir():
+        src = next(p for p in sorted((Path(sources) / bid).iterdir()) if p.is_file())
+        where = f"{row['repo']} {src.name} at {str(row.get('commit'))[:12]}"
+    try:
+        rep = check(board, board, author=board, source=src, human_drc=d / "drc.json")
+        cs = correction(rep, board, where, by)
+    except Exception as e:   # noqa: BLE001 - recorded per board
+        rep, cs = dict(error=f"{type(e).__name__}: {e}", trace=traceback.format_exc(limit=4)), None
+    (out / "rules" / f"{bid}.json").write_text(json.dumps(dict(rep, provenance=where), indent=1) + "\n")
+    if cs:
+        (out / "changes" / f"{bid}.json").write_text(json.dumps(cs, indent=1) + "\n")
+    rows = [dict(board=bid, rule=k, verdict=x["verdict"], task=x["task"], stated_by=x["stated_by"], source=x["source"],
+                 users=x["human"]["users"], finer=x["human"]["below"], tightest=x["human"]["min"],
+                 most_often=x["human"]["kept_among_below"])
+            for k in DIMS if (x := rep.get("rules", {}).get(k)) and x["verdict"] != "ok"]
+    return bid, rep.get("error"), rows, rep.get("broken_by_human") or []
+
+
+def rules(a):
+    from multiprocessing import Pool
+    out = Path(a.out)
+    for sub in ("rules", "changes"):
+        (out / sub).mkdir(parents=True, exist_ok=True)
+    ids = [l.split("#")[0].strip() for l in Path(a.boards).read_text().splitlines() if l.split("#")[0].strip()]
+    rows, errs, broken = [], [], 0
+    with Pool(a.jobs, maxtasksperchild=8) as pool:
+        for bid, err, rs, bad in pool.imap_unordered(_rules_one, [(b, a.corpus, a.sources, out, a.by) for b in ids]):
+            rows += rs
+            errs += [(bid, err)] if err else []
+            broken += bool(bad)
+    rows.sort(key=lambda r: (r["board"], r["rule"]))
+    with open(out / "rules.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["board", "rule", "verdict", "task", "stated_by", "source", "users", "finer",
+                                           "tightest", "most_often"])
+        w.writeheader()
+        w.writerows(rows)
+    print(json.dumps(dict(boards=len(ids), errors=errs, corrected=len(list((out / "changes").glob("*.json"))),
+                          human_breaks_a_mismatched_rule=broken), indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -142,8 +196,15 @@ def main():
     s = sub.add_parser("summarize")
     s.add_argument("--out", required=True)
     s.add_argument("--store", default="~/haslam-baselines")
+    t = sub.add_parser("rules")
+    t.add_argument("--boards", required=True)
+    t.add_argument("--out", required=True)
+    t.add_argument("--corpus", default="~/haslam-boards")
+    t.add_argument("--sources", help="DIR/<board id>/<one project file fetched at the pinned commit>")
+    t.add_argument("--by", default="commanding session", help="who decides (recorded in each change)")
+    t.add_argument("-j", "--jobs", type=int, default=4)
     a = ap.parse_args()
-    (run if a.cmd == "run" else summarize)(a)
+    dict(run=run, summarize=summarize, rules=rules)[a.cmd](a)
 
 
 if __name__ == "__main__":

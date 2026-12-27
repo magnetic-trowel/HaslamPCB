@@ -244,7 +244,7 @@
    "src": "ss_z",
    "loc": "|Z| curve maximum",
    "method": "vendor-data",
-   "min": 60
+   "min": 60.0
   },
   "impedance_peak_ohm": {
    "typ": 925.5,
@@ -1079,6 +1079,10 @@
      848.4
     ],
     [
+     72.2619,
+     908.8
+    ],
+    [
      77.5038,
      925.5
     ],
@@ -1095,7 +1099,7 @@
      560.1
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1277,15 +1281,39 @@
      1.3525
     ],
     [
+     58.5689,
+     1.2756
+    ],
+    [
+     60.6561,
+     1.1966
+    ],
+    [
+     62.8176,
+     1.1073
+    ],
+    [
      65.0561,
      0.98036
+    ],
+    [
+     67.3744,
+     0.81316
+    ],
+    [
+     69.7754,
+     0.62053
+    ],
+    [
+     72.2619,
+     0.39573
     ],
     [
      74.837,
      0.15428
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 190 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 190",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1299,28 +1327,88 @@
      46.11
     ],
     [
+     103.564,
+     44.93
+    ],
+    [
+     107.254,
+     46.73
+    ],
+    [
+     111.076,
+     45.5
+    ],
+    [
      115.034,
      42.55
+    ],
+    [
+     119.134,
+     45.52
+    ],
+    [
+     123.379,
+     45.98
     ],
     [
      127.776,
      44.21
     ],
     [
+     132.329,
+     46.51
+    ],
+    [
+     137.045,
+     45.12
+    ],
+    [
+     141.929,
+     47.59
+    ],
+    [
      146.986,
      45.98
+    ],
+    [
+     163.267,
+     51.06
     ],
     [
      169.085,
      48.43
     ],
     [
+     175.11,
+     50.17
+    ],
+    [
      187.813,
      50.83
     ],
     [
+     194.506,
+     49.57
+    ],
+    [
+     201.437,
+     52.29
+    ],
+    [
+     208.615,
+     51.63
+    ],
+    [
      216.049,
      53.04
+    ],
+    [
+     223.749,
+     51.98
+    ],
+    [
+     231.722,
+     54.98
     ],
     [
      248.531,
@@ -1339,16 +1427,36 @@
      68.21
     ],
     [
+     378.325,
+     67.69
+    ],
+    [
+     391.806,
+     74.0
+    ],
+    [
      405.769,
      73.99
+    ],
+    [
+     450.712,
+     75.94
     ],
     [
      466.774,
      80.42
     ],
     [
+     518.474,
+     83.84
+    ],
+    [
      536.95,
      89.0
+    ],
+    [
+     556.085,
+     87.82
     ],
     [
      617.678,
@@ -1357,6 +1465,10 @@
     [
      686.093,
      105.5
+    ],
+    [
+     710.542,
+     110.9
     ],
     [
      789.243,
@@ -1379,8 +1491,20 @@
      190.1
     ],
     [
+     1382.05,
+     193.5
+    ],
+    [
+     1431.3,
+     204.8
+    ],
+    [
      1482.3,
      204.8
+    ],
+    [
+     1589.83,
+     224.3
     ],
     [
      1705.16,
@@ -1389,6 +1513,10 @@
     [
      1961.52,
      255.9
+    ],
+    [
+     2103.81,
+     266.3
     ],
     [
      2178.78,
@@ -1447,20 +1575,40 @@
      1801.0
     ],
     [
+     12547.6,
+     2108.0
+    ],
+    [
      13457.8,
      2507.0
+    ],
+    [
+     14434.1,
+     3096.0
     ],
     [
      15481.1,
      3916.0
     ],
     [
+     16604.2,
+     5092.0
+    ],
+    [
      17195.8,
      5911.0
     ],
     [
+     18443.3,
+     7937.0
+    ],
+    [
      19781.1,
      10740.0
+    ],
+    [
+     21216.1,
+     14440.0
     ],
     [
      22755.1,
@@ -1471,11 +1619,15 @@
      28690.0
     ],
     [
+     27109.0,
+     36630.0
+    ],
+    [
      29075.6,
      46440.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"

@@ -114,6 +114,62 @@ def chains(fig,gap=0.04,off=0.008,span=0.25,lap=0.004):
     return [[p[2:] for p in c] for c in out if max(c[-1][0]-c[0][0],abs(c[-1][1]-c[0][1]))>=span]
 
 
+def thin_for_readers(points,tol,digits=3):
+    """Points (f, y) of a curve drawn over log f, so few that a reader linear in f, one linear in log f and one linear in log f and
+    log y all stay within `tol` (the reading accuracy, in the unit of y) of the drawn line.
+
+    The line between two points of the drawing is straight in log f: a long one gets points of its own, or a reader linear in f
+    would leave it. f is rounded to 4 digits, y to `digits`.
+    """
+    line = []
+    for (a,b),(c,d) in zip(points,points[1:]):
+        n = max(1,math.ceil(math.log(c/a)/math.log(1.02))) if c>a else 1
+        line += [(a*(c/a)**(i/n),b+(d-b)*i/n) for i in range(n)]
+    line = sorted({float(f'{f:.4g}'):y for f,y in line+[points[-1]]}.items())
+    f,y = [p[0] for p in line],[p[1] for p in line]
+    y_out = [float(f'{v:.{digits}g}') for v in y]
+    return [[f[k],y_out[k]] for k in fill(f,y,y_out,[0,len(f)-1],[tol]*len(f))]
+
+
+def fill(f,y,y_out,keep,tol):
+    """Indices to keep, those given and as many more as the three readers of thin_for_readers need to find y[k] within tol[k] from
+    the rounded y_out of the kept ones."""
+    keep = set(keep)
+    order = sorted(keep)
+    todo = list(zip(order,order[1:]))
+    while todo:
+        a,b = todo.pop()
+        worst,at = 1.,None
+        for k in range(a+1,b):
+            for g in (lambda v:v,math.log):
+                t = (g(f[k])-g(f[a]))/(g(f[b])-g(f[a]))
+                reads = [y_out[a]+t*(y_out[b]-y_out[a])]
+                if g is math.log and y_out[a]>0 and y_out[b]>0:
+                    reads.append(y_out[a]**(1-t)*y_out[b]**t)
+                for v in reads:
+                    if abs(v-y[k])/tol[k]>worst:
+                        worst,at = abs(v-y[k])/tol[k],k
+        if at is not None:
+            keep.add(at)
+            todo += [(a,at),(at,b)]
+    return sorted(keep)
+
+
+def within(points,share,least=0,floor=0.,xd=6,yd=4):
+    """As many of a maker's own numbers (f, y) as the three readers of thin_for_readers need to stay within `share` of each of them
+    (or within `floor` times the largest). The largest is kept: a resonance is narrow, and points evenly spaced in log f miss it.
+    At least about `least` points spaced evenly in log f stay besides, for those who fit all points with one weight. f is rounded to xd digits, y to yd."""
+    f,y = [float(p[0]) for p in points],[float(p[1]) for p in points]
+    size = [abs(v) for v in y]
+    top = max(size)
+    out = [float(f'{v:.{yd}g}') for v in y]
+    seeds = {0,size.index(top),len(f)-1}
+    if least:
+        seeds |= {min(range(len(f)),key=lambda k:abs(math.log(f[k]/f[0])-i/(least-1)*math.log(f[-1]/f[0]))) for i in range(least)}
+    keep = fill(f,y,out,seeds,[max(.95*share*v,floor*top,1e-12) for v in size])
+    return [[float(f'{f[k]:.{xd}g}'),out[k]] for k in keep]
+
+
 def thin(points,fig,tol=0.002,most=60):
     """Fewer points of the same curve: no dropped point lies further than tol of the frame from the line
     between its neighbours; tol grows until at most `most` remain. Returns (points, tolerance used)."""
@@ -137,3 +193,23 @@ def thin(points,fig,tol=0.002,most=60):
         if len(keep)<=most:
             return [points[k] for k in sorted(keep)],tol
         tol *= 1.4
+
+
+CLEAR = .9          # a maximum is a peak if the curve falls below this share of it on both sides
+
+
+def first_peak(points):
+    """Index of the first maximum with clearly lower points on both sides, None where the curve has none (also: where it ends too early)."""
+    y = [p[1] for p in points]
+    for i in range(1,len(y)-1):
+        if y[i-1]<=y[i]>y[i+1]:
+            sides = 0
+            for part in (y[i-1::-1],y[i+1:]):
+                for v in part:
+                    if v>y[i]:
+                        break
+                    if v<CLEAR*y[i]:
+                        sides += 1
+                        break
+            if sides==2:
+                return i

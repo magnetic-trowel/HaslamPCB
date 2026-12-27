@@ -95,3 +95,30 @@ def test_open_nets_and_board_names():
     assert DI.open_nets(rep) == ["A/B", "D[0]"]
     assert DI.board_nets(DI.open_nets(rep), ["A{slash}B", "D[0]", "C"]) == ["A{slash}B", "D[0]"]
     assert DI.board_nets(["X"], ["A{slash}B"]) == ["X"]
+
+
+def test_own_errors_equal_the_benchmarks():
+    """Which errors are the input's: one answer in haslam and in the scorer, over every kind of pair of items."""
+    tools = pytest.importorskip("haslambench.tools")
+    score = pytest.importorskip("haslambench.score")
+    assert DI.TYPE_CAPS == score.DRC_TYPE_CAPS and DI.ITEMLESS_INPUT == tools.ITEMLESS_INPUT_TYPES
+    texts = ["Pad 1 [A] of J1 on F.Cu", "Pad 2 [B] of J1 on F.Cu", "Pad 1 [A] of U2 on F.Cu", "Footprint H1", "Footprint H2",
+             "Segment on Edge.Cuts", "Track [A] on F.Cu, length 1 mm", "Pad 1 of  on F.Cu", "Pad 1 [A] of REF** on F.Cu",
+             "Footprint text of J1 (${REV})", "PCB text 'x' on F.Cu"]
+    refs = {"J1": [False], "U2": [False], "H1": [True], "H2": [True], "REF**": [True, False]}
+    vs = [dict(type=t, severity=sev, description=desc, items=[dict(uuid=f"u{i}", description=texts[i]),
+                                                            dict(uuid=f"u{j}", description=texts[j])])
+          for i in range(len(texts)) for j in range(i, len(texts))
+          for t, sev, desc in (("clearance", "error", ""), ("items_not_allowed", "error", "(keepout area of J1)"),
+                               ("items_not_allowed", "error", "(rule area x)"), ("silk_overlap", "warning", ""),
+                               ("shorting_items", "error", "x (nets <no net> and <no net>)"))]
+    vs += [dict(type="unresolved_variable", severity="error", description="v"), dict(type="other", severity="error", description="v"),
+           dict(type="invalid_outline", severity="error", description="(no edges found)", items=[dict(uuid="e", description="Segment on Edge.Cuts")]),
+           dict(type="clearance", severity="error", items=[dict(description="Segment on Edge.Cuts")])]
+    capped = [dict(type="solder_mask_bridge", severity="error", description="", items=[dict(uuid=f"m{i}", description=texts[0])]) for i in range(199)]
+    for rep, base in ((vs, vs), (vs, vs[::2]), (vs, []), (vs + vs[:9], vs), (vs + capped, vs + capped), (vs + capped[1:], vs + capped)):
+        rep, base = dict(violations=rep), dict(violations=base)
+        want = tools.split_drc(rep, base, lambda v: tools.rigid_violation(v, refs), unsure=score._report_capped(rep))["own"]
+        got = DI.own_errors(rep, base, refs)
+        assert got == [v for v in want if v["severity"] == "error"]
+    assert 0 < len(DI.own_errors(dict(violations=vs), dict(violations=vs), refs)) < len(DI.errors(dict(violations=vs)))

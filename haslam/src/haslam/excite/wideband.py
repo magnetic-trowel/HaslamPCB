@@ -91,11 +91,13 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     from haslam.em import reduce as RD
     from haslam.em import solve as ES
     from haslam.em.kicad import BoardMesh
+    from haslam.intent.facts import name_parts
     from .beliefs import corners, n_points
     from .circuit import lump_all, lump_into
     from .evaluate import _dc_harms, ledger_for
     t0 = time.time()
     b = load(path)
+    name_parts(b, intent)
     brief = B.build(b, facts=intent or None)
     bd = M.build(b, brief)
     srcs = S.add_all(bd, brief, intent=intent)

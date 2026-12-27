@@ -104,6 +104,25 @@ def _anchored(fp):
     return fp.IsLocked() or any(g.GetLayer() == pcbnew.Edge_Cuts for g in fp.GraphicalItems())
 
 
+def _is_artwork(fp):
+    """A footprint that is only silkscreen (a logo, a label, a certification mark): no pad, rule area or zone, and no
+    graphic on another layer, so no circuit or rule says anything about where it goes. By contents, never by name; the
+    same reading as haslam.board.drawings.is_drawing. One that draws a body on a fab or user layer (a lid, the outline
+    of a module that plugs into sockets) is a part."""
+    if fp.Pads() or fp.Zones():
+        return False
+    silk = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+    drawn = list(fp.GraphicalItems())
+    texts = [g for g in drawn if g.GetClass() == "PCB_TEXT"]
+    shapes = [g for g in drawn if g.GetClass() != "PCB_TEXT"]
+    if any(g.GetLayer() not in silk for g in shapes) or any(
+            pcbnew.IsCopperLayer(g.GetLayer()) or g.GetLayer() in (pcbnew.F_Mask, pcbnew.B_Mask) for g in texts):
+        return False
+    texts += list(fp.GetFields())
+    return bool(shapes) or any(
+        t.GetLayer() in silk and t.IsVisible() and t.GetShownText(False) for t in texts)
+
+
 def _placement(board):
     # "inside" = every pad centre lies within the board outline; "pads_outside" counts the
     # pad centres that do not (edge connectors may overhang).
@@ -386,7 +405,8 @@ def given_copper(path):
 
 def strip_placement(src, dst):
     """Strip all routing and move every footprint that is not anchored to a staging grid right
-    of the board.
+    of the board, except artwork (_is_artwork): it stays where the designer drew it, as the same drawing made of
+    board-level silkscreen does, and is not locked, so a method may move it out of the way.
 
     Anchored footprints stay where the designer put them, and the scorer requires them
     unmoved: locked ones are part of the task (mounting holes, connectors), and ones carrying
@@ -402,7 +422,9 @@ def strip_placement(src, dst):
     col_h = max(bb.GetHeight(), int(50 * NM))
     x, y, col_w = x0, y0, 0
     moved = 0
-    fps = [fp for fp in board.GetFootprints() if not _anchored(fp)]
+    free = [fp for fp in board.GetFootprints() if not _anchored(fp)]
+    fps = [fp for fp in free if not _is_artwork(fp)]
+    artwork = len(free) - len(fps)
     fps.sort(key=lambda f: f.GetReference())
     for fp in fps:
         fp.SetOrientationDegrees(0)
@@ -419,7 +441,7 @@ def strip_placement(src, dst):
         moved += 1
     removed, given = _strip_routing(board, False, given)
     _save(board, dst)
-    _out(dict(ok=True, path=dst, removed=removed, moved=moved, given_copper=given))
+    _out(dict(ok=True, path=dst, removed=removed, moved=moved, artwork=artwork, given_copper=given))
 
 
 def _mech_row(fp):
@@ -578,6 +600,35 @@ def lock_footprints(src, dst, uuids_json):
             locked += 1
     _save(board, dst)
     _out(dict(ok=True, path=dst, locked=locked))
+
+
+def set_pins(src, dst, pins_json):
+    """Write the schematic's pin type and name on the pads that carry neither (a KiCad 5, Eagle or other import never
+    received them): pins_json holds {reference: {pad number: {"type", "name"}}} (tools/haslamres/pintypes.py). A pad
+    the board's own file annotates is left alone: the rule of the physics evaluator (tools/haslamres/physics_board.py,
+    apply_pins), so a method reads the circuit it is judged by. DST is written only if a pad changed. Footprints without
+    a pad for a number listed are reported (`unmatched`: the schematic may be of another revision)."""
+    with open(pins_json) as f:
+        refs = json.load(f)
+    refs = refs.get("refs") or {}
+    board = _load(src, seed=True)
+    n, other = 0, []
+    for fp in board.GetFootprints():
+        want = refs.get(fp.GetReference())
+        if not want:
+            continue
+        pads = [p for p in fp.Pads() if p.GetNumber()]
+        if not set(want) <= {p.GetNumber() for p in pads}:
+            other.append(fp.GetReference())
+        for p in pads:
+            pin = want.get(p.GetNumber())
+            if pin and (pin.get("type") or pin.get("name")) and not p.GetPinType() and not p.GetPinFunction():
+                p.SetPinType(pin.get("type") or "")
+                p.SetPinFunction(pin.get("name") or "")
+                n += 1
+    if n:
+        _save(board, dst)
+    _out(dict(ok=True, path=dst, pads=n, unmatched=sorted(other)))
 
 
 def export_dsn(src, dsn):
@@ -1337,6 +1388,8 @@ def main(argv):
             classify_mech(args[0])
         elif op == "lock-footprints":
             lock_footprints(args[0], args[1], args[2])
+        elif op == "set-pins":
+            set_pins(args[0], args[1], args[2])
         elif op == "export-dsn":
             export_dsn(args[0], args[1])
         elif op == "import-ses":

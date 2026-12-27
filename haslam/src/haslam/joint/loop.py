@@ -71,11 +71,17 @@ DEFAULTS = dict(
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
+    starts=2,              # independent starts of the whole run, the best finished board delivered (haslam.joint.starts,
+                           # read by the command line, not by the loop). Given alone: exactly so many; 1 is the test switch
+    starts_max=8,          # ... further ones, two at a time, while no finished board is clean
     final_power_copper=True,  # the kept board's power copper (haslam.route.power_copper through finish's "power" part:
                            # rails and grounds grown into free room by watts saved per mm2 under the evaluator's DC
                            # plan, stranded pours bridged, ground vias, stitching), DRC-gated and judged like a
                            # window (never worse on legality, completion or DRC), in a budget of its own
                            # (stages.power_copper_need), after the loop's. 0: off (test switch)
+    final_link_repair=True,  # then the module links whose copper fell furthest short of their placement, laid again
+                           # one at a time (haslam.route.link_repair), judged the same way, in a budget of its own
+                           # (stages.link_repair_need). 0: off (test switch)
 )
 
 
@@ -225,6 +231,8 @@ class JointLoop:
             # cannot hold even the need (then the loop comes first)
             from haslam.route.bridge import finish_wall_need
             pc_need = float(st.power_copper_need())
+            if o.get("final_link_repair") and hasattr(st, "link_repair_need"):
+                pc_need += float(st.link_repair_need())
             if _budget.room() >= pc_need:
                 self._keep.enter_context(_budget.keep_wall(finish_wall_need(board, pc_need, _budget.mark())))
         t0 = clock_now()
@@ -508,6 +516,35 @@ class JointLoop:
                 if keep:
                     best, best_card, best_fb, best_it = cand, card, fb, it
                     self._save(st, best, output, rep)
+        # ---- link repair on the finished board: last, so neither routing nor power copper ever meets its copper early
+        # (locked before the first route, module copper cost completion: docs/research/dead-ends-2611d.md sections 1, 2)
+        if o.get("final_link_repair") and hasattr(st, "link_repair") and best_card.checked.get("drc", True):
+            it += 1
+            t = clock_now()
+            budget = float(st.link_repair_need())
+            try:
+                cand = st.link_repair(best, it, time_s=budget)
+                if cand is None:
+                    card = fb = None
+                    keep, why = False, "no link repaired"
+                else:
+                    card, fb = st.evaluate(cand, it)
+                    keep, why = no_worse(best_card, card)
+            except Exception as e:  # noqa: BLE001 - the incumbent stands
+                cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
+            dt = clock_now() - t
+            lr = (cand.info or {}).get("link_repair") if cand is not None else None
+            row = dict(iter=it, finish="link repair", accepted=keep, why=why, seconds=round(dt, 1),
+                       budget_s=round(budget, 1), link_repair=lr)
+            if card is not None:
+                row = self._row(it, card, finish="link repair", accepted=keep, why=why, seconds=round(dt, 1),
+                                budget_s=round(budget, 1), link_repair=lr)
+            rows.append(row)
+            self.log(f"link repair on the kept board ({budget:.0f}s budget): {'kept' if keep else 'reverted'} "
+                     f"({why}, {dt:.0f}s)")
+            if keep:
+                best, best_card, best_fb, best_it = cand, card, fb, it
+                self._save(st, best, output, rep)
         rep["final"] = best_card.to_dict()
         rep["final"]["iter"] = best_it
         rep["initial"] = rows[0] if rows else None

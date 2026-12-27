@@ -73,6 +73,14 @@
    "revision": "JLCPCB assembly parts search API response for keyword 12065C475",
    "retrieved": "2026-12-19",
    "sha256": "2dc84fa0c3f58030845922f26af434f9c2c3fb31a770a6856b88368bab56153a"
+  },
+  {
+   "id": "pads",
+   "kind": "application-note",
+   "url": "https://kyocera-avx.com/docs/techinfo/SurfaceMountCapacitors/soldpad.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "fb83d60a230e06da2204788baf07cdd28bf4aaf64f756428000d458c950fc838",
+   "revision": "Solder Pad Geometry Studies for Surface Mount of Chip Capacitors, AVX"
   }
  ],
  "package": {
@@ -81,7 +89,25 @@
    3.2,
    1.6,
    1.9
-  ]
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.524,
+    0,
+    1.016,
+    1.651
+   ],
+   [
+    2,
+    1.524,
+    0,
+    1.016,
+    1.651
+   ]
+  ],
+  "loc": "lands: source pads, p. 7 figure 11 \"Recommended Pad Dimensions\", 1206: pads 0.040 x 0.065 inch, 0.080 inch apart, for vapour-phase reflow",
+  "src": "pads"
  },
  "params": {
   "capacitance_uF": {
@@ -1678,7 +1704,7 @@
   "The 125 C point of the temperature curve is exactly -15.0 %, the X7R limit.",
   "SpiCAT marks 12065C475KAT2A as a historical part number: \"Historical PN, please switch to New PN. No change in form, fit or function.\" New PN KGM31AR71H475KU.",
   "JLC lists C141667 with brand \"--\"; the LCSC product URL and datasheet name give Kyocera AVX. LCSC serves a placeholder PDF (default_250616.pdf) as its datasheet.",
-  "No land pattern in the part datasheet or the series datasheet read here, so lands_mm is left out."
+  "The part and series data sheets give no land pattern; the lands are those the maker recommends for the 1206 size in a separate study of pad shapes."
  ],
  "stock": [
   {

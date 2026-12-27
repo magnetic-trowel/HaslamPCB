@@ -3,6 +3,7 @@
 """haslam.intent.facts: the commander's facts beside a board, applied to its brief."""
 import copy
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -60,6 +61,10 @@ def test_unmatched_names_come_back():
     ({"nets": {"A": {"volts": 1}}}, "unknown keys"),
     ({"cells": {"c": {"I_A": [3, 1, 2]}}}, "lo <= typ <= hi"),
     ({"weather": {}}, "unknown section"),
+    ({"parts": {"L1": {"DCR_ohm": "30 mOhm"}}}, "DCR_ohm: a value is a number"),
+    ({"parts": {"L1": {"DCR_ohm": True}}}, "DCR_ohm: a value is a number"),
+    ({"parts": {"L1": {"DCR_ohm": 0}}}, "above 0 ohm"),
+    ({"parts": {"L1": {"DCR_ohm": [-0.1, 0.2]}}}, "above 0 ohm"),
 ])
 def test_check_facts_names_the_fix(bad, msg):
     with pytest.raises(F.FactsError, match=msg):
@@ -94,17 +99,17 @@ def test_explicit_intent_facts_reach_the_brief(monkeypatch, tmp_path):
     """evaluate/status/pnr given --intent build the brief with that intent's facts, not only the sidecar's
     (solar-small: an eval with --intent and no sidecar priced U101 at the 0.3-3 MHz prior, not its 1.2 MHz)."""
     import haslam.circuit.brief as B
-    import haslam.intent.__main__ as M
+    import haslam.intent.facts as M
     seen = {}
     monkeypatch.setattr(B, "build", lambda board, **kw: seen.setdefault("facts", kw.get("facts")))
-    monkeypatch.setattr("haslam.board.kicad_file.load", lambda p: p)
+    monkeypatch.setattr("haslam.board.kicad_file.load", lambda p: SimpleNamespace(footprints=[]))
     doc = {"schema": "haslam.intent/1", "facts": {"parts": {"U1": {"f_sw_Hz": 1.2e6}}}}
     p = tmp_path / "i.json"
     p.write_text(__import__("json").dumps(doc))
-    M._brief({"board": "x.kicad_pcb"}, str(p))
+    M.brief_of({"board": "x.kicad_pcb"}, str(p))
     assert seen["facts"] == {"parts": {"U1": {"f_sw_Hz": 1.2e6}}}
     seen.clear()
-    M._brief({"board": "x.kicad_pcb"})
+    M.brief_of({"board": "x.kicad_pcb"})
     assert seen["facts"] is None                      # no intent: the board's own intent file
 
 
@@ -311,3 +316,68 @@ def test_a_boost_converters_heat_is_priced_on_its_output_power():
     assert out["parts"]["u-1"]["P_W"] == pytest.approx((1 / 0.9 - 1) * 5.0 * 1.0 * 0.9, abs=1e-3)
     hs = next(s for s in out["structures"] if s["kind"] == "heat_source")
     assert "share of the commutated current" in hs["P_W_belief"]["basis"]
+
+
+def test_a_stated_winding_resistance_reaches_the_circuit(tmp_path):
+    """An unknown winding's assumption says "state parts.<ref>.DCR_ohm", and nothing read it: the loss kept the prior.
+    It wins over a DCR the board's text gives, and the evaluation's own circuit is rebuilt with it."""
+    from hotloop_fixtures import dc_fills, write_dc_board
+    from haslam.board.kicad_file import load
+    from haslam.excite import evaluate as EV
+    from haslam.excite import models
+    p = write_dc_board(tmp_path)
+
+    def run(**parts):
+        return EV.evaluate(str(p), pitch=0.5, fills=dc_fills(), n_corners=4, log=lambda *a: None, scope="losses", drc=False,
+                           cells=False, intent={"nets": {"VIN": {"V_V": 12.0, "source": "J1", "kind": "external"}},
+                                                "parts": {"U2": {"I_A": 0.3}, **parts}})
+    old, new = run(), run(L1={"DCR_ohm": [.2, .25, .3]})
+    assert "state parts.<ref>.DCR_ohm" in " ".join(old["assumptions"]) and "named_parts" not in old
+    assert "state parts.<ref>.DCR_ohm" not in " ".join(new["assumptions"])
+    was = models.build(F.board_of(old)).inductors["L1"]
+    assert was["source"] == "prior"
+    assert new["part_power_W"]["L1"] / old["part_power_W"]["L1"] == pytest.approx(.25 / was["DCR"], rel=.03)
+    assert new["named_parts"] == {"L1": {"DCR_ohm": [.2, .25, .3]}}
+    d = models.build(F.board_of(new)).inductors["L1"]
+    assert (d["DCR"], d["lo"], d["hi"], d["source"]) == (.25, .2, .3, "intent")
+    b = load(p)
+    next(f for f in b.footprints if f.ref == "L1").fields["Comment"] = "DCR 30mOhm"
+    assert models.build(b).inductors["L1"]["DCR"] == pytest.approx(.03)
+    F.name_parts(b, {"parts": {"L1": {"DCR_ohm": .25}}})
+    assert models.build(b).inductors["L1"]["DCR"] == .25
+    F.name_parts(b, {})
+    assert models.build(b).inductors["L1"]["DCR"] == pytest.approx(.03)          # an answer taken back is gone
+    with pytest.raises(F.FactsError, match="above 0 ohm"):
+        F.name_parts(b, {"parts": {"L1": {"DCR_ohm": 0.0}}})
+    F.name_parts(b, {"parts": {"J1": {"DCR_ohm": .25}}})
+    assert any(a.startswith("J1: the stated parts.J1.DCR_ohm is not used") for a in models.build(b).assumptions)
+
+
+def test_every_circuit_builder_takes_the_stated_winding_resistance(tmp_path, monkeypatch):
+    """Each program that builds the circuit from a board and facts, stopped once it has: the winding is the stated one."""
+    from hotloop_fixtures import write_dc_board
+    from haslam.board.kicad_file import load
+    from haslam.em import pnr, strips
+    from haslam.excite import cellquote, dc, models, pdn, prior_parts, wideband
+    from haslam.stage import adjoint
+    p = write_dc_board(tmp_path)
+    facts = {"parts": {"L1": {"DCR_ohm": .25}}}
+    (tmp_path / (p.stem + F.INTENT_EXT)).write_text(json.dumps({"schema": "haslam.intent/1", "terms": [], "facts": facts}))
+    real, seen = models.build, []
+
+    class Built(Exception):
+        pass
+
+    def build(board, brief=None):
+        seen.append(real(board, brief).inductors["L1"]["DCR"])
+        raise Built
+    monkeypatch.setattr(models, "build", build)
+    calls = dict(pnr=lambda: pnr.PhysRouter(str(p), str(tmp_path / "o"), intent=facts, work=tmp_path / "w"),
+                 strips=lambda: strips.prepare(str(p), intent=facts), adjoint=lambda: adjoint.window(str(p), intent=facts),
+                 cellquote=lambda: cellquote.quote_cells(str(p), intent=facts), dc=lambda: dc._nominal_plan(load(str(p)), facts, None),
+                 pdn=lambda: pdn.screen(load(str(p))), prior_parts=lambda: prior_parts.parts_on_priors(str(p), facts),
+                 wideband=lambda: wideband.evaluate(str(p), intent=facts, log=lambda *a: None))
+    for name, call in calls.items():
+        with pytest.raises(Built):
+            call()
+        assert seen.pop() == .25, name
