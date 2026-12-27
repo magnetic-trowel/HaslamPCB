@@ -114,7 +114,7 @@ TEXT_RULES = [
     ('common_mode_choke', None, 3.0, rx(r'common.?mode|\bCMC\b|\bACM\d|\bDLW\d|\bDLP\d|\bWE-CNSW|\bSRF\d{4}|\bACT45|\bCMM\d|\bMCZ\d')),
     ('transformer', None, 2.5, rx(r'transformer|\btrafo\b|\bpulse transformer|\bmagnetics\b|\bHX\d{4}|\bH1102|\bHR6\d{4}|\bTL016')),
     # diodes
-    ('diode', 'schottky', 3.0, rx(r'schottky|\bBAT\d{2}|\bBAS40|\bSS\d{2,3}\b|\bSK\d{2,3}(?!\d)|\bSM5819|\b1N58\d{2}|\bMBRS?\d|\bPMEG\d|'
+    ('diode', 'schottky', 3.0, rx(r'schottky|\bBAT\d{2}|\bBAS40|\bBAS30\d\d|\bSS\d{2,3}\b|\bSK\d{2,3}(?!\d)|\bSM5819|\b1N58\d{2}|\bMBRS?\d|\bPMEG\d|'
                                    r'\bSBR\d|\bSTPS\d|\bRB\d{3}|\bCUS\d|\bBS5817|\bSSA\d{2}|\bSKL\d|\bVSS\d|\bNSR\d|\bCDBA|\bDSS\d|'
                                    r'\bB\d{3,4}(-13|W|LW)?\b|\bSBRT|\bPDS\d|\bSL\d{2}\b|\bXBS\d|\b1N5817|\b1N5819')),
     ('diode', 'tvs', 3.0, rx(r'\bTVS\b|transient|\bSMAJ|\bSMBJ|\bSMCJ|\bSMF\d|\bP6KE|\bP4SMA|\b1\.5KE|\bSMDJ|\bSZ\w*\d|\bSLVU|'
@@ -123,7 +123,7 @@ TEXT_RULES = [
     ('diode', 'esd_array', 3.0, rx(r'\bUSBLC\d|\bTPD\d+E|\bESD\d{3}|\bPRTR5V|\bRCLAMP|\bSRV05|\bIP42\d{2}|\bNUP\d|\bSP05\d|'
                                     r'\bTPD\d[A-Z]|\bCM1213|\bESDA6|\bSRDA|\bPGB\d|\bNUF\d|\bECMF|\bESD7|\bTPD2|\bTPD4|\bPESD2CAN|'
                                     r'\bLCDA|\bULC\d|\bSMF05|\bCDDFN|\bH5VU|\besd protection|ESD array')),
-    ('diode', 'zener', 2.5, rx(r'zener|\bBZX\d|\bBZT\d|\bMMSZ|\bBZV\d|\bMM3Z|\bDZ2|\b1N47[2-6]\d|\bTZM|\bBZB\d|\bMMBZ52|\bPDZ\d|\bUDZ')),
+    ('diode', 'zener', 2.5, rx(r'zener|\bBZX\d|\bBZT\d|\bMMSZ|\bZMM\d|\bBZV\d|\bMM3Z|\bDZ2|\b1N47[2-6]\d|\bTZM|\bBZB\d|\bMMBZ52|\bPDZ\d|\bUDZ')),
     ('diode', 'rectifier', 2.0, rx(r'\brectifier\b|\b1N400\d|\b1N540\d|\bS1[A-M]\b|\bUS1[A-M]|\bES[12][A-J]\b|\bMURS?\d|\bUF400\d|'
                                    r'\bRS1[A-M]|\bGS1[A-M]|\bSM4007|\bSOD4007|\bFR10\d|\bRL20\d|\bM7\b|\bUS2[A-M]|\bES1D|\bSF\d{2}\b')),
     ('diode', 'signal', 2.0, rx(r'switching diode|small signal|\b1N4148|\b1N914|\bBAV\d{2}|\bBAS\d{2,3}|\bBAW\d{2}|\b1SS\d|\bLL4148|'
