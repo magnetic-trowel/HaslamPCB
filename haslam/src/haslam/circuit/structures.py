@@ -1255,24 +1255,13 @@ def _inverting(b: _B, L, lpart, swn, gnd):
                       'cap_gnd': cap_gnd, 'anchor': ctrl})
 
 
-# 4-switch buck-boost ICs whose input half-bridge is not the first-numbered switch pin: (part regex, the input
-# leg's switch pin function, source). Without a row the input leg is the one named L1 / SW1 / SWA / LX1 (TI's
-# TPS63xxx L1, TPS5528x SW1), else the first switch node found.
-SW_INPUT_LEG = [(r'JW3651', 'SW2', "Joulwatt JW3651 datasheet Rev 0.91, pin description: 'SW1: the VO side power "
-                                   "switching node'; 'SW2: the VIN side power switching node, connects to SW1 through the "
-                                   "inductor'")]
+# the input half-bridge's switch pin of a 4-switch buck-boost: L1 (TI's TPS63xxx), SW1 (TPS5528x), SWA, LX1
 _LEG1 = re.compile(r'^(L1|SW1|SWA|LX1|SW_?IN|LXI)$', re.I)
 
 
 def _input_leg_first(b: _B, ctrl, swnets):
-    """swnets ordered (input leg, output leg) by the controller's switch pins (SW_INPUT_LEG, else _LEG1)."""
+    """swnets ordered (input leg, output leg) by the controller's switch pins (_LEG1), as found where they do not tell."""
     fn_of = {p.net: p.fn for p in b.nl.parts[ctrl].active_pins() if p.net in swnets}
-    text = b.nl.parts[ctrl].text()
-    for rx, pin, _src in SW_INPUT_LEG:
-        if re.search(rx, text, re.I):
-            first = [n for n in swnets if (fn_of.get(n) or '').upper() == pin]
-            if first:
-                return first + [n for n in swnets if n not in first]
     first = [n for n in swnets if _LEG1.match(fn_of.get(n) or '')]
     return (first + [n for n in swnets if n not in first]) if len(first) == 1 else list(swnets)
 
@@ -2552,6 +2541,43 @@ def divider_victims(b: _B, taken: set) -> list:
     return out
 
 
+# the inputs of a current-sense amplifier, fuel gauge or controller by name: IN+/IN-, CSP/CSN (and a gauge's CSPL, CSPH),
+# SRP/SRN, SENSE+, ISNS, ISP/ISN, RS+
+SENSE_IN_PIN = re.compile(r'^(V?_?IN\d?_?[+\-PN]|[+\-]V?_?IN\d?|I?_?CS\d?_?([+\-]|[PN][LHAB]?)|SR[PN]\d?|IS\d?_?[+\-PN]|'
+                          r'RS\d?_?[+\-PN]|[IV]?_?(SENSE?|SNS|SEN|SHUNT)_?\d?_?([+\-PNHL]|POS|NEG)?\d?|[+\-]I?SENSE)$')
+
+
+def _tap_rank(b: _B, p) -> int:
+    """How likely pin `p` measures the net it is on: a sense input by name 0, another analog input 1, a pin that says
+    nothing 2, a logic pin 3, a supply, ground or open-drain pin tied to the net 4."""
+    sem = b.r.sem(p)
+    if SENSE_IN_PIN.match(p.fn):
+        return 0
+    if sem in ('ground', 'supply', 'supply_out') or p.ptype in ('open_collector', 'open_emitter', 'power_in', 'power_out'):
+        return 4
+    return 1 if sem == 'analog' or ANALOG_PIN.match(p.fn) else 3 if sem == 'signal' else 2
+
+
+def _sense_taps(b: _B, ic, on_a, on_c):
+    """(rank, pin on side a, pin on side c) of the two pins `ic` reads a shunt with: the best-ranked pin of each side, one
+    wired straight to the net before one behind a filter resistor, then in pin order. A pin that names no measurement
+    behind a resistor to ground, with the shunt's other side wired straight in, is on a pull-down, not a filter (5): filter
+    resistors come in pairs. on_a, on_c: sense_victims' reach."""
+    pin = {p.number: p for p in b.nl.parts[ic].pins if p.net}
+
+    def rank(k, f, other):
+        t = _tap_rank(b, pin[k])
+        straight = any(r == ic and g is None for (r, _), g in other.items())
+        return 5 if f and t > 1 and straight and any(n in b.g for n in b.nl.parts[f].nets) else t
+
+    def side(reach, other, taken=None):
+        return min((rank(k, f, other), f is not None, _natkey(k)) + (k,) for (r, k), f in reach.items()
+                   if r == ic and (k != taken or sum(q[0] == ic for q in reach) == 1))
+    pa = side(on_a, on_c)
+    pc = side(on_c, on_a, pa[-1])
+    return pa[0] + pc[0], pa[-1], pc[-1]
+
+
 def sense_victims(b: _B) -> list:
     out = []
     for ref, pr in sorted(b.r.parts.items(), key=lambda t: _refkey(t[0])):
@@ -2570,34 +2596,37 @@ def sense_victims(b: _B) -> list:
         else:
             sense_nets, power_nets = nets[:2], nets[:2]
         a, c = sense_nets[0], sense_nets[1]
-        # amplifier: an IC with pins on both sense nets, directly or through filter resistors (<= 1 kohm)
-        reach = {}
-        filt = []
+        # amplifier: an IC with pins on both sense nets, directly or through filter resistors (<= 1 kohm). A resistor
+        # across the shunt (a second one in parallel) and another shunt are no filters: they lead to other currents' pins,
+        # except the rest of a shunt made of two in series
+        reach = {}                      # net -> {(ic, pin number): the filter resistor it is reached through, or None}
         for n in (a, c):
-            reach[n] = {(p.ref, p.number) for p in b.nl.pins(n) if b.k(p.ref) in ('ic', 'module')}
+            reach[n] = {(p.ref, p.number): None for p in b.nl.pins(n) if b.k(p.ref) in ('ic', 'module')}
             for p in b.nl.pins(n):
-                if b.k(p.ref) == 'resistor' and p.ref != ref:
+                if b.k(p.ref) == 'resistor' and p.ref != ref and (
+                        b.r.parts[p.ref].role != 'shunt' or {q.ref for q in b.nl.pins(n)} == {ref, p.ref}):
                     rp = b.nl.parts[p.ref]
                     o = b.nl.other_net(rp, n)
                     ohm = V.resistance(rp.value)
-                    if o and o not in b.g and (ohm is not None and ohm <= 1e3):
-                        hits = {(x.ref, x.number) for x in b.nl.pins(o) if b.k(x.ref) in ('ic', 'module')}
-                        if hits:
-                            reach[n] |= hits
-                            filt.append(p.ref)
+                    if o and o not in b.g and o not in nets and (ohm is not None and ohm <= 1e3):
+                        for x in b.nl.pins(o):
+                            if b.k(x.ref) in ('ic', 'module'):
+                                reach[n].setdefault((x.ref, x.number), p.ref)
         amps = {r for r, _ in reach[a]} & {r for r, _ in reach[c]}
+        taps = {r: _sense_taps(b, r, reach[a], reach[c]) for r in amps}
         evs = [ev('value', f"shunt {ref} ({part.value}, {V.si(pr.attrs.get('ohms'), 'Ω')})", STRONG)]
         if not amps:
             evs.append(ev('topology', 'no IC reads both sides', -1.0))
             amp = None
         else:
-            amp = sorted(amps, key=lambda r: (b.sub(r) != 'current_sense', _refkey(r)))[0]
+            amp = sorted(amps, key=lambda r: (b.sub(r) != 'current_sense', taps[r][0], _refkey(r)))[0]
             evs.append(ev('topology', f"{amp} ({b.nl.parts[amp].value}) reads both sides", STRONG))
         loop = [[ref, b.pad_sel(ref, a)]]
+        filt = []
         if amp:
-            pa = sorted(x[1] for x in reach[a] if x[0] == amp)
-            pc = sorted(x[1] for x in reach[c] if x[0] == amp)
-            loop += [[amp, pa[0]], [amp, pc[0]]]
+            _, pa, pc = taps[amp]
+            loop += [[amp, pa], [amp, pc]]
+            filt = [f for f in (reach[a][amp, pa], reach[c][amp, pc]) if f]
         loop.append([ref, b.pad_sel(ref, c)])
         low_side = any(n in b.g for n in power_nets)
         kelvin = 'four_terminal' if four else 'pad_inner_edge'

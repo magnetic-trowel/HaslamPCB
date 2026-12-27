@@ -1,7 +1,9 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The load switch records against their own tables, and load_switch.py."""
+import copy
 import unittest
+from unittest import mock
 
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
@@ -66,7 +68,7 @@ class Use(unittest.TestCase):
         for tj in (25,60,105):                                                 # AP22980: one maximum, over -40 to 105 C, and a typical curve
             self.assertAlmostEqual(R('AP22980FCF10-7',tj),7.5)
         self.assertAlmostEqual(R('TPS259470ARPWR',25,20.),45)                  # a higher input does not lower it
-        self.assertAlmostEqual(R('MT9700',60),100)
+        self.assertAlmostEqual(R('TPS2065DGNR',60),135)
         self.assertAlmostEqual(R('TPS22919DCKR',25),125)
         self.assertAlmostEqual(R('TPS22919DCKR',60),200)
         self.assertAlmostEqual(R('TPS2115APWR',125),150)                       # two maxima, at 25 and at 125 C
@@ -106,8 +108,11 @@ class Use(unittest.TestCase):
         self.assertIn('VBIAS not given',out)
         self.assertIn('maximum: 7.5 mOhm',run(ls,'AP22980FCF10-7','--vin',5,'--iout',3)[1])
         self.assertIn('steps up just above 25 C: the printed maximum is 86 mOhm at 25 C and 115 mOhm over the range to 105 C',run(ls,'TPS22810DBVR','--vin',12,'--iout',1)[1])
-        self.assertNotIn('steps up',run(ls,'MT9700','--vin',5,'--iout',.5)[1])
-        out = run(ls,'SY6280AAC','--vin',5,'--iout',1)[1]
+        self.assertNotIn('steps up',run(ls,'TPS2065DGNR','--vin',5,'--iout',.5)[1])
+        r = copy.deepcopy(get('TPS22919DCKR'))                                 # a sheet that prints the typical resistance only
+        del r['params']['rds_on_mohm']['max'],r['params']['rds_on_hot_mohm']
+        with mock.patch.object(partlib,'load',return_value=r):
+            out = run(ls,'TPS22919DCKR','--vin',5,'--iout',1)[1]
         self.assertIn('maximum unknown, typical resistance',out)
         self.assertIn('NOT a maximum',out)
 
