@@ -9,6 +9,8 @@ Commutation cell (switch current I, bus voltage V, input voltage Vin, frequency 
 - f_sw: intent, part table, the comprehension's switcher table, else a prior [0.3, 3] MHz.
 - t_i, the current commutation (switch to rectifier): intent or part table, else a prior by class
   (integrated converter <= 24 V: 1-10 ns; discrete Si: 5-30 ns; GaN: 0.5-3 ns).
+- A controller with external switch FETs: discrete t_i, C_sw the sum of the FETs' C_oss, and each FET's own R_on
+  (fet_on_resistance; haslam.excite.heat), never an integrated switch's class values.
 - C_sw, the switch node's capacitance: the switch's C_oss from its on-resistance by a figure of merit
   R_on C_oss in [4, 15] ohm pF (low-voltage silicon), plus the rectifier's junction capacitance
   (part table, else [30, 300] pF for a small Schottky).
@@ -28,12 +30,40 @@ import math
 from haslam.physics import converter as CV
 from haslam.physics import criteria as CR
 
-from .beliefs import Param, intent_value, lookup
+from .beliefs import Param, charge_time, intent_value, lookup
 
 FOM_RC = (4.0, 15.0)          # ohm pF: R_on x C_oss of low-voltage silicon power switches (class range)
 C_RECT = (30e-12, 300e-12)    # F: junction capacitance of a small Schottky rectifier at a few volts
 T_I = {"integrated": (1e-9, 10e-9), "discrete": (5e-9, 30e-9), "gan": (0.5e-9, 3e-9)}
 I_FRAC = (0.15, 1.0)          # operating current as a fraction of the rating, when nobody states it
+
+
+def switch_fets(st, brief):
+    """{ref: part} of cell st's external switch FETs (its brief switches that are transistors, not its controller)."""
+    out = {}
+    sw = st.get("switches")
+    for k in ("high", "low", "in_high", "in_low", "out_high", "out_low") if isinstance(sw, dict) else ():
+        u = sw.get(k)
+        q = (brief.get("parts") or {}).get(u) or {}
+        if u and u != st.get("controller") and q.get("kind") == "transistor":
+            out[q["ref"]] = q
+    return out
+
+
+def fet_on_resistance(q, intent=None):
+    """(typ, lo, hi, source, basis) of transistor q's on-resistance at 25 C: the facts' parts.<ref>.R_on_ohm, else its
+    library record, else its part table or package class (haslam.circuit.structures.fet_ron, x0.5 .. x2)."""
+    from haslam.circuit.structures import fet_ron
+    iv = intent_value(intent, "parts", q["ref"], "R_on_ohm")
+    if iv:
+        return (*iv, "intent", "the intent file")
+    text = f"{q.get('value') or ''} {q.get('lib_id') or ''}"
+    tab = lookup(text)
+    if "r_on_ohm" in tab:
+        t, lo, hi, src = tab["r_on_ohm"]
+        return t, lo, hi, "part_table", src
+    r, basis = fet_ron(text, q.get("lib_id") or "")
+    return r, 0.5 * r, 2 * r, "prior", f"{q['ref']}: {basis}; state parts.{q['ref']}.R_on_ohm"
 
 
 def _p(L, subject, name, typ, lo, hi, unit, source, basis):
@@ -46,15 +76,73 @@ def _mag(v):
     return abs(v[0]), a, b
 
 
+def _paired_duty(leg, vi, vo, eta):
+    """The duty law depends on voltage ratio, even when current was given directly."""
+    if not vi or not vo or not vi[0] or not vo[0]:
+        return None
+    a,b = _mag(vi),_mag(vo)
+    typ = a[0]/b[0]
+    e,elo,ehi = eta or (CV.ETA[1],CV.ETA[0],CV.ETA[2])
+    def duty(r,eff):
+        return CV.duty("buck_boost_4switch",r,1.,eff,leg)
+    d = duty(typ,e)
+    mode = CV.region_4switch(typ,1.)
+    why = (f"four-switch {leg} leg, {mode} region, assumed ±{100*CV.BAND_4SW:g}% transition band, "
+           f"eta {elo:g}-{ehi:g} ({'stated' if eta else 'class prior'}), "
+           "transition uses equal-duty screening, static leg D=0")
+    if vi[1]<=0<=vi[2] or vo[1]<=0<=vo[2]:
+        return (d,0.,CV.D_MAX),why+"; rail interval reaches zero"
+    low,high = a[1]/b[2],a[2]/b[1]
+    ratios = {low,typ,high}
+    # The law is monotone in ratio within each region, discontinuous at
+    # a mode change. Both one-sided limits can matter to the interval.
+    for edge in (1-CV.BAND_4SW,1+CV.BAND_4SW):
+        for r in (edge,math.nextafter(edge,0.),math.nextafter(edge,math.inf)):
+            if low<=r<=high:
+                ratios.add(r)
+    values = [duty(r,k) for r in ratios for k in (elo,e,ehi)]
+    return (d,min(values),max(values)),why
+
+
 def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     """Add the parameters of commutation-cell source s to ledger L; returns {name: Param}."""
     sid = s.meta["cell"]
     st = next((x for x in brief.get("structures") or [] if x.get("id") == sid), {})
     ex = st.get("excite") or {}
-    tab = lookup(text)
+    evidence = getattr(bd, "controller_evidence", {}).get(sid, {})
+    tab = {**lookup(text), **evidence}
     out = {}
     fi = cell_facts(intent, sid, (brief.get("parts") or {}).get(st.get("controller"), {}).get("ref"))
     cls = s.meta.get("cls") or ""
+    discrete = st.get("integrated_switches") is False
+    floating = st.get("topology")=="floating_buck"
+    main = "low" if cls=="boost" or floating else "high"
+    switches = st.get("switches") or {}
+    if not isinstance(switches,dict):
+        switches = {}
+    def switch(role):
+        key = switches.get(role)
+        if not discrete or not isinstance(key,str) or key in (st.get("controller"),switches.get("rectifier")):
+            return {}
+        return (brief.get("parts") or {}).get(key,{})
+    device = switch(main)
+    device_ref = device.get("ref")
+    device_text = " ".join(str(device.get(k) or "") for k in ("value","lib_id"))
+    ron = intent_value(intent,"parts",device_ref,"R_on_ohm") if device_ref else None
+    if ron:
+        if ron[1]<=0:
+            raise ValueError(f"parts.{device_ref}.R_on_ohm must be positive")
+        tab["r_on_ohm"] = (*ron,f"parts.{device_ref}.R_on_ohm (the intent file)")
+    elif device_ref and "r_on_ohm" not in evidence:
+        measured = lookup(device_text).get("r_on_ohm")
+        if measured:
+            tab["r_on_ohm"] = measured
+    sync_ref = switch("low" if main=="high" else "high").get("ref")
+    rsync = intent_value(intent,"parts",sync_ref,"R_on_ohm") if sync_ref else None
+    if rsync:
+        if rsync[1]<=0:
+            raise ValueError(f"parts.{sync_ref}.R_on_ohm must be positive")
+        tab["r_sync_ohm"] = (*rsync,f"parts.{sync_ref}.R_on_ohm (the intent file)")
     # bus and input voltages: the rails' own beliefs (net names, regulators, dividers)
     nets = brief.get("nets") or {}
 
@@ -119,19 +207,21 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     icell = ((intent or {}).get("cells") or {}).get(sid) or {}
     # the converter's own input and output voltages: the intent's, else its rails' (a buck's bus is its input, a
     # boost's its output); a 4-switch leg's other rail is its sibling leg's bus
-    vo_b = volts(st.get("vout")) if st.get("vout") else None
+    vo_b = volts(st.get("vout")) if st.get("vout") and not floating else None
+    eta_net = None if floating else st.get("vout") or (st.get("rail") if cls == "boost" else None)
+    paired = None
     if st.get("topology") == "buck_boost_4switch":
-        sib = next((x for x in brief.get("structures") or [] if x.get("topology") == "buck_boost_4switch"
-                    and x.get("id") != sid and x.get("controller") == st.get("controller")), {})
-        sv = volts(sib.get("rail")) if sib.get("rail") else None
-        vi_c, vo_c = ((vb[0] if vb else None), (sv[0] if sv else None)) if cls == "buck" else \
-            ((sv[0] if sv else None), (vb[0] if vb else None))
+        from haslam.intent.facts import four_switch_rails
+        rail_in,rail_out = four_switch_rails(st,brief.get("structures") or [])
+        eta_net = st.get("vout") or rail_out
+        paired = vi_s or volts(icell.get("vin") or rail_in),vo_s or volts(icell.get("vout") or rail_out)
+        vi_c,vo_c = (v[0] if v else None for v in paired)
     elif cls == "boost":
         vi_c, vo_c = (vi[0] if vi else None), (vb[0] if vb else None)
     else:
         vi_c, vo_c = (vb[0] if vb else None), (vo_b[0] if vo_b else None)
-    top, leg = CV.topology_of(cls, st, vo_c, vi_c)
-    eta_n = intent_value(intent, "nets", st.get("vout") or (st.get("rail") if cls == "boost" else None) or "", "eta")
+    top, leg = CV.topology_of(cls, st, vo_s[0] if vo_s else vo_c, vi_s[0] if vi_s else vi_c)
+    eta_n = intent_value(intent, "nets", eta_net or "", "eta")
     cc = CV.from_intent(icell, top, leg, vi_c, vo_c, eta_n) if top else None
     e_ = intent_value(intent, "cells", sid, "eta") or eta_n
     if e_:
@@ -146,7 +236,11 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     elif ex.get("f_sw_Hz"):
         f = float(ex["f_sw_Hz"])
         a = (ex.get("assumed") or {}).get("f_sw_Hz")
-        if a:            # the brief's assumption (haslam.circuit.resolve): its interval, source and basis
+        if "f_start_Hz" in tab:
+            # A startup oscillator does not specify the steady-state spectrum.
+            out["f_sw"] = _p(L, sid, "f_sw_Hz", f, f, f, "Hz", "prior",
+                             "Hysteretic control. Scenario frequency only, supply measured f_sw_Hz for this load.")
+        elif a:            # the brief's assumption (haslam.circuit.resolve): its interval, source and basis
             out["f_sw"] = _p(L, sid, "f_sw_Hz", f, *a["interval"], "Hz", a["source"], a["basis"])
         else:
             out["f_sw"] = _p(L, sid, "f_sw_Hz", f, f, f, "Hz", "part_table", "haslam.circuit switcher table")
@@ -177,15 +271,28 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         from haslam.circuit.resolve import I_SHARE, need
         rated = float(need(ex, "I", sid)) / I_SHARE[0]
         basis = "; ".join(b for b in ex.get("basis") or [] if b.startswith("I ="))
+        if st.get("bridge_leg"):
+            rating = tab.get("I_phase_A") or tab.get("I_peak_A")
+            if rating:
+                rated,basis = rating[0],rating[3]
         out["I"] = _p(L, sid, "I_A", 0.6 * rated, I_FRAC[0] * rated, I_FRAC[1] * rated, "A", "prior",
                       f"operating current unknown: {I_FRAC[0]:g}-{I_FRAC[1]:g} x the {rated:.3g} A rating ({basis})")
     # current commutation time
     iv = intent_value(fi, "cells", sid, "t_i_s")
-    gan = "GaN" in text or "EPC" in text
-    klass = "gan" if gan else ("discrete" if cls in ("half_bridge", "motor_driver") and "integrated" not in text else "integrated")
+    ti_basis = "the intent file"
+    if iv is None and device_ref:
+        iv = intent_value(intent,"parts",device_ref,"t_i_s")
+        ti_basis = f"parts.{device_ref}.t_i_s (the intent file)"
+    fets = switch_fets(st, brief)
+    switch_text = " ".join(f"{q.get('value') or ''} {q.get('lib_id') or ''}" for q in fets.values()) if fets else \
+        device_text if device_ref else text
+    gan = "GaN" in switch_text or "EPC" in switch_text
+    if "integrated_switches" not in st:
+        discrete = cls in ("half_bridge", "motor_driver") and "integrated" not in text
+    klass = "gan" if gan else ("discrete" if discrete or fets else "integrated")
     if iv:
-        out["t_i"] = _p(L, sid, "t_i_s", *iv, "s", "intent", "the intent file")
-    elif "t_i_s" in tab:
+        out["t_i"] = _p(L, sid, "t_i_s", *iv, "s", "intent", ti_basis)
+    elif "t_i_s" in tab and not fets:
         t, lo, hi, src = tab["t_i_s"]
         out["t_i"] = _p(L, sid, "t_i_s", t, lo, hi, "s", "part_table", src)
     else:
@@ -193,7 +300,31 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         out["t_i"] = _p(L, sid, "t_i_s", math.sqrt(lo * hi), lo, hi, "s", "prior",
                         f"current commutation time of a {klass} switch (class range); no datasheet value")
     # switch-node capacitance: C_oss from R_on by figure of merit, plus the rectifier's junction
-    if "c_sw_F" in tab:
+    rons = {r: fet_on_resistance(q, intent) for r, q in fets.items()}
+    if fets:
+        s.meta["switch_R_on"] = rons        # each external switch's own, for its conduction loss (haslam.excite.heat)
+        # external FETs: the switch node charges both switches' C_oss (each one's record, else R_on's figure of merit),
+        # not the controller's or an integrated switch's
+        co, why, known = [], [], True
+        for r, q in fets.items():
+            f = lookup(f"{q.get('value') or ''} {q.get('lib_id') or ''}")
+            if "c_sw_F" in f:
+                co.append(f["c_sw_F"][:3])
+                why.append(f"{r} C_oss {f['c_sw_F'][0] * 1e12:.0f} pF ({f['c_sw_F'][3]})")
+            else:
+                a, b = FOM_RC[0] / rons[r][2] * 1e-12, FOM_RC[1] / rons[r][1] * 1e-12
+                co.append((math.sqrt(a * b), a, b))
+                known = False
+                why.append(f"{r} C_oss {a * 1e12:.0f}-{b * 1e12:.0f} pF from its R_on by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF")
+        if rect_text:
+            rt = lookup(rect_text)
+            cd = rt["cj_F"][:3] if "cj_F" in rt else (math.sqrt(C_RECT[0] * C_RECT[1]), *C_RECT)
+            known = known and "cj_F" in rt
+            co.append(cd)
+            why.append(f"rectifier C_j {cd[1] * 1e12:.0f}-{cd[2] * 1e12:.0f} pF")
+        t, lo, hi = (sum(c[i] for c in co) for i in range(3))
+        out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table" if known else "prior", "; ".join(why))
+    elif "c_sw_F" in tab:
         t, lo, hi, src = tab["c_sw_F"]
         out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table", src)
     else:
@@ -214,20 +345,44 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         # often the controller's largest term: 40 mW typical, 190 mW at its top, at 12 V and 1 MHz)
         src = "physics" if "r_on_ohm" in tab and "cj_F" in rt else "prior"
         out["C_sw"] = _p(L, sid, "C_sw_F", math.sqrt(lo * hi), lo, hi, "F", src, f"{cbasis}; {dbasis}")
-    if "r_on_ohm" in tab:
+    # with external FETs only the main one's own value, never the controller's table row
+    if "r_on_ohm" in tab and (not fets or device_ref in rons and rons[device_ref][3] != "prior"):
         t, lo, hi, src = tab["r_on_ohm"]
-        out["R_on"] = _p(L, sid, "R_on_ohm", t, lo, hi, "ohm", "part_table", src)
+        out["R_on"] = _p(L, sid, "R_on_ohm", t, lo, hi, "ohm", "intent" if ron else "part_table", src)
+    if "r_sync_ohm" in tab:
+        t,lo,hi,src = tab["r_sync_ohm"]
+        out["R_sync"] = _p(L,sid,"R_sync_ohm",t,lo,hi,"ohm","intent" if rsync else "part_table",src)
+    if st.get("bridge_leg") and "r_path_ohm" in tab:
+        t,lo,hi,src = tab["r_path_ohm"]
+        out["R_path"] = _p(L,sid,"R_path_ohm",t,lo,hi,"ohm","part_table",src)
     # voltage edge: the switch node cannot move faster than I charges C_sw
     V, I, C = out["V"], out["I"], out["C_sw"]
-    i_ = lambda x: max(x, 1e-9)             # a static leg (no commutated current) has no edge to speak of
     # the node swings |V|: a -12 V bus's edge takes as long as a +12 V one's (signed, t_v was negative and its
     # interval reversed)
     va = sorted((abs(V.lo), abs(V.hi)))
-    tv = (C.lo * va[0] / i_(I.hi), C.typ * abs(V.typ) / i_(I.typ), C.hi * va[1] / i_(I.lo))
+    tv = (charge_time(C.lo, 0 if V.lo <= 0 <= V.hi else va[0], I.hi),
+          charge_time(C.typ, V.typ, I.typ), charge_time(C.hi, va[1], I.lo))
     out["t_v"] = _p(L, sid, "t_v_s", tv[1], tv[0], tv[2], "s", "physics",
                     "t_v = C_sw V / I: the switch node charged by the commutated current")
     # duty
-    if cc is not None and cc.D is not None:
+    duty = _paired_duty(leg,*paired,e_) if paired else None
+    if duty is not None:
+        values,basis = duty
+        if not values[0] and I.typ>0:
+            basis += "; stated commutation on a modeled static leg needs mode verification"
+        out["D"] = _p(L,sid,"D",*values,"","physics",basis)
+    elif floating:
+        if vo_s and (vo_s[1]<=0 or (V.source!="prior" and vo_s[0]>=V.typ)):
+            raise ValueError(f"{sid}: differential V_out_V must be positive and below V_in_V")
+        if vo_s and V.lo>0 and V.source!="prior":
+            values=tuple(CV.duty(top,v,w) for v,w in ((V.typ,vo_s[0]),(V.hi,vo_s[1]),(V.lo,vo_s[2])))
+            out["D"]=_p(L,sid,"D",*values,"","physics",
+                        "Low-side buck CCM estimate, differential V_out_V / V_in_V. "
+                        "Shunt and device drops neglected.")
+        else:
+            out["D"]=_p(L,sid,"D",.5,CV.D_MIN,CV.D_MAX,"","prior",
+                        "Floating load requires differential V_out_V and positive V_in_V")
+    elif cc is not None and cc.D is not None:
         out["D"] = _p(L, sid, "D", *cc.D, "", "physics", f"{cc.op.mode} D at the intent's operating point "
                       f"({CV.SOURCES.get(top, '')}; eta {cc.eta[1]:g}-{cc.eta[2]:g})")
     elif vi and cls == "boost":

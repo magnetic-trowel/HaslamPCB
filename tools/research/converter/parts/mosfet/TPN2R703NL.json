@@ -1,0 +1,1778 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPN2R703NL",
+ "manufacturer": "Toshiba Electronic Devices & Storage",
+ "class": "mosfet",
+ "status": "research record",
+ "summary": "30 V N-MOSFET (U-MOS-H) in TSON Advance (3.3 × 3.3 mm leadless, 2-3X1S): 3.3/4.1 mΩ typ/max at VGS = 4.5 V and 2.2/2.7 at 10 V (22.5 A), Qg 9.5 nC at 4.5 V (21 at 10 V), Qsw 5.2 nC, Qgd 2.3 nC, Coss 890 pF at 15 V (figure integrates to 24 nC over 0–15 V), rg 1.1/1.7 Ω, Rth(ch-c) 2.97 K/W max. A compact low-side part for 5–12 V, 10–20 A converters. No reverse-recovery data and no model retrieved.",
+ "family": "Toshiba U-MOS-H 30 V (TPH1R403NL is the SOP Advance sibling). Orderable code TPN2R703NL,L1Q(M (JLC C5307666).",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ef9826f9fc1ebc9e24233f46b7591dd1.pdf?productCode=C5307666",
+   "revision": "Rev.3.0, 2019-10-30 (9 pages; start of commercial production 2013-08; LCSC copy linked from the LCSC page for C5307666)",
+   "retrieved": "2026-12-18",
+   "sha256": "f46a5e2bdd8aed1a1b00d9982a59911565ce9d58a12d2f470f78e8ef34a25b13",
+   "note": "JLCPCB gives no datasheet link for this part; toshiba.semicon-storage.com refused the TPH1R403NL product page (403) earlier, so the manufacturer site was not tried"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C5307666",
+   "revision": "JLCPCB assembly parts search API response for keyword TPN2R703NL, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "f2867aa0605596d56e9893a14ae63c2b80f96a7a8e2fc9733350ee39253751b0"
+  }
+ ],
+ "package": {
+  "name": "TSON Advance (Toshiba 2-3X1S), 3.3 × 3.3 mm leadless, exposed drain pad",
+  "body_mm": [
+   3.3,
+   3.1,
+   0.85
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "EP": "D (exposed drain pad joined to pins 5–8)"
+  },
+  "src": "ds",
+  "loc": "p.8 Package Dimensions (unit mm): moulded body 3.1 ± 0.1 × 3.1 ± 0.1, 3.3 ± 0.3 over the lead tips and over the side tie-bar stubs, height 0.85 ± 0.05; pitch 0.65, lead width 0.32 ± 0.05, lead protrusion 0.1 ± 0.05; bottom view: drain pad 2.49 ± 0.2 × 2.1 ± 0.1, 0.7 ± 0.1 from the drain pad to the drain-side lead tips, leads 0.25 ± 0.1 long; pin assignment p.1",
+  "note": "body_mm = [3.3 over lead tips across the rows, 3.1 moulded body along the rows, 0.85]. No land pattern in the datasheet; lands_mm omitted."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2 Absolute Maximum Ratings, VDSS"
+  },
+  "vgs_max_V": {
+   "min": -20,
+   "max": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2, VGSS (printed ±20)"
+  },
+  "v_br_dss_V": {
+   "min": 30,
+   "cond": "ID = 10 mA, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.3 6.1, V(BR)DSS"
+  },
+  "v_br_dsx_V": {
+   "min": 15,
+   "cond": "ID = 10 mA, VGS = −20 V",
+   "src": "ds",
+   "loc": "p.3 6.1, V(BR)DSX"
+  },
+  "vgs_th_V": {
+   "min": 1.3,
+   "max": 2.3,
+   "cond": "VDS = 10 V, ID = 0.3 mA",
+   "src": "ds",
+   "loc": "p.3 6.1, Vth"
+  },
+  "idss_uA": {
+   "max": 10,
+   "cond": "VDS = 30 V, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.3 6.1, IDSS"
+  },
+  "igss_uA": {
+   "min": -0.1,
+   "max": 0.1,
+   "cond": "VGS = ±20 V, VDS = 0 V",
+   "src": "ds",
+   "loc": "p.3 6.1, IGSS (printed ±0.1)"
+  },
+  "rds_on_mohm": {
+   "typ": 3.3,
+   "max": 4.1,
+   "cond": "VGS = 4.5 V, ID = 22.5 A",
+   "src": "ds",
+   "loc": "p.3 6.1, RDS(ON)"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 2.2,
+   "max": 2.7,
+   "cond": "VGS = 10 V, ID = 22.5 A",
+   "src": "ds",
+   "loc": "p.3 6.1, RDS(ON)"
+  },
+  "ciss_pF": {
+   "typ": 1600,
+   "max": 2100,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.3 6.2, Ciss"
+  },
+  "crss_pF": {
+   "typ": 53,
+   "max": 120,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.3 6.2, Crss"
+  },
+  "coss_pF": {
+   "typ": 890,
+   "cond": "VDS = 15 V, VGS = 0 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p.3 6.2, Coss"
+  },
+  "rg_ohm": {
+   "typ": 1.1,
+   "max": 1.7,
+   "cond": "f = 1 MHz (shared condition block)",
+   "src": "ds",
+   "loc": "p.3 6.2, rg (row printed under the capacitance rows without its own condition)"
+  },
+  "tr_ns": {
+   "typ": 4.4,
+   "cond": "Fig. 6.2.1 switching test circuit, VGS = 10 V",
+   "src": "ds",
+   "loc": "p.3 6.2, tr (See Fig. 6.2.1; test-circuit values are in a figure not transcribed)"
+  },
+  "ton_ns": {
+   "typ": 11.5,
+   "cond": "as tr",
+   "src": "ds",
+   "loc": "p.3 6.2, ton"
+  },
+  "tf_ns": {
+   "typ": 5.7,
+   "cond": "as tr",
+   "src": "ds",
+   "loc": "p.3 6.2, tf"
+  },
+  "toff_ns": {
+   "typ": 24,
+   "cond": "as tr",
+   "src": "ds",
+   "loc": "p.3 6.2, toff"
+  },
+  "qg_nC": {
+   "typ": 9.5,
+   "cond": "VDD ≈ 15 V, VGS = 4.5 V, ID = 45 A",
+   "src": "ds",
+   "loc": "p.3 6.3, Qg"
+  },
+  "qg_10V_nC": {
+   "typ": 21,
+   "cond": "VDD ≈ 15 V, VGS = 10 V, ID = 45 A",
+   "src": "ds",
+   "loc": "p.3 6.3, Qg"
+  },
+  "qgs_nC": {
+   "typ": 5.6,
+   "cond": "VDD ≈ 15 V, VGS = 10 V, ID = 45 A",
+   "src": "ds",
+   "loc": "p.3 6.3, Qgs1 \"Gate-source charge 1\" (charge to the start of the plateau)"
+  },
+  "qgd_nC": {
+   "typ": 2.3,
+   "cond": "VDD ≈ 15 V, VGS = 10 V, ID = 45 A",
+   "src": "ds",
+   "loc": "p.3 6.3, Qgd"
+  },
+  "qsw_nC": {
+   "typ": 5.2,
+   "cond": "VDD ≈ 15 V, VGS = 10 V, ID = 45 A",
+   "src": "ds",
+   "loc": "p.3 6.3, QSW gate switch charge"
+  },
+  "qoss_nC": {
+   "typ": 23.7,
+   "cond": "computed: ∫Coss dV, VDS 0–15 V, VGS = 0 V; Coss below 0.1 V (left edge of the log axis) held at its 0.1 V value 2957 pF (0–24 V: 30.3 nC)",
+   "src": "ds",
+   "loc": "integral of curves.capacitance_vs_vds (p.6 Fig. 8.8 Coss) from 0 to 15 V; no Qoss row in the datasheet",
+   "method": "computed",
+   "note": "Fig. 8.8 reads Coss 873 pF at 15 V against the table 890 typ."
+  },
+  "eoss_15V_nJ": {
+   "typ": 141.0,
+   "cond": "energy stored in Coss at 15 V",
+   "src": "ds",
+   "loc": "computed: ∫Coss·V dV over curves.capacitance_vs_vds, 0.1–15 V",
+   "method": "computed"
+  },
+  "is_pulse_A": {
+   "max": 200,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p.3 6.4, IDRP (note 6)"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IDR = 45 A, VGS = 0 V",
+   "src": "ds",
+   "loc": "p.3 6.4, VDSF (printed −1.2 V; sign is the drain-source polarity)"
+  },
+  "id_A": {
+   "max": 45,
+   "cond": "TC = 25 °C (package limit, note 2)",
+   "src": "ds",
+   "loc": "p.2, ID (DC) (note 1)"
+  },
+  "id_silicon_A": {
+   "max": 90,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2, ID (DC) silicon limit (notes 1, 2)"
+  },
+  "id_pulse_A": {
+   "max": 200,
+   "cond": "t = 1 ms",
+   "src": "ds",
+   "loc": "p.2, IDP"
+  },
+  "ptot_W": {
+   "max": 42,
+   "cond": "TC = 25 °C",
+   "src": "ds",
+   "loc": "p.2, PD"
+  },
+  "ptot_board_a_W": {
+   "max": 1.9,
+   "cond": "t = 10 s",
+   "src": "ds",
+   "loc": "p.2, PD (note 3: glass-epoxy board (a), Fig. 5.1)"
+  },
+  "ptot_board_b_W": {
+   "max": 0.7,
+   "cond": "t = 10 s",
+   "src": "ds",
+   "loc": "p.2, PD (note 4: glass-epoxy board (b), Fig. 5.2)"
+  },
+  "eas_J": {
+   "max": 0.121,
+   "cond": "single pulse, VDD = 24 V, Tch = 25 °C initial, L = 46 uH, IAR = 45 A",
+   "src": "ds",
+   "loc": "p.2, EAS (printed 121 mJ; note 5)"
+  },
+  "iar_A": {
+   "max": 45,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2, IAR"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2, Tch channel temperature"
+  },
+  "tstg_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "p.2, Tstg"
+  },
+  "theta_jc_K_W": {
+   "max": 2.97,
+   "cond": "TC = 25 °C",
+   "src": "ds",
+   "loc": "p.2 Thermal Characteristics, Rth(ch-c) (Max column)"
+  },
+  "theta_ja_board_a_K_W": {
+   "max": 65.7,
+   "cond": "t = 10 s",
+   "src": "ds",
+   "loc": "p.2, Rth(ch-a) (note 3, board (a))"
+  },
+  "theta_ja_board_b_K_W": {
+   "max": 178,
+   "cond": "t = 10 s",
+   "src": "ds",
+   "loc": "p.2, Rth(ch-a) (note 4, board (b))"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     -50,
+     0.6857
+    ],
+    [
+     -25,
+     0.7921
+    ],
+    [
+     0.0,
+     0.8942
+    ],
+    [
+     25,
+     1.0
+    ],
+    [
+     50,
+     1.141
+    ],
+    [
+     75,
+     1.287
+    ],
+    [
+     100,
+     1.394
+    ],
+    [
+     125,
+     1.558
+    ]
+   ],
+   "cond": "VGS = 4.5 V, ID = 22.5 A (the 11.3 / 22.5 A trace; it separates from the 45 A trace above about 70 °C), pulse test; normalized to the curve at 25 °C (3.301 mΩ)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 8.6 RDS(ON) - Ta (0–8 mΩ, −80 to 160 °C; ambient temperature, pulse test), VGS = 4.5 V, lower trace traced back from 150 °C",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)"
+  },
+  "rds_on_vs_temperature_10V": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     -50,
+     0.646
+    ],
+    [
+     -25,
+     0.7585
+    ],
+    [
+     0.0,
+     0.8699
+    ],
+    [
+     25,
+     1.0
+    ],
+    [
+     50,
+     1.144
+    ],
+    [
+     75,
+     1.289
+    ],
+    [
+     100,
+     1.45
+    ],
+    [
+     125,
+     1.626
+    ]
+   ],
+   "cond": "VGS = 10 V, ID = 11.3, 22.5 and 45 A (one band); normalized to the curve at 25 °C (2.208 mΩ)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 8.6, VGS = 10 V band",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)"
+  },
+  "rds_on_vs_temperature_abs_4V5": {
+   "x": "tj_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -54.19,
+     2.202
+    ],
+    [
+     -51.31,
+     2.242
+    ],
+    [
+     -48.42,
+     2.282
+    ],
+    [
+     -45.54,
+     2.322
+    ],
+    [
+     -42.65,
+     2.362
+    ],
+    [
+     -38.68,
+     2.415
+    ],
+    [
+     -35.8,
+     2.455
+    ],
+    [
+     -32.91,
+     2.502
+    ],
+    [
+     -30.02,
+     2.541
+    ],
+    [
+     -27.14,
+     2.588
+    ],
+    [
+     -24.25,
+     2.628
+    ],
+    [
+     -21.37,
+     2.668
+    ],
+    [
+     -17.76,
+     2.721
+    ],
+    [
+     -14.87,
+     2.761
+    ],
+    [
+     -11.99,
+     2.801
+    ],
+    [
+     -9.101,
+     2.835
+    ],
+    [
+     -6.215,
+     2.868
+    ],
+    [
+     -3.329,
+     2.914
+    ],
+    [
+     -0.4429,
+     2.948
+    ],
+    [
+     3.525,
+     3.008
+    ],
+    [
+     6.411,
+     3.048
+    ],
+    [
+     9.297,
+     3.088
+    ],
+    [
+     12.18,
+     3.148
+    ],
+    [
+     15.07,
+     3.194
+    ],
+    [
+     17.95,
+     3.294
+    ],
+    [
+     21.92,
+     3.254
+    ],
+    [
+     24.81,
+     3.294
+    ],
+    [
+     27.69,
+     3.347
+    ],
+    [
+     30.58,
+     3.454
+    ],
+    [
+     33.47,
+     3.494
+    ],
+    [
+     36.35,
+     3.54
+    ],
+    [
+     40.68,
+     3.614
+    ],
+    [
+     43.57,
+     3.66
+    ],
+    [
+     46.45,
+     3.707
+    ],
+    [
+     49.34,
+     3.754
+    ],
+    [
+     52.23,
+     3.8
+    ],
+    [
+     55.11,
+     3.853
+    ],
+    [
+     58.0,
+     3.913
+    ],
+    [
+     61.6,
+     3.96
+    ],
+    [
+     64.49,
+     4.007
+    ],
+    [
+     67.38,
+     4.053
+    ],
+    [
+     70.26,
+     4.16
+    ],
+    [
+     73.15,
+     4.213
+    ],
+    [
+     76.03,
+     4.273
+    ],
+    [
+     78.92,
+     4.326
+    ],
+    [
+     83.25,
+     4.413
+    ],
+    [
+     86.14,
+     4.473
+    ],
+    [
+     89.02,
+     4.533
+    ],
+    [
+     91.91,
+     4.599
+    ],
+    [
+     94.79,
+     4.579
+    ],
+    [
+     97.68,
+     4.559
+    ],
+    [
+     101.6,
+     4.639
+    ],
+    [
+     104.5,
+     4.699
+    ],
+    [
+     107.4,
+     4.766
+    ],
+    [
+     110.3,
+     4.826
+    ],
+    [
+     113.2,
+     4.886
+    ],
+    [
+     116.1,
+     4.966
+    ],
+    [
+     119.0,
+     5.012
+    ],
+    [
+     122.9,
+     5.099
+    ],
+    [
+     125.8,
+     5.159
+    ],
+    [
+     128.7,
+     5.219
+    ],
+    [
+     131.6,
+     5.279
+    ],
+    [
+     134.5,
+     5.339
+    ],
+    [
+     137.4,
+     5.399
+    ],
+    [
+     141.0,
+     5.472
+    ],
+    [
+     143.9,
+     5.532
+    ],
+    [
+     146.7,
+     5.592
+    ]
+   ],
+   "cond": "VGS = 4.5 V, ID = 22.5 A, pulse test",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 8.6, VGS = 4.5 V lower trace (every 8th column)",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)"
+  },
+  "rds_on_vs_temperature_abs_4V5_45A": {
+   "x": "tj_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     84.33,
+     4.326
+    ],
+    [
+     86.5,
+     4.366
+    ],
+    [
+     88.66,
+     4.4
+    ],
+    [
+     90.82,
+     4.44
+    ],
+    [
+     92.99,
+     4.48
+    ],
+    [
+     95.15,
+     4.606
+    ],
+    [
+     97.32,
+     4.699
+    ],
+    [
+     100.6,
+     4.766
+    ],
+    [
+     102.7,
+     4.813
+    ],
+    [
+     104.9,
+     4.859
+    ],
+    [
+     107.1,
+     4.912
+    ],
+    [
+     109.2,
+     4.966
+    ],
+    [
+     111.4,
+     5.006
+    ],
+    [
+     113.6,
+     5.046
+    ],
+    [
+     115.7,
+     5.099
+    ],
+    [
+     117.9,
+     5.139
+    ],
+    [
+     121.1,
+     5.212
+    ],
+    [
+     123.3,
+     5.259
+    ],
+    [
+     125.5,
+     5.305
+    ],
+    [
+     127.6,
+     5.352
+    ],
+    [
+     129.8,
+     5.392
+    ],
+    [
+     131.9,
+     5.439
+    ],
+    [
+     134.1,
+     5.485
+    ],
+    [
+     136.3,
+     5.532
+    ],
+    [
+     138.4,
+     5.572
+    ],
+    [
+     141.3,
+     5.632
+    ],
+    [
+     143.5,
+     5.678
+    ],
+    [
+     145.7,
+     5.725
+    ],
+    [
+     147.8,
+     5.772
+    ]
+   ],
+   "cond": "VGS = 4.5 V, ID = 45 A, pulse test (only where it separates, above about 80 °C)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 8.6, VGS = 4.5 V upper (45 A) trace",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)"
+  },
+  "rds_on_vs_temperature_abs_10V": {
+   "x": "tj_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -54.19,
+     1.383
+    ],
+    [
+     -51.31,
+     1.409
+    ],
+    [
+     -48.42,
+     1.443
+    ],
+    [
+     -45.54,
+     1.469
+    ],
+    [
+     -42.65,
+     1.496
+    ],
+    [
+     -38.68,
+     1.536
+    ],
+    [
+     -35.8,
+     1.562
+    ],
+    [
+     -32.91,
+     1.596
+    ],
+    [
+     -30.02,
+     1.622
+    ],
+    [
+     -27.14,
+     1.649
+    ],
+    [
+     -24.25,
+     1.676
+    ],
+    [
+     -21.37,
+     1.702
+    ],
+    [
+     -17.76,
+     1.742
+    ],
+    [
+     -14.87,
+     1.769
+    ],
+    [
+     -11.99,
+     1.802
+    ],
+    [
+     -9.101,
+     1.829
+    ],
+    [
+     -6.215,
+     1.856
+    ],
+    [
+     -3.329,
+     1.882
+    ],
+    [
+     -0.4429,
+     1.909
+    ],
+    [
+     3.525,
+     1.969
+    ],
+    [
+     6.411,
+     1.995
+    ],
+    [
+     9.297,
+     2.022
+    ],
+    [
+     12.18,
+     2.042
+    ],
+    [
+     15.07,
+     2.095
+    ],
+    [
+     17.95,
+     2.122
+    ],
+    [
+     21.92,
+     2.175
+    ],
+    [
+     24.81,
+     2.208
+    ],
+    [
+     27.69,
+     2.248
+    ],
+    [
+     30.58,
+     2.275
+    ],
+    [
+     33.47,
+     2.315
+    ],
+    [
+     36.35,
+     2.355
+    ],
+    [
+     40.32,
+     2.395
+    ],
+    [
+     43.21,
+     2.435
+    ],
+    [
+     46.09,
+     2.475
+    ],
+    [
+     48.98,
+     2.508
+    ],
+    [
+     51.86,
+     2.541
+    ],
+    [
+     54.75,
+     2.581
+    ],
+    [
+     57.64,
+     2.621
+    ],
+    [
+     61.24,
+     2.675
+    ],
+    [
+     64.13,
+     2.715
+    ],
+    [
+     67.02,
+     2.741
+    ],
+    [
+     69.9,
+     2.781
+    ],
+    [
+     72.79,
+     2.821
+    ],
+    [
+     75.67,
+     2.861
+    ],
+    [
+     78.56,
+     2.921
+    ],
+    [
+     82.89,
+     2.961
+    ],
+    [
+     85.77,
+     3.001
+    ],
+    [
+     88.66,
+     3.034
+    ],
+    [
+     91.55,
+     3.088
+    ],
+    [
+     94.43,
+     3.128
+    ],
+    [
+     97.32,
+     3.168
+    ],
+    [
+     101.3,
+     3.221
+    ],
+    [
+     104.2,
+     3.274
+    ],
+    [
+     107.1,
+     3.314
+    ],
+    [
+     109.9,
+     3.354
+    ],
+    [
+     112.8,
+     3.407
+    ],
+    [
+     115.7,
+     3.447
+    ],
+    [
+     118.6,
+     3.487
+    ],
+    [
+     122.6,
+     3.554
+    ],
+    [
+     125.5,
+     3.6
+    ],
+    [
+     128.3,
+     3.647
+    ],
+    [
+     131.2,
+     3.694
+    ],
+    [
+     134.1,
+     3.74
+    ],
+    [
+     137.0,
+     3.787
+    ],
+    [
+     140.6,
+     3.847
+    ],
+    [
+     143.5,
+     3.92
+    ],
+    [
+     146.4,
+     3.94
+    ]
+   ],
+   "cond": "VGS = 10 V, ID = 11.3–45 A, pulse test",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.5 Fig. 8.6, VGS = 10 V band (every 8th column)",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.1,
+     2957.0
+    ],
+    [
+     0.15,
+     2957.0
+    ],
+    [
+     0.2,
+     2957.0
+    ],
+    [
+     0.3,
+     2957.0
+    ],
+    [
+     0.5,
+     2873.0
+    ],
+    [
+     0.7,
+     2840.0
+    ],
+    [
+     1,
+     2671.0
+    ],
+    [
+     1.5,
+     2488.0
+    ],
+    [
+     2,
+     2347.0
+    ],
+    [
+     3,
+     2099.0
+    ],
+    [
+     4,
+     1937.0
+    ],
+    [
+     5,
+     1771.0
+    ],
+    [
+     6,
+     1623.0
+    ],
+    [
+     7,
+     1488.0
+    ],
+    [
+     8,
+     1365.0
+    ],
+    [
+     10,
+     1181.0
+    ],
+    [
+     12,
+     1020.0
+    ],
+    [
+     15,
+     872.7
+    ],
+    [
+     18,
+     770.6
+    ],
+    [
+     20,
+     714.3
+    ],
+    [
+     25,
+     625.3
+    ],
+    [
+     28,
+     592.4
+    ]
+   ],
+   "cond": "Coss, VGS = 0 V, f = 1 MHz, Ta = 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig. 8.8 Capacitance - VDS (log 10–10000 pF, log 0.1–100 V), Coss trace (upper at low VDS); traced forward below 4.5 V and backward from 28 V above 7.5 V; resampled at the listed VDS",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)",
+   "note": "reads 873 pF at 15 V (table 890); near the Ciss crossing (about 6 V) the merged trace may bias both by up to ~5 %"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.1,
+     1802.0
+    ],
+    [
+     0.15,
+     1802.0
+    ],
+    [
+     0.2,
+     1802.0
+    ],
+    [
+     0.3,
+     1802.0
+    ],
+    [
+     0.5,
+     1782.0
+    ],
+    [
+     0.7,
+     1761.0
+    ],
+    [
+     1,
+     1731.0
+    ],
+    [
+     1.5,
+     1701.0
+    ],
+    [
+     2,
+     1682.0
+    ],
+    [
+     3,
+     1663.0
+    ],
+    [
+     4,
+     1644.0
+    ],
+    [
+     5,
+     1638.0
+    ],
+    [
+     6,
+     1628.0
+    ],
+    [
+     7,
+     1617.0
+    ],
+    [
+     8,
+     1615.0
+    ],
+    [
+     10,
+     1606.0
+    ],
+    [
+     12,
+     1597.0
+    ],
+    [
+     15,
+     1588.0
+    ],
+    [
+     18,
+     1588.0
+    ],
+    [
+     20,
+     1588.0
+    ],
+    [
+     25,
+     1588.0
+    ],
+    [
+     28,
+     1579.0
+    ]
+   ],
+   "cond": "Ciss, VGS = 0 V, f = 1 MHz, Ta = 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig. 8.8, Ciss trace (forward below 4.5 V, backward above 7 V)",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)",
+   "note": "reads 1588 pF at 15 V (table 1600)"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.1,
+     325.9
+    ],
+    [
+     0.15,
+     325.9
+    ],
+    [
+     0.2,
+     325.9
+    ],
+    [
+     0.3,
+     325.9
+    ],
+    [
+     0.5,
+     314.9
+    ],
+    [
+     0.7,
+     294.3
+    ],
+    [
+     1,
+     272.1
+    ],
+    [
+     1.5,
+     247.2
+    ],
+    [
+     2,
+     226.6
+    ],
+    [
+     3,
+     186.7
+    ],
+    [
+     4,
+     160.6
+    ],
+    [
+     5,
+     141.5
+    ],
+    [
+     6,
+     124.2
+    ],
+    [
+     7,
+     110.7
+    ],
+    [
+     8,
+     100.7
+    ],
+    [
+     10,
+     85.32
+    ],
+    [
+     12,
+     70.13
+    ],
+    [
+     15,
+     52.55
+    ],
+    [
+     18,
+     43.66
+    ],
+    [
+     20,
+     39.65
+    ],
+    [
+     25,
+     33.61
+    ],
+    [
+     28,
+     32.76
+    ]
+   ],
+   "cond": "Crss, VGS = 0 V, f = 1 MHz, Ta = 25 °C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig. 8.8, Crss trace",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)",
+   "note": "reads 53 pF at 15 V (table 53)"
+  },
+  "body_diode_vf_vs_if": {
+   "x": "is_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     1.1,
+     0.6936
+    ],
+    [
+     2,
+     0.7068
+    ],
+    [
+     3,
+     0.7202
+    ],
+    [
+     5,
+     0.7385
+    ],
+    [
+     7,
+     0.7491
+    ],
+    [
+     10,
+     0.76
+    ],
+    [
+     15,
+     0.773
+    ],
+    [
+     20,
+     0.7844
+    ],
+    [
+     30,
+     0.8014
+    ],
+    [
+     45,
+     0.8194
+    ],
+    [
+     60,
+     0.8322
+    ],
+    [
+     100,
+     0.8589
+    ],
+    [
+     150,
+     0.8858
+    ],
+    [
+     180,
+     0.8988
+    ]
+   ],
+   "cond": "VGS = 0 V, Ta = 25 °C, pulse test (VDS plotted negative; magnitude listed)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig. 8.7 IDR - VDS (log 1–1000 A, 0 to −1.0 V), VGS = 0 V trace traced row by row; resampled at the listed currents",
+   "uncertainty": "±0.003 V",
+   "note": "45 A reads 0.819 V (table VDSF −1.2 max)"
+  },
+  "vgs_th_vs_temperature": {
+   "x": "tj_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -48.9,
+     2.097
+    ],
+    [
+     -46.02,
+     2.085
+    ],
+    [
+     -43.13,
+     2.075
+    ],
+    [
+     -39.16,
+     2.06
+    ],
+    [
+     -36.28,
+     2.05
+    ],
+    [
+     -33.39,
+     2.024
+    ],
+    [
+     -30.51,
+     2.019
+    ],
+    [
+     -27.62,
+     2.014
+    ],
+    [
+     -24.74,
+     2.004
+    ],
+    [
+     -21.85,
+     1.994
+    ],
+    [
+     -18.25,
+     1.974
+    ],
+    [
+     -15.36,
+     1.964
+    ],
+    [
+     -12.48,
+     1.949
+    ],
+    [
+     -9.591,
+     1.939
+    ],
+    [
+     -6.705,
+     1.927
+    ],
+    [
+     -3.82,
+     1.914
+    ],
+    [
+     -0.9348,
+     1.907
+    ],
+    [
+     3.393,
+     1.894
+    ],
+    [
+     6.278,
+     1.882
+    ],
+    [
+     9.164,
+     1.869
+    ],
+    [
+     12.05,
+     1.854
+    ],
+    [
+     14.93,
+     1.844
+    ],
+    [
+     17.82,
+     1.834
+    ],
+    [
+     21.43,
+     1.819
+    ],
+    [
+     24.31,
+     1.804
+    ],
+    [
+     27.2,
+     1.789
+    ],
+    [
+     30.08,
+     1.774
+    ],
+    [
+     32.97,
+     1.767
+    ],
+    [
+     35.85,
+     1.759
+    ],
+    [
+     38.74,
+     1.744
+    ],
+    [
+     42.7,
+     1.724
+    ],
+    [
+     45.59,
+     1.709
+    ],
+    [
+     48.48,
+     1.699
+    ],
+    [
+     51.36,
+     1.684
+    ],
+    [
+     54.25,
+     1.664
+    ],
+    [
+     57.13,
+     1.649
+    ],
+    [
+     61.1,
+     1.629
+    ],
+    [
+     63.98,
+     1.614
+    ],
+    [
+     66.87,
+     1.604
+    ],
+    [
+     69.75,
+     1.589
+    ],
+    [
+     72.64,
+     1.579
+    ],
+    [
+     75.52,
+     1.564
+    ],
+    [
+     78.41,
+     1.549
+    ],
+    [
+     82.74,
+     1.516
+    ],
+    [
+     85.62,
+     1.509
+    ],
+    [
+     88.51,
+     1.494
+    ],
+    [
+     91.39,
+     1.484
+    ],
+    [
+     94.28,
+     1.459
+    ],
+    [
+     97.16,
+     1.444
+    ],
+    [
+     100.8,
+     1.424
+    ],
+    [
+     103.7,
+     1.404
+    ],
+    [
+     106.5,
+     1.384
+    ],
+    [
+     109.4,
+     1.364
+    ],
+    [
+     112.3,
+     1.344
+    ],
+    [
+     115.2,
+     1.324
+    ],
+    [
+     118.1,
+     1.304
+    ],
+    [
+     122.4,
+     1.274
+    ],
+    [
+     125.3,
+     1.256
+    ],
+    [
+     128.2,
+     1.236
+    ],
+    [
+     131.1,
+     1.216
+    ],
+    [
+     134.0,
+     1.196
+    ],
+    [
+     136.8,
+     1.176
+    ],
+    [
+     140.8,
+     1.149
+    ],
+    [
+     143.7,
+     1.129
+    ],
+    [
+     146.6,
+     1.109
+    ],
+    [
+     149.5,
+     1.088
+    ]
+   ],
+   "cond": "VDS = 10 V, ID = 0.3 mA (Fig. 8.9 legend not read; table condition), pulse test (x is ambient temperature)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p.6 Fig. 8.9 Vth - Ta (0–3 V, −80 to 160 °C), every 8th column",
+   "uncertainty": "1-bit raster figure (about 318 dpi in the PDF) traced column by column, run centres mapped through a least-squares fit of the major grid lines; about ±1.6 px (±0.5 % of full scale linear, ±1.7 % on a 200 px decade)",
+   "note": "25 °C reads 1.80 V (table 1.3–2.3 V)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "The datasheet (Rev.3.0) gives no reverse-recovery charge or time."
+  },
+  {
+   "key": "trr_ns",
+   "reason": "Not given."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "No land pattern in the datasheet; Toshiba site refused (403) for the sibling part, so the separate land-pattern document was not fetched."
+  },
+  {
+   "key": "models",
+   "reason": "Toshiba publishes SPICE models on its product pages, which returned 403; not tried for this part."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "p.6 Fig. 8.10 not digitized (time)."
+  },
+  {
+   "key": "rds_on_vs_id",
+   "reason": "p.5 Fig. 8.5 not digitized."
+  },
+  {
+   "key": "transient_thermal_impedance",
+   "reason": "p.7 Fig. 8.13 rth - tw not digitized."
+  },
+  {
+   "key": "safe_operating_area",
+   "reason": "p.7 Fig. 8.14 not digitized."
+  }
+ ],
+ "notes": [
+  "Toshiba specifies channel (junction) temperature as Tch and plots Rds(on) and Vth against ambient temperature Ta under pulse test, which equals junction temperature for these curves.",
+  "Qgs here is Toshiba Qgs1 (charge to the start of the Miller plateau); QSW = 5.2 nC is the switching charge.",
+  "Qoss: no Qoss row; qoss_nC = 23.7 nC is the 0–15 V integral of Fig. 8.8 Coss, which exceeds Ciss below about 6 V (2957 pF at 0.1 V, 2671 at 1 V, 1771 at 5 V).",
+  "Rds(on) tempco (Fig. 8.6, ratio to 25 °C): 4.5 V / 22.5 A 0.686 at -50 °C, 1.394 at 100 °C, 1.558 at 125 °C; 10 V 0.646 at -50 °C, 1.450 at 100 °C, 1.626 at 125 °C. At 25 °C the traces read 3.30 and 2.21 mΩ (table 3.3 and 2.2).",
+  "Threshold tempco (Fig. 8.9): 2.06 V at −40 °C, 1.80 at 25 °C, 1.26 at 125 °C.",
+  "Diagrams not recorded: ID–VDS, ID–VGS, VDS–VGS, RDS(ON)–ID (p.5), gate charge and PD curves (p.6), rth–tw and SOA (p.7); the switching test circuit Fig. 6.2.1 was not transcribed."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C5307666",
+   "library": "extended",
+   "count": 6589,
+   "url": "https://jlcpcb.com/partdetail/C5307666",
+   "retrieved": "2026-12-18",
+   "note": "listed as TPN2R703NL,L1Q(M, TOSHIBA, TSON-8; no datasheet link"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C2939631",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C2939631",
+   "retrieved": "2026-12-18",
+   "note": "listed as TPN2R703NL, TOSHIBA, TSON-8(3.1x3.1)"
+  }
+ ]
+}

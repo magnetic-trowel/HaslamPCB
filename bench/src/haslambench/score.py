@@ -96,6 +96,8 @@ from .boardfiles import board_path, install_rules, unconnected_ignored
 #     keepout is legal: the fill is clipped and knocked out, DRC checks it; overlapping zones at equal priority
 #     are legal: the filler breaks the tie by uuid, which must be unique), and copper graphics on a task net are routing (transplanted). With task spec 12 the human
 #     reference's pours and power polygons are added copper, and qualify the board only if they pass
+# 18: KiCad reports every track conflict. Require the same reporting mode
+#     for inherited errors and the output even for previously prepared tasks.
 # 18: two kinds of input errors 16 missed are inherited: a footprint text ("Footprint text of U1": 16 read a part
 #     called "text", so it was no rigid violation) and unresolved_variable without any item (tools.ITEMLESS_INPUT_TYPES).
 #     A board without an outline stays an error and is reported as blocking: the task input is defective
@@ -180,7 +182,9 @@ def _report_beside(board, scoring_dir, tag):
     """The DRC report of a task board: drc.json beside it (prepare writes it with the board), else measured now."""
     p = Path(board).parent / "drc.json"
     if p.exists():
-        return json.loads(p.read_text())
+        report = json.loads(p.read_text())
+        if report.get("track_check") == tools.TRACK_CHECK:
+            return report
     return tools.run_drc(board, Path(scoring_dir) / f"{tag}-drc.json")
 
 
@@ -253,7 +257,9 @@ def _strict_input_report(board, scoring_dir):
     drc-strict.json: every output of the task shares it."""
     cache = Path(board).parent / "drc-strict.json"
     if cache.exists():
-        return json.loads(cache.read_text())
+        report = json.loads(cache.read_text())
+        if report.get("track_check") == tools.TRACK_CHECK:
+            return report
     rep = _strict_report(board, Path(scoring_dir) / "strict-input")
     tmp = Path(f"{cache}.{os.getpid()}.{threading.get_ident()}")
     try:

@@ -480,7 +480,7 @@ def _drc(board, inp, timeout):
     # --severity-all: kicad-cli filters unconnected items by the project's severity like violations,
     # so --severity-error read 0 open connections on boards that make them warnings (keytops-blank:
     # 43 with --severity-all, 0 with --severity-error) and kept the first error-free attempt as clean
-    cmd = [*shlex.split(os.environ.get("HASLAM_KICAD_WRAP", "")), "kicad-cli", "pcb", "drc", "--format", "json",
+    cmd = [*shlex.split(os.environ.get("HASLAM_KICAD_WRAP", "")), "kicad-cli", "pcb", "drc", "--all-track-errors", "--format", "json",
            "--severity-all", "--refill-zones", "--output", str(rep), str(board)]
     try:
         if SC:
@@ -594,7 +594,12 @@ def outside(board):
     return n
 
 
-def judge(board, inp, base, timeout, placement=False, base_pairs=()):
+def input_allowance(report, absolute):
+    """A blank placement has neither grandfathered errors nor allowed part overlaps."""
+    return {} if absolute else (report or {})
+
+
+def judge(board, inp, base, timeout, placement=False, base_pairs=(), assembly=False):
     """Rank key (lower is better, haslam.rank.board_rank) in the harness's order: legal, clean, then fewer
     unconnected, then fewer DRC errors beyond the input's own (per type). With `placement`, parts outside the
     outline, or parts on top of each other that the input (`base_pairs`) does not already have,
@@ -606,6 +611,19 @@ def judge(board, inp, base, timeout, placement=False, base_pairs=()):
     out = outside(board) if placement else 0
     if placement:
         out += len(set(map(tuple, d.get("overlaps", ()))) - set(map(tuple, base_pairs)))
+    if assembly:
+        # A project may downgrade courtyard errors. Use the final layout
+        # audit here too, before discarding other routed attempts.
+        from haslam.board.kicad_file import load
+        from haslam.stage.mechanics import anchor_parts, inspect
+        try:
+            checks = inspect(load(board), anchor_parts(load(inp)))
+        except (OSError, ValueError) as exc:
+            log(f"cannot verify assembly of {board.name}: {exc}")
+            return None
+        if not checks["clear"]:
+            log(f"assembly conflicts in {board.name}: {json.dumps(checks)}")
+            out += 1
     return RANK.board_rank(d["unconnected"], new, out)
 
 
@@ -655,6 +673,24 @@ def final_reserve(a, judge_est, inp=None):
     if a.final:
         return (a.final_s or FINAL_MIN_S + judge_est) + judge_est + 10.0
     return 0.0
+
+
+def _checkpoint(folder):
+    """Only the attempt's exact incumbent can supply an interrupted joint report."""
+    import hashlib
+    try:
+        rep = json.loads((folder / "stage-checkpoint.json").read_text())
+        name = rep["board"]
+        if Path(name).name != name or not name.endswith(".kicad_pcb"):
+            return {}
+        board = folder / name
+        if board.is_symlink() or hashlib.sha256(board.read_bytes()).hexdigest() != rep["checkpoint_sha256"]:
+            return {}
+        if rep["stage"]["summary"]["chosen"]:
+            return rep
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return {}
 
 
 def _last_json(path):
@@ -1036,7 +1072,7 @@ def _one_pass(a, kind, command, best, inp, base, wd, end, b, judge_est, meter, s
         info["step_cache"] = SC.charges(info["charge"])
     info["wall_s"] = round(time.monotonic() - t, 1)
     c0, w0 = child_cpu(), time.monotonic()
-    rank = None if TERM else judge(o, inp, base, max(10.0, end - w0 - 5), a.check_placement, base_pairs)
+    rank = None if TERM else judge(o, inp, base, max(10.0, end - w0 - 5), a.check_placement, base_pairs, a.check_assembly)
     info.update(rank=rank, judge_cpu_s=child_cpu() - c0, judge_wall_s=time.monotonic() - w0)
     info["kept"] = rank is not None and (rank <= tuple(best["rank"]) if keep_equal else rank < tuple(best["rank"]))
     log(f"{kind} pass rc {p.returncode} {rank}: {'kept' if info['kept'] else 'not better'}")
@@ -1321,9 +1357,13 @@ def main():
     ap.add_argument("--growth", type=float, default=2.0)
     ap.add_argument("--scale-first", action="store_true",
                     help="first-s x sqrt(footprints / 40) when above 1: big boards need longer single attempts")
+    ap.add_argument("--check-assembly", action="store_true",
+                    help="use HaslamPCB's final mechanical audit during selection (requires haslam on PYTHONPATH)")
     ap.add_argument("--check-placement", action="store_true",
                     help="methods that place: unlocked parts outside the outline, or parts on top of each other "
                          "(courtyards, pad-to-pad shorts) beyond the input's, make an attempt illegal")
+    ap.add_argument("--absolute-drc", action="store_true",
+                    help="rank from scratch, counting all errors and placement overlaps even on a staged input")
     ap.add_argument("--max-attempts", type=int, default=0,
                     help="stop launching after this many (deterministic methods: 1); 0 = no limit")
     ap.add_argument("--slack", type=float, default=1.0,
@@ -1436,12 +1476,13 @@ def main():
 
     def left():
         return plan_s - plan_used[0] if WORK else deadline() - time.monotonic()
-    base = (b0 or {}).get("types", {})
+    b0 = input_allowance(b0, a.absolute_drc)
+    base = b0.get("types", {})
     sh = None
     if a.screen:
         sh = Halving(*rung_plan(left(), a.parallel, a.screen_s or a.first_s, a.eta), eta=a.eta)
         log(f"successive halving: rung budgets {[round(b) for b in sh.budgets]} s, {sh.n0} placements")
-    log(f"input DRC errors by type: {base}")
+    log("absolute DRC, no input allowances" if a.absolute_drc else f"input DRC errors by type: {base}")
     running, done, k = {}, [], 0
     best = None
     alt = parse_env(a.alt_env)
@@ -1469,6 +1510,8 @@ def main():
         d = wd / f"a{k}"
         d.mkdir(exist_ok=True)
         o = d / inp.name          # named as the input, so the copy and its project files describe themselves
+        (d / "stage-checkpoint.json").unlink(missing_ok=True)
+        (d / "stage-checkpoint.pcb.snapshot").unlink(missing_ok=True)
         s = a.seed * 1000 + k
         src, resume = inp, False
         if frm is not None:
@@ -1482,6 +1525,7 @@ def main():
         kill_s = b * (WORK_CEILING if WORK else a.slack) + GRACE_S
         p = subprocess.Popen(["sh", "-c", c], cwd=d, stdout=open(d / "log", "w"), stderr=subprocess.STDOUT,
                              start_new_session=True, env=dict(os.environ, HASLAM_RESUME="1" if resume else "0",
+                                                              HASLAM_STAGE_CHECKPOINT=str(o.resolve()),
                                                               **({"HASLAM_FINISH_KEPT": "1"} if a.finish else {}),
                                                               **({"HASLAM_CLEAR_KEPT": "1"} if a.clear else {}),
                                                               **charge_env(ch), **fr_raw_env(d), **env_k,
@@ -1573,7 +1617,7 @@ def main():
                 info["not_judged"] = "time"
             else:
                 rank = judge(info["out"], inp, base, max(10.0, end - w0 - 5), a.check_placement,
-                             (b0 or {}).get("overlaps", ()))
+                             (b0 or {}).get("overlaps", ()), a.check_assembly)
                 judge_est = 0.0 if WORK else max(judge_est, time.monotonic() - w0)
             judge_cpu += child_cpu() - c0
             judge_wall += time.monotonic() - w0
@@ -1665,7 +1709,7 @@ def main():
         if fz.get("kept"):
             best = fz
             publish(best["out"], out)
-    work = dict(attempts=len(done), clean_found=bool(best and best["rank"][:2] == (0, 0)),
+    work = dict(track_check=DI.TRACK_CHECK, attempts=len(done), clean_found=bool(best and best["rank"][:2] == (0, 0)),
                 best_attempt=best and best["k"], best_seed=best and best["seed"], best_rank=best and list(best["rank"]),
                 cpu_s=round(sum(d.get("cpu_s", 0) for d in done) + judge_cpu, 1),
                 method_cpu_s=round(sum(d.get("cpu_s", 0) for d in done), 1), judge_cpu_s=round(judge_cpu, 1),
@@ -1753,7 +1797,8 @@ def run_policy(ap, a):
     input_cpu = child_cpu()
     b0 = drc(base_dir / inp.name, inp, a.time if WORK else 0.2 * a.time)
     input_cpu = child_cpu() - input_cpu
-    base, base_pairs = (b0 or {}).get("types", {}), (b0 or {}).get("overlaps", ())
+    b0 = input_allowance(b0, a.absolute_drc)
+    base, base_pairs = b0.get("types", {}), b0.get("overlaps", ())
 
     def phase(k, seed, time_s, command):
         d = wd / f"policy{k}"
@@ -1770,7 +1815,7 @@ def run_policy(ap, a):
             if line.startswith("HASLAM_WORK "):
                 work = json.loads(line[len("HASLAM_WORK "):])
         c0 = child_cpu()
-        rank = judge(o, inp, base, a.time, placement=a.check_placement, base_pairs=base_pairs) if o.exists() and not TERM else None
+        rank = judge(o, inp, base, a.time, a.check_placement, base_pairs, a.check_assembly) if o.exists() and not TERM else None
         log(f"policy phase {k}: rc {r.returncode}, rank {rank}")
         return dict(k=k, seed=seed, out=o, dir=d, rank=rank, work=work or {}, command=command[:200],
                     policy_judge_cpu_s=round(child_cpu() - c0, 1))
@@ -1796,7 +1841,7 @@ def run_policy(ap, a):
                            stderr=subprocess.STDOUT)
         cpu = child_cpu() - c0       # the command and every descendant it waited for (rusage)
         c0 = child_cpu()
-        rank = judge(o, inp, base, a.time, placement=a.check_placement, base_pairs=base_pairs) if o.exists() else None
+        rank = judge(o, inp, base, a.time, a.check_placement, base_pairs, a.check_assembly) if o.exists() else None
         judge_cpu = child_cpu() - c0
         log(f"policy phase {k}: rc {rc}, rank {rank}")
         used = time.monotonic() - w0
@@ -1815,7 +1860,7 @@ def run_policy(ap, a):
 
     p1 = phase(1, a.seed, 0.5 * a.time, cmd)
     if TERM:   # killed during phase 1: its own summary is in restarts/policy1; record that here and stop
-        work = dict(policy="completion-first", killed=True, phases=[dict(k=1, seed=p1["seed"], **{
+        work = dict(track_check=DI.TRACK_CHECK, policy="completion-first", killed=True, phases=[dict(k=1, seed=p1["seed"], **{
             x: p1["work"].get(x) for x in ("attempts", "cpu_s", "method_cpu_s", "wall_s")})],
             attempts=p1["work"].get("attempts") or 0, cpu_s=p1["work"].get("cpu_s"),
             method_cpu_s=p1["work"].get("method_cpu_s"), wall_s=round(time.monotonic() - t0, 1), budget_s=a.time)
@@ -1866,7 +1911,7 @@ def run_policy(ap, a):
                 best = p3
                 if best["out"].exists():
                     publish(best["out"], out)        # kept as soon as it is better (a later kill keeps it)
-    work = dict(policy="completion-first", second="alt" if alt else "open-alt" if open_alt else "restart", kept=best["k"],
+    work = dict(track_check=DI.TRACK_CHECK, policy="completion-first", second="alt" if alt else "open-alt" if open_alt else "restart", kept=best["k"],
                 third=third,
                 phases=[dict(k=p["k"], seed=p["seed"], rank=p["rank"], command=p["command"],
                              **{x: p.get(x) for x in ("time_s", "used_s")},
@@ -1928,24 +1973,25 @@ def carry_report(attempt_dir, wd):
     """The kept attempt's own JSON report (a method's last stdout line, as haslam.route.cli prints it)
     goes to restarts/report.json, and its "blocked" lines (haslam.route.blocked: the rule each open
     connection is blocked by) to this log, so the kept board's diagnosis reaches the caller."""
-    try:
-        lines = (attempt_dir / "log").read_text(errors="replace").splitlines()
-    except OSError:
+    rep = _attempt_report(attempt_dir)
+    if not rep:
         return
-    for line in reversed(lines):
-        if line.startswith("{"):
-            try:
-                rep = json.loads(line)
-            except ValueError:
-                continue
-            (wd / "report.json").write_text(json.dumps(rep, indent=1))
-            b = rep.get("blocked") if isinstance(rep, dict) else None
-            if isinstance(b, dict):
-                log(f"blocked: {len(b.get('blocked') or [])} open connections the rules block, "
-                    f"{len(b.get('congestion') or [])} congestion (restarts/report.json)")
-                for s in b.get("summary") or []:
-                    log(f"blocked: {s}")
-            return
+    (wd / "report.json").write_text(json.dumps(rep, indent=1))
+    b = rep.get("blocked")
+    if isinstance(b, dict):
+        log(f"blocked: {len(b.get('blocked') or [])} open connections the rules block, "
+            f"{len(b.get('congestion') or [])} congestion (restarts/report.json)")
+        for s in b.get("summary") or []:
+            log(f"blocked: {s}")
+
+
+def _attempt_report(folder):
+    rep = _last_json(folder / "log")
+    if not rep.get("stage"):
+        saved = _checkpoint(folder)
+        if saved:
+            return dict(rep, **saved)
+    return rep
 
 
 def _hazard(code, severity, message, evidence, fix):
@@ -2011,7 +2057,7 @@ def origin_report(best, done, wd):
         seen.add(cur["k"])
         cur = by_k[cur["resumed_from"]]
     if cur is not best:
-        rep = _last_json(cur["out"].parent / "log")
+        rep = _attempt_report(cur["out"].parent)
         if rep:
             (wd / "report-origin.json").write_text(json.dumps(dict(rep, origin_attempt=cur["k"]), indent=1))
 

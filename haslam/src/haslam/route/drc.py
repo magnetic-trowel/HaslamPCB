@@ -99,7 +99,9 @@ def run(board, out_json, timeout=None, cache=True):
 
 @budget.in_span("kicad-drc")          # the run and its charge in one row of the ledger
 def _run(board, out_json, timeout, cache, mb):
-    cmd = [*kicad_cli(), "pcb", "drc", "--format", "json", "--refill-zones", "--severity-all",
+    # KiCad's default single error per track can hide different pairs after
+    # UUID canonicalization. The command line also keys the DRC step cache.
+    cmd = [*kicad_cli(), "pcb", "drc", "--all-track-errors", "--format", "json", "--refill-zones", "--severity-all",
            "--units", "mm", "-o", str(out_json), str(board)]
     try:
         if cache and stepcache.enabled():   # HASLAM_STEP_CACHE: a board DRC'd before, with the same rules, replays its report
@@ -109,8 +111,9 @@ def _run(board, out_json, timeout, cache, mb):
         else:
             r = proc.run(None, cmd, capture_output=True, text=True, timeout=timeout, cwd=board.parent,
                          errors="replace")
-    except subprocess.TimeoutExpired:
-        raise DrcError(f"DRC timed out after {timeout}s")
+    except subprocess.TimeoutExpired as exc:
+        # proc.run can impose a much tighter enclosing reservation.
+        raise DrcError(f"DRC timed out after {exc.timeout}s") from exc
     finally:
         from haslam.board.pcbnew_io import zone_layers
         budget.charge("drc_run", 1)

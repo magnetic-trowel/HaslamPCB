@@ -31,6 +31,23 @@ def test_the_restart_judge_loads_the_same_rules():
     assert drc.ENV_DEPENDENT is DI.ENV_DEPENDENT and drc.UNCONNECTED_PY is DI.UNCONNECTED_PY
 
 
+def test_cold_layout_cannot_hide_errors_or_overlaps(monkeypatch):
+    spec = importlib.util.spec_from_file_location("restart_cold", ROOT / "tools" / "haslamres" / "restart.py")
+    restart = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(restart)
+    cold = dict(types={"clearance": 499}, overlaps=[("C1", "R1")])
+    final = dict(types={"clearance": 16}, overlaps=[], unconnected=0)
+    monkeypatch.setattr(restart, "drc", lambda *_: final)
+    monkeypatch.setattr(restart, "outside", lambda _: 0)
+    def rank(absolute):
+        b = restart.input_allowance(cold, absolute)
+        return restart.judge(None, None, b.get("types", {}), 1, True, b.get("overlaps", ()))
+    assert rank(False) == (0, 0, 0, 0, 0)
+    assert rank(True) == (0, 1, 0, 16, 0)
+    final["overlaps"] = cold["overlaps"]
+    assert rank(True) == (1, 1, 0, 16, 1)
+
+
 def test_errors_by_type_drops_other_severities_and_library_checks():
     rep = dict(violations=[dict(type="clearance", severity="error"), dict(type="clearance", severity="error"),
                            dict(type="silk_overlap", severity="warning"),

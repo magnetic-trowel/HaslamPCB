@@ -11,7 +11,9 @@ from . import arcs
 
 def links(pc, net, pads, tracks, spec, cfg, inj):
     """Grow one group per terminal. All supporting copper must exist in this candidate."""
+    from .stage_fill import HeldFill
     sp = pc.sp
+    held = HeldFill(sp, pc.fills)
     fills = pc.fills.get(net, {})
     allow = spec.get("via_in_pad", cfg.get("via_in_pad", False))
     stitch = spec.get("plane_stitching", cfg.get("plane_stitching", True))
@@ -82,6 +84,8 @@ def links(pc, net, pads, tracks, spec, cfg, inj):
                 if any(it.geom.distance(p) < radius for it in lands if not inside or it is not target):
                     continue
                 if sp.via_violations(net, a, b, size=D, drill=d, ignore=(target,) if inside else (), first=True):
+                    continue
+                if held.blocks(net, a, b, D):
                     continue
                 if any(math.hypot(a-v.x, b-v.y) < pitch-2e-6 for v in row):
                     continue

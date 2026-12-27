@@ -35,19 +35,22 @@ when KiCad's DRC on the re-opened board is better.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+
 from haslam import settings as _settings
 
 from haslam.budget import charge, left as time_left, now as clock_now, passed
 import numpy as np
 from shapely import STRtree
-from shapely.geometry import Polygon, box
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
 from haslam.board.kicad_file import load
 
 from . import critical_write as W
+from .constraints import pad_join
 from .critical_grid import Anchor, GridRouter
-from .critical_space import Space
+from .critical_space import Space, TOL
 from .quantize import fit
 
 MARGINS = (1.0, 3.0, 8.0)       # mm around a part and the nearest other part: search windows
@@ -138,8 +141,13 @@ def parts(space, fills, net):
             if j <= i:
                 continue
             b = nodes[j]
-            if a.layers & b.layers and a.copper.distance(b.copper) <= eps:
-                join(i, j)
+            if not a.layers & b.layers or a.copper.distance(b.copper) > eps:
+                continue
+            if a.kind == b.kind == "pad":
+                curved = a.item.conn is not None or b.item.conn is not None
+                if not pad_join(a.copper, b.copper, curved):
+                    continue
+            join(i, j)
     # the connectivity pass is work a budget must see: a net whose joins kept adding copper made
     # each later pass dearer (atrivatech ch32v003: D+ re-joined 205 times, 50 s a turn uncharged)
     charge("lastmile_part_nodes", len(nodes))
@@ -201,6 +209,25 @@ class _SoftRouter(GridRouter):
         self.soft = []
         self.soft_grow = 0.0     # mm more around soft copper (a via of the net reaches further than a track)
 
+    def _pull(self, net, layer, w, pts, tol=TOL, keep=()):
+        """Do not shortcut across copper the negotiated path paid to avoid.
+
+        Soft items are absent from Space during this search. Leave crossings
+        already chosen by the grid negotiable, including unavoidable rip-ups.
+        """
+        if self.soft and len(pts) > 2:
+            path = LineString(pts)
+            bounds = path.envelope
+            keep = list(keep)
+            for it, cost in self.soft:
+                if cost <= 0 or layer not in it.layers:
+                    continue
+                gap = self.sp.need(it, net, "track", layer) or 0.
+                radius = it.r + gap + w / 2
+                if bounds.distance(it.geom) < radius <= path.distance(it.geom):
+                    keep.append((it.geom, radius))
+        return super()._pull(net, layer, w, pts, tol, keep=keep)
+
     def cost_layer(self, grid, net, layer, w, layer_factor=1.0, skip=()):
         c = super().cost_layer(grid, net, layer, w, layer_factor, skip)
         if self.soft:
@@ -212,6 +239,52 @@ class _SoftRouter(GridRouter):
                     grid.within(it.geom, it.r + nd + w / 2.0 + (self.soft_grow + 0.75 * grid.res if self.soft_grow else 0.0), m)
                     c[m & fin] += k * layer_factor
         return c
+
+
+class _EdgeRouter(_SoftRouter):
+    """Retry raster-blocked pads with contacts along the actual land edge.
+
+    GridRouter already uses free cells inside the pad, then rays through its
+    centre. A legal exit between two obstacles can miss every such ray.
+    Project nearby free cells onto the land and test each short connection
+    exactly. The usual search joins these contacts to the other terminal,
+    including via legality, instead of treating a local exit as a route.
+    """
+
+    def _escapes(self, grid, net, width, a, layer, li, cost, plane):
+        from shapely.geometry import Point
+        from shapely.ops import nearest_points
+
+        found = super()._escapes(grid, net, width, a, layer, li, cost, plane)
+        land = a.geom_on(layer)
+        if land is None or land.is_empty:
+            return found
+        # Keep the centre on copper even where the old escape permits
+        # some overhang. Leave two nanometres against coordinate rounding.
+        inset = max(0., self.sp.pad_overlap - width / 2) + .000002
+        inside = land.buffer(-inset)
+        if inside.is_empty:
+            return found
+        reach = width / 2 + 2 * grid.res
+        i0, i1, j0, j1 = grid._span(land.bounds, reach)
+        if i0 > i1 or j0 > j1:
+            return found
+        available = np.isfinite(cost[li, j0:j1+1, i0:i1+1])
+        known = {k for k, _ in found}
+        for dj, di in zip(*np.nonzero(available)):
+            i, j = int(i0 + di), int(j0 + dj)
+            k = li * plane + j * grid.nx + i
+            if k in known:
+                continue
+            cell = grid.xy(i, j)
+            point = Point(cell)
+            contact = nearest_points(inside, point)[0]
+            if contact.distance(point) > reach:
+                continue
+            start = (contact.x, contact.y)
+            if not self.sp.track_violations(net, layer, width, start, cell, first=True):
+                found.append((k, [start]))
+        return found
 
 
 def _bounds(anchors):
@@ -237,21 +310,27 @@ def _window(src, others, margin):
     return box(x0 - margin, y0 - margin, x1 + margin, y1 + margin)
 
 
-def _try(gr, sp, net, src, others, win, widths):
-    """A route from `src` to the other parts' copper inside `win`, committed: (route, new
+def _try(gr, sp, net, part, others, win, widths, *, fixed_src=None):
+    """A route from `part` to the other parts' copper inside `win`, committed: (route, new
     items) or None. A route whose own vias crowd each other (the search checks a via only
     against committed copper) is searched again with vias dearer."""
-    dst = [a for p in others for a in _anchors(p, max(widths) / 2 + 0.02, clip=win)]
-    if not dst:
-        return None
-    charge("lastmile_try")
-    grid = gr.window([Anchor(win, tuple(sp.cu))], margin=0.0)
+    grid = None
     for w in widths:
         # only the layers whose rules allow this width (sdi-mipi: ddr3 0.2 mm outside, at most
         # 0.162 mm inside; one width for all layers made 50 track_width errors)
         cu = [l for l in sp.cu if _width_ok(sp, net, l, w)]
         if not cu:
             continue
+        # A narrow tongue of a pour may accept only the smaller legal widths.
+        # Recompute both landing regions without changing any width limits.
+        inset = w / 2 + 0.02
+        src = _anchors(part, inset) if fixed_src is None else fixed_src
+        dst = [a for p in others for a in _anchors(p, inset, clip=win)]
+        if not src or not dst:
+            continue
+        if grid is None:
+            charge("lastmile_try")
+            grid = gr.window([Anchor(win, tuple(sp.cu))], margin=0.0)
         for vc in VIA_COSTS:
             rt = gr.connect(net, src, dst, w, cu, via=len(cu) > 1, window=grid, via_cost=vc)
             # one search's rasters (each layer's costs over the window) cost by the window's cells
@@ -308,17 +387,18 @@ def _conflicts(sp, it, new):
     return True
 
 
-def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True):
-    """One route from `src` to the other parts: (route, new items, ripped items) or None.
+def _join(gr, sp, net, part, others, widths, fixed, hist=None, soft=(), rip=True):
+    """One route from `part` to the other parts: (route, new items, ripped items) or None.
     `hist` {net: times ripped} prices a net's copper RIP_COST * (1 + HIST_WEIGHT * times)
     per cell (PathFinder's history cost) and leaves it alone after HIST_MAX rip-ups. `soft`:
     uuids of locked copper (critical copper) that a last rip-up tier may take out too, at
     SOFT_FACTOR times the price, when nothing else lets the join through."""
     hist = hist if hist is not None else {}
+    src = _anchors(part, min(widths) / 2 + 0.02)
     x0, y0, x1, y1 = _bounds(src)
     wide = box(x0 - WIDE, y0 - WIDE, x1 + WIDE, y1 + WIDE)    # every direction, not only the nearest part's
     for win in [_window(src, others, m) for m in MARGINS] + [wide]:
-        got = _try(gr, sp, net, src, others, win, widths)
+        got = _try(gr, sp, net, part, others, win, widths)
         if got is not None:
             return got[0], got[1], []
     if not rip:
@@ -345,7 +425,7 @@ def _join(gr, sp, net, src, others, widths, fixed, hist=None, soft=(), rip=True)
         gr.soft = [(it, RIP_COST * (1.0 + HIST_WEIGHT * hist.get(it.net, 0)) * (SOFT_FACTOR if it.uuid in soft else 1.0))
                    for it in cand]
         try:
-            got = _try(gr, sp, net, src, others, win, widths)
+            got = _try(gr, sp, net, part, others, win, widths)
         finally:
             gr.soft = []
         if got is None:
@@ -384,8 +464,33 @@ def round_robin(nets, reached):
     return sorted(nets, key=lambda n: (reached.get(n, -1), n))
 
 
+@contextmanager
+def _pad_retry(sp, net, protected):
+    """Relax only the ordinary SMD via obstacles during the fallback search.
+
+    Both the raster and exact checks consult Item.smd. A global switch
+    alone cannot express a power stage and unrelated parts on one rail.
+    """
+    if not protected:
+        saved = sp.via_in_pad
+        sp.via_in_pad = True
+        try:
+            yield True
+        finally:
+            sp.via_in_pad = saved
+        return
+    relaxed = [it for it in sp.pads if it.net == net and it.smd and it.owner not in protected]
+    for it in relaxed:
+        it.smd = False
+    try:
+        yield bool(relaxed)
+    finally:
+        for it in relaxed:
+            it.smd = True
+
+
 def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=print, max_parts=8, soft=(),
-          max_joins=MAX_JOINS, deadline=None, rip=True, txn=True):
+          max_joins=MAX_JOINS, deadline=None, rip=True, txn=True, pad_retry=True, edge_retry=False):
     """Join the parts of the open nets of `board` (`nets`, default every net with more
     than one part; see the module docstring) and write the result to `out`, the new copper
     locked. `board` has its project files beside it; `fills`: pcbnew_io.zone_fills(board)
@@ -393,7 +498,8 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     locked uuids a last rip-up tier may take out (critical copper; the caller judges the
     physics). `max_joins` bounds the joins (None: no bound), `deadline` (clock_now())
     the time: no join starts after it; `rip` False: joins around everything only, nothing is
-    ripped. Rip-up works in transactions (see below); `txn` False keeps every join (for a caller
+    ripped. `edge_retry` tries a finer raster and off-axis land contacts before any via-in-pad retry.
+    Rip-up works in transactions (see below); `txn` False keeps every join (for a caller
     that reroutes the ripped nets afterwards). Copper of the nets that reaches no pad (stranded:
     left by a rip-up here or by an earlier stage) is taken out, not joined. Returns {joined, failed,
     ripped: [uuid], ripped_soft: [uuid], pruned: [uuid] (stranded copper taken out), rerouted: [net],
@@ -441,10 +547,12 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     joins = 0
     best.update(open_now)
 
+    protected = None
+
     def join_net(net, local, added, removed, before):
         """Join `net`'s parts (at most max_parts joins); nets it rips go to `local`. True when
         parts are still left after max_parts joins (a pour in many pieces)."""
-        nonlocal joins
+        nonlocal joins, protected
         widths = widths_of(sp, net)
         status = rep["nets"].setdefault(net, [])
         # a part that finds no join is passed over and the net's next smaller part tried: one
@@ -459,21 +567,28 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
             small = cand[-1]
             if small is ps[0]:
                 return False                        # only the largest part is left untried
-            src = _anchors(small, max(widths) / 2 + 0.02)
-            if not src:
+            if not _anchors(small, min(widths) / 2 + 0.02):
                 status.append("no anchors")
                 stuck |= {id(n.item) for n in small}
                 continue
             rest = [p for p in ps if p is not small]
-            got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
-            if got is None and not sp.via_in_pad:
+            got = _join(gr, sp, net, small, rest, widths, fixed, hist, soft, rip)
+            if got is None and edge_retry and more():
+                edge = _EdgeRouter(sp, res=gr.res / 2, max_cells=gr.max_cells)
+                got = _join(edge, sp, net, small, rest, widths, fixed, hist, soft, rip=False)
+                if got is not None:
+                    status.append("land edge retry")
+            if got is None and not sp.via_in_pad and pad_retry:
                 # a pad walled in by its own footprint (a microphone's centre pad inside its
                 # ring) is left only through a via in the pad, as the human boards do it
-                sp.via_in_pad = True
-                try:
-                    got = _join(gr, sp, net, src, rest, widths, fixed, hist, soft, rip)
-                finally:
-                    sp.via_in_pad = False
+                if protected is None:
+                    from haslam.stage.via_policy import repair_pins
+                    protected = repair_pins(b, board)
+                with _pad_retry(sp, net, protected) as retry:
+                    if retry:
+                        got = _join(gr, sp, net, small, rest, widths, fixed, hist, soft, rip)
+                    else:
+                        status.append("stage via in pad forbidden")
                 if got is not None:
                     status.append("via in pad")
             if got is None:
@@ -684,6 +799,80 @@ ESCAPE_MARGINS = (0.5, 1.5)        # mm windows for a pad's escape to its plane:
                                    # took a channel on fm4dd i2c24io: 5 -> 10 open)
 
 
+def _feeder_widths(geom, widths):
+    """Try the terminal's short dimension before flooding adjacent pad access.
+
+    Keep every original width. The per-layer checks in _try still apply.
+    """
+    from math import dist
+    rect = geom.minimum_rotated_rectangle
+    if rect.is_empty or rect.geom_type != "Polygon":
+        return widths
+    corners = list(rect.exterior.coords)
+    span = min(dist(a, b) for a, b in zip(corners, corners[1:]))
+    w = fit(span, min(widths), max(widths))
+    return widths if w is None else [w] + [v for v in widths if v != w]
+
+
+def _stage_branches(sp, fp, stage_nets, deadline):
+    """Find a single outstanding host terminal opposite a locked breakout.
+
+    Identify stage parts by their connections to held pours. Leave trees
+    with multiple outstanding terminals to the general router.
+    """
+    refs = {p.owner[0] for p in sp.pads if p.kind == "pad" and p.net in stage_nets}
+    nets = {t.net for t in sp.existing if t.kind == "track" and t.locked and t.net}
+    for net in sorted(nets - fp.keys()):
+        if passed(deadline):
+            break
+        groups = parts(sp, fp, net)
+        if len(groups) != 2:
+            continue
+        for branch, host in (groups, groups[::-1]):
+            if len(host) != 1 or host[0].kind != "pad":
+                continue
+            if (any(n.kind == "track" and n.item.locked for n in branch)
+                    and any(n.kind == "pad" and n.item.owner[0] in refs for n in branch)):
+                yield net, host[0].item
+                break
+
+
+def _stage_feeders(gr, sp, fp, pending, rep, deadline):
+    """Spend remaining escape time on lone host terminals of held stage nets.
+
+    Rebuild connectivity after successes so later pads can branch off these
+    routes. A detour allowance proportional to the gap avoids searching the
+    entire board. GridRouter.window enforces its usual cell budget.
+    """
+    stats = rep["stage_feeders"] = dict(attempts=[], pending=len(pending))
+    current = None
+    for net, pad in pending:
+        if passed(deadline):
+            break
+        stats["pending"] -= 1
+        if current != net:
+            groups = parts(sp, fp, net)
+            targets = [g for g in groups if any(n.kind == "fill" for n in g)] if net in fp else [
+                g for g in groups if any(n.kind == "track" and n.item.locked for n in g)]
+            current = net
+        part = next((g for g in groups if len(g) == 1 and g[0].item is pad), None)
+        if not part or not targets:
+            continue
+        gap = min(pad.geom.distance(n.copper) for g in targets for n in g)
+        win = _window(_anchors(part, 0), targets, max(max(ESCAPE_MARGINS), gap / 2))
+        widths = _feeder_widths(pad.geom, widths_of(sp, net))
+        got = _try(gr, sp, net, part, targets, win, widths)
+        stats["attempts"].append(dict(net=net, pad=pad.owner, gap_mm=gap, joined=got is not None,
+                                      target="pour" if net in fp else "breakout",
+                                      widths_mm=sorted({it.width for it in got[1] if it.kind == "track"}) if got else []))
+        if got is not None:
+            current = None
+            rep["nets"][net][0] += 1
+            rep["nets"][net][1] -= 1
+            rep["escaped"] += 1
+            rep["failed"] -= 1
+
+
 def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=None, margins=ESCAPE_MARGINS,
                   balls=True, escape_opts=None):
     """Join every pad of a plane net (a net with zone fill) that the fill does not reach to
@@ -692,8 +881,9 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
     plane next to it); with `balls`, the ball grids' escape plans first (escape.run: dog-bones
     and escapes, `escape_opts`).
     `board` is the unrouted input with its project files beside it, `fills` its refilled
-    zones (pcbnew_io.zone_fills). Searches stay within `margins` of the pad (no rip-up;
-    what does not fit is left to the router). The new copper is written unlocked to `out`
+    zones (pcbnew_io.zone_fills). Short searches stay within `margins` of the pad.
+    Optional stage_feeders then tries longer joins without rip-up.
+    The new copper is written unlocked to `out`
     (the router may move or rip it). Returns {escaped, failed, nets: {net: [escaped,
     failed]}, added, escape (escape.run's report), dog_bones: (vias laid, balls planned)}."""
     import time
@@ -719,6 +909,11 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
     from . import constraints as CN
     if fp and CN.setting_env("escape_ground_vias", board, escape_opts):
         rep["ground_vias"] = ground_vias(sp, b, plan, fp, log=log)
+    pending, stage_nets = [], set()
+    if (escape_opts or {}).get("stage_feeders"):
+        from .hotloop import STAGE_PREFIX, hard_zone
+        stage_nets = {z["net"] for z in fills or [] if z.get("net") and
+                      (z.get("name") or "").startswith(STAGE_PREFIX) and hard_zone(z["name"])}
     for net in sorted(fp):
         if passed(deadline):
             break
@@ -742,15 +937,24 @@ def plane_escapes(board, info, plan, fills, out, sev=None, log=print, deadline=N
             for m in margins:
                 x0, y0, x1, y1 = _bounds(src)
                 win = box(x0 - m, y0 - m, x1 + m, y1 + m)
-                got = _try(gr, sp, net, src, planes, win, widths)
+                got = _try(gr, sp, net, p, planes, win, widths)
                 if got is not None:
                     break
             if got is None:
                 st[1] += 1
                 rep["failed"] += 1
+                if net in stage_nets and len(p) == 1:
+                    pending.append((net, p[0].item))
                 continue
             st[0] += 1
             rep["escaped"] += 1
+    if stage_nets:
+        for net, pad in _stage_branches(sp, fp, stage_nets, deadline):
+            rep["nets"][net] = [0, 1]
+            rep["failed"] += 1
+            pending.append((net, pad))
+    if pending:
+        _stage_feeders(gr, sp, fp, pending, rep, deadline)
     # unlocked: ordinary copper the router may move or rip where a signal needs the room (locked,
     # one escape on fm4dd i2c24io took a channel: 5 -> 10 open)
     # arm E's ground vias and their pad-to-via tracks are written locked: a reserved site, fixed

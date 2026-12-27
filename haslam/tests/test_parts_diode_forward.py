@@ -153,6 +153,22 @@ def test_an_assumed_efficiency_caps_no_recorded_loss():
     assert _buck_heat(.55, 1.2, r_on | edges, **wild)["U1"] == pytest.approx(.3 * .1 + edge)
 
 
+def test_the_cap_holds_only_the_leg_whose_resistance_is_assumed():
+    """A synchronous buck with two external FETs: Q1 with a recorded on-resistance, Q2 with a class guess."""
+    pl, bd, _ = _plan()
+    cell = dict(pl.feeds["5V"]["cell"], rect=None, high="Q1", low="Q2")
+    pl.volts, pl.feeds, bd.circuit = {"VIN": 12., "5V": 1.2}, {"5V": dict(kind="cell", cell=cell, ref="U1")}, NS(elems=[])
+    cv = {"cell:c": dict(I_A=2., D=.25, V_V=12., t_i_s=5e-9, C_sw_F=2e-10, f_sw_Hz=5e5)}
+    q1, q2 = ("heat:Q1", "R_on_ohm"), ("heat:Q2", "R_on_ohm")
+    edge = (12. * 2. * 5e-9 + 2e-10 * 144) * 5e5
+    cap, rows = (1 / DC.ETA[0] - 1) * 1.2 * 2., []
+    known = {q1} | {("cell:c", k) for k in ("V_V", "t_i_s", "C_sw_F", "f_sw_Hz")}
+    got = H.part_heat(bd, pl, cv, {q1: .1, q2: 5.}, {}, recorded=known, evidence=rows)
+    assert (got["Q1"], got["Q2"]) == pytest.approx((4 * .1 * .25 + edge, cap)) and rows[0]["scale"] == pytest.approx(cap / (4 * 5. * .75))
+    cv["cell:c"]["R_on_ohm"] = .2                                                             # the cell's own value comes before the part's
+    assert H.part_heat(bd, pl, cv, {q1: .1, q2: 5.}, {}, recorded=known - {q1} | {("cell:c", "R_on_ohm")})["Q1"] == pytest.approx(4 * .2 * .25 + edge)
+
+
 def test_the_heat_band_tells_the_cap_which_inputs_are_recorded(tmp_path, monkeypatch):
     import hotloop_fixtures as F
     from haslam.excite import evaluate as E

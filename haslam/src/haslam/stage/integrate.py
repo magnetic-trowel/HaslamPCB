@@ -44,6 +44,7 @@ from __future__ import annotations
 import json
 import math
 import shutil
+import tempfile
 from pathlib import Path
 
 SOFT_SUFFIX = ":spread"
@@ -99,6 +100,10 @@ def variant_vector(module):
     if stage is None:
         stage = watts_of(module)
     out = {"W.stage": None if stage is None else float(stage)}
+    if module.get("source",{}).get("engine")=="M19m":
+        out["trace_mm"] = sum(math.dist(t["a"],t["b"]) for t in module["tracks"])
+        out["via_count"] = len(module["vias"])
+        out.update({k:v for k,v in module.get("screen",{}).items() if v is not None})
     for k, u in sorted((j.get("limit_u") or {}).items()):
         out[f"u.{k}"] = None if u is None else float(u)
     return out
@@ -122,6 +127,10 @@ def menus(modules):
     for vs in out.values():
         w = {id(m): variant_vector(m)["W.stage"] for _, m in vs}
         vs.sort(key=lambda fm: (w[id(fm[1])] is None, w[id(fm[1])] or 0.0))
+        if all(variant_vector(m).get("trapped_ports") is not None for _,m in vs):
+            if all(variant_vector(m).get("unlaunched_ports") is not None for _,m in vs):
+                vs.sort(key=lambda fm: variant_vector(fm[1])["unlaunched_ports"])
+            vs.sort(key=lambda fm: variant_vector(fm[1])["trapped_ports"])
     return out
 
 
@@ -179,17 +188,20 @@ def fixed_copper(board, exclude=()):
     """Copper that placement does not move: the board's copper graphics (a task input's drawn pours by their net;
     artwork, marks and texts under the net "") and its locked tracks and vias (uuids in `exclude` left out: a held
     module's own). [(net, layer, geometry)]."""
-    from shapely.geometry import LineString, Point
+    from shapely.geometry import Point
+    from .spread import centerline
     cu = list(board.stackup.copper) if board.stackup and board.stackup.copper else ["F.Cu", "B.Cu"]
     out = [(n, l, g) for n, per in (getattr(board, "copper", None) or {}).items() for l, polys in per.items()
            for g in polys]
     out += [("", l, g) for l, polys in (getattr(board, "netless", None) or {}).items() for g in polys]
     for t in board.tracks:
         if t.locked and t.uuid not in exclude:
-            out.append((t.net, t.layer, LineString([t.start, t.end]).buffer(t.width / 2)))
+            out.append((t.net, t.layer, centerline(t).buffer(t.width / 2)))
     for v in board.vias:
         if v.locked and v.uuid not in exclude:
-            out += [(v.net, l, Point(v.x, v.y).buffer(v.size / 2)) for l in cu]
+            ends = [cu.index(l) for l in getattr(v, "layers", ()) if l in cu]
+            span = cu[min(ends):max(ends)+1] if len(ends) >= 2 else cu
+            out += [(v.net, l, Point(v.x, v.y).buffer(v.size / 2)) for l in span]
     return out
 
 
@@ -224,14 +236,182 @@ def _extent(board, f):
     return c[key]
 
 
-def conflicts(board, plan, exclude=()):
+def _custom_reach(board):
+    """Broad phase only. A distant pair rule never becomes a global clearance."""
+    from haslam.route.legal_via import BoardVias
+    cache = _board_cache(board)
+    if "pair_reach" not in cache:
+        rb = BoardVias.of(board).rb
+        cache["pair_reach"] = max((c.min or 0. for r in rb.rules if not r.implicit
+                                   for c in r.constraints if c.type == "clearance"), default=0.)
+    return cache["pair_reach"]
+
+
+def pair_gap(board, net, other, layer, kind="track", other_kind="track"):
+    """Minimum copper gap proven for this pair independent of its XY pose.
+
+    A rule conditional on a specific region cannot reject all translations.
+    KiCad must still verify the routed geometry, pad overrides and drill gaps.
+    """
+    from haslam.route import constraints as C, rules as R
+    from haslam.route.legal_via import BoardVias
+    if net and net == other:
+        return 0.
+    cache = _board_cache(board).setdefault("pair_gaps", {})
+    key = net, other, layer, kind, other_kind
+    if key not in cache:
+        lv = BoardVias.of(board)
+        def item(n, k):
+            if k == "pad":
+                return C.pad_item(lv.info, dict(net=n, layers=[layer]))
+            return C.net_item(lv.info, n, k, layer)
+        a, b = item(net, kind), item(other, other_kind)
+        limits = []
+        for geometric in (False, True):
+            hit = R.evaluate(lv.rb, "clearance", a, b, layer, geometric=geometric)
+            limits.append(0. if str(hit.severity).lower() in R.NON_ERROR else hit.min or 0.)
+        ignored = (getattr(lv.rb, "ignored", None) or {}).get("clearance")
+        cache[key] = min(limits) if ignored is None else min(*limits, ignored)
+    return cache[key]
+
+
+def _rigid_pads(board, plan, cu):
+    """Layer-specific pad stacks with the owning footprint identity."""
+    from haslam.board.transform import place_geom
+    from haslam.place.legalize import pad_shape
+    from .copper import net_clearance
+    for f in board.footprints:
+        if f.uuid in plan["moves"]:
+            pose = plan["moves"][f.uuid]
+            for p in f.pads:
+                gap = net_clearance(board, p.net, getattr(p, "clearance", 0.))
+                for l in _poly_layers(p, cu):
+                    yield f.uuid, p.net, l, gap, "pad", place_geom(pad_shape(p, l), *pose)
+
+
+def _rigid_shapes(board, plan, cu):
+    """The copper a refill cannot reshape. Use the padstack on each actual layer."""
+    from shapely.geometry import LineString, Point
+    from .copper import net_clearance
+    for _, *row in _rigid_pads(board, plan, cu):
+        yield tuple(row)
+    for t in plan.get("tracks", ()):
+        yield (t["net"], t["layer"], net_clearance(board, t["net"]), "track",
+               LineString([t["a"], t["b"]]).buffer(t["width"]/2))
+    for v in plan["vias"]:
+        g = Point(v["x"], v["y"]).buffer(v["size"]/2)
+        for l in cu:
+            yield v["net"], l, net_clearance(board, v["net"]), "via", g
+
+
+def pad_clearance_failures(board, moves):
+    """Check distinct parts before routing. Within-part net ties remain KiCad's decision."""
+    from shapely import STRtree
+    from .resources import copper_layers
+    layers = {}
+    custom = _custom_reach(board)
+    for uid, net, layer, gap, _, shape in _rigid_pads(board, {"moves":moves}, copper_layers(board)):
+        layers.setdefault(layer, []).append((uid,net,gap,shape))
+    for layer, rows in layers.items():
+        tree = STRtree([r[3] for r in rows])
+        reach = max(custom, max(r[2] for r in rows))
+        for i,(uid,net,gap,shape) in enumerate(rows):
+            for j in tree.query(shape,predicate="dwithin",distance=reach):
+                owner,other,clearance,geom=rows[j]
+                if j<=i or owner==uid or (net and net==other):
+                    continue
+                limit=max(gap,clearance)
+                if custom:
+                    limit=max(limit,pair_gap(board,net,other,layer,"pad","pad"))
+                distance=shape.distance(geom)
+                if distance==0 or distance<limit-1e-9:
+                    yield dict(layer=layer,nets=[net,other],distance_mm=distance,required_mm=limit)
+
+
+def internal_conflicts(board, plan):
+    """Clearance failures unchanged by a rigid translation or rotation.
+
+    Ignore pours (refillable) and pad pairs within a single footprint.
+    Check every routed conductor against auxiliary lands
+    too, even when their nets are absent from the converter port map.
+    """
+    from shapely import STRtree
+    from .resources import copper_layers
+    cu = copper_layers(board)
+    custom = _custom_reach(board)
+    grouped = {}
+    for net, layer, gap, kind, shape in _rigid_shapes(board, plan, cu):
+        grouped.setdefault(layer, []).append((net, gap, kind, shape))
+    why = set()
+    for failure in pad_clearance_failures(board,plan["moves"]):
+        why.add(f"fixed copper internal pads {failure['nets']} on {failure['layer']}: "
+                f"gap {failure['distance_mm']:.6g} mm, required {failure['required_mm']:.6g} mm")
+    for layer, rows in grouped.items():
+        tree = STRtree([r[3] for r in rows])
+        reach = max(custom, max(r[1] for r in rows))
+        for i, (net, gap, kind, shape) in enumerate(rows):
+            if kind == "pad":
+                continue
+            for j in tree.query(shape, predicate="dwithin", distance=reach):
+                other, clr, other_kind, g = rows[j]
+                if (j <= i and other_kind != "pad") or (net and net == other):
+                    continue
+                limit = max(gap, clr)
+                if custom:
+                    limit = max(limit, pair_gap(board, net, other, layer, kind, other_kind))
+                d = shape.distance(g)
+                if d == 0 or d < limit - 1e-9:
+                    why.add(f"fixed copper internal {net} {kind} to {other} {other_kind} on {layer}: "
+                            f"gap {d:.6g} mm, required {limit:.6g} mm")
+    return sorted(why)
+
+
+class _Obstacles:
+    """Layer index of host pads and fixed conductors. Preserve same-net access."""
+    def __init__(self, board, cu, outside, exclude):
+        from shapely import STRtree
+        from .copper import net_clearance
+        from haslam.route.critical_recheck import pad_poly
+        self.board = board
+        self.custom = _custom_reach(board)
+        items = {l: [] for l in cu}
+        for n, l, g in fixed_copper(board, exclude):
+            if l in items:
+                items[l].append((n, g, net_clearance(board, n), None))
+        for f in outside:
+            for p, g in _pad_polys(board, f):
+                gap = net_clearance(board, p.net, getattr(p, "clearance", 0.))
+                for l in _poly_layers(p, cu):
+                    shape = pad_poly(f, p, l) if getattr(p, "layer_shapes", None) else g
+                    items[l].append((p.net, shape, gap, f"{f.ref}.{p.number}"))
+        self.layers = {l: (rows, STRtree([r[1] for r in rows]), max(r[2] for r in rows))
+                       for l, rows in items.items() if rows}
+
+    def conflicts(self, shapes, transform=lambda g:g):
+        for net, layer, gap, kind, shape in shapes:
+            if layer not in self.layers:
+                continue
+            rows, tree, reach = self.layers[layer]
+            g = transform(shape)
+            for idx in tree.query(g, predicate="dwithin", distance=max(gap, reach, self.custom)):
+                n, other, clr, label = rows[idx]
+                if n and n == net:
+                    continue
+                limit = max(gap, clr)
+                if self.custom:
+                    limit = max(limit, pair_gap(self.board, net, n, layer, kind, "pad" if label else "track"))
+                if g.intersects(other) or g.distance(other) < limit - 1e-9:
+                    yield (f"{label} on held copper" if label is not None
+                           else f"fixed copper of {n} on a held {net} {kind}")
+
+
+def conflicts(board, plan, exclude=(), *, _pose=None):
     """Why a module plan (haslam.module.plan) cannot be held on `board` as placed: other parts' courtyards over the held
     parts' courtyards at their module poses (same side), other parts' pads on the module's copper (same layer), or
     fixed copper (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a held pad or
-    via."""
-    from shapely.geometry import Point, Polygon
+    via or trace."""
+    from shapely.geometry import Polygon
     from haslam.board import transform as T
-    from haslam.route.critical_recheck import pad_poly
     cu = list(board.stackup.copper) if board.stackup and board.stackup.copper else ["F.Cu", "B.Cu"]
     held = {u for u in plan["moves"]}
     held_cy = []
@@ -239,30 +419,20 @@ def conflicts(board, plan, exclude=()):
         if f.uuid not in held:
             continue
         x0, y0, r0, s0 = plan["moves"][f.uuid]
-        for c in getattr(f, "courtyard", None) or []:
+        for c in getattr(f, "courtyard", None) or getattr(f,"body",None) or []:
             for piece in getattr(c, "geoms", [c]):
                 held_cy.append((s0, Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords])))
     zones = [(z["layer"], Polygon(z["outline"], z.get("holes") or []).buffer(0)) for z in plan["zones"]]
-    why = []
-    from haslam.stage.resources import clearance
-    # fixed copper (zone fills keep their clearance from it; held vias and pads do not move off it)
-    pads = []
-    for f in board.footprints:
-        if f.uuid in held:
-            x0, y0, r0, s0 = plan["moves"][f.uuid]
-            for q in f.pads:
-                if q.net:
-                    pads.append((q.net, _poly_layers(q, cu), Point(*T.to_board(q.lx, q.ly, x0, y0, r0, s0)).buffer(
-                        max(q.size) / 2)))
-    for n, l, g in fixed_copper(board, exclude):
-        for pn, pl, pg in pads:
-            if pn != n and l in pl and pg.distance(g) < clearance(board, n):
-                why.append(f"fixed copper of {n} on a held {pn} pad")
-                break
-        for v in plan["vias"]:
-            if v["net"] != n and Point(v["x"], v["y"]).distance(g) < v.get("size", 0.6) / 2 + clearance(board, n):
-                why.append(f"fixed copper of {n} on a held {v['net']} via")
-                break
+    if _pose is None:
+        outside = [f for f in board.footprints if f.uuid not in held]
+        obstacles = _Obstacles(board, cu, outside, exclude)
+        why = internal_conflicts(board, plan)
+    else:
+        # The relative geometry and thus internal gaps were checked once
+        # in StagePose. Only the parts that cannot move bind a candidate.
+        outside, obstacles = _pose._outside, _pose._obstacles
+        why = []
+    why.extend(sorted(set(obstacles.conflicts(_rigid_shapes(board, plan, cu)))))
     bc = _board_cache(board)
     if "inside" not in bc:
         ins = board_inside(board)
@@ -277,9 +447,7 @@ def conflicts(board, plan, exclude=()):
     zb = [(l, g, g.bounds) for l, g in zones if not g.is_empty]
     hb = [(s0, g, g.bounds) for s0, g in held_cy]
     over = lambda a, b: a[0] <= b[2] and b[0] <= a[2] and a[1] <= b[3] and b[1] <= a[3]
-    for f in board.footprints:
-        if f.uuid in held:
-            continue
+    for f in outside:
         cy = _extent(board, f)
         for s0, g, gb in hb:
             if s0 == f.side and any(over(c.bounds, gb) and c.intersection(g).area > 1e-3 for c in cy):
@@ -320,7 +488,7 @@ def _held_geometry(board, plan_, parts_only=False):
         if f.uuid not in plan_["moves"]:
             continue
         x0, y0, r0, s0 = plan_["moves"][f.uuid]
-        for c in getattr(f, "courtyard", None) or []:
+        for c in getattr(f, "courtyard", None) or getattr(f,"body",None) or []:
             for piece in getattr(c, "geoms", [c]):
                 geo.append(Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords]))
     zones = [Polygon(z["outline"], z.get("holes") or []).buffer(0) for z in plan_["zones"]]
@@ -394,6 +562,7 @@ class StagePose:
         from haslam.stage.resources import Demand, clearance, copper_layers
         self.board, self.module, self.exclude = board, module, set(exclude)
         self._legal = {}
+        self._feed_cache = {}
         self._floor = {}
         self.fails = {}
         self.anchor = (module.get("anchor") or {}).get("ref")
@@ -406,6 +575,10 @@ class StagePose:
         p0 = plan(board, module, self.anchor)
         if p0["unmatched"]:
             self.why = f"{len(p0['unmatched'])} slot(s) unmatched"
+            return
+        internal = internal_conflicts(board, p0)
+        if internal:
+            self.why = internal[0]
             return
         self.placed = (a.x, a.y, a.rot)
         held = self.held = set(p0["moves"])
@@ -428,7 +601,7 @@ class StagePose:
                 continue
             x0, y0, r0, s0 = p0["moves"][f.uuid]
             n_cy = 0
-            for c in getattr(f, "courtyard", None) or []:
+            for c in getattr(f, "courtyard", None) or getattr(f,"body",None) or []:
                 for piece in getattr(c, "geoms", [c]):
                     cy.setdefault(s0, []).append(Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords]))
                     n_cy += 1
@@ -457,8 +630,19 @@ class StagePose:
                     terms.setdefault(net, []).append((sum(p[0] for p, _a in ps) / len(ps),
                                                       sum(p[1] for p, _a in ps) / len(ps), amp))
         zones, nets = {}, set()
+        # A small solid zone cutting through a thermal land can strand the
+        # host's spokes. Compute the invariant intersections once per variant.
+        # Test the remaining fragment against the real host at each pose.
+        thermal, solid = {}, {}
+        for host in board.zones:
+            if host.connect == "thermal" and host.outline is not None and host.net:
+                for layer in host.layers:
+                    thermal.setdefault((host.net, layer), []).append(host.outline)
         for z in p0["zones"]:
             g = Polygon(z["outline"], z.get("holes") or []).buffer(0)
+            key = z["net"], z["layer"]
+            if z.get("connect") == "solid" and key in thermal:
+                solid.setdefault(key, []).append(g)
             nets.add(z["net"])
             zones.setdefault(z["layer"], []).append(g)
             if z["layer"] in taken:
@@ -470,9 +654,20 @@ class StagePose:
             c = max(clearance(board, v["net"]), v["drill"] / 2 + hole_clr - v["size"] / 2)
             for l in cu:
                 taken[l].append(Point(v["x"], v["y"]).buffer(v["size"] / 2 + c))
+        # Courtyards alone miss asymmetric shoulders and remote barrels.
+        # Pours may be clipped to the board, locked routes may not.
+        from shapely.geometry import LineString
+        routes = [g for gs in vias.values() for g in gs]
+        for t in p0.get("tracks",()):
+            net, layer = t["net"], t["layer"]
+            g = LineString([t["a"],t["b"]]).buffer(t["width"]/2)
+            routes.append(g)
+            pads.setdefault((net,layer),[]).append(g)
+            if layer in taken:
+                taken[layer].append(g.buffer(clearance(board,net)))
         # the stage in the anchor's frame
         self.cy = {s_: loc(uni(gs)) for s_, gs in cy.items()}
-        self.cy_all = loc(uni([g for gs in cy.values() for g in gs]))
+        self.cy_all = loc(uni([g for gs in cy.values() for g in gs]+routes))
         self.zones = {l: loc(uni(gs)) for l, gs in zones.items()}
         self.body = uni([self.cy_all] + list(self.zones.values()))
         self.pads = {k: loc(uni(gs)) for k, gs in pads.items()}
@@ -486,6 +681,11 @@ class StagePose:
         fixed_fps = [f for f in board.footprints if (f.locked or f.uuid in self.immovable) and f.uuid not in held]
         icy, ipad = {}, {}
         for f in fixed_fps:
+            if self.inside is not None and f.pads and module.get("source",{}).get("engine")=="M19m":
+                from .mechanics import access
+                corridor = access(f,self.inside.bounds)
+                if corridor is not None:
+                    icy.setdefault(f.side, []).append(corridor)
             for c in T.courtyard(f, which="extent") or []:
                 icy.setdefault(f.side, []).append(c)
             for q in f.pads:
@@ -495,12 +695,19 @@ class StagePose:
         self._ipad_g = {l: uni(gs) for l, gs in ipad.items()}
         self._icy = {s_: prep(g) for s_, g in self._icy_g.items()}
         self._ipad = {l: prep(g) for l, g in self._ipad_g.items()}
-        fc = fixed_copper(board, self.exclude)
-        self._fixed = {}                      # (held net, layer) -> other nets' fixed copper, grown by its clearance
-        for (net, l) in list(self.pads) + [(n, l) for n in self.vias for l in cu]:
-            if (net, l) not in self._fixed:
-                gs = [g.buffer(clearance(board, n)) for n, fl, g in fc if fl == l and n != net]
-                self._fixed[(net, l)] = prep(uni(gs)) if gs else None
+        self._obstacles = _Obstacles(board, cu, fixed_fps, self.exclude)
+        self._outside = fixed_fps
+        groups = {}
+        solids = {key:uni(polys) for key,polys in solid.items()}
+        self.relief_fragments = []
+        for n, l, gap, kind, g in _rigid_shapes(board, p0, cu):
+            if kind == "pad" and (n, l) in solids:
+                poly = solids[n, l]
+                if g.intersects(poly) and not poly.covers(g) and g.intersection(poly).area:
+                    self.relief_fragments.append((loc(g.difference(poly)), thermal[n, l]))
+            if l in self._obstacles.layers:
+                groups.setdefault((n, l, gap, kind), []).append(g)
+        self._rigid = [(*key, loc(uni(gs))) for key, gs in groups.items()]
         self._cu = cu
         # the board's rule areas (KiCad drops a pour, refuses a via, a pad or a part inside one that keeps them out;
         # the synthesis cuts its copper at them too, haslam.stage.copper): a part's own areas move with it
@@ -545,8 +752,20 @@ class StagePose:
         from shapely import affinity
         return affinity.affine_transform(g, self.mat(*pose))
 
+    def _reserved(self, blocked):
+        """Share fixed host geometry, but judge a new neighbour independently."""
+        from copy import copy
+        from shapely.prepared import prep
+        view = copy(self)
+        view._blocked = prep(blocked) if blocked is not None and not blocked.is_empty else None
+        view._legal = {}
+        view.fails = {}
+        return view
+
     def legal(self, pose):
-        key = (round(pose[0], 4), round(pose[1], 4), pose[2] % 360.0)
+        if self.why:
+            return False
+        key = tuple(pose)
         if key not in self._legal:
             self._legal[key] = self._legal_at(pose)
         return self._legal[key]
@@ -584,14 +803,8 @@ class StagePose:
                 return no("a pad in a rule area that keeps pads out")
         if self._ko_via is not None and any(self._ko_via.intersects(tr(g)) for g in self.vias.values()):
             return no("a via in a rule area that keeps vias out")
-        for (net, l), g in self.pads.items():
-            o = self._fixed.get((net, l))
-            if o is not None and o.intersects(tr(g)):
-                return no("a pad on fixed copper")
-        for net, g in self.vias.items():
-            gg = tr(g)
-            if any(self._fixed.get((net, l)) is not None and self._fixed[(net, l)].intersects(gg) for l in self._cu):
-                return no("a via on fixed copper")
+        if next(self._obstacles.conflicts(self._rigid, tr), None):
+            return no("held copper conflicts with fixed host copper")
         return True
 
     def fail_counts(self):
@@ -600,11 +813,26 @@ class StagePose:
 
     def exact(self, pose):
         """conflicts() of the stage planned at `pose` that placing the other parts again cannot clear: [why]."""
+        # Only legal() reads the upstream reservation. The exact check
+        # compares the rigid transform against the fixed host.
+        cache = getattr(self, "_exact_cache", None)
+        if cache is None:
+            return self._exact_at(pose)
+        key = tuple(pose)
+        if key not in cache:
+            cache[key] = tuple(self._exact_at(pose))
+        return list(cache[key])
+
+    def _exact_at(self, pose):
+        if self.why:
+            return [self.why]
         from haslam.budget import charge
         from haslam.module import plan
         charge("stage_exact")
         p = plan(self.board, self.module, self.anchor, at=pose, inside=self.inside)
-        allw = conflicts(self.board, p, exclude=self.exclude)
+        if p.get("clipped_tracks") or p["vias_dropped"]:
+            return ["incomplete fixed routing"]
+        allw = conflicts(self.board, p, exclude=self.exclude, _pose=self)
         why = [w for w in allw if w == "a held part off the board" or w.startswith("fixed copper")]
         # conflicts() without `exclude` differs only in fixed copper, which _locked_conflict does not read
         stuck = _locked_conflict(self.board, p, self.immovable, why=allw)
@@ -614,6 +842,9 @@ class StagePose:
         """[(a, b, length mm, |I| A, class width mm, clearance mm)]: the edges of each power net's tree between the
         stage's terminals at `pose` and the fixed ends of its DC path, each with the current through it."""
         from haslam.physics import feeds as FE
+        key = tuple(pose)
+        if key in self._feed_cache:
+            return self._feed_cache[key]
         M = self.mat(*pose)
         out = []
         for net, (pts, amps, wc) in self.anchors.items():
@@ -622,6 +853,8 @@ class StagePose:
             for i, j, L, amp in FE.tree_edges(P, [t[2] for t in ts] + amps):
                 if L > 0 and amp and not (i < len(ts) and j < len(ts)):
                     out.append((P[i], P[j], L, amp, wc, self._clr[net]))
+        if len(self._feed_cache)<4096:
+            self._feed_cache[key] = out
         return out
 
     def feed(self, pose, mode="track"):
@@ -906,6 +1139,9 @@ def feed_width(mode, amp, length, w_class, pads=0.0):
     return need if mode == "need" else max(need, length + pads)
 
 
+WINDING_AXES = ("winding_rise_C", "winding_density_A_mm2")
+
+
 def non_dominated(cands, resolution=None):
     """The candidates no other dominates on their objective vectors (c["obj"]; haslam.stage.front.archive: only
     dominance prunes, on the point estimates: a difference within the judge's noise is still the better
@@ -913,6 +1149,14 @@ def non_dominated(cands, resolution=None):
     only for a caller that wants one)."""
     from haslam.stage import front as F
     pts = [c["obj"] for c in cands]
+    for axis in ("trapped_ports","unlaunched_ports", *WINDING_AXES):
+        if all(axis in p for p in pts) or all(axis not in p for p in pts):
+            continue
+        # Missing measurements are not zero blockages. Compare like coverage.
+        known = [c for c in cands if axis in c["obj"]]
+        other = [c for c in cands if axis not in c["obj"]]
+        live = {id(c) for group in (known, other) for c in non_dominated(group, resolution)}
+        return [c for c in cands if id(c) in live]
     return [cands[i] for i in F.archive(pts, resolution)]
 
 
@@ -931,6 +1175,40 @@ class OutOfTime(Exception):
     """The stage step reached its deadline (front's `stop`): the run delivers the default flow."""
 
 
+def _pose_deadline(stop):
+    if stop is not None and stop():
+        raise OutOfTime("the stage's pose search reached the run's deadline")
+
+
+def _pose_walk(rows, stop):
+    """Poll even when every translation is rejected. Budget polls themselves
+    cost counted work, so amortise them over batches of poses."""
+    if stop is None:
+        yield from rows
+        return
+    for i, row in enumerate(rows):
+        if i % 128 == 0:
+            _pose_deadline(stop)
+        yield row
+    _pose_deadline(stop)
+
+
+def bounded_poses(sp, stop=None):
+    """Reject translations provably outside the outline before constructing feed trees."""
+    if not isinstance(sp,StagePose) or sp.inside is None or sp.cy_all.is_empty:
+        yield from _pose_walk(sp.poses(), stop)
+        return
+    x,y,u,v=sp.inside.bounds
+    offsets={}
+    for q in _pose_walk(sp.poses(), stop):
+        i,j,turn=q[:3]
+        if turn not in offsets:
+            offsets[turn]=sp.at((0.,0.,turn),sp.cy_all).bounds
+        a,b,c,d=offsets[turn]
+        if i+a>=x-1e-7 and j+b>=y-1e-7 and i+c<=u+1e-7 and j+d<=v+1e-7:
+            yield q
+
+
 def pose_front(sp, modes=("track",), stop=None):
     """The legal poses of a StagePose no other of its poses beats on the pose's own objectives (feed loss and
     displaced routing), per feed mode: [dict(pose, moved_mm, feed_mode, feed_W, room_mm2, feed_area_mm2)].
@@ -938,14 +1216,15 @@ def pose_front(sp, modes=("track",), stop=None):
     feed loss before it, and the walk ends once a kept pose displaces nothing (no later pose can beat it on either).
     Only the poses kept are checked by conflicts() (StagePose.exact)."""
     out = []
+    poses = None
     for mode in modes:
-        # once per variant and feed mode, not per pose: in counted-work mode every check is charged (budget "poll"),
-        # and a per-pose check charged the walk ~0.1 s per thousand poses it did not do
-        if stop is not None and stop():
-            raise OutOfTime("the stage's pose search reached the run's deadline")
+        _pose_deadline(stop)
         best = math.inf
         from haslam.budget import charge
-        for feed, moved, pose in sorted((sp.feed(q[:3], mode), q[3], q[:3]) for q in sp.poses()):
+        if poses is None:
+            poses = list(bounded_poses(sp, stop))
+        ranked = sorted((sp.feed(q[:3], mode), q[3], q[:3]) for q in _pose_walk(poses, stop))
+        for feed, moved, pose in _pose_walk(ranked, stop):
             if best <= 0.0:
                 break
             charge("stage_pose")
@@ -963,7 +1242,8 @@ def pose_front(sp, modes=("track",), stop=None):
 
 
 def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=FEED_MODES, resolution=None,
-          blocked=None, log=print, stop=None):
+          blocked=None, log=print, stop=None, feed_atlas=None, keep_candidates=False, path_context=None,
+          _pose_cache=None):
     """The front of (variant, pose, feed copper) of each cell's stage on this board: {cell: dict(front, considered,
     variants)}.
 
@@ -1004,8 +1284,10 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
     (OutOfTime is raised)."""
     out = {}
     for cell, vs in menu.items():
+        screens = {}
         cands, vrows = [], []
         for (f, m), vv in zip(vs, cell_vectors([m for _, m in vs])):
+            _pose_deadline(stop)
             name = Path(f).name
             row = dict(module=name, role=(m.get("menu") or {}).get("role"),
                        port_class=(m.get("menu") or {}).get("port_class"), obj=vv, poses=0)
@@ -1013,12 +1295,58 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
             if name in ((banned or {}).get(cell) or ()):
                 row["why"] = "not held in an earlier try"
                 continue
-            sp = StagePose(board, m, immovable, feeds, exclude, blocked)
+            if _pose_cache is None:
+                sp = StagePose(board, m, immovable, feeds, exclude, blocked)
+            else:
+                if id(m) not in _pose_cache:
+                    base = StagePose(board, m, immovable, feeds, exclude)
+                    base._exact_cache = {}
+                    _pose_cache[id(m)] = base
+                sp = _pose_cache[id(m)]._reserved(blocked)
             if sp.why:
                 row["why"] = sp.why
                 continue
             area = sp.area()
-            pf = pose_front(sp, modes if sp.anchors else ("track",), stop=stop)
+            agreed = m.get("agreement")
+            if agreed is None and m.get("host_poses"):
+                pf = []
+                for raw in _pose_walk(m["host_poses"], stop):
+                    pose = tuple(raw)
+                    if sp.legal(pose) and not sp.exact(pose):
+                        for mode in (modes if sp.anchors else ("track",)):
+                            pf.append(dict(pose=pose,moved_mm=math.dist(pose[:2],sp.placed[:2]),
+                                           feed_mode=mode,feed_W=sp.feed(pose,mode),
+                                           room_mm2=sp.room(pose,mode),feed_area_mm2=sp.feed_area(pose,mode)))
+                if not pf:
+                    pf = pose_front(sp, modes if sp.anchors else ("track",), stop=stop)
+            elif agreed is None:
+                pf = pose_front(sp, modes if sp.anchors else ("track",), stop=stop)
+            else:
+                # A negotiated pose is relative to the board, not to the first
+                # placement. Recheck it against the other actual reservations.
+                pose = tuple(agreed["pose"])
+                pf = []
+                if sp.legal(pose) and not sp.exact(pose):
+                    pf.append(dict(pose=pose, moved_mm=math.dist(pose[:2], sp.placed[:2]),
+                                   feed_mode="track", feed_W=sp.feed(pose, "track"),
+                                   room_mm2=sp.room(pose, "track"), feed_area_mm2=sp.feed_area(pose, "track")))
+            if m.get("path_cell"):
+                from . import path_screen
+                if path_context is None:
+                    path_context = path_screen.Context(board, feeds)
+                probe = screens[sp] = path_context.screen(sp, m["path_cell"])
+                row["current_path"] = probe.evidence
+                if agreed is None and probe.terms:
+                    known = {tuple(q["pose"]) for q in pf}
+                    for raw in _pose_walk(m.get("current_path_poses", ()), stop):
+                        pose = tuple(raw)
+                        if pose in known or not sp.legal(pose) or sp.exact(pose):
+                            continue
+                        known.add(pose)
+                        for mode in (modes if sp.anchors else ("track",)):
+                            pf.append(dict(pose=pose, moved_mm=math.dist(pose[:2], sp.placed[:2]),
+                                           feed_mode=mode, feed_W=sp.feed(pose, mode),
+                                           room_mm2=sp.room(pose, mode), feed_area_mm2=sp.feed_area(pose, mode)))
             row["poses"] = len(pf)
             if not pf:
                 fc = sp.fail_counts()
@@ -1035,11 +1363,43 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
                 cands.append(dict(cell=cell, module=name, path=str(f), port_class=row["port_class"],
                                   pose=[round(q["pose"][0], 4), round(q["pose"][1], 4), q["pose"][2]],
                                   moved_mm=round(q["moved_mm"], 2), feed_mode=q["feed_mode"], obj=obj, _sp=sp, _m=m))
+        relief_risk(cands)
+        path_axes = path_screen.annotate(cands, screens) if screens else []
+        spatial = feed_atlas.annotate(cands) if feed_atlas is not None else None
         fr = non_dominated(cands, resolution)
         out[cell] = dict(front=fr, considered=len(cands), variants=vrows)
+        if screens:
+            out[cell]["current_path_axes"] = path_axes
+        if keep_candidates:
+            out[cell]["candidates"] = cands
+        if spatial is not None:
+            out[cell]["spatial"] = spatial
         log(f"stage {cell}: {len(fr)} non-dominated of {len(cands)} (variant, pose, feed) candidates from "
             f"{sum(1 for r in vrows if r['poses'])} of {len(vrows)} variants")
     return out
+
+
+def relief_risk(cands):
+    """Keep a spoke-risk alternative on the front before expensive KiCad holds.
+
+    Break exact pick ties only. No conversion into watts and no geometric
+    rejection. KiCad refill remains authoritative for thermal connectivity.
+    """
+    cache = {}
+    for c in cands:
+        sp, pose = c["_sp"], tuple(c["pose"])
+        key = id(sp), pose
+        if key not in cache:
+            count = 0
+            for fragment, hosts in getattr(sp, "relief_fragments", ()):
+                exposed = sp.at(pose, fragment)
+                if any(h.intersects(exposed) and h.intersection(exposed).area for h in hosts):
+                    count += 1
+            cache[key] = count
+    if any(cache.values()):
+        for c in cands:
+            c["obj"]["split_thermal_lands"] = cache[id(c["_sp"]), tuple(c["pose"])]
+        cands.sort(key=lambda c:c["obj"]["split_thermal_lands"])
 
 
 def shortlist(fr, k):
@@ -1065,20 +1425,18 @@ def shortlist(fr, k):
     return [fr[i] for i in take]
 
 
-PICK_AXES = ("W",)       # what the pick decides on today: watts (stage + feed). See pick.
+PICK_AXES = ("W",)       # Base choice before specialist evidence. See pick.
 
 
-def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
+def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES, *, retry_counts=None):
     """The choice on a front, as a step of its own: (index, report).
 
-    Today the pick decides on watts alone (axes = PICK_AXES: W = W.stage + W.feed, the stage's judged watts and
-    the feed loss at the pose): the candidate of least watts. Every limit's u, the copper area and the displaced
-    routing are carried on each candidate and reported with the front, but they are not pick axes: the price of
-    area and displaced routing is not measured yet (and with them as axes the pick gave up 18-79 mW of feed loss
-    for area on one smoke board), and no variant-level limit differed enough to be decided on a board not yet
-    routed. So the pick is no more than "least stage + feed watts among the legal candidates"; the report shows
-    what that leaves on the table (each limit over its bound, the neighbours' trades). axes=None: every objective,
-    the full reference-point choice described next.
+    The default starts with stage plus feed watts. Screened switching menus also
+    compare loop length, exposure, switch area and shared evidence for path,
+    ripple and winding stress. Winding predictions use rated DC on unfilled
+    tracks and pads. They guide placement while final checks use actual refill.
+    Explicit axes override these preferences. axes=None uses every comparable
+    objective in the reference-point choice described next.
 
     haslam.stage.front.pick in its pick space
     (front.pick_space: the watt terms as one axis W, here W.stage + W.feed; each limit apart; area; displaced): the
@@ -1099,29 +1457,68 @@ def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
         return None, dict(why="empty front")
     # a term no candidate was judged on is no reason to choose among them (watts are then the feed's alone)
     named = {k for c in fr for k, v in c["obj"].items() if v is not None}
+    # Missing projections cannot be treated as zero in neighbour deltas,
+    # the knee or an explicit choice. The full front retains the evidence.
+    partial = [k for k in WINDING_AXES if k in named and any(c["obj"].get(k) is None for c in fr)]
+    named.difference_update(partial)
     pts = [F.pick_space({k: v for k, v in c["obj"].items() if k in named}) for c in fr]
     d = None
     if disagreement:        # its numbers only (a record may carry notes beside them)
         d = F.pick_space({k: float(v) for k, v in disagreement.items()
                           if not k.startswith("_") and isinstance(v, (int, float)) and not isinstance(v, bool)})
     all_keys = F.keys_of(pts + ([d] if d else []))
+    # For screened specialist menus include pin-loop and near-field risk in
+    # the default choice as well as nondominance. Explicit axes still win.
+    risk = axes is PICK_AXES and all("exposure" in p for p in pts)
+    if risk:
+        axes=(*axes,"loop_mm","exposure","switch_mm2")
+        axes += tuple(k for k in ("path_dc_A2mm", "ripple_mm", *WINDING_AXES) if all(k in p for p in pts))
     keys = [k for k in all_keys if axes is None or k in axes] or all_keys
     asp, outside = F.limit_aspirations(pts, all_keys)
     asp = {k: v for k, v in asp.items() if k in keys}
     asp.update({k: v for k, v in (aspirations or {}).items() if k in keys})
-    i, det = F.pick(pts, asp, keys, disagreement=d)
+    eligible = list(range(len(pts)))
+    if axes is PICK_AXES or risk:
+        if all(p.get("trapped_ports") is not None for p in pts):
+            fewest = min(p["trapped_ports"] for p in pts)
+            eligible = [j for j,p in enumerate(pts) if p["trapped_ports"] == fewest]
+            if all(p.get("unlaunched_ports") is not None for p in pts):
+                pending=min(pts[j]["unlaunched_ports"] for j in eligible)
+                eligible=[j for j in eligible if pts[j]["unlaunched_ports"]==pending]
+    egress = eligible
+    if retry_counts is not None:
+        # Schedule distinct locations before revisiting an unsuccessful one.
+        # Keep the complete frontier and the user's objective axes intact.
+        fewest = min(retry_counts[j] for j in eligible)
+        eligible = [j for j in eligible if retry_counts[j] == fewest]
+    local, det = F.pick([pts[j] for j in eligible], asp, keys, disagreement=d)
+    i = eligible[local]
+    if det["nash"] is not None:
+        det["nash"] = eligible[det["nash"]]
     kn = F.knee(pts, all_keys)
-    rep = dict(rule=("least watts (stage + feed) among the legal candidates; limits, area and displaced routing are "
+    rep = dict(rule="reference point on measured specialist objectives listed in pick_axes" if risk else
+               ("least watts (stage + feed) among the legal candidates; limits, area and displaced routing are "
                      "reported per candidate, not decided on (the area price is not measured)") if axes is not None else
                ("reference point (augmented Chebyshev) in front.pick_space; limits on their bounds; watts, area "
                 "and displaced routing on " + det["scale"]), pick_axes=keys, reported_axes=[k for k in all_keys if k not in keys],
                **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, all_keys),
                no_candidate_inside=outside, unjudged=[q for q in range(len(pts)) if q not in F.judged(pts, keys)], interaction_axes=sorted(k for k in all_keys if interaction(k)),
                over_bound={k: v for k, v in pts[i].items() if k.startswith("u.") and v is not None and v > 1.0})
+    if partial:
+        rep["incomplete_winding_axes"] = partial
     live = [k for k in keys if k in det["span"]]
     val = lambda p: (lambda s_: (max(s_) + F.RHO * sum(s_)) if s_ else 0.0)(
         [(F._v(p, k) - det["aspiration"][k]) / det["span"][k] for k in live])
-    order = sorted(range(len(pts)), key=lambda q: val(pts[q]))
+    if len(eligible) < len(egress):
+        rep["pose_retry"] = dict(failures=retry_counts[i], eligible=eligible)
+        rep["rule"] = "fewest prior failed holds at this pose, then " + rep["rule"]
+    if len(egress) < len(pts):
+        rep["pin_egress"] = dict(minimum=pts[i]["trapped_ports"], eligible=egress)
+        if all(p.get("unlaunched_ports") is not None for p in pts):
+            rep["pin_egress"]["unlaunched_ports"]=pts[i]["unlaunched_ports"]
+            rep["rule"]="fewest remaining via escapes, then "+rep["rule"]
+        rep["rule"] = "fewest trapped signal pins, then " + rep["rule"]
+    order = sorted(eligible, key=lambda q: val(pts[q]))
     if len(order) > 1:
         ru = order[1] if order[0] == i else order[0]
         rep["runner_up"] = dict(index=ru, p_pick_holds=F.p_pick_holds(pts, i, [pts[ru]], det["aspiration"], keys,
@@ -1261,10 +1658,19 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
     of the parts placement will not move (the placer's pinned and anchored parts, beside the locked ones): a stage
     on one of them is not held. Returns {held: [{cell, anchor, zones, vias, locked, conflicts}], skipped: [{cell,
     why}]}."""
+    # Each temporary board needs the same-stem project and custom rules.
+    # Use a private directory so a previous or user-owned .holdN file
+    # cannot supply stale rules or be overwritten as modules accumulate.
+    with tempfile.TemporaryDirectory(prefix="haslam-hold-", dir=Path(dst).parent) as folder:
+        return _hold_staged(src, dst, modules, log, overlap_ok, immovable, poses, Path(folder))
+
+
+def _hold_staged(src, dst, modules, log, overlap_ok, immovable, poses, folder):
     from haslam.board.kicad_file import load
     from haslam.module import apply, plan
-    cur = Path(dst).with_suffix(".hold0.kicad_pcb")
+    cur = folder / Path(dst).with_suffix(".hold0.kicad_pcb").name
     shutil.copy2(src, cur)
+    _with_project(src, cur)
     rep = dict(held=[], skipped=[])
     for k, (f, m) in enumerate(modules):
         cell = (m.get("source") or {}).get("cell")
@@ -1274,6 +1680,8 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         at = (poses or {}).get(cell)
         try:
             p = plan(b, m, anchor, at=at, inside=inside)
+            if p.get("clipped_tracks") or p["vias_dropped"]:
+                raise ValueError("incomplete fixed routing")
             why = conflicts(b, p)
         except ValueError as e:
             rep["skipped"].append(dict(cell=cell, why=str(e)))
@@ -1288,16 +1696,17 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
             continue
         fp_at = {f.uuid: (f.x, f.y) for f in b.footprints}
         snap = max((math.dist(fp_at[u], mv[:2]) for u, mv in p["moves"].items() if u in fp_at), default=0.0)
-        stuck = _locked_conflict(b, p, immovable)
+        stuck = _locked_conflict(b, p, immovable, why=why)
         if stuck or any(w == "a held part off the board" or w.startswith("fixed copper") for w in why):
             why = ([f"on a part placement will not move ({', '.join(stuck)})"] if stuck else []) + why
             rep["skipped"].append(dict(cell=cell, why=why[:8], snap_mm=round(snap, 2)))
             log(f"stage {cell}: not held ({'; '.join(w for w in why if w.startswith(('a held', 'fixed', 'on a part')))[:200]}; snap {snap:.1f} mm)")
             continue
-        nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
+        nxt = folder / Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb").name
         from haslam.route.critical_write import routing
         before = {x["uuid"] for x in routing(cur)}
         r = apply(str(cur), str(nxt), str(f), anchor, at=at, inside=inside)
+        _with_project(src, nxt)
         r["via_uuids"] = sorted(x["uuid"] for x in routing(nxt) if x["uuid"] not in before)
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
                                 conflicts=why[:8], snap_mm=round(snap, 2), moved_to=at, via_uuids=r["via_uuids"]))
@@ -1309,7 +1718,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         # it overlaps is an integrity fault (the fill would depend on uuid order), and the board's own zones must
         # stay as given. Only zones named haslam-pst: are changed.
         from haslam.stage.copper import _raise_zone_priorities
-        b = load(str(dst))
+        b = load(str(cur))
         own = lambda z: (z.name or "").startswith("haslam-pst:")
         base = max([int(z.priority or 0) for z in b.zones if not own(z)] or [-1]) + 1
         mine = [int(z.priority or 0) for z in b.zones if own(z)]
@@ -1509,10 +1918,31 @@ def legalize(board_path, modules, rep, workdir, log=print):
         _with_project(board_path, bare)
         ref = drc.run(str(bare), str(wd / f"{tag}.bare.drc.json"))
         st = _cell_struct(load(str(board_path)), cell)
+        if st is None or st.get("reason"):
+            reason = (st or {}).get("reason") or "no matching physical cell or converter"
+            shutil.copy2(bare, board_path)
+            verdict = dict(as_moved=dict(ok=False, error=reason))
+            rep.setdefault("skipped", []).append(dict(cell=cell, why=[reason], legal=verdict))
+            out[cell] = verdict
+            log(f"stage {cell}: {reason}; copper removed")
+            continue
         v = check(board_path, st, ref, out_json=str(wd / f"{tag}.held.drc.json"))
         verdict = dict(as_moved=dict(ok=v["ok"], new_errors=v["new_errors"], stage_nets_open=v["stage_nets_open"],
+                                     thermal_delta=v.get("thermal_delta"),
+                                     conflicts=v.get("errors",[]),opens=v.get("unconnected",[]),
                                      nets_more_open=v.get("unconnected_nets")))
-        if not v["ok"] and m and m.get("knobs"):
+        if (m and set(v["new_errors"]) == {"starved_thermal"} and not v.get("unconnected_nets")
+                and v.get("thermal_delta", {}).get("introduced")):
+            from .relief import connect_host, host_first
+            introduced = v["thermal_delta"]["introduced"]
+            trial = verdict["relief"] = connect_host(board_path, bare, m, introduced)
+            if trial["ok"]:
+                # This list owns both tracks and vias for strip_cell.
+                h.setdefault("via_uuids", []).extend(trial["tracks"])
+            else:
+                verdict["host_first"] = host_first(board_path, bare, cell, m, introduced)
+        accepted = v["ok"] or verdict.get("relief", {}).get("ok") or verdict.get("host_first", {}).get("ok")
+        if not accepted and m and m.get("knobs"):
             syn = wd / f"{tag}.synth.kicad_pcb"
             _with_project(board_path, syn)
             try:
@@ -1521,12 +1951,14 @@ def legalize(board_path, modules, rep, workdir, log=print):
                 strip_soft(syn, syn)
                 v2 = check(syn, st, ref, out_json=str(wd / f"{tag}.synth.drc.json"))
                 verdict["resynthesized"] = dict(ok=v2["ok"], new_errors=v2["new_errors"],
+                                                thermal_delta=v2.get("thermal_delta"),
+                                                conflicts=v2.get("errors",[]),opens=v2.get("unconnected",[]),
                                                 stage_nets_open=v2["stage_nets_open"], repairs=len((r or {}).get("repairs") or []))
                 if v2["ok"]:
                     shutil.copy2(syn, board_path)
             except Exception as e:  # noqa: BLE001 - reported; the stage is then not held
                 verdict["resynthesized"] = dict(ok=False, error=f"{type(e).__name__}: {e}")
-        ok = v["ok"] or (verdict.get("resynthesized") or {}).get("ok")
+        ok = accepted or (verdict.get("resynthesized") or {}).get("ok")
         if not ok:
             shutil.copy2(bare, board_path)
             rep.setdefault("skipped", []).append(dict(cell=cell, why=["not legal as moved, nor synthesized again"],
@@ -1537,7 +1969,9 @@ def legalize(board_path, modules, rep, workdir, log=print):
         else:
             h["legal"] = verdict
             keep.append(h)
-            log(f"stage {cell}: legal {'as moved' if v['ok'] else 'after synthesis at its pose'}")
+            method = ("as moved" if v["ok"] else "after adding thermal spokes" if verdict.get("relief", {}).get("ok")
+                      else "after host-first refill" if accepted else "after synthesis at its pose")
+            log(f"stage {cell}: legal {method}")
         out[cell] = verdict
     rep["held"] = keep
     return out
@@ -1611,7 +2045,7 @@ def _apart(board, zones):
     stage's own spreading copper comes first, the feed pours after it."""
     from shapely.geometry import Polygon
     from shapely.ops import unary_union
-    from haslam.stage.copper import net_clearance, zone_rings
+    from haslam.stage.copper import net_clearance
     groups = {}
     for net, layer, rings, name, prio, thick in zones:
         g = groups.setdefault((net, layer), dict(geoms=[], name=name, prio=prio, thick=thick))
@@ -1619,13 +2053,18 @@ def _apart(board, zones):
     out, done = [], []
     for (net, layer), g in groups.items():
         u = unary_union(g["geoms"])
-        others = [q.buffer(max(net_clearance(board, net), net_clearance(board, n))) for n, l, q in done
+        # The chords of a round buffer otherwise fall inside the required gap.
+        others = [q.buffer(max(net_clearance(board, net), net_clearance(board, n)) / math.cos(math.pi / 64),
+                           quad_segs=16) for n, l, q in done
                   if l == layer and n != net]
         if others:
             u = u.difference(unary_union(others))
         for poly in getattr(u, "geoms", [u]):
             if poly.geom_type == "Polygon" and not poly.buffer(-g["thick"] / 2).is_empty:
-                out.append((net, layer, zone_rings(poly), g["name"], g["prio"], g["thick"]))
+                # These holes can be whole competing pours. A clearance around
+                # tracks and pads alone cannot preserve their allocation.
+                rings = [list(poly.exterior.coords)] + [list(h.coords) for h in poly.interiors]
+                out.append((net, layer, rings, g["name"], g["prio"], g["thick"]))
                 done.append((net, layer, poly))
     return out
 
@@ -1650,21 +2089,28 @@ def add_soft(src, dst, modules, cells=None, extra=()):
         # and the held stage copper is raised above the soft zones where it is not already.
         own = lambda z: (z.name or "").startswith("haslam-pst:")
         base = max([int(z.priority or 0) for z in b.zones if not own(z)] or [-1]) + 1
-        held = [int(z.priority or 0) for z in b.zones if own(z)]
+        # A KiCad-verified thermal correction can leave a same-net held
+        # zone below the host. Preserve that order through soft spreading.
+        protected = {z.uuid for z in b.zones if own(z) and any(
+            not own(host) and host.net == z.net and host.priority > z.priority
+            and set(host.layers).intersection(z.layers) and host.outline.intersects(z.outline)
+            for host in b.zones)}
+        held = [int(z.priority or 0) for z in b.zones if own(z) and z.uuid not in protected]
         zones = [(n, l, r, name, base, t, new_uuid()) for n, l, r, name, _p, t in zones]
         if held and min(held) <= base:
-            _raise_zone_priorities(dst, name_prefix="haslam-pst:", by=base + 1 - min(held))
+            _raise_zone_priorities(dst, keep=protected, name_prefix="haslam-pst:", by=base + 1 - min(held))
         _append_zones(dst, zones)
     return len(zones)
 
 
-def feed_copper(board, modules, cells, feeds, modes=None):
+def feed_copper(board, modules, cells, feeds, modes=None, *, share_returns=False):
     """Soft feed pours for the held stages' power nets: (zones, report).
 
     The high-current feeds between a held stage and the source and loads carry most of a converter board's layout
     loss when the router lays them at the net class's width (smoke: 3 A through 65 mm of 0.2 mm track). Per held
     cell whose chosen feed mode (modes {cell: "need" | "full"}; "track": none) asks for copper, and per power net of
-    its DC path (ground left out: it has its pour): the width is the mode's (feed_width) for the largest current any
+    its DC path (share_returns includes the routed return and partitions contested space by path proximity):
+    the width is the mode's (feed_width) for the largest current any
     edge of the net's tree carries between the stage's terminals and the net's other current-carrying parts
     (haslam.physics.feeds.tree_edges), and the pour lies
 
@@ -1679,6 +2125,7 @@ def feed_copper(board, modules, cells, feeds, modes=None):
     stage's heat-spreading copper: written after routing (add_soft extra=), they yield to every part and every
     other net's copper. The router's own track stays: the pour is in parallel with it."""
     from shapely.geometry import LineString
+    from haslam.board.geom import track_line
     from shapely.ops import unary_union
     from haslam.circuit.names import GND_RE
     from haslam.physics import feeds as FE
@@ -1694,8 +2141,10 @@ def feed_copper(board, modules, cells, feeds, modes=None):
         for poly in getattr(g, "geoms", [g]):
             if poly.geom_type == "Polygon" and not poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
                 zones.append((net, layer, zone_rings(poly), name, 0, STAGE_ZONE_MIN_THICKNESS))
-    for _f, m in modules:
-        cell = cell_of(m)
+    # A routed host can identify already spread cells by their zone names.
+    # When no offers are supplied it still uses the same circuit recognizer.
+    owners = sorted(cells) if modules is None else [cell_of(m) for _f, m in modules]
+    for cell in owners:
         mode = (modes or {}).get(cell, "track")
         st = _cell_struct(board, cell) if cell in cells and mode != "track" else None
         if st is None:
@@ -1703,7 +2152,10 @@ def feed_copper(board, modules, cells, feeds, modes=None):
         info = stage_info(board, st)
         mem = {fp.ref for fp in info["fps"]}
         for net, ds in sorted(allp.items()):
-            if GND_RE.search(net.split("/")[-1] or net) or len(ds) < 2:
+            if len(ds) < 2:
+                continue
+            if (net == st.get("gnd") or GND_RE.search(net.split("/")[-1] or net)) and not (
+                    share_returns and net == st.get("gnd") and any(t.net == net for t in board.tracks)):
                 continue
             if not any(d[0] in mem for d in ds) or all(d[0] in mem for d in ds):
                 continue                        # not a net between this stage and the board
@@ -1721,7 +2173,7 @@ def feed_copper(board, modules, cells, feeds, modes=None):
             routed = {}
             for t in board.tracks:
                 if t.net == net:
-                    routed.setdefault(t.layer, []).append(LineString([t.start, t.end]).buffer(w_net / 2))
+                    routed.setdefault(t.layer, []).append(track_line(t).buffer(w_net / 2))
             for layer, gs in sorted(routed.items()):
                 put(net, layer, unary_union(gs), f"haslam-pst:{cell}:feed:{net}:{layer}{SOFT_SUFFIX}")
             for i, j, L, amp, w in edges:
@@ -1734,6 +2186,9 @@ def feed_copper(board, modules, cells, feeds, modes=None):
                                 layers=sorted(routed) or [info["layer"]],
                                 W_track=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * wc) * L,
                                 W_pour=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * (w_net if routed else w)) * L))
+    if share_returns and zones:
+        from .feed_partition import partition
+        zones = partition(board,zones)
     return zones, rep
 
 
@@ -1800,21 +2255,35 @@ def soft_price(board_path, modules, cells, workdir, log=print):
 # ---------------------------------------------------------------------------- ports (PST9)
 def _cell_struct(board, cell):
     from haslam.circuit.brief import build
-    return next((s for s in build(board, facts=False).get("structures") or [] if s.get("id") == cell), None)
+    from haslam.circuit.structures import converter_cells
+    brief = build(board, facts=False)
+    # Physical consumers still address individual commutation legs. A held
+    # converter instead has one owner covering both switched terminals.
+    raw = next((s for s in brief.get("structures") or [] if s.get("id") == cell), None)
+    if raw is not None:
+        return raw
+    return next((s for s in converter_cells(brief) if s.get("id") == cell), None)
 
 
 def stage_feeds(modules):
-    """{"REF.NUM": A} stated by the modules (their "feeds": the evaluator's DC plan of the board under the facts the
-    stages were judged with, tools/research/power/m3_modules.py); {} when none carries any."""
+    """Explicit REF.NUM currents, including legacy user-supplied module maps.
+
+    A generated offer's feeds snapshot describes the board at proposal time.
+    Overlaying even a few of those pins on the current host plan can resurrect
+    a superseded terminal alongside its replacement. Older M19m offers predate
+    feeds_source. Only a declared explicit map may override their provenance.
+    """
     out = {}
     for _f, m in modules:
-        out.update(m.get("feeds") or {})
+        generated = (m.get("source") or {}).get("engine") == "M19m"
+        if m.get("feeds_source", "derived" if generated else "explicit") == "explicit":
+            out.update(m.get("feeds") or {})
     return out
 
 
 def feed_currents(board, board_path, modules):
     """{"REF.NUM": A into the net's copper}: the evaluator's DC plan of the board under its own facts
-    (haslam.physics.feeds.pad_currents; class priors without facts), with the modules' stated currents over it."""
+    (haslam.physics.feeds.pad_currents; class priors without facts), with explicit module overrides only."""
     from haslam.excite.beliefs import board_facts
     from haslam.physics import feeds as FE
     try:
@@ -1835,10 +2304,10 @@ def _rprime(board, net):
 
 def routed_detour(board, region, net, straight_mm):
     """Routed length of `net`'s tracks outside the stage region over the straight length of its feed tree (>= 1)."""
-    from shapely.geometry import LineString
     if not straight_mm or straight_mm < 1e-6:
         return 1.0
-    L = sum(LineString([t.start, t.end]).difference(region).length for t in board.tracks if t.net == net)
+    from haslam.board.geom import track_line
+    L = sum(track_line(t).difference(region).length for t in board.tracks if t.net == net)
     return max(1.0, L / straight_mm) if L > 0 else 1.0
 
 

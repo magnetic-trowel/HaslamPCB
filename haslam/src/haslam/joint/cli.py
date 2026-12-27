@@ -173,6 +173,12 @@ def run(a):
             stage["default_flow"] = dict(why=(fallback or {}).get("why") or "the held board is not clean",
                                          held_check=held_chk, default_check=alt.get("check"), error=alt.get("error"),
                                          delivered="default flow" if take and alt.get("ok") else "held")
+            # Replacing the report with the cleaner fallback must not erase
+            # evidence that the specialist's host router ran out of time.
+            if rep.get("iterations"):
+                initial = rep["iterations"][0]
+                stage["default_flow"]["held_initial"] = dict(
+                    place_s=initial.get("place_s"), route=(initial.get("stages") or {}).get("route"))
             if take and alt.get("ok"):
                 shutil.copy2(alt["output"], out)
                 sm = dict(stage.get("summary") or {})
@@ -185,8 +191,8 @@ def run(a):
                 _log(f"stage: {stage['default_flow']['why']}: the default flow's own result is delivered")
             elif fallback:
                 rep.update(status="error", error=f"stage fallback: the default flow did not run: {alt.get('error')}", stage=stage)
-            for f in (out.with_name(out.stem + ".default" + out.suffix), out.with_name(out.stem + ".default.report.json")):
-                f.unlink(missing_ok=True)       # the comparison is in the report; only the delivered board stays
+            if alt.get("ok"):
+                Path(alt["output"]).unlink(missing_ok=True)
     # what the run did over KiCad's own values because a setting said so (haslam.settings.notice)
     rep.setdefault("hazards", []).extend(S.notices())
     if out.exists() and rep.get("status") in ("ok", "partial"):
@@ -251,8 +257,12 @@ def _default_flow(a, out, wd):
     the run would have delivered had no stage setting been given."""
     import subprocess
     import sys
-    alt_out = out.with_name(out.stem + ".default" + out.suffix)
-    alt_rep = out.with_name(out.stem + ".default.report.json")
+    # A previous interrupted run or a user's board can occupy the old
+    # deterministic sibling paths. Never read, replace or unlink those files.
+    from uuid import uuid4
+    stem = out.stem + ".default-" + uuid4().hex
+    alt_out = out.with_name(stem + out.suffix)
+    alt_rep = out.with_name(stem + ".report.json")
     alt_wd = Path(wd) / "default_flow"
     args = default_argv(list(getattr(a, "argv", None) or []), a.output, alt_out, alt_rep, alt_wd)
     if args is None:
@@ -266,9 +276,14 @@ def _default_flow(a, out, wd):
         from .starts import CHILD
         env[CHILD] = "1"            # one start: the flow this run fell back from had one
         r = subprocess.run([sys.executable, "-m", "haslam.joint.cli", *args], capture_output=True, text=True, env=env)
+        if r.returncode:
+            raise RuntimeError(f"default flow exited {r.returncode}: {(r.stderr or '')[-300:]}")
         rep = json.loads(alt_rep.read_text())
     except Exception as e:  # noqa: BLE001 - reported by the caller
+        alt_out.unlink(missing_ok=True)
         return dict(ok=False, error=f"{type(e).__name__}: {e}")
+    finally:
+        alt_rep.unlink(missing_ok=True)
     if not alt_out.exists():
         return dict(ok=False, error=f"no output (exit {r.returncode}): {(r.stderr or '')[-300:]}", report=rep)
     chk = kicad_check(alt_out, a.input, alt_wd / "check")
@@ -296,11 +311,18 @@ def default_argv(argv, output, alt_out, alt_rep, alt_wd):
     args, i, seen_out = [], 0, False
     while i < len(argv):
         t = argv[i]
-        if t == "--set" and i + 1 < len(argv):
-            k = argv[i + 1].split("=", 1)[0].strip()
-            if not (k.startswith("stage_") or k == "power_pull"):
-                args += [t, argv[i + 1]]
-            i += 2
+        if t.startswith("--set=") or (t == "--set" and i + 1 < len(argv)):
+            # Match default_settings for qualified keys as well. Otherwise an
+            # unclean stage recursively launches itself as its own control.
+            n = 2 if t == "--set" else 1
+            item = argv[i+1] if n==2 else t[len("--set="):]
+            key = item.split("=",1)[0].strip()
+            if default_settings({key:True}):
+                args.extend(argv[i:i+n])
+            i += n
+            continue
+        if t.startswith(("--report=", "--workdir=")):
+            i += 1
             continue
         if t in ("--report", "--workdir") and i + 1 < len(argv):
             i += 2

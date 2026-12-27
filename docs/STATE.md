@@ -8,7 +8,7 @@ Keys: state at HEAD, current state, default flow, what is on by default, main sw
 | What | Value | Where |
 |---|---|---|
 | Task spec | task spec 14: artwork stays where the designer drew it in place and place-fixed … | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
-| Score version | score v18: two kinds of input errors 16 missed are inherited: a footprint … | [bench/src/haslambench/score.py](../bench/src/haslambench/score.py) |
+| Score version | score v18: KiCad reports every track conflict | [bench/src/haslambench/score.py](../bench/src/haslambench/score.py) |
 | Headline task kind | `joint-fixed` | [bench/src/haslambench/prepare.py](../bench/src/haslambench/prepare.py) |
 | Freerouting fork (the freerouting pin) | `2f6c369` | [bench/freerouting.ref](../bench/freerouting.ref) |
 | KiCad version (container) | 10.0.7 | [bench/scripts/setup.sh](../bench/scripts/setup.sh) |
@@ -155,6 +155,7 @@ Set one with `--set NAMESPACE.KEY=VALUE`. Listed: settings whose default is a tr
 | `neck_floor` | `'min'` | neck_width_um: "min" (the largest legal minimum, as before) or … |
 | `power_boards` | `True` | a net with a planned current (constraints.current_nets) never … |
 | `plane_escapes` | `True` | before routing, join each pad of a zone net that the input's fill … |
+| `stage_feeders` | `False` | trial extra unlocked connections to placed power stages after … |
 | `ball_escapes` | `True` | with them, whole-package escape plans for ball grids … |
 | `blocked` | `True` | at the end, diagnose the connections still open … |
 | `pad_shapes` | `'kicad'` | pin shapes in the DSN: "kicad" (KiCad's export: rounded corners … |
@@ -165,6 +166,7 @@ Set one with `--set NAMESPACE.KEY=VALUE`. Listed: settings whose default is a tr
 | `tm_clock` | `'wall'` | with TraceMaker: "wall" (--time in wall seconds, as first run) or … |
 | `tm_planes` | `'haslam'` | with "tracemaker": the plane policy as its layer options … |
 | `drc` | `True` | without the repair loop: a closing KiCad DRC of the output for … |
+| `reserve_thermals` | `False` | protect attainable, contested zone connections before routing |
 | `region_level` | `False` | repair: also the region level of rip-up (repair.LEVELS "region") |
 | `no_band` | `False` | plan: no escape band around fine-pitch parts (constraints) |
 | `escape_plane_layers` | `False` | escape plans: route escapes on plane layers too (escape.run) |
@@ -326,6 +328,7 @@ Default shown where the code states one; a variable read in several files is lis
 | [excite/cellquote.py](../haslam/src/haslam/excite/cellquote.py) | `HASLAM_CELL_QUOTE` |
 | [excite/hotloop.py](../haslam/src/haslam/excite/hotloop.py) | `HASLAM_CELL_MAX_CELLS`, `HASLAM_CELL_WINDOW_GB`, `HASLAM_HOTLOOP_OWN_WINDOW` |
 | [excite/models.py](../haslam/src/haslam/excite/models.py) | `HASLAM_PART_MODELS` |
+| [joint/stages.py](../haslam/src/haslam/joint/stages.py) | `HASLAM_STAGE_CHECKPOINT` |
 | [physics/criteria.py](../haslam/src/haslam/physics/criteria.py) | `HASLAM_SHARED_OVERSHOOT` = `0` |
 | [physics/jit.py](../haslam/src/haslam/physics/jit.py) | `HASLAM_NO_NUMBA` |
 | [physics/priors.py](../haslam/src/haslam/physics/priors.py) | `HASLAM_CRYSTAL_CL` = `legacy` |
@@ -341,6 +344,7 @@ Default shown where the code states one; a variable read in several files is lis
 | [route/freerouting.py](../haslam/src/haslam/route/freerouting.py) | `HASLAM_BRIDGE_FREEROUTING`, `HASLAM_FREEROUTING`, `HASLAM_FR_LOCKDIR` = `/tmp/haslam-fr-slots`, `HASLAM_FR_RAW_DIR`, `HASLAM_FR_RECORD`, `HASLAM_FR_SLOTS`, `HASLAM_FR_WORK_BUDGET`, `HASLAM_FR_XMX` = `6g` |
 | [route/stepcache.py](../haslam/src/haslam/route/stepcache.py) | `HASLAM_CHARGE_FILE`, `HASLAM_STEP_CACHE`, `HASLAM_STEP_CACHE_MAX_GB` |
 | [route/tracemaker.py](../haslam/src/haslam/route/tracemaker.py) | `HASLAM_TRACEMAKER` |
+| [stage/dispatch.py](../haslam/src/haslam/stage/dispatch.py) | `HASLAM_MODULE_SPEC` |
 | [stage/ledger.py](../haslam/src/haslam/stage/ledger.py) | `HASLAM_DATASHEETS` = `~/haslam-datasheets` |
 | [stage/menu.py](../haslam/src/haslam/stage/menu.py) | `HASLAM_STAGE_LIBRARY` |
 | [stage/options.py](../haslam/src/haslam/stage/options.py) | `HASLAM_STAGE_VIA_IN_PAD` |

@@ -1,0 +1,216 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EMK316BJ226ML-T",
+ "manufacturer": "Taiyo Yuden",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "Taiyo Yuden 22 uF +-20 % 16 V X5R MLCC in 1206 (316, T 1.6 mm), reflow only; JLC extended C87162. Catalogue facts only: characteristic data and the SPICE netlist are in TY-COMPAS, which could not be read.",
+ "family": "Taiyo Yuden EMK316ABJ226[]L-T / EMK316 BJ226[]L-T (M series MLCC, BJ = B/X5R, L = 1.6 mm, -T = taping)",
+ "sources": [
+  {
+   "id": "cat",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5394d578cc1605ac202c8ea2cce2cd67.pdf?productCode=C87161",
+   "revision": "TAIYO YUDEN \"MULTILAYER CERAMIC CAPACITORS\" catalogue (Chinese/English), cover \"2016 10\" (October 2016; PDF created 2016-09-06), 52 PDF pages, reliability section footer c_mlcc_reli_e-E0; distributor mirror (LCSC product C87161)",
+   "retrieved": "2026-12-19",
+   "sha256": "936fb111944eab1d9369a8cc3264b430eeabf0488e7f608fcd3a5e12186c00fa",
+   "note": "Taiyo Yuden TY-COMPAS (ds.yuden.co.jp) serves the product page, but its specSheet and SPICE download URLs answered 404 to a cookie-less request; this catalogue is the LCSC datasheet of C87161. Page locators are PDF pages."
+  },
+  {
+   "id": "tycompas",
+   "kind": "web",
+   "url": "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=EMK316BJ226ML-T&u=M",
+   "revision": "TY-COMPAS product detail page, version 16.0.2 (HTML shell; product data load by script)",
+   "retrieved": "2026-12-18",
+   "sha256": "31f976c0a1747d920c11e1084c6fdcd37af69d0e2bc15c16a1b0c0d7c4522ed8",
+   "note": "Used only for the download link templates (specSheet, download?fileType=cir_file / Spara_file)."
+  },
+  {
+   "id": "jlc_C87162",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C87162",
+   "revision": "JLCPCB assembly parts search API response for keyword EMK316BJ226",
+   "retrieved": "2026-12-18",
+   "sha256": "f618de25d9429615f7c83eb8d4d3f87521cbbbdad593f91df346ff8a5cf7eec6"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.7,
+    0,
+    1.25,
+    1.6
+   ],
+   [
+    2,
+    1.7,
+    0,
+    1.25,
+    1.6
+   ]
+  ],
+  "src": "cat",
+  "loc": "PDF p. 48 recommended land dimensions, reflow-soldering, type 316: A 1.8~2.5 (gap between lands), B 1.0~1.5 (land length), C 1.2~2.0 (land width) per the figure; mid values used, centre x = (A + B)/2"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 17.6,
+   "typ": 22,
+   "max": 26.4,
+   "cond": "25 C, 120 +-10 Hz, 0.5 +-0.1 Vrms, no bias, after thermal treatment 150 C 1 h",
+   "src": "cat",
+   "loc": "PDF p. 11, 316TYPE BJ 1.6 mm (L) table, row EMK316ABJ226[]L-T / EMK316 BJ226[]L-T; test conditions PDF p. 36 item 6 \"Capacitance\" (class 2, C > 10 uF); limits computed as nominal x (1 +- tolerance)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "",
+   "src": "cat",
+   "loc": "PDF p. 11 row EMK316ABJ226[]L-T / EMK316 BJ226[]L-T (+-10, +-20 offered; tolerance code M, PDF p. 2)"
+  },
+  "rated_V": {
+   "max": 16,
+   "cond": "rated DC voltage",
+   "src": "cat",
+   "loc": "PDF p. 11 row EMK316ABJ226[]L-T / EMK316 BJ226[]L-T, rated voltage column; PDF p. 1 rated voltage code"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "X5R (EIA) temperature range; JIS B: -25 to +85 C",
+   "src": "cat",
+   "loc": "PDF p. 2 temperature characteristics table, code BJ"
+  },
+  "temperature_max_C": {
+   "max": 85,
+   "cond": "X5R (EIA) temperature range",
+   "src": "cat",
+   "loc": "PDF p. 2 temperature characteristics table, code BJ"
+  },
+  "capacitance_change_temp_pct": {
+   "min": -15,
+   "max": 15,
+   "cond": "-55 to +85 C, reference 25 C, no bias (X5R)",
+   "src": "cat",
+   "loc": "PDF p. 2 temperature characteristics table, code BJ, EIA X5R"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "120 +-10 Hz, 0.5 +-0.1 Vrms, no bias, after thermal treatment 150 C 1 h",
+   "src": "cat",
+   "loc": "PDF p. 11 row EMK316ABJ226[]L-T / EMK316 BJ226[]L-T, tan delta column (10 %); test conditions PDF p. 36 item 7"
+  },
+  "insulation_resistance_Mohm": {
+   "min": 22.73,
+   "cond": "rated voltage, 60 +-5 s, charge current 50 mA max; class 2 C > 0.047 uF: 500 Mohm uF -> 500/22",
+   "src": "cat",
+   "loc": "PDF p. 35 item 5 Insulation Resistance (class 2, Note 1); value computed from the stated rule",
+   "method": "computed"
+  },
+  "dielectric_strength_test_pct": {
+   "typ": 250,
+   "cond": "withstanding voltage between terminals, class 2, 1-5 s, 50 mA max",
+   "src": "cat",
+   "loc": "PDF p. 35 item 4 Withstanding Voltage \"Rated voltage x 2.5\""
+  },
+  "endurance_test_voltage_pct": {
+   "typ": 150,
+   "cond": "high-temperature loading (HTLT) test voltage as % of rated",
+   "src": "cat",
+   "loc": "PDF p. 11 row EMK316ABJ226[]L-T / EMK316 BJ226[]L-T, column \"HTLT Rated voltage x %\""
+  },
+  "body_length_mm": {
+   "min": 3.05,
+   "typ": 3.2,
+   "max": 3.35,
+   "cond": "",
+   "src": "cat",
+   "loc": "PDF p. 4 standard external dimensions, MK316 (1206) L 3.2+-0.15"
+  },
+  "body_width_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "cat",
+   "loc": "PDF p. 4 standard external dimensions, MK316 (1206) W 1.6+-0.15"
+  },
+  "body_thickness_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "thickness code L",
+   "src": "cat",
+   "loc": "PDF p. 4 MK316 T 1.6+-0.20 (L); PDF p. 11 row EMK316ABJ226[]L-T / EMK316 BJ226[]L-T thickness 1.6+-0.20"
+  },
+  "band_width_mm": {
+   "min": 0.25,
+   "typ": 0.5,
+   "max": 0.85,
+   "cond": "termination band width e",
+   "src": "cat",
+   "loc": "PDF p. 4 MK316 e 0.5+0.35/-0.25"
+  }
+ },
+ "curves": {},
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://ds.yuden.co.jp/TYCOMPAS/ut/download?pn=EMK316BJ226ML-T&fileType=cir_file",
+   "note": "Taiyo Yuden SPICE netlist offered by TY-COMPAS (link template from the product page script); answered 404 on 2026-12-19 without a session cookie; nothing downloaded."
+  },
+  {
+   "kind": "s-parameter",
+   "url": "https://ds.yuden.co.jp/TYCOMPAS/ut/download?pn=EMK316BJ226ML-T&fileType=Spara_file",
+   "note": "Taiyo Yuden S-parameter file offered by TY-COMPAS; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The 2016 catalogue (source cat) has no characteristic curves; Taiyo Yuden publishes per-part characteristic data, a SPICE netlist (cir_file) and S-parameters in TY-COMPAS, but its specSheet and download endpoints answered 404 on 2026-12-19 (no session cookie; the shared fetcher does not keep cookies), so nothing was obtained."
+  },
+  {
+   "key": "capacitance_vs_dc_bias",
+   "reason": "The 2016 catalogue (source cat) has no characteristic curves; Taiyo Yuden publishes per-part characteristic data, a SPICE netlist (cir_file) and S-parameters in TY-COMPAS, but its specSheet and download endpoints answered 404 on 2026-12-19 (no session cookie; the shared fetcher does not keep cookies), so nothing was obtained."
+  },
+  {
+   "key": "esr_vs_frequency",
+   "reason": "The 2016 catalogue (source cat) has no characteristic curves; Taiyo Yuden publishes per-part characteristic data, a SPICE netlist (cir_file) and S-parameters in TY-COMPAS, but its specSheet and download endpoints answered 404 on 2026-12-19 (no session cookie; the shared fetcher does not keep cookies), so nothing was obtained."
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "The 2016 catalogue (source cat) has no characteristic curves; Taiyo Yuden publishes per-part characteristic data, a SPICE netlist (cir_file) and S-parameters in TY-COMPAS, but its specSheet and download endpoints answered 404 on 2026-12-19 (no session cookie; the shared fetcher does not keep cookies), so nothing was obtained."
+  },
+  {
+   "key": "capacitance_vs_temperature",
+   "reason": "The 2016 catalogue (source cat) has no characteristic curves; Taiyo Yuden publishes per-part characteristic data, a SPICE netlist (cir_file) and S-parameters in TY-COMPAS, but its specSheet and download endpoints answered 404 on 2026-12-19 (no session cookie; the shared fetcher does not keep cookies), so nothing was obtained. Only the +-15 % X5R band is recorded (capacitance_change_temp_pct)."
+  }
+ ],
+ "notes": [
+  "Catalogue-only record from a 2016 catalogue; check the current Taiyo Yuden specification before use. The catalogue row gives EMK316ABJ226[]L-T as part number 1 and EMK316 BJ226[]L-T (this mpn) as part number 2 (previous part number) with the same ratings.",
+  "X5R: maximum temperature 85 C. Expect a large DC-bias loss for a 16 V X5R 22 uF 1206, but Taiyo Yuden data could not be read; do not substitute another maker's curve.",
+  "The catalogue notes (PDF p. 5 *1) that X7R/X7S may be supplied for some X5R items according to the individual specification.",
+  "Ripple current: the catalogue gives no ripple-current rating.",
+  "lands_mm uses the mid values of the Taiyo Yuden reflow land ranges (A gap, B land length, C land width)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C87162",
+   "library": "extended",
+   "count": 8505,
+   "url": "https://jlcpcb.com/partdetail/C87162",
+   "retrieved": "2026-12-18",
+   "note": "record mpn; EMK316BJ226KL-T (C268012, +-10 %, stock 3408) is the K-tolerance variant"
+  }
+ ]
+}

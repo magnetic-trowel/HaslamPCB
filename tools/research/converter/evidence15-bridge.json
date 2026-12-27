@@ -1,0 +1,172 @@
+{
+ "STSPIN240": {
+  "mpn": "STSPIN240",
+  "manufacturer": "STMicroelectronics",
+  "role": "research_lead",
+  "topology": "dual_h_bridge_motor_driver",
+  "source": "https://www.st.com/resource/en/datasheet/stspin240.pdf",
+  "revision": "DS11642 Rev 5",
+  "locator": "Tables 1, 2 and 5",
+  "scope": "Manufacturer facts for component screening only. No verified footprint, circuit model or converter synthesis approval.",
+  "motor_supply_V": [
+   1.8,
+   10
+  ],
+  "per_bridge_absolute_max_rms_A": 1.3,
+  "path_hs_ls_ohm": [
+   {
+    "vs_V": 10,
+    "iout_A": 1.3,
+    "tj_C": 25,
+    "typ": 0.4,
+    "max": 0.65
+   },
+   {
+    "vs_V": 10,
+    "iout_A": 1.3,
+    "tj_C": 125,
+    "typ": 0.53,
+    "max": 0.87
+   },
+   {
+    "vs_V": 3,
+    "iout_A": 0.4,
+    "tj_C": 25,
+    "typ": 0.53,
+    "max": 0.8
+   }
+  ],
+  "conditions": "Integrated dual brush DC motor driver. Each resistance includes the conducting high and low side.",
+  "caveats": "Table 1 current is an absolute maximum. Check simultaneous dissipation and thermal path before assigning continuous loads."
+ },
+ "DRV8328": {
+  "mpn": "DRV8328",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "three_phase_external_mosfet_gate_driver",
+  "source": "https://www.ti.com/lit/ds/symlink/drv8328.pdf",
+  "revision": "SLVSFF3C",
+  "locator": "Page 1, features and description",
+  "scope": "Manufacturer facts for component screening only. No verified footprint, circuit model or converter synthesis approval.",
+  "supply_V": [
+   4.5,
+   60
+  ],
+  "gate_peak_source_max_A": 1,
+  "gate_peak_sink_max_A": 2,
+  "external_nmos_count": 6,
+  "conditions": "Three external half bridges for BLDC control. Peak ratings apply to gate drive pulses.",
+  "caveats": "Bridge current depends on external MOSFETs, switching, cooling and board. Select control interface suffix before use."
+ },
+ "DRV8833": {
+  "mpn": "DRV8833",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "dual_h_bridge_motor_driver",
+  "source": "https://www.ti.com/lit/ds/symlink/drv8833.pdf",
+  "revision": "SLVSAR1E",
+  "locator": "Page 1, features and recommended operating conditions",
+  "scope": "Manufacturer facts for component screening only. No verified footprint, circuit model or converter synthesis approval.",
+  "motor_supply_V": [
+   2.7,
+   10.8
+  ],
+  "per_bridge_rms_A": {
+   "PWP": 1.5,
+   "RTY": 1.5,
+   "PW": 0.5
+  },
+  "per_bridge_peak_A": 2,
+  "conditions": "Separate bridges at VM 5 V, 25 C. For two brushed motors or a stepper.",
+  "caveats": "Preserve package-specific RMS ratings. Parallel mode needs separate wiring and verification.",
+  "library_reference": "haslam/src/haslam/excite/hotloop.py mentions DRV8833 in a port-injection example."
+ },
+ "DRV8837": {
+  "mpn": "DRV8837",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "single_h_bridge_motor_driver",
+  "source": "https://www.ti.com/lit/ds/symlink/drv8837.pdf",
+  "revision": "SLVSBA4F",
+  "locator": "Page 1 and recommended operating conditions",
+  "scope": "Manufacturer facts for component screening only. No verified footprint, circuit model or converter synthesis approval.",
+  "motor_supply_V": [
+   0,
+   11
+  ],
+  "logic_supply_V": [
+   1.8,
+   7
+  ],
+  "motor_peak_A": 1.8,
+  "external_pwm_max_kHz": 250,
+  "conditions": "Separate VM and VCC rails, IN1 and IN2 PWM control.",
+  "caveats": "Peak motor current requires thermal and duty verification. DRV8838 has a different control interface."
+ },
+ "DRV8870": {
+  "mpn": "DRV8870",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "single_h_bridge_motor_driver",
+  "source": "https://www.ti.com/lit/ds/symlink/drv8870.pdf",
+  "revision": "SLVSCY8B",
+  "locator": "Page 1 and section 7.1",
+  "scope": "Manufacturer facts for component screening only. No verified footprint, circuit model or converter synthesis approval.",
+  "motor_supply_V": [
+   6.5,
+   45
+  ],
+  "motor_peak_A": 3.6,
+  "conditions": "PWM brushed motor driver with internal current regulation.",
+  "caveats": "Qualify current threshold, sense resistance, motor transients and heating separately. Peak rating alone cannot establish continuous drive."
+ },
+ "MAX98357A": {
+  "mpn": "MAX98357A",
+  "manufacturer": "Analog Devices",
+  "role": "research_lead",
+  "topology": "differential_class_d_audio_amplifier",
+  "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf",
+  "revision": "Rev 16",
+  "locator": "General description and page 5, output power (Note 3)",
+  "scope": "Manufacturer facts for component screening only. No verified footprint, circuit model or converter synthesis approval.",
+  "supply_V": [
+   2.5,
+   5.5
+  ],
+  "digital_input": [
+   "I2S",
+   "TDM"
+  ],
+  "power_typ_W": {
+   "at_1_percent_thdn": 2.5,
+   "at_10_percent_thdn": 3.2
+  },
+  "conditions": "5 V supply, 12 dB gain, speaker model 4 ohm plus 33 uH.",
+  "caveats": "Differential speaker output with internal audio modulation. Exclude from general PWM and DC rail synthesis.",
+  "library_reference": "haslam/src/haslam/circuit/roles.py CLASS_D and haslam/tests/test_circuit_roles.py MAX98357A fixture."
+ },
+ "MAX98357B": {
+  "mpn": "MAX98357B",
+  "manufacturer": "Analog Devices",
+  "role": "research_lead",
+  "topology": "differential_class_d_audio_amplifier",
+  "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf",
+  "revision": "Rev 16",
+  "locator": "General description and page 5, output power (Note 3)",
+  "scope": "Manufacturer facts for component screening only. No verified footprint, circuit model or converter synthesis approval.",
+  "supply_V": [
+   2.5,
+   5.5
+  ],
+  "digital_input": [
+   "left-justified",
+   "TDM"
+  ],
+  "power_typ_W": {
+   "at_1_percent_thdn": 2.5,
+   "at_10_percent_thdn": 3.2
+  },
+  "conditions": "5 V supply, 12 dB gain, speaker model 4 ohm plus 33 uH.",
+  "caveats": "Differential speaker output with internal audio modulation. Exclude from general PWM and DC rail synthesis."
+ }
+}

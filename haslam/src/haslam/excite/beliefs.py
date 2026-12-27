@@ -137,7 +137,8 @@ def lookup(text, amps=None, maker=""):
     names as the part's maker, without whom a type number many makers use is no one part there."""
     from haslam.intent.facts import interval
     best = best_match(parts_table(), lambda e: e["match"], text)
-    return {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(text, best, amps, maker).items()}
+    return {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(
+        text, best, amps, maker, supplement=best_match(part_records.supplements(), lambda e: e["match"], text)).items()}
 
 
 def intent_value(intent, section, key, name):
@@ -179,11 +180,16 @@ def _at(p, x):
     return p.lo + x * (p.hi - p.lo)
 
 
+def charge_time(capacitance, voltage, current):
+    """Switch-node charge time, retaining the ledger's static-leg current floor."""
+    return capacitance * abs(voltage) / max(current, 1e-9)
+
+
 def corners(params, n=16, seed=0, score=None):
     """Sample points over the parameters' intervals, a list of {(subject, name): value} of length n_points(n):
 
     0           the typical point;
-    1 .. n      a Latin hypercube: each parameter's n strata in its own seeded order with its own jitter (log-uniform
+    1 .. n      a Latin hypercube: each independent parameter's n strata in its own seeded order with its own jitter (log-uniform
                 where lo > 0), from a stream keyed by the parameter's name (_stream), so adding or removing a
                 parameter leaves every other parameter's samples as they were;
     n+1, n+2    the all-low and the all-high vertex;
@@ -199,7 +205,19 @@ def corners(params, n=16, seed=0, score=None):
     frequency) is still covered at both ends of each parameter by the all-low and all-high vertices and the
     hypercube; a parameter that raises one observer of the band and lowers another takes the band total's
     direction."""
+    # t_v's ledger interval is an envelope over C, V and I. Sampling it independently
+    # breaks charge conservation, including during the one-at-a-time direction probes.
     ps = list(params)
+    keys = {(p.subject, p.name) for p in ps}
+    derived = {p.subject for p in ps if p.name == "t_v_s" and p.source == "physics"
+               and all((p.subject, k) in keys for k in ("C_sw_F", "V_V", "I_A"))}
+    ps = [p for p in ps if p.name != "t_v_s" or p.subject not in derived]
+
+    def resolve(pt):
+        for sub in sorted(derived):
+            pt[sub, "t_v_s"] = charge_time(pt[sub, "C_sw_F"], pt[sub, "V_V"], pt[sub, "I_A"])
+        return pt
+
     typ = {(p.subject, p.name): p.typ for p in ps}
     pts = [dict(typ)]
     if not ps:
@@ -216,23 +234,10 @@ def corners(params, n=16, seed=0, score=None):
     for p in ps:
         k = (p.subject, p.name)
         if score is not None and p.hi != p.lo:
-            s_lo, s_hi = score({**typ, k: p.lo}), score({**typ, k: p.hi})
+            s_lo, s_hi = score(resolve({**typ, k: p.lo})), score(resolve({**typ, k: p.hi}))
             worse_hi[k] = s_hi >= s_lo
         else:
             worse_hi[k] = p.name not in LOW_IS_WORSE
     pts.append({(p.subject, p.name): (p.lo if worse_hi[(p.subject, p.name)] else p.hi) for p in ps})
     pts.append({(p.subject, p.name): (p.hi if worse_hi[(p.subject, p.name)] else p.lo) for p in ps})
-    return pts
-    k = len(ps)
-    u = (rng.permuted(np.tile(np.arange(n), (k, 1)), axis=1).T + rng.random((n, k))) / n
-    for row in u:
-        d = {}
-        for p, x in zip(ps, row):
-            if p.lo > 0 and p.hi > p.lo:
-                d[(p.subject, p.name)] = math.exp(math.log(p.lo) + x * (math.log(p.hi) - math.log(p.lo)))
-            else:
-                d[(p.subject, p.name)] = p.lo + x * (p.hi - p.lo)
-        pts.append(d)
-    pts.append({(p.subject, p.name): p.lo for p in ps})
-    pts.append({(p.subject, p.name): p.hi for p in ps})
-    return pts
+    return [resolve(pt) for pt in pts]

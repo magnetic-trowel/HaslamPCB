@@ -55,24 +55,44 @@ def pad_currents(board, facts=None):
 
 
 def by_net(board, inj, skip=()):
-    """{net: [(ref, [pad numbers], x, y, A, r)]}: per part and net the sum of its pads' injections, at the pads' mean
-    position, r the radius of a disc of the pads' area; parts with no net current on the net left out. skip:
-    footprint uuids to leave out."""
+    """Per net, (ref, logical pins, x, y, A, contact radius) for each part.
+
+    REF.NUM supplies one current even when the pin uses several copper lands.
+    Keep the cheap mean-centre and rectangular area estimates for ordinary
+    pins. Repeated pins use the centroid and area of the projected copper
+    union, so overlapping lands cannot enlarge the contact twice.
+    """
     out = {}
+    owners = {}
     for f in board.footprints:
         if f.uuid in skip:
             continue
         per = {}
         for p in f.pads:
-            a = inj.get(f"{f.ref}.{p.number}")
-            if a and p.net:
-                per.setdefault(p.net, []).append((p, a))
-        for net, ps in per.items():
-            a = sum(x for _p, x in ps)
-            if abs(a) > 0:
-                out.setdefault(net, []).append((f.ref, [p.number for p, _a in ps],
-                                                sum(p.x for p, _a in ps) / len(ps), sum(p.y for p, _a in ps) / len(ps), a,
-                                                math.sqrt(sum(p.size[0] * p.size[1] for p, _a in ps) / math.pi)))
+            token = f"{f.ref}.{p.number}"
+            if not inj.get(token) or not p.net:
+                continue
+            owner = (id(f), p.net)
+            if owners.setdefault(token, owner) != owner:
+                raise ValueError(f"ambiguous feed pin {token}")
+            per.setdefault(p.net, {}).setdefault(token, []).append(p)
+        for net, pins in per.items():
+            a = sum(inj[token] for token in pins)
+            if not a:
+                continue
+            ps = [p for group in pins.values() for p in group]
+            if len(ps) == len(pins):
+                x = sum(p.x for p in ps) / len(ps)
+                y = sum(p.y for p in ps) / len(ps)
+                area = sum(p.size[0] * p.size[1] for p in ps)
+            else:
+                from shapely import union_all
+                from haslam.route.critical_recheck import pad_poly
+                contact = union_all([pad_poly(f, p) for p in ps])
+                x, y = contact.centroid.coords[0]
+                area = contact.area
+            numbers = [group[0].number for group in pins.values()]
+            out.setdefault(net, []).append((f.ref, numbers, x, y, a, math.sqrt(area / math.pi)))
     return out
 
 

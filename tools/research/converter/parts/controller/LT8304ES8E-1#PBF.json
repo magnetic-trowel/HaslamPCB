@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT8304ES8E-1#PBF",
+ "manufacturer": "Analog Devices",
+ "family": "LT8304-1",
+ "status": "research record",
+ "summary": "Primary sensing flyback",
+ "package": {
+  "name": "S8E",
+  "lands_mm": [
+   [
+    1,
+    -2.6015,
+    -1.905,
+    1.143,
+    0.76
+   ],
+   [
+    2,
+    -2.6015,
+    -0.635,
+    1.143,
+    0.76
+   ],
+   [
+    3,
+    -2.6015,
+    0.635,
+    1.143,
+    0.76
+   ],
+   [
+    4,
+    -2.6015,
+    1.905,
+    1.143,
+    0.76
+   ],
+   [
+    5,
+    2.6015,
+    1.905,
+    1.143,
+    0.76
+   ],
+   [
+    6,
+    2.6015,
+    0.635,
+    1.143,
+    0.76
+   ],
+   [
+    7,
+    2.6015,
+    -0.635,
+    1.143,
+    0.76
+   ],
+   [
+    8,
+    2.6015,
+    -1.905,
+    1.143,
+    0.76
+   ],
+   [
+    9,
+    0,
+    0,
+    2.26,
+    2.99
+   ]
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "INTVCC",
+   "3": "VIN",
+   "4": "GND",
+   "5": "SW",
+   "6": "RFB",
+   "7": "RREF",
+   "8": "TC",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "S8E drawing and p7"
+ },
+ "params": {
+  "vin_V": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "25 C typical unless rated range",
+   "min": 3,
+   "max": 100
+  },
+  "quiescent_uA": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "sleep or non-switching",
+   "typ": 116
+  },
+  "current_limit_A": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "typical switch peak",
+   "typ": 2.4,
+   "min": 2
+  },
+  "clock_kHz": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "maximum nominal",
+   "typ": 350
+  },
+  "reference_V": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "25 C typical unless rated range",
+   "typ": 1
+  },
+  "high_side_mohm": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "0.8 A",
+   "typ": 500
+  },
+  "active_uA": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "25 C typical unless rated range",
+   "typ": 390
+  },
+  "on_time_min_ns": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "25 C typical unless rated range",
+   "typ": 950
+  },
+  "burst_peak_A": {
+   "src": "ds",
+   "loc": "Electrical characteristics p. 3",
+   "cond": "25 C typical unless rated range",
+   "typ": 0.48
+  },
+  "blocking_V": {
+   "src": "ds",
+   "loc": "p. 1",
+   "cond": "25 C typical unless rated range",
+   "typ": 150
+  }
+ },
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "revision": "lt8304",
+   "retrieved": "2026-12-21",
+   "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/lt8304.pdf"
+  },
+  {
+   "id": "life",
+   "kind": "web",
+   "revision": "Manufacturer listing 2026-12-21",
+   "retrieved": "2026-12-21",
+   "url": "https://www.analog.com/en/products/lt8304.html"
+  }
+ ],
+ "stock": [
+  {
+   "distributor": "other",
+   "part": "LT8304ES8E-1#PBF",
+   "library": "none",
+   "url": "https://www.digikey.com/en/products/detail/analog-devices-inc/LT8304ES8E-1-PBF/6820023",
+   "retrieved": "2026-12-21",
+   "count": 2215,
+   "note": "Indexed DigiKey snapshot, verify before purchase."
+  }
+ ],
+ "notes": "Production listing. Research only. Verify current availability and operating limits.",
+ "class": "controller",
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "equations.clock_setting",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  }
+ ]
+}

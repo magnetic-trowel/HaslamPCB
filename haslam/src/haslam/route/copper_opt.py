@@ -390,6 +390,8 @@ def _arrays(pc, pieces, vias, limit):
     Test spacing on all layers, including spacing between prospective holes. Return incremental rows."""
     if limit < 2 or not vias or len(vias) > 16 or any(v.locked for v in vias):
         return
+    from .stage_fill import HeldFill
+    held = HeldFill(pc.sp, pc.fills)
     net = vias[0].net
     # Re-running the pass must not grow a second row on top of an existing cluster.
     if any(math.hypot(u.x - v.x, u.y - v.y) <= max(u.size, v.size, pc.sp.same_net_via_pitch(net)) + .02
@@ -424,6 +426,8 @@ def _arrays(pc, pieces, vias, limit):
                 a = round(v.x + sign * distance * math.sin(angle), 6)
                 b = round(v.y - sign * distance * math.cos(angle), 6)
                 if pc.sp.via_violations(net, a, b, size=v.size, drill=v.drill, first=True):
+                    continue
+                if held.blocks(net, a, b, v.size):
                     continue
                 if any(math.hypot(a - u.x, b - u.y) < step - 2e-6 for u in row):
                     continue
@@ -685,6 +689,7 @@ def _search(pc, net, s, cfg, items):
     limits = {cap, min(cap, math.ceil(need * 4) / 4)}
     limits.update(w for w in pc.o["ladder"] if 0.6 * need <= w < cap)
     choices = {}
+    array_calls = 0
     profiles = list(_profiles(pc, ts, items, pads, s)) if ts else []
     if vias and ts and not cfg.get("auto"):
         for path, direct in _direct(pc, ts, items, pads, s, vias):
@@ -731,6 +736,7 @@ def _search(pc, net, s, cfg, items):
             # rows of parallel vias, every policy: each priced by the sheet solve and its holes (_Holes)
             if vias and path == "straight" and pc.o["vias"] and not any(t.locked for t in ts):
                 rows = set()
+                array_calls += 1
                 for added in _arrays(pc, opt[1], vias, s.get("max_parallel_vias", 4)):
                     added = priceable(opt[1], added)
                     if not added or len(added) in rows:
@@ -810,6 +816,11 @@ def _search(pc, net, s, cfg, items):
             "supplied rates" if any(k.startswith("price_per_") for k in cfg) else "track area proxy"
         ),
         selected=best[2],
+        coverage=dict(profiles=sorted({path for path,_ in profiles}),
+                      array_calls=array_calls,
+                      proposed_arrays=sum(t[2]["path"]=="via array" for t in choices.values()),
+                      evaluated_arrays=sum(t["path"]=="via array" for t in tested),
+                      selected_array=best[2]["path"]=="via array"),
         trials=tested,
     )
     if best[2].get("open"):

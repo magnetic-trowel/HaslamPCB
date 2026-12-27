@@ -72,7 +72,7 @@ def test_history_hook_adds_supply_scaled_demand_in_the_window_only():
     assert np.isclose(extra[5, 5] / bin_supply(P, 2.0), h.sample(0.0, 0.0, 2.0, 30, 20)[5, 5])
 
 
-def test_replace_window_moves_only_window_parts_legally():
+def test_replace_window_moves_only_window_parts_legally(work_budget):
     b = load(FIXTURE)
     u1, u2 = _uuid(b, "U1"), _uuid(b, "U2")
     h = CongestionHistory((0, 0, 60, 40), bin_mm=1.0)
