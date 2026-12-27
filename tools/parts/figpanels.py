@@ -13,7 +13,7 @@ and boxes; its axes are calibrated in `fit`:
   - a panel is refused when a label has no grid line within SNAP of the axis length, or when the grid lines of the labels do not fit one
     linear or logarithmic scale within TOL.
 A panel whose labels are not text (outlines) is read with declared axis ends, checked against the grid by `declared`.
-Curves are the strokes that are not straight; Bezier pieces are drawn out in STEPS steps.
+Curves are the strokes that are not straight, and level straight ones as thick as those; Bezier pieces are drawn out in STEPS steps.
 """
 import math
 import re
@@ -49,7 +49,7 @@ def panels(pdf,page,ribbons=False):
     [{frame, vs, hs (positions of the grid lines, frame edges included), curves [(colour, width, [(x, y)])], words}] in page points, y down."""
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),str(pdf),'-'],check=True,capture_output=True).stdout.decode()
     words = figvec._words(str(pdf),page)
-    straight,bent = [],[]
+    straight,bent,flat = [],[],[]
     for _,colour,width,lines in figvec._paths(svg,rules=True,steps=STEPS):
         for l in lines:
             l = figvec._thin(l)
@@ -59,8 +59,9 @@ def panels(pdf,page,ribbons=False):
             elif figvec._straight(l):
                 (x0,x1),(y0,y1) = ((min(v),max(v)) for v in zip(*l))
                 straight.append((x0,y0,x1,y1,False))
+                flat.append((colour,width,l))
             else:
-                bent.append((colour,width,l))
+                (bent if len(l)>2 else flat).append((colour,width,l))
     if ribbons:
         have = {(round(l[0][0],1),round(l[0][1],1)) for _,_,l in bent}
         for _,colour,width,lines in figvec._paths(svg,ribbons=True,steps=STEPS):
@@ -106,6 +107,14 @@ def panels(pdf,page,ribbons=False):
             q = figvec._clip(figvec._centre(l),x0-.4,y0-.4,x1+.4,y1+.4)
             if len(q)>2 and max(p[0] for p in q)-min(p[0] for p in q)>.02*w:
                 curves.append((colour,round(width,2),q))
+        # an inductance that does not change is drawn as one straight stroke: told from the grid by its width, that of the other curves
+        if curves:
+            widest,grid = max(w for _,w,_ in curves),sorted(w for _,w,(a,*_,b) in flat if x0-1<min(a[0],b[0]) and max(a[0],b[0])<x1+1 and y0-1<min(a[1],b[1]) and max(a[1],b[1])<y1+1)
+            for colour,width,l in flat:
+                q = figvec._clip(l,x0-.4,y0-.4,x1+.4,y1+.4)
+                if grid and width>max(.8*widest,1.6*grid[len(grid)//2]) and len(q)==2 and abs(q[1][0]-q[0][0])>max(.1*w,10*abs(q[1][1]-q[0][1])) and y0+1<q[0][1]<y1-1:
+                    (a,b),(c,d) = q
+                    curves.append((colour,round(width,2),[(a+(c-a)*i/STEPS,b+(d-b)*i/STEPS) for i in range(STEPS+1)]))
         out.append(dict(frame=(x0,y0,x1,y1),vs=vs,hs=hs,curves=curves,
                         words=[(x,y,t) for x,y,t,_,_ in words if x0<x<x1 and y0<y<y1],
                         below=[(x,t) for x,y,t,_,_ in words if x0-9<x<x1+9 and y1<y<y1+13],

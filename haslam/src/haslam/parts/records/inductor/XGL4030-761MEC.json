@@ -183,6 +183,14 @@
    "loc": "Doc 1575, p. 2, \"L vs Current\", panel labelled 0.76 µH; axes linear 0-20 A, 0-1 µH",
    "method": "digitized",
    "uncertainty": "±0.3 % of full scale in x and y: the drawn vector path, axes fitted to the grid lines of the labels (largest grid residual 0.00% of an axis); the vendor curve is a smoothed typical curve"
+  },
+  "inductance_1MHz_figure_uH": {
+   "typ": 0.5932,
+   "cond": "typical curve, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1575, p. 4, \"L vs Frequency\", curve labelled 0.76 µH; axes log 0.1-1000 MHz, log 0.01-100 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.15% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve"
   }
  },
  "curves": {
@@ -302,6 +310,58 @@
    "src": "ds",
    "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-761ME_, Irms columns; note 6",
    "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1,
+     0.6042
+    ],
+    [
+     0.4251,
+     0.5956
+    ],
+    [
+     1.364,
+     0.5928
+    ],
+    [
+     12.54,
+     0.5941
+    ],
+    [
+     17.38,
+     0.6038
+    ],
+    [
+     23.96,
+     0.6273
+    ],
+    [
+     33.83,
+     0.6743
+    ],
+    [
+     44.92,
+     0.7399
+    ],
+    [
+     56.18,
+     0.8219
+    ],
+    [
+     66.56,
+     0.9166
+    ]
+   ],
+   "cond": "0 Adc, small signal, 25 °C; typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 1575, p. 4, \"L vs Frequency\", curve labelled 0.76 µH; axes log 0.1-1000 MHz, log 0.01-100 µH",
+   "method": "digitized",
+   "uncertainty": "±2 % in f and L: logarithmic axes fitted to the grid lines of the labels (largest residual 0.15% of an axis); straight lines between the points stay within 0.5 % of the drawn curve; curve told apart by its level among the printed values; smoothed typical vendor curve",
+   "note": "The plotted curve ends at 66.56 MHz, 0.9166 µH (table SRF 72 MHz)."
   }
  },
  "models": [
@@ -312,10 +372,6 @@
   }
  ],
  "gaps": [
-  {
-   "key": "inductance_vs_frequency",
-   "reason": "Doc 1575 draws no L against frequency curve that can be assigned to this value."
-  },
   {
    "key": "ac_resistance_vs_frequency",
    "reason": "No SPICE model: Coilcraft's web address for the SPICE table of this series answers 404, and the model pages of the site refuse automated requests."
@@ -335,6 +391,17 @@
   {
    "key": "dcr_temperature_coefficient",
    "reason": "Not published in Doc 1575."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "inductance_vs_frequency",
+    "inductance_1MHz_figure_uH"
+   ],
+   "used": "the curve as drawn, not scaled; inductance_uH holds the table value",
+   "says": "inductance_vs_frequency, figure vs table: the curve labelled 0.76 µH stands at 0.593 µH at 1 MHz, -22% from the 0.76 µH of the table; the other curves of the figure lie within 25 % of theirs."
   }
  ],
  "notes": [
