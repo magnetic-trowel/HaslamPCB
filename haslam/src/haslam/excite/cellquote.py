@@ -132,8 +132,7 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
             continue
         margin, z, grown, info = margin0, None, 0, None
         while True:
-            win = (max(bw[0], box[0] - margin), max(bw[1], box[1] - margin),
-                   min(bw[2], box[2] + margin), min(bw[3], box[3] + margin))
+            win = HL.cell_window(box, margin, bw)
             pc, _ = coarsen_pitch(win, pitch, n_cu, max_cells)
             wk = (s.name, tuple(round(x, 6) for x in win), pc)
             z, info, _ = HL._solve_window(path, b, bd, s, o, win, pc, nsub, fills, [f_fund, f_edge], skin, lambda *a: None,
@@ -192,8 +191,7 @@ def _quote_strips(path, intent, drc, log, only, pitch, fills=None):
             continue
         margin, grown, work, q = ctx.margin0, 0, 0.0, None
         while True:
-            win = (max(bw[0], box[0] - margin), max(bw[1], box[1] - margin),
-                   min(bw[2], box[2] + margin), min(bw[3], box[3] + margin))
+            win = HL.cell_window(box, margin, bw)
             q = ST.from_board(path, s.name, window=win, pitch=pitch, ctx=ctx)
             work += q.work_s
             if (q.state == "ok" and _physical(q.L_loop, q.R_loop)) or win == bw or grown >= HL.MAX_GROW:

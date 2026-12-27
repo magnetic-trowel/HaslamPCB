@@ -1340,8 +1340,7 @@ def cell_window(ctx, s, margin=None):
     if box is None:
         return None, None
     m = ctx.margin0 if margin is None else margin
-    bw = ctx.bw
-    return (max(bw[0], box[0] - m), max(bw[1], box[1] - m), min(bw[2], box[2] + m), min(bw[3], box[3] + m)), box
+    return HL.cell_window(box, m, ctx.bw), box
 
 
 def _source(ctx, cell):

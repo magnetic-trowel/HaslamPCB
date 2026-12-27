@@ -100,3 +100,15 @@ def test_a_rail_without_a_loss_is_named_and_never_counted_as_zero():
 def test_no_rail_solved_in_both_is_no_number():
     r = RL.compare(RL.of_reports({}), RL.of_reports(REPORTS_A))
     assert r["a_mw"] is None and r["b_mw"] is None and r["left_out"]["VIN"] == ("not reported", None)
+
+
+def test_the_quotes_and_the_evaluator_take_the_same_cell_window():
+    """One window rule for the evaluator and both quote engines: on the lines of the board solve's raster."""
+    import inspect
+
+    from haslam.excite import evaluate, hotloop
+    assert inspect.signature(evaluate.evaluate).parameters["pitch"].default == hotloop.BOARD_PITCH
+    bw = (0.1, 0.1, 30.1, 20.1)
+    win = hotloop.cell_window((5.03, 6.07, 9.01, 8.02), 2.0, bw)
+    assert win == hotloop.on_raster((3.03, 4.07, 11.01, 10.02), bw, hotloop.BOARD_PITCH)
+    assert win[0] <= 3.03 and win[3] >= 10.02

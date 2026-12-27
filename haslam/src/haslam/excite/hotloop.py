@@ -48,6 +48,7 @@ import numpy as np
 from . import harm as HA
 from . import observe as O
 
+BOARD_PITCH = 0.25           # mm: the raster of the board solve (haslam.excite.evaluate.evaluate's default pitch)
 CELL_PITCH = 0.0625          # mm: L_loop within 0.5 %, R_loop within 3 % of 0.03125 mm on 3 boards (0.125: up to 11 %)
 SHARE = 0.05                 # a pad carrying this share of the cell's peak pad current sets the window
 MARGIN_MM = 3.0              # mm around the pads
@@ -347,6 +348,14 @@ def on_raster(win, board_window, pitch):
     return (max(x0, down(win[0], x0)), max(y0, down(win[1], y0)), min(x1, up(win[2], x0)), min(y1, up(win[3], y0)))
 
 
+def cell_window(box, margin, board_window, pitch=BOARD_PITCH):
+    """The window of a cell whose pads span `box`: grown by margin within board_window, and to the lines of the board
+    solve's raster (on_raster) when there is one (pitch)."""
+    win = (max(board_window[0], box[0] - margin), max(board_window[1], box[1] - margin),
+           min(board_window[2], box[2] + margin), min(board_window[3], box[3] + margin))
+    return on_raster(win, board_window, pitch) if pitch else win
+
+
 def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2, pitch=CELL_PITCH,
               global_pairs=None, global_pitch=None, open_cells=None, uncomputed=(), skin=True, log=print):
     """One row per switching cell: its primaries from the window solve (state "ok"), or state "open" (the loop is
@@ -390,10 +399,7 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
         coarsened = []                       # [(pitch refused, why)]: the memory budget's or an allocation's refusals
         with ES.Operator.temporary_kernels():
             while True:
-                win = (max(board_window[0], box_[0] - margin), max(board_window[1], box_[1] - margin),
-                       min(board_window[2], box_[2] + margin), min(board_window[3], box_[3] + margin))
-                if global_pitch:
-                    win = on_raster(win, board_window, global_pitch)
+                win = cell_window(box_, margin, board_window, global_pitch)
                 pc, _ = coarsen_pitch(win, pitch, n_cu, MAX_CELLS)
                 z = None
                 while not (global_pitch and pc >= global_pitch):
