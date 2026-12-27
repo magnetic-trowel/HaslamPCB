@@ -141,13 +141,17 @@ allows estimated parasitics. Inspect `base_passives` in the evidence folder's
 before edits or corner sweeps. Changes to matched passive catalog records
 invalidate cached evaluations. A stale archive returns a nonzero exit code.
 
-Run `python "$pipeline" path/to/design layouts --audit` to check every
+Choosing a layout with `--select-layout` reruns the layout audit on that
+board before refreshing physics. If the audit fails, the previous selection
+stays in place. Run `python "$pipeline" path/to/design layouts --audit` to check every
 passing board again without changing the selection. It refills zones and
 runs KiCad DRC on temporary copies, checks the schematic, nets and ordered
-parts, and replays the mechanical and specialist checks. Each layout gets
-an `audit` result. Any failure gives a nonzero exit code. This requires the
-original module offers and KiCad environment. It does not rerun physics
-or approve fabrication.
+parts, and replays the mechanical and specialist checks. It also reruns the
+electrical width check using the current solver and the design's intent
+and current injections. Each layout's `audit.width` lists failed nets,
+warnings and unresolved inputs. Any failed check gives a nonzero exit code.
+This requires the original module offers and KiCad environment. The audit
+does not repeat the complete converter simulation or approve fabrication.
 
 The pipeline's `status.json` also records finished layouts under `physics.choices`
 and verdicts under `physics.seeds`. To choose another passing layout, use

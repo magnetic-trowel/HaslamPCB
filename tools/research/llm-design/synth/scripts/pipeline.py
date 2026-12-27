@@ -1112,6 +1112,14 @@ def st_physics(c, a):
     if selected:
         try:
             passing, evolution = archived_layouts(c, selected)
+            run = next(Path(b) for b in passing if Path(b).name == selected)
+            replay = audit_layout(c, str(run / f"{c.slug}.kicad_pcb"))
+            if not replay.get("ok"):
+                print(f"Selection refused. {selected} failed the current layout audit: {json.dumps(replay)}")
+                return 2
+            # An external verifier can take time. Recheck the archive before
+            # refreshing any files or replacing the previous selection.
+            archived_layouts(c, selected)
         except (ValueError, OSError, KeyError) as exc:
             print(f"Selection refused. {exc}")
             return 2

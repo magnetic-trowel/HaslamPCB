@@ -223,6 +223,12 @@ def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, m
     monkeypatch.setattr(b.pl, "_evaluate", evaluate)
     assert b.run("physics") == 0
     assert b.run("physics", select_layout="../s2") == 2
+    original = b.status["physics"]["best"]
+    monkeypatch.setattr(b.pl, "audit_layout", lambda c, board: dict(ok=False, width=dict(fail=["SW"])))
+    assert b.pl.main([str(b.dd), "physics", "--select-layout", "s2"]) == 2
+    assert b.status["physics"]["best"] == original and not fresh
+    assert "SW" in capsys.readouterr().out
+    monkeypatch.setattr(b.pl, "audit_layout", lambda c, board: dict(ok=Path(board).parent.name == "s2"))
     assert b.pl.main([str(b.dd), "physics", "--select-layout", "s2"]) == 0
     best = Path(b.status["physics"]["best"])
     assert f"Selected board {best / 'x.kicad_pcb'}" in capsys.readouterr().out
