@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA138",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)INA138",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina138.pdf",
+   "revision": "SBOS122E, December 1999, revised December 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "381c48493d9daa2e7615bd254491b9c8f04a809cb4d465c7b7add3cda2e2449e"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "min": 32,
+   "max": 800,
+   "cond": "typical, set by the load resistor on the board: 800 kHz at 5 kohm, 32 kHz at 125 kohm",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

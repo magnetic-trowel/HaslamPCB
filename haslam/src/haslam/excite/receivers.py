@@ -32,7 +32,8 @@ Receivers, by the pin's function (its name and its IC's class, haslam.circuit.ro
   pole f_rx = 1 / (2 pi t_blank); another aggressor's edges arrive at any time and meet only the comparator's
   own response, the pole at its propagation delay. B the comparator's margin, a fraction of its threshold.
 - amplifier: a current-sense amplifier's or an op-amp's input, an ADC or MCU analog pin, a reference of a
-  converter IC (ADC, DAC, audio): the bandwidth the facts state, else none (a sampling ADC sees the spike);
+  converter IC (ADC, DAC, audio): the bandwidth the facts state, else the part's record (haslam.parts.board: f_bw_Hz),
+  else, for a current-sense amplifier, the range over the recorded ones; else none (a sampling ADC sees the spike);
   B the old class budget (1 mV).
 - direct: crystal and RF pins keep their bounds (an oscillator or a receiver sees the copper's noise in its band).
 
@@ -81,9 +82,9 @@ CS_MARGIN_FRAC = (0.1, 0.05, 0.2)
 T_BLANK = (100e-9, 50e-9, 170e-9)
 T_PD = (50e-9, 20e-9, 100e-9)
 ANALOG_BUDGET = 1e-3              # the old class budget: 1 mV at an analog, sense, ADC or reference input
-# Not priors (no source in the library): a linear regulator's or linear charger's loop bandwidth and a
-# current-sense amplifier's or op-amp's bandwidth. Those pins get no filter unless the facts state one
-# (parts.<ref>.pins.<fn>.f_c_Hz / f_bw_Hz).
+# Not priors: a linear regulator's or linear charger's loop bandwidth (no source in the library), and the bandwidth of an
+# op-amp without a record (the class holds comparators and RF amplifiers too, five decades). Those pins get no filter unless
+# the facts state one (parts.<ref>.pins.<fn>.f_c_Hz / f_bw_Hz).
 
 KINDS = ("logic", "enable", "monitor", "loop", "comparator", "amplifier", "direct")
 
@@ -345,9 +346,11 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
     # amplifier
     b = L.add(Param(S, "rx_budget_V", ANALOG_BUDGET, ANALOG_BUDGET, ANALOG_BUDGET, "V", "prior",
                     "1 mV at an analog, sense, ADC or reference input"))
-    f = _rx_pole(L, S, facts)
-    return Receiver(kind, fn, ref, b, f, basis=f"{label}: analog input" + (" behind its amplifier's bandwidth" if f
-                                                                          else "; a sampling input sees the spike"),
+    f = _rx_pole(L, S, facts) or _amplifier_pole(L, S, brief, ref, fn, sub, cls)
+    return Receiver(kind, fn, ref, b, f, basis=f"{label}: analog input" + (
+                        " behind its amplifier's bandwidth" if f else
+                        f"; no bandwidth known (parts.{ref}.pins.{fn or tok}.f_bw_Hz): it sees the spike" if sub == "opamp" else
+                        "; a sampling input sees the spike"),
                     params=[p for p in (b, f) if p])
 
 
@@ -360,6 +363,27 @@ def _rx_pole(L, S, facts):
         return L.add(Param(S, "rx_f_Hz", 1 / (2 * math.pi * t.typ), 1 / (2 * math.pi * t.hi), 1 / (2 * math.pi * t.lo),
                            "Hz", "physics", "the stated deglitch as a pole"))
     return None
+
+
+def _amplifier_pole(L, S, brief, ref, fn, sub, cls):
+    """The bandwidth of an op-amp's or a current-sense amplifier's input as its pole: the part's record, else, for a
+    current-sense amplifier, the range over the recorded ones, assumed. What it amplifies is what its bandwidth lets through:
+    of a spike far above it, its area. None for any other part, and for a pin that is no measuring input."""
+    from haslam.circuit.structures import SENSE_IN_PIN
+    if sub not in ("opamp", "current_sense") or sub == "current_sense" and not (
+            SENSE_IN_PIN.match(fn) if fn else cls == "sense"):
+        return None
+    from .beliefs import lookup
+    part = next((p for p in (brief.get("parts") or {}).values() if p.get("ref") == ref), {})
+    hit = lookup(" ".join(str(part.get(k) or "") for k in ("value", "lib_id"))).get("f_bw_Hz")
+    if hit:
+        return L.add(Param(S, "rx_f_Hz", *hit[:3], "Hz", "part_table", hit[3]))
+    if sub == "opamp":
+        return None
+    from haslam.parts.board import sense_bandwidth
+    typ, lo, hi, n = sense_bandwidth()
+    return L.add(Param(S, "rx_f_Hz", typ, lo, hi, "Hz", "prior", f"{ref}'s bandwidth, parts.{ref}.pins.<pin>.f_bw_Hz: assumed from "
+                       f"the {n} recorded current-sense amplifiers and power monitors"))
 
 
 def filtered_peak(V, f, f_rx, N):

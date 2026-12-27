@@ -1,0 +1,29 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA3221",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "INA3221(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina3221.pdf",
+   "revision": "SBOS576C, May 2012, revised September 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "d622c93ffe599b246fd3c6285996f219786235b635a30cca512229919a5f4ebc"
+  }
+ ],
+ "params": {
+  "conversion_time_us": {
+   "min": 140,
+   "typ": 1100,
+   "max": 8244,
+   "cond": "one conversion, typical times of the register settings: 140 us to 8.244 ms, 1.1 ms after power-up",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

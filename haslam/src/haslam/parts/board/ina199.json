@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA199",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA199(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina199.pdf",
+   "revision": "SBOS469H, April 2009, revised October 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "80b0656c179849042489eb447679e03adb2a2cd7c16caa79382a6e6d6d3b9aae"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "min": 14,
+   "max": 80,
+   "cond": "typical small-signal bandwidth by gain option: x1 80, x2 30, x3 14 kHz",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

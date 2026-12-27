@@ -1,0 +1,27 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA2277",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA2277(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa2277.pdf",
+   "revision": "SBOS079C, March 1999, revised February 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "aea1f7e5007cc3ada68505f6813fae08fee742ccf967205e45c656e8adf6fd24"
+  }
+ ],
+ "params": {
+  "gain_bandwidth_MHz": {
+   "typ": 1,
+   "cond": "typical gain-bandwidth product; the widest bandwidth of the closed loop, at a gain of 1",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA330",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA330(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa330.pdf",
+   "revision": "SBOS432G, August 2008, revised August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "8912eeb5000fa721ae5e276bdf1fdf3ee4d40a955ffc71850908b9853116ae99"
+  }
+ ],
+ "params": {
+  "gain_bandwidth_MHz": {
+   "typ": 0.35,
+   "cond": "typical gain-bandwidth product; the widest bandwidth of the closed loop, at a gain of 1",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  }
+ }
+}

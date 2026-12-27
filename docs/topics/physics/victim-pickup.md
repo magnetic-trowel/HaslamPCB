@@ -32,7 +32,7 @@ The class comes from the pin's function (its name, cleaned of overbar marks) and
 | monitor | a charger's TS / NTC / THERM | the deglitch as a pole, 1 / (2π t_dg) | 5–20 % of the bias |
 | loop | FB, COMP, SS, ADJ, PROG / ISET / ICHG / ILIM, a power IC's REF / BYP; a charger's sense pins | the loop crossover f_c = r f_sw of the pin's own converter; a linear loop: none unless stated | 1 % of the regulation reference (the divider's V_ref, else 0.5–1.25 V, 1 V typ as before) |
 | comparator | a switching controller's or driver's CS / ISNS / SENSE | its own converter's edges: the blanking time as a pole; any other aggressor: the propagation delay as a pole | 5–20 % of the comparator threshold |
-| amplifier | op-amp and current-sense-amplifier inputs, ADC and MCU analog pins, references of non-power ICs | none unless stated (a sampling ADC sees the spike) | 1 mV, as before |
+| amplifier | op-amp and current-sense-amplifier inputs, ADC and MCU analog pins, references of non-power ICs | the part's bandwidth: stated, else its record's (`f_bw_Hz`), else for a current-sense amplifier the range over the recorded ones, assumed; none for any other pin (a sampling ADC sees the spike) | 1 mV, as before |
 | direct | crystal and RF pins | none | unchanged (10 mV, 1 mV) |
 
 Why the loop pole: a disturbance n at a feedback pin moves the output by n T / (1 + T) (in FB units), T the loop gain; that is flat below the crossover and falls as f_c / f above it: a single pole at f_c. A leading-edge-blanked comparator ignores what arrives inside its blanking window after its own switch turns on, and its own turn-off spike arrives after it has decided; a single pole at the blanking time is a conservative stand-in for that window.
@@ -56,13 +56,19 @@ From the electrical-characteristics tables of the datasheet library's 156 power-
 | blanking time | 100 ns, 50–170 ns | LEB n = 3 (100–160 ns); minimum on-time as proxy, n = 27, 50–170 ns |
 | comparator delay | 50 ns, 20–100 ns | NCP12700 ≤ 75 ns; LM5109B 30 ns |
 
-No prior where the library has no source: a linear regulator's loop bandwidth, a current-sense amplifier's or op-amp's bandwidth (the library holds none). Those pins get no filter unless the facts state one.
+| current-sense amplifier without a record | 35 kHz, 54 Hz–1.3 MHz | n = 43 board records: median of their typical values, least and largest; INA138 to INA4181 |
+
+An amplifier's record gives its small-signal bandwidth. A power monitor (INA219, INA226 ...) averages its input over one conversion of time T: 0.443 / T, from its shortest to its longest setting. An op-amp's record gives its gain-bandwidth product, the bandwidth of its closed loop at a gain of 1 and the widest it can have. What a pin far below the spike's bandwidth passes is the spike's area, whatever its peak.
+
+No prior where the library has no source: a linear regulator's loop bandwidth, and the bandwidth of an op-amp without a record (the class holds comparators and RF amplifiers too, five decades). Those pins get no filter unless the facts state one.
 
 ## 4. Not modelled
 
 1. Rectification: a spike larger than an amplifier's linear input range can shift its offset (EMIRR). With EMIRR 40–90 dB at 100 mV peak and a spike duty t_i f_sw ~ 1 %, the shift is far below the 1 % budget [I]; not computed.
 2. Ripple-based (constant on-time) controllers compare FB each cycle; their minimum off-time blanks the switching edges, so the loop class holds for the edge term, but a fundamental comparable to the injected ripple is not checked [I].
 3. Blanking is a pole, not a window (conservative).
+4. A power monitor samples at a fixed rate (500 kHz ± 30 % in the INA219 and INA226) before it averages. A spike train at a harmonic of that rate is sampled at one phase and does not average out [P].
+5. An edge both inputs of a current-sense amplifier share (its common-mode rejection falls with frequency) is not judged apart from the difference.
 
 ## 5. The placer reads the same receivers
 

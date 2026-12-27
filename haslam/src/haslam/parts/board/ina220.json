@@ -1,0 +1,29 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA220",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "INA220(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina220.pdf",
+   "revision": "SBOS459E, June 2009, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "e628f00c78706a2f151d4c3afd67fcbdd0d11cc9a5f19b837e51d084f0916826"
+  }
+ ],
+ "params": {
+  "conversion_time_us": {
+   "min": 84,
+   "typ": 532,
+   "max": 532,
+   "cond": "one conversion, typical times of the register settings: 9 bit 84 us, 12 bit 532 us (the setting after power-up)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

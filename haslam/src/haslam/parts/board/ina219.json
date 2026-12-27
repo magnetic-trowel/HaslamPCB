@@ -1,0 +1,29 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA219",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "INA219(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+   "revision": "SBOS448G, August 2008, revised December 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "58004eda854d07478e6fc6f4398c114f60a3bcf18d4877471c7c1a306d1fa1cb"
+  }
+ ],
+ "params": {
+  "conversion_time_us": {
+   "min": 84,
+   "typ": 532,
+   "max": 532,
+   "cond": "one conversion, typical times of the register settings: 9 bit 84 us, 12 bit 532 us (the setting after power-up)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

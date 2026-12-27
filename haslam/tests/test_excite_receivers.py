@@ -158,3 +158,41 @@ def test_filtered_peak_of_one_harmonic():
 def test_capacitive_spike_lasts_the_edge_and_the_node_decay():
     assert rx_gain(None, 1e-9, 1e-7) == 1.0
     assert rx_gain(1e5, 1e-9, 1e-7) == pytest.approx(1 - math.exp(-2 * math.pi * 1e5 * 1.01e-7))
+
+
+def _amp(value, sub, fn="IN+", cls="sense", facts=None):
+    brief = {"parts": {"u": {"ref": "U1", "value": value, "lib_id": ""}}}
+    intent = {"parts": {"U1": {"pins": {fn: facts}}}} if facts else {}
+    return RX.build(Ledger(), _obs("SIG", cls), _bd(fn, sub, "SIG"), brief, {}, intent, lambda r: None, lambda r: None)
+
+
+@pytest.mark.parametrize("value, sub, f, source", [
+    ("INA282AIDR", "current_sense", (10e3, 10e3, 10e3), "part_table"),
+    ("INA240A2PWR", "current_sense", (400e3, 400e3, 400e3), "part_table"),
+    ("INA219AIDCNR", "current_sense", (0.442946 / 532e-6, 0.442946 / 532e-6, 0.442946 / 84e-6), "part_table"),   # one conversion's average
+    ("LMV358IDR", "opamp", (1e6, 1e6, 1e6), "part_table"),              # its gain-bandwidth product
+])
+def test_an_amplifiers_recorded_bandwidth_is_its_inputs_pole(value, sub, f, source):
+    r = _amp(value, sub)
+    assert r.kind == "amplifier" and (r.f_rx.typ, r.f_rx.lo, r.f_rx.hi) == pytest.approx(f) and r.f_rx.source == source
+
+
+def test_a_current_sense_amplifier_without_a_record_gets_the_recorded_range_assumed():
+    r = _amp("LMP8640", "current_sense")
+    assert r.f_rx.source == "prior" and r.f_rx.lo < 1e3 < r.f_rx.typ < 1e6 < r.f_rx.hi and "f_bw_Hz" in r.f_rx.basis
+    assert _amp("LMP8640", "current_sense", facts={"f_bw_Hz": 5e4}).f_rx.source == "intent"
+    assert _amp("LMP8640", "current_sense", fn="").f_rx is not None            # an unnamed pin on the shunt
+    assert _amp("LMP8640", "current_sense", fn="", cls="analog").f_rx is None  # an unnamed pin elsewhere may be anything
+
+
+@pytest.mark.parametrize("value, sub", [("LM393", "opamp"), ("ADS1115", "adc_dac")])
+def test_a_comparator_and_an_adc_still_see_the_spike(value, sub):
+    assert _amp(value, sub).f_rx is None
+
+
+def test_far_above_the_pole_the_spikes_area_counts_not_its_peak():
+    """The same L I at a 2 ns and a 12 ns edge: six times the peak, the same output of a 10 kHz amplifier."""
+    r = _amp("INA282AIDR", "current_sense")
+    u = {t: HA.pair_u("victim", 1e-3, 0.0, 1e-9, dict(I_A=5.0, t_i_s=t, f_sw_Hz=3e5, D=0.5), rx=r.at())[1] for t in (2e-9, 12e-9)}
+    assert u[2e-9]["volts"] == pytest.approx(6 * u[12e-9]["volts"])
+    assert u[2e-9]["effect"] == pytest.approx(5e-9 * 2 * math.pi * 1e4, rel=1e-3) == pytest.approx(u[12e-9]["effect"], rel=1e-3)

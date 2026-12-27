@@ -1,0 +1,29 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA233",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "INA233(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina233.pdf",
+   "revision": "SBOS790A, April 2017, revised March 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "33ccbb5b59f20c2907a64c0a23881cd6baeac434c9482b2e16572b89a5ca0845"
+  }
+ ],
+ "params": {
+  "conversion_time_us": {
+   "min": 140,
+   "typ": 1100,
+   "max": 8244,
+   "cond": "one conversion, typical times of the register settings: 140 us to 8.244 ms, 1.1 ms after power-up",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

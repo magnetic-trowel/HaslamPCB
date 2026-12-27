@@ -1,0 +1,29 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA238",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "INA238(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina238.pdf",
+   "revision": "SLYS025B, January 2021, revised May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "66d47e5eec628369772c7a545c32420c2a0e31225efce08f9fd82aa37640f61d"
+  }
+ ],
+ "params": {
+  "conversion_time_us": {
+   "min": 50,
+   "typ": 1052,
+   "max": 4120,
+   "cond": "one conversion, typical times of the register settings: 50 us to 4.12 ms, 1.052 ms after power-up",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

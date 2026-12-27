@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA169",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA169(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina169.pdf",
+   "revision": "SBOS181F, December 2000, revised February 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "dbb74b6cdc5431353f17b044b7d762df1f2f9049d03d2d1611a53058e570d62c"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "min": 220,
+   "max": 440,
+   "cond": "typical, set by the load resistor on the board: 440 kHz at 10 kohm, 220 kHz at 20 kohm",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}
