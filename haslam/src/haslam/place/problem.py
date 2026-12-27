@@ -393,32 +393,42 @@ def fixed_mask(board):
 
 
 def fixed_copper(board):
-    """Copper graphics at board level (gr_line/arc/circle/rect/poly/text on F.Cu or B.Cu):
-    fixed copper a place task keeps. [(side, shapely geometry, net)]. From haslam.board's
-    Board.graphics (no net: clearance to every net); boards loaded without it are read with
-    haslam.board's S-expression parser (with nets, no text)."""
-    shapes = _fixed_copper_shapes(board)
-    return shapes
+    """Copper graphics at board level (gr_line/arc/circle/rect/poly on F.Cu or B.Cu): fixed copper a place task
+    keeps. [(side, shapely geometry, net)] (no net: clearance to every net), read with haslam.board's S-expression
+    parser."""
+    return [(_OUTER[ly], gm, net) for ly, gm, net in _copper_shapes(board) if ly in _OUTER]
 
 
 def fixed_text(board):
     """Board-level copper the shapes do not cover: copper text, whose haslam.board box is an
     estimate (an unexpanded ${REVISION} makes it longer than KiCad draws it). A grid obstacle
-    only: the exact check leaves text to KiCad's DRC in the loop. [(side, geometry, '')]."""
-    shapes = _fixed_copper_shapes(board)
-    if not isinstance(getattr(board, "graphics", None), dict):
+    only: the exact check reads KiCad's glyphs (refine_silk_text). [(side, geometry, '')]."""
+    return [(_OUTER[ly], g, "") for ly, g in _text_copper(board) if ly in _OUTER]
+
+
+def inner_text(board):
+    """fixed_text on the inner copper layers (a layer's number or name): [(geometry, '')]."""
+    return [(g, "") for ly, g in _text_copper(board) if ly not in _OUTER]
+
+
+_OUTER = {"F.Cu": 0, "B.Cu": 1}
+
+
+def _text_copper(board):
+    """[(copper layer, geometry)] of Board.graphics that no copper shape covers."""
+    gr = getattr(board, "graphics", None)
+    if not isinstance(gr, dict) or not any(ly.endswith(".Cu") for ly in gr):
         return []
+    by = {}
+    for ly, gm, _ in _copper_shapes(board):
+        by.setdefault(ly, []).append(gm)
     out = []
-    by_side = {0: [g for s, g, _ in shapes if s == 0], 1: [g for s, g, _ in shapes if s == 1]}
-    for ly in ("F.Cu", "B.Cu"):
-        side = 0 if ly == "F.Cu" else 1
-        cover = shapely.union_all(by_side[side]) if by_side[side] else None
-        for g in board.graphics.get(ly, ()):
-            if g.is_empty:
+    for ly in (ly for ly in gr if ly.endswith(".Cu")):
+        cover = shapely.union_all(by[ly]).buffer(0.01) if ly in by else None
+        for g in gr[ly]:
+            if g.is_empty or cover is not None and g.difference(cover).area < 0.05 * g.area:
                 continue
-            if cover is not None and g.difference(cover.buffer(0.01)).area < 0.05 * g.area:
-                continue
-            out.append((side, g, ""))
+            out.append((ly, g))
     return out
 
 
@@ -454,14 +464,16 @@ def inner_copper(board):
     """Copper graphics at board level on inner layers (In1.Cu ...): [(shapely geometry, net)]. A
     drilled pad or a via reaches every inner layer, so they keep their clearance from it; parts
     without drilled pads sit above it. Read like fixed_copper (empty without the board file)."""
-    return [(gm, net) for _, gm, net in _fixed_copper_shapes(board, inner=True)]
+    return [(gm, net) for ly, gm, net in _copper_shapes(board) if ly not in _OUTER]
 
 
-def _fixed_copper_shapes(board, inner=False):
+def _copper_shapes(board):
+    """Board-level gr_* shapes on copper, one entry per copper layer each is on (KiCad 9+ writes exposed copper as
+    one shape on (layers "F.Cu" "F.Mask")): [(layer, geometry, net)]."""
     from pathlib import Path
 
     from haslam.board import sexpr
-    from haslam.board.kicad_file import GR_SHAPES, parse_board, shape_pieces
+    from haslam.board.kicad_file import GR_SHAPES, _shape_layers, _stroked, parse_board, shape_pieces
     path = getattr(board, "path", "")
     if not path or not Path(path).exists():
         return []
@@ -469,42 +481,22 @@ def _fixed_copper_shapes(board, inner=False):
         tree = parse_board(Path(path).read_text(encoding="utf-8", errors="replace"))
     except (ValueError, OSError):
         return []
+    names = {str(n[1]): n[2] for n in tree if type(n) is list and len(n) == 3 and n[0] == "net"}
     out = []
     for node in tree:
         if type(node) is not list or not node or node[0] not in GR_SHAPES:
             continue
-        layer = sexpr.value(node, "layer")
-        if inner != bool(isinstance(layer, str) and re.fullmatch(r"In\d+\.Cu", layer)):
+        layers = [ly for ly in _shape_layers(node) if ly.endswith(".Cu")]
+        if not layers:
             continue
-        if not inner and layer not in ("F.Cu", "B.Cu"):
-            continue
-        st = sexpr.first(node, "stroke")
-        w = sexpr.value(st, "width") if st is not None else sexpr.value(node, "width")
         try:
-            w = float(w) if w is not None else 0.0
-        except ValueError:
-            w = 0.0
-        try:
-            opens, rings = shape_pieces(node)
+            geoms = [g for g in _stroked(node, *shape_pieces(node)) if not g.is_empty]
         except (TypeError, ValueError, IndexError):
             continue
-        fill = sexpr.value(node, "fill")
-        geoms = []
-        from shapely.geometry import LineString, Polygon
-        for pl in opens:
-            if len(pl) >= 2:
-                geoms.append(LineString(pl).buffer(max(w, 1e-3) / 2))
-        for r in rings:
-            if len(r) >= 4:
-                geoms.append(Polygon(r).buffer(w / 2) if fill in ("yes", "solid") else
-                             LineString(r).buffer(max(w, 1e-3) / 2))
-        net = ""
         nn = sexpr.first(node, "net")
-        if nn is not None and len(nn) > 1:
-            net = nn[-1] if len(nn) > 2 else nn[1]
-        for gm in geoms:
-            if not gm.is_empty:
-                out.append((2 if inner else 0 if layer == "F.Cu" else 1, gm, net))
+        net = "" if nn is None or len(nn) < 2 else str(nn[-1])
+        net = names.get(net, net) if net and len(nn) == 2 else net     # KiCad 8 and 9 write the net's number
+        out += [(ly, gm, net) for ly in layers for gm in geoms]
     return out
 
 
@@ -961,7 +953,12 @@ class Problem:
         pad_pieces = pad_pieces + cu_pieces
         # copper and mask graphics (logos, mask apertures): copper keeps clearance from other
         # copper, a mask aperture may not expose another part's pads (solder_mask_bridge)
-        gr = getattr(fp, "graphics", None) or {}
+        gr = dict(getattr(fp, "graphics", None) or {})
+        size = sorted(np.subtract(self.outline.bounds[2:], self.outline.bounds[:2]))
+        for ly, texts in (getattr(fp, "cu_text", None) or {}).items():
+            # a text longer than the board is a drawing sheet's note beside it: no room on the board is its
+            gr[ly] = list(gr.get(ly, ())) + [
+                t for t in texts if (np.sort(np.subtract(t.bounds[2:], t.bounds[:2])) <= size).all()]
         g_near = _cluster_rects([rect_grow(polys_lib_rect([g]), self.clr_min / 2)
                                  for ly in ("F.Cu", "F.Mask") for g in gr.get(ly, ()) if not g.is_empty], max_n=4)
         g_far = _cluster_rects([rect_grow(polys_lib_rect([g]), self.clr_min / 2)
@@ -1487,7 +1484,7 @@ class Problem:
         _ = g
 
     def _inner_copper(self, board):
-        """Board-level copper on inner layers (inner_copper) as a region the drilled pads of movable
+        """Board-level copper on inner layers (inner_copper, inner_text) as a region the drilled pads of movable
         parts stay out of: one table per copper net a drilled pad carries (that net's own copper may
         touch it; a net-less graphic touches no pad), each the outline minus the other copper grown
         by half the largest clearance, a cell forbidden when its square reaches the copper (like a
@@ -1496,17 +1493,19 @@ class Problem:
         legalizers, the CP-SAT boxes, the exact check). A board without such copper gets no tables
         and no pieces: nothing else changes."""
         self.inner_copper = inner_copper(board)
+        self.inner_text = inner_text(board)       # as boxes: the exact check reads KiCad's glyphs instead
+        solid = self.inner_copper + self.inner_text
         self.thru_tabs, self.thru_ok, self.thru_cover, self.thru_key = [], [], [], {}
         self.__dict__.pop("_region_both", None)
-        if not self.inner_copper:
+        if not solid:
             return
         g = self.g
-        nets = {n for _, n in self.inner_copper if n}
+        nets = {n for _, n in solid if n}
 
         def table(key):
             if key not in self.thru_key:
                 ok = self.inside.copy()
-                gs = [gm for gm, n in self.inner_copper if not (key and n == key)]
+                gs = [gm for gm, n in solid if not (key and n == key)]
                 u = shapely.union_all(gs).buffer(self.clr_max / 2) if gs else None
                 for (x0, y0, x1, y1) in (geom_cover_rects(u, g) if u is not None and not u.is_empty else ()):
                     i0 = max(0, math.floor((x0 - self.ox) / g + EPS))
