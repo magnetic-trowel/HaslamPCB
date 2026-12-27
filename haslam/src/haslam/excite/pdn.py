@@ -298,9 +298,13 @@ def screen(board, brief=None, loops=None, bd=None, stage="placement", f_lo=F_LO,
     from . import models as M
     if brief is None:
         brief = B.build(board)
+    from haslam.intent.facts import name_parts
+
     from .beliefs import board_facts
     try:
         facts = board_facts(None, getattr(board, "path", None)) if getattr(board, "path", None) else {}
+        if bd is None:
+            name_parts(board, facts)
     except Exception:  # noqa: BLE001 - a report-only screen: no facts is the prior's screen
         facts = {}
     if bd is None:

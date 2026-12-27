@@ -256,11 +256,13 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     from haslam.em.kicad import BoardMesh, canonical_order
     from .beliefs import corners, n_points
     from haslam.board import pinfacts as PF
+    from haslam.intent.facts import name_parts
     t0 = time.time()
     b = b or load(path)
     canonical_order(b)                       # the file's item order must not change any result
     # the schematic's pin facts the intent was compiled with (operating facts `pins`): the same circuit
     n_pins = PF.apply(b, (intent or {}).get("pins"))
+    named = name_parts(b, intent or {})            # an inductor's winding resistance the facts state
     b.stackup, stack_hz, stack_text = assume_stackup(b)
     # inverting buck-boost cells: recognised for the evaluator unless HASLAM_CELLS_INVERTING=0 (haslam.circuit.roles)
     from haslam.circuit.roles import cells_inverting
@@ -794,7 +796,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 notes=notes + [f"pad {p}: not in the copper model" for p in missing][:20],
                 assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps),
                                                           cu_source=b.stackup.cu_source, cu_mm=list(b.stackup.cu_thickness)),
-                pins=(intent or {}).get("pins") or None)
+                pins=(intent or {}).get("pins") or None, **(dict(named_parts=named) if named else {}))
 
 
 

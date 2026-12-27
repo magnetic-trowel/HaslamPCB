@@ -2189,7 +2189,13 @@
    "cond": "ID 18 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "contradicts",
+    "rows": [
+     "rds_on_10V_mohm"
+    ]
+   }
   },
   "rds_on_vs_vgs_model_125C": {
    "x": "vgs_V",
@@ -2431,7 +2437,13 @@
    "cond": "VGS 0 V, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "body_diode_vf_V"
+    ]
+   }
   },
   "body_diode_vf_model_125C": {
    "x": "if_A",
@@ -2579,7 +2591,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "ciss_pF"
+    ]
+   }
   },
   "coss_vs_vds_model": {
    "x": "vds_V",
@@ -2681,7 +2699,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "coss_pF"
+    ]
+   }
   },
   "crss_vs_vds_model": {
    "x": "vds_V",
@@ -2783,7 +2807,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "crss_pF"
+    ]
+   }
   },
   "gate_charge_model": {
    "x": "gate_charge_nC",
@@ -2957,7 +2987,14 @@
    "cond": "VDS 15 V, ID 18 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)"
+   "loc": "CSD17577Q5A.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "contradicts",
+    "rows": [
+     "qg_nC",
+     "qg_10V_nC"
+    ]
+   }
   }
  },
  "loss_model": {
@@ -3021,6 +3058,15 @@
   {
    "kind": "model",
    "keys": [
+    "gate_charge_model",
+    "qg_nC"
+   ],
+   "says": "gate_charge_model, run from the maker's model, contradicts the data sheet: at VGS 4.5 V the curve reads 9.32 nC against qg_nC typ 13 nC of the sheet (-28%; 5.1 Electrical Characteristics, p. 3).",
+   "used": "the data sheet: its table, and its own figure where the record holds one. This curve of the model is kept for comparison only; no evaluator reads a curve that contradicts the table."
+  },
+  {
+   "kind": "model",
+   "keys": [
     "qg_10V_nC",
     "qg_10V_model_nC"
    ],
@@ -3053,6 +3099,15 @@
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
    "says": "rds_on_10V_mohm: the data sheet gives typ 3.5/max 4.2 (VGS 10 V, ID 18 A, TA 25 C; 5.1 Electrical Characteristics, p. 3), the maker's model typ 4.673 (VGS 10 V, ID 18 A, 25 C)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "rds_on_vs_vgs_model_25C",
+    "rds_on_10V_mohm"
+   ],
+   "says": "rds_on_vs_vgs_model_25C, run from the maker's model, contradicts the data sheet: at VGS 10 V the curve reads 4.673 mohm against rds_on_10V_mohm typ 3.5 mohm of the sheet (+34%; 5.1 Electrical Characteristics, p. 3).",
+   "used": "the data sheet: its table, and its own figure where the record holds one. This curve of the model is kept for comparison only; no evaluator reads a curve that contradicts the table."
   }
  ],
  "notes": [

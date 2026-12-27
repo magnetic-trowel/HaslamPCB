@@ -954,66 +954,6 @@
    "y": "source_current_A",
    "points": [
     [
-     0.5567,
-     0.0001003
-    ],
-    [
-     0.7308,
-     0.0999
-    ],
-    [
-     0.7644,
-     0.2001
-    ],
-    [
-     0.79,
-     0.3003
-    ],
-    [
-     0.8111,
-     0.4011
-    ],
-    [
-     0.8578,
-     0.6953
-    ],
-    [
-     0.8807,
-     0.903
-    ],
-    [
-     0.9222,
-     1.394
-    ],
-    [
-     0.9457,
-     1.784
-    ],
-    [
-     0.9748,
-     2.383
-    ],
-    [
-     1.054,
-     4.37
-    ],
-    [
-     1.2,
-     8.837
-    ]
-   ],
-   "cond": "TJ 25 C, typical",
-   "method": "digitized",
-   "src": "ds",
-   "loc": "p. 3, \"Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 0.42 A reads 0.814 against 0.7 typ in the table (+16%: the figure and the table disagree)"
-  },
-  "body_diode_m55C": {
-   "x": "vsd_V",
-   "y": "source_current_A",
-   "points": [
-    [
      0.4394,
      0.0001003
     ],
@@ -1122,6 +1062,66 @@
      9.975
     ]
    ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 6. Body Diode Forward Voltage Variation with Source Current and Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "note": "at 0.42 A reads 0.738 against 0.7 typ in the table"
+  },
+  "body_diode_m55C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.5567,
+     0.0001003
+    ],
+    [
+     0.7308,
+     0.0999
+    ],
+    [
+     0.7644,
+     0.2001
+    ],
+    [
+     0.79,
+     0.3003
+    ],
+    [
+     0.8111,
+     0.4011
+    ],
+    [
+     0.8578,
+     0.6953
+    ],
+    [
+     0.8807,
+     0.903
+    ],
+    [
+     0.9222,
+     1.394
+    ],
+    [
+     0.9457,
+     1.784
+    ],
+    [
+     0.9748,
+     2.383
+    ],
+    [
+     1.054,
+     4.37
+    ],
+    [
+     1.2,
+     8.837
+    ]
+   ],
    "cond": "TJ -55 C, typical",
    "method": "digitized",
    "src": "ds",
@@ -1146,16 +1146,6 @@
   {
    "key": "spice_model",
    "reason": "onsemi serves no SPICE library under this part name (its /download/models/lib/ address returns the documentation page)."
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "figure",
-   "keys": [
-    "body_diode_25C"
-   ],
-   "says": "body_diode_25C: at 0.42 A reads 0.814 against 0.7 typ in the table (+16%: the figure and the table disagree)",
-   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": [

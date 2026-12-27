@@ -16,6 +16,7 @@ PATH or NGSPICE. LIB is a local copy; vendor model files are never committed.
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import _haslam  # noqa: F401
+import modelcheck
 import json
 import os
 import re
@@ -349,8 +350,8 @@ def measure(record,fet,src,where):
     return params,curves,notes+disagreements(p,params,where)
 
 
-def disagreements(rated,params,where,limit=.25):
-    """A note naming each typical value the model misses by more than `limit`."""
+def disagreements(rated,params,where,limit=modelcheck.LIMIT):
+    """A note naming each typical value the model misses by more than `limit`, the one of the model's curves."""
     out = []
     for k,v in params.items():
         limits = rated.get(k.replace('_model',''),{})
@@ -376,7 +377,7 @@ def store(path,lib,name,pins='DGS'):
     record['params'].update(params)
     record['curves'].update(curves)
     record['notes'] = [n for n in record.get('notes',[]) if n not in notes and not n.startswith(f'{Path(lib).name}: the simulated')]+notes
-    record = partlib.annotate(record)
+    record = modelcheck.state(record)
     if partlib.check(record,path):
         raise ValueError(partlib.check(record,path))
     partlib.write(path,record)

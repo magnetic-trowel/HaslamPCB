@@ -19,7 +19,7 @@
  ],
  "package": {
   "name": "1206 (3216 metric)",
-  "body_mm": [3.2, 1.6, 1.6]
+  "body_mm": [3.2, 1.6, 1.8]
  },
  "params": {
   "capacitance_uF": {
@@ -132,6 +132,10 @@
   {
    "key": "temperature_rise_vs_ripple_current",
    "reason": "TDK characteristic sheet, SPICE netlist and S-parameters are only on product.tdk.com, which answered 403 on 2026-12-18."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The TDK catalogue read here gives no land pattern, and the product page that shows one refuses automated reading (HTTP 403)"
   }
  ],
  "notes": ["The only 47 uF part rated 25 V or more in 1206 or 1210 found at TDK, Murata or Samsung: the TDK March 2023 C-series catalogue p. 45 lists C3216X5R1E476M160AC (25 V) and C3216X5R1C476M160AB (16 V) for 47 uF in 3216, and nothing for 47 uF in 3225 (1210) at 16 V or more; Murata (mlcc.csv) and Samsung (basic search) stop at 16 V in these sizes.", "Catalogue-only record: no DC-bias, ESR or impedance data could be fetched. Expect a large DC-bias loss (a 47 uF X5R 1206 at 12 V; compare the Murata 16 V part GRM31CR61C476ME44 at 12 V: 9.68 uF small-signal), but do not substitute another part's curve for this one.", "X5R: maximum temperature 85 C.", "No lands_mm: the TDK catalogues read here give no land pattern and no other TDK document could be fetched. library13.json carries lands [[1, -1.475, 0, 1.15, 1.8], [2, 1.475, 0, 1.15, 1.8]] for this footprint with no source; for comparison the Samsung MLCC Product Manual reflow footprint for 3216 +-0.20 gives lands at x +-1.475 mm, 1.25 x 1.80 mm (see CL31A226KAHNNNE.json), i.e. the same centres with 0.10 mm longer lands."],

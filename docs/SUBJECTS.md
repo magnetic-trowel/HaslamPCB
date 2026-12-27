@@ -1495,8 +1495,11 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - design intent: [architecture/constraint-ir#definition](topics/architecture/constraint-ir.md#definition); [placement/llm-guided-placement](topics/placement/llm-guided-placement.md)
 - design rationale: [ux/design-rationale-and-intent-record#rationale-literature](topics/ux/design-rationale-and-intent-record.md#rationale-literature)
 - design review: [workflow/design-review-checklist](topics/workflow/design-review-checklist.md); [verification/review-checklist](topics/verification/review-checklist.md)
+- design rules of a task: [architecture/feasibility-check](topics/architecture/feasibility-check.md)
 - design understanding: [llm/design-understanding-pipeline](topics/llm/design-understanding-pipeline.md); [digests/llm-data-ux#design-understanding-and-datasheets](digests/llm-data-ux.md#design-understanding-and-datasheets)
+- design-rules.json: [architecture/feasibility-check#in-the-benchmark](topics/architecture/feasibility-check.md#in-the-benchmark)
 - design_intent: [llm/design-understanding-pipeline#precedents-for-detect---validate---check](topics/llm/design-understanding-pipeline.md#precedents-for-detect---validate---check)
+- design_rules: [kicad/kipy-and-swig-bindings#kicad-python-kipy](topics/kicad/kipy-and-swig-bindings.md#kicad-python-kipy); [architecture/feasibility-check#rules-that-are-not-the-designs-haslamfeasibilitymismatch-stated](topics/architecture/feasibility-check.md#rules-that-are-not-the-designs-haslamfeasibilitymismatch-stated); [code feasibility/design_rules.py](../haslam/src/haslam/feasibility/design_rules.py) A design's own rules in a KiCad project: reading them from the source file, and writing rule changes; [code design_rules.py](../bench/src/haslambench/design_rules.py) A design's own rules in a KiCad project: reading them from the source file, and writing rule changes
 - designator order: [verification/looks-right-metrics](topics/verification/looks-right-metrics.md)
 - designed cuts: [ideas/physics-first/lens-sy#g-images-scales-and-lattices](ideas/physics-first/lens-sy.md#g-images-scales-and-lattices)
 - designed dissipation: [physics/lens-th#1-principles](topics/physics/lens-th.md#1-principles)
@@ -1623,6 +1626,11 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - dr_switch_cell_budget.py: [physics/schematic-to-physics#budgets-from-sensitivities](topics/physics/schematic-to-physics.md#budgets-from-sensitivities)
 - Dragon EX: [routing/bga-routing-survey#6-commercial-practice](topics/routing/bga-routing-survey.md#6-commercial-practice)
 - drain node: [rules/power/flyback-offline](topics/rules/power/flyback-offline.md)
+- drawing-only footprint: [placement/haslam-place](topics/placement/haslam-place.md)
+- drawing_no_room: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive)
+- drawing_off_board: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive)
+- drawing_under_part: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive)
+- drawings: [architecture/hazards#flags-gathered-from-existing-reports-hazardsderive](topics/architecture/hazards.md#flags-gathered-from-existing-reports-hazardsderive); [placement/haslam-place#defaults-decided-in-2026-11](topics/placement/haslam-place.md#defaults-decided-in-2026-11); [code board/drawings.py](../haslam/src/haslam/board/drawings.py) Footprints that are only silkscreen (a logo, a label, a certification mark): which they are, and where they ...
 - drc: [STATE#switches-bridge](STATE.md#switches-bridge); [kicad/ipc-api-10-vs-11#10x-backend-recipe](topics/kicad/ipc-api-10-vs-11.md#10x-backend-recipe); [verification/evaluation-stack](topics/verification/evaluation-stack.md); [research/counted-budgets-2611#repeatability-on-large-boards](research/counted-budgets-2611.md#repeatability-on-large-boards) (2026-11); [code route/drc.py](../haslam/src/haslam/route/drc.py) KiCad DRC with kicad-cli, the way haslambench scores (zones refilled, all severities, mm). kicad-cli is found ...
 - -drc: [routing/freerouting#interfaces](topics/routing/freerouting.md#interfaces)
 - DRC box: [routing/routing-cross-domain-and-math#2-vlsi-detailed-routing-windows-with-fixed-boundaries](topics/routing/routing-cross-domain-and-math.md#2-vlsi-detailed-routing-windows-with-fixed-boundaries)
@@ -1644,7 +1652,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - drc.v1.json: [verification/evaluation-stack#legality-kicad-cli-pcb-drc](topics/verification/evaluation-stack.md#legality-kicad-cli-pcb-drc); [kicad/drc-report-and-repair-loop#schema-drcv1json-identical-on-100-and-master](topics/kicad/drc-report-and-repair-loop.md#schema-drcv1json-identical-on-100-and-master)
 - drc_consistency.py: [research/data/board-corpus#stored-drc-consistency-2026-11-23](research/data/board-corpus.md#stored-drc-consistency-2026-11-23) (worked, 2026-10)
 - drc_engine.cpp: [rules/rule-pack-format#rule-pack-requirements](topics/rules/rule-pack-format.md#rule-pack-requirements)
-- drc_items: [research/handoff-2026-11-merge-ready#conflicts-resolved-details-in-each-merge-commit](research/handoff-2026-11-merge-ready.md#conflicts-resolved-details-in-each-merge-commit) (2026-12); [kicad/drc-report-and-repair-loop#parser-and-loop-requirements](topics/kicad/drc-report-and-repair-loop.md#parser-and-loop-requirements); [workflow/brief-to-board#s-stages-commands-and-outputs](topics/workflow/brief-to-board.md#s-stages-commands-and-outputs); [code drc_items.py](../haslam/src/haslam/drc_items.py) What a KiCad DRC report says, read one way everywhere: which violations count as errors, how many unconnected ...
+- drc_items: [research/handoff-2026-11-merge-ready#conflicts-resolved-details-in-each-merge-commit](research/handoff-2026-11-merge-ready.md#conflicts-resolved-details-in-each-merge-commit) (2026-12); [architecture/joint-loop#the-loop](topics/architecture/joint-loop.md#the-loop); [kicad/drc-report-and-repair-loop#parser-and-loop-requirements](topics/kicad/drc-report-and-repair-loop.md#parser-and-loop-requirements); [code drc_items.py](../haslam/src/haslam/drc_items.py) What a KiCad DRC report says, read one way everywhere: which violations count as errors, how many unconnected ...
 - drc_rule_census.py: [research/routing/haslam-freerouting-bridge#drc-rule-census-diagnostic](research/routing/haslam-freerouting-bridge.md#drc-rule-census-diagnostic) (worked, 2026-10)
 - DRCY: [synthesis/part-selection-and-verification#schematic-verification-beyond-erc-q3](topics/synthesis/part-selection-and-verification.md#schematic-verification-beyond-erc-q3); [llm/agent-loop-patterns#multi-agent-consensus-memory-infrastructure](topics/llm/agent-loop-patterns.md#multi-agent-consensus-memory-infrastructure)
 - DRCY critic: [llm/datasheet-extraction#extraction-pipeline-for-our-system](topics/llm/datasheet-extraction.md#extraction-pipeline-for-our-system)
@@ -1737,6 +1745,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - edge-clearance growth: [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10)
 - edge-mate: [research/placement/haslam-board-model#results](research/placement/haslam-board-model.md#results) (worked, 2026-10); [research/ideas#untested-pieces-of-the-haslam-line](research/ideas.md#untested-pieces-of-the-haslam-line) (untested idea)
 - edge_check: [research/placement/haslam-fixed-interface#edge-connectors-in-plain-place-mode-2026-11](research/placement/haslam-fixed-interface.md#edge-connectors-in-plain-place-mode-2026-11) (worked, 2026-10); [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10); [placement/llm-relations#compiler-relation---hook](topics/placement/llm-relations.md#compiler-relation---hook); [code place/edge_check.py](../haslam/src/haslam/place/edge_check.py) User-facing connectors that must sit on the board edge, and the hazard when one does not
+- edge_clearance: [architecture/feasibility-check#the-decision-loop-a-recorded-rule-change](topics/architecture/feasibility-check.md#the-decision-loop-a-recorded-rule-change)
 - edge_placement: [architecture/constraint-ir#ir-sketch](topics/architecture/constraint-ir.md#ir-sketch)
 - edges: [llm/net-role-classification#fast-nets-built](topics/llm/net-role-classification.md#fast-nets-built); [architecture/hazards#static-project-hazards](topics/architecture/hazards.md#static-project-hazards); [physics/comprehension#31-part-kinds-and-net-roles](topics/physics/comprehension.md#31-part-kinds-and-net-roles); [research/ideas#untested-pieces-of-the-haslam-line](research/ideas.md#untested-pieces-of-the-haslam-line) (untested idea); [code circuit/edges.py](../haslam/src/haslam/circuit/edges.py) Is this net fast? Edge rate against route delay (docs/topics/llm/net-role-classification.md). A net is ...; [code place/edges.py](../haslam/src/haslam/place/edges.py) Footprints that carry part of the board edge
 - Edit: [architecture/physics-engine-design-details#api-signatures](topics/architecture/physics-engine-design-details.md#api-signatures); [physics/physics-core-v2-api#3-kernel-protocols](topics/physics/physics-core-v2-api.md#3-kernel-protocols)
@@ -2133,6 +2142,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - fin λ: [research/physics/domain-models](research/physics/domain-models.md) (partial, 2026-10)
 - --final: [research/routing/haslam-closing-open-connections#what-worked](research/routing/haslam-closing-open-connections.md#what-worked) (worked, 2026-11)
 - final_fidelity: [physics/exact-physics-in-haslam#3-using-it](topics/physics/exact-physics-in-haslam.md#3-using-it)
+- final_link_repair: [STATE#switches-loop](STATE.md#switches-loop)
 - final_power_copper: [STATE#switches-loop](STATE.md#switches-loop)
 - Finding: [architecture/system-design#loop-i-review-an-existing-board](topics/architecture/system-design.md#loop-i-review-an-existing-board)
 - Finding schema: [verification/critic-stack#critic-stack-rules](topics/verification/critic-stack.md#critic-stack-rules)
@@ -3509,6 +3519,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - linear charger: [research/physics/converter-parts-library](research/physics/converter-parts-library.md)
 - linear regulator: [research/physics/converter-parts-library#linear-regulators](research/physics/converter-parts-library.md#linear-regulators); [rules/power/ldo](topics/rules/power/ldo.md)
 - linear regulator list: [data/parts-index](topics/data/parts-index.md)
+- link_repair: [STATE#switches-loop](STATE.md#switches-loop); [routing/routing-stages#2-the-stages](topics/routing/routing-stages.md#2-the-stages); [code route/link_repair.py](../haslam/src/haslam/route/link_repair.py) Post-route repair of the module links whose copper fell furthest short of their placement
 - list_changed: [kicad/mcp-server-lessons#tool-gating](topics/kicad/mcp-server-lessons.md#tool-gating)
 - lithium cell: [research/physics/converter-parts-library](research/physics/converter-parts-library.md)
 - live vs file DRC: [kicad/drc-report-and-repair-loop](topics/kicad/drc-report-and-repair-loop.md)
@@ -3569,6 +3580,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - log-odds evidence: [physics/comprehension](topics/physics/comprehension.md)
 - logarithmic capacity: [physics/lens-vp#3-derivations](topics/physics/lens-vp.md#3-derivations)
 - logarithmic in pitch: [physics/pdn-and-commutation](topics/physics/pdn-and-commutation.md)
+- logo: [placement/haslam-place#defaults-decided-in-2026-11](topics/placement/haslam-place.md#defaults-decided-in-2026-11)
 - long_joint: [physics/joint-place-route-experiment#setup-c](topics/physics/joint-place-route-experiment.md#setup-c)
 - longer budgets: [research/routing/haslam-routing-dead-ends#1-longer-budgets-did-not-work](research/routing/haslam-routing-dead-ends.md#1-longer-budgets-did-not-work) (did not work, 2026-10)
 - longest common interval: [routing/escape-routing#simultaneous-and-bus-aware-escape](topics/routing/escape-routing.md#simultaneous-and-bus-aware-escape)
@@ -3818,6 +3830,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - mirror decomposition: [physics/lens-sy#1-principles](topics/physics/lens-sy.md#1-principles)
 - mirror window: [physics/lens-ls#3-derivation-b-the-plane-as-a-spatial-filter](topics/physics/lens-ls.md#3-derivation-b-the-plane-as-a-spatial-filter)
 - mirrored loops: [physics/cross-domain-lessons#l6-multipoles-and-image-planes-nmr-rfic-mri-shielding--orientation-mirrored-loops](topics/physics/cross-domain-lessons.md#l6-multipoles-and-image-planes-nmr-rfic-mri-shielding--orientation-mirrored-loops)
+- mismatch: [architecture/feasibility-check#rules-that-are-not-the-designs-haslamfeasibilitymismatch-stated](topics/architecture/feasibility-check.md#rules-that-are-not-the-designs-haslamfeasibilitymismatch-stated); [code feasibility/mismatch.py](../haslam/src/haslam/feasibility/mismatch.py) Are a benchmark task's rules the rules its design was drawn to? `check(task_board, human, author)` compares, ...
 - missing balls: [routing/bga-routing-survey#1-the-exact-single-layer-escape-network-yanwong](topics/routing/bga-routing-survey.md#1-the-exact-single-layer-escape-network-yanwong)
 - MissingValue: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule)
 - mission profile: [physics/research-gaps#tier-2-physics-covered-thinly](topics/physics/research-gaps.md#tier-2-physics-covered-thinly)
@@ -4102,6 +4115,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - no-neck: [research/routing/freerouting-settings-2611#1-bridge-options-fr-settings-ab](research/routing/freerouting-settings-2611.md#1-bridge-options-fr-settings-ab) (undecided, 2026-11)
 - no-path cell count: [ux/agent-tooling-reliability-patterns#derived-tool-api-and-loop](topics/ux/agent-tooling-reliability-patterns.md#derived-tool-api-and-loop)
 - no_band: [STATE#switches-bridge](STATE.md#switches-bridge)
+- no_board_outline: [architecture/feasibility-check#the-checks](topics/architecture/feasibility-check.md#the-checks)
 - no_corridors: [STATE#switches-critical](STATE.md#switches-critical)
 - no_fanout_fallback_strategies: [research/dead-ends-2611c#5-freerouting-fallback-ladder-without-fanout-in-call-and-late](research/dead-ends-2611c.md#5-freerouting-fallback-ladder-without-fanout-in-call-and-late) (2026-11)
 - NO_MOVE_FIXES: [research/joint/window-outcomes-2611](research/joint/window-outcomes-2611.md) (did not work, 2026-11)
@@ -4885,7 +4899,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - pour_w: [research/joint/pour-models#pour-damage-maps-in-jc-t4](research/joint/pour-models.md#pour-damage-maps-in-jc-t4) (did not work, 2026-10)
 - pours: [STATE#switches-taut](STATE.md#switches-taut); [physics/rule-genealogy-routing-style-dfm#pours-planes-and-reliefs](topics/physics/rule-genealogy-routing-style-dfm.md#pours-planes-and-reliefs)
 - power: [code elastic/power.py](../haslam/src/haslam/elastic/power.py) Cheap power estimates for placement and routing
-- power copper: [routing/routing-stages#3-why-this-order-step-by-step](topics/routing/routing-stages.md#3-why-this-order-step-by-step)
+- power copper: [routing/routing-stages#2-the-stages](topics/routing/routing-stages.md#2-the-stages)
 - power diagram: [ideas/original/layer-collapse](ideas/original/layer-collapse.md)
 - power inductor list: [data/parts-index](topics/data/parts-index.md)
 - power integrity: [verification/checklist-full-power-ground-hs-rf-emc#checklist-items](topics/verification/checklist-full-power-ground-hs-rf-emc.md#checklist-items)
@@ -5288,6 +5302,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - REF: [licensing/reuse-matrix#routers-placers-agents-mcp-servers](topics/licensing/reuse-matrix.md#routers-placers-agents-mcp-servers)
 - ref_changes: [research/routing/haslam-diff-pair-report#what-the-copper-shows](research/routing/haslam-diff-pair-report.md#what-the-copper-shows) (2026-11)
 - ref_drv: [data/corpora-and-yield#circuit-skills-licensed-corpus-most-rigorous-public-collector](topics/data/corpora-and-yield.md#circuit-skills-licensed-corpus-most-rigorous-public-collector)
+- ref_labels: [code board/ref_labels.py](../haslam/src/haslam/board/ref_labels.py) Reference and value labels moved off pads once the parts are placed
 - ref_open: [data/data-pipeline-plan#2-manifest-and-licence-tiers](topics/data/data-pipeline-plan.md#2-manifest-and-licence-tiers)
 - ref_planes: [STATE#switches-ref_planes](STATE.md#switches-ref_planes); [research/unbuilt-2612#major-areas-most-important-first](research/unbuilt-2612.md#major-areas-most-important-first) (2026-12); [routing/routing-stages#7-as-built-haslamroutefinish-haslamroutejournal-where-the-code-differs](topics/routing/routing-stages.md#7-as-built-haslamroutefinish-haslamroutejournal-where-the-code-differs); [code route/ref_planes.py](../haslam/src/haslam/route/ref_planes.py) Reference planes: the circuit's ground as the plane every signal returns in, made by the default flow itself
 - REFCLK: [rules/interfaces/pcie#pcie-rules-table](topics/rules/interfaces/pcie.md#pcie-rules-table); [rules/crystals-clocks](topics/rules/crystals-clocks.md)
@@ -5656,6 +5671,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - rule decompiler: [ideas/physics-first/rule-replacements#a-rule-records-and-regime-machinery](ideas/physics-first/rule-replacements.md#a-rule-records-and-regime-machinery)
 - rule fold: [research/dead-ends-2612](research/dead-ends-2612.md) (2026-12)
 - rule genealogy: [research/physics/rule-genealogy](research/physics/rule-genealogy.md) (partial, 2026-10); [physics/rule-genealogy-power-analog-thermal](topics/physics/rule-genealogy-power-analog-thermal.md); [research/physics/README](research/physics/README.md)
+- rule mismatch: [architecture/feasibility-check](topics/architecture/feasibility-check.md)
 - rule name: [kicad/drc-report-and-repair-loop#schema-drcv1json-identical-on-100-and-master](topics/kicad/drc-report-and-repair-loop.md#schema-drcv1json-identical-on-100-and-master)
 - rule origin: [physics/rule-genealogy-power-analog-thermal](topics/physics/rule-genealogy-power-analog-thermal.md)
 - rule pack: [rules/rule-pack-format#rule-pack-requirements](topics/rules/rule-pack-format.md#rule-pack-requirements)
@@ -5678,6 +5694,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - RULE_W: [placement/relations-unified#aspect-by-aspect](topics/placement/relations-unified.md#aspect-by-aspect)
 - rules: [research/dead-ends-2612#4-rule-conditions-folded-per-item-cached-on-the-board](research/dead-ends-2612.md#4-rule-conditions-folded-per-item-cached-on-the-board) (2026-12); [research/routing/haslam-diff-pair-report#what-a-pair-is-and-when-it-matters](research/routing/haslam-diff-pair-report.md#what-a-pair-is-and-when-it-matters) (2026-11); [kicad/drc-rule-language-reference#check-every-rules-file-before-use](topics/kicad/drc-rule-language-reference.md#check-every-rules-file-before-use); [code feasibility/rules.py](../haslam/src/haslam/feasibility/rules.py) The board's design rules as the feasibility check reads them, from the pure-Python board model ...; [code route/rules.py](../haslam/src/haslam/route/rules.py) KiCad 10's design-rule resolution for a pair of items, in Python
 - rules 4: [architecture/status-2026-10-25#open-work-and-run-queue](topics/architecture/status-2026-10-25.md#open-work-and-run-queue)
+- --rules original: [architecture/feasibility-check#in-the-benchmark](topics/architecture/feasibility-check.md#in-the-benchmark)
 - rules variant: [routing/routing-infeasibility-certificates#the-ladder-for-a-bga-region](topics/routing/routing-infeasibility-certificates.md#the-ladder-for-a-bga-region)
 - rules version 4: [research/placement/haslam-fixed-interface#idea-and-how-it-works](research/placement/haslam-fixed-interface.md#idea-and-how-it-works) (worked, 2026-10)
 - rules(scope=window): [placement/relations-unified](topics/placement/relations-unified.md)
@@ -5979,6 +5996,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - silk_refs: [workflow/brief-to-board#p2-failures-met-on-bme280-array-and-the-check-that-catches-each](topics/workflow/brief-to-board.md#p2-failures-met-on-bme280-array-and-the-check-that-catches-each)
 - silk_text_at: [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10)
 - silkscreen: [verification/checklist-full-silk-hv-outputs-panel-flex#checklist-items](topics/verification/checklist-full-silk-hv-outputs-panel-flex.md#checklist-items); [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10); [workflow/brief-to-board#p-failures-met-on-the-way-and-the-check-that-catches-each](topics/workflow/brief-to-board.md#p-failures-met-on-the-way-and-the-check-that-catches-each)
+- silkscreen artwork: [placement/haslam-place#defaults-decided-in-2026-11](topics/placement/haslam-place.md#defaults-decided-in-2026-11)
 - SIM: [ideas/physics-first/README#theme-files](ideas/physics-first/README.md#theme-files)
 - Sim.* fields: [architecture/intent-interchange](topics/architecture/intent-interchange.md)
 - SIM1 evaluator contract: [research/physics/physics-ir-and-core](research/physics/physics-ir-and-core.md) (not finished, 2026-12)
@@ -6273,13 +6291,14 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - start_necked_exempt_classes: [research/dead-ends-2611d#19-the-necking-policy-limited-to-the-current-sized-classes-neckdown_net_classes-start_necked_exempt_classes](research/dead-ends-2611d.md#19-the-necking-policy-limited-to-the-current-sized-classes-neckdown_net_classes-start_necked_exempt_classes) (2026-11)
 - start_ripup_costs: [research/routing/fr-ripup-ab6-2611#setup](research/routing/fr-ripup-ab6-2611.md#setup) (worked, 2026-11); [routing/freerouting#internals](topics/routing/freerouting.md#internals)
 - start_route: [routing/pcbworld#agent-interface](topics/routing/pcbworld.md#agent-interface)
+- starts: [STATE#switches-loop](STATE.md#switches-loop); [architecture/joint-loop#the-loop](topics/architecture/joint-loop.md#the-loop); [code joint/starts.py](../haslam/src/haslam/joint/starts.py) Several independent starts of one joint run
 - starved thermal: [research/counted-budgets-2611#effect-on-boards-starved-thermal-reliefs](research/counted-budgets-2611.md#effect-on-boards-starved-thermal-reliefs) (2026-11)
 - starved_thermal: [research/counted-budgets-2611#effect-on-boards-starved-thermal-reliefs](research/counted-budgets-2611.md#effect-on-boards-starved-thermal-reliefs) (2026-11); [research/routing/haslam-repair-loop#idea-and-how-it-works](research/routing/haslam-repair-loop.md#idea-and-how-it-works) (worked, 2026-10); [research/placement/autoplace#verdict](research/placement/autoplace.md#verdict) (partial, 2026-10); [placement/joint-pnr-experiments#what-limits-clean-pass](topics/placement/joint-pnr-experiments.md#what-limits-clean-pass); [routing/freerouting-constraint-bridge#measured-effect](topics/routing/freerouting-constraint-bridge.md#measured-effect)
 - state: [code place/state.py](../haslam/src/haslam/place/state.py) A placement on the problem grid, and grid-level legality
 - state at HEAD: [STATE](STATE.md)
 - state divergence: [ux/field-failure-modes#failure-categories](topics/ux/field-failure-modes.md#failure-categories)
 - STATE.md: [INDEX#how-to-look-things-up](INDEX.md#how-to-look-things-up)
-- stated: [research/physics/dc-plan-defaults-2611#1-dc-plan-physicsdc-plan-cells](research/physics/dc-plan-defaults-2611.md#1-dc-plan-physicsdc-plan-cells) (2026-12)
+- stated: [research/physics/dc-plan-defaults-2611#1-dc-plan-physicsdc-plan-cells](research/physics/dc-plan-defaults-2611.md#1-dc-plan-physicsdc-plan-cells) (2026-12); [code feasibility/stated.py](../haslam/src/haslam/feasibility/stated.py) The design rules a board's source states: which of its rules somebody set, and the values the original design ...
 - stateless auditor: [llm/agent-loop-patterns#loop-design-for-our-system](topics/llm/agent-loop-patterns.md#loop-design-for-our-system)
 - statement types: [rules/datasheet-to-constraints#statement-types](topics/rules/datasheet-to-constraints.md#statement-types)
 - statement_strength: [rules/datasheet-to-constraints#datasheet-translation-rules](topics/rules/datasheet-to-constraints.md#datasheet-translation-rules)
@@ -6727,6 +6746,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - TRouter: [placement/sides-thermal-emc-reuse#methods-and-results](topics/placement/sides-thermal-emc-reuse.md#methods-and-results); [routing/ml-rl-routing#other-learned-pcb-routing](topics/routing/ml-rl-routing.md#other-learned-pcb-routing)
 - Trouting: [landscape/open-source-routers#router-table](topics/landscape/open-source-routers.md#router-table); [landscape/measured-tool-comparisons#other-router-and-tool-measurements](topics/landscape/measured-tool-comparisons.md#other-router-and-tool-measurements)
 - true region split: [research/placement/barriers-voids-2611](research/placement/barriers-voids-2611.md) (undecided, 2026-12)
+- true-rules: [architecture/feasibility-check#rules-that-are-not-the-designs-haslamfeasibilitymismatch-stated](topics/architecture/feasibility-check.md#rules-that-are-not-the-designs-haslamfeasibilitymismatch-stated)
 - truncation: [llm/read-representations#read-state-design](topics/llm/read-representations.md#read-state-design)
 - truncation error: [ideas/physics-first/lens-ls](ideas/physics-first/lens-ls.md)
 - trunk vs stubs: [research/routing/power-net-track-width#w5-post-route-widening-and-pours-frictionmd-61-63-64-68](research/routing/power-net-track-width.md#w5-post-route-widening-and-pours-frictionmd-61-63-64-68)

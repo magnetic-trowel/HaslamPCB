@@ -276,7 +276,8 @@ def port_kind(kind, part, pads):
 
 def build(board, brief=None, intent=None):
     """Board from a loaded haslam.board model (and its brief, built if absent). intent: the operating facts; a resistance they state
-    for a part in series (parts.<ref>.R_on_ohm, an inductor's also DCR_ohm) is its circuit element's, so every solve has it."""
+    for a part in series (parts.<ref>.R_on_ohm) is its circuit element's, so every solve has it. An inductor's DCR_ohm comes with the
+    board's fields (haslam.intent.facts.name_parts)."""
     from haslam.circuit import brief as B
     from haslam.circuit.netlist import Netlist
     if brief is None:
@@ -295,7 +296,7 @@ def build(board, brief=None, intent=None):
     from .beliefs import intent_value
     intent = facts_of(intent)
     for ref in intent.get("parts") or {}:
-        iv = intent_value(intent, "parts", ref, "R_on_ohm") or intent_value(intent, "parts", ref, "DCR_ohm")
+        iv = intent_value(intent, "parts", ref, "R_on_ohm")
         if iv:
             bd.stated_R[ref] = tuple(max(x, R_MIN) for x in iv)
             if iv[0] < R_MIN:
@@ -351,6 +352,11 @@ def build(board, brief=None, intent=None):
                 bd.assumptions.append(f"{ref} ({kind} in the brief) is named '{part.value} {part.lib_id}': taken as a connector")
             continue                 # no circuit inside the board: the world is outside
         _part(bd, ref, part, pins, kind, sub, role, rec, in_cell)
+    for ref, part in nl.parts.items():
+        if ref not in bd.inductors and "facts.parts.DCR_ohm" in (getattr(part, "fields", None) or {}):
+            kind = bd.part_kind.get(ref, ("part that is not fitted",))[0]
+            bd.assumptions.append(f"{ref}: the stated parts.{ref}.DCR_ohm is not used: the circuit has no inductor {ref} between two nets "
+                                  f"(it reads {ref} as: {kind})")
     from haslam.board import transform
     for fp in board.footprints:
         for p in fp.pads:
@@ -561,7 +567,13 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
             bd.assumptions.append(f"{ref}: {L * 1e6:.3g} uH from its {how}")
         a, b = tw
         side, sbasis = (getattr(bd, "_sides", None) or {}).get(ref) or body_side(part.lib_id)
-        d = dict(DCR=said[0], lo=said[1], hi=said[2], source="intent", basis="the intent file") if said else inductor_dcr(L, text, side, sbasis)
+        field = (getattr(part, "fields", None) or {}).get("facts.parts.DCR_ohm")     # haslam.intent.facts.name_parts
+        key = "R_on_ohm" if said else "DCR_ohm"
+        if not said and field is not None:
+            from haslam.intent.facts import interval
+            said = tuple(max(x, R_MIN) for x in interval(field, f"facts.parts.{ref}.DCR_ohm"))
+        d = dict(DCR=said[0], lo=said[1], hi=said[2], source="intent", basis=f"parts.{ref}.{key} (the intent file)") if said else \
+            inductor_dcr(L, text, side, sbasis)
         bd.inductors[ref] = dict(d, L=L)
         if d["source"] == "prior":
             bd.assumptions.append(f"{ref}: winding {d['DCR'] * 1e3:.3g} mOhm ({d['lo'] * 1e3:.3g} .. {d['hi'] * 1e3:.3g}): "

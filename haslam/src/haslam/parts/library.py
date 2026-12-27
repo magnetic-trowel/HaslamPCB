@@ -337,6 +337,10 @@ def check(record,path=None):
         need(isinstance(c.get('cond'),str),f'{w}: cond')
         if c.get('method')=='digitized':
             need(isinstance(c.get('uncertainty'),str) and c['uncertainty'],f'{w}: digitized curves state uncertainty')
+        t = c.get('table_check')                        # a model's curve against the sheet's table, written by tools/parts/modelcheck.py
+        need(t is None or c.get('method')=='model' and isinstance(t,dict) and set(t)=={'result','rows'} and t['result'] in ('agrees','contradicts') and
+             isinstance(t['rows'],list) and t['rows'] and all(isinstance(r,str) and r in params for r in t['rows']),
+             f'{w}: table_check {{result: agrees or contradicts, rows: the params compared}}, of a model curve only')
         cited(w,c)
         need(kind!='capacitor' or not k.startswith('capacitance_vs_dc_bias') or c.get('y')=='capacitance_uF',f'{w}: y must be capacitance_uF')
     lm = record.get('loss_model')

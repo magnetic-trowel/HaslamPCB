@@ -22,7 +22,7 @@ SRC = Path(haslamres.__file__)
 # the functions that may call ident(): each names one kind of thing (a method, an evaluator, a task); a task id is
 # ident(task_recipe(...)) in task_id_of alone
 IDENT_CALLERS = {"cmd_method_add", "evaluators_for", "mfg_evaluator", "task_id_of"}
-RECIPE_KEYS = {"board_sha256", "dru_fix", "constraint_override"}
+RECIPE_KEYS = {"board_sha256", "dru_fix", "pintypes", "design_rules", "constraint_override"}
 
 
 def recipe_constructions(source):
@@ -83,6 +83,8 @@ ROWS = {
     "dru_removed": dict(dru_fix=dict(sha256_after=None)),
     "override": dict(),
     "dru_fix+override": dict(dru_fix=dict(sha256_after="d" * 64)),
+    "facts": dict(),
+    "facts+original": dict(),
 }
 KINDS = ("route", "joint-fixed")
 
@@ -124,15 +126,23 @@ def _setup(world, monkeypatch, case):
         e["constraint_overrides"] = "fab-min"
         # as cmd_job: the experiment's change set on this board, applied to the task the job prepares
         haslamres._OVERRIDE.update(haslamres.override_of(e, "b1"), haslam="k" * 40)
+    if "facts" in case:   # what a harness of task spec 13 puts into the task: another task than the corpus board alone
+        monkeypatch.setattr(haslamres, "_TASK_SPECS", {"c" * 40: 13})
+        (world.tmp / "task" / "task.json").write_text(json.dumps(dict(pcb_sha256=haslamres.corpus_board_sha("b1"), task_spec=13)))
+        haslamres.board_dir("b1").mkdir(parents=True, exist_ok=True)
+        (haslamres.board_dir("b1") / "pintypes.json").write_text("{}")
+        (haslamres.board_dir("b1") / "design-rules.json").write_text('{"changes": []}')
+        if "original" in case:
+            e["rules"] = "original"
     return row, e
 
 
-def _job(world, row, e, content_only=True):
+def _job(world, row, e, content_only=True, rules=None):
     m = dict(id="abcdef0123456789", name="m", slug="m", code={},
              recipe=dict(kind="joint-fixed", runner=dict(type="command", template="t"), params={}))
     log = world.tmp / "job.log"
     log.write_text("")
-    a = SimpleNamespace(method=None, experiment="x", repro=False, content_only=content_only)
+    a = SimpleNamespace(method=None, experiment="x", repro=False, content_only=content_only, _rules=rules)
     return haslamres._job_group("b1", row, "c" * 40, "k" * 40, [(m, 0)], None, world.tmp / "ws", {}, log, "10.0.7", a,
                                 1.0, e=e)
 
@@ -140,7 +150,7 @@ def _job(world, row, e, content_only=True):
 @pytest.mark.parametrize("case", sorted(ROWS))
 def test_the_experiment_looks_for_runs_under_the_id_the_job_stores_them_under(world, monkeypatch, case):
     row, e = _setup(world, monkeypatch, case)
-    _job(world, row, None)   # the job's preparation alone, without the experiment's check: what it stores tasks under
+    _job(world, row, None, rules=e.get("rules"))   # the job's preparation alone, without the experiment's check: what it stores tasks under
     stored = {haslamres.read_json(p)["recipe"]["kind"]: p.parent.name
               for p in (haslamres.board_dir("b1") / "tasks").glob("*/task.json")}
     assert stored == {k: haslamres.exp_task_id(e, "b1", k) for k in KINDS}
@@ -148,7 +158,8 @@ def test_the_experiment_looks_for_runs_under_the_id_the_job_stores_them_under(wo
     assert ("dru_fix" in recipe) == ("dru" in case) and ("constraint_override" in recipe) == ("override" in case)
     assert len(set(stored.values()) | {haslamres.exp_task_id(dict(e, constraint_overrides=None), "b1", "route")}) == \
         3 - ("override" not in case)   # an override is another task than the board's original one
-    _job(world, row, e)      # and the job's check agrees: nothing to stop for
+    assert ("design_rules" in recipe) == ("facts" in case) and (recipe.get("design_rules") == "original") == ("original" in case)
+    _job(world, row, e, rules=e.get("rules"))      # and the job's check agrees: nothing to stop for
 
 
 def test_a_job_whose_task_is_not_the_experiments_stops_before_running(world, monkeypatch):
@@ -196,7 +207,7 @@ def test_submit_predicts_the_tasks_the_job_prepares(world, monkeypatch, case):
     monkeypatch.setattr(haslamres, "kicad_version", lambda: "10.0.7")
     assert haslamres.job_tasks(e, "b1", [_method()]) == {("c" * 40, "route"), ("c" * 40, "joint-fixed")}
     assert haslamres.submit_task_mismatches(e, "b1", [_method()], human=dict(id="h")) == []
-    _job(world, row, None)
+    _job(world, row, None, rules=e.get("rules"))
     stored = {p.parent.name for p in (haslamres.board_dir("b1") / "tasks").glob("*/task.json")}
     assert stored == {haslamres.exp_task_id(e, "b1", k) for k in KINDS}
 
