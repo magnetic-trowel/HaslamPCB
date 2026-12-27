@@ -116,16 +116,39 @@ def reserve_branches(path, folder, escape, info, plan, sev, deadline, log):
     result = dict(nets=nets, accepted=False)
     if not nets or now() >= deadline:
         return None, result
-    candidate = drc.stage_board(path, path, folder/"trial")
     zones = pcbnew_io.zone_fills(path)["zones"]
+    candidate, result, after = _reserve_order(path, folder, board, nets, zones, info, plan,
+                                              sev, deadline, log)
+    if candidate is None or now() >= deadline:
+        return candidate, result
+    # The first joins may occupy the only legal lane out of a later via.
+    # Replay from untouched copper with the still-open branches first.
+    remaining = open_counts(after)
+    order = sorted(nets, key=lambda n: -remaining[n])
+    if order == nets or not any(remaining[n] for n in nets):
+        return candidate, result
+    try:
+        other, evidence, checked = _reserve_order(path, folder/"retry", board, order, zones,
+                                                 info, plan, sev, deadline, log)
+        if other and improves(after, checked):
+            return other, dict(evidence, first_order=result)
+        result["retry"] = evidence
+    except Exception as exc:  # retain the independently verified first route
+        result["retry_error"] = f"{type(exc).__name__}: {exc}"[:300]
+    return candidate, result
+
+
+def _reserve_order(path, folder, board, nets, zones, info, plan, sev, deadline, log):
+    candidate = drc.stage_board(path, path, folder/"trial")
+    result = dict(nets=nets, accepted=False)
     trial = lastmile.close(path, info, plan, zones, candidate, nets=nets, sev=sev,
                            fixed={t.uuid for t in board.tracks + board.vias},
                            rip=False, pad_retry=False, edge_retry=True, deadline=deadline, log=log)
     result["routing"] = trial["nets"]
     if not trial["joined"] or now() >= deadline:
-        return None, result
+        return None, result, None
     if trial["pruned"] or trial["ripped"]:
-        return None, dict(result, reason="existing copper removed")
+        return None, dict(result, reason="existing copper removed"), None
     def check(source, label):
         copy = drc.stage_board(source, path, folder/label)
         return drc.run(copy, folder/(label+".json"), cache=False)
@@ -133,11 +156,11 @@ def reserve_branches(path, folder, escape, info, plan, sev, deadline, log):
     recovered = open_counts(before) - open_counts(after)
     result["recovered"] = dict(recovered)
     if not improves(before, after) or not set(recovered).intersection(nets):
-        return None, dict(result, reason="no verified improvement")
+        return None, dict(result, reason="no verified improvement"), None
     lost = lost_core(zones, pcbnew_io.zone_fills(candidate)["zones"])
     if lost:
-        return None, dict(result, reason="reduced held pour", lost_core_mm2=lost)
-    return candidate, dict(result, accepted=True)
+        return None, dict(result, reason="reduced held pour", lost_core_mm2=lost), None
+    return candidate, dict(result, accepted=True), after
 
 
 def reserve_web(held, board):

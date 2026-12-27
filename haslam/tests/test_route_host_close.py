@@ -47,6 +47,26 @@ def test_stage_reservation_needs_independent_connectivity(tmp_path,monkeypatch):
         assert source.read_text()=="untouched"
 
 
+def test_reservation_retry_prioritizes_opens_without_trading_away_joins(tmp_path,monkeypatch):
+    from types import SimpleNamespace as NS
+    monkeypatch.setattr(host_close,"load",lambda _: NS())
+    monkeypatch.setattr(host_close,"constrained_branches",lambda *_:["A","B"])
+    monkeypatch.setattr(host_close.pcbnew_io,"zone_fills",lambda _:dict(zones=[]))
+    def attempt(path,folder,board,nets,*args):
+        assert path == source
+        if folder == tmp_path:
+            return "original",dict(nets=nets),report("B")
+        assert nets == ["B","A"]
+        return "retry",dict(nets=nets),checked
+    monkeypatch.setattr(host_close,"_reserve_order",attempt)
+    source = tmp_path/"source.kicad_pcb"
+    for checked,want in [(report(),"retry"),(report("A"),"original"),
+                         (report(fault="new"),"original")]:
+        path,result=host_close.reserve_branches(source,tmp_path,{},None,None,{},float("inf"),print)
+        assert path == want
+        assert ("first_order" in result) == (want == "retry")
+
+
 def report(*nets, fault=""):
     return dict(unconnected_items=[dict(items=[dict(description=f"Pad 1 [{net}] of R1 on F.Cu")])
                                   for net in nets],
