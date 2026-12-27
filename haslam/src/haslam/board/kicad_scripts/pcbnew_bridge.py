@@ -89,6 +89,7 @@ import uuid as _uuid
 _STATUS = os.fdopen(os.dup(1), "w")
 os.dup2(2, 1)
 import pcbnew  # noqa: E402
+import zone_ties  # noqa: E402  (beside this script)
 
 NM = 1e6
 
@@ -1058,7 +1059,7 @@ def edit_routing(path, edits_path, out, dest):
 
 def zone_fills(path, out):
     board = _load(path)
-    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    zone_ties.fill(board, board.Zones())
     cu = list(board.GetEnabledLayers().CuStack())
     zones = []
     for z in board.Zones():
@@ -1207,7 +1208,7 @@ def copper_items(path, out, clusters=False):
         for i in range(board.GetAreaCount()):
             zs.append(pcbnew.Cast_to_ZONE(board.GetArea(i)))
         if len(zs):
-            pcbnew.ZONE_FILLER(board).Fill(zs)
+            zone_ties.fill(board, zs)
         board.BuildConnectivity()
 
     def nm(p):
