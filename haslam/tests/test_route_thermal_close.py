@@ -39,6 +39,31 @@ def test_recover_connected_host_rechecks_refill_before_acceptance(tmp_path, monk
     assert checked == report(fault("a"))
 
 
+def test_partial_relief_cannot_transfer_opens_to_another_net(tmp_path, monkeypatch):
+    from haslam.route import repair
+    def opened(net, *errors):
+        pair = dict(items=[dict(description=f"Pad 1 [{net}] of R1 on F.Cu")])
+        return dict(report(*errors), unconnected_items=[pair])
+    before = opened("A", fault("a"), fault("b"))
+    cand = tmp_path/"board.kicad_pcb"
+    cand.write_bytes(b"input")
+    assert not tc._improved(before, opened("A"))
+    calls = []
+    def challenge(*args, **kwargs):
+        calls.append(kwargs["partial"])
+        return dict(kept=True)
+    monkeypatch.setattr(tc, "challenge", challenge)
+    def recover(trial, count):
+        monkeypatch.setattr(repair.drc, "run", lambda *a, **kw: trial)
+        return repair._recover_connected_host(cand, cand, tmp_path, before,
+            dict(errors=1, unconnected=count), None, repair.clock_now()+60, {}, print)
+    assert recover(opened("A"), 1) is None and not calls
+    assert recover(opened("B"), 2) is None
+    assert recover(opened("A", fault("other")), 2) is None
+    assert recover(opened("A", fault("a")), 2)
+    assert calls == [True]*3
+
+
 def test_second_thermal_contact_cannot_become_a_narrow_feed():
     pad = sh.box(-.5, -.5, .5, .5)
     pour = sh.box(-1, .4, 2, 2).union(sh.box(1, -1, 2, 1))

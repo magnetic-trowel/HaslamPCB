@@ -1306,14 +1306,14 @@ def soft_final_ok(guard, input_path, pre_board, pre_sum, final_board, final_sum,
 
 
 def _recover_connected_host(cand, project, directory, report, best, base, deadline, rec, log):
-    """Try thermal relief before dropping joins or rejecting a connected stage board.
+    """Try thermal relief before dropping joins on a better-connected stage board.
 
     Keep the original candidate intact. A recovered board must pass both
     thermal_close's preservation checks and the normal last-mile comparison.
     """
     from . import thermal_close
     status = drc.summary(report)
-    if (status["unconnected"] or not best["unconnected"] or
+    if (status["unconnected"] >= best["unconnected"] or
             not status["by_type"].get("starved_thermal") or
             (_key(status) > _key(best) and errors_no_worse(status, best, base)) or
             time_left(deadline) <= 0):
@@ -1322,17 +1322,19 @@ def _recover_connected_host(cand, project, directory, report, best, base, deadli
     try:
         source = drc.stage_board(cand, project, root / "source")
         target = drc.stage_board(cand, project, root / "trial")
-        result = thermal_close.challenge(source, target, root, deadline=deadline, log=log)
+        partial = bool(status["unconnected"])
+        result = thermal_close.challenge(source, target, root, deadline=deadline, log=log, partial=partial)
         rec["thermal_trial"] = result
         if not result["kept"] or time_left(deadline) <= 0:
             return None
         checked = drc.run(target, target.parent / "drc.json", cache=False,
                           timeout=time_left(deadline) if deadline is not None else None)
         final = drc.summary(checked)
-        if (not final["unconnected"] and thermal_close._improved(report, checked)
+        if (final["unconnected"] <= status["unconnected"] and
+                thermal_close._improved(report, checked, partial=partial)
                 and _key(final) > _key(best) and errors_no_worse(final, best, base)):
             return target, checked
-    except (OSError, drc.DrcError) as exc:
+    except (OSError, ValueError, drc.DrcError) as exc:
         rec["thermal_trial_error"] = str(exc)
     return None
 

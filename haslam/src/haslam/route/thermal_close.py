@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Additive thermal relief trial on a connected host with held power copper.
+"""Additive thermal relief trial on a host with held power copper.
 
 Try centered spokes first, then off-center pad exits where the normal
 ray cannot reach copper. If a spoke ends on an isolated piece, try a
@@ -31,8 +31,8 @@ def _hazards(report):
                    for v in report["violations"] if v["severity"] in ("error", "warning"))
 
 
-def _improved(before, after):
-    return (not open_counts(before) and not open_counts(after) and
+def _improved(before, after, *, partial=False):
+    return ((partial or not open_counts(before)) and open_counts(after) <= open_counts(before) and
             len(drc.errors(after)) < len(drc.errors(before)) and _hazards(after) <= _hazards(before))
 
 
@@ -405,11 +405,12 @@ def held_spokes(source, wd, introduced):
         yield phase, path, sorted(ids), zones
 
 
-def challenge(source, target, wd, *, deadline=None, phase_seconds=None, log=print):
+def challenge(source, target, wd, *, deadline=None, phase_seconds=None, log=print, partial=False):
     """Try at most four independent refill checks after the baseline.
 
     Inputs and sidecars are read only. Write only the accepted board to
-    target, for the caller to publish with the same project.
+    target, for the caller to publish with the same project. During routing,
+    partial=True permits existing opens without increasing any net's count.
     """
     result = dict(kept=False, spokes=0, stitches=0, trials=[])
     stop = lambda: deadline is not None and now() >= deadline
@@ -419,17 +420,20 @@ def challenge(source, target, wd, *, deadline=None, phase_seconds=None, log=prin
     wd.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="thermal-", dir=wd) as folder:
         try:
-            return _challenge(source, target, Path(folder), result, stop, log, phase_seconds)
+            return _challenge(source, target, Path(folder), result, stop, log, phase_seconds, partial)
         except (OSError, ValueError, KeyError, pcbnew_io.PcbnewError, drc.DrcError, sh.errors.GEOSException) as e:
             return dict(result, reason=f"{type(e).__name__}: {e}")
 
 
-def _challenge(source, target, wd, result, stop, log, phase_seconds=None):
+def _challenge(source, target, wd, result, stop, log, phase_seconds=None, partial=False):
     base = drc.stage_board(source, source, wd/"base")
     before = drc.run(base, wd/"before.json", cache=False)
     result["before"] = drc.summary(before)
-    if open_counts(before) or not result["before"]["by_type"].get("starved_thermal"):
+    existing = open_counts(before)
+    if existing and not partial:
         return dict(result, reason="requires connected host with thermal failures")
+    if not result["before"]["by_type"].get("starved_thermal"):
+        return dict(result, reason="no thermal failures")
     original = load(base)
     if not any((z.name or "").startswith("haslam-pst:") for z in original.zones):
         return dict(result, reason="no held module")
@@ -497,10 +501,10 @@ def _challenge(source, target, wd, result, stop, log, phase_seconds=None):
             result["trials"].append(dict(phase=phase, **status))
             log(f"thermal {phase}: {len(tracks)} tracks, {len(vias)} vias, "
                 f"{status['errors']} errors, {status['unconnected']} opens")
-            if open_counts(trial):
+            if open_counts(trial) - existing:
                 break
             fills = pcbnew_io.zone_fills(path)["zones"]
-            if _improved(before, trial) and not lost_core(zones, fills):
+            if _improved(before, trial, partial=partial) and not lost_core(zones, fills):
                 if best is None or status["errors"] < result["after"]["errors"]:
                     best = path
                     best_state = trial, fills, list(tracks), list(vias)
