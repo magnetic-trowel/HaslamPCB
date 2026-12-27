@@ -496,6 +496,14 @@ def test_an_output_pad_with_nothing_on_it_is_no_rail(monkeypatch):
     assert '+3V3' in rails and 'NOPEN' not in rails
 
 
+def test_a_modules_output_on_a_diode_is_a_rail(monkeypatch):
+    # R-78E5.0: the module feeds the board through one half of a BAT54C, without a capacitor of its own
+    _by_record(monkeypatch, 'R-78E5.0', {'1': '+VIN', '2': 'GND', '3': '+VOUT'})
+    parts = [_pads('U4', 'R-78E5.0-0.5', ['+12V', 'GND', 'NOUT'], 'Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT'), D('D3', 'BAT54', 'VCC', 'NOUT'),
+             C('C1', '10uF', '+12V', 'GND'), C('C2', '10uF', 'VCC', 'GND'), _jack('+12V'), _load('VCC')]
+    assert 'NOUT' in _roles(parts).rails
+
+
 def _inverter(out, vin='+5V', fb=None):
     nets = [vin, 'GND', 'NCP', out, fb or 'NC5', vin, 'NC1', 'NC2']
     return [_pads('U2', 'LM27761', nets, 'QFN-8'), C('C1', '10uF', vin, 'GND'), C('C2', '1uF', 'NC1', 'NC2'), C('C3', '10uF', out, 'GND'),
