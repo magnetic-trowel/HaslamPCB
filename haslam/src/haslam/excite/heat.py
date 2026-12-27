@@ -315,10 +315,18 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
             out[ref] = out.get(ref, 0.0) + w
             if loss and losses is not None:
                 losses[ref] = losses.get(ref, 0.0) + w
-    xs, left = DC.load_currents(dcp, cv), DC.left_volts(dcp, cv)
+
+    def drop(f, I):
+        """The drop (V) at I amperes of a linear feed that is no regulator and has no resistance in the circuit."""
+        kind = bd.part_kind.get(f["ref"], ("",))[0]
+        if kind == "diode":
+            return val.get((f"heat:{f['ref']}", "V_f_V"), V_F[1])
+        # a load switch's channel: I^2 R_on (the facts' rail voltages are rounded, not its drop)
+        return I * val.get((f"heat:{f['ref']}", "R_on_ohm"), R_ON[1]) if kind == "transistor" else 0.0
+    xs, left = DC.load_currents(dcp, cv), DC.left_volts(dcp, cv, drop)
 
     def volts(ld):
-        """The load's voltage, less what the series parts that feed its rails drop."""
+        """The load's voltage, less what the parts that feed its rails drop."""
         return DC.load_volts(dcp, ld) - sum(DC.rail_mag(dcp, r) - left[r] for r in (ld["rail"], ld.get("ret")) if r in left)
 
     for ld, x in zip(dcp.loads, xs):
@@ -457,12 +465,9 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
             kind = bd.part_kind.get(f["ref"], ("",))[0]
             if (not vi or not vo) and kind not in ("diode", "transistor"):
                 continue            # its drop is unknown: not priced (unpriced_feeds says so), as the DC plan's own heat
-            drop = val.get((f"heat:{f['ref']}", "V_f_V"), V_F[1]) if kind == "diode" else max(vi - vo, 0.0)
-            if kind == "transistor":
-                # a load switch's channel: I^2 R_on (the facts' rail voltages are rounded, not its drop)
-                drop = I_out * val.get((f"heat:{f['ref']}", "R_on_ohm"), R_ON[1])
+            lost = drop(f, I_out) if kind in ("diode", "transistor") else max(left.get(f["rin"], vi) - left.get(r, vo), 0.0)
             if kind not in ("inductor", "ferrite", "resistor"):       # those dissipate in the DC copper model
-                add(f["ref"], drop * I_out)
+                add(f["ref"], lost * I_out)
         elif f["kind"] == "switching":
             if not dcp.volts.get(r):
                 continue            # its output power is unknown: not priced (unpriced_feeds)

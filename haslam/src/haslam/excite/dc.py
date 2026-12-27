@@ -1866,24 +1866,27 @@ def load_volts(pl, ld):
     return rail_mag(pl, ld["rail"]) + (rail_mag(pl, ld["ret"]) if ld.get("ret") else 0.0)
 
 
-def left_volts(pl, cv):
-    """{rail: V} of the rails fed through a series part: what the part's own drop at this corner's loads leaves of its input
-    rail's voltage magnitude, no more than the rail's own. The two are named alike, and the rail's loads were booked at the
-    full voltage beside the part's loss: more power than the source delivers. Where the rail's own voltage is above its
-    input's, one of the two is a wrong guess (a +12V fed from VBUS, assumed 5 V): the drops then come off the rail's own."""
+def left_volts(pl, cv, drop=None):
+    """{rail: V} of the rails with a linear feed: what the drops on the way leave of the feed's input rail at this corner's loads,
+    no more than the rail's own voltage magnitude. Rails on both sides of a series part are named alike, and its loads were
+    booked at the full voltage beside the part's loss: more power than the source delivers. Where the rail's own voltage is
+    above its input's, one of the two is a wrong guess (a +12V fed from VBUS, assumed 5 V): the drops then come off the
+    rail's own. A regulator holds its output until its input falls below it, so a drop ahead of it comes off its own loss.
+    drop: f(feed, A), the drop (V) of a feed without a resistance in the circuit (haslam.excite.heat: a diode, a switch); 0
+    for a regulator."""
     tot = _rail_totals(pl, cv, load_currents(pl, cv))
     out = {}
 
     def at(r):
         f = pl.feeds.get(r) or {}
-        if f.get("ohms") and pl.volts.get(f["rin"]) and pl.volts.get(r) and r not in out:
-            own, full = rail_mag(pl, r), rail_mag(pl, f["rin"])
+        if f.get("kind") == "linear" and pl.volts.get(f["rin"]) and pl.volts.get(r) and r not in out:
+            own, full, I = rail_mag(pl, r), rail_mag(pl, f["rin"]), tot.get(r, 0.0)
             out[r] = own                        # (a cycle of feeds ends here)
-            drop = full - at(f["rin"]) + tot.get(r, 0.0) * series_ohm(f, cv)
-            out[r] = min(own, max(max(own, full) - drop, 0.0))
+            lost = full - at(f["rin"]) + (I * series_ohm(f, cv) if f.get("ohms") else drop(f, I) if drop else 0.0)
+            out[r] = min(own, max(max(own, full) - lost, 0.0))
         return out[r] if r in out else rail_mag(pl, r)
     for r in pl.feeds:
-        if pl.feeds[r].get("ohms"):
+        if pl.volts.get(r):
             at(r)
     return out
 

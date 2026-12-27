@@ -267,6 +267,41 @@ def test_part_and_load_take_what_the_source_delivers_at_every_corner_of_an_assum
     assert DC._passes(pl, "OUT", cv) == pytest.approx(5.0 / 2 / ohm)
 
 
+@pytest.mark.parametrize("chain, volts", [
+    ("DR", {}), ("RD", {}), ("RDR", {}), ("RU", {"OUT": 3.3}), ("DU", {"OUT": 3.3}), ("DRU", {"OUT": 3.3}), ("RUR", {"N2": 3.3, "OUT": 3.3}),
+    ("RU", {"OUT": 11.9}), ("DR", {"N1": 11.6, "OUT": 11.6})])
+def test_every_drop_between_source_and_load_is_counted_once(tmp_path, chain, volts):
+    """12 V, a load of 0.2 A behind 1 ohm resistors, diodes and linear regulators in any order: what the source delivers is the
+    parts' losses and the load's power. The load behind a diode and a resistor was booked at 12 V beside the diode's 0.08 W, a
+    regulator's loss at the voltage in front of the resistor. (A 11.9 V regulator behind 0.2 V of drop holds 11.8 V.)"""
+    nets = ["VIN", "GND"] + [f"N{k + 1}" for k in range(len(chain) - 1)] + ["OUT"]
+    rails = ["VIN"] + nets[2:]
+    pad = lambda n, x, net, y=0, fn=None, pt="passive": _pad(n, x, y, nets.index(net) + 1, net, *([fn] if fn else []), pt=pt)      # noqa: E731
+    fps = [_fp("J1", "Conn_01x02", HDR, 5, 10, [pad("1", 0, "VIN"), pad("2", 0, "GND", 4)], 1)]
+    facts, segs = {"VIN": dict(V_V=12.0, source="J1", kind="external")}, [_seg((5, 14), (15 * len(chain) + 5, 14), 2.0, 2)]
+    for k, c in enumerate(chain):
+        ref, x, a, b_ = f"{c}{k + 1}", 15 * k + 12, rails[k], rails[k + 1]
+        if c == "U":
+            fps.append(_fp(ref, "LDO", "Package_TO_SOT_SMD:SOT-23", x, 10, [pad("1", -1.5, a, fn="VIN", pt="power_in"), pad("2", 1.5, b_, fn="VOUT", pt="power_out"),
+                                                                              pad("3", 0, "GND", 4, "GND", "power_in")], k + 2))
+        elif c == "D":
+            fps.append(_fp(ref, "SS14", "Diode_SMD:D_SMA", x, 10, [pad("2", -1.5, a, fn="A"), pad("1", 1.5, b_, fn="K")], k + 2))
+        else:
+            fps.append(_fp(ref, "1", R_LIB, x, 10, [pad("1", -1.5, a), pad("2", 1.5, b_)], k + 2))
+        facts[b_] = {"V_V": volts.get(b_, 12.0), "source": ref, "from": a, "kind": "linear"}
+    fps.append(_fp("J2", "Conn_01x02", HDR, 15 * len(chain) + 5, 10, [pad("1", 0, "OUT"), pad("2", 0, "GND", 4)], len(chain) + 2))
+    b = kicad_file.load(_board(tmp_path, nets, fps, segs), rules=False)
+    bd, pl, cv = DC._nominal_plan(b, {"nets": facts, "parts": {"J2": {"I_A": 0.2}}}, None)
+    pl.loads[0]["ref"] = "U9"                       # a consumer on the board, no connector
+    inj = DC.injections(pl, cv)
+    assert [ld["ref"] for ld in pl.loads] == ["U9"] and inj["J1.1"] == pytest.approx(0.2)
+    w = H.part_heat(bd, pl, cv, {}, inj)
+    assert {r for r in w if r[0] == "D"} == {f"D{k + 1}" for k, c in enumerate(chain) if c == "D"}
+    assert sum(w.values()) + chain.count("R") * 0.2 ** 2 * 1.0 == pytest.approx(12.0 * 0.2)
+    if volts == {"OUT": 3.3}:
+        assert w["U9"] == pytest.approx(3.3 * 0.2)              # the regulator holds its output
+
+
 @pytest.mark.parametrize("ref, value, lib, stated, edit, ohm, lo_hi", [
     ("F1", "Fuse", FUSE_LIB, None, "value:F1:0.5", 0.5, (0.5, 0.5)), ("F1", "Fuse", FUSE_LIB, None, "series:F1:0.4", 0.5, (0.41, 1.4)),
     ("FB1", "600R@100MHz", FB_LIB, None, "value:FB1:0.5", 0.5, (0.5, 0.5)), ("FB1", "600R@100MHz", FB_LIB, None, "series:FB1:0.4", 0.45, (0.45, 0.45)),
