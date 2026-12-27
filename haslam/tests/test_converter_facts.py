@@ -489,6 +489,13 @@ def test_an_out_without_a_capacitor_on_a_half_bridge_is_no_rail(monkeypatch):
     assert 'NMID' not in _roles(parts).rails
 
 
+def test_an_output_pad_with_nothing_on_it_is_no_rail(monkeypatch):
+    # TPS63020: VOUT has two pads, and the board leaves one of them open
+    _by_record(monkeypatch, 'TPS63020', {'1': 'VINA', '2': 'GND', '3': 'FB', '4': 'VOUT', '5': 'VOUT'})
+    rails = _roles([_pads('U1', 'TPS63020', ['+5V', 'GND', 'NFB', '+3V3', 'NOPEN']), C('C1', '22uF', '+3V3', 'GND'), C('C2', '10uF', '+5V', 'GND'), _jack('+5V')]).rails
+    assert '+3V3' in rails and 'NOPEN' not in rails
+
+
 def _inverter(out, vin='+5V', fb=None):
     nets = [vin, 'GND', 'NCP', out, fb or 'NC5', vin, 'NC1', 'NC2']
     return [_pads('U2', 'LM27761', nets, 'QFN-8'), C('C1', '10uF', vin, 'GND'), C('C2', '1uF', 'NC1', 'NC2'), C('C3', '10uF', out, 'GND'),

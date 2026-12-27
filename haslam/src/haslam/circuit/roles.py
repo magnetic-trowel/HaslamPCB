@@ -1975,10 +1975,12 @@ SUPPLY_OUT_SUBS = ('regulator_linear', 'regulator_switching', 'regulator_module'
 def no_supply(roles, p) -> bool:
     """Whether a pin that a record calls an output is a switch or a drive, not a supply: a supply's output has a capacitor to ground,
     and a net without one that holds an inductor or a rectifier is a switch node (the OUT of an LM2574 or L6599), one with a gate or base on
-    it, directly or behind one resistor, a drive (the OUT of a UC3845)."""
+    it, directly or behind one resistor, a drive (the OUT of a UC3845). A pad that nothing else is on supplies nothing."""
     nl = roles.nl
     if not by_record(p) or not p.net or p.net in roles.grounds or roles.caps_to.get(p.net):
         return False
+    if all(q.ref == p.ref for q in nl.pins(p.net)):
+        return True
     if any(roles.parts[q.ref].kind == 'inductor' or roles.parts[q.ref].kind == 'diode' and roles.parts[q.ref].subtype not in ('tvs', 'esd_array', 'zener', 'led')
            for q in nl.pins(p.net)):
         return True
