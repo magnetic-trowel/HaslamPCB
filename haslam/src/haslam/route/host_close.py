@@ -88,13 +88,21 @@ def priority(board, nets):
 
 
 def constrained_branches(board, escape):
-    """Two-terminal stage exits that depend on a free layer change."""
+    """Stage signal exits that depend on a free layer change.
+
+    A bias resistor on a control line should not disqualify the launch.
+    Prefer simpler branches first. Leave supply distribution to the host.
+    """
     signals = {p["net"] for cell in escape.values() if not cell.get("unknown")
                for p in cell.get("ports", ()) if p["status"] == "via"}
     launched = {v.net for v in board.vias if v.locked}
     planes = {z.net for z in board.zones}
-    counts = Counter(p.net for f in board.footprints for p in f.pads)
-    return sorted(unescape(n) for n in (signals & launched) - planes if n and counts[n] == 2)
+    pads = [p for f in board.footprints for p in f.pads]
+    power = {p.net for p in pads if getattr(p, "pintype", "") in ("power_in", "power_out")}
+    counts = Counter(p.net for p in pads)
+    candidates = (signals & launched) - planes - power
+    return [unescape(n) for n in sorted(candidates, key=lambda n: (counts[n], n))
+            if n and counts[n] >= 2]
 
 
 def reserve_branches(path, folder, escape, info, plan, sev, deadline, log):

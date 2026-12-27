@@ -15,12 +15,13 @@ def test_existing_escape_first_then_fanout():
 
 def test_only_constrained_locked_signal_exits_get_a_reservation():
     from types import SimpleNamespace as NS
-    board = NS(footprints=[NS(pads=[NS(net=n) for n in "AABBCCDDDEEFF"])],
-               zones=[NS(net="C")], vias=[NS(net=n, locked=n!="B") for n in "ABCDEF"])
-    escape = dict(first=dict(ports=[dict(net=n, status="via") for n in "ABCD"]
+    board = NS(footprints=[NS(pads=[NS(net=n) for n in "AABBCCDDDEEFF0G"]
+                             + [NS(net="G",pintype="power_in")])],
+               zones=[NS(net="C")], vias=[NS(net=n, locked=n!="B") for n in "ABCDEF0G"])
+    escape = dict(first=dict(ports=[dict(net=n, status="via") for n in "ABCD0G"]
                              + [dict(net="E", status="planar")]),
                   second=dict(unknown=["missing layers"], ports=[dict(net="F", status="via")]))
-    assert host_close.constrained_branches(board, escape) == ["A"]
+    assert host_close.constrained_branches(board, escape) == ["A", "D"]
     assert not host_close.constrained_branches(board, {})
 
 
