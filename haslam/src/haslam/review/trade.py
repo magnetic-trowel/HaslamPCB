@@ -104,8 +104,11 @@ def record(report):
     for name in ("split_nets","possible_shorts","refill_required"):
         if c[name]:
             issues.append(name)
-    if any(row["status"]!="saved_unverified" for row in report["zone_layers"]):
+    incomplete = [z for z in report["zone_layers"] if z["status"]!="saved_unverified"]
+    if incomplete:
         issues.append("incomplete saved fills")
+        issues.extend(f"{z['status']} fill on {z.get('net') or '(no net)'} {z.get('layer','?')} zone {z.get('id','?')}"
+                      for z in incomplete)
     if any("error" in row for group in report.get("checks",{}).values() for row in group.values()):
         issues.append("unresolved checks")
     axes, missing, signed = {}, [], {}

@@ -165,6 +165,31 @@ def test_split_rings_are_native_writer_compatible(monkeypatch):
         cad["polygon"]([list(p) for p in part.exterior.coords[:-1]])
 
 
+def test_split_zone_reunites_thin_tab_without_filling_a_hole():
+    from haslam.review.distribute import _zone_parts, _ZONE_WEB
+    # The cut through the hole at x=5 also clips off a 100 µm tab of
+    # the top arm. It cannot stand alone as a 250 µm minimum web zone.
+    body = sh.box(0,0,10,4).difference(sh.box(4,1,6,3))
+    g = body.union(sh.box(0,4,1,5)).union(sh.box(0,4.5,5.1,5))
+    from shapely.affinity import rotate
+    for shape in (g, rotate(g,90)):
+        assert any(p.buffer(-_ZONE_WEB/2).is_empty for p in _rings(shape))
+        parts, material = _zone_parts(shape)
+        assert all(not p.buffer(-_ZONE_WEB/2).is_empty and not p.interiors for p in parts)
+        assert sh.union_all(parts).symmetric_difference(shape).area < 1.e-9
+        assert material.equals(shape)
+
+
+def test_unprintable_zone_does_not_grow_or_inflate_the_estimate():
+    from haslam.review.distribute import _zone_parts, _ZONE_WEB
+    good = sh.box(0,0,3,_ZONE_WEB)
+    isolated = sh.box(4,0,6,_ZONE_WEB/2)
+    parts, material = _zone_parts(sh.union_all([good,isolated]))
+    assert len(parts)==1 and parts[0].equals(good) and material.equals(good)
+    parts, material = _zone_parts(isolated)
+    assert not parts and material.is_empty
+
+
 def test_diagonal_grid_corners_and_unchanged_request_bytes(monkeypatch):
     from haslam.review.stage import _polygon
     from haslam.review.summary import digest

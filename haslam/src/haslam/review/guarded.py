@@ -217,7 +217,8 @@ def _trial(kind, room, allowed, base, bridges, compact, guard, quiet, lands, str
         for g in _areas(core.buffer(D._ZONE_WEB/2, quad_segs=2).simplify(room.tol)):
             if g.intersection(own).area < D._ZONE_WEB**2:
                 continue
-            for part in D._rings(g):
+            parts, _ = D._zone_parts(g)
+            for part in parts:
                 fresh = part.difference(own).area
                 if fresh <= D._ZONE_WEB**2:
                     continue

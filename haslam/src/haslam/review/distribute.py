@@ -207,6 +207,39 @@ def _rings(shape):
                     pending.append(piece)
 
 
+def _zone_parts(shape):
+    """Return writable zones and the envelope left for the sheet estimate.
+
+    A cut through a hole can turn a printable polygon into a large piece
+    and a tab too narrow for a zone of its own. Rejoin the tab along its
+    cut if that preserves a simple ring. Never bridge gaps or fill a hole.
+    This necessary width test cannot replace a native refill.
+    """
+    kept, tabs = [], []
+    for part in _rings(shape):
+        # Keep exact-width channels. A full inward offset collapses a
+        # rectangle with width exactly equal to the specified minimum.
+        if part.buffer(-(_ZONE_WEB-_GRID)/2).is_empty:
+            tabs.append(part)
+        else:
+            kept.append(part)
+    omitted = False
+    for tab in tabs:
+        for i, other in enumerate(kept):
+            if not tab.touches(other):
+                continue
+            merged = other.union(tab)
+            if merged.geom_type != "Polygon" or merged.interiors or not merged.is_valid:
+                continue
+            points = _corners(merged.exterior.coords[:-1])
+            if len(points) <= 512:
+                kept[i] = sh.Polygon(points)
+                break
+        else:
+            omitted = True
+    return kept, sh.union_all(kept) if omitted else shape
+
+
 def _halo(g, width):
     # Enlarge the radius so chords between arc vertices stay outside the
     # nominal circle. Extra precision allowance covers the final grid snap.
@@ -425,7 +458,8 @@ def _bundle(room, profiles, order, compact, kind, scale, direct, yield_planes):
                     # copper. Tiny islands often vanish during native refill.
                     if seed.intersection(own).area < _ZONE_WEB**2:
                         continue
-                    for part in _rings(seed):
+                    parts, _ = _zone_parts(seed)
+                    for part in parts:
                         new = part.difference(own).area
                         if new <= _ZONE_WEB**2:
                             continue

@@ -71,6 +71,20 @@ def test_uncertain_design_and_changed_brief_kept_apart(tmp_path):
         rank(dict(a=a,b=b),"a",prefer="invented")
 
 
+def test_failed_zone_diagnostics_survive_an_unmatched_mesh(tmp_path):
+    report = measure(Snapshot(line(tmp_path,"base",.2)),LOAD,{},.25)
+    base = record(report)
+    report["zone_layers"] = [dict(net="V",layer="F.Cu",id="P3",status="absent")]
+    report["results"]["V"] = dict(error="missing saved pour")
+    trial = record(report)
+    assert trial["signature"]!=base["signature"]
+    r = rank(dict(parent=base,attempt=trial),"parent")
+    reasons = r["unresolved"]["attempt"]
+    assert "absent fill on V F.Cu zone P3" in reasons
+    assert "unresolved loss_W/V" in reasons and "mesh" in reasons[0]
+    assert trial["issues"]==reasons[1:] and r["recommended"]=="parent"
+
+
 def test_declared_access_follows_saved_reports_and_both_comparators(tmp_path,capsys):
     from haslam.review.frontier import compare
     from haslam.review.portfolio import load

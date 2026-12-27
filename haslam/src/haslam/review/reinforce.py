@@ -314,7 +314,10 @@ def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks)
         for n,g in by_net.items():
             if kind == "paired":
                 # Submit the union once per layer. Keep existing holes.
-                for part in D._rings(g):
+                parts, g = D._zone_parts(g)
+                if not parts:
+                    continue
+                for part in parts:
                     geometry["pours"].append(dict(net=n,layer=l,ring=[list(x) for x in part.exterior.coords[:-1]]))
             free = room.free(n,l,g,{},False)
             if free:
