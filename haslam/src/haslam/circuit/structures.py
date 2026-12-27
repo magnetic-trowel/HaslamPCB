@@ -48,7 +48,21 @@ I_SHARE_TYP = 0.6
 REGULATOR_SUBS = ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic', 'charger', 'charge_pump')
 LOAD_KINDS = ('ic', 'module', 'oscillator', 'led', 'optocoupler', 'microphone', 'crystal')
 
-VREF_TABLE = [(r'TPS54202', 0.596), (r'TPS561201', 0.768), (r'TLV6256', 0.6), (r'TPS62', 0.8), (r'MP1584', 0.8), (r'MT3608', 0.6),
+VREF_TABLE = [(r'TPS54202', 0.596), (r'TPS561201', 0.768), (r'TLV6256', 0.6),
+              # the TPS62 number holds many designs: each by its own TI data sheet's electrical characteristics, the others open
+              (r'TPS6208[0-2]', 0.45),                                          # SLVSAE8F
+              (r'TPS6205[0-6]|TPS6220[0-8]', 0.5),                              # SLVS432F, SLVS417F
+              (r'TPS6206[57]|TPS6208[89]', 0.6),                                # SLVS833E, SLVSD94F
+              (r'TPS622(4[023]|6[0-3]|9[013])', 0.6),                           # SLVS762C, SLVS763E, SLVS764G
+              (r'TPS624(0[0-4]|10|20)|TPS62510|TPS6256[0-2]', 0.6),             # SLVS681F, SLVS737A, SLVS676D, SLVS651B, SLVS815D
+              (r'TPS6281[0-3]|TPS6282[1-7]', 0.6),                              # SLVSGY0A, SLVSDV6C, SLVSEF9I
+              (r'TPS6290[13]|TPS629203|TPS629210|TPS62993|TPS62A0[126]', 0.6),  # SLVSFS7A, SLVSES3A, SLVSGE2, SLVSGE0B, SLVSGV5A, SLUSEG9E, SLUSET0A
+              (r'TPS6213[56]|TPS6214[78]', 0.7),                                # SLVSBH3B, SLVSDV2, SLVSDR8B
+              (r'TPS6208[5-7]|TPS6209[57]|TPS6213[0-3]', 0.8),                  # SLVSB70C, SLVSBD8A, SLVSCD6A, SLVSAG7F
+              (r'TPS6215[0-3]|TPS6216[0-3]|TPS6217[0-357]', 0.8),               # SLVSAL5E, SLVSAM2E, SLVSAT8E, SLVSB35C
+              (r'TPS6218[024]|TPS6291[23]|TPS6293[23]', 0.8),                   # SLVSBB8B, SLVSCQ5A, SLVSFP4B, SLUSEA4D
+              (r'TPS62125', 0.808), (r'TPS6211[0-2]', 1.153),                   # SLVSAQ5E, SLVS585E
+              (r'MP1584', 0.8), (r'MT3608', 0.6),
               (r'SX1308', 0.6), (r'LM2596', 1.23), (r'LM2576', 1.23), (r'LM317', 1.25), (r'1117', 1.25), (r'LMR3600', 1.0), (r'LMR3801', 1.0),
               (r'LM2731', 1.23), (r'LM27313', 1.23), (r'LT8364', 1.6), (r'TPS6102', 0.5), (r'TPS613221', 0.6), (r'TPS63802', 0.5),
               (r'MIC28517', 0.6), (r'AP3441', 0.6), (r'AP62300', 0.8), (r'AP63357', 0.8), (r'MT2492', 0.6), (r'SY8201', 0.6),

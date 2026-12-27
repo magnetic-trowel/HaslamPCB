@@ -417,3 +417,23 @@ def test_a_cell_without_a_capacitor_is_said():
     assert cells and b['summary']['cells_not_priced'][0]['cell'] == 'cell:buck:U1'
     assert cell_not_priced_hazards(b)[0]['code'] == 'cell_not_priced'
     assert not _cells(_buck('TPS54202DDCR', vin='+12V'))[0]['summary']['cells_not_priced']
+
+
+@pytest.mark.parametrize('value, vref', (('TPS62420DRCR', 0.6), ('TPS62082DSGR', 0.45), ('TPS62203DBV', 0.5), ('TPS621361RGXR', 0.7), ('TPS62130_3V3', 0.8),
+                                         ('TPS62A02DRLR', 0.6), ('TPS629203DRLR', 0.6), ('TPS62912', 0.8), ('TPS62112', 1.153), ('TPS62840', None), ('TPS62864', None)))
+def test_the_reference_of_a_tps62_is_its_own(value, vref):
+    """daisho: a TPS62420's 0.6 V read as the 0.8 V of a TPS62130, so its 1.10 V rail was 1.46 V. A design whose sheet is not held states none."""
+    from haslam.circuit.structures import VREF_TABLE, _table
+    assert _table(value + ' lib:X', VREF_TABLE)[1] == ([vref] if vref else None)
+
+
+def test_the_references_in_the_table_are_those_of_the_records():
+    from haslam.circuit.structures import VREF_TABLE, _table
+    from haslam.parts import library
+    n = 0
+    for path in (library.ROOT / 'controller').glob('TPS62*.json'):
+        r = library.load(path)
+        if 'typ' in (v := r['params'].get('reference_V') or {}):
+            n += 1
+            assert _table(r['mpn'], VREF_TABLE)[1] == [v['typ']], r['mpn']
+    assert n > 10
