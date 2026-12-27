@@ -388,6 +388,19 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 info = pcbnew_io.export_dsn(input_path, kdsn)
                 p = constraints.plan(info, input_path, opts)
             report["plane_escapes"]["seconds"] = round(clock_now() - te, 1)
+        if opts.get("stage_escape") and left() > 0:
+            from . import host_close
+            try:
+                reserved, evidence = host_close.reserve_branches(
+                    input_path, wd / "stage-branches", opts["stage_escape"], info, p, sev,
+                    clock_now() + opts.get("escape_share", 0.15) * left(), log)
+            except Exception as exc:  # the unmodified host is still routable
+                reserved, evidence = None, dict(accepted=False, error=f"{type(exc).__name__}: {exc}"[:300])
+            report["stage_branches"] = evidence
+            if reserved:
+                input_path = reserved
+                info = pcbnew_io.export_dsn(input_path, kdsn)
+                p = constraints.plan(info, input_path, opts)
         p.plane_policy = plane_policy(opts)
         p.plane_cost = opts.get("plane_cost")
         p.strict_planes = opts.get("strict_planes") or []

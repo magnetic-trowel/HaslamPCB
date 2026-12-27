@@ -13,6 +13,39 @@ def test_existing_escape_first_then_fanout():
     assert host_close.priority(board, {"B","A","Z"}) == ["Z","A","B"]
 
 
+def test_only_constrained_locked_signal_exits_get_a_reservation():
+    from types import SimpleNamespace as NS
+    board = NS(footprints=[NS(pads=[NS(net=n) for n in "AABBCCDDDEEFF"])],
+               zones=[NS(net="C")], vias=[NS(net=n, locked=n!="B") for n in "ABCDEF"])
+    escape = dict(first=dict(ports=[dict(net=n, status="via") for n in "ABCD"]
+                             + [dict(net="E", status="planar")]),
+                  second=dict(unknown=["missing layers"], ports=[dict(net="F", status="via")]))
+    assert host_close.constrained_branches(board, escape) == ["A"]
+    assert not host_close.constrained_branches(board, {})
+
+
+def test_stage_reservation_needs_independent_connectivity(tmp_path,monkeypatch):
+    from types import SimpleNamespace as NS
+    source=tmp_path/"source.kicad_pcb"
+    source.write_text("untouched")
+    board=NS(footprints=[NS(pads=[NS(net="A"),NS(net="A")])], zones=[], tracks=[],
+             vias=[NS(net="A",locked=True,uuid="existing")])
+    monkeypatch.setattr(host_close,"load",lambda _: board)
+    monkeypatch.setattr(host_close.pcbnew_io,"zone_fills",lambda _:dict(zones=[]))
+    def join(*args,**kw):
+        assert kw["fixed"]=={"existing"} and not kw["rip"] and not kw["pad_retry"]
+        args[4].write_text("trial")
+        return dict(joined=1,nets={},ripped=[],pruned=[])
+    monkeypatch.setattr(host_close.lastmile,"close",join)
+    monkeypatch.setattr(host_close.drc,"run",lambda path,*a,**k:
+                        report("A") if path.read_text()=="untouched" else report(*after))
+    for after,accepted in [([],True), (["A"],False), (["B"],False)]:
+        path,result=host_close.reserve_branches(source,tmp_path,dict(x=dict(ports=[dict(net="A",status="via")])),
+                                               {},None,{},float("inf"),print)
+        assert result["accepted"]==accepted and bool(path)==accepted
+        assert source.read_text()=="untouched"
+
+
 def report(*nets, fault=""):
     return dict(unconnected_items=[dict(items=[dict(description=f"Pad 1 [{net}] of R1 on F.Cu")])
                                   for net in nets],

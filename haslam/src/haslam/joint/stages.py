@@ -803,6 +803,9 @@ class HaslamStages:
         wd = self.wd / "it00" / "stage"
         wd.mkdir(parents=True, exist_ok=True)
         extra = {}
+        escape = (self.stage_report.get("hold") or {}).get("escape") or {}
+        if any(p["status"] == "via" for cell in escape.values() for p in cell.get("ports", ())):
+            extra["stage_escape"] = escape
         if self.opts.get("stage_soft_price"):
             try:
                 items, r = SI.soft_price(lay.board, self._stage_mods, self._stage_cells, wd,
@@ -834,6 +837,8 @@ class HaslamStages:
                 ex["stage_ports"] = win
             new = self.route(lay, 0, seed, share, _stage=(ex, k))
             ri = new.info["route"]
+            if "stage_branches" in ri:
+                rr["stage_branches"] = ri["stage_branches"]
             rr.update(unconnected=ri.get("unconnected"), errors=ri.get("errors"))
             if R:
                 key, sc = SI.stage_key(new.board, ri.get("unconnected") or 0, ri.get("errors") or 0, mode=mode)
@@ -1396,6 +1401,8 @@ class HaslamStages:
         feeders = (rep.get("plane_escapes") or {}).get("stage_feeders")
         if feeders is not None:
             new.info["route"]["stage_feeders"] = feeders
+        if "stage_branches" in rep:
+            new.info["route"]["stage_branches"] = rep["stage_branches"]
         return new
 
     def power_copper_need(self, parts=None):

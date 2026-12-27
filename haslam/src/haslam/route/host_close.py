@@ -87,6 +87,51 @@ def priority(board, nets):
     return sorted(nets, key=lambda n: (count[n], n not in launched, n))
 
 
+def constrained_branches(board, escape):
+    """Two-terminal stage exits that depend on a free layer change."""
+    signals = {p["net"] for cell in escape.values() if not cell.get("unknown")
+               for p in cell.get("ports", ()) if p["status"] == "via"}
+    launched = {v.net for v in board.vias if v.locked}
+    planes = {z.net for z in board.zones}
+    counts = Counter(p.net for f in board.footprints for p in f.pads)
+    return sorted(unescape(n) for n in (signals & launched) - planes if n and counts[n] == 2)
+
+
+def reserve_branches(path, folder, escape, info, plan, sev, deadline, log):
+    """Try scarce exits before the host crowds the landing layer.
+
+    Temporary locks last through initial routing only. Require actual KiCad
+    connectivity improvement on requested nets and retain the held pours.
+    """
+    board = load(path)
+    nets = constrained_branches(board, escape)
+    result = dict(nets=nets, accepted=False)
+    if not nets or now() >= deadline:
+        return None, result
+    candidate = drc.stage_board(path, path, folder/"trial")
+    zones = pcbnew_io.zone_fills(path)["zones"]
+    trial = lastmile.close(path, info, plan, zones, candidate, nets=nets, sev=sev,
+                           fixed={t.uuid for t in board.tracks + board.vias},
+                           rip=False, pad_retry=False, edge_retry=True, deadline=deadline, log=log)
+    result["routing"] = trial["nets"]
+    if not trial["joined"] or now() >= deadline:
+        return None, result
+    if trial["pruned"] or trial["ripped"]:
+        return None, dict(result, reason="existing copper removed")
+    def check(source, label):
+        copy = drc.stage_board(source, path, folder/label)
+        return drc.run(copy, folder/(label+".json"), cache=False)
+    before, after = check(path, "before"), check(candidate, "after")
+    recovered = open_counts(before) - open_counts(after)
+    result["recovered"] = dict(recovered)
+    if not improves(before, after) or not set(recovered).intersection(nets):
+        return None, dict(result, reason="no verified improvement")
+    lost = lost_core(zones, pcbnew_io.zone_fills(candidate)["zones"])
+    if lost:
+        return None, dict(result, reason="reduced held pour", lost_core_mm2=lost)
+    return candidate, dict(result, accepted=True)
+
+
 def reserve_web(held, board):
     """A routed gap can satisfy clearance and still sever a minimum-width web."""
     by_id = {z.uuid: z.min_thickness for z in board.zones}
