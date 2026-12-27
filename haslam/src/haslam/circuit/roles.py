@@ -114,7 +114,7 @@ TEXT_RULES = [
     ('common_mode_choke', None, 3.0, rx(r'common.?mode|\bCMC\b|\bACM\d|\bDLW\d|\bDLP\d|\bWE-CNSW|\bSRF\d{4}|\bACT45|\bCMM\d|\bMCZ\d')),
     ('transformer', None, 2.5, rx(r'transformer|\btrafo\b|\bpulse transformer|\bmagnetics\b|\bHX\d{4}|\bH1102|\bHR6\d{4}|\bTL016')),
     # diodes
-    ('diode', 'schottky', 3.0, rx(r'schottky|\bBAT\d{2}|\bBAS40|\bBAS30\d\d|\bSS\d{2,3}\b|\bSK\d{2,3}(?!\d)|\bSM5819|\b1N58\d{2}|\bMBRS?\d|\bPMEG\d|'
+    ('diode', 'schottky', 3.0, rx(r'schottky|\bBAT\d{2}|\bBAS[47]0|\bBAS30\d\d|\bSS\d{2,3}\b|\bSK\d{2,3}(?!\d)|\bSM5819|\b1N58\d{2}|\bMBRS?\d|\bPMEG\d|'
                                    r'\bSBR\d|\bSTPS\d|\bRB\d{3}|\bCUS\d|\bBS5817|\bSSA\d{2}|\bSKL\d|\bVSS\d|\bNSR\d|\bCDBA|\bDSS\d|'
                                    r'\bB\d{3,4}(-13|W|LW)?\b|\bSBRT|\bPDS\d|\bSL\d{2}\b|\bXBS\d|\b1N5817|\b1N5819')),
     ('diode', 'tvs', 3.0, rx(r'\bTVS\b|transient|\bSMAJ|\bSMBJ|\bSMCJ|\bSMF\d|\bP6KE|\bP4SMA|\b1\.5KE|\bSMDJ|\bSZ\w*\d|\bSLVU|'
@@ -860,6 +860,9 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
         m = r.search(lib)
         if m:
             add(k, w, ev('lib_id', f"footprint '{lib}' ({m.group(0).strip(':_')})", w))
+    if 'fuse' in sc and re.fullmatch(r'\s*(\d+(\.\d+)?|\.\d+)\s*m?A(\b.*)?|.*fuse.*', part.value, re.I):
+        # a fuse on the footprint of another chip or diode package: its reference and its value (a current) say what it is
+        add('fuse', 1.5, ev('value', f"value '{part.value}' on a part named {part.refdes}", 1.5))
     text = f"{part.value} | {part.description} | " + ' '.join(
         str(part.fields[k]) for k in ('MPN', 'Manufacturer Part Number', 'Part Number', 'Comment', 'Val', 'LCSC Part Number')
         if part.fields.get(k))

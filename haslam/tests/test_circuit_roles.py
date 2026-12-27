@@ -344,9 +344,18 @@ def test_mechanical_and_relay_part_kinds():
 
 def test_diode_type_series_whose_names_other_series_share():
     """BAS30xx (Infineon) are Schottky rectifiers among the small-signal BAS types; ZMMxx are Zeners, no part in a rail's path."""
-    for value, sub in (('BAS3010', 'schottky'), ('BAS3005A-02V', 'schottky'), ('BAS16', 'signal'), ('BAS316', 'signal'), ('BAS40-04', 'schottky'),
+    for value, sub in (('BAS3010', 'schottky'), ('BAS3005A-02V', 'schottky'), ('BAS16', 'signal'), ('BAS316', 'signal'), ('BAS40-04', 'schottky'), ('BAS70-05', 'schottky'),
                        ('ZMM16', 'zener'), ('ZMM5V6', 'zener')):
         assert kind('D1', value, 'Diode_SMD:D_SOD-323', [('1', 'K', 'K', 'passive'), ('2', 'A', 'A', 'passive')])[:2] == ('diode', sub), value
+
+
+def test_a_fuse_on_another_parts_footprint():
+    """Its reference and its value, a current, say what it is; a diode on the same footprint stays one."""
+    two = [('1', 'A', '', ''), ('2', 'B', '', '')]
+    for value in ('0.5A', '500mA', '2A', 'Fuse_Small'):
+        assert kind('F1', value, 'Diode_SMD:D_0805_2012Metric', two)[0] == 'fuse', value
+    assert kind('F1', '1A', 'Resistor_SMD:R_1206_3216Metric', two)[0] == 'fuse'
+    assert kind('D1', '1A', 'Diode_SMD:D_0805_2012Metric', two)[0] == 'diode'
 
 
 # ------------------------------------------------------------------------------- held-out audit fixes

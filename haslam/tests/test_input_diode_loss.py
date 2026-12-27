@@ -131,7 +131,7 @@ def test_a_rail_that_a_regulator_holds_is_found():
 def test_a_diode_from_a_switch_node_does_not_lower_its_rail():
     pads = {"L1": [("1", "VIN", "", ""), ("2", "SW", "", "")], "U1": [("1", "SW", "", "LX"), ("2", "VIN", "power_in", "VIN")]}
     parts = {"L1": dict(kind="inductor"), "U1": dict(kind="ic")}
-    assert DC._switched(pads, parts, {"GND"}) == {"SW"}                                       # (a supply pin behind a choke is no switch)
+    assert DC._switched(pads, parts, {"GND"}, {}) == {"SW"}                                       # (a supply pin behind a choke is no switch)
 
 
 def _low(**nets):
@@ -198,3 +198,52 @@ def test_a_rail_that_a_regulator_makes_keeps_its_voltage_beside_a_battery_diode(
     pl.loads = [dict(ref="J2", rail="+3V3", sup=["J2.1"], gnd=["J2.2"], key=("k", "I"), prior=False, part_share=1.)]
     DC._lower_rails(pl, parts, board([]), {}, brief, {}, {("k", "I"): .2}, {})
     assert pl.volts["+3V3"] < 3.1
+
+
+def test_the_raised_input_covers_the_regulators_dropout_and_has_a_range():
+    """AMS1117-3.3 needs its dropout above 3.3 V at its input, and the jack the diode's drop more; no value stands for a range of no width."""
+    pl, br = _low()
+    d = DC._dropout("AMS1117-3.3 SOT-223", 3.3, .2)
+    p, = pl.volt_params
+    assert d > .5 and pl.volts["VCC"] == pytest.approx(3.3 + d) and pl.volts["VIN"] - pl.volts["VCC"] > .15
+    assert p.lo == p.typ < p.hi
+    for a in br["assumptions"]:
+        if a["what"] == "volts_dc":
+            assert a["interval"][0] <= a["value"] <= a["interval"][1] and a["interval"][0] < a["interval"][1], a
+    assert DC._dropout("7805 TO-220", 5., .2) is None                                          # a type number that names no record
+    assert not any("out of regulation" in n for n in pl.notes)
+
+
+def test_a_converters_output_is_no_switch_node_and_its_diode_lowers_the_next_rail():
+    """The output choke and an unnamed IC pin (its feedback) meet on +5V too, but a capacitor holds it to ground."""
+    pads = {"L1": [("1", "SW", "", ""), ("2", "+5V", "", "")], "U1": [("1", "SW", "", "LX"), ("5", "+5V", "", ""), ("2", "VIN", "power_in", "VIN")],
+            "C1": [("1", "+5V", "", ""), ("2", "GND", "", "")]}
+    parts = {"L1": dict(kind="inductor"), "U1": dict(kind="ic"), "C1": dict(kind="capacitor")}
+    assert DC._switched(pads, parts, {"GND"}, {}) == {"SW"}
+    assert DC._switched({}, {}, {"GND"}, dict(summary=dict(switch_nodes=["LX2"]))) == {"LX2"}
+
+
+def test_a_regulators_input_is_not_held_by_it():
+    pads = {"U9": [("1", "+5V_IN", "", ""), ("2", "+5V", "", ""), ("3", "GND", "", "")]}
+    brief = dict(parts={"u": dict(ref="U9", subtype="regulator_linear")}, nets={"+5V": dict(volts=5.), "+5V_IN": dict(volts=5.)}, structures=[])
+    assert DC._regulated(pads, brief, dict(U9="LM7805 x"), {("U9", "+5V_IN")}) == {"+5V"}
+    pads["U9"][0] = ("1", "+5V_IN", "power_in", "VI")
+    assert DC._regulated(pads, brief, dict(U9="LM7805 x")) == {"+5V"}
+    # pins without names, a part number whose voltage nothing reads: the record of the part tells the output
+    pads["U9"] = [("1", "GND", "", ""), ("2", "+5V", "", ""), ("3", "+5V_IN", "", "")]
+    assert DC._regulated(pads, brief, dict(U9="AMS1117-5 SOT-223")) == {"+5V"}
+
+
+def _named(rail, source="+3V3", V=3.3):
+    parts = [_two("J1", "DC jack", source, "GND", JACK), C("C4", "10uF", source, "GND"), D("D5", "Schottky", rail, source, lib=SMA), C("C1", "10uF", rail, "GND"),
+             _two("J2", "Out", rail, "GND", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")]
+    return _plan(parts, **{source: dict(V_V=V)})
+
+
+def test_a_name_below_its_sources_voltage_states_the_diodes_drop():
+    pl, inj, _, val, heat = _named("+2V8")
+    assert pl.volts["+2V8"] == 2.8 and val["heat:D5", "V_f_V"] == pytest.approx(.5) and heat["D5"] == pytest.approx(.5 * inj["J1.1"])
+    pl, *_ = _named("+3V3", "+3V3A")                                                          # the source's own voltage is no statement of the drop
+    assert pl.volts["+3V3"] < 3.1
+    pl, _, _, val, _ = _named("+1V8")                                                         # 1.5 V: more than a diode drops
+    assert pl.volts["+1V8"] == 1.8 and val["heat:D5", "V_f_V"] < 1. and any("its name states 1.8 V" in n for n in pl.notes)
