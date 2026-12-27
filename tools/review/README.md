@@ -1,6 +1,13 @@
 # Haslam Review wheel
 
-Version 0.3 adds an offline placement search and compact edit reports.
+Version 0.4 adds intent and access checks, conflict-aware placement,
+copper proposals and replay of multiple layouts on matched meshes.
+Read the [skill workflow](../../plugins/haslam/skills/review-pcb/references/layout.md)
+and [R7 results](../../docs/research/physics/review-r7.md).
+The [benchmark harness](campaign/README.md) is optional and uses separate
+native dependencies and model access. It is excluded from the offline wheel.
+
+Version 0.3 added offline placement search and compact edit reports.
 See [the R6 experiment](../../docs/research/physics/review-r6.md) for
 the editor contract, comparisons and limits. The optional native routing
 and verification harness is separate from the wheel.

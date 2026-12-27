@@ -1,5 +1,8 @@
 # Haslam Review development
 
+See [R7](review-r7.md) for the standalone workflow, paired Astra 6.3
+campaign and the separate replay of requested placements.
+
 ## R1.1 — Saved copper
 
 Active checkout is main-delivery on review/standalone-physics, based on
