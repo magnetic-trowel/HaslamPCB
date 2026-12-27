@@ -560,6 +560,36 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     return conn_on(n2), (ref, n2)
         return None
 
+    def channel(ref):
+        """The two nets a transistor's channel joins (drain and source, collector and emitter), or None."""
+        by = {}
+        for _, nt, _, fn in pads.get(ref, []):
+            by.setdefault((fn or " ")[0].upper(), set()).add(nt)
+        for a, b in (("D", "S"), ("C", "E")):
+            if len(by.get(a, ())) == 1 and len(by.get(b, ())) == 1 and by[a] != by[b]:
+                return next(iter(by[a])), next(iter(by[b]))
+        return None
+
+    def far_rail(ref, r):
+        """The rail on the other side of series part ref from rail r, or None: a transistor's is its channel's other end
+        (its gate may sit on a rail too)."""
+        if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "transistor":
+            ch = channel(ref)
+            return next((n for n in ch if n != r and n in rails), None) if ch and r in ch else None
+        return next((net for _, net, _, _ in pads[ref] if net != r and net in rails), None)
+
+    def pass_transistor(r):
+        """(transistor, upstream rail) of a rail without a source part that one other rail reaches through transistors'
+        channels (a converter's input behind its reverse-blocking FET), else None. A cell's own switches are none."""
+        up = {}
+        for ref in sorted(pads):
+            if ref in cell_parts or (parts.get(uuid_of.get(ref)) or {}).get("kind") != "transistor":
+                continue
+            r2 = far_rail(ref, r)
+            if r2 and r2 not in grounds and sgn(r2) == sgn(r):
+                up.setdefault(r2, ref)
+        return next(((ref, r2) for r2, ref in up.items()), None) if len(up) == 1 else None
+
     # parts the copper model conducts through at DC (haslam.excite.circuit elements of DC_KINDS)
     conducting = {e.name.split(":")[0] for e in (getattr(getattr(bd, "circuit", None), "elems", None) or [])
                   if e.kind in DC_KINDS}
@@ -593,6 +623,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
         c = dict(id=st["id"], cls=st["class"], src=sname, vin=vin_, vout=vout_, sw=st.get("sw"),
                  ind=ref_of.get(st.get("inductor")),
                  top=cell_topology(st, nets), eta=float(eta),
+                 ron=(src_.meta.get("switch_R_on") if src_ is not None else None) or {},
                  ctrl=ref_of.get(st.get("controller")), rect=ref_of.get(sw.get("rectifier")),
                  high=ref_of.get(sw.get("high")), low=ref_of.get(sw.get("low")),
                  parts={ref_of.get(u) for u, _ in st.get("loop") or []} | {ref_of.get(st.get("controller")),
@@ -673,6 +704,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     if getattr(p, "name", "") == "I_A" and p.hi > 0]
             if pi is not None and pi.hi > 0:
                 pl.feeds[r]["I_hi"] = float(pi.hi + sum(tops))
+                pl.feeds[r]["I_hi_stated"] = pi.source == "intent"
             if others:
                 pl.notes.append(f"{r}: fed by {len(others) + 1} cells; its DC flow is taken through {cell['id']} alone")
             # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the
@@ -703,6 +735,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
                             f"(state nets.{r}.source)")
         if src_ref is None or src_ref not in pads:
             fed = input_connector(r)
+            thru = pass_transistor(r) if fed is None else None
+            if thru is not None:
+                q, r2 = thru
+                pl.feeds[r] = dict(kind="linear", ref=q, rin=r2, out=on(q, r), inp=on(q, r2), gnd=[])
+                pl.notes.append(f"{r}: no source part; fed from {r2} through {q}'s channel")
+                continue
             if fed is None:
                 pl.notes.append(f"{r}: no source part; its loads are not in the DC band")
                 continue
@@ -760,13 +798,20 @@ def plan(board, brief, bd, P, srcs, intent=None):
             pl.feeds[r] = dict(kind="linear", ref=src_ref, rin=other, out=on(src_ref, r), inp=on(src_ref, other), gnd=[])
             pl.notes.append(f"{r}: source {src_ref} is a connector with no ground pad between {r} and {other}, which "
                             f"an on-board converter feeds: a series link from {other}, not the board's input")
-        elif kind in ("diode", "inductor", "ferrite", "resistor", "jumper"):
-            other = next((net for _, net, _, _ in pads[src_ref] if net != r and net in rails), None)
+        elif kind in ("diode", "inductor", "ferrite", "resistor", "jumper") or \
+                (kind in ("fuse", "net_tie", "transistor") and fk != "external"):
+            # a series part: its current comes from the rail on its other side (a fuse or a transistor's channel as
+            # much as a bead; taken as the board's input, the copper ahead of a fuse carried nothing)
+            other = far_rail(src_ref, r)
             if other is None:
                 pl.notes.append(f"{r}: series source {src_ref} has no rail on its other side; taken as external")
                 pl.feeds[r] = dict(kind="external", ref=src_ref, out=on(src_ref, r), gnd=gnd_pads(src_ref))
             else:
                 pl.feeds[r] = dict(kind="linear", ref=src_ref, rin=other, out=on(src_ref, r), inp=on(src_ref, other), gnd=[])
+                if src_ref in conducting and kind != "diode":
+                    # the copper model conducts through it: the current passes it there, and its I^2 R is heat (a 5 mOhm
+                    # shunt at 15 A: 1.1 W). Injected at both its pads as well, none of it flowed through the part
+                    pl.feeds[r]["conducts"] = True
         else:
             if kind in ("ic", "module"):
                 pl.notes.append(f"{r}: source {src_ref} has no supply pin on another rail; taken as the board's input")
@@ -958,6 +1003,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
     tables = {p["ref"]: lookup_part(f"{p.get('value') or ''} {p.get('lib_id') or ''}")
               for p in parts.values() if p.get("kind") in ("ic","module")}
     conn_g_all = conn_g
+    lib_of = {fp.ref: getattr(fp, "lib_id", None) or getattr(fp, "name", None) for fp in board.footprints}
     for r in sorted(pl.feeds):
         for ref, pp in pads.items():
             u = uuid_of.get(ref)
@@ -990,7 +1036,16 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 continue
             g = gnd_pads(ref)
             stated = ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A") is not None or r in by_rail(ref)
-            if not g and kind == "connector" and stated and conn_g_all:
+            if not g and stated and len({nt for _, nt, _, _ in pp}) == 1:
+                # a one-terminal power part (a screw stud, a blade, a wire pad): its current comes back at its mate, the
+                # parts of the same footprint on ground alone, not shared over every connector's ground
+                mates = [r2 for r2, pp2 in sorted(pads.items()) if r2 != ref and pp2 and lib_of.get(r2) and
+                         lib_of.get(r2) == lib_of.get(ref) and all(nt in grounds for _, nt, _, _ in pp2)]
+                g = [t for r2 in mates for t in gnd_pads(r2)]
+                if g:
+                    pl.notes.append(f"{r}: {ref} has no ground pad; its return is taken at {', '.join(mates)} (the same "
+                                    f"terminal on ground)")
+            if not g and (kind == "connector" or port and len({nt for _, nt, _, _ in pp}) == 1) and stated and conn_g_all:
                 g = [t for t in conn_g_all if not t.startswith(ref + ".")]
                 if g:
                     pl.notes.append(f"{r}: export {ref} has no ground pad; its return is taken at the other connectors' ground")
@@ -1025,6 +1080,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if a <= 0:
                 continue
             ld = dict(ref=ref, rail=r, sup=supply(ref, r), gnd=g, prior=a, fixed_resistance=shunt)
+            if port and (kind == "capacitor" or len({nt for _, nt, _, _ in pp}) == 1):
+                # its current leaves the board there: a part with one terminal, or a capacitor standing for the stage's
+                # output, turns none of V I into heat (haslam.excite.heat)
+                ld["off_board"] = True
             if ret:
                 ld["ret"] = ret          # its return rail: its current leaves there, into that rail's feed
             # the intent states a part's whole current: on several rails it is split by their share of the part's
@@ -1135,6 +1194,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
     if unused:
         pl.notes.append("facts parts.<ref>.I_A not used for a regulator's own draw (its quiescent current is not in the "
                         "DC band): " + ", ".join(unused))
+    # a current the facts state for a part whose nets this plan has no fed rail or return for: said, not dropped
+    lost = sorted(ref for ref, d in ((intent or {}).get("parts") or {}).items() if isinstance(d, dict) and
+                  d.get("I_A") is not None and ref in pads and ref not in feeders and ref not in cell_parts and
+                  not any(ld["ref"] == ref for ld in pl.loads))
+    if lost:
+        pl.notes.append("facts parts.<ref>.I_A not in the DC band (no pad on a rail with a feed, or no return to ground): "
+                        + ", ".join(lost) + "; state the rail's voltage and source (nets.<net>.V_V, .source, .from)")
     # self-powered consumers: a part that sources a rail from off the board (its own USB or battery) and draws
     # its own current there: no DC flow in the carrier's copper, but its own dissipation heats the board
     pl.self_loads = []
@@ -1387,6 +1453,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     pl.dc_pads.update(on(high, r if _top(c) in ("boost", "boost_led") else c["vin"]))
             if _top(c) == "inverting_buck_boost" and c.get("ind"):
                 pl.dc_pads |= {f"{c['ind']}.{n}" for n, net, _, _ in pads.get(c["ind"], []) if net in grounds}
+    # a transistor that passes a rail on: its on-resistance, for its heat (haslam.excite.heat)
+    from .params import fet_on_resistance
+    for f in pl.feeds.values():
+        q = parts.get(uuid_of.get(f.get("ref"))) or {}
+        if f["kind"] == "linear" and q.get("kind") == "transistor":
+            f["ron"] = fet_on_resistance(q, intent)
     pl.pads = pads
     pl.grounds = grounds
     pl.volts = {r: volts(r) for r in rails}
@@ -1649,7 +1721,9 @@ def cell_topology(st, nets):
 
 def load_currents(pl, cv):
     """Each load's current at one corner: its own parameter, scaled down where a rail on its chain would
-    carry more than its feed delivers (a source's rating, a cell's top operating current: it current-limits)."""
+    carry more than its feed delivers (a source's rating, a cell's top operating current: it current-limits). A
+    limit the facts do not state is a class prior: it never scales a rail below the currents they do state on it."""
+    stated = {(p.subject, p.name) for p in getattr(pl, "params", ()) if p.source == "intent"}
     xs = []
     for ld in pl.loads:
         if ld.get("floating_src"):
@@ -1658,19 +1732,21 @@ def load_currents(pl, cv):
         else:
             xs.append(cv.get(ld["key"], 0.0))
     # each rail's total, through the chain's conversion ratios
-    tot = {}
+    tot, floor = {}, {}
     for ld, x in zip(pl.loads, xs):
         for r0 in [ld["rail"]] + ([ld["ret"]] if ld.get("ret") else []):
             a = x
             for r in _chain(pl, r0):
                 tot[r] = tot.get(r, 0.0) + a
+                if ld["key"] in stated and not pl.feeds[r].get("I_hi_stated"):
+                    floor[r] = floor.get(r, 0.0) + a
                 a *= _ratio(pl, r, cv)
     cap = {r: pl.feeds[r].get("rating") or _cell_cap(pl, r, cv) for r in tot}
     out = []
     for ld, x in zip(pl.loads, xs):
         k = 1.0
         for r in _chain(pl, ld["rail"]) + (_chain(pl, ld["ret"]) if ld.get("ret") else []):
-            R = cap.get(r)
+            R = cap.get(r) and max(cap[r], floor.get(r, 0.0))
             if R and tot.get(r, 0.0) > R:
                 k = min(k, R / tot[r])
         out.append(x * k)
@@ -1817,6 +1893,8 @@ def injections(pl, cv, lost=None):
         if k == "external":
             add(f["out"], s, f"{r}: {f['ref']} output")
             add(f["gnd"], -s, f"{r}: {f['ref']} return")
+        elif k == "linear" and f.get("conducts"):
+            deliver(f["rin"], s, depth + 1)         # through the part itself, in the copper model
         elif k == "linear":
             add(f["out"], s, f"{r}: {f['ref']} output")
             add(f["inp"], -s, f"{r}: {f['ref']} input")
