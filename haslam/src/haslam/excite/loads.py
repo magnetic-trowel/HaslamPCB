@@ -269,7 +269,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
            + (f" {unrated[0]}'s rating is not known: a class prior {unrated[1]:g} A ({unrated[2]:g}-{unrated[3]:g}; "
               f"{unrated[4]}), so the load is uncertain by that much; its datasheet's I_out max, or the load itself, "
               f"settles it." if unrated and not stated else ""))
-    return dict(cell=sid, rail=vout, role=role, role_basis=rbasis, connectors=conns, fraction=f, R=R, R_basis=rb,
+    return dict(cell=sid, rail=vout, role=role, role_basis=rbasis, connectors=conns, fraction=f, R=R, R_hi=R_hi, R_basis=rb,
                 ratings=[dict(A=round(a, 4), lo=round(sp[0], 4), hi=round(sp[1], 4), what=w, basis=b)
                          for a, w, b, sp in ratings], I_out=(typ, lo, hi), source=src, unrated_controller=bool(unrated),
                 basis=basis, field=field, also=also, ask=ask)

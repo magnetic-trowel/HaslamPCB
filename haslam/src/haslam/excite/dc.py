@@ -706,6 +706,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 pl.feeds[r]["I_hi"] = float(pi.hi + sum(tops))
                 pl.feeds[r]["I_hi_stated"] = pi.source == "intent"
             if others:
+            # a stage at an assumed load is limited by its weakest part's rating, not by the assumption's top
+            ds = [(s2.meta or {}).get("default_load") for s2 in srcs if s2.name in {c2["src"] for c2 in [cell, *others]}]
+            if all(d and d["source"] != "intent" for d in ds):
+                pl.feeds[r]["I_out_max"] = sum(d["R_hi"] for d in ds)
                 pl.notes.append(f"{r}: fed by {len(others) + 1} cells; its DC flow is taken through {cell['id']} alone")
             # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the
             # facts compiler writes). The cell's own was read only as its typical (the ledger's D), so a buck's input
@@ -1513,8 +1517,8 @@ def default_loads(pl, srcs, P, export_load):
     haslam.excite.loads.stage_default) where no load on its rail, or below it, is stated by the facts:
     - power role: its power connector exports the load (its existing export, else a new one, export_load);
     - onboard role: the unstated loads on the rail and on the rails it feeds are scaled together so that the rail
-      delivers it at the typical point (their relative currents stay their own priors'). A downstream cell's load
-      counts as given; a stage whose rail nothing draws from stays idle.
+      delivers it at the typical point (their relative currents stay their own priors'). A downstream cell's load and a
+      current from a data sheet count as given; a stage whose rail nothing draws from stays idle.
     Records pl.assumed_loads (one per stage, with the loads it set) and notes; drops the connector-export assumption
     of an export it now sets."""
     pl.assumed_loads = []
@@ -1525,8 +1529,10 @@ def default_loads(pl, srcs, P, export_load):
         return
     cv = _typical(pl, srcs, P)
     params = {(p.subject, p.name): p for p in pl.params}
-    # A directly grounded resistor draws V/R even if the stage has spare capacity.
-    done = {ld["key"] for ld in pl.loads if ld.get("fixed_resistance")}
+    # A directly grounded resistor draws V/R even if the stage has spare capacity, and a part whose data sheet gives its
+    # supply current draws that: only class guesses share an assumed stage load.
+    done = {ld["key"] for ld in pl.loads if ld.get("key") and
+            (ld.get("fixed_resistance") or params[ld["key"]].source == "part_table")}
     for r, f in sorted(cells, key=lambda x: (-len(_chain(pl, x[0])), x[0])):
         d = by[f["cell"]["src"]].meta["default_load"]
         typ, lo, hi = d["I_out"]
@@ -1571,6 +1577,9 @@ def default_loads(pl, srcs, P, export_load):
             k = rest / F
             for ld in free:
                 q = params[ld["key"]]
+            if (not free or F <= 0) and given > 0:
+                pl.notes.append(f"{r}: {f['cell']['id']}'s load is its loads' own {given:.3g} A, all known; no default load assumed")
+                continue
                 p = Param(q.subject, q.name, q.typ * k, q.lo * k, q.hi * k, q.unit,
                           d["source"] if d["source"] == "intent" else "prior",
                           f"{q.typ * k * 1e3:.3g} mA: its share ({q.basis[:60]}) of {f['cell']['id']}'s "
@@ -1720,8 +1729,9 @@ def _chain(pl, r):
 
 
 def _cell_cap(pl, r, cv):
-    """The most output current rail r's cell delivers at corner cv: its inductor current range's top (the
-    ledger's I_A interval) through its topology; None without one."""
+    """The most output current rail r's cell delivers at corner cv: its stage's rating where its load is assumed (the
+    assumption's top is no limit, and scaled down loads that drew more), else its inductor current range's top
+    (the ledger's I_A interval) through its topology; None without one."""
     f = pl.feeds[r]
     IL = f.get("I_hi")
     if f["kind"] != "cell" or not IL:
@@ -1734,6 +1744,8 @@ def _cell_cap(pl, r, cv):
 
 
 def cell_topology(st, nets):
+    if f.get("I_out_max"):
+        return f["I_out_max"]
     """A brief cell's topology (haslam.physics.converter.topology_of) from its rails' signed voltages in the brief's
     nets: a buck-class cell between rails of opposite signs inverts (its output is I_L (1 - D), not I_L)."""
     def sv(n):

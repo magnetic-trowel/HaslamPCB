@@ -98,7 +98,7 @@ def _plan_with_default(role="onboard", facts=None):
     """test_excite_dc's 12 V -> 3V3 buck board (MCU U2, sensor U3, header J2 on 3V3) with the cell's default load."""
     from test_excite_dc import _cell_board_plan
     dflt = dict(cell="c1", rail="3V3", role=role, role_basis="test", connectors=["J2"] if role == "power" else [],
-                fraction=0.1, R=1.0, R_basis="controller U1 1 A", ratings=[dict(A=1.0, what="controller U1 1 A")],
+                fraction=0.1, R=1.0, R_hi=1.0, R_basis="controller U1 1 A", ratings=[dict(A=1.0, what="controller U1 1 A")],
                 I_out=(0.1, 0.1 / 3, 0.3), source="prior", basis="0.1 x min(controller U1 1 A); test",
                 field="nets.3V3.I_A", also="parts.<ref>.I_A_by_rail.3V3", ask="assumed 0.1 A ... nets.3V3.I_A")
     orig = DC.plan
@@ -135,6 +135,29 @@ def test_a_power_stages_connector_carries_its_load():
 def test_stated_loads_keep_the_stage_at_its_loads():
     pl = _plan_with_default(facts={"parts": {"U2": {"I_A": 0.05}}})
     assert pl.assumed_loads == [] and any("no default load assumed" in n for n in pl.notes)
+
+
+def test_an_assumed_load_is_no_limit_but_the_stages_rating_is():
+    """A guessed operating current scaled down whatever a stage feeds beyond 3 x it."""
+    pl = _plan_with_default()
+    f = pl.feeds["3V3"]
+    f["I_hi"] = 0.3                                       # the assumption's top, as the ledger has it
+    cv = {ld["key"]: 0.8 / len(pl.loads) for ld in pl.loads}
+    assert f["I_out_max"] == 1.0 and sum(DC.load_currents(pl, cv)) == pytest.approx(0.8)
+    assert sum(DC.load_currents(pl, {k: 3 * v for k, v in cv.items()})) == pytest.approx(1.0)
+
+
+def test_a_data_sheets_supply_current_takes_no_share_of_an_assumed_load(monkeypatch):
+    real = DC.Param
+
+    def param(subject, name, typ, lo, hi, unit, source, basis):
+        if subject == "dc:U3@3V3":
+            typ, lo, hi, source = 1e-3, 1e-3, 2e-3, "part_table"
+        return real(subject, name, typ, lo, hi, unit, source, basis)
+    monkeypatch.setattr(DC, "Param", param)
+    pl = _plan_with_default()
+    ps = {ld["ref"]: next(p for p in pl.params if (p.subject, p.name) == ld["key"]) for ld in pl.loads}
+    assert ps["U3"].typ == 1e-3 and sum(p.typ for p in ps.values()) == pytest.approx(0.1)
 
 
 def test_the_design_llm_is_told_the_assumed_load_its_basis_and_the_fact_to_state():
