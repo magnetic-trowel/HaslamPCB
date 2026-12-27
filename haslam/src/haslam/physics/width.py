@@ -281,6 +281,9 @@ def physics_net(
         r["resistance_note"] = "no source/load pair, segment fallback only"
     if flow:
         layers = {t.layer for t in tracks if t.net == net} | set(fills)
+        # the sheet also meshes a face that holds only a pad on a via's land
+        if any(v.net == net for v in vias):
+            layers |= {l for _, _, ls in pads for l in ls or ()}
         films = {
             l: film_g(W_SHEET, t_of.get(l, 0.035), rise, outer is None or l in outer, law) * 1e-3 / W_SHEET
             for l in layers

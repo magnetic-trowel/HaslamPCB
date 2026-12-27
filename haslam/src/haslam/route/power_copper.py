@@ -1953,7 +1953,7 @@ class PowerCopper:
             if u not in widen:
                 continue
             m_net = re.search(r'\(net\s+("(?:[^"\\]|\\.)*"|\S+?)\)', blk)
-            m_layer = re.search(r'\(layer\s+"([^"]+)"\)', blk)
+            m_layer = re.search(r'\(layer\s+"?([^"\s)]+)"?\)', blk)          # KiCad 5 writes it unquoted
             locked = "(locked yes)" in blk
             net = self._net_name(m_net.group(1)) if m_net else None
             out.append(text[pos:a])

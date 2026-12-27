@@ -132,3 +132,16 @@ def test_repeated_pads_of_a_driven_terminal_are_one_node():
     whole = solve([source] + idle + [("F1.1", lands[0], ("F.Cu",))], flow)
     bridged = solve([source, ("X1.1", idle[0][1].union(idle[1][1]), ("F.Cu",)), ("F1.1", lands[0], ("F.Cu",))], flow)
     assert whole["power"] > bridged["power"]
+
+
+def test_a_via_on_a_pad_of_a_layer_without_tracks():
+    """The rail runs on the front, its load's pad sits on the back on the via's land: the back face is meshed too, and
+    it had no film, so the whole pass stopped on a KeyError."""
+    from haslam.board.model import Via
+    from haslam.physics import width
+
+    pads = [("J1.1", box(0, -1, 1, 1), ("F.Cu",)), ("U1.1", box(9.5, -1, 11, 1), ("B.Cu",))]
+    r = width.physics_net("V", [Track("t", "V", "F.Cu", 1., (0.5, 0), (10, 0))],
+                          [Via("v", "V", 10, 0, .6, .3, ["F.Cu", "B.Cu"])], pads, {}, {"J1.1": 1., "U1.1": -1.},
+                          2., 10., t_of={"F.Cu": .035, "B.Cu": .035}, z={"F.Cu": 0., "B.Cu": 1.6})
+    assert r["resistance_model"] == "sheet" and r["loss_w"] > 0

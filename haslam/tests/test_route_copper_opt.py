@@ -372,6 +372,23 @@ def test_a_via_within_its_share_or_without_current_asks_for_no_more(board):
     assert not _row(obj, {(119., 106.): 5.}, dict(max_parallel_vias=1))[1]
 
 
+def test_unquoted_layer_names_are_kept(board, tmp_path):
+    """KiCad 5 files write (layer F.Cu); the writer looked for quotes only and stopped."""
+    p = board()
+    from haslam.route import critical_write as W
+    text = p.read_text()
+    _, a, b = next(x for x in W._blocks(text, ("segment",)) if '(net "VIN")' in text[x[1]:x[2]])
+    old = text[a:b].replace('(layer "F.Cu")', "(layer F.Cu)")
+    assert old != text[a:b]
+    p.write_text(text[:a] + old + text[b:])
+    obj = planner(p, dict(nets={"VIN": LIMITS}))
+    obj.vector_or_widen()
+    assert obj.edits
+    dst = tmp_path / "old.kicad_pcb"
+    obj.write(dst)
+    assert {t.layer for t in load(dst).tracks if t.net == "VIN"} == {"F.Cu"}
+
+
 def test_doubling_offers_few_different_counts():
     assert [len(r) for r in opt.doubling([list(range(9))], lambda s, chosen: True)] == [1, 2, 4, 8, 9]
     assert [len(r) for r in opt.doubling([[1, 2], [1, 3]], lambda s, chosen: s not in chosen)] == [1, 3]
