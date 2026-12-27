@@ -18,6 +18,8 @@ Heat, per corner of the ledger (the DC band's operating point, haslam.excite.dc)
                  a cell whose rail has no load at all (not a charger, whose load is its battery): V_in I_q
                  at the controller (its quiescent draw, NOLOAD_IQ_A or the facts' parts.<ctrl>.I_A), no inductor
                  current, no switching or hot-loop loss
+                 a controller of external FETs also heats by its own draw: V_supply (I_q + f_sw sum Q_g) of the
+                 gates it switches, or V_supply I_A where the facts state its draw (own_draw)
     load         V I of every load at its pads (an export through a connector or a stated port leaves the board)
     ac           each part's loss from the switching harmonics (haslam.excite.spectrum), when given
 
@@ -54,6 +56,9 @@ PASS_ON = ("charger", "regulator_linear", "regulator_switching", "regulator_modu
 # commutes, do not apply. Range from datasheets: LTC3130 1.6 uA (Burst Mode), TPS62933 12 uA, LM2596 5 mA typ and
 # 10 mA max (a non-skipping buck); typical the geometric mean of 1 uA .. 10 mA.
 NOLOAD_IQ_A = (1e-6, 1e-4, 1e-2)
+# A controller of external FETs while it switches (A: lo, typ, hi), without its gates' charge: the not-switching supply
+# current of the parts library's five (TPS40210 1.5, LT3757 1.6, LM5146 1.8, LM3478 2.7, LM5122 4.0 mA)
+CONTROLLER_IQ_A = (1.5e-3, 1.8e-3, 4e-3)
 
 
 MODULE_AREA_MM2 = 1500.0   # a part this large (its body, else its footprint) has a board of its own that cools it
@@ -243,6 +248,7 @@ def params(bd, dcp, P, intent=None):
         if c["rect"]:
             out.append(Param(f"heat:{c['rect']}", "V_f_V", V_F[1], V_F[0], V_F[2], "V", "prior",
                              "rectifier forward drop (small Schottky class range)"))
+        out += own_draw_params(c, intent, {(p.subject, p.name) for p in out})
         have = {(p.subject, p.name) for p in out}
         for ref, t in sorted((c.get("ron") or {}).items()):
             # external switch FETs: each one's own on-resistance (haslam.excite.params.fet_on_resistance) and tempco
@@ -266,6 +272,39 @@ def params(bd, dcp, P, intent=None):
                                   "switch R_on temperature coefficient from 25 C (three integrated bucks' R_DS(on) vs T_J "
                                   "curves, heat.R_ON_TC); no datasheet curve: state parts.%s.R_on_tc_per_K" % c["ctrl"]))
     return out
+
+
+def own_draw_params(c, intent, have=()):
+    """Ledger parameters of cell c's controller's own supply draw while it switches: the facts' parts.<ctrl>.I_A (its
+    whole draw, gate drive included), else, driving external FETs, CONTROLLER_IQ_A and each FET's gate charge
+    (haslam.excite.params.fet_gate_charge). An integrated switch without a stated draw has none: no class value of its
+    gate charge is known."""
+    ctrl, out = c["ctrl"], []
+    iv = intent_value(intent, "parts", ctrl, "I_A")
+    if iv:
+        out.append(Param(f"heat:{ctrl}", "I_own_A", *iv, "A", "intent", "the intent file (the part's own supply draw)"))
+    elif c.get("qg"):
+        lo, typ, hi = CONTROLLER_IQ_A
+        out.append(Param(f"heat:{ctrl}", "I_bias_A", typ, lo, hi, "A", "prior", "supply current of a controller of external "
+                         f"FETs, not switching (library range); state parts.{ctrl}.I_A, its whole draw"))
+        out += [Param(f"heat:{ref}", "Q_g_C", *t[:3], "C", *t[3:]) for ref, t in sorted(c["qg"].items())]
+    return [p for p in out if (p.subject, p.name) not in have]
+
+
+def own_draw(c, val, f_sw, boosting=False):
+    """What cell c's controller turns into heat of its own while it switches (W): its supply voltage times its draw. The
+    gates' charge comes from that supply too (through the controller's gate-drive regulator), f_sw Q_g of every FET that
+    switches: of a 4-switch stage, one leg's two. The gate resistors' share of the drive is counted here as well."""
+    ctrl = c["ctrl"]
+    V = c.get("ctrl_V") or 0.0
+    if (f"heat:{ctrl}", "I_own_A") in val:
+        return V * val[(f"heat:{ctrl}", "I_own_A")]
+    if (f"heat:{ctrl}", "I_bias_A") not in val:
+        return 0.0
+    e = c.get("ext")
+    gates = {e.get(k) for k in (("out_low", "out_high") if boosting else ("in_high", "in_low"))} if e else {c.get("high"), c.get("low")}
+    Q = sum(val.get((f"heat:{ref}", "Q_g_C"), 0.0) for ref in gates if ref)
+    return V * (val[(f"heat:{ctrl}", "I_bias_A")] + f_sw * Q)
 
 
 def noload_params(dcp, cells, intent=None):
@@ -377,21 +416,25 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
                 # rest. Counted at both, a 5 V 2 A converter at eta 0.9 put 1.31 W into the board for its 1.11 W loss
                 lw = min(loss - rw, IL ** 2 * winding_R(bd, c.get("ind")))
                 # the stated loss has no breakdown into conduction and switching: the switches share it by the time
-                # each conducts (switch_parts)
+                # each conducts (switch_parts), after the controller's own draw, which it includes
+                boosting = False
                 if c.get("ext"):
                     boosting = vo > (abs(dcp.volts.get(c["vin"]) or 0.0) or vo)
                     vb = cv.get(c.get("src2")) if boosting else None
                     sws = switch_parts(c, min(max((vb or v).get("D", 0.5), 0.02), 0.98), boosting)
-                allocated = {}
+                ow = min(loss - rw - lw, own_draw(c, val, v.get("f_sw_Hz", 1e6), boosting))
+                add(c["ctrl"], ow)
+                allocated = {c["ctrl"]: ow} if ow else {}
                 for ref, kc, _ in sws:
-                    allocated[ref] = kc * (loss - rw - lw)
-                    add(ref, allocated[ref])
+                    w_ = kc * (loss - rw - lw - ow)
+                    allocated[ref] = allocated.get(ref, 0.0) + w_
+                    add(ref, w_)
                 if evidence is not None:
                     evidence.append(dict(rail=r, source=c["src"], model="efficiency", eta=eta, duty=D,
                                          output_A=I_out, output_V=vo, total_W=loss, winding_credit_W=lw,
                                          rectifier=c["rect"], rectifier_W=rw, allocated_W=allocated))
                 continue
-            active = c["src"]
+            active, boosting = c["src"], False
             if c["cls"] == "buckboost":
                 # a 4-switch buck-boost: one switch of each leg is on at any time (two R_on in the inductor's path);
                 # the leg that switches is the input one bucking, the output one boosting (its own cell's values)
@@ -417,7 +460,9 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
             # an integrated switch is the controller's. R_on(T) follows the part that conducts.
             w_sw = w_c - cond
             alpha = val.get((f"heat:{c['ctrl']}", "R_on_tc_per_K"), R_ON_TC[1])
-            allocated = {}
+            ow = own_draw(c, val, v.get("f_sw_Hz", 1e6), boosting)       # at any load: not under the cap
+            add(c["ctrl"], ow)
+            allocated = {c["ctrl"]: ow} if ow else {}
             for (ref, _, main), w in zip(sws, chan):
                 w_ = k * (w + (w_sw if main else 0.0))
                 allocated[ref] = allocated.get(ref, 0.0) + w_
@@ -471,8 +516,8 @@ def switch_parts(c, D, boosting=False):
     stated efficiency's unsplit loss; where conduction is modelled separately each share also carries its own channel
     resistance. A 4-switch stage with external legs (c["ext"]) has two switches in the inductor's path at any time: bucking,
     the output leg's high side always and the input leg's two in turn; `boosting`, the input leg's high side always and
-    the output leg's two in turn (D: the switching leg's). A controller driving external FETs dissipates its quiescent
-    and gate-drive power, tens of mW: with the switches' loss, obd-solar's 10-pin CN3767 (external PFET Q202) read
+    the output leg's two in turn (D: the switching leg's). A controller driving external FETs dissipates its own
+    draw only (own_draw), tens to hundreds of mW: with the switches' loss, obd-solar's 10-pin CN3767 (external PFET Q202) read
     1.36 W and 225 C."""
     D = min(max(D, 0.0), 1.0)
     e = c.get("ext")

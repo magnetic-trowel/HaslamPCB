@@ -625,6 +625,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
                  ind=ref_of.get(st.get("inductor")),
                  top=cell_topology(st, nets), eta=float(eta),
                  ron=(src_.meta.get("switch_R_on") if src_ is not None else None) or {},
+                 qg=(src_.meta.get("switch_Q_g") if src_ is not None else None) or {},
                  ctrl=ref_of.get(st.get("controller")), rect=ref_of.get(sw.get("rectifier")),
                  high=ref_of.get(sw.get("high")), low=ref_of.get(sw.get("low")),
                  parts={ref_of.get(u) for u, _ in st.get("loop") or []} | {ref_of.get(st.get("controller")),
@@ -641,7 +642,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
         if high or low:
             limit = "; near dropout its input current is held to the output's" if high and _top(c) == "buck" else ""
             pl.notes.append(f"{c['id']}: average external switch currents from input/output balance, "
-                            f"including conversion losses; no separate controller bias estimate{limit}")
+                            f"including conversion losses; the controller's own draw heats it but is not in this current{limit}")
         if c["top"]=="floating_buck":
             # Keep both terminals out of grounded rail inference and add
             # the paired load after ordinary board feeds have been built.
@@ -705,11 +706,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if pi is not None and pi.hi > 0:
                 pl.feeds[r]["I_hi"] = float(pi.hi + sum(tops))
                 pl.feeds[r]["I_hi_stated"] = pi.source == "intent"
-            if others:
             # a stage at an assumed load is limited by its weakest part's rating, not by the assumption's top
             ds = [(s2.meta or {}).get("default_load") for s2 in srcs if s2.name in {c2["src"] for c2 in [cell, *others]}]
             if all(d and d["source"] != "intent" for d in ds):
                 pl.feeds[r]["I_out_max"] = sum(d["R_hi"] for d in ds)
+            if others:
                 pl.notes.append(f"{r}: fed by {len(others) + 1} cells; its DC flow is taken through {cell['id']} alone")
             # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the
             # facts compiler writes). The cell's own was read only as its typical (the ledger's D), so a buck's input
@@ -1208,10 +1209,20 @@ def plan(board, brief, bd, P, srcs, intent=None):
     pl.volts = {r: volts(r) for r in rails}            # the stages' ratios read them (set again below, unchanged)
     pl.volts.update({n: volts(n) or pl.volts.get(r) for n, r in extra_v.items()})
     default_loads(pl, srcs, P, export_load)
+    # the rail each cell's controller runs from, for its own heat (haslam.excite.heat): the highest one on its supply
+    # pins, else the cell's input
+    ctrls = {f["cell"]["ctrl"] for f in pl.feeds.values() if f["kind"] == "cell"}
+    for f in pl.feeds.values():
+        if f["kind"] == "cell":
+            c = f["cell"]
+            at = [abs(volts(net)) for _, net, pt, fn in pads.get(c["ctrl"], ()) if net in rails and net != c["sw"] and volts(net)
+                  and (pt == "power_in" or SUPPLY_PIN.match((fn or "").strip("~{}")))]
+            c["ctrl_V"] = max(at, default=abs(volts(c["vin"]) or 0.0))
     # a regulator's own stated draw (parts.<ref>.I_A on a part that feeds a rail and is no consumer) has no place in
-    # this plan: its ground current is not modelled, and the facts compiler also writes a charger's charge current
-    # there, so it cannot be read as a quiescent current. It was dropped without a word; now it is said
-    unused = sorted(ref for ref in feeders if not consumer(ref) and ((intent or {}).get("parts") or {}).get(ref, {})
+    # this plan: its ground current is not modelled, and the facts compiler also writes a linear charger's charge current
+    # there, so it cannot be read as a quiescent current. A cell's controller heats by it (haslam.excite.heat); for the
+    # others it is said
+    unused = sorted(ref for ref in feeders if not consumer(ref) and ref not in ctrls and ((intent or {}).get("parts") or {}).get(ref, {})
                     .get("I_A") is not None and not any(ld["ref"] == ref for ld in pl.loads))
     if unused:
         pl.notes.append("facts parts.<ref>.I_A not used for a regulator's own draw (its quiescent current is not in the "
@@ -1566,6 +1577,9 @@ def default_loads(pl, srcs, P, export_load):
             given = sum(cv.get(ld["key"], 0.0) * _up_to(pl, ld["rail"], r, cv) for ld in sub if ld["key"] in done)
             free = [ld for ld in sub if ld["key"] not in done and params[ld["key"]].source != "intent"]
             F = sum(params[ld["key"]].typ * _up_to(pl, ld["rail"], r, cv) for ld in free)
+            if (not free or F <= 0) and given > 0:
+                pl.notes.append(f"{r}: {f['cell']['id']}'s load is its loads' own {given:.3g} A, all known; no default load assumed")
+                continue
             if not free or F <= 0:
                 pl.notes.append(f"{r}: nothing on it draws {f['cell']['id']}'s default load; the stage idles")
                 continue
@@ -1577,9 +1591,6 @@ def default_loads(pl, srcs, P, export_load):
             k = rest / F
             for ld in free:
                 q = params[ld["key"]]
-            if (not free or F <= 0) and given > 0:
-                pl.notes.append(f"{r}: {f['cell']['id']}'s load is its loads' own {given:.3g} A, all known; no default load assumed")
-                continue
                 p = Param(q.subject, q.name, q.typ * k, q.lo * k, q.hi * k, q.unit,
                           d["source"] if d["source"] == "intent" else "prior",
                           f"{q.typ * k * 1e3:.3g} mA: its share ({q.basis[:60]}) of {f['cell']['id']}'s "
@@ -1733,6 +1744,8 @@ def _cell_cap(pl, r, cv):
     assumption's top is no limit, and scaled down loads that drew more), else its inductor current range's top
     (the ledger's I_A interval) through its topology; None without one."""
     f = pl.feeds[r]
+    if f.get("I_out_max"):
+        return f["I_out_max"]
     IL = f.get("I_hi")
     if f["kind"] != "cell" or not IL:
         return None
@@ -1744,8 +1757,6 @@ def _cell_cap(pl, r, cv):
 
 
 def cell_topology(st, nets):
-    if f.get("I_out_max"):
-        return f["I_out_max"]
     """A brief cell's topology (haslam.physics.converter.topology_of) from its rails' signed voltages in the brief's
     nets: a buck-class cell between rails of opposite signs inverts (its output is I_L (1 - D), not I_L)."""
     def sv(n):

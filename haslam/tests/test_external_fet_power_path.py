@@ -133,3 +133,33 @@ def test_a_fuse_in_a_data_line_makes_no_rail():
                         IC('U9', 'STM32F030', 'Package_SO:TSSOP-20', [('1', 'PA0', 'DAT', 'bidirectional'), ('2', 'VSS', 'GND', 'power_in')])]
     b = build(board(parts), facts=False)
     assert "rail" not in (b["nets"]["DAT"]["role"], b["nets"]["DAT_X"]["role"])
+
+
+def _heat(facts=None):
+    """(the cell, its heat parameters at their typical point, {part: W} with 12 A in the inductor) of the charger."""
+    from types import SimpleNamespace as NS
+    from haslam.excite import heat as H
+    pl = DC._nominal_plan(board(_parts()), {**FACTS, "parts": {**FACTS["parts"], **(facts or {})}}, None)[1]
+    (f,) = [f for f in pl.feeds.values() if f["kind"] == "cell"]
+    val = {(p.subject, p.name): p.typ for p in H.own_draw_params(f["cell"], {"parts": facts or {}})}
+    one = NS(loads=[], self_loads=[], feeds={"VOUT": f}, volts=pl.volts, params=[])
+    cv = {f["cell"]["src"]: {"I_A": I, "D": 0.2, "V_V": 18.0, "f_sw_Hz": 250e3, "R_on_ohm": 2e-3, "C_sw_F": 1e-9}}
+    return f["cell"], val, H.part_heat(NS(part_kind={}), one, cv, val, {})
+
+
+def test_a_controller_of_external_fets_heats_by_its_own_draw():
+    cell, val, w = _heat()
+    assert cell["ctrl_V"] == 18.0                                                    # its VAC pin, not the battery's
+    Q = val[("heat:Q2", "Q_g_C")] + val[("heat:Q3", "Q_g_C")]
+    assert 40e-9 < Q < 120e-9                                                        # two CSD18502Q5B, their record's
+    assert w["U1"] == pytest.approx(18.0 * (val[("heat:U1", "I_bias_A")] + 250e3 * Q))
+    _, _, stated = _heat({"U1": {"I_A": 0.012}})
+    assert stated["U1"] == pytest.approx(18.0 * 0.012)                               # the facts' whole draw, nothing added
+    assert stated["Q2"] == pytest.approx(w["Q2"])
+
+
+def test_gate_charge_follows_the_on_resistance_when_no_record_has_it():
+    q = dict(ref="Q9", value="unknown part", lib_id=SON, kind="transistor", subtype="nmos")
+    n = PA.fet_gate_charge(q, PA.fet_on_resistance(q))
+    p = PA.fet_gate_charge({**q, "subtype": "pmos"}, PA.fet_on_resistance(q))
+    assert n[3] == p[3] == "prior" and n[1] < n[0] < n[2] and p[0] > 3 * n[0]        # holes are slower: a larger die

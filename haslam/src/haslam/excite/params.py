@@ -26,6 +26,7 @@ Cores and clocks keep class priors, as intervals.
 from __future__ import annotations
 
 import math
+import re
 
 from haslam.physics import converter as CV
 from haslam.physics import criteria as CR
@@ -33,6 +34,9 @@ from haslam.physics import criteria as CR
 from .beliefs import Param, charge_time, intent_value, lookup
 
 FOM_RC = (4.0, 15.0)          # ohm pF: R_on x C_oss of low-voltage silicon power switches (class range)
+# ohm C: R_on x Q_g at a 4.5-10 V gate drive, (typ, lo, hi) = median and 10-90 % of the parts library's records up to
+# 100 V: 139 N-channel, 60 P-channel (haslam.parts.switches.on_resistance and gate_charge at one gate drive)
+FOM_RQ = {"N": (92e-12, 54e-12, 495e-12), "P": (346e-12, 237e-12, 739e-12)}
 C_RECT = (30e-12, 300e-12)    # F: junction capacitance of a small Schottky rectifier at a few volts
 T_I = {"integrated": (1e-9, 10e-9), "discrete": (5e-9, 30e-9), "gan": (0.5e-9, 3e-9)}
 I_FRAC = (0.15, 1.0)          # operating current as a fraction of the rating, when nobody states it
@@ -64,6 +68,18 @@ def fet_on_resistance(q, intent=None):
         return t, lo, hi, "part_table", src
     r, basis = fet_ron(text, q.get("lib_id") or "")
     return r, 0.5 * r, 2 * r, "prior", f"{q['ref']}: {basis}; state parts.{q['ref']}.R_on_ohm"
+
+
+def fet_gate_charge(q, ron):
+    """(typ, lo, hi, source, basis) of transistor q's total gate charge (C): its library record's, else from its
+    on-resistance ron (fet_on_resistance) by the figure of merit R_on Q_g (FOM_RQ)."""
+    tab = lookup(f"{q.get('value') or ''} {q.get('lib_id') or ''}")
+    if "q_g_C" in tab:
+        t, lo, hi, src = tab["q_g_C"]
+        return t, lo, hi, "part_table", src
+    pol = "P" if re.match(r"p", q.get("subtype") or "", re.I) else "N"
+    t, lo, hi = (x / ron[0] for x in FOM_RQ[pol])
+    return t, lo, hi, "prior", f"R_on Q_g of the library's {pol}-channel FETs"
 
 
 def _p(L, subject, name, typ, lo, hi, unit, source, basis):
@@ -302,6 +318,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     # switch-node capacitance: C_oss from R_on by figure of merit, plus the rectifier's junction
     rons = {r: fet_on_resistance(q, intent) for r, q in fets.items()}
     if fets:
+        s.meta["switch_Q_g"] = {r: fet_gate_charge(q, rons[r]) for r, q in fets.items()}     # its controller drives it
         s.meta["switch_R_on"] = rons        # each external switch's own, for its conduction loss (haslam.excite.heat)
         # external FETs: the switch node charges both switches' C_oss (each one's record, else R_on's figure of merit),
         # not the controller's or an integrated switch's

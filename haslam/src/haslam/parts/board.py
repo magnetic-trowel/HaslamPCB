@@ -19,6 +19,7 @@ when the record gives a typical value and a limit:
                  gate drive is not known here
     v_sw_max_V   sw_abs_max_V                                         the largest allowed voltage
     c_sw_F       coss_pF
+    q_g_C        qg_nC and qg_10V_nC of a MOSFET, as the gate drive is not known here
     cj_F         cj_pF of a diode and its cj_vs_vr curve from 1 V up
     I_out_max_A  iout_max_A                                           one number: typ, else max, else min
     I_sw_max_A   current_limit_A of a converter with its switch inside: a bound on the switch current, never an output current.
@@ -52,7 +53,8 @@ SPANS = (('f_sw_Hz',(CLOCKS,),1e3,SWITCHING),
          ('L_H',(('inductance_uH',),),1e-6,('inductor',)),
          ('C_F',(('capacitance_uF',),),1e-6,('capacitor',)),
          ('r_on_ohm',(('switch_mohm',),('switch_high_side_mohm',),('switch_low_side_mohm',),('rds_on_mohm','rds_on_10V_mohm')),1e-3,SWITCHING),
-         ('c_sw_F',(('coss_pF',),),1e-12,SWITCHING),('cj_F',(('cj_pF',),),1e-12,('diode',)))
+         ('c_sw_F',(('coss_pF',),),1e-12,SWITCHING),('q_g_C',(('qg_nC','qg_10V_nC'),),1e-9,('mosfet',)),
+         ('cj_F',(('cj_pF',),),1e-12,('diode',)))
 RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_max_A','iout_max_A',('controller','charger'),('typ','max','min')),
            ('I_sw_max_A','current_limit_A',('controller',),('min','typ','max')),
            ('I_d_max_A','id_A',('mosfet',),('typ','max','min')),('I_f_max_A','if_avg_A',('diode',),('typ','max','min')))
