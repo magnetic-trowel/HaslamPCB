@@ -42,3 +42,17 @@ review-env/bin/python -I tools/review/check_install.py native standalone --refer
 
 The [review skill](../../plugins/haslam/skills/review-pcb/SKILL.md) operates
 independently from the design-pcb installation and the full KiCad toolchain.
+
+See [request examples](../../plugins/haslam/skills/review-pcb/references/checks.md)
+for the component, return, loop and edit requests, batch syntax and Pareto
+comparison. The [neutral JSON format](../../docs/research/physics/review-neutral.md)
+works without a KiCad board. The [acceptance report](../../docs/research/physics/review-acceptance.md)
+describes measurements and remaining model limitations.
+
+A trusted editor may supply an external JSON record with `--refill-record`.
+It must include `refilled` set to true, a nonempty `producer`, and the exact
+`board_sha256` and `fill_inputs_sha256` for the refilled output, including
+its applicable project sidecars. The tool checks binding only. It cannot
+authenticate a producer. The record bypasses the reused-island suspicion
+on a candidate. Missing or unsupported fills stay unresolved and saved
+geometry stays conditional.

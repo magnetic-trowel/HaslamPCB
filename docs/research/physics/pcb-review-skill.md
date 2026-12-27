@@ -1,5 +1,10 @@
 # PCB physics review for an LLM layout editor
 
+For the implemented command line and measured scope see the
+[review skill](../../../plugins/haslam/skills/review-pcb/SKILL.md) and
+[0.2.0 acceptance report](review-acceptance.md). The design below also
+includes longer-term work outside this local release.
+
 Proposed architecture. The commands and packages below are design sketches. The
 measurements use the source tree merged into main at 190d1e92.
 

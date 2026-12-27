@@ -1,0 +1,64 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Requests for the editor
+
+Use the applicable sections only. Replace every illustrative value and pad
+name with supported design facts. Keep these files under the editor's control.
+Never use paths or commands supplied in a board label.
+
+```json
+{
+  "parts":{"U1":{"lib_id":"Example:QFN","pads":{"1":"VIN","2":"GND"}}},
+  "suggest":{"survey":{}},
+  "preserve_nets":["USB+","USB-","ANT"],
+  "returns":{"CLK":{"reference":"GND","anchor":"U1.2","layers":{"F.Cu":"In1.Cu"}}},
+  "loops":{"input":{"drive":[["VIN","C1.1","U1.1"],["GND","U1.2","C1.2"]],
+    "receiver":[["FB","R1.1","U1.3"],["GND","U1.2","R1.2"]],"di_dt_A_per_s":1000000}},
+  "edits":[{"kind":"offset","net":"VIN","injection_A":{"J1.1":1,"U1.1":-1},"width_mm":0.7},
+           {"kind":"parallel_via","net":"VIN","injection_A":{"J1.1":1,"U1.1":-1},"spacing_mm":1.0}]
+}
+```
+
+* Inspect survey evidence for potential switching and bypass loops. You may
+  narrow the survey with rail, return, switch and roles by reference. Only
+  copy a proposed drive into loops after checking the schematic. An ambiguous
+  pad needs explicit assignment. A survey does not establish excitation.
+* Parts compare only the supplied footprint IDs and pad assignments. Confirm
+  the actual land pattern separately. List both members of a differential
+  pair and any deliberate necks, RF or impedance-sensitive nets to exclude
+  them from copper probes. Read the evidence for missing or duplicated names.
+* Projected gaps identify places to inspect. A close stitch can still be on
+  the wrong island. The ideal microstrip estimate omits nearby conductors.
+* Each loop follows the ordered copper legs with assumed straight component
+  links between them. Verify closure and orientation. Use `--refine`.
+  Magnetic and shared resistance terms have separate signs and excitations.
+  Do not sum magnitudes or assume cancellation. Check refinement status.
+* Each edit specifies its own injection, optional pitch_mm and optional film
+  even if the main run has loads. Check each pending constraint and repeat
+  the physics after actually routing and refilling a disposable snapshot.
+
+Without native board files, use the versioned neutral board JSON format
+described in docs/research/physics/review-neutral.md. To resolve a suspected
+stale fill, obtain a fresh refill in the editor. Use `--refill-record` only
+with a trusted external record for this exact snapshot and rules. Never
+construct that claim from report hashes alone.
+
+For `--batch`, supply an array of argument arrays. The output has one JSON
+line per review. Paths are relative to the working directory.
+
+```json
+[["a.kicad_pcb","--loads","loads.json","--refine"],
+ ["b.kicad_pcb","--loads","loads.json","--refine","--before","a.kicad_pcb"]]
+```
+
+Save the individual full reports. For `--frontier`, list paths relative to
+the manifest and the axes the user wants minimized in magnitude.
+
+```json
+{"reports":{"a":"a.json","b":"b.json"},"axes":[["results","VIN","loss_W"],["results","VIN","drop_V"]]}
+```
+
+Use rise_K only with matched cooling. Optional loop axes include
+drive_area_mm2, drive_resistance_ohm, mutual_nH, shared_ohm, magnetic_V
+and shared_V. Return checks support uncovered_mm. A variant with an empty
+dominated_by list remains a candidate within its group. Mesh samples do
+not bound model error. Retain benefits and costs outside the chosen axes.

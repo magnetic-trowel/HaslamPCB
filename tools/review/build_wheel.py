@@ -16,10 +16,11 @@ SOURCE = ROOT / "haslam/src/haslam"
 MODULES = {
     "": "budget drc_items materials proc",
     "board": "drawings dru_check dru_vocab geom kicad_file model sexpr stackup transform",
+    "circuit": "names netlist values",
     "em": "kernels mesh near skin",
-    "physics": "copper_sheet incremental",
+    "physics": "copper_sheet incremental kernels loop_kernel",
     "place": "legalize problem state",
-    "review": "__main__ dc fills loss probe summary",
+    "review": "__main__ checks dc edits fills frontier loops loss neutral probe returns session suggest summary",
     "route": "arcs critical_write",
 }
 

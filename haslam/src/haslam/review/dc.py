@@ -8,7 +8,6 @@ from pathlib import Path
 
 import shapely as sh
 
-from haslam.board.kicad_file import load
 from haslam.board.transform import flip_layer, place_geom
 from haslam.place.legalize import hole_shape, pad_shape
 from haslam.route.arcs import track_coords
@@ -18,10 +17,10 @@ from .fills import read_saved_copper
 class Snapshot:
     def __init__(self, path, *, previous=None):
         path = Path(path)
-        self.saved = read_saved_copper(path)
+        self.saved, self.board = read_saved_copper(path, with_board=True)
         if previous is not None:
             self.saved = self.saved.compared_to(previous)
-        b = self.board = load(path)
+        b = self.board
         if sha256(path.read_bytes()).hexdigest() != self.saved.board_sha256:
             raise ValueError("board changed during review")
         st = b.stackup
@@ -145,7 +144,7 @@ class Snapshot:
         return dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
                     possible_shorts=list(shorts.values()))
 
-    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, film=None, _widen=None):
+    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, film=None, _widen=None, _closed=False):
         """Positive currents enter copper. No demand is inferred from trace width."""
         from haslam.physics import copper_sheet
         if not math.isfinite(pitch) or pitch <= 0:
@@ -187,13 +186,19 @@ class Snapshot:
             if tracks or target.net != net or target.locked or not width > target.width:
                 raise ValueError("invalid widening probe")
             routes = [replace(t, width=width) if t is target else t for t in routes]
+        # The shared kernel solves a unit-current problem. Key its cache by
+        # distribution so a new operating amplitude reuses the same fields.
+        distribution = {pad: current/amps for pad, current in injection.items()}
         try:
             r = copper_sheet.evaluate(net, routes, b.vias, pads, self.fills.get(net, {}),
-                                      injection, self.thickness, b.stackup.thickness, films,
+                                      distribution, self.thickness, b.stackup.thickness, films,
                                       pitch=pitch, z=self.z, electrical_only=film is None,
-                                      loss_map="review_triangles" if tracks else "review")
+                                      loss_map="closed" if _closed else ("review_triangles" if tracks else "review"))
         except (copper_sheet.Unsupported, copper_sheet.OpenCircuit) as exc:
             return dict(error=str(exc))
+        if _closed:
+            # Internal normalized unit-current moments including pad and barrel links.
+            return r
         out = dict(drop_V=r["drop"]*amps, loss_W=r["power"]*amps**2, worst_sink=r["load"],
                    reference_pad=min(injection), injection_A=injection,
                    pad_V={p: v.real*amps for p, v in r["pad_V"].items()},

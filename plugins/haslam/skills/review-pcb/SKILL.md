@@ -1,6 +1,6 @@
 ---
 name: review-pcb
-description: Check an existing KiCad PCB layout for connectivity problems, resistive loss, voltage drop and current crowding. Use when reviewing or iterating an agent's or human's PCB layout with Haslam Review. Runs locally without KiCad.
+description: Review saved PCB layouts for connectivity, DC loss, thermal spreading, return gaps and loop coupling. Compare layouts and measure copper edits with offline Haslam Review. Runs without KiCad.
 ---
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
@@ -25,6 +25,9 @@ Work on copies for edits. Keep board reports local.
    Group findings by likely cause. Give the agent exact pad names, layer and
    coordinates where available. Without a reference netlist the board alone
    cannot prove the intended circuit.
+   Include `--checks checks.json` when you know component pin assignments,
+   signal references, loop paths or protected geometry. See
+   [request examples](references/checks.md). Keep the same file on rechecks.
 2. For known simultaneous loads use the exact net and pad identifiers from
    `connectivity.terminal_groups`. Write a loads JSON file, for example
    `{"VIN":{"J1.1":2,"U1.1":-2},"GND":{"J1.2":-2,"U1.2":2}}`.
@@ -57,7 +60,12 @@ Work on copies for edits. Keep board reports local.
    missing results, refill warnings and sign reversals. A lost measurement
    cannot count as an improvement. Keep non-dominated alternatives for the
    user. Use only stated limits.
+   Use `--batch jobs.json` for related runs and `--frontier variants.json`
+   for explicit axes across full reports. Compare within matched groups.
+   Keep unresolved layouts for verification. Never credit dropped checks.
 6. Stop on unmet input needs, repeated layouts, exhausted budget or no clear
    gain. Report remaining uncertainty and the next useful verification.
-   This version reviews saved copper and DC self-heating. It cannot refill pours,
+   The loop screen uses DC current shapes and assumed package links.
+   Check polarity, switching spectrum and receiver bandwidth separately.
+   This reviewer cannot refill pours,
    verify switching behavior, certify thermal limits or replace native DRC.

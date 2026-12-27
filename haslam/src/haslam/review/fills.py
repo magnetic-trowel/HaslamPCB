@@ -67,7 +67,7 @@ def _fill_inputs(tree, path, copper):
         elif node[0] in ("segment", "arc"):
             h = strokes.get(value(node, "layer"), common)
         h.update(repr(node).encode())
-    for suffix in (".kicad_dru", ".kicad_pro"):
+    for suffix in (".kicad_dru", ".kicad_pro") if path is not None else ():
         rules = path.with_suffix(suffix)
         if rules.is_file():
             common.update(suffix.encode())
@@ -100,7 +100,7 @@ def _rings(fill):
     return areas
 
 
-def read_saved_copper(path):
+def read_saved_copper(path, *, with_board=False):
     """Return saved islands per zone and layer, including copper with no net.
 
     A board hash identifies the snapshot, never the freshness of its fills.
@@ -108,10 +108,16 @@ def read_saved_copper(path):
     """
     path = Path(path)
     raw = path.read_bytes()
-    tree = legacy_names(sexpr.parse(sexpr.strip_blocks(raw.decode("utf-8"), ("embedded_files",))))
+    neutral = path.suffix.lower() == ".json"
+    if neutral:
+        from .neutral import to_kicad
+        text = to_kicad(raw)
+    else:
+        text = sexpr.strip_blocks(raw.decode("utf-8"), ("embedded_files",))
+    tree = legacy_names(sexpr.parse(text))
     if tree[0] != "kicad_pcb":
         raise ValueError("expected kicad_pcb")
-    reader = _Reader(tree, path, geom.ARC_TOL)
+    reader = _Reader(tree, path, geom.ARC_TOL, explicit_stack=neutral)
     rows = []
     warnings = reader.warnings
     for i, z in enumerate(kids(tree, "zone")):
@@ -155,5 +161,12 @@ def read_saved_copper(path):
     for fp in kids(tree, "footprint") + kids(tree, "module"):
         if any(first(z, "keepout") is None for z in kids(fp, "zone")):
             warnings.append("footprint zone requires native check")
-    return SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings), artwork,
-                       _fill_inputs(tree, path, reader.cu))
+    saved = SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings), artwork,
+                        _fill_inputs(tree, None if neutral else path, reader.cu))
+    if with_board:
+        from haslam.board.kicad_file import from_tree
+        board = from_tree(tree, path, text_length=len(text), rules=not neutral, explicit_stack=neutral)
+        if neutral and board.stackup.source != "file":
+            raise ValueError("could not resolve explicit stackup")
+        return saved, board
+    return saved

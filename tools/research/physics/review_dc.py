@@ -37,7 +37,12 @@ def reference(path, pitch):
         row = report['cases'][net] = dict(injection=inj)
         t = perf_counter()
         try:
-            result = sheet.evaluate(net, board.tracks, board.vias, lands, pc.fills.get(net, {}),
+            # PowerCopper.fills contains refilled zones only. Include the
+            # board's electrically connected drawings in the reference mesh.
+            fills = {l: list(polys) for l, polys in pc.fills.get(net, {}).items()}
+            for layer, polys in board.copper.get(net, {}).items():
+                fills.setdefault(layer, []).extend(polys)
+            result = sheet.evaluate(net, board.tracks, board.vias, lands, fills,
                                     inj, thick, board.stackup.thickness, films, pitch=pitch, z=z)
             row.update(rise_K=result['rise'], drop_V=result['drop'], loss_W=result['power'], vias=result['barrel_currents'])
         except (ValueError, ArithmeticError) as exc:

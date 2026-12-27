@@ -376,7 +376,7 @@ def parse_board(text):
 
 
 class _Reader:
-    def __init__(self, tree, path, arc_tol):
+    def __init__(self, tree, path, arc_tol, *, explicit_stack=False):
         self.tree = tree
         self.path = str(path)
         self.tol = arc_tol
@@ -388,7 +388,7 @@ class _Reader:
             if len(n) >= 3:
                 self.netname[n[1]] = n[2]
         self._layers()
-        self.stackup = self._stackup()
+        self.stackup = self._stackup(explicit_stack)
         self.ncu = len(self.cu)
 
     # ------------------------------------------------------------------ layers, stackup
@@ -408,7 +408,7 @@ class _Reader:
         self.cu = sorted(names, key=order)
         self.cu_set = set(self.cu)
 
-    def _stackup(self):
+    def _stackup(self, explicit=False):
         thickness = _f(value(first(self.tree, "general") or [], "thickness"), 1.6)
         su = first(first(self.tree, "setup") or [], "stackup")
         order, tcu, gaps, ers = [], [], [], []
@@ -443,7 +443,7 @@ class _Reader:
                         diel.append((th(g), er))
         if order and sorted(order) == sorted(self.cu) and all(g > 0 for g in gaps):
             self.cu = order
-            unedited = STACK.untouched_default(gaps, ers, thickness)
+            unedited = None if explicit else STACK.untouched_default(gaps, ers, thickness)
             if unedited is None:
                 return Stackup(copper=order, cu_thickness=tcu, gaps=gaps, er=ers, thickness=thickness, source="file")
             why, thickness = unedited
@@ -1359,9 +1359,14 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
     path = Path(path)
     text = path.read_text(encoding="utf-8", errors="replace")
     tree = parse_board(text)
+    return from_tree(tree, path, text_length=len(text), arc_tol=arc_tol, rules=rules)
+
+
+def from_tree(tree, path, *, text_length, arc_tol=geom.ARC_TOL, rules=False, explicit_stack=False):
+    """Build from an already parsed, legacy-normalized board expression."""
     if not tree or tree[0] not in ("kicad_pcb",):
         raise ValueError(f"{path}: not a KiCad board")
-    rd = _Reader(tree, path, arc_tol)
+    rd = _Reader(tree, path, arc_tol, explicit_stack=explicit_stack)
     rd.keepouts, rd.zones, rd.fp_areas = [], [], []
     nodes = [n for n in tree if type(n) is list and n and n[0] in ("footprint", "module")]
     fps = [rd.footprint(n) for n in nodes]
@@ -1446,7 +1451,7 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
 
     gen = value(tree, "generator", "") or ""
     gv = value(tree, "generator_version")
-    charge("board_mb", len(text) / 1e6)    # counted work: parsing, footprints' silk and pads into shapes
+    charge("board_mb", text_length / 1e6)    # counted work: parsing, footprints' silk and pads into shapes
     return Board(path=str(path), version=rd.version, footprints=fps, nets=nets, outline=outline,
                  keepouts=rd.keepouts, zones=rd.zones, tracks=tracks, vias=vias, stackup=rd.stackup,
                  rules=rules_obj, generator=f"{gen} {gv}".strip() if gv else gen,

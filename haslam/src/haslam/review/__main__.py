@@ -10,7 +10,8 @@ from .summary import digest, present
 from . import __version__
 
 
-def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False, widths=(), film=None):
+def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False, widths=(), film=None,
+            fixed=()):
     from haslam.materials import VIA_PLATING_MM
     from .dc import Snapshot
     board = path if isinstance(path, Snapshot) else Snapshot(path)
@@ -42,11 +43,15 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                     if film is not None:
                         row["refinement"].update(rise_K=fine["rise_K"], delta_K=fine["rise_K"]-row["rise_K"])
             if widths and "error" not in row:
+                if net in fixed:
+                    row["width_probe"] = dict(trials=[dict(width_mm=w, unavailable="preserve_nets") for w in widths])
+                    continue
                 from .probe import widths as probe_widths
                 row["width_probe"] = probe_widths(board, net, injection, row, widths, film=film)
         except ValueError as exc:
             rows[net] = {"error": str(exc)}
     return dict(schema="haslam.review.dc/1", board_sha256=board.saved.board_sha256,
+                fill_inputs_sha256=digest(board.saved.inputs),
                 solver_version=__version__, loads_sha256=digest(loads),
                 coverage="saved board only, no zone refill, schematic check or DRC",
                 assumptions=dict(copper_C=20, via_plating_mm=VIA_PLATING_MM,
@@ -63,8 +68,13 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                 two_pad=resistance, results=rows)
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, session=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    if session is None:
+        parser.add_argument("--batch", type=Path, help="ordered JSON array of argument arrays, one report per line")
+        parser.add_argument("--frontier", type=Path, help="compare named full reports on explicit physical axes")
+    parser.add_argument("--checks", type=Path, help="JSON with suggest, parts, preserve_nets, returns, loops or edits")
+    parser.add_argument("--refill-record", type=Path, help="trusted editor refill attestation for the candidate")
     parser.add_argument("board", type=Path, nargs="?")
     parser.add_argument("--report", type=Path, help="read a previous full JSON report without solving again")
     views = parser.add_mutually_exclusive_group()
@@ -82,17 +92,38 @@ def main(argv=None):
     parser.add_argument("--refine", action="store_true", help="repeat loaded nets at half pitch and report sensitivity")
     parser.add_argument("--before", type=Path, help="compare using the same loads and mesh settings")
     args = parser.parse_args(argv)
+    if getattr(args, "frontier", None):
+        if any(k != "frontier" and v != parser.get_default(k) for k, v in vars(args).items()):
+            parser.error("--frontier must be used alone")
+        from .frontier import load
+        try:
+            ranking = load(args.frontier)
+        except (KeyError, TypeError, ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(ranking, allow_nan=False))
+        return int(bool(ranking["unresolved"]))
+    if getattr(args, "batch", None):
+        if any(k != "batch" and v != parser.get_default(k) for k, v in vars(args).items()):
+            parser.error("--batch must be used alone")
+        from .session import batch
+        try:
+            return batch(json.loads(args.batch.read_text(encoding="utf-8")))
+        except ValueError as exc:
+            parser.error(str(exc))
     def output(report):
         try:
             view = present(report, limit=args.limit, evidence=args.evidence) if args.summary or args.evidence else report
         except ValueError as exc:
             parser.error(str(exc))
         print(json.dumps(view, allow_nan=False))
-        return int(any("error" in row for row in report["results"].values()))
+        return int(any("error" in row for row in report["results"].values())
+                   or any("error" in row for rows in report.get("checks", {}).values() for row in rows.values()))
 
     if args.limit < 0:
         parser.error("--limit must be nonnegative")
     if args.report:
+        if args.checks or args.refill_record:
+            parser.error("check and refill inputs require a board")
         if args.board or args.before or args.loads or args.film or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None or args.probe_width_mm:
             parser.error("--report cannot be combined with board inputs or solver options")
         if not (args.summary or args.evidence):
@@ -111,14 +142,40 @@ def main(argv=None):
     film = json.loads(args.film.read_text(encoding="utf-8")) if args.film else None
     if args.film and (not loads or not isinstance(film, dict) or not film):
         parser.error("--film requires loads and a JSON object keyed by copper layer")
-    old_board = Snapshot(args.before) if args.before else None
-    board = Snapshot(args.board, previous=old_board.saved if old_board else None)
+    snapshot = session.snapshot if session else Snapshot
+    old_board = snapshot(args.before) if args.before else None
+    board = snapshot(args.board, previous=old_board.saved if old_board and not args.refill_record else None)
+    if args.refill_record:
+        refill = json.loads(args.refill_record.read_text(encoding="utf-8"))
+        if (not isinstance(refill, dict) or refill.get("board_sha256") != board.saved.board_sha256
+                or refill.get("fill_inputs_sha256") != digest(board.saved.inputs)
+                or refill.get("refilled") is not True or not isinstance(refill.get("producer"), str)
+                or not refill["producer"].strip()):
+            parser.error("refill attestation must identify the editor, board and exact fill inputs")
+    fixed = ()
+    if args.checks:
+        from .checks import analyze, protected
+        checks = json.loads(args.checks.read_text(encoding="utf-8"))
+        try:
+            fixed = protected(checks)
+        except ValueError as exc:
+            parser.error(str(exc))
     report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
-                     tracks=args.tracks, widths=args.probe_width_mm, film=film)
+                     tracks=args.tracks, widths=args.probe_width_mm, film=film, fixed=fixed)
+    if args.refill_record:
+        report["refill_evidence"] = dict(status="externally asserted, not authenticated", producer=refill["producer"])
+    if args.checks:
+        try:
+            report["checks"] = analyze(board, checks, args.pitch, args.refine)
+            report["checks_sha256"] = digest(checks)
+        except ValueError as exc:
+            parser.error(str(exc))
     if args.before:
         old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine, film=film)
         metrics = ("drop_V", "loss_W", "rise_K") if film else ("drop_V", "loss_W")
         delta = report["change"] = dict(before_sha256=old["board_sha256"], results={})
+        if args.checks:
+            delta["previous_checks"] = analyze(old_board, checks, args.pitch, args.refine)
         a, b = set(old["connectivity"]["split_nets"]), set(report["connectivity"]["split_nets"])
         delta["split_nets"] = dict(added=sorted(b-a), removed=sorted(a-b))
         def contacts(result):

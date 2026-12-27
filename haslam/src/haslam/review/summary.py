@@ -81,8 +81,35 @@ def present(report, *, limit=5, evidence=None):
             record(kind, net, dict(value=value, change=change, groups=c["terminal_groups"].get(net, [])),
                    net=net, conditional=net in conditional, **brief)
 
-    header = {k: report[k] for k in ("board_sha256", "solver_version", "loads_sha256", "coverage",
-                                    "assumptions", "via_columns") if k in report}
+    for kind, checks in report.get("checks", {}).items():
+        prior = delta.get("previous_checks", {}).get(kind, {})
+        for key, row in checks.items():
+            axes = ("uncovered_mm", "projected_mm", "drive_area_mm2", "drive_resistance_ohm",
+                    "mutual_nH", "shared_ohm", "magnetic_V", "shared_V", "delta_W", "delta_V", "delta_K")
+            brief = {k: row[k] for k in (*axes, "error", "reference", "unavailable", "loss_direction",
+                                         "sign_reversal") if k in row}
+            if kind == "edits" and isinstance(row.get("request"), dict):
+                brief["experiment"] = row["request"].get("kind")
+            if row.get("warnings"):
+                brief["warnings"] = row["warnings"][:3]
+            if kind == "returns" and "error" not in row:
+                brief["transitions"] = dict(Counter(t["status"] for t in row["transitions"]))
+            if kind == "suggest":
+                brief["hypotheses"] = len(row.get("hypotheses", []))
+            if "refinement" in row:
+                fine = row["refinement"]
+                brief["refinement"] = {k: fine[k] for k in ("error", "sign_reversal", "same_node_counts") if k in fine}
+            if kind == "loops" and "model" in row:
+                brief["model"] = row["model"]
+            old = prior.get(key)
+            if old is not None and kind != "edits":
+                brief["change"] = {k: row[k]-old[k] for k in axes
+                                   if isinstance(row.get(k), (int,float)) and isinstance(old.get(k), (int,float))}
+                if "error" in old or "error" in row or any((k in old) != (k in row) for k in axes):
+                    brief["change"]["unresolved"] = True
+            record(kind, [report["checks_sha256"], key], dict(value=row, previous=old), request=key, **brief)
+    header = {k: report[k] for k in ("board_sha256", "solver_version", "loads_sha256", "checks_sha256", "coverage",
+                                    "assumptions", "via_columns", "fill_inputs_sha256", "refill_evidence") if k in report}
     if delta:
         header["before_sha256"] = delta["before_sha256"]
     if evidence is not None:
@@ -93,11 +120,16 @@ def present(report, *, limit=5, evidence=None):
 
     def priority(r):
         change = r.get("change", {})
-        if r["kind"] in ("contact", "split", "refill", "terminals_changed"):
+        if r["kind"] in ("contact", "split", "refill", "terminals_changed") or (r["kind"] == "parts" and "error" in r):
             return 0
         if ("error" in r or "attribution_errors" in r or "error" in r.get("refinement", {}) or change.get("unresolved")
-                or change.get("sign_reversal")):
+                or change.get("sign_reversal") or r.get("refinement", {}).get("sign_reversal")
+                or r.get("refinement", {}).get("same_node_counts") or r.get("unavailable")):
             return 1
+        if r.get("sign_reversal") or r.get("loss_direction", "").startswith("unresolved"):
+            return 1
+        if r.get("uncovered_mm") or any(r.get("transitions", {}).get(k) for k in ("no_direct_contact", "unmapped_contact")):
+            return 2
         if any(change.get(metric, 0) > 0 for metric in ("loss_W", "drop_V", "rise_K", "resistance_ohm")):
             return 2
         return 3
@@ -105,6 +137,12 @@ def present(report, *, limit=5, evidence=None):
     rows.sort(key=priority)
     first = rows[0] if rows else {}
     action = {
+        "parts": "Check the requested footprint and pin map against the schematic and datasheet.",
+        "suggest": "Verify the proposed component roles and leg order before requesting loop analysis.",
+        "preserve_nets": "Preserve the identified geometry while evaluating other paths.",
+        "returns": "Inspect reference gaps and transitions against the intended return and refilled copper.",
+        "loops": "Compare loop geometry and signed coupling at both pitches under identical excitation.",
+        "edits": "Check trial constraints and verify the realized geometry on a copy.",
         "contact": "Inspect the contact and check for an intentional net tie or jumper.",
         "split": "Check the listed terminal groups against the intended connection and refilled copper.",
         "refill": "Refill the affected pours in the editor and repeat the review.",

@@ -152,3 +152,16 @@ thermal comparison and width trial. Helpers r3thermsuite, r3tbuild,
 thermalcheck. Reference data review1/heat-ref and review2/heat-out.
 Next address return continuity with explicit signal and reference intent,
 including uncertainty over saved pours and layer transitions.
+
+## R3–R5 — Local review candidate
+
+The [acceptance report](review-acceptance.md) records the final installed
+wheel, 26-board reference, independent DRC, matched policies, analytical
+frontier checks and open limitations. The editor skill now documents
+neutral inputs, role suggestions, reference and loop requests, guarded
+one-sided widening and parallel vias, exact snapshot reuse and comparison
+on explicitly selected axes. Saved pours remain conditional. No publication.
+Local Ubuntu artifacts are under accept26, review2/final10 and
+review2/isolated10. Helpers s9, real10, drc9 and survey9 reproduce the runs
+with the corresponding fixture directories. A native refill assertion
+requires independent provenance. Never infer one from unchanged islands.
