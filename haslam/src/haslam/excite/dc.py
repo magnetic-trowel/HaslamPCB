@@ -1575,7 +1575,7 @@ def _switched(pads, parts, grounds, brief):
     Those the brief knows, and any net of an inductor and an active pin that no capacitor holds to ground (a converter's output has one).
     A capacitor holds it if the charge that the inductor's ripple moves in a cycle is less than C V: dI / 8f with dI <= V / L f, so C > 1 / (8 L f^2),
     f the switching frequency that a converter of unknown clock is given (receivers.F_SW_PRIOR). One of unknown value, or beside an inductor of
-    unknown value, is taken to hold it: a snubber across a switch node is small, and the board says so."""
+    unknown value (0nH too), is taken to hold it: a snubber across a switch node is small, and the board says so."""
     from haslam.circuit.values import inductance
     from .receivers import F_SW_PRIOR
     coil, active, farads = {}, set(), {}
@@ -1588,7 +1588,7 @@ def _switched(pads, parts, grounds, brief):
                 farads[net] = farads.get(net, 0.0) + (value(ref, "farads") or math.inf)
         for _, net, pt, fn in pp:
             if kind == "inductor":
-                coil.setdefault(net, []).append(inductance((parts.get(ref) or {}).get("value") or ""))
+                coil.setdefault(net, []).append(inductance((parts.get(ref) or {}).get("value") or "") or None)
             elif kind == "transistor" and (fn or " ")[0].upper() not in "GB" or kind in ("ic", "module") and pt != "power_in" and not SUPPLY_PIN.match(fn or ""):
                 active.add(net)
     held = {net for net, C in farads.items() if net in coil and (None in coil[net] or C > 1 / (8 * min(coil[net]) * F_SW_PRIOR[0] ** 2))}

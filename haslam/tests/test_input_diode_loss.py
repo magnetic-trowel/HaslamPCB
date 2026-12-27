@@ -315,3 +315,10 @@ def test_only_a_capacitor_that_holds_the_net_over_a_cycle_makes_it_an_output(far
     pads = {"L1": [("1", "SW", "", ""), ("2", "VIN", "", "")], "U1": [("1", "SW", "", ""), ("2", "GND", "", "")], "C1": [("1", "SW", "", ""), ("2", "GND", "", "")]}
     parts = {"L1": dict(kind="inductor", value="10uH"), "U1": dict(kind="ic"), "C1": dict(kind="capacitor", attrs=dict(farads=farads))}
     assert (DC._switched(pads, parts, {"GND"}, {}) == {"SW"}) == is_switch
+
+
+@pytest.mark.parametrize("value", ["0nH", "0u", "0"])
+def test_an_inductor_of_value_zero_is_one_of_unknown_value(value):
+    pads = {"L1": [("1", "SW", "", ""), ("2", "VIN", "", "")], "U1": [("1", "SW", "", ""), ("2", "GND", "", "")], "C1": [("1", "SW", "", ""), ("2", "GND", "", "")]}
+    parts = {"L1": dict(kind="inductor", value=value), "U1": dict(kind="ic"), "C1": dict(kind="capacitor", attrs=dict(farads=470e-12))}
+    assert DC._switched(pads, parts, {"GND"}, {}) == set()
