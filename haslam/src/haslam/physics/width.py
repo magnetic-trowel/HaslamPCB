@@ -196,6 +196,25 @@ def _floor(net, tracks, pads, fills, inj, thickness):
     return fill_drop_floor_mv(net, ts, [], pads, dict(fills), dict(inj), 1.0, dict(thickness))
 
 
+def _offset_contacts(net, tracks, pads):
+    """A centerline current graph can miss a conducting overlap of swept disks."""
+    import shapely as sh
+    segments = [t for t in tracks if t.net == net]
+    if not segments:
+        return False
+    lines = sh.linestrings([(t.start,t.end) for t in segments])
+    radii = np.array([t.width/2 for t in segments])
+    layer = segments[0].layer  # caller already established a single layer
+    lands = [g for _,g,ls in pads if layer in (ls or ()) or "*.Cu" in (ls or ())]
+    shapes = np.concatenate((lines, np.asarray(lands, dtype=object)))
+    i,j = sh.STRtree(shapes).query(lines, predicate="dwithin", distance=radii + radii.max())
+    keep = i < j
+    i,j = i[keep],j[keep]
+    distance = sh.distance(lines[i], shapes[j])
+    reach = radii[i] + np.pad(radii, (0,len(lands)))[j]
+    return bool(np.any((distance > 0) & (distance < reach)))
+
+
 def physics_net(
     net,
     tracks,
@@ -221,11 +240,13 @@ def physics_net(
     pitch=0.25,
     adaptive=False,
     precise=False,
+    sheet_thermal=False,
 ):
     """Physics verdict of one net's routed copper at i_max (module docstring). absolute: take inj as amps (derived
     ground returns, ground_injections) instead of scaling the sources to i_net. pads: [(token, geometry, layers)];
     fills: {layer: [polygons]}; inj: {"REF.PAD": A} (with both signs, currents follow the resistive solve scaled so
-    total injected current is i_net, and the drop is judged; else every piece carries i_net); outer: the outer
+    total injected current is i_net, and the drop is judged; else every piece carries i_net); sheet_thermal:
+    request distributed heat and current density even for a simple track chain; outer: the outer
     copper layers (None: all); t_of: {layer: copper mm}. Returns drop, hottest rise and current density results.
     """
     t_of = t_of or {}
@@ -267,9 +288,12 @@ def physics_net(
         current = sum(v for v in inj.values() if v > 0) if absolute else i_net
         # The 1-D fin model below supplies heat and density for simple traces.
         # Still solve sheet current spreading, voltage and energy balance.
-        fin_only = (not absolute and len(layers) == 1 and not fills
+        fin_only = (not sheet_thermal and not absolute and len(layers) == 1 and not fills
                     and not any(v.net == net for v in vias)
                     and not any(t.net == net and t.mid for t in tracks))
+        if fin_only and _offset_contacts(net, tracks, pads):
+            sheet_thermal = True
+            fin_only = False
         try:
             response = sheet.evaluate(
                 net, tracks, vias, pads, fills, inj, t_of, board_h, films, frequency_hz, pitch, z, electrical_only=fin_only, adaptive=adaptive
@@ -305,7 +329,7 @@ def physics_net(
                 r["drop_allow_mv"] = round(v_allow * 1e3, 2)
                 if drop > margin * v_allow:
                     r["physics_fail"].append("drop")
-            if fills or any(v.net == net for v in vias) or any(t.net == net and t.mid for t in tracks):
+            if sheet_thermal or fills or any(v.net == net for v in vias) or any(t.net == net and t.mid for t in tracks):
                 # The old track-only heat solve cannot see a neck inside a fill.
                 floor = (
                     _floor(

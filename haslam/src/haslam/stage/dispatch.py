@@ -414,7 +414,7 @@ def _offers(board,path,folder,cells,trials,feedback):
                         family(parent, evidence, suffix)
                         for child, detail in challengers:
                             try:
-                                family(child, detail, suffix+".offset")
+                                family(child, detail, suffix+(".spread" if child["source"].get("switch_spread") else ".offset"))
                             except Exception as exc:
                                 c.setdefault("offset_failures", []).append(
                                     dict(trial=seed, parent=suffix, error=str(exc)[:300]))

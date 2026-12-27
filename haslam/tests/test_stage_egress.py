@@ -34,6 +34,26 @@ def test_winding_screen_compares_rated_states_without_claiming_zone_copper():
         switching.winding_screen(b,cell,drive)
 
 
+def test_offset_joint_uses_sheet_even_without_a_zone():
+    from haslam.physics.width import physics_net, _offset_contacts
+    import shapely as sh
+    lands = [("U.1", sh.box(-.5,-.5,.5,.5), ["F.Cu"]),
+             ("L.1", sh.box(5.5,-.5,6.5,.5), ["F.Cu"])]
+    tracks = [Track("a","S","F.Cu",.4,(0.,0.),(3.,0.)),
+              Track("b","S","F.Cu",.4,(3.,.1),(6.,.1))]
+    args = ("S",tracks,[],lands,{},{"U.1":1., "L.1":-1.},2.,10.)
+    assert _offset_contacts("S",tracks,lands)
+    auto = physics_net(*args)
+    reference = physics_net(*args,sheet_thermal=True)
+    assert auto["resistance_model"] == "sheet"
+    for k in ["j_a_mm2","hot_rise_c"]:
+        assert auto[k] == reference[k] and auto[k] > 0
+    tracks[1].start = (3.,0.)
+    assert not _offset_contacts("S",tracks,lands)
+    tracks[1].end = (5.4,0.)
+    assert _offset_contacts("S",tracks,lands)
+
+
 def test_rated_winding_front_keeps_tradeoffs_and_unknown_coverage():
     from haslam.stage import integrate
     base = dict(loop_mm=5., switch_mm2=1., exposure=0.)

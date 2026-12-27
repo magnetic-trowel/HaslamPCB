@@ -53,7 +53,7 @@ def winding_screen(board, cell, drive):
             rise = float(cell.get("trace_rise_c") or 10.)
             result = physics_net(net, board.tracks, board.vias, pads, {}, inj, rating, rise,
                                  outer={copper[0], copper[-1]}, t_of=thickness, z=z,
-                                 board_h=z[copper[-1]], law=heat_law(), precise=True)
+                                 board_h=z[copper[-1]], law=heat_law(), precise=True, sheet_thermal=True)
             if result["resistance_model"] != "sheet":
                 raise ValueError(f"{net}: {result.get('resistance_note') or result['resistance_model']}")
             rows.append(dict(net=net, state=i, rise_C=result["hot_rise_c"], density_A_mm2=result["j_a_mm2"]))
@@ -311,7 +311,7 @@ def host_envelope(board, module):
     return (w, h) if (a >= b) == (w >= h) else (h, w)
 
 
-def switch_offset(board, cell, state, limit):
+def switch_offset(board, cell, state, limit, *, spread=False):
     """Offer pad-scale switch-node growth without altering the quiet baseline."""
     from .shoulder import continuous
     from .commutation import clear_tracks
@@ -320,12 +320,20 @@ def switch_offset(board, cell, state, limit):
     caps = {}
     for net in switch_nodes(cell):
         lands = [min(p.size) for f in board.footprints if f.ref in ports for p in f.pads if p.net == net]
-        if lands and any(t.net == net and t.width < min(lands) for t in board.tracks):
-            caps[net] = min(limit, min(lands))
+        if lands:
+            cap = min(limit, max(lands) if spread else min(lands))
+            if any(t.net == net and t.width < cap for t in board.tracks):
+                caps[net] = cap
     if not caps:
         return None
     restricted = tuple(plan.voids) + tuple(g for k, g, _, _ in plan.areas if k.tracks)
-    shifted, new = continuous(plan.board, lines, widths, vias, caps, gap=.206, limit=limit, voids=restricted)
+    gap = .206
+    if spread:
+        # A fine-pitch lead constrains its own exit, not the whole winding.
+        # Use the host clearance for this trial, then recheck all pairs.
+        gaps = winding_clearances(board, cell, cell.get("winding_limit_A"))
+        gap = max(gaps.values(), default=.2) + .006
+    shifted, new = continuous(plan.board, lines, widths, vias, caps, gap=gap, limit=limit, voids=restricted)
     if not np.any(new > widths):
         return None
     candidate = deepcopy(board)
@@ -572,28 +580,35 @@ def variant(board, cell, seed, store, extra=(), prior=None, *, avoid=False, feed
             module["screen"]["trapped_ports"]=len(evidence["trapped"])
         return module,metrics,plan.paths
 
-    pending = None
+    pending = []
     note = {}
     if offsets is not None:
-        try:
-            pending = switch_offset(b, cell, state, min(3.1, .8 + 3*spacing))
-            note["status"] = "no additional width"
-        except Exception as exc:
-            note.update(status="unavailable", reason=str(exc)[:300])
+        for spread in ([False, True] if cell.get("winding_limit_A") else [False]):
+            key = "switch_spread" if spread else "switch_offset"
+            try:
+                trial = switch_offset(b, cell, state, min(3.1, .8 + 3*spacing), spread=spread)
+                if trial is None:
+                    note[key] = dict(status="no additional width")
+                elif any(all((a.start,a.end,a.width) == (b.start,b.end,b.width)
+                             for a,b in zip(trial[0].tracks,old[0].tracks,strict=True)) for _,old in pending):
+                    note[key] = dict(status="duplicate")
+                else:
+                    pending.append((key,trial))
+            except Exception as exc:
+                note[key] = dict(status="unavailable", reason=str(exc)[:300])
     result = emit(b, state)
-    if pending is not None:
+    for key, trial in pending:
         try:
-            candidate, route_state, changes = pending
+            candidate, route_state, changes = trial
             check_attached(board, candidate)
             module, metrics, _ = emit(candidate, route_state)
-            metrics["switch_offset"] = dict(status="candidate", changes=changes)
-            module["source"]["switch_offset"] = True
+            metrics[key] = dict(status="candidate", changes=changes)
+            module["source"][key] = True
             offsets.append((module, metrics))
-            note.update(status="offered", count=len(changes))
+            note[key] = dict(status="offered", count=len(changes))
         except Exception as exc:
-            note.update(status="unavailable", reason=str(exc)[:300])
-    if note:
-        result[1]["switch_offset"] = note
+            note[key] = dict(status="unavailable", reason=str(exc)[:300])
+    result[1].update(note)
     return result
 
 

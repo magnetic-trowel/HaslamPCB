@@ -100,6 +100,10 @@ def test_switch_candidate_uses_narrower_landing_and_preserves_parent(monkeypatch
     child, route, changes = switching.switch_offset(b, cell, state, 2.)
     assert list(route[2]) == [t.width for t in child.tracks] == [.5, .2]
     assert len(changes) == 1 and changes[0]["net"] == "S"
+    monkeypatch.setattr(switching, "winding_clearances", lambda *args: {"S": .15})
+    wide, route, _ = switching.switch_offset(b, cell, state, 2., spread=True)
+    assert list(route[2]) == [t.width for t in wide.tracks] == [.9, .2]
+    assert child.tracks[0].width == .5
 
     def clip(candidate, *args, **kw):
         candidate.tracks[0].width = .19
