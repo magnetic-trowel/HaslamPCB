@@ -1488,7 +1488,7 @@ class HaslamStages:
 
     # ------------------------------------------------------------------ evaluate
     def evaluate(self, lay, it):
-        """(Scorecard, feedback dict(drc=report, recheck=result))."""
+        """(Scorecard, feedback dict(drc=report, None when it did not run, recheck=result))."""
         from haslam.route import drc as D
         from haslam.route.critical_recheck import recheck
         t0 = clock_now()
@@ -1511,7 +1511,7 @@ class HaslamStages:
         if rep.get("error"):
             # acceptance keeps the sentinel (nothing beats an unchecked board); the report says
             # "not checked" (Scorecard.to_dict: null)
-            card.unconnected, card.errors = 10 ** 6, 10 ** 6
+            card.unconnected = card.errors = card.placement_errors = 10 ** 6    # placement errors rank first
             card.checked["drc"] = False
             notes.append(f"drc failed: {rep['error']}")
         rc = {}
@@ -1558,7 +1558,7 @@ class HaslamStages:
                 self.log(f"place terms total failed: {type(e).__name__}: {e}")
         card.note = "; ".join(notes)
         lay.info["evaluate_s"] = round(clock_now() - t0, 1)
-        return card, dict(drc=rep, recheck=rc)
+        return card, dict(drc=None if rep.get("error") else rep, recheck=rc)
 
     # ------------------------------------------------------------------ RUDY
     def rudy(self, lay):

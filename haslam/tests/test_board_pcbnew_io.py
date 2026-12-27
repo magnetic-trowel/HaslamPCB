@@ -436,12 +436,46 @@ def test_zones_that_do_not_wait_keep_their_uuids_in_the_fill(tmp_path):
                   priority=(_zone(1, NIL, 5), _zone(2, NIL, 15, priority=2)),
                   one_net=(_zone(1, NIL, 5), _zone(1, NIL, 15)),
                   apart=(_zone(1, NIL, 5), _zone(2, NIL, 30)))
-    code = ("import sys, pcbnew; sys.path.insert(0, sys.argv[1]); import zone_ties\n"
-            "b = pcbnew.LoadBoard(sys.argv[2]); print('pairs', zone_ties.waiting_pairs(b, list(b.Zones())))\n")
-    got = {}
-    for name, zones in boards.items():
-        p = _zone_board(tmp_path / f"{name}.kicad_pcb", *zones)
-        r = subprocess.run([*pcbnew_io.kicad_python(), "-c", code, str(Path(pcbnew_io.bridge_script()).parent), str(p)],
-                           capture_output=True, text=True, timeout=120)
-        got[name] = [ln for ln in r.stdout.splitlines() if ln.startswith("pairs")]
-    assert got == dict(tie=["pairs [(0, 1)]"], priority=["pairs []"], one_net=["pairs []"], apart=["pairs []"])
+    code = "import json; b = pcbnew.LoadBoard(sys.argv[2]); print('OUT', json.dumps(zone_ties.waiting_pairs(b, list(b.Zones()))))\n"
+    got = {name: _kicad(code, _zone_board(tmp_path / f"{name}.kicad_pcb", *zones)) for name, zones in boards.items()}
+    assert got == dict(tie=[[0, 1]], priority=[], one_net=[], apart=[])
+
+
+ZONE_TIES = "import sys, pcbnew; sys.path.insert(0, sys.argv[1]); import zone_ties\n"
+
+
+def _kicad(code, *args):
+    r = subprocess.run([*pcbnew_io.kicad_python(), "-c", ZONE_TIES + code, str(Path(pcbnew_io.bridge_script()).parent),
+                        *map(str, args)], capture_output=True, text=True, timeout=300)
+    got = [ln[4:] for ln in r.stdout.splitlines() if ln.startswith("OUT ")]
+    assert got, r.stdout[-2000:] + r.stderr[-2000:]
+    return json.loads(got[-1])
+
+
+def test_a_board_kicad_fills_is_filled_as_kicad_fills_it():
+    """Zones 3 mm apart with one uuid and 4 mm fillets: KiCad does not keep external fillets, so their radii do not make
+    them wait, and it fills the board. New uuids would change the copper of two zones of one net (568 -> 418 mm2)."""
+    code = ("import json\nout = []\n"
+            "for f in (lambda b: pcbnew.ZONE_FILLER(b).Fill(b.Zones()), lambda b: zone_ties.fill(b, b.Zones())):\n"
+            "    b = pcbnew.LoadBoard(sys.argv[2]); f(b)\n"
+            "    out.append([z.GetFilledPolysList(l).Format(False) for z in b.Zones() for l in z.GetLayerSet().Seq()])\n"
+            "print('OUT', json.dumps([zone_ties.waiting_pairs(b, list(b.Zones())), out[0] == out[1], len(out[0])]))\n")
+    assert _kicad(code, DATA / "zones_one_uuid_no_wait.kicad_pcb") == [[], True, 4]
+
+
+def test_only_a_pair_that_waits_both_ways_is_tied(tmp_path):
+    """The distance within which a zone waits holds its own minimum thickness, not the other's."""
+    wide = _zone(1, NIL, 5).replace("(min_thickness 0.2)", "(min_thickness 2)")
+    p = _zone_board(tmp_path / "b.kicad_pcb", wide, _zone(2, NIL, 27))
+    code = "import json; b = pcbnew.LoadBoard(sys.argv[2]); print('OUT', json.dumps(zone_ties.waiting_pairs(b, list(b.Zones()))))\n"
+    assert _kicad(code, p) == []
+    assert _kicad(code, _zone_board(tmp_path / "c.kicad_pcb", wide, _zone(2, NIL, 27).replace(
+        "(min_thickness 0.2)", "(min_thickness 2)"))) == [[0, 1]]
+
+
+def test_the_uuids_of_a_tied_fill_keep_every_other_order():
+    """Zones 0 and 1 wait for each other; 2 shares their uuid and waits for none, 3 and 4 have uuids of their own."""
+    other = ["00000000-0000-0000-0000-00000000000a", "3f2b0000-0000-4000-8000-000000000000"]
+    code = "import json; print('OUT', json.dumps(zone_ties._fill_uuids(json.loads(sys.argv[2]), [(0, 1)])))\n"
+    a, b, c, d, e = _kicad(code, json.dumps([NIL, NIL, NIL, *other]))
+    assert a == c < b < d < e

@@ -520,18 +520,19 @@ def run(input_path, output_path, wd, plan, info, opts, deadline, best=None, log=
     wd = Path(wd) / "thermal_vias"
     if wd.exists():
         shutil.rmtree(wd)
-    base = None
+    base, asked = None, False
 
     def left():
         return time_left(deadline)
 
     def ok(s, ref):
-        nonlocal base
+        nonlocal base, asked
         if s["unconnected"] > ref["unconnected"]:
             return False
         if s["errors"] <= ref["errors"]:
             return True
-        if base is None:
+        if not asked:
+            asked = True
             base = repair.input_errors(input_path, wd, deadline)
         return repair.errors_no_worse(s, ref, base)
 
