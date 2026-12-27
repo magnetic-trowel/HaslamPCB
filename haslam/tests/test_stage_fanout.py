@@ -64,6 +64,7 @@ def test_dispatch_preserves_offer_and_halo_for_each_fanout(tmp_path,monkeypatch)
     assert calls==[([pin],[pin,planar])]
     files=[Path(report["offers"])/r["file"] for r in cell["offers"]]
     assert len(files)==4
+    assert [e["metrics"]["unlaunched_ports"] for e in cell["offers"]] == [1,1,0,0]
     assert [len(json.loads(f.read_text())["vias"]) for f in files]==[0,0,1,1]
     menu=integrate.menus(integrate.load_modules(files))[cell["cell"]]
     assert [m["screen"]["unlaunched_ports"] for _,m in menu]==[0,0,1,1]

@@ -25,6 +25,18 @@ def test_local_search_explores_vias_even_when_growth_loses(tmp_path,monkeypatch)
     assert P.route(tmp_path,"third",history=previous,**params)["move"]=="copper"
 
 
+def test_population_sees_final_escape_and_winding_evidence():
+    def offer(name, blocked, rise):
+        return dict(file=name, metrics=dict(trapped_ports=blocked, unlaunched_ports=0,
+                                            winding_rise_C=rise, winding_density_A_mm2=10*rise))
+    cell = dict(offers=[offer("a",1,2.),offer("b",0,9.),offer("c",0,4.)])
+    assert [e["file"] for e in P.shortlist(cell)] == ["c","b","a"]
+    assert P.shortlist(cell, "winding_rise_C")[0]["file"] == "a"
+    cell["offers"].append(dict(file="unknown",metrics={}))
+    assert len(P.shortlist(cell)) == 4
+    assert P.shortlist(cell)[0]["file"] == "a"
+
+
 def test_work_drc_preserves_signed_candidate(tmp_path,monkeypatch):
     from pathlib import Path
     from haslam.route import drc

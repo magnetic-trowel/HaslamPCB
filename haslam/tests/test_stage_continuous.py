@@ -40,6 +40,20 @@ def test_round_ends_of_diagonal_capsule_and_through_barrel():
     assert sh.LineString(result[0][2:]).distance(sh.Point(7.4, 7.)) >= w[0]/2 + .16 + .12
 
 
+def test_independent_ends_clear_opposed_barrels_without_losing_original_copper():
+    lines = [("S", 0, (2., 5.), (10., 5.))]
+    vias = [dict(net="G", x=x, y=y, size=.4) for x,y in [(2.,4.49),(10.,5.51)]]
+    args = (board(), lines, [.2], vias, {"S": .65})
+    _, old = continuous(*args, gap=.2, limit=1.)
+    result, width = continuous(*args, gap=.2, limit=1., steer=True)
+    assert width[0] > old[0]
+    a, b = result[0][2:]
+    assert a[1] > 5 and b[1] < 5
+    for pt, q, via in zip(lines[0][2:], (a,b), vias):
+        assert np.linalg.norm(np.subtract(pt,q)) <= (width[0]-.2)/2
+        assert sh.LineString([a,b]).distance(sh.Point(via["x"],via["y"])) >= .4 + width[0]/2
+
+
 def test_cap_and_layer_and_no_shrink():
     lines = [("S", 0, (2., 3.), (10., 3.)), ("G", 1, (2., 3.), (10., 3.)),
              ("T", 0, (2., 7.), (10., 7.))]

@@ -311,7 +311,7 @@ def host_envelope(board, module):
     return (w, h) if (a >= b) == (w >= h) else (h, w)
 
 
-def switch_offset(board, cell, state, limit, *, spread=False):
+def switch_offset(board, cell, state, limit, *, spread=False, steer=False):
     """Offer pad-scale switch-node growth without altering the quiet baseline."""
     from .shoulder import continuous
     from .commutation import clear_tracks
@@ -333,7 +333,8 @@ def switch_offset(board, cell, state, limit, *, spread=False):
         # Use the host clearance for this trial, then recheck all pairs.
         gaps = winding_clearances(board, cell, cell.get("winding_limit_A"))
         gap = max(gaps.values(), default=.2) + .006
-    shifted, new = continuous(plan.board, lines, widths, vias, caps, gap=gap, limit=limit, voids=restricted)
+    shifted, new = continuous(plan.board, lines, widths, vias, caps, gap=gap, limit=limit,
+                              voids=restricted, steer=steer)
     if not np.any(new > widths):
         return None
     candidate = deepcopy(board)
@@ -583,10 +584,13 @@ def variant(board, cell, seed, store, extra=(), prior=None, *, avoid=False, feed
     pending = []
     note = {}
     if offsets is not None:
-        for spread in ([False, True] if cell.get("winding_limit_A") else [False]):
-            key = "switch_spread" if spread else "switch_offset"
+        modes = ["switch_offset"]
+        if cell.get("winding_limit_A"):
+            modes.extend(("switch_spread", "switch_steer"))
+        for key in modes:
             try:
-                trial = switch_offset(b, cell, state, min(3.1, .8 + 3*spacing), spread=spread)
+                trial = switch_offset(b, cell, state, min(3.1, .8 + 3*spacing),
+                                      spread=key != "switch_offset", steer=key == "switch_steer")
                 if trial is None:
                     note[key] = dict(status="no additional width")
                 elif any(all((a.start,a.end,a.width) == (b.start,b.end,b.width)

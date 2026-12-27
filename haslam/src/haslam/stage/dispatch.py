@@ -369,6 +369,10 @@ def _offers(board,path,folder,cells,trials,feedback):
                                 details["current_path_added"] = len(candidate["current_path_poses"])
                         dest = offers/f"stage-{i}-{seed}{suffix}.module.json"
                         dest.write_text(json.dumps(candidate,allow_nan=False))
+                        # The routed population shortlists from the receipt.
+                        # Capture the final child's screen, including any
+                        # fanout changes, rather than inheriting parent costs.
+                        details = dict(details, **candidate.get("screen", {}))
                         c.setdefault("offers",[]).append(dict(file=dest.name,sha256=digest(dest),
                             engine=candidate["source"]["engine"],metrics=details))
                     # Different outlines require independent host access proposals.
@@ -414,7 +418,8 @@ def _offers(board,path,folder,cells,trials,feedback):
                         family(parent, evidence, suffix)
                         for child, detail in challengers:
                             try:
-                                family(child, detail, suffix+(".spread" if child["source"].get("switch_spread") else ".offset"))
+                                mode = next((s for s in ("steer","spread") if child["source"].get("switch_"+s)), "offset")
+                                family(child, detail, suffix+"."+mode)
                             except Exception as exc:
                                 c.setdefault("offset_failures", []).append(
                                     dict(trial=seed, parent=suffix, error=str(exc)[:300]))

@@ -7,11 +7,32 @@ import shapely as sh
 from haslam.route.critical_recheck import pad_poly
 
 
-def continuous(board, lines, width, vias, eligible, *, gap, limit, voids=()):
+def _end_directions(start, normal, i, j, shapes, margin):
+    """Move each end away from its own closest obstruction, including barrel radii."""
+    away = np.zeros_like(start)
+    for end in (0, 1):
+        pts = sh.points(start[i,end])
+        space = sh.distance(pts, shapes[j]) - margin[j]
+        order = np.lexsort((j, space, i))
+        ids, first = np.unique(i[order], return_index=True)
+        k = order[first]
+        near = sh.get_point(sh.shortest_line(pts[k], shapes[j[k]]), -1)
+        vec = start[ids,end] - sh.get_coordinates(near)
+        length = np.linalg.norm(vec, axis=1)
+        away[ids,end] = vec / np.where(length > 0, length, 1.)[:,None]
+    # Each endpoint stays within the radial increment of its old position.
+    # Convexity then guarantees containment of the entire old swept disk.
+    both = np.broadcast_to(normal[:,None,:], start.shape)
+    return np.stack([away, *[np.stack((away[:,0], d[:,1]),axis=1) for d in (both,-both)],
+                     *[np.stack((d[:,0],away[:,1]),axis=1) for d in (both,-both)]], axis=1)
+
+
+def continuous(board, lines, width, vias, eligible, *, gap, limit, voids=(), steer=False):
     """Grow swept disks toward either side, up to each net's width cap.
 
     For radial growth g, translate the centerline by at most g along its
-    normal. Each larger trial then contains every smaller capsule on that
+    normal. With steer, also try independent endpoint displacements away
+    from nearby obstacles. Each larger trial contains every smaller capsule on that
     side, including the two round ends. Clearance is monotone, so bisect
     to a micron of width instead of sampling offsets proportional to the
     largest permitted track. Also try zero shift and prefer it on ties.
@@ -66,14 +87,19 @@ def continuous(board, lines, width, vias, eligible, *, gap, limit, voids=()):
             axial = (vec == 0).any(axis=1) & (np.round(start, 6) == start).all(axis=(1, 2))
             exact = axial & (np.round(widths[idx], 3) == widths[idx])
             reserve = np.where(exact, 0., 1e-6)[:, None]
-            low = np.repeat(np.floor(widths[idx, None]*1000).astype(int), 3, axis=1)
+            directions = np.repeat(directions[:,:,None,:], 2, axis=2)
+            if steer and len(i):
+                directions = np.concatenate((directions, _end_directions(start,normal,i,j,shapes,margin)),axis=1)
+                reserve = np.column_stack((np.repeat(reserve,3,axis=1),np.full((len(idx),5),1e-6)))
+            count = directions.shape[1]
+            low = np.repeat(np.floor(widths[idx, None]*1000).astype(int), count, axis=1)
             high = np.full_like(low, ceiling + 1)
-            best = np.repeat(start[:, None], 3, axis=1)
+            best = np.repeat(start[:, None], count, axis=1)
             while np.any(high - low > 1):
                 mid = (low + high) // 2
                 growth = (mid/1000 - widths[idx, None])/2
-                delta = np.maximum(growth - reserve, 0.)[:, :, None] * directions
-                pts = np.round(start[:, None] + delta[:, :, None], 6)
+                delta = np.maximum(growth - reserve, 0.)[:, :, None, None] * directions
+                pts = np.round(start[:, None] + delta, 6)
                 paths = sh.linestrings(pts)
                 room = sh.distance(paths, edge) - .51
                 if len(i):
@@ -83,6 +109,8 @@ def continuous(board, lines, width, vias, eligible, *, gap, limit, voids=()):
                 # coordinate. This is a millionth of a KiCad grid unit.
                 fits = (mid > low) & (room + 1e-12 >= mid/2000) & sh.contains(outline, paths)
                 fits &= np.linalg.norm(pts - start[:, None], axis=-1).max(axis=2) <= growth + 1e-12
+                if count > 3:
+                    fits[:,3:] &= np.sum((pts[:,3:,1]-pts[:,3:,0])*vec[:,None],axis=-1) > 0
                 best[fits] = pts[fits]
                 low[fits] = mid[fits]
                 high[~fits] = mid[~fits]

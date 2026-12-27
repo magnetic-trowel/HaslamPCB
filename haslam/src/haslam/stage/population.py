@@ -22,19 +22,23 @@ def save(path,value,*,compact=False):
 
 def shortlist(cell,focus=None):
     """Prefer host-feasible variants by worst rank, then total rank."""
+    from .integrate import WINDING_AXES
     offers=cell.get("offers",[])
     legal=[e for e in offers if e["metrics"].get("interface_turns")] or offers
     if not legal:
         raise ValueError("empty switching menu")
     if focus in ("port_ohm","flux_mm2","spatial_probe_mm"):
         legal=[e for e in legal if e["metrics"].get(focus) is not None] or legal
-    axes=[k for k in ("flux_mm2","port_ohm","loop_mm","exposure","sheet_W","switch_mm2","path_probe_mm","vias","spatial_probe_mm")
+    axes=[k for k in ("flux_mm2","port_ohm","loop_mm","exposure","sheet_W","switch_mm2","path_probe_mm","vias","spatial_probe_mm",*WINDING_AXES)
           if all(e["metrics"].get(k) is not None for e in legal)]
+    ports = [k for k in ("trapped_ports", "unlaunched_ports")
+             if all(e["metrics"].get(k) is not None for e in legal)]
     def rank(e,k):
         return sum(x["metrics"][k]<e["metrics"][k] for x in legal)
     def key(e):
         ranks=[rank(e,k) for k in axes]
-        return (rank(e,focus) if focus in axes else max(ranks,default=0),sum(ranks),e["file"])
+        access = () if focus in axes else tuple(e["metrics"][k] for k in ports)
+        return (*access,rank(e,focus) if focus in axes else max(ranks,default=0),sum(ranks),e["file"])
     return sorted(legal,key=key)
 
 
