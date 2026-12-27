@@ -1,6 +1,9 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Board briefs: 1,283 text requests for end-to-end tests
+# Test briefs for improving HaslamPCB: 1,283 board requests
+
+**These are test inputs, not products or finished designs.** They exist to run HaslamPCB end to end, see where it fails,
+and improve it. Nobody has built these boards; do not fabricate from them.
 
 Plain-language requests for circuit boards, each meant to be handed to an LLM that designs the board with haslam
 ([design a board](../../../docs/agents/design-a-board.md)). They start from a need, not from an existing board.
