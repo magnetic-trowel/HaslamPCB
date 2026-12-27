@@ -35,7 +35,7 @@ lookup(text, best, amps) answers for a board's text. A text that holds a full re
 text that holds only the start of part numbers (`LMR51430`, made at 500 kHz and at 1.1 MHz) gets, for every fact, the range over
 all records of the family, and its source names them: the board does not say which one is fitted. A board record whose own part
 number is the text comes before the family; any other fills in what the full records do not state. At a current, a diode's drop comes from
-the full records that hold a curve, whatever board record there is; a type number that several makers use (SS14) means any of them for the drop, not the one
+the full records that hold a curve, whatever board record there is; a type number (SS14) can be any maker's part, not only the one
 that has a record (_of_type). The typical value over a family is the mean of its members' own.
 """
 from bisect import bisect_left,bisect_right
@@ -68,6 +68,7 @@ _AT_C = re.compile(r'vf_vs_if(?:_(\d+)C)?$')               # the measured curves
 VT_PER_K = 8.617333e-5                                  # V/K, k/q
 _LIMITS = re.compile(r'(forward curves?|typical VF|vf_V).*(maximum|limits?)\b',re.I)      # a record's note on how its curve stands to the printed limits
 _TYPE = re.compile(r'(\d?[A-Z]+)(\d+)')                 # a diode's type number in its plain part number: the letters of the series, a number
+_PLACES = ('Jiangsu','Shenzhen','Shanghai','Guangdong','Zhejiang','Suzhou','Wuxi','Jilin','Yangzhou','Hangzhou','Shandong','Changzhou')     # that many makers' names start with
 FAMILY_MIN = 5                                          # letters and digits of a text that may name a family by its start
 
 
@@ -416,7 +417,7 @@ def _read(path,amps=None):
 @lru_cache(maxsize=1)
 def _diodes():
     """One dict per full diode record: kind (Schottky or PN; None for silicon carbide, which drops over a volt), A and V (its average current and
-    reverse voltage ratings, or None), maker, packages, path. The kind is what the first statement of the summary calls the part:
+    reverse voltage ratings, or None), maker (by), packages, path. The kind is what the first statement of the summary calls the part:
     the rest compares it with others (an ultrafast rectifier 'above the Schottky voltage range')."""
     out = []
     for path in sorted((library.ROOT/'diode').glob('*.json')):
@@ -424,7 +425,7 @@ def _diodes():
         what,rated = re.split(r'[;.] ',r['summary'])[0],lambda k: (p := r['params'].get(k,{})).get('max',p.get('typ',p.get('min')))
         kind = None if re.search(r'\bSiC\b|silicon carbide',f"{r['summary']} {r['family']}",re.I) else 'Schottky' if re.search('schottky|barrier',what,re.I) else 'PN'
         names = re.split(r'[\s(),]+',r.get('package',{}).get('name',''))
-        out.append(dict(kind=kind,A=rated('if_avg_A'),V=rated('vrrm_V'),maker=plain(r['manufacturer'].split()[0]),name=plain(r['mpn']),
+        out.append(dict(kind=kind,A=rated('if_avg_A'),V=rated('vrrm_V'),by=r['manufacturer'],name=plain(r['mpn']),
                         packages={plain(n) for k,n in enumerate(names) if k==0 or re.search(r'\d',n)},path=path))
     return out
 
@@ -459,25 +460,46 @@ def kind_V(kind,amps=None,V=None,A=None,packages=frozenset()):
     return (*out,sum(d['A']>=steps[k] for d in rows),', '.join(shared))
 
 
-def _of_type(word,paths,maker=''):
-    """(paths, what they share, is it one maker's) of the records a diode's type number can mean, or None where it names one maker's part: an ordering code (a second
-    number after the type: SS34-E3/57T), a series only one maker has in the library, or a board that names the maker of a record. SS14, 1N4007
-    and B5819W are sold by many: the answer is over the records of that type from several makers, else over those of its kind and ratings."""
+def _called(maker):
+    """The names a maker goes by, plain: what stands before the brackets, and each name in them ('MDD (Microdiode Semiconductor)', 'Jiangsu
+    Changjiang Electronics Technology (JCET / CJ)'). A place in front of a name is not the name."""
+    parts = [re.sub(r'^\W*(?:(?:'+'|'.join(_PLACES)+r')\b\W*)+','',p,flags=re.I) for p in re.split(r'[()/,]',maker or '')]
+    return [p.strip() for p in parts if plain(p)]
+
+
+def _by(maker,record_maker):
+    """Do two texts name one maker? Some name of the first starts with the first word of a name of the second; an abbreviation (CJ, MDD) must be a whole word."""
+    firsts = {plain(n.split()[0]) for n in _called(record_maker)}
+    return any(plain(n).startswith(f) if len(f)>3 else plain(re.split(r'[\W_]+',n)[0])==f for n in _called(maker) for f in firsts if f)
+
+
+def _of_type(word,paths,maker='',text=''):
+    """(paths, what they share, why they are several or '') of the records a diode's type number can mean, or None where the text names one maker's part: an
+    ordering code of a record (a second number after the type: SS34-E3/57T, or behind a comma: PMEG4030ER,115), or a board that names the maker of
+    the record. Any maker can sell a type number (SS14, 1N4007, LL4148), and the library knows only whose records it holds: the answer is over the
+    records of that type where they are from several makers, else over those of its kind and ratings."""
     m = _TYPE.match(word)
-    if not m or re.search(r'\d',word[m.end():]):
+    if not m:
         return None
-    of = lambda d,k: (t := _TYPE.match(d['name'])) and t[k]==m[k]
-    mine,his = [d for d in _diodes() if d['path'] in paths],lambda d: plain(maker).startswith(d['maker'])
-    if len({d['maker'] for d in _diodes() if of(d,1)})<2 or any(map(his,mine)):
+    code = next((c for t in re.split(r'[\s:;()]+',text or '') for t,_,c in [t.partition(',')] if plain(t)==word and re.fullmatch(r'\d{3}',c)),'')
+    mine = [d for d in _diodes() if d['path'] in paths]
+    if (code or re.search(r'\d',word[m.end():])) and any(d['name'].startswith(word+code) for d in mine) or maker and any(_by(maker,d['by']) for d in mine):
         return None
-    same = [d for d in _diodes() if of(d,0)]
-    if any(map(his,same)):
-        return tuple(d['path'] for d in same if his(d)),f'that type by {maker}, whom the board names',True
-    if len({d['maker'] for d in same})<2:
-        rated = {(d['kind'],d['V'],d['A']) for d in mine}
-        same = [d for d in _diodes() if (d['kind'],d['V'],d['A']) in rated]
-        return tuple(d['path'] for d in same),'its ratings ('+', '.join(f'{v:g} V {a:g} A' for _,v,a in sorted(rated,key=str) if v and a)+')',False
-    return tuple(d['path'] for d in same),'that type',False
+    same = [d for d in _diodes() if (t := _TYPE.match(d['name'])) and t[0]==m[0]]
+    if maker and (his := [d for d in same if _by(maker,d['by'])]):
+        return tuple(d['path'] for d in his),f'that type by {maker}, whom the board names',''
+    makers = []
+    for d in same:
+        if not any(_by(d['by'],k) for k in makers):
+            makers.append(d['by'])
+    board = (f'the ordering code {word},{code} is of none of them' if code else f'the board names {maker}, who is not among them' if maker else
+             'the board names no maker')
+    if len(makers)>1:
+        return tuple(d['path'] for d in same),'that type',f"{word} is a type number of which the library has records of {len(makers)} makers ({', '.join(makers)}), and {board}"
+    rated = {(d['kind'],d['V'],d['A']) for d in mine}
+    return (tuple(d['path'] for d in _diodes() if (d['kind'],d['V'],d['A']) in rated),
+            'its ratings ('+', '.join(f'{v:g} V {a:g} A' for _,v,a in sorted(rated,key=str) if v and a)+')',
+            f"{word} is a type number of which the library has records of one maker only ({makers[0]}); it does not know whether others sell it, and {board}")
 
 
 @lru_cache(maxsize=512)
@@ -544,10 +566,9 @@ def lookup(text,best,amps=None,maker='',*,supplement=None):
             else:
                 out[k] = (_join([x for _,x,_ in have]),'AMBIGUOUS (variant): the board text names a family, not one part; range over '+
                           _spread(have))
-    if 'vf_V' in out and paths and paths[0].parent.name=='diode' and (of := _of_type(word,paths,maker)):
+    if 'vf_V' in out and paths and paths[0].parent.name=='diode' and (of := _of_type(word,paths,maker,text)):
         have = [(m,d['vf_V'],s['vf_V']) for m,d,s in (_read(p,amps) for p in sorted(of[0],key=lambda p:p not in paths)) if 'vf_V' in d]
-        several = f'AMBIGUOUS (maker): {word} is a type number that several makers use, and the board does not name one of a record; range over '
-        out['vf_V'] = (_join([x for _,x,_ in have]),('' if of[2] else several)+f"the record{'s'*(len(have)>1)} of {of[1]}: "+_spread(have))
+        out['vf_V'] = (_join([x for _,x,_ in have]),f'AMBIGUOUS (maker): {of[2]}; range over '*bool(of[2])+f"the record{'s'*(len(have)>1)} of {of[1]}: "+_spread(have))
     for k,v in (best['data'] if best else {}).items():
         out.setdefault(k,(v,best['sources'][k]))
     if supplement:

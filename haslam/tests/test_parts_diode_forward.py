@@ -125,8 +125,8 @@ def test_only_a_drop_the_record_gives_is_no_question():
     source = lambda text, i: _drops({"D1": text}, {"D1": i})["D1"]
     p = source("B340A-13-F D_SMA", 1.)
     assert p.source == "part_table" and "state parts" not in p.basis
-    for text, i, fix in (("B340A-13-F", .001, "state parts.D1.V_f_V)"), ("1N5819", .1, "state parts.D1.V_f_V or its full part number)"),
-                         ("SS14", .5, "state parts.D1.V_f_V or its full part number)")):
+    for text, i, fix in (("B340A-13-F", .001, "state parts.D1.V_f_V)"), ("1N5819", .1, "state parts.D1.V_f_V or its maker and full part number)"),
+                         ("SS14", .5, "state parts.D1.V_f_V or its maker and full part number)")):
         p = source(text, i)                                                                   # below its curve; a family of three; a type many make
         assert p.source == "prior" and fix in p.basis
 
@@ -184,7 +184,7 @@ def test_the_heat_band_tells_the_cap_which_inputs_are_recorded(tmp_path, monkeyp
 
 
 @pytest.mark.parametrize("sign", [1, -1])
-@pytest.mark.parametrize("text, full", [("SS34-E3/57T", "SS34-E3_57T"), ("SM4007PL", "SM4007PL")])
+@pytest.mark.parametrize("text, full", [("SS34-E3/57T", "SS34-E3_57T"), ("MURS120T3G", "MURS120T3G")])
 def test_a_boards_diode_dissipates_its_curves_drop_times_its_current(tmp_path, sign, text, full):
     """A whole evaluation of a board: J1, a series diode, 0.5 A out of J2, on a rail above and below ground."""
     import test_evaluator_ground_truth as G
@@ -274,8 +274,32 @@ def test_a_type_number_that_many_makers_use_is_no_known_part():
     a, b = (board.forward_V(_of(n), 1.) for n in ("SS34", "SS34-E3_57T"))
     assert (lo, hi) == (min(a[0], b[0]), max(a[2], b[2])) and "of that type" in src
     assert lookup("SS34", 1., "Vishay")["vf_V"][:3] == pytest.approx((b[1], b[0], b[2])) and "AMBIGUOUS" not in lookup("SS34", 1., "Vishay")["vf_V"][3]
-    for text in ("SS34-E3/57T", "1N5819HW-7-F", "PMEG6020AELR"):                              # an ordering code, a series of one maker
+    for text in ("SS34-E3/57T", "1N5819HW-7-F", "BAT46WJ,115", "PMEG4030ER,115"):            # an ordering code
         assert "AMBIGUOUS" not in lookup(text, .5)["vf_V"][3]
+
+
+@pytest.mark.parametrize("text, maker", [("LL4148", "Vishay"), ("SM4007", "MDD"), ("S1G", "onsemi"), ("BAT165", "Infineon"), ("BAT20J", "STMicroelectronics"),
+                                         ("BAT60A", "Infineon"), ("PMEG6020AELR", "Nexperia")])
+def test_a_type_with_one_makers_record_is_asked_for_and_says_that_the_library_knows_one(text, maker):
+    """LL4148 and S1G passed as one known part, because no other maker's part starts with LL or S; BAT165 was asked for as one "that several makers use"."""
+    src = lookup(text, .1)["vf_V"][3]
+    assert "AMBIGUOUS (maker)" in src and f"records of one maker only ({maker}" in src and "several makers" not in src
+    assert "AMBIGUOUS (maker)" not in lookup(text, .1, maker)["vf_V"][3]
+
+
+def test_a_comma_code_that_no_record_has_is_said_to_be_one():
+    src = lookup("BAT54C,215 Package_TO_SOT_SMD:SOT-23", .1)["vf_V"][3]                        # Nexperia's; the record is onsemi's BAT54CLT1G
+    assert "the ordering code BAT54C,215 is of none of them" in src
+
+
+@pytest.mark.parametrize("text, maker, is_his", [
+    ("SS14", "Microdiode", True), ("SS14", "Microdiode Electronics (Jiangsu)", True), ("SS14", "MDD", True), ("SS14", "MDDX", False),
+    ("B5819W", "JCET", True), ("B5819W", "CJ", True), ("B5819W", "Changjiang Electronics Tech (CJ)", True), ("B5819W", "Jiangsu Changjiang", True),
+    ("B5819W", "Jiangsu JieJie Microelectronics", False), ("BAT20J", "ST Microelectronics", True), ("1N4007", "ON Semiconductor", True),
+    ("SS14", "Vishay", False), ("SS14", "Jiangsu", False)])
+def test_a_maker_is_known_by_each_of_its_names(text, maker, is_his):
+    src = lookup(text, .3, maker)["vf_V"][3]
+    assert ("AMBIGUOUS (maker)" not in src) == is_his and (is_his or f"the board names {maker}, who is not among them" in src)
 
 
 def test_the_boards_maker_field_and_description_reach_the_drop():

@@ -211,7 +211,7 @@ def forward_drop(ref, intent, text, amps, subtype=None, fields=None):
     v = lookup(name, i, next((str(x) for k, x in own.items() if x and _MAKER.match(k)), "")).get("vf_V")
     if v:
         open_ = "ASSUMED" in v[3] or "AMBIGUOUS" in v[3]
-        ask = f" (state parts.{ref}.V_f_V{' or its full part number' if 'AMBIGUOUS (variant)' in v[3] or 'AMBIGUOUS (maker)' in v[3] else ''})" if open_ else ""
+        ask = f" (state parts.{ref}.V_f_V{' or its full part number' if 'AMBIGUOUS (variant)' in v[3] else ' or its maker and full part number' if 'AMBIGUOUS (maker)' in v[3] else ''})" if open_ else ""
         return Param(f"heat:{ref}", "V_f_V", *v[:3], "V", "prior" if open_ else "part_table", f"{at}{ask}: {v[3]}")
     kinds = DIODE_KINDS.get(subtype, ("Schottky", "PN"))
     says = part_records.stated(f"{name} {own.get('Description') or ''}")
