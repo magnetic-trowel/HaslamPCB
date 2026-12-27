@@ -1419,7 +1419,7 @@ def _drc_errors(board, out):
     import json
     from haslam import proc
     from haslam.route.drc import kicad_cli
-    proc.run("kicad-drc", [*kicad_cli(), "pcb", "drc", "--refill-zones", "--format", "json", "--severity-error",
+    proc.run("kicad-drc", [*kicad_cli(), "pcb", "drc", "--all-track-errors", "--refill-zones", "--format", "json", "--severity-error",
                            "-o", str(out), str(board)], check=True, capture_output=True, timeout=1800)
     return json.loads(Path(out).read_text())
 

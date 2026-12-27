@@ -1,0 +1,1093 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5122MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5122: 4.5-65 V input (3 V after start-up with external bias), up to 100 V output synchronous boost controller for external N-MOSFETs; peak current mode with 75 mV cycle-by-cycle limit on a low-side shunt (CS gain 10), RT-set clock to 1 MHz switching (2 MHz oscillator), single-resistor slope compensation, 1.2 V reference, 10 uA soft start, hiccup restart timer, FPWM/diode emulation/skip modes, bypass (100 % high-side) operation, interleaving via SYNCOUT. HTSSOP-20 PowerPAD (PWP0020A).",
+ "family": "LM5122 (HTSSOP-20 MH / HTSSOP-24 PWP), LM5122Z (HTSSOP-24; differs in tDLH max and CSP-CSN bias matching), LM5122-Q1 (automotive)",
+ "variants": [
+  {
+   "mpn": "LM5122MHX/NOPB",
+   "note": "HTSSOP-20, 2500 reel; JLC C77241"
+  },
+  {
+   "mpn": "LM5122MH/NOPB",
+   "note": "HTSSOP-20, tube; JLC C2859988 (200 in stock 2026-12-18)"
+  },
+  {
+   "mpn": "LM5122MHE/NOPB",
+   "note": "HTSSOP-20, 250 reel; JLC C544455 (136)"
+  },
+  {
+   "mpn": "LM5122QMHX/NOPB",
+   "note": "-Q1 HTSSOP-20; JLC C527477 (2818)"
+  },
+  {
+   "mpn": "LM5122ZAPWPR",
+   "note": "LM5122Z HTSSOP-24 (PWP0024J); JLC C1850331 (298); different pinout, not covered by lands_mm"
+  },
+  {
+   "mpn": "LM5122ZPWPR",
+   "note": "HTSSOP-24; JLC C2658810 (85)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5122.pdf",
+   "revision": "SNVS954H - FEBRUARY 2013 - REVISED JUNE 2017 (PWP0020A drawings 4214869/A 08/2016)",
+   "retrieved": "2026-12-18",
+   "sha256": "8b269c8857f1031c44a6e974c1b81eb330d118f743b8381a16996f98cd9da27b"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/LM5122",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "4b61565c1de09ce1b55ea46ec15e1813f4cf2ae3b7c86fdd986c42b199f52f8d"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM416",
+   "revision": "LM5122-Q1 PSpice transient model zip (listed on the LM5122 page); LM5122_TRANS.LIB Final 1.20 dated 03JAN2020, cites SNVS954D (Sept 2013), EVM LM5122EVM-1PH",
+   "retrieved": "2026-12-18",
+   "sha256": "ad85506bc7cacab93861ce6b3a58327422ab5b735041016d54847b989c086fff",
+   "note": "sha256 of the zip; inner LM5122_TRANS.LIB sha256 414a8ba787a0948091db1bd76cb67e0cf5c899a7ae9051c01926a1790d04f2c9; not committed"
+  },
+  {
+   "id": "avg",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMBC0",
+   "revision": "LM5122 Unencrypted PSpice Average Model Package (Rev. A); LM5122_AVG.LIB Final 1.00 dated 29JUN2017, cites SNVS954H",
+   "retrieved": "2026-12-18",
+   "sha256": "126fbd6ba665a7b5b04fabfdd9cd07223df8d2cc0d3ca3f21d76b995aefe4701",
+   "note": "sha256 of the zip; inner LM5122_AVG.LIB sha256 0e9508b4bcec8d72eaca496d3e7bf033c39ab6db62bdac3752aac5f3dd283f81; not committed"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C77241",
+   "revision": "JLCPCB assembly parts search API result, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "listing seen through the JLC search API, page not saved"
+  }
+ ],
+ "package": {
+  "name": "PWP0020A (HTSSOP-20 PowerPAD, 6.5 x 4.4 mm body, 0.65 mm pitch, 1.1 mm max)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "pins": {
+   "1": "SYNCOUT",
+   "2": "OPT",
+   "3": "CSN",
+   "4": "CSP",
+   "5": "VIN",
+   "6": "UVLO",
+   "7": "SS",
+   "8": "SYNCIN/RT",
+   "9": "AGND",
+   "10": "FB",
+   "11": "COMP",
+   "12": "SLOPE",
+   "13": "MODE",
+   "14": "RES",
+   "15": "PGND",
+   "16": "LO",
+   "17": "VCC",
+   "18": "SW",
+   "19": "HO",
+   "20": "BST",
+   "21": "EP (exposed pad, no internal connection; solder to ground plane)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    2,
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    3,
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    4,
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    5,
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    6,
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    7,
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    8,
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    9,
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    10,
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    11,
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    12,
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    13,
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    14,
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    15,
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    16,
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    17,
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    18,
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    19,
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    20,
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    21,
+    0.0,
+    0.0,
+    3.15,
+    4.35
+   ]
+  ],
+  "src": "ds",
+  "loc": "PWP0020A Example Board Layout (4214869/A 08/2016), p. 53: 20X (1.5) x 20X (0.45) pads, 18X (0.65) pitch, (5.8) between pad-row centres; exposed pad land listed as the solder-mask-defined opening (3.15) x (4.35) (checked on the vector drawing, 10X = 28.35 pt/mm), metal under the mask (3.4) x (6.5) with 0.2 mm vias on (1.3) / (1.1) TYP pitch; metal size may vary for creepage (note 9). Top view, x right, y down, pin 1 upper left. Body 6.4-6.6 x 4.3-4.5, exposed pad 2.85-3.15 x 4.05-4.35 (p. 52)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 65,
+   "cond": "VIN pin; minimum supply 3 V after start-up when VIN is supplied from an external source",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 75,
+   "cond": "VIN, CSP, CSN",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -5,
+   "max": 105,
+   "cond": "SW (BST 115 V max)",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "sw_V": {
+   "max": 100,
+   "cond": "switch node operating",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "current_sense_common_mode_V": {
+   "min": 3,
+   "max": 65,
+   "cond": "CSP, CSN",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "vcc_V": {
+   "max": 14,
+   "cond": "low-side driver bias, operating",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "bst_sw_V": {
+   "min": 3.8,
+   "max": 14,
+   "cond": "high-side driver bias, operating",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "shutdown_uA": {
+   "typ": 9,
+   "max": 17,
+   "cond": "VUVLO 0 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ISHUTDOWN"
+  },
+  "quiescent_uA": {
+   "typ": 4000,
+   "max": 5000,
+   "cond": "VIN operating current, VUVLO 2 V, non-switching, excluding RT current",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IBIAS"
+  },
+  "vcc_operating_mA": {
+   "typ": 3.5,
+   "max": 5,
+   "cond": "VCC 8.3 V (VCC 12 V: 4.5 typ / 8 max)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IVCC"
+  },
+  "vcc_regulation_V": {
+   "min": 6.9,
+   "typ": 7.6,
+   "max": 8.3,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VCC(REG)"
+  },
+  "vcc_dropout_V": {
+   "typ": 0.28,
+   "max": 0.5,
+   "cond": "VIN 4.5 V, IVCC 25 mA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "vcc_current_limit_mA": {
+   "min": 50,
+   "typ": 62,
+   "cond": "VCC 0 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "vcc_uv_rising_V": {
+   "min": 3.9,
+   "typ": 4,
+   "max": 4.1,
+   "cond": "VIN 4.5 V (falling 3.7 V typ, hysteresis 0.385 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.17,
+   "typ": 1.2,
+   "max": 1.23,
+   "cond": "UVLO rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "uvlo_hysteresis_uA": {
+   "min": 7,
+   "typ": 10,
+   "max": 13,
+   "cond": "VUVLO 1.4 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "uvlo_standby_V": {
+   "min": 0.3,
+   "typ": 0.4,
+   "max": 0.5,
+   "cond": "UVLO standby enable threshold, rising (hysteresis 0.1 typ / 0.125 max V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "mode_threshold_V": {
+   "min": 1.2,
+   "typ": 1.24,
+   "max": 1.28,
+   "cond": "diode emulation mode threshold, MODE rising (hysteresis 0.1 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "mode_default_mV": {
+   "min": 145,
+   "typ": 155,
+   "max": 170,
+   "cond": "default MODE voltage (internal 700 kohm pull-up to 1.2 V, 100 kohm pull-down)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 1.188,
+   "typ": 1.2,
+   "max": 1.212,
+   "cond": "measured at FB, VFB = VCOMP",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VREF"
+  },
+  "fb_bias_nA": {
+   "typ": 5,
+   "cond": "VFB = VREF",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "ea_dc_gain_dB": {
+   "typ": 80,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, AOL"
+  },
+  "ea_bandwidth_MHz": {
+   "typ": 3,
+   "cond": "unity gain bandwidth",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, fBW"
+  },
+  "comp_high_V": {
+   "typ": 2.75,
+   "cond": "ISOURCE 2 mA, VCC 4.5 V (VCC 12 V: 3.4 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOH"
+  },
+  "comp_low_V": {
+   "typ": 0.25,
+   "cond": "ISINK 2 mA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOL"
+  },
+  "slave_threshold_V": {
+   "min": 2.7,
+   "max": 3.4,
+   "cond": "FB rising at power-on selects slave mode",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 400,
+   "typ": 450,
+   "max": 500,
+   "cond": "RT 20 kohm",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, fSW1"
+  },
+  "clock_rt10k_kHz": {
+   "min": 775,
+   "typ": 875,
+   "max": 975,
+   "cond": "RT 10 kohm",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, fSW2"
+  },
+  "switching_max_kHz": {
+   "max": 1000,
+   "cond": "recommended maximum oscillator 2 MHz in master configuration gives 1 MHz maximum switching",
+   "src": "ds",
+   "loc": "5 Pin Functions, SYNCIN/RT",
+   "method": "text"
+  },
+  "rt_V": {
+   "typ": 1.2,
+   "cond": "RT output voltage",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "sync_rising_V": {
+   "min": 2.5,
+   "max": 2.9,
+   "cond": "RT sync rising threshold",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "sync_falling_V": {
+   "min": 1.6,
+   "max": 2,
+   "cond": "RT sync falling threshold",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "sync_pulse_min_ns": {
+   "typ": 100,
+   "cond": "minimum sync pulse width",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "slope_V": {
+   "min": 1.17,
+   "typ": 1.2,
+   "max": 1.23,
+   "cond": "SLOPE pin output voltage",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "slope_amplitude_V": {
+   "min": 1.375,
+   "typ": 1.65,
+   "max": 1.925,
+   "cond": "RSLOPE 20 kohm, fSW 100 kHz, 50 % duty, Tj -40 to 125 C (25 C: 1.4/1.65/1.9 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VSLOPE"
+  },
+  "soft_start_uA": {
+   "min": 7.5,
+   "typ": 10,
+   "max": 12,
+   "cond": "SS current source, VSS 0 V (SS discharge switch 13 ohm)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ISS-SOURCE"
+  },
+  "off_time_min_ns": {
+   "typ": 330,
+   "max": 400,
+   "cond": "forced LO off-time, VCC 5.5 V (VCC 4.5 V: 560 typ / 750 max)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tLO-OFF"
+  },
+  "on_time_min_ns": {
+   "typ": 150,
+   "cond": "minimum LO on-time, RSLOPE 20 kohm (RSLOPE 200 kohm: 300 ns)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tON-MIN"
+  },
+  "comp_to_pwm_V": {
+   "min": 0.95,
+   "typ": 1.1,
+   "max": 1.25,
+   "cond": "COMP to PWM voltage drop, Tj -40 to 125 C (25 C: 1/1.1/1.2 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 65.5,
+   "typ": 75,
+   "max": 87.5,
+   "cond": "cycle-by-cycle current limit, CSP to CSN, Tj -40 to 125 C (25 C: 67/75/86 mV)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VCS-TH1"
+  },
+  "zcd_rising_mV": {
+   "typ": 7,
+   "cond": "zero-cross detection, CSP to CSN rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VCS-ZCD"
+  },
+  "zcd_falling_mV": {
+   "min": 0.5,
+   "typ": 6,
+   "max": 12,
+   "cond": "zero-cross detection, CSP to CSN falling",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VCS-ZCD"
+  },
+  "current_sense_gain_V_V": {
+   "typ": 10,
+   "cond": "current sense amplifier gain",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "csp_bias_uA": {
+   "typ": 12,
+   "cond": "CSP input bias (CSN 11 uA typ)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, ICSP"
+  },
+  "cs_bias_mismatch_uA": {
+   "min": -1.75,
+   "typ": 1,
+   "max": 3.75,
+   "cond": "ICSP - ICSN (LM5122Z: -2.5/1/8.75 uA)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "current_limit_delay_ns": {
+   "typ": 150,
+   "cond": "current sense / current limit to LO delay",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "res_threshold_V": {
+   "min": 1.15,
+   "typ": 1.2,
+   "max": 1.25,
+   "cond": "restart threshold, RES rising",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VRES"
+  },
+  "res_fault_charge_uA": {
+   "min": 20,
+   "typ": 30,
+   "max": 40,
+   "cond": "fault-state charging current (normal-state discharge 5 uA)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IRES-SOURCE1"
+  },
+  "hiccup_cycles_count": {
+   "typ": 8,
+   "cond": "hiccup counter: RES ramps 8 times between 2.15 V (falling) and 4.2 V (rising) with 10 uA up / 5 uA down; off-time to restart-delay ratio 122",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, HICCUP-MODE RESTART"
+  },
+  "ho_pullup_ohm": {
+   "typ": 1.5,
+   "max": 2.4,
+   "cond": "VOHH / 100 mA (VBST - VHO 0.15 typ / 0.24 max V at IHO -100 mA)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOHH",
+   "method": "computed"
+  },
+  "ho_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 1.8,
+   "cond": "VOLH / 100 mA (0.1 typ / 0.18 max V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOLH",
+   "method": "computed"
+  },
+  "lo_pullup_ohm": {
+   "typ": 1.5,
+   "max": 2.5,
+   "cond": "VOHL / 100 mA (VVCC - VLO 0.15 typ / 0.25 max V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOHL",
+   "method": "computed"
+  },
+  "lo_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 1.7,
+   "cond": "VOLL / 100 mA (0.1 typ / 0.17 max V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOLL",
+   "method": "computed"
+  },
+  "ho_source_peak_A": {
+   "typ": 1.9,
+   "cond": "VHO 0 V, VSW 0 V, VBST 7.6 V (VBST 4.5 V: 0.8 A)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IOHH"
+  },
+  "ho_sink_peak_A": {
+   "typ": 3.2,
+   "cond": "VHO = VBST = 7.6 V (4.5 V: 1.9 A)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IOLH"
+  },
+  "lo_source_peak_A": {
+   "typ": 2,
+   "cond": "VLO 0 V (VCC 4.5 V: 0.8 A)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IOHL"
+  },
+  "lo_sink_peak_A": {
+   "typ": 3.2,
+   "cond": "VLO = VVCC (VCC 4.5 V: 1.8 A)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IOLL"
+  },
+  "driver_rise_ns": {
+   "typ": 25,
+   "cond": "HO and LO, CLOAD 4700 pF, 10-90 % (fall 20 ns)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "dead_time_lo_ho_ns": {
+   "min": 50,
+   "typ": 80,
+   "max": 115,
+   "cond": "LO fall to HO rise, no load, 50-50 % (LM5122Z max 145 ns)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tDLH"
+  },
+  "dead_time_ho_lo_ns": {
+   "min": 60,
+   "typ": 80,
+   "max": 105,
+   "cond": "HO fall to LO rise, no load, 50-50 %",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tDHL"
+  },
+  "bst_charge_pump_uA": {
+   "min": 100,
+   "typ": 200,
+   "cond": "VIN = VSW = 9 V, VBST - VSW = 5 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, IBST"
+  },
+  "bst_charge_pump_V": {
+   "min": 5.3,
+   "typ": 6.2,
+   "max": 6.75,
+   "cond": "BST to SW, IBST -70 uA, VIN = VSW = 9 V (12 V: 7/8.5/9 V)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "bst_uv_V": {
+   "min": 2,
+   "typ": 3,
+   "max": 3.5,
+   "cond": "BST to SW undervoltage",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "temperature rising (hysteresis 25 C)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, TSD"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "operating junction temperature (-40 to 125 C)",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 36,
+   "cond": "PWP 20 pins (24 pins: 32.4)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 20.1,
+   "cond": "PWP 20 pins (24 pins: 15.6)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.8,
+   "cond": "PWP 20 pins (24 pins: 7.5)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jc_bot_K_W": {
+   "typ": 1.7,
+   "cond": "PWP 20 pins (24 pins: 1.1)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "PWP 20 pins",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.7,
+   "cond": "PWP 20 pins",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "driver_model_ohm": {
+   "min": 1.0,
+   "max": 3,
+   "cond": "model VSWITCH Ron: HO pull-up 3, HO pull-down 1.5, LO pull-up 3, LO pull-down 1.0 ohm",
+   "src": "model",
+   "loc": "SNVM416 LM5122_TRANS.LIB, Drivers_U3_S1..S4",
+   "method": "model"
+  },
+  "ea_model_gain_V_V": {
+   "typ": 10000,
+   "cond": "transient and average models: EA = 10k x (VREF - FB); average model output through 10 kohm with 5.305 pF to ground (pole 3.0 MHz)",
+   "src": "avg",
+   "loc": "SNVMBC0 LM5122_AVG.LIB, E_GEA/R_GEA/C_GEA",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "ho_sink_peak_vs_bst": {
+   "x": "bst_sw_V",
+   "y": "ho_sink_peak_A",
+   "points": [
+    [
+     4.5,
+     1.73
+    ],
+    [
+     7.6,
+     2.71
+    ],
+    [
+     10.0,
+     3.07
+    ],
+    [
+     12.0,
+     3.21
+    ],
+    [
+     14.0,
+     3.39
+    ]
+   ],
+   "cond": "HO peak sink current vs VBST - VSW, VIN 12 V, VSW 0 V; colour assigned by matching the EC at 4.5 V (EC 3.2 A at 7.6 V vs 2.71 A here)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 11 (blue)",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG; 5 to 10 vertices per curve, straight segments between them) mapped through the axis tick labels; about +/-0.05 A"
+  },
+  "ho_source_peak_vs_bst": {
+   "x": "bst_sw_V",
+   "y": "ho_source_peak_A",
+   "points": [
+    [
+     4.5,
+     0.82
+    ],
+    [
+     7.6,
+     1.87
+    ],
+    [
+     10.0,
+     2.71
+    ],
+    [
+     12.0,
+     3.35
+    ],
+    [
+     14.0,
+     4.08
+    ]
+   ],
+   "cond": "HO peak source current vs VBST - VSW, VIN 12 V, VSW 0 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 1, p. 11 (red)",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG; 5 to 10 vertices per curve, straight segments between them) mapped through the axis tick labels; about +/-0.05 A"
+  },
+  "lo_sink_peak_vs_vcc": {
+   "x": "vcc_V",
+   "y": "lo_sink_peak_A",
+   "points": [
+    [
+     4.5,
+     2.09
+    ],
+    [
+     7.6,
+     3.32
+    ],
+    [
+     10.0,
+     3.85
+    ],
+    [
+     12.0,
+     4.3
+    ],
+    [
+     14.0,
+     4.67
+    ]
+   ],
+   "cond": "LO peak sink current vs VCC, VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2, p. 11 (blue)",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG; 5 to 10 vertices per curve, straight segments between them) mapped through the axis tick labels; about +/-0.05 A"
+  },
+  "lo_source_peak_vs_vcc": {
+   "x": "vcc_V",
+   "y": "lo_source_peak_A",
+   "points": [
+    [
+     4.5,
+     1.02
+    ],
+    [
+     7.6,
+     2.41
+    ],
+    [
+     10.0,
+     3.48
+    ],
+    [
+     12.0,
+     4.58
+    ],
+    [
+     14.0,
+     5.58
+    ]
+   ],
+   "cond": "LO peak source current vs VCC, VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2, p. 11 (red)",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG; 5 to 10 vertices per curve, straight segments between them) mapped through the axis tick labels; about +/-0.05 A"
+  },
+  "current_sense_threshold_vs_vin": {
+   "x": "vin_V",
+   "y": "current_sense_threshold_mV",
+   "points": [
+    [
+     4.5,
+     79.54
+    ],
+    [
+     5.0,
+     79.54
+    ],
+    [
+     5.5,
+     77.54
+    ],
+    [
+     6.0,
+     77.04
+    ],
+    [
+     7.0,
+     76.54
+    ],
+    [
+     8.0,
+     75.04
+    ],
+    [
+     9.0,
+     75.04
+    ],
+    [
+     10.0,
+     75.04
+    ],
+    [
+     11.0,
+     75.04
+    ],
+    [
+     12.0,
+     75.04
+    ]
+   ],
+   "cond": "VCS-TH1 vs VIN, VIN = VCSP",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 13, p. 13",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG; 5 to 10 vertices per curve, straight segments between them) mapped through the axis tick labels; about +/-0.2 mV"
+  },
+  "current_sense_threshold_vs_temperature": {
+   "x": "tj_C",
+   "y": "current_sense_threshold_mV",
+   "points": [
+    [
+     -40,
+     75.74
+    ],
+    [
+     0,
+     76.0
+    ],
+    [
+     25,
+     76.03
+    ],
+    [
+     85,
+     76.15
+    ],
+    [
+     125,
+     76.2
+    ]
+   ],
+   "cond": "VCS-TH1 vs junction temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 14, p. 13",
+   "uncertainty": "vertices of the plotted polyline (pdftocairo SVG; 5 to 10 vertices per curve, straight segments between them) mapped through the axis tick labels; about +/-0.3 mV"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 9e9/f_SW [ohm, Hz]; sync on SYNCIN/RT at +40 %/-20 % of the RT frequency in master1 mode (oscillator runs at 2 x f_SW in master2/slave with OPT/FB; see Table 1)",
+   "src": "ds",
+   "loc": "7.3.3 Equation 4; 7.3.11",
+   "check": "RT 20 kohm: 450 kHz (EC 400/450/500); RT 10 kohm: 900 kHz vs EC 775/875/975 kHz (computed)."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(1 + R_FB2/R_FB1), R_FB2 from VOUT to FB, R_FB1 from FB to AGND",
+   "src": "ds",
+   "loc": "7.3.5 Figure 21; 8.2.2.13",
+   "check": "RFB1 10 kohm, VOUT 24 V: RFB2 = 190 kohm (computed)."
+  },
+  "current_limit_setting": {
+   "expr": "I_PEAK(CL) = 75 mV/R_S (shunt between CSP and CSN in series with the input inductor)",
+   "src": "ds",
+   "loc": "7.3.10 Equation 13",
+   "check": "RS 4 mohm: 18.75 A typ, 16.4-21.9 A over the 65.5-87.5 mV threshold range (computed)."
+  },
+  "slope_compensation": {
+   "expr": "V_SLOPE = 6e9/(f_SW*R_SLOPE)*D' [V], D' = V_IN/V_OUT; R_SLOPE = L_IN*6e9/((K*V_OUT - V_IN(MIN))*R_S*10) with K 0.82-1 (K >= 1 above 500 kHz, K > 0.5 always); R_SLOPE > 5.7e9/f_SW*(1.2 - V_IN(MIN)/V_OUT), or > 8e9/f_SW when VIN(MIN) < 5.5 V",
+   "src": "ds",
+   "loc": "7.3.4 Equations 5-8",
+   "check": "RSLOPE 20 kohm, 100 kHz, D' 0.5: 1.5 V by Eq 5 vs EC 1.65 V typ (1.375-1.925 V) (computed)."
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1.2 V/10 uA*(1 - V_IN/V_OUT); C_SS > 10 uA*V_OUT*C_OUT/(1.2 V*I_OUT)",
+   "src": "ds",
+   "loc": "7.3.7 Equations 11-12",
+   "check": "CSS 100 nF, VIN 12 V, VOUT 24 V: tSS = 6 ms (computed)."
+  },
+  "max_duty": {
+   "expr": "V_IN(MIN) = f_SW*V_OUT*(400 ns + margin) when VCC > 5.5 V or VIN > 6 V, else f_SW*V_OUT*(750 ns + margin); margin about 100 ns",
+   "src": "ds",
+   "loc": "7.3.12 Equations 14-15",
+   "check": "250 kHz, VOUT 24 V: VIN(MIN) = 250e3*24*500e-9 = 3.0 V (computed)."
+  },
+  "uvlo_setting": {
+   "expr": "R_UV2 = V_HYS/10 uA; R_UV1 = 1.2 V*R_UV2/(V_IN(STARTUP) - 1.2 V); V_IN(SHUTDOWN) = V_IN(STARTUP) - V_HYS",
+   "src": "ds",
+   "loc": "7.3.1 Equations 1-3",
+   "check": "VHYS 1 V, start 9 V: RUV2 100 kohm, RUV1 15.4 kohm (computed)."
+  },
+  "compensation": {
+   "expr": "f_Z_EA = 1/(2*pi*R_COMP*C_COMP); f_P_EA = 1/(2*pi*R_COMP*C_COMP*C_HF/(C_COMP + C_HF)); R_COMP >= 2 kohm",
+   "src": "ds",
+   "loc": "7.3.5 Equations 9-10; 8.1.1",
+   "check": "RCOMP 10 kohm, CCOMP 47 nF, CHF 1 nF: fZ 339 Hz, fP 16.3 kHz (computed)."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SNVM416",
+   "note": "Unencrypted PSpice transient model (LM5122-Q1 package on the LM5122 page) Final 1.20 (03JAN2020), TI as-is disclaimer, not committed. MODE 700 k / 100 k to 1.2 V with 1.24 V emulation threshold and +/-20 mV skip offset; EA 10k x (REF - FB) through 1 kohm + 10 nF, COMP clamp 3 V (VIN < 5.5 V) or 3.3 V; CS gain 10; forced off-time 560 ns (VCC < 5.5 V) / 330 ns; UVLO 1.2 V with 10 uA hysteresis, 0.4 V standby; SS 10 uA, 13 ohm discharge; drivers HO 3 / 1.5 ohm, LO 3 / 1.0 ohm; slope ramp current 10n x 5.9e9/(RSLOPE + 1k)."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SNVMBC0",
+   "note": "Unencrypted PSpice average (AC) model Final 1.00 (29JUN2017): VREF 1.2 V, EA 10 kV/V with 10 kohm / 5.305 pF output pole, CCM current-mode block with Gi 10, Se = VIN/20, duty clamped to 200 ns x Fs min and 1 - 250 ns x Fs max."
+  },
+  {
+   "kind": "spice",
+   "url": "https://www.ti.com/lit/zip/SNVM494",
+   "note": "LM5122 TINA-TI transient model (Rev. B) listed on the product page; not downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 75 mV (65.5-87.5 mV) across the user shunt RS (Eq 13); see params current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "Minimum LO on-time is typical only (150 ns at RSLOPE 20 kohm, 300 ns at 200 kohm)."
+  },
+  {
+   "key": "gate_driver_resistance",
+   "reason": "Driver resistances are computed from the 100 mA voltage-drop specs, not published as ohms."
+  },
+  {
+   "key": "lands_mm.24pin",
+   "reason": "Only the 20-pin PWP0020A land pattern is recorded; LM5122Z (PWP0024J, 24 pins) uses a different pinout and pattern (p. 55-57)."
+  }
+ ],
+ "notes": [
+  "Bypass operation: 100 % high-side duty when VIN >= target VOUT, BST charge pump (200 uA) needs VOUT >= 9 V; use FPWM for bypass.",
+  "Below VIN 4.5 V, supply VCC externally (9-14.5 V through a diode) and add a blocking diode in VIN; VCC capacitor 1-47 uF and >= 10 x CBST (>= 4.7 uF when VIN < 6 V).",
+  "Fig 13: the current-limit threshold rises to about 79.5 mV at VIN 4.5-5 V (75 mV at VIN >= 8 V).",
+  "RT 10 kohm by Eq 4 gives 900 kHz but the EC typical is 875 kHz.",
+  "Slope Eq 5 gives 1.5 V for the EC test point where the EC typical is 1.65 V; the transient model uses 5.9e9 instead of 6e9.",
+  "The transient model on the product page is labelled LM5122-Q1 and cites datasheet revision D (2013)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C77241",
+   "library": "extended",
+   "count": 11541,
+   "url": "https://jlcpcb.com/partdetail/C77241",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

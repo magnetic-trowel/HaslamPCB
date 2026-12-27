@@ -676,7 +676,7 @@ def _kicad_accepts(cli: list, rules_text: str, tmp: Path, board: Path | None = N
         sentinel = _SENTINEL_RULE
     (d / "probe.kicad_dru").write_text(rules_text.rstrip("\n") + "\n" + sentinel + "\n")
     out = d / "drc.json"
-    r = proc.run("kicad-drc", [*cli, "pcb", "drc", "--format", "json", "-o", str(out), str(d / "probe.kicad_pcb")],
+    r = proc.run("kicad-drc", [*cli, "pcb", "drc", "--all-track-errors", "--format", "json", "-o", str(out), str(d / "probe.kicad_pcb")],
                  capture_output=True, text=True, timeout=timeout)
     if not out.exists():
         raise RuntimeError(f"kicad-cli wrote no report (rc {r.returncode}): {r.stderr.strip()[-400:]}")

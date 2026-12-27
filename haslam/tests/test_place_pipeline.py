@@ -243,7 +243,8 @@ def test_relax_bodies_off_skips_the_step_and_relaxed_overlaps_are_hazards():
     assert P.relaxed_body_hazards(st) == []
     # relaxed, with U1 moved under J1's body
     P2 = Problem.build(b)
-    assert "J1" in P2.relax_bodies()
+    assert "J1" not in P2.relax_bodies()
+    assert "J1" in P2.relax_bodies(raised={j1.uuid})
     st2 = State(P2)
     for p in P2.parts:
         if p.movable:

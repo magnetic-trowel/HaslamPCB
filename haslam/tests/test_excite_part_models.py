@@ -80,18 +80,25 @@ def test_an_unclassified_part_is_an_ic_only_with_a_supply_pin(tmp_path):
     assert "XX1" in bd.ic_nodes
 
 
-def test_an_unread_inductor_value_is_said(tmp_path):
-    """An inductor's part-number value (XAL4020-222MEC) reads as nothing and became 10 uH without a word: the stand-in
-    sets its cell's ripple, peak current and AC losses."""
+@ pytest.mark.parametrize("value", ["XAL4020-222MEC", "UNKNOWN-222"])
+def test_an_unread_inductor_value_is_said(tmp_path, value):
+    """Use the catalog for an exact MPN and disclose the fallback for an unknown winding."""
     from test_excite_physics_set import _board, _fp, _pad
     from haslam.circuit import brief as B
     from haslam.excite import models as M
-    b = _board(tmp_path, ["SW", "OUT"], [_fp("L1", "XAL4020-222MEC", "Inductor_SMD:L_Coilcraft_XAL4020", 10,
+    b = _board(tmp_path, ["SW", "OUT"], [_fp("L1", value, "Inductor_SMD:L_Coilcraft_XAL4020", 10,
                                              [_pad("1", 0, 1, "SW"), _pad("2", 2, 2, "OUT")], 1)])
     br = B.build(b)
     next(p for p in br["parts"].values() if p["ref"] == "L1")["kind"] = "inductor"
     bd = M.build(b, br)
-    assert any(a.startswith("L1: value 'XAL4020-222MEC' unread; 10 uH assumed") for a in bd.assumptions)
+    if value == "UNKNOWN-222":
+        assert any(a.startswith(f"L1: value '{value}' unread; 10 uH assumed") for a in bd.assumptions)
+        assert bd.inductors["L1"]["L"] == pytest.approx(10e-6)
+    else:
+        coil = bd.inductors["L1"]
+        assert coil["source"] == "part_table"
+        assert (coil["L"], coil["DCR"], coil["hi"]) == pytest.approx((2.2e-6, .0352, .0387))
+        assert not any("unread" in a for a in bd.assumptions)
 
 
 def test_inductor_value_from_a_part_numbers_r_code():
@@ -118,10 +125,12 @@ def test_inductor_dcr_prior_brackets_datasheet_parts():
     metal-alloy DFE252012F-1R0M, 33 mOhm at 2.5 x 2.0 mm, sits at the fit's low edge); a DCR written on the part wins."""
     from haslam.excite.models import inductor_dcr
     d = inductor_dcr(1.8e-6, "SRP7028A-1R8M", 7.0)
+    assert d["source"] == "part_table" and (d["DCR"], d["hi"]) == pytest.approx((.014, .017))
+    d = inductor_dcr(1.8e-6, "1.8uH", 7.0)
     assert d["source"] == "prior" and d["lo"] < 0.014 < d["hi"]
-    d = inductor_dcr(4.7e-6, "SRN3015-4R7M", 3.0)
+    d = inductor_dcr(4.7e-6, "4.7uH", 3.0)
     assert d["lo"] < 0.136 < d["hi"]
-    d = inductor_dcr(1e-6, "DFE252012F-1R0M", (2.5 * 2.0) ** 0.5)
+    d = inductor_dcr(1e-6, "1uH", (2.5 * 2.0) ** 0.5)
     assert 0.9 * d["lo"] < 0.033 < d["DCR"]
     d = inductor_dcr(1e-6, "1uH DCR=30mOhm", 7.0)
     assert d["source"] == "board" and d["DCR"] == pytest.approx(0.03)

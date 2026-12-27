@@ -1072,7 +1072,7 @@ def hard_zone(name):
     (haslam.stage.integrate: haslam-pst: zones, not the soft heat-spreading ones, which other nets may cut)."""
     n = name or ""
     if n.startswith(STAGE_PREFIX):
-        return not n.endswith(STAGE_SOFT_SUFFIX)
+        return not n.endswith((STAGE_SOFT_SUFFIX, ":plane"))
     return n.startswith((GUARD_PREFIX, HL_PREFIX))
 
 

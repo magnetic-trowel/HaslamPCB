@@ -32,7 +32,9 @@ def _task(tmp_path, name, pins):
     return rec, {k: (tmp_path / "tasks" / name / k / "input" / "board.kicad_pcb").read_text() for k in ("route", "place-fixed")}
 
 
-@pytest.mark.skipif(not _have(tools.kicad_python), reason="KiCad 10 not installed")
+pytestmark = pytest.mark.skipif(not _have(tools.kicad_python), reason="KiCad 10 not installed")
+
+
 def test_the_schematics_pins_are_in_the_input(tmp_path):
     rec, bare = _task(tmp_path, "bare", None)
     assert "schematic_pins" not in rec and not any("(pintype" in t for t in bare.values())

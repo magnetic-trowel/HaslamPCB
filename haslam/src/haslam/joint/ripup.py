@@ -58,11 +58,13 @@ def _pad_xy(fp, pad):
 
 
 def plan_ripup(board, window, moved, owners, module_parts, big_pads=20, max_cross=4, pad_reach=0.3, also=(),
-               supply_nets=(), local=False, new_area=None):
+               supply_nets=(), local=False, new_area=None, fixed=()):
     """See the module docstring. board: haslam.board.model.Board before the move (old poses);
     window: feedback.Window; moved: uuids of the parts that moved; owners: {routing uuid:
     module id} for critical copper; module_parts: {module id: [part uuid]}; also: routing
     uuids DRC blamed (error spots), ripped with their nets like a crossing net's items;
+    fixed: immutable routing UUIDs, including specialist copper that this
+    window cannot regenerate. Temporary locks remain eligible for repair.
     supply_nets: ground and rail nets (the brief's roles), always ripped only locally;
     local: every net ripped only locally, for the incremental router, whose cost grows with
     the open connections: with parts moved and `new_area` (their footprints at the new poses,
@@ -95,7 +97,8 @@ def plan_ripup(board, window, moved, owners, module_parts, big_pads=20, max_cros
             old_pads.append(Point(x, y).buffer(max(p.size) / 2 + pad_reach))
             if p.net:
                 touch_nets.add(p.net)
-    items = list(board.tracks) + list(board.vias)
+    fixed = set(fixed)
+    items = [it for group in (board.tracks, board.vias) for it in group if it.uuid not in fixed]
     geoms = {it.uuid: _geom(it) for it in items}
 
     def at_pads(g):

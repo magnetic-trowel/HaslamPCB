@@ -166,6 +166,7 @@ class Mesh:
     terminals: dict = field(default_factory=dict)      # name -> list of (layer, j, i)
     ports: list = field(default_factory=list)          # (name, plus terminal, minus terminal)
     internal: list = field(default_factory=list)       # nodes inside parts (an IC's die): no copper
+    exact_coverage: bool = False   # diagnostic: clip polygon boundaries instead of sampling
 
     def __post_init__(self):
         self.lab = np.full((len(self.layers), self.ny, self.nx), -1, np.int32)
@@ -182,8 +183,9 @@ class Mesh:
         #                         its length mm); None for a track with no cell of its own
         self.cov = np.zeros(self.lab.shape)    # copper coverage of each cell (0..1), for edge cells
         # the copper fraction of each cell's face to the next cell along x and y; nan: not known (bars)
-        self.face = {o: np.full(self.lab.shape, np.nan, np.float32) for o in ("x", "y")}
-        self.face_at = {o: np.zeros(self.lab.shape, np.float32) for o in ("x", "y")}      # its middle, cells off centre
+        precision = np.float64 if self.exact_coverage else np.float32
+        self.face = {o: np.full(self.lab.shape, np.nan, precision) for o in ("x", "y")}
+        self.face_at = {o: np.zeros(self.lab.shape, precision) for o in ("x", "y")}      # its middle, cells off centre
 
     @classmethod
     def over(cls, x0, y0, x1, y1, pitch, layers, **kw):
@@ -270,9 +272,47 @@ class Mesh:
             sub[q] = fine.reshape(-1, n, n, n, n).any(axis=(2, 4))
         return (j0, j1, i0, i1), cov, sub, at
 
+    def _clip_coverage(self, geom, cov, j0, j1, i0, i1):
+        """Exact area of polygonal input, before occupancy and connectivity rules.
+
+        Test cells against every boundary ring including holes narrower than a
+        pixel. Away from the boundary, the centre test is exact. Limit live
+        GEOS polygons even when a plane spans the whole board.
+        """
+        import shapely
+        shapely.prepare(geom)
+        boundary = geom.boundary
+        if boundary is None:
+            raise ValueError("exact coverage requires polygonal geometry")
+        shapely.prepare(boundary)
+        p = self.pitch
+        count = (j1 - j0) * (i1 - i0)
+        for start in range(0, count, 4096):
+            j, i = np.divmod(np.arange(start, min(start + 4096, count)), i1 - i0)
+            j += j0
+            i += i0
+            x, y = self.x0 + i * p, self.y0 + j * p
+            cells = shapely.box(x, y, self.x0 + (i + 1) * p, self.y0 + (j + 1) * p)
+            edge = shapely.intersects(boundary, cells)
+            values = shapely.contains_xy(geom, x + p/2, y + p/2).astype(float)
+            if edge.any():
+                area = shapely.area(shapely.intersection(geom, cells[edge]))
+                frac = np.clip(area / (p * p), 0., 1.)
+                # A translated, exactly quarter-filled cell must not flicker
+                # across MIN_COV solely because of coordinate subtraction.
+                tol = 16 * np.finfo(float).eps * max(p, np.abs(x).max(), np.abs(y).max()) / p
+                frac[np.abs(frac - self.MIN_COV) <= tol] = self.MIN_COV
+                values[edge] = frac
+            cov[j, i] = values
+        return cov
+
     def coverage(self, geom=None, rect=None):
         """(ny, nx) fraction of each cell covered by the copper: exact 0/1 away from its edge, sampled
-        on SUB x SUB points per cell along it (_sampled)."""
+        on SUB x SUB points per cell along it by default. Mesh.over(..., exact_coverage=True)
+        clips polygons at cell boundaries instead. The occupancy threshold, thin-track chains,
+        terminal placement and conductor model are unchanged. Sampling also considers cells where no
+        cell centre lies inside it (a 0.25 mm pad between two rows of centres at 0.25 mm pitch, whose
+        edges fall on the centres: it covers half of each row, not nothing)."""
         if rect is not None:
             X, Y = self.centres()
             x0, y0, x1, y1 = rect
@@ -283,6 +323,11 @@ class Mesh:
         cov = np.zeros((self.ny, self.nx))
         if geom is None or geom.is_empty:
             return cov
+        if self.exact_coverage:
+            j0, j1, i0, i1 = self._window(geom, 2)
+            if i0 >= i1 or j0 >= j1:
+                return cov
+            return self._clip_coverage(geom, cov, j0, j1, i0, i1)
         s = self._sampled(geom)
         if s is not None:
             j0, j1, i0, i1 = s[0]
@@ -313,8 +358,12 @@ class Mesh:
         least as much. The copper crossing the face between two cells sets their bar's width (_faces)."""
         k = self.net_id(net)
         shape = None
+        clipped = False
         if mask is not None and cov is None:
             cov = mask.astype(float)
+        elif cov is None and self.exact_coverage and geom is not None and not geom.is_empty:
+            cov = self.coverage(geom)
+            clipped = True
         elif cov is None:
             cov = np.zeros((self.ny, self.nx))
             shape = self._sampled(geom) if geom is not None and not geom.is_empty else None
@@ -330,7 +379,55 @@ class Mesh:
         self.claim(layer, take, k)
         if shape is not None:
             self._faces(layer, k, geom, shape)
+        elif clipped:
+            self._exact_faces(layer, k, geom, cov)
         return int(take.sum())
+
+    def _exact_faces(self, layer, k, geom, cov):
+        """Intersect adjacent cut cells to measure their shared copper.
+
+        A node represents one connected piece. As for the sampled mesh,
+        use the largest piece so a slot within a cell cannot short its banks.
+        """
+        import shapely as sh
+
+        def largest(g):
+            if g.geom_type == "Polygon":
+                return g
+            return max((largest(p) for p in getattr(g, "geoms", ())),
+                       key=lambda p: p.area, default=sh.Polygon())
+
+        p = self.pitch
+        def pieces(j, i):
+            cells = sh.box(self.x0 + i*p, self.y0 + j*p, self.x0 + (i+1)*p, self.y0 + (j+1)*p)
+            cut = sh.intersection(geom, cells)
+            for idx in np.flatnonzero(sh.get_type_id(cut) != sh.GeometryType.POLYGON):
+                cut[idx] = largest(cut[idx])
+            return cut
+
+        mine = (self.lab[layer] == k) & (cov > 0)
+        for o, dj, di in (("x", 0, 1), ("y", 1, 0)):
+            a, b = (np.s_[:, :-1], np.s_[:, 1:]) if di else (np.s_[:-1], np.s_[1:])
+            both = mine[a] & mine[b]
+            whole = both & (cov[a] == 1) & (cov[b] == 1)
+            self.face[o][layer][a][whole] = 1.
+            self.face_at[o][layer][a][whole] = 0.
+            jj, ii = np.nonzero(both & ~whole)
+            for start in range(0, len(jj), 4096):
+                j, i = jj[start:start+4096], ii[start:start+4096]
+                face = sh.intersection(pieces(j, i), pieces(j+dj, i+di))
+                ap = np.clip(sh.length(face) / p, 0., 1.)
+                open_face = ap > 0
+                center = sh.centroid(face[open_face])
+                pos = sh.get_y(center) - self.y0 if di else sh.get_x(center) - self.x0
+                mid = np.zeros_like(ap)
+                mid[open_face] = pos/p - (j if di else i)[open_face] - .5
+                self._store_face(layer, o, j, i, ap, mid)
+
+    def _store_face(self, layer, o, jj, ii, ap, mid):
+        f, c = self.face[o][layer], self.face_at[o][layer]
+        up = ~(f[jj, ii] >= ap)  # painted twice: the wider copper
+        f[jj[up], ii[up]], c[jj[up], ii[up]] = ap[up], mid[up]
 
     def _faces(self, layer, k, geom, shape):
         """The aperture (0..1) of the faces between net k's neighbouring cells where geom's outline passes: the
@@ -360,10 +457,7 @@ class Mesh:
             ap = hit.mean(axis=1)
             mid = (hit @ off) / np.maximum(hit.sum(axis=1), 1.0)
             ap[~_joined(sub, main, at[a][jj, ii], at[b][jj, ii], o == "x")] = 0.0
-            f, c = self.face[o][layer], self.face_at[o][layer]
-            jj, ii = j0 + jj, i0 + ii
-            up = ~(f[jj, ii] >= ap)                                # painted twice: the wider copper
-            f[jj[up], ii[up]], c[jj[up], ii[up]] = ap[up], mid[up]
+            self._store_face(layer, o, j0 + jj, i0 + ii, ap, mid)
 
     def bars(self, layer, o):
         """(width mm, length scale), each (ny, nx - 1) for o = "x" or (ny - 1, nx) for "y": the copper joining each cell

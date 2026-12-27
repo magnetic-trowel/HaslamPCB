@@ -1,0 +1,587 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "JW5116FESOP#TRPBF",
+ "manufacturer": "JoulWatt Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "JW5116F: 4.7-40 V input, 3 A asynchronous (external Schottky) peak-current-mode buck with a 63/78 mohm integrated high-side N-FET, RT-set 100-700 kHz (160 kHz at 260 k), external COMP (transconductance EA), VFB 0.78/0.80/0.82 V, top-FET limit 3.6 min/4.5 A typ plus a frequency-foldback OCP 1.3 A above it, 120 ns minimum on-time, PFM at light load, 65 uA IQ, OLP hiccup. ESOP8 (also SOP8).",
+ "family": "JW5116F (JoulWatt): JW5116FESOP#TRPBF (ESOP8, this record) and JW5116FSOPB#TRPBF (SOP8, same die, thetaJA 96 C/W)",
+ "variants": [
+  {
+   "mpn": "JW5116FESOP#TRPBF",
+   "note": "ESOP8 with exposed pad (GND), tape and reel"
+  },
+  {
+   "mpn": "JW5116FSOPB#TRPBF",
+   "note": "SOP8 without exposed pad; same electrical table; not checked on JLC"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/33d741a72b42d7824ddb40134df21b5c.pdf?productCode=C5121634",
+   "revision": "JW5116F Rev.0.21 \"Parameters Subject to Change Without Notice\" (JoulWatt, 17 pages; PDF created 2019-12-25)",
+   "retrieved": "2026-12-18",
+   "sha256": "da54a7c9734380a330e103b26309ca30f43a8571b50fd9185a59448ec7512059",
+   "note": "LCSC mirror linked from the C5121634 listing via https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2209140930_JoulWatt-Tech-JW5116FESOP-TRPBF_C5121634.pdf (HTML redirect, sha256 f67d6fed73c1f97f349aa12a31e2a7e4e75b637d37137033372bd07de3de1496). joulwatt.com was not tried."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C5121634",
+   "revision": "JLCPCB assembly parts library search \"Joulwatt\" page 1 (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "cb721eb51bd83338f838c1ae9e233a2262ac85de4fbfc8673ab1138a405264a1",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "ESOP8 (body 5.0+/-0.5 x 3.9+/-0.4 mm, lead span 6.0+/-0.5 mm, 1.75 mm max height, 1.27 mm pitch, exposed pad GND)",
+  "body_mm": [
+   3.9,
+   5.0,
+   1.75
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "EN",
+   "3": "COMP",
+   "4": "FB",
+   "5": "GND",
+   "6": "RT",
+   "7": "VIN",
+   "8": "BST",
+   "EP": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.795,
+    -1.905,
+    2.03,
+    0.51
+   ],
+   [
+    2,
+    -2.795,
+    -0.635,
+    2.03,
+    0.51
+   ],
+   [
+    3,
+    -2.795,
+    0.635,
+    2.03,
+    0.51
+   ],
+   [
+    4,
+    -2.795,
+    1.905,
+    2.03,
+    0.51
+   ],
+   [
+    5,
+    2.795,
+    1.905,
+    2.03,
+    0.51
+   ],
+   [
+    6,
+    2.795,
+    0.635,
+    2.03,
+    0.51
+   ],
+   [
+    7,
+    2.795,
+    -0.635,
+    2.03,
+    0.51
+   ],
+   [
+    8,
+    2.795,
+    -1.905,
+    2.03,
+    0.51
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 16 ESOP8 Recommended Land Pattern: 0.51 x 2.03 mm pads at 1.27 mm pitch, 7.62 mm outer extent, so pad centres at x = +/-(7.62 - 2.03)/2 = +/-2.795 mm (computed); thermal pad 3.56 mm tall (y) with 0.38 mm vias at 0.76 mm pitch, its width is not dimensioned (omitted). body_mm = [E1, D, A max]. Pins from the p. 2 pin configuration and p. 5 pin description; pins 1-4 at x < 0 from top to bottom."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.7,
+   "max": 40,
+   "cond": "recommended operating input range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45,
+   "cond": "VIN, EN, SW pins",
+   "src": "ds",
+   "loc": "Absolute Maximum Rating p. 2"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 37,
+   "cond": "recommended output range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3"
+  },
+  "uvlo_falling_V": {
+   "min": 3.5,
+   "typ": 3.8,
+   "max": 4.1,
+   "cond": "VIN falling; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 400,
+   "cond": "VIN rising; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 1.6,
+   "max": 5,
+   "cond": "VEN 0 V; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 65,
+   "max": 100,
+   "cond": "VEN 5 V, VFB 1.2 V (not switching); VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "reference_V": {
+   "min": 0.78,
+   "typ": 0.8,
+   "max": 0.82,
+   "cond": "4.7 V < VIN < 40 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 63,
+   "max": 78,
+   "cond": "top switch RDS(ON); VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_leakage_uA": {
+   "max": 1,
+   "cond": "VIN 40 V, VEN 0 V, VSW 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.5,
+   "cond": "top switch current limit at minimum duty cycle; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4",
+   "type": "peak",
+   "note": "cycle-by-cycle peak limit set by the maximum COMP voltage (about 2.5 V); with slope compensation it falls at higher duty (not quantified)"
+  },
+  "ocp_above_limit_A": {
+   "typ": 1.3,
+   "cond": "second (OCP) threshold 1.3 A above the normal peak limit; each hit halves fSW, down to fSW/128",
+   "src": "ds",
+   "loc": "Output Short Protection pp. 8-9",
+   "method": "text"
+  },
+  "olp_cycles_count": {
+   "typ": 12480,
+   "cond": "COMP at its maximum for about 12480 cycles triggers over-load protection (hiccup)",
+   "src": "ds",
+   "loc": "COMP Voltage p. 8",
+   "method": "text"
+  },
+  "comp_max_V": {
+   "typ": 2.5,
+   "cond": "maximum COMP voltage that sets the current limit (\"around 2.5 V\")",
+   "src": "ds",
+   "loc": "COMP Voltage p. 8",
+   "method": "text"
+  },
+  "ea_source_uA": {
+   "typ": 15,
+   "cond": "error amplifier minimum source current, FB 0.4 V; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "ea_sink_uA": {
+   "typ": 15,
+   "cond": "error amplifier minimum sink current, FB 1.2 V (printed -15 uA); VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "clock_kHz": {
+   "min": 100,
+   "typ": 160,
+   "max": 220,
+   "cond": "FSW with RRT = 260 kohm; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 700,
+   "cond": "switching frequency range (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "rt_pin_V": {
+   "typ": 1.2,
+   "cond": "RT pin regulated voltage",
+   "src": "ds",
+   "loc": "Pin Description RT p. 5",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 120,
+   "cond": "TON_MIN; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 150,
+   "cond": "TOFF_MIN, VFB 0 V; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_rising_V": {
+   "min": 1.0,
+   "typ": 1.3,
+   "max": 1.6,
+   "cond": "VEN rising, FB 1 V; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_hysteresis_mV": {
+   "typ": 100,
+   "cond": "VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "bst_rail_V": {
+   "typ": 3.3,
+   "cond": "internal rail that charges the BST capacitor when SW is low",
+   "src": "ds",
+   "loc": "Power Switch p. 8",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 137,
+   "cond": "thermal shutdown (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "thermal shutdown recovery hysteresis (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "junction temperature (Note 2: robust -40 to 150 C)",
+   "src": "ds",
+   "loc": "Absolute Maximum Rating p. 2"
+  },
+  "theta_ja_K_W": {
+   "typ": 50,
+   "cond": "ESOP8, JESD51-7 4-layer PCB (Note 4); SOP8 96 C/W",
+   "src": "ds",
+   "loc": "Thermal Performance p. 3"
+  },
+  "theta_jc_K_W": {
+   "typ": 10,
+   "cond": "ESOP8, JESD51-7 4-layer PCB (Note 4); SOP8 45 C/W",
+   "src": "ds",
+   "loc": "Thermal Performance p. 3"
+  },
+  "r_fb_low_kohm": {
+   "min": 10,
+   "typ": 22,
+   "max": 100,
+   "cond": "R2 (FB to GND): up to 100 k, typically 10-20 k",
+   "src": "ds",
+   "loc": "Setting the Output Voltage p. 10",
+   "method": "text"
+  },
+  "r_comp_kohm": {
+   "min": 50,
+   "max": 200,
+   "cond": "R3 (COMP series resistor), recommended for 5 V/3.3 V out, 12/24 V in",
+   "src": "ds",
+   "loc": "Compensation Loop table p. 11",
+   "method": "text"
+  },
+  "c_comp_pF": {
+   "min": 330,
+   "max": 1500,
+   "cond": "C4 (COMP series capacitor), same table",
+   "src": "ds",
+   "loc": "Compensation Loop table p. 11",
+   "method": "text"
+  },
+  "c_comp_hf_pF": {
+   "min": 22,
+   "max": 100,
+   "cond": "C5 (COMP to GND noise capacitor), NC or 22-100 pF",
+   "src": "ds",
+   "loc": "Compensation Loop table p. 11",
+   "method": "text"
+  },
+  "ripple_fraction": {
+   "typ": 0.3,
+   "cond": "inductor ripple 30 % of the maximum peak current",
+   "src": "ds",
+   "loc": "Power Inductor p. 11",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_12V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.011,
+     87.23
+    ],
+    [
+     0.02,
+     87.75
+    ],
+    [
+     0.03,
+     88.09
+    ],
+    [
+     0.05,
+     88.52
+    ],
+    [
+     0.07,
+     88.67
+    ],
+    [
+     0.1,
+     88.82
+    ],
+    [
+     0.2,
+     89.4
+    ],
+    [
+     0.3,
+     89.89
+    ],
+    [
+     0.4,
+     90.52
+    ],
+    [
+     0.5,
+     91.15
+    ],
+    [
+     0.7,
+     91.84
+    ],
+    [
+     1.0,
+     91.86
+    ],
+    [
+     1.5,
+     91.54
+    ],
+    [
+     2.0,
+     90.91
+    ],
+    [
+     2.5,
+     90.08
+    ],
+    [
+     3.0,
+     89.26
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, fSW 500 kHz, L 10 uH, COUT 44 uF, TA 25 C; inductor and diode parts not named (B540 suggested p. 11)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency @ 500KHz (blue trace, legend Vin=12V)",
+   "uncertainty": "raster image (embedded bitmap, rendered at 400 dpi) read by colour-matched pixel medians at the listed loads; x mapped through the 10/100/1000 mA gridlines (log), y through the 70 % and 95 % gridlines; about +/-0.2 % efficiency; first point 11 mA (start of the plotted curve)"
+  },
+  "efficiency_vs_load_24V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.011,
+     80.35
+    ],
+    [
+     0.02,
+     81.17
+    ],
+    [
+     0.03,
+     81.71
+    ],
+    [
+     0.05,
+     82.34
+    ],
+    [
+     0.07,
+     82.59
+    ],
+    [
+     0.1,
+     82.68
+    ],
+    [
+     0.2,
+     83.12
+    ],
+    [
+     0.3,
+     83.61
+    ],
+    [
+     0.4,
+     84.73
+    ],
+    [
+     0.5,
+     85.99
+    ],
+    [
+     0.7,
+     86.43
+    ],
+    [
+     1.0,
+     87.11
+    ],
+    [
+     1.5,
+     87.43
+    ],
+    [
+     2.0,
+     87.14
+    ],
+    [
+     2.5,
+     86.7
+    ],
+    [
+     3.0,
+     86.11
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, fSW 500 kHz, L 10 uH, COUT 44 uF, TA 25 C; inductor and diode parts not named (B540 suggested p. 11)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency @ 500KHz (orange trace, legend Vin=24V)",
+   "uncertainty": "raster image (embedded bitmap, rendered at 400 dpi) read by colour-matched pixel medians at the listed loads; x mapped through the 10/100/1000 mA gridlines (log), y through the 70 % and 95 % gridlines; about +/-0.2 % efficiency; first point 11 mA (start of the plotted curve)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_s_Hz = 1/(22.77e-12*R4_ohm + 0.315e-6); R4 = RT resistor from RT to GND; range 100-700 kHz",
+   "src": "ds",
+   "loc": "Operating Frequency p. 10 (equation printed as an image)",
+   "check": "R4 260 kohm: 1/(5.920e-6 + 0.315e-6) = 160.4 kHz vs EC 100/160/220 kHz; reference designs R4 73.2 kohm: 504.6 kHz, matching the 500 kHz of the typical curves. Computed."
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_FB*(R2 + R5)/R2, V_FB 0.8 V; with R2 = 22 kohm: R5_kohm = 27.5*(V_OUT - 0.8); R5 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "Setting the Output Voltage p. 10",
+   "check": "R2 22 k: 5 V needs R5 = 115.5 k (reference 1 uses 118 k: 5.09 V); 3.3 V needs 68.75 k (reference 2 uses 68.8 k: 3.302 V). The 27.5 factor is 22/0.8. Computed."
+  },
+  "inductor": {
+   "expr": "L = V_OUT/(f_S*dI_PP)*(1 - V_OUT/V_IN); I_LP = I_OUT + V_OUT/(2*f_S*L)*(1 - V_OUT/V_IN)",
+   "src": "ds",
+   "loc": "Power Inductor p. 11",
+   "check": "24 V to 5 V, 500 kHz, 10 uH, 3 A: ripple 0.79 A, I_LP = 3.40 A (computed), below the 3.6 A minimum limit."
+  },
+  "uvlo_divider": {
+   "expr": "EN threshold 1.2 V (text); V_IN,trip = 1.2 V*(R1 + R6)/R6, R1 from VIN to EN, R6 from EN to GND",
+   "src": "ds",
+   "loc": "EN Function p. 10",
+   "check": "Example R1 1 Mohm, R6 136.3 kohm for a 10 V trip: 1.2*(1136.3/136.3) = 10.0 V. Computed (the EC rising threshold is 1.0/1.3/1.6 V)."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE or other model in the datasheet or on the LCSC listing; joulwatt.com not checked."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Transconductance EA on COMP, but its gm, output resistance and the current-sense gain are not published; only the R3/C4/C5 table."
+  },
+  {
+   "key": "soft_start_ms",
+   "reason": "Internal soft start listed as a feature; no time or current published."
+  },
+  {
+   "key": "duty_max_pct",
+   "reason": "Not published (minimum off-time 150 ns typ only)."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "63/78 mohm at 25 C only (guaranteed by design); no curve."
+  },
+  {
+   "key": "clock_kHz.at_500kHz_tolerance",
+   "reason": "Frequency tolerance is given only at 160 kHz (RT 260 k): -37.5/+37.5 %."
+  }
+ ],
+ "notes": [
+  "Topology: asynchronous buck; the external freewheel Schottky (B540, 5 A/40 V, suggested p. 11) carries the off-time current, so its VF dominates loss at low duty. Conduction loss in the IC: I^2*D*63 mohm typ (78 max).",
+  "Current limit is peak, cycle-by-cycle, via the COMP clamp (3.6 A min, 4.5 A typ, no max); a separate OCP threshold 1.3 A higher folds the frequency down by halves to fSW/128 in short circuit; COMP at the clamp for about 12480 cycles enters hiccup (OLP).",
+  "PFM at light load: frequency proportional to load (p. 8); efficiency at 11 mA is 87.2 % (12 V) and 80.4 % (24 V) for 5 V out.",
+  "Pin-compatible with MP1584EN-LF-Z in this library (SW, EN, COMP, FB, GND, FREQ/RT, VIN, BST on the same pins of an exposed-pad SOIC-8) but not data-identical: JW5116F is 40 V (MP1584 28 V), its RT law is f = 1/(22.77 pF*R + 0.315 us) (MP1584: R = 180000/f^1.1 kohm), 63 mohm switch (MP1584 150 mohm), 3.6/4.5 A limit (MP1584 4.0/4.7 A), 65 uA IQ (MP1584 100 uA).",
+  "Frequency tolerance at 260 k is wide (100-220 kHz); the 0.315 us constant term (a fixed delay) means the law saturates near 3.2 MHz, far above the 700 kHz rated maximum."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C5121634",
+   "library": "extended",
+   "count": 17002,
+   "url": "https://jlcpcb.com/partdetail/C5121634",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}

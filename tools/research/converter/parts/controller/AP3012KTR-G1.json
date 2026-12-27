@@ -1,0 +1,558 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3012KTR-G1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3012: 2.6-16 V input, 1.5 MHz (1.1-1.9 MHz) fixed-frequency current-mode PWM boost (step-up) converter with an integrated 36 V / 500 mA NPN bipolar switch (VCESAT 300 mV at 250 mA), 1.25 V reference (1.17/1.25/1.33 V), output up to 29 V with 29 V OVP shutdown, 550 us soft start, non-synchronous (external Schottky), SOT-23-5. For LCD/OLED bias and white-LED supplies.",
+ "family": "AP3012 (DS44577); AP3012KTR-G1 green, AP3012KTR-E1 RoHS (same die, marking G6B/E6B)",
+ "variants": [
+  {
+   "mpn": "AP3012KTR-E1",
+   "note": "RoHS-compliant (non-green) molding compound, otherwise the same (JLC C460356, 92493 in stock on 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/AP3012.pdf",
+   "revision": "DS44577 Rev. 2 - 2, March 2024",
+   "retrieved": "2026-12-18",
+   "sha256": "f2fa083fb48cec67733d7d8495a734110c389b4ebb05d8e0b10327a35a4a52c2"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C102618",
+   "revision": "JLCPCB assembly parts library search \"AP3012\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "c957477ecb2ec004271c304bf5a945c01e69ff3c0f365db76da464f724007529",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (K), 5 leads, 0.95 mm pitch",
+  "body_mm": [
+   1.7,
+   3.1,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN (high = on)",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.3,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.3,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 8 Package Outline Dimensions SOT-23-5 (body 1.500-1.700 x 2.820-3.100, 2.650-3.000 over leads, leads 0.300-0.500 wide at 0.950 typ pitch, 1.800-2.000 outer pitch, 1.450 max height) and p. 9 Suggested Pad Layout (Z 3.600, G 1.600, X 0.700, Y 1.000, E1 0.950, E2 1.900). Land centres at +/-(Z - Y)/2 = +/-1.30 mm; drawn KiCad-style: pins 1-3 down the left column (y down), pin 4 bottom right, pin 5 top right (p. 1 Pin Assignments). body_mm = [1.70, 3.10, 1.45 max]."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.6,
+   "max": 16,
+   "cond": "recommended input voltage (EC minimum/maximum operating voltage the same)",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "max": 29,
+   "cond": "adjustable output up to 29 V (OVP threshold)",
+   "src": "ds",
+   "loc": "p. 1 Features; p. 2 pin SW",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "max": 20,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 38,
+   "cond": "SW voltage (Features: 36 V switch)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "fb_abs_max_V": {
+   "max": 5,
+   "cond": "FB voltage",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "shdn_abs_max_V": {
+   "max": 16,
+   "cond": "SHDN voltage",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 Recommended Operating Conditions"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "operating junction temperature (listed in the absolute maximum table)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "esd_hbm_V": {
+   "typ": 2000,
+   "cond": "HBM",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "esd_mm_V": {
+   "typ": 250,
+   "cond": "machine model",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 265,
+   "cond": "junction to ambient, no heat sink (board not stated)",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 69.57,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, thetaJC"
+  },
+  "reference_V": {
+   "min": 1.17,
+   "typ": 1.25,
+   "max": 1.33,
+   "cond": "VIN 5 V, VOUT 24 V, IOUT 30 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VFB"
+  },
+  "fb_bias_nA": {
+   "min": 10,
+   "typ": 45,
+   "max": 100,
+   "cond": "VFB = 1.25 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, FB pin bias current"
+  },
+  "quiescent_uA": {
+   "typ": 2500,
+   "max": 3500,
+   "cond": "ICC, VSHDN = VFB = VIN, not switching (2.5/3.5 mA)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, ICC"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "IQ, VSHDN = 0 V, VFB = 0 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, IQ"
+  },
+  "clock_kHz": {
+   "min": 1100,
+   "typ": 1500,
+   "max": 1900,
+   "cond": "fixed; VIN 3 V, VSHDN 3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, f"
+  },
+  "duty_max_pct": {
+   "min": 85,
+   "typ": 90,
+   "cond": "VIN 3 V, VSHDN 3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, DMAX"
+  },
+  "current_limit_A": {
+   "typ": 0.5,
+   "cond": "switch current limit at duty cycle 80 %; falls with duty (curve)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, switching current limit",
+   "type": "peak"
+  },
+  "switch_vcesat_mV": {
+   "typ": 300,
+   "cond": "NPN switch saturation voltage, ISW = 250 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VCESAT"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 5,
+   "cond": "VSW = 5 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, switch leakage current"
+  },
+  "shdn_high_V": {
+   "min": 1.5,
+   "cond": "SHDN high (on)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VTH"
+  },
+  "shdn_low_V": {
+   "max": 0.4,
+   "cond": "SHDN low (off)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VTL"
+  },
+  "shdn_bias_uA": {
+   "typ": 55,
+   "cond": "SHDN pin bias current at VSHDN = 3 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, SHDN pin bias current"
+  },
+  "ovp_V": {
+   "typ": 29,
+   "cond": "output OVP on SW; device shuts down, restart by SHDN low-high or VIN power-on reset",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VOVP; p. 2 pin SW"
+  },
+  "soft_start_us": {
+   "typ": 550,
+   "cond": "built-in",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, soft-start time"
+  },
+  "switch_current_rating_mA": {
+   "max": 500,
+   "cond": "36 V 500 mA integrated bipolar switch",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "inductance_example_uH": {
+   "typ": 10,
+   "cond": "typical circuit: Sumida CDTH3D14/HPNP-100NC or equivalent; efficiency curve L = 10 uH",
+   "src": "ds",
+   "loc": "p. 1 Typical Applications Circuit Note 5; p. 6",
+   "method": "text"
+  },
+  "weight_g": {
+   "typ": 0.016,
+   "cond": "approximate",
+   "src": "ds",
+   "loc": "p. 9 Mechanical Data"
+  }
+ },
+ "curves": {
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -50.0,
+     1679.0
+    ],
+    [
+     -25.0,
+     1662.0
+    ],
+    [
+     0.0,
+     1623.0
+    ],
+    [
+     25.0,
+     1566.0
+    ],
+    [
+     50.0,
+     1504.0
+    ],
+    [
+     75.0,
+     1439.0
+    ],
+    [
+     100.0,
+     1340.0
+    ]
+   ],
+   "cond": "AP3012, junction temperature (conditions not stated beyond the EC defaults)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Switching Frequency vs. Junction Temperature",
+   "uncertainty": "vector polyline vertices extracted from the PDF figure (pdftocairo SVG; black curve, the only solid trace), mapped through the plot frame; about +/-0.3 % of full scale; vertices are the plotted data points"
+  },
+  "current_limit_vs_duty": {
+   "x": "duty_pct",
+   "y": "current_limit_mA",
+   "points": [
+    [
+     20.0,
+     1116.0
+    ],
+    [
+     30.0,
+     918.0
+    ],
+    [
+     40.0,
+     756.0
+    ],
+    [
+     50.0,
+     681.0
+    ],
+    [
+     60.0,
+     614.0
+    ],
+    [
+     70.0,
+     547.0
+    ],
+    [
+     80.0,
+     474.0
+    ],
+    [
+     90.0,
+     409.0
+    ]
+   ],
+   "cond": "AP3012 switch current limit",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Switching Current Limit vs. Duty Cycle",
+   "uncertainty": "vector polyline vertices extracted from the PDF figure (pdftocairo SVG; black curve, the only solid trace), mapped through the plot frame; about +/-0.3 % of full scale; vertices are the plotted data points",
+   "note": "80 % duty reads 474 mA against the EC typical 500 mA"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -50.0,
+     1.252
+    ],
+    [
+     -25.0,
+     1.2652
+    ],
+    [
+     0.0,
+     1.2739
+    ],
+    [
+     25.0,
+     1.275
+    ],
+    [
+     50.0,
+     1.2718
+    ],
+    [
+     75.0,
+     1.2635
+    ],
+    [
+     100.0,
+     1.2536
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 24 V, IOUT 30 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Feedback Voltage vs. Junction Temperature",
+   "uncertainty": "vector polyline vertices extracted from the PDF figure (pdftocairo SVG; black curve, the only solid trace), mapped through the plot frame; about +/-0.3 % of full scale; vertices are the plotted data points",
+   "note": "reads 1.275 V at 25 C against the EC typical 1.25 V"
+  },
+  "efficiency_vs_temperature": {
+   "x": "temperature_C",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     -50.0,
+     69.5
+    ],
+    [
+     -25.0,
+     78.0
+    ],
+    [
+     0.0,
+     81.3
+    ],
+    [
+     25.0,
+     81.0
+    ],
+    [
+     50.0,
+     80.5
+    ],
+    [
+     75.0,
+     79.5
+    ],
+    [
+     100.0,
+     76.7
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 24 V, IOUT 30 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency vs. Junction Temperature",
+   "uncertainty": "vector polyline vertices extracted from the PDF figure (pdftocairo SVG; black curve, the only solid trace), mapped through the plot frame; about +/-0.3 % of full scale; vertices are the plotted data points"
+  },
+  "efficiency_vs_iout_5V_24V": {
+   "x": "current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     5.0,
+     64.5
+    ],
+    [
+     10.0,
+     73.8
+    ],
+    [
+     15.0,
+     78.1
+    ],
+    [
+     20.0,
+     79.4
+    ],
+    [
+     25.0,
+     80.2
+    ],
+    [
+     30.0,
+     80.9
+    ],
+    [
+     35.0,
+     81.2
+    ],
+    [
+     40.0,
+     81.3
+    ]
+   ],
+   "cond": "VIN 5.0 V (solid trace), VOUT 24 V, L 10 uH, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Output Current",
+   "uncertainty": "vector polyline vertices extracted from the PDF figure (pdftocairo SVG; black curve, the only solid trace), mapped through the plot frame; about +/-0.3 % of full scale; vertices are the plotted data points",
+   "note": "dashed traces VIN 3.0/3.6/4.2 V stop at 20/25/30 mA and peak near 73/77/79 %"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.5 MHz typ (1.1-1.9 MHz); no frequency-setting pin",
+   "src": "ds",
+   "loc": "p. 1 Description; p. 4 EC f",
+   "check": "Switching Frequency vs. Junction Temperature reads 1.566 MHz at 25 C, 1.34 MHz at 100 C"
+  },
+  "output_setting": {
+   "expr": "VOUT = 1.25 V*(1 + R1/R2); R1 VOUT-FB, R2 FB-GND",
+   "src": "ds",
+   "loc": "p. 1 Note 5; p. 2 pin FB",
+   "check": "Note 5: 1.25*19.2 = 24 V, i.e. R1/R2 = 18.2 (the resistor values are in the circuit image, not extracted)"
+  },
+  "boost_duty": {
+   "expr": "D = 1 - VIN/VOUT (continuous conduction, ideal; not stated in the data sheet)",
+   "src": "ds",
+   "loc": "not in the data sheet (standard ideal CCM boost relation); DMAX p. 4 EC; current-limit curve p. 5",
+   "check": "VIN 5 V, VOUT 24 V: D = 79.2 %, inside DMAX 85 % min; with the Switching Current Limit curve at 80 % duty (474 mA) the switch peak current is limited to about 0.47 A (computed)",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.diodes.com/part/view/AP3012",
+   "note": "Diodes product page, where design tools and SPICE models are listed. Not retrieved: www.diodes.com/part/view/* and the design/tools/spice-models index returned HTTP 403 (Cloudflare challenge) on 2026-12-18. Whether a model exists was not confirmed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No model obtained: product page and SPICE index blocked (403)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not published; only DMAX 85 % min / 90 % typ."
+  },
+  {
+   "key": "current_limit_A.min_max",
+   "reason": "Switch current limit 500 mA typ at 80 % duty only; a typical curve gives the duty dependence."
+  },
+  {
+   "key": "theta_ja_board",
+   "reason": "theta_JA 265 C/W is given without a test board."
+  },
+  {
+   "key": "uvlo_V",
+   "reason": "No UVLO threshold published beyond the 2.6 V minimum operating voltage."
+  },
+  {
+   "key": "block_diagram",
+   "reason": "Functional block diagram (p. 2) and the typical circuit (p. 1) are raster images; component values in them were not extracted."
+  }
+ ],
+ "notes": [
+  "Non-synchronous boost with an integrated NPN switch: an external Schottky diode from SW to VOUT is required. The switch current limit falls with duty cycle (about 1.1 A at 20 % to 0.41 A at 90 % on the typical curve), so high-ratio conversions (5 V to 24 V, D about 79 %) are limited to tens of mA output.",
+  "OVP at 29 V on SW latches the device off; restart by toggling SHDN or cycling VIN.",
+  "Quiescent supply current is 2.5 mA (not switching), not microamps: there is no low-IQ light-load mode.",
+  "Thermal: theta_JA 265 C/W (no heat sink, board not stated), theta_JC 69.57 C/W."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C102618",
+   "library": "extended",
+   "count": 97387,
+   "url": "https://jlcpcb.com/partdetail/C102618",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

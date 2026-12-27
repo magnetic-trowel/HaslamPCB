@@ -152,7 +152,7 @@ TEXT_RULES = [
     ('oscillator', None, 3.0, rx(r'oscillator|\bTCXO\b|\bVCXO\b|\bOCXO\b|\bMEMS osc|\bASE-|\bASDM|\bDSC\d{4}|\bSIT\d{4}|\bSG-\d{3,4}|\bSG\d{3}(?!\d)|\bSG(1612|2016|2520|3225|5032|7050)(?!\d)|'
                                   r'\bKC2520|\bOB3225|\bECS-\d{4}MV|\bASFL|\bCB3LV|\bASV-|\bFXO-|\b512MLF|\bSi5\d{2}\b')),
     # connectors and friends
-    ('connector', None, 2.5, rx(r'\bconn(ector)?\b|Conn_\d|\bheader\b|\breceptacle\b|\bplug\b|\bbarrel\b|\bterminal block|\bscrew terminal|'
+    ('connector', None, 2.5, rx(r'\bconn(ector)?\b|Conn_\d|\bheader\b|\breceptacle\b|\bplug\b|\bbarrel\b|\bterminal block|\bscrew[ _-]?terminal|'
                                  r'\bjack\b|\bUSB_?[ABC]\b|USB_C_|\bmicro.?SD\b|\bRJ45\b|\bDB\d{1,2}\b|\bDSUB|\bD-SUB|\bIDC\b|\bFFC\b|\bFPC\b|'
                                  r'\bJST\b|\bMolex\b|\bPinHeader|\bPinSocket|\bPin_Header|\bSocket_Strip|Conn_0\dx|CONN_\d|\bSMA\b|\bU\.?FL\b|'
                                  r'\bMMCX\b|\bBNC\b|\bMagJack\b|\bHDMI\b|\bSODIMM\b|\bM\.2\b|\bFMC\b|\bTag-?Connect|\bTC20[35]0|\bSFP\b')),
@@ -209,7 +209,10 @@ LIB_RULES = [
                           r'powertab|SolderPads|Socket|_Plug|Receptacle|Header|(^|[-_:])CON\d')),
     # Eagle library names, upper case: DCJACK_2MM_PTH, 2X05_1.27MM, 1X04_LOCK, PINHD-2X5 (KiCad's 'PinHeader_1x02' is
     # matched above; a capacitor or LED plugged into a header keeps its own kind)
-    ('connector', 2.5, rx(0, r'DC_?JACK|BARREL_?JACK|(^|[_:])[1-4]X\d{1,2}(_|$)|PINHD')),
+    # EAGLE can suffix duplicate package names with @<index>. A header footprint
+    # still outweighs a JP reference, but explicit jumper text wins over both.
+    ('connector', 2.5, rx(0, r'DC_?JACK|BARREL_?JACK|(^|[_:])[1-4]X\d{1,2}(?:@\d+)?(_|$)|PINHD|'
+                             r'(?i:(^|[_:])(?:screw[ _-]?terminal|power[ _-]?jack))')),
     ('antenna', 3.5, rx(0, r'RF_Antenna|Antenna|(^|[_:])ANT_|_ANT(_|$)|PCB_Antenna')),
     ('test_point', 3.5, rx(0, r'TestPoint|Test_Point|(^|:)TP_|TestPad')),
     ('mounting_hole', 4.0, rx(0, r'MountingHole|Mounting_Hole|MTG\d|SCREWHOLE|ClearanceHole|_Clearance_|Tooling_Hole|Standoff|(^|:)Hole|MECHANICAL_CLEARANCE|MTG_|DrillHole|(^|:)M[2-6]_|PanelHole_Bourns')),
@@ -232,6 +235,9 @@ LIB_RULES = [
 ]
 
 # IC subtypes from part numbers; first match wins, order matters
+BRIDGE_OUTPUT = re.compile(r'^([AB]O[12]|[AB]?OUT\d?[AB]?[12]?|OUT[AB+-]\d?|[AB]OUT\d|OUT\d|OUT_?[ABCUVW]\d?|SH_?[ABC]|SH[ABC]|PH_?[ABC]|[UVW]|OUT[PN]|'
+                        r'OUTP[LR]?|OUTN[LR]?|SPK[+-]?\w*|[LR]OUT[PN+-]|OUT_?[LR][PN+-]?|VOUT[+-]|OUT1[AB]|OUT2[AB]|MOT\w*)$', re.I)
+
 IC_RULES = [  # specific families first: the first match the part's body allows wins (ic_subtype)
     ('esd_array', rx(r'\bUSBLC\d|\bTPD\d+E|\bESD\d{3}|\bPRTR5V|\bRCLAMP|\bSRV05|\bIP42\d{2}|\bNUP\d|\bSP05\d|\bCM1213|\bECMF|\bNUF\d|\bCDDFN|\bH5VU')),
     ('fpga', rx(r'\bXC[2-7][A-Z]{1,3}\d|\bXCR3|\bXC95|\bXCKU|\bXCZU|\bICE40|\bLFE5|\bLCMXO|\bECP5|\b10M\d{2}|\bEP4C|\bEP2C|\bEPM\d|\bGW1N|'
@@ -244,7 +250,7 @@ IC_RULES = [  # specific families first: the first match the part's body allows 
                     r'\bMT29|\bMT25|\bMT60|\bMT53|\bIS6[1-6]|\bIS4[2-6]|\bIDT61|\bSST\d{2}|\bAPS6404|\bS27K|\beMMC|\bMB85|\bFM25|\bFM24|'
                     r'\b23LC|\bCY62|\bAS4C|\bK4[ABT]\d|\bH5[TA]Q|\bDDR\d|\bSDRAM|\bZDSD|\b4C4001|\bKGST|\bTHGB|\bFLASH\b|\bEEPROM\b|'
                     r'\bSRAM\b|\b28C\d{2}|\b27C\d{2}|\b62256|\bAT28|\bAT49')),
-    ('battery_monitor', rx(r'\bBQ769\d{2}|\bBQ7695\d|\bBQ7690\d|\bBQ7693\d|\bLTC68\d{2}|\bADBMS\d|\bISL942\d|\bMAX1785\d|\bBQ2970|'
+    ('battery_monitor', rx(r'\bMAX1704[89]|\bBQ769\d{2}|\bBQ7695\d|\bBQ7690\d|\bBQ7693\d|\bLTC68\d{2}|\bADBMS\d|\bISL942\d|\bMAX1785\d|\bBQ2970|'
                             r'\bBQ77\d{3}|\bBQ40Z|\bS-8254|\bMP279\d|\bBMS AFE')),
     ('usb_pd', rx(r'\bFUSB3\d{2}|\bSTUSB|\bHUSB\d{3}|\bCYPD\d|\bTPS6598\d|\bIP2721|\bCH224|\bAP33771|\bPD controller')),
     ('phy', rx(r'\bRTL8\d{3}|\bDP83\d{3}|\bKSZ\d{4}|\bLAN87\d{2}|\bLAN9\d{3}|\bVSC8\d{3}|\bAR8\d{3}|\bW5500|\bENC28J60|\bTUSB\d{3,4}|'
@@ -308,6 +314,14 @@ IC_RULES = [  # specific families first: the first match the part's body allows 
     ('logic', rx(r'\b74[A-Z]+\d{2,6}|\b74\d{2,4}(?!\d)|\bSN74|\bCD40\d{2}|\bCD74|\bNC7[SZ]|\bHEF4\d{3}|\bMC14\d{3}|\bTC74|\bAiP74|\b4C\d{3}|\bTC7S|\bMAX809|'
                    r'\bAPX8\d{2}|\bTPS3\d{3}|\bSTM6\d{3}|\bMCP1[0-3]\d\b|\bsupervisor|\bDS1\d{3}|\bNE555|\bLM555|\bTLC555|\bICM7555')),
 ]
+
+def switch_emitter(fn):
+    """Explicit integrated switch emitter. Callers must still establish
+    boost topology and a physical ground connection (a buck uses it as SW).
+    See https://www.ti.com/lit/ds/symlink/mc34063a.pdf#page=3 .
+    """
+    return bool(re.fullmatch(r"SW(?:ITCH)?[\s_-]*E(?:MITTER)?", (fn or "").strip(), re.I))
+
 
 # pin function patterns
 PWR_PIN = rx(r'^(P?VIN\d*[A-Z]?|VIN_?\w*|VCC\w*|VDD\w*|AVDD\w*|DVDD\w*|IOVDD|PVDD\w*|VCCIO\w*|VCCINT|VCCAUX\w*|VCCA\w*|VCCB\w*|VBAT\w*|'
@@ -821,6 +835,15 @@ LINK_TEXT = rx(r'\blink\b|jumper|zero[\s_-]?ohm|(?<![\w.])0[\s_-]?(ohm|R\b|Ω)')
 LINKS = ('link', 'inductor_link')      # subtypes of a 0-ohm resistor in a bead's and in an inductor's position
 
 
+def normally_open(part: Part) -> bool:
+    """Explicit open assembly evidence for a jumper. NO-SILK is artwork."""
+    for field in (part.value, part.lib_id):
+        text = re.sub(r'[^A-Z0-9]+', ' ', field.upper())
+        if re.search(r'\b(?:OPEN|UNBRIDGED|CLOSE WHEN|DNP|DNF|NO(?! (?:SILK\w*|PASTE|MASK)\b))\b', text):
+            return True
+    return False
+
+
 def classify_part(part: Part) -> tuple[str, str | None, float, list]:
     """(kind, subtype, confidence, evidence) for one part, from its own text and pins."""
     sc = defaultdict(float)
@@ -963,6 +986,8 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
                     subtype = k2
     if kind == 'connector':
         subtype = None          # set from nets later (connector_type)
+    if kind == 'jumper' and normally_open(part):
+        subtype = 'normally_open'
     if kind == 'resistor':
         ohm = res if res is not None else shunt_ohms(text)
         if (ohm is not None and 0 < ohm <= 0.2) or re.search(r'Shunt|Kelvin|_4T_|4-?Terminal', part.lib_id):
@@ -1587,6 +1612,44 @@ CLASS_D = rx(r'\bMAX9835\d|\bMAX9836\d|\bMAX9837\d|\bmax98357|\bTPA2\d{3}|\bTPA3
              r'\bSSM2[35]\d{2}|\bNS4168|\bNS4150|\bNS4160|\bTDA8932|\bTDA7491|\bIS31AP|\bclass.?D\b')
 
 
+def diode_side(part: Part, net: str, *, allow_number=True) -> str | None:
+    """Return declared polarity, optionally falling back to KiCad's pad convention."""
+    for p in part.pins_on(net):
+        if p.fn in ('A', 'ANODE', 'A1', 'A2', '+'):
+            return 'A'
+        if p.fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-'):
+            return 'K'
+        if allow_number and len(part.active_pins()) == 2 and p.number in ('1', '2'):
+            return 'K' if p.number == '1' else 'A'
+    return None
+
+
+def _catch_output(nl, roles, net, other, diode, driver):
+    """Establish switching at an OUT pin from the freewheel and sense paths."""
+    if (roles.parts[driver.ref].subtype != 'regulator_switching' or not OUT_PIN.match(driver.fn)
+            or driver.ptype not in ('output', 'power_out')):
+        return False
+    rectifier = nl.parts[diode.ref]
+    ret = nl.other_net(rectifier, net)
+    if (ret not in roles.grounds or len(rectifier.active_pins()) != 2
+            or diode_side(rectifier, net, allow_number=False) != 'K'
+            or diode_side(rectifier, ret, allow_number=False) != 'A'):
+        return False
+
+    def decoupled(rail):
+        return any(r == ret for _, r in roles.caps_to.get(rail, ()))
+
+    pins = nl.parts[driver.ref].active_pins()
+    supply = {p.net for p in pins if IN_PIN.match(p.fn)}
+    if (len(supply) != 1 or supply & {net, other, ret} or not decoupled(next(iter(supply)))
+            or not decoupled(other) or not any(p.net == ret and GND_PIN.match(p.fn) for p in pins)):
+        return False
+    sense = {p.net for p in pins if FB_PIN.match(p.fn)}
+    return len(sense) == 1 and not sense & (supply | {net, ret}) and (
+        other in sense or any(roles.parts[p.ref].kind == 'resistor' and
+                              nl.other_net(nl.parts[p.ref], other) in sense for p in nl.pins(other)))
+
+
 def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
     g = set(roles.grounds)
     sw = {}
@@ -1610,6 +1673,13 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
         if pin_in:
             evs.append(ev('pinfunction', f"supply pin {pin_in[0].label} on it", -2.0))
         alone = [p for p in nv.pins if p.ref != ind_ref]
+        # Some asynchronous regulators call their switch pin OUT. A diode
+        # alone is weak evidence (clamps also occur on ordinary LC filters).
+        if len(diodes) == 1 and len(alone) == 2 and not caps and not sw_pins:
+            driver = next(p for p in alone if p is not diodes[0])
+            if _catch_output(nl, roles, net, other, diodes[0], driver):
+                evs.append(ev('topology', f"{driver.label} drives catch diode {diodes[0].ref}; "
+                              f"{driver.ref} senses the filtered winding output", MODERATE))
         # a bootstrap capacitor (to a net that is not ground) rides on every switch node: it does not make the IC's
         # pin less alone with the inductor (unnamed pins: obd-solar FRICTION #45, pad-number-only imports)
         boot = [p for p in alone if roles.parts[p.ref].kind == 'capacitor' and nl.other_net(nl.parts[p.ref], net) not in g]
@@ -1633,6 +1703,17 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
             ic_nets = {q.net for q in nl.parts[ic_].pins if q.net and q.net != net}
             boot = [p for p in alone if p.ref != ic_ and roles.parts[p.ref].kind == 'capacitor'
                     and nl.other_net(nl.parts[p.ref], net) in ic_nets and nl.other_net(nl.parts[p.ref], net) not in g]
+            # Timing resistors can return to the switching node, just like
+            # bootstrap capacitors. Only discount a local, named timing branch
+            # of a recognized regulator, never a load or remote sense path.
+            if swname and roles.parts[ic_].subtype in SWITCHER_SUBS:
+                for p in alone:
+                    if roles.parts[p.ref].kind != 'resistor':
+                        continue
+                    end = nl.other_net(nl.parts[p.ref], net)
+                    if (end in ic_nets and re.fullmatch(r'(?:RT|FREQ|RSET)\d*', nl.nets[end].short, re.I)
+                            and {q.ref for q in nl.pins(end)} == {p.ref, ic_}):
+                        boot.append(p)
             mine = [p for p in alone if p.ref == ic_]
             if mine and len(mine) + len(boot) == len(alone) and not any(p.fn or p.ptype not in ('', 'passive')
                                                                         for p in mine):
@@ -1656,10 +1737,14 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
         reg = sorted({p.ref for p in alone if roles.parts[p.ref].subtype in SWITCHER_SUBS})
         rect = [p for p in diodes if (lambda o: o in g or bool(o and o != other and roles.caps_to.get(o)))(
             nl.other_net(nl.parts[p.ref], net))]
+        # A ground clamp on a named output is also consistent with an LC
+        # filter. Only the freewheel and feedback test above proves that case.
+        named_out = any(p.ref in reg and OUT_PIN.match(p.fn) for p in alone)
+        if named_out:
+            rect = [p for p in rect if nl.other_net(nl.parts[p.ref], net) not in g]
         if len(reg) == 1 and rect and not caps and not sw_pins:
             # a switching regulator, its rectifier (to ground, or to a decoupled net) and its inductor meet on a net
-            # without a capacitor to ground: its switch node, whatever the pin is called (an XL1509's, L5973D's or
-            # LM2596's switch pin is OUT)
+            # without a capacitor to ground, including unnamed switch pins
             evs.append(ev('topology', f"switching regulator {reg[0]}, rectifier {rect[0].ref} and the inductor meet on it, "
                                       f"no capacitor to ground", MODERATE + 1.0))
         if net in g:
@@ -1830,8 +1915,7 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
         for p in part.pins:
             if not p.net or p.net in g or p.net in sw:
                 continue
-            if re.match(r'^([AB]?OUT\d?[AB]?[12]?|OUT[AB+-]\d?|[AB]OUT\d|OUT\d|OUT_?[ABCUVW]\d?|SH_?[ABC]|SH[ABC]|PH_?[ABC]|[UVW]|OUT[PN]|'
-                        r'OUTP[LR]?|OUTN[LR]?|SPK[+-]?\w*|[LR]OUT[PN+-]|OUT_?[LR][PN+-]?|VOUT[+-]|OUT1[AB]|OUT2[AB]|MOT\w*)$', p.fn):
+            if BRIDGE_OUTPUT.fullmatch(p.fn):
                 if pr.subtype == 'gate_driver' and not re.match(r'^(SH|PH)', p.fn):
                     continue
                 sw[p.net] = dict(kind='bridge_output', ic=ref, evidence=[ev('pinfunction', f"bridge output pin {p.label} of {pr.subtype}", STRONG)],
@@ -2223,8 +2307,7 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
             continue
         k = pr.kind
         ohm = V.resistance(part.value) if k == 'resistor' else None
-        if k == 'jumper' and re.search(r'open|close when|\bNO\b|DNP|DNF', f"{part.value} {part.lib_id}", re.I) and \
-                not re.search(r'bridged|closed\b|_NC\b', f"{part.value} {part.lib_id}", re.I):
+        if k == 'jumper' and normally_open(part):
             continue           # a normally-open solder jumper carries nothing until someone bridges it
         if k in ('ferrite', 'fuse', 'jumper', 'net_tie') or (k == 'resistor' and ohm is not None and ohm <= 1.0) or \
                 (k == 'inductor' and not any(ref in d.get('inductors', []) for d in roles.switch_nodes.values())):
@@ -2248,7 +2331,13 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
                and (OUT_PIN.match(p.fn) or roles.sem(p) == 'supply_out')]
         # a charger's battery pin is its output (MCP73831 VBAT, BQ24075 BAT, TP4056 BAT)
         reg += [p for p in pins if roles.parts[p.ref].subtype == 'charger' and re.match(r'^(V?BAT\w*|BATT?\+?)$', p.fn) and p not in reg]
-        if reg:
+        # a rail joined by a shunt, fuse or bead to the output inductor of a converter takes its current through that part:
+        # a pin the same converter's IC has on it (a charger's BAT or SRN beyond its charge-current shunt) senses it
+        behind = [(ref, up, k) for ref, up, k in series.get(net, ()) if k != 'diode' and up in ind_out and net not in ind_out]
+        if reg and any(p.net == ind_out[up][1] for _, up, _ in behind for p in nl.parts[reg[0].ref].active_pins()):
+            ref, up, k = sorted(behind, key=lambda x: x[0])[0]
+            src = {'kind': 'derived', 'ref': ref, 'upstream': up, 'via': k}
+        elif reg:
             src = {'kind': 'regulator', 'ref': reg[0].ref, 'pin': reg[0].number}
             if roles.parts[reg[0].ref].subtype == 'load_switch':
                 # a load switch passes its input rail through: the output sits at the input's voltage
@@ -2418,6 +2507,8 @@ def battery_volts(nl, roles, net):
     near = [p.ref for p in nl.nets[net].pins]
     for p in nl.nets[net].pins:
         part = nl.parts[p.ref]
+        if roles.parts[p.ref].kind == 'jumper' and normally_open(part):
+            continue
         if roles.parts[p.ref].kind in ('resistor', 'diode', 'fuse', 'jumper') and len(part.nets) == 2:
             o = nl.other_net(part, net)
             if o and o not in roles.grounds:

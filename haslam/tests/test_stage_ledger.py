@@ -66,6 +66,29 @@ def test_priors_only_when_nothing_is_known():
     assert LG.to_intent_cells(led) == {}          # priors are not passed to the evaluator
 
 
+@ pytest.mark.parametrize("key",["I_A","I_switch_A"])
+def test_preserve_stated_switch_current_and_external_sense_rail(key):
+    br = _brief()
+    br["nets"]["SENSE"] = {"role":"rail"}
+    cell = {key:[.01,.6,.75],"vin":"VIN","vout":"SENSE","V_V":[13.,16.5,24.]}
+    facts = dict(cells={CID:cell},nets={"SENSE":{"V_V":13.5}},parts={"U1":{"f_sw_Hz":300000.}})
+    led = LG.stage_facts(br,CID,dict(datasheets=[_ds()],intent=facts))
+    entry = LG.to_intent_cells(led)
+    assert entry[key]==cell[key] and "I_out_A" not in entry
+    assert entry["vin"]=="VIN" and entry["vout"]=="SENSE"
+    assert entry["V_out_V"]==13.5 and entry["V_in_V"]==cell["V_V"]
+    assert entry["f_sw_Hz"]==300000.
+
+
+def test_scenario_frequency_is_never_exported_as_measured():
+    br = _brief()
+    br["structures"][0]["excite"].update(f_sw_Hz=1e6,assumed={
+        "f_sw_Hz":{"source":"prior","interval":[3e5,3e6],"basis":"example"}})
+    led = LG.stage_facts(br,CID,dict(datasheets=[]))
+    assert led["f_sw_Hz"]["source"]=="class prior"
+    assert "f_sw_Hz" not in LG.to_intent_cells(led)
+
+
 def test_datasheet_and_divider_fill_the_cell():
     led = LG.stage_facts(_brief(), CID, {"datasheets": [_ds()]})
     _keys_ok(led)

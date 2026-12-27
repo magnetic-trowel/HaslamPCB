@@ -81,6 +81,7 @@ class Knobs:
     power_feeds: object = None    # {"REF.NUM": A into the net's copper} for 'i2r'; None: the evaluator's DC plan of
     #                               the board under its own facts (haslam.physics.feeds.pad_currents)
     distribution: bool = False    # place term (g): rail copper for the drop budget (haslam.physics.distribution)
+    feedback_returns: bool = False  # experimental straight-hop compensation loops, not validated as a ranking
 
     def detour(self, kind):
         """c of a structure kind's expected hop detour 1 + c sqrt(l) (see HOP_DETOUR)."""

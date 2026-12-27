@@ -40,6 +40,34 @@ def test_round_trip_keeps_tokens():
     assert S.unit_scale(t) == 1000.0
 
 
+def test_curve_crossing_pad_is_not_exported_as_chord_or_merged_with_unlocked_track():
+    from math import hypot
+
+    tree = S.parse(DSN)
+    other = S.parse('(wire (path F.Cu 200 0 0 10 10)(net ADD|SUB)(type route))')
+    via = S.parse('(via v 0 0 (net "VCC 3.3V"))')
+    tree.append(["wiring", other, via, S.parse(
+        '(wire (path F.Cu 200 -1000 0 1000 0 2000 0)(net "VCC 3.3V")(type route))')])
+    common = dict(layer="F.Cu", net="VCC 3.3V", width=.2)
+    info = dict(copper=["F.Cu"], arc_wiring=[
+        dict(common, start=(-1., 0.), mid=(0., 1.), end=(1., 0.), locked=True),
+        dict(common, start=(1., 0.), mid=None, end=(2., 0.), locked=False)])
+    assert translate.restore_arc_wiring(tree, info) == 1
+    wiring = S.find(S.parse(S.dumps(tree)), "wiring")
+    assert wiring[1:3] == [other, via]
+    _, _, _, arc, straight = wiring
+    assert S.find(arc, "type")[1] == "fix"
+    assert S.find(straight, "type")[1] == "route"
+    assert straight[1][2:] == ["200", "1000", "0", "2000", "0"]
+    assert arc[1][2] == "201"
+    xy = list(map(float, arc[1][3:]))
+    points = list(zip(xy[::2], xy[1::2]))
+    assert points[0] == (-1000, 0) and points[-1] == (1000, 0)
+    assert min(y for x, y in points) < -999
+    for (x, y), (u, v) in zip(points, points[1:]):
+        assert hypot((x + u) / 2, (y + v) / 2) >= 999.5
+
+
 def test_atoms_are_quoted_when_needed():
     assert S.atom("abc") == "abc"
     assert S.atom(S.Q("abc")) == '"abc"'

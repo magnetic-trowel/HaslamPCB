@@ -1,0 +1,825 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CL21B474KBFNNNE",
+ "manufacturer": "Samsung Electro-Mechanics",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "Samsung Electro-Mechanics 470 nF +-10 % 50 V X7R MLCC in 0805 (JLCPCB Basic C13967); bootstrap and high-voltage input decoupling capacitor.",
+ "family": "Samsung CL21B474KBFNNN# (package code E: Embossed Type, 7\" Reel / Quantity : 2K); status \"Mass Production\" on the product page",
+ "variants": ["CL21B474KBFNNNF", "CL21B474KBFNNNG"],
+ "sources": [
+  {
+   "id": "page",
+   "kind": "web",
+   "url": "https://product.samsungsem.com/mlcc/CL21B474KBFNNN.do",
+   "revision": "Samsung Electro-Mechanics product page \"CL21B474KBFNNN#\", \"Created : 2026/12/19 11:24:28 KST\"; chart data embedded as JSON (var datasheetData)",
+   "retrieved": "2026-12-18",
+   "sha256": "3aa5324aa5594ac68da3d16bd89b3d9a2a371e1b10e6830fc00a225e96120c4a"
+  },
+  {
+   "id": "spec",
+   "kind": "datasheet",
+   "url": "https://product.samsungsem.com/part/download.do",
+   "revision": "SPECIFICATION (Reference Sheet), \"Issued date : DEC.04.2026\", 38 pages including the MLCC Product Manual; file SpecSheet_CL21B474KBFNNN_20261219.pdf",
+   "retrieved": "2026-12-18",
+   "sha256": "544731e4f4b7c019187d2af346fdf9c1e2733372282e1340f1a42325bd3fa2ac",
+   "note": "Served by HTTP POST to the URL with form fields masterKey=CL21B474KBFNNN, type=specsheet (the \"Specsheet\" button of the product page)."
+  },
+  {
+   "id": "search",
+   "kind": "web",
+   "url": "https://product.samsungsem.com/mlcc/bSearch.do",
+   "revision": "Samsung MLCC basic search result (JSON searchListJson, 168 parts with capacitance 0.47 uF)",
+   "retrieved": "2026-12-18",
+   "sha256": "b71f6b883a5903dd1ac64390905e26f87c619125157921d5c6d761c6042f4587",
+   "note": "HTTP POST of JSON {\"capacitanceMatch\":\"0.47\",\"capacitanceMatchUnit\":\"uF\"} (the basic-search page https://product.samsungsem.com/mlcc/basic-search.do); used only for the rating survey in notes."
+  },
+  {
+   "id": "spice_dc0V",
+   "kind": "model",
+   "url": "https://weblib.samsungsem.com/mlcc/download.do",
+   "revision": "Samsung Spice Model Version 5.0, \"Date : Dec-19-2026\", file CL21B474KBFNNN_Precise_DC0V_25degC_LT.mod",
+   "retrieved": "2026-12-18",
+   "sha256": "cee60835d7ab8a0572bf65d1e712a61a66c0fbdcb906c0a179db16bc56e2725a",
+   "note": "HTTP POST with downloadModel=Precise, downloadType=Static, downloadFileType=ltmod, paramList[0].partNumber=CL21B474KBFNNN, paramList[0].vdc=0, paramList[0].degC=25.0 (session cookie and CSRF token of the weblib simulation page https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN)."
+  },
+  {
+   "id": "spice_dc3p3V",
+   "kind": "model",
+   "url": "https://weblib.samsungsem.com/mlcc/download.do",
+   "revision": "Samsung Spice Model Version 5.0, \"Date : Dec-19-2026\", file CL21B474KBFNNN_Precise_DC3.3V_25degC_LT.mod",
+   "retrieved": "2026-12-18",
+   "sha256": "2079c72cd083899d910098ed7af5aad826246ea5f716a0acebcf132828aa5110",
+   "note": "HTTP POST with downloadModel=Precise, downloadType=Static, downloadFileType=ltmod, paramList[0].partNumber=CL21B474KBFNNN, paramList[0].vdc=3.3, paramList[0].degC=25.0 (session cookie and CSRF token of the weblib simulation page https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN)."
+  },
+  {
+   "id": "spice_dc5V",
+   "kind": "model",
+   "url": "https://weblib.samsungsem.com/mlcc/download.do",
+   "revision": "Samsung Spice Model Version 5.0, \"Date : Dec-19-2026\", file CL21B474KBFNNN_Precise_DC5V_25degC_LT.mod",
+   "retrieved": "2026-12-18",
+   "sha256": "3b8e3f57914872606aa4fc4c1e275def41d908024e661574fb187231344da763",
+   "note": "HTTP POST with downloadModel=Precise, downloadType=Static, downloadFileType=ltmod, paramList[0].partNumber=CL21B474KBFNNN, paramList[0].vdc=5, paramList[0].degC=25.0 (session cookie and CSRF token of the weblib simulation page https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN)."
+  },
+  {
+   "id": "spice_dc9V",
+   "kind": "model",
+   "url": "https://weblib.samsungsem.com/mlcc/download.do",
+   "revision": "Samsung Spice Model Version 5.0, \"Date : Dec-19-2026\", file CL21B474KBFNNN_Precise_DC9V_25degC_LT.mod",
+   "retrieved": "2026-12-18",
+   "sha256": "9ddf0596ea21105a89edf2e3da30bae0e8fdd54cf63686b0568cf035edfaa8a2",
+   "note": "HTTP POST with downloadModel=Precise, downloadType=Static, downloadFileType=ltmod, paramList[0].partNumber=CL21B474KBFNNN, paramList[0].vdc=9, paramList[0].degC=25.0 (session cookie and CSRF token of the weblib simulation page https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN)."
+  },
+  {
+   "id": "spice_dc12V",
+   "kind": "model",
+   "url": "https://weblib.samsungsem.com/mlcc/download.do",
+   "revision": "Samsung Spice Model Version 5.0, \"Date : Dec-19-2026\", file CL21B474KBFNNN_Precise_DC12V_25degC_LT.mod",
+   "retrieved": "2026-12-18",
+   "sha256": "b9628f867d1a38ab04ad3ee74afda85b578101d6c714355004bbdd5609108eac",
+   "note": "HTTP POST with downloadModel=Precise, downloadType=Static, downloadFileType=ltmod, paramList[0].partNumber=CL21B474KBFNNN, paramList[0].vdc=12, paramList[0].degC=25.0 (session cookie and CSRF token of the weblib simulation page https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN)."
+  },
+  {
+   "id": "spice_dc16V",
+   "kind": "model",
+   "url": "https://weblib.samsungsem.com/mlcc/download.do",
+   "revision": "Samsung Spice Model Version 5.0, \"Date : Dec-19-2026\", file CL21B474KBFNNN_Precise_DC16V_25degC_LT.mod",
+   "retrieved": "2026-12-18",
+   "sha256": "64fd6f7ae7c90e3306ba745bd7e7d7d8bae01c76aa85791b57ce0f79f40df3fa",
+   "note": "HTTP POST with downloadModel=Precise, downloadType=Static, downloadFileType=ltmod, paramList[0].partNumber=CL21B474KBFNNN, paramList[0].vdc=16, paramList[0].degC=25.0 (session cookie and CSRF token of the weblib simulation page https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN)."
+  },
+  {
+   "id": "spice_dc24V",
+   "kind": "model",
+   "url": "https://weblib.samsungsem.com/mlcc/download.do",
+   "revision": "Samsung Spice Model Version 5.0, \"Date : Dec-19-2026\", file CL21B474KBFNNN_Precise_DC24V_25degC_LT.mod",
+   "retrieved": "2026-12-18",
+   "sha256": "591066055a3cae0a45912202cc9386ffcc303154901fb61d974de3988878fbc9",
+   "note": "HTTP POST with downloadModel=Precise, downloadType=Static, downloadFileType=ltmod, paramList[0].partNumber=CL21B474KBFNNN, paramList[0].vdc=24, paramList[0].degC=25.0 (session cookie and CSRF token of the weblib simulation page https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN)."
+  },
+  {
+   "id": "spice_dc36V",
+   "kind": "model",
+   "url": "https://weblib.samsungsem.com/mlcc/download.do",
+   "revision": "Samsung Spice Model Version 5.0, \"Date : Dec-19-2026\", file CL21B474KBFNNN_Precise_DC36V_25degC_LT.mod",
+   "retrieved": "2026-12-18",
+   "sha256": "6c9c11c66c09e39ec5283bb91ca0c460c233c9a54059af309a57b14369426ad6",
+   "note": "HTTP POST with downloadModel=Precise, downloadType=Static, downloadFileType=ltmod, paramList[0].partNumber=CL21B474KBFNNN, paramList[0].vdc=36, paramList[0].degC=25.0 (session cookie and CSRF token of the weblib simulation page https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN)."
+  },
+  {
+   "id": "jlc_C13967",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C13967",
+   "revision": "JLCPCB assembly parts search API response for keyword CL21B (Basic only), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "93848ae39676fe6edebfc94a4a394672d3b4c17ba6ddd17c863d0af8036c4f40"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [2.0, 1.25, 1.25],
+  "lands_mm": [[1, -0.885, 0, 0.93, 1.3], [2, 0.885, 0, 0.93, 1.3]],
+  "src": "spec",
+  "loc": "p. 33 MLCC Product Manual 5-4 Land Dimension, Reflow Footprint, row 2012, chip tolerance +-0.10: a 0.79~0.89, b 0.88~0.98, c 1.25~1.35 mm; mid values used, a = gap between lands, b = land length, c = land width (a+2b and W columns of the table); centre x = (a + b)/2"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 0.423,
+   "typ": 0.47000000000000003,
+   "max": 0.517,
+   "cond": "25 C, 1 kHz +-10 %, 1.0 +-0.2 Vrms",
+   "src": "spec",
+   "loc": "p. 1 Description \"CAP, 470㎋, 50V, ±10%, X7R, 0805\", p. 2 test condition \"1㎑±10% / 1.0±0.2Vrms\"; limits computed as nominal x (1 +- tolerance)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "25 C, 1 kHz +-10 %, 1.0 +-0.2 Vrms",
+   "src": "spec",
+   "loc": "p. 1 part number field 5 \"Capacitance tolerance\""
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "rated DC voltage",
+   "src": "spec",
+   "loc": "p. 1 part number field 6 \"Rated Voltage\""
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "X7R temperature characteristic range",
+   "src": "page",
+   "loc": "Characteristics table \"Temperature Characteristic X7R(-55 ~ +125)\""
+  },
+  "temperature_max_C": {
+   "max": 125,
+   "cond": "X7R temperature characteristic range",
+   "src": "page",
+   "loc": "Characteristics table \"Temperature Characteristic X7R(-55 ~ +125)\""
+  },
+  "capacitance_change_temp_pct": {
+   "min": -15,
+   "max": 15,
+   "cond": "-55 to 125 C, 0 V, relative to 25 C (X7R)",
+   "src": "spec",
+   "loc": "p. 2 \"Temperature Characteristics\": \"From -55 C to 125 C, Capacitance change should be within +-15%\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "25 C, 1 kHz +-10 %, 1.0 +-0.2 Vrms",
+   "src": "spec",
+   "loc": "p. 2 \"Tan delta (DF) 0.1 max.\""
+  },
+  "insulation_resistance_Mohm": {
+   "min": 212.8,
+   "cond": "25 C, rated voltage, 60-120 s; spec \"10,000 Mohm or 100 Mohm uF, whichever is smaller\" -> min(10000, 100/0.47) Mohm",
+   "src": "spec",
+   "loc": "p. 2 insulation resistance row; value computed from the stated rule",
+   "method": "computed"
+  },
+  "dielectric_strength_test_pct": {
+   "typ": 250,
+   "cond": "withstanding voltage test, % of rated voltage",
+   "src": "spec",
+   "loc": "p. 2 \"250% of the rated voltage\""
+  },
+  "endurance_test_voltage_pct": {
+   "typ": 150,
+   "cond": "high temperature resistance: 1000 h at the maximum operating temperature, 150 % of rated voltage",
+   "src": "spec",
+   "loc": "p. 2 \"High Temperature Resistance\": \"With 150% of the rated voltage\""
+  },
+  "capacitance_change_endurance_pct": {
+   "min": -12.5,
+   "max": 12.5,
+   "cond": "after the high temperature resistance test (150 % of rated voltage, maximum operating temperature, 1000 h)",
+   "src": "spec",
+   "loc": "p. 2 \"High Temperature Resistance\": \"Capacitance change : within +-12.5%\""
+  },
+  "temperature_rise_max_K": {
+   "max": 20,
+   "cond": "self-heating limit by AC or pulse current (the surface temperature must also stay within the maximum operating temperature)",
+   "src": "spec",
+   "loc": "p. 15 MLCC Product Manual 2-6-2 2)"
+  },
+  "capacitance_change_bias_3p3V_pct": {
+   "typ": 2.706,
+   "cond": "3.3 V DC, 25 C, LCR meter 1 kHz, 1 Vrms; relative to 0 V",
+   "src": "page",
+   "loc": "DC Bias chart data, vendor point at 3.3 V",
+   "method": "vendor-data"
+  },
+  "capacitance_bias_3p3V_uF": {
+   "typ": 0.4827,
+   "cond": "3.3 V DC, 25 C, 1 kHz, 1 Vrms (catalogue condition)",
+   "src": "page",
+   "loc": "nominal 0.47 uF x (1 + DC Bias chart change at 3.3 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_change_bias_5V_pct": {
+   "typ": 0.7097,
+   "cond": "5 V DC, 25 C, LCR meter 1 kHz, 1 Vrms; relative to 0 V",
+   "src": "page",
+   "loc": "DC Bias chart data, vendor point at 5 V",
+   "method": "vendor-data"
+  },
+  "capacitance_bias_5V_uF": {
+   "typ": 0.4733,
+   "cond": "5 V DC, 25 C, 1 kHz, 1 Vrms (catalogue condition)",
+   "src": "page",
+   "loc": "nominal 0.47 uF x (1 + DC Bias chart change at 5 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_change_bias_9V_pct": {
+   "typ": -6.908,
+   "cond": "9 V DC, 25 C, LCR meter 1 kHz, 1 Vrms; relative to 0 V",
+   "src": "page",
+   "loc": "DC Bias chart data, linear interpolation between vendor points at 8.8976 V and 9.09655 V",
+   "method": "vendor-data"
+  },
+  "capacitance_bias_9V_uF": {
+   "typ": 0.4375,
+   "cond": "9 V DC, 25 C, 1 kHz, 1 Vrms (catalogue condition)",
+   "src": "page",
+   "loc": "nominal 0.47 uF x (1 + DC Bias chart change at 9 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_change_bias_12V_pct": {
+   "typ": -15.64,
+   "cond": "12 V DC, 25 C, LCR meter 1 kHz, 1 Vrms; relative to 0 V",
+   "src": "page",
+   "loc": "DC Bias chart data, linear interpolation between vendor points at 11.968 V and 12.5625 V",
+   "method": "vendor-data"
+  },
+  "capacitance_bias_12V_uF": {
+   "typ": 0.3965,
+   "cond": "12 V DC, 25 C, 1 kHz, 1 Vrms (catalogue condition)",
+   "src": "page",
+   "loc": "nominal 0.47 uF x (1 + DC Bias chart change at 12 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_change_bias_16V_pct": {
+   "typ": -27.2,
+   "cond": "16 V DC, 25 C, LCR meter 1 kHz, 1 Vrms; relative to 0 V",
+   "src": "page",
+   "loc": "DC Bias chart data, vendor point at 16 V",
+   "method": "vendor-data"
+  },
+  "capacitance_bias_16V_uF": {
+   "typ": 0.3422,
+   "cond": "16 V DC, 25 C, 1 kHz, 1 Vrms (catalogue condition)",
+   "src": "page",
+   "loc": "nominal 0.47 uF x (1 + DC Bias chart change at 16 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_change_bias_24V_pct": {
+   "typ": -47.25,
+   "cond": "24 V DC, 25 C, LCR meter 1 kHz, 1 Vrms; relative to 0 V",
+   "src": "page",
+   "loc": "DC Bias chart data, linear interpolation between vendor points at 23.088 V and 24.046 V",
+   "method": "vendor-data"
+  },
+  "capacitance_bias_24V_uF": {
+   "typ": 0.2479,
+   "cond": "24 V DC, 25 C, 1 kHz, 1 Vrms (catalogue condition)",
+   "src": "page",
+   "loc": "nominal 0.47 uF x (1 + DC Bias chart change at 24 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_change_bias_36V_pct": {
+   "typ": -66.09,
+   "cond": "36 V DC, 25 C, LCR meter 1 kHz, 1 Vrms; relative to 0 V",
+   "src": "page",
+   "loc": "DC Bias chart data, linear interpolation between vendor points at 35.68 V and 36.24 V",
+   "method": "vendor-data"
+  },
+  "capacitance_bias_36V_uF": {
+   "typ": 0.1594,
+   "cond": "36 V DC, 25 C, 1 kHz, 1 Vrms (catalogue condition)",
+   "src": "page",
+   "loc": "nominal 0.47 uF x (1 + DC Bias chart change at 36 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_smallsignal_model_uF": {
+   "typ": 0.4952,
+   "cond": "0 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
+   "src": "spice_dc0V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "capacitance_bias_3p3V_smallsignal_uF": {
+   "typ": 0.4895,
+   "cond": "3.3 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
+   "src": "spice_dc3p3V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "capacitance_bias_5V_smallsignal_uF": {
+   "typ": 0.4812,
+   "cond": "5 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
+   "src": "spice_dc5V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "capacitance_bias_9V_smallsignal_uF": {
+   "typ": 0.45,
+   "cond": "9 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
+   "src": "spice_dc9V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "capacitance_bias_12V_smallsignal_uF": {
+   "typ": 0.4193,
+   "cond": "12 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
+   "src": "spice_dc12V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "capacitance_bias_16V_smallsignal_uF": {
+   "typ": 0.3737,
+   "cond": "16 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
+   "src": "spice_dc16V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "capacitance_bias_24V_smallsignal_uF": {
+   "typ": 0.2851,
+   "cond": "24 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
+   "src": "spice_dc24V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "capacitance_bias_36V_smallsignal_uF": {
+   "typ": 0.19,
+   "cond": "36 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 120 Hz of the static Precise netlist",
+   "src": "spice_dc36V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "capacitance_smallsignal_model_1kHz_uF": {
+   "typ": 0.484,
+   "cond": "0 V DC, 25 C, small signal, -1/(2 pi f Im Z) at 1 kHz (the catalogue frequency) of the static Precise netlist",
+   "src": "spice_dc0V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "esl_nH": {
+   "typ": 0.255,
+   "cond": "Im(Z)/(2 pi f) at 100 MHz, 0 V, 25 C, component only",
+   "src": "spice_dc0V",
+   "loc": "numpy nodal analysis of all netlist elements",
+   "method": "model"
+  },
+  "srf_MHz": {
+   "typ": 10.3,
+   "cond": "frequency of minimum |Z| (12.1 mohm), 0 V DC, 25 C, component only",
+   "src": "spice_dc0V",
+   "loc": "argmin |Z| on 3001 log-spaced points 100 kHz-100 MHz, numpy nodal analysis of the netlist",
+   "method": "model"
+  },
+  "srf_model_dc3p3V_MHz": {
+   "typ": 10.4,
+   "cond": "frequency of minimum |Z| (12.4 mohm), 3.3 V DC, 25 C, component only",
+   "src": "spice_dc3p3V",
+   "loc": "argmin |Z| on 3001 log-spaced points 100 kHz-100 MHz, numpy nodal analysis of the netlist",
+   "method": "model"
+  },
+  "srf_model_dc5V_MHz": {
+   "typ": 10.6,
+   "cond": "frequency of minimum |Z| (12.4 mohm), 5 V DC, 25 C, component only",
+   "src": "spice_dc5V",
+   "loc": "argmin |Z| on 3001 log-spaced points 100 kHz-100 MHz, numpy nodal analysis of the netlist",
+   "method": "model"
+  },
+  "srf_model_dc9V_MHz": {
+   "typ": 11.0,
+   "cond": "frequency of minimum |Z| (12.4 mohm), 9 V DC, 25 C, component only",
+   "src": "spice_dc9V",
+   "loc": "argmin |Z| on 3001 log-spaced points 100 kHz-100 MHz, numpy nodal analysis of the netlist",
+   "method": "model"
+  },
+  "srf_model_dc12V_MHz": {
+   "typ": 11.4,
+   "cond": "frequency of minimum |Z| (12.7 mohm), 12 V DC, 25 C, component only",
+   "src": "spice_dc12V",
+   "loc": "argmin |Z| on 3001 log-spaced points 100 kHz-100 MHz, numpy nodal analysis of the netlist",
+   "method": "model"
+  },
+  "srf_model_dc16V_MHz": {
+   "typ": 12.1,
+   "cond": "frequency of minimum |Z| (13.2 mohm), 16 V DC, 25 C, component only",
+   "src": "spice_dc16V",
+   "loc": "argmin |Z| on 3001 log-spaced points 100 kHz-100 MHz, numpy nodal analysis of the netlist",
+   "method": "model"
+  },
+  "srf_model_dc24V_MHz": {
+   "typ": 14.0,
+   "cond": "frequency of minimum |Z| (13.9 mohm), 24 V DC, 25 C, component only",
+   "src": "spice_dc24V",
+   "loc": "argmin |Z| on 3001 log-spaced points 100 kHz-100 MHz, numpy nodal analysis of the netlist",
+   "method": "model"
+  },
+  "srf_model_dc36V_MHz": {
+   "typ": 17.7,
+   "cond": "frequency of minimum |Z| (15.4 mohm), 36 V DC, 25 C, component only",
+   "src": "spice_dc36V",
+   "loc": "argmin |Z| on 3001 log-spaced points 100 kHz-100 MHz, numpy nodal analysis of the netlist",
+   "method": "model"
+  },
+  "esr_400kHz_mohm": {
+   "typ": 21.28,
+   "cond": "400 kHz, 0 V, 25 C",
+   "src": "spice_dc0V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_500kHz_mohm": {
+   "typ": 18.86,
+   "cond": "500 kHz, 0 V, 25 C",
+   "src": "spice_dc0V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_600kHz_mohm": {
+   "typ": 17.14,
+   "cond": "600 kHz, 0 V, 25 C",
+   "src": "spice_dc0V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_1000kHz_mohm": {
+   "typ": 13.55,
+   "cond": "1000 kHz, 0 V, 25 C",
+   "src": "spice_dc0V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_2000kHz_mohm": {
+   "typ": 11.28,
+   "cond": "2000 kHz, 0 V, 25 C",
+   "src": "spice_dc0V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_500kHz_dc3p3V_mohm": {
+   "typ": 19.71,
+   "cond": "500 kHz, 3.3 V DC, 25 C",
+   "src": "spice_dc3p3V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_500kHz_dc5V_mohm": {
+   "typ": 20.01,
+   "cond": "500 kHz, 5 V DC, 25 C",
+   "src": "spice_dc5V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_500kHz_dc9V_mohm": {
+   "typ": 20.96,
+   "cond": "500 kHz, 9 V DC, 25 C",
+   "src": "spice_dc9V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_500kHz_dc12V_mohm": {
+   "typ": 22.29,
+   "cond": "500 kHz, 12 V DC, 25 C",
+   "src": "spice_dc12V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_500kHz_dc16V_mohm": {
+   "typ": 25.02,
+   "cond": "500 kHz, 16 V DC, 25 C",
+   "src": "spice_dc16V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_500kHz_dc24V_mohm": {
+   "typ": 32.37,
+   "cond": "500 kHz, 24 V DC, 25 C",
+   "src": "spice_dc24V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "esr_500kHz_dc36V_mohm": {
+   "typ": 44.57,
+   "cond": "500 kHz, 36 V DC, 25 C",
+   "src": "spice_dc36V",
+   "loc": "Re Z of the netlist, numpy nodal analysis",
+   "method": "model"
+  },
+  "ripple_current_20K_400kHz_A": {
+   "typ": 2.49,
+   "cond": "400 kHz ripple, 25 C; DC bias and board not stated by Samsung",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 400 kHz data, linear interpolation at 20 K",
+   "method": "computed"
+  },
+  "ripple_current_chart_end_800kHz_A": {
+   "typ": 3.07,
+   "cond": "800 kHz ripple, 25 C, temperature rise 19.8 K at this current (the chart stops below 20 K); DC bias and board not stated by Samsung",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 800 kHz data, last vendor point",
+   "method": "vendor-data"
+  },
+  "ripple_current_20K_1000kHz_A": {
+   "typ": 3.22,
+   "cond": "1000 kHz ripple, 25 C; DC bias and board not stated by Samsung",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 1000 kHz data, linear interpolation at 20 K",
+   "method": "computed"
+  },
+  "body_length_mm": {
+   "min": 1.9,
+   "typ": 2.0,
+   "max": 2.1,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 B. Structure & Dimension table"
+  },
+  "body_width_mm": {
+   "min": 1.15,
+   "typ": 1.25,
+   "max": 1.35,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 B. Structure & Dimension table"
+  },
+  "body_thickness_mm": {
+   "min": 1.15,
+   "typ": 1.25,
+   "max": 1.35,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 B. Structure & Dimension table"
+  },
+  "band_width_mm": {
+   "min": 0.2,
+   "typ": 0.5,
+   "max": 0.7,
+   "cond": "termination band width BW",
+   "src": "spec",
+   "loc": "p. 1 B. Structure & Dimension table \"BW\""
+  }
+ },
+ "curves": {
+  "capacitance_vs_dc_bias": {
+   "x": "dc_bias_V",
+   "y": "capacitance_change_pct",
+   "points": [[0.0, 0.0], [0.2, 0.3009], [0.4, 0.6058], [0.6, 0.9087], [0.8, 1.204], [1.0, 1.485], [1.2, 1.766], [1.4, 2.051], [1.6, 2.32], [1.8, 2.551], [2.0, 2.722], [2.2, 2.829], [2.4, 2.887], [2.6, 2.901], [2.8, 2.881], [3.0, 2.834], [3.2, 2.757], [3.4, 2.647], [3.6, 2.505], [3.8, 2.333], [4.0, 2.134], [4.195, 1.901], [4.386, 1.633], [4.578, 1.339], [4.781, 1.029], [5.0, 0.7097], [5.234, 0.405], [5.479, 0.1086], [5.737, -0.213], [6.01, -0.5935], [6.3, -1.066], [6.61, -1.635], [6.937, -2.278], [7.279, -2.988], [7.634, -3.762], [8.0, -4.592], [8.317, -5.304], [8.586, -5.9], [8.898, -6.645], [9.339, -7.803], [10.0, -9.638], [10.9, -12.28], [11.97, -15.54], [13.19, -19.25], [14.54, -23.2], [16.0, -27.2], [17.59, -31.44], [19.34, -36.04], [21.18, -40.73], [23.09, -45.24], [25.0, -49.31], [27.02, -53.0], [29.17, -56.48], [31.31, -59.67], [33.3, -62.46], [35.0, -64.78], [36.24, -66.39], [37.12, -67.38], [39.32, -69.14], [40.8, -70.33], [42.63, -71.74], [44.69, -73.25], [46.84, -74.82], [48.98, -76.38], [50.0, -77.13]],
+   "cond": "25 C, LCR meter 1 kHz, 1 Vrms (chart attributes dsDcFre 1000, dsDcSign 1); change relative to 0 V",
+   "src": "page",
+   "loc": "DC Bias chart data, every 2nd vendor point",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_dc_bias_smallsignal_model": {
+   "x": "dc_bias_V",
+   "y": "capacitance_uF",
+   "points": [[0, 0.4952], [3.3, 0.4895], [5, 0.4812], [9, 0.45], [12, 0.4193], [16, 0.3737], [24, 0.2851], [36, 0.19]],
+   "cond": "25 C, small signal, C_eff at 120 Hz of the static Precise netlist for each DC bias",
+   "src": "spice_dc0V",
+   "loc": "one netlist per bias (sources spice_dc0V ... spice_dc36V), numpy nodal analysis",
+   "method": "model"
+  },
+  "capacitance_vs_temperature": {
+   "x": "temperature_C",
+   "y": "capacitance_change_pct",
+   "points": [[-55.0, -10.43], [-51.98, -10.18], [-48.92, -9.942], [-45.84, -9.707], [-42.76, -9.474], [-39.69, -9.238], [-36.64, -8.995], [-33.63, -8.743], [-30.68, -8.476], [-27.8, -8.191], [-25.0, -7.884], [-22.3, -7.553], [-19.68, -7.202], [-17.13, -6.834], [-14.64, -6.452], [-12.19, -6.059], [-9.76, -5.659], [-7.342, -5.255], [-4.92, -4.849], [-2.478, -4.446], [0.0, -4.048], [2.522, -3.648], [5.08, -3.241], [7.658, -2.828], [10.24, -2.412], [12.81, -1.996], [15.36, -1.582], [17.87, -1.173], [20.32, -0.7708], [22.7, -0.3791], [25.0, 0.0], [27.2, 0.3816], [29.32, 0.777], [31.37, 1.177], [33.36, 1.574], [35.31, 1.958], [37.24, 2.322], [39.16, 2.655], [41.08, 2.95], [43.02, 3.198], [45.0, 3.39], [47.0, 3.531], [49.0, 3.632], [51.0, 3.696], [53.0, 3.723], [55.0, 3.716], [57.0, 3.676], [59.0, 3.605], [61.0, 3.505], [63.0, 3.378], [65.0, 3.225], [67.0, 3.041], [69.0, 2.82], [71.0, 2.565], [73.0, 2.28], [75.0, 1.967], [77.0, 1.629], [79.0, 1.27], [81.0, 0.8914], [83.0, 0.497], [85.0, 0.08965], [87.0, -0.3463], [89.0, -0.8227], [91.0, -1.331], [93.0, -1.861], [95.0, -2.406], [97.0, -2.956], [99.0, -3.502], [101.0, -4.036], [103.0, -4.549], [105.0, -5.032], [107.0, -5.487], [109.0, -5.927], [111.0, -6.354], [113.0, -6.77], [115.0, -7.178], [117.0, -7.582], [119.0, -7.983], [121.0, -8.386], [123.0, -8.793], [125.0, -9.206]],
+   "cond": "0 V DC, LCR meter 1 kHz, 1 Vrms; change relative to 25 C",
+   "src": "page",
+   "loc": "TCC chart data (all vendor points)",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_temperature_dc25V": {
+   "x": "temperature_C",
+   "y": "capacitance_change_pct",
+   "points": [[-55.0, -55.51], [-51.98, -55.38], [-48.92, -55.25], [-45.84, -55.12], [-42.76, -54.99], [-39.69, -54.87], [-36.64, -54.74], [-33.63, -54.61], [-30.68, -54.47], [-27.8, -54.34], [-25.0, -54.19], [-22.3, -54.05], [-19.68, -53.9], [-17.13, -53.75], [-14.64, -53.59], [-12.19, -53.43], [-9.76, -53.27], [-7.342, -53.11], [-4.92, -52.96], [-2.478, -52.8], [0.0, -52.64], [2.522, -52.49], [5.08, -52.34], [7.658, -52.18], [10.24, -52.03], [12.81, -51.88], [15.36, -51.73], [17.87, -51.58], [20.32, -51.42], [22.7, -51.26], [25.0, -51.09], [27.2, -50.92], [29.32, -50.73], [31.37, -50.53], [33.36, -50.33], [35.31, -50.13], [37.24, -49.93], [39.16, -49.75], [41.08, -49.58], [43.02, -49.43], [45.0, -49.3], [47.0, -49.19], [49.0, -49.1], [51.0, -49.02], [53.0, -48.95], [55.0, -48.89], [57.0, -48.85], [59.0, -48.83], [61.0, -48.81], [63.0, -48.82], [65.0, -48.84], [67.0, -48.87], [69.0, -48.93], [71.0, -49.0], [73.0, -49.09], [75.0, -49.19], [77.0, -49.31], [79.0, -49.43], [81.0, -49.56], [83.0, -49.71], [85.0, -49.85], [87.0, -50.02], [89.0, -50.19], [91.0, -50.39], [93.0, -50.59], [95.0, -50.8], [97.0, -51.02], [99.0, -51.23], [101.0, -51.45], [103.0, -51.66], [105.0, -51.86], [107.0, -52.06], [109.0, -52.25], [111.0, -52.45], [113.0, -52.64], [115.0, -52.84], [117.0, -53.03], [119.0, -53.22], [121.0, -53.42], [123.0, -53.61], [125.0, -53.8]],
+   "cond": "25 V DC (50 % of rated), LCR meter 1 kHz, 1 Vrms; change relative to 0 V at 25 C",
+   "src": "page",
+   "loc": "Bias TCC chart data (all vendor points)",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_ac_voltage": {
+   "x": "ac_rms_V",
+   "y": "capacitance_change_pct",
+   "points": [[0.01, -6.639], [0.01112, -7.089], [0.01236, -7.292], [0.01374, -7.407], [0.01528, -7.496], [0.01699, -7.563], [0.01888, -7.616], [0.021, -7.658], [0.02334, -7.694], [0.02595, -7.715], [0.02885, -7.734], [0.03208, -7.746], [0.03567, -7.75], [0.03965, -7.748], [0.04408, -7.746], [0.0506, -7.728], [0.05625, -7.708], [0.06254, -7.674], [0.06953, -7.639], [0.0773, -7.588], [0.08595, -7.532], [0.09555, -7.463], [0.1062, -7.387], [0.1181, -7.296], [0.1313, -7.187], [0.1507, -7.022], [0.1675, -6.879], [0.1863, -6.723], [0.2071, -6.514], [0.2303, -6.318], [0.256, -6.106], [0.2846, -5.852], [0.3164, -5.594], [0.3518, -5.285], [0.3911, -4.942], [0.4441, -4.558], [0.4938, -4.169], [0.549, -3.721], [0.6104, -3.252], [0.6786, -2.725], [0.7545, -2.133], [0.8388, -1.51], [0.9326, -0.8711], [1.037, -0.1538], [1.165, 0.7335], [1.295, 1.596], [1.44, 2.554], [1.601, 3.544], [1.78, 4.513], [1.98, 5.474], [2.0, 5.57]],
+   "cond": "0 V DC, 25 C, LCR meter 1 kHz; change relative to the catalogue level (the vendor data cross 0 % at 1.06 Vrms; specsheet level 1.0 +-0.2 Vrms)",
+   "src": "page",
+   "loc": "AC Voltage chart data, every 10th vendor point",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_400kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [[1.3, 5.0], [1.37, 5.55], [1.45, 6.19], [1.53, 6.9], [1.6, 7.68], [1.68, 8.5], [1.75, 9.35], [1.81, 10.2], [1.87, 11.0], [1.93, 11.7], [1.99, 12.5], [2.04, 13.2], [2.1, 14.0], [2.15, 14.7], [2.2, 15.5], [2.25, 16.3], [2.3, 17.0], [2.35, 17.7], [2.39, 18.4], [2.44, 19.2], [2.49, 20.0]],
+   "cond": "400 kHz ripple, RMS current, 25 C; DC bias and board not stated",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 400 kHz, every 3rd vendor point",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_800kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [[1.57, 4.8], [1.66, 5.36], [1.76, 6.0], [1.85, 6.73], [1.95, 7.52], [2.04, 8.37], [2.12, 9.23], [2.21, 10.1], [2.29, 10.9], [2.36, 11.7], [2.43, 12.4], [2.5, 13.1], [2.57, 13.9], [2.64, 14.6], [2.7, 15.4], [2.76, 16.1], [2.83, 16.9], [2.89, 17.6], [2.95, 18.3], [3.01, 19.0], [3.07, 19.8]],
+   "cond": "800 kHz ripple, RMS current, 25 C; DC bias and board not stated",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 800 kHz, every 3rd vendor point",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_1000kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [[1.64, 5.0], [1.74, 5.54], [1.84, 6.17], [1.95, 6.86], [2.05, 7.63], [2.14, 8.43], [2.23, 9.26], [2.32, 10.1], [2.4, 10.9], [2.48, 11.6], [2.55, 12.4], [2.62, 13.1], [2.69, 13.9], [2.76, 14.6], [2.83, 15.4], [2.89, 16.2], [2.96, 16.9], [3.02, 17.6], [3.09, 18.4], [3.15, 19.2], [3.22, 20.0]],
+   "cond": "1000 kHz ripple, RMS current, 25 C; DC bias and board not stated",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 1000 kHz, every 3rd vendor point",
+   "method": "vendor-data"
+  },
+  "esr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[1000.0, 5416.0], [1334.0, 4173.0], [1778.0, 3197.0], [2371.0, 2385.0], [3162.0, 1726.0], [4217.0, 1228.0], [5623.0, 878.6], [7499.0, 643.3], [10000.0, 483.7], [13340.0, 368.4], [17780.0, 279.6], [23710.0, 209.5], [31620.0, 156.4], [42170.0, 118.5], [56230.0, 92.45], [74990.0, 74.08], [100000.0, 60.01], [133400.0, 48.15], [177800.0, 38.03], [237100.0, 30.04], [316200.0, 24.46], [378000.0, 21.96], [387000.0, 21.67], [400000.0, 21.28], [421700.0, 20.67], [439000.0, 20.22], [462000.0, 19.68], [473000.0, 19.43], [487000.0, 19.13], [500000.0, 18.86], [562300.0, 17.73], [600000.0, 17.14], [704000.0, 15.81], [716000.0, 15.68], [737000.0, 15.46], [749900.0, 15.33], [1000000.0, 13.55], [1050000.0, 13.32], [1070000.0, 13.23], [1100000.0, 13.12], [1250000.0, 12.7], [1270000.0, 12.67], [1334000.0, 12.57], [1470000.0, 12.34], [1490000.0, 12.29], [1520000.0, 12.21], [1560000.0, 12.09], [1620000.0, 11.92], [1778000.0, 11.57], [2180000.0, 11.13], [2280000.0, 11.06], [2371000.0, 11.0], [2510000.0, 10.91], [2540000.0, 10.9], [2720000.0, 10.8], [2850000.0, 10.74], [3020000.0, 10.66], [3070000.0, 10.64], [3162000.0, 10.6], [4217000.0, 10.31], [4650000.0, 10.28], [4700000.0, 10.27], [4760000.0, 10.27], [4840000.0, 10.28], [4930000.0, 10.28], [5010000.0, 10.28], [5623000.0, 10.36], [7000000.0, 10.67], [7499000.0, 10.78], [7590000.0, 10.8], [9170000.0, 11.34], [9720000.0, 11.65], [10000000.0, 11.84], [10300000.0, 12.06], [10500000.0, 12.21], [11000000.0, 12.66], [11400000.0, 13.07], [12100000.0, 13.89], [13340000.0, 15.77], [14000000.0, 17.05], [17780000.0, 30.2], [19800000.0, 36.46], [20000000.0, 36.59], [20300000.0, 36.66], [20700000.0, 36.55], [21100000.0, 36.32], [21500000.0, 36.05], [21900000.0, 35.82], [22300000.0, 35.65], [22800000.0, 35.58], [23200000.0, 35.63], [23710000.0, 35.82], [24000000.0, 35.99], [24700000.0, 36.55], [26200000.0, 38.24], [27100000.0, 39.38], [29700000.0, 42.39], [31400000.0, 43.69], [32000000.0, 43.99], [33100000.0, 44.36], [34100000.0, 44.51], [34700000.0, 44.53], [35100000.0, 44.52], [35500000.0, 44.5], [35900000.0, 44.46], [36900000.0, 44.31], [39800000.0, 43.78], [40700000.0, 43.63], [42170000.0, 43.44], [44700000.0, 43.29], [45200000.0, 43.29], [46000000.0, 43.3], [50100000.0, 43.66], [51600000.0, 43.88], [56230000.0, 44.8], [66100000.0, 47.19], [74990000.0, 49.35], [100000000.0, 54.33], [133400000.0, 59.32], [177800000.0, 65.47], [237100000.0, 74.84], [316200000.0, 89.32], [421700000.0, 109.8], [562300000.0, 136.6], [749900000.0, 172.9], [1000000000.0, 227.9]],
+   "cond": "0 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc0V",
+   "loc": "Re Z(f) of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; checked against the product-page |Z| and R curves (Precise model, 0 V, 25 C), 1 kHz-1 GHz: max deviation |Z| 0.052 % (at 10.5 MHz), ESR 0.12 % (at 3.36 MHz)"
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [[1000.0, 328900.0], [1334.0, 247300.0], [1778.0, 186200.0], [2371.0, 140100.0], [3162.0, 105400.0], [4217.0, 79290.0], [5623.0, 59610.0], [7499.0, 44800.0], [10000.0, 33670.0], [13340.0, 25300.0], [17780.0, 19040.0], [23710.0, 14310.0], [31620.0, 10760.0], [42170.0, 8086.0], [56230.0, 6077.0], [74990.0, 4567.0], [100000.0, 3434.0], [133400.0, 2583.0], [177800.0, 1944.0], [237100.0, 1461.0], [316200.0, 1098.0], [378000.0, 919.6], [387000.0, 898.4], [400000.0, 869.4], [421700.0, 824.9], [439000.0, 792.6], [462000.0, 753.4], [473000.0, 736.0], [487000.0, 715.0], [500000.0, 696.5], [562300.0, 619.7], [600000.0, 581.0], [704000.0, 495.3], [716000.0, 487.0], [737000.0, 473.2], [749900.0, 465.0], [1000000.0, 348.2], [1050000.0, 331.5], [1070000.0, 325.2], [1100000.0, 316.2], [1250000.0, 277.6], [1270000.0, 273.2], [1334000.0, 259.8], [1470000.0, 235.4], [1490000.0, 232.2], [1520000.0, 227.5], [1560000.0, 221.5], [1620000.0, 213.0], [1778000.0, 193.3], [2180000.0, 155.8], [2280000.0, 148.4], [2371000.0, 142.2], [2510000.0, 133.6], [2540000.0, 131.9], [2720000.0, 122.2], [2850000.0, 116.0], [3020000.0, 108.6], [3070000.0, 106.5], [3162000.0, 102.9], [4217000.0, 72.0], [4650000.0, 62.92], [4700000.0, 61.97], [4760000.0, 60.84], [4840000.0, 59.38], [4930000.0, 57.78], [5010000.0, 56.4], [5623000.0, 46.96], [7000000.0, 30.95], [7499000.0, 26.38], [7590000.0, 25.6], [9170000.0, 14.96], [9720000.0, 12.93], [10000000.0, 12.36], [10300000.0, 12.14], [10500000.0, 12.21], [11000000.0, 13.09], [11400000.0, 14.36], [12100000.0, 17.34], [13340000.0, 23.78], [14000000.0, 27.49], [17780000.0, 48.47], [19800000.0, 52.49], [20000000.0, 52.48], [20300000.0, 52.44], [20700000.0, 52.38], [21100000.0, 52.41], [21500000.0, 52.58], [21900000.0, 52.92], [22300000.0, 53.42], [22800000.0, 54.25], [23200000.0, 55.03], [23710000.0, 56.15], [24000000.0, 56.83], [24700000.0, 58.53], [26200000.0, 62.15], [27100000.0, 64.15], [29700000.0, 68.73], [31400000.0, 70.8], [32000000.0, 71.4], [33100000.0, 72.4], [34100000.0, 73.24], [34700000.0, 73.73], [35100000.0, 74.06], [35500000.0, 74.4], [35900000.0, 74.75], [36900000.0, 75.65], [39800000.0, 78.72], [40700000.0, 79.81], [42170000.0, 81.73], [44700000.0, 85.34], [45200000.0, 86.09], [46000000.0, 87.31], [50100000.0, 93.79], [51600000.0, 96.21], [56230000.0, 103.7], [66100000.0, 119.3], [74990000.0, 132.9], [100000000.0, 169.5], [133400000.0, 217.6], [177800000.0, 282.1], [237100000.0, 368.5], [316200000.0, 482.1], [421700000.0, 629.7], [562300000.0, 822.5], [749900000.0, 1079.0], [1000000000.0, 1427.0]],
+   "cond": "0 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc0V",
+   "loc": "|Z(f)| of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; checked against the product-page |Z| and R curves (Precise model, 0 V, 25 C), 1 kHz-1 GHz: max deviation |Z| 0.052 % (at 10.5 MHz), ESR 0.12 % (at 3.36 MHz)"
+  },
+  "esr_vs_frequency_dc3p3V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[1000.0, 5619.0], [1334.0, 4338.0], [1778.0, 3339.0], [2371.0, 2506.0], [3162.0, 1822.0], [4217.0, 1296.0], [5623.0, 923.4], [7499.0, 672.0], [10000.0, 503.1], [13340.0, 383.3], [17780.0, 291.9], [23710.0, 219.4], [31620.0, 163.6], [42170.0, 123.1], [56230.0, 95.13], [74990.0, 75.85], [100000.0, 61.58], [133400.0, 49.77], [177800.0, 39.41], [237100.0, 30.75], [316200.0, 24.79], [378000.0, 22.58], [387000.0, 22.34], [400000.0, 22.02], [421700.0, 21.51], [439000.0, 21.11], [462000.0, 20.58], [473000.0, 20.33], [487000.0, 20.01], [500000.0, 19.71], [562300.0, 18.38], [600000.0, 17.72], [704000.0, 16.48], [716000.0, 16.38], [737000.0, 16.23], [749900.0, 16.14], [1000000.0, 15.1], [1050000.0, 14.92], [1070000.0, 14.85], [1100000.0, 14.74], [1250000.0, 14.39], [1270000.0, 14.4], [1334000.0, 14.61], [1470000.0, 15.9], [1490000.0, 15.8], [1520000.0, 15.39], [1560000.0, 14.64], [1620000.0, 13.69], [1778000.0, 12.47], [2180000.0, 11.55], [2280000.0, 11.44], [2371000.0, 11.35], [2510000.0, 11.24], [2540000.0, 11.22], [2720000.0, 11.09], [2850000.0, 11.01], [3020000.0, 10.93], [3070000.0, 10.9], [3162000.0, 10.86], [4217000.0, 10.56], [4650000.0, 10.53], [4700000.0, 10.53], [4760000.0, 10.53], [4840000.0, 10.53], [4930000.0, 10.54], [5010000.0, 10.55], [5623000.0, 10.65], [7000000.0, 10.97], [7499000.0, 11.07], [7590000.0, 11.09], [9170000.0, 11.54], [9720000.0, 11.82], [10000000.0, 11.98], [10300000.0, 12.19], [10500000.0, 12.33], [11000000.0, 12.75], [11400000.0, 13.13], [12100000.0, 13.91], [13340000.0, 15.69], [14000000.0, 16.89], [17780000.0, 29.61], [19800000.0, 36.9], [20000000.0, 37.14], [20300000.0, 37.33], [20700000.0, 37.31], [21100000.0, 37.1], [21500000.0, 36.79], [21900000.0, 36.48], [22300000.0, 36.23], [22800000.0, 36.03], [23200000.0, 35.98], [23710000.0, 36.06], [24000000.0, 36.17], [24700000.0, 36.6], [26200000.0, 38.05], [27100000.0, 39.1], [29700000.0, 41.99], [31400000.0, 43.36], [32000000.0, 43.71], [33100000.0, 44.18], [34100000.0, 44.44], [34700000.0, 44.53], [35100000.0, 44.56], [35500000.0, 44.58], [35900000.0, 44.59], [36900000.0, 44.55], [39800000.0, 44.25], [40700000.0, 44.15], [42170000.0, 44.02], [44700000.0, 43.93], [45200000.0, 43.94], [46000000.0, 43.96], [50100000.0, 44.34], [51600000.0, 44.56], [56230000.0, 45.47], [66100000.0, 47.8], [74990000.0, 49.84], [100000000.0, 54.29], [133400000.0, 58.57], [177800000.0, 64.53], [237100000.0, 74.58], [316200000.0, 89.89], [421700000.0, 110.2], [562300000.0, 135.8], [749900000.0, 170.6], [1000000000.0, 224.7]],
+   "cond": "3.3 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc3p3V",
+   "loc": "Re Z(f) of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "impedance_vs_frequency_dc3p3V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [[1000.0, 332900.0], [1334.0, 250300.0], [1778.0, 188500.0], [2371.0, 141900.0], [3162.0, 106800.0], [4217.0, 80310.0], [5623.0, 60390.0], [7499.0, 45390.0], [10000.0, 34110.0], [13340.0, 25640.0], [17780.0, 19290.0], [23710.0, 14510.0], [31620.0, 10910.0], [42170.0, 8196.0], [56230.0, 6160.0], [74990.0, 4629.0], [100000.0, 3481.0], [133400.0, 2618.0], [177800.0, 1971.0], [237100.0, 1482.0], [316200.0, 1113.0], [378000.0, 931.7], [387000.0, 910.1], [400000.0, 880.7], [421700.0, 835.7], [439000.0, 803.0], [462000.0, 763.4], [473000.0, 745.8], [487000.0, 724.5], [500000.0, 705.8], [562300.0, 628.0], [600000.0, 588.6], [704000.0, 501.5], [716000.0, 493.0], [737000.0, 478.9], [749900.0, 470.6], [1000000.0, 352.5], [1050000.0, 335.6], [1070000.0, 329.3], [1100000.0, 320.2], [1250000.0, 281.1], [1270000.0, 276.6], [1334000.0, 262.9], [1470000.0, 239.4], [1490000.0, 236.6], [1520000.0, 232.4], [1560000.0, 226.8], [1620000.0, 218.2], [1778000.0, 197.7], [2180000.0, 159.0], [2280000.0, 151.5], [2371000.0, 145.2], [2510000.0, 136.4], [2540000.0, 134.6], [2720000.0, 124.7], [2850000.0, 118.4], [3020000.0, 110.8], [3070000.0, 108.7], [3162000.0, 105.0], [4217000.0, 73.56], [4650000.0, 64.35], [4700000.0, 63.38], [4760000.0, 62.24], [4840000.0, 60.76], [4930000.0, 59.14], [5010000.0, 57.74], [5623000.0, 48.18], [7000000.0, 32.06], [7499000.0, 27.45], [7590000.0, 26.67], [9170000.0, 15.77], [9720000.0, 13.52], [10000000.0, 12.81], [10300000.0, 12.42], [10500000.0, 12.37], [11000000.0, 12.97], [11400000.0, 14.06], [12100000.0, 16.83], [13340000.0, 23.09], [14000000.0, 26.74], [17780000.0, 48.11], [19800000.0, 53.08], [20000000.0, 53.09], [20300000.0, 53.04], [20700000.0, 52.89], [21100000.0, 52.78], [21500000.0, 52.8], [21900000.0, 52.97], [22300000.0, 53.32], [22800000.0, 53.99], [23200000.0, 54.67], [23710000.0, 55.69], [24000000.0, 56.32], [24700000.0, 57.94], [26200000.0, 61.5], [27100000.0, 63.52], [29700000.0, 68.3], [31400000.0, 70.59], [32000000.0, 71.27], [33100000.0, 72.42], [34100000.0, 73.37], [34700000.0, 73.92], [35100000.0, 74.29], [35500000.0, 74.66], [35900000.0, 75.03], [36900000.0, 75.99], [39800000.0, 79.09], [40700000.0, 80.17], [42170000.0, 82.04], [44700000.0, 85.56], [45200000.0, 86.29], [46000000.0, 87.47], [50100000.0, 93.77], [51600000.0, 96.14], [56230000.0, 103.5], [66100000.0, 118.8], [74990000.0, 132.0], [100000000.0, 168.0], [133400000.0, 216.0], [177800000.0, 281.1], [237100000.0, 367.9], [316200000.0, 480.8], [421700000.0, 626.8], [562300000.0, 818.1], [749900000.0, 1074.0], [1000000000.0, 1422.0]],
+   "cond": "3.3 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc3p3V",
+   "loc": "|Z(f)| of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "esr_vs_frequency_dc5V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[1000.0, 5699.0], [1334.0, 4401.0], [1778.0, 3392.0], [2371.0, 2550.0], [3162.0, 1855.0], [4217.0, 1320.0], [5623.0, 939.1], [7499.0, 682.2], [10000.0, 510.2], [13340.0, 388.8], [17780.0, 296.7], [23710.0, 223.5], [31620.0, 166.7], [42170.0, 125.2], [56230.0, 96.47], [74990.0, 76.73], [100000.0, 62.29], [133400.0, 50.45], [177800.0, 40.02], [237100.0, 31.11], [316200.0, 24.79], [378000.0, 22.62], [387000.0, 22.42], [400000.0, 22.15], [421700.0, 21.74], [439000.0, 21.4], [462000.0, 20.91], [473000.0, 20.66], [487000.0, 20.33], [500000.0, 20.01], [562300.0, 18.53], [600000.0, 17.8], [704000.0, 16.69], [716000.0, 16.64], [737000.0, 16.56], [749900.0, 16.52], [1000000.0, 16.31], [1050000.0, 16.17], [1070000.0, 16.11], [1100000.0, 16.0], [1250000.0, 15.57], [1270000.0, 15.58], [1334000.0, 15.9], [1470000.0, 18.83], [1490000.0, 18.9], [1520000.0, 18.35], [1560000.0, 16.96], [1620000.0, 15.1], [1778000.0, 12.97], [2180000.0, 11.7], [2280000.0, 11.58], [2371000.0, 11.48], [2510000.0, 11.35], [2540000.0, 11.33], [2720000.0, 11.2], [2850000.0, 11.11], [3020000.0, 11.02], [3070000.0, 11.0], [3162000.0, 10.96], [4217000.0, 10.62], [4650000.0, 10.58], [4700000.0, 10.58], [4760000.0, 10.58], [4840000.0, 10.58], [4930000.0, 10.58], [5010000.0, 10.59], [5623000.0, 10.71], [7000000.0, 11.05], [7499000.0, 11.13], [7590000.0, 11.15], [9170000.0, 11.52], [9720000.0, 11.76], [10000000.0, 11.91], [10300000.0, 12.1], [10500000.0, 12.23], [11000000.0, 12.62], [11400000.0, 12.98], [12100000.0, 13.72], [13340000.0, 15.42], [14000000.0, 16.57], [17780000.0, 28.92], [19800000.0, 36.97], [20000000.0, 37.3], [20300000.0, 37.6], [20700000.0, 37.68], [21100000.0, 37.51], [21500000.0, 37.2], [21900000.0, 36.86], [22300000.0, 36.55], [22800000.0, 36.29], [23200000.0, 36.2], [23710000.0, 36.24], [24000000.0, 36.33], [24700000.0, 36.74], [26200000.0, 38.23], [27100000.0, 39.34], [29700000.0, 42.43], [31400000.0, 43.88], [32000000.0, 44.24], [33100000.0, 44.72], [34100000.0, 44.96], [34700000.0, 45.03], [35100000.0, 45.06], [35500000.0, 45.06], [35900000.0, 45.05], [36900000.0, 44.97], [39800000.0, 44.56], [40700000.0, 44.44], [42170000.0, 44.28], [44700000.0, 44.17], [45200000.0, 44.17], [46000000.0, 44.2], [50100000.0, 44.61], [51600000.0, 44.85], [56230000.0, 45.81], [66100000.0, 48.22], [74990000.0, 50.26], [100000000.0, 54.48], [133400000.0, 58.48], [177800000.0, 64.49], [237100000.0, 74.89], [316200000.0, 90.4], [421700000.0, 110.4], [562300000.0, 135.5], [749900000.0, 169.8], [1000000000.0, 223.8]],
+   "cond": "5 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc5V",
+   "loc": "Re Z(f) of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "impedance_vs_frequency_dc5V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [[1000.0, 338700.0], [1334.0, 254600.0], [1778.0, 191700.0], [2371.0, 144300.0], [3162.0, 108600.0], [4217.0, 81700.0], [5623.0, 61440.0], [7499.0, 46170.0], [10000.0, 34700.0], [13340.0, 26080.0], [17780.0, 19620.0], [23710.0, 14760.0], [31620.0, 11090.0], [42170.0, 8338.0], [56230.0, 6266.0], [74990.0, 4709.0], [100000.0, 3541.0], [133400.0, 2663.0], [177800.0, 2004.0], [237100.0, 1507.0], [316200.0, 1132.0], [378000.0, 947.3], [387000.0, 925.3], [400000.0, 895.4], [421700.0, 849.6], [439000.0, 816.4], [462000.0, 776.1], [473000.0, 758.3], [487000.0, 736.7], [500000.0, 717.7], [562300.0, 638.5], [600000.0, 598.3], [704000.0, 509.3], [716000.0, 500.7], [737000.0, 486.3], [749900.0, 477.8], [1000000.0, 358.0], [1050000.0, 341.0], [1070000.0, 334.6], [1100000.0, 325.4], [1250000.0, 285.7], [1270000.0, 281.1], [1334000.0, 267.0], [1470000.0, 243.6], [1490000.0, 241.3], [1520000.0, 237.8], [1560000.0, 232.6], [1620000.0, 223.9], [1778000.0, 202.6], [2180000.0, 162.5], [2280000.0, 154.8], [2371000.0, 148.3], [2510000.0, 139.4], [2540000.0, 137.5], [2720000.0, 127.5], [2850000.0, 120.9], [3020000.0, 113.2], [3070000.0, 111.1], [3162000.0, 107.4], [4217000.0, 75.3], [4650000.0, 65.91], [4700000.0, 64.93], [4760000.0, 63.76], [4840000.0, 62.25], [4930000.0, 60.6], [5010000.0, 59.18], [5623000.0, 49.46], [7000000.0, 33.12], [7499000.0, 28.45], [7590000.0, 27.66], [9170000.0, 16.41], [9720000.0, 13.93], [10000000.0, 13.08], [10300000.0, 12.52], [10500000.0, 12.37], [11000000.0, 12.72], [11400000.0, 13.66], [12100000.0, 16.27], [13340000.0, 22.43], [14000000.0, 26.06], [17780000.0, 47.81], [19800000.0, 53.59], [20000000.0, 53.64], [20300000.0, 53.61], [20700000.0, 53.44], [21100000.0, 53.27], [21500000.0, 53.2], [21900000.0, 53.29], [22300000.0, 53.56], [22800000.0, 54.16], [23200000.0, 54.81], [23710000.0, 55.8], [24000000.0, 56.44], [24700000.0, 58.07], [26200000.0, 61.74], [27100000.0, 63.81], [29700000.0, 68.7], [31400000.0, 70.96], [32000000.0, 71.62], [33100000.0, 72.7], [34100000.0, 73.59], [34700000.0, 74.11], [35100000.0, 74.45], [35500000.0, 74.79], [35900000.0, 75.14], [36900000.0, 76.05], [39800000.0, 79.07], [40700000.0, 80.14], [42170000.0, 82.02], [44700000.0, 85.55], [45200000.0, 86.29], [46000000.0, 87.48], [50100000.0, 93.84], [51600000.0, 96.21], [56230000.0, 103.6], [66100000.0, 118.8], [74990000.0, 131.9], [100000000.0, 167.6], [133400000.0, 215.7], [177800000.0, 281.0], [237100000.0, 368.0], [316200000.0, 480.5], [421700000.0, 625.9], [562300000.0, 817.0], [749900000.0, 1073.0], [1000000000.0, 1422.0]],
+   "cond": "5 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc5V",
+   "loc": "|Z(f)| of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "esr_vs_frequency_dc9V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[1000.0, 5919.0], [1334.0, 4569.0], [1778.0, 3525.0], [2371.0, 2656.0], [3162.0, 1936.0], [4217.0, 1377.0], [5623.0, 977.8], [7499.0, 708.1], [10000.0, 528.5], [13340.0, 403.2], [17780.0, 309.0], [23710.0, 233.8], [31620.0, 174.8], [42170.0, 131.0], [56230.0, 100.5], [74990.0, 79.55], [100000.0, 64.44], [133400.0, 52.28], [177800.0, 41.59], [237100.0, 32.22], [316200.0, 25.19], [378000.0, 22.83], [387000.0, 22.67], [400000.0, 22.5], [421700.0, 22.3], [439000.0, 22.16], [462000.0, 21.87], [473000.0, 21.67], [487000.0, 21.33], [500000.0, 20.96], [562300.0, 18.89], [600000.0, 17.88], [704000.0, 16.79], [716000.0, 16.8], [737000.0, 16.87], [749900.0, 16.94], [1000000.0, 19.88], [1050000.0, 20.02], [1070000.0, 20.0], [1100000.0, 19.89], [1250000.0, 19.06], [1270000.0, 19.07], [1334000.0, 19.7], [1470000.0, 26.34], [1490000.0, 27.25], [1520000.0, 27.41], [1560000.0, 25.35], [1620000.0, 20.82], [1778000.0, 14.68], [2180000.0, 12.07], [2280000.0, 11.97], [2371000.0, 11.86], [2510000.0, 11.7], [2540000.0, 11.67], [2720000.0, 11.55], [2850000.0, 11.49], [3020000.0, 11.42], [3070000.0, 11.4], [3162000.0, 11.36], [4217000.0, 10.79], [4650000.0, 10.67], [4700000.0, 10.67], [4760000.0, 10.66], [4840000.0, 10.66], [4930000.0, 10.66], [5010000.0, 10.67], [5623000.0, 10.81], [7000000.0, 11.25], [7499000.0, 11.32], [7590000.0, 11.33], [9170000.0, 11.51], [9720000.0, 11.68], [10000000.0, 11.79], [10300000.0, 11.94], [10500000.0, 12.05], [11000000.0, 12.36], [11400000.0, 12.67], [12100000.0, 13.3], [13340000.0, 14.77], [14000000.0, 15.76], [17780000.0, 26.59], [19800000.0, 36.4], [20000000.0, 37.13], [20300000.0, 38.01], [20700000.0, 38.76], [21100000.0, 39.04], [21500000.0, 38.95], [21900000.0, 38.65], [22300000.0, 38.24], [22800000.0, 37.77], [23200000.0, 37.48], [23710000.0, 37.29], [24000000.0, 37.27], [24700000.0, 37.49], [26200000.0, 38.94], [27100000.0, 40.19], [29700000.0, 43.96], [31400000.0, 45.72], [32000000.0, 46.13], [33100000.0, 46.6], [34100000.0, 46.75], [34700000.0, 46.74], [35100000.0, 46.69], [35500000.0, 46.63], [35900000.0, 46.54], [36900000.0, 46.27], [39800000.0, 45.4], [40700000.0, 45.18], [42170000.0, 44.91], [44700000.0, 44.74], [45200000.0, 44.74], [46000000.0, 44.78], [50100000.0, 45.31], [51600000.0, 45.62], [56230000.0, 46.78], [66100000.0, 49.44], [74990000.0, 51.5], [100000000.0, 55.29], [133400000.0, 58.86], [177800000.0, 65.08], [237100000.0, 75.99], [316200000.0, 91.51], [421700000.0, 110.8], [562300000.0, 134.8], [749900000.0, 168.6], [1000000000.0, 223.1]],
+   "cond": "9 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc9V",
+   "loc": "Re Z(f) of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "impedance_vs_frequency_dc9V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [[1000.0, 361800.0], [1334.0, 272000.0], [1778.0, 204800.0], [2371.0, 154100.0], [3162.0, 116000.0], [4217.0, 87250.0], [5623.0, 65610.0], [7499.0, 49300.0], [10000.0, 37050.0], [13340.0, 27840.0], [17780.0, 20940.0], [23710.0, 15750.0], [31620.0, 11840.0], [42170.0, 8900.0], [56230.0, 6689.0], [74990.0, 5026.0], [100000.0, 3779.0], [133400.0, 2841.0], [177800.0, 2139.0], [237100.0, 1608.0], [316200.0, 1207.0], [378000.0, 1010.0], [387000.0, 986.3], [400000.0, 954.3], [421700.0, 905.3], [439000.0, 869.9], [462000.0, 827.0], [473000.0, 808.1], [487000.0, 785.1], [500000.0, 765.0], [562300.0, 680.6], [600000.0, 637.4], [704000.0, 541.3], [716000.0, 532.0], [737000.0, 516.4], [749900.0, 507.3], [1000000.0, 379.7], [1050000.0, 362.1], [1070000.0, 355.5], [1100000.0, 346.1], [1250000.0, 304.1], [1270000.0, 299.1], [1334000.0, 283.6], [1470000.0, 259.1], [1490000.0, 257.4], [1520000.0, 255.5], [1560000.0, 252.4], [1620000.0, 244.8], [1778000.0, 220.8], [2180000.0, 175.7], [2280000.0, 167.3], [2371000.0, 160.2], [2510000.0, 150.5], [2540000.0, 148.5], [2720000.0, 137.6], [2850000.0, 130.6], [3020000.0, 122.4], [3070000.0, 120.1], [3162000.0, 116.1], [4217000.0, 81.93], [4650000.0, 71.86], [4700000.0, 70.8], [4760000.0, 69.55], [4840000.0, 67.93], [4930000.0, 66.16], [5010000.0, 64.64], [5623000.0, 54.24], [7000000.0, 36.98], [7499000.0, 32.06], [7590000.0, 31.22], [9170000.0, 18.88], [9720000.0, 15.77], [10000000.0, 14.51], [10300000.0, 13.46], [10500000.0, 12.95], [11000000.0, 12.42], [11400000.0, 12.76], [12100000.0, 14.66], [13340000.0, 20.3], [14000000.0, 23.83], [17780000.0, 46.21], [19800000.0, 54.98], [20000000.0, 55.31], [20300000.0, 55.61], [20700000.0, 55.68], [21100000.0, 55.49], [21500000.0, 55.21], [21900000.0, 54.98], [22300000.0, 54.91], [22800000.0, 55.11], [23200000.0, 55.52], [23710000.0, 56.31], [24000000.0, 56.87], [24700000.0, 58.45], [26200000.0, 62.35], [27100000.0, 64.65], [29700000.0, 69.96], [31400000.0, 72.13], [32000000.0, 72.69], [33100000.0, 73.53], [34100000.0, 74.17], [34700000.0, 74.54], [35100000.0, 74.78], [35500000.0, 75.04], [35900000.0, 75.3], [36900000.0, 76.02], [39800000.0, 78.78], [40700000.0, 79.84], [42170000.0, 81.76], [44700000.0, 85.43], [45200000.0, 86.2], [46000000.0, 87.44], [50100000.0, 94.04], [51600000.0, 96.48], [56230000.0, 103.9], [66100000.0, 119.1], [74990000.0, 132.0], [100000000.0, 167.2], [133400000.0, 215.3], [177800000.0, 281.1], [237100000.0, 368.0], [316200000.0, 479.8], [421700000.0, 624.6], [562300000.0, 815.8], [749900000.0, 1073.0], [1000000000.0, 1423.0]],
+   "cond": "9 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc9V",
+   "loc": "|Z(f)| of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "esr_vs_frequency_dc12V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[1000.0, 6165.0], [1334.0, 4754.0], [1778.0, 3670.0], [2371.0, 2770.0], [3162.0, 2023.0], [4217.0, 1440.0], [5623.0, 1021.0], [7499.0, 737.8], [10000.0, 549.4], [13340.0, 419.1], [17780.0, 321.8], [23710.0, 244.2], [31620.0, 182.9], [42170.0, 137.0], [56230.0, 104.8], [74990.0, 82.69], [100000.0, 66.84], [133400.0, 54.23], [177800.0, 43.21], [237100.0, 33.5], [316200.0, 26.06], [378000.0, 23.56], [387000.0, 23.41], [400000.0, 23.27], [421700.0, 23.21], [439000.0, 23.22], [462000.0, 23.13], [473000.0, 22.98], [487000.0, 22.68], [500000.0, 22.29], [562300.0, 19.69], [600000.0, 18.36], [704000.0, 16.9], [716000.0, 16.91], [737000.0, 17.02], [749900.0, 17.13], [1000000.0, 23.45], [1050000.0, 24.1], [1070000.0, 24.16], [1100000.0, 24.05], [1250000.0, 22.41], [1270000.0, 22.41], [1334000.0, 23.35], [1470000.0, 32.12], [1490000.0, 33.43], [1520000.0, 34.28], [1560000.0, 32.8], [1620000.0, 27.34], [1778000.0, 17.25], [2180000.0, 12.69], [2280000.0, 12.66], [2371000.0, 12.51], [2510000.0, 12.24], [2540000.0, 12.21], [2720000.0, 12.14], [2850000.0, 12.15], [3020000.0, 12.13], [3070000.0, 12.11], [3162000.0, 12.06], [4217000.0, 11.01], [4650000.0, 10.79], [4700000.0, 10.78], [4760000.0, 10.77], [4840000.0, 10.76], [4930000.0, 10.75], [5010000.0, 10.76], [5623000.0, 10.91], [7000000.0, 11.41], [7499000.0, 11.48], [7590000.0, 11.49], [9170000.0, 11.62], [9720000.0, 11.75], [10000000.0, 11.85], [10300000.0, 11.97], [10500000.0, 12.06], [11000000.0, 12.33], [11400000.0, 12.6], [12100000.0, 13.15], [13340000.0, 14.45], [14000000.0, 15.32], [17780000.0, 24.55], [19800000.0, 34.48], [20000000.0, 35.53], [20300000.0, 37.0], [20700000.0, 38.68], [21100000.0, 39.91], [21500000.0, 40.62], [21900000.0, 40.86], [22300000.0, 40.72], [22800000.0, 40.25], [23200000.0, 39.79], [23710000.0, 39.28], [24000000.0, 39.07], [24700000.0, 38.84], [26200000.0, 39.66], [27100000.0, 40.78], [29700000.0, 44.84], [31400000.0, 46.96], [32000000.0, 47.46], [33100000.0, 48.04], [34100000.0, 48.21], [34700000.0, 48.18], [35100000.0, 48.11], [35500000.0, 48.01], [35900000.0, 47.89], [36900000.0, 47.51], [39800000.0, 46.33], [40700000.0, 46.04], [42170000.0, 45.69], [44700000.0, 45.45], [45200000.0, 45.46], [46000000.0, 45.49], [50100000.0, 46.09], [51600000.0, 46.43], [56230000.0, 47.7], [66100000.0, 50.52], [74990000.0, 52.61], [100000000.0, 56.18], [133400000.0, 59.53], [177800000.0, 65.82], [237100000.0, 76.85], [316200000.0, 92.18], [421700000.0, 111.0], [562300000.0, 134.6], [749900000.0, 168.2], [1000000000.0, 223.4]],
+   "cond": "12 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc12V",
+   "loc": "Re Z(f) of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "impedance_vs_frequency_dc12V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [[1000.0, 388100.0], [1334.0, 291700.0], [1778.0, 219600.0], [2371.0, 165300.0], [3162.0, 124400.0], [4217.0, 93540.0], [5623.0, 70330.0], [7499.0, 52850.0], [10000.0, 39720.0], [13340.0, 29840.0], [17780.0, 22440.0], [23710.0, 16880.0], [31620.0, 12690.0], [42170.0, 9536.0], [56230.0, 7167.0], [74990.0, 5385.0], [100000.0, 4048.0], [133400.0, 3043.0], [177800.0, 2290.0], [237100.0, 1722.0], [316200.0, 1293.0], [378000.0, 1081.0], [387000.0, 1056.0], [400000.0, 1021.0], [421700.0, 968.7], [439000.0, 930.7], [462000.0, 884.9], [473000.0, 864.6], [487000.0, 840.2], [500000.0, 818.7], [562300.0, 728.5], [600000.0, 682.2], [704000.0, 578.5], [716000.0, 568.4], [737000.0, 551.5], [749900.0, 541.6], [1000000.0, 404.2], [1050000.0, 386.1], [1070000.0, 379.3], [1100000.0, 369.6], [1250000.0, 325.2], [1270000.0, 319.7], [1334000.0, 302.9], [1470000.0, 277.0], [1490000.0, 275.5], [1520000.0, 273.9], [1560000.0, 271.9], [1620000.0, 265.8], [1778000.0, 240.7], [2180000.0, 190.3], [2280000.0, 181.1], [2371000.0, 173.5], [2510000.0, 162.9], [2540000.0, 160.8], [2720000.0, 149.0], [2850000.0, 141.4], [3020000.0, 132.6], [3070000.0, 130.2], [3162000.0, 126.0], [4217000.0, 89.48], [4650000.0, 78.61], [4700000.0, 77.46], [4760000.0, 76.12], [4840000.0, 74.37], [4930000.0, 72.47], [5010000.0, 70.82], [5623000.0, 59.65], [7000000.0, 41.24], [7499000.0, 36.02], [7590000.0, 35.12], [9170000.0, 21.82], [9720000.0, 18.23], [10000000.0, 16.66], [10300000.0, 15.22], [10500000.0, 14.42], [11000000.0, 13.04], [11400000.0, 12.68], [12100000.0, 13.57], [13340000.0, 18.35], [14000000.0, 21.7], [17780000.0, 43.95], [19800000.0, 55.11], [20000000.0, 55.87], [20300000.0, 56.81], [20700000.0, 57.64], [21100000.0, 58.01], [21500000.0, 57.98], [21900000.0, 57.7], [22300000.0, 57.34], [22800000.0, 56.99], [23200000.0, 56.92], [23710000.0, 57.16], [24000000.0, 57.46], [24700000.0, 58.6], [26200000.0, 62.22], [27100000.0, 64.63], [29700000.0, 70.53], [31400000.0, 72.91], [32000000.0, 73.48], [33100000.0, 74.25], [34100000.0, 74.77], [34700000.0, 75.04], [35100000.0, 75.22], [35500000.0, 75.41], [35900000.0, 75.6], [36900000.0, 76.18], [39800000.0, 78.68], [40700000.0, 79.72], [42170000.0, 81.63], [44700000.0, 85.37], [45200000.0, 86.15], [46000000.0, 87.42], [50100000.0, 94.15], [51600000.0, 96.63], [56230000.0, 104.2], [66100000.0, 119.3], [74990000.0, 132.0], [100000000.0, 166.9], [133400000.0, 215.1], [177800000.0, 281.0], [237100000.0, 367.7], [316200000.0, 479.1], [421700000.0, 623.8], [562300000.0, 815.2], [749900000.0, 1073.0], [1000000000.0, 1424.0]],
+   "cond": "12 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc12V",
+   "loc": "|Z(f)| of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "esr_vs_frequency_dc16V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[1000.0, 6643.0], [1334.0, 5110.0], [1778.0, 3948.0], [2371.0, 2992.0], [3162.0, 2196.0], [4217.0, 1567.0], [5623.0, 1110.0], [7499.0, 798.5], [10000.0, 591.8], [13340.0, 450.2], [17780.0, 345.9], [23710.0, 263.3], [31620.0, 197.6], [42170.0, 147.9], [56230.0, 112.7], [74990.0, 88.47], [100000.0, 71.29], [133400.0, 57.84], [177800.0, 46.23], [237100.0, 35.99], [316200.0, 28.09], [378000.0, 25.52], [387000.0, 25.39], [400000.0, 25.32], [421700.0, 25.41], [439000.0, 25.59], [462000.0, 25.73], [473000.0, 25.68], [487000.0, 25.43], [500000.0, 25.02], [562300.0, 21.75], [600000.0, 19.93], [704000.0, 17.71], [716000.0, 17.68], [737000.0, 17.74], [749900.0, 17.85], [1000000.0, 29.98], [1050000.0, 32.09], [1070000.0, 32.33], [1100000.0, 32.05], [1250000.0, 27.58], [1270000.0, 27.5], [1334000.0, 28.92], [1470000.0, 41.21], [1490000.0, 43.12], [1520000.0, 44.87], [1560000.0, 44.26], [1620000.0, 38.25], [1778000.0, 22.63], [2180000.0, 14.1], [2280000.0, 14.28], [2371000.0, 13.89], [2510000.0, 13.37], [2540000.0, 13.35], [2720000.0, 13.51], [2850000.0, 13.7], [3020000.0, 13.82], [3070000.0, 13.81], [3162000.0, 13.73], [4217000.0, 11.39], [4650000.0, 11.01], [4700000.0, 10.99], [4760000.0, 10.97], [4840000.0, 10.95], [4930000.0, 10.94], [5010000.0, 10.93], [5623000.0, 11.07], [7000000.0, 11.57], [7499000.0, 11.65], [7590000.0, 11.66], [9170000.0, 11.82], [9720000.0, 11.93], [10000000.0, 12.01], [10300000.0, 12.11], [10500000.0, 12.18], [11000000.0, 12.41], [11400000.0, 12.63], [12100000.0, 13.1], [13340000.0, 14.18], [14000000.0, 14.91], [17780000.0, 22.08], [19800000.0, 30.03], [20000000.0, 31.06], [20300000.0, 32.68], [20700000.0, 34.93], [21100000.0, 37.2], [21500000.0, 39.38], [21900000.0, 41.31], [22300000.0, 42.82], [22800000.0, 44.0], [23200000.0, 44.37], [23710000.0, 44.23], [24000000.0, 43.96], [24700000.0, 43.09], [26200000.0, 41.93], [27100000.0, 42.13], [29700000.0, 45.23], [31400000.0, 47.71], [32000000.0, 48.45], [33100000.0, 49.48], [34100000.0, 50.02], [34700000.0, 50.17], [35100000.0, 50.2], [35500000.0, 50.18], [35900000.0, 50.13], [36900000.0, 49.84], [39800000.0, 48.55], [40700000.0, 48.17], [42170000.0, 47.66], [44700000.0, 47.2], [45200000.0, 47.16], [46000000.0, 47.15], [50100000.0, 47.59], [51600000.0, 47.92], [56230000.0, 49.19], [66100000.0, 52.12], [74990000.0, 54.26], [100000000.0, 57.68], [133400000.0, 60.75], [177800000.0, 66.96], [237100000.0, 77.93], [316200000.0, 92.95], [421700000.0, 111.3], [562300000.0, 134.5], [749900000.0, 168.1], [1000000000.0, 223.9]],
+   "cond": "16 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc16V",
+   "loc": "Re Z(f) of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "impedance_vs_frequency_dc16V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [[1000.0, 435000.0], [1334.0, 327000.0], [1778.0, 246100.0], [2371.0, 185200.0], [3162.0, 139300.0], [4217.0, 104800.0], [5623.0, 78790.0], [7499.0, 59200.0], [10000.0, 44490.0], [13340.0, 33420.0], [17780.0, 25130.0], [23710.0, 18900.0], [31620.0, 14210.0], [42170.0, 10680.0], [56230.0, 8023.0], [74990.0, 6028.0], [100000.0, 4531.0], [133400.0, 3405.0], [177800.0, 2562.0], [237100.0, 1926.0], [316200.0, 1445.0], [378000.0, 1208.0], [387000.0, 1180.0], [400000.0, 1141.0], [421700.0, 1082.0], [439000.0, 1040.0], [462000.0, 988.7], [473000.0, 966.1], [487000.0, 938.9], [500000.0, 915.1], [562300.0, 814.6], [600000.0, 762.7], [704000.0, 645.9], [716000.0, 634.5], [737000.0, 615.4], [749900.0, 604.1], [1000000.0, 447.8], [1050000.0, 429.3], [1070000.0, 422.6], [1100000.0, 412.8], [1250000.0, 363.9], [1270000.0, 357.4], [1334000.0, 337.8], [1470000.0, 309.2], [1490000.0, 307.7], [1520000.0, 306.6], [1560000.0, 305.7], [1620000.0, 301.5], [1778000.0, 275.5], [2180000.0, 216.4], [2280000.0, 205.9], [2371000.0, 197.5], [2510000.0, 185.1], [2540000.0, 182.7], [2720000.0, 169.2], [2850000.0, 160.8], [3020000.0, 151.1], [3070000.0, 148.5], [3162000.0, 143.9], [4217000.0, 103.2], [4650000.0, 90.85], [4700000.0, 89.55], [4760000.0, 88.03], [4840000.0, 86.06], [4930000.0, 83.91], [5010000.0, 82.06], [5623000.0, 69.54], [7000000.0, 48.98], [7499000.0, 43.16], [7590000.0, 42.16], [9170000.0, 27.3], [9720000.0, 23.1], [10000000.0, 21.17], [10300000.0, 19.27], [10500000.0, 18.11], [11000000.0, 15.65], [11400000.0, 14.23], [12100000.0, 13.19], [13340000.0, 15.7], [14000000.0, 18.48], [17780000.0, 39.73], [19800000.0, 52.32], [20000000.0, 53.52], [20300000.0, 55.24], [20700000.0, 57.37], [21100000.0, 59.21], [21500000.0, 60.68], [21900000.0, 61.69], [22300000.0, 62.21], [22800000.0, 62.24], [23200000.0, 61.91], [23710000.0, 61.31], [24000000.0, 60.98], [24700000.0, 60.55], [26200000.0, 61.87], [27100000.0, 63.76], [29700000.0, 70.14], [31400000.0, 73.37], [32000000.0, 74.22], [33100000.0, 75.38], [34100000.0, 76.09], [34700000.0, 76.4], [35100000.0, 76.59], [35500000.0, 76.75], [35900000.0, 76.92], [36900000.0, 77.34], [39800000.0, 79.26], [40700000.0, 80.14], [42170000.0, 81.84], [44700000.0, 85.36], [45200000.0, 86.12], [46000000.0, 87.37], [50100000.0, 94.07], [51600000.0, 96.56], [56230000.0, 104.2], [66100000.0, 119.3], [74990000.0, 132.0], [100000000.0, 166.5], [133400000.0, 214.5], [177800000.0, 280.4], [237100000.0, 366.9], [316200000.0, 478.0], [421700000.0, 622.6], [562300000.0, 814.3], [749900000.0, 1073.0], [1000000000.0, 1424.0]],
+   "cond": "16 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc16V",
+   "loc": "|Z(f)| of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "esr_vs_frequency_dc24V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[1000.0, 8087.0], [1334.0, 6158.0], [1778.0, 4753.0], [2371.0, 3637.0], [3162.0, 2708.0], [4217.0, 1956.0], [5623.0, 1388.0], [7499.0, 990.3], [10000.0, 724.3], [13340.0, 544.7], [17780.0, 416.3], [23710.0, 317.0], [31620.0, 238.2], [42170.0, 177.7], [56230.0, 134.2], [74990.0, 104.2], [100000.0, 83.31], [133400.0, 67.48], [177800.0, 54.23], [237100.0, 42.68], [316200.0, 33.88], [378000.0, 31.4], [387000.0, 31.37], [400000.0, 31.45], [421700.0, 31.9], [439000.0, 32.39], [462000.0, 32.92], [473000.0, 32.99], [487000.0, 32.82], [500000.0, 32.37], [562300.0, 27.84], [600000.0, 25.04], [704000.0, 21.09], [716000.0, 20.96], [737000.0, 20.86], [749900.0, 20.89], [1000000.0, 48.29], [1050000.0, 59.32], [1070000.0, 60.91], [1100000.0, 59.15], [1250000.0, 38.13], [1270000.0, 37.66], [1334000.0, 40.37], [1470000.0, 72.36], [1490000.0, 79.56], [1520000.0, 88.78], [1560000.0, 93.12], [1620000.0, 79.62], [1778000.0, 37.09], [2180000.0, 17.3], [2280000.0, 18.21], [2371000.0, 16.83], [2510000.0, 15.76], [2540000.0, 15.79], [2720000.0, 16.76], [2850000.0, 17.84], [3020000.0, 18.84], [3070000.0, 18.9], [3162000.0, 18.68], [4217000.0, 11.91], [4650000.0, 11.31], [4700000.0, 11.28], [4760000.0, 11.25], [4840000.0, 11.22], [4930000.0, 11.2], [5010000.0, 11.19], [5623000.0, 11.33], [7000000.0, 11.82], [7499000.0, 11.86], [7590000.0, 11.86], [9170000.0, 11.78], [9720000.0, 11.81], [10000000.0, 11.84], [10300000.0, 11.89], [10500000.0, 11.93], [11000000.0, 12.07], [11400000.0, 12.21], [12100000.0, 12.53], [13340000.0, 13.28], [14000000.0, 13.78], [17780000.0, 18.22], [19800000.0, 22.26], [20000000.0, 22.77], [20300000.0, 23.57], [20700000.0, 24.73], [21100000.0, 26.01], [21500000.0, 27.43], [21900000.0, 29.0], [22300000.0, 30.74], [22800000.0, 33.16], [23200000.0, 35.32], [23710000.0, 38.33], [24000000.0, 40.15], [24700000.0, 44.7], [26200000.0, 52.58], [27100000.0, 54.05], [29700000.0, 49.89], [31400000.0, 48.53], [32000000.0, 48.61], [33100000.0, 49.29], [34100000.0, 50.31], [34700000.0, 51.01], [35100000.0, 51.49], [35500000.0, 51.97], [35900000.0, 52.44], [36900000.0, 53.51], [39800000.0, 55.27], [40700000.0, 55.37], [42170000.0, 55.19], [44700000.0, 54.37], [45200000.0, 54.19], [46000000.0, 53.9], [50100000.0, 52.95], [51600000.0, 52.85], [56230000.0, 53.25], [66100000.0, 55.74], [74990000.0, 58.06], [100000000.0, 61.66], [133400000.0, 64.07], [177800000.0, 69.55], [237100000.0, 79.95], [316200000.0, 94.33], [421700000.0, 111.9], [562300000.0, 134.6], [749900000.0, 167.9], [1000000000.0, 223.9]],
+   "cond": "24 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc24V",
+   "loc": "Re Z(f) of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "impedance_vs_frequency_dc24V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [[1000.0, 569300.0], [1334.0, 427800.0], [1778.0, 321800.0], [2371.0, 242100.0], [3162.0, 182100.0], [4217.0, 137000.0], [5623.0, 103000.0], [7499.0, 77380.0], [10000.0, 58140.0], [13340.0, 43670.0], [17780.0, 32830.0], [23710.0, 24680.0], [31620.0, 18550.0], [42170.0, 13940.0], [56230.0, 10470.0], [74990.0, 7868.0], [100000.0, 5911.0], [133400.0, 4440.0], [177800.0, 3339.0], [237100.0, 2509.0], [316200.0, 1881.0], [378000.0, 1572.0], [387000.0, 1535.0], [400000.0, 1485.0], [421700.0, 1408.0], [439000.0, 1352.0], [462000.0, 1286.0], [473000.0, 1256.0], [487000.0, 1221.0], [500000.0, 1190.0], [562300.0, 1060.0], [600000.0, 992.1], [704000.0, 838.8], [716000.0, 823.7], [737000.0, 798.3], [749900.0, 783.3], [1000000.0, 568.4], [1050000.0, 550.9], [1070000.0, 546.6], [1100000.0, 539.9], [1250000.0, 474.2], [1270000.0, 464.2], [1334000.0, 433.6], [1470000.0, 390.6], [1490000.0, 390.8], [1520000.0, 395.5], [1560000.0, 406.3], [1620000.0, 414.7], [1778000.0, 380.4], [2180000.0, 292.6], [2280000.0, 277.9], [2371000.0, 267.1], [2510000.0, 249.3], [2540000.0, 245.8], [2720000.0, 227.2], [2850000.0, 216.1], [3020000.0, 204.4], [3070000.0, 201.4], [3162000.0, 196.1], [4217000.0, 142.5], [4650000.0, 126.0], [4700000.0, 124.3], [4760000.0, 122.3], [4840000.0, 119.7], [4930000.0, 116.9], [5010000.0, 114.5], [5623000.0, 98.2], [7000000.0, 71.83], [7499000.0, 64.44], [7590000.0, 63.17], [9170000.0, 44.24], [9720000.0, 38.71], [10000000.0, 36.07], [10300000.0, 33.37], [10500000.0, 31.65], [11000000.0, 27.58], [11400000.0, 24.6], [12100000.0, 20.03], [13340000.0, 14.69], [14000000.0, 13.88], [17780000.0, 28.78], [19800000.0, 40.62], [20000000.0, 41.84], [20300000.0, 43.69], [20700000.0, 46.19], [21100000.0, 48.73], [21500000.0, 51.3], [21900000.0, 53.89], [22300000.0, 56.5], [22800000.0, 59.75], [23200000.0, 62.32], [23710000.0, 65.45], [24000000.0, 67.13], [24700000.0, 70.65], [26200000.0, 73.94], [27100000.0, 72.84], [29700000.0, 68.81], [31400000.0, 70.69], [32000000.0, 71.89], [33100000.0, 74.36], [34100000.0, 76.62], [34700000.0, 77.9], [35100000.0, 78.7], [35500000.0, 79.46], [35900000.0, 80.17], [36900000.0, 81.71], [39800000.0, 84.53], [40700000.0, 85.09], [42170000.0, 85.94], [44700000.0, 87.69], [45200000.0, 88.13], [46000000.0, 88.88], [50100000.0, 93.89], [51600000.0, 96.07], [56230000.0, 103.3], [66100000.0, 118.8], [74990000.0, 131.7], [100000000.0, 165.5], [133400000.0, 212.5], [177800000.0, 278.0], [237100000.0, 364.2], [316200000.0, 475.1], [421700000.0, 619.5], [562300000.0, 811.4], [749900000.0, 1070.0], [1000000000.0, 1422.0]],
+   "cond": "24 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc24V",
+   "loc": "|Z(f)| of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "esr_vs_frequency_dc36V": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[1000.0, 10780.0], [1334.0, 8063.0], [1778.0, 6136.0], [2371.0, 4684.0], [3162.0, 3519.0], [4217.0, 2571.0], [5623.0, 1837.0], [7499.0, 1307.0], [10000.0, 945.6], [13340.0, 701.8], [17780.0, 530.8], [23710.0, 401.8], [31620.0, 300.9], [42170.0, 223.9], [56230.0, 168.3], [74990.0, 129.8], [100000.0, 103.0], [133400.0, 82.89], [177800.0, 66.38], [237100.0, 52.24], [316200.0, 41.54], [378000.0, 38.7], [387000.0, 38.76], [400000.0, 39.1], [421700.0, 40.34], [439000.0, 41.84], [462000.0, 43.96], [473000.0, 44.69], [487000.0, 45.01], [500000.0, 44.57], [562300.0, 36.74], [600000.0, 32.48], [704000.0, 27.8], [716000.0, 27.73], [737000.0, 27.82], [749900.0, 28.0], [1000000.0, 83.5], [1050000.0, 119.1], [1070000.0, 126.7], [1100000.0, 122.5], [1250000.0, 63.77], [1270000.0, 63.03], [1334000.0, 70.17], [1470000.0, 167.0], [1490000.0, 198.5], [1520000.0, 251.1], [1560000.0, 299.3], [1620000.0, 247.7], [1778000.0, 79.22], [2180000.0, 28.09], [2280000.0, 32.33], [2371000.0, 26.98], [2510000.0, 23.6], [2540000.0, 23.55], [2720000.0, 25.02], [2850000.0, 27.31], [3020000.0, 29.91], [3070000.0, 30.11], [3162000.0, 29.52], [4217000.0, 15.28], [4650000.0, 13.97], [4700000.0, 13.87], [4760000.0, 13.76], [4840000.0, 13.63], [4930000.0, 13.5], [5010000.0, 13.4], [5623000.0, 13.04], [7000000.0, 16.7], [7499000.0, 14.5], [7590000.0, 14.11], [9170000.0, 12.31], [9720000.0, 12.27], [10000000.0, 12.28], [10300000.0, 12.3], [10500000.0, 12.32], [11000000.0, 12.39], [11400000.0, 12.46], [12100000.0, 12.63], [13340000.0, 13.0], [14000000.0, 13.25], [17780000.0, 15.3], [19800000.0, 16.96], [20000000.0, 17.15], [20300000.0, 17.45], [20700000.0, 17.87], [21100000.0, 18.32], [21500000.0, 18.8], [21900000.0, 19.32], [22300000.0, 19.86], [22800000.0, 20.61], [23200000.0, 21.26], [23710000.0, 22.16], [24000000.0, 22.72], [24700000.0, 24.21], [26200000.0, 28.38], [27100000.0, 31.77], [29700000.0, 47.86], [31400000.0, 63.03], [32000000.0, 67.39], [33100000.0, 70.62], [34100000.0, 67.91], [34700000.0, 64.82], [35100000.0, 62.6], [35500000.0, 60.41], [35900000.0, 58.37], [36900000.0, 54.24], [39800000.0, 49.89], [40700000.0, 50.27], [42170000.0, 52.11], [44700000.0, 57.9], [45200000.0, 59.31], [46000000.0, 61.67], [50100000.0, 71.52], [51600000.0, 72.43], [56230000.0, 67.99], [66100000.0, 61.99], [74990000.0, 63.78], [100000000.0, 69.99], [133400000.0, 72.33], [177800000.0, 75.93], [237100000.0, 84.5], [316200000.0, 97.27], [421700000.0, 113.4], [562300000.0, 134.6], [749900000.0, 166.6], [1000000000.0, 221.0]],
+   "cond": "36 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc36V",
+   "loc": "Re Z(f) of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  },
+  "impedance_vs_frequency_dc36V": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [[1000.0, 852500.0], [1334.0, 640400.0], [1778.0, 481600.0], [2371.0, 362000.0], [3162.0, 272200.0], [4217.0, 204600.0], [5623.0, 153800.0], [7499.0, 115600.0], [10000.0, 86830.0], [13340.0, 65200.0], [17780.0, 49010.0], [23710.0, 36820.0], [31620.0, 27670.0], [42170.0, 20780.0], [56230.0, 15610.0], [74990.0, 11720.0], [100000.0, 8803.0], [133400.0, 6610.0], [177800.0, 4967.0], [237100.0, 3728.0], [316200.0, 2792.0], [378000.0, 2330.0], [387000.0, 2275.0], [400000.0, 2199.0], [421700.0, 2084.0], [439000.0, 2001.0], [462000.0, 1901.0], [473000.0, 1858.0], [487000.0, 1806.0], [500000.0, 1760.0], [562300.0, 1566.0], [600000.0, 1464.0], [704000.0, 1232.0], [716000.0, 1209.0], [737000.0, 1171.0], [749900.0, 1148.0], [1000000.0, 807.1], [1050000.0, 788.1], [1070000.0, 790.9], [1100000.0, 794.1], [1250000.0, 684.9], [1270000.0, 666.3], [1334000.0, 607.9], [1470000.0, 517.4], [1490000.0, 524.1], [1520000.0, 558.9], [1560000.0, 641.7], [1620000.0, 721.0], [1778000.0, 635.2], [2180000.0, 464.0], [2280000.0, 439.0], [2371000.0, 424.7], [2510000.0, 394.1], [2540000.0, 388.3], [2720000.0, 357.6], [2850000.0, 339.9], [3020000.0, 322.4], [3070000.0, 318.2], [3162000.0, 311.0], [4217000.0, 228.6], [4650000.0, 203.6], [4700000.0, 201.1], [4760000.0, 198.0], [4840000.0, 194.1], [4930000.0, 189.9], [5010000.0, 186.2], [5623000.0, 161.5], [7000000.0, 123.5], [7499000.0, 114.6], [7590000.0, 112.7], [9170000.0, 83.91], [9720000.0, 75.93], [10000000.0, 72.16], [10300000.0, 68.31], [10500000.0, 65.84], [11000000.0, 60.0], [11400000.0, 55.63], [12100000.0, 48.53], [13340000.0, 37.47], [14000000.0, 32.29], [17780000.0, 15.38], [19800000.0, 20.46], [20000000.0, 21.34], [20300000.0, 22.72], [20700000.0, 24.66], [21100000.0, 26.7], [21500000.0, 28.82], [21900000.0, 31.0], [22300000.0, 33.23], [22800000.0, 36.09], [23200000.0, 38.43], [23710000.0, 41.48], [24000000.0, 43.25], [24700000.0, 47.61], [26200000.0, 57.52], [27100000.0, 63.88], [29700000.0, 83.3], [31400000.0, 92.41], [32000000.0, 93.16], [33100000.0, 90.09], [34100000.0, 84.08], [34700000.0, 80.42], [35100000.0, 78.32], [35500000.0, 76.61], [35900000.0, 75.35], [36900000.0, 74.04], [39800000.0, 80.1], [40700000.0, 83.39], [42170000.0, 89.18], [44700000.0, 98.96], [45200000.0, 100.7], [46000000.0, 103.2], [50100000.0, 109.5], [51600000.0, 108.9], [56230000.0, 105.8], [66100000.0, 116.9], [74990000.0, 131.8], [100000000.0, 167.2], [133400000.0, 211.6], [177800000.0, 275.2], [237100000.0, 361.0], [316200000.0, 472.1], [421700000.0, 617.3], [562300000.0, 810.4], [749900000.0, 1071.0], [1000000000.0, 1425.0]],
+   "cond": "36 V DC, 25 C, small signal, series connection, component only (static Precise netlist)",
+   "src": "spice_dc36V",
+   "loc": "|Z(f)| of the static netlist for this bias, numpy nodal analysis",
+   "method": "model",
+   "uncertainty": "model; the product page shows only the 0 V curve, so this bias is not checked against vendor curves"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN",
+   "note": "Samsung Spice Model Version 5.0, \"Precise\" model, LTspice .mod (R-L-C ladder subcircuit, frequency range 100 Hz-6 GHz stated in the file header; no licence terms in the file). Variant used: Static, one netlist per DC bias at 25 C (0, 3.3, 5, 9, 12, 16, 24, 36 V); the weblib also offers an \"Interactive\" DC-bias/temperature-dependent model, not downloaded. Main capacitor C1 per bias: 0 V 0.5112 uF, 3.3 V 0.5054 uF, 5 V 0.4966 uF, 9 V 0.4638 uF, 12 V 0.4315 uF, 16 V 0.3838 uF, 24 V 0.2917 uF, 36 V 0.1934 uF. ESR, |Z|, ESL, SRF and C_eff are computed from all elements with numpy. Files not committed."
+  },
+  {
+   "kind": "s-parameter",
+   "url": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL21B474KBFNNN",
+   "note": "Touchstone S2P offered by the Samsung weblib (\"S2P & SPICE\" on the product page); not downloaded."
+  }
+ ],
+ "gaps": [],
+ "notes": ["Class II AC-level dependence: the AC Voltage chart gives -6.64 % at 0.01 Vrms relative to the catalogue level (1 kHz +-10 %, 1.0 +-0.2 Vrms). The static 0 V netlist gives C_eff 0.484 uF at 1 kHz, against 0.47 uF x (1 -6.64 %) = 0.4388 uF (ratio 1.103) and the nominal 0.47 uF (ratio 1.030); the netlist value is nearer the catalogue value than the 0.01 Vrms value; Samsung does not state the netlist AC level. Converter ripple of tens of mV is nearer this small-signal condition (engineering judgement, not a vendor statement). Use the *_smallsignal_uF params, the capacitance_vs_dc_bias_smallsignal_model curve and the netlist ESR/|Z| curves for ripple; the catalogue-condition values (capacitance_bias_*_uF, computed from the DC Bias chart assuming the 0 V value equals the nominal) for comparison with other vendors' catalogue curves.", "Catalogue condition is 1 kHz +-10 %, 1.0 +-0.2 Vrms (MLCC Product Manual 2-1-1, p. 12: Class II up to 10 uF at 1 kHz, 1.0 Vrms; above 10 uF at 120 Hz, 0.5 Vrms); the DC Bias, TCC and AC Voltage charts use the same 1 kHz and 1 Vrms. The *_smallsignal_uF params are at 120 Hz like the other Samsung records; capacitance_smallsignal_model_1kHz_uF gives the 0 V value at 1 kHz.", "Netlist DC-bias tracking: small-signal C_eff(V)/C_eff(0 V) - 1 from the netlists against the DC Bias chart change at the catalogue level: 3.3 V -1.15 % / +2.71 %; 5 V -2.83 % / +0.71 %; 9 V -9.13 % / -6.91 %; 12 V -15.3 % / -15.6 %; 16 V -24.5 % / -27.2 %; 24 V -42.4 % / -47.2 %; 36 V -61.6 % / -66.1 %.", "Samsung DC-bias, TCC and Bias-TCC charts are changes in percent, not absolute capacitance; capacitance_vs_dc_bias and capacitance_vs_temperature are therefore in capacitance_change_pct. capacitance_vs_temperature_dc25V is relative to the 0 V, 25 C value, so it includes the DC-bias loss.", "Netlists are the Static Precise models: one small-signal netlist per DC bias at 25 C. They do not model large-signal ripple, temperature (other than 25 C), ageing or the tolerance spread, and describe the component alone: add the land, via and plane inductance of the real board.", "Ripple-current temperature rise: Samsung states neither the DC bias nor the test board for the chart; the 20 K points (ripple_current_20K_*) use the 20 C self-heating limit of the MLCC Product Manual 2-6-2. Samsung gives no ripple-current rating. Where the chart stops below 20 K the last vendor point is given as ripple_current_chart_end_*.", "lands_mm uses the mid values of the Samsung reflow-footprint ranges; the table chooses a row by chip size and chip tolerance (taken here as the length tolerance).", "ESR at 0 V, 25 C (netlist): 21.3 / 18.9 / 17.1 / 13.6 / 11.3 mohm at 0.4 / 0.5 / 0.6 / 1 / 2 MHz; at 500 kHz under bias: 3.3 V 19.7 mohm, 5 V 20 mohm, 9 V 21 mohm, 12 V 22.3 mohm, 16 V 25 mohm, 24 V 32.4 mohm, 36 V 44.6 mohm.", "The netlist ESR curves have local peaks between 1 and 30 MHz (largest local maximum per condition: 0 V: 36.7 mohm at 20.3 MHz; dc3p3V: 37.3 mohm at 20.3 MHz; dc5V: 37.7 mohm at 20.7 MHz; dc9V: 39 mohm at 21.1 MHz; dc12V: 40.9 mohm at 21.9 MHz; dc16V: 44.9 mohm at 1.52 MHz; dc24V: 93.1 mohm at 1.56 MHz; dc36V: 299 mohm at 1.56 MHz). A switching-edge spectrum there sees more than the 500 kHz ESR.", "ESL: the 0 V netlist has its |Z| minimum at 10.3 MHz, so esl_nH is Im(Z)/(2 pi f) at 100 MHz (the esl_100MHz_nH frequency of the other Samsung records). The netlist is not one series L-C: Im(Z)/(2 pi f) is 0.289, 0.264, 0.263, 0.255, 0.244, 0.231 nH at 30 / 50 / 70 / 100 / 200 / 500 MHz, and the series inductance implied with C = capacitance_smallsignal_model_uF, (Im Z + 1/(2 pi f C))/(2 pi f), is 0.345, 0.284, 0.274, 0.261, 0.245, 0.232 nH at the same frequencies. Near the SRF use impedance_vs_frequency rather than a single ESL.", "Effective small-signal capacitance (25 C, netlist C_eff at 120 Hz): 0 V 0.495 uF, 3.3 V 0.489 uF, 5 V 0.481 uF, 9 V 0.45 uF, 12 V 0.419 uF, 16 V 0.374 uF, 24 V 0.285 uF, 36 V 0.19 uF; catalogue condition (from the chart, nominal at 0 V): 3.3 V 0.483 uF, 5 V 0.473 uF, 9 V 0.438 uF, 12 V 0.397 uF, 16 V 0.342 uF, 24 V 0.248 uF, 36 V 0.159 uF.", "X7R: maximum operating temperature 125 C. High-temperature resistance test at 150 % of rated voltage.", "Rating survey (source search, status Mass Production, 0805): 42 Samsung 0.47 uF parts; the highest rating is 100 V (CL21B474JCYVPN X7R, CL21B474KCFVPJ X7R, CL21B474KCQZNW X7R, CL21B474KCYVPN X7R, CL21B474KCYZNW X7R, CL21Y474KCFVPJ X7S ...).", "At 12 / 24 / 36 V this 50 V X7R 0805 part keeps 0.419 / 0.285 / 0.19 uF small-signal (89 / 61 / 40 % of nominal).", "Against CL10B474KA8NNNC (Samsung 470 nF 25 V X7R 0603, record in this library): small-signal C at 5 / 12 / 24 V 0.481 / 0.419 / 0.285 uF here, 0.398 / 0.3 / 0.167 uF there; ESR at 500 kHz, 0 V 18.9 mohm here, 18.6 mohm there."],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C13967",
+   "library": "basic",
+   "count": 572009,
+   "url": "https://jlcpcb.com/partdetail/C13967",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

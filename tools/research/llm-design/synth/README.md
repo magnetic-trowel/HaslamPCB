@@ -68,6 +68,85 @@ Fab limits come from a profile (`src/haslamsynth/fab/<name>.json`, `d.board(fab=
 waived (`circuit.*`, `part.*_vs_library`, `rating.library`, `lib.unused_pads`, `part.library_unavailable`) are printed
 without `-v` and counted as `UNACKNOWLEDGED` on the last line, in `report.md` and in `findings.json` (`status.unacknowledged`).
 
+## Switching stages on a routed host
+
+Before layout, run `python -m haslam.stage.dispatch inputs out/<slug>.kicad_pcb`
+in the HaslamPCB environment. This reads the adjacent intent and reports
+unresolved converter sources and loads without running placement. The same
+request appears in `eval/modules.json` under `model_inputs`. Each entry
+is keyed by cell ID or by `board` for a failed shared current plan. Read
+`unavailable` for missing prerequisites and `unresolved` for rail questions.
+When an input
+or output is ambiguous, use the schematic and intended operating states to
+identify the active connectors, series components and load currents. Supply
+the reported fields under `facts` in `out/<slug>.haslam_intent.json`. Check
+resistance values and parallel current sharing separately. The listed paths
+are connectivity hints. They cannot establish direction, switch state or a
+safe load. An empty response does not qualify a model.
+
+If the host lacks a complete physical evaluation, inspect each used cell's
+`study.unavailable` for missing objectives, DC notes and model questions.
+Geometry retention is recorded even when the study fails. Never use a
+partial study to select a winner.
+
+Run the ordinary `scripts/pipeline.py DESIGN physics` stage after `layout`. For each passing seed
+that retained a switching specialist, the engine generates a local challenger, checks the finished
+board again and certifies the measured trade-offs. The original remains eligible. The host's
+hard requirements and priced terms determine the winner. The specialist's recommendation resolves
+ties. Size trials and provisional diagnostics skip this search.
+
+An archived layout can have zero DRC errors and still lack the intended fabrication
+limits. Preflight must find the project's `FAB_PROFILE`. If missing, obtain the
+manufacturer's actual limits and rebuild with the corresponding `d.board(fab=...)`
+profile. Run the size and layout gates before treating a replay as a production result.
+
+Supply measured controller facts in `out/<slug>.components.json` and a qualified converter model
+in `out/<slug>.power.json` when available. A synthesized converter uses its bound
+`out/<slug>.synth-power.json` unless an explicit model was supplied. If both files exist,
+remove the superseded deck before running the pipeline. A board with no qualified
+model has layout estimates only. The automatically bound battery buck uses capacitor
+terminals as the electrical boundary. Check the exclusions in `coupled.json` before
+interpreting battery loss, especially when the source and load are remote.
+Keep the schematic synthesis request `DESIGN/power.json` separate.
+
+For a single asynchronous boost in continuous conduction, the optional
+`out/<slug>.power.json` below enables cycle-averaged copper loss and return
+loss as placement and routing objectives. Supply the recognized cell ID from
+`eval/modules.json` and the actual operating point. This example assumes 3 V
+input, 5 V output, 0.535 A exported load, 22 µH and 1.2 MHz.
+
+```json
+{"switched_copper":{"cell":"cell:boost:U1","vin":3,"vout":5,"load_a":0.535,"inductance_h":0.000022,"frequency_hz":1200000}}
+```
+
+The model balances simultaneous terminal currents in each switching state
+and integrates resistive sheet loss. It requires a single unambiguous diode,
+winding, low-side switch, capacitor on each rail and source and load ports.
+Bias, divider loss, edge effects, AC current redistribution, other loads and
+device losses are excluded. This estimates PCB copper loss only. An unsupported
+deck fails evaluation. Mesh results and signed current evidence appear in
+the assurance report. The independent width gate still uses design limits and
+its own worst-case branch currents.
+
+If the only failing layout gate is width on a specialist ground, the layout
+stage can try a new return plane and contacts in a separate directory. It
+keeps the original board. Each alternative has to survive normal finishing,
+specialist retention, DRC, connectivity and width checks before physics scoring.
+See `eval/return-trial.json` on that seed. Collecting results does not launch
+new trials.
+
+The default is one local round without additional global routing. Increase `--evolution-rounds`
+to continue local optimization. A positive `--evolution-seconds` also funds joint rerouting per
+invocation, including retries. Evaluation, independent certification and finishing take additional
+time. New runs use fresh search directories. `status.json` under the pipeline work directory links
+each seed's `physics.evolution` entry to `delivery.json`. Inspect that receipt for rejected candidates,
+coverage and model use. Look up any candidate tag from `front` or `selection` in `runs`
+to recover its actual KiCad layout. `population.json` holds detailed measurements.
+When reporting a winner, check `unresolved` there. If two designs remain indistinguishable
+within numerical uncertainty, present their trade-offs and keep both available.
+Set `HASLAM_LAYOUT_PARALLEL` to control simultaneous restart attempts during initial
+placement and routing. It defaults to four.
+
 ## What `haslamsynth build` checks, in order
 
 This is stage 3 of the board pipeline; the whole pipeline (board, pre-flight, size, layout, physics, review, fab),

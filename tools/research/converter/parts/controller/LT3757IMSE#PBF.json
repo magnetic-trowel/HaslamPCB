@@ -1,0 +1,1325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT3757IMSE#PBF",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LT3757: 2.9-40 V input, low-side N-channel MOSFET current-mode controller for boost, flyback, SEPIC and inverting converters; external sense resistor (110 mV typ limit), 7.2 V gate-drive LDO, 100 kHz-1 MHz RT-set clock with SYNC, single FBX pin (+1.6 V / -0.8 V), gm error amplifier with VC compensation; MSOP-10 with exposed pad.",
+ "family": "LT3757 and LT3757A (A: improved no-load to heavy-load transient), E/I grades -40..125 C, H/MP to 150 C; DD 10-lead DFN 3 x 3 mm and MSE 10-lead MSOP",
+ "variants": [
+  {
+   "mpn": "LT3757IMSE#PBF",
+   "note": "MSOP-10 with exposed pad, I grade (guaranteed -40..125 C), tube; marking LTDYX"
+  },
+  {
+   "mpn": "LT3757EMSE#TRPBF / LT3757EMSE#PBF",
+   "note": "E grade (guaranteed 0..125 C, -40 C by design), same package"
+  },
+  {
+   "mpn": "LT3757AEMSE#TRPBF",
+   "note": "LT3757A: same pinout and EC table, improved load-step response"
+  },
+  {
+   "mpn": "LT3757EDD#PBF / LT3757IDD#TRPBF",
+   "note": "DFN-10 3 x 3 mm, same pin numbers, theta_JA 43 C/W, TJMAX 125 C"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.ampnuts.ru/analog.com.datasheet/lt3757/lt3757-3757a.pdf",
+   "revision": "LT3757/LT3757A Rev. G (PDF dated 2021-01-12), 38 pages, Analog Devices",
+   "retrieved": "2026-12-18",
+   "sha256": "135b698b902be7e15f4400959cbff7fc7cc49246c568bc8e566b697088537c76",
+   "note": "Mirror of the ADI file lt3757-3757a.pdf (www.analog.com reset every HTTP/2 stream from this host on 2026-12-18). Rev. G printed on every page; a later ADI revision was not checked."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C117124",
+   "revision": "JLCPCB assembly parts search, keyword LT3757, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "c8e452330457c591885bd7156af0c1e43896a83fdc8cfc98ab3854da763b485c",
+   "note": "sha256 of the cached JSON response of the JLCPCB component search API for \"LT3757\""
+  }
+ ],
+ "package": {
+  "name": "MSE10 (10-lead plastic MSOP with exposed die pad, LTC DWG 05-08-1664 Rev I)",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "pins": {
+   "1": "VC (error amplifier output, compensation)",
+   "2": "FBX",
+   "3": "SS",
+   "4": "RT",
+   "5": "SYNC",
+   "6": "SENSE",
+   "7": "GATE",
+   "8": "INTVCC",
+   "9": "SHDN/UVLO",
+   "10": "VIN",
+   "11": "GND (exposed pad, must be soldered)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.1055,
+    -1.0,
+    0.889,
+    0.305
+   ],
+   [
+    2,
+    -2.1055,
+    -0.5,
+    0.889,
+    0.305
+   ],
+   [
+    3,
+    -2.1055,
+    0.0,
+    0.889,
+    0.305
+   ],
+   [
+    4,
+    -2.1055,
+    0.5,
+    0.889,
+    0.305
+   ],
+   [
+    5,
+    -2.1055,
+    1.0,
+    0.889,
+    0.305
+   ],
+   [
+    6,
+    2.1055,
+    1.0,
+    0.889,
+    0.305
+   ],
+   [
+    7,
+    2.1055,
+    0.5,
+    0.889,
+    0.305
+   ],
+   [
+    8,
+    2.1055,
+    0.0,
+    0.889,
+    0.305
+   ],
+   [
+    9,
+    2.1055,
+    -0.5,
+    0.889,
+    0.305
+   ],
+   [
+    10,
+    2.1055,
+    -1.0,
+    0.889,
+    0.305
+   ],
+   [
+    11,
+    0.0,
+    0.0,
+    1.68,
+    1.88
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 MSE Package, Recommended Solder Pad Layout: pads 0.305 +/-0.038 x 0.889 +/-0.127 at 0.50 pitch, outer span 5.10 min (inner 3.20-3.45), exposed pad 1.88 x 1.68 (1.88 along the pin rows). Pad centres +/-(5.10-0.889)/2 = +/-2.1055 computed here; drawing rotated so pins 1-5 run down the left side. body_mm = 3.00 x 3.00 body (4.90 over leads), 1.10 max height. Pins from p. 2."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.9,
+   "max": 40,
+   "cond": "VIN operating range",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, VIN Operating Range"
+  },
+  "vin_abs_max_V": {
+   "max": 40,
+   "cond": "VIN, SHDN/UVLO",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "SHDN/UVLO = 0 V (6 uA max at SHDN/UVLO = 1.15 V)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, VIN Shutdown IQ"
+  },
+  "quiescent_uA": {
+   "typ": 1600,
+   "max": 2200,
+   "cond": "VIN operating IQ, VC = 0.3 V (not switching), RT = 41.2k",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, VIN Operating IQ"
+  },
+  "quiescent_ldo_off_uA": {
+   "typ": 280,
+   "max": 400,
+   "cond": "VC = 0.3 V, RT = 41.2k, INTVCC forced to 7.5 V (internal LDO off)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 100,
+   "typ": 110,
+   "max": 120,
+   "cond": "SENSE current limit threshold, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, SENSE Current Limit Threshold",
+   "type": "peak",
+   "note": "Peak switch current limit = threshold/RSENSE (equations.current_limit_setting); flat at about 108 mV over 4-95 % duty (curve current_limit_vs_duty)."
+  },
+  "sense_bias_uA": {
+   "typ": -65,
+   "cond": "current out of the SENSE pin",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 1.569,
+   "typ": 1.6,
+   "max": 1.631,
+   "cond": "FBX regulation, VFBX > 0 (boost, flyback, SEPIC), full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, FBX Regulation Voltage"
+  },
+  "reference_negative_V": {
+   "min": -0.816,
+   "typ": -0.8,
+   "max": -0.784,
+   "cond": "FBX regulation, VFBX < 0 (inverting), full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, FBX Regulation Voltage"
+  },
+  "fbx_overvoltage_pct": {
+   "min": 6,
+   "typ": 8,
+   "max": 10,
+   "cond": "FBX overvoltage lockout above VFBX(REG), VFBX > 0 (7/11/14 % for VFBX < 0)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "fb_bias_nA": {
+   "typ": 70,
+   "max": 100,
+   "cond": "VFBX = 1.6 V (-10..+10 nA at -0.8 V)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "error_amp_gm_uS": {
+   "typ": 230,
+   "cond": "transconductance dIVC/dVFBX (Note 3)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Transconductance gm"
+  },
+  "error_amp_output_resistance_Mohm": {
+   "typ": 5,
+   "cond": "VC output impedance",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "typ": 5.5,
+   "cond": "VC current-mode gain dVVC/dVSENSE",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, VC Current Mode Gain"
+  },
+  "vc_source_uA": {
+   "typ": 15,
+   "cond": "VFBX = 0 V, VC = 1.5 V (printed -15 uA, out of pin)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "vc_sink_uA": {
+   "typ": 12,
+   "cond": "VFBX = 1.7 V (11 uA at VFBX = -0.85 V)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "fb_line_regulation_pct_V": {
+   "typ": 0.002,
+   "max": 0.056,
+   "cond": "VFBX > 0, 2.9 V < VIN < 40 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "min": 270,
+   "typ": 300,
+   "max": 330,
+   "cond": "RT = 41.2k to GND, VFBX = 1.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Switching Frequency"
+  },
+  "clock_100k_kHz": {
+   "typ": 100,
+   "cond": "RT = 140k",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "clock_1M_kHz": {
+   "typ": 1000,
+   "cond": "RT = 10.5k",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 1000,
+   "cond": "programmable with RT",
+   "src": "ds",
+   "loc": "p. 11 Operating Frequency and Synchronization",
+   "method": "text"
+  },
+  "rt_pin_V": {
+   "typ": 1.2,
+   "cond": "VFBX = 1.6 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "sync_low_V": {
+   "max": 0.4,
+   "cond": "SYNC input low",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "sync_high_V": {
+   "min": 1.5,
+   "cond": "SYNC input high",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "sync_pulse_min_ns": {
+   "min": 200,
+   "cond": "SYNC minimum pulse width; set RT 20 % slower than the SYNC frequency",
+   "src": "ds",
+   "loc": "p. 11 Operating Frequency and Synchronization",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 220,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Minimum On-Time"
+  },
+  "off_time_min_ns": {
+   "typ": 220,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Minimum Off-Time"
+  },
+  "leading_edge_blanking_ns": {
+   "typ": 100,
+   "cond": "current-sense blanking after M1 turns on",
+   "src": "ds",
+   "loc": "p. 14 SENSE Pin Programming",
+   "method": "text"
+  },
+  "soft_start_current_uA": {
+   "typ": 10,
+   "cond": "SS pull-up, SS = 0 V (printed -10 uA, out of pin)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, SS Pull-Up Current"
+  },
+  "intvcc_V": {
+   "min": 7,
+   "typ": 7.2,
+   "max": 7.4,
+   "cond": "INTVCC regulation, full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, INTVCC Regulation Voltage"
+  },
+  "intvcc_uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.7,
+   "max": 2.8,
+   "cond": "falling INTVCC (hysteresis 0.1 V)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "intvcc_ovlo_V": {
+   "min": 16,
+   "typ": 17.5,
+   "cond": "INTVCC overvoltage lockout",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "intvcc_current_limit_mA": {
+   "min": 30,
+   "typ": 40,
+   "max": 55,
+   "cond": "VIN = 40 V (95 mA typ at VIN = 15 V)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "ldo_dropout_mV": {
+   "typ": 400,
+   "cond": "VIN = 6 V, IINTVCC = 20 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "intvcc_bypass_V": {
+   "max": 7.5,
+   "cond": "INTVCC voltage that turns the internal LDO off",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 1.17,
+   "typ": 1.22,
+   "max": 1.27,
+   "cond": "SHDN/UVLO falling threshold, VIN = INTVCC = 8 V, full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "uvlo_pulldown_uA": {
+   "min": 1.7,
+   "typ": 2,
+   "max": 2.5,
+   "cond": "SHDN/UVLO bias current low (SHDN/UVLO = 1.15 V); sets the rising hysteresis",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "shdn_low_V": {
+   "max": 0.4,
+   "cond": "SHDN/UVLO input low (VIN current below 1 uA)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 22,
+   "cond": "CL = 3300 pF, INTVCC = 7.5 V, 10-90 %",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20,
+   "cond": "CL = 3300 pF, INTVCC = 7.5 V, 10-90 %",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "thermal lockout; soft start retriggers",
+   "src": "ds",
+   "loc": "p. 13 Thermal Lockout",
+   "method": "text"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 5,
+   "cond": "restart after the die cools 5 C (nominal)",
+   "src": "ds",
+   "loc": "p. 13 Thermal Lockout",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "E and I grades operating junction (H/MP grades 150 C; MSE package TJMAX 150 C)",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings and Pin Configuration"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "cond": "MSE, exposed pad soldered to a full copper plane",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration; p. 10 exposed-pad thermal paragraph"
+  },
+  "theta_ja_dd_K_W": {
+   "typ": 43,
+   "cond": "DD DFN-10 3 x 3 mm (TJMAX 125 C)",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "comp_c_range_nF": {
+   "min": 0.47,
+   "max": 22,
+   "cond": "series VC capacitor, most applications",
+   "src": "ds",
+   "loc": "p. 13 Loop Compensation",
+   "method": "text"
+  },
+  "comp_r_range_kohm": {
+   "min": 5,
+   "max": 50,
+   "cond": "series VC resistor, most applications (parallel 10-100 pF)",
+   "src": "ds",
+   "loc": "p. 13 Loop Compensation",
+   "method": "text"
+  },
+  "cintvcc_min_uF": {
+   "min": 4.7,
+   "cond": "low-ESR ceramic INTVCC bypass",
+   "src": "ds",
+   "loc": "p. 10 INTVCC Regulator Bypassing and Operation",
+   "method": "text"
+  },
+  "fb_divider_r1_max_kohm": {
+   "max": 158,
+   "cond": "R1 (FBX to GND) for < 1 % FBX-current error",
+   "src": "ds",
+   "loc": "p. 12 Programming the Output Voltage",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_24V_vin8": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     29.9801
+    ],
+    [
+     0.05,
+     89.3384
+    ],
+    [
+     0.1,
+     91.7274
+    ],
+    [
+     0.2,
+     93.1785
+    ],
+    [
+     0.5,
+     94.5395
+    ],
+    [
+     1.0,
+     94.8025
+    ],
+    [
+     2.0,
+     93.5914
+    ],
+    [
+     2.0297,
+     93.547
+    ]
+   ],
+   "cond": "front-page boost: VIN 8 V, VOUT 24 V, 10 uH, RSENSE 0.01 ohm, 300 kHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 1 Efficiency (3757 TA01b)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log x axis, frame 0.001-10 A"
+  },
+  "efficiency_24V_vin16": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     36.8119
+    ],
+    [
+     0.05,
+     81.7904
+    ],
+    [
+     0.1,
+     89.3491
+    ],
+    [
+     0.2,
+     92.6196
+    ],
+    [
+     0.5,
+     95.1827
+    ],
+    [
+     1.0,
+     97.2466
+    ],
+    [
+     2.0,
+     96.8531
+    ],
+    [
+     2.0632,
+     96.7959
+    ]
+   ],
+   "cond": "front-page boost: VIN 16 V, VOUT 24 V, same circuit",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 1 Efficiency (3757 TA01b)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log x axis, frame 0.001-10 A"
+  },
+  "reference_vs_temperature_vin24": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -55.091,
+     1599.508
+    ],
+    [
+     -50.0,
+     1599.7029
+    ],
+    [
+     -25.0,
+     1600.3581
+    ],
+    [
+     0.0,
+     1600.4213
+    ],
+    [
+     25.0,
+     1600.0287
+    ],
+    [
+     50.0,
+     1599.4021
+    ],
+    [
+     75.0,
+     1598.5363
+    ],
+    [
+     100.0,
+     1597.6531
+    ],
+    [
+     125.0,
+     1596.9532
+    ],
+    [
+     150.0826,
+     1597.4468
+    ]
+   ],
+   "cond": "positive FBX regulation, VIN 24 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Positive Feedback Voltage vs Temperature, VIN (3757 G01)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 25 mV)"
+  },
+  "reference_vs_temperature_vin8": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -55.091,
+     1593.505
+    ],
+    [
+     -50.0,
+     1593.6998
+    ],
+    [
+     -25.0,
+     1594.3545
+    ],
+    [
+     0.0,
+     1594.4177
+    ],
+    [
+     25.0,
+     1594.0253
+    ],
+    [
+     50.0,
+     1593.3984
+    ],
+    [
+     75.0,
+     1592.5326
+    ],
+    [
+     100.0,
+     1591.6494
+    ],
+    [
+     125.0,
+     1590.9501
+    ],
+    [
+     150.0826,
+     1591.443
+    ]
+   ],
+   "cond": "positive FBX regulation, VIN 8 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 (3757 G01)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 25 mV)"
+  },
+  "reference_vs_temperature_vin2v9": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -55.091,
+     1584.499
+    ],
+    [
+     -50.0,
+     1584.6941
+    ],
+    [
+     -25.0,
+     1585.3492
+    ],
+    [
+     0.0,
+     1585.4123
+    ],
+    [
+     25.0,
+     1585.0197
+    ],
+    [
+     50.0,
+     1584.3931
+    ],
+    [
+     75.0,
+     1583.5273
+    ],
+    [
+     100.0,
+     1582.6441
+    ],
+    [
+     125.0,
+     1581.9442
+    ],
+    [
+     150.0826,
+     1582.4378
+    ]
+   ],
+   "cond": "positive FBX regulation, VIN = INTVCC = 2.9 V, SHDN/UVLO 1.33 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 (3757 G01)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 25 mV)"
+  },
+  "quiescent_vs_temperature_vin24": {
+   "x": "temperature_C",
+   "y": "quiescent_mA",
+   "points": [
+    [
+     -55.1333,
+     1.6131
+    ],
+    [
+     -50.0,
+     1.6151
+    ],
+    [
+     -25.0,
+     1.6243
+    ],
+    [
+     0.0,
+     1.6351
+    ],
+    [
+     25.0,
+     1.6488
+    ],
+    [
+     50.0,
+     1.6642
+    ],
+    [
+     75.0,
+     1.6801
+    ],
+    [
+     100.0,
+     1.7027
+    ],
+    [
+     125.0,
+     1.7275
+    ],
+    [
+     150.1961,
+     1.7707
+    ]
+   ],
+   "cond": "VIN 24 V, not switching",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Quiescent Current vs Temperature, VIN (3757 G03)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "quiescent_vs_temperature_vin2v9": {
+   "x": "temperature_C",
+   "y": "quiescent_mA",
+   "points": [
+    [
+     -55.1333,
+     1.413
+    ],
+    [
+     -50.0,
+     1.4149
+    ],
+    [
+     -25.0,
+     1.4242
+    ],
+    [
+     0.0,
+     1.4349
+    ],
+    [
+     25.0,
+     1.4487
+    ],
+    [
+     50.0,
+     1.464
+    ],
+    [
+     75.0,
+     1.48
+    ],
+    [
+     100.0,
+     1.5026
+    ],
+    [
+     125.0,
+     1.5274
+    ],
+    [
+     150.1961,
+     1.5705
+    ]
+   ],
+   "cond": "VIN = INTVCC = 2.9 V, not switching",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 (3757 G03)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "dynamic_quiescent_vs_clock": {
+   "x": "clock_kHz",
+   "y": "quiescent_mA",
+   "points": [
+    [
+     92.8142,
+     4.3445
+    ],
+    [
+     200.0,
+     7.4871
+    ],
+    [
+     300.0,
+     10.4191
+    ],
+    [
+     400.0,
+     13.3511
+    ],
+    [
+     500.0,
+     16.283
+    ],
+    [
+     600.0,
+     19.215
+    ],
+    [
+     700.0,
+     22.1469
+    ],
+    [
+     800.0,
+     25.0789
+    ],
+    [
+     900.0,
+     28.0108
+    ],
+    [
+     998.537,
+     30.8999
+    ]
+   ],
+   "cond": "switching, GATE load CL 3300 pF",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Dynamic Quiescent Current vs Switching Frequency (3757 G04)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "rt_vs_clock": {
+   "x": "clock_kHz",
+   "y": "rt_kohm",
+   "points": [
+    [
+     98.8032,
+     144.3904
+    ],
+    [
+     200.0,
+     65.2819
+    ],
+    [
+     300.0,
+     42.8538
+    ],
+    [
+     400.0,
+     32.284
+    ],
+    [
+     500.0,
+     25.0348
+    ],
+    [
+     600.0,
+     20.297
+    ],
+    [
+     700.0,
+     17.2069
+    ],
+    [
+     800.0,
+     14.6657
+    ],
+    [
+     900.0,
+     12.5603
+    ],
+    [
+     987.0923,
+     10.9403
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 RT vs Switching Frequency (3757 G05)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log y axis calibrated on the printed grid lines (the frame bottom sits about 2 pt above the 10k grid position)",
+   "note": "Reads 2-4 % above Table 1 (143k at 100 kHz vs 140k; 42.9k at 300 kHz vs 41.2k); use Table 1."
+  },
+  "rt_vs_clock_table": {
+   "x": "clock_kHz",
+   "y": "rt_kohm",
+   "points": [
+    [
+     100,
+     140
+    ],
+    [
+     200,
+     63.4
+    ],
+    [
+     300,
+     41.2
+    ],
+    [
+     400,
+     30.9
+    ],
+    [
+     500,
+     24.3
+    ],
+    [
+     600,
+     19.6
+    ],
+    [
+     700,
+     16.5
+    ],
+    [
+     800,
+     14
+    ],
+    [
+     900,
+     12.1
+    ],
+    [
+     1000,
+     10.5
+    ]
+   ],
+   "cond": "Table 1 timing resistor values",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 11 Table 1. Timing Resistor (RT) Value"
+  },
+  "clock_vs_fbx_foldback": {
+   "x": "fbx_V",
+   "y": "normalized_clock_pct",
+   "points": [
+    [
+     -0.7942,
+     100.2599
+    ],
+    [
+     -0.7,
+     100.281
+    ],
+    [
+     -0.6,
+     99.5036
+    ],
+    [
+     -0.5,
+     89.4623
+    ],
+    [
+     -0.4,
+     69.742
+    ],
+    [
+     -0.3,
+     50.6073
+    ],
+    [
+     -0.2,
+     32.9292
+    ],
+    [
+     -0.1,
+     24.4365
+    ],
+    [
+     0.0,
+     24.2411
+    ],
+    [
+     0.2,
+     25.4101
+    ],
+    [
+     0.4,
+     40.8472
+    ],
+    [
+     0.6,
+     64.212
+    ],
+    [
+     0.8,
+     90.7887
+    ],
+    [
+     1.0,
+     99.2409
+    ],
+    [
+     1.2,
+     100.2597
+    ]
+   ],
+   "cond": "frequency foldback at low |FBX|; SYNC disabled during foldback",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Normalized Switching Frequency vs FBX (3757 G06)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -55.131,
+     286.1984
+    ],
+    [
+     -50.0,
+     287.0105
+    ],
+    [
+     -25.0,
+     291.0209
+    ],
+    [
+     0.0,
+     295.5281
+    ],
+    [
+     25.0,
+     300.0152
+    ],
+    [
+     50.0,
+     304.0965
+    ],
+    [
+     75.0,
+     308.0196
+    ],
+    [
+     100.0,
+     312.0773
+    ],
+    [
+     125.0,
+     316.5129
+    ],
+    [
+     150.076,
+     321.0276
+    ]
+   ],
+   "cond": "RT = 41.2k",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Switching Frequency vs Temperature (3757 G07)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "current_limit_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_sense_threshold_mV",
+   "points": [
+    [
+     -55.1017,
+     108.4024
+    ],
+    [
+     -50.0,
+     108.504
+    ],
+    [
+     -25.0,
+     109.0008
+    ],
+    [
+     0.0,
+     109.4972
+    ],
+    [
+     25.0,
+     109.9955
+    ],
+    [
+     50.0,
+     110.5062
+    ],
+    [
+     75.0,
+     111.0909
+    ],
+    [
+     100.0,
+     111.7676
+    ],
+    [
+     125.0,
+     112.5256
+    ],
+    [
+     150.032,
+     113.3547
+    ]
+   ],
+   "cond": "SENSE current limit threshold",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 SENSE Current Limit Threshold vs Temperature (3757 G08)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 20 mV)"
+  },
+  "current_limit_vs_duty": {
+   "x": "duty_pct",
+   "y": "current_sense_threshold_mV",
+   "points": [
+    [
+     4.0768,
+     108.0025
+    ],
+    [
+     20.0,
+     108.0025
+    ],
+    [
+     40.0,
+     108.0025
+    ],
+    [
+     60.0,
+     108.0025
+    ],
+    [
+     80.0,
+     108.0025
+    ],
+    [
+     95.2355,
+     108.0025
+    ]
+   ],
+   "cond": "SENSE current limit threshold, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 SENSE Current Limit Threshold vs Duty Cycle (3757 G09)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 20 mV)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT[kohm] ~= 13.65/f[MHz] - 3.11 (fit made here to Table 1, 100 kHz-1 MHz; the datasheet gives only the table); RT from the RT pin to GND is required",
+   "src": "ds",
+   "loc": "p. 11 Table 1 (fit computed here)",
+   "check": "Fit vs Table 1: -4.7 % at 100 kHz (133.4k vs 140k), +2.9 % at 300 kHz (42.4k vs 41.2k), +0.3 % at 1 MHz (10.53k vs 10.5k). EC: RT 41.2k gives 270/300/330 kHz.",
+   "method": "fit"
+  },
+  "output_setting": {
+   "expr": "VOUT,POSITIVE = 1.6 V*(1 + R2/R1); VOUT,NEGATIVE = -0.8 V*(1 + R2/R1); R2 VOUT to FBX, R1 FBX to GND (R1 <= 158k)",
+   "src": "ds",
+   "loc": "p. 12 Programming the Output Voltage",
+   "check": "Front-page 24 V boost: R2 226k, R1 16.2k gives 1.6*(1 + 226/16.2) = 23.92 V."
+  },
+  "current_limit_setting": {
+   "expr": "ISW(PEAK,LIMIT) = VSENSE(limit)/RSENSE (100/110/120 mV); design RSENSE = 80 mV/IL(PEAK) (20 % margin); with a SENSE RC filter VSENSE_ILIM = 108 mV - 65 uA*RFLT",
+   "src": "ds",
+   "loc": "p. 13-14 SENSE Pin Programming; p. 15 Boost Converter: Inductor and Sense Resistor Selection",
+   "check": "Front-page RSENSE 0.01 ohm: limit 10/11/12 A peak, design peak 8 A; RFLT 22 ohm lowers the limit to 108 - 1.43 = 106.6 mV."
+  },
+  "boost_inductor": {
+   "expr": "DMAX = (VOUT - VIN(MIN))/VOUT; IL(MAX) = IO(MAX)/(1 - DMAX); dIL = chi*IL(MAX) (chi ~0.2 start); L = VIN(MIN)*DMAX/(dIL*f); IL(PEAK) = IL(MAX)*(1 + chi/2); chi = dVSENSE/(80 mV - 0.5*dVSENSE)",
+   "src": "ds",
+   "loc": "p. 14-15 Boost Converter",
+   "check": "Front page 8 V to 24 V, 2 A, 300 kHz: DMAX = 0.667, IL(MAX) = 6.0 A; chi 0.2 gives dIL 1.2 A, L = 8*0.667/(1.2*300k) = 14.8 uH (10 uH used, chi about 0.3), IL(PEAK) = 6.6 A at chi 0.2 (6.9 A at chi 0.3) below the 8 A design peak."
+  },
+  "sepic_duty": {
+   "expr": "SEPIC CCM: D = (VOUT + VD)/(VIN + VOUT + VD); DMAX at VIN(MIN)",
+   "src": "ds",
+   "loc": "p. 22 SEPIC Converter: Switch Duty Cycle and Frequency",
+   "check": "Arithmetic example: 5-15 V to 12 V, VD 0.5 V: DMAX = 12.5/17.5 = 0.714, below 1 - 220 ns*1 MHz = 0.78."
+  },
+  "duty_limits": {
+   "expr": "Dmin = tON(MIN)*f; Dmax = 1 - tOFF(MIN)*f",
+   "src": "ds",
+   "loc": "p. 12 Duty Cycle Consideration",
+   "check": "300 kHz: Dmin = 0.066, Dmax = 0.934; 1 MHz: Dmin = 0.22, Dmax = 0.78 (220 ns typ each)."
+  },
+  "uvlo_setting": {
+   "expr": "VIN,FALLING = 1.22 V*(R3 + R4)/R4; VIN,RISING = 2 uA*R3 + VIN,FALLING (R3 VIN to SHDN/UVLO, R4 to GND)",
+   "src": "ds",
+   "loc": "p. 9 Programming Turn-On and Turn-Off Thresholds with the SHDN/UVLO Pin",
+   "check": "Front page R3 200k, R4 43.2k: falling 1.22*243.2/43.2 = 6.87 V, rising 0.40 + 6.87 = 7.27 V (8-16 V input)."
+  },
+  "soft_start": {
+   "expr": "TSS = CSS*1.25 V/10 uA",
+   "src": "ds",
+   "loc": "p. 12 Soft-Start",
+   "check": "Front-page CSS 0.1 uF: 12.5 ms."
+  },
+  "gate_drive_limit": {
+   "expr": "TJ = TA + PIC*theta_JA, PIC = VIN*(IQ + IDRIVE), IDRIVE = f*QG; IDRIVE(MAX) = (TJ - TA)/(theta_JA*VIN) - IQ",
+   "src": "ds",
+   "loc": "p. 10 exposed-pad thermal paragraph and IDRIVE(MAX) equation",
+   "check": "DD package, TA 70 C, TJ 125 C: (125 - 70)/43 = 1.28 W (datasheet 1.28 W/VIN - 1.6 mA); at VIN 24 V: 53.3 - 1.6 = 51.7 mA, i.e. QG <= 172 nC at 300 kHz."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.analog.com/en/products/lt3757.html",
+   "note": "LTspice macromodels LT3757 and LT3757A in the LTspice component library; Linear Technology models are encrypted and run only in LTspice, so no element values were extracted. analog.com unreachable from this host on 2026-12-18."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: the peak switch limit is 100/110/120 mV across the user shunt RSENSE (param current_sense_threshold_mV, equations.current_limit_setting)."
+  },
+  {
+   "key": "slope_compensation_A_us",
+   "reason": "An internal stabilizing slope ramp is added to the sense signal (p. 9 Operation) but its amplitude is not published; the limit is flat with duty (curve current_limit_vs_duty), so the ramp is not subtracted from the limit."
+  },
+  {
+   "key": "on_time_min_overtemp_ns",
+   "reason": "Minimum on- and off-times are 220 ns typical only; no limits or temperature curve."
+  },
+  {
+   "key": "spice_model_parameters",
+   "reason": "LTspice model encrypted; analog.com unreachable."
+  }
+ ],
+ "notes": [
+  "Controller only: external logic-level or standard N-MOSFET (7.2 V INTVCC drive), sense resistor and diode; the converter current range is set by RSENSE and the MOSFET, so 0.5-6 A outputs are a matter of component choice.",
+  "Boost converters built with it are not short-circuit protected; the datasheet points to SEPIC for a short-circuit-protected step-up (p. 14).",
+  "Gate-drive power limits frequency and MOSFET QG at high VIN (Fig. 2, IDRIVE(MAX) equation); INTVCC can be tied to VIN below 17.5 V or fed from VOUT through a diode in SEPIC/flyback.",
+  "Digitized 25 C typicals agree with the EC table: 300.0 kHz at RT 41.2k, SENSE limit 110.0 mV, FBX 1600.0 mV at VIN 24 V, IQ 1.65 mA at VIN 24 V (EC 1.6 mA)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C117124",
+   "library": "extended",
+   "count": 1001,
+   "url": "https://jlcpcb.com/partdetail/C117124",
+   "retrieved": "2026-12-18",
+   "note": "record mpn LT3757IMSE#PBF, MSOP-10-EP"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C580135",
+   "library": "extended",
+   "count": 482,
+   "url": "https://jlcpcb.com/partdetail/C580135",
+   "retrieved": "2026-12-18",
+   "note": "variant LT3757EMSE#TRPBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C117410",
+   "library": "extended",
+   "count": 44,
+   "url": "https://jlcpcb.com/partdetail/C117410",
+   "retrieved": "2026-12-18",
+   "note": "variant LT3757EMSE#PBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C671465",
+   "library": "extended",
+   "count": 144,
+   "url": "https://jlcpcb.com/partdetail/C671465",
+   "retrieved": "2026-12-18",
+   "note": "variant LT3757AEMSE#TRPBF (LT3757A)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C671479",
+   "library": "extended",
+   "count": 20,
+   "url": "https://jlcpcb.com/partdetail/C671479",
+   "retrieved": "2026-12-18",
+   "note": "variant LT3757IDD#TRPBF (DFN-10)"
+  }
+ ]
+}

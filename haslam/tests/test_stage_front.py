@@ -6,6 +6,27 @@ import pytest
 from haslam.stage import front as F
 
 
+def test_archive_matches_scalar_dominance_with_ties_and_partial_evidence():
+    import random
+    rng = random.Random(338)
+    for count in (0, 1, 10, 150):
+        points = [{k:rng.choice([None,0,0,1,2,3,float("inf"),-1]) for k in "abcd"
+                   if rng.randrange(3)} for _ in range(count)]
+        points += points[:10] + [{"a":float("nan")}, {}, {"b":None}]
+        for axes in (["a"], ["a","b"], F.keys_of(points)):
+            expected = [i for i,p in enumerate(points)
+                        if not any(F.dominates(q,p,axes) for q in points)]
+            assert F.archive(points, keys=axes) == expected
+    assert F.archive([]) == []
+    assert F.archive([{}, {}, {}]) == [0,1,2]
+
+
+def test_archive_compares_across_blocks_in_both_directions():
+    points = [{"a":i,"b":-i} for i in range(4100)]
+    points += [points[0],dict(a=0,b=-1),dict(a=4100,b=0)]
+    assert F.archive(points) == [*range(2,4100),4101]
+
+
 def test_only_dominance_prunes_and_a_limit_above_one_is_not_a_gate():
     pts = [{"W": 1.0, "u.overshoot": 1.4}, {"W": 2.0, "u.overshoot": 0.9}, {"W": 2.5, "u.overshoot": 1.0},
            {"W": 1.0, "u.overshoot": 1.4, "u.pickup": 0.2}]

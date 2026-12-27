@@ -58,7 +58,7 @@ def _lp(w):
     return lprime_hj(max(w, 0.05), 0.5)
 
 
-def arc_points(start, mid, end):
+def arc_points(start, mid, end, *, max_sagitta=None):
     """Points along a three-point arc, chords of at most ARC_STEP (straight when collinear)."""
     (x1, y1), (x2, y2), (x3, y3) = start, mid, end
     d = 2 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
@@ -75,6 +75,9 @@ def arc_points(start, mid, end):
     if ccw(a1, a2) > span:                      # the mid point is on the other way round
         span -= 2 * math.pi
     n = max(2, math.ceil(abs(span) / ARC_STEP))
+    if max_sagitta is not None:
+        # r*(1-cos(theta/2)) <= r*theta**2/8
+        n = max(n, math.ceil(abs(span) * math.sqrt(r / (8 * max_sagitta))))
     pts = [start]
     for k in range(1, n):
         a = a1 + span * k / n

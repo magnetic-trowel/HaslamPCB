@@ -136,7 +136,8 @@ def test_a_load_whose_rail_piece_reaches_the_rest_only_through_resistors_is_left
                                      _seg((30, 18), (30, 15.5), 0.5, 1), _seg((32.54, 18), (32.54, 13), 0.5, 2)])
     r = _evaluate(p, {"nets": {"VIN": {"V_V": 5.0, "source": "J1", "kind": "external"}},
                       "parts": {"J2": {"I_A": 1.0}, "J3": {"I_A": 0.5}}, "requirements": {"thermal": {"T_amb_C": 20}}})
-    assert r["dc_open_rails"]["VIN"] == dict(note=EV.UNPOWERED_NOTE, loads=["J3@VIN"])
+    # R1 is a real shunt load on the same disconnected piece as J3.
+    assert r["dc_open_rails"]["VIN"] == dict(note=EV.UNPOWERED_NOTE, loads=["J3@VIN", "R1@VIN"])
     assert not r["total"]["complete"]
     assert any(n.startswith(EV.DC_OPEN_RAILS + " VIN: " + EV.UNPOWERED_NOTE) for n in r["notes"])
     rows = {h["observer"]: h for h in r["harms"]}

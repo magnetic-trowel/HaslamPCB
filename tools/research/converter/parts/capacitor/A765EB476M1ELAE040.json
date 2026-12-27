@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A765EB476M1ELAE040",
+ "manufacturer": "KEMET (YAGEO)",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "KEMET A765 solid polymer aluminium SMD can, 47 uF +-20 % 25 V, 6.3 x 5.7 mm (size EB), 40 mohm ESR at 100 kHz, 1.2 A rms ripple at 100 kHz/105 C; bulk input capacitor for 5-20 V converters. Datasheet facts only: no K-SIM model or per-part curves are published (curves are gaps).",
+ "family": "KEMET A765 (105 C, 2,000 h solid polymer aluminium, V-chip)",
+ "sources": [
+  {
+   "id": "spec",
+   "kind": "datasheet",
+   "url": "https://search.kemet.com/component-documentation/download/specsheet/A765EB476M1ELAE040",
+   "revision": "KEMET (YAGEO) part spec sheet A765EB476M1ELAE040, 1 page, printed \"Generated 12/19/2026\"",
+   "retrieved": "2026-12-19",
+   "sha256": "e12d6316669d37992ca9a67662424ad2e17ca2506b6c76b66917610a725a9a21"
+  },
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://search.kemet.com/component-documentation/download/datasheet/A765EB476M1ELAE040",
+   "revision": "KEMET series datasheet \"Surface Mount Solid Polymer Aluminum Capacitors A765 105°C\" A4070_A765 (2026-02-25), 19 pages",
+   "retrieved": "2026-12-19",
+   "sha256": "3f7eb9f05938fd5430f545baaf9960a7bc7d0cbc02f0a83cac436a5ac3904f2f"
+  },
+  {
+   "id": "ksim_pn",
+   "kind": "model",
+   "url": "https://ksim3.kemet.com/pn",
+   "revision": "K-SIM 3 part lookup (HTTP POST, JSON body partNumber=A765EB476M1ELAE040); response \"No match found.\"",
+   "retrieved": "2026-12-19",
+   "sha256": "c3bbd19f3fa6ad4dde9a33dc2acaf12c18548ad79c8f512e389dc3abf727fb91"
+  },
+  {
+   "id": "jlc_C2161586",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2161586",
+   "revision": "JLCPCB assembly parts search API response for keyword A765, 2026-12-19 (listing C2161586, brand KEMET, package SMD,D6.3xL6mm)",
+   "retrieved": "2026-12-19",
+   "sha256": "691412bf94e3a2468a2a89229e67ba86da1dc27186b268bab8e930de1b352e84"
+  }
+ ],
+ "package": {
+  "name": "KEMET A765 size code EB, SMD aluminium can (V-chip) D 6.3 x L 5.7 mm",
+  "body_mm": [
+   6.6,
+   6.6,
+   5.7
+  ],
+  "pins": {
+   "1": "anode (+)",
+   "2": "cathode (-), marked by the negative-polarity stripe on the can"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    0,
+    3.5,
+    1.6
+   ],
+   [
+    2,
+    2.7,
+    0,
+    3.5,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 11 \"Landing Pad\", diameter 6.3: A 1.9 (gap), B 3.5 (pad length), C 1.6 (pad width) mm; pad centres at +-(A/2 + B/2) = +-2.7 mm (computed). body_mm is the seat plate W x H 6.6 x 6.6 mm (p. 2 size EB) and can length L 5.7 mm; can diameter 6.3 mm. Pin numbering (1 = anode) is this record's convention"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 37.6,
+   "typ": 47,
+   "max": 56.4,
+   "cond": "120 Hz, 20 C, +-20 % (limits computed from the tolerance)",
+   "src": "ds",
+   "loc": "p. 7 Table 1 row A765EB476M1ELAE040; tolerance p. 3"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "120 Hz, 20 C",
+   "src": "ds",
+   "loc": "p. 3 Performance Characteristics"
+  },
+  "rated_V": {
+   "max": 25,
+   "cond": "rated DC voltage, -55 to 105 C; DC plus peak AC must not exceed it (p. 4)",
+   "src": "ds",
+   "loc": "p. 7 Table 1 row A765EB476M1ELAE040"
+  },
+  "surge_V": {
+   "max": 28.7,
+   "cond": "surge voltage (1.15 x rated), 1,000 cycles at 105 C, 30 s charge through 1 kohm",
+   "src": "ds",
+   "loc": "p. 7 Table 1 row A765EB476M1ELAE040; test p. 4"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 Performance Characteristics"
+  },
+  "temperature_max_C": {
+   "max": 105,
+   "cond": "operating temperature (rated temperature 105 C)",
+   "src": "ds",
+   "loc": "p. 3 Performance Characteristics; spec p. 1"
+  },
+  "esr_100kHz_mohm": {
+   "max": 40,
+   "cond": "100 kHz, 20 C; the table heading gives no min/typ/max; the test criteria (p. 4) call it the \"specified value\", read here as a limit",
+   "src": "ds",
+   "loc": "p. 7 Table 1 row A765EB476M1ELAE040"
+  },
+  "ripple_current_100kHz_105C_A": {
+   "max": 1.2,
+   "cond": "rated rms ripple current, 100 kHz, 105 C",
+   "src": "ds",
+   "loc": "p. 7 Table 1 row A765EB476M1ELAE040; spec p. 1 \"1200 mAmps (100kHz 105C)\""
+  },
+  "ripple_factor_120Hz_fraction": {
+   "typ": 0.05,
+   "cond": "ripple-current compensation coefficient, 120 Hz <= f < 1 kHz (multiply the 100 kHz rating)",
+   "src": "ds",
+   "loc": "p. 3 \"Compensation Factor of Ripple Current (RC) vs. Frequency\""
+  },
+  "ripple_factor_1kHz_fraction": {
+   "typ": 0.3,
+   "cond": "coefficient, 1 kHz <= f < 10 kHz",
+   "src": "ds",
+   "loc": "p. 3 \"Compensation Factor of Ripple Current (RC) vs. Frequency\""
+  },
+  "ripple_factor_10kHz_fraction": {
+   "typ": 0.7,
+   "cond": "coefficient, 10 kHz <= f < 100 kHz",
+   "src": "ds",
+   "loc": "p. 3 \"Compensation Factor of Ripple Current (RC) vs. Frequency\""
+  },
+  "ripple_factor_100kHz_fraction": {
+   "typ": 1.0,
+   "cond": "coefficient, 100 kHz <= f < 500 kHz",
+   "src": "ds",
+   "loc": "p. 3 \"Compensation Factor of Ripple Current (RC) vs. Frequency\""
+  },
+  "leakage_current_uA": {
+   "max": 300,
+   "cond": "rated voltage applied for 2 minutes at 20 C",
+   "src": "ds",
+   "loc": "p. 7 Table 1 row A765EB476M1ELAE040; spec p. 1 \"300 uA (2min 20°C)\""
+  },
+  "endurance_s": {
+   "min": 7200000.0,
+   "cond": "2,000 h load life at 105 C, rated voltage (DC plus peak AC), no ripple; after test dC/C within +-20 %, DF and ESR <= 150 % of specified, leakage <= specified",
+   "src": "ds",
+   "loc": "p. 4 \"Test Method & Performance\", Load Life Test; spec p. 1 \"Life 2000 Hrs\""
+  },
+  "esr_end_of_life_fraction": {
+   "max": 1.5,
+   "cond": "ESR after 2,000 h load life, damp heat or surge test, as a fraction of the specified value",
+   "src": "ds",
+   "loc": "p. 4 \"Test Method & Performance\""
+  }
+ },
+ "equations": {
+  "expected_life": {
+   "expr": "L = Lo * 10^((To - T)/20); Lo = 2,000 h life at To = 105 C with rated voltage, T = actual operating temperature (C)",
+   "src": "ds",
+   "loc": "p. 9 \"Expected Life Calculation Chart\"",
+   "check": "T = 65 C: L = 2,000 * 10^((105-65)/20) = 2,000 * 100 = 200,000 h, as printed on the p. 9 chart (105 C 2,000 h, 85 C 20,000 h, 65 C 200,000 h)"
+  }
+ },
+ "models": [
+  {
+   "kind": "simulation-tool",
+   "url": "https://ksim3.kemet.com/?pn=A765EB476M1ELAE040",
+   "note": "KEMET K-SIM 3 part lookup answers \"No match found.\" for this part (ksim_pn), so no K-SIM impedance, ESR or SPICE data exist for it; no other vendor model found."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "not published: no K-SIM entry (ksim_pn \"No match found.\"), the datasheet gives no ESL or impedance curve for this part"
+  },
+  {
+   "key": "capacitance_vs_dc_bias",
+   "reason": "not published for this part or series: no K-SIM entry, and the A765 datasheet makes no statement about capacitance versus DC bias, so no curve is recorded"
+  },
+  {
+   "key": "esr_vs_frequency",
+   "reason": "not published per part: the only ESR-vs-frequency figure (ds p. 10 \"Stable ESR Values across Frequency\") is a generic polymer-vs-electrolytic illustration without a part number or test condition"
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "not published: no K-SIM entry and no impedance curve in the datasheet"
+  },
+  {
+   "key": "capacitance_vs_temperature",
+   "reason": "not published: the datasheet gives only the +-20 % tolerance at 20 C and post-test limits; no capacitance-vs-temperature curve or limit at temperature"
+  }
+ ],
+ "notes": [
+  "Technology: solid conductive-polymer aluminium (no liquid electrolyte, p. 1 Overview). Lifetime scales by a factor 10 per 20 C below 105 C (equations.expected_life), not the factor 2 per 10 C used for liquid electrolytics.",
+  "Ripple: 1.2 A rms is rated at 105 C and 100 kHz, unlike the tantalum ratings at 25/45 C; multiply by the frequency coefficients (0.05/0.3/0.7/1.0) below 100 kHz. The datasheet gives no temperature multiplier for lower ambient.",
+  "Voltage: the datasheet states no voltage derating beyond \"DC plus peak AC must not exceed rated\" (p. 4); surge 28.7 V is a 1,000-cycle test level through 1 kohm.",
+  "Dissipation factor is not in Table 1 for this series; only the 150 % end-of-test limit relative to a specified value is printed.",
+  "JLC stock is low (71 pcs on 2026-12-19); KEMET A765 listings on JLC all have under 200 pcs."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2161586",
+   "library": "extended",
+   "count": 71,
+   "url": "https://jlcpcb.com/partdetail/C2161586",
+   "retrieved": "2026-12-19"
+  }
+ ]
+}

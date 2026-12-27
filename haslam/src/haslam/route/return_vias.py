@@ -75,6 +75,8 @@ def plan(board_path, opts=None, log=print):
         info = pcbnew_io.export_dsn(path, Path(d) / "board.dsn")
     sp = Space(board, info, sev=severities(path), opts=dict(no_corridors=False))
     fix_space_arcs(sp, board.tracks)
+    from .stage_fill import HeldFill
+    held = HeldFill(sp, fills)
     sig = {v.uuid: v for v in board.vias}
     vias, rows = [], []
     for f in todo[:o["max_vias"]]:
@@ -89,6 +91,8 @@ def plan(board_path, opts=None, log=print):
             if not all(sum(g.intersection(disc).area for g in polys) >= o["cover"] * disc.area for polys in cover):
                 continue
             if sp.via_violations(net, x, y, size=D, drill=dr, first=True):
+                continue
+            if held.blocks(net, x, y, D):
                 continue
             uid = W.new_uuid()
             sp.add_via(net, x, y, owner=("return-via", f["via"]), size=D, drill=dr, uuid=uid)

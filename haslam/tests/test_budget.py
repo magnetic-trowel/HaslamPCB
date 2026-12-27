@@ -72,6 +72,26 @@ def test_deadline_made_past_the_ceiling_has_passed():
         late = budget.Deadline(10.0)
         assert late.passed() and late.left() == -1.0
         assert late.part(5.0).passed()
+        budget.charge("poll", 1)
+        assert late.elapsed() == 0.0 and d.elapsed() == 0.0
+    finally:
+        budget.set_mode("time")
+
+
+def test_deadline_reports_finite_work_across_temporary_reservation():
+    budget.set_mode("work", rates={"poll": 0., "probe": .5})
+    try:
+        d = budget.Deadline(3)
+        budget.charge("probe", 2)
+        budget.clock().ceiling = 100.
+        with budget.keep_wall(lambda: 101.):
+            late = budget.Deadline(3)
+            assert d.passed() and late.passed()
+            budget.charge("probe", 3)
+            assert d.elapsed() == 2.5
+            assert late.part(1).elapsed() == 1.5
+        assert not d.passed()
+        assert late.elapsed() == 1.5
     finally:
         budget.set_mode("time")
 

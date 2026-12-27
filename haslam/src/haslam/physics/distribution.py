@@ -184,7 +184,8 @@ def _flows(board):
 
 
 def ground_needs(board, grounds):
-    """{net: (need mm, assumed)} of the ground nets `grounds`: the heat width (ipc_width_mm at the board's dT_max_K, the
+    """{net: (need mm, assumed)} of the nets `grounds` (grounds, and switch nodes: nets with a current and no drop budget
+    of their own): the heat width (ipc_width_mm at the board's dT_max_K, the
     distribution's rise, on its thinnest outer copper) of the current the evaluator's DC plan returns through each, the sum of what enters its
     copper, as power copper takes a ground's current (route.power_copper._plan_currents). `assumed`: some load
     current behind it is a class prior, not a stated fact or a curated part. {} without a plan."""
