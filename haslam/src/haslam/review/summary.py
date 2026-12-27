@@ -182,7 +182,8 @@ def present(report, *, limit=5, evidence=None):
             record(kind, [report["checks_sha256"], key], dict(value=row, previous=old), request=key, **brief)
     header = {k: report[k] for k in ("board_sha256", "design_sha256", "preserved_sha256", "solver_version",
                                     "loads_sha256", "checks_sha256", "coverage",
-                                    "assumptions", "via_columns", "fill_inputs_sha256", "refill_evidence") if k in report}
+                                    "assumptions", "via_columns", "fill_inputs_sha256", "refill_evidence",
+                                    "teardrops") if k in report}
     if delta:
         header["before_sha256"] = delta["before_sha256"]
         if delta.get("design_changed"):

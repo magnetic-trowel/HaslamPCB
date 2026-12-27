@@ -83,7 +83,7 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                                   fixed=fixed, compact=compact)
         except ValueError as exc:
             rows[net] = {"error": str(exc)}
-    return dict(schema="haslam.review.dc/1", board_sha256=board.saved.board_sha256,
+    report = dict(schema="haslam.review.dc/1", board_sha256=board.saved.board_sha256,
                 design_sha256=_design(board.board), preserved_sha256=preserved(board, fixed),
                 fill_inputs_sha256=digest(board.saved.inputs),
                 solver_version=__version__, loads_sha256=digest(loads),
@@ -100,6 +100,9 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                              for r in board.saved.layers],
                 via_columns=["x_mm", "y_mm", "from_layer", "downward_A", "loss_W"],
                 two_pad=resistance, results=rows)
+    if board.saved.teardrops:
+        report["teardrops"] = board.saved.teardrops
+    return report
 
 
 def main(argv=None, *, session=None):
@@ -122,7 +125,7 @@ def main(argv=None, *, session=None):
     views.add_argument("--evidence", help="expand one finding ID")
     views.add_argument("--variant", help="expand a trial ID or use 'all' for a small table from --report")
     views.add_argument("--netlist", action="store_true", help="compact schematic evidence for role confirmation")
-    parser.add_argument("--limit", type=int, default=5, help="summary rows, 0 for all")
+    parser.add_argument("--limit", type=int, help="rows, 0 for all (default 5, all changes in a comparison --next)")
     parser.add_argument("--loads", type=Path, help='JSON by net, e.g. {"VIN":{"J1.1":1,"U1.3":-1}}')
     parser.add_argument("--film", type=Path, help="effective W/(m² K) by copper layer in JSON for per-net rise")
     parser.add_argument("--pitch", type=float, help="requested mesh pitch in mm (default 0.125)")
@@ -145,6 +148,9 @@ def main(argv=None, *, session=None):
     if session is None:
         parser.add_argument("--portfolio", type=Path, help="remeasure matched layouts with mesh replay")
     args = parser.parse_args(argv)
+    limit = 5 if args.limit is None else args.limit
+    if limit < 0:
+        parser.error("--limit must be nonnegative")
 
     def read(path):
         try:
@@ -154,23 +160,26 @@ def main(argv=None, *, session=None):
 
     if args.copper_limit is not None and (not args.copper or args.copper_limit < 1):
         parser.error("--copper-limit requires --copper and a positive integer")
+    def comparison_view(report):
+        from .trade import compact, decision, table
+        if args.next:
+            return decision(report,args.limit or 0)
+        return (table if args.summary else compact)(report,limit)
+
     if getattr(args, "portfolio", None):
-        if any(k not in {"portfolio","actions","limit"} and v != parser.get_default(k) for k, v in vars(args).items()):
-            parser.error("--portfolio accepts only --actions and --limit with a baseline")
-        if args.limit<0:
-            parser.error("--limit must be nonnegative")
+        if any(k not in {"portfolio","actions","next","summary","limit"} and v != parser.get_default(k) for k, v in vars(args).items()):
+            parser.error("--portfolio accepts --next, --summary or --actions with a baseline and optional --limit")
         from .portfolio import load
         try:
             result = load(args.portfolio)
         except (OSError, KeyError, TypeError, ValueError) as exc:
             parser.error(str(exc))
         if result.get("schema")=="haslam.review.choices/1":
-            from .trade import compact
-            view = compact(result,args.limit) if args.actions else result
+            view = comparison_view(result) if args.actions or args.summary or args.next else result
             print(json.dumps(view,allow_nan=False))
             return int(bool(result["unresolved"]))
-        if args.actions or args.limit!=parser.get_default("limit"):
-            parser.error("--portfolio --actions requires a baseline")
+        if args.actions or args.next or args.summary or args.limit!=parser.get_default("limit"):
+            parser.error("comparison views require a baseline")
         print(json.dumps(result, allow_nan=False))
         return int(bool(result["ranking"]["unresolved"]))
     if getattr(args, "frontier", None):
@@ -194,11 +203,10 @@ def main(argv=None, *, session=None):
     def output(report):
         try:
             if isinstance(report,dict) and report.get("schema")=="haslam.review.choices/1":
-                from .trade import compact as choices, table
-                if not (args.summary or args.actions):
-                    parser.error("use --summary for a comparison table or --actions for the decision")
+                if not (args.summary or args.actions or args.next):
+                    parser.error("use --next for the choice, --summary for a table or --actions for details")
                 try:
-                    view = (table if args.summary else choices)(report,args.limit)
+                    view = comparison_view(report)
                 except (KeyError,TypeError,IndexError,AttributeError) as exc:
                     parser.error(f"invalid saved comparison: {exc}")
                 print(json.dumps(view,allow_nan=False))
@@ -214,9 +222,9 @@ def main(argv=None, *, session=None):
                 view = next_step(report)
             elif args.actions:
                 from .actions import compact
-                view = compact(report, args.limit)
+                view = compact(report, limit)
             else:
-                view = present(report, limit=args.limit, evidence=args.evidence) if args.summary or args.evidence else report
+                view = present(report, limit=limit, evidence=args.evidence) if args.summary or args.evidence else report
         except ValueError as exc:
             parser.error(str(exc))
         print(json.dumps(view, allow_nan=False))
@@ -224,8 +232,6 @@ def main(argv=None, *, session=None):
                    or any("error" in row for row in report["results"].values())
                    or any("error" in row for rows in report.get("checks", {}).values() for row in rows.values()))
 
-    if args.limit < 0:
-        parser.error("--limit must be nonnegative")
     if args.variant is not None and not args.report:
         parser.error("--variant requires a saved --report")
     destination = getattr(args,"stage",None)
@@ -320,7 +326,7 @@ def main(argv=None, *, session=None):
         try:
             policy = intent(board, loads, checks)
             report["guide"] = guidance(search,report,fixed=fixed,compact=policy["compact_nets"],
-                                       experiments=(args.limit or sum(len(a) for a in board._strokes.values()))
+                                       experiments=(limit or sum(len(a) for a in board._strokes.values()))
                                        if guide=="experiments" else 0,film=film)
             report["guide"].update(detail=guide,policy=policy)
             if args.assist or args.edit:

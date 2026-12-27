@@ -41,6 +41,14 @@ def test_cli_portfolio_navigation(tmp_path,capsys):
     saved.write_text(json.dumps(r))
     assert main(["--report",str(saved),"--actions"])==0
     assert json.loads(capsys.readouterr().out)==c
+    assert main(["--report",str(saved),"--next"])==0
+    brief=json.loads(capsys.readouterr().out)
+    assert brief["recommended"]=="alternative"
+    assert brief["primary"]["saved_uW"]==c["readout"]["saved_uW"]
+    assert brief["primary"]["land_balance"]=="unknown"
+    assert brief["primary"]["loss"]==brief["primary"]["drop"]=="lower"
+    assert main(args+["--next"])==0
+    assert json.loads(capsys.readouterr().out)==brief
     assert main(["--report",str(saved),"--summary"])==0
     comparison=json.loads(capsys.readouterr().out)
     row=comparison["rows"]["alternative"]
@@ -64,11 +72,32 @@ def test_uncertain_design_and_changed_brief_kept_apart(tmp_path):
     assert "baseline" in blocked["unresolved"]["b"][0]
     assert table(blocked)["rows"]["b"]==dict(status="unresolved",issues=blocked["unresolved"]["b"])
     assert list(table(r,2)["rows"])==["a","b"] and table(r,2)["total"]==4
+    from haslam.review.trade import decision
+    stuck=decision(blocked,1)
+    assert stuck["recommended"] is None and stuck["unresolved_count"]==2
+    assert stuck["blocked"]=={"choice":"a","reasons":["unresolved mesh"]}
+    assert "primary" not in stuck
+    with pytest.raises(ValueError,match="inconsistent"):
+        decision(dict(r,recommended="c"))
     # Preserve the lower-loss layout as an option when a risk axis is missing.
     b["missing"].append("drive closure")
     assert set(rank(dict(a=a,b=b),"a")["frontier"])=={"a","b"}
     with pytest.raises(ValueError):
         rank(dict(a=a,b=b),"a",prefer="invented")
+
+
+def test_comparison_views_identify_teardrop_regeneration(tmp_path):
+    from haslam.review.trade import compact,decision
+    measured=measure(Snapshot(line(tmp_path,"input",.2)),LOAD,{},.25)
+    old=record(measured)
+    assert "teardrops" not in decision(rank({"old":old},"old"))
+    measured.update(teardrops=dict(enabled_items=4,generated_zones=2,enabled_nets=["V"]))
+    result=rank({"old":old,"new":record(measured)},"old")
+    for show in (compact,table,decision):
+        view=show(result)
+        assert view["teardrops"]["boards"]=={"new":{"enabled_items":4,"generated_zones":2}}
+        assert "Regenerate" in view["teardrops"]["action"]
+        assert view["recommended"]=="old"
 
 
 def test_failed_zone_diagnostics_survive_an_unmatched_mesh(tmp_path):
@@ -151,7 +180,7 @@ def test_opposing_plate_preserves_switch_area_trade(tmp_path):
 
 
 def test_offer_a_measured_trade_without_changing_frontier(tmp_path):
-    from haslam.review.trade import compact
+    from haslam.review.trade import compact,decision
     records={}
     for key,width in (("base",.2),("middle",.4),("low",.6)):
         row=record(measure(Snapshot(line(tmp_path,key,width)),LOAD,{},.25))
@@ -166,6 +195,16 @@ def test_offer_a_measured_trade_without_changing_frontier(tmp_path):
     assert view["alternative"]["choice"]=="middle"
     assert set(view["alternative"]["avoids"])=={"area_mm2/SW","land/C1"}
     assert 0<view["alternative"]["readout"]["saved_uW"]<view["readout"]["saved_uW"]
+    small=decision(result,1)
+    assert small["recommended"]=="low" and small["alternative"]["choice"]=="middle"
+    assert small["primary"]["higher_count"]==2 and small["alternative"]["avoids_count"]==2
+    assert small["primary"]["new_land_warnings"]==["C1"]
+    full=decision(result,0)
+    assert full["primary"]["higher_delta"]=={"land_warnings":1,"area_mm2/SW":3}
+    assert full["alternative"]["avoids"]==view["alternative"]["avoids"]
+    assert full["alternative"]["saved_uW"]==view["alternative"]["readout"]["saved_uW"]
+    area=decision(rank(records,"base",prefer="area_mm2/SW"))
+    assert area["prefer"]=="area_mm2/SW" and area["primary"]["preferred"]["after"]==7
     assert json.dumps(result)==before
     # Prefer the distinct choice over a second near-identical one if both
     # improve loss but one still adds a flag that the other avoids.
@@ -183,6 +222,7 @@ def test_offer_a_measured_trade_without_changing_frontier(tmp_path):
     other=compact(rank(records,"base"))["alternative"]
     assert other["avoids"]==["area_mm2/SW","land/C1"]
     assert 0<other["remaining_vs_input"]["plate_pF/SW"]["delta"]<2.e-11
+    assert 0<decision(rank(records,"base"))["alternative"]["higher_delta"]["plate_pF/SW"]<2.e-11
     records["middle"]["samples"]["plate_pF/SW"]=[.5]
     assert "alternative" not in compact(rank(records,"base"))
     del records["middle"]["samples"]["plate_pF/SW"]

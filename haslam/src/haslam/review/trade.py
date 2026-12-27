@@ -5,7 +5,6 @@ from collections import defaultdict
 import math
 
 from .frontier import _dominates, intent_issues
-from .returns import concerns
 from .summary import digest, uncertain_refinement
 
 
@@ -91,6 +90,7 @@ def _pair(row, metric):
 
 def record(report):
     """Use complete physical axes. No imputation on missing or repeated grids."""
+    from .returns import concerns
     c = report["connectivity"]
     pins = {n:sorted(k for g in groups for k in g) for n,groups in c["terminal_groups"].items()}
     pitch = {n:r.get("pitch_mm") for n,r in report["results"].items()}
@@ -164,6 +164,9 @@ def record(report):
                   lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
     if return_concerns:
         result["return_concerns"] = return_concerns
+    if report.get("teardrops"):
+        result["teardrops"] = {k:report["teardrops"][k] for k in
+                               ("enabled_items","generated_zones","generated_with_fill") if k in report["teardrops"]}
     return result
 
 
@@ -400,6 +403,101 @@ def alternative(result):
     return result
 
 
+def _regeneration(result, out, limit):
+    rows = [(k,r["teardrops"]) for k,r in result["records"].items() if r.get("teardrops")]
+    if rows:
+        out["teardrops"] = dict(boards=dict(rows[:limit or None]), count=len(rows),
+            action="Regenerate teardrops and refill every board in the same native editor. "
+                   "Counts do not prove freshness. Remeasure on the saved copies.")
+
+
+def decision(result, limit=0):
+    """One provisional choice and one measured trade. Never re-rank saved work.
+
+    The caller can see every increase with --limit 0. Keep warnings by
+    reference even when an equal number of unrelated warnings went away.
+    """
+    if limit < 0:
+        raise ValueError("--limit must be nonnegative")
+    key, parent, axis = result["recommended"], result["baseline"], result["prefer"]
+    records = result["records"]
+    base = records[parent]
+    out = dict(baseline=parent, prefer=axis, recommended=key,
+               frontier_count=len(result["frontier"]))
+    _regeneration(result,out,limit)
+
+    def show(row, name, items):
+        if items:
+            row[name] = items[:limit or None]
+            if len(row[name]) < len(items):
+                row[name+"_count"] = len(items)
+
+    if result["unresolved"]:
+        show(out,"unresolved",sorted(result["unresolved"]))
+        first = parent if parent in result["unresolved"] else out["unresolved"][0]
+        out["blocked"] = dict(choice=first)
+        show(out["blocked"],"reasons",result["unresolved"][first])
+    if key is None:
+        out["step"] = "Keep the input. Resolve the blocked evidence and repeat the comparison."
+        return out
+    if key not in result["frontier"] or key in result["unresolved"] or parent in result["unresolved"]:
+        raise ValueError("inconsistent comparison recommendation")
+    show(out,"missing",result["missing"])
+    if "verification" in result:
+        out["extra_checks"] = len(result["verification"]["queue"])
+
+    def fine(v):
+        return float(f"{v:.6g}")
+
+    def choice(name):
+        record = records[name]
+        samples = record["samples"]
+        common = sorted(base["samples"].keys() & samples.keys())
+        changes = {m:direction(interval(record,m),interval(base,m)) for m in common}
+        row = dict(choice=name, after_uW=fine(samples["probe_W"][-1]*1e6),
+                   saved_uW=fine((base["samples"]["probe_W"][-1]-samples["probe_W"][-1])*1e6),
+                   worst_mV=fine(samples["max_drop_V"][-1]*1e3),
+                   loss=changes["probe_W"], drop=changes["max_drop_V"])
+        if axis not in ("probe_W","max_drop_V"):
+            row["preferred"] = dict(before=fine(base["samples"][axis][-1]),
+                                    after=fine(samples[axis][-1]), direction=changes[axis])
+        higher = [m for m in common if changes[m]=="higher"]
+        if higher:
+            # Show the actual magnitude in the named units, including
+            # tiny differences. Do not silently turn roundoff into a tie.
+            # Surface different concerns before showing an overlapping
+            # copper area already represented by a plate estimate or a
+            # warning count already represented by the component names.
+            higher.sort(key=lambda m:m=="land_warnings" or (
+                m.startswith("overlap_mm2/") and "plate_pF/"+m.split("/",1)[1] in changes))
+            row["higher_delta"] = {
+                m:fine(samples[m][-1]-base["samples"][m][-1]) for m in higher[:limit or None]}
+            if len(row["higher_delta"]) < len(higher):
+                row["higher_count"] = len(higher)
+        show(row,"overlap",[m for m in common if changes[m]=="overlap"])
+        show(row,"sign_changes",_changed_signs(base,record))
+        show(row,"check_returns",sorted(record.get("return_concerns",{})))
+        show(row,"conditional_nets",record.get("conditional_nets",[]))
+        if "land_warnings" in common:
+            show(row,"new_land_warnings",sorted(set(record["land_warnings"])-set(base["land_warnings"])))
+        else:
+            row["land_balance"] = "unknown"
+        return row
+
+    out["input"] = dict(probe_uW=fine(base["samples"]["probe_W"][-1]*1e6),
+                        worst_mV=fine(base["samples"]["max_drop_V"][-1]*1e3))
+    out["primary"] = choice(key)
+    other = alternative(result)
+    if other:
+        option = out["alternative"] = choice(other["choice"])
+        show(option,"avoids",other["avoids"])
+    out["scope"] = ("Fine DC probes. Changes vs input use both grids or saved geometry. "
+                    "Plate and land screens cannot establish EMI or assembly yield.")
+    out["step"] = ("Keep the input and check the remaining trade-offs." if key==parent else
+                   "Check other rails, returns, switching, heat, native refill, rules and assembly before accepting.")
+    return out
+
+
 def table(result, limit=0):
     """One row per measured choice, including blocked and dominated alternatives.
 
@@ -452,10 +550,12 @@ def table(result, limit=0):
             row["sign_changes"] = polarity
         if record["missing"]:
             row["missing"] = record["missing"]
-    return dict(baseline=baseline,recommended=best,prefer=result["prefer"],total=len(records),
+    out = dict(baseline=baseline,recommended=best,prefer=result["prefer"],total=len(records),
                 rows=rows,scope="Fine DC probes and worst drop. Directions use both meshes against the input. "
                 "Null land changes mean missing coverage. Plate estimates omit fringing. "
                 "Check native refill, design rules and assembly before accepting.")
+    _regeneration(result,out,limit)
+    return out
 
 
 def compact(result, limit=5):
@@ -474,6 +574,7 @@ def compact(result, limit=5):
                                    next=more["queue"][0])
     if not limit:
         out["table"] = table(result)
+    _regeneration(result,out,limit)
     for name in dict.fromkeys((result["baseline"], key)):
         flags = result["records"].get(name, {}).get("return_concerns")
         if flags:

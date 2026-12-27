@@ -114,7 +114,7 @@ first adds fast-switching copper, it tries an alternative without such
 additions when the reviewer offers one.
 
 ```sh
-python -I tools/review/review_trials.py board.kicad_pcb --report run.json --loads loads.json --checks checks.json --out trials
+python -I tools/review/review_trials.py board.kicad_pcb --report run.json --loads loads.json --checks checks.json --out trials --next
 ```
 
 By default this writes pending copies and returns 1 for missing checks.
@@ -127,7 +127,11 @@ warnings. Check `warning_delta_by_type` for new copper slivers or assembly
 issues even when the total warning count stays the same. Inspect locations
 as well. Keep the input if
 no comparable edit survives. An editor check
-alone cannot confirm schematic intent, assembly or access.
+alone cannot confirm schematic intent, assembly or access. With `--next`,
+the console shows the choice, its costs and native checks. Full evidence
+stays on disk. If teardrops are enabled, compare the natively resaved
+original with the natively resaved trials. Generated copper can change
+even if the number of teardrops stays the same.
 
 When a protected net changes, read `protected_changes` for the affected
 layers, primitive types and differences in saved fills. Polygon rounding
@@ -140,6 +144,7 @@ force and try a different path.
 ```sh
 haslam-review trial/board.kicad_pcb --before board.kicad_pcb --loads loads.json --checks checks.json --lands --pitch 0.5 --refine --actions
 haslam-review --portfolio portfolio.json > comparison.json
+haslam-review --report comparison.json --next
 haslam-review --report comparison.json --summary --limit 0
 haslam-review --report comparison.json --actions
 ```
@@ -163,8 +168,13 @@ original board. Use trusted reports from the current build.
 ```
 
 The native driver already writes `trials/comparison.json` when it has
-two usable copies. Read the saved file with the last two commands using
-that path. No new solves are needed. The table includes the original,
+two usable copies. Read the saved file with the last three commands using
+that path. No new solves are needed. Start with `--next`. It lists all
+resolved increases (`higher_delta`, relative to the original) and
+overlapping ranges for the primary choice and at most one alternative.
+Metric names give the units. Check `unresolved`, `missing` and conditional
+evidence first. Use an explicit `--limit` to shorten long lists.
+The table includes the original,
 recommended and other measured layouts. Look for a smaller gain that also
 avoids adding switch copper, aggravating a return or introducing a new
 soldering warning. Null warning changes mean missing coverage. Inspect
@@ -186,7 +196,10 @@ declared probes. Use another reported axis, such as `max_drop_V`, if it
 better reflects the brief. Read trade-offs for individual rails, drop,
 returns, switch area, plate overlap and land balance. Mesh samples
 are sensitivity observations. When they overlap, refine all layouts
-at a matched pitch before declaring a winner. Do not give
+at a matched pitch before declaring a winner. Halve `pitch_mm` in a
+copy of the manifest and rerun the portfolio. Check that the actual
+meshes changed. Repeating a capped mesh adds no convergence evidence.
+Do not give
 credit for missing measurements. The `readout` field gives fine samples
 in µW and mV. The preferred layout can lose on another axis. A
 `verification.next` ID points to an extra candidate worth checking for

@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Read copper actually saved in a board. Never substitute zone outlines."""
+from collections import Counter
 from dataclasses import dataclass, replace
 from hashlib import sha256
 from math import isfinite
@@ -29,6 +30,7 @@ class SavedCopper:
     warnings: tuple[str, ...]
     artwork: dict
     inputs: dict[str, str]
+    teardrops: dict | None = None
 
     def compared_to(self, previous):
         """Reused islands on an edited layer need a refill check, even across nets.
@@ -100,6 +102,36 @@ def _rings(fill):
     return areas
 
 
+def _teardrops(tree, reader, generated):
+    """Item settings and generated copper are independent pieces of evidence.
+
+    A refill can add, remove or reshape a teardrop. One enabled pad may have
+    several tracks, none eligible, or different geometry after an edit.
+    """
+    kinds, nets = Counter(), set()
+    for node in tree[1:]:
+        if not isinstance(node, list) or not node:
+            continue
+        if node[0] in ("footprint", "module"):
+            items = kids(node, "pad")
+        elif node[0] in ("segment", "arc", "via"):
+            items = (node,)
+        else:
+            continue
+        for item in items:
+            settings = first(item, "teardrops")
+            if settings and sexpr.flag(settings, "enabled"):
+                kinds[item[0]] += 1
+                nets.add(reader.net(item))
+    if kinds or generated:
+        return dict(enabled_items=sum(kinds.values()), enabled_by_kind=dict(kinds),
+                    enabled_nets=sorted(nets - {""}), generated_zones=len(generated),
+                    generated_nets=sorted({net for net, _ in generated if net}),
+                    generated_with_fill=sum(filled for _, filled in generated),
+                    action="KiCad can reshape teardrops on refill. Regenerate and refill the input "
+                           "and each trial in KiCad before comparing. Counts cannot prove freshness.")
+
+
 def read_saved_copper(path, *, with_board=False):
     """Return saved islands per zone and layer, including copper with no net.
 
@@ -119,6 +151,7 @@ def read_saved_copper(path, *, with_board=False):
         raise ValueError("expected kicad_pcb")
     reader = _Reader(tree, path, geom.ARC_TOL, explicit_stack=neutral)
     rows = []
+    generated = []
     warnings = reader.warnings
     for i, z in enumerate(kids(tree, "zone")):
         if first(z, "keepout") is not None:
@@ -148,6 +181,9 @@ def read_saved_copper(path, *, with_board=False):
         if first(z, "fill_segments") is not None:
             warnings.append(f"{key} unsupported legacy fill segments")
             invalid.update(layers)
+        attr = first(z, "attr")
+        if attr is not None and first(attr, "teardrop") is not None:
+            generated.append((net, any(p for ly, p in layers.items() if ly not in invalid)))
         for ly, polygons in layers.items():
             status = "unavailable" if ly in invalid else "saved_unverified" if polygons else "absent"
             rows.append(ZoneLayer(key, net, ly, () if ly in invalid else tuple(polygons), status))
@@ -162,7 +198,8 @@ def read_saved_copper(path, *, with_board=False):
         if any(first(z, "keepout") is None for z in kids(fp, "zone")):
             warnings.append("footprint zone requires native check")
     saved = SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings), artwork,
-                        _fill_inputs(tree, None if neutral else path, reader.cu))
+                        _fill_inputs(tree, None if neutral else path, reader.cu),
+                        _teardrops(tree, reader, generated))
     if with_board:
         from haslam.board.kicad_file import from_tree
         board = from_tree(tree, path, text_length=len(text), rules=not neutral, explicit_stack=neutral)

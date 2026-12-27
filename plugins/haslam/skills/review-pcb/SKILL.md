@@ -62,8 +62,9 @@ result a proposal.
 
 Compare refilled layouts with identical loads and checks. Inspect loss,
 worst drop, individual rails, return coverage, loop and coupling changes.
-Use `--report comparison.json --summary --limit 0` for a table of the
-measured choices and `--report comparison.json --actions` for the rationale.
+Start with `--report comparison.json --next` for one measured choice,
+its costs and a contrasting option when available. Use `--summary --limit 0`
+on that report for every measured layout or `--actions` for the rationale.
 Check all required operating states before choosing. A return can cover
 the whole path without a connection to the intended reference.
 Check finer grids when the decision is close. Keep unresolved alternatives.

@@ -461,6 +461,9 @@ def stage(snapshot, report, key, destination):
                 files=hashes, counts=dict(counts), refilled=False, protected_nets=sorted(protected),
                 pending=["Refill all zones and compare protected fills with the original in the native editor.",
                          "Check connectivity, native DRC, masks, assembly and actual electrical performance."])
+    if live.saved.teardrops:
+        receipt["parent_teardrops"] = live.saved.teardrops
+        receipt["pending"].insert(0, live.saved.teardrops["action"])
     if intent is not None:
         receipt["intent_sha256"] = handoff["intent_sha256"]
         receipt["pending"].append("Recheck the refilled board with the original --intent, including access areas.")

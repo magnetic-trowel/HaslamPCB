@@ -86,6 +86,12 @@ def smoke(root, cli):
     comparison = run("--portfolio", spec, "--actions")
     loss = comparison["primary"]["probe_W"]
     assert comparison["recommended"] == "trial" and max(loss["after"]) < min(loss["before"])
+    measured = save("comparison.json", run("--portfolio", spec))
+    card = run("--report", measured, "--next")
+    assert card == run("--portfolio", spec, "--next")
+    assert card["recommended"] == "trial" and card["primary"]["loss"] == "lower"
+    assert card["primary"]["saved_uW"] > 0
+    assert set(run("--report", measured, "--summary")["rows"]) == {"input", "trial"}
 
     draft = root / "draft.kicad_pcb"
     draft.write_text(BOARD.format(tracks=""), encoding="utf-8")

@@ -4,6 +4,12 @@ from .summary import needs_review, present
 from .frontier import compare
 
 
+def _teardrops(report, out):
+    if evidence := report.get("teardrops"):
+        out["teardrops"] = {key: evidence[key] for key in
+                            ("enabled_items", "generated_zones", "generated_with_fill", "action")}
+
+
 def compact(report, limit=5):
     summary = present(report, limit=0)
     rows, trials = [], []
@@ -54,6 +60,7 @@ def compact(report, limit=5):
                trials=take(trials), trial_count=len(trials), fill_status=summary["fill_status"],
                coverage="Screen only. Confirm intent, reroute, refill and verify. Retrieve omitted evidence by ID.")
     out["next_experiment"] = summary["next_experiment"]
+    _teardrops(report, out)
     changes = report.get("change",{}).get("protected_changes")
     if changes:
         out["protected_changes"] = dict(changes,layers=take(changes["layers"]),layer_count=len(changes["layers"]))
@@ -110,6 +117,7 @@ def next_step(report):
     c = report["connectivity"]
     out = dict(schema="haslam.review.next/1", board_sha256=report["board_sha256"],
                step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
+    _teardrops(report, out)
     if s["warning_count"]:
         out.update(warnings=s["warnings"], warning_count=s["warning_count"])
     if s["fill_status"]:
