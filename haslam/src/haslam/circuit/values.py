@@ -245,7 +245,7 @@ def resistance(text: str | None) -> float | None:
     '1% 4.7k').
 
     Package codes are removed first so '10k/0402' does not read as 0.0402 ohm."""
-    if zero_ohm(text):
+    if zero_ohm(text) or zero_inductance(text):
         return 0.0
     return _pick('resistance', _resistance, text)[0]
 
@@ -277,22 +277,33 @@ def _resistance(v: str) -> float | None:
 
 
 _LINK_WORDS = re.compile(r'(?<![A-Za-z0-9])(?:THT|SMD|SMT|link|jumper|bridge|[RL](?=[\s_/,;|()\[\]-]))(?![A-Za-z0-9])', re.I)
-_ZERO = re.compile(r'0+(?:[.,]0+)?\s*(?:R0*|ohms?|Ω|[mkunµμ]?H|[uµμ])?', re.I)
+_ZERO = re.compile(r'0+(?:[.,]0+)?\s*(?:[RE]0*|ohms?|Ω)?', re.I)          # E for ohm: '0E' beside '10E', '330E'
+_ZERO_L = re.compile(r'0+(?:[.,]0+)?\s*(?:[munpµμ]?H|[unµμ])', re.I)
+
+
+def _whole(text):
+    """The value field without its tolerance, package code and the words that name a link."""
+    v = _LINK_WORDS.sub(' ', _TOL.sub(' ', (text or '').strip()))
+    v = re.sub(r'(?<![\w.])R?(?:' + '|'.join(_PKG_IMPERIAL) + r')(?![\w.])', ' ', _SEP.sub(' ', v))
+    return v.strip(' -')
 
 
 def zero_ohm(text: str | None) -> bool:
-    """True when the value field names a 0-ohm link and nothing else: '0', '0R', '0 ohm', '0.0', 'THT-0ohm',
-    '0402/0R/5%', 'R_0402_0', '0R link'; an inductor position's '0nH' and '0u' too.
+    """True when the value field states 0 ohm and nothing else: '0', '0R', '0E', '0 ohm', '0.0', 'THT-0ohm',
+    '0402/0R/5%', 'R_0402_0', '0R link'.
 
     The whole field is read, not a zero in it: 'IHLP1212_470n_0', 'PCV-0-223-10L' and '0R05' are no links."""
-    v = _LINK_WORDS.sub(' ', _TOL.sub(' ', (text or '').strip()))
-    v = re.sub(r'(?<![\w.])R?(?:' + '|'.join(_PKG_IMPERIAL) + r')(?![\w.])', ' ', _SEP.sub(' ', v))
-    return bool(_ZERO.fullmatch(v.strip(' -')))
+    return bool(_ZERO.fullmatch(_whole(text)))
+
+
+def zero_inductance(text: str | None) -> bool:
+    """True when the value field states an inductance of zero ('0u', '0nH', '0H'): no part has one, the field is unfilled."""
+    return bool(_ZERO_L.fullmatch(_whole(text)))
 
 
 def inductance(text: str | None) -> float | None:
-    """Henries from an inductor value ('10uH', '4.7 uH', '2u2', '33n', 'IND_2.2UH_20%')."""
-    return _pick('inductance', _inductance, text)[0]
+    """Henries from an inductor value ('10uH', '4.7 uH', '2u2', '33n', 'IND_2.2UH_20%'); a zero ('0u') is no value."""
+    return _pick('inductance', _inductance, text)[0] or None
 
 
 def _inductance(v: str) -> float | None:

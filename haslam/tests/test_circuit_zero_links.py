@@ -12,20 +12,23 @@ import critical_fixtures as CF
 from haslam.board.kicad_file import load
 from haslam.circuit import values as V
 from haslam.circuit.brief import build
+from haslam.circuit.resolve import questions_text
 from haslam.em import solve as ES
 from haslam.em.mesh import Lumped
 from haslam.excite import models as M
+from haslam.intent import objective as OBJ
 from haslam.sim import design as D
 
 
 @pytest.mark.parametrize("text", ["0", "0R", "0.0", "0R0", "0 ohm", "0Ω", "THT-0ohm", "0402/0R/5%", "0R_0402", "0R/R0402",
-                                  "0R link", "R_0402_0", "0nH", "0u"])
+                                  "0R link", "R_0402_0", "0E", "0E,1206"])
 def test_a_field_that_says_zero_and_nothing_else_is_a_link(text):
     assert V.zero_ohm(text) and V.resistance(text) == 0
 
 
 @pytest.mark.parametrize("text", ["", None, "TDK_MMZ1608S601ATA00_0_0", "IHLP1212_470n_0", "PCV-0-223-10L", "0.47uH", "0R05",
-                                  "0.1 Ohm, 0805", "0.5A 60R", "R0402", "Bit0", "0pF", "10R", "600R"])
+                                  "0.1 Ohm, 0805", "0.5A 60R", "R0402", "Bit0", "0pF", "10R", "600R", "0nH", "0u", "0H", "10E",
+                                  "0E/NC", "3313J-1-103E"])
 def test_a_zero_inside_another_value_is_not(text):
     assert not V.zero_ohm(text)
 
@@ -37,14 +40,15 @@ def _z(tmp_path, monkeypatch, ref, value, lib):
     b = load(str(CF.write_board(tmp_path)))
     br = build(b)
     e = next(e for e in M.build(b, br).circuit.elems if e.name == ref)
-    return br, e, next(p for p in D.build(b, br).parts if p.ref == ref), next(p for p in D.build(b).parts if p.ref == ref)
+    return br, e, next(p for p in D.build(b, br).parts if p.ref == ref), next((p for p in D.build(b).parts if p.ref == ref), None)
 
 
 BEAD, COIL, RES = "Inductor_SMD:L_0402_1005Metric", "Inductor_SMD:L_0402_1005Metric", "Resistor_SMD:R_0402_1005Metric"
 
 
 @pytest.mark.parametrize("ref,value,lib", [("FB1", "0R", BEAD), ("FB1", "0", BEAD), ("FB1", "THT-0ohm", BEAD), ("L9", "0R", COIL),
-                                           ("L9", "0", COIL), ("L9", "0 ohm", COIL), ("L9", "0nH", COIL)])
+                                           ("L9", "0", COIL), ("L9", "0 ohm", COIL), ("L9", "0E", COIL), ("L9", "0nH link", COIL),
+                                           ("L9", "0nH", "Jumper:L_0402_1005Metric"), ("R9", "0E", RES)])
 def test_a_link_gets_what_a_zero_ohm_resistor_gets(ref, value, lib, tmp_path, monkeypatch):
     (tmp_path / "r").mkdir()
     _, r, _, _ = _z(tmp_path / "r", monkeypatch, "R99", "0R", RES)
@@ -53,7 +57,8 @@ def test_a_link_gets_what_a_zero_ohm_resistor_gets(ref, value, lib, tmp_path, mo
     assert [e.z(x) for x in w] == [r.z(x) for x in w] and e.kind == r.kind == "R"
     assert abs(e.z(w[0])) > 0
     assert next(p for p in br["parts"].values() if p["ref"] == ref)["kind"] == "resistor"
-    assert with_brief.kind == alone.kind == "R"
+    assert with_brief.kind == "R"
+    assert alone.kind == "R" if alone else V.zero_inductance(value)     # without a brief the simulator has the value field only
 
 
 @pytest.mark.parametrize("ref,value,kind", [("FB1", "600R", "FB"), ("L9", "4.7uH", "L")])
@@ -81,3 +86,68 @@ def test_the_net_behind_a_bead_position_stays_a_rail(value, tmp_path, monkeypatc
     br = build(load(str(CF.write_board(tmp_path))))
     assert br["nets"]["Net-(C31-Pad1)"]["role"] == "rail"
     assert next(p for p in br["parts"].values() if p["ref"] == "C31")["role"] == "decoupling"
+
+
+@pytest.mark.parametrize("value", ["0u", "0nH", "0H"])
+def test_an_inductance_of_zero_is_an_unfilled_value(value, tmp_path, monkeypatch):
+    """No link: an inductor of unknown value, as one without a value, and asked for."""
+    assert V.zero_inductance(value) and V.inductance(value) is None
+    (tmp_path / "n").mkdir()
+    blank = _model(tmp_path / "n", monkeypatch, CF.PARTS + [_l9("L")])[1]
+    br, bd = _model(tmp_path, monkeypatch, CF.PARTS + [_l9(value)])
+    e, n = _elem(bd, "L9"), _elem(blank, "L9")
+    assert e.kind == n.kind == "L" and e.z(1e6) == n.z(1e6)
+    _asked(br, bd, "L9", value, converter=False)
+
+
+def _l9(value):
+    return ("L9", value, COIL, 134.0, 118.0, 0.0, [("1", "+3V3", -0.5, 0.0, 0.5, 0.6, "smd", 0.0, "", "passive"),
+                                                   ("2", "/VDDA", 0.5, 0.0, 0.5, 0.6, "smd", 0.0, "", "passive")], (0.9, 0.5))
+
+
+def _model(path, monkeypatch, parts):
+    with monkeypatch.context() as m:
+        m.setattr(CF, "PARTS", parts)
+        b = load(str(CF.write_board(path)))
+    br = build(b)
+    return br, M.build(b, br)
+
+
+def _elem(bd, ref):
+    return next(e for e in bd.circuit.elems if e.name == ref)
+
+
+def _asked(br, bd, ref, value, converter):
+    """The part, what its field says and that the inductance must be stated: in both lists of assumptions and the questions."""
+    row = next(r for r in br["assumptions"] if r["subject"] == ref)
+    assert row["what"] == "L" and row["value"] == M.L_DEFAULT and f"'{value}'" in row["basis"] and "state its inductance" in row["basis"]
+    assert f"value field of {ref}" in questions_text(br)
+    assert any(a.startswith(f"{ref}: value '{value}'") and "assumed" in a for a in bd.assumptions)
+    ev = {"questions": M.inductance_questions(bd)}
+    q = OBJ._questions(ev, {}, [], [])[0]
+    assert ref in q["ask"] and f"'{value}'" in q["ask"] and "state it" in q["ask"]
+    assert q["id"] == (f"Q-value-{ref}" if converter else "Q-value-inductors")
+
+
+@pytest.mark.parametrize("named", [True, False])
+@pytest.mark.parametrize("value", ["0", "0R", "0u", "0nH"])
+def test_a_converter_keeps_its_cell_when_its_inductor_says_zero(value, named, tmp_path, monkeypatch):
+    """The switch pin, by its name or as the unnamed pin of a switching regulator, cannot run into a link."""
+    def cells(path, v):
+        parts = [(p[0], v, *p[2:]) if p[0] == "L1" else p for p in CF.PARTS]
+        if not named:
+            parts = [(*p[:6], [(*q[:8], "", "") for q in p[6]], *p[7:]) if p[0] == "U1" else p for p in parts]
+        br, bd = _model(path, monkeypatch, parts)
+        return br, bd, [(s["id"], s["excite"]["V"], s["excite"]["I"]) for s in br["structures"] if s["kind"] == "commutation_cell"]
+    (tmp_path / "n").mkdir()
+    _, blank, want = cells(tmp_path / "n", "L")
+    br, bd, got = cells(tmp_path, value)
+    assert got == want and len(got) == 1
+    assert _elem(bd, "L1").kind == "L" and _elem(bd, "L1").z(1e6) == _elem(blank, "L1").z(1e6)
+    _asked(br, bd, "L1", value, converter=True)
+
+
+def test_an_unfilled_inductor_with_a_part_number_takes_its_value(tmp_path, monkeypatch):
+    br, bd = _model(tmp_path, monkeypatch, [(p[0], "0", "Inductor_SMD:SRP7028A-1R8M", *p[3:]) if p[0] == "L1" else p for p in CF.PARTS])
+    assert bd.inductors["L1"]["L"] == pytest.approx(1.8e-6) and not bd.L_unstated
+    assert not any(r["subject"] == "L1" for r in br["assumptions"])

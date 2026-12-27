@@ -53,8 +53,8 @@ def _kind(fp, brief_part):
         return "R"
     if k == "capacitor" or ref == "C":
         return "C"
-    if V.zero_ohm(fp.value) and (k in ("ferrite", "ferrite_bead", "inductor") or ref in ("FB", "FL", "L")):
-        return "R"                      # a 0-ohm link in a bead's or an inductor's position
+    if not k and V.zero_ohm(fp.value) and ref in ("FB", "FL", "L"):
+        return "R"                      # a 0-ohm link in a bead's or an inductor's position (a brief has judged it)
     if k in ("ferrite", "ferrite_bead") or ref in ("FB", "FL") or "ferrite" in (fp.lib_id or "").lower():
         return "FB"
     if k == "inductor" or ref == "L":
