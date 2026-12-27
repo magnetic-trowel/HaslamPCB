@@ -360,3 +360,35 @@ The new host refinement path now excludes legacy aggregate scores from Pareto ax
 The user has now authorized a GitHub push after M19n.27 verification, followed by M20. This supersedes the earlier local-only and stop-before-M20 instructions. Physical210 session 34798 is the fresh 2864529e replay. Inspect its handoff files, guided209 and the paired208 finished-board evidence before launching more work. Paired208 retained both specialists, 44 added vias, no opens or KiCad errors, 126 warnings. Its worst feedback estimate was 1.219 V. U201 supply stress is still unmatched and the high junction estimate warrants review.
 
 The repository-specific Git credential helper authenticated as magnetic-trowel with push access on the preflight check. Standalone gh defaults to another identity. Recheck the Git credential for this repository with GitHub's user API without logging credentials, then use regular git push on integration/converter-main after verification. Preserve privacy hooks and verify the remote SHA. Only after the push, begin M20. No explicit M20 definition was found in the implementation roadmap. Unless superseded, start by testing selection of an archived physical Pareto candidate by the LLM and deterministic revalidation of its exact board and project sidecars.
+
+## M19n.27 verification checkpoint
+
+Both sequential two-module experiments retained both specialist modules
+through finishing. KiCad all-track checks and PCBNew independently found
+zero errors and zero opens on both boards. Each had 126 warnings.
+The physical Pareto run kept the parent for each module and archived eight
+alternatives for one and seven for the other. Independent checks reproduced
+all 15 board hashes and matched the project, rules and intent to the parent.
+The finished physical board had SHA-256
+`52de26650903b5d90683f3dc34d80425e39c04d0e37f79ef48c39762f8b02a08`.
+
+The comparison used return stitching on U201 and retained U301. Its worst
+modeled feedback pickup was 1.219 V versus 1.496 V on the physical default.
+Keep pickup visible as a trade-off. The fixture's historical pickup term
+does not define a general requirement. Both electrical evaluations had
+unresolved violations and lacked an observation for T-OS201.
+
+## M20 verification checkpoint
+
+The ordinary USB example passed on three seeds. The battery converter
+passed the host gates on six layouts. Two selections on each board went
+through independent checks of the actual output files. With cross-seed
+comparison enabled, the three stable converter results had overlapping
+uncertainty intervals. The three other results remained selectable but
+unranked for mesh sensitivity, including the lowest host cost.
+
+The solar host subsequently passed connectivity with both modules
+retained. The two switch paths still failed electrical checks. See the
+[assembled host results](buck-engine.md#assembled-host-routing-and-independent-acceptance)
+for measured values and scope. Publication and verification on main are
+still outstanding.
