@@ -5,11 +5,13 @@ import argparse
 import json
 from pathlib import Path
 
-from .dc import Snapshot
+from .summary import digest, present
+from . import __version__
 
 
 def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False):
     from haslam.materials import VIA_PLATING_MM
+    from .dc import Snapshot
     board = path if isinstance(path, Snapshot) else Snapshot(path)
     rows, resistance = {}, {}
     if two_pad:
@@ -38,6 +40,7 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
         except ValueError as exc:
             rows[net] = {"error": str(exc)}
     return dict(schema="haslam.review.dc/1", board_sha256=board.saved.board_sha256,
+                solver_version=__version__, loads_sha256=digest(loads),
                 coverage="saved board only, no zone refill, schematic check or DRC",
                 assumptions=dict(copper_C=20, via_plating_mm=VIA_PLATING_MM,
                                  pads="ideal equipotential lands and plated pad barrels",
@@ -52,14 +55,40 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("board", type=Path)
+    parser.add_argument("board", type=Path, nargs="?")
+    parser.add_argument("--report", type=Path, help="read a previous full JSON report without solving again")
+    views = parser.add_mutually_exclusive_group()
+    views.add_argument("--summary", action="store_true", help="show compact findings and evidence IDs")
+    views.add_argument("--evidence", help="expand one finding ID")
+    parser.add_argument("--limit", type=int, default=5, help="summary rows, 0 for all")
     parser.add_argument("--loads", type=Path, help='JSON by net, e.g. {"VIN":{"J1.1":1,"U1.3":-1}}')
-    parser.add_argument("--pitch", type=float, default=.125, help="requested mesh pitch in mm")
+    parser.add_argument("--pitch", type=float, help="requested mesh pitch in mm (default 0.125)")
     parser.add_argument("--field", action="store_true", help="include every triangle's center, density vector and loss")
     parser.add_argument("--two-pad", action="store_true", help="also measure unloaded two-terminal nets in ohms")
     parser.add_argument("--refine", action="store_true", help="repeat loaded nets at half pitch and report sensitivity")
     parser.add_argument("--before", type=Path, help="compare using the same loads and mesh settings")
     args = parser.parse_args(argv)
+    def output(report):
+        try:
+            view = present(report, limit=args.limit, evidence=args.evidence) if args.summary or args.evidence else report
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(view, allow_nan=False))
+        return int(any("error" in row for row in report["results"].values()))
+
+    if args.limit < 0:
+        parser.error("--limit must be nonnegative")
+    if args.report:
+        if args.board or args.before or args.loads or args.field or args.two_pad or args.refine or args.pitch is not None:
+            parser.error("--report cannot be combined with board inputs or solver options")
+        if not (args.summary or args.evidence):
+            parser.error("choose --summary or --evidence for --report")
+        return output(json.loads(args.report.read_text(encoding="utf-8")))
+    if not args.board:
+        parser.error("expected a board or --report")
+    if args.pitch is None:
+        args.pitch = .125
+    from .dc import Snapshot
     loads = json.loads(args.loads.read_text(encoding="utf-8")) if args.loads else {}
     if not isinstance(loads, dict):
         parser.error("expected a JSON object keyed by net")
@@ -104,8 +133,7 @@ def main(argv=None):
                 if row["fills"] or prev["fills"]:
                     change["conditional"] = "verify pours with an editor refill"
             delta["results"][net] = change
-    print(json.dumps(report, allow_nan=False))
-    return int(any("error" in row for row in report["results"].values()))
+    return output(report)
 
 
 if __name__ == "__main__":

@@ -89,3 +89,21 @@ Next R2 steps include a compact decision summary with retrievable evidence,
 performance comparison with a standalone executable if available, and clean
 cross-platform tests. Add wheel parity to regular regression coverage as the
 review surface expands. Continue R3 models and probes under the same contract.
+
+## R2.2 — Compact findings and evidence
+
+The CLI and skill now support --summary, --limit 0 and --evidence ID on a
+fresh solve or a saved full JSON report via --report. Replay avoids importing
+the geometry solver. IDs group by physical subject. The header includes
+board and load hashes, solver version and assumptions. Reports retain all
+measurements and flag withdrawn or uncertain comparisons.
+
+Built and installed the 215522-byte 0.1.1 wheel locally in review2/compact.
+Across all 16 real boards with full fields requested, the 156 loaded results
+including three withheld cases matched prior evidence and were individually
+retrievable. Combined JSON lengths in this test were 57585850 characters for
+field reports and 37908 for five-row views. This compares different output
+detail levels, not runtime speed or model tokens. Replaying the small solar
+example took 0.02 s. Passed 162 regression tests with 11 existing warnings.
+Helper r2smoke covers the saved comparisons. Continue R2 portability tests
+and R3 physics. No publication or further M20 runs needed.

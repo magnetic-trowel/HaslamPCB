@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Bounded review for an editor. Never discard the underlying measurements."""
+from collections import Counter
+from hashlib import sha256
+import json
+
+
+def digest(value):
+    data = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return sha256(data.encode()).hexdigest()
+
+
+def present(report, *, limit=5, evidence=None):
+    if report.get("schema") != "haslam.review.dc/1":
+        raise ValueError("expected a full haslam.review.dc/1 report")
+    c = report["connectivity"]
+    delta = report.get("change", {})
+    conditional = set(c["conditional_nets"])
+    refill = set(c["refill_required"])
+    index = {}
+    rows = []
+
+    def record(kind, key, data, **brief):
+        token = digest([kind, key])[:16]
+        if token in index:
+            raise ValueError("ambiguous evidence identifier")
+        index[token] = data
+        rows.append(dict(id=token, kind=kind, **brief))
+
+    for contact in c["possible_shorts"]:
+        record("contact", [contact["layer"], sorted(contact["nets"])], contact, **contact)
+    for net in c["split_nets"]:
+        groups = c["terminal_groups"][net]
+        record("split", net, groups, net=net, groups=len(groups),
+               examples=[g[0] for g in groups[:3]], conditional=net in conditional)
+    for net in sorted(refill):
+        record("refill", net, [r for r in report["zone_layers"] if r["net"] == net], net=net)
+    for net in delta.get("changed_terminals", []):
+        record("terminals_changed", net, c["terminal_groups"].get(net, []), net=net)
+    for section, kind, measure in [("results", "loaded", "loss_W"), ("two_pad", "unloaded", "resistance_ohm")]:
+        # Ordering within each mode is for display only. Never compare ohms to watts.
+        values = report[section]
+        changes = delta.get(section, {})
+        for net in sorted(values.keys() | changes.keys(), key=lambda n: (-values.get(n, {}).get(measure, 0), n)):
+            value = values.get(net, {})
+            change = changes.get(net, {})
+            brief = {k: value[k] for k in ("error", measure, "drop_V", "worst_sink") if k in value}
+            if change:
+                brief["change"] = change
+            if "refinement" in value:
+                brief["refinement"] = value["refinement"]
+            if value.get("vias"):
+                brief["highest_loss_via"] = max(value["vias"], key=lambda v: v[-1])
+            if value.get("mesh_peaks"):
+                brief["mesh_peak"] = max(value["mesh_peaks"], key=lambda p: sum(x*x for x in p["J_A_mm2"]))
+            record(kind, net, dict(value=value, change=change, groups=c["terminal_groups"].get(net, [])),
+                   net=net, conditional=net in conditional, **brief)
+
+    header = {k: report[k] for k in ("board_sha256", "solver_version", "loads_sha256", "coverage",
+                                    "assumptions", "via_columns") if k in report}
+    if delta:
+        header["before_sha256"] = delta["before_sha256"]
+    if evidence is not None:
+        if evidence not in index:
+            raise ValueError("unknown evidence ID for this report")
+        return dict(schema="haslam.review.evidence/1", **header,
+                    finding=next(r for r in rows if r["id"] == evidence), evidence=index[evidence])
+
+    def priority(r):
+        change = r.get("change", {})
+        if r["kind"] in ("contact", "split", "refill", "terminals_changed"):
+            return 0
+        if ("error" in r or "error" in r.get("refinement", {}) or change.get("unresolved")
+                or change.get("sign_reversal")):
+            return 1
+        if any(change.get(metric, 0) > 0 for metric in ("loss_W", "drop_V", "resistance_ohm")):
+            return 2
+        return 3
+
+    rows.sort(key=priority)
+    first = rows[0] if rows else {}
+    action = {
+        "contact": "Inspect the contact and check for an intentional net tie or jumper.",
+        "split": "Check the listed terminal groups against the intended connection and refilled copper.",
+        "refill": "Refill the affected pours in the editor and repeat the review.",
+        "terminals_changed": "Verify pad assignments and schematic changes before comparing performance.",
+        "loaded": "Compare a width or return-path edit under the same loads and inspect both drop and loss.",
+        "unloaded": "Supply simultaneous pad currents including the return before interpreting power loss.",
+    }.get(first.get("kind"), "Supply explicit pad currents or request two-pad resistance measurements.")
+    if first and priority(first) == 1:
+        action = "Resolve the missing measurement or mesh disagreement before ranking this change."
+    return dict(schema="haslam.review.summary/1", **header, counts=dict(Counter(r["kind"] for r in rows)),
+                missing=sum("error" in r or "error" in r.get("refinement", {})
+                            or r.get("change", {}).get("unresolved", False) for r in rows),
+                connectivity_changes={k: delta[k] for k in ("possible_shorts", "split_nets") if k in delta},
+                fill_status=dict(Counter(r["status"] for r in report["zone_layers"])),
+                warnings=report["warnings"][:3], warning_count=len(report["warnings"]),
+                findings=rows[:limit] if limit else rows, total=len(rows), next_experiment=action)

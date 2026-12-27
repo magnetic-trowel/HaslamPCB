@@ -136,3 +136,39 @@ def test_blind_via_stops_on_inner_layer(tmp_path):
     load = {"A.1": 1, "B.1": -1}
     assert build("B.Cu").connectivity["split_nets"] == ["V"]
     assert build("In1.Cu").solve("V", load)["vias"][0][3] == pytest.approx(1)
+
+
+def test_summary_replays_evidence_without_board(tmp_path, capsys):
+    p = pcb(tmp_path, pad("A", 0)+pad("B", 11)+track(0, 11)+pad("C", 1, 4, net="SIG")
+            +pad("D", 3, 4, net="SIG"))
+    loads = tmp_path / "case.json"
+    loads.write_text('{"V":{"A.1":1,"B.1":-1}}')
+    assert main([str(p), "--field", "--loads", str(loads)]) == 0
+    report = tmp_path / "saved.json"
+    report.write_text(capsys.readouterr().out)
+    p.rename(tmp_path / "changed.kicad_pcb")
+    assert main(["--report", str(report), "--summary", "--limit", "1"]) == 0
+    short = json.loads(capsys.readouterr().out)
+    assert short["findings"][0]["kind"] == "split"
+    assert len(short["findings"]) == 1 and short["total"] == 2
+    assert main(["--report", str(report), "--summary", "--limit", "0"]) == 0
+    full = json.loads(capsys.readouterr().out)
+    assert len(full["findings"]) == 2 and len(full["loads_sha256"]) == 64
+    assert full["findings"][0] == short["findings"][0]
+    row = full["findings"][1]
+    assert row["kind"] == "loaded" and "field" not in row
+    assert main(["--report", str(report), "--evidence", row["id"]]) == 0
+    proof = json.loads(capsys.readouterr().out)
+    assert proof["evidence"]["value"] == json.loads(report.read_text())["results"]["V"]
+    with pytest.raises(SystemExit):
+        main(["--report", str(report), "--summary", "--loads", str(loads)])
+
+
+def test_summary_preserves_unavailable_load(tmp_path, capsys):
+    p = pcb(tmp_path, pad("A", 0)+pad("B", 11)+track(0, 11))
+    loads = tmp_path / "case.json"
+    loads.write_text('{"V":{"A.1":2,"B.1":-1}}')
+    assert main([str(p), "--loads", str(loads), "--summary"]) == 1
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["missing"] == 1 and "error" in summary["findings"][0]
+    assert "loss_W" not in summary["findings"][0]

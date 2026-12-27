@@ -9,10 +9,24 @@ export PYTHONPATH=haslam/src
 python -m haslam.review board.kicad_pcb --two-pad > connectivity.json
 python -m haslam.review board.kicad_pcb --loads loads.json --field > current.json
 python -m haslam.review new.kicad_pcb --before old.kicad_pcb --loads loads.json --refine > delta.json
+python -m haslam.review --report delta.json --summary
+python -m haslam.review --report delta.json --summary --limit 0
+python -m haslam.review --report delta.json --evidence FINDING_ID
 ```
 
 On PowerShell set `$env:PYTHONPATH = 'haslam/src'`. Use a new output filename
 for each report. Board and load inputs are read only.
+
+Add `--summary` directly to a solve for a quick view or replay a full report
+as above. Replay requires no board or additional solve. Five rows are displayed
+by default. The ordering prioritizes connectivity and coverage, then unresolved
+changes and regressions. Loaded nets are ordered by loss within each tier and
+two-pad results by resistance. These are presentation choices, never pass/fail
+criteria. The summary retains counts of omitted rows and warnings. Inspect
+the full report for the complete warnings and coordinate arrays. Evidence
+identifiers are based on finding type and net or contact key. Use board and
+load hashes and the solver version to distinguish runs. An ID alone does not
+establish that two layouts are comparable.
 
 The first command reports pad groups by net, possible cross-net contacts, fill
 coverage, and resistance on uniquely identifiable two-pad nets. Omit
