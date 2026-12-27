@@ -61,7 +61,7 @@ from .beliefs import Param
 from .beliefs import lookup as lookup_part
 
 # a motor driver's supply pin for its output transistors (VM, VMA, VM12, VMOT, VBB1, VS, VPWR, PVDD), not its logic supply
-MOTOR_PIN = re.compile(r"^(P?VM(OT(OR)?|[ABM]|\d*)|VBB\d?|VS\d?|VPWR|PVDD)(_\d+)?$")
+MOTOR_PIN = re.compile(r"^(P?VM([ABM]|\d*)|VBB\d?|VS\d?|VPWR|PVDD|V_?MOT(OR)?|MOTOR_?V(CC|DD|IN)?)(_\d+)?$")
 GATE_PIN = re.compile(r"^G(ATE)?(\d|_|$)", re.I)     # a transistor pair's gate, where the part is of no known kind
 LOSS_SHARE = 0.01       # copper may dissipate 1 % of the delivered power (prior requirement)
 DROP_SHARE = 0.02       # rail + ground drop: 2 % of the rail voltage (as haslam.route.critical_rails)
@@ -1010,7 +1010,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
         return n.get(r, 0) / sum(n.values()) if sum(n.values()) else 1.0
     def motor_supplies(ref):
         """The rails that feed the motor through motor driver ref's own output transistors: those on a pin named as the motor
-        supply; else the one of the rails it draws from that is not made from another of them and has the highest voltage
+        supply (a pin without a name: on a net named so); else the one of the rails it draws from that no regulator makes from
+        another of them and that has the highest voltage
         (its logic and reference pins take less), at the same voltage the one with the most pins. None where such a rail has
         no known feed or voltage, or where ref switches external transistors: their supply carries the motor's current."""
         pp = pads.get(ref, [])
@@ -1028,15 +1029,19 @@ def plan(board, brief, bd, P, srcs, intent=None):
                     gates.add((r2, near[net]))
         if gates and min(len(set(x)) for x in zip(*gates)) >= 2:                # two transistors, driven by two pins
             return ()
-        named = {net for _, net, _, fn in pp if MOTOR_PIN.match((fn or "").upper())}
+        named = {net for _, net, _, fn in pp if net and MOTOR_PIN.match((fn or net.rsplit("/", 1)[-1]).upper())}
         if named:
             return tuple(sorted(n for n in named if n in pl.feeds))
         drawn = [n for n in {net for _, net, _, _ in pp} if n in rails and n not in grounds and sgn(n) > 0 and draws_from(pp, n, rails)
                  and (pl.feeds.get(n) or {}).get("ref") != ref and (n in pl.feeds or n in decoupled)]
-        first = [n for n in drawn if not any(m != n and m in _chain(pl, n) for m in drawn)]
+        first = [n for n in drawn if not any(m in up and any(made(x) for x in up[:up.index(m)]) for up in [_chain(pl, n)] for m in drawn)]
         if not first or any(n not in pl.feeds or len(first) > 1 and volts(n) is None for n in first):
             return ()
         return (max(first, key=lambda n: (volts(n) or 0.0, len(supply(ref, n)), n)),)
+    def made(r):
+        """Whether a converter or a linear regulator feeds rail r, not a fuse, shunt or switch from a rail of the same voltage."""
+        f = pl.feeds[r]
+        return f["kind"] == "cell" or f["kind"] != "external" and (parts.get(uuid_of.get(f["ref"])) or {}).get("kind") in ("ic", "module")
     # the nets with a capacitor to ground, which a supply has and an output seldom
     decoupled = {net for ref, q in pads.items() if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "capacitor" and len(q) == 2
                  and any(n in grounds for _, n, _, _ in q) for _, net, _, _ in q}
