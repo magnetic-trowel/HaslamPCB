@@ -36,7 +36,7 @@ number is the text comes before the family; any other fills in what the full rec
 """
 from bisect import bisect_left
 from functools import lru_cache
-from math import sqrt
+from math import exp, isclose, log, sqrt
 from pathlib import Path
 import re
 
@@ -255,11 +255,17 @@ def _read(path,amps=None):
 
 
 def _join(values):
-    """The range over several records' values of one fact; the typical value is kept when all agree on it."""
-    three = [(v[0],v[1] if len(v)==3 else sqrt(v[0]*v[-1]) if v[0]>0 else (v[0]+v[-1])/2,v[-1]) if isinstance(v,(list,tuple)) else (v,v,v) for v in values]
-    lo,hi = min(v[0] for v in three),max(v[2] for v in three)
-    typ = {v[1] for v in three}
-    return lo if lo==hi else [lo,typ.pop(),hi] if len(typ)==1 else [lo,hi]
+    """The range over several records' values of one fact. Its typical value is the geometric mean of the records' own typical values (a record
+    without one counts with the middle of its range): the middle of the joint range can lie outside all of them."""
+    middle = lambda x: sqrt(x[0]*x[-1]) if x[0]>0 else (x[0]+x[-1])/2
+    three = [(v[0],v[1] if len(v)==3 else middle(v),v[-1]) if isinstance(v,(list,tuple)) else (v,v,v) for v in values]
+    lo,hi,typ = min(v[0] for v in three),max(v[2] for v in three),sorted({v[1] for v in three})
+    if lo==hi:
+        return lo
+    if len(typ)==1:
+        return [lo,typ[0],hi]
+    mean = exp(sum(log(v[1]) for v in three)/len(three)) if typ[0]>0 else sum(v[1] for v in three)/len(three)
+    return [lo,hi] if isclose(mean,middle((lo,hi)),rel_tol=1e-9) else [lo,mean,hi]
 
 
 def lookup(text,best,amps=None):
