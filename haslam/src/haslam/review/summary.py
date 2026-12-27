@@ -54,6 +54,16 @@ def present(report, *, limit=5, evidence=None):
                 brief["highest_loss_via"] = max(value["vias"], key=lambda v: v[-1])
             if value.get("mesh_peaks"):
                 brief["mesh_peak"] = max(value["mesh_peaks"], key=lambda p: sum(x*x for x in p["J_A_mm2"]))
+            if "attribution" in value:
+                layers = value["attribution"]
+                failures = {l: d["error"] for l, d in layers.items() if "error" in d}
+                if failures:
+                    brief["attribution_errors"] = failures
+                else:
+                    brief["shared_or_pour_W"] = sum(d["shared_or_pour_W"] for d in layers.values())
+                    candidates = [t for d in layers.values() for t in d["tracks"] if t["exclusive_loss_W"] > 0]
+                    if candidates:
+                        brief["highest_exclusive_loss_track"] = max(candidates, key=lambda t: t["exclusive_loss_W"])
             record(kind, net, dict(value=value, change=change, groups=c["terminal_groups"].get(net, [])),
                    net=net, conditional=net in conditional, **brief)
 
@@ -71,7 +81,7 @@ def present(report, *, limit=5, evidence=None):
         change = r.get("change", {})
         if r["kind"] in ("contact", "split", "refill", "terminals_changed"):
             return 0
-        if ("error" in r or "error" in r.get("refinement", {}) or change.get("unresolved")
+        if ("error" in r or "attribution_errors" in r or "error" in r.get("refinement", {}) or change.get("unresolved")
                 or change.get("sign_reversal")):
             return 1
         if any(change.get(metric, 0) > 0 for metric in ("loss_W", "drop_V", "resistance_ohm")):
@@ -91,7 +101,7 @@ def present(report, *, limit=5, evidence=None):
     if first and priority(first) == 1:
         action = "Resolve the missing measurement or mesh disagreement before ranking this change."
     return dict(schema="haslam.review.summary/1", **header, counts=dict(Counter(r["kind"] for r in rows)),
-                missing=sum("error" in r or "error" in r.get("refinement", {})
+                missing=sum("error" in r or "attribution_errors" in r or "error" in r.get("refinement", {})
                             or r.get("change", {}).get("unresolved", False) for r in rows),
                 connectivity_changes={k: delta[k] for k in ("possible_shorts", "split_nets") if k in delta},
                 fill_status=dict(Counter(r["status"] for r in report["zone_layers"])),

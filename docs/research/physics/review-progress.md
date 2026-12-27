@@ -107,3 +107,21 @@ detail levels, not runtime speed or model tokens. Replaying the small solar
 example took 0.02 s. Passed 162 regression tests with 11 existing warnings.
 Helper r2smoke covers the saved comparisons. Continue R2 portability tests
 and R3 physics. No publication or further M20 runs needed.
+
+## R3.1 — Track attribution
+
+Opt-in --tracks integrates DC FEM element watts over each track's exclusive
+area and keeps shared metal and pours in a separate bucket. Compact views
+locate the largest exclusive contributor, including its layer, width, UUID,
+lock and endpoints. This is not a forecast of recoverable watts. Analytical
+overlap and pour fixtures and the broader suite passed 164 tests. Local
+wheel 0.1.2 in review2/tracks matched the existing 153 solved paths and
+three withheld cases from 16 real boards. The 1119 track rows, residual
+copper and via barrels reproduced terminal power within 1.8e-8 relative.
+Isolated install check with --tracks completed in 10.67 s. Helpers r3suite,
+r3wheel and r3parity. No publication.
+
+Next test a measured width probe on eligible unlocked tracks. Guard against
+unknown custom clearances, controlled impedance, intentional steps and
+stale pours. Keep effectiveness separate from feasibility and expose lost
+coverage. Continue with thermal and return-path checks in the R3 plan.

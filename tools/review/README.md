@@ -37,7 +37,7 @@ installation with local standalone benchmark results, run the following on
 the same fixtures with matching numerical dependency versions.
 
 ```sh
-review-env/bin/python -I tools/review/check_install.py native standalone --reference reference
+review-env/bin/python -I tools/review/check_install.py native standalone --reference reference --tracks
 ```
 
 The [review skill](../../plugins/haslam/skills/review-pcb/SKILL.md) operates

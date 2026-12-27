@@ -9,7 +9,7 @@ from .summary import digest, present
 from . import __version__
 
 
-def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False):
+def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False):
     from haslam.materials import VIA_PLATING_MM
     from .dc import Snapshot
     board = path if isinstance(path, Snapshot) else Snapshot(path)
@@ -27,7 +27,7 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                dict(terminals=[a, b], resistance_ohm=r["drop_V"], fills=r["fills"]))
     for net, injection in loads.items():
         try:
-            row = rows[net] = board.solve(net, injection, pitch=pitch, field=field)
+            row = rows[net] = board.solve(net, injection, pitch=pitch, field=field, tracks=tracks)
             if refine and "error" not in row:
                 fine = board.solve(net, injection, pitch=pitch/2)
                 if "error" in fine:
@@ -64,6 +64,7 @@ def main(argv=None):
     parser.add_argument("--loads", type=Path, help='JSON by net, e.g. {"VIN":{"J1.1":1,"U1.3":-1}}')
     parser.add_argument("--pitch", type=float, help="requested mesh pitch in mm (default 0.125)")
     parser.add_argument("--field", action="store_true", help="include every triangle's center, density vector and loss")
+    parser.add_argument("--tracks", action="store_true", help="attribute loaded-net sheet loss to individual tracks")
     parser.add_argument("--two-pad", action="store_true", help="also measure unloaded two-terminal nets in ohms")
     parser.add_argument("--refine", action="store_true", help="repeat loaded nets at half pitch and report sensitivity")
     parser.add_argument("--before", type=Path, help="compare using the same loads and mesh settings")
@@ -79,7 +80,7 @@ def main(argv=None):
     if args.limit < 0:
         parser.error("--limit must be nonnegative")
     if args.report:
-        if args.board or args.before or args.loads or args.field or args.two_pad or args.refine or args.pitch is not None:
+        if args.board or args.before or args.loads or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None:
             parser.error("--report cannot be combined with board inputs or solver options")
         if not (args.summary or args.evidence):
             parser.error("choose --summary or --evidence for --report")
@@ -94,7 +95,8 @@ def main(argv=None):
         parser.error("expected a JSON object keyed by net")
     old_board = Snapshot(args.before) if args.before else None
     board = Snapshot(args.board, previous=old_board.saved if old_board else None)
-    report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine)
+    report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
+                     tracks=args.tracks)
     if args.before:
         old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine)
         delta = report["change"] = dict(before_sha256=old["board_sha256"], results={})

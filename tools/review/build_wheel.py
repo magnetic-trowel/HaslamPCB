@@ -19,7 +19,7 @@ MODULES = {
     "em": "kernels mesh near skin",
     "physics": "copper_sheet incremental",
     "place": "legalize problem state",
-    "review": "__main__ dc fills summary",
+    "review": "__main__ dc fills loss summary",
     "route": "arcs critical_write",
 }
 

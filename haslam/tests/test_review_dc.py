@@ -172,3 +172,34 @@ def test_summary_preserves_unavailable_load(tmp_path, capsys):
     summary = json.loads(capsys.readouterr().out)
     assert summary["missing"] == 1 and "error" in summary["findings"][0]
     assert "loss_W" not in summary["findings"][0]
+
+
+def test_loss_attribution_linear_sheet(tmp_path):
+    from haslam.review.__main__ import inspect
+    from haslam.review.summary import present
+    # A constant-width strip from x=.5 to x=10.5. Its center 2 mm is
+    # drawn twice. Rounded ends add one polygonal disk to the shared region.
+    from shapely.geometry import Point
+    p = pcb(tmp_path, pad("A", 0)+pad("B", 11)+track(0, 7)+track(5, 11))
+    loads = {"V": {"A.1": 2, "B.1": -2}}
+    report = inspect(p, loads, field=True, tracks=True)
+    row = report["results"]["V"]
+    layer = row["attribution"]["F.Cu"]
+    cap = Point(0, 0).buffer(.25, quad_segs=12).area
+    assert layer["shared_or_pour_W"]/row["loss_W"] == pytest.approx((1+cap)/5, abs=1e-6)
+    assert [s["exclusive_loss_W"]/row["loss_W"] for s in layer["tracks"]] == pytest.approx(
+        [(4.5*.5-cap/2)/5, (3.5*.5-cap/2)/5], abs=1e-6)
+    assert present(report)["findings"][0]["highest_exclusive_loss_track"]["end_mm"] == (7., 0.)
+    normal = inspect(p, loads, field=True)["results"]["V"]
+    assert row["field"] == normal["field"]
+
+
+def test_pour_does_not_double_track_loss(tmp_path):
+    shape = '''(zone (net "V")(layer "F.Cu")
+        (polygon (pts (xy 0 -1)(xy 11 -1)(xy 11 1)(xy 0 1)))
+        (filled_polygon (pts (xy 0 -1)(xy 11 -1)(xy 11 1)(xy 0 1))))'''
+    p = pcb(tmp_path, pad("J1", 0)+pad("J2", 11)+track(1, 10)+shape)
+    row = Snapshot(p).solve("V", {"J1.1": 1, "J2.1": -1}, tracks=True)
+    layer = row["attribution"]["F.Cu"]
+    assert layer["tracks"][0]["exclusive_loss_W"] == 0
+    assert layer["shared_or_pour_W"] == pytest.approx(row["loss_W"])

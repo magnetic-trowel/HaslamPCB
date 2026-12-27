@@ -8,6 +8,7 @@ is required. The small standalone installer is planned for R2.
 export PYTHONPATH=haslam/src
 python -m haslam.review board.kicad_pcb --two-pad > connectivity.json
 python -m haslam.review board.kicad_pcb --loads loads.json --field > current.json
+python -m haslam.review board.kicad_pcb --loads loads.json --tracks > loss.json
 python -m haslam.review new.kicad_pcb --before old.kicad_pcb --loads loads.json --refine > delta.json
 python -m haslam.review --report delta.json --summary
 python -m haslam.review --report delta.json --summary --limit 0
@@ -50,6 +51,17 @@ contact corners. They are not sustained-current limits. `--refine` repeats
 loaded nets at half requested pitch and reports differences and change sign
 reversals. The solver may cap grid density, so check node counts. Two solves
 are a sensitivity check, not proof of convergence.
+
+Use `--tracks` to locate dissipation on loaded nets. Each solved layer lists
+tracks by exclusive loss with board coordinates, width, arc midpoint, UUID
+and lock state. Power is integrated by clipping the linear finite elements
+to each track's exclusive area. Pours, copper graphics and regions covered
+by multiple strokes remain in a separate `shared_or_pour_W` total. Via
+barrels are listed separately. An individual track can therefore have zero
+exclusive loss while carrying substantial current through shared copper.
+This attribution measures where power is dissipated, not how much could be
+saved by changing a track. Verify the rerouted design with `--before`.
+Attribution applies to the requested mesh, even with `--refine`.
 
 Inspect the returned warnings, error entries and coverage even on exit 0.
 Exit 1 signals an unresolved requested load. No pass/fail threshold is implied

@@ -71,8 +71,11 @@ class Snapshot:
                 if len(layers) > 1 and p.kind != "thru_hole":
                     self.issues[p.net].add("unplated multilayer pad")
                 self.pads[p.net].append((key, lands[0], layers))
+        self._strokes = defaultdict(list)
         for t in b.tracks:
-            self._add(t.layer, t.net, sh.LineString(track_coords(t)).buffer(t.width/2, quad_segs=12))
+            shape = sh.LineString(track_coords(t)).buffer(t.width/2, quad_segs=12)
+            self._strokes[t.net, t.layer].append((t, shape))
+            self._add(t.layer, t.net, shape)
         for v in b.vias:
             node = self._node()
             point = sh.Point(v.x, v.y)
@@ -142,7 +145,7 @@ class Snapshot:
         return dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
                     possible_shorts=list(shorts.values()))
 
-    def solve(self, net, injection, *, pitch=.125, field=False):
+    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False):
         """Positive currents enter copper. No demand is inferred from trace width."""
         from haslam.physics import copper_sheet
         if not math.isfinite(pitch) or pitch <= 0:
@@ -172,7 +175,8 @@ class Snapshot:
         try:
             r = copper_sheet.evaluate(net, b.tracks, b.vias, pads, self.fills.get(net, {}),
                                       injection, self.thickness, b.stackup.thickness, dict.fromkeys(self.z, 0.),
-                                      pitch=pitch, z=self.z, electrical_only=True, loss_map="review")
+                                      pitch=pitch, z=self.z, electrical_only=True,
+                                      loss_map="review_triangles" if tracks else "review")
         except (copper_sheet.Unsupported, copper_sheet.OpenCircuit) as exc:
             return dict(error=str(exc))
         out = dict(drop_V=r["drop"]*amps, loss_W=r["power"]*amps**2, worst_sink=r["load"],
@@ -185,7 +189,17 @@ class Snapshot:
         peaks = []
         if field:
             out["field"] = {}
+        if tracks:
+            out["attribution"] = {}
         for l, xy, j, watts in r["density"]:
+            if tracks:
+                from .loss import attribute
+                try:
+                    out["attribution"][l] = attribute(self._strokes.get((net, l), []),
+                                                       self.fills.get(net, {}).get(l, []), xy, watts*amps**2)
+                except (ValueError, sh.errors.GEOSException) as exc:
+                    out["attribution"][l] = dict(error=str(exc))
+                xy = xy.mean(axis=1)
             out["sheet_loss_W"][l] = float(watts.sum())*amps**2
             idx = int((j*j).sum(axis=1).argmax())
             peaks.append(dict(layer=l, xy_mm=xy[idx].tolist(), J_A_mm2=(j[idx]*amps).tolist()))

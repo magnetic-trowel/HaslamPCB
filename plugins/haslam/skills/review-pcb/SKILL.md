@@ -31,7 +31,10 @@ Work on copies for edits. Keep board reports local.
    Positive amperes enter copper, negative leave. Balance each net and include
    the return separately. Never infer operating current from trace width.
    Keep separate load cases separate. Ask once for important missing facts.
-3. Run `haslam-review board.kicad_pcb --loads loads.json --refine`.
+3. Run `haslam-review board.kicad_pcb --loads loads.json --tracks --refine`.
+   Use the track coordinates and exclusive loss to prioritize edits.
+   Overlaps and pours share a separate loss bucket. A track's loss is not
+   the predicted saving from widening it. Respect locks and impedance intent.
    Exit 1 can still carry useful JSON. Check errors and assumptions before
    citing watts or volts. Use `--field` for a specific loaded path only when
    needed. Extract small regions locally instead of copying arrays into chat.
