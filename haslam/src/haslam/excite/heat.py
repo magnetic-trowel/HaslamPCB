@@ -32,6 +32,7 @@ R_on's temperature coefficient are flagged priors in the ledger; the intent file
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 
@@ -190,11 +191,15 @@ def junction_param(bd, intent, ref):
 DIODE_KINDS = {"schottky": ("Schottky",), "rectifier": ("PN",), "signal": ("PN",), "bridge": ("PN",), "zener": ("PN",), "tvs": ("PN",), "esd_array": ("PN",)}
 
 
-def forward_drop(ref, intent, text, amps, subtype=None):
+_MAKER = re.compile(r"(manufacturer|mfr\.?|mfg\.?|maker|brand)([ _]?name)?$", re.I)      # the footprint field that names a part's maker
+
+
+def forward_drop(ref, intent, text, amps, subtype=None, fields=None):
     """Param heat:<ref>.V_f_V of a rectifying diode, at the current it carries: the intent file's parts.<ref>.V_f_V, else the library record its text
     names (haslam.parts.board.forward_V), else the range over the records of its kind (kind_V): the kind the board's text tells
     (haslam.circuit.roles' subtype), both kinds where it tells none. A drop that rests on an assumption, on several records or on a kind
-    is a prior, so the ledger asks for it. text, amps: {ref: value and footprint name}, {ref: A}."""
+    is a prior, so the ledger asks for it. text, amps, fields: {ref: value and footprint name}, {ref: A}, {ref: footprint fields}: a field may name
+    the maker of the part, and the description its ratings."""
     from haslam.parts import board as part_records
     from .beliefs import intent_value, lookup
     iv = intent_value(intent, "parts", ref, "V_f_V")
@@ -202,17 +207,19 @@ def forward_drop(ref, intent, text, amps, subtype=None):
         return Param(f"heat:{ref}", "V_f_V", *iv, "V", "intent", "the intent file")
     i = (amps or {}).get(ref) or None
     at = f"forward drop at {f'the {i:.3g} A it carries' if i else 'its rated current'}"
-    v = lookup((text or {}).get(ref, ""), i).get("vf_V")
+    name, own = (text or {}).get(ref, ""), (fields or {}).get(ref) or {}
+    v = lookup(name, i, next((str(x) for k, x in own.items() if x and _MAKER.match(k)), "")).get("vf_V")
     if v:
         open_ = "ASSUMED" in v[3] or "AMBIGUOUS" in v[3]
-        ask = f" (state parts.{ref}.V_f_V{' or its full part number' if 'AMBIGUOUS (variant)' in v[3] else ''})" if open_ else ""
+        ask = f" (state parts.{ref}.V_f_V{' or its full part number' if 'AMBIGUOUS (variant)' in v[3] or 'AMBIGUOUS (maker)' in v[3] else ''})" if open_ else ""
         return Param(f"heat:{ref}", "V_f_V", *v[:3], "V", "prior" if open_ else "part_table", f"{at}{ask}: {v[3]}")
     kinds = DIODE_KINDS.get(subtype, ("Schottky", "PN"))
-    got = [part_records.kind_V(k, i) for k in kinds]
+    says = part_records.stated(f"{name} {own.get('Description') or ''}")
+    got = [part_records.kind_V(k, i, **says) for k in kinds]
     n = 2 if subtype == "bridge" else 1             # a bridge conducts through two of its diodes in series
     return Param(f"heat:{ref}", "V_f_V", n * math.prod(g[0] for g in got) ** (1 / len(got)), n * min(g[1] for g in got), n * max(g[2] for g in got),
                  "V", "prior", f"{at} (state parts.{ref}.V_f_V or its part number): ASSUMED: no record names it; the range over "
-                 + " and ".join(f"{g[3]} {k} records" for k, g in zip(kinds, got)) + ("" if len(kinds) == 1 else ", as its text tells no kind"))
+                 + " and ".join(f"{g[3]} {k} record{'s' * (g[3] > 1)}" + f" of {g[4]}" * bool(g[4]) for k, g in zip(kinds, got)) + ("" if len(kinds) == 1 else ", as its text tells no kind"))
 
 
 def _subtype(bd, ref):
@@ -237,9 +244,9 @@ def rectified_A(bd, dcp, cv):
     return out
 
 
-def params(bd, dcp, P, intent=None, text=None, amps=None):
+def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None):
     """The heat band's own parameters: ambient, surface cooling, rectifier drops, switches' R_on, every
-    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient. text, amps: forward_drop."""
+    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient. text, amps, fields: forward_drop."""
     from .beliefs import intent_value
     out = []
     iv = intent_value(intent, "requirements", "thermal", "T_amb_C")
@@ -285,7 +292,7 @@ def params(bd, dcp, P, intent=None, text=None, amps=None):
         out.append(junction_param(bd, intent, ref))
     for f in dcp.feeds.values():
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "diode":
-            drop = forward_drop(f["ref"], intent, text, amps, _subtype(bd, f["ref"]))
+            drop = forward_drop(f["ref"], intent, text, amps, _subtype(bd, f["ref"]), fields)
             if (drop.subject, drop.name) not in {(p.subject, p.name) for p in out}:
                 out.append(drop)
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "transistor":
@@ -297,7 +304,7 @@ def params(bd, dcp, P, intent=None, text=None, amps=None):
             continue
         c = f["cell"]
         if c["rect"]:
-            out.append(forward_drop(c["rect"], intent, text, amps, _subtype(bd, c["rect"])))
+            out.append(forward_drop(c["rect"], intent, text, amps, _subtype(bd, c["rect"]), fields))
         ron = (P.get(c["src"]) or {}).get("R_on")
         out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
                    Param(f"heat:{c['ctrl']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
@@ -797,7 +804,8 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     nlp = noload_params(dcp, idle, intent)
     nlc = corners(nlp, n=n_corners, seed=seed + 3) if nlp else [{}] * ncp   # own samples: the others stay as they were
     cvs, ac_scale = cell_points(dcp, srcs, cps, own, cell_out, nlc, idle, P)
-    hp = params(bd, dcp, P, intent, {fp.ref: f"{fp.value} {fp.lib_id}" for fp in b.footprints}, rectified_A(bd, dcp, cvs[0]))
+    hp = params(bd, dcp, P, intent, {fp.ref: f"{fp.value} {fp.lib_id}" for fp in b.footprints}, rectified_A(bd, dcp, cvs[0]),
+                {fp.ref: fp.fields for fp in b.footprints})
     for p in hp + nlp if ledger is not None else []:
         ledger.add(p)
     hc = corners(hp, n=n_corners, seed=seed + 2)

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """A diode's forward drop from its library record at the current it carries (haslam.parts.board.forward_V, haslam.excite.heat)."""
 import math
+import re
 from types import SimpleNamespace as NS
 
 import pytest
@@ -26,7 +27,9 @@ def test_the_drop_is_the_curves_at_the_current_and_the_printed_maximum_as_far_ab
     assert board.forward_V(RECORD, .1) == pytest.approx([.2, .3, .36])                        # cold and model curves have no say
     assert board.forward_V(RECORD, .5) == pytest.approx([warm(.5), (t := _between(.3, .44, .5, .1, 1.)), t + .06])
     assert board.forward_V(RECORD, 2.) == pytest.approx([.4, .54, .6])                        # above the printed current the maximum rises along
-    assert board.forward_V(RECORD, 5.) == board.forward_V(RECORD, 2.)                         # past the end: held
+    lo, typ, hi = board.forward_V(RECORD, 5.)                                                 # past the end: on at the slope of the last factor of three
+    slope = (.54 - _between(.3, .44, 2 / 3, .1, 1.)) / math.log(3)
+    assert (typ, hi - typ) == pytest.approx((.54 + slope * math.log(5 / 2), .06)) and lo == pytest.approx(warm(5.))
 
 
 @pytest.mark.parametrize("n, fits", [(1.3, 1.3), (.6, 1.), (3., 2.)])
@@ -51,8 +54,8 @@ def test_a_printed_drop_alone_falls_no_less_than_an_ideal_junction():
 def test_a_full_records_curve_comes_before_a_board_records_one_printed_drop(text, full):
     r = library.load(library.ROOT / "diode" / f"{full}.json")
     for i in (.12, .3):
-        assert lookup(text, i)["vf_V"][:3] == pytest.approx([(v := board.forward_V(r, i))[1], v[0], v[2]])
-    assert lookup(text)["vf_V"][0] == r["params"]["vf_V"]["max"]                              # without a current: the printed one, as before
+        assert lookup(text, i, "onsemi")["vf_V"][:3] == pytest.approx([(v := board.forward_V(r, i))[1], v[0], v[2]])
+    assert lookup(text, None, "onsemi")["vf_V"][0] == r["params"]["vf_V"]["max"]                              # without a current: the printed one, as before
 
 
 @pytest.mark.parametrize("text", ["1N5819", "B5819", "BAT46W"])
@@ -88,10 +91,10 @@ def _drops(text, amps, intent=None):
 
 
 def test_the_heat_band_takes_the_recorded_drop_at_the_current_each_diode_carries():
-    got = _drops({"D1": "B340A D_SMA", "D2": "SS34 D_SMA"}, {"D1": 1., "D2": .3})
-    for ref, name, i in (("D1", "B340A D_SMA", 1.), ("D2", "SS34 D_SMA", .3)):
+    got = _drops({"D1": "B340A-13-F D_SMA", "D2": "SS34-E3/57T D_SMC"}, {"D1": 1., "D2": .3})
+    for ref, name, i in (("D1", "B340A-13-F D_SMA", 1.), ("D2", "SS34-E3/57T D_SMC", .3)):
         assert (got[ref].typ, got[ref].lo, got[ref].hi) == lookup(name, i)["vf_V"][:3] and got[ref].source == "part_table"
-    assert got["D1"].typ < lookup("B340A D_SMA")["vf_V"][0]
+    assert got["D1"].typ < lookup("B340A-13-F D_SMA")["vf_V"][0]
 
 
 def test_a_stated_drop_wins():
@@ -120,10 +123,11 @@ def test_a_diode_no_record_names_gets_the_range_of_its_kind_and_is_asked_for():
 
 def test_only_a_drop_the_record_gives_is_no_question():
     source = lambda text, i: _drops({"D1": text}, {"D1": i})["D1"]
-    p = source("B340A D_SMA", 1.)
+    p = source("B340A-13-F D_SMA", 1.)
     assert p.source == "part_table" and "state parts" not in p.basis
-    for text, i, fix in (("SS14", .05, "state parts.D1.V_f_V)"), ("1N5819", .1, "state parts.D1.V_f_V or its full part number)")):
-        p = source(text, i)                                                                   # below its curve; a family of three
+    for text, i, fix in (("B340A-13-F", .001, "state parts.D1.V_f_V)"), ("1N5819", .1, "state parts.D1.V_f_V or its full part number)"),
+                         ("SS14", .5, "state parts.D1.V_f_V or its full part number)")):
+        p = source(text, i)                                                                   # below its curve; a family of three; a type many make
         assert p.source == "prior" and fix in p.basis
 
 
@@ -164,7 +168,7 @@ def test_the_heat_band_tells_the_cap_which_inputs_are_recorded(tmp_path, monkeyp
 
 
 @pytest.mark.parametrize("sign", [1, -1])
-@pytest.mark.parametrize("text, full", [("SS14", "SS14"), ("1N4007", "1N4007G")])
+@pytest.mark.parametrize("text, full", [("SS34-E3/57T", "SS34-E3_57T"), ("SM4007PL", "SM4007PL")])
 def test_a_boards_diode_dissipates_its_curves_drop_times_its_current(tmp_path, sign, text, full):
     """A whole evaluation of a board: J1, a series diode, 0.5 A out of J2, on a rail above and below ground."""
     import test_evaluator_ground_truth as G
@@ -195,18 +199,126 @@ def test_the_current_is_the_cells_inductor_current_and_what_the_rail_draws(monke
 
 
 def test_a_drop_read_where_the_record_does_not_reach_says_so():
-    """Above the end of its curve the drop read is too low: the reader of the ledger must see that it is assumed."""
+    """Above the end of its curve the drop is a lower estimate: the reader of the ledger must see that it is assumed."""
     src = lambda text, i=None: lookup(text, i)["vf_V"][3]
     first, last = (library.load(library.ROOT / "diode" / "B340A-13-F.json")["curves"]["vf_vs_if"]["points"][k][0] for k in (0, -1))
-    assert not any("ASSUMED" in src("B340A D_SMA", i) for i in (None, first, 1., last))
-    above, below = src("B340A D_SMA", 2 * last), src("B340A D_SMA", first / 2)
-    assert f"ends at {last:.3g} A; its drop there is taken at {2 * last:.3g} A, which is too low" in above and "exponential law" in below
-    assert lookup("B340A D_SMA", 2 * last)["vf_V"][0] == lookup("B340A D_SMA", last)["vf_V"][0]          # and that is what is done
+    assert not any("ASSUMED" in src("B340A-13-F D_SMA", i) for i in (None, first, 1., last))
+    above, below = src("B340A-13-F D_SMA", 2 * last), src("B340A-13-F D_SMA", first / 2)
+    assert f"ends at {last:.3g} A; the drop at {2 * last:.3g} A goes on at its last slope, a lower estimate" in above and "exponential law" in below
+    assert lookup("B340A-13-F D_SMA", 2 * last)["vf_V"][0] > lookup("B340A-13-F D_SMA", last)["vf_V"][0] + .0257 * math.log(2)
     # a board record: a printed drop and no curve
     assert "ASSUMED: no curve" in src("B0530WS", 2.) and "too low" in src("B0530WS", 2.) and "ASSUMED" not in src("B0530WS")
     # a family: whichever member does not reach the current is named
     got = src("1N4148W", .5)
     assert "AMBIGUOUS" in got and got.count("ASSUMED") >= 1
     pl, bd, _ = _plan()
-    p = next(p for p in H.params(bd, pl, {}, {}, {"D1": "B340A"}, {"D1": 2 * last}) if p.name == "V_f_V")
+    p = next(p for p in H.params(bd, pl, {}, {}, {"D1": "B340A-13-F"}, {"D1": 2 * last}) if p.name == "V_f_V")
     assert "ASSUMED" in p.basis
+
+
+def _of(name):
+    return library.load(library.ROOT / "diode" / f"{name}.json")
+
+
+def test_a_curve_above_the_parts_own_maximum_is_lowered_to_it():
+    """B5817WS shares its curve with a 40 V part: 0.60 V at 1 A, where its own sheet promises 0.45 V at most."""
+    r = _of("B5817WS")
+    assert board.forward_V(r, 1.)[1:] == pytest.approx([.45, .45], abs=1e-3) and board.forward_V(r)[1:] == pytest.approx([.45, .45])
+    curve = dict(r["curves"]["vf_vs_if"]["points"])
+    lo, typ, hi = board.forward_V(r, .1)
+    excess = board._drop(r, "vf_vs_if", 1.) - .45
+    assert hi == pytest.approx(curve[.1] - excess * .1) and 0 < lo < typ < hi                  # all of it resistance; else a lower barrier
+    assert typ >= curve[.1] - excess and all(0 < board.forward_V(r, i)[0] for i in (1e-6, 1e-3, 3.))
+    p = _drops({"D1": "B5817WS"}, {"D1": 1.})["D1"]
+    assert p.source == "prior" and "above the part's own maximum of 0.45 V" in p.basis
+    assert "overstates the loss" in p.basis                                                   # the record's own warning
+
+
+def test_every_diode_record_keeps_its_printed_maximum():
+    broke = []
+    for path in (library.ROOT / "diode").glob("*.json"):
+        r = library.load(path)
+        at, top = board._printed_A(r), r["params"]["vf_V"].get("max")
+        if at and top:
+            v = board.forward_V(r, at)
+            assert (v[1] if isinstance(v, list) else v) <= top + 1e-9, path.name
+            broke += [path.stem] * ("own maximum" in board._outside(r, at))
+    assert {"B5817WS", "SS3150", "SS3200"} <= set(broke) and "B5819WS" not in broke            # 0.3 mV over is the reading's error
+
+
+def test_a_type_number_that_many_makers_use_is_no_known_part():
+    """"SS14" was taken for MDD's part, whose own record calls its curve near worst case: 0.503 V to 0.510 V and no question."""
+    own = board.forward_V(_of("SS14"), .5)
+    typ, lo, hi, src = lookup("SS14 D_SMA", .5)["vf_V"]
+    assert lo < own[0] - .1 and lo < typ < own[1] and hi > own[2] and "AMBIGUOUS (maker)" in src and "40 V 1 A" in src
+    assert "near-worst-case" in src and "near-worst-case" in lookup("SS14", .5, "MDD")["vf_V"][3]
+    assert lookup("SS14", .5, "MDD")["vf_V"][:3] == pytest.approx((own[1], own[0], own[2]))    # its maker named: that part
+    assert "AMBIGUOUS (maker)" in lookup("SS14")["vf_V"][3]                                    # nor without a current
+    typ, lo, hi, src = lookup("SS34", 1.)["vf_V"]                                             # two makers' records: the range over the type
+    a, b = (board.forward_V(_of(n), 1.) for n in ("SS34", "SS34-E3_57T"))
+    assert (lo, hi) == (min(a[0], b[0]), max(a[2], b[2])) and "of that type" in src
+    assert lookup("SS34", 1., "Vishay")["vf_V"][:3] == pytest.approx((b[1], b[0], b[2])) and "AMBIGUOUS" not in lookup("SS34", 1., "Vishay")["vf_V"][3]
+    for text in ("SS34-E3/57T", "1N5819HW-7-F", "PMEG6020AELR"):                              # an ordering code, a series of one maker
+        assert "AMBIGUOUS" not in lookup(text, .5)["vf_V"][3]
+
+
+def test_the_boards_maker_field_and_description_reach_the_drop():
+    def drop(text, **fields):
+        pl, bd, _ = _plan()
+        bd.part_kind = {r: ("diode", "schottky") for r in ("D1", "D2")}
+        return next(p for p in H.params(bd, pl, {}, {}, {"D1": text}, {"D1": .5}, {"D1": fields}) if p.subject == "heat:D1" and p.name == "V_f_V")
+    assert drop("SS14").source == "prior" and drop("SS14", Manufacturer="MDD").source == "part_table"
+    got, any_ = drop("SS16 Diode_SMD:D_SMA", Description="60V 1A Schottky Diode, SMA"), drop("D")
+    assert (got.lo, got.typ, got.hi) == tuple(board.forward_V(_of("SS16T3G"), .5)) and got.source == "prior" and "60 V, 1 A, the package" in got.basis
+    assert any_.lo < got.lo and got.hi < any_.hi
+    assert "Schottky records of the package" in drop("D_Schottky X:SOD-123-hand").basis
+
+
+def test_a_diodes_kind_is_what_its_record_calls_it_not_what_it_is_compared_with():
+    kinds = {d["name"]: d["kind"] for d in board._diodes()}
+    assert kinds["MURS120T3G"] == "PN" and kinds["SS14"] == kinds["SBR3U40P17"] == "Schottky"
+    for path in (library.ROOT / "diode").glob("*.json"):
+        r = library.load(path)
+        if kinds[board.plain(r["mpn"])] == "Schottky":                                        # none with the stored charge of a junction
+            assert not re.search("ultrafast|recovery rectifier|switching diode", r["summary"], re.I), path.name
+
+
+def test_a_new_record_joins_the_range_of_its_kind(tmp_path, monkeypatch):
+    """The fast high-voltage rectifiers come with new records; their class and what they are called is all that this needs."""
+    import json
+    (tmp_path / "diode").mkdir()
+    r = dict(_of("SM4007PL"), mpn="US1M", manufacturer="Another", summary="US1M: 1000 V 1 A ultrafast rectifier in SMA")
+    for name, x in (("SM4007PL", _of("SM4007PL")), ("US1M", dict(r, params=dict(r["params"], vf_V=dict(r["params"]["vf_V"], max=1.7))))):
+        (tmp_path / "diode" / f"{name}.json").write_text(json.dumps(x))
+    monkeypatch.setattr(library, "ROOT", tmp_path)
+    clear = lambda: [f.cache_clear() for f in (board._diodes, board.kind_V)]
+    clear()
+    try:
+        assert [d["kind"] for d in board._diodes()] == ["PN", "PN"] and board.kind_V("PN", 1.)[2:4] == (1.7, 2)
+    finally:
+        clear()
+
+
+@pytest.mark.parametrize("kind", ["Schottky", "PN"])
+def test_a_kinds_drop_goes_over_from_one_rating_to_the_next_without_a_step(kind):
+    """The typical Schottky drop fell from 0.429 V to 0.399 V between 1.00 A and 1.01 A, where the 1 A parts left the set."""
+    for rating in sorted({d["A"] for d in board._diodes() if d["kind"] == kind and d["A"]}):
+        a, b = board.kind_V(kind, rating * (1 - 1e-6)), board.kind_V(kind, rating * (1 + 1e-6))
+        assert a[:3] == pytest.approx(b[:3], abs=1e-3), rating
+    for i in (.05, .3, 1.5, 4., 30.):
+        typ, lo, hi, n, _ = board.kind_V(kind, i)
+        assert lo <= typ <= hi and n
+
+
+def test_a_limit_printed_beyond_the_curves_end_is_taken_to_the_current_asked_for():
+    """BAT46W: at most 1 V at 0.25 A, a curve to 0.03 A. The curve's end was held to 0.25 A, so that 1 V stood for every current from 0.03 A up."""
+    r = _of("BAT46W-E3-08")
+    assert board.forward_V(r, .25)[2] == pytest.approx(1.)
+    tops = [board.forward_V(r, i)[2] for i in (.03, .13, .2, .25)]
+    assert tops == sorted(tops) and tops[1] < .93 and tops[0] < .75
+    for name in ("1N5711", "BAS16LT1G", "BAV70LT1G", "BAT60AE6327", "BAT54LT1G"):
+        r, at = _of(name), board._printed_A(_of(name))
+        last, v = r["curves"]["vf_vs_if"]["points"][-1][0], board.forward_V(r, at)
+        assert last < at and v[2] == pytest.approx(r["params"]["vf_V"]["max"]) and v[1] == pytest.approx(r["params"]["vf_V"].get("typ", v[1]))
+        typ, top = zip(*(board.forward_V(r, i)[1:] for i in (last, (last * at) ** .5, at)))
+        assert typ[0] < typ[1] < typ[2] and top[0] < top[1] < top[2], name
