@@ -1007,15 +1007,6 @@ def plan(board, brief, bd, P, srcs, intent=None):
              and r2 not in own and any(net == r2 for _, net, _, _ in pp_)
              and (not ic_ or r2 == r or draws_from(pp_, r2, rails))}
         return n.get(r, 0) / sum(n.values()) if sum(n.values()) else 1.0
-    # loads: parts that draw from a rail and return at their own ground
-    # an export through a connector without a ground pad of its own returns through the board's other connectors'
-    # grounds (a stack connector carries the rail, its mate the ground)
-    # Resolve quiescent currents from identified terminals once per part.
-    # A driver rail can carry external load power in addition to local bias.
-    through_rails = set(pl.bridge_legs.values())
-    linear_inputs = {(f["ref"],f.get("rin")) for f in pl.feeds.values() if f["kind"]=="linear"}
-    tables = {p["ref"]: lookup_part(f"{p.get('value') or ''} {p.get('lib_id') or ''}")
-              for p in parts.values() if p.get("kind") in ("ic","module")}
     def motor_supplies(ref):
         """The rails that feed the motor through motor driver ref's own output transistors: those on a pin named as the motor
         supply, else the one with the highest voltage that ref draws from (its logic and reference pins take less), at the
@@ -1043,6 +1034,15 @@ def plan(board, brief, bd, P, srcs, intent=None):
         drawn = [n for n in {net for _, net, _, _ in pp} if n in pl.feeds and pl.feeds[n].get("ref") != ref and sgn(n) > 0
                  and draws_from(pp, n, rails)]
         return (max(drawn, key=lambda n: (volts(n) or 0.0, len(supply(ref, n)), n)),) if drawn else ()
+    # loads: parts that draw from a rail and return at their own ground
+    # an export through a connector without a ground pad of its own returns through the board's other connectors'
+    # grounds (a stack connector carries the rail, its mate the ground)
+    # Resolve quiescent currents from identified terminals once per part.
+    # A driver rail can carry external load power in addition to local bias.
+    through_rails = set(pl.bridge_legs.values())
+    linear_inputs = {(f["ref"],f.get("rin")) for f in pl.feeds.values() if f["kind"]=="linear"}
+    tables = {p["ref"]: lookup_part(f"{p.get('value') or ''} {p.get('lib_id') or ''}")
+              for p in parts.values() if p.get("kind") in ("ic","module")}
     conn_g_all = conn_g
     lib_of = {fp.ref: getattr(fp, "lib_id", None) or getattr(fp, "name", None) for fp in board.footprints}
     for r in sorted(pl.feeds):
