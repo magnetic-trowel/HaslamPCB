@@ -223,6 +223,19 @@ def test_a_stall_kills_what_ignores_sigterm_and_holds_the_output(clock, short_st
             pass
 
 
+@pytest.mark.parametrize("text", [dict(text=True, errors="replace"), dict(encoding="utf-8"), {}])
+def test_output_of_a_timed_out_run_is_as_asked_when_a_process_outside_the_group_holds_the_pipe(clock, monkeypatch, text):
+    """communicate() that runs out of time gives bytes in text mode too, and None for nothing: freerouting.run then
+    failed on its log and lost a finished session file."""
+    monkeypatch.setattr(proc, "TERM_GRACE_S", 0.5)
+    code = ("import subprocess, sys, time\nsubprocess.Popen(['sleep', '20'], start_new_session=True)\n"
+            "sys.stdout.buffer.write(b'caf\\xc3\\xa9\\n')\nsys.stdout.flush()\ntime.sleep(60)\n")
+    with pytest.raises(subprocess.TimeoutExpired) as e:
+        proc.run("t", [sys.executable, "-c", code], timeout=5, capture_output=True, **text)
+    want = ("caf\u00e9\n", "") if text else (b"caf\xc3\xa9\n", b"")
+    assert (e.value.output, e.value.stderr) == want
+
+
 @pytest.mark.parametrize("worker", ["1", "0"])
 def test_a_stalled_kicad_request_names_its_board_and_operation(clock, short_stall, waits_do_not_count, kicad,
                                                                monkeypatch, tmp_path, worker):
@@ -287,7 +300,8 @@ def test_a_stalled_input_check_is_unknown_and_not_repeated(clock, monkeypatch, t
 
 
 def test_an_unchecked_joint_board_never_beats_a_checked_one(monkeypatch, tmp_path):
-    """Placement errors rank first: a card of a DRC that did not run had 0 of them, fewer than any checked board."""
+    """A legal board ranks before an illegal one, and a card of a DRC that did not run had 0 placement errors: it replaced a
+    checked board that had some."""
     from types import SimpleNamespace
     from haslam.joint import stages
     from haslam.joint.scorecard import Scorecard, accept
@@ -304,4 +318,5 @@ def test_an_unchecked_joint_board_never_beats_a_checked_one(monkeypatch, tmp_pat
     lay = SimpleNamespace(board=tmp_path / "b", stage={}, status={}, info={}, poses={})
     card, fb = st.evaluate(lay, 1)
     assert fb["drc"] is None and card.to_dict()["placement_errors"] is None
-    assert not accept(Scorecard(placement_errors=3, unconnected=9, errors=9), card)[0]
+    keep, why = accept(Scorecard(placement_errors=3, unconnected=9, errors=9), card)
+    assert not keep and why.endswith(" -> not checked") and "1000000" not in why

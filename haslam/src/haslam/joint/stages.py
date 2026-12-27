@@ -1511,7 +1511,7 @@ class HaslamStages:
         if rep.get("error"):
             # acceptance keeps the sentinel (nothing beats an unchecked board); the report says
             # "not checked" (Scorecard.to_dict: null)
-            card.unconnected = card.errors = card.placement_errors = 10 ** 6    # placement errors rank first
+            card.unconnected = card.errors = card.placement_errors = 10 ** 6    # 0 of these would rank it legal
             card.checked["drc"] = False
             notes.append(f"drc failed: {rep['error']}")
         rc = {}

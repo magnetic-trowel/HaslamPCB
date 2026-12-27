@@ -16,6 +16,7 @@
 subprocess.Popen for a process the caller drives, and `stop` ends one. `publish` replaces a file
 atomically, so a run killed at any moment leaves the previous best result whole."""
 import contextlib
+import locale
 import os
 import shutil
 import signal
@@ -166,7 +167,7 @@ def run(tool, argv, *, timeout=None, input=None, capture_output=False, check=Fal
             try:
                 out, err = p.communicate(timeout=TERM_GRACE_S)
             except subprocess.TimeoutExpired as rest:      # a process that left the group holds the pipes
-                out, err = rest.output, rest.stderr
+                out, err = _as_asked(p, p.stdout, rest.output), _as_asked(p, p.stderr, rest.stderr)
             raise type(e)(argv, e.timeout, out, err)
         except BaseException:
             stop(p, grace=0.0)
@@ -175,6 +176,19 @@ def run(tool, argv, *, timeout=None, input=None, capture_output=False, check=Fal
     if check:
         r.check_returncode()
     return r
+
+
+def _as_asked(p, pipe, got):
+    """What communicate() had read of `pipe` when its time ran out (bytes in text mode too, None for nothing) as it
+    returns it at the end: text if `p` was started for text, empty for nothing, None without a pipe."""
+    if pipe is None:
+        return None
+    got = got or b""
+    if not p.text_mode or isinstance(got, str):
+        return got
+    # a character may be cut in two at the end
+    s = got.decode(p.encoding or locale.getpreferredencoding(False), p.errors or "replace")
+    return s.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def _communicate(p, input, limit, stall):
