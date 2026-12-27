@@ -65,3 +65,27 @@ thermal, so that diagnostic remains unsuitable for manufacturing.
 Next focus on R2 lightweight packaging with an isolated install and offline
 import tests. Retain remaining R1 follow-ups for explicit refill provenance,
 footprint zones, per-stroke attribution, and a neutral snapshot format.
+
+## R2.1 — Offline wheel and review skill
+
+Added tools/review/build_wheel.py, an independent dependency manifest, isolated
+install verifier and plugins/haslam/skills/review-pcb. The build stages a
+selected subset of shared sources under haslam_review. A fresh Ubuntu Python
+3.12.3 client environment was provisioned entirely from cached packages with
+uv offline. Builder used setuptools 84.2.1. Client used numpy 2.5.5, scipy
+1.18.1, shapely 2.2.0. Two builds produced byte-identical wheels, 212851 bytes,
+SHA256 e85ad5560039c551d8d4481e174499f15e2b3cf750d298cab566cd54fab159e6.
+The wheel size excludes dependencies. Client environment occupied 182 MiB.
+No publishing. Local Ubuntu artifacts in ~/.cache/h19/review2/dist.
+
+An isolated interpreter with no external executables, blocked subprocess
+and network calls, no full haslam, pcbnew, numba, optuna or OR-Tools matched
+the previous 16 connectivity reports, 153 DC paths and all three withheld
+paths. Also ran USB with custom rules. A fresh CLI process solving and
+refining one solar2 path took 0.36, 0.39 and 0.36 seconds. No web downloads
+or native executable trial yet. Helper keys r2start, r2build and r2check.
+
+Next R2 steps include a compact decision summary with retrievable evidence,
+performance comparison with a standalone executable if available, and clean
+cross-platform tests. Add wheel parity to regular regression coverage as the
+review surface expands. Continue R3 models and probes under the same contract.
