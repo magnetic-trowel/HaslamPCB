@@ -16,8 +16,10 @@ def pose_key(candidate):
 class PosePool:
     def __init__(self, board, immutable, feeds, modes, log, stop, atlas):
         self.board = board
+        # One pool lives only for the immutable host and module menu of
+        # one hold. A new host placement always gets fresh geometry.
         self.args = dict(immovable=immutable, feeds=feeds, modes=modes, log=log,
-                         stop=stop, feed_atlas=atlas, keep_candidates=True)
+                         stop=stop, feed_atlas=atlas, keep_candidates=True, _pose_cache={})
         self.entries = {}
         self.current = {}
         self.rejected = set()

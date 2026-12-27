@@ -750,10 +750,20 @@ class StagePose:
         from shapely import affinity
         return affinity.affine_transform(g, self.mat(*pose))
 
+    def _reserved(self, blocked):
+        """Share fixed host geometry, but judge a new neighbour independently."""
+        from copy import copy
+        from shapely.prepared import prep
+        view = copy(self)
+        view._blocked = prep(blocked) if blocked is not None and not blocked.is_empty else None
+        view._legal = {}
+        view.fails = {}
+        return view
+
     def legal(self, pose):
         if self.why:
             return False
-        key = (round(pose[0], 4), round(pose[1], 4), pose[2] % 360.0)
+        key = tuple(pose)
         if key not in self._legal:
             self._legal[key] = self._legal_at(pose)
         return self._legal[key]
@@ -801,6 +811,17 @@ class StagePose:
 
     def exact(self, pose):
         """conflicts() of the stage planned at `pose` that placing the other parts again cannot clear: [why]."""
+        # Only legal() reads the upstream reservation. The exact check
+        # compares the rigid transform against the fixed host.
+        cache = getattr(self, "_exact_cache", None)
+        if cache is None:
+            return self._exact_at(pose)
+        key = tuple(pose)
+        if key not in cache:
+            cache[key] = tuple(self._exact_at(pose))
+        return list(cache[key])
+
+    def _exact_at(self, pose):
         if self.why:
             return [self.why]
         from haslam.budget import charge
@@ -1219,7 +1240,8 @@ def pose_front(sp, modes=("track",), stop=None):
 
 
 def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=FEED_MODES, resolution=None,
-          blocked=None, log=print, stop=None, feed_atlas=None, keep_candidates=False, path_context=None):
+          blocked=None, log=print, stop=None, feed_atlas=None, keep_candidates=False, path_context=None,
+          _pose_cache=None):
     """The front of (variant, pose, feed copper) of each cell's stage on this board: {cell: dict(front, considered,
     variants)}.
 
@@ -1271,7 +1293,14 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
             if name in ((banned or {}).get(cell) or ()):
                 row["why"] = "not held in an earlier try"
                 continue
-            sp = StagePose(board, m, immovable, feeds, exclude, blocked)
+            if _pose_cache is None:
+                sp = StagePose(board, m, immovable, feeds, exclude, blocked)
+            else:
+                if id(m) not in _pose_cache:
+                    base = StagePose(board, m, immovable, feeds, exclude)
+                    base._exact_cache = {}
+                    _pose_cache[id(m)] = base
+                sp = _pose_cache[id(m)]._reserved(blocked)
             if sp.why:
                 row["why"] = sp.why
                 continue

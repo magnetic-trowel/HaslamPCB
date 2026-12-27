@@ -63,3 +63,35 @@ def test_dominated_pose_restored_after_all_feed_modes_of_best_pose_fail(monkeypa
     assert pool.failed(b)
     assert pool.front("c",[],None)["front"]==[c]
     assert not pool.failed(dict(c,path="fallback/a",pose=a["pose"]))
+
+
+def test_changed_reservation_reuses_only_fixed_checks(monkeypatch):
+    cell="cell:buck:U1"
+    design=_variant("watts",.02,2.,1.)
+    design["host_poses"]=[[18.,12.,0.],[18.,16.,0.]]
+    variants=[("a.module.json",design)]
+    board=_variant_board(False)
+    def fresh():
+        return pose_pool.PosePool(board,set(),{},("track",),lambda *_:None,None,None)
+    calls=[]
+    original=integrate.StagePose._exact_at
+    def counted(self,pose):
+        calls.append(tuple(pose))
+        return original(self,pose)
+    monkeypatch.setattr(integrate.StagePose,"_exact_at",counted)
+    pool=fresh()
+    first=pool.front(cell,variants,None)
+    count=len(calls)
+    assert count and first["considered"]==2
+    blocked=sh.box(17.9,11.9,18.1,12.1)
+    second=pool.front(cell,variants,blocked)
+    assert len(calls)==count and second["considered"]<2
+    ref=fresh().front(cell,variants,blocked)
+    assert second["variants"]==ref["variants"]
+    assert [(p["pose"],p["obj"]) for p in second["front"]]==[(p["pose"],p["obj"]) for p in ref["front"]]
+    assert first["front"][0]["_sp"].legal((18.,12.,0.))
+    count=len(calls)
+    pool.front(cell,variants,sh.box(.1,.1,.2,.2))
+    assert len(calls)==count
+    first["front"][0]["_sp"].exact((18.000001,12.,0.))
+    assert len(calls)==count+1
