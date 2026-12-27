@@ -173,3 +173,10 @@ the highest-loss blocked stroke, and evidence gives the individual reasons.
 [Placement search and paired trials](review-r6.md) extend the skill with
 rotations, joint moves, pre-route alternatives, compact action messages
 and a measured archive with explicit uncertainty.
+
+## R7 planning
+
+The [Astra 6.3 roadmap](review-r7-plan.md) separates whole-board authoring
+from shared-draft editing and specifies the comparison against unassisted
+and human layouts. Replay the R6 electrical diagnostic with
+`python tools/review/audit_r6.py PATH/TO/R6-boards.zip`.
