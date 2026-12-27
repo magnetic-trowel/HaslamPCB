@@ -25,7 +25,14 @@ Per arm against the control:
 - cells open in the arm but closed in the control (and the reverse) counted apart; limit u worse than the control's
   (any limit, beyond 0) counted;
 - routing: cp1 (clean share, seed 0), cpk (any seed clean), unconnected and DRC errors summed, errors by type,
-  CPU-h; paired differences per board and seed with a 95 % bootstrap CI over boards.
+  CPU-h of the methods' runs (results.csv cpu_s; the campaign's job CPU is in REPORT.md); paired differences per
+  board and seed with a 95 % bootstrap CI over boards;
+- no board: a run that delivered no board (no_output, not run, killed, ...) where the other side delivered one is
+  counted apart (arm only / control only) and printed as a guard failure under the table; it is left out of the
+  paired unconnected and error differences (it has no count, and read as 0 it looked like a clean board), and
+  every cell the control's board has there counts as open in the arm.
+- results.csv must hold every run: when it may lack some (results.state.json: written with jobs pending; runs of
+  the experiment finished after it was written) the script stops (--allow-stale prints a warning instead).
 Prints a markdown table; the gate is applied by the reader against PLAN.md (no thresholds here).
 """
 import argparse
@@ -34,8 +41,10 @@ import glob
 import json
 import math
 import random
+import os
 import sys
 from collections import defaultdict
+from pathlib import Path
 
 
 def boot(per_board, n=2000, seed=0):
@@ -123,6 +132,47 @@ def watts_ratios(ctl_c, arm_c):
     return dict(metrics=out, open_arm=open_a, open_control=open_c, limits_worse=worse)
 
 
+def has_board(r):
+    """A results.csv row whose run delivered a board the scorer counted (an unconnected count is there)."""
+    return r.get("status") == "ok" and (r.get("unconnected") or "") != ""
+
+
+def no_board(ctl_r, arm_r):
+    """(keys where the control delivered a board and the arm did not, the reverse): (board, attempt) pairs of runs
+    the experiment has a row for on both sides."""
+    keys = set(ctl_r) & set(arm_r)
+    return (sorted(k for k in keys if has_board(ctl_r[k]) and not has_board(arm_r[k])),
+            sorted(k for k in keys if has_board(arm_r[k]) and not has_board(ctl_r[k])))
+
+
+def stale_reasons(results):
+    """Why results.csv may lack runs, [] when nothing says so (haslamres results_freshness, read here without its
+    queue check): written while the campaign's jobs were pending, or runs of the experiment newer than it."""
+    p = Path(results)
+    out, t, name = [], p.stat().st_mtime, p.parent.name
+    try:
+        pend = ((json.loads((p.parent / "results.state.json").read_text()).get("campaign")) or {}).get("pending")
+    except (OSError, ValueError, AttributeError):
+        pend = None
+    if pend:
+        out.append(f"written while {pend} of the campaign's jobs were queued or running")
+    try:
+        boards = (p.parent / "boards.txt").read_text().split()
+    except OSError:
+        boards = []
+    late = 0
+    for b in boards:
+        for rj in glob.glob(os.path.join(p.parent.parent.parent, "boards", b, "runs", "*", "run.json")):
+            if os.path.getmtime(rj) > t:
+                try:
+                    late += json.loads(Path(rj).read_text()).get("experiment") == name
+                except (OSError, ValueError):
+                    pass
+    if late:
+        out.append(f"{late} runs of the experiment finished after it was written")
+    return out
+
+
 def load_scores(pattern):
     out = {}
     for f in glob.glob(pattern):
@@ -143,10 +193,16 @@ def main(argv=None):
     ap.add_argument("--stage-report", action="append", default=[], metavar="NAME=PATTERN",
                     help="an arm's run reports, {board} and {attempt} in the path: held and dropped cells apart")
     ap.add_argument("--loads", required=True, help="the loads the scores were judged at (printed with the table)")
+    ap.add_argument("--allow-stale", action="store_true",
+                    help="use a results.csv that may lack runs (stale_reasons), with a warning above the table")
     ap.add_argument("--gate", default="total", choices=METRICS,
                     help="the watts metric the pre-registered gate is stated on (PLAN.md); marked in the table")
     a = ap.parse_args(argv)
     sc = load_scores(a.scores)
+    stale = stale_reasons(a.results)
+    if stale and not a.allow_stale:
+        sys.exit(f"{a.results} may lack runs: {'; '.join(stale)}. Run `haslamres exp report` again "
+                 "(or --allow-stale)")
     rows = list(csv.DictReader(open(a.results)))
 
     def runs(prefix):
@@ -156,13 +212,16 @@ def main(argv=None):
         return {(b, at): c for (b, arm, at), c in sc.items() if arm.split(":")[0].startswith(prefix)}
 
     ctl_r, ctl_c = runs(a.control), cells(a.control)
+    for w in stale:
+        print(f"**WARNING: results.csv may lack runs: {w}.**\n")
     print(f"Loads: {a.loads}\n")
     print(f"Watts ratios arm / control, geometric mean [95 % CI] (cells). The gate is stated on: {a.gate}.\n")
     reports = dict(x.split("=", 1) for x in a.stage_report)
     print("| arm | " + " | ".join(f"{m}{' (GATE)' if m == a.gate else ''}" for m in METRICS) +
-          " | open: arm only / control only | limits worse | "
-          "cp1 | cpk | unconnected | DRC errors | d unconnected / run (CI) | d errors / run (CI) | CPU-h |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+          " | open: arm only / control only | limits worse | no board: arm only / control only | "
+          "cp1 | cpk | unconnected | DRC errors | d unconnected / run (CI) | d errors / run (CI) | CPU-h (methods) |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    fails = []
     for spec in [("control", a.control)] + [tuple(x.split("=", 1)) for x in a.arm]:
         name, pre = spec
         ar, ac = runs(pre), cells(pre)
@@ -179,17 +238,22 @@ def main(argv=None):
             geo = " | ".join("—" if r["geo"] is None else f"{r['geo']:.3f} [{r['lo']:.3f}, {r['hi']:.3f}] ({r['n']})"
                              for r in (wr["metrics"][m] for m in METRICS))
             print(f"| {name}{label} | {geo} | {wr['open_arm']} / {wr['open_control']} | {wr['limits_worse']} "
-                  f"| | | | | | | |")
+                  f"| | | | | | | | |")
         label, g = groups[-1]
         name_ = name + label
         wr = watts_ratios(ctl_c, g)
         geo = " | ".join("—" if r["geo"] is None else f"{r['geo']:.3f} [{r['lo']:.3f}, {r['hi']:.3f}] ({r['n']})"
                          for r in (wr["metrics"][m] for m in METRICS))
         open_a, open_c, worse = wr["open_arm"], wr["open_control"], wr["limits_worse"]
+        nb_a, nb_c = no_board(ctl_r, ar) if name != "control" else ([], [])
+        open_a += sum(len(ctl_c.get(k) or {}) for k in nb_a)   # the control's cells there: open in the arm
+        if nb_a:
+            fails.append(f"- **{name}: no board on {len(nb_a)} runs where the control delivered one** "
+                         f"({', '.join(f'{b} a{at}' for b, at in nb_a)}): a guard failure.")
         du, de = defaultdict(list), defaultdict(list)
         for key, r in ar.items():
             c = ctl_r.get(key)
-            if c:
+            if c and has_board(c) and has_board(r):
                 du[key[0]].append(float(r["unconnected"] or 0) - float(c["unconnected"] or 0))
                 de[key[0]].append(float(r["errors"] or 0) - float(c["errors"] or 0))
         fu = boot({b: sum(x) / len(x) for b, x in du.items()})
@@ -199,11 +263,14 @@ def main(argv=None):
         for (b, at), r in ar.items():
             anyc[b] |= r["clean"] == "True"
         fmt = lambda t: f"{t[0]:+.2f} [{t[1]:+.2f}, {t[2]:+.2f}]" if t[0] is not None else "—"
-        print(f"| {name_} | {geo} | {open_a} / {open_c} | {worse} | "
+        print(f"| {name_} | {geo} | {open_a} / {open_c} | {worse} | {len(nb_a)} / {len(nb_c)} | "
               f"{sum(clean0) / max(1, len(clean0)):.3f} | {sum(anyc.values()) / max(1, len(anyc)):.3f} | "
               f"{sum(float(r['unconnected'] or 0) for r in ar.values()):.0f} | "
               f"{sum(float(r['errors'] or 0) for r in ar.values()):.0f} | {fmt(fu)} | {fmt(fe)} | "
               f"{sum(float(r['cpu_s'] or 0) for r in ar.values()) / 3600:.1f} |")
+    if fails:
+        print("\nRuns without a board:")
+        print("\n".join(fails))
     print("\nDRC errors by type (summed over runs):")
     for spec in [("control", a.control)] + [tuple(x.split("=", 1)) for x in a.arm]:
         tot = defaultdict(int)
