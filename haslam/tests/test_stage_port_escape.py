@@ -132,3 +132,17 @@ def test_relief_preserves_locks_deadline_and_error_identity(tmp_path,monkeypatch
     result=relieve(source,dest,"U2")
     assert not result["accepted"] and not dest.exists()
     assert result["attempts"][0]["new_errors"]==["clearance"]
+
+
+def test_relief_across_cells_keeps_shared_ports_and_all_locks(tmp_path,monkeypatch):
+    from haslam.route import drc
+    from haslam.stage.port_escape import relieve
+    source,dest,load=bottleneck(tmp_path,monkeypatch)
+    groups={"source":["U2"],"sink":["J7"]}
+    monkeypatch.setattr(drc,"run",lambda *a,**kw:dict(violations=[],unconnected_items=[]))
+    result=relieve(source,dest,"U2",groups=groups,immovable=["R4"])
+    assert result["accepted"] and list(result["moved"])==["R3"]
+    assert {p["ref"] for p in result["before"]["trapped"]}=={"U2","J7"}
+    assert all(cell["clear"] for cell in result["after"]["cells"].values())
+    groups["fixed"]=["R3","R4"]
+    assert not relieve(source,dest,"U2",groups=groups)["attempts"]

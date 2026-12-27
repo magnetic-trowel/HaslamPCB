@@ -267,7 +267,20 @@ def _touches_routing(board,ref):
                for m,_,g,_,_,pin,_ in shapes if not pin)
 
 
-def relieve(src, dst, members, *, immovable=(), report=None, max_trials=6, stop=None):
+def together(reports):
+    """Keep inter-module connections external to each specialist."""
+    return dict(cells=reports, clear=all(r["clear"] for r in reports.values()),
+                **{key:[item for r in reports.values() for item in r[key]]
+                   for key in ("trapped","unknown","ports")})
+
+
+def _planar(report):
+    cells=report.get("cells",{None:report})
+    return {(cell,p["ref"],p["number"],p["net"]) for cell,r in cells.items()
+            for p in r["ports"] if p["status"]=="planar"}
+
+
+def relieve(src, dst, members, *, immovable=(), report=None, max_trials=6, stop=None, groups=None):
     """Propose one blocker translation and verify the complete held board.
 
     No write to the destination until a legal candidate opens every trapped
@@ -286,7 +299,13 @@ def relieve(src, dst, members, *, immovable=(), report=None, max_trials=6, stop=
         raise ValueError("escape trial needs a separate destination")
     board=load(src)
     members={members} if isinstance(members,str) else set(members)
-    before=report if report is not None else inspect(board,members)
+    if groups:
+        members.update(ref for refs in groups.values() for ref in refs)
+    def evidence(b):
+        if groups:
+            return together({cell:inspect(b,refs) for cell,refs in groups.items()})
+        return inspect(b,members)
+    before=report if report is not None else evidence(board)
     result=dict(accepted=False,attempts=[],before=before,after=None,moved={},reason="no trapped pads")
     if not before["trapped"]:
         return result
@@ -339,9 +358,12 @@ def relieve(src, dst, members, *, immovable=(), report=None, max_trials=6, stop=
             if _touches_routing(trial,ref):
                 attempt["reason"]="new pad contact with existing routing"
                 continue
-            after=inspect(trial,members)
+            after=evidence(trial)
             if not after["clear"]:
                 attempt.update(reason="escape",trapped=after["trapped"],unknown=after["unknown"])
+                continue
+            if _planar(before)-_planar(after):
+                attempt["reason"]="lost planar access"
                 continue
             try:
                 if expired():

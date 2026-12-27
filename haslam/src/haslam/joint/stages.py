@@ -484,17 +484,21 @@ class HaslamStages:
                 try:
                     board = self._load(held)
                     r["escape"] = {h["cell"]: port_escape.inspect(board, h["locked"]) for h in r["held"]}
-                    if len(menu) == len(r["held"]) == 1 and not r.get("foreign_error"):
+                    if len(menu) == len(r["held"]) and not r.get("foreign_error"):
                         h = r["held"][0]
-                        evidence = r["escape"][h["cell"]]
+                        groups = {item["cell"]: item["locked"] for item in r["held"]} if len(menu)>1 else None
+                        evidence = port_escape.together(r["escape"]) if groups else r["escape"][h["cell"]]
                         if evidence["trapped"] and not stop():
                             trial = Path(held).with_name("stage_relieved.kicad_pcb")
                             relief = port_escape.relieve(held, trial, h["locked"], immovable=imm,
-                                                         report=evidence, stop=stop)
+                                                         report=evidence, stop=stop, groups=groups)
                             r["port_relief"] = relief
                             if relief["accepted"]:
                                 os.replace(trial, held)
-                                r["escape"][h["cell"]] = relief["after"]
+                                if groups:
+                                    r["escape"] = relief["after"]["cells"]
+                                else:
+                                    r["escape"][h["cell"]] = relief["after"]
                 except Exception as exc:  # keep an otherwise legal hold if evidence is unavailable
                     r["escape_error"] = f"{type(exc).__name__}: {exc}"
             for s_ in r["skipped"]:
