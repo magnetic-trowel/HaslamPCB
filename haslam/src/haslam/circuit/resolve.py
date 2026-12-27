@@ -274,7 +274,10 @@ def resolve(brief, nl=None, roles=None):
         lo, hi, why = _rail_bounds(d, known)
         lo, hi, more = _within(lo, hi, _converter_bounds(n, structs, nets, text))
         why += ''.join(f"; {w}" for w in more)
-        _assume_net(n, d, gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
+        v = gmean(lo, hi)
+        if (d.get('volts_belief') or {}).get('below_ground'):
+            v, lo, hi = -v, -hi, -lo
+        _assume_net(n, d, v, lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
 
     # 4. structures' own values
     for s in structs:

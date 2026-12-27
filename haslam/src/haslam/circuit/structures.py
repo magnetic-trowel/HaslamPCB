@@ -36,7 +36,8 @@ from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
 from .part_limits import MOTOR_TABLE, limits, table_row
-from .roles import _rail_sources, cells_flag, inverting_ic, inverting_output, inverting_rectifier, pin_read, switch_emitter, unnamed
+from .roles import (_rail_sources, by_record, cells_flag, control_pin, inverting_ic, inverting_output, inverting_rectifier, pin_read, switch_emitter,
+                    unnamed)
 from .roles import diode_side as diode_side
 from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
                     cap_class)
@@ -596,7 +597,7 @@ def _delivers(b: _B, ic: str, exclude: set):
     output capacitor carries the load while the inductor charges. None where two are alike."""
     farads = {}
     for p in b.nl.parts[ic].active_pins():
-        if p.fn and p.fn != p.number and not pin_read(p.fn) and not _FEED_PIN.match(p.fn) and p.net and p.net not in b.g and p.net not in exclude:
+        if p.fn and p.fn != p.number and not pin_read(p.fn) and not control_pin(p.fn) and not _FEED_PIN.match(p.fn) and p.net and p.net not in b.g and p.net not in exclude:
             farads[p.net] = sum(V.capacitance(b.nl.parts[c].value) or 0. for c, _ in b.r.caps_to.get(p.net, ()))
     best = sorted(farads.items(), key=lambda t: -t[1])
     return best[0][0] if best and best[0][1] > 0 and (len(best) == 1 or best[0][1] > best[1][1]) else None
@@ -1028,7 +1029,7 @@ def _converter(b: _B, L, lpart, swn, other):
         # what the controller regulates: the net its feedback divider hangs on is its output, which has a capacitor to ground (the
         # divider of a TPS63710 hangs on its reference pin)
         reg = sorted({n for n in b.nl.parts[ctrl].nets | {other} | ({d_boost[1]} if d_boost else set())
-                      if n not in b.g and n != swn and b.r.caps_to.get(n) and _senses_output(b, ctrl, n)})
+                      if n not in b.g and n != swn and (b.r.caps_to.get(n) or not any(map(by_record, b.nl.parts[ctrl].pins))) and _senses_output(b, ctrl, n)})
         if part_says:
             reg = [n for n in reg if stated(_divider_tap(b, ctrl, n))]
         if reg == [other]:
