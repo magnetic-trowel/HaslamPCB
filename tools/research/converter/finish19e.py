@@ -7,6 +7,7 @@ from pathlib import Path
 from haslam.stage.spread import proposals
 from haslam.stage.clusters import discover
 from field19d import load,fills_of,score,LOADS
+from kicad_command import kicad_cli
 
 
 def finish(folder,out):
@@ -30,7 +31,7 @@ def finish(folder,out):
     print(folder.name,len(spec['zones']),len(spec['vias']),flush=True)
     subprocess.run([os.environ['HASLAM_KICAD_PYTHON'],Path(__file__).with_name('fill19e.py'),
                     path,out/path.name,out/'add.json'],check=True)
-    subprocess.run(['kicad-cli','pcb','drc','--refill-zones','--schematic-parity','--format','json',
+    subprocess.run([*kicad_cli(),'pcb','drc','--refill-zones','--schematic-parity','--format','json',
                     '-o',out/'drc.json',out/path.name],check=True)
     row=score(out,.5,3)
     (out/'score.json').write_text(json.dumps(row))

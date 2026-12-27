@@ -16,6 +16,7 @@ from search18f import rank
 from boards18f import field
 from escape18g import route,ports
 from power18g import groups,scenario,metrics,PARTS,require,register
+from kicad_command import kicad_cli
 
 helper = None
 
@@ -37,7 +38,7 @@ def check(path,refill,report):
 
 def drc(path):
     report = path.with_suffix('.full.json')
-    subprocess.run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc','--refill-zones',
+    subprocess.run([*kicad_cli(),'pcb','drc','--refill-zones',
                     '--format','json','-o',str(report),str(path)],check=True,capture_output=True,timeout=120)
     x = read(report)
     return not x['unconnected_items'] and all(t['type']=='lib_footprint_issues' for t in x['violations'])

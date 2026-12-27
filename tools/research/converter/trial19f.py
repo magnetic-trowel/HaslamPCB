@@ -14,6 +14,7 @@ from haslam.stage.clusters import discover
 from haslam.stage.spread import proposals
 from field19d import LOADS, Fields, load, sources
 from elastic19f import filled, strip_blocks, update, apply
+from kicad_command import kicad_cli
 
 
 def cpu():
@@ -23,7 +24,7 @@ def cpu():
 
 def drc(path):
     dest=path.parent/'drc.json'
-    subprocess.run(['kicad-cli','pcb','drc','--refill-zones','--save-board','--schematic-parity',
+    subprocess.run([*kicad_cli(),'pcb','drc','--refill-zones','--save-board','--schematic-parity',
                     '--format','json','-o',dest,path],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
     d=json.loads(dest.read_text())
     return dict(errors=[v['type'] for v in d['violations'] if v['severity']=='error'],
