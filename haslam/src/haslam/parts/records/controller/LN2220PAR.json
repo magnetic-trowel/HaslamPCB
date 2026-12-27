@@ -4,7 +4,7 @@
  "manufacturer": "Shanghai Natlinear Electronics",
  "class": "controller",
  "status": "research record",
- "summary": "LN2220: 2-24 V input, non-synchronous (asynchronous) boost regulator with an integrated 80 mohm (150 max) switch, 1.2 MHz current-mode PWM with slope compensation and automatic PWM/PFM, 4 A typical switch current, 85 % minimum maximum-duty, FB 0.588/0.6/0.612 V, output 2.5-28 V, soft start, short-circuit protection on the power path. External Schottky required. SOT23-6L. Electrical numbers and efficiency curves match the Aerosemi MT3608 (pin-compatible).",
+ "summary": "LN2220: 2-24 V input, non-synchronous (asynchronous) boost regulator with an integrated 80 mohm (150 max) switch, 1.2 MHz current-mode PWM with slope compensation and automatic PWM/PFM, 4 A typical switch current, 85 % minimum maximum-duty, FB 0.588/0.6/0.612 V, output 2.5-28 V, soft start, short-circuit protection on the power path. External Schottky required. SOT23-6L. Electrical numbers match the Aerosemi MT3608 (pin-compatible).",
  "family": "LN2220 (LN2220P + A: 0.6 V external feedback + M: SOT23-6L + R/L: tape direction)",
  "variants": [
   {
@@ -468,10 +468,10 @@
   }
  ],
  "notes": [
-  "Clone status: RDS(ON) 80/150 mohm, 4 A switch current, FB 0.588/0.6/0.612 V, 1.2 MHz, 100 uA typical light-load supply current (defined differently: MT3608 PFM not switching, LN2220 converter no-load input), 0.4 V EN low, 1 uA SW leakage at 20 V, the SW-GND-FB/EN-VIN-NC pinout and the VOUT 5 V efficiency curves (3/3.7/4.2 V in) match the Aerosemi MT3608 Rev1.1 datasheet: the digitized LN2220 curves reproduce the MT3608 vendor points (91.0/89.2/84.9 % etc.) within 0.1 %. Differences: DMAX 85 % min (MT3608 90 %), EN high 1.2 V min (MT3608 1.5 V), UVLO 1.7-2.0 V falling, TSD 160 C, Topr to 80 C, PD 250 mW, SW abs max 28 V (MT3608 30 V).",
+  "Clone status: RDS(ON) 80/150 mohm, 4 A switch current, FB 0.588/0.6/0.612 V, 1.2 MHz, 100 uA typical light-load supply current (defined differently: MT3608 PFM not switching, LN2220 converter no-load input), 0.4 V EN low, 1 uA SW leakage at 20 V and the SW-GND-FB/EN-VIN-NC pinout match the Aerosemi MT3608 data sheet V1.0. Differences: DMAX 85 % min (MT3608 90 %), EN high 1.2 V min (MT3608 1.5 V), UVLO 1.7-2.0 V falling, TSD 160 C, Topr to 80 C, PD 250 mW, SW abs max 28 V (MT3608 30 V).",
   "Topology: asynchronous boost; integrated low-side switch, external Schottky (typical circuit SK34) with reverse rating above VOUT + 5 V per the datasheet.",
   "Margin: SW absolute maximum 28 V equals the 28 V maximum output, so at VOUT 28 V the switch node (VOUT + VF) exceeds its rating; VIN absolute maximum 24 V equals the operating maximum.",
-  "Thermal: only PD 250 mW is given; a converter model must borrow a SOT23-6 thetaJA (the MT3608 datasheet states 250 C/W, which with PD 0.25 W implies about 62 K rise) and a TJ limit, and say so.",
+  "Thermal: only PD 250 mW is given; a converter model must borrow a SOT23-6 thetaJA and a TJ limit, and say so.",
   "Ordering: the JLC/LCSC number LN2220PAR omits the package letter of the datasheet scheme (LN2220P + A + M + R).",
   "Efficiency vendor curve: 91.0 % (3 V), 91.9 % (3.7 V), 92.6 % (4.2 V) at 50 mA falling to 84.9/89.0/90.2 % at 1 A (VOUT 5 V). The overview claims up to 93 %.",
   "Typical application: 3.3 uH, SK34 Schottky, 22 uF in and out, R1/R2 without values (the 3.3 uH is below the MT3608 4.7 uH minimum but inside this datasheet's 3.3-22 uH range)."

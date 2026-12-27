@@ -902,6 +902,8 @@ def export_dsn(path, dsn, out, probes=True):
                                width=_mm(t.GetWidth()), locked=bool(t.IsLocked()),
                                start=_xy(t.GetStart()), end=_xy(t.GetEnd()),
                                mid=_xy(t.GetMid()) if t.GetClass() == "PCB_ARC" else None))
+        # GetTracks() is in file order; the router's result depends on the order of its wires
+        wiring.sort(key=lambda t: (t["net"], t["layer"], t["start"], t["end"], t["mid"] or [], t["width"], t["locked"]))
     ok = pcbnew.ExportSpecctraDSN(board, dsn)
     if ok is not True:
         raise RuntimeError("ExportSpecctraDSN failed")

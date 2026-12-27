@@ -12,7 +12,7 @@ is ready to order because the checks passed.
 ## 1. Get the tools
 
 1. Find a checkout: the current repository if it has `haslam/` and `quickstart.sh`, else `$HASLAM_REPO`, else `~/HaslamPCB`.
-2. None: ask before installing (about 5 GB: KiCad 10, a router build, Python packages; Ubuntu 22.04 or 24.04, x86-64), then
+2. None: ask before installing (about 5 GB: KiCad 10, a router build, Python packages; Ubuntu 22.04 or 24.04, also under WSL 2, x86-64), then
    `git clone https://github.com/magnetic-trowel/HaslamPCB ~/HaslamPCB && cd ~/HaslamPCB && bench/scripts/setup.sh --all`.
    On another system, use the container described in the checkout's `README.md`.
 3. Check: `source bench/.venv/bin/activate && haslambench doctor --pipeline`. Fix every FAIL before going on.
