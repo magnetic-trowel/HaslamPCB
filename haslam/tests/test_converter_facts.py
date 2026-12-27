@@ -240,11 +240,11 @@ def _load(net):
 
 def test_a_records_pin_name_that_is_not_read_leaves_the_pin_to_the_circuit(monkeypatch):
     # TLV61225, a fixed step-up converter: its record calls the switch pin L, which no rule reads
-    parts = lambda: [_pads('U1', 'TLV61225', ['+3V3', 'GND', 'VBAT', 'N1', 'VBAT', 'GND'], 'Package_TO_SOT_SMD:SOT-363'),
+    parts = lambda: [_pads('U1', 'TLV61225', ['VBAT', '+3V3', 'GND', '+3V3', 'N1', 'VBAT'], 'Package_TO_SOT_SMD:SOT-363'),
                      L('L1', '4.7uH', 'VBAT', 'N1'), C('C1', '10uF', 'VBAT', 'GND'), C('C2', '10uF', '+3V3', 'GND'), _jack('VBAT'), _load('+3V3')]
     before = _cells(parts())[1]['U1', 'L1']
     assert before['class'] == 'boost' and before['rail'] == '+3V3'
-    _by_record(monkeypatch, 'TLV61225', {'1': 'VOUT', '2': 'GND', '3': 'VIN', '4': 'L', '5': 'EN', '6': 'FB'})
+    _by_record(monkeypatch, 'TLV61225', {'1': 'VIN', '2': 'FB', '3': 'GND', '4': 'VOUT', '5': 'L', '6': 'EN'})
     after = _cells(parts())[1]['U1', 'L1']
     assert after['class'] == 'boost' and after['rail'] == '+3V3' and after['vin'] == 'VBAT'
 
