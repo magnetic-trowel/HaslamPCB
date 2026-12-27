@@ -39,6 +39,7 @@ from __future__ import annotations
 
 from haslam import budget
 from haslam.budget import Deadline, now as clock_now
+import fnmatch
 import time
 
 import numpy as np
@@ -154,7 +155,7 @@ def _rule_sides(layer):
     layer = (layer or "").strip()
     if layer in ("", "outer"):
         return frozenset((0, 1))
-    return frozenset({"F.Cu": (0,), "B.Cu": (1,)}.get(layer, ()))
+    return frozenset(k for k, name in enumerate(("F.Cu", "B.Cu")) if fnmatch.fnmatchcase(name, layer))
 
 
 def _net_clearances(P):

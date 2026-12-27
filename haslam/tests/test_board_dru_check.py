@@ -75,7 +75,47 @@ CASES = [
     ("decimal_comma", '(version 1)\n(rule "u" (constraint length (min 31,1794mm) (max 31,1796mm)))', True),
     ("bare_L", "(version 1)\n(rule \"u\" (constraint silk_clearance (min 0.1mm)) (condition \"L == 'F.Mask' || L == 'B.Mask'\"))", True),
     ("repeated_opt", '(version 1)\n(rule "u" (constraint length (min 233.7ps)(opt 235ps)(opt 235.3ps)))', True),
+    # numbers and units: an expression whose only number is bare rejects the file, whatever it is compared with
+    *[(f"cond {c}", f'(version 1)\n(rule "u" (condition "{c}") (constraint clearance (min 1mm)))', ok) for c, ok in [
+        ("A.Width > 0", False), ("A.Width > 0mm", True), ("A.Orientation == 90", False),
+        ("A.Orientation == 90deg", True), ("A.Locked == 1", False), ("A.Type == 'Track' && 1", False),
+        ("A.getField('X') == 3", False), ("A.NetName == '5'", True), ("A.Width * 2 > B.Width", False),
+        ("A.hasNetclass(5)", False), ("null == 1", False),
+        ("A.Width > 0 && B.Width > 0", True), ("A.Width > 1+1", True), ("A.Width > -5", True),
+        ("A.Width > +5", False), ("A.Width > 0.1 mm", True), ("A.Width > 0,1", False), ("A.Width > .1mm", False),
+        ("foo == 'x'", False), ("A.Width == foo", False), ("A.hasNetclass()", False), ("A.fromTo('a')", False), ("L.Layer == 'F.Cu'", True),
+        ("AB.NetName == 'x'", False), ("A.Origin_X > 1mm", True)]],
+    *[(f"value {c}", f'(version 1)\n(rule "u" (constraint {c}))', ok) for c, ok in [
+        ("track_angle (min 90)", True), ("track_angle (min 90deg)", False), ("track_angle (min 90mm)", False),
+        ("track_angle (min 45) (max 135)", True), ("via_count (max 2mm)", False), ("via_count (max 1+1)", True),
+        ("clearance (min 0)", False), ("clearance (min -5)", True), ("clearance (min 1deg)", True),
+        ("clearance (min 1mm + 1mm)", True), ("clearance (min (1mm + 1mm) * 2)", True), ("clearance (min .5mm)", False),
+        ("clearance (min 1e3mm)", False), ("clearance (min 1 1mm)", False), ("clearance (min 1,5)", False),
+        ("clearance (min 1mm) (max 2deg)", False), ("length (min 1mm) (max 2ps)", False),
+        ("length (min 1ps) (max 2fs)", True), ("min_resolved_spokes 5", True), ("min_resolved_spokes 2mm", False),
+        ("via_dangling (max 1)", True), ("disallow", True), ('assertion "A.Width > 0"', True),
+        ('assertion "A.Zork == 1mm"', True), ("assertion 2", False)]],
 ]
+CASES += [   # forms the static pass refused (or passed) against KiCad: layer patterns and limits, the last severity,
+    # unquoted conditions, spaces around a dot, escaped apostrophes
+    (f"form_{k}", f'(version 1)\n(rule "u" {c} (constraint clearance (min 1mm)))', ok) for k, (c, ok) in enumerate([
+        *((f'(layer "{x}")', True) for x in ("*", "F.*", "In*.Cu", "In?.Cu", "*Mask", "Edge*", "User.*", "F.C?",
+                                             "In62.Cu", "User.45", "Rescue")),
+        *((f'(layer "{x}")', False) for x in ("X*", "f.*", "[FB].Cu", "outer*", "In63.Cu", "In0.Cu", "User.46", "")),
+        ("(layer F.*)", True), ('(layer "*") (layer F.Cu)', True), ('(layer F.Cu) (layer "*")', False),
+        ('(layer "F.Cu") (layer "B.Cu")', False),
+        ("(severity error) (severity warning)", True), ("(severity error) (severity warn)", False),
+        ("(condition A.Locked)", True), ("(condition 'A.Locked')", True), ("(condition A.NetName=='x')", True),
+        ("(condition 1mm)", True), ("(condition 1)", False), ("(condition 1.5)", False),
+        ("(condition A.Locked A.Locked)", False),
+        *((f'(condition "{x}")', ok) for x, ok in (
+            ("A .Locked", True), ("A. Locked", True), ("A  .  Locked", True), ("A . Width > 1mm", True),
+            ("A. memberOfFootprint ('U1')", True), ("AB . isCoupledDiffPair()", True), ("A..Locked", False),
+            ("()", False), ("A.Locked && ()", False), ("!()", False), ("A.NetName == ()", False),
+            ("(A.isPlated( ))", True), ("A.", False), ("A .", False), ("A. 1", False), ("A.Locked .x", False), ("A. Wdth", False),
+            (r"A.NetName == 'a\'b'", True), (r"A.NetName == 'it\'s' || A.NetName == 'b'", True),
+            (r"A.NetName == 'a\\'b'", True), (r"A.NetName == 'a\qb'", True), (r"A.NetName == '\'' && B.Lockd", False),
+            (r"A\qB == 1mm", False)))])]
 STATIC_WARN_ONLY: set = set()
 
 
@@ -93,6 +133,29 @@ def test_semicolon_points_at_the_comment():
     text = '(version 1)\n(rule "a"\n  (constraint clearance (min 1mm)))   ; soft\n'
     (err,) = [i for i in dru_check.static_check(text) if i.severity == "error"]
     assert (err.line, err.col) == (3, 39) and "#" in err.message
+
+
+def _errors(text, vocab=VOCAB):
+    return [i.message for i in dru_check.static_check(text, vocab) if i.severity == "error"]
+
+
+def test_track_angle_units_follow_the_version():
+    """10.0 takes bare degrees only; master (and 11.0.0-rc1, measured) takes them with and without the unit."""
+    deg, bare = ('(version 1)\n(rule "u" (constraint track_angle (min 90%s)))' % u for u in ("deg", ""))
+    assert "bare number of degrees" in _errors(deg)[0] and not _errors(bare)
+    try:
+        assert not _errors(deg, "master") and not _errors(bare, "master")
+    finally:
+        dru_check.use_vocab(VOCAB)
+
+
+def test_what_loads_but_does_not_mean_it_is_a_warning():
+    """KiCad reads these as something else than written, or haslam's readers cannot: a warning, never an error, since
+    readers drop every rule of a file with an error."""
+    for c in ("clearance (min 1deg)", "clearance (min 1mm + 1mm)", 'assertion "A.Width > 0"', "min_resolved_spokes 5",
+              "clearance (min 10 mil)", "disallow"):
+        issues = dru_check.static_check(f'(version 1)\n(rule "u" (constraint {c}))', VOCAB)
+        assert issues and all(i.severity == "warning" for i in issues), c
 
 
 def test_precedence_warning():
@@ -118,6 +181,9 @@ def test_vocabulary_consistent():
     assert set(dru_check.FORMS) <= set(v["constraints"])
     import re
     assert set(re.split(r",\s*(?:or\s+)?", v["units_message"])) == dru_check.UNITS
+    dru_check.use_vocab(VOCAB)
+    assert dru_check.UNITLESS == {"via_count", "min_resolved_spokes", "track_angle", "via_dangling", "bridged_mask"}
+    assert dru_check.TIME_OK == {"length", "skew"} and dru_check.LONE_NUMBER_NEEDS_UNIT
     assert v["source_ref"] == v["verified_with"] == MEASURED_ON
 
 
