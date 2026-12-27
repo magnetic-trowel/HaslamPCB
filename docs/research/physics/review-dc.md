@@ -43,6 +43,13 @@ by the numerical results. A missing or unusable fill on a loaded net, detected
 foreign copper, unsupported padstack, disconnected path or ambiguous terminal
 can prevent a solve. A missing fill can legitimately mean an empty zone.
 Saved fills may be stale. Refill in the editor before relying on a comparison.
+With `--before`, the reviewer flags unchanged islands on layers with changed
+fill inputs, even on another net. It withholds the affected resistance and
+loaded results as `refill_required`. Connectivity still describes the stored
+polygons. This conservative test can also flag a legitimate refill whose
+islands did not move. Single-layer stroke edits are localized, while footprint,
+via and project rule edits can affect all layers. Changed polygons alone do
+not prove freshness.
 This version cannot prove fill freshness, check schematic correspondence,
 resolve text glyphs or replace DRC. Pad groups ignore floating islands without
 terminals. Some intentional net ties and jumper bridges require human review.

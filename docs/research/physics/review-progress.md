@@ -42,3 +42,26 @@ Remaining R1 work includes stale geometry detection across edits, coverage for
 unknown geometry and fixture-level evidence for arbitrary multilayer stacks
 and partial pours. Keep saved fills conditional. Continue R2 packaging after
 these checks. The new standalone command has no capability to refill a board.
+
+## R1.3 — Reused pours across edits
+
+Comparisons now withhold affected solves on unchanged islands after input edits,
+including foreign-net strokes and rule changes. This is conservative evidence
+of possible stale copper. The same-file case and removing one track from each
+of 16 disposable real boards identified the expected 44 affected board/net
+pairs, with no flags on unchanged controls. The 160-test suite passed, including
+blind vias and cross-net edits. Reran the paired offline benchmark after
+removing the link to stage.spread and fixing interleaved CLI options. All 16
+boards matched the preceding standalone numerical and connectivity records
+exactly. Helpers r1edit, r1verify and r1final use the Ubuntu review1 directory.
+
+All outstanding earlier sessions collected. Release351 passed three USB and
+six battery layouts, independent checks and reselections. Three battery
+alternatives still have mesh-sensitive metrics. Release343 solar finished in
+6298 s wall time in the work ledger with 6310536 KiB peak RSS. Its output
+matched the held checkpoint. Independent DRC found one open and one starved
+thermal, so that diagnostic remains unsuitable for manufacturing.
+
+Next focus on R2 lightweight packaging with an isolated install and offline
+import tests. Retain remaining R1 follow-ups for explicit refill provenance,
+footprint zones, per-stroke attribution, and a neutral snapshot format.

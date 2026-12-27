@@ -102,3 +102,37 @@ def test_normalized_and_missing_terminal(tmp_path, capsys):
     r = json.loads(capsys.readouterr().out)
     assert r["change"]["two_pad"]["V"]["unresolved"]
     assert r["change"]["changed_terminals"] == ["V"]
+
+
+def test_stale_fill_after_foreign_edit(tmp_path, capsys):
+    base = pad("J1", 0)+pad("J2", 11)+'''
+      (zone (net "V") (layer "F.Cu")
+        (polygon (pts (xy 0 -2)(xy 11 -2)(xy 11 2)(xy 0 2)))
+        (filled_polygon (layer "F.Cu") (pts (xy 0 -.5)(xy 11 -.5)(xy 11 .5)(xy 0 .5))))'''
+    p = pcb(tmp_path, base, "first")
+    b = Snapshot(p)
+    loads = {"J1.1": 1, "J2.1": -1}
+    assert b.solve("V", loads)["loss_W"] > 0
+    for layer in ("F.Cu", "B.Cu"):
+        q = pcb(tmp_path, base+track(1, 10, .2, .65, layer=layer, net="other"))
+        after = Snapshot(q, previous=b.saved)
+        assert ("error" in after.solve("V", loads)) == (layer == "F.Cu")
+    q = pcb(tmp_path, base+track(1, 10, .2, .65, net="other"))
+    assert main([str(q), "--two-pad", "--before", str(p)]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["connectivity"]["refill_required"] == ["V"]
+    assert report["change"]["two_pad"]["V"] == {"unresolved": True}
+    q = pcb(tmp_path, base, "new")
+    q.with_suffix(".kicad_dru").write_text("(version 1)")
+    assert "error" in Snapshot(q, previous=b.saved).solve("V", loads)
+
+
+def test_blind_via_stops_on_inner_layer(tmp_path):
+    def build(layer):
+        parts = pad("A", 0)+pad("B", 10, layer=layer)+track(0, 5)+track(5, 10, layer=layer)
+        p = pcb(tmp_path, parts+'(via blind (at 5 0)(size 1)(drill .4)(layers "F.Cu" "In1.Cu")(net "V"))')
+        p.write_text(p.read_text().replace('(2 "B.Cu"', '(4 "In1.Cu" power)(6 "In2.Cu" power)(2 "B.Cu"'))
+        return Snapshot(p)
+    load = {"A.1": 1, "B.1": -1}
+    assert build("B.Cu").connectivity["split_nets"] == ["V"]
+    assert build("In1.Cu").solve("V", load)["vias"][0][3] == pytest.approx(1)

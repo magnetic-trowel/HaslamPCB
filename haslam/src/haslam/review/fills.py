@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Read copper actually saved in a board. Never substitute zone outlines."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from math import isfinite
 from pathlib import Path
@@ -28,6 +28,51 @@ class SavedCopper:
     layers: tuple[ZoneLayer, ...]
     warnings: tuple[str, ...]
     artwork: dict
+    inputs: dict[str, str]
+
+    def compared_to(self, previous):
+        """Reused islands on an edited layer need a refill check, even across nets.
+
+        Do not depend on stable zone UUIDs or ordering. A matching polygon can
+        still be a legitimate refill, so this is suspicion, never proof.
+        """
+        changed = {l for l, key in self.inputs.items() if previous.inputs.get(l) != key}
+        if not changed:
+            return self
+        def islands(rows):
+            return {(r.layer, g.normalize().wkb) for r in rows if r.layer in changed
+                    for g in r.polygons}
+        old = islands(previous.layers)
+        layers = tuple(replace(r, status="refill_required")
+                       if r.layer in changed and any((r.layer, g.normalize().wkb) in old for g in r.polygons)
+                       else r for r in self.layers)
+        return replace(self, layers=layers)
+
+
+def _fill_inputs(tree, path, copper):
+    """Fingerprint layer-specific strokes and global dependencies separately.
+
+    A via, footprint or rule edit can affect copper on multiple layers.
+    Skip saved fill outputs, and localize only unambiguous single-layer tracks.
+    """
+    common = sha256()
+    strokes = {l: sha256() for l in copper}
+    for node in tree[1:]:
+        if not isinstance(node, list) or not node:
+            continue
+        h = common
+        if node[0] == "zone":
+            node = [e for e in node if not (isinstance(e, list) and e and e[0] in
+                                            ("filled_polygon", "fill_segments"))]
+        elif node[0] in ("segment", "arc"):
+            h = strokes.get(value(node, "layer"), common)
+        h.update(repr(node).encode())
+    for suffix in (".kicad_dru", ".kicad_pro"):
+        rules = path.with_suffix(suffix)
+        if rules.is_file():
+            common.update(suffix.encode())
+            common.update(sha256(rules.read_bytes()).digest())
+    return {l: common.hexdigest() + h.hexdigest() for l, h in strokes.items()}
 
 
 def _areas(g):
@@ -110,4 +155,5 @@ def read_saved_copper(path):
     for fp in kids(tree, "footprint") + kids(tree, "module"):
         if any(first(z, "keepout") is None for z in kids(fp, "zone")):
             warnings.append("footprint zone requires native check")
-    return SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings), artwork)
+    return SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings), artwork,
+                       _fill_inputs(tree, path, reader.cu))

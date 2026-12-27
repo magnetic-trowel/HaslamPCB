@@ -102,7 +102,7 @@ def main():
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--reference", type=Path)
     parser.add_argument("--pitch", type=float, default=.25)
-    args = parser.parse_args()
+    args = parser.parse_intermixed_args()
     if args.mode != "reference" and not args.reference:
         parser.error("--reference is required")
     if args.mode == "compare":

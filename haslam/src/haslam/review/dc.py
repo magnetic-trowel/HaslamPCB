@@ -11,14 +11,16 @@ import shapely as sh
 from haslam.board.kicad_file import load
 from haslam.board.transform import flip_layer, place_geom
 from haslam.place.legalize import hole_shape, pad_shape
-from haslam.stage.spread import centerline
+from haslam.route.arcs import track_coords
 from .fills import read_saved_copper
 
 
 class Snapshot:
-    def __init__(self, path):
+    def __init__(self, path, *, previous=None):
         path = Path(path)
         self.saved = read_saved_copper(path)
+        if previous is not None:
+            self.saved = self.saved.compared_to(previous)
         b = self.board = load(path)
         if sha256(path.read_bytes()).hexdigest() != self.saved.board_sha256:
             raise ValueError("board changed during review")
@@ -70,7 +72,7 @@ class Snapshot:
                     self.issues[p.net].add("unplated multilayer pad")
                 self.pads[p.net].append((key, lands[0], layers))
         for t in b.tracks:
-            self._add(t.layer, t.net, centerline(t).buffer(t.width/2, quad_segs=12))
+            self._add(t.layer, t.net, sh.LineString(track_coords(t)).buffer(t.width/2, quad_segs=12))
         for v in b.vias:
             node = self._node()
             point = sh.Point(v.x, v.y)
@@ -92,6 +94,9 @@ class Snapshot:
             for g in shapes:
                 self._add(l, "", g)
         self.connectivity = self._connect()
+        self.connectivity["conditional_nets"] = sorted(n for n, states in self.zones.items() if states)
+        self.connectivity["refill_required"] = sorted(n for n, states in self.zones.items()
+                                                      if "refill_required" in states)
 
     def _node(self):
         self._parent.append(len(self._parent))
@@ -153,6 +158,8 @@ class Snapshot:
         if any(counts[k] != 1 for k in injection):
             return dict(error="unknown or ambiguous terminal")
         status = self.zones.get(net, set())
+        if "refill_required" in status:
+            return dict(error="unchanged saved copper after a fill input edit", fills=sorted(status))
         if status - {"saved_unverified"}:
             return dict(error="missing or unsupported zone fill", fills=sorted(status))
         if self.issues.get(net):

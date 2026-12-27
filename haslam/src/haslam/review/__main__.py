@@ -10,7 +10,7 @@ from .dc import Snapshot
 
 def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False):
     from haslam.materials import VIA_PLATING_MM
-    board = Snapshot(path)
+    board = path if isinstance(path, Snapshot) else Snapshot(path)
     rows, resistance = {}, {}
     if two_pad:
         for net, pads in sorted(board.pads.items()):
@@ -63,9 +63,11 @@ def main(argv=None):
     loads = json.loads(args.loads.read_text(encoding="utf-8")) if args.loads else {}
     if not isinstance(loads, dict):
         parser.error("expected a JSON object keyed by net")
-    report = inspect(args.board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine)
+    old_board = Snapshot(args.before) if args.before else None
+    board = Snapshot(args.board, previous=old_board.saved if old_board else None)
+    report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine)
     if args.before:
-        old = inspect(args.before, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine)
+        old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine)
         delta = report["change"] = dict(before_sha256=old["board_sha256"], results={})
         a, b = set(old["connectivity"]["split_nets"]), set(report["connectivity"]["split_nets"])
         delta["split_nets"] = dict(added=sorted(b-a), removed=sorted(a-b))
