@@ -71,6 +71,7 @@ A stated `requirements.dT_max_K` / `drop_share` still applies where it is the ti
 | `cells.V_max_V` (branch `dc-signed`, stored sets only) | read as `cells.v_sw_max_V` by `facts.normalize` (via `facts_of`); the rename is listed in `brief.facts.deprecated` | deprecated; refused when it disagrees with a stated `v_sw_max_V` |
 | `parts.f_sw_Hz`, `parts.t_i_s` | `facts.apply` onto the part's cells (P); `params.cell_facts` → `params.cell` (E, PNR) and `critical_modules._intent_cell` (R) | kept; **fixed** (`facts-everywhere`): E and R read `cells.<id>` only |
 | `parts.v_sw_max_V` (and `cells.<id>.v_sw_max_V`) | `facts.apply` → `excite.V_abs` → `physics/build.py:_commutation` (P hazards and, as `V_abs_source: intent`, the P and R hot-loop budgets, `priors.budget_v_abs`; a part-table rating sets the budget only under `HASLAM_SHARED_OVERSHOOT=1`, kept off by components-overshoot-ab); `excite/params.py:switch_rating` → ledger `V_max_V` → overshoot bounds, hazards and the observation's reference (E, PNR) | kept; **fixed**: E rated the switch from the part table or the 1.25 x V prior; the budgets ignored it (`facts-everywhere`) |
+| `parts.<ref>.pins.<pin name>` (`f_c_Hz`, `V_th_rise_V`, `t_blank_s`, ...: [victim-pickup §2](../physics/victim-pickup.md)) | `excite/receivers.py` (E, PNR); `facts.apply` → the brief part's `pins` → `physics/victims.py` (P coupling) | **fixed**: `check_facts` refused the documented form |
 | `cells.why`, `parts.why` | nobody (dropped by `facts.apply`) | **wired**: `facts.apply` records the reason on every applied value (`brief["facts"]["applied"][].why`, read by `preflight.py` and people) |
 | `requirements.thermal.T_amb_C` | `excite/heat.py:params` (E) | kept |
 
@@ -90,7 +91,7 @@ Converter stage loads (a commutation cell, buck / boost / inverting / 4-switch; 
 
 | | Value | Source |
 |---|---|---|
-| R | min over the stage's current-carrying parts, each as the output current it allows: controller I_out max (part table, else `SWITCHER_TABLE`), inductor rating ("x A" in its value, else sqrt(40 K / (R_th DCR)), R_th = 176 K/W × a^-0.577), external switch I_D, rectifier I_F, output power connector's class rating | datasheet library; [inductor rating fit](../../../tools/research/power/inductor_rating_fit.py) |
+| R | min over the stage's current-carrying parts, each as the output current it allows: controller I_out max (part table, else `SWITCHER_TABLE` in `circuit/part_limits.py`), inductor rating ("x A" in its value, else sqrt(40 K / (R_th DCR)), R_th = 176 K/W × a^-0.577), external switch I_D, rectifier I_F, output power connector's class rating | datasheet library; [inductor rating fit](../../../tools/research/power/inductor_rating_fit.py) |
 | f | 0.6 when the output rail has a power or USB connector on it (the output leaves the board), else 0.1 (on-board MCU and peripherals) | `loads.FRACTION`, role from the brief's connector subtypes |
 | band | f R / 3 .. min(3 f R, R) | |
 

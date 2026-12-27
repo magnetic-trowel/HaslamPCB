@@ -7,6 +7,7 @@ package  {pattern of the part number: _pads(body L, W, H, pad width, pad length,
          a height the drawing prints with a tolerance is nominal here and made the maximum by HEIGHT
 axes     {page: {panel number: (value in the panel, x (first, last, step[, 'log'[, tolerance]]), y (...)[, kind])}} for panels whose labels are outlines or misplaced; x None keeps the printed axes; 'skip' leaves one out
          a name may be (value, 'XEL4014') when two sizes share the value; names of one level in rising order
+ribbons  pages on which a curve is drawn as the filled outline of its stroke
 crop     right edge, points, of a table that has the notes printed beside it
 notes    numbers of the sheet's notes where they differ; None when there is none
 part_notes {part: [text]}, lf_gap (why the L against frequency figure is not used)
@@ -64,7 +65,7 @@ def _pair(L,W,H,w,h,pitch,height='nominal',pins=PLAIN):
 
 
 def _three(L,W,H,lands,printed,says,height='max',live=False,size='',where='mechanical drawing and Recommended Land Pattern'):
-    """Two winding pads and a third pad that only holds the part; lands as [pin, x, y, w, h]."""
+    """Two winding pads and a third pad that only holds the part; lands as [pin, x, y, w, h], y down as in lands_mm."""
     hold = 'mounting pad for stability only; connected to the winding inside the part, must not be connected to ground or any circuit' if live else 'mounting pad for stability only'
     return dict(body=(L,W,H),lands=lands,printed=(L,W,H,*printed),pins=dict(PLAIN,**{'3':hold}),loc=f'{where}: {says} Body {L} × {W} mm{size}, height {H} mm {height}')
 
@@ -73,14 +74,14 @@ def _side(L,W,H,w,h,gap,across,w3,h3,height='max',size=''):
     """SER parts with pads 1 and 2 in one column and pad 3 in the other; the origin is the centre of the whole land pattern."""
     out = w+across+w3
     x1,x3,y = round(w/2-out/2,4),round(out/2-w3/2,4),round((h+gap)/2,4)
-    return _three(L,W,H,[[1,x1,y,w,h],[2,x1,-y,w,h],[3,x3,0,w3,h3]],(w,h,gap,across,w3,h3),
+    return _three(L,W,H,[[1,x1,-y,w,h],[2,x1,y,w,h],[3,x3,0,w3,h3]],(w,h,gap,across,w3,h3),
         f'pads 1 and 2 {w} × {h} mm, one above the other with {gap} mm between them; {across} mm across to pad 3, {w3} × {h3} mm. Origin at the centre of the land pattern.',height,size=size)
 
 
 def _front(L,W,H,w,h,gap,w3,h3,up,down,printed,live,height='max',**k):
     """SER parts with pads 1 and 2 in front of the body and pad 3 behind it; up and down are the inner edges of pad 3 and of pads 1, 2 from the centre line of the body."""
-    x,y = round((w+gap)/2,4),-round(down+h/2,4)
-    return _three(L,W,H,[[1,-x,y,w,h],[2,x,y,w,h],[3,0,round(up+h3/2,4),w3,h3]],printed,
+    x,y = round((w+gap)/2,4),round(down+h/2,4)
+    return _three(L,W,H,[[1,-x,y,w,h],[2,x,y,w,h],[3,0,-round(up+h3/2,4),w3,h3]],printed,
         f'pads 1 and 2 {w} × {h} mm with {gap:g} mm between them, inner edges {down:g} mm from the centre line of the body; pad 3 {w3} × {h3} mm on the other side, inner edge {up} mm from it. Origin on that centre line.',height,live,**k)
 
 ONE = 'L dt dm srf i30 r20 r40'
@@ -109,8 +110,8 @@ SERIES = {
  'XAL6020':dict(ds='xal6020',title=X+'XAL6020',cols=ONE,package={'XAL6020':_pads(6.36,6.56,2.1,*PADS60)}),
  'XAL7020':dict(ds='xal7020',title=X+'XAL7020',cols=ONE,package={'XAL7020-(151|271)':_pads(7.5,7.5,2.05,1.78,6.5,4.72),'XAL7020':_pads(7.5,7.5,2.0,1.78,6.5,4.72)}),
  'XAL7030':dict(ds='xal7030',title=X+'XAL7030',cols=ONE,package={'XAL7030-(161|301|601|102|152|222|272|332)':_pads(7.5,7.5,3.1,1.78,6.5,gap=2.94),'XAL7030':_pads(7.5,7.5,3.1,1.58,6.5,gap=2.94)}),
- 'XAL7050':dict(ds='xal7050',title=X+'XAL7050',cols=ONE,outline_drawing=True,package={'XAL7050':_pads(7.2,7.5,5.0,1.92,6.5,4.82)},
-   axes={2:{1:([22,33,47],(.1,100,None,'log'),(1,1000,None,'log'),'lf'),2:(15,(0,10,2),(0,20,5,'linear',.02))}}),
+ 'XAL7050':dict(ds='xal7050',title=X+'XAL7050',cols=ONE,outline_drawing=True,package={'XAL7050':_pads(7.2,7.5,5.0,1.92,6.5,4.82)},ribbons=(2,),
+   axes={2:{1:([10,22,33,47],(.1,100,None,'log'),(1,1000,None,'log'),'lf'),2:(15,(0,10,2),(0,20,5,'linear',.02))}}),
  'XAL7070':dict(ds='xal7070',title=X+'XAL7070',cols=ONE,outline_drawing=True,table_pages=(2,2),facts_pages=(1,2),package={'XAL7070':_pads(7.2,7.5,7.0,1.92,6.5,4.82)},
    figures_on_1=True,axes={1:{0:([47,22,10,6.8,4.7,2.2,1.8,1.2,1.0,.8,.65,.3],(.1,100,None,'log'),(.1,1000,None,'log'),'lf')},
     3:{0:(.16,(0,90,10),(0,.24,.04)),1:(1.0,(0,40,4),(0,1.6,.4)),2:(.30,(0,60,10),(0,.5,.1)),3:(1.2,(0,40,4),(0,2.0,.4)),4:(.55,(0,50,5),(0,.8,.1)),
@@ -190,19 +191,19 @@ SERIES = {
  'LPS5010':dict(LPS,ds='lps5010',title=S+'LPS5010',package={'LPS5010':_bracket(4.80,.9,5.51,3.40,1.52,3.40,3.40)}),
  'LPS5015':dict(LPS,ds='lps5015',title=S+'LPS5015',package={'LPS5015':_bracket(4.80,1.4,5.51,3.40,1.52,3.40,3.40)}),
  'LPS5030':dict(LPS,ds='lps5030',title=S+'LPS5030',accept={'LPS5030-104':('drop',)}),
- 'LPS6225':dict(LPS,ds='lps6225',title=S+'LPS6225',axes={2:{0:([10,33,100,330,1000],None,None,'li')}},package={'LPS6225':_bracket(6.00,2.4,6.60,4.25,2.00,4.20,4.25)}),
+ 'LPS6225':dict(LPS,ds='lps6225',title=S+'LPS6225',accept={'LPS6225-335':('drop',)},package={'LPS6225':_bracket(6.00,2.4,6.60,4.25,2.00,4.20,4.25)}),
  'LPS6235':dict(LPS,ds='lps6235',title=S+'LPS6235'),
  'MSS5121':dict(MSS,ds='mss5121',title=S+'MSS5121',dcr_scale=1000,cols=MAX0,package={'MSS5121':_round(5.1,2.2,5.08,1.74,4.05)}),
- 'MSS5131':dict(MSS,ds='mss5131',title=S+'MSS5131',axes={2:{1:([100,390],None,None,'lf')}},dcr_scale=1000,cols=MAX0,package={'MSS5131':_round(5.1,3.1,5.08,1.74,3.50)}),
- 'MSS6122':dict(MSS,ds='mss6122',title=S+'MSS6122',axes={2:{1:([100],None,None,'lf')}},dcr_scale=1000,cols=MAX0,package={'MSS6122':_round(6.1,1.85,6.0,2.0,4.85,'nominal')}),
- 'MSS6132':dict(MSS,ds='mss6132',title=S+'MSS6132',axes={2:{1:([22,100],None,None,'lf')}},dcr_scale=1000,cols=MAX0,package={'MSS6132':_round(6.1,2.85,6.0,2.0,4.85,'nominal',START)}),
+ 'MSS5131':dict(MSS,ds='mss5131',title=S+'MSS5131',dcr_scale=1000,cols=MAX0,package={'MSS5131':_round(5.1,3.1,5.08,1.74,3.50)}),
+ 'MSS6122':dict(MSS,ds='mss6122',title=S+'MSS6122',dcr_scale=1000,cols=MAX0,package={'MSS6122':_round(6.1,1.85,6.0,2.0,4.85,'nominal')}),
+ 'MSS6132':dict(MSS,ds='mss6132',title=S+'MSS6132',dcr_scale=1000,cols=MAX0,package={'MSS6132':_round(6.1,2.85,6.0,2.0,4.85,'nominal',START)}),
  'MSS7331':dict(MSS,ds='mss7331',title=S+'MSS7331',accept={'MSS7331-393':('drop',),'MSS7331-104':('drop',)},dcr_scale=1000,cols=BOTH,table_pages=(2,2),facts_pages=(1,2),figures_on_1=True,crop=612,package={'MSS7331':_round(7.3,3.1,7.1,2.5,5.65)}),
  'MSS7341':dict(MSS,ds='mss7341',title=S+'MSS7341',axes={2:{0:'skip'}},dcr_scale=1000,cols=BOTH,table_pages=(2,2),facts_pages=(1,2),figures_on_1=True,crop=612,notes=dict(dcr=None),package={'MSS7341':_round(7.3,4.1,7.1,2.5,5.65)}),
- 'MSS1038':dict(MSS,ds='mss1038',title=S+'MSS1038',axes={2:{1:([10,27,100,270,1000],None,None,'lf')}},package={'MSS1038':_pair(10.2,10.0,3.8,1.78,3.56,9.40)}),
+ 'MSS1038':dict(MSS,ds='mss1038',title=S+'MSS1038',package={'MSS1038':_pair(10.2,10.0,3.8,1.78,3.56,9.40)}),
  'MSS1048':dict(MSS,ds='mss1048',title=S+'MSS1048',package={'MSS1048':_pair(10.2,10.0,4.8,1.78,3.56,9.40)}),
  'MSS1210':dict(MSS,ds='mss1210',title=S+'MSS1210',accept={'MSS1210-103':('drop',)},dcr_scale=1000,cols=BOTH,table_pages=(2,2),facts_pages=(1,2),figures_on_1=True,crop=612,notes={},package={'MSS1210':_pair(12.0,12.0,10.0,3.0,5.5,9.5,pins=START)}),
  'MSS1246':dict(MSS,ds='mss1246',title=S+'MSS1246',cols=BOTH,table_pages=(2,2),facts_pages=(1,2),figures_on_1=True,crop=612,notes={},package={'MSS1246':_pair(12.0,12.0,4.6,4.0,5.5,8.5,pins=START)}),
- 'MSS1260':dict(MSS,ds='mss1260',title=S+'MSS1260',misprint=('MSS1260-154',),axes={2:{1:([10,100,1000],None,None,'lf')}},cols=BOTH,crop=385,notes={},package={'MSS1260':_pair(12.0,12.0,6.0,4.0,5.5,8.5,pins=START)}),
+ 'MSS1260':dict(MSS,ds='mss1260',title=S+'MSS1260',misprint=('MSS1260-154',),cols=BOTH,crop=385,notes={},package={'MSS1260':_pair(12.0,12.0,6.0,4.0,5.5,8.5,pins=START)}),
  'MSS1278':dict(MSS,ds='mss1278',title=S+'MSS1278',misprint=('MSS1278-183',),cols=BOTH,crop=385,notes={},package={'MSS1278':_pair(12.0,12.0,7.8,4.0,5.5,8.5,pins=START)}),
  'MSS1583':dict(MSS,ds='mss1583',title=S+'MSS1583',dcr_scale=1000,cols=BOTH,crop=612,notes={},package={'MSS1583':_pair(15.0,15.0,8.6,3.8,6.0,11.5,'max')}),
  'MSS7348':dict(MSS,ds='mss7348',title=S+'MSS7348',cols=THREE,dcr_scale=1000,crop=612,notes=dict(dcr=None,srf=3,isat=4,irms=5),package={'MSS7348':dict(_pads(7.0,7.0,4.8,1.6,2.2,gap=4.4,pins=PLAIN))},
@@ -212,7 +213,7 @@ SERIES = {
  'SER1360':dict(ds='ser1360',title=X+'SER1360',accept={'SER1360-402':('drop',),'SER1360-802':('drop',)},cols=THREE,axes={2:{2:'skip'}},package={'SER1360':_side(12.7,12.6,5.45,2.26,3.07,4.14,8.38,2.26,2.77,'nominal (±0.35)')}),
  'SER1390':dict(ds='ser1390',title=X+'SER1390',cols=THREE,package={'SER1390':_side(12.7,12.6,9.0,2.26,3.07,4.14,8.38,2.26,2.77)}),
  'SER1400':dict(ds='ser1400',title=X+'SER1400',accept={'SER1412-301':('drop',),'SER1412-501':('drop',),'SER1408-501':('drop',)},cols=THREE+' skip skip skip',heads=('SER1408','SER1410','SER1412'),
-   package={f'SER{h}':dict(body=(15.24,12.0,H),lands=[[1,-4.415,-1.09,3.3,9.02],[2,4.415,-1.09,3.3,9.02]],printed=(15.24,12.0,H,3.3,9.02,8.83,5.6),pins=PLAIN,
+   package={f'SER{h}':dict(body=(15.24,12.0,H),lands=[[1,-4.415,1.09,3.3,9.02],[2,4.415,1.09,3.3,9.02]],printed=(15.24,12.0,H,3.3,9.02,8.83,5.6),pins=PLAIN,
       loc=f'mechanical drawing and Recommended Land Pattern (p. 2): two pads 3.30 × 9.02 mm on 8.83 mm centres, lower ends 5.60 mm from the centre line of the core, which is the origin; body 15.24 × 12.00 mm max including the winding, height {H} mm max (table)')
       for h,H in ((1408,8.26),(1410,10.56),(1412,12.66))},
    axes={3:{**{n:([(v,'SER1412') for v in (.3,.5,.68,1.0,1.2,1.5,2.0,3.6)],None,None,k) for n,k in ((0,'lf'),(1,'li'))},
@@ -225,8 +226,8 @@ SERIES = {
       for h,H in (('SER2009',8.64),('SER2010',9.40),('SER2011',10.67),('SER2012',11.94),('SER2013',12.95),('SER2014',13.97))}),
  'SER2211':dict(ds='ser2211',title=X+'SER2211',cols=THREE,package={'SER2211':_side(19.2,22.5,10.5,4.25,5.50,7.80,11.0,4.25,5.50,size=' max')},
    say=['Doc 1084-2 prints "Parts shown are preproduction products available for evaluation only."'],part_notes={'SER2211-123':['The figures label this curve 12.2 µH, the table gives 12.0 µH.']}),
- 'SER2900':dict(ds='ser2900',title=X+'SER2900',accept={'SER2915L-152':('drop',)},part_notes={'SER2915L-152':['The 1.5 µH curve of the figure rises slowly to the end of the axis (100 A) and shows no saturation, although the table gives a 10 % drop at 100 A.']},cols=THREE,crop=392,pack='',facts=dict(column_tolerance=10.,mass_by_head={'SER2915L':(28.5,28.5),'SER2915H':(29.7,29.7),'SER2918H':(35.7,35.7)}),
-   heads=('SER2915L','SER2915H','SER2918H'),axes={3:{0:(None,None,None,'li'),2:([33,22,15,10,6.8,4.7,3.3],None,None,'li'),4:(None,None,None,'li')}},
+ 'SER2900':dict(ds='ser2900',title=X+'SER2900',accept={'SER2915L-152':('drop',),'SER2915H-222':('drop',)},part_notes={'SER2915H-222':['The 2.2 µH curve of the figure is one straight line that rises slowly to the end of the axis (100 A) and shows no saturation, although the table gives a 10 % drop at 100 A.'],'SER2915L-152':['The 1.5 µH curve of the figure rises slowly to the end of the axis (100 A) and shows no saturation, although the table gives a 10 % drop at 100 A.']},cols=THREE,crop=392,pack='',facts=dict(column_tolerance=10.,mass_by_head={'SER2915L':(28.5,28.5),'SER2915H':(29.7,29.7),'SER2918H':(35.7,35.7)}),
+   heads=('SER2915L','SER2915H','SER2918H'),axes={3:{0:(None,None,None,'li'),2:([33,22,15,10,6.8,4.7,3.3,2.2],None,None,'li'),4:(None,None,None,'li')}},
    package={h:_front(27.9,27.94,H,5.33,5.59,4.82,6.35,5.28,5.08,11.56,(5.33,5.59,2.41,6.35,5.28,5.08,11.56),False,size=' max including the leads') for h,H in (('SER2915L',15.36),('SER2915H',15.36),('SER2918H',17.78))}),
 }
 

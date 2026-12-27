@@ -1,6 +1,6 @@
 # Victim pickup: each pin judged by what it responds to
 
-Scope: how `haslam.excite` judges the copper's pickup at a victim pin (`pickup.peak`): which pads are receivers, each receiver class's response and budget, their priors and sources, and what the criterion leaves out. Not here: how the pickup voltage itself is computed (the bilinear form, the two bands) -> [hot-loop evaluation](hot-loop-evaluation.md) and `haslam.excite.observe`; the placer's victim budgets (`haslam.physics.priors.VICTIM_CLASS`) are separate and unchanged.
+Scope: how `haslam.excite` judges the copper's pickup at a victim pin (`pickup.peak`): which pads are receivers, each receiver class's response and budget, their priors and sources, and what the criterion leaves out. Not here: how the pickup voltage itself is computed (the bilinear form, the two bands) -> [hot-loop evaluation](hot-loop-evaluation.md) and `haslam.excite.observe`. The placer's coupling term reads the same receivers before there is copper (§5).
 Keys: pickup.peak, victim, receiver, haslam.excite.receivers, rx_budget_V, rx_f_Hz, loop crossover, precision enable, enable threshold, hysteresis, leading-edge blanking, LEB, current-sense comparator, TS deglitch, thermistor pin, pin function, victim pin class, rate_victims, u_legacy
 
 Tags: [C] computed by the code named; [P] primary source (datasheet); [I] inference.
@@ -63,3 +63,12 @@ No prior where the library has no source: a linear regulator's loop bandwidth, a
 1. Rectification: a spike larger than an amplifier's linear input range can shift its offset (EMIRR). With EMIRR 40–90 dB at 100 mV peak and a spike duty t_i f_sw ~ 1 %, the shift is far below the 1 % budget [I]; not computed.
 2. Ripple-based (constant on-time) controllers compare FB each cycle; their minimum off-time blanks the switching edges, so the loop class holds for the edge term, but a fundamental comparable to the injected ripple is not checked [I].
 3. Blanking is a pole, not a window (conservative).
+
+## 5. The placer reads the same receivers
+
+`haslam.physics.victims.Receivers` builds each victim net's receivers from the brief and the parts' pads, through `receivers.build` itself, and `CouplingComp` prices what passes them:
+
+- inductive: |M| times the effect of 1 nH (`harm.pair_u`: the fundamental at f_sw and the edge, each through the pole), against the pin's budget;
+- capacitive: the spike's charge division through the pole, 1 − exp(−2π f_rx (t_sw + Z_v C)) (`cprice.rx_gain`), Z_v the divider's R_top ‖ R_bot and C with the capacitors on the victim's net, each behind its ESL (`cap_one`'s k2, k3).
+
+Before, the term held the raw nanosecond peak to a DC budget: a feedback pin of a 500 kHz buck read about 40 times over budget where the evaluator read under 1 [C]. A net with several receivers is priced at the one an aggressor reaches first; a net whose IC pins are all outputs or supplies is no victim; a net no IC pin is on keeps the class budget (`priors.VICTIM_CLASS`) and the raw peak. The pin facts above reach the placer through `facts.apply` (the brief part's `pins`). Pins without a sourced pole (sampling ADCs, amplifiers, a linear regulator's FB) still see the whole spike, as in the evaluator.
