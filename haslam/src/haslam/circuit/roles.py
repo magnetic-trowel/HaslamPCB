@@ -2161,6 +2161,7 @@ def _rails(nl: Netlist, roles: Roles):
         nr.attrs['volts'] = _rail_voltage(nl, roles, net, vname, pd_ctrl)
         roles.rails[net] = nr
         roles.nets[net] = nr
+    _rails_behind(nl, roles)
     # sub-roles
     for net, nr in roles.rails.items():
         s = nl.nets[net].short
@@ -2176,6 +2177,31 @@ def _rails(nl: Netlist, roles: Roles):
             nr.subrole = 'negative'
         else:
             nr.subrole = 'rail'
+
+
+def _rails_behind(nl: Netlist, roles: Roles):
+    """The net on the far side of a rail's fuse or current-sense shunt is a rail too, whatever its name says ('PACK'
+    between a battery's fuse and its terminal): it carries the rail's current at the rail's voltage. A fuse in a data
+    line joins no rail; a phase shunt's or a ground shunt's far side is a switch node or ground."""
+    links = []
+    for ref, part in nl.parts.items():
+        pr, t = roles.parts[ref], nl.two_nets(part)
+        ohm = V.resistance(part.value) if pr.kind == 'resistor' else None
+        if t and not part.dnp and (pr.kind == 'fuse' or pr.subtype == 'shunt' and ohm is not None and ohm <= 1.0):
+            links.append((ref, pr.subtype if pr.kind == 'resistor' else pr.kind, *t))
+    grew = True
+    while grew:
+        grew = False
+        for ref, what, a, b in links:
+            for net, up in ((a, b), (b, a)):
+                if up not in roles.rails or net in roles.rails or net in roles.grounds or net in roles.switch_nodes or \
+                        nl.nets[net].nn.unconnected or roles.rails[up].confidence < 0.5:
+                    continue
+                conf = min(roles.rails[up].confidence, roles.parts[ref].kind_confidence)
+                nr = NetRole(net, 'rail', None, conf, [ev('topology', f"'{nl.nets[up].short}' through {what} {ref}", STRONG)])
+                nr.attrs['volts'] = _rail_voltage(nl, roles, net, V.net_voltage(net), False)
+                roles.rails[net] = roles.nets[net] = nr
+                grew = True
 
 
 def _rail_sources(nl: Netlist, roles: Roles, boosts=None):

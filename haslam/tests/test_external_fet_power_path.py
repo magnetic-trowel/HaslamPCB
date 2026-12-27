@@ -106,3 +106,30 @@ def test_a_switch_node_is_widened_to_its_planned_current_and_no_further():
     got = p._switch_widths()
     assert set(got) == {"SW", "BIG"}                                     # WIDE already carries it
     assert PC.ipc_width(2.0) <= got["SW"]["to_mm"] <= 1.0 and got["BIG"]["to_mm"] is None      # beyond a track: a pour
+
+
+def _renamed(old, new):
+    """The parts with net `old` called `new`."""
+    parts = _parts()
+    for p in parts:
+        for q in p.pads:
+            if q.net == old:
+                q.net = new
+    return parts
+
+
+def test_a_net_behind_a_rails_fuse_is_a_rail_whatever_its_name():
+    parts = _renamed("BAT+", "PACK")
+    b = build(board(parts), facts=False)
+    n = b["nets"]["PACK"]
+    assert n["role"] == "rail" and n["source"]["upstream"] == "VBAT" and n["volts"] == b["nets"]["VBAT"]["volts"]
+    inj = DC.planned_injections(board(parts), {**FACTS, "nets": {k: v for k, v in FACTS["nets"].items() if k != "BAT+"}}, per_net=True)
+    assert inj["F1.2"] == pytest.approx(I) and inj["H1.1"] == pytest.approx(-I)
+
+
+def test_a_fuse_in_a_data_line_makes_no_rail():
+    parts = _parts() + [fp('J3', 'Data', 'Connector:Conn_01x02', [('1', 'DAT_X', '', 'passive'), ('2', 'GND', '', 'passive')]),
+                        fp('F2', '100mA', 'Fuse:Fuse_0603', [('1', 'DAT_X', '', 'passive'), ('2', 'DAT', '', 'passive')]),
+                        IC('U9', 'STM32F030', 'Package_SO:TSSOP-20', [('1', 'PA0', 'DAT', 'bidirectional'), ('2', 'VSS', 'GND', 'power_in')])]
+    b = build(board(parts), facts=False)
+    assert "rail" not in (b["nets"]["DAT"]["role"], b["nets"]["DAT_X"]["role"])
