@@ -159,17 +159,29 @@ def ipc_current_A(w_mm, dT, t_mm=0.035):
     return (w_mm / ipc_width_mm(1.0, dT, t_mm)) ** 0.725 if w_mm > 0 else 0.0
 
 
-def pad_shares(board, needs, facts=None):
+# the parts a DC plan without a current for them says something about: a resistor's or a chip's current is known or
+# estimated. Of any other part (a transistor, diode, connector, fuse, module) no current in the plan means not modelled
+LIGHT_KINDS = ('resistor', 'ic', 'capacitor', 'crystal', 'test_point')
+
+
+def pad_shares(board, needs, floors, facts=None):
     """{net: {"REF-NUM": share}} for the nets of `needs` ({net: mm}, the width its whole current asks): what part of
-    that width's current each pad carries at most, for the pads that carry less than all of it. The router lays a
-    connection for the pads it feeds, not for the net's whole current (a charger's sense pin on its 15 A rail asked
-    3 mm like the shunt beside it).
+    that width's current each light pad carries at most. The router lays a connection to light pads at the net's class
+    width (`floors`: {net: mm}), not for the net's whole current (a charger's sense pin on its 15 A rail asked 3 mm
+    like the shunt beside it).
+
+    Light are the net's pads of least current, as many as one track of the class width carries together: however the
+    router chains their tracks or lays them over one another, none is overloaded. Every other pad is whole.
 
     A pad's current is the evaluator's DC plan's at the top of its loads' intervals. The whole is the net's planned
     current, or what its need carries where that is less (a need capped at a track's widest): a width grows faster
-    than its current, so a pad's share of the width is never under what its own current asks. Left out, so whole:
+    than its current, so a pad's share of the width is never under what its own current asks. Never light:
     - every pad of a net the plan has no current for, or whose stated or rated current is above the plan's;
     - a capacitor of a converter's loop, input or output: it carries ripple, which the DC plan does not have;
+    - the switches and rectifiers of a converter: their current is pulsed, and its rms value, which heats, is above
+      the average the plan has (sqrt(D) of the inductor's current against D);
+    - a part of another kind than LIGHT_KINDS, or a current-sense shunt: a connector's current is the least known of
+      a board, and one the plan does not have (a load switch it does not know) reads as none;
     - a surge clamp (TVS, varistor): its current is the surge's."""
     from haslam.excite import dc as DC
     from haslam.intent import facts as F
@@ -179,13 +191,19 @@ def pad_shares(board, needs, facts=None):
     amps, brief = DC.pad_current_tops(board, facts)
     dT = float((facts.get('requirements') or {}).get('dT_max_K') or DC.DT_MAX)
     t_cu = outer_cu_mm(board)
-    kind = {p['ref']: p.get('kind') for p in (brief.get('parts') or {}).values()}
-    clamps = {p['ref'] for p in (brief.get('parts') or {}).values() if p.get('kind') == 'varistor' or p.get('subtype') == 'tvs'}
+    parts = brief.get('parts') or {}
+    kind = {p['ref']: p.get('kind') for p in parts.values()}
+    heavy = {p['ref'] for p in parts.values() if p.get('kind') not in LIGHT_KINDS or p.get('subtype') == 'shunt'}
+    heavy |= {parts[u]['ref'] for s in brief.get('structures') or [] if s.get('kind') == 'commutation_cell'
+              for u in (s.get('switches') or {}).values() if u in parts and u != s.get('controller')}
+    whole_ic = {parts[s['controller']]['ref'] for s in brief.get('structures') or []         # its switches are inside
+                if s.get('kind') == 'commutation_cell' and s.get('controller') in parts and
+                not any(u and u != s['controller'] for k, u in (s.get('switches') or {}).items() if k != 'rectifier')}
     live = {n for s in brief.get('structures') or [] if s.get('kind') == 'commutation_cell'
             for n in (s.get('rail'), s.get('vin'), s.get('vout'), s.get('sw'), s.get('sw2')) if n}
     live |= {n for n, d in (brief.get('nets') or {}).items()                # behind the stage's current-sense shunt
              if (d.get('source') or {}).get('via') in ('shunt', 'resistor') and d['source'].get('upstream') in live}
-    pads, pulsed = {}, clamps
+    pads, pulsed = {}, heavy
     for f in board.footprints:
         nets = {p.net for p in f.pads if p.net}
         if kind.get(f.ref) == 'capacitor' and nets & live:
@@ -198,7 +216,13 @@ def pad_shares(board, needs, facts=None):
         whole = min(sum(a for _, a in on.values()) / 2, ipc_current_A(needs[net], dT, t_cu))
         if whole <= 0:
             continue
-        got = {k: a / whole for k, (ref, a) in on.items() if ref not in pulsed and a < whole}
+        got, total = {}, 0.0
+        for a, k in sorted((a / whole, k) for k, (ref, a) in on.items()
+                           if ref not in pulsed and not (a > 0 and ref in whole_ic)):
+            total += a
+            if total > floors[net] / needs[net]:
+                break
+            got[k] = a
         if got:
             out[net] = got
     return out

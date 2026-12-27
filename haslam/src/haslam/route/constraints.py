@@ -831,8 +831,8 @@ def pad_share_width(plan, pad, width):
 
 def pad_shares(p, board_path):
     """{net: (floor mm, {"REF-NUM": share})} for the nets drawn wider than their class for their current
-    (p.current_widths): each lighter pad's share of that current (haslam.physics.distribution.pad_shares), and the class
-    width its connection keeps at least. {} without a DC plan: every connection of the net at its whole width."""
+    (p.current_widths): each light pad's share of that current (haslam.physics.distribution.pad_shares), and the class
+    width its connection gets. {} without a DC plan: every connection of the net at its whole width."""
     wide = {n: max(w2 for _, w2 in ls.values()) for n, ls in p.current_widths.items() if n in p.current_nets}
     if not wide or board_path is None:
         return {}
@@ -842,11 +842,12 @@ def pad_shares(p, board_path):
         board = load(board_path)
         facts = _facts_of(board_path)
         above = _stated_above_plan(board_path, board, facts)
-        got = D.pad_shares(board, {n: p.current_nets[n] for n in wide if n not in above}, facts)
+        floors = {n: up(max(w for w, _ in p.current_widths[n].values())) for n in wide}
+        got = D.pad_shares(board, {n: max(wide[n], p.current_nets[n]) for n in wide if n not in above}, floors, facts)
     except Exception as e:      # noqa: BLE001 - the nets keep their whole width
         _no_widths("the current of each pad", e)
         return {}
-    return {n: (up(max(w for w, _ in p.current_widths[n].values())), s) for n, s in sorted(got.items())}
+    return {n: (floors[n], s) for n, s in sorted(got.items())}
 
 
 def _stated_above_plan(board_path, board, facts):

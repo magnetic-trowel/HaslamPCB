@@ -955,7 +955,7 @@ def router_settings(p, opts, repair=False):
         s["autorouter.current_net_widths_um"] = ",".join(f"{_fr_name(n)}:{specctra.fmt(w * 1000)}"
                                                          for n, w in sorted(p.current_nets.items()))
         if getattr(p, "pad_shares", None):
-            # per pad, the share of that current it carries: a connection is as wide as its lighter side's pads ask
+            # the light pads and the share of that current each carries: their connections get the class width
             s["autorouter.pad_current_shares"] = ",".join(
                 ":".join([_fr_name(n).replace("=", "%3D"), specctra.fmt(floor * 1000), *(f"{_fr_name(k).replace('=', '%3D')}={x:.4g}" for k, x in sorted(on.items()))])
                 for n, (floor, on) in sorted(p.pad_shares.items()))

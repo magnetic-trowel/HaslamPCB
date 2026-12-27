@@ -2183,9 +2183,10 @@ def _rails_behind(nl: Netlist, roles: Roles):
     """The net on the far side of a rail's fuse or current-sense shunt is a rail too, whatever its name says ('PACK'
     between a battery's fuse and its terminal): it carries the rail's current at the rail's voltage. A fuse in a data
     line joins no rail; a phase shunt's or a ground shunt's far side is a switch node or ground. A "shunt" into
-    nothing but resistors and an amplifier's inputs carries no current: a misread value ('3.3m' for 3.3 Mohm)."""
+    nothing but resistors, capacitors and an amplifier's inputs carries no current: a damping resistor, or a misread
+    value ('3.3m' for 3.3 Mohm)."""
     def drawn(net, but):
-        return any(roles.parts[p.ref].kind not in ('resistor', 'test_point', 'mounting_hole') and
+        return any(roles.parts[p.ref].kind not in ('resistor', 'capacitor', 'test_point', 'mounting_hole') and
                    not (roles.parts[p.ref].subtype in ('opamp', 'comparator') and roles.sem(p) in ('signal', 'analog'))
                    for p in nl.nets[net].pins if p.ref != but)
     links = []
