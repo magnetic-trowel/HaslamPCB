@@ -1,0 +1,104 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+import json
+
+import pytest
+
+from haslam.review.dc import Snapshot
+from haslam.review.__main__ import main
+
+
+def pad(ref, x, y=0, layer="F.Cu", net="V"):
+    return f'''(footprint "Terminal" (layer "{layer}") (at {x} {y})
+      (property "Reference" "{ref}") (pad "1" smd rect (at 0 0)
+      (size 1 1) (layers "{layer}") (net "{net}")))'''
+
+
+def track(x, x2, w=.5, y=0, layer="F.Cu", net="V"):
+    return f'(segment (start {x} {y}) (end {x2} {y}) (width {w}) (layer "{layer}") (net "{net}"))'
+
+
+def pcb(tmp_path, objects, name="test"):
+    p = tmp_path / (name+".kicad_pcb")
+    p.write_text(f'''(kicad_pcb (version 20260101)
+        (layers (0 "F.Cu" signal) (2 "B.Cu" signal)) {objects})''')
+    return p
+
+
+def test_ohms_law_and_direction(tmp_path):
+    p = pcb(tmp_path, pad("J1", 0)+pad("J2", 11)+track(0, 11))
+    b = Snapshot(p)
+    for i in (1., -2.):
+        r = b.solve("V", {"J1.1": i, "J2.1": -i}, field=True)
+        resistance = 1.72e-5 * 10 / (.5*.035)
+        assert r["drop_V"] == pytest.approx(abs(i)*resistance, rel=1e-6)
+        assert r["loss_W"] == pytest.approx(i*i*resistance, rel=1e-6)
+        assert sum(r["sheet_loss_W"].values()) == pytest.approx(r["loss_W"])
+        for jx, jy in r["field"]["F.Cu"]["J_A_mm2"]:
+            assert jx == pytest.approx(i/(.5*.035), rel=1e-5)
+            assert abs(jy) < 1e-6
+
+
+def test_parallel_branches_and_multi_sink(tmp_path):
+    # Same endpoint pads span both traces. Conductances are in a 2:1 ratio.
+    p = pcb(tmp_path, pad("J1", 0)+pad("J2", 11)+track(0, 11, .4, -.25)+track(0, 11, .2, .25))
+    r = Snapshot(p).solve("V", {"J1.1": 3, "J2.1": -3}, field=True, pitch=.08)
+    field = r["field"]["F.Cu"]
+    watts = [sum(w for (_, y), w in zip(field["xy_mm"], field["loss_W"]) if test(y))
+             for test in (lambda y: y < 0, lambda y: y > 0)]
+    assert watts[0]/watts[1] == pytest.approx(2)
+    assert r["drop_V"] == pytest.approx(3 * 1.72e-5 * 10 / (.6*.035))
+    p = pcb(tmp_path, pad("J1", 0)+pad("J2", 11)+pad("J3", 22)+track(0, 22))
+    r = Snapshot(p).solve("V", {"J1.1": 3, "J2.1": -2, "J3.1": -1})
+    assert r["loss_W"] == pytest.approx((9+1)*1.72e-5*10/(.5*.035))
+    assert r["worst_sink"] == "J3.1"
+
+
+def test_layer_and_via(tmp_path):
+    parts = pad("J1", 0)+pad("J2", 10, layer="B.Cu")+track(0, 5)+track(5, 10, layer="B.Cu")
+    flow = {"J1.1": 2, "J2.1": -2}
+    b = Snapshot(pcb(tmp_path, parts))
+    assert b.connectivity["split_nets"] == ["V"]
+    assert "error" in b.solve("V", flow)
+    b = Snapshot(pcb(tmp_path, parts+'(via (at 5 0)(size 1)(drill 0.4)(layers "F.Cu" "B.Cu")(net "V"))'))
+    assert not b.connectivity["split_nets"]
+    r = b.solve("V", flow)
+    assert r["vias"][0][3] == pytest.approx(2)
+    assert r["vias"][0][4]+sum(r["sheet_loss_W"].values()) == pytest.approx(r["loss_W"])
+
+
+def test_no_silent_pass(tmp_path):
+    obj = pad("J1", 0)+pad("J2", 10)+track(0, 10)
+    b = Snapshot(pcb(tmp_path, obj+track(2, 4, net="GND")))
+    assert b.connectivity["possible_shorts"]
+    assert "error" in b.solve("V", {"J1.1": 1, "J2.1": -1})
+    with pytest.raises(ValueError):
+        b.solve("V", {"J1.1": 1})
+    b = Snapshot(pcb(tmp_path, obj+'(zone (net "V")(layer "F.Cu"))'))
+    assert "error" in b.solve("V", {"J1.1": 1, "J2.1": -1})
+
+
+def test_cli_comparison(tmp_path, capsys):
+    obj = pad("J1", 0)+pad("J2", 11)
+    p = pcb(tmp_path, obj+track(0, 11))
+    q = pcb(tmp_path, obj+track(0, 11, .25), "before")
+    loads = tmp_path / "loads.json"
+    loads.write_text('{"V":{"J1.1":1,"J2.1":-1}}')
+    assert main([str(p), "--before", str(q), "--loads", str(loads), "--refine"]) == 0
+    r = json.loads(capsys.readouterr().out)
+    assert r["change"]["results"]["V"]["loss_W"] == pytest.approx(-r["results"]["V"]["loss_W"])
+    assert r["change"]["results"]["V"]["sign_reversal"] == []
+    assert r["results"]["V"]["refinement"]["delta_W"] == pytest.approx(0, abs=1e-10)
+
+
+def test_normalized_and_missing_terminal(tmp_path, capsys):
+    p = pcb(tmp_path, pad("P1", 0)+pad("P2", 11)+track(0, 11))
+    assert main([str(p), "--two-pad"]) == 0
+    r = json.loads(capsys.readouterr().out)
+    assert r["two_pad"]["V"]["resistance_ohm"] == pytest.approx(1.72e-5*10/(.5*.035))
+    assert not r["results"]
+    q = pcb(tmp_path, pad("P1", 0)+track(0, 11), "missing")
+    assert main([str(q), "--two-pad", "--before", str(p)]) == 0
+    r = json.loads(capsys.readouterr().out)
+    assert r["change"]["two_pad"]["V"]["unresolved"]
+    assert r["change"]["changed_terminals"] == ["V"]

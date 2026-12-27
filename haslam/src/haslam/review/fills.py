@@ -9,7 +9,7 @@ from pathlib import Path
 from shapely import Polygon, make_valid
 
 from haslam.board import geom, sexpr
-from haslam.board.kicad_file import _Reader, _pts, legacy_names
+from haslam.board.kicad_file import _Reader, _netless_copper, _pts, legacy_names
 from haslam.board.sexpr import first, kids, value
 
 
@@ -27,6 +27,7 @@ class SavedCopper:
     board_sha256: str
     layers: tuple[ZoneLayer, ...]
     warnings: tuple[str, ...]
+    artwork: dict
 
 
 def _areas(g):
@@ -99,4 +100,14 @@ def read_saved_copper(path):
         for ly, polygons in layers.items():
             status = "unavailable" if ly in invalid else "saved_unverified" if polygons else "absent"
             rows.append(ZoneLayer(key, net, ly, () if ly in invalid else tuple(polygons), status))
-    return SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings))
+    # The placement reader deliberately treats text bounding boxes as solid.
+    # A box is not evidence of electrical contact with a glyph.
+    graphics = [e for e in tree if not isinstance(e, list) or not e or e[0] != "gr_text"]
+    artwork = _netless_copper(graphics, geom.ARC_TOL, reader)
+    for text in kids(tree, "gr_text"):
+        if value(text, "layer", "").endswith(".Cu"):
+            warnings.append("copper text requires native glyph check")
+    for fp in kids(tree, "footprint") + kids(tree, "module"):
+        if any(first(z, "keepout") is None for z in kids(fp, "zone")):
+            warnings.append("footprint zone requires native check")
+    return SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings), artwork)

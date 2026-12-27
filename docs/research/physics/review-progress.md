@@ -28,3 +28,17 @@ Reusable functions.exec keys include ws21, env352, r1test and r1audit.
 Release346 completed with USB and battery independent checks and reselection,
 three mesh-sensitive alternatives unranked. Collect outstanding release351
 session 61601 and release343 session 73383 once. PR 362 already merged.
+
+## R1.2 — Offline DC
+
+Added the standalone snapshot, connectivity, DC current field, drop, loss,
+comparison, refinement and unit-resistance CLI. See [instructions and paired
+results](review-dc.md). 158 tests passed. The 16-board measurements and native
+DRC JSON are under the Ubuntu cache review1 directory. Helper keys r1b,
+r1final and r1paired use that directory. Earlier release351 and release343
+were still active. Avoid duplicate jobs.
+
+Remaining R1 work includes stale geometry detection across edits, coverage for
+unknown geometry and fixture-level evidence for arbitrary multilayer stacks
+and partial pours. Keep saved fills conditional. Continue R2 packaging after
+these checks. The new standalone command has no capability to refill a board.

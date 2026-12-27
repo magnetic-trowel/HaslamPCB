@@ -1,0 +1,110 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Inspect a saved board, optionally solving explicitly loaded nets."""
+import argparse
+import json
+from pathlib import Path
+
+from .dc import Snapshot
+
+
+def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False):
+    from haslam.materials import VIA_PLATING_MM
+    board = Snapshot(path)
+    rows, resistance = {}, {}
+    if two_pad:
+        for net, pads in sorted(board.pads.items()):
+            if not net or net in loads or len(pads) != 2:
+                continue
+            a, b = sorted(p[0] for p in pads)
+            if a == b:
+                resistance[net] = {"error": "ambiguous terminal"}
+                continue
+            r = board.solve(net, {a: 1., b: -1.}, pitch=pitch)
+            resistance[net] = (r if "error" in r else
+                               dict(terminals=[a, b], resistance_ohm=r["drop_V"], fills=r["fills"]))
+    for net, injection in loads.items():
+        try:
+            row = rows[net] = board.solve(net, injection, pitch=pitch, field=field)
+            if refine and "error" not in row:
+                fine = board.solve(net, injection, pitch=pitch/2)
+                if "error" in fine:
+                    row["refinement"] = fine
+                else:
+                    row["refinement"] = dict(pitch_mm=pitch/2, nodes=fine["nodes"],
+                                             drop_V=fine["drop_V"], loss_W=fine["loss_W"],
+                                             delta_V=fine["drop_V"]-row["drop_V"],
+                                             delta_W=fine["loss_W"]-row["loss_W"])
+        except ValueError as exc:
+            rows[net] = {"error": str(exc)}
+    return dict(schema="haslam.review.dc/1", board_sha256=board.saved.board_sha256,
+                coverage="saved board only, no zone refill, schematic check or DRC",
+                assumptions=dict(copper_C=20, via_plating_mm=VIA_PLATING_MM,
+                                 pads="ideal equipotential lands and plated pad barrels",
+                                 stackup=board.board.stackup.source,
+                                 copper_mm=board.thickness, copper_source=board.board.stackup.cu_source),
+                connectivity=board.connectivity, warnings=board.warnings,
+                zone_layers=[dict(id=r.zone, layer=r.layer, net=r.net, status=r.status)
+                             for r in board.saved.layers],
+                via_columns=["x_mm", "y_mm", "from_layer", "downward_A", "loss_W"],
+                two_pad=resistance, results=rows)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("board", type=Path)
+    parser.add_argument("--loads", type=Path, help='JSON by net, e.g. {"VIN":{"J1.1":1,"U1.3":-1}}')
+    parser.add_argument("--pitch", type=float, default=.125, help="requested mesh pitch in mm")
+    parser.add_argument("--field", action="store_true", help="include every triangle's center, density vector and loss")
+    parser.add_argument("--two-pad", action="store_true", help="also measure unloaded two-terminal nets in ohms")
+    parser.add_argument("--refine", action="store_true", help="repeat loaded nets at half pitch and report sensitivity")
+    parser.add_argument("--before", type=Path, help="compare using the same loads and mesh settings")
+    args = parser.parse_args(argv)
+    loads = json.loads(args.loads.read_text(encoding="utf-8")) if args.loads else {}
+    if not isinstance(loads, dict):
+        parser.error("expected a JSON object keyed by net")
+    report = inspect(args.board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine)
+    if args.before:
+        old = inspect(args.before, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine)
+        delta = report["change"] = dict(before_sha256=old["board_sha256"], results={})
+        a, b = set(old["connectivity"]["split_nets"]), set(report["connectivity"]["split_nets"])
+        delta["split_nets"] = dict(added=sorted(b-a), removed=sorted(a-b))
+        def contacts(result):
+            return {(r["layer"], *r["nets"]) for r in result["connectivity"]["possible_shorts"]}
+        a, b = contacts(old), contacts(report)
+        delta["possible_shorts"] = dict(added=sorted(b-a), removed=sorted(a-b))
+        def terminals(result):
+            return {net: sorted(k for g in groups for k in g)
+                    for net, groups in result["connectivity"]["terminal_groups"].items()}
+        ta, tb = terminals(old), terminals(report)
+        changed = delta["changed_terminals"] = sorted(n for n in ta.keys() | tb.keys() if ta.get(n) != tb.get(n))
+        delta["two_pad"] = {}
+        for net in old["two_pad"].keys() | report["two_pad"].keys():
+            prior, current = old["two_pad"].get(net, {}), report["two_pad"].get(net, {})
+            if net in changed or "error" in prior or "error" in current or not prior or not current:
+                delta["two_pad"][net] = {"unresolved": True}
+            else:
+                delta["two_pad"][net] = dict(resistance_ohm=current["resistance_ohm"]-prior["resistance_ohm"],
+                                              requires_refill=bool(current["fills"] or prior["fills"]))
+        for net, row in report["results"].items():
+            prev = old["results"][net]
+            if net in changed or "error" in row or "error" in prev:
+                change = dict(unresolved=True, before=prev.get("error"), after=row.get("error"))
+            else:
+                change = {k: row[k]-prev[k] for k in ("drop_V", "loss_W")}
+                if args.refine:
+                    if any("error" in v["refinement"] for v in (row, prev)):
+                        change["unresolved"] = True
+                    else:
+                        change["refined"] = {k: row["refinement"][k]-prev["refinement"][k]
+                                             for k in ("drop_V", "loss_W")}
+                        change["sign_reversal"] = [k for k, v in change["refined"].items() if change[k]*v < 0]
+                if row["fills"] or prev["fills"]:
+                    change["conditional"] = "verify pours with an editor refill"
+            delta["results"][net] = change
+    print(json.dumps(report, allow_nan=False))
+    return int(any("error" in row for row in report["results"].values()))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

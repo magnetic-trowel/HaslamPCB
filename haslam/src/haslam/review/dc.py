@@ -1,0 +1,189 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Read-only pad connectivity and DC sheet analysis, in mm, A, V and W."""
+from collections import Counter, defaultdict
+from hashlib import sha256
+import math
+from pathlib import Path
+
+import shapely as sh
+
+from haslam.board.kicad_file import load
+from haslam.board.transform import flip_layer, place_geom
+from haslam.place.legalize import hole_shape, pad_shape
+from haslam.stage.spread import centerline
+from .fills import read_saved_copper
+
+
+class Snapshot:
+    def __init__(self, path):
+        path = Path(path)
+        self.saved = read_saved_copper(path)
+        b = self.board = load(path)
+        if sha256(path.read_bytes()).hexdigest() != self.saved.board_sha256:
+            raise ValueError("board changed during review")
+        st = b.stackup
+        self.thickness = dict(zip(st.copper, st.cu_thickness))
+        self.z = {}
+        depth = 0.
+        for i, layer in enumerate(st.copper):
+            self.z[layer] = depth + st.cu_thickness[i]/2
+            depth += st.cu_thickness[i] + (st.gaps[i] if i < len(st.gaps) else 0.)
+        self.pads = defaultdict(list)
+        self.fills = defaultdict(lambda: defaultdict(list))
+        self.issues = defaultdict(set)
+        self.zones = defaultdict(set)
+        self._shapes = defaultdict(list)
+        self._terminals = defaultdict(list)
+        self._parent = []
+        self._holes = []
+        self.warnings = list(self.saved.warnings) + list(b.warnings)
+        for f in b.footprints:
+            if f.cu_text:
+                self.warnings.append(f"{f.ref} copper text requires native glyph check")
+            for local, shapes in f.graphics.items():
+                layer = flip_layer(local, len(self.z)) if f.side == "B" else local
+                if layer in self.z:
+                    for shape in shapes:
+                        self._add(layer, "", place_geom(shape, f.x, f.y, f.rot, f.side))
+            for p in f.pads:
+                layers = [l for l in p.layers if l in self.z]
+                hole = hole_shape(p)
+                if hole is not None:
+                    hole = place_geom(hole, f.x, f.y, f.rot, f.side)
+                    if p.kind == "np_thru_hole":
+                        self._holes.append(hole)
+                if not layers or p.kind == "np_thru_hole":
+                    continue
+                key = f"{f.ref}.{p.number}"
+                contact = self._node()
+                if p.net:
+                    self._terminals[p.net].append((key, contact))
+                lands = []
+                for l in layers:
+                    shape = place_geom(pad_shape(p, l), f.x, f.y, f.rot, f.side)
+                    lands.append(shape)
+                    self._add(l, p.net, shape.difference(hole) if hole is not None else shape, contact)
+                if any(not lands[0].equals(g) for g in lands[1:]):
+                    self.issues[p.net].add("layer-dependent padstack")
+                if len(layers) > 1 and p.kind != "thru_hole":
+                    self.issues[p.net].add("unplated multilayer pad")
+                self.pads[p.net].append((key, lands[0], layers))
+        for t in b.tracks:
+            self._add(t.layer, t.net, centerline(t).buffer(t.width/2, quad_segs=12))
+        for v in b.vias:
+            node = self._node()
+            point = sh.Point(v.x, v.y)
+            land = point.buffer(v.size/2).difference(point.buffer(v.drill/2))
+            for l in v.layers:
+                self._add(l, v.net, land, node)
+        for row in self.saved.layers:
+            self.zones[row.net].add(row.status)
+            for g in row.polygons:
+                self.fills[row.net][row.layer].append(g)
+        for net, by_layer in b.copper.items():
+            for l, shapes in by_layer.items():
+                self.fills[net][l].extend(shapes)
+        for net, by_layer in self.fills.items():
+            for l, shapes in by_layer.items():
+                for g in shapes:
+                    self._add(l, net, g)
+        for l, shapes in self.saved.artwork.items():
+            for g in shapes:
+                self._add(l, "", g)
+        self.connectivity = self._connect()
+
+    def _node(self):
+        self._parent.append(len(self._parent))
+        return len(self._parent)-1
+
+    def _add(self, layer, net, shape, node=None):
+        self._shapes[layer].append((net, shape, self._node() if node is None else node))
+
+    def _root(self, i):
+        while i != self._parent[i]:
+            self._parent[i] = self._parent[self._parent[i]]
+            i = self._parent[i]
+        return i
+
+    def _connect(self):
+        shorts = {}
+        for layer, items in self._shapes.items():
+            shapes = [row[1] for row in items]
+            tree = sh.STRtree(shapes)
+            for hole in self._holes:
+                for i in tree.query(hole, predicate="intersects"):
+                    self.issues[items[i][0]].add("nonplated hole intersects copper")
+            for i, j in tree.query(shapes, predicate="intersects").T:
+                if i >= j:
+                    continue
+                a, ga, u = items[i]
+                b, gb, v = items[j]
+                if a == b:
+                    self._parent[self._root(u)] = self._root(v)
+                else:
+                    pair = tuple(sorted((a, b)))
+                    if (layer, pair) not in shorts:
+                        p = ga.intersection(gb).representative_point()
+                        shorts[layer, pair] = dict(layer=layer, nets=pair, xy_mm=[p.x, p.y])
+                    for n in pair:
+                        self.issues[n].add("foreign or unassigned copper contact")
+        groups = {}
+        for net, terminals in self._terminals.items():
+            parts = defaultdict(list)
+            for key, i in terminals:
+                parts[self._root(i)].append(key)
+            groups[net] = sorted(sorted(s) for s in parts.values())
+        return dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
+                    possible_shorts=list(shorts.values()))
+
+    def solve(self, net, injection, *, pitch=.125, field=False):
+        """Positive currents enter copper. No demand is inferred from trace width."""
+        from haslam.physics import copper_sheet
+        if not math.isfinite(pitch) or pitch <= 0:
+            raise ValueError("pitch must be positive and finite")
+        if not isinstance(injection, dict) or not all(type(a) in (float, int) and math.isfinite(a)
+                                                       for a in injection.values()):
+            raise ValueError("expected finite currents by pad")
+        injection = {p: a for p, a in injection.items() if a}
+        amps = sum(v for v in injection.values() if v > 0)
+        if not amps or not math.isfinite(amps) or not math.isclose(amps, -sum(v for v in injection.values() if v < 0), rel_tol=1e-10):
+            raise ValueError("positive and negative terminal currents must balance")
+        counts = Counter(p for p, _, _ in self.pads.get(net, ()))
+        if any(counts[k] != 1 for k in injection):
+            return dict(error="unknown or ambiguous terminal")
+        status = self.zones.get(net, set())
+        if status - {"saved_unverified"}:
+            return dict(error="missing or unsupported zone fill", fills=sorted(status))
+        if self.issues.get(net):
+            return dict(error=sorted(self.issues[net]))
+        if not any(set(injection).issubset(group) for group in self.connectivity["terminal_groups"][net]):
+            return dict(error="injected terminals disconnected")
+        b = self.board
+        pads = [(key if counts[key] == 1 else f"{key}#{i}", g, ll)
+                for i, (key, g, ll) in enumerate(self.pads[net])]
+        try:
+            r = copper_sheet.evaluate(net, b.tracks, b.vias, pads, self.fills.get(net, {}),
+                                      injection, self.thickness, b.stackup.thickness, dict.fromkeys(self.z, 0.),
+                                      pitch=pitch, z=self.z, electrical_only=True, loss_map="review")
+        except (copper_sheet.Unsupported, copper_sheet.OpenCircuit) as exc:
+            return dict(error=str(exc))
+        out = dict(drop_V=r["drop"]*amps, loss_W=r["power"]*amps**2, worst_sink=r["load"],
+                   reference_pad=min(injection), injection_A=injection,
+                   pad_V={p: v.real*amps for p, v in r["pad_V"].items()},
+                   vias=[(x, y, l, a*amps, w*amps**2) for x, y, l, a, w in r["via_dc"]],
+                   nodes=r["nodes"], fills=sorted(status), copper_source=b.stackup.cu_source,
+                   pitch_mm=pitch)
+        out["sheet_loss_W"] = {}
+        peaks = []
+        if field:
+            out["field"] = {}
+        for l, xy, j, watts in r["density"]:
+            out["sheet_loss_W"][l] = float(watts.sum())*amps**2
+            idx = int((j*j).sum(axis=1).argmax())
+            peaks.append(dict(layer=l, xy_mm=xy[idx].tolist(), J_A_mm2=(j[idx]*amps).tolist()))
+            if field:
+                out["field"][l] = dict(xy_mm=xy.tolist(), J_A_mm2=(j*amps).tolist(),
+                                       loss_W=(watts*amps**2).tolist())
+        out["mesh_peaks"] = peaks
+        return out

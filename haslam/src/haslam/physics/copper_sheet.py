@@ -171,9 +171,11 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
         r['moments']=r['moments'].copy()
     if loss_map == "vectors":
         r["vectors"] = [(l,x.copy(),j.copy()) for l,x,j in r["vectors"]]
+    if loss_map == "review":
+        r["density"] = [(l, x.copy(), j.copy(), w * ratio) for l, x, j, w in r["density"]]
     if loss_map:
         r["pad_V"] = {k:v * ratio for k,v in r["pad_V"].items()}
-        if loss_map!="ports":
+        if loss_map not in ("ports", "review"):
             r["loss_map"] = [(layer, xy.copy(), w * ratio) for layer, xy, w in r["loss_map"]]
     return r
 
@@ -283,7 +285,7 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
         if np.any(area <= 0):
             raise Unsupported("degenerate triangle")
         grad = d / (2 * area[:, None, None])
-        if loss_map in ('vectors','closed'):
+        if loss_map in ('vectors','closed','review'):
             # Rotate opposite edges into signed inward normals.
             sign = np.sign(d[:,0,0]*d[:,1,1] - d[:,0,1]*d[:,1,0])
             grad = grad[:,:,::-1] * [-1.,1.] * sign[:,None,None]
@@ -413,7 +415,11 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     stop=np.c_[tri[rows,cols],np.full(len(rows),depths[l])]
                     net=np.einsum('ij,ij->i',base[rows,cols],V[ix[rows]])*conduct
                     moments.append(np.c_[(start+stop)/2,(stop-start)*net[:,None]])
-                samples.append((l, pts, watts))
+                if loss_map != "review":
+                    samples.append((l, pts, watts))
+                if loss_map == "review":
+                    density_xy = -np.einsum("ni,nij->nj", V[ix], grad) / (mat.RHO_CU_OHM_MM * factor(hz, t))
+                    vectors.append((l, pts, density_xy, watts))
                 if loss_map == 'vectors':
                     current = -np.einsum("ni,nij->nj", V[ix], grad) * (area*t/(mat.RHO_CU_OHM_MM*factor(hz,t)))[:,None]
                     vectors.append((l,pts,current))
@@ -432,9 +438,12 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     ends=np.array([origins[a],[x,y,depths[l]],[x,y,depths[l]+L],origins[b]])
                     moments.append(np.c_[(ends[:-1]+ends[1:])/2,np.diff(ends,axis=0)*amp])
                 barrel_loss.append((x, y, l, float(abs(amp)**2 * rho * L / A)))
-                pair = layers[layers.index(l):layers.index(l)+2]
-                for side in pair:
-                    samples.append((side, np.array([[x,y]]), np.array([abs(amp)**2*rho*L/(A*len(pair))])))
+                if loss_map == "review":
+                    currents.append((x, y, l, float(amp.real), barrel_loss[-1][-1]))
+                else:
+                    pair = layers[layers.index(l):layers.index(l)+2]
+                    for side in pair:
+                        samples.append((side, np.array([[x,y]]), np.array([abs(amp)**2*rho*L/(A*len(pair))])))
             dissipated += abs(amp)**2 * rho * L / A
             continue
         j = abs(amp) / A
@@ -457,6 +466,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     **({"pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if ports_only else {}),
                     **({'moments':np.vstack(moments)} if loss_map=='closed' else {}),
                     **({"vectors":vectors} if loss_map == "vectors" else {}),
+                    **({"density": vectors, "via_dc": tuple(currents)} if loss_map == "review" else {}),
                     **({"barrel_loss": tuple(barrel_loss), "loss_map": samples, "pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if loss_map else {}))
     if not math.isclose(float(heat.sum()), float((I @ V).real), rel_tol=1e-5) or density <= 0:
         raise Unsupported("power balance")
