@@ -37,6 +37,21 @@ def _legal_state(seed=0):
     return b, P, st
 
 
+@ pytest.mark.parametrize("compiled",[False,True])
+def test_expired_start_cannot_spend_the_host_route_reservation(monkeypatch,compiled):
+    from haslam.place import anneal
+    _, P, st = _legal_state()
+    mod = engine if compiled else anneal
+    cls = engine.FastAnnealer if compiled else Annealer
+    for start, deadline in [(float("inf"),40.),(30.,30.),(31.,30.)]:
+        a = cls(P, st.copy(), terms=None, seed=7, w_phys=0.)
+        monkeypatch.setattr(mod, "clock_now", lambda: start)
+        report = a.run(cpu_s=10.,deadline=deadline,max_moves=500)
+        assert report["schedule"]=="budget" and report["moves"]==0
+        a.write_back()
+        assert not grid_violations(a.st)
+
+
 def test_engine_totals_stay_exact_and_match_the_reference():
     b, P, st = _legal_state()
     terms = StubTerms(b, stub_brief(b))

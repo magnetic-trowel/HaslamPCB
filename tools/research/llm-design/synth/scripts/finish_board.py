@@ -47,7 +47,7 @@ AWAY_SLOTS = 400              # trial spots 60 mm apart off the board, per round
 def drc(board_path):
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "drc.json"
-        subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--refill-zones", "-o", str(out),
+        subprocess.run(["kicad-cli", "pcb", "drc", "--all-track-errors", "--format", "json", "--refill-zones", "-o", str(out),
                         str(board_path)], capture_output=True, text=True, timeout=1800)
         return json.loads(out.read_text())
 

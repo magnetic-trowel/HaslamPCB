@@ -206,6 +206,11 @@ def _place(d, monkeypatch, *extra):
 
 
 def test_a_drawing_changes_nothing_for_the_circuit(tmp_path, monkeypatch):
+    # A cold JIT compile can exhaust the first placement's wall ceiling.
+    # Give both counted-work runs the same compiled kernels as layout.sh.
+    from haslam.place import engine, warm
+    if engine.HAVE_NUMBA and not engine.numba.config.DISABLE_JIT:
+        warm._exercise(engine)
     _, plain = _place(tmp_path / "a", monkeypatch)
     rep, out = _place(tmp_path / "b", monkeypatch, _fp("BIG", 200, 130, 60, 50), _fp("ART", 200, 130, 5, 3))
     pose = lambda p: {r: (f.x, f.y, f.rot) for r, f in _by_ref(p).items() if r not in ("BIG", "ART")}  # noqa: E731

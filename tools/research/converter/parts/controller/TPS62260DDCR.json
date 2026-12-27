@@ -1,0 +1,213 @@
+{
+  "schema": "haslam.part/1",
+  "mpn": "TPS62260DDCR",
+  "manufacturer": "Texas Instruments",
+  "family": "TPS62260",
+  "status": "research record",
+  "summary": "Adjustable synchronous buck, automatic PFM",
+  "package": {
+    "name": "DDC",
+    "lands_mm": [
+      [
+        1,
+        -1.35,
+        -0.95,
+        1.1,
+        0.6
+      ],
+      [
+        2,
+        -1.35,
+        0,
+        1.1,
+        0.6
+      ],
+      [
+        3,
+        -1.35,
+        0.95,
+        1.1,
+        0.6
+      ],
+      [
+        4,
+        1.35,
+        0.95,
+        1.1,
+        0.6
+      ],
+      [
+        5,
+        1.35,
+        -0.95,
+        1.1,
+        0.6
+      ]
+    ],
+    "pins": {
+      "1": "VIN",
+      "2": "GND",
+      "3": "EN",
+      "4": "FB",
+      "5": "SW"
+    },
+    "src": "ds",
+    "loc": "DDC0005A board layout"
+  },
+  "params": {
+    "vin_V": {
+      "src": "ds",
+      "loc": "Electrical characteristics, pp. 4-5",
+      "cond": "25 C typical unless rated range",
+      "min": 2,
+      "max": 6
+    },
+    "quiescent_uA": {
+      "src": "ds",
+      "loc": "Electrical characteristics, pp. 4-5",
+      "cond": "sleep or non-switching",
+      "typ": 15
+    },
+    "current_limit_A": {
+      "src": "ds",
+      "loc": "Electrical characteristics, pp. 4-5",
+      "cond": "typical switch peak",
+      "typ": 1
+    },
+    "clock_kHz": {
+      "src": "ds",
+      "loc": "Electrical characteristics, pp. 4-5",
+      "cond": "maximum nominal for LT8302, otherwise PWM",
+      "typ": 2250
+    },
+    "reference_V": {
+      "src": "ds",
+      "loc": "Electrical characteristics, pp. 4-5",
+      "cond": "25 C typical unless rated range",
+      "typ": 0.6
+    },
+    "high_side_mohm": {
+      "src": "ds",
+      "loc": "Electrical characteristics, pp. 4-5",
+      "cond": "VIN 3.6 V",
+      "typ": 240
+    },
+    "low_side_mohm": {
+      "src": "ds",
+      "loc": "Electrical characteristics, pp. 4-5",
+      "cond": "VIN 3.6 V",
+      "typ": 185
+    },
+    "output_limit_A": {
+      "src": "ds",
+      "loc": "p. 1",
+      "cond": "25 C typical unless rated range",
+      "max": 0.6
+    },
+    "positioning_pct": {
+      "src": "ds",
+      "loc": "8.4.2",
+      "cond": "25 C typical unless rated range",
+      "typ": 1
+    }
+  },
+  "sources": [
+    {
+      "id": "ds",
+      "kind": "datasheet",
+      "revision": "SLVS763E",
+      "retrieved": "2026-12-21",
+      "url": "https://www.ti.com/lit/ds/symlink/tps62260.pdf"
+    },
+    {
+      "id": "life",
+      "kind": "web",
+      "revision": "Manufacturer listing 2026-12-21",
+      "retrieved": "2026-12-21",
+      "url": "https://www.ti.com/product/TPS62260"
+    }
+  ],
+  "stock": [
+    {
+      "distributor": "other",
+      "part": "TPS62260DDCR",
+      "library": "none",
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62260DDCR/1908042",
+      "retrieved": "2026-12-21",
+      "count": 435,
+      "note": "Indexed DigiKey snapshot, verify before purchase."
+    }
+  ],
+  "notes": "Active per manufacturer listing.",
+  "class": "controller",
+  "curves": {
+    "efficiency_23_pct": {
+      "src": "ds",
+      "loc": "Fig. 7",
+      "method": "digitized",
+      "cond": "2.3 V in, 1.8 V out, 2.2 uH, power save",
+      "uncertainty": "approximate \u00b12 percentage points",
+      "x": "current_mA",
+      "y": "efficiency_pct",
+      "points": [
+        [
+          5,
+          93
+        ],
+        [
+          25,
+          93
+        ],
+        [
+          50,
+          93
+        ]
+      ]
+    },
+    "efficiency_45_pct": {
+      "src": "ds",
+      "loc": "Fig. 7",
+      "method": "digitized",
+      "cond": "4.5 V in, 1.8 V out, 2.2 uH, power save",
+      "uncertainty": "approximate \u00b12 percentage points",
+      "x": "current_mA",
+      "y": "efficiency_pct",
+      "points": [
+        [
+          5,
+          89.5
+        ],
+        [
+          25,
+          90.5
+        ],
+        [
+          50,
+          90.5
+        ]
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "key": "on_time_min_ns",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "tj_max_C",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "theta_ja_K_W",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "equations.clock_setting",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "equations.output_setting",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    }
+  ]
+}

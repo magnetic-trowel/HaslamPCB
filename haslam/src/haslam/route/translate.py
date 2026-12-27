@@ -685,9 +685,57 @@ def mark_plane_layers(layers, cu, info, planes=None):
     return made
 
 
+def restore_arc_wiring(tree, info):
+    """Replace KiCad's straight shortcuts with native paths sampled to 0.5 um.
+
+    Split at source track boundaries to preserve mixed locks. Only fixed arcs
+    get a sagitta allowance since KiCad keeps those exact curves on import.
+    """
+    tracks = (info or {}).get("arc_wiring")
+    if not tracks:
+        return 0
+    from .copper import arc_points
+    wiring = find(tree, "wiring")
+    if wiring is None:
+        raise ValueError("missing DSN wiring for curved copper")
+    layers = [layer[1] for layer in findall(find(tree, "structure"), "layer")]
+    names = dict(zip(info["copper"], layers))
+    scale = S.unit_scale(tree)
+    nets = {t["net"].replace('"', "''") for t in tracks}
+    exported = {}
+    keep = []
+    for item in wiring[1:]:
+        net = find(item, "net") if isinstance(item, list) and item[0] == "wire" else None
+        if net and net[1] in nets:
+            exported[net[1]] = net[1]
+        else:
+            keep.append(item)
+    if nets != exported.keys():
+        raise ValueError("cannot match curved copper to DSN nets")
+    sagitta = 0.0005
+    count = 0
+    for t in tracks:
+        a, b = t["start"], t["end"]
+        points = (a, b)
+        width = t["width"]
+        if t["mid"] is not None:
+            points = arc_points(a, t["mid"], b, max_sagitta=sagitta)
+            count += 1
+            if t["locked"]:
+                width += 2 * sagitta
+        path = ["path", names[t["layer"]], fmt(width * scale)]
+        for x, y in points:
+            path.extend((fmt(x * scale), fmt(-y * scale)))
+        keep.append(["wire", path, ["net", exported[t["net"].replace('"', "''")]],
+                     ["type", "fix" if t["locked"] else "route"]])
+    wiring[1:] = keep
+    return count
+
+
 def apply(tree, plan, info):
     """Rewrite a parsed KiCad DSN `tree` in place according to `plan`. Returns a summary."""
     cu = plan.copper
+    curves = restore_arc_wiring(tree, info)
     # wiring onto the pin centres first, while the placement holds only KiCad's parts
     snap_sum, snaps = snap_wiring(tree, (info or {}).get("pads"))
     plan.wire_snaps = snaps
@@ -701,6 +749,8 @@ def apply(tree, plan, info):
         placement = ["placement"]
         tree.insert(tree.index(lib), placement)
     summary = {"wiring_snapped": snap_sum}
+    if curves:
+        summary["curved_tracks"] = curves
 
     # ---- layers: KiCad names DSN layers by their user names (In1.Cu may be "GND"), in
     # stack order; the plan uses canonical names

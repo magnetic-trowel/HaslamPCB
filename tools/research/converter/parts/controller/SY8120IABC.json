@@ -1,0 +1,633 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SY8120IABC",
+ "manufacturer": "Silergy Corp",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SY8120I: 4.2-18 V input, 2 A synchronous buck regulator with integrated 130/105 mohm switches, \"instant PWM\" (adaptive on-time type) at a pseudo-constant 500 kHz, internal compensation and 1 ms soft start, peak (top FET) and valley (bottom FET) current limits, VREF 0.6 V, SOT23-6. No RT, SS or PG pin.",
+ "family": "SY8120 (SY8120IABC; the older SY8120B1ABC is a separate datasheet and not covered)",
+ "variants": [
+  {
+   "mpn": "SY8120IABC",
+   "note": "only ordering code in AN_SY8120I Rev0.9 (SOT23-6, top mark qGxyz)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/38dcb4f74ce6772483d608c71ccedc60.pdf?productCode=C479076",
+   "revision": "AN_SY8120I Rev0.9 (c) 2018 Silergy Corp. (\"Application Note\", 13 pages; PDF created 2020-01-03)",
+   "retrieved": "2026-12-18",
+   "sha256": "fe442b4bdc3e6b398d0cd8cb33db4436b2ac489eddbd5867a53c3c960083a65e",
+   "note": "LCSC mirror linked from the C479076 listing (wrapper https://www.lcsc.com/datasheet/lcsc_datasheet_2409291036_Silergy-Corp-SY8120IABC_C479076.pdf, sha256 c47b004c89cc0d7300b7b4d1245bd1d934ee025b42ed38e9613efb66a8d258bd). Marked \"Silergy Corp. Confidential - Prepared for Customer Use Only\"."
+  },
+  {
+   "id": "mfr",
+   "kind": "web",
+   "url": "https://www.silergy.com/productsview/SY8120I",
+   "revision": "page returns the script alert \"Can not show this product info.\" and redirects to the home page (2026-12-18)",
+   "retrieved": "2026-12-18",
+   "sha256": "454e6b7895608b6f137040a4774f61c36008baec906d91fcc8cbbcd3ed2a21e4",
+   "note": "Silergy does not publish this part on its web site; no manufacturer datasheet or model download exists there."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C479076",
+   "revision": "JLCPCB assembly parts library search \"SY8120\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "4ad1aa5063234b8754bccb3958014c5f46ed56963aa63224e2e9106e186931cc",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6 (Silergy outline: body 2.82-3.02 x 1.50-1.70 mm, lead span 2.70-2.90 mm, 1.30 mm max, 0.95 mm pitch)",
+  "body_mm": [
+   1.6,
+   2.92,
+   1.3
+  ],
+  "pins": {
+   "1": "BS",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "IN",
+   "6": "LX"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.6
+   ],
+   [
+    2,
+    -1.2,
+    0.0,
+    1.0,
+    0.6
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.6
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.6
+   ],
+   [
+    5,
+    1.2,
+    0.0,
+    1.0,
+    0.6
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.0,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] with mid-tolerance body 1.60 x 2.92 and 1.30 max height (p. 11 outline). Lands from p. 11 Recommended Pad Layout: 0.60 x 1.00 mm pads, 0.95 mm pitch (1.90 mm between outer pads), 2.40 mm between row centres; pins from the p. 2 pin-out (pin 1 BS top left, pins 1-3 down the left side, 4-6 up the right side)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.2,
+   "max": 18,
+   "cond": "recommended operating; EC input voltage range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3; Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 19,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "lx_en_abs_max_V": {
+   "min": -0.3,
+   "cond": "LX and EN; maximum is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "lx_transient_10ns_V": {
+   "min": -5,
+   "cond": "dynamic LX voltage for 10 ns: GND - 5 V to IN + 3 V",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3 (Note 3)"
+  },
+  "fb_bs_abs_max_V": {
+   "min": -0.3,
+   "max": 4,
+   "cond": "FB and BS-LX",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "output current capability",
+   "src": "ds",
+   "loc": "Features p. 1",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 200,
+   "cond": "IOUT 0, VFB = VREF x 105 % (not switching); VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "shutdown_uA": {
+   "typ": 5,
+   "max": 10,
+   "cond": "EN 0 V; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "uvlo_V": {
+   "max": 4.15,
+   "cond": "input UVLO threshold; only a maximum is given and the direction is not stated (block diagram: Input UVLO 4.15 V)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.3,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TA 25 C only (no temperature range stated); +/-1.5 %",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "fb_current_nA": {
+   "min": -50,
+   "max": 50,
+   "cond": "VFB 3.3 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 130,
+   "cond": "top FET RDS(ON); VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 105,
+   "cond": "bottom FET RDS(ON); VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "en_rising_V": {
+   "min": 1.08,
+   "typ": 1.2,
+   "max": 1.32,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "en_falling_V": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "on_time_min_ns": {
+   "typ": 50,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C; typical only",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "off_time_min_ns": {
+   "typ": 100,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C; typical only",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "turn_on_delay_us": {
+   "typ": 300,
+   "cond": "from EN high to LX start switching",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "soft_start_ms": {
+   "typ": 1,
+   "cond": "VOUT from 0 to 100 %; internal, not adjustable",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "clock_kHz": {
+   "typ": 500,
+   "cond": "IOUT 1 A, VIN 12 V, VOUT 3.3 V, TA 25 C; pseudo-constant frequency of the instant-PWM loop; no min/max",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "current_limit_A": {
+   "min": 3,
+   "cond": "top FET (peak) current limit, cycle by cycle; minimum only; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted); OCP and SCP Protection Method p. 9",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 2,
+   "cond": "bottom FET (valley) current limit; the bottom FET stays on until its current falls below this; minimum only",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted); OCP and SCP Protection Method p. 9",
+   "type": "valley"
+  },
+  "uvp_pct": {
+   "typ": 33,
+   "cond": "output UV threshold as % of VREF (0.33 VREF); hiccup after the UVP delay",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "uvp_delay_us": {
+   "typ": 200,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "hiccup_on_ms": {
+   "typ": 1.4,
+   "cond": "UVP hiccup on time",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted); p. 9 text"
+  },
+  "hiccup_off_ms": {
+   "typ": 5.2,
+   "cond": "UVP hiccup off time",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted); p. 9 text"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "thermal shutdown, auto recovery",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (VIN 12 V, VOUT 3.3 V, L 4.7 uH, COUT 10 uF, TA 25 C, IOUT 1 A unless noted)"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "recommended junction temperature range -40 to 125 C",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3"
+  },
+  "tj_abs_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "absolute maximum junction temperature range",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "recommended ambient range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "cond": "natural convection, TA 25 C, Silergy 2-layer 2 oz evaluation board (Note 2)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3, Note 2 p. 4"
+  },
+  "theta_jc_K_W": {
+   "typ": 25,
+   "cond": "\"paddle\" of the SOT23-6 taken as the case (Note 2)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3, Note 2 p. 4"
+  },
+  "power_dissipation_W": {
+   "max": 1,
+   "cond": "PD at TA 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 3"
+  },
+  "bst_cap_nF": {
+   "typ": 100,
+   "cond": "ceramic, BS to LX",
+   "src": "ds",
+   "loc": "Pin Description p. 2; External Bootstrap Cap p. 8",
+   "method": "text"
+  },
+  "cin_min_uF": {
+   "min": 10,
+   "cond": "ceramic IN to GND, X5R or better, close to the pins",
+   "src": "ds",
+   "loc": "Pin Description p. 2; Input Capacitor p. 8",
+   "method": "text"
+  },
+  "cout_min_uF": {
+   "min": 10,
+   "cond": "X5R or better, 16 V rating, more than 10 uF recommended; Features: stable with 10 uF COUT and 1.5 uH",
+   "src": "ds",
+   "loc": "Output Capacitor p. 8; Features p. 1",
+   "method": "text"
+  },
+  "feedback_resistor_kohm": {
+   "min": 10,
+   "max": 1000,
+   "cond": "recommended range for both RH and RL",
+   "src": "ds",
+   "loc": "Feedback Resistor Dividers p. 8",
+   "method": "text"
+  },
+  "ripple_ratio_pct": {
+   "typ": 40,
+   "cond": "suggested inductor ripple, % of maximum output current",
+   "src": "ds",
+   "loc": "Output Inductor L p. 8",
+   "method": "text"
+  },
+  "inductor_dcr_mohm": {
+   "max": 50,
+   "cond": "desirable inductor DCR for good efficiency",
+   "src": "ds",
+   "loc": "Output Inductor L p. 8",
+   "method": "text"
+  },
+  "cff_pF": {
+   "typ": 47,
+   "cond": "feed-forward capacitor across RH in the Figure 1 application (RH 100 k, RL 22.1 k, L 4.7 uH, COUT 10 uF)",
+   "src": "ds",
+   "loc": "Figure 1 p. 1; Load Transient Considerations p. 9",
+   "method": "text"
+  },
+  "en_resistor_kohm": {
+   "min": 1,
+   "max": 1000,
+   "cond": "series resistor when EN is pulled up from IN (EN must not be tied directly to IN)",
+   "src": "ds",
+   "loc": "Enable and Adjusting Under Voltage Lockout p. 9",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_12V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     82.45
+    ],
+    [
+     0.0177,
+     85.0
+    ],
+    [
+     0.0356,
+     86.71
+    ],
+    [
+     0.2332,
+     88.77
+    ],
+    [
+     0.3803,
+     89.65
+    ],
+    [
+     0.5851,
+     90.92
+    ],
+    [
+     0.8015,
+     91.67
+    ],
+    [
+     1.602,
+     90.22
+    ],
+    [
+     1.817,
+     89.17
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C (Figure 1 circuit assumed: L 4.7 uH, COUT 10 uF; not stated on the figure)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2 p. 1 (dashed magenta)",
+   "uncertainty": "curve vertices read from the PDF vector paths (pdftocairo SVG); axes mapped from the raster grid lines at 288 dpi (log x 0.01-10 A, 57.0 pt/decade; y 13.65 pt per 5 %); about +/-0.3 % efficiency, +/-2 % current; the efficiency test inductor is not stated"
+  },
+  "efficiency_vs_load_5V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     89.69
+    ],
+    [
+     0.0512,
+     92.55
+    ],
+    [
+     0.2017,
+     94.08
+    ],
+    [
+     0.3073,
+     95.14
+    ],
+    [
+     0.6864,
+     95.62
+    ],
+    [
+     1.633,
+     91.89
+    ],
+    [
+     1.972,
+     90.31
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2 p. 1 (solid blue)",
+   "uncertainty": "curve vertices read from the PDF vector paths (pdftocairo SVG); axes mapped from the raster grid lines at 288 dpi (log x 0.01-10 A, 57.0 pt/decade; y 13.65 pt per 5 %); about +/-0.3 % efficiency, +/-2 % current; the efficiency test inductor is not stated"
+  },
+  "efficiency_vs_load_18V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0106,
+     78.32
+    ],
+    [
+     0.0125,
+     79.42
+    ],
+    [
+     0.0179,
+     81.4
+    ],
+    [
+     0.0402,
+     83.85
+    ],
+    [
+     0.0705,
+     84.82
+    ],
+    [
+     0.1968,
+     85.92
+    ],
+    [
+     0.4355,
+     87.15
+    ],
+    [
+     0.9091,
+     89.61
+    ],
+    [
+     1.852,
+     87.72
+    ]
+   ],
+   "cond": "VIN 18 V, VOUT 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 2 p. 1 (dotted green)",
+   "uncertainty": "curve vertices read from the PDF vector paths (pdftocairo SVG); axes mapped from the raster grid lines at 288 dpi (log x 0.01-10 A, 57.0 pt/decade; y 13.65 pt per 5 %); about +/-0.3 % efficiency, +/-2 % current; the efficiency test inductor is not stated"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW_kHz = 500 (fixed, internal; no RT pin). Instant PWM runs at a pseudo-constant frequency in CCM and reduces frequency at light load (pulse skipping implied by the light-load efficiency claim; the mode is not specified).",
+   "src": "ds",
+   "loc": "General Description p. 1; Electrical Characteristics p. 4",
+   "check": "EC fSW 500 kHz typ at VIN 12 V, VOUT 3.3 V, IOUT 1 A; no tolerance and no dependence on VIN, VOUT or load is published."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_H/R_L); R_L = 0.6 V/(V_OUT - 0.6 V)*R_H, R_H and R_L 10 kohm-1 Mohm",
+   "src": "ds",
+   "loc": "Pin Description FB p. 2; Feedback Resistor Dividers p. 8",
+   "check": "R_H 100 k, V_OUT 3.3 V: R_L = 22.22 k (text: 22.1 k); with 22.1 k V_OUT = 3.315 V (+0.5 %). Consistent with VREF 0.6 V."
+  },
+  "inductor_min": {
+   "expr": "L = V_OUT*(1 - V_OUT/V_IN,MAX)/(F_SW*I_OUT,MAX*40 %)",
+   "src": "ds",
+   "loc": "Output Inductor L p. 8",
+   "check": "V_OUT 3.3 V, V_IN,MAX 18 V, 500 kHz, 2 A: 6.74 uH (computed); at V_IN,MAX 12 V: 5.98 uH. The p. 1 table recommends 4.7 uH for 3.3 V (ripple 1.15 A = 57 % of 2 A at 18 V), so the table runs above the 40 % rule."
+  },
+  "isat_min": {
+   "expr": "I_SAT,MIN > I_OUT,MAX + V_OUT*(1 - V_OUT/V_IN,MAX)/(2*F_SW*L)",
+   "src": "ds",
+   "loc": "Output Inductor L p. 8",
+   "check": "2 A, 3.3 V, 18 V, 500 kHz, 4.7 uH: 2.57 A (computed); the top-FET limit (3 A min) can exceed this during overload."
+  },
+  "cin_rms": {
+   "expr": "I_CIN_RMS = I_OUT*sqrt(D*(1 - D))",
+   "src": "ds",
+   "loc": "Input Capacitor CIN p. 8",
+   "check": "I_OUT 2 A, D 0.275 (12 V to 3.3 V): 0.89 A (computed); maximum 1.0 A at D 0.5."
+  },
+  "duty_limits": {
+   "expr": "D_MIN = t_ON,MIN*f_SW; D_MAX = 1 - t_OFF,MIN*f_SW (standard relations applied to the EC typicals; not printed in the datasheet)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4 (tON,MIN 50 ns, tOFF,MIN 100 ns, fSW 500 kHz)",
+   "check": "D_MIN = 2.5 % (V_OUT,min 0.45 V at 18 V, below VREF, so no limit); D_MAX = 95 %: V_IN >= 5.26 V for 5 V out before IR drops (computed, typicals only).",
+   "method": "computed"
+  },
+  "output_current_limit": {
+   "expr": "I_OUT,limit ~= min(I_LIM,TOP - dI_L/2, I_LIM,BOT + dI_L/2), dI_L = V_OUT*(1 - V_OUT/V_IN)/(f_SW*L) (derived from the peak/valley description; not printed)",
+   "src": "ds",
+   "loc": "OCP and SCP Protection Method p. 9; Electrical Characteristics p. 4",
+   "check": "12 V to 3.3 V, 4.7 uH, 500 kHz: dI_L = 1.02 A; peak bound 3 - 0.51 = 2.49 A, valley bound 2 + 0.51 = 2.51 A at the minimum limits (computed); both exceed the 2 A rating.",
+   "method": "computed"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "Silergy publishes no SPICE/SIMPLIS model; the manufacturer product page is not public (\"Can not show this product info.\"). A converter model must use the EC typicals and the instant-PWM description only."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "Only a typical 500 kHz at IOUT 1 A is published; frequency variation with VIN, VOUT and load (adaptive on-time) is not specified."
+  },
+  {
+   "key": "current_limit_A.typ_max",
+   "reason": "Top and bottom FET limits have minimums only (3 A, 2 A); no typical, maximum or temperature data, so worst-case inductor saturation current cannot be bounded from the datasheet."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Switch RDS(ON) is a 25 C typical only; no curves and no maximum."
+  },
+  {
+   "key": "reference_V_over_temperature",
+   "reason": "VREF 591-609 mV is specified at TA 25 C only."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "tON,MIN 50 ns and tOFF,MIN 100 ns are typicals only."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internally compensated instant-PWM loop; no error-amplifier, ramp or on-time-generator parameters are published."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "Not specified."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "Only the UVLO threshold maximum 4.15 V and 0.3 V hysteresis are given; rising/falling are not distinguished."
+  }
+ ],
+ "notes": [
+  "Datasheet depth: AN_SY8120I Rev0.9 gives typical values only for RDS(ON), tON,MIN, tOFF,MIN, fSW, IQ and timings; only VREF, EN thresholds, shutdown current and FB current have min/max. A converter model needs worst-case RDS(ON) (assume a temperature coefficient from a similar process), frequency spread and current-limit maxima, none of which are printed.",
+  "Control: \"instant PWM\" is Silergy's fast-transient on-time style control at a pseudo-constant 500 kHz; internal compensation; a feed-forward capacitor across RH (47 pF in Figure 1) speeds transients. Light-load operation is not specified beyond the efficiency claim (Figure 2 stays above 78 % at 10 mA).",
+  "Current limits: top FET 3 A min is cycle by cycle (high side turns off, low side turns on); bottom FET 2 A min is a valley limit (LS held on until the current falls below it). When VOUT falls below 33 % of regulation (after 200 us) the part hiccups 1.4 ms on / 5.2 ms off.",
+  "Thermal: thetaJA 100 C/W is on Silergy's 2-layer 2 oz EVB. PD 1 W at TA 25 C equals (125 - 25)/100, i.e. it uses the 125 C operating TJ limit, not the 150 C absolute limit.",
+  "Cross-check (computed): at 12 V to 3.3 V and 1.817 A the Figure 2 curve reads 89.2 %, i.e. 0.73 W total loss; switch conduction with the 130/105 mohm typicals (D = 0.275) is 0.37 W, leaving 0.36 W for switching, gate drive, inductor and IQ (the test inductor is not stated).",
+  "Consistency: the divider example (RH 100 k, RL 22.1 k, 3.3 V) matches VREF 0.6 V within 0.5 %. The p. 1 inductor table (1.2 V: 1.5/3.3 uH; 3.3 V: 2.2/4.7 uH; 5 V: 3.3/6.8 uH; COUT 10 or 22 uF, starred 10 uF) gives more ripple than the 40 % rule of p. 8 at VIN 12-18 V.",
+  "SOT23-6 versus SY8113I TSOT23-6: same pinout and pad layout; the SY8120I body is 1.30 mm max high (SY8113I 1.0 mm)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C479076",
+   "library": "extended",
+   "count": 116296,
+   "url": "https://jlcpcb.com/partdetail/C479076",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false; erp description 2 A 4.2-18 V"
+  }
+ ]
+}

@@ -1,0 +1,1605 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC3115EDHD-1#TRPBF",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LTC3115-1: 2.7-40 V in, 2.7-40 V out synchronous four-switch buck-boost converter, four internal 150 mohm N-channel switches, 3 A typ average inductor current limit (about 2 A load at VIN >= 6-15 V), voltage-mode control with external Type III compensation, 100 kHz-2 MHz RT-set clock with PLL sync, Burst Mode, 1.000 V feedback; DFN-16 5 x 4 mm.",
+ "family": "LTC3115-1 (E/I grades -40..125 C, H/MP grades in TSSOP to 150 C); DHD16 DFN 5 x 4 mm and FE20 TSSOP. LTC3115-2 is a different datasheet and is not covered here.",
+ "variants": [
+  {
+   "mpn": "LTC3115EDHD-1#TRPBF",
+   "note": "DFN-16 (DHD) 5 x 4 mm with exposed pad, E grade, tape and reel; marking 31151"
+  },
+  {
+   "mpn": "LTC3115EDHD-1#PBF / LTC3115IDHD-1#PBF",
+   "note": "same die and package, tube; I grade guaranteed -40..125 C"
+  },
+  {
+   "mpn": "LTC3115EFE-1#TRPBF / LTC3115IFE-1#PBF",
+   "note": "TSSOP-20 (FE) with exposed pad 21: different pin numbers, theta_JA 38 C/W, TJMAX 150 C"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.ampnuts.ru/analog.com.datasheet/ltc3115-1/LTC3115-1.pdf",
+   "revision": "LTC3115-1 Rev. C, 42 pages, Analog Devices",
+   "retrieved": "2026-12-18",
+   "sha256": "0b6ceddba9a0e44d502694eecc74df152626b31e98de4ae606bbb0a0e9d5d1bd",
+   "note": "Mirror of the ADI datasheet (www.analog.com reset every HTTP/2 stream from this host on 2026-12-18). Rev. C printed on every page; a later ADI revision was not checked."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C684125",
+   "revision": "JLCPCB assembly parts search, keyword LTC3115, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "4085a15246d406fb80ee47dc51f1b205d36da13e5763de98625fb60dbbbedde2",
+   "note": "sha256 of the cached JSON response of the JLCPCB component search API for \"LTC3115\""
+  }
+ ],
+ "package": {
+  "name": "DHD16 (16-lead plastic DFN 5 x 4 mm, LTC DWG 05-08-1707 Rev A, variation of JEDEC MO-229 WJGD-2)",
+  "body_mm": [
+   4.0,
+   5.0,
+   0.75
+  ],
+  "pins": {
+   "1": "RUN",
+   "2": "SW2 (boost-side switch node)",
+   "3": "PVOUT",
+   "4": "GND",
+   "5": "GND",
+   "6": "VC (error amplifier output)",
+   "7": "FB",
+   "8": "RT",
+   "9": "VCC",
+   "10": "VIN",
+   "11": "PVCC",
+   "12": "BST2",
+   "13": "BST1",
+   "14": "PVIN",
+   "15": "SW1 (buck-side switch node)",
+   "16": "PWM/SYNC",
+   "17": "PGND (exposed pad, must be soldered)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.9,
+    -1.75,
+    0.7,
+    0.25
+   ],
+   [
+    2,
+    -1.9,
+    -1.25,
+    0.7,
+    0.25
+   ],
+   [
+    3,
+    -1.9,
+    -0.75,
+    0.7,
+    0.25
+   ],
+   [
+    4,
+    -1.9,
+    -0.25,
+    0.7,
+    0.25
+   ],
+   [
+    5,
+    -1.9,
+    0.25,
+    0.7,
+    0.25
+   ],
+   [
+    6,
+    -1.9,
+    0.75,
+    0.7,
+    0.25
+   ],
+   [
+    7,
+    -1.9,
+    1.25,
+    0.7,
+    0.25
+   ],
+   [
+    8,
+    -1.9,
+    1.75,
+    0.7,
+    0.25
+   ],
+   [
+    9,
+    1.9,
+    1.75,
+    0.7,
+    0.25
+   ],
+   [
+    10,
+    1.9,
+    1.25,
+    0.7,
+    0.25
+   ],
+   [
+    11,
+    1.9,
+    0.75,
+    0.7,
+    0.25
+   ],
+   [
+    12,
+    1.9,
+    0.25,
+    0.7,
+    0.25
+   ],
+   [
+    13,
+    1.9,
+    -0.25,
+    0.7,
+    0.25
+   ],
+   [
+    14,
+    1.9,
+    -0.75,
+    0.7,
+    0.25
+   ],
+   [
+    15,
+    1.9,
+    -1.25,
+    0.7,
+    0.25
+   ],
+   [
+    16,
+    1.9,
+    -1.75,
+    0.7,
+    0.25
+   ],
+   [
+    17,
+    0.0,
+    0.0,
+    2.44,
+    4.34
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 DHD Package, Recommended Solder Pad Pitch and Dimensions: pads 0.70 x 0.25 at 0.50 pitch, 4.50 outer and 3.10 inner extent (row centres +/-1.90 derived as (4.50 - 0.70)/2), exposed pad 2.44 x 4.34. Drawing rotated so pins 1-8 run down the left side. body_mm = [4.00, 5.00, 0.75 +/-0.05]. Pins from p. 2 and p. 11."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 40,
+   "cond": "input operating voltage, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Input Operating Voltage"
+  },
+  "vout_V": {
+   "min": 2.7,
+   "max": 40,
+   "cond": "output operating voltage, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Output Operating Voltage"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45,
+   "cond": "VIN, PVIN, PVOUT",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.4,
+   "max": 2.7,
+   "cond": "VIN falling, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Input Undervoltage Lockout Threshold"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.6,
+   "max": 2.8,
+   "cond": "VIN rising, full temperature (2.725 max at 0..125 C)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Input Undervoltage Lockout Threshold"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 100,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "vcc_uvlo_falling_V": {
+   "typ": 2.4,
+   "max": 2.6,
+   "cond": "VCC falling, full temperature (hysteresis 200 mV typ)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 3,
+   "max": 10,
+   "cond": "VRUN = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Input Current in Shutdown"
+  },
+  "quiescent_uA": {
+   "typ": 50,
+   "cond": "Burst Mode, VFB 1.1 V (not switching), PWM/SYNC low, PVIN = VIN = 24 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Input Quiescent Current in Burst Mode Operation",
+   "note": "Front-page feature list says 30 uA no-load quiescent current in Burst Mode; the EC table value is used here."
+  },
+  "clock_kHz": {
+   "min": 900,
+   "typ": 1000,
+   "max": 1100,
+   "cond": "RT = 35.7k, PWM/SYNC high, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Oscillator Frequency"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 2000,
+   "cond": "oscillator operating frequency, PWM/SYNC high, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Oscillator Operating Frequency"
+  },
+  "sync_range_kHz": {
+   "min": 100,
+   "max": 2000,
+   "cond": "PWM/SYNC clock input; the PLL can only raise the RT-set frequency",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, PWM/SYNC Clock Input Frequency; p. 14 Oscillator and Phase-Locked Loop"
+  },
+  "pwm_sync_threshold_V": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "PWM/SYNC input logic threshold, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 9,
+   "cond": "internal, reference ramp (closed loop)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Soft-Start Duration; p. 15 Soft-Start"
+  },
+  "reference_V": {
+   "min": 0.977,
+   "typ": 1.0,
+   "max": 1.017,
+   "cond": "feedback voltage, full temperature (printed 977/1000/1017 mV)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Feedback Voltage"
+  },
+  "fb_line_regulation_pct": {
+   "typ": 0.1,
+   "cond": "VIN 2.7 V to 40 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "fb_bias_nA": {
+   "typ": 1,
+   "max": 50,
+   "cond": "FB pin input current",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "run_logic_threshold_V": {
+   "min": 0.3,
+   "typ": 0.8,
+   "max": 1.1,
+   "cond": "RUN enables the IC (logic threshold), full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "run_threshold_V": {
+   "min": 1.16,
+   "typ": 1.21,
+   "max": 1.26,
+   "cond": "RUN comparator, VRUN rising, full temperature (enables switching)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, RUN Pin Comparator Threshold"
+  },
+  "run_hysteresis_nA": {
+   "typ": 500,
+   "cond": "RUN pin hysteresis current",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "run_hysteresis_mV": {
+   "typ": 100,
+   "cond": "RUN pin hysteresis voltage",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.4,
+   "typ": 3.0,
+   "max": 3.7,
+   "cond": "inductor current limit, full temperature, measured not switching (Note 3: higher in operation due to comparator delay)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Inductor Current Limit; p. 14 Inductor Current Limits",
+   "type": "average",
+   "note": "Average inductor-current limit: current is injected into FB so the error amplifier lowers the average inductor current to about the threshold."
+  },
+  "current_limit_peak_switch_a_pct": {
+   "typ": 160,
+   "cond": "switch A turns off when its current exceeds approximately 160 % of the inductor current limit (hard-short protection)",
+   "src": "ds",
+   "loc": "p. 14 Inductor Current Limits",
+   "method": "text",
+   "type": "peak"
+  },
+  "current_limit_foldback_pct": {
+   "typ": 50,
+   "cond": "inductor current limit folds back to half its nominal value when VOUT < 1.85 V",
+   "src": "ds",
+   "loc": "p. 14 Inductor Current Limits",
+   "method": "text"
+  },
+  "foldback_vout_V": {
+   "typ": 1.85,
+   "cond": "VOUT below which the current limit is halved",
+   "src": "ds",
+   "loc": "p. 14 Inductor Current Limits",
+   "method": "text"
+  },
+  "reverse_current_limit_A": {
+   "typ": 1.5,
+   "cond": "current into PVOUT (Note 3); switch D turns off above it",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics; p. 15 Reverse Current Limit"
+  },
+  "burst_current_limit_A": {
+   "min": 0.65,
+   "typ": 1.0,
+   "max": 1.35,
+   "cond": "Burst Mode inductor current limit (Note 3), 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "duty_max_pct": {
+   "min": 90,
+   "typ": 95,
+   "cond": "percentage of period SW2 is low in boost mode, RT = 35.7k, full temperature (Note 5, open loop)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Maximum Duty Cycle"
+  },
+  "duty_min_pct": {
+   "max": 0,
+   "cond": "percentage of period SW1 is high in buck mode, RT = 35.7k, full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, Minimum Duty Cycle"
+  },
+  "off_time_min_ns": {
+   "typ": 100,
+   "cond": "SW1, SW2 minimum low time tLOW, RT = 35.7k (Note 5, open loop)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, SW1, SW2 Minimum Low Time",
+   "note": "tLOW is the time each switch pin spends low every cycle; it limits the buck duty to 1 - tLOW*f and enters the ripple and gain equations. Falls with VCC and frequency (curves tlow_vs_clock_*)."
+  },
+  "switch_mohm": {
+   "typ": 150,
+   "cond": "each N-channel switch: A (PVIN-SW1), B (SW1-PGND), C (SW2-PGND), D (PVOUT-SW2), 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, N-Channel Switch Resistance"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 10,
+   "cond": "PVIN = PVOUT = 40 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "vcc_V": {
+   "min": 4.33,
+   "typ": 4.45,
+   "max": 4.58,
+   "cond": "VCC regulation, IVCC = 1 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, VCC Regulation Voltage"
+  },
+  "vcc_force_V": {
+   "min": 4.58,
+   "max": 5.5,
+   "cond": "PVCC/VCC external forcing voltage (bootstrap from VOUT through a Schottky)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics; p. 21 Bootstrapping the VCC Regulator"
+  },
+  "vcc_load_regulation_pct": {
+   "typ": 1.2,
+   "cond": "IVCC 1 mA to 20 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "vcc_line_regulation_pct": {
+   "typ": 0.5,
+   "cond": "IVCC 1 mA, VIN 5 V to 40 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "vcc_current_limit_mA": {
+   "min": 50,
+   "typ": 110,
+   "cond": "VCC = 2.5 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "vcc_dropout_mV": {
+   "typ": 50,
+   "cond": "IVCC 5 mA, VIN 2.7 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "thermal shutdown, \"approximately\"",
+   "src": "ds",
+   "loc": "p. 17 overtemperature shutdown paragraph",
+   "method": "text"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10,
+   "cond": "restart after the die cools by approximately 10 C; soft start resets",
+   "src": "ds",
+   "loc": "p. 17 overtemperature shutdown paragraph",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "DHD16 package, E and I grades (-40..125 C operating junction)",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration and Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 43,
+   "cond": "DHD16, exposed pad soldered",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.3,
+   "cond": "DHD16",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "theta_ja_fe_K_W": {
+   "typ": 38,
+   "cond": "FE20 TSSOP (TJMAX 150 C, theta_JC 10 C/W)",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "buck_gain_V_V": {
+   "typ": 29.7,
+   "cond": "VC-to-VOUT gain in buck mode, GBUCK = 29.7*R/(R + RS) ~= 29.7 (29.5 dB)",
+   "src": "ds",
+   "loc": "p. 22 Buck Mode Small-Signal Model",
+   "method": "text"
+  },
+  "cvcc_min_uF": {
+   "min": 4.7,
+   "cond": "low-ESR ceramic on VCC/PVCC",
+   "src": "ds",
+   "loc": "p. 18 VCC Capacitor Selection",
+   "method": "text"
+  },
+  "rtop_min_kohm": {
+   "min": 1000,
+   "cond": "recommended RTOP (VOUT to FB): the divider Thevenin resistance sets the gain of the current-limit loop",
+   "src": "ds",
+   "loc": "p. 29 Output Voltage Programming",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_12V_500k_vin5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     58.5776
+    ],
+    [
+     0.02,
+     73.4338
+    ],
+    [
+     0.05,
+     86.2838
+    ],
+    [
+     0.1,
+     91.4627
+    ],
+    [
+     0.2,
+     92.8185
+    ],
+    [
+     0.5,
+     87.7901
+    ],
+    [
+     0.807,
+     78.3588
+    ]
+   ],
+   "cond": "PWM mode, VOUT 12 V, fSW 500 kHz, VIN 5 V (boost), 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 PWM Mode Efficiency, VOUT = 12V, fSW = 500kHz (31151 G02)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log axis calibrated on the printed grid lines"
+  },
+  "efficiency_12V_500k_vin12": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     43.5707
+    ],
+    [
+     0.05,
+     79.4407
+    ],
+    [
+     0.1,
+     88.6653
+    ],
+    [
+     0.2,
+     93.7728
+    ],
+    [
+     0.5,
+     95.967
+    ],
+    [
+     1.0,
+     95.2327
+    ],
+    [
+     1.5,
+     93.3825
+    ]
+   ],
+   "cond": "PWM mode, VOUT 12 V, fSW 500 kHz, VIN 12 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 PWM Mode Efficiency, VOUT = 12V, fSW = 500kHz (31151 G02)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log axis calibrated on the printed grid lines"
+  },
+  "efficiency_12V_500k_vin24": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.011,
+     30.0129
+    ],
+    [
+     0.05,
+     65.8576
+    ],
+    [
+     0.1,
+     79.0414
+    ],
+    [
+     0.2,
+     87.4945
+    ],
+    [
+     0.5,
+     93.3535
+    ],
+    [
+     1.0,
+     94.0293
+    ],
+    [
+     1.5,
+     93.0944
+    ]
+   ],
+   "cond": "PWM mode, VOUT 12 V, fSW 500 kHz, VIN 24 V (buck), 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 PWM Mode Efficiency, VOUT = 12V, fSW = 500kHz (31151 G02)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log axis calibrated on the printed grid lines"
+  },
+  "efficiency_12V_500k_vin36": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0177,
+     30.1124
+    ],
+    [
+     0.05,
+     54.6914
+    ],
+    [
+     0.1,
+     70.4212
+    ],
+    [
+     0.2,
+     82.0359
+    ],
+    [
+     0.5,
+     90.2018
+    ],
+    [
+     1.0,
+     92.4101
+    ],
+    [
+     1.5,
+     91.6915
+    ]
+   ],
+   "cond": "PWM mode, VOUT 12 V, fSW 500 kHz, VIN 36 V (buck), 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 PWM Mode Efficiency, VOUT = 12V, fSW = 500kHz (31151 G02)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log axis calibrated on the printed grid lines"
+  },
+  "efficiency_vs_clock_bootstrapped": {
+   "x": "clock_kHz",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     99.9265,
+     92.3026
+    ],
+    [
+     250.0,
+     93.025
+    ],
+    [
+     500.0,
+     91.3366
+    ],
+    [
+     750.0,
+     89.3245
+    ],
+    [
+     1000.0,
+     87.2648
+    ],
+    [
+     1250.0,
+     85.2027
+    ],
+    [
+     1500.0,
+     83.0908
+    ],
+    [
+     1750.0,
+     81.0132
+    ],
+    [
+     1998.3403,
+     78.9847
+    ]
+   ],
+   "cond": "PWM mode, L 47 uH, VIN 24 V, VOUT 5 V, ILOAD 0.5 A, VCC bootstrapped from VOUT",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency vs Switching Frequency (31151 G14)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vs_clock_non_bootstrapped": {
+   "x": "clock_kHz",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     99.9265,
+     91.201
+    ],
+    [
+     250.0,
+     90.8333
+    ],
+    [
+     500.0,
+     87.8096
+    ],
+    [
+     750.0,
+     84.4135
+    ],
+    [
+     1000.0,
+     81.019
+    ],
+    [
+     1250.0,
+     78.1073
+    ],
+    [
+     1500.0,
+     75.2804
+    ],
+    [
+     1750.0,
+     72.5938
+    ],
+    [
+     1998.3403,
+     70.0749
+    ]
+   ],
+   "cond": "same, VCC from the internal regulator",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Efficiency vs Switching Frequency (31151 G14)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "vcc_current_vs_clock_36V_24V": {
+   "x": "clock_kHz",
+   "y": "vcc_current_mA",
+   "points": [
+    [
+     100.1824,
+     1.9514
+    ],
+    [
+     250.0,
+     4.2042
+    ],
+    [
+     500.0,
+     8.0031
+    ],
+    [
+     750.0,
+     11.687
+    ],
+    [
+     1000.0,
+     15.5595
+    ],
+    [
+     1250.0,
+     19.2483
+    ],
+    [
+     1500.0,
+     22.9289
+    ],
+    [
+     1750.0,
+     26.6737
+    ],
+    [
+     1998.46,
+     30.4643
+    ]
+   ],
+   "cond": "combined VCC/PVCC supply current, VIN 36 V, VOUT 24 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Combined VCC/PVCC Supply Current vs Switching Frequency (31151 G15)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "p. 21 text: about 18 mA at 1.2 MHz, 36 V in, 24 V out; this curve gives 18.5 mA there."
+  },
+  "vcc_current_vs_clock_12V_5V": {
+   "x": "clock_kHz",
+   "y": "vcc_current_mA",
+   "points": [
+    [
+     100.1824,
+     1.883
+    ],
+    [
+     250.0,
+     3.8301
+    ],
+    [
+     500.0,
+     6.9846
+    ],
+    [
+     750.0,
+     10.1203
+    ],
+    [
+     1000.0,
+     13.388
+    ],
+    [
+     1250.0,
+     16.2513
+    ],
+    [
+     1500.0,
+     19.4465
+    ],
+    [
+     1750.0,
+     22.4656
+    ],
+    [
+     1998.46,
+     25.8362
+    ]
+   ],
+   "cond": "combined VCC/PVCC supply current, VIN 12 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Combined VCC/PVCC Supply Current vs Switching Frequency (31151 G15)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_rt": {
+   "x": "rt_kohm",
+   "y": "clock_kHz",
+   "points": [
+    [
+     16.6138,
+     2008.3988
+    ],
+    [
+     25.0,
+     1367.7429
+    ],
+    [
+     35.7,
+     970.7158
+    ],
+    [
+     50.0,
+     706.3663
+    ],
+    [
+     71.4,
+     497.2913
+    ],
+    [
+     100.0,
+     358.0745
+    ],
+    [
+     200.0,
+     181.3713
+    ],
+    [
+     300.0,
+     121.5106
+    ],
+    [
+     364.3384,
+     99.8718
+    ]
+   ],
+   "cond": "25 C, PWM mode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Oscillator Frequency vs RT",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log axis calibrated on the printed grid lines (log-log)"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_change_pct",
+   "points": [
+    [
+     -37.9241,
+     -0.2839
+    ],
+    [
+     -25.0,
+     -0.2123
+    ],
+    [
+     0.0,
+     -0.0688
+    ],
+    [
+     25.0,
+     -0.0023
+    ],
+    [
+     50.0,
+     -0.114
+    ],
+    [
+     75.0,
+     -0.34
+    ],
+    [
+     100.0,
+     -0.5864
+    ],
+    [
+     125.0,
+     -0.8552
+    ],
+    [
+     149.8424,
+     -1.1677
+    ]
+   ],
+   "cond": "fSW 1 MHz, change from 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Oscillator Frequency vs Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 4 %)"
+  },
+  "switch_resistance_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_mohm",
+   "points": [
+    [
+     -39.8586,
+     107.3274
+    ],
+    [
+     -25.0,
+     115.7872
+    ],
+    [
+     0.0,
+     130.9509
+    ],
+    [
+     25.0,
+     147.8235
+    ],
+    [
+     50.0,
+     165.0011
+    ],
+    [
+     75.0,
+     184.8613
+    ],
+    [
+     100.0,
+     206.2849
+    ],
+    [
+     125.0,
+     229.6264
+    ],
+    [
+     150.1054,
+     253.8073
+    ]
+   ],
+   "cond": "power switch (A-D) resistance",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Power Switch Resistance vs Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "max_load_vs_vin_vout24": {
+   "x": "input_voltage_V",
+   "y": "load_current_A",
+   "points": [
+    [
+     5.016,
+     0.3503
+    ],
+    [
+     6.0,
+     0.433
+    ],
+    [
+     8.0,
+     0.5823
+    ],
+    [
+     10.0,
+     0.7293
+    ],
+    [
+     12.0,
+     0.8727
+    ],
+    [
+     15.0,
+     1.142
+    ],
+    [
+     20.0,
+     1.6427
+    ],
+    [
+     24.0,
+     2.0971
+    ],
+    [
+     30.0,
+     2.1031
+    ],
+    [
+     36.0,
+     2.0432
+    ]
+   ],
+   "cond": "PWM mode, L 22 uH, fSW 500 kHz, VOUT 24 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Maximum Load Current vs VIN, PWM Mode (L = 22uH, fSW = 500kHz)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log axis calibrated on the printed grid lines"
+  },
+  "max_load_vs_vin_vout12": {
+   "x": "input_voltage_V",
+   "y": "load_current_A",
+   "points": [
+    [
+     2.7111,
+     0.2502
+    ],
+    [
+     4.0,
+     0.5408
+    ],
+    [
+     5.0,
+     0.7191
+    ],
+    [
+     6.0,
+     0.888
+    ],
+    [
+     8.0,
+     1.2309
+    ],
+    [
+     10.0,
+     1.637
+    ],
+    [
+     12.0,
+     2.0406
+    ],
+    [
+     15.0,
+     2.2508
+    ],
+    [
+     20.0,
+     2.1354
+    ],
+    [
+     24.0,
+     2.0658
+    ],
+    [
+     30.0,
+     2.0274
+    ],
+    [
+     36.0,
+     1.9999
+    ]
+   ],
+   "cond": "PWM mode, L 22 uH, fSW 500 kHz, VOUT 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Maximum Load Current vs VIN, PWM Mode (L = 22uH, fSW = 500kHz)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log axis calibrated on the printed grid lines"
+  },
+  "max_load_vs_vin_vout5": {
+   "x": "input_voltage_V",
+   "y": "load_current_A",
+   "points": [
+    [
+     2.7111,
+     0.6707
+    ],
+    [
+     4.0,
+     1.2554
+    ],
+    [
+     5.0,
+     1.7944
+    ],
+    [
+     6.0,
+     2.0474
+    ],
+    [
+     8.0,
+     2.2137
+    ],
+    [
+     10.0,
+     2.2033
+    ],
+    [
+     12.0,
+     2.1833
+    ],
+    [
+     15.0,
+     2.1537
+    ],
+    [
+     20.0,
+     2.1237
+    ],
+    [
+     24.0,
+     2.1061
+    ],
+    [
+     30.0,
+     2.1029
+    ],
+    [
+     36.0,
+     2.1029
+    ]
+   ],
+   "cond": "PWM mode, L 22 uH, fSW 500 kHz, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Maximum Load Current vs VIN, PWM Mode (L = 22uH, fSW = 500kHz)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale; log axis calibrated on the printed grid lines"
+  },
+  "tlow_vs_clock_vcc2v7": {
+   "x": "clock_kHz",
+   "y": "off_time_min_ns",
+   "points": [
+    [
+     103.1605,
+     180.3001
+    ],
+    [
+     250.0,
+     163.9585
+    ],
+    [
+     500.0,
+     146.978
+    ],
+    [
+     750.0,
+     133.8732
+    ],
+    [
+     1000.0,
+     121.0279
+    ],
+    [
+     1250.0,
+     110.77
+    ],
+    [
+     1500.0,
+     102.7643
+    ],
+    [
+     1750.0,
+     97.7793
+    ],
+    [
+     1997.9877,
+     93.8076
+    ]
+   ],
+   "cond": "SW1, SW2 minimum low time, VCC 2.7 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 SW1, SW2 Minimum Low Time vs Switching Frequency (31151 G37)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "tlow_vs_clock_vcc4v4": {
+   "x": "clock_kHz",
+   "y": "off_time_min_ns",
+   "points": [
+    [
+     103.1605,
+     153.7275
+    ],
+    [
+     250.0,
+     134.1415
+    ],
+    [
+     500.0,
+     115.589
+    ],
+    [
+     750.0,
+     102.7366
+    ],
+    [
+     1000.0,
+     93.5563
+    ],
+    [
+     1250.0,
+     86.837
+    ],
+    [
+     1500.0,
+     81.0694
+    ],
+    [
+     1750.0,
+     76.7062
+    ],
+    [
+     1997.9877,
+     72.9276
+    ]
+   ],
+   "cond": "SW1, SW2 minimum low time, VCC 4.4 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 SW1, SW2 Minimum Low Time vs Switching Frequency (31151 G37)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "tlow_vs_temperature": {
+   "x": "temperature_C",
+   "y": "off_time_min_ns",
+   "points": [
+    [
+     -34.7351,
+     91.0654
+    ],
+    [
+     -25.0,
+     92.1776
+    ],
+    [
+     0.0,
+     94.374
+    ],
+    [
+     25.0,
+     96.5194
+    ],
+    [
+     50.0,
+     98.7063
+    ],
+    [
+     75.0,
+     100.6106
+    ],
+    [
+     100.0,
+     102.7326
+    ],
+    [
+     125.0,
+     105.0876
+    ],
+    [
+     149.7974,
+     107.4575
+    ]
+   ],
+   "cond": "SW1, SW2 minimum low time, fSW 1 MHz, no load",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 SW1, SW2 Minimum Low Time vs Temperature (31151 G35)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "current_limit_vs_temperature_swa": {
+   "x": "temperature_C",
+   "y": "current_limit_change_pct",
+   "points": [
+    [
+     -39.8414,
+     -1.2872
+    ],
+    [
+     -25.0,
+     -0.8852
+    ],
+    [
+     0.0,
+     -0.2781
+    ],
+    [
+     25.0,
+     -0.0098
+    ],
+    [
+     50.0,
+     0.1405
+    ],
+    [
+     75.0,
+     0.2547
+    ],
+    [
+     100.0,
+     0.3678
+    ],
+    [
+     125.0,
+     0.473
+    ],
+    [
+     149.9052,
+     0.631
+    ]
+   ],
+   "cond": "SWA current limit (switch-A peak limit), change from 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Inductor Current Limit Thresholds vs Temperature (31151 G34)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 10 %)"
+  },
+  "current_limit_vs_temperature_swb": {
+   "x": "temperature_C",
+   "y": "current_limit_change_pct",
+   "points": [
+    [
+     -39.8414,
+     2.9949
+    ],
+    [
+     -25.0,
+     2.1764
+    ],
+    [
+     0.0,
+     0.932
+    ],
+    [
+     25.0,
+     0.0057
+    ],
+    [
+     50.0,
+     -0.744
+    ],
+    [
+     75.0,
+     -1.4142
+    ],
+    [
+     100.0,
+     -1.8521
+    ],
+    [
+     125.0,
+     -2.0998
+    ],
+    [
+     149.9052,
+     -2.1786
+    ]
+   ],
+   "cond": "SWB current limit, change from 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Inductor Current Limit Thresholds vs Temperature (31151 G34)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 10 %)"
+  },
+  "duty_max_vs_clock": {
+   "x": "clock_kHz",
+   "y": "duty_max_pct",
+   "points": [
+    [
+     100.8103,
+     90.5967
+    ],
+    [
+     250.0,
+     91.003
+    ],
+    [
+     500.0,
+     91.6673
+    ],
+    [
+     750.0,
+     92.1959
+    ],
+    [
+     1000.0,
+     92.5583
+    ],
+    [
+     1250.0,
+     92.7557
+    ],
+    [
+     1500.0,
+     92.8551
+    ],
+    [
+     1750.0,
+     92.9913
+    ],
+    [
+     1997.844,
+     93.1536
+    ]
+   ],
+   "cond": "SW2 maximum duty cycle (boost)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 SW2 Maximum Duty Cycle vs Switching Frequency (31151 G38)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 5 %)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 35.7 MHz/(RT/kohm), i.e. RT[kohm] = 35.7/f[MHz]; RT from the RT pin to GND, 100 kHz to 2 MHz",
+   "src": "ds",
+   "loc": "p. 29 Switching Frequency Selection",
+   "check": "RT 35.7k gives 1.000 MHz (EC 0.90-1.10 MHz at RT 35.7k); front-page RT 47.5k gives 751.6 kHz; the digitized Oscillator Frequency vs RT curve gives 971 kHz at 35.7k (-2.9 %) and 497 kHz at 71.4k (-0.6 %)."
+  },
+  "output_setting": {
+   "expr": "VOUT = 1.000 V*(1 + RTOP/RBOT); RTOP (VOUT to FB) 1 Mohm or larger",
+   "src": "ds",
+   "loc": "p. 29 Output Voltage Programming",
+   "check": "Front-page circuit: RTOP 1M, RBOT 249k gives 1.000*(1 + 1000/249) = 5.016 V (5 V output)."
+  },
+  "uvlo_setting": {
+   "expr": "VTH(RISING) = 1.21 V*(R1 + R2)/R2; VHYST = R1*0.5 uA + 0.1 V*(R1 + R2)/R2 (R1 VIN to RUN, R2 RUN to GND)",
+   "src": "ds",
+   "loc": "p. 21 Programming Custom Input UVLO Thresholds",
+   "check": "Arithmetic example (values chosen here): R1 1M, R2 100k gives VTH(RISING) 13.31 V and VHYST 0.5 + 1.1 = 1.6 V."
+  },
+  "inductor_ripple": {
+   "expr": "dIL(P-P)(BUCK) = (VOUT/L)*((VIN - VOUT)/VIN)*(1/f - tLOW); dIL(P-P)(BOOST) = (VIN/L)*((VOUT - VIN)/VOUT)*(1/f - tLOW)",
+   "src": "ds",
+   "loc": "p. 18 Inductor Selection (ripple formulas)",
+   "check": "p. 26 design example (f 0.75 MHz, tLOW 0.1 us, L 8.2 uH, VOUT 5 V, VIN max 30 V): buck ripple = (5/8.2u)*(25/30)*(1.333u - 0.1u) = 0.627 A; datasheet: worst case approximately 600 mA."
+  },
+  "buck_small_signal": {
+   "expr": "VO/VC(buck) = GBUCK*(1 + s/(2 pi fZ))/(1 + s/(2 pi fO Q) + (s/(2 pi fO))^2); GBUCK = GDIVIDER*GPWM*GPOWER = 29.7*R/(R + RS) ~= 29.7; GDIVIDER = 19.8 V/VIN; fZ = 1/(2 pi RC CO); fO ~= 1/(2 pi sqrt(L CO)); RS ~= 2*Rswitch + DCR",
+   "src": "ds",
+   "loc": "p. 22-23 Buck Mode Small-Signal Model",
+   "check": "19.8 V*3/(2 V) = 29.7 and 20*log10(29.7) = 29.46 dB (datasheet 29.5 dB). Design example L 8.2 uH, CO 20 uF: fO = 1/(2 pi sqrt(164e-12)) = 12.4 kHz."
+  },
+  "boost_small_signal": {
+   "expr": "VO/VC(boost) = GBOOST*(1 + s/(2 pi fZ))*(1 - s/(2 pi fRHPZ))/(1 + s/(2 pi fO Q) + (s/(2 pi fO))^2); GBOOST ~= 29.7*VOUT^2/VIN^2; fRHPZ = R*(1 - tLOW*f)^2*VIN^2/(2 pi L VOUT^2); fO ~= (VIN/VOUT)/(2 pi sqrt(L CO))",
+   "src": "ds",
+   "loc": "p. 23 Boost Mode Small-Signal Model",
+   "check": "Design example at VIN 3.5 V, 5 V/500 mA (R 10 ohm), L 8.2 uH, f 0.75 MHz, tLOW 0.1 us: fRHPZ = 10*0.925^2*3.5^2/(2 pi 8.2u*25) = 81.4 kHz; datasheet p. 26: 81 kHz."
+  },
+  "type3_compensation": {
+   "expr": "fZ = fC/7, fP = 7*fC (pole/zero ratio 50); phi_MAX = 4*atan(sqrt(fP/fZ)) - 270 deg; CFB = 50/(2 pi fC RTOP 10^(GCENTER/20)); CFF = 1/(2 pi RTOP fZ); RFF = 1/(2 pi CFF fP); RFB = 1/(2 pi CFB fZ); CPOLE = 1/(2 pi RFB fP)",
+   "src": "ds",
+   "loc": "p. 26-28 Compensation design example",
+   "check": "fC 24 kHz, RTOP 1M, GCENTER -19.1 dB: fZ 3.43 kHz, fP 168 kHz, CFB = 50/(2 pi 24k 1M 0.1109) = 2.99 nF (datasheet ~3.0 nF), CFF = 46.4 pF (47 pF used), RFF = 1/(2 pi 47p 168k) = 20.2 kohm (~20.0 kohm), RFB = 1/(2 pi 3.0n 3.43k) = 15.5 kohm (~15.4 kohm), CPOLE = 1/(2 pi 15.4k 168k) = 61.5 pF (~62 pF); phi_MAX = 4*atan(7.07) - 270 = 57.8 deg (Bode plot 57.7 deg)."
+  },
+  "vcc_regulator_dissipation": {
+   "expr": "P(VCC) = I(VCC+PVCC)*(VIN - VCC); dT = P*theta_JA; TJ = TA + PD*theta_JA",
+   "src": "ds",
+   "loc": "p. 21 Bootstrapping the VCC Regulator; p. 4 Note 1",
+   "check": "1.2 MHz, VIN 36 V, VOUT 24 V, 18 mA: 18 mA*(36 - 4.45) = 0.568 W (datasheet 568 mW); 0.568*43 = 24.4 K rise in the DFN (datasheet approximately 24 C)."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.analog.com/en/products/ltc3115-1.html",
+   "note": "LTspice macromodel LTC3115-1 in the LTspice component library; Linear Technology models are encrypted and run only in LTspice, so no element values were extracted. analog.com unreachable from this host on 2026-12-18. The datasheet design example (p. 26-28) uses LTspice small-signal model equations."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "No minimum on-time is published: the buck-mode minimum duty cycle is 0 % (p. 4); the timing limit given is the SW1/SW2 minimum low time tLOW (off_time_min_ns)."
+  },
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "Voltage-mode control with a high-gain op-amp error amplifier and external Type III network; no gm is applicable or published."
+  },
+  {
+   "key": "slope_compensation_A_us",
+   "reason": "Voltage-mode control; no current-mode slope compensation."
+  },
+  {
+   "key": "current_sense_gain_A_V",
+   "reason": "Not applicable (voltage mode); the PWM gain is 3/(2 V) per p. 22, recorded inside buck_small_signal."
+  },
+  {
+   "key": "package_fe20_lands",
+   "reason": "Only the DHD16 lands are recorded; the FE20 variants use a different land pattern (p. 40)."
+  },
+  {
+   "key": "spice_model_parameters",
+   "reason": "LTspice model encrypted; analog.com unreachable."
+  }
+ ],
+ "notes": [
+  "Four-switch buck-boost with all four N-channel switches internal (150 mohm each, about 148 mohm at 25 C and 254 mohm at 150 C from the curve); needs BST1/BST2 capacitors (0.1 uF front page).",
+  "Current limit is an average inductor-current limit (2.4/3.0/3.7 A) acting through the error amplifier, backed by a switch-A peak limit at about 160 % and halved when VOUT < 1.85 V. Maximum load is about 2 A at VIN >= 6 V for 5 V out and VIN >= 12-15 V for 12 V out; it falls in boost mode (Fig. p. 6) and above 750 kHz.",
+  "Voltage-mode control: the VIN divider cancels the input-voltage dependence of the buck gain; boost gain rises as (VOUT/VIN)^2 and the RHP zero sets the bandwidth at the lowest VIN and highest load.",
+  "At high VIN and frequency the VCC linear regulator dissipates significantly (568 mW at 36 V in, 1.2 MHz); bootstrapping PVCC/VCC from a 5 V output through a Schottky raises efficiency (Fig. G14: 87.3 % vs 81.0 % at 1 MHz).",
+  "Digitized typicals agree with the EC table: switch resistance 147.8 mohm at 25 C (EC 150), tLOW 96.5 ns at 1 MHz (EC 100 ns at RT 35.7k)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C684125",
+   "library": "extended",
+   "count": 670,
+   "url": "https://jlcpcb.com/partdetail/C684125",
+   "retrieved": "2026-12-18",
+   "note": "record mpn LTC3115EDHD-1#TRPBF, DFN-16-EP(4x5)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C580688",
+   "library": "extended",
+   "count": 10,
+   "url": "https://jlcpcb.com/partdetail/C580688",
+   "retrieved": "2026-12-18",
+   "note": "variant LTC3115EDHD-1#PBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C42414171",
+   "library": "extended",
+   "count": 1,
+   "url": "https://jlcpcb.com/partdetail/C42414171",
+   "retrieved": "2026-12-18",
+   "note": "variant LTC3115IDHD-1#PBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C580691",
+   "library": "extended",
+   "count": 39,
+   "url": "https://jlcpcb.com/partdetail/C580691",
+   "retrieved": "2026-12-18",
+   "note": "variant LTC3115IFE-1#PBF (TSSOP-20, different pinout)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C684138",
+   "library": "extended",
+   "count": 12,
+   "url": "https://jlcpcb.com/partdetail/C684138",
+   "retrieved": "2026-12-18",
+   "note": "variant LTC3115IFE-1#TRPBF (TSSOP-20)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C684128",
+   "library": "extended",
+   "count": 4,
+   "url": "https://jlcpcb.com/partdetail/C684128",
+   "retrieved": "2026-12-18",
+   "note": "variant LTC3115EFE-1#TRPBF (TSSOP-20)"
+  }
+ ]
+}

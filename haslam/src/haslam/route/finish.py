@@ -391,6 +391,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                                        reverted_entries=sum(1 for e in st if e.id not in kept))
         rep.update(drc_in=g["drc_in"], drc_out=g["drc_out"], drc_in_reused=g["drc_in_reused"], drc_runs=g["drc_runs"],
                    noise=g["noise"], capped=g.get("capped"), recovery=g.get("recovery"), worse_full=g.get("worse_full"), gate_rounds=g["rounds"],
+                   duplicate_rejections=g.get("duplicate_rejections", 0),
                    entries=len(jr.entries), kept=len(kept), gate_time_limited=bool(g.get("time_limited")))
         if (deadline is not None and left() < 0) or g.get("time_limited"):
             cacheable = False
@@ -432,7 +433,8 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                     st = [e for e in jr2.entries if e.stage == part]
                     rep["stages"][part].update(replan_entries=len(st),
                                                replan_kept=sum(1 for e in st if e.id in kept2))
-                r2.update(kept=len(kept2), drc_runs=g2["drc_runs"], gate_rounds=g2["rounds"])
+                r2.update(kept=len(kept2), drc_runs=g2["drc_runs"], gate_rounds=g2["rounds"],
+                          duplicate_rejections=g2.get("duplicate_rejections", 0))
                 rep.update(drc_out=g2["drc_out"], drc_runs=rep["drc_runs"] + g2["drc_runs"],
                            kept=rep["kept"] + len(kept2), entries=rep["entries"] + len(jr2.entries))
                 rep["journal"] += [dict(id=e.id, stage=e.stage, net=e.net, deps=sorted(e.deps), kept=e.id in kept2,

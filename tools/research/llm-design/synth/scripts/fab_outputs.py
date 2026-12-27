@@ -384,7 +384,7 @@ def main(argv=None):
               f"pad copper" + (f" ({', '.join(w['ref'] for w in ts['warnings'][:12])})" if ts["warnings"] else ""))
     drc = out / "drc.json"
     # --severity-all: the silk warnings are counted below, and unconnected items a project made warnings still listed
-    tool(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-all", "-o", str(drc), str(pcb)])
+    tool(["kicad-cli", "pcb", "drc", "--all-track-errors", "--format", "json", "--severity-all", "-o", str(drc), str(pcb)])
     d = json.loads(drc.read_text())
     errs = [v for v in d.get("violations") or [] if v.get("severity") == "error"]
     opens = d.get("unconnected_items") or []

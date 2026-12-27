@@ -11,6 +11,10 @@ import json
 import re
 from pathlib import Path
 
+# Keep the mode in receipts. Legacy counts may contain just one conflict
+# for a track that violates clearance to several other tracks.
+TRACK_CHECK = "all-track-errors/1"
+
 # Violation types that depend on the local library setup, not on the board (haslambench.tools
 # ENV_DEPENDENT_CHECKS).
 ENV_DEPENDENT = ("lib_footprint_issues", "lib_footprint_mismatch")

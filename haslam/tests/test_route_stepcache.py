@@ -329,10 +329,20 @@ def test_drc_run_through_the_cache(cache, tmp_path, monkeypatch):
     drc.kicad_cli.cache_clear()
     src = tmp_path / "src.kicad_pcb"
     src.write_text("(kicad_pcb)")
+    # Seed the old one-error-per-track entry. Including --all-track-errors
+    # in the normalized argv must miss it, without dropping unrelated steps.
+    run = stepcache.run
+    def legacy(step, argv, **kw):
+        assert argv.count("--all-track-errors") == 1
+        return run(step, [a for a in argv if a != "--all-track-errors"], **kw)
+    with monkeypatch.context() as old:
+        old.setattr(stepcache, "run", legacy)
+        b = drc.stage_board(src, src, tmp_path / "old")
+        drc.run(b, b.parent / "drc.json", timeout=60)
     reps = []
     for n in ("a", "b"):    # two staged copies of one board: one DRC
         b = drc.stage_board(src, src, tmp_path / n)
         reps.append(drc.run(b, tmp_path / n / "drc.json", timeout=60))
     drc.kicad_cli.cache_clear()
     assert reps[0] == reps[1] and drc.summary(reps[1])["errors"] == 1
-    assert (cli.with_name("runs")).read_text() == "1"
+    assert (cli.with_name("runs")).read_text() == "2"

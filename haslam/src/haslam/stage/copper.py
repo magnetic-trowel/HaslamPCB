@@ -100,8 +100,8 @@ def region_of(board, info, margin):
 
 
 def _track_geom(t):
-    from shapely.geometry import LineString
-    return LineString([t.start, t.end]).buffer(t.width / 2, cap_style=1)
+    from haslam.board.geom import track_line
+    return track_line(t).buffer(t.width / 2, cap_style=1)
 
 
 def net_clearance(board, net, local=0.0):
@@ -1291,7 +1291,7 @@ class ViaCheck:
     `extra` geometries (other nets' copper the synthesis adds) and `banned` areas (spots KiCad rejected) do."""
 
     def __init__(self, board, net, size, drill, clearance, removed=(), extra=(), banned=(), pads_block=None):
-        from shapely.geometry import LineString, Point
+        from shapely.geometry import Point
         from shapely.ops import unary_union
         from shapely.prepared import prep
         from haslam.route.critical_recheck import pad_poly
@@ -1305,7 +1305,7 @@ class ViaCheck:
         cu, holes = [], []
         for t in board.tracks:
             if t.net != net and t.uuid not in removed:
-                cu.append(LineString([t.start, t.end]).buffer(t.width / 2))
+                cu.append(_track_geom(t))
         for v in board.vias:
             if v.uuid in removed:
                 continue

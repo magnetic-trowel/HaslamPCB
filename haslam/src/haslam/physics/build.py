@@ -1056,6 +1056,53 @@ def _node_of(ctx, nets, w=0.2, max_pads=24):
     return NodeShape(ts, areas, w=w) if ts else None
 
 
+def _feedback_returns(ctx, s):
+    """Closed series RC paths from a feedback tap back to another pin of the same IC.
+
+    The divider loop does not include compensation passives. Trace unbranched
+    paths only, excluding power nets and the divider's sensed output. Each
+    terminal is a physical pad so rotations affect the induced voltage.
+    """
+    if s.get("class") != "feedback" or not s.get("divider"):
+        return
+    ic = ctx.part(s.get("ic"))
+    if ic is None:
+        return
+    bv = ctx.bv
+    blocked = ctx.gnd | {s["divider"].get("sense_net")}
+    for net in s.get("nets", ()):
+        starts = [(i, k) for i, k in bv.nets.get(net, ()) if i == ic
+                  and bv.parts[i].pad_num[k] == str(s.get("fb_pin"))]
+        if len(starts) != 1:
+            continue
+        for i, k in bv.nets[net]:
+            path = list(starts)
+            seen = {ic}
+            kinds = set()
+            while i not in seen:
+                part = bv.parts[i]
+                kind = ctx.parts.get(part.uuid, {}).get("kind")
+                if kind not in ("capacitor", "resistor") or len(part.pad_net) != 2:
+                    break
+                kinds.add(kind)
+                seen.add(i)
+                path.extend(((i, k), (i, 1-k)))
+                far = part.pad_net[1-k]
+                if not far or far == net or far in blocked or ctx.nets.get(far, {}).get("role") not in ("signal", "analog"):
+                    break
+                pins = bv.nets.get(far, ())
+                if len(pins) != 2:
+                    break
+                other = [(j, p) for j, p in pins if j != i]
+                if len(other) != 1:
+                    break
+                i, k = other[0]
+                if i == ic and "capacitor" in kinds:
+                    path.append((i, k))
+                    yield [Term(j, bv.parts[j].pad_lx[p], bv.parts[j].pad_ly[p], .3,
+                                bv.parts[j].pad_net[p]) for j, p in path]
+
+
 def _victim(ctx, s, aggs, Struct):
     if not aggs:
         return None
@@ -1098,6 +1145,7 @@ def _victim(ctx, s, aggs, Struct):
     comps, labels, pins = [], [], []
     gp = bool(ctx.gnd)
     vparts = set((loop.parts if loop else ()) + (node.parts if node else ()))
+    returns = [LoopShape(path, closed=True) for path in _feedback_returns(ctx, s)] if ctx.t.knobs.feedback_returns else []
     for (st, aloop, anode, ex), r in zip(aggs, rx):
         own = set(st.comps[0].parts) if st.comps else set(getattr(st, 'comps_parts', ()))
         if own & vparts and st.kind == 'commutation' and s.get('class') != 'feedback':
@@ -1106,10 +1154,21 @@ def _victim(ctx, s, aggs, Struct):
         comps[-1].kern = ctx.t.kern
         labels.append(st.id)
         pins.append(r and {'pin': r.pin, 'kind': r.kind, 'f_rx_Hz': r.f_rx_Hz, 'c_net_pF': round(r.c_net_pF, 3)})
+        if aloop is not None:
+            for idx, branch in enumerate(returns):
+                # Conservative placement proxy. Count the original capacitive
+                # pickup once, and only mutual inductance on each extra loop.
+                comps.append(CouplingComp(bv, aloop, None, branch, None, ex['didt'], ex['V'], ex['t_sw'], zv, gp, rx=r))
+                comps[-1].kern = ctx.t.kern
+                pins.append(pins[-1])
+                labels.append(f"{st.id}/feedback-return-{idx}")
     if not comps:
         return None
+    info = dict(cls=cls, z_victim=zv, receivers=pins)
+    if returns:
+        info["feedback_returns"] = len(returns)
     return Struct(id=s.get('id') or f'victim:{cls}', kind='coupling', conf=ctx.conf(s), alloc=alloc, comps=comps,
-                  reduce='sum', labels=labels, info=dict(cls=cls, z_victim=zv, receivers=pins))
+                  reduce='sum', labels=labels, info=info)
 
 
 # ----------------------------------------------------------------------------- (f)
