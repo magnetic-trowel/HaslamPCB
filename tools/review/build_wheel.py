@@ -20,7 +20,7 @@ MODULES = {
     "em": "kernels mesh near skin",
     "physics": "copper_sheet incremental kernels loop_kernel",
     "place": "legalize problem state",
-    "review": "__main__ actions checks dc edits fills frontier loops loss neutral placement probe returns session suggest summary",
+    "review": "__main__ actions archive checks copper dc edits fills frontier intent loops loss neutral placement portfolio probe returns session suggest summary",
     "route": "arcs critical_write",
 }
 

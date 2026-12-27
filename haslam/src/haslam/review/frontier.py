@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Conservative partial order on explicit physical axes from full reports."""
-import json
 import math
 from pathlib import Path
 
-from .summary import digest
+from .summary import digest, read_json
 
 
 def _ranges(report, axes):
-    out = []
+    out, pitches = [], []
+    repeated = False
     for section, key, metric in axes:
         if section == "results":
             row = report["results"][key]
@@ -20,15 +20,20 @@ def _ranges(report, axes):
             samples = [row[metric]]
         else:
             fine = row["refinement"]
-            if fine.get("same_node_counts") or fine.get("sign_reversal"):
-                raise ValueError("unresolved refinement")
-            if "nodes" in row and fine.get("nodes") == row["nodes"]:
-                raise ValueError("unchanged node count")
+            if fine.get("sign_reversal"):
+                raise ValueError("sign reversal across refinement")
+            # Keep checking all axes. A repeated mesh must never mask missing
+            # measurements just because it came first in the manifest.
+            if fine.get("same_node_counts") or ("nodes" in row and fine.get("nodes") == row["nodes"]):
+                repeated = True
+            pitches.append((row.get("pitch_mm"), fine.get("pitch_mm")))
             samples = [row[metric], fine[metric]]
         if not all(type(x) in (int, float) and math.isfinite(x) for x in samples):
             raise ValueError("invalid sample")
+        if min(samples) < 0 < max(samples):
+            raise ValueError("sign reversal across refinement")
         out.append([min(map(abs, samples)), max(map(abs, samples))])
-    return out
+    return out, pitches, repeated
 
 
 def _dominates(a, b):
@@ -50,15 +55,19 @@ def compare(reports, axes):
     if not isinstance(reports, dict) or len(reports) < 2:
         raise ValueError("supply two or more named full reports")
     groups = {}
-    unresolved = {}
+    unresolved, retryable, legacy = {}, [], []
     for name, r in reports.items():
-        if r.get("schema") != "haslam.review.dc/1":
+        if not isinstance(r, dict) or r.get("schema") != "haslam.review.dc/1":
             raise ValueError("use full review reports")
         c = r["connectivity"]
         terminals = {k: sorted(p for group in groups_ for p in group)
                      for k, groups_ in c["terminal_groups"].items()}
-        signature = digest([r["solver_version"], r["loads_sha256"], r.get("checks_sha256"),
-                            r["assumptions"], terminals])
+        if not r.get("design_sha256"):
+            legacy.append(name)
+        if any("error" in row or "error" in row.get("refinement", {})
+               for row in r["results"].values()):
+            unresolved[name] = "resolve requested load failures"
+            continue
         if any("error" in row for rows in r.get("checks", {}).values() for row in rows.values()):
             unresolved[name] = "resolve requested check failures"
             continue
@@ -66,24 +75,33 @@ def compare(reports, axes):
             unresolved[name] = "resolve contacts, split nets or stale pours"
             continue
         try:
-            ranges = _ranges(r, axes)
+            ranges, pitches, repeated = _ranges(r, axes)
         except (KeyError, TypeError, ValueError) as exc:
             unresolved[name] = f"missing or uncertain measurement ({exc})"
             continue
+        if repeated:
+            unresolved[name] = "unchanged node count"
+            retryable.append(name)
+            continue
+        signature = digest([r["solver_version"], r["loads_sha256"], r.get("checks_sha256"),
+                            r["assumptions"], terminals, r.get("design_sha256"), pitches])
         groups.setdefault(signature, {})[name] = dict(board_sha256=r["board_sha256"], ranges=ranges,
+                                                     design_sha256=r.get("design_sha256"),
                                                      conditional_nets=c["conditional_nets"])
     for group in groups.values():
         for name, row in group.items():
             row["dominated_by"] = [k for k, other in group.items() if k != name
                                    and _dominates(other["ranges"], row["ranges"])]
     return dict(schema="haslam.review.frontier/1", axes=axes, groups=groups, unresolved=unresolved,
+                retryable=retryable, design_unverified=legacy,
                 coverage="Minimize magnitudes on selected axes within each matched group. "
+                         "Legacy reports without design fingerprints require manual design matching. "
                          "Mesh samples are not bounds. Check saved fills, operating intent and native DRC.")
 
 
 def load(path):
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = read_json(path)
     if not isinstance(data, dict) or set(data) != {"axes", "reports"} or not isinstance(data["reports"], dict):
         raise ValueError("expected reports and axes")
-    return compare({k: json.loads((path.parent/Path(p)).read_text(encoding="utf-8"))
+    return compare({k: read_json(path.parent/Path(p))
                     for k,p in data["reports"].items()}, data["axes"])

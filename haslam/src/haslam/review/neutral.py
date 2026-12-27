@@ -5,6 +5,7 @@ import json
 import math
 
 from shapely import Polygon
+from haslam.board.transform import rotate
 
 
 def _object(pairs):
@@ -44,13 +45,23 @@ def _lock(row):
     return "(locked yes)" if row.get("locked") else ""
 
 
+def _ring(points, local=_point):
+    if not isinstance(points, list) or len(points) < 3:
+        raise ValueError("expected polygon ring")
+    for point in points:
+        _point(point)
+    if not Polygon(points).is_valid:
+        raise ValueError("invalid polygon")
+    return "".join(f"(xy {local(point)})" for point in points)
+
+
 def to_kicad(raw: bytes) -> str:
     """Build parser input in memory. All user text is quoted or enumerated."""
     b = json.loads(raw.decode("utf-8"), object_pairs_hook=_object)
-    _fields(b, "schema units layers dielectrics pads tracks vias", "fills")
+    _fields(b, "schema units layers dielectrics pads tracks vias", "fills components outline keepouts")
     if b["schema"] != "haslam.review.board/1" or b["units"] != "mm":
         raise ValueError("expected haslam.review.board/1 in mm")
-    if not all(isinstance(b.get(k, []), list) for k in "layers dielectrics pads tracks vias fills".split()):
+    if not all(isinstance(b.get(k, []), list) for k in "layers dielectrics pads tracks vias fills components keepouts".split()):
         raise ValueError("expected arrays of board objects")
     n = len(b["layers"])
     if n < 2 or len(b["dielectrics"]) != n-1:
@@ -81,8 +92,26 @@ def to_kicad(raw: bytes) -> str:
             raise ValueError("undeclared copper layer")
         return _q(name)
 
-    parts = {}
-    terminals = set()
+    if "outline" in b:
+        out.append(f'(gr_poly (pts {_ring(b["outline"])})(layer "Edge.Cuts")(width 0.05))')
+    parts, components = {}, {}
+    for c in b.get("components", []):
+        _fields(c, "ref side at angle_deg", "locked courtyard lib_id value")
+        ref = _q(c["ref"])
+        if ref in components or c["side"] not in ("F", "B"):
+            raise ValueError("duplicate component or invalid side")
+        _point(c["at"])
+        _num(c["angle_deg"])
+        components[ref] = c
+        parts[ref] = []
+
+    def local(point, c):
+        if not c:
+            return _point(point)
+        x, y = c["at"]
+        return _point(list(rotate(point[0]-x, point[1]-y, -c["angle_deg"])))
+
+    terminals, pad_layers = set(), {}
     for p in b["pads"]:
         _fields(p, "ref pin net at size shape layer", "angle_deg drill")
         ref, pin, net = map(_q, (p["ref"], p["pin"], p["net"]))
@@ -90,7 +119,8 @@ def to_kicad(raw: bytes) -> str:
         if key in terminals:
             raise ValueError("ambiguous ref.pin")
         terminals.add(key)
-        at, size = _point(p["at"]), _point(p["size"], True)
+        _point(p["at"])
+        at, size = local(p["at"], components.get(ref)), _point(p["size"], True)
         shape = p["shape"]
         if shape not in ("rect", "oval", "circle") or (shape == "circle" and p["size"][0] != p["size"][1]):
             raise ValueError("unsupported pad shape or dimensions")
@@ -102,11 +132,38 @@ def to_kicad(raw: bytes) -> str:
             if "drill" in p:
                 raise ValueError("SMD pad cannot have drill")
             kind, ly, drill = "smd", layer(p["layer"]), ""
+        pad_layers.setdefault(ref, set()).add(p["layer"])
         angle = _num(p.get("angle_deg", 0))
         parts.setdefault(ref, []).append(f'(pad {pin} {kind} {shape}(at {at} {angle})(size {size})'
                                          f'{drill}(layers {ly})(net {net}))')
-    for ref, pads in parts.items():
-        out.append(f'(footprint "Snapshot"(layer "F.Cu")(at 0 0)(property "Reference" {ref}){"".join(pads)})')
+    for i, k in enumerate(b.get("keepouts", [])):
+        _fields(k, "layer ring forbid", "owner")
+        forbid = k["forbid"]
+        if not isinstance(forbid, list) or not forbid or any(
+                item not in ("footprints", "pads", "tracks", "vias", "copperpour") for item in forbid):
+            raise ValueError("expected keepout restrictions")
+        rules = "".join(f"({item} not_allowed)" for item in forbid)
+        zone = (f'(zone (uuid "keepout-{i}")(layer {layer(k["layer"])})(keepout {rules})'
+                f'(polygon (pts {_ring(k["ring"])})))')
+        if "owner" in k:
+            owner = _q(k["owner"])
+            if owner not in parts:
+                raise ValueError("unknown keepout owner")
+            parts[owner].append(zone)
+        else:
+            out.append(zone)
+    for ref, children in parts.items():
+        c = components.get(ref, {})
+        side = c.get("side", "B" if pad_layers.get(ref) == {"B.Cu"} else "F")
+        if "courtyard" in c:
+            ring = _ring(c["courtyard"], lambda point: local(point, c))
+            children.append(f'(fp_poly (pts {ring})(layer "{side}.CrtYd")(width 0.05))')
+        at = _point(c.get("at", [0, 0]))
+        value = f'(property "Value" {_q(c["value"])})' if "value" in c else ""
+        lib_id = _q(c.get("lib_id", "Snapshot"))
+        attrs = "" if c else '(attr haslam_pose_unknown)'
+        out.append(f'(footprint {lib_id}(layer "{side}.Cu")(at {at} {c.get("angle_deg",0)})'
+                   f'(property "Reference" {ref}){value}{attrs}{_lock(c)}{"".join(children)})')
     for i, t in enumerate(b["tracks"]):
         _fields(t, "net layer start end width", "locked mid")
         start, end = _point(t["start"]), _point(t["end"])

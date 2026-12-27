@@ -12,10 +12,7 @@ import shapely as sh
 from .probe import _change, _clearance, _direction, _screen
 
 
-def _offset(snapshot, base, net, width, skipped):
-    # Keep the original stroke and its endpoint contacts. Overlap half the
-    # original width so the two capsules have a conducting interface even
-    # when a diagonal is snapped to the editor grid.
+def _ranked(snapshot, base, net):
     strokes = []
     for layer, data in base["attribution"].items():
         if "error" in data:
@@ -25,11 +22,19 @@ def _offset(snapshot, base, net, width, skipped):
         for row in data["tracks"]:
             t = lookup[row["uuid"], row["start_mm"], row["mid_mm"], row["end_mm"], row["width_mm"]]
             strokes.append((row["exclusive_loss_W"], t))
-    for loss, t in sorted(strokes, key=lambda p: -p[0]):
+    return sorted(strokes, key=lambda p: -p[0])
+
+
+def _offset(snapshot, base, net, width, skipped):
+    # Keep the original stroke and its endpoint contacts. Overlap half the
+    # original width so the two capsules have a conducting interface even
+    # when a diagonal is snapped to the editor grid.
+    for loss, t in _ranked(snapshot, base, net):
         dx, dy = t.end[0]-t.start[0], t.end[1]-t.start[1]
         length = math.hypot(dx, dy)
-        extra = width-t.width/2
-        if t.locked or t.mid or not length or loss <= 0 or width <= t.width:
+        target = width if width is not None else 2*t.width
+        extra = target-t.width/2
+        if t.locked or t.mid or not length or loss <= base["loss_W"]*1e-12 or target <= t.width:
             skipped["locked_arc_unloaded_or_not_wider"] += 1
             continue
         if extra < snapshot.board.rules.track_min:
@@ -53,7 +58,7 @@ def _offset(snapshot, base, net, width, skipped):
                 original_width_mm=t.width, **screen)
 
 
-def _via_screen(snapshot, via):
+def _via_screen(snapshot, via, *, require_contacts=True):
     b = snapshot.board
     rules = b.rules
     p = sh.Point(via.x, via.y)
@@ -94,7 +99,7 @@ def _via_screen(snapshot, via):
             if d <= land or d-land < max(minimum, _clearance(b, net)) or d-hole < rules.hole_clearance:
                 return "foreign_copper_or_clearance"
             nearest = min(nearest, d-land)
-    if not {via.layers[0], via.layers[-1]}.issubset(faces):
+    if require_contacts and not {via.layers[0], via.layers[-1]}.issubset(faces):
         return "missing_outer_contacts"
     checks = ["native DRC", "drill and mask process", "electrical intent"]
     if not b.outline:
@@ -116,7 +121,7 @@ def _parallel(snapshot, base, net, spacing, skipped):
     b = snapshot.board
     for v in sorted((v for v in b.vias if v.net == net), key=lambda v: -losses[v.x, v.y]):
         if (v.locked or v.type != "through" or list(v.layers) != list(snapshot.z)
-                or not v.size > v.drill > 0 or not losses[v.x, v.y]):
+                or not v.size > v.drill > 0 or losses[v.x, v.y] <= base["loss_W"]*1e-12):
             skipped["locked_unsupported_or_unloaded"] += 1
             continue
         # Search in the actual incident track directions first, then sample
@@ -127,7 +132,8 @@ def _parallel(snapshot, base, net, spacing, skipped):
                 a = math.atan2(t.end[1]-t.start[1], t.end[0]-t.start[0])
                 angles.extend(a+i*math.pi/2 for i in range(4))
         angles.extend(i*math.pi/8 for i in range(16))
-        points = dict.fromkeys((round(v.x+spacing*math.cos(a), 6), round(v.y+spacing*math.sin(a), 6))
+        gap = spacing or max(1.3*v.size, v.drill+b.rules.hole_to_hole+.01)
+        points = dict.fromkeys((round(v.x+gap*math.cos(a), 6), round(v.y+gap*math.sin(a), 6))
                                for a in angles)
         for x, y in points:
             add = replace(v, x=x, y=y, uuid="")
@@ -166,22 +172,42 @@ def _trial(snapshot, request):
     # precondition. All extra contacts are resolved in the new sheet mesh.
     overlay = copy(snapshot)
     overlay.board, geometry = candidate
+    return _measure(snapshot, overlay, base, solve, pitch, geometry, skipped)
+
+
+def _measure(snapshot, overlay, base, solve, pitch, geometry, skipped):
     after = solve(overlay, pitch)
     trial = dict(geometry=geometry, skipped=skipped, fills=base["fills"], **_change(base, after))
     if "error" in trial:
         return trial
-    base["refinement"] = solve(snapshot, pitch/2)
+    if "refinement" not in base:
+        base["refinement"] = solve(snapshot, pitch/2)
     fine = solve(overlay, pitch/2)
     trial["refined"] = _change(base["refinement"], fine)
     if "error" not in trial["refined"]:
         trial["sign_reversal"] = [k for k in ("delta_W", "delta_V", "delta_K")
                                   if k in trial and trial[k]*trial["refined"][k] < 0]
-    if kind == "parallel_via":
-        trial["added_via_sections"] = [v for v in after["vias"] if list(v[:2]) == geometry["add_xy_mm"]]
-        if not any(section[3] for section in trial["added_via_sections"]):
-            return dict(geometry=geometry, error="new barrel inactive")
+    added = {(v.x, v.y) for v in overlay.board.vias[len(snapshot.board.vias):]}
+    if added:
+        trial["added_via_sections"] = [v for v in after["vias"] if tuple(v[:2]) in added]
+        if added - {tuple(v[:2]) for v in trial["added_via_sections"] if v[3]}:
+            trial["error"] = "new barrel inactive"
     trial["loss_direction"] = _direction(base, trial)
+    if "error" not in trial["refined"]:
+        trial["mesh_nodes"] = dict(before=[base["nodes"], base["refinement"]["nodes"]],
+                                   after=[after["nodes"], fine["nodes"]])
+        if (trial["loss_direction"] == "lower_on_both_meshes"
+                and any(a == b for a, b in trial["mesh_nodes"].values())):
+            trial["loss_direction"] = "unresolved_repeated_mesh"
+    if "error" in trial:
+        trial["loss_direction"] = "unavailable"
     return trial
+
+
+def propose(snapshot, loads, *, pitch=.125, film=None, fixed=(), limit=None, targets=None):
+    """Generate independent screened alternatives for explicitly loaded nets."""
+    from .copper import propose as generate
+    return generate(snapshot, loads, pitch=pitch, film=film, fixed=fixed, limit=limit, targets=targets)
 
 
 def analyze(snapshot, requests, *, fixed=()):

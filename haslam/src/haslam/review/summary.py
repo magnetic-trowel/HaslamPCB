@@ -11,6 +11,20 @@ def digest(value):
     return sha256(data.encode()).hexdigest()
 
 
+def read_json(path):
+    """Use one strict reader for direct inputs, portfolios and report replay."""
+    from .neutral import _object
+
+    def number(token):
+        import math
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError("expected finite JSON numbers")
+        return value
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=_object,
+                      parse_float=number, parse_constant=number)
+
+
 def present(report, *, limit=5, evidence=None):
     if report.get("schema") != "haslam.review.dc/1":
         raise ValueError("expected a full haslam.review.dc/1 report")
@@ -105,16 +119,38 @@ def present(report, *, limit=5, evidence=None):
             if kind == "loops" and "model" in row:
                 brief["model"] = row["model"]
             old = prior.get(key)
-            if old is not None and kind != "edits":
+            if old is not None and kind != "edits" and delta.get("design_changed"):
+                brief["change"] = dict(unresolved=True, design_changed=True)
+            elif old is not None and kind != "edits":
                 brief["change"] = {k: row[k]-old[k] for k in axes
                                    if isinstance(row.get(k), (int,float)) and isinstance(old.get(k), (int,float))}
                 if "error" in old or "error" in row or any((k in old) != (k in row) for k in axes):
                     brief["change"]["unresolved"] = True
             record(kind, [report["checks_sha256"], key], dict(value=row, previous=old), request=key, **brief)
-    header = {k: report[k] for k in ("board_sha256", "solver_version", "loads_sha256", "checks_sha256", "coverage",
+    header = {k: report[k] for k in ("board_sha256", "design_sha256", "solver_version", "loads_sha256", "checks_sha256", "coverage",
                                     "assumptions", "via_columns", "fill_inputs_sha256", "refill_evidence") if k in report}
     if delta:
         header["before_sha256"] = delta["before_sha256"]
+        if delta.get("design_changed"):
+            header["design_changed"] = True
+    if "inspect" in report:
+        info = report["inspect"]
+        pre, survey = info["preflight"], info["survey"]
+        header["inspect"] = dict(overview=info["overview"], intent_sha256=info["intent_sha256"],
+                                 scenarios=list(info["scenarios"]), scope=pre["scope"],
+                                 warnings=survey["warnings"])
+        for key in ("conflicts", "unresolved", "hypotheses", "unresolved_roles"):
+            items = pre[key] if key in pre else survey[key]
+            header["inspect"][key+"_count"] = len(items)
+            header["inspect"][key] = items[:limit] if limit else items
+    if "copper" in report:
+        copper = report["copper"]
+        trials = copper["trials"]
+        header["copper"] = dict(model=copper["model"], measured=copper["measured"],
+                                limit=copper["limit"], total=len(trials),
+                                unavailable=sum("unavailable" in t for t in trials),
+                                errors=sum("error" in t for t in trials),
+                                trials=trials[:limit] if limit else trials)
     if evidence is not None:
         if evidence not in index:
             raise ValueError("unknown evidence ID for this report")
@@ -163,6 +199,10 @@ def present(report, *, limit=5, evidence=None):
             action = "Inspect the skipped reasons before trying another width or route."
         else:
             action = "Resolve numerical uncertainty before crediting this width change."
+    if header.get("inspect", {}).get("conflicts_count"):
+        action = "Check the preflight witnesses before editing or routing."
+    if header.get("design_changed"):
+        action = "Confirm the changed design before comparing measurements."
     return dict(schema="haslam.review.summary/1", **header, counts=dict(Counter(r["kind"] for r in rows)),
                 missing=sum("error" in r or "attribution_errors" in r or "error" in r.get("refinement", {})
                             or r.get("change", {}).get("unresolved", False) for r in rows),

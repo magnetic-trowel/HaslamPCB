@@ -57,6 +57,7 @@ def _survey(snapshot, nl, request):
         else:
             devices[ref] = kind
         evidence[ref] = dict(role=kind, source="explicit" if ref in roles else "reference prefix",
+                             confidence="declared" if ref in roles else "inferred",
                              value=p.value, pins=[[x.number, x.net, x.fn] for x in pins])
 
     def matches(net, role, part):
@@ -141,7 +142,9 @@ def _survey(snapshot, nl, request):
         warnings.append("Ambiguous contacts require a verified pad assignment before a loop solve.")
     used = {ref for h in hypotheses for _, a, b in h["path"] for ref in (a, b)}
     used.update(ref for h in hypotheses for ref in h.get("inductors", []))
-    return dict(hypotheses=hypotheses, warnings=warnings, request=request,
+    unresolved_roles = sorted(ref for ref, p in nl.parts.items() if p.active_pins()
+                              and ref not in roles and ref not in used and "dnp" not in p.attrs)
+    return dict(hypotheses=hypotheses, warnings=warnings, request=request, unresolved_roles=unresolved_roles,
                 evidence={r: evidence[r] for r in sorted(used.union(roles).intersection(evidence))},
                 model="Netlist hypotheses only. Verify assembly, rail, switching states, package links, "
                       "current sharing and return choice before passing a drive to loops.")
