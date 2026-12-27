@@ -305,8 +305,9 @@ def test_rail_sources_through_middle_nets_jacks_and_modules():
              C('C3', '100nF', '3V3', 'GND'),
              fp('JP1', 'SolderJumper_2_Open', 'Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm', [('1', '5V0', 'A', 'passive'), ('2', '3V3', 'B', 'passive')])]
     nl, r = roles_of(parts)
-    s = r.nets['5V0'].attrs['source']
-    assert s['kind'] == 'derived' and s['upstream'] == 'VBUS' and s['path'] == ['D1', 'F1']
+    s, mid = r.nets['5V0'].attrs['source'], r.nets['MID'].attrs['source']          # behind the fuse: a rail of its own
+    assert (s['kind'], s['upstream'], s['ref']) == ('derived', 'MID', 'D1')
+    assert (mid['kind'], mid['upstream'], mid['ref']) == ('derived', 'VBUS', 'F1')
     assert r.nets['VBUS'].attrs['source']['kind'] == 'connector' and r.nets['VBUS'].attrs['source']['ref'] == 'J1'
     assert r.nets['3V3'].attrs['source']['kind'] == 'module'                       # not the open jumper, not the OLED header
     assert abs(r.nets['5V0'].attrs['volts']['value'] - 5.0) < 1e-6                 # named 5V0
