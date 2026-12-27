@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import math
 
+from haslam.circuit import cellid
 from haslam.physics import converter as CV
 from haslam.physics import criteria as CR
 
@@ -49,6 +50,7 @@ def _mag(v):
 def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     """Add the parameters of commutation-cell source s to ledger L; returns {name: Param}."""
     sid = s.meta["cell"]
+    intent = cellid.with_entry(intent, sid)
     st = next((x for x in brief.get("structures") or [] if x.get("id") == sid), {})
     ex = st.get("excite") or {}
     tab = lookup(text)
@@ -122,7 +124,8 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     vo_b = volts(st.get("vout")) if st.get("vout") else None
     if st.get("topology") == "buck_boost_4switch":
         sib = next((x for x in brief.get("structures") or [] if x.get("topology") == "buck_boost_4switch"
-                    and x.get("id") != sid and x.get("controller") == st.get("controller")), {})
+                    and x.get("id") != sid and x.get("controller") == st.get("controller")
+                    and x.get("inductor") == st.get("inductor")), {})
         sv = volts(sib.get("rail")) if sib.get("rail") else None
         vi_c, vo_c = ((vb[0] if vb else None), (sv[0] if sv else None)) if cls == "buck" else \
             ((sv[0] if sv else None), (vb[0] if vb else None))
@@ -286,6 +289,7 @@ def cell_facts(intent, sid, ctrl_ref):
     cell it controls. Not I_A: haslam.excite.dc reads parts.<ref>.I_A as the part's own supply draw (the operating
     facts' "load current"), not the current its cell commutates. Returns intent itself when that adds nothing."""
     from haslam.intent.facts import PART_CELL_KEYS
+    intent = cellid.with_entry(intent, sid)
     part = (((intent or {}).get("parts") or {}).get(ctrl_ref) or {}) if ctrl_ref else {}
     add = {k: v for k, v in part.items() if k in PART_CELL_KEYS}
     if not add:
@@ -299,6 +303,7 @@ def switch_rating(intent, sid, ctrl_ref):
     """(V, basis) of a cell's switch rating stated in the facts: cells.<sid>.v_sw_max_V, else the controller's
     parts.<ref>.v_sw_max_V; None when neither says. A rating is its lowest stated value (as haslam.intent.facts.apply
     writes excite V_abs), the same at every corner."""
+    intent = cellid.with_entry(intent, sid)
     for sec, key in (("cells", sid), ("parts", ctrl_ref)):
         iv = intent_value(intent, sec, key, "v_sw_max_V") if key else None
         if iv:

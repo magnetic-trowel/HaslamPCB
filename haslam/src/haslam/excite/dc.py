@@ -53,6 +53,7 @@ import re
 
 import numpy as np
 
+from haslam.circuit import cellid
 from haslam.physics import converter as CV
 from haslam.physics import ipc2152
 
@@ -390,7 +391,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # merged into the one buckboost cell and the rail fell back to a generic switching feed (no current
             # in the inductor's copper, the class eta 0.85 for the cell's)
             sib = next((x for x in brief.get("structures") or [] if x.get("topology") == "buck_boost_4switch"
-                        and x.get("id") != st["id"] and x.get("controller") == st.get("controller")), None)
+                        and x.get("id") != st["id"] and x.get("controller") == st.get("controller")
+                        and x.get("inductor") == st.get("inductor")), None)
             if sib is not None:
                 vin_, vout_ = (st.get("rail"), sib.get("rail")) if st["class"] == "buck" else (sib.get("rail"), st.get("rail"))
         c = dict(id=st["id"], cls=st["class"], src=sname, vin=vin_, vout=vout_, sw=st.get("sw"),
@@ -451,7 +453,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # facts compiler writes). The cell's own was read only as its typical (the ledger's D), so a buck's input
             # current held it at every corner and its heat ignored it (class R_on and C_sw priors instead)
             fe = _eta((facts.get(r) or {}).get("eta"), f"facts.nets.{r}.eta") or \
-                _eta((((intent or {}).get("cells") or {}).get(cell["id"]) or {}).get("eta"), f"facts.cells.{cell['id']}.eta")
+                _eta(cellid.entry(intent, cell["id"]).get("eta"), f"facts.cells.{cell['id']}.eta")
             if fe:
                 # the input takes P_out / eta (without it the cell's duty, lossless)
                 pl.feeds[r]["eta"] = Param(f"dc:{cell['ctrl']}", "eta", *fe, "", "intent", "the intent file")
@@ -861,7 +863,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
         if f.get("kind") == "cell":
             c = f["cell"]
             sid = c["id"]
-            io = (((intent or {}).get("cells") or {}).get(sid) or {}).get("I_out_A")
+            io = cellid.entry(intent, sid).get("I_out_A")
             if io is not None:
                 return (*fact_interval(io, f"facts.cells.{sid}.I_out_A"), "intent", f"facts.cells.{sid}.I_out_A")
             # a 4-switch cell's current is its switching leg's (as its cap above): the buck leg's ledger I_A is 0 in

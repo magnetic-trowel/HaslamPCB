@@ -32,6 +32,7 @@ import math
 import re
 from collections import defaultdict
 
+from . import cellid
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
@@ -306,6 +307,7 @@ def commutation_cells(b: _B) -> list:
             c = _module_cell(b, ref)
             if c:
                 cells.append(c)
+    cellid.distinguish(cells)
     for c in cells:
         _cell_members(b, c)
     return cells

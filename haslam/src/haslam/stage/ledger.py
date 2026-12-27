@@ -32,6 +32,7 @@ import os
 import re
 from pathlib import Path
 
+from haslam.circuit import cellid
 from haslam.intent.facts import CELL_VALUE_KEYS, interval
 
 SOURCES = ("intent", "datasheet", "part table", "schematic inference", "class prior")
@@ -245,7 +246,7 @@ def stage_facts(board, cell, sources=None):
     ds = datasheet_for(ctext, ctx.value(ctrl), lib) if ctrl and lib else None
     fi = dict(((intent.get("parts") or {}).get(ctrl_ref) or {}) if ctrl_ref else {})
     fi = {k: v for k, v in fi.items() if k in ("f_sw_Hz", "t_i_s", "v_sw_max_V")}
-    fi.update((intent.get("cells") or {}).get(cid) or {})
+    fi.update(cellid.entry(intent, cid))
     fnets = intent.get("nets") or {}
     out, notes = {}, []
 
@@ -260,7 +261,7 @@ def stage_facts(board, cell, sources=None):
     structs = brief.get("structures") or []
     if st.get("topology") == "buck_boost_4switch":
         sib = next((x for x in structs if x.get("topology") == "buck_boost_4switch" and x.get("id") != cid
-                    and x.get("controller") == ctrl), {})
+                    and x.get("controller") == ctrl and x.get("inductor") == st.get("inductor")), {})
         in_net, out_net = (st.get("rail"), sib.get("rail")) if cls == "buck" else (sib.get("rail"), st.get("rail"))
     elif cls == "boost":
         in_net, out_net = st.get("vin"), st.get("rail")

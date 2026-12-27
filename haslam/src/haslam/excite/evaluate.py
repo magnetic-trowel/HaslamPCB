@@ -407,6 +407,9 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if lumped:
         lcu = _edge_loops(bd, bm, base, tpad, srcs, bands, solved, cell_names, log)
     notes = ([pitch_note] if pitch_note else []) + list(mesh_notes) + ([rules["note"]] if rules.get("note") else [])
+    # a fact on the id a controller's channels share (haslam.circuit.cellid) speaks for each of them: said, never taken for one channel
+    notes += [f"facts.{x['what']}: read for every channel of that controller ({', '.join(x['cells'])}); state a channel's own on its id"
+              for x in (brief.get("facts") or {}).get("shared") or []]
     if stack_text:
         notes.append(stack_text)
         bd.assumptions.append(stack_text)

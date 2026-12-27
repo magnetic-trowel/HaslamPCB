@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from shapely.geometry import Point
 
+from haslam.circuit import cellid
 from haslam.circuit.resolve import MissingValue, need
 from haslam.circuit.names import GND_RE
 from haslam.excite import quantity as QT
@@ -595,7 +596,7 @@ def _intent_cell(ctx, m):
         return {}
     facts = intent.get("facts") if intent.get("schema") == "haslam.intent/1" else intent
     cs = (facts or {}).get("cells") or {}
-    sid = m.id if m.id in cs else f"cell:{m.id}"
+    sid = m.id if m.id in cs or cellid.shared(m.id) in cs else f"cell:{m.id}"
     # the controller's part facts apply to every cell it controls (haslam.intent.facts.apply), the cell's own win
     from haslam.excite.params import cell_facts
     ref = (((ctx.brief or {}).get("parts") or {}).get(m.spec.get("controller")) or {}).get("ref")
@@ -630,7 +631,8 @@ def _intent_converter(ctx, m):
         vi, vo = v("rail"), v("vout")
     if s.get("topology") == "buck_boost_4switch":
         sib = next((x for x in ctx.brief.get("structures") or [] if x.get("topology") == "buck_boost_4switch"
-                    and x.get("id") != s.get("id") and x.get("controller") == s.get("controller")), {})
+                    and x.get("id") != s.get("id") and x.get("controller") == s.get("controller")
+                    and x.get("inductor") == s.get("inductor")), {})
         so = _signed_volts(ctx, sib.get("rail")) if sib.get("rail") else None
         vi, vo = (v("rail"), so) if cls == "buck" else (so, v("rail"))
     top, leg = CV.topology_of(cls, s, vo, vi)

@@ -53,6 +53,7 @@ import math
 import re
 from pathlib import Path
 
+from haslam.circuit import cellid
 from haslam.excite import quantity as QT
 from haslam.physics import criteria as CR
 
@@ -265,7 +266,7 @@ def _match(t, ob, secs):
             if not any(SE.side(secs[i], sc, w) for i in ids for w in sides):
                 return False
             continue
-        vals = {"observer": [sc.get("observer")], "source": [sc.get("source")], "kind": [sc.get("kind")],
+        vals = {"observer": cellid.names(sc.get("observer")), "source": cellid.names(sc.get("source")), "kind": [sc.get("kind")],
                 "rail": [sc.get("rail")], "load": [sc.get("load")],
                 "net": sc.get("nets", []) + sc.get("to_nets", []) + sc.get("from_nets", []),
                 "part": sc.get("parts", []) + sc.get("to_parts", []) + sc.get("from_parts", []),
