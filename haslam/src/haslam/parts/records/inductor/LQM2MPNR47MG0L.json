@@ -224,24 +224,16 @@
    "method": "vendor-data"
   },
   "srf_MHz": {
-   "min": 110.0,
-   "cond": "lower bound: |Z| still rises at the last point of the served data, no DC bias",
-   "src": "ss_z",
-   "loc": "|Z| curve, last point",
-   "method": "vendor-data"
+   "min": 100.0,
+   "cond": "no DC bias; the served |Z| data end at 110 MHz without a clear maximum, still rising",
+   "src": "ds",
+   "loc": "p. 1 ratings table, row LQM2MPNR47MG0L, column Self-resonant frequency (MHz min.)"
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 0.4442,
    "cond": "1 MHz, no DC bias",
    "src": "ss_l",
    "loc": "L-f curve, log interpolation",
-   "method": "vendor-data"
-  },
-  "ac_resistance_500kHz_mohm": {
-   "typ": 126.2,
-   "cond": "small signal, no DC bias",
-   "src": "ss_acrf",
-   "loc": "ACR-f curve, log interpolation at 0.5 MHz",
    "method": "vendor-data"
   },
   "srf_model_MHz": {
@@ -1058,7 +1050,7 @@
      501.8
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1248,220 +1240,17 @@
      0.63769
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
-  },
-  "ac_resistance_vs_frequency": {
-   "x": "frequency_kHz",
-   "y": "resistance_mohm",
-   "points": [
-    [
-     100.0,
-     94.31
-    ],
-    [
-     115.034,
-     94.93
-    ],
-    [
-     127.776,
-     95.01
-    ],
-    [
-     146.986,
-     93.0
-    ],
-    [
-     169.085,
-     94.62
-    ],
-    [
-     187.813,
-     98.42
-    ],
-    [
-     216.049,
-     102.7
-    ],
-    [
-     248.531,
-     104.3
-    ],
-    [
-     276.059,
-     104.9
-    ],
-    [
-     317.563,
-     109.8
-    ],
-    [
-     365.307,
-     116.9
-    ],
-    [
-     405.769,
-     120.7
-    ],
-    [
-     466.774,
-     124.5
-    ],
-    [
-     536.95,
-     130.9
-    ],
-    [
-     617.678,
-     142.4
-    ],
-    [
-     686.093,
-     149.1
-    ],
-    [
-     789.243,
-     158.6
-    ],
-    [
-     907.901,
-     167.6
-    ],
-    [
-     1008.46,
-     181.5
-    ],
-    [
-     1160.08,
-     200.5
-    ],
-    [
-     1334.49,
-     217.1
-    ],
-    [
-     1482.3,
-     233.1
-    ],
-    [
-     1705.16,
-     252.6
-    ],
-    [
-     1961.52,
-     281.9
-    ],
-    [
-     2178.78,
-     301.1
-    ],
-    [
-     2506.34,
-     334.6
-    ],
-    [
-     2883.16,
-     365.4
-    ],
-    [
-     3202.5,
-     393.9
-    ],
-    [
-     3683.98,
-     437.5
-    ],
-    [
-     4237.85,
-     479.0
-    ],
-    [
-     4707.24,
-     514.0
-    ],
-    [
-     5414.94,
-     572.3
-    ],
-    [
-     6229.05,
-     636.7
-    ],
-    [
-     7165.55,
-     709.9
-    ],
-    [
-     7959.22,
-     776.1
-    ],
-    [
-     9155.84,
-     876.5
-    ],
-    [
-     10532.4,
-     1003.0
-    ],
-    [
-     11699.0,
-     1121.0
-    ],
-    [
-     13457.8,
-     1320.0
-    ],
-    [
-     15481.1,
-     1616.0
-    ],
-    [
-     17195.8,
-     1967.0
-    ],
-    [
-     19781.1,
-     2634.0
-    ],
-    [
-     22755.1,
-     3679.0
-    ],
-    [
-     25275.5,
-     4735.0
-    ],
-    [
-     29075.6,
-     6573.0
-    ]
-   ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
-   "src": "ss_acrf",
-   "loc": "ACR-f",
-   "method": "vendor-data"
   }
- },
- "loss_model": {
-  "expr": "P_W = k*(f_Hz/1e6)**a*dI_A**b",
-  "coefficients": {
-   "k": 0.01001,
-   "a": 0.70752,
-   "b": 2
-  },
-  "valid": "switching frequency 0.2-1.2 MHz; symmetrical triangular ripple (D = 0.5) of peak-to-peak dI_A; no DC bias; small signal (b = 2 because the vendor data are linear)",
-  "method": "fit",
-  "src": "ss_acrf",
-  "loc": "ACR-f data 0.1-29.1 MHz; P = sum over the harmonics inside the data of (A_n^2/2)*(ACR(n f) - 0.06 ohm), A_n = dI*|sin(n pi D)|/(n^2 pi^2 D (1-D)), ACR interpolated log-log; least squares on ln P at 31 log-spaced frequencies",
-  "note": "Fit to small-signal AC resistance, not to large-signal core-loss measurements: maximum error 8.7 %, rms 3.8 %. Summed values at 1 A pp, D = 0.5: 3.51 mW at 200 kHz, 5.68 mW at 500 kHz, 10.3 mW at 1000 kHz. At D = 0.25 the sum is 1.08 times the D = 0.5 value at 490 kHz."
  },
  "models": [
   {
    "kind": "spice",
    "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQM2MPNR47MG0",
-   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-2 3.84e-07; L2 2-3 3.65e-08; L3 3-4 3.26e-08; R1 port1-1 838.053; R2 2-3 0.5771; R3 3-4 300; R4 4-port2 0.06; CP port1-3 2.6174e-12; C1 1-2 1.42577e-11. Evaluated: L(100 kHz) 0.453 µH, |Z| peak 846.7 ohm at 154.2 MHz, Re Z(500 kHz) 81.96 mΩ (measured 126.2). Against the measured |Z| up to half the resonance the largest difference is -4 %."
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): L1 port1-2 3.84e-07; L2 2-3 3.65e-08; L3 3-4 3.26e-08; R1 port1-1 838.053; R2 2-3 0.5771; R3 3-4 300; R4 4-port2 0.06; CP port1-3 2.6174e-12; C1 1-2 1.42577e-11. Evaluated: L(100 kHz) 0.453 µH, |Z| peak 846.7 ohm at 154.2 MHz, Re Z(500 kHz) 81.96 mΩ. Against the measured |Z| up to half the resonance the largest difference is -4 %."
   }
  ],
  "gaps": [
@@ -1470,23 +1259,24 @@
    "reason": "The sheet has no rating based on inductance change, and at 20 °C the SimSurfing curve ends at 1.9 A with L only 24.4 % down. Use inductance_vs_current inside its range."
   },
   {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "The served AC resistance cannot be that of the part: 94.31 mΩ at 100 kHz against a DC resistance of 60 mΩ typical and 75 mΩ at most, and the part above it hardly rises with frequency (110.3 mΩ at 300 kHz), where winding and core losses rise at least in proportion to it. A resistance of the test set-up must be in it, and the service does not say how large. Left out."
+  },
+  {
+   "key": "ac_resistance_500kHz_mohm",
+   "reason": "See ac_resistance_vs_frequency."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The only served loss data, the AC resistance, carry a resistance that is not the part's (see ac_resistance_vs_frequency); a fit to them would be wrong"
+  },
+  {
    "key": "core_loss_large_signal",
-   "reason": "Murata publishes large-signal loss only through its interactive converter tool, which was not queried; loss_model comes from small-signal AC resistance and leaves out the rise with ripple amplitude and DC bias."
+   "reason": "Murata publishes large-signal loss only through its interactive converter tool, which was not queried; there is no loss model."
   },
   {
    "key": "stock",
    "reason": "Distributor stock was not looked up"
-  }
- ],
- "ambiguities": [
-  {
-   "kind": "model",
-   "keys": [
-    "ac_resistance_500kHz_mohm",
-    "ac_resistance_500kHz_model_mohm"
-   ],
-   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "ac_resistance_500kHz_mohm: the data sheet gives typ 126.2 (small signal, no DC bias; ACR-f curve, log interpolation at 0.5 MHz), the maker's model typ 81.96 (real part of the netlist impedance at 500 kHz)."
   }
  ],
  "notes": [

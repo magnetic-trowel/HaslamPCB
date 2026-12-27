@@ -209,10 +209,11 @@
   },
   "srf_MHz": {
    "typ": 22.0,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 22.0",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 22.0; minimum 17 MHz from the sheet (p. 1 ratings table, row LQH44PN220MPRL)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 17.0
   },
   "impedance_peak_ohm": {
    "typ": 20120.0,
@@ -1055,28 +1056,80 @@
      3005.0
     ],
     [
+     15.4811,
+     3629.0
+    ],
+    [
      16.6042,
      4543.0
+    ],
+    [
+     17.1958,
+     5180.0
+    ],
+    [
+     17.8086,
+     6010.0
     ],
     [
      18.4433,
      7127.0
     ],
     [
+     19.1005,
+     8687.0
+    ],
+    [
+     19.7811,
+     10960.0
+    ],
+    [
+     20.4861,
+     14310.0
+    ],
+    [
      21.2161,
      18470.0
+    ],
+    [
+     21.9721,
+     20120.0
+    ],
+    [
+     22.7551,
+     17000.0
     ],
     [
      23.566,
      12990.0
     ],
     [
+     24.4058,
+     10060.0
+    ],
+    [
+     25.2755,
+     8057.0
+    ],
+    [
      26.1762,
      6673.0
     ],
     [
+     27.109,
+     5669.0
+    ],
+    [
+     28.0751,
+     4914.0
+    ],
+    [
      30.1117,
      3864.0
+    ],
+    [
+     32.296,
+     3162.0
     ],
     [
      33.4469,
@@ -1123,7 +1176,7 @@
      522.6
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 201 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1305,15 +1358,27 @@
      42.322
     ],
     [
+     17.8086,
+     51.116
+    ],
+    [
      19.1005,
      65.057
+    ],
+    [
+     19.7811,
+     73.611
+    ],
+    [
+     20.4861,
+     77.939
     ],
     [
      21.2161,
      55.765
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 154 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 154",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1463,8 +1528,16 @@
      72830.0
     ],
     [
+     8536.59,
+     85310.0
+    ],
+    [
      9155.84,
      101300.0
+    ],
+    [
+     9820.02,
+     121800.0
     ],
     [
      10532.4,
@@ -1475,35 +1548,99 @@
      207200.0
     ],
     [
+     12547.6,
+     265200.0
+    ],
+    [
      13457.8,
      350100.0
+    ],
+    [
+     14434.1,
+     479300.0
+    ],
+    [
+     14948.4,
+     570000.0
     ],
     [
      15481.1,
      690300.0
     ],
     [
+     16032.8,
+     848800.0
+    ],
+    [
+     16604.2,
+     1068000.0
+    ],
+    [
      17195.8,
      1381000.0
+    ],
+    [
+     17808.6,
+     1846000.0
+    ],
+    [
+     18443.3,
+     2579000.0
+    ],
+    [
+     19100.5,
+     3809000.0
     ],
     [
      19781.1,
      6028000.0
     ],
     [
+     20486.1,
+     10210000.0
+    ],
+    [
+     21216.1,
+     16910000.0
+    ],
+    [
+     21972.1,
+     20000000.0
+    ],
+    [
      22755.1,
      14190000.0
+    ],
+    [
+     23566.0,
+     8222000.0
+    ],
+    [
+     24405.8,
+     4919000.0
     ],
     [
      25275.5,
      3139000.0
     ],
     [
+     26176.2,
+     2155000.0
+    ],
+    [
+     27109.0,
+     1528000.0
+    ],
+    [
+     28075.1,
+     1155000.0
+    ],
+    [
      29075.6,
      891100.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"

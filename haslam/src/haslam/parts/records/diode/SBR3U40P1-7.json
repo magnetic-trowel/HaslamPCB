@@ -969,7 +969,14 @@
    "cond": "SPICE model evaluated at its nominal temperature (TNOM, 27 °C by SPICE default): VF = N·Vt·ln(IF/IS + 1) + IF·RS, Vt = kT/q at 300.15 K",
    "method": "model",
    "src": "spice",
-   "loc": "computed from .MODEL SBR3U40P1 parameters IS, N, RS"
+   "loc": "computed from .MODEL SBR3U40P1 parameters IS, N, RS",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_V",
+     "vf_1A_V"
+    ]
+   }
   },
   "cj_vs_vr_spice": {
    "x": "vr_V",
@@ -1019,7 +1026,13 @@
    "cond": "SPICE depletion capacitance CJO/(1 + VR/VJ)^M",
    "method": "model",
    "src": "spice",
-   "loc": "computed from .MODEL SBR3U40P1 parameters CJO, VJ, M"
+   "loc": "computed from .MODEL SBR3U40P1 parameters CJO, VJ, M",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "cj_pF"
+    ]
+   }
   }
  },
  "equations": {

@@ -238,10 +238,11 @@
   },
   "srf_MHz": {
    "typ": 117.0,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 117.2",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 117.2; minimum 90 MHz from the sheet (p. 1 ratings table, row LQH5BPB1R0NT0L)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 90.0
   },
   "impedance_peak_ohm": {
    "typ": 2571.0,
@@ -1296,28 +1297,68 @@
      570.6
     ],
     [
+     69.7754,
+     649.6
+    ],
+    [
      77.5038,
      810.6
+    ],
+    [
+     83.126,
+     962.6
     ],
     [
      92.3332,
      1309.0
     ],
     [
+     99.0311,
+     1669.0
+    ],
+    [
      110.0,
      2390.0
+    ],
+    [
+     112.59,
+     2535.0
+    ],
+    [
+     117.189,
+     2571.0
+    ],
+    [
+     121.976,
+     2399.0
     ],
     [
      126.957,
      2112.0
     ],
     [
+     137.54,
+     1560.0
+    ],
+    [
+     143.158,
+     1349.0
+    ],
+    [
      155.091,
      1041.0
     ],
     [
+     168.019,
+     834.7
+    ],
+    [
      182.024,
      689.7
+    ],
+    [
+     205.251,
+     538.3
     ],
     [
      222.36,
@@ -1356,12 +1397,24 @@
      60.02
     ],
     [
+     977.967,
+     48.7
+    ],
+    [
      1059.49,
      42.86
     ],
     [
+     1147.8,
+     39.16
+    ],
+    [
      1243.48,
      37.98
+    ],
+    [
+     1347.13,
+     39.5
     ],
     [
      1519.03,
@@ -1380,11 +1433,15 @@
      104.2
     ],
     [
+     2769.17,
+     115.6
+    ],
+    [
      3000.0,
      123.3
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 284 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 284",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1398,143 +1455,199 @@
      1.1021
     ],
     [
-     0.127776,
-     1.0989
+     0.119134,
+     1.0998
     ],
     [
-     0.157649,
-     1.0961
+     0.137045,
+     1.0979
     ],
     [
-     0.201437,
-     1.0917
+     0.163267,
+     1.0953
     ],
     [
-     0.248531,
-     1.0878
+     0.187813,
+     1.0932
     ],
     [
-     0.317563,
-     1.0824
+     0.223749,
+     1.0899
     ],
     [
-     0.405769,
-     1.076
+     0.257388,
+     1.0869
+    ],
+    [
+     0.306636,
+     1.0831
+    ],
+    [
+     0.352737,
+     1.0798
+    ],
+    [
+     0.420228,
+     1.0751
     ],
     [
      0.500634,
      1.0703
     ],
     [
-     0.639689,
-     1.0634
+     0.575901,
+     1.0663
+    ],
+    [
+     0.686093,
+     1.0617
     ],
     [
      0.789243,
      1.0578
     ],
     [
-     1.00846,
-     1.0518
+     0.940255,
+     1.0536
     ],
     [
-     1.24423,
-     1.0478
+     1.08162,
+     1.0505
     ],
     [
-     1.58983,
-     1.0437
+     1.28857,
+     1.0471
     ],
     [
-     2.03142,
-     1.0408
+     1.53512,
+     1.0442
     ],
     [
-     2.50634,
-     1.0389
+     1.76592,
+     1.0424
     ],
     [
-     3.2025,
-     1.0377
+     2.10381,
+     1.0404
+    ],
+    [
+     2.4201,
+     1.0392
+    ],
+    [
+     2.88316,
+     1.0381
+    ],
+    [
+     3.31662,
+     1.0378
     ],
     [
      3.95122,
      1.0378
     ],
     [
-     5.0487,
-     1.0391
+     4.54526,
+     1.0384
+    ],
+    [
+     5.41494,
+     1.0398
     ],
     [
      6.45102,
      1.0415
     ],
     [
-     7.95922,
-     1.0433
+     7.4209,
+     1.0428
+    ],
+    [
+     8.84079,
+     1.0442
     ],
     [
      10.17,
      1.0456
     ],
     [
-     12.5476,
-     1.048
+     12.1159,
+     1.0476
     ],
     [
-     16.0328,
-     1.0516
+     13.9374,
+     1.0494
     ],
     [
-     20.4861,
-     1.0581
+     16.6042,
+     1.0523
     ],
     [
-     25.2755,
-     1.068
+     19.1005,
+     1.0558
     ],
     [
-     32.296,
-     1.0885
+     22.7551,
+     1.0624
     ],
     [
-     39.8466,
-     1.1208
+     27.109,
+     1.0726
+    ],
+    [
+     31.1847,
+     1.0848
+    ],
+    [
+     37.1515,
+     1.1078
+    ],
+    [
+     42.7371,
+     1.1365
     ],
     [
      50.9143,
      1.1932
     ],
     [
-     62.8176,
-     1.3153
+     58.5689,
+     1.2655
     ],
     [
-     80.2657,
-     1.6106
+     69.7754,
+     1.4139
+    ],
+    [
+     83.126,
+     1.6744
+    ],
+    [
+     95.6235,
+     1.9434
+    ],
+    [
+     99.0311,
+     1.9604
     ],
     [
      102.56,
      1.8894
     ],
     [
+     106.215,
+     1.6474
+    ],
+    [
+     110.0,
+     1.1357
+    ],
+    [
      112.59,
      0.5491
-    ],
-    [
-     1581.07,
-     6.0315e-05
-    ],
-    [
-     2010.32,
-     0.00060161
-    ],
-    [
-     2556.11,
-     0.0002274
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 215 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 202; ends at the resonance, above which the service gives no inductance until far beyond",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1724,7 +1837,7 @@
      23010.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1747,7 +1860,7 @@
   {
    "kind": "spice",
    "url": "https://ds.murata.co.jp/simserve/characteristics?ReqType=GetNetList&partnumbers=LQH5BPB1R0NT0",
-   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): C1 port1-port2 5.22e-13; L2 port1-1 1.02e-06; R2 1-port2 0.0454; R3 port1-port2 4640; L4 port1-2 1.46e-05; R4 2-port2 72; C5 port1-3 3.51e-11; L5 3-4 6.69e-06; R5 4-port2 2330; C6 port1-5 5.32e-13; L6 5-6 1.34e-08; R6 6-port2 57.3. Evaluated: L(100 kHz) 1.018 µH, |Z| peak 3617 ohm at 168.7 MHz, Re Z(500 kHz) 143.3 mΩ (measured 131.7). Against the measured |Z| up to half the resonance the largest difference is -22 %."
+   "note": "Murata netlist (copyright Murata; file not committed), static, small signal, 0 A DC. Elements (ohm, H, F): C1 port1-port2 5.22e-13; L2 port1-1 1.02e-06; R2 1-port2 0.0454; R3 port1-port2 4640; L4 port1-2 1.46e-05; R4 2-port2 72; C5 port1-3 3.51e-11; L5 3-4 6.69e-06; R5 4-port2 2330; C6 port1-5 5.32e-13; L6 5-6 1.34e-08; R6 6-port2 57.3. Evaluated: L(100 kHz) 1.018 µH, |Z| peak 3617 ohm at 168.7 MHz, Re Z(500 kHz) 143.3 mΩ (measured 131.7). Against the measured |Z| up to half the resonance the largest difference is -23 %."
   }
  ],
  "gaps": [
@@ -1777,7 +1890,7 @@
     "srf_model_MHz"
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives typ 117 (|Z| maximum, no DC bias; list column SRF(MHz) 117.2; |Z| curve maximum), the maker's model typ 168.7 (|Z| maximum of the netlist)."
+   "says": "srf_MHz: the data sheet gives min 90/typ 117 (|Z| maximum, no DC bias; list column SRF(MHz) 117.2; minimum 90 MHz from the sheet (p. 1 ratings table, row LQH5BPB1R0NT0L); |Z| curve maximum), the maker's model typ 168.7 (|Z| maximum of the netlist)."
   },
   {
    "kind": "figure",

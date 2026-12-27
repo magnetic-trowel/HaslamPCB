@@ -423,7 +423,7 @@ cj_at_V|5|/2.5/|1|
 theta_ja_K_W|4|/{ja}/|1|
 ipp_A|4|//6|1|8/20 us, 25 C
 ppk_W|4|//90|1|8/20 us, 25 C
-esd_contact_kV|4|30000//|1e-3|IEC 61000-4-2 contact discharge''',clamp=[5,SURGE+', pin 1 to pin 2, typical','typ',(1,'10'),(5,'14')],gaps=dict(tj_max_C=_no['tj_max_C']),
+esd_contact_kV|4|30000//|1e-3|IEC 61000-4-2 contact discharge''',clamp=[5,SURGE+', pin 1 to pin 2, maximum','max',(1,'10'),(5,'14')],gaps=dict(tj_max_C=_no['tj_max_C']),
     cj=(7,1,((0,16.4),(0.5,15),(1,14.1),(1.5,13.3),(2,12.8),(2.5,12.3),(3,12),(3.5,11.6),(4,11.4),(4.5,11.1),(5,10.9)),'pin 1 to pin 2, typical, Figure 5-8',1.,'read by eye from the picture in the PDF, about 1 % of full scale'))
 _b06('TPD1E10B06DPYR',package='DPY',what='one-line 12 pF bidirectional ESD protector in 0402',col=dict(ja='615.5'))
 _b06('TPD1E10B06DYAR',package='DYA',what='one-line 12 pF bidirectional ESD protector in SOD-523',col=dict(ja='730.8'))
@@ -459,7 +459,7 @@ vf_V|5|/0.8/|1|1 mA
 vf_at_A|5|/1/|1e-3|
 vbr_V|5|6//8|1|10 uA
 vbr_at_mA|5|/10/|1e-3|
-ir_uA|5|//1|1e-3|
+ir_uA|5|/1/|1e-3|either sign, VCC 5 V
 cj_pF|5|/1.6/2|1|VCC 5 V, line at VCC/2, 10 MHz
 cj_at_V|5|/{vcc}/|.5|half of VCC 5 V
 tj_max_C|4|//150|1|
@@ -495,8 +495,8 @@ _c = dict(vr='leakage below 50 nA',lo='4.5',t='',hi='7.5',e='',h='5.1',tp=4,esd=
 _g = ti_gaps
 _321a = sheet('TI','esd321','SLVSEN8C, July 2018, revised June 2025',rows=_321,clamp=[5,TLP+', I/O to GND, typical','typ',(16,'6.8')],negative=[5,TLP+', GND to I/O, typical','typ',(.001,'0.8'),(16,'4.7')],
     tlp=(6,0,TLP+', I/O to GND, typical'),tln=(6,1,TLP+', GND to I/O, typical'),cj=(7,1,0,'I/O to GND, 25 C, typical'),gaps=_g(),notes=[hold('5.1')],family='TI ESD321, snapback ESD protection diode')
-_321a('ESD321DPYR',package='DPY',net=one(k='I/O',a='GND'),what='one-line 0.9 pF ESD protector in 0402',col=dict(_c,r='0.13',rn='0.2',vs='6.3',c='0.9',cm='1.1',ipp='6',w='40',ja='774.7'))
-_321a('ESD321DYAR',package='DYA',net=one('2','1',k='I/O',a='GND'),what='one-line 0.9 pF ESD protector in SOD-523',col=dict(_c,r='0.13',rn='0.2',vs='6.3',c='0.9',cm='1.1',ipp='6',w='40',ja='437.8'))
+_321a('ESD321DPYR',package='DPY',net=one(k='I/O',a='GND'),what='one-line 0.9 pF ESD protector in 0402',col=dict(_c,r='0.13',rn='0.2',vs='6.3',c='0.9',cm='1.1',ipp='6',w='40',ja='437.8'))
+_321a('ESD321DYAR',package='DYA',net=one('2','1',k='I/O',a='GND'),what='one-line 0.9 pF ESD protector in SOD-523',col=dict(_c,r='0.13',rn='0.2',vs='6.3',c='0.9',cm='1.1',ipp='6',w='40',ja='774.7'))
 sheet('TI','esd351','SLVSEO3, July 2018',rows=_321,clamp=[5,TLP+', I/O to GND, typical','typ',(16,'6.5')],negative=[5,TLP+', GND to I/O, typical','typ',(.001,'0.8'),(16,'2.5')],
     tlp=(6,0,TLP+', I/O to GND, typical'),tln=(6,1,TLP+', GND to I/O, typical'),cj=(6,7,0,'I/O to GND, 25 C, typical'),gaps=_g(),notes=[hold('5.1')],family='TI ESD351, snapback ESD protection diode')('ESD351DPYR',package='DPY',
     net=one(k='I/O',a='GND'),what='one-line 1.8 pF ESD protector in 0402',col=dict(_c,r='0.1',rn='0.08',vs='6.1',c='1.8',cm='2.2',ipp='6',w='36',ja='409.4'))
@@ -1007,8 +1007,8 @@ _4114 = sheet('onsemi','nup4114','NUP4114/D, December 2021, Rev. 8',rows='''vrwm
 vbr_V|2|5.5/6.5/|1|1 mA
 vbr_at_mA|2|/1/|1|
 ir_uA|2|//1.0|1|5.5 V
-cj_pF|2|/0.6/|1|I/O to GND, 0 V, 1 MHz
-cj_line_line_pF|2|/0.3/|1|I/O to I/O, 0 V, 1 MHz
+cj_pF|2|//0.6|1|I/O to GND, 0 V, 1 MHz; the front page calls it typical
+cj_line_line_pF|2|//0.3|1|I/O to I/O, 0 V, 1 MHz
 vclamp_supply_8A_V|2|/9.2/10|1|8 A, 8/20 us, pin 5 to pin 2
 ipp_A|2|//12|1|8/20 us, pin 5 to pin 2
 esd_contact_kV|1|8//|1|IEC 61000-4-2 contact discharge

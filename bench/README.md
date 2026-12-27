@@ -77,7 +77,7 @@ haslambench tasks --write-suite my-suite.txt   # the boards that qualified here
 
 ### Experiment-tier suites
 
-`sprint-frontier` (60 boards), `sprint-quality` (80), `ladder` (300), `canary` (28), `merit-213` (archived) and 58
+`sprint-frontier` (59 boards), `sprint-quality` (80), `ladder` (300), `canary` (28), `merit-213` (archived) and 60
 mechanism lists: [how they were built](suites/README.md#how-the-suites-were-built), [coverage](suites/COVERAGE.md).
 
 ### Reproducing PCBWorld's routing baseline
@@ -87,4 +87,25 @@ mechanism lists: [how they were built](suites/README.md#how-the-suites-were-buil
 ## Scoring
 
 [SCORING](SCORING.md): the scorer rebuilds each board from the task input plus the method's allowed changes, installs the
-reference rules, refills the zones and runs DRC in a fresh process. Current versions: score 18, task spec 12.
+reference rules, refills the zones and runs DRC in a fresh process. Current versions: score 18, task spec 14 (route tasks 13).
+
+## Design rules
+
+A task is judged by the design's own rules (task spec 13). `kicad-cli pcb import` writes no project, so before, a board
+imported from Eagle or Altium, or published without its project, ran under KiCad's defaults (0.2 mm clearance and track,
+0.5/0.3 mm via, 0.5 mm copper to edge) that nobody chose. `prepare.correct_rules` writes into every folder of the task:
+
+| `origin` | Rules from | `basis` of a change |
+|---|---|---|
+| `source` | the Eagle (`.brd`) or Altium (`.PcbDoc`) file the board was imported from: `source_pcb` of a fetched board, `source.*` in a corpus folder | `source` |
+| `recorded` | the board's `design-rules.json` (a change set, [feasibility check](../docs/topics/architecture/feasibility-check.md#rules-that-are-not-the-designs-haslamfeasibilitymismatch-stated)), where a value had to be inferred; it replaces the reading of the source | `source`, `human_copper` (no file of the design states the rule; its human copper keeps the value) or both joined by `+` |
+
+- Only loosens, never below the fab's finest. `task.json` `design_rules` lists each change with basis, reason and edits
+  (key, before, after), the source's stricter rules (`stricter`: Eagle and Altium state several values where KiCad has
+  one; not applied) and the human layout's DRC counts before (`original_drc`).
+- A source states minimums; the net class's track width and via stay as imported unless a recorded change sets them.
+- `design-rules.json` is task data, not in this repository: beside the board for `prepare-dir`; `prepare` looks in
+  `--board-facts DIR` (`DIR/<id>/`, default `$HASLAM_RESULTS/boards`, `~/haslam-baselines/boards`), for `pintypes.json` too.
+- `--rules original` (`prepare`, `prepare-dir`) gives the task as imported.
+- Not read: PADS, Cadstar and Allegro sources, binary Eagle files (version 5 and older), a KiCad 5 `.pro` of a board that
+  has one.

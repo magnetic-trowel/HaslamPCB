@@ -137,6 +137,7 @@ class PhysRouter:
         self.work.mkdir(parents=True, exist_ok=True)
         b = load(path)
         from haslam.intent import facts as F
+        F.name_parts(b, intent or {})
         self.brief = B.build(b, facts=F.facts_of(intent) or None)
         bd = self.bd = M.build(b, self.brief)
         self.srcs = S.add_all(bd, self.brief, intent=intent)

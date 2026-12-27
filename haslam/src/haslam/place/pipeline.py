@@ -835,7 +835,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         P_ = Problem.build(b, grid=grid_step, net_kinds=_net_kinds(brief), held={fp.uuid for fp in held} | frozen,
                            angle_step=angle_step, severity=severity or _severity_mode(board, board_path, opts),
                            part_rotations=rel.rotations if rel is not None else None,
-                           custom_pad_copper=float(setting("place_custom_pad_copper", board_path, opts) or 0.0) > 0)
+                           custom_pad_copper=float(setting("place_custom_pad_copper", board_path, opts) or 0.0) > 0,
+                           placed_drawings=rel.named() if rel is not None else ())
         if rel is not None and rel.kin:
             # required regions: hard keep-ins every later stage honours (Problem.set_keep_in)
             kin = P_.set_keep_in(rel.keep_in(P_))
@@ -866,8 +867,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
     rep["severity"] = dict(mode=P.severity_mode, project_downgrades=dict(P.downgraded))
     rep["severity_used"] = P.severity_mode
     rep.setdefault("hazards", []).extend(P.severity_hazards())
-    if fixed_text(board):
-        # board-level copper text: KiCad's glyphs for the exact check (and the silk texts with
+    if fixed_text(board) or P.inner_text or any(p.fp.cu_text for p in P.parts):
+        # copper text (the board's on any layer, a footprint's own): KiCad's glyphs for the exact check (and the silk texts with
         # them, one pcbnew call)
         rep["silk_text"] = exactmod.refine_silk_text(P, log=log)
     if angle_step:
@@ -1693,7 +1694,8 @@ def _pin_edge_connectors(board, brief, held, fixed, angle_step, seed, rep, log, 
         return board, {}
     try:
         P0 = Problem.build(board, net_kinds=_net_kinds(brief), held={fp.uuid for fp in held} | set(fixed),
-                           angle_step=angle_step, part_rotations=relations.rotations if relations is not None else None)
+                           angle_step=angle_step, part_rotations=relations.rotations if relations is not None else None,
+                           placed_drawings=relations.named() if relations is not None else ())
         idx = [p.i for p in P0.parts if p.movable and p.uuid in want]
         if not idx:
             return board, {}
@@ -1731,7 +1733,7 @@ def _pin_near(board, brief, held, fixed, angle_step, rep, log, relations):
     poses, failed = {}, {}
     try:
         P0 = Problem.build(board, net_kinds=_net_kinds(brief), held={fp.uuid for fp in held} | set(fixed),
-                           angle_step=angle_step, part_rotations=relations.rotations)
+                           angle_step=angle_step, part_rotations=relations.rotations, placed_drawings=relations.named())
         P0.set_keep_in(relations.keep_in(P0))
         st0 = State(P0)
         by = {p.uuid: p for p in P0.parts}

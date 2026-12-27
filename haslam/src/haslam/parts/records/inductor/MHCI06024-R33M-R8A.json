@@ -4,7 +4,7 @@
  "manufacturer": "Chilisin",
  "class": "inductor",
  "status": "research record",
- "summary": "0.33 µH ±20 % molded magnetically shielded power choke (MHCI06024), 7.3 × 6.6 × 2.4 mm, DCR max 4.1 mΩ, Isat 24.5 A typ at 30 % drop, Irms 18 A typ at 40 °C rise; table values only.",
+ "summary": "0.33 µH ±20 % molded magnetically shielded power choke (MHCI06024), 7.3 × 6.6 × 2.4 mm, DCR max 4.1 mΩ, Isat 24.5 A typ at 30 % drop, Irms 18 A typ at 40 °C rise; temperature rise against current from the sheet's figure.",
  "family": "Chilisin MHCI06024, molded magnetically shielded power choke ('Molding Power Choke')",
  "variants": [
   "MHCI06024-R33M-R8A (the suffix after the tolerance code is the 'Material' field of the ordering code, which the catalogue does not decode)"
@@ -149,6 +149,62 @@
    "src": "ds",
    "loc": "p. 15 electrical table of MHCI06024, row MHCI06024-R33M-R8A, Isat column; table notes",
    "method": "table"
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.935,
+     0.954
+    ],
+    [
+     5.972,
+     4.61
+    ],
+    [
+     11.94,
+     14.6
+    ],
+    [
+     14.03,
+     19.2
+    ],
+    [
+     15.97,
+     24.7
+    ],
+    [
+     18.06,
+     32.0
+    ],
+    [
+     19.99,
+     40.2
+    ],
+    [
+     21.94,
+     50.3
+    ],
+    [
+     24.03,
+     62.2
+    ],
+    [
+     25.97,
+     79.5
+    ]
+   ],
+   "cond": "DC; ambient and test board not stated",
+   "src": "ds",
+   "loc": "p. 15, chart \"Temperature Change vs DC Current\", the curve whose end is labelled R33",
+   "method": "digitized",
+   "uncertainty": "±0.8 °C and ±0.2 A: vector polyline whose points are rounded to 0.75 page points; axis residual 0.3%",
+   "note": "Curve ends at 25.97 A, 79.5 °C. The 0 A point is definitional. At the table's Irms (18 A for 40 °C) the curve shows 31.8 °C."
   }
  },
  "models": [],
@@ -183,12 +239,23 @@
   },
   {
    "key": "irms_20K_rise_A",
-   "reason": "Only the 40 °C rise is tabulated; the curve of this value could not be told apart in the temperature-rise chart, or is not drawn."
+   "reason": "Only the 40 °C-rise Irms is tabulated; the plotted temperature rise is in curves.temperature_rise_vs_current."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "irms_A",
+    "temperature_rise_vs_current"
+   ],
+   "says": "At the table's Irms (18 A, defined at 40 °C rise) the plotted temperature rise is 31.8 °C; the sheet states no test board for either.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": [
   "Isat and Irms are typical values (column headers \"Typ.\"); RDC is a maximum. Test conditions are one note block per size table: the notes are the same on every size.",
   "Pin numbers are this record's convention; the catalogue drawing shows no start-of-winding mark.",
-  "Table values only."
+  "The plotted curves are straight pieces between a few measured or computed points: do not extrapolate past their ends."
  ]
 }

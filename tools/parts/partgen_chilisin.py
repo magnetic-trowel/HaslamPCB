@@ -25,10 +25,13 @@ from haslam.parts import library as partlib
 from ratings import define
 import figpanels
 import figvec
-from bourns_figures import attach,even_axis
+import numpy as np
+from bourns_figures import attach,attach_rise,even_axis
+from scipy.optimize import linear_sum_assignment
 
 ALONE = 0.11         # a curve starts this near to its value's nominal inductance, when it has to be told by that alone
 COARSE = 0.03        # largest reading error of L (half a step) that a curve may have, fraction of the nominal value
+CLEAR = 4.          # page points by which the labels must lie nearer to their curves than in any other pairing of the two
 STEP = 0.75          # page points: grid on which the charts' points were rounded
 URL = 'https://datasheet.lcsc.com/datasheet/pdf/9a8c88491c6eccf1203c96061e881ed6.pdf?productCode=C285744'
 ROW = re.compile(r'^\s*(MH[CI][CI])(\d{5})-(\w+)-(R\d+A?)\s+([\d.]+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*$')
@@ -87,6 +90,7 @@ def figures(pdf,page,rows):
     The charts are polylines with their points rounded to STEP page points, so the reading error of L is half a step whatever the value."""
     svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),str(pdf),'-'],check=True,capture_output=True).stdout.decode()
     strokes = [(c,l) for _,c,w,ls in figvec._paths(svg) for l in ls if w>1.2 and c!='rgb(0%,0%,0%)']
+    thin = [(c,l) for _,c,w,ls in figvec._paths(svg) for l in ls if w>.4 and c!='rgb(0%,0%,0%)']           # one curve goes on in a thin stroke
     got = {}
     for p in figpanels.panels(pdf,page):
         kind = 'L' if 'Inductance' in p['above'] else 'T' if 'Change' in p['above'] else None
@@ -96,12 +100,12 @@ def figures(pdf,page,rows):
         tox,xtop,xres = axis(p['below'],p['vs'],x0,x1)
         toy,ytop,yres = axis(p['left'],p['hs'],y1,y0)
         colours = {}
-        for c,l in strokes:
+        for c,l in strokes if kind=='L' else thin:
             if all(x0-1<x<x1+1 and y0-1<y<y1+1 for x,y in l):
                 if l not in colours.setdefault(c,[]):          # some charts draw a line twice
                     colours[c].append(l)
         lines = [(c,even([(max(0.,tox(x)),toy(y)) for x,y in l])) for c,ls in colours.items() for l in figpanels.joined(ls,1.) if l[-1][0]-l[0][0]>.03*(x1-x0)]
-        got[kind] = dict(xtop=xtop,ytop=ytop,xres=xres,yres=yres,inside={w[2] for w in p['words']},step=STEP/(y1-y0)*(toy(y0)-toy(y1)),lines=lines)
+        got[kind] = dict(xtop=xtop,ytop=ytop,xres=xres,yres=yres,inside={w[2] for w in p['words']},words=p['words'],at=lambda x,y,tox=tox,toy=toy:(tox(x),toy(y)),step=STEP/(y1-y0)*(toy(y0)-toy(y1)),lines=lines)
     if set(got)!={'L','T'}:
         raise ValueError(f'p. {page}: charts {sorted(got)}')
     by = sorted((m for m in rows if rows[m]['code'][:-1] in got['L']['inside']),key=lambda m:rows[m]['L'])
@@ -122,6 +126,57 @@ def figures(pdf,page,rows):
             unc=f"±{half:.2g} µH ({half/rows[m]['L']:.1%} of nominal) and ±{.005*a['xtop']:.2g} A: vector polyline whose points are rounded to {STEP} page points; axis residual {max(a['xres'],a['yres']):.1%}",
             unc_T=f"±{max(b['step']/2,.005*b['ytop']):.2g} °C and ±{.005*b['xtop']:.2g} A: vector polyline whose points are rounded to {STEP} page points; axis residual {max(b['xres'],b['yres']):.1%}",
             note='The plotted curves are straight pieces between a few measured or computed points: do not extrapolate past their ends.')
+    return out,rises(got['T'],rows,out,page)
+
+
+def rises(chart,rows,known,page):
+    """{mpn: dict(T=points, where_T, unc_T, ...) or a reason} of the temperature chart for the parts whose curve its label tells: every label stands at the end of its curve.
+
+    The labels are given to the curves so that they lie nearest to their ends in sum. A pairing counts if every other one is CLEAR worse, if the colour
+    of the part's curve in the inductance chart (known) says the same, or if the currents at 40 degC fit the table better than in the second-best pairing; a part for which the two contradict each other gets none."""
+    parts = {r['code'][:-1]:m for m,r in rows.items()}
+    label = [w for w in chart['words'] if w[2] in parts]
+    lines = chart['lines']
+    if not label or not lines:
+        return {}
+    ends = [l[-1] for _,l in lines]
+    place = [chart['at'](w[0],w[1]) for w in label]
+    wide,tall = (abs(a-b) for a,b in zip(chart['at'](1000,0),chart['at'](0,1000)))      # units per 1000 page points
+    far = np.array([[1000*math.hypot((x-a)/wide,(y-b)/tall) for x,y in place] for a,b in ends])
+    first = dict(zip(*linear_sum_assignment(far)))
+    colour = {}
+    for m,k in known.items():
+        if k['T']:
+            colour[m] = next(i for i,(_,l) in enumerate(lines) if l==k['T'])
+    agreed = {i:j for i,j in first.items() if colour.get(parts[label[j][2]])==i}
+    for i,j in agreed.items():
+        keep = far[i,j]
+        far[i,:],far[:,j] = 1e4,1e4
+        far[i,j] = keep
+    best = linear_sum_assignment(far)
+    def miss(pairs):
+        """How far the currents at 40 degC of the paired curves lie from the Irms of the table, which is defined there; inf if a curve ends before."""
+        off = 0.
+        for i,j in zip(*pairs):
+            l = lines[i][1]
+            at = next((a+(c-a)*(40-b)/(d-b) for (a,b),(c,d) in zip(l,l[1:]) if b<=40<d),None)
+            off += abs(math.log(at/rows[parts[label[j][2]]]['irms'])) if at else math.inf
+        return off
+    out = {}
+    for i,j in zip(*best):
+        m = parts[label[j][2]]
+        other = far.copy()
+        other[i,j] = 1e5
+        second = linear_sum_assignment(other)
+        margin = other[second].sum()-far[best].sum()
+        if m in colour and colour[m]!=i:
+            out[m] = 'the label at the end of its curve and the colour of the curve in the inductance chart name different curves'
+        elif i not in agreed and margin<CLEAR and not miss(best)<miss(second):
+            out[m] = 'its label in the temperature-rise chart stands between the ends of two curves'
+        else:
+            out[m] = dict(T=lines[i][1],xtop=chart['xtop'],ttop=chart['ytop'],tres=chart['yres'],
+                where_T=f"p. {page}, chart \"Temperature Change vs DC Current\", the curve whose end is labelled {label[j][2]}",
+                unc_T=f"±{max(chart['step']/2,.005*chart['ytop']):.2g} °C and ±{.005*chart['xtop']:.2g} A: vector polyline whose points are rounded to {STEP} page points; axis residual {max(chart['xres'],chart['yres']):.1%}")
     return out
 
 
@@ -130,7 +185,7 @@ def code_L(code):
     return float(c.replace('R','.')) if 'R' in c else float(c[:2])*10**int(c[2])
 
 
-def record(mpn,r,dims,source,fig=None):
+def record(mpn,r,dims,source,fig=None,rise=None):
     d = dims[r['size']]
     if abs(code_L(r['code'])-r['L'])>1e-9 or r['code'][-1]!='M' or r['tol']!=20:
         raise ValueError(f'{mpn}: code and row disagree')
@@ -185,6 +240,15 @@ def record(mpn,r,dims,source,fig=None):
         rec['ambiguities'] = [dict(kind='document',keys=[],says='package.body_mm: the dimension table prints '+' and '.join(odd)+'.',used='body_mm holds B as printed, and the height with its tolerance added: the larger reading')]
     if fig:
         attach(rec,fig,isat,30,r['irms'])
+    if 'temperature_rise_vs_current' not in rec['curves']:
+        if isinstance(rise,dict):
+            amb = attach_rise(rec,rise,r['irms'])
+            if amb:
+                rec['ambiguities'] = rec.get('ambiguities',[])+amb
+            rec['summary'] = rec['summary'].replace('; table values only.','; temperature rise against current from the sheet\'s figure.')
+            rec['notes'] = [n for n in rec['notes'] if not n.startswith('Table values only')]+['The plotted curves are straight pieces between a few measured or computed points: do not extrapolate past their ends.']
+        else:
+            next(g for g in rec['gaps'] if g['key']=='irms_20K_rise_A')['reason'] = 'Only the 40 °C rise is tabulated; '+(rise or "the catalogue's temperature-rise chart of this size draws no curve with this value's label")+'.'
     return rec
 
 
@@ -206,11 +270,12 @@ def main(argv=None):
         r['page'] = next(i for i,p in enumerate(pages,1) if re.search(re.escape(mpn)+r'\s',p))
     source = dict(id='ds',kind='datasheet',url=URL,revision='Chilisin "Molding Power Choke - MHCC/MHCI Series" catalogue, 23 pages, LCSC copy; no revision printed (PDF created 2012-11-07, modified 2017-03-22)',
                   retrieved=datetime.date.fromtimestamp(pdf.stat().st_mtime).isoformat(),sha256=hashlib.sha256(pdf.read_bytes()).hexdigest())
-    figs = {}
+    figs,rise = {},{}
     for page in sorted({r['page'] for r in rows.values()}):
         here = {m:r for m,r in rows.items() if r['page']==page}
         try:
-            read_ = figures(pdf,page,here)
+            read_,got = figures(pdf,page,here)
+            rise.update(got)
         except ValueError as e:
             print('CHART NOT READ:',e)
             read_ = {}
@@ -229,7 +294,7 @@ def main(argv=None):
                 print(mpn,'FAILED:','record exists' if path.exists() else 'not in the catalogue'); failed += 1
             continue
         try:
-            rec = json.loads(json.dumps(record(mpn,rows[mpn],dims,source,figs.get(mpn))))
+            rec = json.loads(json.dumps(record(mpn,rows[mpn],dims,source,figs.get(mpn),rise.get(mpn))))
         except ValueError as e:
             print(e); failed += 1; continue
         bad = partlib.check(partlib.annotate(rec))+partlib.missing(rec)

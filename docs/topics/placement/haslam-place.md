@@ -1,7 +1,7 @@
 # haslam place: the placer, what works, what did not
 
 Scope: hub for `haslam place`: pipeline stages → modules, budgets, and where each result lives. Not here: mechanism and runs -> research pages linked per section (defensive publications, canonical for numbers).
-Keys: haslam place, physics-first placer, pipeline.py, Problem, brief, macros, seed, CP-SAT floorplan, FastAnnealer, numba engine, legalize, ExactModel, exact closed loop, fix_order, fix_silk, KiCad loop, human gate, labels, --fix-class, mech_rules, routability estimators, probe-select, dense sensor boards, pmw3610, feasibility gate, place_anneal_quench, place_legalize_structures, fast_edge_weight, regional_refine
+Keys: haslam place, physics-first placer, pipeline.py, Problem, brief, macros, seed, CP-SAT floorplan, FastAnnealer, numba engine, legalize, ExactModel, exact closed loop, fix_order, fix_silk, KiCad loop, human gate, labels, --fix-class, mech_rules, routability estimators, probe-select, dense sensor boards, pmw3610, feasibility gate, place_anneal_quench, place_legalize_structures, fast_edge_weight, regional_refine, logo, silkscreen artwork, drawing-only footprint, copper logos, artwork on copper, netless copper, copper text
 
 ## Pipeline
 
@@ -39,6 +39,7 @@ Source [`haslam/src/haslam/place/`](../../../haslam/src/haslam/place/), entry `h
 - **Padstacks**: a pad whose copper differs by layer is cleared on each side by that side's shape (`legalize.pad_faces`), at the edge and round holes by all of them.
 - **Barrier split** (`barrier_split` 2, `haslam.place.barriers`): each region of a board split by voids or all-copper keepouts is placed on its own after a probe that each region can legalize its parts (`fit_split`); a merged board that collides across regions is placed whole instead; barrier-fit2-ab-m6: per-attempt opens −28 % [−42, −13] on 46 split boards -> [barriers](../../research/placement/barriers-voids-2611.md). `barrier_net_weight` 1 (off).
 - **Zone keep-out** (`zone_keepout` 1, `haslam.place.zones`) on; zone pull off (`zone_pull` 0) -> [zone-aware placement](../../research/placement/zone-aware-placement.md).
+- **Silkscreen artwork last** (`haslam.board.drawings`): an unlocked footprint that holds silkscreen, no graphic on any other layer (a fab or user-layer body makes it a part), no pad, rule area or zone (a logo, a label, a certification mark) is no part of the problem: no room, no move. On the finished board `settle` leaves it where the input has it if what the run placed keeps clear of it, else puts it at the nearest spot clear of mask openings (mask-layer zones too), other silkscreen, the edge and Margin lines (`moved_mm` in the report); artwork the input has beside the board goes near the one part its text names (reference, connector pin), else where the most space is around it. Same side, and the same angle (artwork without a place yet: upright, 0° on the front, 180° on the back); turned by 90° only when no unturned spot is clear. No clear spot: least ink lost, `drawing_no_room`. Artwork an intent names, and locked artwork, stays a part.
 - **Tight parts first** (`anchor_tight` 1): a big part with no spot free of the fixed geometry is fixed before the seed -> [anchor tight parts](../../research/placement/anchor-tight-parts.md).
 - **Relations** (`--intent FILE`, else the board's own `<stem>.haslam_intent.json`): holds, edge pins, rotation sets, keep-ins, pulls and the relation term -> [llm-relations](llm-relations.md).
 - **Rail feed loss** (`power_pull` "i2r", `haslam.physics.build._power_feeds`): I²R of every rail the DC plan feeds and whose voltage is known, each pad at its planned current over the net's minimum spanning tree, against 1 % (`LOSS_SHARE`) of the power delivered; grounds, rails a zone of their own carries and rails too light to matter are left out. Beside the distribution term (`distribution` 1, drop budget), not in its place. rail-place-1 (104 boards, k 2): rail loss of fully connected boards −16.9 % [−25.7, −9.5] (one board holds half of the total); opens, errors and physics sum no worse. The clean gain (+3.4 points [+0.5, +6.7]) did not survive a recheck by seed (+6.8 points on seed 0, 0.0 on seed 1; p 0.065): undecided; with `distribution` 0 no gain (rail loss +10.4 % [−17.6, +21.2]).
@@ -54,6 +55,22 @@ Source [`haslam/src/haslam/place/`](../../../haslam/src/haslam/place/), entry `h
 - **Placement decides most of the physics:** of the variance in routed physics between starts of a board, the router seed explains 26 % [14, 41]; the placement explains the rest (12 boards) [C].
 - **The anneal is not converged in wire length:** 16× against 4× the moves shortens HPWL by 7–22 % on 3 of 4 boards; the effect on routing is not known [C].
 - **One part boxed in by fixed parts makes the whole CP-SAT floorplan infeasible** (`cpsat.py`), so the placer retries without macros and margin (randomdelta6-atx12vo, 16 of 16 starts) [C].
+
+## Copper without a net
+
+Artwork, marks and texts on copper carry no net: every net, the drills and the board edge keep their clearance from them. Nothing moves, scales or drops them at board level; mask openings and silkscreen drawn with them stay where they are too.
+
+| Copper | Placer | Router export, last mile, link repair | Module stage |
+|---|---|---|---|
+| Board-level shapes (`gr_*`), on one copper layer or several, with or without mask (`(layers "F.Cu" "F.Mask")`) | `problem.fixed_copper`, `inner_copper` (drilled pads only) | `constraints.plan` obstacles from `pcbnew_bridge.route_info` | `Board.netless` |
+| Board-level texts, knockout included | `fixed_text`, `inner_text`: boxes on the grid, KiCad's outlines in the exact check | same | `Board.netless`, as boxes |
+| Shapes in a footprint | `Footprint.graphics`, moves with the part | same | `stage.copper.footprint_copper` |
+| Texts in a footprint | `Footprint.cu_text`, per quarter turn as silkscreen | same | same, as boxes |
+
+- Function is not guessed: copper without a net is an obstacle whether it is a logo or an antenna. Copper inside a footprint keeps its place in the footprint. A footprint with copper and no pads is placed like any part; lock it, and it stays.
+- A footprint's text wholly beside the board (a sheet's note, a frame) is no edge error, as in KiCad; one longer than the board holds no room on it.
+- Not read: text boxes, tables, dimensions and bar codes on copper (the router and KiCad's DRC see them).
+- Test boards: `bench/suites/mech/netless-copper.txt`.
 
 ## Where the rest lives
 

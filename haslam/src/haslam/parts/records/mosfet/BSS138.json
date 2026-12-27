@@ -1625,7 +1625,14 @@
    "cond": "ID 0.22 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "bss138.lib run in ngspice (spicefet.py)"
+   "loc": "bss138.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "rds_on_mohm",
+     "rds_on_4V5_mohm"
+    ]
+   }
   },
   "rds_on_vs_vgs_model_125C": {
    "x": "vgs_V",
@@ -1775,7 +1782,13 @@
    "cond": "ID 0.22 A, 125 C",
    "method": "model",
    "src": "model",
-   "loc": "bss138.lib run in ngspice (spicefet.py)"
+   "loc": "bss138.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "rds_on_125C_mohm"
+    ]
+   }
   },
   "rds_on_vs_temperature_model": {
    "x": "tj_C",
@@ -2011,7 +2024,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "bss138.lib run in ngspice (spicefet.py)"
+   "loc": "bss138.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "ciss_pF"
+    ]
+   }
   },
   "coss_vs_vds_model": {
    "x": "vds_V",
@@ -2109,7 +2128,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "bss138.lib run in ngspice (spicefet.py)"
+   "loc": "bss138.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "coss_pF"
+    ]
+   }
   },
   "crss_vs_vds_model": {
    "x": "vds_V",
@@ -2207,7 +2232,13 @@
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "bss138.lib run in ngspice (spicefet.py)"
+   "loc": "bss138.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "crss_pF"
+    ]
+   }
   },
   "gate_charge_model": {
    "x": "gate_charge_nC",
@@ -2381,7 +2412,13 @@
    "cond": "VDS 25 V, ID 0.22 A, 25 C",
    "method": "model",
    "src": "model",
-   "loc": "bss138.lib run in ngspice (spicefet.py)"
+   "loc": "bss138.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "qg_nC"
+    ]
+   }
   }
  },
  "models": [

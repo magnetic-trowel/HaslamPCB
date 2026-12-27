@@ -164,6 +164,7 @@ OBSOLETE = 'onsemi marks this data sheet obsolete. Another maker\'s part of the 
 NORMAL = 'The gain figure is normalized: multiply hfe_normalized_vs_ic by the gain at its reference current.'
 GAIN = 'The sheet draws the gain normalized to its value at a reference current only (hfe_normalized_vs_ic).'
 
+NO_LANDS = 'The sheet draws no pad layout.'
 JSCJ23 = dict(name='SOT-23 (JSCJ)',body_mm=[2.9,1.3,1.0],pins={'1':'B','2':'E','3':'C'},lands_mm=[[1,-.95,1.01,.6,.8],[2,.95,1.01,.6,.8],[3,0,-1.01,.6,.8]],
     loc='p. 3 "SOT-23 Suggested Pad Layout": pads 0.6 x 0.8 mm, 1.9 mm apart, 2.02 mm between the rows. Body middles',note='Top view, y down, origin at the pattern centre.')
 SOT26 = dict(name='SOT26 (SC74R, Diodes Incorporated)',body_mm=[3.0,1.6,1.1],pins={'1':'C1 (collector of transistor 1)','2':'B1 (base of transistor 1)','3':'B2 (base of transistor 2)','4':'C2 (collector of transistor 2)','5':'E2 (emitter of transistor 2)','6':'E1 (emitter of transistor 1)'},
@@ -404,7 +405,7 @@ dict(maker='JSCJ',file='C8542',revision='A,Apr,2011',polarity='P',package=dict(n
   figs=[fig('hfe',2,1,ONV(1),3,(loose(.1,1000),loose(10,500)),on('hfe_vs_ic','_100C',''),label='h_FE - I_C',crossing=True),fig('vces',2,3,SAT,200,(loose(.2,1000),loose(1,1000)),on('vce_sat_vs_ic','_100C',''),y=1e-3,label='V_CEsat - I_C',crossing=True),
         fig('vbes',2,2,SAT,10,(loose(.1,1000),('linear!',200,1000)),on('vbe_sat_vs_ic','','_100C'),y=1e-3,label='V_BEsat - I_C',crossing=True),fig('vbeon',2,4,ONV(1),600,(('linear!',200,1000),loose(.1,1000)),on('vbe_on_vs_ic','_100C',''),y=1e-3,swap=True,label='I_C - V_BE',crossing=True),
         fig('cap',2,5,'1 MHz',.5,(loose(.2,20),loose(1,100)),label='C_ob / C_ib - V_CB / V_EB',crossing=True),fig('ft',2,6,'VCE 10 V',10,(loose(1,100),loose(10,500)),label='f_T - I_C',crossing=True)],
-  gaps={k:v for k,v in NOSW.items() if k!='cob_pF'},notes=[RANKS],
+  gaps={k:v for k,v in NOSW.items() if k!='cob_pF'}|dict(lands_mm=NO_LANDS),notes=[RANKS],
   parts={'SS8550':dict(ic='1.5',k='1',i1='100',i2='800',ib='80',h2='40',vs='0.5',ft='100//',ftc='IC 50 mA, VCE 10 V, f 30 MHz')}),
 dict(maker='JSCJ',file='C2146',revision='Rev. 2.0',package=JSCJ23,what='25 V 500 mA NPN transistor in SOT-23',rows=JSCJ,figs=jscj(500,False,{}),gaps=NOSW,notes=[RANKS],
   parts={'S8050':dict(ic='500',k='0.001',i1='50',i2='500',ib='50',h2='50',vs='0.6',ft='150//',ftc='IC 20 mA, VCE 6 V, f 30 MHz')}),
@@ -456,7 +457,8 @@ theta_jc_K_W|3|//83.3|1|junction to case
   parts={'PN2222ABU':dict(h500='40',vs='0.3',vs5='1.0',vb='0.6//1.2',vb5='2.0',ft='300',cib='25',vcb='60')}),
 ]
 NEX = dict(name='TSSOP6 (SOT363, SC-88, Nexperia)',body_mm=[2.0,1.25,.95],pins={'1':'E1 (emitter of transistor 1)','2':'B1 (base of transistor 1)','3':'C2 (collector of transistor 2)','4':'E2 (emitter of transistor 2)','5':'B2 (base of transistor 2)','6':'C1 (collector of transistor 1)'},
-    loc='p. 2 pinning table and ordering information; body nominal; the footprint was not taken over',note='Two transistors: every rating and curve in this record is for one of them unless its condition says package.')
+    lands_mm=[[n,(i-1)*.75,s*.9,.4 if i==1 else .6,.6] for n,i,s in ((1,0,1),(2,1,1),(3,2,1),(4,2,-1),(5,1,-1),(6,0,-1))],
+    loc='p. 8 Fig. 11 reflow footprint: solder lands 0.6 x 0.6, the middle ones 0.4 x 0.6, outer columns 1.5 and rows 1.8 apart; p. 2 pinning table and ordering information; body nominal',note='Top view, y down, origin at the pattern centre. Two transistors: every rating and curve in this record is for one of them unless its condition says package.')
 HKT23 = dict(name='SOT-23 (Hottech)',body_mm=[2.9,1.3,1.15],pins={'1':'B','2':'E','3':'C'},lands_mm=[[1,-1.01,-.95,.8,.6],[2,-1.01,.95,.8,.6],[3,1.01,0,.8,.6]],
     loc='p. 3 "SOT-23 Suggested Pad Layout": pads 0.8 x 0.6 mm, 1.9 mm apart, rows 2.02 mm apart; body middles, height maximum',note='Top view, y down, origin at the pattern centre.')
 NOFIG = {k:'The sheet has no typical curves.' for k in ('hfe_vs_ic','vce_sat_vs_ic','vbe_on_vs_ic','cob_vs_vcb')}
@@ -517,7 +519,7 @@ ices_nA|3|/2/100|1|VCE 45 V, base shorted''',figs=[],
   gaps=NOFIG|dict(cib_pF='Not in the table.',storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.'),
   parts={'BC33716TA':dict(h='100//250',h3='60'),'BC33725TA':dict(h='160//400',h3='100'),'BC33740TA':dict(h='250//630',h3='170')}),
 ]
-S666 = dict(name='SOT666 (Nexperia)',body_mm=[1.6,1.2,.55],pins=NEX['pins'],loc='p. 1 pinning table, p. 2 ordering information; the footprint was not taken over',note=NEX['note'])
+S666 = dict(name='SOT666 (Nexperia)',body_mm=[1.6,1.2,.55],pins=NEX['pins'],loc='p. 1 pinning table, p. 2 ordering information; the footprint was not taken over',note=NEX['note'].split('centre. ')[1])
 NOSWITCH = dict(storage_time_ns='The sheet gives no switching times.',fall_time_ns='The sheet gives no switching times.')
 SHEETS += [
 dict(maker='Nexperia',file='C282521',revision='27 December 2022',package=S666,polarity='P',what='dual 45 V 100 mA PNP transistor in SOT666',rows='''vceo_max_V|2|//45|1|collector to emitter, base open
@@ -540,7 +542,7 @@ ft_MHz|3|100//|1|IC 10 mA, VCE 5 V, f 100 MHz
 icbo_nA|3|//15|1|VCB 30 V''',
   figs=[fig('hfe',3,2,ONV(5),1,(loose(.01,1000),lin(0,1000)),label='Fig. 1',crossing=True),fig('vbeon',3,3,ONV(5),1,(loose(.01,1000),lin(0,-1200)),y=1e-3,label='Fig. 2',crossing=True),
         fig('vces',4,1,'IC/IB 20',10,(loose(.1,1000),loose(10,10000)),y=1e-3,label='Fig. 3',crossing=True),fig('vbes',4,2,'IC/IB 20',1,(loose(.1,1000),lin(0,-1200)),y=1e-3,label='Fig. 4',crossing=True)],
-  gaps=NOSWITCH|dict(cob_vs_vcb='The sheet draws none.'),notes=['The thermal resistance is printed per transistor, but 125 K of rise over 416 K/W is the 300 mW of the whole package, not the 200 mW of one transistor.'],parts={'BC857BV':{}}),
+  gaps=NOSWITCH|dict(cob_vs_vcb='The sheet draws none.')|dict(lands_mm='The sheet dimensions the two middle lands of the footprint without saying where they lie; not taken over.'),notes=['The thermal resistance is printed per transistor, but 125 K of rise over 416 K/W is the 300 mW of the whole package, not the 200 mW of one transistor.'],parts={'BC857BV':{}}),
 dict(maker='LGE',file='C5455746',revision='BC549B,C BC550B,C, undated',package=CBE|dict(name='TO-92 (LGE, CASE 29-04 style 17)',loc='p. 1 pin drawing; body of CASE 29'),what='{v} V 100 mA low-noise NPN transistor in TO-92',rows='''vceo_max_V|1|//{v}|1|collector to emitter, base open
 vcbo_max_V|1|//{cb}|1|collector to base
 vebo_max_V|1|//5.0|1|emitter to base
@@ -587,7 +589,7 @@ dict(maker='JSCJ',file='C6749',revision='B,Nov,2011',package=dict(name='SOT-23 (
   what='25 V 500 mA NPN transistor in SOT-23',rows=JSCJ.replace('//417','//416')+'cob_pF|1|//8|1|VCB 6 V, f 1 MHz\nvbe_on_V|1|//0.7|1|IC 10 mA, VCB 1 V as printed',
   figs=[fig('hfe',2,1,ONV(1),3,(log(1,500),log(10,1000)),on('hfe_vs_ic','_100C',''),label='h_FE - I_C'),fig('vces',2,2,SAT,200,(log(1,500),log(10,500)),on('vce_sat_vs_ic','_100C',''),y=1e-3,label='V_CEsat - I_C'),
         fig('vbes',2,3,SAT,10,(log(1,500),lin(0,1.2)),on('vbe_sat_vs_ic','','_100C'),label='V_BEsat - I_C'),fig('vbeon',2,4,ONV(1),.6,(lin(0,1),log(.1,100)),on('vbe_on_vs_ic','_100C',''),swap=True,label='I_C - V_BE'),fig('cap',2,5,'1 MHz',.5,(log(.1,20),log(1,100)),label='C_ob / C_ib - V_CB / V_EB')],
-  gaps=S901X,notes=[RANKS],parts={'S9013':dict(ic='500',k='0.001',i1='50',i2='500',ib='50',h2='40',vs='0.6',ft='150//',ftc='IC 20 mA, VCE 6 V, f 30 MHz')}),
+  gaps=S901X|dict(lands_mm=NO_LANDS),notes=[RANKS],parts={'S9013':dict(ic='500',k='0.001',i1='50',i2='500',ib='50',h2='40',vs='0.6',ft='150//',ftc='IC 20 mA, VCE 6 V, f 30 MHz')}),
 dict(maker='JSCJ',file='C8543',revision='C,Oct,2014',polarity='P',package=JSCJ23,what='25 V 500 mA PNP transistor in SOT-23',
   rows=''.join(l+'\n' for l in JSCJ.splitlines() if not l.startswith('hfe_{i2}')).replace('//417','//416')+'cob_pF|1|//5|1|VCB 10 V, f 1 MHz',
   figs=[],
@@ -615,7 +617,7 @@ t_on_ns|2|//0.05|1000|VCC 30 V, IC 150 mA, IB1 15 mA, VBE(off) printed as -1.5 V
 t_off_ns|2|//0.1|1000|VCC 30 V, IC 150 mA, IB1 = IB2 = 15 mA''',figs=[],
   gaps=NOFIG|dict({k:'The sheet gives the sum only: t_off_ns.' for k in ('storage_time_ns','fall_time_ns')},theta_ja_K_W='The sheet gives the power rating only.',cib_pF='Not in the sheet.'),
   notes=['The pins are collector, base, emitter: the reverse of the original metal-can order and of many TO-92 parts. Check the footprint.'],parts={'2N2907A':{}}),
-dict(maker='Nexperia',file='C396099',revision='Rev. 06, 28 August 2009',package=NEX|dict(loc='p. 2 pinning table; body from the SOT363 of the BC847BS sheet; the footprint was not taken over'),what='matched dual 45 V 100 mA NPN transistor in SOT363',rows='''vceo_max_V|3|//45|1|collector to emitter, base open
+dict(maker='Nexperia',file='C396099',revision='Rev. 06, 28 August 2009',package=NEX|dict(loc='p. 10 Fig. 15 reflow footprint: solder lands 0.6 x 0.6, the middle ones 0.4 x 0.6, outer columns 1.5 and rows 1.8 apart; p. 2 pinning table; body from the SOT363 of the BC847BS sheet'),what='matched dual 45 V 100 mA NPN transistor in SOT363',rows='''vceo_max_V|3|//45|1|collector to emitter, base open
 vcbo_max_V|3|//50|1|collector to base
 vebo_max_V|3|//6|1|emitter to base
 ic_max_A|3|//100|0.001|continuous
@@ -666,6 +668,16 @@ def drawn(pdf,f):
         here = [[(b,a) for a,b in c] for c in here]
         g = {**g,'limits':(*g['limits'][2:],*g['limits'][:2]),'x':g['y'],'y':g['x']}
     return {n:c for n,c in zip(f['names'],here) if n},g,f['label'] or 'Figure '+re.search(r'Figure (\d+)',g['title'])[1]
+
+
+def same_bias(curve,row,key):
+    """Whether a table row was tested at the collector voltage, or the ratio IC/IB, its curve was drawn at; True where the curve has neither."""
+    volts = lambda t:float(m[1]) if (m := re.search(r'V(?:CE|CB) ([\d.]+) V',t)) else None
+    if 'sat' in key:
+        ib = amps(row.replace('IB ','IC ',1).split(',',1)[-1].replace(' IB ',' IC ')) if ' IB ' in row else None
+        drawn = re.search(r'IC/IB ([\d.]+)',curve)
+        return not drawn or bool(ib) and abs(amps(row)/ib/float(drawn[1])-1)<.02
+    return key[0]=='c' or volts(curve) is None or volts(row)==volts(curve)
 
 
 def condition(cond,key):
@@ -725,7 +737,7 @@ def record(mpn,cache):
     where = {'hfe':'hfe_vs_ic','ft_':'ft_vs_ic'}
     for k,row in p.items():
         key = 'vbe_on_vs_ic' if k.startswith('vbe_on') else 'vbe_sat_vs_ic' if k.startswith('vbe_sat') else 'vce_sat_vs_ic' if k.startswith('vce_sat') else 'cob_vs_vcb' if k=='cob_pF' else 'cib_vs_veb' if k=='cib_pF' else where.get(k[:3])
-        if key not in C or k.endswith(('_at_A','beta_ratio')) or 'MHz_ratio' in k:
+        if key not in C or k.endswith(('_at_A','beta_ratio')) or 'MHz_ratio' in k or not same_bias(C[key]['cond'],row['cond'],key):
             continue
         x = float(re.search(r'V(?:CB|EB|BE) ([\d.]+) V',row['cond'])[1]) if key[0]=='c' else amps(row['cond'])
         v = figcurves.value(C[key]['points'],x)
@@ -752,7 +764,7 @@ def record(mpn,cache):
         models.append(dict(kind='spice',url=url,note=f'.model {name}; key values in params model_*, terminal curves evaluated in curves *_model; get the whole card from the maker. Not committed.'))
     else:
         gaps['spice_model'] = 'The sheet names no SPICE model and none was fetched.' if maker!='onsemi' else 'onsemi\'s model library path returned no file under this part\'s name'+('; the TIP120 file covers the 60 V NPN type only.' if s['file']=='tip120' else '.')
-    if 'lands_mm' not in s['package']:
+    if 'lands_mm' not in s['package'] and 'lands_mm' not in gaps:
         gaps['lands_mm'] = 'Through-hole part: the data sheet gives no hole pattern.'
     if 'vbe_on_V' not in p and ('vbe_on_V' not in gaps or any(k.startswith('vbe_sat') for k in p)):
         gaps['vbe_on_V'] = 'The table limits VBE(sat) only (vbe_sat_V)'+('; the typical curve is in vbe_on_vs_ic.' if 'vbe_on_vs_ic' in C else '.')

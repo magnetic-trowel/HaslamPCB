@@ -41,6 +41,7 @@ Built state at HEAD (2026-12-25); state before the design and planned changes â†
 | 5 Repair rounds (`repair.loop`) | Fixes DRC errors, re-routes what is open | Grid joins born right; rule D tails on each import (`import_tails`, arm D) off |
 | 6 Last mile (`lastmile.close`) | Closes the last opens | Grid router with rip-up, born right |
 | 7 Finish (`haslam.route.finish`) | Final shape and fill on the kept board | [Finish stage](finish-stage.md) |
+| 7b Link repair (`haslam.route.link_repair`; joint loop's `final_link_repair`) | Decap and converter-cell links whose copper fell short of their placement | In the joint loop, on by default. One link at a time, worst first, on the finished board after its power copper: best path laid, displaced nets rejoined by the last mile, kept only if KiCad finds no new open or error and physics falls. On 42 stored end states the physics sum fell 7.6 % [5.0, 10.5] for 0.23 of a start's counted work (experiment link-repair-1 tests it in the flow) |
 | 8 Recheck / retweak (`critical_recheck`) | Modules that got worse | In `haslam.route.critical` on the routed board, `--rounds` 0 by default; not re-finished |
 | 9 Diagnose (`blocked`) and report | Why opens are open; hazards | Before finish, on the routed board |
 

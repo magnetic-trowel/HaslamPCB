@@ -157,6 +157,10 @@ def cmd_place(a):
     if a.drc != "off" and res.poses and res.state is not None:
         from haslam.place.pipeline import body_hazards
         body_hazards(res.report, res.problem, res.state)
+    # silkscreen artwork last, into the room the parts leave
+    from haslam.board import drawings
+    rel = bundle if bundle is not None else getattr(res, "relations", None)
+    drawings.finish(res.report, a.output, a.input, placed=rel.named() if rel is not None else (), log=_log)
     # what the writer's post-write check found in the file it wrote (format upgrade, changed items),
     # moved to the top level once (popped so the nested copy is not listed again)
     res.report.setdefault("hazards", []).extend((res.report.get("writer") or {}).pop("hazards", None) or [])

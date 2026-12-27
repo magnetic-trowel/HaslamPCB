@@ -164,12 +164,26 @@ fi
 # unless that splits a net, and move flagged silkscreen references clear of pads, silk and the edge, else to Fab; OUT
 # is kept only when KiCad's DRC is no worse (FRICTION.md #49). HASLAM_FINISH_BOARD=0 skips it; HASLAM_SILK_REF
 # (place|fab|hide|keep) and HASLAM_SILK_VALUE (keep|fab|hide) choose the silkscreen policy.
+# place: haslam.board.ref_labels moves the labels first, each to a spot nearer its own part than any other
+# (finish_board.py's own search does not look at the neighbours: a label ended up beside another part), and
+# finish_board.py sends what is still flagged to Fab. If ref_labels fails, finish_board.py places them as before.
 stage finish
 if [ "${HASLAM_FINISH_BOARD:-1}" = 1 ] && [ -f "$OUT" ]; then
   FB=$OUTD/work/finish; mkdir -p "$FB"
   for e in kicad_pro kicad_dru; do if [ -f "$OUTD/$STEM.$e" ]; then cp "$OUTD/$STEM.$e" "$FB/$STEM.$e"; fi; done
   if [ -f "$OUTD/fp-lib-table" ]; then cp "$OUTD/fp-lib-table" "$FB/"; fi
-  if "${KPY[@]}" "$SCRIPTS/finish_board.py" "$OUT" "$FB/$STEM.kicad_pcb" --silk-ref "${HASLAM_SILK_REF:-place}" \
+  FIN=$OUT REFS=${HASLAM_SILK_REF:-place}
+  if [ "$REFS" = place ]; then
+    LB=$OUTD/work/labels; mkdir -p "$LB"; cp "$OUT" "$LB/$STEM.kicad_pcb"
+    for e in kicad_pro kicad_dru; do if [ -f "$OUTD/$STEM.$e" ]; then cp "$OUTD/$STEM.$e" "$LB/$STEM.$e"; fi; done
+    if PYTHONPATH=$SRC/haslam/src "$PY" -m haslam.board.ref_labels "$LB/$STEM.kicad_pcb" \
+         --report "$OUTD/eval/labels.json" > "$OUTD/eval/labels.log" 2>&1; then
+      FIN=$LB/$STEM.kicad_pcb REFS=fab
+    else
+      echo "[layout] ref_labels failed (eval/labels.log): finish_board.py places the references"
+    fi
+  fi
+  if "${KPY[@]}" "$SCRIPTS/finish_board.py" "$FIN" "$FB/$STEM.kicad_pcb" --silk-ref "$REFS" \
        --silk-value "${HASLAM_SILK_VALUE:-keep}" --report "$OUTD/eval/finish.json" > "$OUTD/eval/finish.log" 2>&1 \
        && [ -f "$FB/$STEM.kicad_pcb" ]; then
     cp "$OUT" "$OUTD/work/$STEM.before_finish.kicad_pcb" && cp "$FB/$STEM.kicad_pcb" "$OUT"

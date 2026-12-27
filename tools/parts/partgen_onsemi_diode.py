@@ -27,6 +27,7 @@ import numpy as np
 
 import figcurves
 import figvec
+import modelcheck
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from haslam.parts import spicediode
@@ -465,8 +466,8 @@ trr_ns|2|//6.0|1|IF = IR = 10 mA, to 1 mA, 100 ohm''',
   what='100 V 200 mA dual common-cathode switching diode in SOT-23'),
 'BAV199LT1G':dict(file='bav199lt1',revision='BAV199LT1/D, September 2026, Rev. 13',package=sot23('A1 (anode of diode 1)','K2 (cathode of diode 2)','K1 A2 (cathode of diode 1, anode of diode 2)'),
   rows='''vrrm_V|1|//70|1|repetitive peak
-if_avg_A|1|//715|0.001|average rectified over any 20 ms, FR-5 board; the continuous rating is 215 mA
-if_dc_A|1|//215|0.001|forward current
+if_avg_A|1|//215|0.001|DC forward current; used here because the sheet's average rating is higher than it
+if_avg_20ms_A|1|//715|0.001|average rectified over any 20 ms, FR-5 board, as printed
 ifrm_A|1|//450|0.001|repetitive peak
 ifsm_A|1|//1.0|1|1 ms
 ifsm_1us_A|1|//2.0|1|1 us
@@ -948,9 +949,20 @@ def ordered(curves,temps,what,x_for=None):
     """{temperature: curve} for curves listed in ascending value of x (at a common y) or of y (at a common x)."""
     if len(curves)!=len(temps):
         raise ValueError(f'{what}: {len(curves)} curves, {len(temps)} expected')
-    if x_for:                       # forward: voltage at the lowest current every curve reaches
-        at = max(min(p[1] for p in c) for c in curves)*1.05
-        key = lambda c:figcurves.crossing(c,at)
+    if x_for:                       # forward: voltage at the lowest current at which every curve is clear of the others; below it they may run together on the axis
+        low,top = max(min(p[1] for p in c) for c in curves)*1.05,min(max(p[1] for p in c) for c in curves)
+        wide = max(p[0] for c in curves for p in c)-min(p[0] for c in curves for p in c)
+        up = math.log if low>0 else float       # along a logarithmic axis: a chord over decades of current is bent in the values
+        lines = [[(v,up(i)) for v,i in c if i>0 or up is float] for c in curves]
+        at = None
+        for y in np.linspace(up(low),up(top),200):
+            xs = sorted(x for l in lines if (x := figcurves.crossing(l,y)) is not None)
+            if len(xs)==len(lines) and all(b-a>.02*wide for a,b in zip(xs,xs[1:])):
+                at = y
+                break
+        if at is None:
+            raise ValueError(f'{what}: the curves are nowhere apart')
+        key = lambda c:figcurves.crossing(lines[next(n for n,d in enumerate(curves) if d is c)],at)
     else:
         at = max(c[0][0] for c in curves)
         key = lambda c:figcurves.value(c,at)
@@ -1180,14 +1192,14 @@ def main(argv=None):
             bad += 1
             continue
         path = a.out/partlib.filename(mpn)
-        problems = partlib.check(partlib.annotate(rec),path)
+        problems = partlib.check(modelcheck.state(rec),path)
         if problems:
             print(f'FAILED {mpn}: {problems}')
             bad += 1
             continue
         partlib.write(path,rec)
         print(rec['summary'])
-        for n in rec['notes']:
+        for n in rec.get('notes',[]):
             print('   -',n)
     return bool(bad)
 

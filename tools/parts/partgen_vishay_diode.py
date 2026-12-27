@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 import figvec
+import modelcheck
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from haslam.parts import spicediode
@@ -428,12 +429,12 @@ def main(argv=None):
     for mpn in PARTS if 'all' in a.part else a.part:
         rec = record(mpn,a.cache)
         path = a.out/partlib.filename(mpn)
-        problems = partlib.check(partlib.annotate(rec),path)
+        problems = partlib.check(modelcheck.state(rec),path)
         if problems:
             raise SystemExit(f'{mpn}: {problems}')
         partlib.write(path,rec)
         print(rec['summary'])
-        for n in rec['notes']:
+        for n in rec.get('notes',[]):
             print('   -',n)
 
 

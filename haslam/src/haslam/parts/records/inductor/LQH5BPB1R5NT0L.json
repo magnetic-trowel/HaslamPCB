@@ -245,10 +245,11 @@
   },
   "srf_MHz": {
    "typ": 95.6,
-   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 95.6",
+   "cond": "|Z| maximum, no DC bias; list column SRF(MHz) 95.6; minimum 70 MHz from the sheet (p. 1 ratings table, row LQH5BPB1R5NT0L)",
    "src": "ss_z",
    "loc": "|Z| curve maximum",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "min": 70.0
   },
   "impedance_peak_ohm": {
    "typ": 3351.0,
@@ -1199,32 +1200,80 @@
      698.3
     ],
     [
+     58.5689,
+     801.1
+    ],
+    [
      65.0561,
      1016.0
+    ],
+    [
+     69.7754,
+     1225.0
+    ],
+    [
+     72.2619,
+     1361.0
     ],
     [
      77.5038,
      1726.0
     ],
     [
+     83.126,
+     2275.0
+    ],
+    [
+     89.1561,
+     3001.0
+    ],
+    [
      92.3332,
      3288.0
+    ],
+    [
+     95.6235,
+     3351.0
+    ],
+    [
+     99.0311,
+     3148.0
     ],
     [
      110.0,
      2081.0
     ],
     [
+     117.189,
+     1618.0
+    ],
+    [
      126.957,
      1234.0
+    ],
+    [
+     137.54,
+     983.9
+    ],
+    [
+     143.158,
+     889.7
     ],
     [
      155.091,
      741.3
     ],
     [
+     168.019,
+     630.6
+    ],
+    [
      182.024,
      544.7
+    ],
+    [
+     205.251,
+     446.2
     ],
     [
      222.36,
@@ -1263,16 +1312,32 @@
      56.49
     ],
     [
+     977.967,
+     45.66
+    ],
+    [
      1059.49,
      39.89
+    ],
+    [
+     1147.8,
+     36.01
     ],
     [
      1243.48,
      34.34
     ],
     [
+     1402.15,
+     36.49
+    ],
+    [
      1519.03,
      41.23
+    ],
+    [
+     1645.65,
+     48.5
     ],
     [
      1782.82,
@@ -1283,15 +1348,23 @@
      80.73
     ],
     [
+     2359.43,
+     100.6
+    ],
+    [
      2556.11,
      112.7
+    ],
+    [
+     2769.17,
+     121.0
     ],
     [
      3000.0,
      122.8
     ]
    ],
-   "cond": "no DC bias, small signal; at most 60 log-spaced of 284 vendor points",
+   "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 284",
    "src": "ss_z",
    "loc": "|Z| curve",
    "method": "vendor-data"
@@ -1305,143 +1378,195 @@
      1.5861
     ],
     [
-     0.127776,
-     1.5834
+     0.115034,
+     1.5855
+    ],
+    [
+     0.137045,
+     1.5822
     ],
     [
      0.157649,
      1.5785
     ],
     [
-     0.201437,
-     1.572
+     0.187813,
+     1.5742
     ],
     [
-     0.248531,
-     1.5654
+     0.216049,
+     1.5696
     ],
     [
-     0.317563,
-     1.5561
+     0.257388,
+     1.5641
     ],
     [
-     0.391806,
-     1.5468
+     0.296085,
+     1.5589
     ],
     [
-     0.500634,
-     1.5348
+     0.340599,
+     1.553
     ],
     [
-     0.617678,
-     1.524
+     0.405769,
+     1.5451
     ],
     [
-     0.789243,
-     1.5118
+     0.466774,
+     1.5385
+    ],
+    [
+     0.556085,
+     1.5294
+    ],
+    [
+     0.639689,
+     1.5223
+    ],
+    [
+     0.762086,
+     1.5134
+    ],
+    [
+     0.876661,
+     1.507
     ],
     [
      1.00846,
      1.5007
     ],
     [
-     1.24423,
-     1.493
+     1.20142,
+     1.4942
     ],
     [
-     1.58983,
-     1.4856
+     1.38204,
+     1.4896
     ],
     [
-     1.96152,
-     1.4806
+     1.64648,
+     1.4847
     ],
     [
-     2.50634,
-     1.4764
+     1.89402,
+     1.4814
+    ],
+    [
+     2.25642,
+     1.478
+    ],
+    [
+     2.59566,
+     1.4759
     ],
     [
      3.09231,
      1.4742
     ],
     [
-     3.95122,
+     3.55722,
+     1.4733
+    ],
+    [
+     4.09202,
+     1.4729
+    ],
+    [
+     4.87498,
      1.473
     ],
     [
-     5.0487,
-     1.4728
+     5.60791,
+     1.4733
     ],
     [
-     6.22905,
-     1.4736
+     6.68091,
+     1.4738
     ],
     [
-     7.95922,
-     1.4743
+     7.68535,
+     1.4742
     ],
     [
-     9.82002,
-     1.4753
+     9.15584,
+     1.4749
     ],
     [
-     12.5476,
-     1.4778
+     10.5324,
+     1.4758
     ],
     [
-     15.4811,
-     1.4831
+     12.1159,
+     1.4773
+    ],
+    [
+     14.4341,
+     1.4809
+    ],
+    [
+     16.6042,
+     1.486
     ],
     [
      19.7811,
      1.4974
     ],
     [
-     24.4058,
-     1.5212
+     22.7551,
+     1.5117
+    ],
+    [
+     27.109,
+     1.5393
     ],
     [
      31.1847,
      1.5727
     ],
     [
-     39.8466,
-     1.6723
+     35.8732,
+     1.6213
+    ],
+    [
+     42.7371,
+     1.7161
     ],
     [
      49.1623,
      1.8369
     ],
     [
-     62.8176,
-     2.2411
+     58.5689,
+     2.0885
     ],
     [
-     77.5038,
-     2.9578
+     67.3744,
+     2.437
+    ],
+    [
+     80.2657,
+     3.063
+    ],
+    [
+     83.126,
+     3.0743
+    ],
+    [
+     86.0883,
+     2.8595
+    ],
+    [
+     89.1561,
+     2.2045
     ],
     [
      92.3332,
      0.93977
-    ],
-    [
-     1519.03,
-     9.2485e-05
-    ],
-    [
-     1581.07,
-     0.00041842
-    ],
-    [
-     1931.43,
-     0.0013591
-    ],
-    [
-     2455.8,
-     0.0004371
     ]
    ],
-   "cond": "no DC bias, small signal; at most 45 log-spaced of 209 vendor points",
+   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 196; ends at the resonance, above which the service gives no inductance until far beyond",
    "src": "ss_l",
    "loc": "L-f curve",
    "method": "vendor-data"
@@ -1631,7 +1756,7 @@
      35850.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); at most 45 log-spaced of 163 vendor points",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 163",
    "src": "ss_acrf",
    "loc": "ACR-f",
    "method": "vendor-data"
@@ -1684,7 +1809,7 @@
     "srf_model_MHz"
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "srf_MHz: the data sheet gives typ 95.6 (|Z| maximum, no DC bias; list column SRF(MHz) 95.6; |Z| curve maximum), the maker's model typ 135.2 (|Z| maximum of the netlist)."
+   "says": "srf_MHz: the data sheet gives min 70/typ 95.6 (|Z| maximum, no DC bias; list column SRF(MHz) 95.6; minimum 70 MHz from the sheet (p. 1 ratings table, row LQH5BPB1R5NT0L); |Z| curve maximum), the maker's model typ 135.2 (|Z| maximum of the netlist)."
   }
  ],
  "notes": [

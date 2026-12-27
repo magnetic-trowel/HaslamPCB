@@ -74,7 +74,7 @@ the same lists. Rebuild monthly, with a new seed for the random part.
 
 | suite | boards | 4+ layers | footprints, median (range) | CPU-h per method-run of all | boards with own history |
 |---|---|---|---|---|---|
-| `sprint-frontier` | 60 | 22 | 61 (14-257) | 14 | 60 |
+| `sprint-frontier` | 59 | 22 | 61 (14-257) | 14 | 59 |
 | `sprint-quality` | 80 | 40 | 64 (17-149) | 26 | 24 |
 | `ladder` | 300 | 154 | 80 (5-400) | 198 | 94 |
 | `canary` | 28 | 20 | 476 (195-2056) | 30 | 22 |
@@ -85,7 +85,10 @@ the same lists. Rebuild monthly, with a new seed for the random part.
 - `sprint-frontier`: 48 boards that responded in past two-arm A/Bs (open connections differed in at least a third of
   3+ board-seed pairs; mean 0.73), ranked by response per CPU-hour, at most 0.5 CPU-h per run and 400 footprints, a
   quarter with 4+ layers; plus 12 boards drawn at random from the same cost and footprint range. All have run as
-  route and place tasks.
+  route and place tasks. Built with 60; `acmo0-pedalboard-power-supply-diy-alim10o` was dropped on 2026-12-25 (from
+  `merit-500.txt` and `sprint-manifest.csv` too): it has no board outline, in the board file, its archive, an earlier
+  revision or its drawings, so every layout has KiCad's `invalid_outline` error and any outline would be invented. A
+  rebuild that draws it again must leave it out (feasibility finding `no_board_outline`).
 - `sprint-quality`: human-clean, 15-150 footprints, 2 or 4 layers, drawn evenly over the tags `pw_dcdc`,
   `pw_cell_buck`, `dec_rich`, `an_crystal` × layer count.
 - `ladder`: human-clean, drawn evenly over six footprint bands (5-20, 21-50, 51-100, 101-150, 151-250, 251-400) ×
@@ -98,7 +101,7 @@ the same lists. Rebuild monthly, with a new seed for the random part.
 
 ### Mechanism suites and coverage
 
-- `mech/<name>.txt`: one list per mechanism and per standard kind of circuit (58: `bga` and its ball-count and pitch
+- `mech/<name>.txt`: one list per mechanism and per standard kind of circuit (60: `bga` and its ball-count and pitch
   bands, `fine-pitch`, `diffpairs`, `buck`, `pours`, `usb`, ...), for experiments on that mechanism:
   [mech/README](mech/README.md). Built by `python3 tools/haslamres/mechsuites.py --tags DIR`.
 - [COVERAGE](COVERAGE.md): per kind, the usable boards, human-clean boards and owners in the corpus and

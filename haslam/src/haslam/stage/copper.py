@@ -388,18 +388,24 @@ def joined_copper(board, info, R, fills, removed=(), removed_zones=(), grid=0.05
 
 
 def footprint_copper(board, layer):
-    """Copper graphics of the footprints (net-tie bridges, logos, copper shapes) on a board copper layer, in board
-    coordinates: [Polygon]. KiCad gives them no net: every net keeps its clearance from them."""
+    """Copper graphics and texts of the footprints (net-tie bridges, logos, copper shapes) on a board copper layer, in
+    board coordinates: [Polygon]. KiCad gives them no net: every net keeps its clearance from them."""
     from haslam.board import transform
     out = []
     for fp in board.footprints:
-        for lib_layer, polys in (fp.graphics or {}).items():
+        for lib_layer, polys in [*(fp.graphics or {}).items(), *(getattr(fp, "cu_text", None) or {}).items()]:
             if not lib_layer.endswith(".Cu"):
                 continue
             on = lib_layer if fp.side == "F" else {"F.Cu": "B.Cu", "B.Cu": "F.Cu"}.get(lib_layer, lib_layer)
             if on == layer:
                 out += [transform.place_geom(g, fp.x, fp.y, fp.rot, fp.side) for g in polys]
     return out
+
+
+def netless_copper(board, layer):
+    """All copper on a board copper layer that carries no net: the footprints' (footprint_copper) and the board's own
+    artwork, marks and texts (Board.netless). [Polygon]"""
+    return footprint_copper(board, layer) + list((getattr(board, "netless", None) or {}).get(layer) or [])
 
 
 def margin_edges(board, clearance=None):
@@ -472,7 +478,7 @@ def _foes(board, info, R, fills=None, removed=(), extra=(), exclude=(), pour_kee
     me = margin_edges(board)                  # Margin-layer lines: board edges for KiCad's edge clearance
     if me is not None and me.intersects(R):
         g.append(me)
-    g += [x for x in footprint_copper(board, L) if x.intersects(R)]       # no-net footprint copper
+    g += [x for x in netless_copper(board, L) if x.intersects(R)]         # copper without a net
     return unary_union(g) if g else None
 
 
@@ -1323,7 +1329,7 @@ class ViaCheck:
             if k.vias and k.outline is not None:
                 cu.append(k.outline)
         for L in (board.stackup.copper if board.stackup else ("F.Cu", "B.Cu")):
-            cu += footprint_copper(board, L)         # no-net footprint copper (net-tie bridges, logos)
+            cu += netless_copper(board, L)           # copper without a net (net-tie bridges, logos, texts)
         cu += list(extra or ()) + list(banned or ())
         if pads_block if pads_block is not None else _VIP.get() == "forbid":
             # via-in-pad forbidden: every SMD pad (any net, the via's own included) is an obstacle for a via's barrel
@@ -1887,7 +1893,7 @@ def spread_area(board, info, R, fills, parts, net, pad, spread, clearance):
     cut += [x for m, x in parts.items() if m != net and x is not None]
     cut += [k.outline for k in board.keepouts if (k.copperpour or k.tracks) and k.outline is not None
             and (not k.layers or L in k.layers or any("*" in y for y in k.layers))]
-    cut += footprint_copper(board, L)
+    cut += netless_copper(board, L)
     if cut:
         me_err = float(getattr(board.rules, "max_error", 0.0) or 0.0) if board.rules else 0.0
         g = g.difference(unary_union(cut).buffer(clearance + me_err))     # (+ KiCad's arc error: buffers are polygons)

@@ -137,6 +137,16 @@ def test_a_cell_that_cuts_a_pin_off_its_pour_is_reverted(tmp_path, monkeypatch):
     from haslam.route import constraints as CN
     orig = CN.thermal_corridors
     monkeypatch.setattr(CN, "thermal_corridors", lambda *a, solid=False, **k: [] if solid else orig(*a, **k))
+    from haslam.circuit import brief as BR
+    build = BR.build
+
+    def at_1_8_a(*a, **k):                  # the current at which this cell's copper is wide enough to cut the pour
+        b = build(*a, **k)
+        for s in b["structures"]:
+            if s["kind"] == "commutation_cell":
+                s["excite"]["I"] = 1.8
+        return b
+    monkeypatch.setattr(BR, "build", at_1_8_a)
     src = _pour_board(tmp_path / "in")
     info = pcbnew_io.export_dsn(src, tmp_path / "b.dsn")
     rep = hotloop.stage(src, info, tmp_path / "w", CELLS, log=lambda *a: None)

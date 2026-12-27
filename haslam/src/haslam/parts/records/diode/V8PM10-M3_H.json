@@ -1171,7 +1171,14 @@
    "cond": "TJ 25 C, vendor model evaluated with PSpice diode equations",
    "method": "model",
    "src": "pspice",
-   "loc": ".model V8DM10"
+   "loc": ".model V8DM10",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_V",
+     "vf_4A_V"
+    ]
+   }
   },
   "vf_vs_if_pspice_125C": {
    "x": "if_A",
@@ -1241,7 +1248,14 @@
    "cond": "TJ 125 C, vendor model evaluated with PSpice diode equations; the 125 C card at its nominal 27 C, as the file directs",
    "method": "model",
    "src": "pspice",
-   "loc": ".model V8DM10-125"
+   "loc": ".model V8DM10-125",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "vf_125C_V",
+     "vf_4A_125C_V"
+    ]
+   }
   },
   "cj_vs_vr_pspice": {
    "x": "vr_V",
@@ -1311,7 +1325,13 @@
    "cond": "depletion capacitance CJO/(1 + VR/VJ)^M of the vendor model, nominal temperature",
    "method": "model",
    "src": "pspice",
-   "loc": ".model V8DM10"
+   "loc": ".model V8DM10",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "cj_pF"
+    ]
+   }
   }
  },
  "models": [

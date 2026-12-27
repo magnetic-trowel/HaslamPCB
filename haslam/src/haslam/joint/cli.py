@@ -18,6 +18,8 @@ goes to --report FILE; progress goes to stderr. As a haslambench method:
 
 `--max-iters 0 --no-modules` is the staged baseline (haslam place, then the bridge, then the finishing stage in the
 time left; `--no-finish` stops after the bridge, as the staged baseline did before budget-alloc-a2);
+the run makes several independent starts, each with its own --time, and delivers the best finished board
+(haslam.joint.starts; the report's "starts"); `--set starts=1` makes one;
 `--start PLACED` starts from a placed board instead of running the placer.
 `--physics-fidelity exact` makes the routed physics (recheck, board_physics, and so the
 accept rule's module values) PEEC (haslam.physics.exact); `multi` uses closed forms to search
@@ -187,6 +189,12 @@ def run(a):
                 f.unlink(missing_ok=True)       # the comparison is in the report; only the delivered board stays
     # what the run did over KiCad's own values because a setting said so (haslam.settings.notice)
     rep.setdefault("hazards", []).extend(S.notices())
+    if out.exists() and rep.get("status") in ("ok", "partial"):
+        # last, on the delivered board: silkscreen artwork into the room parts and copper leave (nothing else moves)
+        from haslam.board import drawings
+        rel = getattr(stages, "relations", None)
+        drawings.finish(rep, out, a.input, placed=rel.named() if rel is not None else (), log=_log)
+        _recount(rep, out, a.input)
     from haslam.board_hazards import finish
     finish(rep, str(out), a.input, kind="joint", mode=a.recheck, deadline=t0 + float(a.time), log=_log)
     from haslam.budget import clock
@@ -196,6 +204,29 @@ def run(a):
         Path(a.report).write_text(text + "\n")
     print(text, flush=True)
     return 0 if rep.get("status") in ("ok", "partial") else 2
+
+
+def _recount(rep, out, input_path):
+    """The final card's errors counted again on the board with its artwork settled. The loop judged it before: where the
+    board makes silkscreen findings errors, what artwork of the input lay on then is still in the count, and starts are
+    compared by it (haslam.joint.starts). Only a card with such errors on a board whose artwork moved is judged again; a
+    failed check leaves it as it was."""
+    f, d = rep.get("final"), rep.get("drawings") or {}
+    if not isinstance(f, dict) or not any(k.startswith("silk_") for k in f.get("errors_by_type") or {}) \
+            or not (d.get("placed") or d.get("crowded")):
+        return
+    from haslam.route import drc as D
+
+    from .starts import _drc
+    try:
+        with tempfile.TemporaryDirectory(prefix="haslam-recount-", dir=Path(out).parent) as t:
+            s = D.summary(_drc(out, input_path, Path(t) / "drc"))
+    except Exception as e:  # noqa: BLE001 - the loop's own count stands
+        _log(f"drawings: errors not counted again ({type(e).__name__}: {e})")
+        return
+    if s["errors"] != f.get("errors"):
+        _log(f"drawings: {f.get('errors')} -> {s['errors']} errors with the artwork settled")
+    f.update(errors=s["errors"], errors_by_type=s["by_type"])
 
 
 def _stopped(a, rep, wd=None):
@@ -232,6 +263,8 @@ def _default_flow(a, out, wd):
         from haslam import settings as S
         env = dict(os.environ)
         env[S.ENV] = json.dumps(default_settings(S.current()), sort_keys=True)
+        from .starts import CHILD
+        env[CHILD] = "1"            # one start: the flow this run fell back from had one
         r = subprocess.run([sys.executable, "-m", "haslam.joint.cli", *args], capture_output=True, text=True, env=env)
         rep = json.loads(alt_rep.read_text())
     except Exception as e:  # noqa: BLE001 - reported by the caller
@@ -384,7 +417,7 @@ def _loop_keys():
 def _run_budget(a):
     """The run's budget for its wall limits (haslam.budget.start_run): --time, plus the kept board's power-copper
     pass's own need when it runs (loop final_power_copper; stages.power_copper_need), and that of its power-alone
-    retry, which come after the loop's --time and are not taken from it."""
+    retry, and the link repair's (final_link_repair), which come after the loop's --time and are not taken from it."""
     from haslam import settings as S
     from .loop import DEFAULTS
     t = float(a.time)
@@ -393,7 +426,8 @@ def _run_budget(a):
     before = os.environ.get(S.ENV)
     try:
         S.use(a.set)
-        on = S.merge("loop", DEFAULTS, {}).get("final_power_copper")
+        o = S.merge("loop", DEFAULTS, {})
+        on, links = o.get("final_power_copper"), o.get("final_link_repair")
     except S.SettingError:
         return t                    # run() reports the bad key
     finally:
@@ -401,14 +435,34 @@ def _run_budget(a):
             os.environ.pop(S.ENV, None)
         else:
             os.environ[S.ENV] = before
-    if not on:
-        return t
+    from haslam.route.link_repair import need as link_repair_need
+
     from .stages import power_copper_need
     try:
-        # the copper parts as one candidate, and the power part alone when that one is not kept (loop.py)
-        return t + power_copper_need(a.input) + power_copper_need(a.input, ["power"])
+        if on:      # the copper parts as one candidate, and the power part alone when that one is not kept (loop.py)
+            t += power_copper_need(a.input) + power_copper_need(a.input, ["power"])
+        if links:
+            t += link_repair_need(a.input)
     except OSError:
-        return t
+        return float(a.time)
+    return t
+
+
+def _starts(a):
+    """How many starts the run makes (haslam.joint.starts.count); one with a setting run() refuses, so it reports it."""
+    from haslam import settings as S
+    from . import starts
+    before = os.environ.get(S.ENV)
+    try:
+        S.use(a.set)
+        return starts.count(a, S.current()) if a.time else (1, 1)
+    except (S.SettingError, TypeError, ValueError):
+        return 1, 1
+    finally:
+        if before is None:
+            os.environ.pop(S.ENV, None)
+        else:
+            os.environ[S.ENV] = before
 
 
 def _menu_auto(sets):
@@ -453,6 +507,17 @@ def main(argv=None):
     a = ap.parse_args(argv)
     import sys as _sys
     a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
+    n, most = _starts(a)
+    if most > 1:
+        # each start is this command again, with its own budget; this process only waits, judges and delivers
+        from . import starts
+        _start_run(float(a.time))
+        rep = starts.run(a, n, _log, most)
+        text = json.dumps(rep, default=str)
+        if a.report:
+            Path(a.report).write_text(text + "\n")
+        print(text, flush=True)
+        return 0 if rep.get("status") in ("ok", "partial") else 2
     if getattr(a, "time", None) and not _menu_auto(a.set):
         _start_run(_run_budget(a))      # with stage_modules=auto: after the menu (run)
     EX.configure(a.physics_fidelity, a.physics_k)
