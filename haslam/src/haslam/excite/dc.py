@@ -60,8 +60,9 @@ from haslam.physics import ipc2152
 from .beliefs import Param
 from .beliefs import lookup as lookup_part
 
-# a motor driver's supply pin for its output transistors (VM, VMA, VM12, VMOT, VBB1, VS, VSA, VPWR, PVDD), not its logic supply
-MOTOR_PIN = re.compile(r"^(P?VM(OT(OR)?|[ABM]|\d*)|VBB\d?|VS[AB]?\d?|VPWR|PVDD)(_\d+)?$")
+# a motor driver's supply pin for its output transistors (VM, VMA, VM12, VMOT, VBB1, VS, VPWR, PVDD), not its logic supply
+MOTOR_PIN = re.compile(r"^(P?VM(OT(OR)?|[ABM]|\d*)|VBB\d?|VS\d?|VPWR|PVDD)(_\d+)?$")
+GATE_PIN = re.compile(r"^G(ATE)?(\d|_|$)", re.I)     # a transistor pair's gate, where the part is of no known kind
 LOSS_SHARE = 0.01       # copper may dissipate 1 % of the delivered power (prior requirement)
 DROP_SHARE = 0.02       # rail + ground drop: 2 % of the rail voltage (as haslam.route.critical_rails)
 DT_MAX = 10.0           # K, track temperature rise (the common IPC design point)
@@ -1009,31 +1010,36 @@ def plan(board, brief, bd, P, srcs, intent=None):
         return n.get(r, 0) / sum(n.values()) if sum(n.values()) else 1.0
     def motor_supplies(ref):
         """The rails that feed the motor through motor driver ref's own output transistors: those on a pin named as the motor
-        supply, else the one with the highest voltage that ref draws from (its logic and reference pins take less), at the
-        same voltage the one with the most pins. None where it switches external transistors: their supply carries the
-        motor's current, not the driver's pins."""
+        supply; else the one of the rails it draws from that is not made from another of them and has the highest voltage
+        (its logic and reference pins take less), at the same voltage the one with the most pins. None where such a rail has
+        no known feed or voltage, or where ref switches external transistors: their supply carries the motor's current."""
         pp = pads.get(ref, [])
-        signals = {net for _, net, _, _ in pp if net and net not in rails and net not in grounds}
-        near = {net: {net} for net in signals}                    # a gate sits on the pin's net or behind its gate resistor
+        near = {net: net for _, net, _, _ in pp if net and net not in rails and net not in grounds}
+        for r2, q in pads.items():                                # a gate sits on the pin's net or behind its gate resistor
+            if len(q) == 2 and (parts.get(uuid_of.get(r2)) or {}).get("kind") == "resistor":
+                for (_, x, _, _), (_, y, _, _) in (q, q[::-1]):
+                    if near.get(x) == x and y and y not in rails and y not in grounds:
+                        near.setdefault(y, x)
         gates = set()
         for r2, q in pads.items():
-            kind = (parts.get(uuid_of.get(r2)) or {}).get("kind")
-            if kind == "resistor" and len(q) == 2:
-                for (_, x, _, _), (_, y, _, _) in (q, q[::-1]):
-                    if x in near and y and y not in rails and y not in grounds:
-                        near[x].add(y)
-        far = {n: x for x, ns in near.items() for n in ns}
-        for r2, q in pads.items():
-            if (parts.get(uuid_of.get(r2)) or {}).get("kind") == "transistor" and r2 != ref:
-                gates |= {(r2, far[net]) for _, net, _, _ in q if net in far}
-        if min(len(set(x)) for x in zip(*gates or [("", "")])) >= 2:            # two transistors, driven by two pins
+            p2 = parts.get(uuid_of.get(r2)) or {}
+            for _, net, _, fn in q:
+                if net in near and r2 != ref and (p2.get("kind") == "transistor" or not p2.get("subtype") and GATE_PIN.match(fn or "")):
+                    gates.add((r2, near[net]))
+        if gates and min(len(set(x)) for x in zip(*gates)) >= 2:                # two transistors, driven by two pins
             return ()
         named = {net for _, net, _, fn in pp if MOTOR_PIN.match((fn or "").upper())}
         if named:
             return tuple(sorted(n for n in named if n in pl.feeds))
-        drawn = [n for n in {net for _, net, _, _ in pp} if n in pl.feeds and pl.feeds[n].get("ref") != ref and sgn(n) > 0
-                 and draws_from(pp, n, rails)]
-        return (max(drawn, key=lambda n: (volts(n) or 0.0, len(supply(ref, n)), n)),) if drawn else ()
+        drawn = [n for n in {net for _, net, _, _ in pp} if n in rails and n not in grounds and sgn(n) > 0 and draws_from(pp, n, rails)
+                 and (pl.feeds.get(n) or {}).get("ref") != ref and (n in pl.feeds or n in decoupled)]
+        first = [n for n in drawn if not any(m != n and m in _chain(pl, n) for m in drawn)]
+        if not first or any(n not in pl.feeds or len(first) > 1 and volts(n) is None for n in first):
+            return ()
+        return (max(first, key=lambda n: (volts(n) or 0.0, len(supply(ref, n)), n)),)
+    # the nets with a capacitor to ground, which a supply has and an output seldom
+    decoupled = {net for ref, q in pads.items() if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "capacitor" and len(q) == 2
+                 and any(n in grounds for _, n, _, _ in q) for _, net, _, _ in q}
     # loads: parts that draw from a rail and return at their own ground
     # an export through a connector without a ground pad of its own returns through the board's other connectors'
     # grounds (a stack connector carries the rail, its mate the ground)
