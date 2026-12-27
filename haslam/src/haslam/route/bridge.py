@@ -484,10 +484,10 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             _budget.add_cpu(ext["cpu_s"])      # in a process namespace of its own, which os.times() does not see
             t0 += (clock_now() - tb) - budget
             ext["router_share_s"] = round(budget, 1)
-            report["status"] = "routed" if ext["ok"] else "no_session"
-            if not ext["ok"]:
-                log(f"trouting wrote no board (rc {ext['rc']}): the repair rounds start from the input")
-            publish(ext["board"] or input_path, output_path)
+            if not ext["ok"]:       # the rounds below would be our own router on an unrouted board
+                raise external.ExternalRouterError(f"trouting wrote no board within its budget (rc {ext['rc']}, killed {ext['killed']})")
+            report["status"] = "routed"
+            publish(ext["board"], output_path)
             from .critical_write import routing
             routed = routing(output_path)
         else:

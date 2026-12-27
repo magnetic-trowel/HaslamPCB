@@ -81,3 +81,11 @@ def test_which_setups_count_does_not_depend_on_which_finished_first(tmp_path):
             assert res["rc"] == 0, (wd / "log").read_text()
             assert json.loads((wd / "routes.json").read_text()) == {"setup": [want, 0]}, (step_s, jobs)
             assert json.loads((wd / "routes.json.summary").read_text())["unrouted"] == 0
+    # no setup ends within the budget: no board, and no failure
+    fake.write_text(fake.read_text().replace("(100, 0), (900, 0), (50, 2)", "(900, 0)"))
+    (tmp_path / "none").mkdir()
+    (tmp_path / "none" / "drive.py").write_text(external._TROUTING)
+    a = dict(board="b", out=str(tmp_path / "none" / "routes.json"), tries=1, jobs=1, seconds=60.0, step_s=1.0)
+    res = external.run(external.sandbox(["/usr/bin/python3", "-I", tmp_path / "none" / "drive.py", json.dumps(a)], tmp_path / "none",
+                                        {tmp_path / "prog": "/trouting"}), tmp_path / "log", 60)
+    assert res["rc"] == 0 and not (tmp_path / "none" / "routes.json").exists(), (tmp_path / "log").read_text()

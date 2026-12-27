@@ -646,6 +646,20 @@ def test_the_second_router_is_not_asked_when_it_is_not_needed_not_installed_or_o
     assert rep["second_router"] == dict(router="trouting", skipped="trouting is not installed")     # said, not silent
 
 
+def test_the_second_router_runs_only_in_wall_time_our_own_stages_left(tmp_path, monkeypatch):
+    from haslam import budget
+    from haslam.route import bridge
+    (tmp_path / "in.kicad_pcb").write_text("(kicad_pcb)\n")
+    monkeypatch.setattr(bridge, "finish_wall_need", lambda board, need, mark: lambda: 500.0)
+    for room, runs in ((499.0, False), (501.0, True)):
+        monkeypatch.setattr(budget, "room", lambda: room)
+        st = TwoRouters(broken=("R1",))
+        st.input = str(tmp_path / "in.kicad_pcb")
+        rep = _run(st, max_iters=0, finish=False, final_power_copper=False)
+        assert bool([c for c in st.calls if c[0] == "second_route"]) is runs
+        assert runs or rep["second_router"]["skipped"] == "499 s of wall time left, about 500 s needed"
+
+
 def test_carry_pc_zones_appends_only_power_copper_pours(tmp_path):
     from haslam.joint.stages import carry_pc_zones
     src = tmp_path / "src.kicad_pcb"
