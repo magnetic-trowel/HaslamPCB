@@ -1106,3 +1106,25 @@ def test_a_cells_switch_has_an_on_resistance_temperature_coefficient():
                                                                                    "theta_jc_bot_C_W": 16.1}}})}
     assert ps[("heat:U1", "R_on_tc_per_K")].typ == 0.0028 and ps[("heat:U1", "R_on_tc_per_K")].source == "intent"
     assert ps[("heat:U1", "R_jp")].typ == 16.1 and "JESD51-14" in ps[("heat:U1", "R_jp")].basis
+
+
+@pytest.mark.parametrize("value, function, load", (("DRV8871DDAR", "driver", 1.5), ("X9926", "motor driver", None), ("X9926", "logic", 0.0)))
+def test_a_motor_drivers_own_current_adds_to_its_motors(value, function, load, monkeypatch):
+    """The record of a motor driver states what the chip takes (some mA); its motor's current comes from the same rail. Read as
+    the whole, a 1.5 A class load became 3 mA. A part of no known class is one by its record's function. Only the chip's own part is heat in it."""
+    from circuit_fixtures import C, board, fp
+    from haslam.excite import dc as DC
+    from haslam.excite import heat as H
+    b = board([fp("U1", value, "Package_SO:SOIC-8", [("1", "GND", "GND", "power_in"), ("5", "+12V", "VM", "power_in"), ("6", "/A", "OUT1", "output"), ("8", "/B", "OUT2", "output")]),
+               fp("J1", "Conn_01x02", "TerminalBlock:TerminalBlock_1x02", [("1", "+12V", "", ""), ("2", "GND", "", "")]),
+               fp("J2", "Conn_01x02", "Connector:Conn_01x02", [("1", "/A", "", ""), ("2", "/B", "", "")]), C("C1", "10uF", "+12V", "GND")])
+    if load is None:
+        load = next(p for p in DC._nominal_plan(b, {}, None)[1].params if p.subject == "dc:U1@+12V").typ       # its class current
+    monkeypatch.setattr(DC, "lookup_part", lambda text: {"I_supply_A": (3e-3, 2e-3, 6e-3, "a data sheet")} if value in text else {})
+    monkeypatch.setattr(DC, "parts_table", lambda: [dict(match=value, function=function)])
+    bd, pl, cv = DC._nominal_plan(b, {}, None)
+    p = next(p for p in pl.params if p.subject == "dc:U1@+12V")
+    assert p.typ == pytest.approx(load + 3e-3) and p.source == ("prior" if load else "part_table")
+    assert H.part_heat(bd, pl, cv, {}, {})["U1"] == pytest.approx(12 * 3e-3)
+    _, pl, _ = DC._nominal_plan(b, {"parts": {"U1": {"I_A": 0.4}}}, None)
+    assert next(p for p in pl.params if p.subject == "dc:U1@+12V").typ == 0.4 and not any(ld.get("own_share") for ld in pl.loads)
