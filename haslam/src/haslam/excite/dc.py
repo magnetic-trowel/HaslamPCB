@@ -1869,15 +1869,18 @@ def load_volts(pl, ld):
 def left_volts(pl, cv):
     """{rail: V} of the rails fed through a series part: what the part's own drop at this corner's loads leaves of its input
     rail's voltage magnitude, no more than the rail's own. The two are named alike, and the rail's loads were booked at the
-    full voltage beside the part's loss: more power than the source delivers."""
+    full voltage beside the part's loss: more power than the source delivers. Where the rail's own voltage is above its
+    input's, one of the two is a wrong guess (a +12V fed from VBUS, assumed 5 V): the drops then come off the rail's own."""
     tot = _rail_totals(pl, cv, load_currents(pl, cv))
     out = {}
 
     def at(r):
         f = pl.feeds.get(r) or {}
         if f.get("ohms") and pl.volts.get(f["rin"]) and pl.volts.get(r) and r not in out:
-            out[r] = rail_mag(pl, r)            # (a cycle of feeds ends here)
-            out[r] = min(out[r], max(at(f["rin"]) - tot.get(r, 0.0) * series_ohm(f, cv), 0.0))
+            own, full = rail_mag(pl, r), rail_mag(pl, f["rin"])
+            out[r] = own                        # (a cycle of feeds ends here)
+            drop = full - at(f["rin"]) + tot.get(r, 0.0) * series_ohm(f, cv)
+            out[r] = min(own, max(max(own, full) - drop, 0.0))
         return out[r] if r in out else rail_mag(pl, r)
     for r in pl.feeds:
         if pl.feeds[r].get("ohms"):

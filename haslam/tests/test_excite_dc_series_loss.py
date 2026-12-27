@@ -115,6 +115,15 @@ def test_an_assumed_load_behind_a_resistance_draws_at_most_the_current_of_its_gr
     assert r["part_power_W"]["R1"] == pytest.approx(0.0025 ** 2 * 1000, rel=0.01)
 
 
+def test_a_rail_named_above_its_inputs_voltage_loses_only_the_parts_drop(tmp_path):
+    """A +12V rail behind a choke from an input assumed at 5 V: one of the two voltages is wrong, and the load was booked at 5 V."""
+    _, b, intent = _series(tmp_path, "R1", "0.1", R_LIB)
+    _, pl, cv = DC._nominal_plan(b, intent, None)
+    for own, left in ((12.0, 11.92), (5.0, 4.92), (4.9, 4.9)):          # 0.8 A through 0.1 ohm: 0.08 V
+        pl.volts["OUT"] = own
+        assert DC.left_volts(pl, cv) == pytest.approx({"OUT": left})
+
+
 def test_a_stated_load_that_drops_more_than_the_input_stands_and_is_named(tmp_path):
     *_, pl, cv = _hiR(tmp_path, 0.03)
     assert DC.load_currents(pl, cv) == [0.03] and DC.left_volts(pl, cv) == {"OUT": 0.0}
