@@ -154,6 +154,56 @@ def ipc_width_mm(i_a, dT, t_mm=0.035):
     return area_mil2 / (t_mm / 0.0254) * 0.0254
 
 
+def ipc_current_A(w_mm, dT, t_mm=0.035):
+    """The current a width carries at a dT rise: ipc_width_mm's inverse."""
+    return (w_mm / ipc_width_mm(1.0, dT, t_mm)) ** 0.725 if w_mm > 0 else 0.0
+
+
+def pad_shares(board, needs, facts=None):
+    """{net: {"REF-NUM": share}} for the nets of `needs` ({net: mm}, the width its whole current asks): what part of
+    that width's current each pad carries at most, for the pads that carry less than all of it. The router lays a
+    connection for the pads it feeds, not for the net's whole current (a charger's sense pin on its 15 A rail asked
+    3 mm like the shunt beside it).
+
+    A pad's current is the evaluator's DC plan's at the top of its loads' intervals. The whole is the net's planned
+    current, or what its need carries where that is less (a need capped at a track's widest): a width grows faster
+    than its current, so a pad's share of the width is never under what its own current asks. Left out, so whole:
+    - every pad of a net the plan has no current for, or whose stated or rated current is above the plan's;
+    - a capacitor of a converter's loop, input or output: it carries ripple, which the DC plan does not have;
+    - a surge clamp (TVS, varistor): its current is the surge's."""
+    from haslam.excite import dc as DC
+    from haslam.intent import facts as F
+    if facts is None:
+        doc, _ = F.for_board(getattr(board, 'path', None))
+        facts = F.facts_of(doc) or {}
+    amps, brief = DC.pad_current_tops(board, facts)
+    dT = float((facts.get('requirements') or {}).get('dT_max_K') or DC.DT_MAX)
+    t_cu = outer_cu_mm(board)
+    kind = {p['ref']: p.get('kind') for p in (brief.get('parts') or {}).values()}
+    clamps = {p['ref'] for p in (brief.get('parts') or {}).values() if p.get('kind') == 'varistor' or p.get('subtype') == 'tvs'}
+    live = {n for s in brief.get('structures') or [] if s.get('kind') == 'commutation_cell'
+            for n in (s.get('rail'), s.get('vin'), s.get('vout'), s.get('sw'), s.get('sw2')) if n}
+    live |= {n for n, d in (brief.get('nets') or {}).items()                # behind the stage's current-sense shunt
+             if (d.get('source') or {}).get('via') in ('shunt', 'resistor') and d['source'].get('upstream') in live}
+    pads, pulsed = {}, clamps
+    for f in board.footprints:
+        nets = {p.net for p in f.pads if p.net}
+        if kind.get(f.ref) == 'capacitor' and nets & live:
+            pulsed.add(f.ref)
+        for p in f.pads:
+            if p.net in needs and p.number:
+                pads.setdefault(p.net, {})[f"{f.ref}-{p.number}"] = (f.ref, amps.get(f"{f.ref}.{p.number}", 0.0))
+    out = {}
+    for net, on in pads.items():
+        whole = min(sum(a for _, a in on.values()) / 2, ipc_current_A(needs[net], dT, t_cu))
+        if whole <= 0:
+            continue
+        got = {k: a / whole for k, (ref, a) in on.items() if ref not in pulsed and a < whole}
+        if got:
+            out[net] = got
+    return out
+
+
 def _class_width(board, net):
     try:
         r = board.rules

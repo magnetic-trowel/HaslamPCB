@@ -185,12 +185,12 @@ def spoke_tracks(pad, zone, layer, need, plan, space, taken=None, skip=(), *, wi
     import shapely
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
-    from .constraints import _pad_shapes, _poly
+    from .constraints import _pad_shapes, _poly, pad_share_width
     net = pad.get("net")
     cls = plan.net_class.get(net)
     if not net or cls is None or need <= 0:
         return []
-    w = plan.classes[cls].widths.get(layer) if width is None else width
+    w = pad_share_width(plan, pad, plan.classes[cls].widths.get(layer)) if width is None else width
     _, real = _pad_shapes(pad)
     cop = real.get(layer)
     if not w or cop is None or cop.is_empty:

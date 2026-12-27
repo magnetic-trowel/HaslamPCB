@@ -183,7 +183,7 @@ def _spokes(report, info, fills, board, plan, sp, listing, stop, *, offset=False
         width, gap, web = _zone_rules(zone, layer, cop, info)
         gap = pad.get("thermal_gap") or gap
         width = pad.get("spoke_width") or width
-        need = plan.current_nets.get(net)
+        need = C.pad_share_width(plan, pad, plan.current_nets.get(net))
         parallel = held and int(match[2]) > 0 and need and width and width < need
         if not _permitted(width, sp.width_limits(net, layer), None if parallel else need, web, sp.opts, net):
             continue
@@ -337,7 +337,7 @@ def _plane_links(report, info, fills, board, plan, sp, stop):
         width = pad.get("spoke_width") or width
         gap = pad.get("thermal_gap") or gap
         if not gap or not _permitted(width, sp.width_limits(net, layer),
-                                      plan.current_nets.get(net), web, sp.opts, net):
+                                      C.pad_share_width(plan, pad, plan.current_nets.get(net)), web, sp.opts, net):
             continue
         D, d, ring = C.via_choice(info, plan.rule_board, net, smallest=True)
         sizes = {(v.size,v.drill) for v in board.vias if v.net==net and v.type=="through"}

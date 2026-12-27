@@ -151,6 +151,8 @@ class Plan:
     edge_clearance: float = 0.0                        # for Freerouting's board outline
     neck_width: float | None = None
     class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
+    pad_shares: dict = field(default_factory=dict)     # net -> (floor mm, {"REF-NUM": share}): the pads that carry
+                                                       # less than the net's current (pad_shares; the fork's list)
     need_assumed: list = field(default_factory=list)   # grounds whose need rests on a class-prior load current
     current_nets: dict = field(default_factory=dict)   # net -> mm: the nets with a planned current and the width
                                                        # it needs (current_nets; the fork's current_net_widths_um)
@@ -819,6 +821,40 @@ def drop_targets(board_path, opts, copper):
     return (widths, need,
             sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
 
+def pad_share_width(plan, pad, width):
+    """The part of `width` (mm, what the whole current of the pad's net asks) that the pad's own current asks, at least
+    the net's class width (Plan.pad_shares); `width` for a pad that may carry it all. pad: an info record."""
+    floor, on = (getattr(plan, "pad_shares", None) or {}).get(pad.get("net")) or (None, {})
+    share = on.get(f"{pad.get('ref')}-{pad.get('number') or pad.get('pin')}")
+    return width if share is None or not width else min(width, max(floor, share * width))
+
+
+def pad_shares(p, board_path):
+    """{net: (floor mm, {"REF-NUM": share})} for the nets drawn wider than their class for their current
+    (p.current_widths): each lighter pad's share of that current (haslam.physics.distribution.pad_shares), and the class
+    width its connection keeps at least. {} without a DC plan: every connection of the net at its whole width."""
+    wide = {n: max(w2 for _, w2 in ls.values()) for n, ls in p.current_widths.items() if n in p.current_nets}
+    if not wide or board_path is None:
+        return {}
+    try:
+        from haslam.board.kicad_file import load
+        from haslam.physics import distribution as D
+        board = load(board_path)
+        facts = _facts_of(board_path)
+        above = _stated_above_plan(board_path, board, facts)
+        got = D.pad_shares(board, {n: p.current_nets[n] for n in wide if n not in above}, facts)
+    except Exception as e:      # noqa: BLE001 - the nets keep their whole width
+        _no_widths("the current of each pad", e)
+        return {}
+    return {n: (up(max(w for w, _ in p.current_widths[n].values())), s) for n, s in sorted(got.items())}
+
+
+def _stated_above_plan(board_path, board, facts):
+    """The nets whose stated or rated current sets their width: no plan says how it parts over their pads."""
+    from . import power_copper as PC
+    return set(PC.stated_net_currents(facts)) | set(_rated_widths(board_path, board))
+
+
 def current_nets(p, need):
     """{net: mm}: every routed net with a planned current (`need`, drop_targets: the width its current asks of the
     copper, without the widening toward the feed width), rounded up to the grid. The fork never starts such a net
@@ -1092,6 +1128,7 @@ def plan(info, board_path, opts=None):
     # neck only narrows a class wider than it); bridge.router_settings' neck_floor "class" necks there
     p.class_floor = up(min(widths_all)) if widths_all and min(widths_all) >= neck else 0.0
     p.current_nets = current_nets(p, drop_need)
+    p.pad_shares = pad_shares(p, board_path)
 
     # ---- class pair requirements: tracks and vias of R vs S, per layer
     names = sorted(p.classes)

@@ -2186,6 +2186,21 @@ def element_terminals(pads, elems, inj):
     return {t: a for t, a in out.items() if a}, notes
 
 
+def pad_current_tops(board, intent):
+    """({"REF.NUM": A}, brief): the most DC current through each pad, its magnitude over two points of the plan's load
+    currents: all typical, and all at the top of their intervals (a class prior's x3; a feed's rating still limits
+    them). A pad the plan puts nothing through is left out."""
+    bd, pl, cv = _nominal_plan(board, intent, None)
+    top = dict(cv)
+    top.update({(p.subject, p.name): p.hi for p in pl.params if p.name == "I_A"})
+    out = {}
+    for at in (cv, top):
+        inj, _ = element_terminals(pl.pads, bd.circuit.elems, injections(pl, at))
+        for tok, a in inj.items():
+            out[tok] = max(out.get(tok, 0.0), abs(float(a)))
+    return out, pl.brief
+
+
 def _nominal_plan(board, intent, brief):
     from haslam.circuit import brief as B
     from haslam.circuit.roles import cells_inverting
@@ -2204,6 +2219,7 @@ def _nominal_plan(board, intent, brief):
     srcs = S.add_all(bd, brief, intent=intent)
     P, _ = ledger_for(bd, brief, srcs, intent)
     pl = plan(board, brief, bd, P, srcs, intent)
+    pl.brief = brief
     cv = {(p.subject, p.name): p.typ for p in pl.params}
     for s_ in srcs:
         if s_.kind == "cell":

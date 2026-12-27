@@ -5,6 +5,7 @@ distribution.rail_targets and ground_needs."""
 import pytest
 
 from haslam.route import bridge as B
+from haslam.route import constraints as C
 from haslam.route.constraints import Plan, RoutingClass
 
 
@@ -146,3 +147,23 @@ def test_a_grounds_need_is_also_its_width(monkeypatch):
     widths, need, assumed = C.drop_targets("b.kicad_pcb", {}, ["F.Cu", "B.Cu"])
     assert widths["GND"] == {"F.Cu": 0.302, "B.Cu": 0.302} and widths["V"] == {"F.Cu": 0.5, "B.Cu": 0.5}
     assert need == {"V": 0.4, "GND": 0.302} and assumed == ["GND"]
+
+
+def test_router_settings_send_each_light_pads_share_of_its_nets_current():
+    p = _plan(("pwr", 3.0, ["V=1", "GND"]))
+    p.current_nets = {"V=1": 3.0, "GND": 3.0}
+    s = B.router_settings(p, dict(B.DEFAULT_OPTS))
+    assert "autorouter.pad_current_shares" not in s                      # none known: every connection at the net's width
+    p.pad_shares = {"V=1": (0.2, {"U1-2": 0.0, "R3-1": 0.12345})}
+    s = B.router_settings(p, dict(B.DEFAULT_OPTS))
+    assert s["autorouter.pad_current_shares"] == "V%3D1:200:R3-1=0.1235:U1-2=0"
+    assert s["autorouter.current_net_widths_um"] == "GND:3000,V=1:3000"
+
+
+def test_a_light_pads_width_is_its_share_and_at_least_the_class_width():
+    p = _plan(("pwr", 3.0, ["GND"]))
+    p.pad_shares = {"GND": (0.2, {"U1-2": 0.0, "Q1-3": 0.5})}
+    pad = lambda ref, n, net="GND": dict(ref=ref, number=n, net=net)
+    assert C.pad_share_width(p, pad("U1", "2"), 3.0) == 0.2 and C.pad_share_width(p, pad("Q1", "3"), 3.0) == 1.5
+    assert C.pad_share_width(p, pad("J1", "1"), 3.0) == 3.0 and C.pad_share_width(p, pad("U1", "2", "V"), 0.5) == 0.5
+    assert C.pad_share_width(p, pad("U1", "2"), None) is None and C.pad_share_width(p, pad("U1", "2"), 0.1) == 0.1

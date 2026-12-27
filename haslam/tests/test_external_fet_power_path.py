@@ -163,3 +163,25 @@ def test_gate_charge_follows_the_on_resistance_when_no_record_has_it():
     n = PA.fet_gate_charge(q, PA.fet_on_resistance(q))
     p = PA.fet_gate_charge({**q, "subtype": "pmos"}, PA.fet_on_resistance(q))
     assert n[3] == p[3] == "prior" and n[1] < n[0] < n[2] and p[0] > 3 * n[0]        # holes are slower: a larger die
+
+
+def test_each_pad_asks_only_its_share_of_a_heavy_nets_width():
+    """A 3 mm need for 12 A is the shunt's and the fuse's; the charger's sense pin beside them carries none of it."""
+    from haslam.physics import distribution as D
+    parts = _parts() + [fp('D1', 'SMBJ5.0A', 'Diode_SMD:D_SMB', [('1', 'VBAT', 'K', 'passive'), ('2', 'GND', 'A', 'passive')]),
+                        IC('U2', 'STM32F030', 'Package_SO:TSSOP-20', [('1', 'VDD', 'VBAT', 'power_in'), ('2', 'VSS', 'GND', 'power_in')])]
+    facts = {**FACTS, "parts": {**FACTS["parts"], "U2": {"I_A": 0.6}}}
+    s = D.pad_shares(board(parts), {"VBAT": 3.0, "SW": 3.0, "VPV": 1.0}, facts)
+    vbat = s["VBAT"]
+    assert vbat["U1-5"] == vbat["U1-8"] == 0.0
+    assert not {"R1-2", "F1-1"} & set(vbat)                          # the path itself: the whole width
+    assert not {"C5-1", "D1-1"} & set(vbat)                          # ripple and surge are not in the DC plan
+    whole = min(D.ipc_current_A(3.0, DC.DT_MAX), I + 0.6)
+    assert vbat["U2-1"] == pytest.approx(0.6 / whole, rel=0.05)
+    assert D.ipc_width_mm(0.6, DC.DT_MAX) <= 3.0 * vbat["U2-1"]      # a share of the width carries its share of the current
+    assert s["SW"]["U1-2"] == 0.0 and "L1-1" not in s["SW"]
+
+
+def test_a_net_the_plan_has_no_current_for_keeps_its_whole_width_everywhere():
+    from haslam.physics import distribution as D
+    assert "AG" not in D.pad_shares(board(_parts()), {"AG": 1.0}, FACTS)
