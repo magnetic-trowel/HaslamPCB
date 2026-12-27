@@ -639,8 +639,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
         c["parts"].discard(None)
         high, low = _fet_leg(c)
         if high or low:
-            limit = ("; Iin > Iout near dropout implies an unqualified reverse freewheel current"
-                     if high and _top(c) == "buck" else "")
+            limit = "; near dropout its input current is held to the output's" if high and _top(c) == "buck" else ""
             pl.notes.append(f"{c['id']}: average external switch currents from input/output balance, "
                             f"including conversion losses; no separate controller bias estimate{limit}")
         if c["top"]=="floating_buck":
@@ -1861,12 +1860,14 @@ def _cell_in(c, x, D):
     """A cell's input current delivering x (magnitudes; haslam.physics.converter): a boost's its inductor current
     x / (1 - D), D = 1 - V_in eta / V_out holding its losses; an inverting stage's D I_L, I_L = x / (1 - D), its
     D = |V_out| / (V_in eta + |V_out|) holding them too (TI SLVA721); a buck's from the power balance, D x / eta
-    (D = V_out / V_in)."""
+    (D = V_out / V_in), at most x: its input conducts only while the high side does, so near dropout the class
+    efficiency c["eta"] cannot hold (a stated one that asks for more fails the plan, injections)."""
     top = _top(c)
     IL = CV.inductor_from_output(top, x, D)
     if top in CV._SHARED:           # their D holds eta (a SEPIC's and Cuk's too: dividing again counted it twice)
         return CV.input_from_inductor(top, IL, D)
-    return CV.input_from_inductor(top, IL, D) / c.get("eta", 1.0)
+    xin = CV.input_from_inductor(top, IL, D) / c.get("eta", 1.0)
+    return min(xin, x) if top == "buck" else xin
 
 
 def injections(pl, cv, lost=None):
@@ -2017,10 +2018,10 @@ def injections(pl, cv, lost=None):
                     if high:
                         ins, hs_sw, ih = on(high, rin), on(high, c["sw"]), xin
                         if xin > x * (1 + EPS):
-                            # Near dropout a duty/efficiency combination may imply
-                            # Iin > Iout. No auxiliary path for that excess was
-                            # specified. Keep the algebraic balance for diagnostics
-                            # but reject this corner through the normal plan gate.
+                            # A stated efficiency may imply Iin > Iout for the
+                            # stated voltages (the class one is held to it, _cell_in).
+                            # No path for that excess exists: reject this corner
+                            # through the normal plan gate.
                             add([], xin - x, f"{r}: {c['id']} unsupported reverse freewheel current "
                                 "(Iin > Iout, check buck duty and efficiency)")
                     add(ins, -s_in, f"{r}: {c['id']} input")                    # the input: D I_out / eta (the power balance)

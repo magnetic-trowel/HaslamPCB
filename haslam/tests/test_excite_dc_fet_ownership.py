@@ -2,6 +2,7 @@
 import pytest
 
 from haslam.excite import dc
+from haslam.excite.beliefs import Param
 
 
 def _plan(top, high="QH", low="QL", rect=None):
@@ -66,8 +67,20 @@ def test_explicit_switch_with_missing_terminal_does_not_revert_to_driver():
     assert not any(t.startswith("U.") for t in inj)
 
 
-def test_incompatible_buck_duty_and_efficiency_invalidates_corner(monkeypatch):
+def test_a_buck_near_dropout_draws_no_more_than_it_delivers():
+    """D / eta over one is no operating point of a buck: the class efficiency gives way, not the plan."""
     pl = _plan("buck")
+    lost = []
+    inj = dc.injections(pl, {"load": 1., "cell": {"D": .95}}, lost)
+    assert not lost
+    assert inj["QH.3"] == -inj["QH.1"] == pytest.approx(1.) == -inj["K.1"]
+    assert inj.get("QL.1", 0.) == pytest.approx(0.)
+
+
+def test_incompatible_stated_voltages_and_efficiency_invalidate_the_corner(monkeypatch):
+    pl = _plan("buck")
+    pl.volts["OUT"] = 11.
+    pl.feeds["OUT"]["eta"] = Param("dc:U", "eta", .8, .8, .8, "", "intent", "the facts")
     cv = {"load": 1., "cell": {"D": .95}}
     monkeypatch.setattr(dc, "_nominal_plan", lambda *args: (None, pl, cv))
     with pytest.raises(ValueError, match="unsupported reverse freewheel current"):
