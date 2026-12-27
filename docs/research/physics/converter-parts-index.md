@@ -11,7 +11,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](converter-parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `partlib.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (127)
+### Controllers (119)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -53,11 +53,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AP65111AWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.5/–/18 | 400/500/600 | 2.5/3/– | 0.776/0.8/0.824 | 90 | extended C441826 | 9/10 | 1 |
 | `AP3015AKTR-G1` | Diodes Incorporated | SOT-23-5 | async boost | 1/–/12 |  | 0.075/0.1/0.125 | 1.205/1.23/1.255 |  | extended C154879 | 8/10 | 1 |
 | `ETA1090D3M` | ETA Solutions | DFN3x3-12 | sync boost | 1.9/–/5.5 | 750/1000/1250 | 2.6/3.6/4.6 | 0.588/0.6/0.612 |  | extended C7465525 | 8/10 | 0 |
-| `ETA1611S2G` | ETA Solutions | SOT23-6 | async boost | 2.7/–/6 | 800/1000/1200 | 2.8 | 0.194/0.2/0.206 |  | extended C22362740 | 9/10 | 0 |
 | `EUP3458VIR1` | Eutech Microelectronics | SOT23-6 | async buck | 4.5/–/30 | 1000/1200/1400 | 1.6/2.1/– | 0.784/0.8/0.816 | 100 | extended C89300 | 10/10 | 0 |
 | `EUP3484DIR1` | Eutech Microelectronics | SOP-8 | sync buck | 4.5/–/30 | 300/340/380 | 3.8/5.5/– | 0.907/0.925/0.943 | 220 | extended C47740 | 10/10 | 0 |
-| `JW5017SSOTB#TRPBF` | JoulWatt Technology | SOT23-6 | sync buck | 4.5/–/26 | 1200 | 2 | 0.776/0.8/0.824 | 80 | extended C371172 | 10/10 | 0 |
-| `JW5026SOTB#TRPBF` | JoulWatt Technology | SOT23-6 | sync buck | 4.7/–/40 | 750/1100/1250 | 1.7/2.04/– | 0.78/0.8/0.82 | –/80/96 | extended C185109 | 10/10 | 0 |
 | `JW5116FESOP#TRPBF` | JoulWatt Technology | ESOP8 | async buck | 4.7/–/40 | 100/160/220 | 3.6/4.5/– | 0.78/0.8/0.82 | 120 | extended C5121634 | 10/10 | 0 |
 | `MCP16311T-E/MNY` | Microchip Technology | TDFN-8 2x3 mm | sync buck | 4.4/–/30 | 425/500/575 | 1.8 | 0.784/0.8/0.816 | 40 | extended C510882 | 10/10 | 0 |
 | `MCP16331T-E/CH` | Microchip Technology | SOT-23-6 | async buck | 4.4/–/50 | 425/500/550 | 1.3 | 0.784/0.8/0.816 | 20 | extended C105695 | 10/10 | 0 |
@@ -92,10 +89,6 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BD9G341AEFJ-E2` | ROHM Semiconductor | HTSOP-J8 | async buck | 12/–/76 | 180/200/220 | 3.5/6/– | 0.98/1/1.02 |  | extended C2981600 | 9/10 | 2 |
 | `LN2220PAR` | Shanghai Natlinear Electronics | SOT-23-6L | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C2833712 | 7/10 | 0 |
 | `SX1308` | Shenzhen Suosemi Technology | SOT23-6 / TSOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C78162 | 8/10 | 0 |
-| `SY8089A1AAC` | Silergy | SOT23-5 | sync buck | 2.5/–/5.5 | 1500 | ≥3.5 | 0.591/0.6/0.609 | 60 | extended C479074 | 10/10 | 0 |
-| `SY8113IADC` | Silergy Corp | TSOT23-6 | sync buck | 4.2/–/18 | 500 | ≥4.5 | 0.591/0.6/0.609 | 50 | extended C479075 | 10/10 | 0 |
-| `SY8120IABC` | Silergy Corp | SOT23-6 | sync buck | 4.2/–/18 | 500 | ≥3 | 0.591/0.6/0.609 | 50 | extended C479076 | 10/10 | 0 |
-| `SY8205FCC` | Silergy Corp | SO8E | sync buck | 4.5/–/30 | 500 | ≥5 | 0.591/0.6/0.609 | 80 | extended C111875 | 10/10 | 0 |
 | `L5973D013TR` | STMicroelectronics | HSOP8 exposed pad | async buck | 4/–/36 | 225/250/275 | 2.5/3/3.5 | 1.198/1.235/1.272 |  | extended C54619 | 9/10 | 0 |
 | `L6981NDR` | STMicroelectronics | SO-8 | sync buck | 3.5/–/38 | 360/400/440 | 1.55/1.8/– | 0.842/0.85/0.858 | 85 | extended C3192320 | 10/10 | 0 |
 | `L7987TR` | STMicroelectronics | HTSSOP16 exposed pad | async buck | 4.5/–/61 | 233/250/267 | 3.4/4/4.6 | 0.788/0.8/0.812 | –/120/150 | extended C2832776 | 10/10 | 0 |
@@ -139,7 +132,6 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS63802DLAR` | Texas Instruments | DLA0010A | sync buck-boost | 1.3/–/5.5 | 2100 | 4/5/5.75 | 0.495/0.5/0.505 | 50 | extended C2845237 | 10/10 | 1 |
 | `TMI3253S` | TOLL Microelectronic | SOT23-6 | sync buck | 4.5/–/18 | 450/600/750 | 3.7/4/4.5 | 0.588/0.6/0.612 | 80 | extended C478943 | 10/10 | 0 |
 | `SiC462ED-T1-GE3` | Vishay Siliconix | PowerPAK MLP55-27L | sync buck | 4.5/–/60 | 20/–/2000 | 6.4/8/9.6 | 0.792/0.8/0.808 | –/90/110 | extended C335617 | 10/10 | 1 |
-| `MT3608` | Xi'an Aerosemi Technology | SOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C84817 | 9/10 | 0 |
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
