@@ -265,7 +265,7 @@ def rate_victims(obs, P, L, bd, brief, srcs, intent=None):
         o.meta["rx"] = rx
         o.meta["bound_legacy"] = o.bound
         o.bound = rx.budget.typ
-        o.basis = rx.basis
+        o.basis = rx.basis + RX.sampled(rx, [(s.name, (P.get(s.name) or {}).get("f_sw")) for s in srcs if s.kind == "cell"])
         o.src_class = rx.budget.source
         for s in srcs:
             for p in rx.params:

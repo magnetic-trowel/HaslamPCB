@@ -269,7 +269,7 @@ IC_RULES = [  # specific families first: the first match the part's body allows 
                        r'\bMIC44\d{2}|\bTC44\d{2}|\bADUM4\d{3}|\bLTC70\d{2}|\bMAX1561|\bgate driver|\bEPC23104|\bLM5113|\bLMG1\d{3}')),
     ('audio_amp', rx(r'\bMAX9835\d|\bMAX9836\d|\bTPA\d{4}|\bPAM8\d{3}|\bTAS\d{4}|\bSSM2\d{3}|\bNS4168|\bLM386|\bTDA\d{4}|\bCS4\d{3}|\bPCM\d{4}|'
                      r'\bWM8\d{3}|\bTLV320|\bSGTL5000|\bES8\d{3}|\bAK4\d{3}|\bCS42\d{2}|\bmax98357')),
-    ('current_sense', rx(r'\bINA1[89]\d|\bINA2[0-9]\d|\bINA3\d{2}|\bINA4\d{2}|\bACS7\d{2}|\bMAX4(069|07[0-3]|08[01]|17[23]|37[2-8])|\bMAX9938|\bLMP86\d{2}|\bAD8418|'
+    ('current_sense', rx(r'\bINA1([36][89]|[89]\d)|\bINA2[0-9]\d|\bINA3\d{2}|\bINA4\d{2}|\bACS7\d{2}|\bMAX4(069|07[0-3]|08[01]|17[23]|37[2-8])|\bMAX9938|\bLMP86\d{2}|\bAD8418|'
                          r'\bZXCT\d|\bLT6106|\bINA2\d{2}A|\bcurrent sense')),
     ('load_switch', rx(r'\bTPS22\d{3}|\bMAX4020[0-3]|\bAP21[4-9]\d|\bAP226\d|\bTPS2[01]\d{2}|\bAP22[89]\d|\bAP25\d{2}|\bSLG5NT|\bRT9742|\bMAX17613|\bNCP4556\d|\bSY62\d{2}|\bMIC20\d{2}|'
                        r'\bLTC4412|\bTPS2115|\bLM6600|\bpower switch|\bload switch|\bideal diode|\bLM5050|\bLTC435\d|\bTPS2116|'

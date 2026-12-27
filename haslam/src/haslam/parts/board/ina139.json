@@ -20,7 +20,14 @@
   "bandwidth_kHz": {
    "min": 220,
    "max": 440,
-   "cond": "typical, set by the load resistor on the board: 440 kHz at 10 kohm, 220 kHz at 20 kohm",
+   "cond": "typical at the load resistors of bandwidth_load_kohm: 440 kHz at 10 kohm, 220 kHz at 20 kohm; not a limit of the part",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "bandwidth_load_kohm": {
+   "min": 10,
+   "max": 20,
+   "cond": "the load resistors the sheet gives the bandwidth at: it falls as the resistor rises",
    "src": "ds",
    "loc": "p. 6, Electrical Characteristics"
   }

@@ -33,7 +33,7 @@ Receivers, by the pin's function (its name and its IC's class, haslam.circuit.ro
   own response, the pole at its propagation delay. B the comparator's margin, a fraction of its threshold.
 - amplifier: a current-sense amplifier's or an op-amp's input, an ADC or MCU analog pin, a reference of a
   converter IC (ADC, DAC, audio): the bandwidth the facts state, else the part's record (haslam.parts.board: f_bw_Hz),
-  else, for a current-sense amplifier, the range over the recorded ones; else none (a sampling ADC sees the spike);
+  else, for a current-sense amplifier or a power monitor, the range over the recorded ones; else none (a sampling ADC sees the spike);
   B the old class budget (1 mV).
 - direct: crystal and RF pins keep their bounds (an oscillator or a receiver sees the copper's noise in its band).
 
@@ -170,6 +170,7 @@ class Receiver:
     f_own: Param | None = None     # Hz: the blanking pole for that source
     basis: str = ""
     params: list = field(default_factory=list)
+    f_sample: tuple | None = None  # (typ, lo, hi) Hz: the rate a power monitor samples at before it averages
 
     def at(self, s_name=None, pt=None):
         """(B, f_rx or None) for aggressor s_name at corner point pt ({(subject, name): value}; None: typical)."""
@@ -346,12 +347,14 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
     # amplifier
     b = L.add(Param(S, "rx_budget_V", ANALOG_BUDGET, ANALOG_BUDGET, ANALOG_BUDGET, "V", "prior",
                     "1 mV at an analog, sense, ADC or reference input"))
-    f = _rx_pole(L, S, facts) or _amplifier_pole(L, S, brief, ref, fn, sub, cls)
+    f, f_s = _rx_pole(L, S, facts), None
+    if f is None:
+        f, f_s = _amplifier_pole(L, S, bd, brief, ref, fn, sub, cls)
     return Receiver(kind, fn, ref, b, f, basis=f"{label}: analog input" + (
                         " behind its amplifier's bandwidth" if f else
-                        f"; no bandwidth known (parts.{ref}.pins.{fn or tok}.f_bw_Hz): it sees the spike" if sub == "opamp" else
+                        f"; no bandwidth known (parts.{ref}.pins.{fn or tok}.f_bw_Hz): it sees the spike" if sub in ("opamp", "current_sense") else
                         "; a sampling input sees the spike"),
-                    params=[p for p in (b, f) if p])
+                    params=[p for p in (b, f) if p], f_sample=f_s)
 
 
 def _rx_pole(L, S, facts):
@@ -365,25 +368,71 @@ def _rx_pole(L, S, facts):
     return None
 
 
-def _amplifier_pole(L, S, brief, ref, fn, sub, cls):
-    """The bandwidth of an op-amp's or a current-sense amplifier's input as its pole: the part's record, else, for a
-    current-sense amplifier, the range over the recorded ones, assumed. What it amplifies is what its bandwidth lets through:
-    of a spike far above it, its area. None for any other part, and for a pin that is no measuring input."""
+# Parts of the current_sense class that are no current-sense amplifier: a comparator (INA300), instrumentation amplifiers
+# and Hall sensors
+NO_SENSE_AMP = re.compile(r"\b(INA(300|3(17|2[1267]|3[0-378]|5[01])|21(26|28|41)|217|23(21|22|31|32))(?!\d)|ACS7\d+)", re.I)
+# A power monitor's bus: an analog amplifier has none
+BUS_FN = re.compile(r"^(SDA\w*|SCL\w*|SCLK|SCK|SDI|SDO|MOSI|MISO|SMB\w*)$")
+
+
+def _load_ohm(bd, brief, ref):
+    """The resistors (ohm, side by side) from part ref's output pin to ground, or None. Its output: the pin named OUT, or its only
+    unnamed pin (KiCad's symbols of the shunt monitors leave it so)."""
+    net_of, pads_of = getattr(bd, "net_of", {}), getattr(bd, "pads_of", {})
+    ohms = {p.get("ref"): (p.get("attrs") or {}).get("ohms") for p in (brief.get("parts") or {}).values() if p.get("kind") == "resistor"}
+    fns = {t: clean_fn(fn) for t, fn in bd.pin_fn.items() if t.rsplit(".", 1)[0] == ref and net_of.get(t)}
+    bare = [t for t, fn in fns.items() if not fn]
+    out = {net_of[t] for t in ([t for t, fn in fns.items() if re.match(r"V?OUT$", fn)] or (bare if len(bare) == 1 else []))} - set(bd.grounds)
+    at = {t.rsplit(".", 1)[0] for net in out for t in pads_of.get(net, ())}
+    to_ground = {t.rsplit(".", 1)[0] for net in bd.grounds for t in pads_of.get(net, ())}
+    g = [1.0 / ohms[r] for r in at & to_ground if ohms.get(r)]
+    return 1.0 / sum(g) if g else None
+
+
+def _amplifier_pole(L, S, bd, brief, ref, fn, sub, cls):
+    """(Param, its sampling rate (typ, lo, hi) or None): the bandwidth of an op-amp's or a current-sense amplifier's input as
+    its pole: the part's record, else, for a current-sense amplifier, the range over the recorded ones, assumed (a power
+    monitor's, where its pins show a bus). What it amplifies is what its bandwidth lets through: of a spike far above it, its
+    area. (None, None) for any other part, and for a pin that is no measuring input."""
+    from haslam.circuit.roles import OPAMP_IN_PIN
     from haslam.circuit.structures import SENSE_IN_PIN
     if sub not in ("opamp", "current_sense") or sub == "current_sense" and not (
-            SENSE_IN_PIN.match(fn) if fn else cls == "sense"):
-        return None
+            SENSE_IN_PIN.match(fn) or OPAMP_IN_PIN.match(fn) if fn else cls == "sense"):
+        return None, None
     from .beliefs import lookup
     part = next((p for p in (brief.get("parts") or {}).values() if p.get("ref") == ref), {})
-    hit = lookup(" ".join(str(part.get(k) or "") for k in ("value", "lib_id"))).get("f_bw_Hz")
+    text = " ".join(str(part.get(k) or "") for k in ("value", "lib_id"))
+    rec = lookup(text)
+    hit, per_ohm = rec.get("f_bw_Hz"), rec.get("f_bw_ohm_Hz")
+    if per_ohm:
+        # its bandwidth goes as 1 / R of the resistor at its output: the sheet's figures hold at the sheet's resistors
+        R = _load_ohm(bd, brief, ref)
+        if R:
+            return L.add(Param(S, "rx_f_Hz", *(float(f"{f / R:.6g}") for f in per_ohm[:3]), "Hz", "part_table",
+                               f"at the board's {R:g} ohm load resistor, by its bandwidth times resistance: {per_ohm[3]}")), None
+        return L.add(Param(S, "rx_f_Hz", *hit[:3], "Hz", "prior", f"{ref}'s load resistor sets its bandwidth and is not found on the "
+                           f"board: assumed as with those of its data sheet; state parts.{ref}.pins.<pin>.f_bw_Hz ({hit[3]})")), None
     if hit:
-        return L.add(Param(S, "rx_f_Hz", *hit[:3], "Hz", "part_table", hit[3]))
-    if sub == "opamp":
-        return None
+        f_s = rec.get("f_sample_Hz")
+        return L.add(Param(S, "rx_f_Hz", *hit[:3], "Hz", "part_table", hit[3])), f_s and f_s[:3]
+    if sub == "opamp" or NO_SENSE_AMP.search(text):
+        return None, None
     from haslam.parts.board import sense_bandwidth
-    typ, lo, hi, n = sense_bandwidth()
+    monitor = any(BUS_FN.match(clean_fn(f)) for t, f in bd.pin_fn.items() if t.rsplit(".", 1)[0] == ref)
+    typ, lo, hi, n = sense_bandwidth(monitor)
     return L.add(Param(S, "rx_f_Hz", typ, lo, hi, "Hz", "prior", f"{ref}'s bandwidth, parts.{ref}.pins.<pin>.f_bw_Hz: assumed from "
-                       f"the {n} recorded current-sense amplifiers and power monitors"))
+                       f"the {n} recorded {'power monitors' if monitor else 'current-sense amplifiers'}")), None
+
+
+def sampled(rx, sources):
+    """What to add to rx's basis: the sources [(name, f_sw Param)] whose switching frequency may lie at a harmonic of the rate its
+    monitor samples at, within both spreads. There the samples meet the ripple at one phase, and it does not average out."""
+    if rx.f_sample is None:
+        return ""
+    typ, lo, hi = rx.f_sample
+    at = [name for name, f in sources if f is not None and math.floor(f.hi / lo) >= max(1, math.ceil(f.lo / hi))]
+    return (f"; it samples at {typ / 1e3:g} kHz ({lo / 1e3:g} to {hi / 1e3:g}): {', '.join(at)} may switch at a harmonic of that, "
+            "and what it induces then does not average out as this bandwidth assumes") if at else ""
 
 
 def filtered_peak(V, f, f_rx, N):
