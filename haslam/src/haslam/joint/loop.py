@@ -75,6 +75,10 @@ DEFAULTS = dict(
     starts=2,              # independent starts of the whole run, the best finished board delivered (haslam.joint.starts,
                            # read by the command line, not by the loop). Given alone: exactly so many; 1 is the test switch
     starts_max=8,          # ... further ones, two at a time, while no finished board is clean
+    second_router="trouting",  # a kept board that still has open connections is routed once more, whole, with another
+                           # router first (bridge first_router; haslam.route.external) and the same stages after it, in
+                           # the first route's budget again, after the loop's own; judged like a window, so the better
+                           # board stays. Reported as not run where that router is not installed. "": off (test switch)
     final_power_copper=True,  # the kept board's power copper (haslam.route.power_copper through finish's "power" part:
                            # rails and grounds grown into free room by watts saved per mm2 under the evaluator's DC
                            # plan, stranded pours bridged, ground vias, stitching), DRC-gated and judged like a
@@ -245,6 +249,8 @@ class JointLoop:
             # cannot hold even the need (then the loop comes first)
             from haslam.route.bridge import finish_wall_need
             pc_need = float(st.power_copper_need())
+            if o.get("second_router") and hasattr(st, "second_route"):
+                pc_need += o["route_share"] * float(time_s)
             if o.get("final_link_repair") and hasattr(st, "link_repair_need"):
                 pc_need += float(st.link_repair_need())
             if _budget.room() >= pc_need:
@@ -476,6 +482,39 @@ class JointLoop:
             if keep:
                 best, best_card, best_fb, best_it = cand, card, fb, it
                 self._save(st, best, output, rep)
+        # ---- the second router: what one router leaves open is often no property of the board but of its search, and a
+        # router built on another search closes more of it than the same one started again
+        # (docs/research/second-router-2612.md). After every try of our own, so it costs nothing on a board they close
+        name = o.get("second_router")
+        if name and hasattr(st, "second_route") and best_card.unconnected and best_card.checked.get("drc", True):
+            why_not = st.second_router_missing(name)
+            if why_not:
+                rep["second_router"] = dict(router=name, skipped=why_not)
+                self.log(f"second router not run: {why_not}")
+            else:
+                it += 1
+                t = clock_now()
+                try:
+                    cand = st.second_route(best, it, derive_seed(seed, it), route_s, name)
+                    card, fb = st.evaluate(cand, it)
+                    keep, why = accept(best_card, card, eff_tiebreak=bool(o["eff_tiebreak"]))
+                except Exception as e:  # noqa: BLE001 - the incumbent stands
+                    cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
+                dt = clock_now() - t
+                row = dict(iter=it, finish="second router", accepted=keep, why=why, seconds=round(dt, 1),
+                           budget_s=round(route_s, 1))
+                if card is not None:
+                    row = self._row(it, card, finish="second router", accepted=keep, why=why, seconds=round(dt, 1),
+                                    budget_s=round(route_s, 1), route=(cand.info or {}).get("route"))
+                rows.append(row)
+                rep["second_router"] = dict(router=name, before=[best_card.unconnected, best_card.errors],
+                                            after=None if card is None else [card.unconnected, card.errors], kept=keep,
+                                            cpu_s=(row.get("route") or {}).get("router_cpu_s"))
+                self.log(f"second router ({name}, {route_s:.0f}s budget): {getattr(card, 'unconnected', '?')} unconnected, "
+                         f"{getattr(card, 'errors', '?')} errors -> {'kept' if keep else 'reverted'} ({why}, {dt:.0f}s)")
+                if keep:
+                    best, best_card, best_fb, best_it = cand, card, fb, it
+                    self._save(st, best, output, rep)
         # ---- power copper on the kept board: after completion, never before it (widening before or while routing
         # cost 27-43 % more open connections: docs/research/dead-ends-2611d.md §16-18), in its own budget (a stage
         # need, not what the loop left), DRC-gated inside and judged here like any other candidate: a board that is

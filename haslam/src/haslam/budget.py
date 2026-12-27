@@ -89,6 +89,10 @@ RATES = {
     "fr_opt_pass_pin2": 9e-5,   # one optimizer pass per pin^2 (uncalibrated; the fork's master also optimizes a
                                 # partly routed board, unless the work budget is spent). Not charged for a build
                                 # that counts its optimizer's work in fr_work (freerouting.counts_optimizer_work)
+    "trouting_pop": 5.5e-7,     # one heap pop of Trouting's search (its core.WORK), with its board read and clean-up: the
+                                # router's CPU over its pops, median of 9 boards of 51-500 pins (3.6-6.6e-7, 2026-12-27).
+                                # Its limit in haslam.route.external; the bridge does not charge it (it gives the later
+                                # stages what Freerouting's share would have left them)
     "drc_run": 1.9,             # one KiCad DRC (kicad-cli, --refill-zones): its start-up and a small board's checks
     "drc_mb": 0.84,             # ... per MB of board file
     "drc_zone": 0.23,           # ... per zone layer it refills (haslam.board.pcbnew_io.zone_layers). Fitted together

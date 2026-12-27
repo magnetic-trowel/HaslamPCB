@@ -1321,7 +1321,16 @@ class HaslamStages:
                                  blocked=brep.get("blocked"))
         return new
 
-    def route(self, lay, it, seed, time_s, finish=False, nets=None, _stage=None):
+    def second_router_missing(self, name):
+        """Why the loop's second router `name` cannot run here, or None."""
+        from haslam.route import external
+        return external.missing(name)
+
+    def second_route(self, lay, it, seed, time_s, router):
+        """The finishing stage's route of the whole board, critical copper locked, with `router` in the first slot."""
+        return self.route(lay, it, seed=seed, time_s=time_s, finish=True, _router=router)
+
+    def route(self, lay, it, seed, time_s, finish=False, nets=None, _stage=None, _router=None):
         """The bridge around everything already on lay.board (locked) and the guards. A
         window (it > 0) goes to the incremental router; `finish`: the full bridge with its
         repair rounds over the whole board, only the critical copper locked (the rest is
@@ -1348,7 +1357,7 @@ class HaslamStages:
             # loop's evaluate is the one DRC
             rep = self._route_window(locked, raw, it, seed, min(time_s, self.window_route_s))
             self._adapt_window_s(rep)
-        elif finish and self.finish_restarts:
+        elif finish and self.finish_restarts and _router is None:
             return self._route_portfolio(lay, it, seed, time_s, t0)
         else:
             bopts = dict(keep=bool(self.opts.get("keep")))
@@ -1374,6 +1383,8 @@ class HaslamStages:
                 # mile (haslam.route.lastmile: grid joins with negotiated rip-up)
                 bopts.update(rounds=self.opts.get("finish_rounds", "auto"),
                              last_mile=bool(self.opts.get("finish_last_mile", True)))
+            if _router is not None:
+                bopts.update(first_router=_router)
             if _stage is not None:
                 bopts.update(_stage[0])
             rep = BR.route(locked, raw, seed=seed, time_s=time_s, workdir=self.wd / f"it{it:02d}" / "bridge",
@@ -1396,6 +1407,7 @@ class HaslamStages:
         new.info["route"] = dict(seconds=round(clock_now() - t0, 1), status=rep.get("status"), guards=len(guards),
                                  finish=finish, stops=route_stops(rep), last_mile=lm,
                                  router_s=(rep.get("router") or {}).get("seconds"),
+                                 router_cpu_s=(rep.get("router") or {}).get("cpu_s"),
                                  errors=fin.get("errors"), unconnected=fin.get("unconnected"),
                                  blocked=rep.get("blocked"))
         feeders = (rep.get("plane_escapes") or {}).get("stage_feeders")
