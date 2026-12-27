@@ -135,6 +135,19 @@ def test_a_fuse_in_a_data_line_makes_no_rail():
     assert "rail" not in (b["nets"]["DAT"]["role"], b["nets"]["DAT_X"]["role"])
 
 
+def test_a_megohm_resistor_written_like_a_milliohm_makes_no_rail():
+    parts = _parts() + [R('R5', '3.3m', 'VPV', 'SUM'), R('R6', '12k', 'SUM', 'FB2'),
+                        IC('U8', 'LM358', 'Package_SO:SOIC-8', [('3', '+', 'SUM', 'input'), ('6', 'OUT', 'FB2', 'output'),
+                                                                ('7', 'V+', 'VPV', 'power_in'), ('4', 'V-', 'GND', 'power_in')])]
+    assert build(board(parts), facts=False)["nets"]["SUM"]["role"] != "rail"
+
+
+def test_a_shunt_into_a_chips_current_limit_pin_is_a_rail():
+    parts = _parts() + [R('R5', '30m', 'VPV', 'CHG_IN'),
+                        IC('U8', 'TX4138', 'Package_SO:SOIC-8', [('2', 'ILIM', 'CHG_IN', 'input'), ('4', 'GND', 'GND', 'power_in')])]
+    assert build(board(parts), facts=False)["nets"]["CHG_IN"]["role"] == "rail"
+
+
 def _heat(facts=None):
     """(the cell, its heat parameters at their typical point, {part: W} with 12 A in the inductor) of the charger."""
     from types import SimpleNamespace as NS

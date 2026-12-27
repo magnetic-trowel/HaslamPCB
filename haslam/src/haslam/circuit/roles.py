@@ -2182,7 +2182,12 @@ def _rails(nl: Netlist, roles: Roles):
 def _rails_behind(nl: Netlist, roles: Roles):
     """The net on the far side of a rail's fuse or current-sense shunt is a rail too, whatever its name says ('PACK'
     between a battery's fuse and its terminal): it carries the rail's current at the rail's voltage. A fuse in a data
-    line joins no rail; a phase shunt's or a ground shunt's far side is a switch node or ground."""
+    line joins no rail; a phase shunt's or a ground shunt's far side is a switch node or ground. A "shunt" into
+    nothing but resistors and an amplifier's inputs carries no current: a misread value ('3.3m' for 3.3 Mohm)."""
+    def drawn(net, but):
+        return any(roles.parts[p.ref].kind not in ('resistor', 'test_point', 'mounting_hole') and
+                   not (roles.parts[p.ref].subtype in ('opamp', 'comparator') and roles.sem(p) in ('signal', 'analog'))
+                   for p in nl.nets[net].pins if p.ref != but)
     links = []
     for ref, part in nl.parts.items():
         pr, t = roles.parts[ref], nl.two_nets(part)
@@ -2196,6 +2201,8 @@ def _rails_behind(nl: Netlist, roles: Roles):
             for net, up in ((a, b), (b, a)):
                 if up not in roles.rails or net in roles.rails or net in roles.grounds or net in roles.switch_nodes or \
                         nl.nets[net].nn.unconnected or roles.rails[up].confidence < 0.5:
+                    continue
+                if what == 'shunt' and not drawn(net, ref):
                     continue
                 conf = min(roles.rails[up].confidence, roles.parts[ref].kind_confidence)
                 nr = NetRole(net, 'rail', None, conf, [ev('topology', f"'{nl.nets[up].short}' through {what} {ref}", STRONG)])
