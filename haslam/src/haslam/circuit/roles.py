@@ -937,6 +937,13 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
                                                                           for f in fns):
         add('oscillator', 1.5, ev('pinfunction', 'a supply or output pin (active oscillator)', 1.5))
     kind, p = softmax_pick({k: v for k, v in sc.items() if v > 0}, unknown=1.0)
+    if kind in ('ferrite', 'inductor') and V.zero_ohm(val):
+        # the position is a bead's or an inductor's, the part fitted is a link: every reader gets a 0-ohm resistor, and the
+        # subtype keeps that it stands in a supply's filter position (the rail rules: the net behind it is the same rail)
+        evs['resistor'] += [ev('value', f"value '{val}': a 0-ohm link in {'a bead' if kind == 'ferrite' else 'an inductor'}"
+                                        f" position", STRONG)]
+        kind = 'resistor'
+        sub[kind] = ('link', 0)
     subtype = sub.get(kind, (None, 0))[0]
     if kind == 'ic':
         subtype = isub
@@ -1901,7 +1908,8 @@ def _rails(nl: Netlist, roles: Roles):
             evs.append(ev('topology', f"decoupled pin {reg_pin[0].label} of {roles.parts[reg_pin[0].ref].subtype} "
                                       f"{reg_pin[0].ref} (its input or output)", MODERATE))
         fed_rail = False
-        feed = [p for p in pins if roles.parts[p.ref].kind in ('diode', 'fuse', 'ferrite') and roles.parts[p.ref].subtype not in
+        feed = [p for p in pins if (roles.parts[p.ref].kind in ('diode', 'fuse', 'ferrite') or roles.parts[p.ref].subtype == 'link')
+                and roles.parts[p.ref].subtype not in
                 ('tvs', 'esd_array', 'zener', 'led') and len(nl.parts[p.ref].nets) == 2]
         if (name or weak) and feed:
             o = nl.other_net(nl.parts[feed[0].ref], net)
@@ -1979,7 +1987,8 @@ def _rails(nl: Netlist, roles: Roles):
         iface_, _ = name_iface(s)
         if iface_ and iface_ not in ('i2c', 'uart') and not name and not weak:
             evs.append(ev('name', f"interface name ({iface_})", -2.5))
-        filt = [p for p in pins if roles.parts[p.ref].kind in ('ferrite', 'inductor') and roles.parts[p.ref].ref not in
+        filt = [p for p in pins if (roles.parts[p.ref].kind in ('ferrite', 'inductor') or roles.parts[p.ref].subtype == 'link')
+                and roles.parts[p.ref].ref not in
                 {i for d in roles.switch_nodes.values() for i in d.get('inductors', [])}]
         if caps and filt:
             o = nl.other_net(nl.parts[filt[0].ref], net)

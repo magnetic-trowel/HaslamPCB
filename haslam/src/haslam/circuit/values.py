@@ -245,6 +245,8 @@ def resistance(text: str | None) -> float | None:
     '1% 4.7k').
 
     Package codes are removed first so '10k/0402' does not read as 0.0402 ohm."""
+    if zero_ohm(text):
+        return 0.0
     return _pick('resistance', _resistance, text)[0]
 
 
@@ -272,6 +274,20 @@ def _resistance(v: str) -> float | None:
     if m:
         return float(m.group(1)) * {None: 1.0, 'k': 1e3, 'K': 1e3, 'M': 1e6}[m.group(2)]
     return None
+
+
+_LINK_WORDS = re.compile(r'(?<![A-Za-z0-9])(?:THT|SMD|SMT|link|jumper|bridge|[RL](?=[\s_/,;|()\[\]-]))(?![A-Za-z0-9])', re.I)
+_ZERO = re.compile(r'0+(?:[.,]0+)?\s*(?:R0*|ohms?|Ω|[mkunµμ]?H|[uµμ])?', re.I)
+
+
+def zero_ohm(text: str | None) -> bool:
+    """True when the value field names a 0-ohm link and nothing else: '0', '0R', '0 ohm', '0.0', 'THT-0ohm',
+    '0402/0R/5%', 'R_0402_0', '0R link'; an inductor position's '0nH' and '0u' too.
+
+    The whole field is read, not a zero in it: 'IHLP1212_470n_0', 'PCV-0-223-10L' and '0R05' are no links."""
+    v = _LINK_WORDS.sub(' ', _TOL.sub(' ', (text or '').strip()))
+    v = re.sub(r'(?<![\w.])R?(?:' + '|'.join(_PKG_IMPERIAL) + r')(?![\w.])', ' ', _SEP.sub(' ', v))
+    return bool(_ZERO.fullmatch(v.strip(' -')))
 
 
 def inductance(text: str | None) -> float | None:
