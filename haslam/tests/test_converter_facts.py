@@ -480,6 +480,15 @@ def test_the_out_of_a_catch_diode_converter_is_its_switch(monkeypatch):
     assert b['nets']['N138']['role'] == 'switch_node' and [(c['class'], c['rail'], c['vout']) for c in cells.values()] == [('buck', '+12V', '+5V')]
 
 
+def test_a_converter_named_like_a_linear_regulator_has_a_switch(monkeypatch):
+    # L7980, a 2 A step-down converter: L79xx is also the negative linear regulators' name
+    _by_record(monkeypatch, 'L7980', {'1': 'OUT', '2': 'SYNCH', '3': 'EN', '4': 'COMP', '5': 'FB', '6': 'FSW', '7': 'GND', '8': 'VCC'})
+    parts = [_pads('U1', 'L7980', ['NSW', 'NSY', 'NEN', 'NCO', 'NFB', 'NFS', 'GND', '+12V'], 'Package_SO:SOIC-8'), L('L1', '10uH', 'NSW', '+5V'),
+             D('D1', 'SS34', 'NSW', 'GND'), C('C1', '10uF', '+12V', 'GND'), C('C2', '22uF', '+5V', 'GND'), _jack('+12V'), _load('+5V')]
+    b, cells = _cells(parts)
+    assert b['nets']['NSW']['role'] == 'switch_node' and [(c['class'], c['rail'], c['vout']) for c in cells.values()] == [('buck', '+12V', '+5V')]
+
+
 def test_an_out_without_a_capacitor_on_a_half_bridge_is_no_rail(monkeypatch):
     # L6599: OUT is the return of its high-side driver, between the two transistors
     _by_record(monkeypatch, 'L6599', {'1': 'VCC', '2': 'GND', '3': 'LVG', '4': 'OUT', '5': 'HVG', '6': 'VBOOT'})
