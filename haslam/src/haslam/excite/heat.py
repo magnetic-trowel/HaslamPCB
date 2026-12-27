@@ -275,7 +275,7 @@ def switching_loss(V, IL, v):
     """A hard-switched cell's switching loss (W): V I_L t_i f_sw for the current's commutation, plus the switch
     node's charge, V I_L t_v f_sw with t_v = C_sw V / I_L (haslam.excite.params' law), i.e. C_sw V^2 f_sw, at the
     current the cell carries here. The ledger's t_v interval spans C_sw V / I over the whole current interval,
-    sampled apart from I; the heat band then sets I_L to the rail's sustained demand, so a corner's light-load
+    the heat band then sets I_L to the rail's sustained demand, so a corner's light-load
     t_v (microseconds) times that current read watts in a small buck (solar-small's TPS62933: 1573 C)."""
     # the switch commutes the bus's magnitude, so a -12 V cell heats its controller as a +12 V one does (the
     # signed bus made it a negative loss)
@@ -286,10 +286,11 @@ def switching_loss(V, IL, v):
     return V * IL * v.get("t_i_s", 3e-9) * f + edge * f
 
 
-def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
+def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evidence=None):
     """{part ref: W} at one corner. cv: the DC band's corner (haslam.excite.dc); val: {(subject, name): value}
     of the heat parameters; inj: the DC flow's injections at this corner. losses: a dict that gets each
-    part's loss alone (the heat without the loads' own consumption, which is the board's purpose, not a loss)."""
+    part's loss alone (the heat without the loads' own consumption, which is the board's purpose, not a loss).
+    Optional evidence receives cell inputs and allocations before temperature feedback."""
     from . import dc as DC
     out = {}
 
@@ -301,8 +302,20 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
     xs = DC.load_currents(dcp, cv)
     for ld, x in zip(dcp.loads, xs):
         pk = bd.part_kind.get(ld["ref"], ("", None))
-        if pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
+        if ld.get("series_R"):
+            remaining = x * DC.load_volts(dcp, ld)
+            for ref, ohms in ld["series_R"].items():
+                add(ref, x*x*ohms)
+                remaining -= x*x*ohms
+            add(ld["ref"], remaining, loss=False)
+        elif not ld.get("pass_through") and pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
             add(ld["ref"], x * DC.load_volts(dcp, ld), loss=False)
+    # One switch conducts on each physical output. A paired winding
+    # contributes two half paths, never a full HS+LS path per output.
+    for source,(ref,_) in getattr(dcp,"bridge_legs",{}).items():
+        leg = cv.get(source,{})
+        if "R_path_ohm" in leg:
+            add(ref,.5*leg["R_path_ohm"]*leg["I_A"]**2)
     for sl in getattr(dcp, "self_loads", []):
         # a part powered from off the board (its own USB): its own draw at its rail's voltage, all heat
         add(sl["ref"], cv.get(sl["key"], 0.0) * DC.rail_mag(dcp, sl["rail"]), loss=False)
@@ -316,12 +329,19 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
                 # its rail has no load (heat.evaluate): the converter idles; its controller draws its quiescent
                 # current from the input and turns all of it into heat (it delivers nothing)
                 # in magnitude: on a -12 V input the signed product was negative and add() dropped it
-                add(c["ctrl"], abs(dcp.volts.get(c.get("vin")) or V) * v["I_q_A"])
+                vin = abs(dcp.volts.get(c.get("vin")) or V)
+                add(c["ctrl"], vin * v["I_q_A"])
+                if evidence is not None:
+                    evidence.append(dict(rail=r, source=c["src"], model="idle", vin_V=vin, iq_A=v["I_q_A"],
+                                         allocated_W={c["ctrl"]: vin * v["I_q_A"]}))
                 continue
-            ron = val.get((f"heat:{c['ctrl']}", "R_on_ohm"), R_ON[1])
-            # the switch conducts I_L for D; with no rectifier part the synchronous one inside the
-            # controller conducts it for the rest (1 - D), as the DC flow injects it (haslam.excite.dc)
-            cond = IL ** 2 * ron * (D if c["rect"] else 1.0)
+            ron = v.get("R_on_ohm", val.get((f"heat:{c['ctrl']}", "R_on_ohm"), R_ON[1]))
+            # Includes both the average and alternating parts of each
+            # channel's pulsed current. Preserve the separate I²R terms
+            # for the device temperatures, including their sensitivities.
+            main_w = IL**2 * ron * D
+            sync_w = 0. if c["rect"] else IL**2 * v.get("R_sync_ohm", ron) * (1-D)
+            cond = main_w + sync_w
             top = c.get("top") or c["cls"]
             I_out = CV.output_from_inductor(top, IL, D)
             vo = abs(dcp.volts.get(r) or 0.0) or None              # magnitudes: dcp.volts carries the rail's sign
@@ -343,16 +363,24 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
                 lw = min(loss - rw, IL ** 2 * winding_R(bd, c.get("ind")))
                 # the stated loss has no breakdown into conduction and switching: the switches share it by the time
                 # each conducts (switch_parts)
+                allocated = {}
                 for ref, kc, _ in switch_parts(c, D):
-                    add(ref, kc * (loss - rw - lw))
+                    allocated[ref] = kc * (loss - rw - lw)
+                    add(ref, allocated[ref])
+                if evidence is not None:
+                    evidence.append(dict(rail=r, source=c["src"], model="efficiency", eta=eta, duty=D,
+                                         output_A=I_out, output_V=vo, total_W=loss, winding_credit_W=lw,
+                                         rectifier=c["rect"], rectifier_W=rw, allocated_W=allocated))
                 continue
+            active = c["src"]
             if c["cls"] == "buckboost":
                 # a 4-switch buck-boost: one switch of each leg is on at any time (two R_on in the inductor's path);
                 # the leg that switches is the input one bucking, the output one boosting (its own cell's values)
                 vi = abs(dcp.volts.get(c["vin"]) or 0.0) or None
                 cond = 2 * IL ** 2 * ron
                 if vo and vi and vi < vo and c.get("src2"):
-                    v = dict(cv.get(c["src2"]) or {}, I_A=IL)
+                    active = c["src2"]
+                    v = dict(cv.get(active) or {}, I_A=IL)
                     V = v.get("V_V", vo)
                 I_out = IL / max(1.0, DC._ratio(dcp, r, cv))
             w_c = cond + switching_loss(V, IL, v)
@@ -367,11 +395,26 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
             # an integrated switch is the controller's. R_on(T) follows the part that conducts.
             w_sw = w_c - cond
             alpha = val.get((f"heat:{c['ctrl']}", "R_on_tc_per_K"), R_ON_TC[1])
-            for ref, kc, main in switch_parts(c, D):
-                add(ref, k * (kc * cond + (w_sw if main else 0.0)))
-                if tsens is not None and k * kc * cond > 0:
-                    tsens.setdefault(ref, []).append((k * kc * cond, alpha, R_ON_T_REF_C))
+            owners = switch_parts(c, D)
+            allocated = {}
+            for ref, _, main in owners:
+                w = cond if len(owners) == 1 else (main_w if main else sync_w)
+                allocated[ref] = k * (w + (w_sw if main else 0.0))
+                add(ref, allocated[ref])
+                if tsens is not None and k * w > 0:
+                    tsens.setdefault(ref, []).append((k * w, alpha, R_ON_T_REF_C))
             add(c["rect"], k * w_r)
+            if evidence is not None:
+                evidence.append(dict(rail=r, source=c["src"], active_source=active, model="switch",
+                                     topology=c["cls"], controller=c["ctrl"], external_bridge=bool(c.get("ext")),
+                                     rail_input_V=dcp.volts.get(c.get("vin")), output_V=vo, output_A=I_out,
+                                     inductor_A=IL, primary_duty=D, swing_V=abs(V), f_sw_Hz=v.get("f_sw_Hz", 1e6),
+                                     t_i_s=v.get("t_i_s", 3e-9), C_sw_F=v.get("C_sw_F"),
+                                     fallback_t_v_s=None if "C_sw_F" in v else v.get("t_v_s", 1e-9),
+                                     R_on_ohm=ron, alpha_per_K=alpha, reference_C=R_ON_T_REF_C,
+                                     raw_conduction_W=cond, raw_switching_W=w_sw, raw_rectifier_W=w_r,
+                                     cap_W=cap, scale=k, rectifier=c["rect"], rectifier_W=k*w_r,
+                                     allocated_W=allocated))
             continue
         # the current it delivers into its rail: on a rail below ground the feed's output pads take current out of
         # the copper (a negative injection), so the sum is read in the rail's sign (signed, every negative
@@ -404,8 +447,8 @@ def switch_parts(c, D):
     """[(part, share, is the main switch)] that a cell's switch losses heat: its external switch FETs where it has
     them, else the controller (an integrated switch; a 4-switch stage with external legs, c["ext"], keeps the
     controller, as before). The main switch (a buck's high side, a boost's low side) conducts I_L for D, a synchronous
-    rectifier FET (no rectifier diode) for 1 - D: the shares of the conduction loss (part_heat's cond, which counts D
-    with a rectifier diode and D + (1 - D) without), and of a stated efficiency's loss, which has no breakdown. A
+    rectifier FET (no rectifier diode) for 1 - D. These are on-time shares for allocating a stated efficiency's
+    unsplit loss. Where conduction is modelled separately each share also carries its own channel resistance. A
     controller driving external FETs dissipates its quiescent and gate-drive power, tens of mW: with the switches'
     loss, obd-solar's 10-pin CN3767 (external PFET Q202) read 1.36 W and 225 C."""
     boost = (c.get("top") or c["cls"]) in ("boost", "boost_led")
@@ -674,7 +717,7 @@ def _substrate_mask(m, board):
 
 
 def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, intent=None, ac_parts=None,
-             log=print, ledger=None, obs_out=None, power_out=None, system=None, tcr_out=None):
+             log=print, ledger=None, obs_out=None, power_out=None, system=None, tcr_out=None, evidence_out=None):
     """Thermal harms per part at every corner, added into the per-corner totals. ac_parts: {ref: [W per
     corner]} from the switching harmonics. obs_out: a list that gets haslam.intent observations: each
     dissipating part's junction temperature (temp.junction, C), its rise above that corner's ambient (temp.rise, K)
@@ -688,6 +731,17 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     from . import harm as HA
     t0 = time.time()
     hp = params(bd, dcp, P, intent)
+    for feed in dcp.feeds.values():
+        if feed["kind"] != "cell":
+            continue
+        cell = feed["cell"]
+        if len(switch_parts(cell, .5)) < 2:
+            continue
+        if feed.get("eta") and dcp.volts.get(cell["vout"]):
+            notes.append(f"{cell['src']}: efficiency gives no device breakdown; residual switch heat split by on-time")
+        elif "R_sync" not in P.get(cell["src"], {}):
+            notes.append(f"{cell['src']}: no separate synchronous R_on in the thermal ledger; "
+                         "assumed equal to the main switch for conduction heat")
     for p in hp if ledger is not None else []:
         ledger.add(p)
     ncp = n_points(n_corners)
@@ -823,13 +877,17 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     U, Tj, Rj, Lp, La = {}, {}, {}, {}, {}
     # every corner's heat first: the network carries one junction node per part that dissipates at any corner
     per = []
+    records = []
     for c in range(ncp):
         val = hc[c]
         V, info = res[c]
         Qc0 = copper_heat(info["net"], info["x"], m.lab.shape) * substrate       # I^2 R at T_REF_C
         lc, ts = {}, {}
+        start = len(records)
         heat = part_heat(bd, dcp, cvs[c], val, injs[c], {k: v[c] for k, v in (ac_parts or {}).items()}, losses=lc,
-                         tsens=ts)
+                         tsens=ts, evidence=records if evidence_out is not None else None)
+        for row in records[start:]:
+            row["corner"] = c
         # the lumped parts' own DC loss at their pads (part_heat leaves inductors, ferrites and resistors
         # to the copper model, whose bars and vias alone never counted them); an inductor's winding is its own loss
         # (loss.part) and its copper's resistance rises with the winding's temperature (copper TCR from T_REF_C)
@@ -940,6 +998,16 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                 why = "runaway" if r["runaway"] else "stability or accuracy unresolved"
                 notes.append(f"thermal: {why} at corner {r['corner']} (loop gain estimate {r['gain']})")
         return []
+    if evidence_out is not None:
+        for row in records:
+            i = row["corner"]
+            refs = list(row["allocated_W"])
+            if row.get("rectifier"):
+                refs.append(row["rectifier"])
+            # These totals may include other cells sharing a package.
+            row["device_total_loss_W"] = {r: float(Lp[r][i]) for r in refs if r in Lp}
+            row["junction_C"] = {r: float(Tj[r][i]) for r in refs if r in Tj}
+        evidence_out.extend(records)
     if power_out is not None:
         power_out.update(typical_power)
     if tcr_out is not None:

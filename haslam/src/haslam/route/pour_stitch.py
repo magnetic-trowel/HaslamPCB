@@ -22,7 +22,9 @@ owns fill, places through vias where its fill and the fill of another cluster li
 other on two layers: a few (WANT), spread out (at least PITCH apart, farthest first), each one
 legal by the bridge's rules (haslam.route.critical_space.Space.via_violations: clearance to other
 nets' copper and holes, hole-to-hole, same-net via pitch, board edge, keepouts and rule areas;
-the net's via size from its net class). A via sits wholly inside both fills where that fits,
+the net's via size from its net class first). Only if the class via cannot join a
+part, try smaller through sizes already used on that net, inside both fills and
+meeting the same drill, annular ring and clearance rules. A class via sits wholly inside both fills where that fits,
 else with its centre inside both (KiCad joins a via to a zone through its centre or its shape).
 No via goes into a pad. Only nets with a copper zone and a missing connection are looked at, and
 only parts that own fill get vias, so a board without the situation is not changed.
@@ -33,6 +35,7 @@ DRC on the written board is better and no worse in errors.
 from __future__ import annotations
 
 import math
+from itertools import product
 
 import numpy as np
 import shapely
@@ -150,13 +153,15 @@ def _grid(region, step):
     return np.c_[gx[ok], gy[ok]]
 
 
-def spread(region, sp, net, want=WANT, pitch=PITCH, max_checks=MAX_CHECKS, owner="pour-stitch"):
+def spread(region, sp, net, want=WANT, pitch=PITCH, max_checks=MAX_CHECKS, owner="pour-stitch", held=None,
+           via=None):
     """Up to `want` legal through vias of `net` with their centres in `region`, at least `pitch`
     apart: the first nearest the region's centre, each next one the farthest from those placed.
     Each is committed to `sp` (so the next keeps the same-net pitch from it). Returns [(x, y)]."""
     if region is None or region.is_empty:
         return []
-    D, _d = sp.via_size(net)
+    D, d = via or sp.via_size(net)
+    dims = dict(size=D, drill=d) if via else {}
     # a grid of a quarter via, finer over a small overlap (a sliver under an exposed pad's island)
     pts = _grid(region, max(0.02, min(0.25, D / 4, math.sqrt(region.area) / 4)))
     if not len(pts):
@@ -182,7 +187,7 @@ def spread(region, sp, net, want=WANT, pitch=PITCH, max_checks=MAX_CHECKS, owner
                 break
             n += 1
             x, y = float(pts[i, 0]), float(pts[i, 1])
-            if sp.via_violations(net, x, y, first=True):
+            if sp.via_violations(net, x, y, first=True, **dims) or (held and held.blocks(net, x, y, D)):
                 bad[i] = True
                 continue
             got = (x, y)
@@ -190,17 +195,41 @@ def spread(region, sp, net, want=WANT, pitch=PITCH, max_checks=MAX_CHECKS, owner
         checks += n
         if got is None:
             break
-        sp.add_via(net, got[0], got[1], owner=(owner, len(placed)))
+        sp.add_via(net, got[0], got[1], owner=(owner, len(placed)), **dims)
         placed.append(got)
     charge("lastmile_try", checks / 50.0)    # a via test is a small fraction of a path search
     return placed
+
+
+def stitch_sizes(sp, net):
+    """Keep the class preference. Do not invent a smaller drill or inherit a blind via."""
+    from . import constraints as C, rules as R
+    diameter, hole = sp.via_size(net)
+    yield diameter, hole
+    available = {(v.size, v.drill) for v in sp.board.vias if v.type == "through" and v.net == net
+                 and v.size < diameter and 0 < v.drill <= hole}
+    if not available:
+        return
+    Dmin, dmin, ring = C.via_choice(sp.info, sp.rb, net, smallest=True)
+    item = C.net_item(sp.info, net, "via")
+    ring_limits = [R.strictest(sp.rb, "annular_width", item, None, l).max for l in sp.cu]
+    for D, d in sorted(available, reverse=True):
+        if D < Dmin or d < dmin or D < d + 2*ring - 1e-9:
+            continue
+        if any(mx is not None and (D-d)/2 > mx + 1e-9 for mx in ring_limits):
+            continue
+        yield D, d
 
 
 def plan(nets, items, fills, info, sp, want=WANT, pitch=PITCH, log=print):
     """Stitching vias for the nets `nets` (board names): see the module docstring. Returns
     {vias: [(net, x, y, D, d)], joins: [{net, cluster, to, layers, vias}], left: [{net,
     cluster, why}]}."""
+    from .lastmile import _fill_polys
+    from .stage_fill import HeldFill
     out = dict(vias=[], joins=[], left=[])
+    held = HeldFill(sp, _fill_polys(fills), core=True) if any(
+        (z.get("name") or "").startswith("haslam-pst:") for z in fills or []) else None
     for net in sorted(nets):
         own, pieces = owners(net, items, fills, info, sp)
         if not own:
@@ -224,7 +253,7 @@ def plan(nets, items, fills, info, sp, want=WANT, pitch=PITCH, log=print):
                 group[c] = group[group[c]]
                 c = group[c]
             return c
-        D, d = sp.via_size(net)
+        sizes = list(stitch_sizes(sp, net))
         unions = {c: {l: unary_union(gs) for l, gs in by.items()} for c, by in fill.items()}
         # the parts away from the main one, the largest fill first: each joins any part over it
         # on another layer, the main part's group first
@@ -234,8 +263,9 @@ def plan(nets, items, fills, info, sp, want=WANT, pitch=PITCH, log=print):
             targets = sorted((t for t in fill if root(t) != root(c)),
                              key=lambda t: (root(t) != root(main), -area[t], t))
             done = None
-            for t in targets:
-                for shrink in (D / 2 + 0.02, 0.05):
+            for (D, d), t in product(sizes, targets):
+                standard = (D, d) == sizes[0]
+                for shrink in ((D / 2 + 0.02, 0.05) if standard else (D / 2 + 0.02,)):
                     region = []
                     for l, a in unions[c].items():
                         for m, b in unions[t].items():
@@ -246,7 +276,8 @@ def plan(nets, items, fills, info, sp, want=WANT, pitch=PITCH, log=print):
                                 region.append(r)
                     if not region:
                         continue
-                    placed = spread(unary_union(region), sp, net, want=want, pitch=pitch)
+                    placed = spread(unary_union(region), sp, net, want=want, pitch=pitch, held=held,
+                                    via=None if standard else (D, d))
                     if placed:
                         done = (t, placed, sorted(set(unions[c]) | set(unions[t])))
                         break
@@ -259,6 +290,45 @@ def plan(nets, items, fills, info, sp, want=WANT, pitch=PITCH, log=print):
             group[root(c)] = root(t)
             out["vias"] += [(net, x, y, D, d) for x, y in placed]
             out["joins"].append(dict(net=net, cluster=c, to=t, layers=layers, vias=len(placed)))
+            if not standard:
+                out["joins"][-1].update(size_mm=D, drill_mm=d, via_source="same-net through")
         log(f"pour stitch {net}: {len(fill)} parts with fill, "
             f"{sum(j['vias'] for j in out['joins'] if j['net'] == net)} vias")
     return out
+
+
+def host_attempt(base, candidate, before, zones, info, routing_plan, sev, folder):
+    """Optional additive challenger for islands that appeared after the bridge."""
+    import shutil
+    from haslam.board import pcbnew_io
+    from haslam.board.kicad_file import load
+    from . import critical_write as W, drc, host_close as H
+    from .critical_space import Space
+    from .lastmile import unescape
+
+    want = zone_nets(before, info)
+    nets = {z["net"] for z in zones if z.get("net") and unescape(z["net"]) in want}
+    if not nets:
+        return None
+    items = pcbnew_io.copper_items(base, clusters=True)["items"]
+    sp = Space(load(base), info, plan=routing_plan, sev=sev)
+    got = plan(nets, items, zones, info, sp)
+    if not got["vias"]:
+        return None
+    wd = folder / "stitch"
+    trial = drc.stage_board(base, base, wd)
+    table = base.parent / "fp-lib-table"
+    if table.exists():
+        shutil.copy2(table, wd / table.name)
+    else:
+        (wd / table.name).unlink(missing_ok=True)
+    W.append_items(base, trial, vias=[(*v, W.new_uuid(), False) for v in got["vias"]])
+    if not H.preserved(base, trial, want):
+        return None
+    after = drc.run(trial, folder / "after.json", cache=False)
+    if not H.improves(before, after) or H.lost_core(zones, pcbnew_io.zone_fills(trial)["zones"]):
+        return None
+    trial.replace(candidate)
+    return dict(accepted=True, before=H.open_counts(before), after=H.open_counts(after),
+                stitches=got["joins"], thermal_errors=drc.summary(after)["by_type"].get("starved_thermal", 0),
+                lost_core_mm2={})

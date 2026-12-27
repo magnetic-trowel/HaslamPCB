@@ -1,0 +1,176 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0805B475K250CT",
+ "manufacturer": "Walsin Technology",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "Walsin 4.7 uF +-10 % 25 V X7R MLCC in 0805 (2012, T 1.25 mm), reflow only; JLC extended C2443252. Catalogue facts only: Walsin publishes no characteristic curves in its approval sheet.",
+ "family": "Walsin general-purpose series 0805 B 475 K 250 C T (B = X7R, C = Cu/Ni/Sn termination, T = 7-inch reel)",
+ "sources": [
+  {
+   "id": "spec",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3507744d9baccf941ed52b71c1def2c5.pdf?productCode=C2443252",
+   "revision": "Walsin Technology \"Multilayer Ceramic Capacitors, General Purpose Series (4V to 100V), 0201 to 1812 Sizes, NP0, X7R, X6S, X7S & X5R Dielectrics\" Approval Sheet, footer \"ASC_General Purpose Series, Aug. 2023\", 21 pages (PDF title WTC_MLCC_General_Purpose_ASBB); distributor mirror (LCSC product C2443252)",
+   "retrieved": "2026-12-19",
+   "sha256": "51de8aec064c52b0078ac631e2f2be642bb816c339fdb244abe3ad16d5c3ed3d"
+  },
+  {
+   "id": "jlc_C2443252",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2443252",
+   "revision": "JLCPCB assembly parts search API response for keyword 0805B475",
+   "retrieved": "2026-12-18",
+   "sha256": "eba823fa9210fc02a6238858712be16bc44851ffd1e406178ab5980c4e7031e7"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.25
+  ]
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 4.23,
+   "typ": 4.7,
+   "max": 5.17,
+   "cond": "25 C (room temperature), 1 kHz +-10 %, 1.0 +-0.2 Vrms (class II, C <= 10 uF), after de-ageing 150 C 1 h, then 24 +-2 h",
+   "src": "spec",
+   "loc": "p. 2 How To Order (475 = 4.7 uF, K = +-10 %); p. 12 item 3 test conditions; limits computed as nominal x (1 +- 0.10)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 2 How To Order, tolerance code K"
+  },
+  "rated_V": {
+   "max": 25,
+   "cond": "rated DC voltage",
+   "src": "spec",
+   "loc": "p. 2 How To Order, rated voltage code 250 = 25 VDC"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "X7R operating temperature",
+   "src": "spec",
+   "loc": "p. 4 General Electrical Data, Operating temperature, X7R"
+  },
+  "temperature_max_C": {
+   "max": 125,
+   "cond": "X7R operating temperature",
+   "src": "spec",
+   "loc": "p. 4 General Electrical Data, Operating temperature, X7R"
+  },
+  "capacitance_change_temp_pct": {
+   "min": -15,
+   "max": 15,
+   "cond": "-55 to +125 C, no electrical load (X7R)",
+   "src": "spec",
+   "loc": "p. 4 General Electrical Data, Capacitance characteristic, X7R"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "1 kHz, 1.0 Vrms (class II, C <= 10 uF), after de-ageing",
+   "src": "spec",
+   "loc": "p. 12 item 3 Q/D.F., X7R table, rated 25 V: D.F. <= 3.5 % with exception D.F. <= 10 % for 0805 >= 2.2 uF"
+  },
+  "insulation_resistance_Mohm": {
+   "min": 21.28,
+   "cond": "room temperature, rated voltage for max. 120 s; X7R 25 V 0805 >= 2.2 uF: 10 Gohm or RxC >= 100 ohm F, whichever is smaller -> 100 s / 4.7 uF",
+   "src": "spec",
+   "loc": "p. 14 item 5 Insulation Resistance, class II exception list \"25V: ... 0805>=2.2uF\"; value computed from the stated rule",
+   "method": "computed"
+  },
+  "dielectric_strength_test_pct": {
+   "typ": 250,
+   "cond": "dielectric strength test, rated voltage <= 100 V",
+   "src": "spec",
+   "loc": "p. 13 item 4 Dielectric Strength \"To apply voltage (<=100V) 250%\""
+  },
+  "endurance_test_voltage_pct": {
+   "typ": 150,
+   "cond": "high-temperature load 1000 h at 125 +-3 C (X7R)",
+   "src": "spec",
+   "loc": "p. 18 item 15 High Temperature Load, table (2) \"150% of rated voltage\": 0805 X5R/X7R/X6S/X7S 10~25 V C >= 4.7 uF"
+  },
+  "body_length_mm": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "thickness symbol I",
+   "src": "spec",
+   "loc": "p. 3 External Dimensions, 0805 (2012) row with T 1.25+-0.20 (I): L 2.00+-0.20"
+  },
+  "body_width_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "thickness symbol I",
+   "src": "spec",
+   "loc": "p. 3 External Dimensions, 0805 (2012) row with T 1.25+-0.20 (I): W 1.25+-0.20"
+  },
+  "body_thickness_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "thickness symbol I",
+   "src": "spec",
+   "loc": "p. 7 7-2 X7R capacitance range, 0805 column 25 V, row 4.7 uF (475) = I; p. 3 symbol I T 1.25+-0.20, soldering R (reflow)"
+  },
+  "band_width_mm": {
+   "min": 0.3,
+   "typ": 0.5,
+   "max": 0.7,
+   "cond": "termination band width MB",
+   "src": "spec",
+   "loc": "p. 3 External Dimensions, 0805 MB 0.50+-0.20"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The Walsin general-purpose approval sheet (source spec) publishes no characteristic curves and no ESL; no Walsin SPICE or S-parameter model was searched for in this session (time)."
+  },
+  {
+   "key": "capacitance_vs_dc_bias",
+   "reason": "The Walsin general-purpose approval sheet (source spec) publishes no characteristic curves and no ESL; no Walsin SPICE or S-parameter model was searched for in this session (time)."
+  },
+  {
+   "key": "esr_vs_frequency",
+   "reason": "The Walsin general-purpose approval sheet (source spec) publishes no characteristic curves and no ESL; no Walsin SPICE or S-parameter model was searched for in this session (time)."
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "The Walsin general-purpose approval sheet (source spec) publishes no characteristic curves and no ESL; no Walsin SPICE or S-parameter model was searched for in this session (time)."
+  },
+  {
+   "key": "capacitance_vs_temperature",
+   "reason": "The Walsin general-purpose approval sheet (source spec) publishes no characteristic curves and no ESL; no Walsin SPICE or S-parameter model was searched for in this session (time). Only the +-15 % band is recorded (capacitance_change_temp_pct)."
+  }
+ ],
+ "notes": [
+  "Catalogue-only record. A 25 V X7R 4.7 uF 0805 loses much of its capacitance under DC bias, but Walsin publishes no DC-bias curve here; do not substitute another maker's curve.",
+  "DF limit 10 % (exception class), not the 3.5 % general X7R 25 V limit.",
+  "No land pattern: the approval sheet gives none, so lands_mm is left out.",
+  "Ripple current: no rating given."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2443252",
+   "library": "extended",
+   "count": 10554,
+   "url": "https://jlcpcb.com/partdetail/C2443252",
+   "retrieved": "2026-12-18",
+   "note": "record mpn; not counted: C174304 lists the same MPN under brand Guangdong TOPAZ Elec Tech, stock 0"
+  }
+ ]
+}

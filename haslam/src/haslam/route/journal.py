@@ -638,6 +638,14 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
     noise = sorted(set(capped) | set(known_noise))
     best = dict(kept=set(), rep=base[0])
     state.update(best=best, res=res, runs=runs, probes=probes)
+    # A successful first half can make the second half reconstruct the
+    # *same* failing board at every level of delta debugging. Keep only
+    # deterministic negative evidence, local to this reference and gate.
+    rejected = set()
+
+    def remember(trial, worse):
+        if worse and not noise and len(base) == 2:
+            rejected.add(frozenset(trial))
 
     def judged(kept, tag):
         probes[0] += 1
@@ -676,12 +684,17 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
             trial = jr.closed(accepted | set(group))
             if trial == accepted:
                 continue
-            rep2, w2 = judged(trial, f"{tag}{k}-{level}")
-            k += 1
-            if not w2:
-                accepted = trial
-                got = dict(kept=set(trial), rep=rep2)
-                continue
+            if frozenset(trial) in rejected:
+                res["duplicate_rejections"] = res.get("duplicate_rejections", 0) + 1
+            else:
+                rep2, w2 = judged(trial, f"{tag}{k}-{level}")
+                k += 1
+                if not w2:
+                    accepted = trial
+                    got = dict(kept=set(trial), rep=rep2)
+                    state["best"] = got   # keep the verified prefix even if a later probe times out
+                    continue
+                remember(trial, w2)
             nets = {}
             for i in group:
                 nets.setdefault(jr.by_id[i].net, []).append(i)
@@ -735,6 +748,7 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
             if not w2:
                 accepted = trial
                 got = dict(kept=set(trial), rep=rep2)
+                state["best"] = got
                 grown = True
                 rest = [i for i in group if i not in trial]
                 if rest:
@@ -787,6 +801,7 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
         state["best"] = best
     else:
         # attribution: the entries the new violations name, else near them, and their dependants
+        remember(allids, worse)
         kept = set(allids)
         for near in (1.0, 2.5):
             if probes[0] >= budget or left() < one:
@@ -803,6 +818,7 @@ def _gate(state, input_board, project_board, jr, workdir, base_report=None, budg
                 continue
             kept = jr.closed(kept - jr.dependants(bad))
             rep, worse = judged(kept, f"attr{near}")
+            remember(kept, worse)
             if not worse:
                 best = dict(kept=set(kept), rep=rep)
                 state["best"] = best

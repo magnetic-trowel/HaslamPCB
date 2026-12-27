@@ -110,11 +110,48 @@ def p_pick_holds(front, i, others, aspiration, keys, span, noise=None, n=4000, s
     return out
 
 
+def _dominated(rows, block_size=4096):
+    """Find strict dominators among distinct vectors using bounded bit sets.
+
+    Each bit represents one possible dominator in the current block.
+    Sweep each axis in increasing order, intersecting the sets of vectors
+    no worse on that axis. Exclude self. Distinct vectors that survive
+    every comparison must be strictly better on at least one axis.
+    """
+    size = len(rows)
+    rejected = set()
+    axes = [(col, sorted(range(size), key=col.__getitem__)) for col in zip(*rows)
+            if min(col) != max(col)]
+    for start in range(0, size, block_size):
+        stop = min(start + block_size, size)
+        full = (1 << (stop - start)) - 1
+        masks = [full] * size
+        for i in range(start, stop):
+            masks[i] ^= 1 << (i - start)
+        for col, order in axes:
+            block = [j for j in order if start <= j < stop]
+            eligible = cursor = 0
+            for i in order:
+                if not masks[i] or i in rejected:
+                    continue
+                while cursor < len(block) and col[block[cursor]] <= col[i]:
+                    eligible |= 1 << (block[cursor] - start)
+                    cursor += 1
+                masks[i] &= eligible
+        rejected.update(i for i, mask in enumerate(masks) if mask)
+    return rejected
+
+
 def archive(points, resolution=None, keys=None):
-    """Indices of the non-dominated points."""
+    """Indices of all non-dominated points, retaining ties in input order."""
     keys = keys or keys_of(points)
-    return [i for i, p in enumerate(points)
-            if not any(dominates(q, p, keys, resolution) for j, q in enumerate(points) if j != i)]
+    unique, indices = {}, []
+    for point in points:
+        row = tuple(_v(point, k) for k in keys)
+        # A NaN makes both directions of the scalar <= comparison false.
+        indices.append(None if any(map(math.isnan, row)) else unique.setdefault(row, len(unique)))
+    rejected = _dominated(list(unique))
+    return [i for i, index in enumerate(indices) if index not in rejected]
 
 
 def scales(front, keys):

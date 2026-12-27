@@ -15,6 +15,14 @@ def card(unc=0, err=0, pe=0, mods=None):
     return Scorecard(placement_errors=pe, unconnected=unc, errors=err, modules=dict(mods or {}))
 
 
+def test_log_distinguishes_failed_iteration_from_delivery_check():
+    from haslam.joint.loop import _check_line
+    c = card(unc=10**6, err=10**6)
+    c.checked.update(drc=False, physics=False)
+    assert _check_line(c) == "DRC unavailable, physics unavailable"
+    assert _check_line(c, dict(unconnected=0, errors=4)) == "delivered 0 unconnected, 4 errors, physics unavailable"
+
+
 def test_accept_uses_the_delivered_results_ranked_judge():
     """haslam.rank.board_rank, as restart.py ranks attempts: legal, clean, opens, then DRC errors."""
     # bestelampe (loop-win-smoke6): the finishing try took 7 open connections to 5 at 4 -> 14 DRC errors

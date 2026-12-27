@@ -22,6 +22,36 @@ def revisions():
         state.pop("previous", None)
 
 
+_batch=ContextVar("sheet_quadrature_factor",default=None)
+
+
+@contextmanager
+def quadratures():
+    """One exact factor per concurrent port batch, including AC barrel blocks."""
+    state={}
+    token=_batch.set(state)
+    try:
+        yield state
+    finally:
+        _batch.reset(token)
+        state.pop("previous",None)
+
+
+def direct(matrix,load):
+    state=_batch.get()
+    if state is None:
+        return spsolve(matrix,load)
+    previous=state.get("previous")
+    if previous is not None:
+        old,factor=previous
+        if old.shape==matrix.shape and old.dtype==matrix.dtype and (old-matrix).nnz==0:
+            state["hits"]=state.get("hits",0)+1
+            return factor.solve(load)
+    factor=splu(matrix.tocsc())
+    state["previous"]=(matrix.copy(),factor)
+    return factor.solve(load)
+
+
 def solve(matrix, load):
     """Correct the previous solution with preconditioned CG for small local edits.
 
@@ -29,6 +59,8 @@ def solve(matrix, load):
     can change on remesh. Compare the assembled operators instead of trusting
     track identities, and reject any inaccurate correction.
     """
+    if _batch.get() is not None:
+        return direct(matrix,load)
     state = _current.get()
     n = len(load)
     if state is None or not 128 <= n <= 20000:

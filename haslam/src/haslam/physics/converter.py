@@ -38,9 +38,11 @@ from dataclasses import dataclass, field
 ETA = (0.8, 0.9, 0.95)        # efficiency (lo, typ, hi) of a converter whose efficiency nobody states
 BAND_4SW = 0.1                # a 4-switch buck-boost is in its buck (boost) region when V_in / V_out >= 1.1 (<= 0.9)
 D_MIN, D_MAX = 0.02, 0.98
-TOPOLOGIES = ("buck", "boost", "inverting_buck_boost", "inverting_buck", "buck_boost_4switch", "sepic", "cuk", "boost_led")
+TOPOLOGIES = ("buck", "boost", "inverting_buck_boost", "inverting_buck", "buck_boost_4switch", "sepic", "cuk", "boost_led", "floating_buck")
+STEP_DOWN = ("buck", "inverting_buck", "floating_buck")
 SOURCES = {
     "buck": "TI SLVA477 (buck power stage)",
+    "floating_buck": "low-side buck volt-second balance, V_out measured across the load",
     "boost": "TI SLVA372 (boost power stage)",
     "boost_led": "TI SLVA372 (boost power stage) at the LED string's current",
     "inverting_buck_boost": "TI SLVA721 (inverting buck-boost power stage)",
@@ -103,7 +105,7 @@ def region_4switch(V_in, V_out):
 def duty(topology, V_in, V_out, eta=ETA[1], leg=None):
     """The switching leg's duty (clipped to [D_MIN, D_MAX]); 0 for a static 4-switch leg."""
     V_in, Vo = abs(V_in), abs(V_out)
-    if topology in ("buck", "inverting_buck"):
+    if topology in STEP_DOWN:
         return _clip(Vo / V_in)
     if topology in ("boost", "boost_led"):
         return _clip(1 - V_in * eta / Vo)
@@ -143,7 +145,7 @@ def operating(topology, V_in, V_out, I_out, eta=ETA[1], L=None, f_sw=None, leg=N
     D = duty(topology, V_in, V_out, eta, leg)
     basis = [src]
     mode = topology
-    if topology in ("buck", "inverting_buck"):
+    if topology in STEP_DOWN:
         IL, Isw, Vb, loop = I_out, I_out, V_in, "input"
     elif topology in ("boost", "boost_led"):
         IL, Isw, Vb, loop = I_in, I_in, Vo, "output"
@@ -178,7 +180,7 @@ def operating(topology, V_in, V_out, I_out, eta=ETA[1], L=None, f_sw=None, leg=N
     op = Operating(topology, leg, mode, D, I_in, I_out, IL, Isw, Vb, loop, basis=basis)
     if Isw > 0 and L and L > 0 and f_sw and f_sw > 0:
         # the inductor's volt-seconds during the on time, as each note writes them
-        v_on = (V_in - Vo) if (topology in ("buck", "inverting_buck") or (topology == "buck_boost_4switch" and mode == "buck")) else V_in
+        v_on = (V_in - Vo) if (topology in STEP_DOWN or (topology == "buck_boost_4switch" and mode == "buck")) else V_in
         dI = max(v_on, 0.0) * D / (L * f_sw)
         if dI > 2 * IL:
             op.basis.append(f"DCM: the CCM ripple {dI:.3g} A exceeds 2 I_L, so the inductor current is a triangle from zero")
@@ -292,7 +294,11 @@ def from_intent(cell, topology, leg=None, V_in=None, V_out=None, eta=None):
     if not Io:
         return None
     vi = _iv(cell.get("V_in_V")) or ((V_in,) * 3 if V_in else None)
-    vo = _iv(cell.get("V_out_V")) or ((V_out,) * 3 if V_out else None)
+    # A rail fallback describes a node relative to ground. A floating load
+    # needs the differential voltage specified at its two terminals.
+    vo = _iv(cell.get("V_out_V")) or ((V_out,) * 3 if V_out and topology!="floating_buck" else None)
+    if topology=="floating_buck" and vo and (vo[1]<=0 or (vi and vo[0]>=vi[0])):
+        raise ValueError("floating buck requires a positive differential V_out_V below V_in_V")
     if topology is None or not vi or not vo or not vi[0] or not vo[0]:
         why = "topology unknown" if topology is None else "V_in or V_out unknown"
         return CellCurrent(Io, "intent", f"I_out_A as the commutated current ({why}: not converted)")

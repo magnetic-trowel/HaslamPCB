@@ -541,7 +541,9 @@ class Session:
         apart, each exactly legal. Returns the vias added."""
         from shapely.geometry import Point as _Pt
         from shapely.ops import unary_union
+        from .stage_fill import HeldFill
         sp = self.space
+        held = HeldFill(sp, fills)
         D, _d = 0.0, 0.0
         added = 0
         m = next((x for x in self.modules if x.id == "stitch"), None)
@@ -592,6 +594,8 @@ class Session:
                         if any(math.dist((x, y), q) < pitch for q in placed):
                             continue
                         if sp.via_violations(net, x, y, first=True):
+                            continue
+                        if held.blocks(net, x, y, D):
                             continue
                         m.copper.append(sp.add_via(net, x, y, owner=("stitch", f"{l}:{len(placed)}")))
                         placed.append((x, y))

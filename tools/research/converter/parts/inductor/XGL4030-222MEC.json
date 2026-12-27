@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XGL4030-222MEC",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % shielded composite-core power inductor, 4.0 × 4.0 × 3.1 mm, DCR 13.5/15 mOhm typ/max, Isat 3.1/5/7 A at 10/20/30 % drop, Irms 5.8/8.7 A at 20/40 °C rise, SRF 40 MHz.",
+ "family": "XGL4030",
+ "variants": ["XGL4030-222MEC (Sn-Ag over Cu, 7-inch reel)", "XGL4030-222MED (13-inch reel, factory order)", "XGL4030-222MTC / -222MSC (special-order Sn-Ag-Cu / Sn-Pb terminations)"],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/032d9c73-4222-482f-b6bc-7808590e27c9/xgl4030.pdf",
+   "revision": "Document 1575-1 to 1575-4, Revised 02/19/26",
+   "retrieved": "2026-12-18",
+   "sha256": "34bb1c739914fc2114653d5b3d5893e90501129d5c2af8a152e546b8068b72e5"
+  },
+  {
+   "id": "sibling-spice",
+   "kind": "model",
+   "url": "https://www.coilcraft.com/getmedia/61baa897-f477-45c9-af0b-1ac31af89e52/spice_xgl4020.pdf",
+   "revision": "Document 267-1/267-2 (SPICE Model - XGL4020), Revised 07/19/23",
+   "retrieved": "2026-12-18",
+   "sha256": "ad1ad7d7d9a71189926fa993d8be638cb37d51c28dcd5a4ff0c5a75a48ff54e9"
+  }
+ ],
+ "package": {
+  "name": "XGL4030",
+  "body_mm": [4.0, 4.0, 3.1],
+  "pins": {
+   "1": "winding start (short lead, marked by the top bar)",
+   "2": "winding end"
+  },
+  "lands_mm": [[1, -1.185, 0, 0.98, 3.4], [2, 1.185, 0, 0.98, 3.4]],
+  "src": "ds",
+  "loc": "Doc 1575-4 mechanical drawing and Recommended Land Pattern (0.98 × 3.4 mm pads, 2.37 mm centre to centre); body L and W nominal, H max"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "cond": "1 MHz, 0.1 Vrms, 0 Adc, 25 °C (note 8); tolerance ±20 %",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_; note 2"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "at 1 MHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ column header \"Inductance ±20% (µH)\""
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1000,
+   "cond": "0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1575-1 note 2"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "cond": "rms test signal, 1 MHz, 0 Adc",
+   "src": "ds",
+   "loc": "Doc 1575-1 note 2"
+  },
+  "dcr_mohm": {
+   "typ": 13.5,
+   "max": 15.0,
+   "cond": "25 °C, micro-ohmmeter",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_; notes 3 and 8"
+  },
+  "srf_MHz": {
+   "typ": 40,
+   "cond": "typical; Agilent/HP 4395A or equivalent, no DC bias",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_; note 4"
+  },
+  "isat_A": {
+   "typ": 7.0,
+   "cond": "DC current at 25 °C causing a 30 % drop from the zero-current inductance (same value as isat_30pct_A)",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Isat 30% drop column; note 5"
+  },
+  "isat_10pct_A": {
+   "typ": 3.1,
+   "cond": "DC, 25 °C, 10 % drop from zero-current inductance",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Isat 10% drop column; note 5"
+  },
+  "isat_20pct_A": {
+   "typ": 5.0,
+   "cond": "DC, 25 °C, 20 % drop from zero-current inductance",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Isat 20% drop column; note 5"
+  },
+  "isat_30pct_A": {
+   "typ": 7.0,
+   "cond": "DC, 25 °C, 30 % drop from zero-current inductance",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Isat 30% drop column; note 5"
+  },
+  "irms_A": {
+   "typ": 8.7,
+   "cond": "DC current giving 40 °C rise from 25 °C ambient on the vendor test board; reference only, not an absolute maximum (same value as irms_40K_rise_A)",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Irms 40°C rise column; note 6"
+  },
+  "irms_20K_rise_A": {
+   "typ": 5.8,
+   "cond": "20 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Irms 20°C rise column; note 6"
+  },
+  "irms_40K_rise_A": {
+   "typ": 8.7,
+   "cond": "40 °C rise from 25 °C ambient; reference only",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Irms 40°C rise column; note 6"
+  },
+  "temperature_max_C": {
+   "max": 165,
+   "cond": "part temperature = ambient + self-heating",
+   "src": "ds",
+   "loc": "Doc 1575-1 \"Maximum part temperature\""
+  },
+  "ambient_temperature_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "with Irms (40 °C rise) current",
+   "src": "ds",
+   "loc": "Doc 1575-1 \"Ambient temperature\""
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 165,
+   "cond": "component; tape and reel packaging −55 to +80 °C",
+   "src": "ds",
+   "loc": "Doc 1575-1 \"Storage temperature\""
+  },
+  "voltage_max_V": {
+   "max": 80,
+   "cond": "operating voltage of the series; note 7: varies by part number and may be higher",
+   "src": "ds",
+   "loc": "Doc 1575-1 \"Operating voltage\"; note 7"
+  },
+  "mass_g": {
+   "min": 0.27,
+   "max": 0.3,
+   "cond": "series range",
+   "src": "ds",
+   "loc": "Doc 1575-1 \"Weight\""
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 2.061,
+   "cond": "25 °C, typical curve",
+   "src": "ds",
+   "loc": "Doc 1575-3 \"L vs Current\", 2.2 µH panel, curve at 0 A",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of full scale in x and y: coordinates taken from the vector path in the PDF (pdftocairo SVG) and scaled to the plot frame rectangle; the vendor curve is itself a smoothed typical curve"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [[0.0, 2.061], [0.5, 2.075], [1.0, 2.05], [1.5, 2.014], [2.0, 1.972], [2.5, 1.926], [3.0, 1.878], [3.5, 1.829], [4.0, 1.778], [4.5, 1.727], [5.0, 1.676], [5.5, 1.625], [6.0, 1.573], [6.5, 1.522], [7.0, 1.472], [7.5, 1.422], [8.0, 1.372], [8.5, 1.324], [9.0, 1.277], [9.5, 1.23], [10.0, 1.186], [10.5, 1.142], [11.0, 1.101], [11.27, 1.079]],
+   "cond": "25 °C, DC bias, typical; vendor curve (not normalized to nominal)",
+   "src": "ds",
+   "loc": "Doc 1575-3 (p. 3) \"L vs Current\", 2.2 µH panel",
+   "method": "digitized",
+   "uncertainty": "±0.5 % of full scale in x and y: coordinates taken from the vector path in the PDF (pdftocairo SVG) and scaled to the plot frame rectangle; the vendor curve is itself a smoothed typical curve",
+   "note": "Curve runs to 11.27 A at 1.079 µH. Zero-current value 2.061 µH from the figure."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [[0, 0], [3.1, 0.1], [5.0, 0.2], [7.0, 0.3]],
+   "cond": "25 °C, DC; drop relative to the zero-current inductance of the part",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Isat 10/20/30 % drop columns; note 5",
+   "method": "table",
+   "note": "Same knots as catalog13 typical_drop_fraction_by_A and real8c.py Corner knots."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [[0, 0], [5.8, 20], [8.7, 40]],
+   "cond": "25 °C ambient, DC, vendor test board; reference only (note 6). The 0 A point is definitional.",
+   "src": "ds",
+   "loc": "Doc 1575-1 (p. 1) electrical table, row XGL4030-222ME_ Irms columns; note 6",
+   "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [[0.1, 2.104], [0.2, 2.085], [0.5, 2.066], [1, 2.058], [2, 2.053], [3, 2.053], [5, 2.054], [7, 2.056], [10, 2.088], [12, 2.136], [15, 2.246], [17, 2.342], [20, 2.524], [22, 2.671], [25, 2.938], [27, 3.149], [30, 3.528], [33, 4.0], [36, 4.594], [36.8, 4.776]],
+   "cond": "0 A DC, small signal, typical",
+   "src": "ds",
+   "loc": "Doc 1575-4 (p. 4) \"Typical L vs Frequency\", curve labelled 2.2 µH",
+   "method": "digitized",
+   "uncertainty": "±1 % of a decade on each log axis: vector path from the PDF scaled to the decade grid lines; typical curve of one sample",
+   "note": "Curve identified by its 0.1 MHz level and legend order; the plotted curve ends at 36.8 MHz (table SRF 40 MHz)."
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.coilcraft.com/coreloss",
+   "kind": "loss-tool",
+   "note": "Coilcraft core and winding loss calculator named in Doc 1575-1. HTTP 403 Cloudflare challenge on 2026-12-18; nothing extracted."
+  },
+  {
+   "url": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xgl/xgl4030/xgl4030-222/",
+   "kind": "spice",
+   "note": "Per-part SPICE model link (Coilcraft Document 267 lumped model). Product page answered HTTP 403 (Cloudflare challenge); /pdfs/spice_xgl4030.pdf is 404. Nothing extracted."
+  },
+  {
+   "url": "https://www.coilcraft.com/getmedia/61baa897-f477-45c9-af0b-1ac31af89e52/spice_xgl4020.pdf",
+   "kind": "spice",
+   "note": "SPICE Model - XGL4020 (sibling series, not this part). PDF table of R1, R2, C, k1-k5; used only for the family-indication note. Coilcraft disclaimer, no licence terms stated."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "Doc 1575-1 gives core and winding loss only by reference to the Coilcraft web calculator (www.coilcraft.com/coreloss). On 2026-12-18 every coilcraft.com HTML/tool page (coreloss, product pages, model library pages) answered HTTP 403 with a Cloudflare JavaScript challenge; only /getmedia PDF files were reachable. No loss table or figure is in the datasheet. No vendor loss numbers, so no fit."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "The XGL4030 SPICE model (Coilcraft Document 267 lumped model: R2, R1, C, k1-k5) is linked only from the challenged product pages; https://www.coilcraft.com/pdfs/spice_xgl4030.pdf returns 404 (the same legacy path redirects to getmedia for spice_xgl4020, spice_xal60xx and spice_xal7070), and no getmedia URL for it was found by web search. AC resistance could not be computed."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "Isat/L temperature derating is on a Coilcraft web page (\"Click for temperature derating information\", Doc 1575-1 note 5), behind the same Cloudflare challenge."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published in Doc 1575. Models use an assumed copper coefficient (real8c.py 0.00393/K)."
+  }
+ ],
+ "notes": ["Buck Corner option nominal_uH 2.2 (tools/research/buck/real8c.py) and the TPS62933 1.2 MHz study (buck-engine.md).", "Inductance figure vs table: the \"L vs Current\" curve for this value starts at 2.061 µH at 0 A (-6.3 % of the 2.2 µH nominal measured at 1 MHz). Relative to the curve's own zero-current value the curve drops 9.4 %, 18.7 % and 28.6 % at the table Isat currents 3.1, 5 and 7 A (table: 10, 20, 30 %). The table defines drops relative to each part's own zero-current value, so L(I) = L0*(1-drop) with L0 the part's actual value; applying the drops to the nominal value instead gives 1.54 µH at 7 A where the figure shows 1.47 µH.", "Doc 1575 does not say whether the bias curve is incremental (small signal on DC) or secant inductance. buck-engine.md treats the drop points as incremental inductance; that is the model's assumption, not a datasheet statement.", "Isat and Irms are 25 °C ratings. Irms (note 6) is reference only and depends on the land pattern, traces, airflow and neighbours. Electrical specifications at 25 °C (note 8).", "Package: body 4.0 ±0.3 × 4.0 ±0.3 mm, height 3.1 mm max (tin-lead and tin-silver-copper options may be 0.13 mm taller before mounting). Bottom terminations 0.82 ±0.05 mm wide, 1.57 ±0.25 mm apart (inner edges), 3.25 mm long typ. Recommended lands 0.98 × 3.4 mm on 2.37 mm centres (Doc 1575-4). A bar on the top marks the terminal direction and the start (short) lead: Coilcraft says to connect the high dv/dt node (SW) there for lowest EMI. Pin numbers 1/2 are this record's convention (pin 1 = marked start lead), not the vendor's.", "Soldering: max three 40 s reflows at +260 °C; MSL 1. Termination E = Sn-Ag (96.5/3.5) over copper; special order T (Sn-Ag-Cu) or S (Sn-Pb). Packaging C = 7-inch reel (500), D = 13-inch reel (2000). AEC-Q200.", "No disagreement with catalog13.json, library13.json (lands ±1.185 mm, 0.98 × 3.4 mm) or real8c.py (DCR, drop knots, SRF) on table values. stage15.py places its 10/15 µH L1 on a package named XGL4030 with lands ±1.4 mm, 1.3 × 3.4 mm, which is not the Doc 1575-4 land; and the series 10 µH part (XGL4030-103) is 63/69.5 mOhm with a 3.1 A 30 % drop, not 26 mOhm and 6 A.", "Family indication only (different series, not this part): Coilcraft's SPICE model for XGL4020-222 (source sibling-spice, Document 267-2 row XGL4020-222, evaluated with numpy; R2 + (RVAR1+LVAR)||(R1+C)||RVAR2) gives small-signal AC resistance above DCR of 0.103 ohm at 500 kHz and 9.4 mW (500 kHz) / 35.7 mW (1.2 MHz) for a 1 A peak-to-peak, D = 0.5 triangular ripple. real8c.py assumes ac_excess 0.0285 ohm at 500 kHz and core 8 mW at 500 kHz, 1 A pp. Do not use the sibling numbers as XGL4030 data."],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C6616463",
+   "library": "extended",
+   "count": 3794,
+   "url": "https://jlcpcb.com/partdetail/C6616463",
+   "retrieved": "2026-12-18",
+   "note": "record mpn"
+  }
+ ]
+}

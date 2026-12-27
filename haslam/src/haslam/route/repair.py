@@ -177,7 +177,7 @@ class _Space:
 
 
 # ----------------------------------------------------------------------------- spokes
-def spoke_tracks(pad, zone, layer, need, plan, space, taken=None, skip=()):
+def spoke_tracks(pad, zone, layer, need, plan, space, taken=None, skip=(), *, width=None):
     """Up to `need` tracks of the pad's net from inside `pad` straight into the fill of
     `zone` (a zone_fills record) on `layer`, each clear of foreign copper, shortest first,
     in directions at least 45 degrees apart: [{net, layer, a, b, width}]. Fill pieces whose
@@ -190,7 +190,7 @@ def spoke_tracks(pad, zone, layer, need, plan, space, taken=None, skip=()):
     cls = plan.net_class.get(net)
     if not net or cls is None or need <= 0:
         return []
-    w = plan.classes[cls].widths.get(layer)
+    w = plan.classes[cls].widths.get(layer) if width is None else width
     _, real = _pad_shapes(pad)
     cop = real.get(layer)
     if not w or cop is None or cop.is_empty:
@@ -478,7 +478,8 @@ def net_clusters(net, info, copper, fills, cu):
     with the most pads first."""
     from shapely.ops import unary_union
     from shapely.strtree import STRtree
-    from .constraints import _pad_shapes, _poly
+    from .constraints import _pad_shapes, _poly, pad_join
+    curved = set()
     nodes = []   # (node id, layer, geometry); pads and vias keep one id on every layer
     for pd in info.get("pads") or []:
         if pd.get("net") != net or not pd.get("uuid"):
@@ -489,6 +490,7 @@ def net_clusters(net, info, copper, fills, cu):
             g = unary_union([x for x in (_poly(r) for r in rs) if x is not None])
             if l in real and not g.is_empty:
                 real[l] = g
+                curved.add((pd["uuid"], l))
         for l, g in real.items():
             if g is not None and not g.is_empty:
                 nodes.append((("pad", pd["uuid"]), l, g))
@@ -523,12 +525,15 @@ def net_clusters(net, info, copper, fills, cu):
     by_layer = {}
     for nid, l, g in nodes:
         by_layer.setdefault(l, []).append((nid, g))
-    for items in by_layer.values():
+    for layer, items in by_layer.items():
         tree = STRtree([g for _, g in items])
         for nid, g in items:
             for j in tree.query(g, predicate="intersects"):
-                other = items[int(j)][0]
+                other, shape = items[int(j)]
                 if other != nid:
+                    if nid[0] == other[0] == "pad" and not pad_join(
+                            g, shape, (nid[1], layer) in curved or (other[1], layer) in curved):
+                        continue
                     ra, rb = root(nid), root(other)
                     if ra != rb:
                         parent[ra] = rb
@@ -732,6 +737,22 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
     best = drc.summary(best_rep)
     rounds.append(dict(round=0, **best))
     log(f"repair round 0: {best['errors']} errors {best['by_type']}, {best['unconnected']} unconnected")
+    if best["errors"] and getattr(plan, "current_nets", None) and left() >= drc.need_s(output_path):
+        from . import junctions
+        candidate = best_dir / "junctions.kicad_pcb"
+        try:
+            changes = junctions.propose(input_path, output_path, best_dir / "board.kicad_pcb",
+                                        candidate, best_rep, info, plan, fixed)
+            if changes and left() >= drc.need_s(candidate):
+                checked = check(candidate, wd / "junctions" / "drc")
+                keep = junctions.improved(best_rep, checked, {c["net"] for c in changes.values()})
+                rounds[0]["junctions"] = dict(changes=changes, kept=keep, **drc.summary(checked))
+        except (drc.DrcError, ValueError, KeyError, OSError) as e:
+            rounds[0]["junctions"] = dict(kept=False, error=str(e))
+        if rounds[0].get("junctions", {}).get("kept"):
+            publish(candidate, output_path)
+            best, best_rep, best_dir = drc.summary(checked), checked, wd / "junctions" / "drc"
+            log(f"repair: {len(changes)} width transitions cleared, {best['errors']} errors remain")
     level, fails, split_failed, region_tries = 0, 0, False, 0
     levels = LEVELS if opts.get("region_level") else tuple(x for x in LEVELS if x != "region")
     for k in range(1, max_rounds(opts) + 1):
@@ -826,7 +847,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
         cand = rdir / "cand.kicad_pcb"
         if rip or a["open"]:
             dsn_k = rdir / "kicad.dsn"
-            pcbnew_io.export_dsn(fixed_board, dsn_k, probes=False)
+            exported = pcbnew_io.export_dsn(fixed_board, dsn_k, probes=False)
             tree = specctra.read(dsn_k)
             from .bridge import plane_policy
             plan.plane_policy = plane_policy(opts, free_round_with_open=bool(a["open"]))
@@ -834,7 +855,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
             plan.outer_surcharge = opts.get("outer_surcharge")
             plan.pad_shapes = opts.get("pad_shapes") or "kicad"
             rec["planes"] = plan.plane_policy
-            translate.apply(tree, plan, info)
+            translate.apply(tree, plan, dict(info, arc_wiring=exported.get("arc_wiring")))
             translate.permute(tree, round_seed(opts.get("seed"), k))
             if use_split:
                 now = {u: r for u, r in copper.items() if u not in rip}   # the board as exported
@@ -1068,8 +1089,20 @@ def stitch_pours(input_path, board, rdir, info, plan, opts, deadline, best, best
         cand = rdir / "cand.kicad_pcb"
         W.append_items(staged, cand, vias=[(n, x, y, D, d, u, True)
                                            for (n, x, y, D, d), u in zip(got["vias"], uuids)])
-        rep = drc.run(drc.stage_board(cand, input_path, rdir / "drc"), rdir / "drc" / "drc.json",
-                      timeout=max(10, left() - 5))
+        from . import host_close as H
+        adaptive = any(j.get("via_source") for j in got["joins"])
+        held = H.core_zones(fills)
+        trial = drc.stage_board(cand, input_path, rdir / "drc")
+        rep = drc.run(trial, rdir / "drc" / "drc.json", timeout=max(10, left() - 5),
+                      cache=not (adaptive or held))
+        if adaptive and not H.improves(best_rep, rep):
+            rec.update(kept=False, reason="no strict per-net improvement or new errors", **drc.summary(rep))
+            return None
+        if held:
+            rec["lost_core_mm2"] = H.lost_core(fills, pcbnew_io.zone_fills(trial)["zones"])
+            if rec["lost_core_mm2"]:
+                rec.update(kept=False, reason="specialist fill loss", **drc.summary(rep))
+                return None
     except Exception as e:  # noqa: BLE001 - a refinement (pcbnew, DRC, geometry): the best board stays
         rec["error"] = f"{type(e).__name__}: {e}"
         log(f"pour stitch: {rec['error']}")
@@ -1272,6 +1305,40 @@ def soft_final_ok(guard, input_path, pre_board, pre_sum, final_board, final_sum,
         return False, f"physics guard failed: {type(e).__name__}: {e}"
 
 
+def _recover_connected_host(cand, project, directory, report, best, base, deadline, rec, log):
+    """Try thermal relief before dropping joins on a better-connected stage board.
+
+    Keep the original candidate intact. A recovered board must pass both
+    thermal_close's preservation checks and the normal last-mile comparison.
+    """
+    from . import thermal_close
+    status = drc.summary(report)
+    if (status["unconnected"] >= best["unconnected"] or
+            not status["by_type"].get("starved_thermal") or
+            (_key(status) > _key(best) and errors_no_worse(status, best, base)) or
+            time_left(deadline) <= 0):
+        return None
+    root = directory / "connected"
+    try:
+        source = drc.stage_board(cand, project, root / "source")
+        target = drc.stage_board(cand, project, root / "trial")
+        partial = bool(status["unconnected"])
+        result = thermal_close.challenge(source, target, root, deadline=deadline, log=log, partial=partial)
+        rec["thermal_trial"] = result
+        if not result["kept"] or time_left(deadline) <= 0:
+            return None
+        checked = drc.run(target, target.parent / "drc.json", cache=False,
+                          timeout=time_left(deadline) if deadline is not None else None)
+        final = drc.summary(checked)
+        if (final["unconnected"] <= status["unconnected"] and
+                thermal_close._improved(report, checked, partial=partial)
+                and _key(final) > _key(best) and errors_no_worse(final, best, base)):
+            return target, checked
+    except (OSError, ValueError, drc.DrcError) as exc:
+        rec["thermal_trial_error"] = str(exc)
+    return None
+
+
 def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, best, best_rep, fixed, log,
                base=None, spokes=None):
     """Last-mile rounds (haslam.route.lastmile) after the repair rounds: join what is still
@@ -1398,6 +1465,11 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
             except drc.DrcError as e:
                 rec["drc_error"] = str(e)
                 break
+        if any((z.get("name") or "").startswith("haslam-pst:") for z in opts.get("crit_zones") or ()):
+            recovered = _recover_connected_host(cand, input_path, ldir, rep, best, base, deadline, rec, log)
+            if recovered is not None:
+                cand, rep = recovered
+                d = cand.parent
         s_ = drc.summary(rep)
         if not errors_no_worse(s_, best, base) and not sub.get("drc_dir") and left() > 30:
             # a few joins KiCad faults (a track through a pour's spokes) need not cost the round's

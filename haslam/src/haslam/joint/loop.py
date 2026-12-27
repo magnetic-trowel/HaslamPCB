@@ -40,6 +40,7 @@ from pathlib import Path
 
 from .feedback import CongestionHistory, error_spots, physics_spots, plan_windows, unrouted_spots
 from .scorecard import accept, no_worse
+from .timing import FinalCopper, initial_checks
 
 DEFAULTS = dict(
     max_iters=None,        # repair iterations at most (None: as many as the time allows)
@@ -124,6 +125,19 @@ def _packages(rows):
         if p:
             return p, r.get("iter")
     return None
+
+
+def _check_line(card, delivered=None):
+    """Never print the internal failed-check cost as a physical count."""
+    unc, errors, physics, flagged = card.reported()
+    if delivered and delivered.get("unconnected") is not None and delivered.get("errors") is not None:
+        drc = f"delivered {delivered['unconnected']} unconnected, {delivered['errors']} errors"
+    elif unc is None:
+        drc = "DRC unavailable"
+    else:
+        drc = f"{unc} unconnected, {errors} errors, {card.placement_errors} placement errors"
+    field = "physics unavailable" if physics is None else f"physics {physics:.3f}, flagged {flagged}"
+    return f"{drc}, {field}"
 
 
 class JointLoop:
@@ -234,7 +248,8 @@ class JointLoop:
             if o.get("final_link_repair") and hasattr(st, "link_repair_need"):
                 pc_need += float(st.link_repair_need())
             if _budget.room() >= pc_need:
-                self._keep.enter_context(_budget.keep_wall(finish_wall_need(board, pc_need, _budget.mark())))
+                need = FinalCopper(finish_wall_need(board, pc_need, _budget.mark()))
+                self._keep.enter_context(_budget.keep_wall(need))
         t0 = clock_now()
         reserve = max(float(o["reserve"]), 0.04 * time_s)
         deadline = t0 + time_s
@@ -252,7 +267,8 @@ class JointLoop:
         rep = dict(seed=seed, time_s=time_s, opts={k: v for k, v in o.items()}, iterations=rows)
         self.rep = rep            # what the run got done so far, if a later stage raises (cli: "partial")
         # ---- iteration 0: the staged pipeline
-        t = clock_now()
+        initial = _budget.Deadline(time_s, t0=clock_now())
+        t = initial.t0
         if start is None:
             lay = st.place(derive_seed(seed, 0), time_s=max(20.0, o["place_share"] * time_s))
         else:
@@ -266,17 +282,19 @@ class JointLoop:
             # what it would get without the module stage, but never more than 90 % of what is left
             route_s = max(30.0, min(o["route_share"] * left0, 0.9 * left()))
         lay = st.route(lay, 0, seed=seed, time_s=route_s)
-        card, fb = st.evaluate(lay, 0)
-        t_iter0 = clock_now() - t
+        routed = getattr(lay, "board", None) or board
+        with initial_checks(routed, "evaluate", 1):
+            card, fb = st.evaluate(lay, 0)
+            t_iter0 = initial.elapsed()
         rows.append(self._row(0, card, accepted=True, why="staged pipeline", seconds=round(t_iter0, 1),
                               place_s=round(t_place, 1), stages=dict(lay.info)))
-        self.log(f"iter 0: {card.unconnected} unconnected, {card.errors} errors, {card.placement_errors} placement "
-                 f"errors, physics {card.physics:.3f}, flagged {card.flagged} ({t_iter0:.0f}s)")
+        self.log(f"iter 0: {_check_line(card)} ({t_iter0:.0f}s)")
         self._geom = st.geometry(lay)
         hist = CongestionHistory(self._geom[1], bin_mm=1.0)
         self._history(hist, lay, fb)
         best, best_card, best_fb, best_it = lay, card, fb, 0
-        self._save(st, best, output, rep)
+        with initial_checks(routed, "checkpoint", 1):
+            self._save(st, best, output, rep)
         tries = {}
         last_sig = {}          # window key -> (unconnected, errors, physics) of its last reverted try
         max_att = int(o["max_attempts"]) if o["max_attempts"] is not None else 2 + int(time_s // 1800)
@@ -362,8 +380,8 @@ class JointLoop:
             est = max(float(o["min_iter_s"]), 0.5 * est + 0.5 * dt)
             rows.append(self._row(it, card, window=win.to_dict(), accepted=keep, why=why, seconds=round(dt, 1),
                                   repair=rrep, history=hist.summary()))
-            self.log(f"iter {it}: window {list(win.refs)} ({len(win.parts)} parts): {card.unconnected} unconnected, "
-                     f"{card.errors} errors, physics {card.physics:.3f} -> {'kept' if keep else 'reverted'} ({why}, "
+            self.log(f"iter {it}: window {list(win.refs)} ({len(win.parts)} parts): {_check_line(card)} "
+                     f"-> {'kept' if keep else 'reverted'} ({why}, "
                      f"{dt:.0f}s)")
             if keep:
                 best, best_card, best_fb, best_it = cand, card, fb, it
@@ -427,13 +445,17 @@ class JointLoop:
             if keep:
                 best, best_card, best_fb, best_it = cand, card, fb, it
                 self._save(st, best, output, rep)
-        # ---- the kept board always gets a last mile: when no finishing try could run (time
+        # ---- give the kept board a last mile: when no finishing try could run (time
         # spent, e.g. an iteration 0 that overran), lastmile.close on its open nets for at least
         # last_mile_min_s, however late (it may use the write reserve; OUTPUT already holds the
         # incumbent). The first route skipped its last mile only because a finish follows.
         nets = sorted({n for sp in unrouted_spots(best_fb.get("drc") or {}) for n in sp.nets})
-        if (o["finish"] and not finished and not best_card.clean and nets and best_card.checked.get("drc", True)
-                and hasattr(st, "close_open")):
+        close_needed = (o["finish"] and not finished and not best_card.clean and nets
+                        and best_card.checked.get("drc", True) and hasattr(st, "close_open"))
+        if close_needed and min(_budget.room(), _budget.kept_room()) <= 0:
+            rep["last_mile_skipped"] = "no unreserved wall time after checking the incumbent"
+            self.log(f"last mile skipped: {rep['last_mile_skipped']}")
+        elif close_needed:
             it += 1
             t = clock_now()
             budget = max(float(o["last_mile_min_s"]), left())
@@ -556,6 +578,7 @@ class JointLoop:
         rep["final"].update(self._final_blocked(st, best, best_card, best_fb, best_it, rows, it,
                                                 lambda: deadline - clock_now(), time_s))
         rep["seconds"] = round(clock_now() - t0, 1)
-        self.log(f"stop: {stop}; final {best_card.unconnected} unconnected, {best_card.errors} errors, physics "
-                 f"{best_card.physics:.3f}; {rep['accepted']} of {len(rows) - 1} iterations kept ({rep['seconds']}s)")
+        delivered = (rep.get("finish") or {}).get("stage_check")
+        self.log(f"stop: {stop}; final {_check_line(best_card, delivered)}; "
+                 f"{rep['accepted']} of {len(rows) - 1} iterations kept ({rep['seconds']}s)")
         return rep

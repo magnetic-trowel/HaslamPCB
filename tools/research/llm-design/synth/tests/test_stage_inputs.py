@@ -72,7 +72,14 @@ class Bench:
                 (run / "eval").mkdir(parents=True)
                 (run / "x.kicad_pcb").write_text((self.dd / "out" / "x.kicad_pcb").read_text())
                 (run / "x.haslam_intent.json").write_text((self.dd / "out" / "x.haslam_intent.json").read_text())
-            (run / "eval" / "drc.json").write_text("{}")
+            import hashlib
+            board_hash = hashlib.sha256((run / "x.kicad_pcb").read_bytes()).hexdigest()
+            (run / "eval" / "modules.json").write_text(json.dumps(dict(
+                schema="haslam.modules/1", complete=True, implementation="M19m+M19n",
+                cells=[], output_sha256=board_hash)))
+            (run / "eval" / "drc.json").write_text(json.dumps(dict(
+                violations=[], unconnected_items=[], track_check="all-track-errors/1")))
+            (run / "eval" / "edge.json").write_text(json.dumps(dict(fail=[], unknown=[])))
             (run / "RESULT").write_text("OK")
             (run / "eval" / "width.json").write_text(json.dumps(dict(fail=[], of=nl)))
         if self.during:
@@ -134,7 +141,7 @@ def test_edits_that_change_no_copper_keep_the_seeds(b):
     assert b.ok("build", "layout") == [False, False]                 # not known before the build has run again
     b.run("build")
     assert b.ok("build", "layout") == [True, True]
-    b.design(lcsc="C2", i_max=0.5, intent=2)                          # currents: the width gate judges again
+    b.design(lcsc="C2", intent=2)                                    # ordering edit only
     assert b.ok("layout") == [False]
     for s in ("build", "board", "preflight"):
         b.run(s)
@@ -142,6 +149,28 @@ def test_edits_that_change_no_copper_keep_the_seeds(b):
     assert b.calls.count("layout.sh") == n + 3
     assert json.loads((b.dd / "out/netlist.json").read_text()) == json.loads(json.loads(
         (Path(b.status["layout"]["best"]) / "eval/width.json").read_text())["of"])
+
+
+def test_run_reports_partial_seed_count_without_claiming_failure_or_passing_gate(b, capsys):
+    b.route(0)
+    capsys.readouterr()
+    assert b.run("layout", seed=1, batch_layout=True) == 1
+    assert b.ok("layout") == [False]
+    out = capsys.readouterr().out
+    assert "1/3 seeds evaluated" in out and "layout: FAIL" not in out
+    assert b.run("layout", seed=2, batch_layout=True) == 1
+    assert b.run("layout", seed=3, batch_layout=True) == 0
+    assert "layout: PASS" in capsys.readouterr().out
+
+
+def test_new_routing_currents_require_new_seeds(b):
+    b.route()
+    seed = Path(b.status["layout"]["best"])
+    b.design(i_max=0.5)
+    assert "route.loads" in b.pl.seed_changes(b.pl.Ctx(b.dd), seed)
+    b.design()
+    (b.dd / "width_injections.json").write_text('{"rail":{"J1.1":1,"U1.1":-1}}')
+    assert "route.loads" in b.pl.seed_changes(b.pl.Ctx(b.dd), seed)
 
 
 def test_inputs_changed_while_a_seed_routes(b):
@@ -160,6 +189,109 @@ def test_a_stage_whose_inputs_moved_while_it_ran_does_not_pass(b):
     assert b.run("board") == 1 and "changed while the stage ran" in b.status["board"]["detail"]
 
 
+def test_layout_groups_keep_geometry_fill_and_multiplicity(b, tmp_path):
+    arc = '(arc (start 1 0) (mid 0 1) (end -1 0) (uuid "abc"))'
+    zone = '(zone (net "GND") (filled_polygon (pts (xy 0 0) (xy 1 0) (xy 0 1))))'
+    rows = {}
+    for name, contents in [
+        ("a", arc + zone), ("b", zone + arc.replace("abc", "def")),
+        ("c", zone + arc.replace("mid 0 1", "mid 0 -1")),
+        ("d", zone.replace("xy 0 1", "xy 0 2") + arc), ("e", zone + arc + arc),
+    ]:
+        board = tmp_path / name
+        board.write_text(f"(kicad_pcb {contents})")
+        rows[name] = dict(board=str(board))
+    assert b.pl.layout_groups(rows) == dict(groups=[["a", "b"], ["c"], ["d"], ["e"]], unclassified=[])
+
+
+def test_cross_seed_interval_comparison_keeps_unsupported_and_ambiguous_choices(b):
+    def layout(lo,hi,context="same",**kw):
+        return dict(specialist=dict(comparison_context=context, objective_bounds={"loss.copper":[lo,hi]},
+                                    refinement_confirmed=True, unstable=False, **kw))
+    rows = dict(a=layout(1,2), b=layout(1.5,3), c=layout(4,5), d=layout(0,.5,"other"),
+                e=layout(0,.1,holdout_escapes=["loss.copper"]), f=dict(specialist=dict(group="legacy")),
+                g=layout(0,1), h=layout(0,.1))
+    rows["g"]["specialist"]["refinement_confirmed"] = False
+    rows["h"]["specialist"]["objective_bounds"]["pickup.peak"] = [0.,0.]
+    result = b.pl.specialist_comparison(rows)
+    assert result["groups"] == [
+        dict(frontier=["a","b"], dominated_by={"c":["a","b"]}, unresolved=[["a","b"]]),
+        dict(frontier=["d"], dominated_by={}, unresolved=[]),
+        dict(frontier=["h"], dominated_by={}, unresolved=[])]
+    assert set(result["unranked"]) == {"e","f","g"}
+    rows["a"] = layout(2,1)
+    with pytest.raises(ValueError,match="invalid objective bounds"):
+        b.pl.specialist_comparison(rows)
+
+
+def test_layout_mesh_ranges_preserve_missing_data_and_zero(b):
+    proof = dict(cycle_meshes={"a": dict(axes=dict(loss=0., noise=None)),
+                               "b": dict(axes=dict(loss=.4, noise=float("nan")))})
+    assert b.pl.mesh_ranges(proof) == dict(loss=dict(low=0., high=.4, samples=2))
+    assert b.pl.mesh_ranges({}) == {}
+
+
+def test_finished_layout_selection_revalidates_and_rejects_changed_evidence(b, monkeypatch, capsys):
+    b.route()
+    fresh = []
+
+    def evaluate(c, run, refresh=False):
+        if refresh:
+            fresh.append(run.name)
+        return dict(tiers=dict(hard=0, limit=0, cost=int(run.name[1:])), complete=True, terms=[]), None
+
+    monkeypatch.setattr(b.pl, "_evaluate", evaluate)
+    assert b.run("physics") == 0
+    assert b.run("physics", select_layout="../s2") == 2
+    original = b.status["physics"]["best"]
+    monkeypatch.setattr(b.pl, "audit_layout", lambda c, board: dict(ok=False, width=dict(fail=["SW"])))
+    assert b.pl.main([str(b.dd), "physics", "--select-layout", "s2"]) == 2
+    assert b.status["physics"]["best"] == original and not fresh
+    assert "SW" in capsys.readouterr().out
+    monkeypatch.setattr(b.pl, "audit_layout", lambda c, board: dict(ok=Path(board).parent.name == "s2"))
+    assert b.pl.main([str(b.dd), "physics", "--select-layout", "s2"]) == 0
+    best = Path(b.status["physics"]["best"])
+    assert f"Selected board {best / 'x.kicad_pcb'}" in capsys.readouterr().out
+    assert b.pl.main([str(b.dd), "status"]) == 0
+    assert f"Evidence {best / 'eval'}" in capsys.readouterr().out
+    assert b.pl.main([str(b.dd), "layouts"]) == 0
+    menu = json.loads(capsys.readouterr().out)
+    assert menu["selected"] == "s2" and set(menu["layouts"]) == {"s1", "s2", "s3"}
+    assert menu["layouts"]["s2"]["board"] == str(best / "x.kicad_pcb")
+    assert "specialist" not in menu["layouts"]["s2"]
+    checked = []
+    def audit(c, board):
+        name = Path(board).parent.name
+        checked.append(name)
+        return dict(ok=name != "s3", opens=int(name == "s3"))
+    monkeypatch.setattr(b.pl, "audit_layout", audit)
+    assert b.pl.main([str(b.dd), "layouts", "--audit"]) == 1
+    audited = json.loads(capsys.readouterr().out)
+    assert sorted(checked) == ["s1", "s2", "s3"]
+    assert audited["selected"] == "s2" and audited["layouts"]["s3"]["audit"]["opens"] == 1
+    monkeypatch.setattr(b.pl, "audit_layout", lambda c, board: dict(ok=True))
+    assert b.pl.main([str(b.dd), "layouts", "--audit"]) == 0
+    assert json.loads(capsys.readouterr().out)["selected"] == "s2"
+    assert fresh == ["s2"]
+    assert Path(b.status["physics"]["best"]).name == "s2"
+    alternative = Path(b.status["physics"]["choices"]["s3"]["run"])
+    (alternative / "x.kicad_dru").write_text("changed")
+    assert b.pl.main([str(b.dd), "layouts"]) == 2
+    assert not capsys.readouterr().out
+    assert b.pl.main([str(b.dd), "physics", "--select-layout", "s3"]) == 2
+    assert "Selected board" not in capsys.readouterr().out
+    assert fresh == ["s2"]
+
+
+def test_no_operating_model_is_not_a_routing_retry(b, monkeypatch):
+    b.route()
+    monkeypatch.setattr(b.pl, "_evaluate", lambda *a, **k: (
+        dict(complete=False, capabilities=dict(missing=["no operating model"])), None))
+    assert b.run("physics") == 1
+    assert b.status["physics"]["design_issue"] == "no operating model"
+    assert "load currents" in b.status["physics"]["detail"]
+
+
 def test_later_stages_lapse_when_physics_picks_another_seed(b, monkeypatch):
     b.route()
     cost = {"s1": 1.0, "s2": 2.0, "s3": 3.0}
@@ -170,7 +302,12 @@ def test_later_stages_lapse_when_physics_picks_another_seed(b, monkeypatch):
             (b.dd / "out/x.haslam_intent.json").read_text())
         return dict(tiers=dict(hard=0, limit=0, cost=cost[run.name]), complete=True, terms=[]), None
     monkeypatch.setattr(b.pl, "_evaluate", evaluate)
-    monkeypatch.setattr(b.pl, "tombstones", lambda run, slug: dict(warnings=[]))
+    def tombstones(run, slug):
+        import hashlib
+        digest = hashlib.sha256((Path(run) / f"{slug}.kicad_pcb").read_bytes()).hexdigest()
+        return dict(warnings=[], land_balance=dict(board_sha256=digest, incomplete=[]))
+
+    monkeypatch.setattr(b.pl, "tombstones", tombstones)
     assert b.run("physics") == 0 and b.run("warnings") == 0
     assert b.ok("physics", "warnings") == [True, True]
     cost["s3"] = 0.5
@@ -217,7 +354,8 @@ def fabbed(b, monkeypatch):
 
     def earlier():
         for s in b.pl.STAGES[:-1]:
-            b.pl.Ctx(b.dd).record(s, True, "", **(dict(best=str(seed)) if s == "physics" else {}))
+            b.pl.Ctx(b.dd).record(s, True, "", **(dict(best=str(seed), physics_schema=b.pl.PHYSICS_SCHEMA)
+                                                 if s == "physics" else {}))
     b.earlier = earlier
     earlier()
     b.zip = b.pl.Ctx(b.dd).work / "fab" / "x-gerbers.zip"

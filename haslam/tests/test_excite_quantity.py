@@ -288,6 +288,13 @@ def test_every_observation_of_an_evaluation_is_typed_and_check_changes_no_number
         tj = {o["scope"]["part"]: o["values"] for o in ev["observations"] if o["id"] == "temp.junction"}
         rs = {o["scope"]["part"]: o["values"] for o in ev["observations"] if o["id"] == "temp.rise"}
         assert set(tj) == set(rs)
+        losses = {o["scope"]["part"]: o["values"] for o in ev["observations"] if o["id"] == "loss.part"}
+        assert {row["corner"] for row in ev["cell_heat"]} == set(range(len(next(iter(tj.values())))))
+        for row in ev["cell_heat"]:
+            for ref, power in row["device_total_loss_W"].items():
+                assert losses[ref][row["corner"]] == pytest.approx(power)
+            for ref, temp in row["junction_C"].items():
+                assert tj[ref][row["corner"]] == pytest.approx(temp)
         assert len({tuple(round(a - b, 6) for a, b in zip(tj[r], rs[r])) for r in tj}) == 1
     for ob in ev["observations"]:
         assert real(ob) is ob

@@ -5,7 +5,8 @@ from functools import lru_cache
 
 import numpy as np
 from scipy import sparse
-from scipy.sparse.linalg import splu, spsolve
+from scipy.sparse.linalg import splu
+from .incremental import direct
 
 from .fastloop import m_par, m_self
 from haslam import materials as mat
@@ -63,7 +64,7 @@ def solve(G, keep, I, barrels, depths, rho, hz):
         sheet = H - P @ sparse.diags(1 / R) @ P.T
         Z = sparse.csc_matrix(np.diag(R) + 1j * X)
         system = sparse.bmat([[sheet, P], [P.T, -Z]], format="csc")
-        sol = spsolve(system, np.r_[rhs, np.zeros(k)])
+        sol = direct(system, np.r_[rhs, np.zeros(k)])
         V[keep], amps = sol[:-k], sol[-k:]
     err = G @ V + B @ (amps - (B.T @ V) / R) - I
     if (not np.isfinite(amps).all() or np.max(abs(err)) > 1e-6 or

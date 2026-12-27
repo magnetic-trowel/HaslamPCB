@@ -984,7 +984,7 @@ class _AllocCtx:
         return pin_count(f) if f is not None else 2
 
 
-def fills_of(board_path):
+def fills_of(board_path, *, raw_zones=None):
     """{net: {layer: [Polygon]}} of KiCad's refill of a board (pcbnew_io.zone_fills)."""
     from haslam.board import pcbnew_io
     # HASLAM_ZONE_FILL_TIMEOUT: a heavily poured board's refill can take longer than the default (USB armory: > 15 min)
@@ -994,6 +994,8 @@ def fills_of(board_path):
     finally:
         budget.charge("fill_run", 1)            # units: KiCad zone refills (pcbnew subprocess)
         budget.charge("fill_mb", mb)            # units: MB of the refilled board file
+    if raw_zones is not None:
+        raw_zones.extend(d["zones"])
     out = {}
     for z in d.get("zones") or []:
         if not z.get("net") or (z.get("name") or "").startswith("haslam-crit:"):

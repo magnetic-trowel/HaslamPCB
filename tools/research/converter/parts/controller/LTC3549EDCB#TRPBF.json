@@ -1,0 +1,262 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC3549EDCB#TRPBF",
+ "manufacturer": "Analog Devices",
+ "family": "LTC3549",
+ "status": "research record",
+ "summary": "Adjustable synchronous buck with burst mode",
+ "package": {
+  "name": "DCB",
+  "lands_mm": [
+   [
+    1,
+    -1.425,
+    -0.5,
+    0.7,
+    0.25
+   ],
+   [
+    2,
+    -1.425,
+    0,
+    0.7,
+    0.25
+   ],
+   [
+    3,
+    -1.425,
+    0.5,
+    0.7,
+    0.25
+   ],
+   [
+    4,
+    1.425,
+    0.5,
+    0.7,
+    0.25
+   ],
+   [
+    5,
+    1.425,
+    0,
+    0.7,
+    0.25
+   ],
+   [
+    6,
+    1.425,
+    -0.5,
+    0.7,
+    0.25
+   ],
+   [
+    7,
+    0,
+    0,
+    1.65,
+    1.35
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "SW",
+   "4": "MODE",
+   "5": "RUN",
+   "6": "VFB",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 15 DCB"
+ },
+ "params": {
+  "vin_V": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "min": 1.6,
+   "max": 5.5
+  },
+  "quiescent_uA": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "sleep or non-switching",
+   "typ": 50
+  },
+  "current_limit_A": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "typical switch peak",
+   "typ": 0.45
+  },
+  "clock_kHz": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "maximum nominal for LT8302, otherwise PWM",
+   "typ": 2250
+  },
+  "reference_V": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "typ": 0.611
+  },
+  "high_side_mohm": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "100 mA, package, VIN 2.2 V",
+   "typ": 560
+  },
+  "low_side_mohm": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "100 mA, package, VIN 2.2 V",
+   "typ": 400
+  },
+  "output_limit_A": {
+   "src": "ds",
+   "loc": "p. 1",
+   "cond": "25 C typical unless rated range",
+   "max": 0.25
+  },
+  "active_uA": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "typ": 300
+  },
+  "burst_peak_A": {
+   "src": "ds",
+   "loc": "p. 8",
+   "cond": "25 C typical unless rated range",
+   "typ": 0.1
+  },
+  "theta_ja_K_W": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "typ": 64
+  },
+  "tj_max_C": {
+   "src": "ds",
+   "loc": "pp. 2-3",
+   "cond": "25 C typical unless rated range",
+   "max": 125
+  }
+ },
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "revision": "3549f",
+   "retrieved": "2026-12-21",
+   "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/3549f.pdf"
+  },
+  {
+   "id": "life",
+   "kind": "web",
+   "revision": "Manufacturer listing 2026-12-21",
+   "retrieved": "2026-12-21",
+   "url": "https://www.analog.com/en/products/ltc3549.html"
+  }
+ ],
+ "stock": [
+  {
+   "distributor": "other",
+   "part": "LTC3549EDCB#TRPBF",
+   "library": "none",
+   "url": "https://www.digikey.com/en/products/detail/analog-devices-inc/LTC3549EDCB-TRPBF/1621268",
+   "retrieved": "2026-12-21",
+   "count": 12317,
+   "note": "Indexed DigiKey snapshot, verify before purchase."
+  }
+ ],
+ "notes": "Production per manufacturer listing.",
+ "class": "controller",
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "equations.clock_setting",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "Not extracted or not applicable to this operating law. No release qualification."
+  }
+ ],
+ "curves": {
+  "efficiency_25_pct": {
+   "src": "ds",
+   "loc": "p. 4 Burst Mode 1.8 V center plot",
+   "method": "digitized",
+   "cond": "2.5 V input, 1.8 V output, L=4.7 uH",
+   "uncertainty": "Approximate visual reading, about 2 percentage points. No production bounds.",
+   "x": "current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1,
+     86
+    ],
+    [
+     10,
+     89.7
+    ],
+    [
+     100,
+     92.7
+    ]
+   ]
+  },
+  "efficiency_36_pct": {
+   "src": "ds",
+   "loc": "p. 4 Burst Mode 1.8 V center plot",
+   "method": "digitized",
+   "cond": "3.6 V input, 1.8 V output, L=4.7 uH",
+   "uncertainty": "Approximate visual reading, about 2 percentage points. No production bounds.",
+   "x": "current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1,
+     75
+    ],
+    [
+     10,
+     81.4
+    ],
+    [
+     100,
+     87.6
+    ]
+   ]
+  },
+  "efficiency_42_pct": {
+   "src": "ds",
+   "loc": "p. 4 Burst Mode 1.8 V center plot",
+   "method": "digitized",
+   "cond": "4.2 V input, 1.8 V output, L=4.7 uH",
+   "uncertainty": "Approximate visual reading, about 2 percentage points. No production bounds.",
+   "x": "current_mA",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1,
+     69
+    ],
+    [
+     10,
+     75.9
+    ],
+    [
+     100,
+     85.5
+    ]
+   ]
+  }
+ }
+}

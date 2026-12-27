@@ -61,6 +61,16 @@ def test_a_boundary_term_does_not_match_the_wrong_direction():
     assert next(r for r in OB.evaluate(WIDE, it, BRIEF)["terms"] if r["id"] == "C1")["matched"] == 0
 
 
+def test_unobserved_hard_requirement_cannot_appear_complete():
+    contract = {"terms": [dict(id="H", tier="hard", obs="overshoot.peak",
+                               where={"part":"U9"}, max="5 V", why="absolute maximum")]}
+    result = OB.evaluate(WIDE, contract, BRIEF)
+    assert not result["complete"] and result["unmatched_hard"] == ["H"]
+    assert "H" in result["incomplete_terms"] and "H" not in OB.common_terms([result])
+    assert OB.key(result)[0] == float("inf")
+    assert OB.key(result, OB.common_terms([result]))[0] == 0
+
+
 def test_a_hard_violation_outranks_any_cost():
     it = {"terms": [{"id": "H1", "tier": "hard", "obs": "loss.copper", "max": "50 mW", "why": "thermal budget"}]}
     a, b = OB.evaluate(WIDE, it, BRIEF), OB.evaluate(THIN, it, BRIEF)

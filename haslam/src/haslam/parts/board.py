@@ -27,6 +27,8 @@ when the record gives a typical value and a limit:
     I_f_max_A    if_avg_A                                             the same
     I_supply_A   supply_A, supply_max_A                               [typ/3, typ, max]; max is 3 typ where the sheet gives
                                                                       none or one over 10 typ (a driver's load current)
+    L_H, C_F     inductance_uH, capacitance_uF                       exact passive part numbers only
+    DCR_ohm      dcr_mohm with a stated typical value. DCR_max_ohm keeps a maximum separate
 
 lookup(text, best) answers for a board's text. A text that holds a full record's whole part number gets that record's facts. A
 text that holds only the start of part numbers (`LMR51430`, made at 500 kHz and at 1.1 MHz) gets, for every fact, the range over
@@ -38,6 +40,7 @@ from functools import lru_cache
 from math import sqrt
 from pathlib import Path
 import re
+import json
 
 from . import library
 
@@ -46,6 +49,8 @@ SWITCHING = ('controller','charger','mosfet','driver','load_switch')
 CLOCKS = ('clock_kHz','clock_range_kHz','clock_buck_kHz','clock_boost_kHz','clock_buck_boost_kHz')
 # fact -> (record names, factor, classes). A fact takes its first group of names that the record has, and all names of that group
 SPANS = (('f_sw_Hz',(CLOCKS,),1e3,SWITCHING),
+         ('L_H',(('inductance_uH',),),1e-6,('inductor',)),
+         ('C_F',(('capacitance_uF',),),1e-6,('capacitor',)),
          ('r_on_ohm',(('switch_mohm',),('switch_high_side_mohm',),('switch_low_side_mohm',),('rds_on_mohm','rds_on_10V_mohm')),1e-3,SWITCHING),
          ('c_sw_F',(('coss_pF',),),1e-12,SWITCHING),('cj_F',(('cj_pF',),),1e-12,('diode',)))
 RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_max_A','iout_max_A',('controller','charger'),('typ','max','min')),
@@ -97,6 +102,12 @@ def _sources(record):
         del out['I_sw_max_A']                           # its switches are other parts
     if kind in CONSUMERS and params.get('supply_A',{}).get('typ'):
         out['I_supply_A'] = [k for k in ('supply_A','supply_max_A') if k in params]
+    if kind == 'inductor':
+        winding = params.get('dcr_mohm', {})
+        if winding.get('typ', 0) > 0:
+            out['DCR_ohm'] = ['dcr_mohm']
+        if winding.get('max', 0) > 0:
+            out['DCR_max_ohm'] = ['dcr_mohm']
     return out
 
 
@@ -112,6 +123,11 @@ def facts(record):
                 curve = [q[1] for q in (record.get('curves',{}).get('cj_vs_vr') or {}).get('points',[]) if q[0]>=1]
                 v = _span([*[params[k] for k in keys],*[dict(typ=y) for y in curve]])
             out[name] = [_si(x,scale[name]) for x in v] if isinstance(v,list) else _si(v,scale[name])
+        elif name == 'DCR_max_ohm':
+            out[name] = _si(params['dcr_mohm']['max'], 1e-3)
+        elif name == 'DCR_ohm':
+            v = _span([params['dcr_mohm']])
+            out[name] = [_si(x,1e-3) for x in v] if isinstance(v,list) else _si(v,1e-3)
         elif name in order:
             out[name] = next(params[keys[0]][n] for n in order[name] if params[keys[0]].get(n,0)>0)
         else:
@@ -170,11 +186,33 @@ def _names():
     return sorted(at),at
 
 
+@lru_cache(maxsize=1)
+def _passive_names():
+    # Unlike controller families, a passive prefix says nothing about
+    # its value. Preserve punctuation and reject ambiguous identities.
+    paths = {}
+    for kind in ('inductor', 'capacitor'):
+        for path in (library.ROOT / kind).glob('*.json'):
+            key = path.stem.upper()
+            paths[key] = None if key in paths else path
+    return paths
+
+
+@lru_cache(maxsize=4096)
+def passive_path(text):
+    names = _passive_names()
+    matches = {names[w] for w in re.split(r'[\s:,;()]+', (text or '').upper()) if w in names}
+    return matches.pop() if len(matches) == 1 else None
+
+
 @lru_cache(maxsize=4096)
 def full(text):
     """(paths of the full records a text names, True when it holds the whole part number of one, the word that names them). The longest name in the text
     wins, the first of equally long ones; a text that only starts part numbers must cover FAMILY_MIN characters and not stop inside a number
     (TPS6213 does not name TPS62130)."""
+    passive = passive_path(text)
+    if passive:
+        return (passive,), True, plain(passive.stem)
     names,at = _names()
     words = [w for t in re.split(r'[\s:,;()]+',text or '') for w in map(plain,(t,*t.split('_'))) if w]
     words += [w[:-1]+'R' for w in words if len(w)>=8 and w[-1]=='T' and w not in at]      # TI: the small reel (T) of the same part (R)
@@ -196,9 +234,21 @@ def full(text):
     return (),False,''
 
 
+@lru_cache(maxsize=128)
+def _record(path):
+    return library.load(path)
+
+
+def capacitor(text):
+    """Exact capacitor record for bias curves, or None. Treat the result as read-only."""
+    path = passive_path(text)
+    if path and path.parent.name == 'capacitor':
+        return _record(path)
+
+
 @lru_cache(maxsize=512)
 def _read(path):
-    r = library.load(path)
+    r = _record(path)
     return r['mpn'],facts(r),sources(r)
 
 
@@ -210,7 +260,13 @@ def _join(values):
     return lo if lo==hi else [lo,typ.pop(),hi] if len(typ)==1 else [lo,hi]
 
 
-def lookup(text,best):
+@lru_cache(maxsize=1)
+def supplements():
+    """Sourced scalar estimates pending full library review. Never override a library fact."""
+    return json.loads(ROOT.with_name("converter_supplements.json").read_text())
+
+
+def lookup(text,best,*,supplement=None):
     """{fact: (value, source)} for a board's text; `best` is the entry of table() that names the text best, or None."""
     paths,exact,word = full(text)
     out = {}
@@ -236,6 +292,9 @@ def lookup(text,best):
                           ', '.join(f'{m} {x}' for m,x,_ in have)+'. '+have[0][2])
     for k,v in (best['data'] if best else {}).items():
         out.setdefault(k,(v,best['sources'][k]))
+    if supplement:
+        for key,value in supplement["data"].items():
+            out.setdefault(key,(value,supplement["source"]))
     if 'I_out_max_A' in out:
         out.pop('I_sw_max_A',None)                      # the output rating is the tighter, published answer
     return out

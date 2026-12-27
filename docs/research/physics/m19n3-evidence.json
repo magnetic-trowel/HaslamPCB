@@ -1,0 +1,393 @@
+{
+  "buck-host": {
+    "calls": null,
+    "passed": false,
+    "required": [
+      [
+        "loss.copper",
+        null
+      ],
+      [
+        "temp.junction",
+        null
+      ],
+      [
+        "unresolved_switch",
+        "U1@SW"
+      ]
+    ],
+    "observed": {
+      "loss.copper": 1,
+      "temp.junction": 1
+    },
+    "missing": [
+      "unresolved_switch/U1@SW"
+    ],
+    "loops": []
+  },
+  "C0000-host": {
+    "calls": {
+      "cell_rows": 1,
+      "couplings": 1,
+      "evaluate": 1,
+      "loss": 7
+    },
+    "passed": true,
+    "required": [
+      [
+        "hotloop",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "loss.copper",
+        null
+      ],
+      [
+        "loss.copper_ac",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "loss.loop",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "loss.loop_ac",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "loss.swnode",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "overshoot.peak",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "temp.junction",
+        null
+      ]
+    ],
+    "observed": {
+      "hotloop/cell:cell:buck:U1": 1,
+      "loss.copper": 1,
+      "loss.copper_ac/cell:cell:buck:U1": 1,
+      "loss.loop/cell:cell:buck:U1": 1,
+      "loss.loop_ac/cell:cell:buck:U1": 1,
+      "loss.swnode/cell:cell:buck:U1": 1,
+      "overshoot.peak/cell:cell:buck:U1": 1,
+      "temp.junction": 2
+    },
+    "missing": [],
+    "loops": [
+      {
+        "source": "cell:cell:buck:U1",
+        "nH": 2.9825
+      }
+    ]
+  },
+  "diode-host": {
+    "calls": {
+      "cell_rows": 1,
+      "couplings": 1,
+      "evaluate": 1,
+      "loss": 7
+    },
+    "passed": true,
+    "required": [
+      [
+        "hotloop",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.copper",
+        null
+      ],
+      [
+        "loss.copper_ac",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.loop",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.loop_ac",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.swnode",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "overshoot.peak",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "pickup.peak",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "temp.junction",
+        null
+      ]
+    ],
+    "observed": {
+      "hotloop/cell:cell:boost:U1": 1,
+      "loss.copper": 1,
+      "loss.copper_ac/cell:cell:boost:U1": 1,
+      "loss.loop/cell:cell:boost:U1": 1,
+      "loss.loop_ac/cell:cell:boost:U1": 1,
+      "loss.swnode/cell:cell:boost:U1": 1,
+      "overshoot.peak/cell:cell:boost:U1": 1,
+      "pickup.peak/cell:cell:boost:U1": 3,
+      "temp.junction": 8
+    },
+    "missing": [],
+    "loops": [
+      {
+        "source": "cell:cell:boost:U1",
+        "nH": 10.4658
+      }
+    ]
+  },
+  "four-host": {
+    "calls": {
+      "cell_rows": 1,
+      "couplings": 1,
+      "evaluate": 1,
+      "loss": 14
+    },
+    "passed": true,
+    "required": [
+      [
+        "hotloop",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "hotloop",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "loss.copper",
+        null
+      ],
+      [
+        "loss.copper_ac",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.copper_ac",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "loss.loop",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.loop",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "loss.loop_ac",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.loop_ac",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "loss.swnode",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.swnode",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "overshoot.peak",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "overshoot.peak",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "pickup.peak",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "pickup.peak",
+        "cell:cell:buck:U1"
+      ],
+      [
+        "temp.junction",
+        null
+      ]
+    ],
+    "observed": {
+      "hotloop/cell:cell:boost:U1": 1,
+      "hotloop/cell:cell:buck:U1": 1,
+      "loss.copper": 1,
+      "loss.copper_ac/cell:cell:boost:U1": 1,
+      "loss.copper_ac/cell:cell:buck:U1": 1,
+      "loss.loop/cell:cell:boost:U1": 1,
+      "loss.loop/cell:cell:buck:U1": 1,
+      "loss.loop_ac/cell:cell:boost:U1": 1,
+      "loss.loop_ac/cell:cell:buck:U1": 1,
+      "loss.swnode/cell:cell:boost:U1": 1,
+      "loss.swnode/cell:cell:buck:U1": 1,
+      "overshoot.peak/cell:cell:boost:U1": 1,
+      "overshoot.peak/cell:cell:buck:U1": 1,
+      "pickup.peak/cell:cell:boost:U1": 3,
+      "pickup.peak/cell:cell:buck:U1": 3,
+      "temp.junction": 7
+    },
+    "missing": [],
+    "loops": [
+      {
+        "source": "cell:cell:buck:U1",
+        "nH": 10.4974
+      },
+      {
+        "source": "cell:cell:boost:U1",
+        "nH": 10.3976
+      }
+    ]
+  },
+  "sync-host": {
+    "calls": {
+      "cell_rows": 1,
+      "couplings": 1,
+      "evaluate": 1,
+      "loss": 7
+    },
+    "passed": true,
+    "required": [
+      [
+        "hotloop",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.copper",
+        null
+      ],
+      [
+        "loss.copper_ac",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.loop",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.loop_ac",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "loss.swnode",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "overshoot.peak",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "pickup.peak",
+        "cell:cell:boost:U1"
+      ],
+      [
+        "temp.junction",
+        null
+      ]
+    ],
+    "observed": {
+      "hotloop/cell:cell:boost:U1": 1,
+      "loss.copper": 1,
+      "loss.copper_ac/cell:cell:boost:U1": 1,
+      "loss.loop/cell:cell:boost:U1": 1,
+      "loss.loop_ac/cell:cell:boost:U1": 1,
+      "loss.swnode/cell:cell:boost:U1": 1,
+      "overshoot.peak/cell:cell:boost:U1": 1,
+      "pickup.peak/cell:cell:boost:U1": 3,
+      "temp.junction": 7
+    },
+    "missing": [],
+    "loops": [
+      {
+        "source": "cell:cell:boost:U1",
+        "nH": 4.2301
+      }
+    ]
+  },
+  "wideband": {
+    "passed": true,
+    "order": 70,
+    "observed": {
+      "cell:cell:buck:U1": true,
+      "dc": true,
+      "electrostatic": true,
+      "reduction": true,
+      "skin": true,
+      "thermal": true
+    }
+  },
+  "search": {
+    "engine": "M18i",
+    "choices": 4,
+    "evidence": {
+      "intervals": {
+        "battery_W": [
+          0.001829217427763723,
+          0.001829217427763723
+        ],
+        "inverse_hours": [
+          0.005477760575825537,
+          0.005477760575825537
+        ],
+        "ripple_V": [
+          0.020885496893546227,
+          0.020885496893546227
+        ],
+        "loop_H": [
+          1.0721300466589386e-09,
+          1.0721300466589386e-09
+        ],
+        "droop_V": [
+          0.0004055063513912364,
+          0.0004055063513912364
+        ],
+        "peak_A": [
+          0.5452093040270185,
+          0.5452093040270185
+        ]
+      },
+      "observations": [
+        {
+          "digest": "42be6716757e77f22c74f7ede4b98e802b4090a5742f3b0b1f1f11fc7cfaa9e9",
+          "controller": "TPS628437DRLR",
+          "coil": "LPS3015-102MRC",
+          "efficiency_points": 4,
+          "charges": 36,
+          "loads": [
+            [
+              5.0,
+              0.8
+            ],
+            [
+              25.0,
+              0.15
+            ],
+            [
+              50.0,
+              0.05
+            ]
+          ],
+          "battery_h": 182.55635421767096,
+          "efficiency": 0.9010523266249023,
+          "copper_W": 3.255016486438173e-05,
+          "ports": 4
+        }
+      ]
+    }
+  }
+}

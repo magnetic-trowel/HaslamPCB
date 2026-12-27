@@ -47,6 +47,24 @@ def no_core(intent):
     return {ref for ref, d in (facts_of(intent).get("parts") or {}).items() if isinstance(d, dict) and d.get("core") is False}
 
 
+def resolved_legs(brief, intent):
+    """One excitation per bridge output. Preserve the original ID for leg one."""
+    rows = []
+    facts = dict((intent or {}).get("cells") or {})
+    for st in brief.get("structures", ()):
+        bridge = st.get("bridge") or {}
+        nets = bridge.get("sw_nets") or []
+        if (st.get("bridge_leg") or st.get("kind")!="commutation_cell" or bridge.get("type")!="integrated" or len(nets)<2):
+            rows.append(st)
+            continue
+        for i,net in enumerate(dict.fromkeys([st["sw"],*sorted(nets)])):
+            sid = st["id"] + (f":leg{i+1}" if i else "")
+            rows.append(dict(st,id=sid,sw=net,bridge_leg=i+1))
+            if i and st["id"] in facts:
+                facts[sid] = {**facts[st["id"]],**facts.get(sid,{})}
+    return dict(brief,structures=rows),dict(intent or {},cells=facts)
+
+
 def add_all(bd, brief, nl=None, intent=None):
     """Add every source to bd.circuit; returns the list of Source objects. `intent`: the operating facts; a part
     whose facts say core: false (a passive switch, a level shifter) gets no core source."""
@@ -57,7 +75,9 @@ def add_all(bd, brief, nl=None, intent=None):
         bd.assumptions.append(f"core:{ref}: no core source (facts parts.{ref}.core: false)")
     for s in brief.get("structures") or []:
         if s.get("kind") == "commutation_cell":
-            src = _cell(bd, s, uuid)
+            sync = _sync_evidence(s, brief["parts"], intent)
+            src = _cell(bd, s, uuid, brief["parts"].get(s.get("controller"),{}).get("value"),
+                        **({"sync": sync} if sync else {}))
             if src is not None:
                 out.append(src)
     for ref, nodes in bd.ic_nodes.items():
@@ -196,7 +216,111 @@ def _offboard_loads(bd, net, drv):
 _nearest_ground = nearest_ground
 
 
-def _cell(bd, s, uuid):
+def _sync_evidence(s, parts, intent):
+    """A discrete companion's own R_on, never the gate driver's resistance."""
+    from .beliefs import intent_value, lookup
+    sw = s.get("switches")
+    if s.get("integrated_switches") is not False or not isinstance(sw, dict) or sw.get("rectifier"):
+        return None
+    key = sw.get("low" if s.get("class") in HIGH_SIDE else "high")
+    if not isinstance(key, str) or key == s.get("controller") or key not in parts:
+        return None
+    part = parts[key]
+    ref = part["ref"]
+    value = intent_value(intent, "parts", ref, "R_on_ohm")
+    if value:
+        if value[1] <= 0:
+            raise ValueError(f"parts.{ref}.R_on_ohm must be positive")
+        return value[0], f"parts.{ref}.R_on_ohm nominal"
+    table = lookup(" ".join(str(part.get(k) or "") for k in ("value", "lib_id")))
+    if "r_on_ohm" in table:
+        return table["r_on_ohm"][0], f"{ref} part table nominal"
+    return None
+
+
+def _fet_pair(bd, s, uuid, loop_pins, meta, sync):
+    """AC commutation, one driven channel and one conducting return channel.
+
+    Require the topology and both sets of loop terminals to agree. Never
+    infer a channel from the coexistence of FETs on a switch net alone.
+    """
+    switches = s.get("switches")
+    if (s.get("integrated_switches") is not False or s.get("class") not in ("buck", "boost", "half_bridge")
+            or s.get("topology") == "floating_buck" or not isinstance(switches, dict)
+            or switches.get("rectifier")):
+        return None
+    ids = [switches.get(k) for k in ("high", "low")]
+    if not all(isinstance(i, str) and i in uuid and i != s.get("controller") for i in ids):
+        return None
+    qh, ql = (uuid[i] for i in ids)
+    sw, bus, gnd = meta["sw"], meta["bus"], meta["gnd"]
+    if qh == ql or not all((sw, bus, gnd)) or len({sw, bus, gnd}) != 3:
+        return None
+    c = bd.circuit
+    ends = {}
+    for ref in (qh, ql):
+        if bd.part_kind.get(ref, ("",))[0] != "transistor":
+            return None
+        groups = {}
+        for n in loop_pins.get(ref, ()):
+            t = f"{ref}.{n}"
+            net = bd.net_of.get(t)
+            if not net or re.fullmatch(r"G(?:ATE)?\d*", getattr(bd, "pin_fn", {}).get(t) or "", re.I):
+                return None
+            groups.setdefault(net, set()).add(t)
+        if sw not in groups or len(groups) != 2:
+            return None
+        ends[ref] = {net: sorted(pins) for net, pins in groups.items()}
+    if bus not in ends[qh]:
+        return None
+    ret, = ends[ql].keys() - {sw}
+    if ret == bus:
+        return None
+    if ret != gnd:
+        # The circuit already contains the physical sense resistor. Land
+        # on the source side so the shunt is neither bypassed nor repeated.
+        shunt = s.get("shunt") or switches.get("shunt")
+        if not any(e.kind == "R" and {e.a, e.b} == {ret, gnd}
+                   and (not shunt or e.name == uuid.get(shunt)) for e in c.elems):
+            return None
+    high = s["class"] in HIGH_SIDE
+    driven, partner = (qh, ql) if high else (ql, qh)
+    a, b = (bus, sw) if high else (sw, ret)
+    u, v = (sw, ret) if high else (bus, sw)
+    left, right = ends[partner][u], ends[partner][v]
+    r, why = sync or (.05, "class prior")
+    # Two-pad branches remain visible to lump_into (local copper solves).
+    # Scale each parallel branch so extra pins do not lower package R or L.
+    count = len(left) * len(right)
+    existing = {e.name for e in c.elems}
+    for pa in left:
+        for pb in right:
+            name = f"{partner}:sync:{pa}:{pb}"
+            if name not in existing:
+                c.z(name, u, v, _rl(count*r, count*PKG_L), pa, pb, "sync_on")
+
+    def terminal(net):
+        pins = ends[driven][net]
+        if len(pins) == 1:
+            return net, pins[0]
+        # Drive all parallel package pins through one internal terminal.
+        # The ideal-copper solve splits equally; lump_all retains each lead.
+        node = f"{driven}:channel:{net}"
+        for t in pins:
+            name = f"{t}:channel"
+            if name not in existing:
+                c.z(name, net, node, _rl(PKG_R, PKG_L), t, None, "pkg")
+        return node, None
+
+    an, pa = terminal(a)
+    bn, pb = terminal(b)
+    bd.assumptions.append(f"{s['id']}: AC commutation through {partner}, {r:g} ohm ({why}), "
+                          f"{PKG_L*1e9:g} nH package prior; symmetric parallel pins. "
+                          "Assumes synchronous conduction, excludes dead time and gate dynamics.")
+    return c.src(f"cell:{s['id']}", an, bn, pa=pa, pb=pb, ref=driven, **meta)
+
+
+def _cell(bd, s, uuid, controller_value=None, *, sync=None):
     c = bd.circuit
     if "common_source_inductance" in (s.get("unmodelled") or []):
         bd.assumptions.append(f"{s['id']}: the FETs' common-source inductance (the gate-drive loop sharing each FET's "
@@ -209,6 +333,20 @@ def _cell(bd, s, uuid):
     meta = dict(kind="cell", cell=s["id"], I=I, V=V, t_sw=t_sw, didt=I / t_sw, f_e=1 / (math.pi * t_sw),
                 f_sw=need(ex, "f_sw_Hz", s["id"]), cls=s.get("class"), sw=sw, bus=bus, gnd=gnd)
     ctrl = uuid.get(s.get("controller"))
+    if ctrl and s.get("integrated_inductor") and not sw and s.get("class")=="buck":
+        # A sealed buck exposes its input bypass port, not an internal switch pad.
+        nodes = bd.ic_nodes.get(ctrl,{})
+        def port(net,node):
+            if node is not None:
+                return node,None
+            return net,next((q for q in sorted(bd.pads_of.get(net,[]))
+                             if q.rsplit(".",1)[0]==ctrl),None)
+        a,pa = port(bus,nodes.get(bus))
+        b,pb = port(gnd,nodes.get("g"))
+        if (pa or a!=bus) and (pb or b!=gnd):
+            bd.assumptions.append(f"{s['id']}: integrated magnetics, input-port response only. "
+                                  "Internal loop, switch peak and winding are unobserved.")
+            return c.src(f"cell:{s['id']}",a,b,pa=pa,pb=pb,external_port=True,**meta)
     # an integrated switch: the controller's SW pin(s) on the switch node. Not when the brief says the switches are
     # discrete (a half-bridge gate driver's HS pin sits on the switch node but carries no commutated current: taking
     # it for the switch drove the cell into the driver's supply pins, an island that never closes)
@@ -229,7 +367,8 @@ def _cell(bd, s, uuid):
                         return None
                 src = c.src(f"cell:{s['id']}", a, sw, pa=pa, pb=swp[0], **meta)
             else:
-                src = c.src(f"cell:{s['id']}", sw, nodes["g"], pa=swp[0], **meta)
+                ret = getattr(bd, "switch_returns", {}).get((ctrl, sw))
+                src = c.src(f"cell:{s['id']}", sw, ret[1] if ret else nodes["g"], pa=swp[0], **meta)
             loop_refs = {uuid.get(u) for u, _ in s.get("loop") or []}
             rect = [r for r in loop_refs if r and r != ctrl and bd.part_kind.get(r, ("",))[0] in ("diode", "transistor")]
             if not rect:
@@ -239,7 +378,12 @@ def _cell(bd, s, uuid):
                 # it (a net end without a pad would carry the cell's current into the net from nowhere)
                 op_ = next((t for t in bd.pads_of.get(bus, []) if t.rsplit(".", 1)[0] == ctrl), None) \
                     if other == bus else None
-                c.z(f"{ctrl}:sync", sw if high else other, other if high else sw, _rl(0.05, PKG_L),
+                from .beliefs import lookup
+                table = lookup(controller_value or "")
+                r = table.get("r_sync_ohm",(.05,))[0]
+                if s.get("bridge_leg") and "r_path_ohm" in table:
+                    r = table["r_path_ohm"][0]/2
+                c.z(f"{ctrl}:sync" + (f":{s['bridge_leg']}" if s.get("bridge_leg") else ""), sw if high else other, other if high else sw, _rl(r, PKG_L),
                     swp[0] if high else op_, op_ if high else swp[0], "sync_on")
                 bd.assumptions.append(f"{s['id']}: no rectifier part in the loop; a synchronous switch inside {ctrl} conducts")
             return src
@@ -250,8 +394,23 @@ def _cell(bd, s, uuid):
         ref = uuid.get(u)
         if ref:
             loop_pins.setdefault(ref, []).extend(pins if isinstance(pins, list) else [pins])
+    src = _fet_pair(bd, s, uuid, loop_pins, meta, sync)
+    if src:
+        return src
+    switches = s.get("switches")
+    driven = None
+    if (s.get("integrated_switches") is False and isinstance(switches, dict)
+            and s.get("class") in ("buck", "boost", "half_bridge")
+            and s.get("topology") != "floating_buck"):
+        key = switches.get("high" if high else "low")
+        if isinstance(key, str) and bd.part_kind.get(uuid.get(key), ("",))[0] == "transistor":
+            driven = uuid[key]
+            if switches.get("low" if high else "high") and not switches.get("rectifier"):
+                bd.assumptions.append(f"{s['id']}: complementary switch path unresolved; no AC channel added")
     for u, _ in s.get("loop") or []:
         ref = uuid.get(u)
+        if driven and ref != driven:
+            continue
         if ref and bd.part_kind.get(ref, ("",))[0] == "transistor":
             pa = next((t for t in bd.pads_of.get(sw, []) if t.startswith(ref + ".")), None)
             pb = next((t for t in bd.pads_of.get(far, []) if t.startswith(ref + ".")), None)

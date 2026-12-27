@@ -9,8 +9,8 @@ A module file (schema "haslam.module/1", JSON) is drawn in the anchor footprint'
 - anchor: {"pins": {pad number: role}}: roles name the anchor's nets; a role's board net is the net of that pad.
 - nets (optional): {role: net name} for roles no anchor pad carries; used when the board has a net of that name.
 - slots: [{"pads": [{"net": role, "x": mm, "y": mm}, ...]}]: one part each. The board part filling a slot has exactly
-  those roles' nets on its pads; its pose is fitted so each of its pads lands on its role's point (rotation searched in
-  1 degree steps, position by least squares), and the best fit within fit_tol wins.
+  those roles' nets on its pads; its pose is fitted so each of its pads lands on its role's point (rotation and
+  translation by least squares), and the best fit within fit_tol wins.
 - copper: [{"layer": "F.Cu", "net": role, "outline": [[x, y], ...]}]: written as zones (solid pad connection,
   priority `priority`), filled by KiCad like any zone; an item may carry its own "name", "priority" and "holes"
   ([[x, y], ...] each: the zone's own holes, e.g. around another net's via).
@@ -57,22 +57,29 @@ def load(path):
 def _fit(fp, targets):
     """Pose (x, y, rot) of footprint `fp` putting each pad on targets[pad number] (board mm); (pose, rms mm)."""
     pads = [p for p in fp.pads if p.number in targets]
+    return _fit_lands(fp,pads,[targets[p.number] for p in pads])
+
+
+def _fit_lands(fp,pads,dst):
     if not pads:
         return None, math.inf
-    best = (None, math.inf)
-    tx = sum(targets[p.number][0] for p in pads) / len(pads)
-    ty = sum(targets[p.number][1] for p in pads) / len(pads)
-    for deg in range(360):
-        # with the footprint at (0, 0, deg) its pads sit at to_board(local); shift so the centroids meet
-        pts = [T.to_board(p.lx, p.ly, 0.0, 0.0, float(deg), fp.side) for p in pads]
-        cx = sum(u for u, _ in pts) / len(pts)
-        cy = sum(v for _, v in pts) / len(pts)
-        x, y = tx - cx, ty - cy
-        err = math.sqrt(sum((u + x - targets[p.number][0]) ** 2 + (v + y - targets[p.number][1]) ** 2
-                            for (u, v), p in zip(pts, pads)) / len(pads))
-        if err < best[1] - 1e-9:
-            best = ((x, y, float(deg)), err)
-    return best
+    # Least-squares rigid registration, with KiCad's clockwise rotation.
+    # The dot and cross products of centered points recover arbitrary angles.
+    pts = [T.to_board(p.lx, p.ly, 0., 0., 0., fp.side) for p in pads]
+    def center(points):
+        return tuple(sum(axis)/len(points) for axis in zip(*points))
+    cx, cy = center(pts)
+    tx, ty = center(dst)
+    dot = cross = 0.
+    for (u,v),(x,y) in zip(pts,dst):
+        dot += (u-cx)*(x-tx)+(v-cy)*(y-ty)
+        cross += (v-cy)*(x-tx)-(u-cx)*(y-ty)
+    deg = math.degrees(math.atan2(cross,dot)) % 360
+    dx, dy = T.rotate(cx, cy, deg)
+    x, y = tx-dx, ty-dy
+    err = math.sqrt(sum(math.dist(T.to_board(p.lx,p.ly,x,y,deg,fp.side),q)**2
+                        for p,q in zip(pads,dst)) / len(pads))
+    return (x, y, deg), err
 
 
 _FITS = {}      # id(module) -> (module, {(slot, part uuid, anchor side, part side): fit at the origin}); the module is
@@ -131,15 +138,22 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
                    tuple(role_net.get(sp["net"]) for sp in s["pads"]))
             ent = _FITS.setdefault(id(module), (module, {}))[1]
             if key not in ent:
-                targets, taken = {}, set()
+                # Contact identity is physical. Several distinct holes can
+                # carry one pin number on a multi-pitch footprint.
+                pads, targets, taken = [], [], set()
                 for sp in s["pads"]:
                     n = role_net[sp["net"]]
-                    for p in f.pads:
-                        if p.net == n and p.number not in taken:
-                            targets[p.number] = T.to_board(sp["x"], sp["y"], 0.0, 0.0, 0.0, side)
-                            taken.add(p.number)
-                            break
-                ent[key] = _fit(f, targets)
+                    available = [(j,p) for j,p in enumerate(f.pads) if p.net==n and j not in taken]
+                    def rank(item):
+                        j,p = item
+                        local = sp.get("land")
+                        return (p.number!=sp.get("number"),
+                                math.dist((p.lx,p.ly),local[:2]) if local else 0.,j)
+                    j,p = min(available,key=rank)
+                    pads.append(p)
+                    targets.append(T.to_board(sp["x"], sp["y"], 0., 0., 0., side))
+                    taken.add(j)
+                ent[key] = _fit_lands(f,pads,targets)
             p0, err = ent[key]
             pose = None
             if p0 is not None:
@@ -189,14 +203,10 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             continue
         x0, y0, r0, s0 = moves[f.uuid]
         for p in f.pads:
-            w, h = p.size
-            c = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
-            pts = []
-            for u, v in c:
-                u, v = T.rotate(u, v, p.lrot or 0.0)
-                pts.append(T.to_board(p.lx + u, p.ly + v, x0, y0, r0, s0))
-            held_pads.append((p.net, Polygon(pts)))
+            from haslam.place.legalize import pad_shape
+            held_pads.append((p.net, T.place_geom(pad_shape(p), x0, y0, r0, s0)))
     tracks = []
+    clipped_tracks = 0
     # the lanes of the stage's internal nets (haslam.stage.escape: both ends on held members, e.g. a bootstrap
     # capacitor's) are its own links: the synthesis kept its copper clear of them and judged the stage joined, so
     # they are held with it (an internal lane left to the router stayed open on the board). Lane tracks name their
@@ -213,6 +223,7 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         if inside is not None:
             from shapely.geometry import LineString
             if not inside.contains(LineString([a_, b_]).buffer(t["width"] / 2)):
+                clipped_tracks += 1
                 continue            # off the board (less its edge clearance)
         tracks.append(dict(net=n, layer=flip(t["layer"]), width=t["width"], a=list(a_), b=list(b_)))
     vias, dropped = [], 0
@@ -225,17 +236,20 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         if n is None:
             continue
         x, y = B(v["x"], v["y"])
-        disk = Point(x, y).buffer(v.get("size", 0.6) / 2 + via_clearance)
+        center = Point(x, y)
+        radius = v.get("size", 0.6) / 2 + via_clearance
         if inside is not None and not inside.contains(Point(x, y).buffer(v.get("size", 0.6) / 2)):
             dropped += 1        # off the board (less its edge clearance)
             continue
         on_track = any(t["net"] == n and min(math.dist(t["a"], (x, y)), math.dist(t["b"], (x, y))) <= v.get("size", 0.6) / 2
                        for t in tracks)
         if vias_on_copper and not on_track and \
-                not any(z["net"] == n and Polygon(z["outline"]).contains(Point(x, y)) for z in zones):
+                not any(z["net"] == n and Polygon(z["outline"], z.get("holes", [])).contains(Point(x, y)) for z in zones):
             dropped += 1        # off the module's own copper: the reference board's plane stitching, not the module's
             continue
-        if any(net != n and poly.intersects(disk) for net, poly in held_pads):
+        # Exact radial distance, including between polygonal buffer vertices.
+        # Equality satisfies the clearance. Ignore sub-nanometre transform noise.
+        if any(net != n and poly.distance(center) < radius - 1e-10 for net, poly in held_pads):
             dropped += 1
             continue
         vias.append(dict(net=n, x=x, y=y, size=v.get("size", 0.6), drill=v.get("drill", 0.3)))
@@ -264,6 +278,21 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             cut.append(box(min(xs), min(ys), max(xs), max(ys)).buffer(keepout_margin + 0.5, join_style=2))
     cut = unary_union(cut) if cut else None
     keepouts = []
+    if module.get("reserve_routes"):
+        # Cover exposed traces and via annuli as well as pours. Placers
+        # otherwise fit unrelated parts into voids in a held power cell.
+        from shapely.geometry import LineString
+        for layer in ("F.Cu","B.Cu"):
+            metal = [LineString([t["a"],t["b"]]).buffer(t["width"]/2 + via_clearance,quad_segs=4)
+                     for t in tracks if t["layer"]==layer]
+            metal.extend(Point(v["x"],v["y"]).buffer(v["size"]/2 + via_clearance,quad_segs=4)
+                         for v in vias)
+            g = unary_union(metal)
+            if cut is not None:
+                g = g.difference(cut)
+            for piece in _simple(g):
+                if piece.area > 0.01:
+                    keepouts.append(dict(layer=layer,outline=[list(c) for c in piece.exterior.coords][:-1]))
     for z in zones:
         g = Polygon(z["outline"]).buffer(0)
         if cut is not None:
@@ -271,7 +300,7 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         for piece in _simple(g):
             if piece.area > 0.2:
                 keepouts.append(dict(layer=z["layer"], outline=[list(c) for c in piece.exterior.coords][:-1]))
-    return dict(moves=moves, refs=refs, zones=zones, vias=vias, vias_dropped=dropped, keepouts=keepouts,
+    return dict(moves=moves, refs=refs, zones=zones, vias=vias, vias_dropped=dropped, clipped_tracks=clipped_tracks, keepouts=keepouts,
                 tracks=tracks, slots=out_slots, unmatched=unmatched)
 
 

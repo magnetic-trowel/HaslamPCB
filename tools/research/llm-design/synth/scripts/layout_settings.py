@@ -57,7 +57,7 @@ def runs(outdir):
     work = Path(outdir) / "work"
     found = []
     for tar in sorted(work.rglob("fr-telemetry.tar")):
-        where = str(tar.parent.relative_to(work))
+        where = tar.parent.relative_to(work).as_posix()
         with tarfile.open(tar) as t:
             for m in t.getmembers():
                 if not m.name.endswith(".result.json.gz"):
@@ -107,7 +107,7 @@ def summary(outdir, keys=WATCH):
         except ValueError:
             continue
         for ph in d.get("phases") or []:
-            phases.append(dict(where=str(s.parent.relative_to(outdir / "work")), k=ph.get("k"),
+            phases.append(dict(where=s.parent.relative_to(outdir / "work").as_posix(), k=ph.get("k"),
                                attempts=ph.get("attempts"), command=ph.get("command")))
     rep["phases"] = phases
     return rep

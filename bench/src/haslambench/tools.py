@@ -441,6 +441,9 @@ def run_ops(op, *args, timeout=600):
     return res
 
 
+TRACK_CHECK = "all-track-errors/1"
+
+
 def run_drc(board, out_json, timeout=None, stall=None):
     """kicad-cli DRC with zone refill; returns the parsed JSON report.
 
@@ -452,7 +455,8 @@ def run_drc(board, out_json, timeout=None, stall=None):
     stall = float(os.environ.get("HASLAM_DRC_STALL", 600)) if stall is None else stall
     board = Path(board)
     # absolute paths, so wrapped (containerised) kicad-cli does not depend on the cwd
-    cmd = [*kicad_cli(), "pcb", "drc", "--format", "json", "--refill-zones", "--severity-all",
+    Path(out_json).unlink(missing_ok=True)
+    cmd = [*kicad_cli(), "pcb", "drc", "--all-track-errors", "--format", "json", "--refill-zones", "--severity-all",
            "--units", "mm", "-o", str(Path(out_json).resolve()), str(board.resolve())]
     for retry in (True, False):
         try:
@@ -467,7 +471,9 @@ def run_drc(board, out_json, timeout=None, stall=None):
     if not Path(out_json).exists():
         raise ToolError(f"DRC failed (rc={r.returncode}): {(r.stdout + r.stderr)[-800:]}")
     with open(out_json) as f:
-        return json.load(f)
+        report = json.load(f)
+    report["track_check"] = TRACK_CHECK
+    return report
 
 
 # "Pad 1 of U1 on F.Cu", "Footprint U1"; "Footprint text of U1 (${REV})" names U1, not a part called "text"

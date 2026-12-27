@@ -154,6 +154,32 @@ def test_gate_ddmin_when_nothing_is_attributable(tmp_path):
     assert "starved_thermal" not in J.items(g["text"])["B"][1] and "(width 0.6)" not in g["text"]
 
 
+@ pytest.mark.parametrize("interrupt", [False, True])
+def test_gate_splits_repeated_rejections_and_keeps_verified_prefix(tmp_path, interrupt):
+    from haslam.route import drc
+    src = tmp_path / "board.kicad_pcb"
+    before = _board()
+    src.write_text(before)
+    after = _board(*(_seg(n, n, (0, i), (5, i)) for i, n in enumerate("ABCD")))
+    jr = J.Journal(before)
+    jr.add(J.diff_entries("power", before, after))
+
+    def rules(text, k):
+        ids = set(J.items(text))
+        if interrupt and ids == set("ABC"):
+            raise drc.DrcError("probe stopped")
+        return [("starved_thermal", [("PAD", 80, 80)])] if "D" in ids else []
+    run, calls = _fake_drc(rules)
+    g = J.gate(src, src, jr, tmp_path / "g", drc_run=run)
+    assert sum(c["uuids"] == set("ABCD") for c in calls) == 1
+    assert set(J.items(g["text"])) == set("AB" if interrupt else "ABC")
+    assert g["drc_out"]["errors"] == 0
+    if interrupt:
+        assert "probe stopped" in g["gate_error"]
+    else:
+        assert g["duplicate_rejections"] == 3
+
+
 def test_gate_noise_run_keeps_a_board_whose_only_difference_is_noise(tmp_path):
     jr, (t0, *_rest) = _chain()
     src = tmp_path / "in" / "board.kicad_pcb"
