@@ -2183,17 +2183,27 @@ def _rails_behind(nl: Netlist, roles: Roles):
     """The net on the far side of a rail's fuse or current-sense shunt is a rail too, whatever its name says ('PACK'
     between a battery's fuse and its terminal): it carries the rail's current at the rail's voltage. A fuse in a data
     line joins no rail; a phase shunt's or a ground shunt's far side is a switch node or ground. A "shunt" into
-    nothing but resistors, capacitors and an amplifier's inputs carries no current: a damping resistor, or a misread
+    nothing but larger resistors, capacitors and an amplifier's inputs carries no current: a damping resistor, or a misread
     value ('3.3m' for 3.3 Mohm)."""
-    def drawn(net, but):
-        return any(roles.parts[p.ref].kind not in ('resistor', 'capacitor', 'test_point', 'mounting_hole') and
-                   not (roles.parts[p.ref].subtype in ('opamp', 'comparator') and roles.sem(p) in ('signal', 'analog'))
-                   for p in nl.nets[net].pins if p.ref != but)
+    def low_ohm(ref):
+        ohm = V.resistance(nl.parts[ref].value) if roles.parts[ref].kind == 'resistor' else None
+        return ohm is not None and ohm <= 1.0
+
+    def drawn(net, but, up):
+        for p in nl.nets[net].pins:
+            pr = roles.parts[p.ref]
+            if p.ref == but or pr.kind in ('capacitor', 'test_point', 'mounting_hole') or nl.parts[p.ref].dnp:
+                continue
+            if pr.kind == 'resistor':
+                if low_ohm(p.ref) and nl.two_nets(nl.parts[p.ref]) and nl.other_net(nl.parts[p.ref], net) != up:
+                    return True                  # a second shunt in series takes the current on
+            elif not (pr.subtype in ('opamp', 'comparator') and roles.sem(p) in ('signal', 'analog')):
+                return True
+        return False
     links = []
     for ref, part in nl.parts.items():
         pr, t = roles.parts[ref], nl.two_nets(part)
-        ohm = V.resistance(part.value) if pr.kind == 'resistor' else None
-        if t and not part.dnp and (pr.kind == 'fuse' or pr.subtype == 'shunt' and ohm is not None and ohm <= 1.0):
+        if t and not part.dnp and (pr.kind == 'fuse' or pr.subtype == 'shunt' and low_ohm(ref)):
             links.append((ref, pr.subtype if pr.kind == 'resistor' else pr.kind, *t))
     grew = True
     while grew:
@@ -2203,7 +2213,7 @@ def _rails_behind(nl: Netlist, roles: Roles):
                 if up not in roles.rails or net in roles.rails or net in roles.grounds or net in roles.switch_nodes or \
                         nl.nets[net].nn.unconnected or roles.rails[up].confidence < 0.5:
                     continue
-                if what == 'shunt' and not drawn(net, ref):
+                if what == 'shunt' and not drawn(net, ref, up):
                     continue
                 conf = min(roles.rails[up].confidence, roles.parts[ref].kind_confidence)
                 nr = NetRole(net, 'rail', None, conf, [ev('topology', f"'{nl.nets[up].short}' through {what} {ref}", STRONG)])

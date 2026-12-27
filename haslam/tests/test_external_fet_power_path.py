@@ -147,6 +147,12 @@ def test_a_damping_resistor_makes_no_rail():
     assert build(board(parts), facts=False)["nets"]["DAMP"]["role"] != "rail"
 
 
+def test_two_shunts_in_series_have_a_rail_between_them():
+    parts = _parts() + [R('R5', '0R15', 'VPV', 'ISNS'), R('R6', '0R33', 'ISNS', 'IO'), R('R7', '4R7', 'ISNS', 'SENSE'),
+                        IC('U8', 'SN74LVC1G08', 'Package_SO:SOIC-8', [('5', 'VCC', 'IO', 'power_in'), ('3', 'GND', 'GND', 'power_in')])]
+    assert build(board(parts), facts=False)["nets"]["ISNS"]["role"] == "rail"
+
+
 def test_a_shunt_into_a_chips_current_limit_pin_is_a_rail():
     parts = _parts() + [R('R5', '30m', 'VPV', 'CHG_IN'),
                         IC('U8', 'TX4138', 'Package_SO:SOIC-8', [('2', 'ILIM', 'CHG_IN', 'input'), ('4', 'GND', 'GND', 'power_in')])]
