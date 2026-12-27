@@ -29,18 +29,17 @@ def _series(tmp_path, ref, value, lib):
 
 @pytest.mark.parametrize("ref, value, lib, kind", PARTS)
 def test_the_series_part_carries_the_rails_current_once(tmp_path, ref, value, lib, kind):
-    """The solve's injections leave the part's pads out; the current the part then carries, put on its pads
-    (element_terminals), is what the net-by-net injections say: Kirchhoff's current law at both pads."""
+    """The injections leave the part's pads out; the current the part then carries, put on its pads (element_terminals),
+    balances each net: Kirchhoff's current law at both pads."""
     _, b, intent = _series(tmp_path, ref, value, lib)
     bd, pl, cv = DC._nominal_plan(b, intent, None)
     assert [e.kind for e in bd.circuit.elems if e.name == ref] == [kind] and pl.feeds["OUT"]["conducts"]
     lost = []
-    solve, by_net = DC.injections(pl, cv, lost, solve=True), DC.injections(pl, cv)
+    solve = DC.injections(pl, cv, lost)
     assert not lost and not DC.imbalance(pl, solve)
     assert solve == pytest.approx({"J1.1": 0.8, "J1.2": -0.8, "J2.1": -0.8, "J2.2": 0.8})
-    assert by_net == pytest.approx({**solve, f"{ref}.1": -0.8, f"{ref}.2": 0.8})
     with_part, _ = DC.element_terminals(pl.pads, bd.circuit.elems, solve)
-    assert with_part == pytest.approx(by_net, abs=1e-9)
+    assert with_part == pytest.approx({**solve, f"{ref}.1": -0.8, f"{ref}.2": 0.8}, abs=1e-9)
 
 
 def test_a_series_part_whose_input_has_no_feed_still_carries_the_current(tmp_path):
@@ -50,9 +49,9 @@ def test_a_series_part_whose_input_has_no_feed_still_carries_the_current(tmp_pat
     bd, pl, cv = DC._nominal_plan(b, intent, None)
     pl.feeds.pop("VIN", None)
     pl.feeds["OUT"].update(flow_external=True, gnd=["J1.2"])
-    solve, by_net = DC.injections(pl, cv, solve=True), DC.injections(pl, cv)
+    solve = DC.injections(pl, cv)
     assert solve == pytest.approx({"L1.1": 0.8, "J1.2": -0.8, "J2.1": -0.8, "J2.2": 0.8})
-    assert DC.element_terminals(pl.pads, bd.circuit.elems, solve)[0] == pytest.approx(dict(by_net, **{"L1.1": 0.0}), abs=1e-9)
+    assert DC.element_terminals(pl.pads, bd.circuit.elems, solve)[0] == pytest.approx({"J1.2": -0.8, "J2.1": -0.8, "J2.2": 0.8, "L1.1": 0.0, "L1.2": 0.8}, abs=1e-9)
 
 
 @pytest.mark.parametrize("ref, value, lib, kind", PARTS)
@@ -74,7 +73,7 @@ def test_an_assumed_rating_never_cuts_a_stated_load(tmp_path):
     intent["parts"]["J2"]["I_A"] = 1.5
     _, pl, cv = DC._nominal_plan(b, intent, None)
     assert pl.feeds["OUT"]["rating"] == 1.0 and pl.feeds["OUT"]["rating_assumed"]
-    assert DC.load_currents(pl, cv) == [1.5] and DC.injections(pl, cv, solve=True)["J1.1"] == pytest.approx(1.5)
+    assert DC.load_currents(pl, cv) == [1.5] and DC.injections(pl, cv)["J1.1"] == pytest.approx(1.5)
     assert any("1.5 A" in n and "L1 was assumed to deliver at most 1 A" in n and "nothing about it is on the board" in n for n in pl.notes)
 
 
@@ -138,7 +137,7 @@ def test_a_loads_heat_is_booked_at_the_voltage_the_series_part_leaves_it(tmp_pat
     intent["parts"] = {"J2": {"I_A": 0.002}}
     bd, pl, cv = DC._nominal_plan(b, intent, None)
     pl.loads[0]["ref"] = "U9"                       # a consumer on the board, no connector
-    w = H.part_heat(bd, pl, cv, {}, DC.injections(pl, cv, solve=True))
+    w = H.part_heat(bd, pl, cv, {}, DC.injections(pl, cv))
     assert w == pytest.approx({"U9": 0.002 * 3.0}) and w["U9"] + 0.002 ** 2 * 1000 == pytest.approx(5.0 * 0.002)
 
 
@@ -186,10 +185,17 @@ def test_a_part_between_two_sources_carries_only_what_their_copper_leaves(tmp_pa
     assert got.get("R1", 0.0) < 1e-4 and seen.get("R1", 0.0) == pytest.approx(got.get("R1", 0.0), abs=1e-6)
 
 
+def test_a_rated_fuses_resistance_and_its_range_follow_from_its_rating(tmp_path):
+    _, b, intent = _series(tmp_path, "F1", "2A", "Fuse:Fuse_1206_3216Metric")
+    bd, _, _ = DC._nominal_plan(b, intent, None)
+    e = next(e for e in bd.circuit.elems if e.name == "F1")
+    assert e.par["R"] == pytest.approx((0.05, 0.03, 0.075)) and e.z(0.0).real == pytest.approx(0.05) and "2 A rating" in e.par["R_basis"]
+
+
 @pytest.mark.parametrize("out", [5.0, 4.8])
 def test_a_fuses_loss_is_its_resistance_once_and_its_class_value_is_in_the_ledger(tmp_path, out):
     """Also with 4.8 V stated behind it: no regulator's 0.2 V x 0.8 A on top."""
-    got, seen, r = _two(tmp_path, [("F1", "2A", "Fuse:Fuse_1206_3216Metric", 20, 10, "VIN", "OUT")], ["VIN", "OUT"],
+    got, seen, r = _two(tmp_path, [("F1", "Fuse", "Fuse:Fuse_1206_3216Metric", 20, 10, "VIN", "OUT")], ["VIN", "OUT"],
                         [((5, 10), (18.5, 10), "VIN"), ((21.5, 10), (35, 10), "OUT")],
                         {"nets": {"VIN": _v("J1", kind="external"), "OUT": dict(_v("F1", **{"from": "VIN"}), V_V=out)}, "parts": {"J2": {"I_A": 0.8}}})
     assert got["F1"] == pytest.approx(0.064, rel=0.01) and seen["F1"] == pytest.approx(0.064, rel=0.01)
@@ -201,7 +207,7 @@ def test_a_fuses_loss_is_its_resistance_once_and_its_class_value_is_in_the_ledge
 
 
 def test_a_stated_fuse_resistance_sets_its_loss(tmp_path):
-    got, _, r = _two(tmp_path, [("F1", "2A", "Fuse:Fuse_1206_3216Metric", 20, 10, "VIN", "OUT")], ["VIN", "OUT"],
+    got, _, r = _two(tmp_path, [("F1", "Fuse", "Fuse:Fuse_1206_3216Metric", 20, 10, "VIN", "OUT")], ["VIN", "OUT"],
                      [((5, 10), (18.5, 10), "VIN"), ((21.5, 10), (35, 10), "OUT")],
                      {"nets": {"VIN": _v("J1", kind="external"), "OUT": _v("F1", **{"from": "VIN"})},
                       "parts": {"J2": {"I_A": 0.8}, "F1": {"R_on_ohm": 0.03}}})
@@ -223,7 +229,7 @@ def test_a_stated_resistance_is_the_circuits(tmp_path):
 
 
 def test_a_stated_fuse_shares_the_current_with_the_one_beside_it(tmp_path):
-    got, _, _ = _two(tmp_path, [("F1", "2A", FUSE_LIB, 20, 10, "VIN", "OUT"), ("F2", "2A", FUSE_LIB, 20, 5, "VIN", "OUT")], ["VIN", "OUT"],
+    got, _, _ = _two(tmp_path, [("F1", "Fuse", FUSE_LIB, 20, 10, "VIN", "OUT"), ("F2", "Fuse", FUSE_LIB, 20, 5, "VIN", "OUT")], ["VIN", "OUT"],
                      STRAIGHT + [((18.5, 10), (18.5, 5), "VIN"), ((21.5, 10), (21.5, 5), "OUT")],
                      {"nets": {"VIN": _v("J1", kind="external"), "OUT": _v("F1", **{"from": "VIN"})},
                       "parts": {"J2": {"I_A": 0.8}, "F1": {"R_on_ohm": 0.2}}})
@@ -241,19 +247,19 @@ def test_a_stated_winding_resistance_is_the_inductors(tmp_path, key):
 
 @pytest.mark.parametrize("ohm", [0.01, 0.1, 1.0])
 def test_part_and_load_take_what_the_source_delivers_at_every_corner_of_an_assumed_resistance(tmp_path, ohm):
-    _, b, intent = _series(tmp_path, "F1", "2A", FUSE_LIB)
+    _, b, intent = _series(tmp_path, "F1", "Fuse", FUSE_LIB)
     bd, pl, cv = DC._nominal_plan(b, intent, None)
     pl.loads[0]["ref"] = "U9"                       # a consumer on the board, no connector
     val = {("heat:F1", "R_on_ohm"): ohm}
     cv = {**cv, **val}
-    w = H.part_heat(bd, pl, cv, val, DC.injections(pl, cv, solve=True))["U9"]
+    w = H.part_heat(bd, pl, cv, val, DC.injections(pl, cv))["U9"]
     loss = 0.8 ** 2 * 0.1 * H.lumped_ratios(pl, val)["F1"]                      # the circuit is solved with 0.1 ohm
     assert loss == pytest.approx(0.8 ** 2 * ohm) and w + loss == pytest.approx(5.0 * 0.8)
     assert DC._passes(pl, "OUT", cv) == pytest.approx(5.0 / 2 / ohm)
 
 
 @pytest.mark.parametrize("ref, value, lib, stated, edit, ohm, lo_hi", [
-    ("F1", "2A", FUSE_LIB, None, "value:F1:0.5", 0.5, (0.5, 0.5)), ("F1", "2A", FUSE_LIB, None, "series:F1:0.4", 0.5, (0.41, 1.4)),
+    ("F1", "Fuse", FUSE_LIB, None, "value:F1:0.5", 0.5, (0.5, 0.5)), ("F1", "Fuse", FUSE_LIB, None, "series:F1:0.4", 0.5, (0.41, 1.4)),
     ("FB1", "600R@100MHz", FB_LIB, None, "value:FB1:0.5", 0.5, (0.5, 0.5)), ("FB1", "600R@100MHz", FB_LIB, None, "series:FB1:0.4", 0.45, (0.45, 0.45)),
     ("R1", "0.1", R_LIB, {"R_on_ohm": 0.2}, "value:R1:0.5", 0.5, (0.5, 0.5)), ("R1", "0.1", R_LIB, {"R_on_ohm": 0.2}, "series:R1:0.3", 0.5, (0.5, 0.5)),
     ("R1", "0.1", R_LIB, None, "value:R1:0.5", 0.5, None), ("R1", "0.1", R_LIB, None, "series:R1:0.4", 0.5, None),
@@ -270,7 +276,7 @@ def test_an_edited_part_loses_by_its_new_resistance(tmp_path, ref, value, lib, s
 
 @pytest.mark.parametrize("edit, ohm", [("value:F1:0.5", 0.5), ("series:F1:0.4", 0.5)])
 def test_the_loads_voltage_and_limit_follow_an_edit(tmp_path, edit, ohm):
-    _, b, intent = _series(tmp_path, "F1", "2A", FUSE_LIB)
+    _, b, intent = _series(tmp_path, "F1", "Fuse", FUSE_LIB)
     bd, _, _ = DC._nominal_plan(b, intent, None)
     before = next(e for e in bd.circuit.elems if e.name == "F1")
     par = before.par
@@ -286,7 +292,7 @@ def test_the_loads_voltage_and_limit_follow_an_edit(tmp_path, edit, ohm):
 
 
 def test_a_stated_zero_is_the_circuits_least_resistance_and_said(tmp_path):
-    _, b, intent = _series(tmp_path, "F1", "2A", FUSE_LIB)
+    _, b, intent = _series(tmp_path, "F1", "Fuse", FUSE_LIB)
     intent["parts"]["F1"] = {"R_on_ohm": 0}
     bd, _, _ = DC._nominal_plan(b, intent, None)
     assert next(e.z(1.0).real for e in bd.circuit.elems if e.name == "F1") == M.R_MIN

@@ -130,7 +130,7 @@ def check_drc(board):
     with tempfile.TemporaryDirectory(dir=board.parent) as td:
         out = Path(td) / "drc.json"
         sch = board.with_suffix(".kicad_sch").exists()
-        cmd = cli + ["pcb", "drc", "--format", "json", "-o", str(out)] + (["--schematic-parity"] if sch else [])
+        cmd = cli + ["pcb", "drc", "--all-track-errors", "--format", "json", "-o", str(out)] + (["--schematic-parity"] if sch else [])
         try:
             run(cmd + [str(board)], timeout=1800)
             rep = json.loads(out.read_text())
@@ -260,7 +260,7 @@ def open_connections(board):
     cli = [os.environ["HASLAM_KICAD_CLI"]] if os.environ.get("HASLAM_KICAD_CLI") else w + ["kicad-cli"]
     out = board.with_name(board.stem + "-drc.json")
     try:
-        run(cli + ["pcb", "drc", "--format", "json", "--severity-all", "--refill-zones", "-o", str(out), str(board)],
+        run(cli + ["pcb", "drc", "--all-track-errors", "--format", "json", "--severity-all", "--refill-zones", "-o", str(out), str(board)],
             timeout=1800)
         return len(json.loads(out.read_text()).get("unconnected_items") or [])
     except Exception:  # noqa: BLE001 - reported as unknown

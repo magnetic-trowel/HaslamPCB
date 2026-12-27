@@ -17,6 +17,42 @@ def _space(p, info):
     return Space(b, info, plan=CN.plan(info, p, {}))
 
 
+def test_fill_landings_follow_attempted_width_on_both_sides(monkeypatch):
+    from types import SimpleNamespace
+    from shapely.geometry import box
+
+    def island(x):
+        return [LM._Node("fill", None, ["F.Cu"], box(x, 0, x + .6, 1), "F.Cu")]
+
+    attempts = []
+    def connect(net, src, dst, width, layers, **kwargs):
+        attempts.append(width)
+        for point, x in ((src[0], 0), (dst[0], 2)):
+            assert abs(point.geom.bounds[0] - x - width / 2 - .02) < 1e-6
+
+    gr = SimpleNamespace(window=lambda *a, **kw: SimpleNamespace(nx=4, ny=4), connect=connect)
+    sp = SimpleNamespace(cu=["F.Cu"], width_limits=lambda *args: (.2, 1., None))
+    monkeypatch.setattr(LM, "charge", lambda *args: None)
+    LM._try(gr, sp, NET, island(0), [island(2)], box(-1, -1, 4, 2), [1., .4, .2, .1])
+    assert attempts == [.4, .2]
+
+
+def test_shortcut_preserves_negotiated_detour_and_allows_paid_crossings():
+    from types import SimpleNamespace
+    from shapely.geometry import LineString
+
+    space = SimpleNamespace(need=lambda *args: .15, track_violations=lambda *a, **kw: [])
+    router = LM._SoftRouter(space)
+    path = [(0, 0), (0, 1), (2, 1), (2, 0)]
+    wall = SimpleNamespace(layers=["F.Cu"], geom=LineString([(1, -.5), (1, .5)]), r=.1)
+    router.soft = [(wall, LM.RIP_COST)]
+    result = router._pull(NET, "F.Cu", .2, path)
+    assert LineString(result).distance(wall.geom) >= .35
+    assert router._pull(NET, "B.Cu", .2, path) == [path[0], path[-1]]
+    wall.geom = LineString([(1, -.5), (1, 2)])
+    assert router._pull(NET, "F.Cu", .2, path) == [path[0], path[-1]]
+
+
 def test_parts_follow_kicads_joins(tmp_path):
     """A track joins copper only where an end lies on it: a track crossing a pad's net
     neighbour mid-body leaves them apart."""
@@ -55,6 +91,22 @@ def _track(a, b, w=0.4, net="N", layer="F.Cu"):
     return it
 
 
+def test_stage_branches_need_locked_breakout_one_remote_pad_and_stage_connection():
+    rail = _pad(0, 0, net="RAIL")
+    driver, remote = _pad(2, 0), _pad(12, 0)
+    rail.owner, driver.owner, remote.owner = ("A", "1"), ("A", "2"), ("B", "3")
+    track = _track((2, 0), (5, 0))
+    sp = _Sp([rail, driver, remote], [track])
+    assert list(LM._stage_branches(sp, {}, {"RAIL"}, None)) == [("N", remote)]
+    assert not list(LM._stage_branches(sp, {}, {"OTHER"}, None))
+    assert not list(LM._stage_branches(sp, {"N": {}}, {"RAIL"}, None))
+    track.locked = False
+    assert not list(LM._stage_branches(sp, {}, {"RAIL"}, None))
+    track.locked = True
+    sp.pads.append(_pad(5, 5))
+    assert not list(LM._stage_branches(sp, {}, {"RAIL"}, None))
+
+
 def _groups(ps):
     return sorted(sorted(n.item.uuid for n in p if n.kind != "fill") for p in ps)
 
@@ -86,6 +138,39 @@ def test_tracks_and_pads_join_where_their_copper_touches():
     assert _groups(LM.parts(gap, {}, "N")) == [["pad15,5"], ["pad2,5", "t(2, 5)(14.2, 5)"]]
     other = _Sp([_pad(2, 5), _pad(8, 5, net="M")], [_track((2, 5), (14, 5))])
     assert len(LM.parts(other, {}, "N")) == 1 and len(LM.parts(other, {}, "M")) == 1
+
+def test_feeder_widths_follow_rotated_pad_and_retain_rule_choices():
+    from shapely.affinity import rotate
+    from shapely.geometry import box
+    choices = [2., .2]
+    for angle in (0, 22.5, 90):
+        assert LM._feeder_widths(rotate(box(0, 0, 2, .6), angle), choices) == [.6, 2., .2]
+    assert LM._feeder_widths(box(0, 0, 1, .1), choices) == [.2, 2.]
+    assert LM._feeder_widths(box(0, 0, 3, 4), choices) == choices
+
+
+def test_stage_feeders_only_extend_held_nets_and_leave_new_tracks_movable(tmp_path):
+    p = F.write_board(tmp_path)
+    info = F.synth_info(load(p))
+    sp = _space(p, info)
+    out = tmp_path / "trial.kicad_pcb"
+    ring = [(110, 124), (114, 124), (114, 126), (110, 126)]
+    for name, enabled in [("plain", True), ("haslam-pst:test:spread", True),
+                          ("haslam-pst:test:vin", False), ("haslam-pst:test:vin", True)]:
+        fills = [dict(name=name, net=NET, layers={"F.Cu": [[ring]]})]
+        result = LM.plane_escapes(p, info, sp.plan, fills, out, balls=False,
+                                  escape_opts=dict(stage_feeders=enabled))
+        if not enabled or not name.endswith(":vin"):
+            assert "stage_feeders" not in result
+            assert not result["added"]
+            continue
+        attempts = result["stage_feeders"]["attempts"]
+        assert result["escaped"] == sum(a["joined"] for a in attempts) > 0
+        assert result["escaped"] + result["failed"] == 3
+        routed = _space(out, info)
+        assert routed.existing and all(not it.locked for it in routed.existing)
+        assert len(LM.parts(routed, LM._fill_polys(fills), NET)) < 4
+
 
 def test_close_joins_every_part_legally(tmp_path):
     p = F.write_board(tmp_path)

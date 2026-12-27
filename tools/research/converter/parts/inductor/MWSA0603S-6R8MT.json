@@ -1,0 +1,204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MWSA0603S-6R8MT",
+ "manufacturer": "Sunlord (Shenzhen Sunlord Electronics)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "6.8 µH ±20 % molded metal-powder power inductor (Sunlord MWSA0603S), 7.0 × 6.6 × 2.8 mm; DCR 48 mOhm max at 25 °C; Isat 6 A typ at about 30 % drop (4.8 A at less than 30 %); Irms 5 A typ at 40 K rise (4.2 A at 20 K rise); 30 V DC absolute maximum.",
+ "family": "MWSA0603S (Sunlord MWSA-S molded series)",
+ "variants": [
+  "MWSA0603S-6R8MT (±20 %, tape and reel T)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sunlordinc.com/uploads/files/20261016/en/MWSA-S%20Series%20of%20Molded%20Power%20Inductor.pdf",
+   "revision": "Sunlord \"Molded Power Inductor - MWSA-S Series\", Revised 2026/10/15 (file dated 2026-10-16, 18 pages, raster scan)",
+   "retrieved": "2026-12-18",
+   "sha256": "b063bc2c4b95a8cf1f28a488582a8171b55fa09131e623e68acbc3185020a156"
+  },
+  {
+   "id": "ds2023",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f576767d5a8a26ea4b89333707d208c3.pdf?productCode=C132141",
+   "revision": "Sunlord MWSA series catalogue, footer \"Revised 2023/09/13\" (LCSC-hosted copy, 31 pages, raster scan); the copy linked from the C132141 listing, read here for the MWSA0603S-6R8MT row",
+   "retrieved": "2026-12-18",
+   "sha256": "ac99aaf872412413ea5524b442c491541db1a4bd100d3fb6f5a7c18a5d89ae18"
+  },
+  {
+   "id": "api",
+   "kind": "web",
+   "url": "https://www.sunlordinc.com/api/v1/getProductSdatas",
+   "revision": "Sunlord online catalogue product data (POST getProductSdatas, category 33 \"Wire Wound (Molding)\", keyword MWSA0603S), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "db394c6923474a5973cb287c6b6bc20023088e2be6363474fb7f9e5937222ebb"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts search \"MWSA0603\", 2026-12-18 (C408449 row)",
+   "retrieved": "2026-12-18",
+   "sha256": "04fc2c4e36c05b8e02cc8865ee1d0627b6b64f30fed5196dd99764e3cdbc43bd"
+  }
+ ],
+ "package": {
+  "name": "MWSA0603S (7.0 × 6.6 × 2.8 mm molded)",
+  "body_mm": [7.0, 6.6, 2.8],
+  "pins": {
+   "1": "terminal (no polarity mark defined; top marking is the inductance code)",
+   "2": "terminal"
+  },
+  "lands_mm": [[1, -3.025, 0, 2.35, 3.5], [2, 3.025, 0, 2.35, 3.5]],
+  "src": "ds",
+  "loc": "p. 2 \"Shape and Dimensions\" row MWSA0603S: A 6.6 ±0.2, B 7.0 ±0.3 (terminal axis), C 2.8 ±0.2, D 1.6 ±0.3, E 3.0 ±0.3; \"Recommend Land Pattern\" (MWSA0412S-MWSA1265S drawing) I 2.35 (pad width), J 3.7 (gap between pads), H 3.5 (pad height), typ.; centres ±(I+J)/2 = ±3.025 mm"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 6.8,
+   "cond": "100 kHz, 1 V; tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 table header \"Inductance @100KHz,1V\""
+  },
+  "inductance_test_level_V": {
+   "typ": 1,
+   "cond": "test signal level as printed (1 V)",
+   "src": "ds",
+   "loc": "p. 6 table header \"Inductance @100KHz,1V\""
+  },
+  "dcr_mohm": {
+   "max": 48,
+   "cond": "25 °C ambient (note ※1); only a maximum is published",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT"
+  },
+  "isat_A": {
+   "typ": 6.0,
+   "cond": "typical DC current at which L drops approximately 30 % from its zero-current value; 25 °C",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT \"Saturation Current\" Typ.; p. 12 notes ※1-※7 under the MWSA2213S table (※3)"
+  },
+  "isat_30pct_guaranteed_A": {
+   "max": 4.8,
+   "cond": "Isat(Max): DC current at which the inductance drops LESS than 30 % (guaranteed value; column printed \"Max.\")",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT \"Saturation Current\" Max.; p. 12 notes ※1-※7 under the MWSA2213S table (※4)"
+  },
+  "irms_A": {
+   "typ": 5.0,
+   "cond": "Irms(Typ): DC current for ΔT = 40 °C from 20 °C ambient",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT \"Heat Rating Current\" Typ.; p. 12 notes ※1-※7 under the MWSA2213S table (※5)"
+  },
+  "irms_40K_rise_A": {
+   "typ": 5.0,
+   "cond": "ΔT = 40 °C from 20 °C ambient, typical",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT \"Heat Rating Current\" Typ.; p. 12 notes ※1-※7 under the MWSA2213S table (※5)"
+  },
+  "irms_20K_rise_A": {
+   "max": 4.2,
+   "cond": "Irms(Max): DC current for ΔT = 20 °C from 20 °C ambient (column printed \"Max.\")",
+   "src": "ds",
+   "loc": "p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT \"Heat Rating Current\" Max.; p. 12 notes ※1-※7 under the MWSA2213S table (※6)"
+  },
+  "rated_current_A": {
+   "max": 4.2,
+   "cond": "smaller of Isat(Max) and Irms(Max)",
+   "src": "ds",
+   "loc": "p. 12 notes ※1-※7 under the MWSA2213S table (※2 \"Rated current: Isat or Irms, whichever is smaller\") applied to the \"Max.\" columns of p. 6 \"Specifications MWSA0603S Series\" row MWSA0603S-6R8MT",
+   "method": "computed"
+  },
+  "voltage_max_V": {
+   "max": 30,
+   "cond": "absolute maximum DC voltage; above 30 V DC continuous consult the factory",
+   "src": "ds",
+   "loc": "p. 12 notes ※1-※7 under the MWSA2213S table (※7)"
+  },
+  "temperature_max_C": {
+   "min": -55,
+   "max": 125,
+   "cond": "part temperature including self-heating",
+   "src": "ds",
+   "loc": "p. 1 \"Operating Temp -55°C ~+125°C (Including self-heating)\""
+  },
+  "reference_ambient_C": {
+   "typ": 25,
+   "cond": "test reference ambient (Irms rises are from 20 °C, notes ※5/※6)",
+   "src": "ds",
+   "loc": "p. 12 notes ※1-※7 under the MWSA2213S table (※1 \"All test data is referenced to 25°C ambient\")"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [[0, 0], [6.0, 0.3]],
+   "cond": "approximately 30 % drop at the typical Isat (note ※3)",
+   "src": "ds",
+   "loc": "p. 6 row MWSA0603S-6R8MT Isat Typ.; p. 12 note ※3",
+   "method": "table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "The MWSA-S catalogue (2026/10/15) has no self-resonant-frequency column; the online catalogue row gives min_self_resonant_frequency \"/\"."
+  },
+  {
+   "key": "loss_model",
+   "reason": "Sunlord publishes no core-loss data, AC resistance, impedance curve or SPICE model for MWSA-S: the catalogue holds the rating table, dimensions and typical L-vs-I and temperature-rise curves only, and the online catalogue row has no \"spice\" link."
+  },
+  {
+   "key": "dcr_typ_mohm",
+   "reason": "Only a maximum DCR is published."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "One typical L-vs-I curve, temperature not stated (test data referenced to 25 °C)."
+  },
+  {
+   "key": "storage_temperature_C",
+   "reason": "Not stated in the catalogue."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The MWSA0603S panels on p. 15 (2026/10/15) plot only 0.33, 1.0 and 10 µH; no 6.8 µH curve is published. The 10 µH curve is in the MWSA0603S-100MT record."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The p. 15 temperature-rise panel plots only 0.33, 1.0 and 10 µH."
+  }
+ ],
+ "notes": ["Column meanings (notes ※3-※6): \"Isat Typ.\" 6.0 A = typical current for about 30 % inductance drop; \"Isat Max.\" 4.8 A = current at which L has dropped LESS than 30 % (guaranteed value); \"Irms Typ.\" 5.0 A = 40 °C rise from 20 °C ambient; \"Irms Max.\" 4.2 A = 20 °C rise. Rated current (note ※2) = 4.2 A.",
+  "The 2023/09/13 catalogue copy hosted by LCSC prints the same row (6.8 ±20 %, 48 mOhm, 4.80/6.00 A, 4.20/5.00 A; p. 6). The Sunlord online catalogue row matches (dc_resistance_max 0.048, saturation_current_max 4.8, heat_rating_current_max 4.2, SRF \"/\", test frequency 0.1 MHz).",
+  "The JLC listing text for C408449 reads \"48mΩ 5A 6.8uH 6A\": the typical 40 K Irms and typical Isat.",
+  "Metal-powder molded construction: inductance falls gradually from low current. For the 10 µH sibling on the same core the typical curve is 3 % down at 1 A, 9 % at 2 A and 15 % at 3 A (MWSA0603S-100MT record); no curve for 6.8 µH is published, so expect a similar soft roll-off but do not use those numbers as data for this part.",
+  "For the 10 µH sibling the drawn temperature curve reaches 20 K about 20 % below its Irms(Max) table value (see the MWSA0603S-100MT record); treat the 20 K figure (4.2 A here) with the same caution.",
+  "Electrical specifications referenced to 25 °C ambient (note ※1); operating range -55 to +125 °C including self-heating; 30 V DC absolute maximum (note ※7)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C408449",
+   "library": "extended",
+   "count": 58945,
+   "url": "https://jlcpcb.com/partdetail/C408449",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

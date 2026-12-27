@@ -70,11 +70,21 @@ def _cell(ev):
 
 
 def test_every_cell_gets_its_primaries_or_its_state(tmp):
-    c = _cell(_ev("closed", tmp))
+    from haslam.stage.promotion import overshoot_pairs
+    ev = _ev("closed", tmp)
+    c = _cell(ev)
+    pair, = overshoot_pairs(ev)
+    assert pair["cell_V"] == c["overshoot_V"]["corners"]
+    assert pair["board_V"] == _obs(ev, "overshoot.peak")[0]["values"]
+    assert not overshoot_pairs(dict(ev, cells=[dict(c, source="other")]))
+    assert not overshoot_pairs(dict(ev, cells=[dict(c, window={"refined": False})]))
     assert c["state"] == "ok" and c["L_loop_nH"] > 0 and c["R_loop_mohm"] > 0
     assert [h["n"] for h in c["R_harmonics"]] == [1, 3, 5]
     assert c["R_harmonics"][2]["R_mohm"] > c["R_harmonics"][0]["R_mohm"]       # skin and proximity crowding
     assert 0 < c["overshoot_V"]["typ"] <= c["overshoot_V"]["worst"]
+    corners = c["overshoot_V"]["corners"]
+    assert round(corners[0], 4) == c["overshoot_V"]["typ"]
+    assert round(max(corners), 4) == c["overshoot_V"]["worst"]
     assert c["window"]["pitch"] == 0.125 and c["window"]["dropped_injection"] < 0.05
     assert _cell(_ev("open", tmp))["state"] == "open"
     st = OB.evaluate(_ev("closed", tmp), TERMS)
@@ -155,12 +165,14 @@ def _misplaced_window(monkeypatch, always):
     negative (nekoink's boost read -0.17 nH this way)."""
     import math
     from haslam.excite import hotloop as HL
-    real, first = HL._solve_window, []
+    real, first = HL._solve_window, {}
 
     def fake(path, b, bd, s, o, win, pitch, *a, **k):
         z, info, m = real(path, b, bd, s, o, win, pitch, *a, **k)
-        first.append(first[0] if first else win)
-        if z is not None and (always or win == first[0]):
+        # The first crop at board pitch snaps outward to the board raster.
+        # Inject the fault in both initial solves, even with distinct boxes.
+        first.setdefault(pitch, win)
+        if z is not None and (always or win == first[pitch]):
             extra = 20e-9 if pitch == 0.25 else 14e-9
             z = {f: v + 2j * math.pi * f * extra + 0.2 for f, v in z.items()}
         return z, info, m
@@ -462,8 +474,10 @@ def test_a_non_positive_l_loop_is_flagged_never_reported():
 
 def test_a_cell_the_circuit_cannot_excite_gets_a_row_saying_why(tmp, monkeypatch):
     from haslam.excite import sources as S
-    monkeypatch.setattr(S, "_cell", lambda bd, s, uuid: bd.assumptions.append(f"{s['id']}: switch not found; cell "
-                                                                             f"not excited"))
+    def unexcited(bd, s, uuid, controller_value=None):
+        bd.assumptions.append(f"{s['id']}: switch not found, cell not excited")
+
+    monkeypatch.setattr(S, "_cell", unexcited)
     p = write_hotloop_board(f"{tmp}/unexcited", "closed")
     ev = evaluate(str(p), pitch=0.25, fills=plane_fills(), log=lambda *a: None, dc=False, cells=False)
     (c,) = ev["cells"]

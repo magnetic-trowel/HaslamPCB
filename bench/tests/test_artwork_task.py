@@ -45,7 +45,9 @@ def _poses(p):
     return {r["ref"]: r for r in tools.run_ops("stats", p)["placement"]}
 
 
-@pytest.mark.skipif(not _have(tools.kicad_python), reason="KiCad 10 not installed")
+pytestmark = pytest.mark.skipif(not _have(tools.kicad_python), reason="KiCad 10 not installed")
+
+
 def test_artwork_stays_and_parts_are_staged(tmp_path):
     rec0, plain = _task(tmp_path, "plain", "")
     rec, got = _task(tmp_path, "art", _fp("ART", ["F.SilkS"], 1) + _fp("MODULE", ["F.SilkS", "F.Fab"], 5) + _fp("BODY", ["F.Fab"], 2)
@@ -59,7 +61,6 @@ def test_artwork_stays_and_parts_are_staged(tmp_path):
         assert set(was) <= set(at)
 
 
-@pytest.mark.skipif(not _have(tools.kicad_python), reason="KiCad 10 not installed")
 def test_artwork_does_not_shift_where_the_parts_are_staged(tmp_path):
     _, plain = _task(tmp_path, "plain", "")
     _, got = _task(tmp_path, "art", _fp("ART", ["F.SilkS"], 1))

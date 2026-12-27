@@ -5,6 +5,34 @@ afresh (haslam.joint.cli)."""
 from haslam.joint import cli
 
 
+def test_failed_control_cannot_deliver_stale_or_partial_files(tmp_path, monkeypatch):
+    import subprocess
+    from pathlib import Path
+    from types import SimpleNamespace as NS
+
+    out = tmp_path / "out.kicad_pcb"
+    old = tmp_path / "out.default.kicad_pcb"
+    old_report = tmp_path / "out.default.report.json"
+    old.write_text("existing board")
+    old_report.write_text('{"status":"ok"}')
+    a = NS(argv=["run", "in", str(out), "--report=host.json", "--workdir=host"],
+           output=str(out), input="in")
+    calls = []
+
+    def failed(args, **kw):
+        calls.append(args)
+        Path(args[args.index("run") + 2]).write_text("incomplete")
+        Path(args[args.index("--report") + 1]).write_text('{"status":"error"}')
+        return NS(returncode=2, stderr="routing failed")
+
+    monkeypatch.setattr(subprocess, "run", failed)
+    result = cli._default_flow(a, out, tmp_path / "work")
+    assert not result["ok"] and "routing failed" in result["error"]
+    assert "--report=host.json" not in calls[0] and "--workdir=host" not in calls[0]
+    assert old.read_text() == "existing board" and old_report.read_text() == '{"status":"ok"}'
+    assert set(tmp_path.iterdir()) == {old, old_report}
+
+
 def test_default_argv_drops_stage_settings_and_redirects_output():
     argv = ["run", "in.kicad_pcb", "out.kicad_pcb", "--seed", "1", "--time", "900", "--max-iters", "0", "--no-modules",
             "--report", "rep.json", "--workdir", "work", "--keep", "--set", "stage_modules=/m", "--set",
@@ -68,7 +96,9 @@ def test_the_run_budget_keeps_the_stage_menus_folder(monkeypatch):
     budget: that must not put --set stage_modules=auto back, or the stages would read "auto" as a folder."""
     import types
     from haslam import settings as S
-    monkeypatch.delenv(S.ENV, raising=False)
+    # S.use writes directly to os.environ. Register restoration even when the
+    # variable started absent, so the next route still runs power copper.
+    monkeypatch.setenv(S.ENV, "{}")
     sets = ["stage_modules=auto", "final_power_copper=0", "final_link_repair=0"]
     S.use(sets)
     S.use(["stage_modules=/menu/modules/board"])

@@ -1,0 +1,1126 @@
+{
+  "seed": 2148800,
+  "target_per_rail": 200,
+  "release": false,
+  "scope": "Sampled layouts only. Reverse-order full field recomputation with independent aggregation. QR checks share constitutive models. No hardware, tolerance or model uncertainty bound.",
+  "timing": "Elapsed seconds summed over workers under changing contention. Includes parent cache I/O in search. Placement and rejected attempts excluded from solver ratios. The serial sample interleaves matched solves on the first representative of each edit and disposition. Industrial seed generation resumed after an interruption.",
+  "rails": {
+    "industrial": {
+      "controls": [
+        "b00000"
+      ],
+      "best_loss": "b00239",
+      "examples": {
+        "b00000": {
+          "card": "integrated",
+          "edit": "control",
+          "stack": "heavy",
+          "min_efficiency": 0.8645851541239256,
+          "metrics": {
+            "loss_W": 2.349361053046687,
+            "ripple_V": 0.039852962127598035,
+            "max_C": 148.35250456216374,
+            "headroom_A": 0.22304457047903892
+          },
+          "copper": "4df23ad843b7cc3fbd20333783b32687fe5124683dfd024c1d151f9748a7011a",
+          "sha": "88a6dd2e4fe0cdef35932bd6b720a3bb03758e120531c8699fca71c9a8940b0e"
+        },
+        "b00239": {
+          "card": "integrated",
+          "edit": "move",
+          "stack": "heavy",
+          "min_efficiency": 0.87606711289827,
+          "metrics": {
+            "loss_W": 2.1219759070465396,
+            "ripple_V": 0.015098341045621556,
+            "max_C": 128.31685538057909,
+            "headroom_A": 0.23263317965907682
+          },
+          "copper": "9bca2d093e135c66b3373349f1c5de6559fd28d3ae6b8899f6a7b7a1fbd48592",
+          "sha": "3691b302a1026fd1b535dd9fa47bb681f3239f0e481f06e50d8665aa910ce4a9"
+        },
+        "b00309": {
+          "card": "integrated",
+          "edit": "trace",
+          "stack": "heavy",
+          "min_efficiency": 0.8643612626365306,
+          "metrics": {
+            "loss_W": 2.3538549775426425,
+            "ripple_V": 0.003662677482328812,
+            "max_C": 142.16602530476604,
+            "headroom_A": 0.22188898712976002
+          },
+          "copper": "0f218a5200cd5f53e54dad26e30b5baca4110e717c4a27e82b5f341d1fbd9994",
+          "sha": "11235424591b8416e4f5f583f94e0a6aad942808eadb5e9bfbe93b1697b78537"
+        }
+      },
+      "applications": 200,
+      "unique_copper": 200,
+      "placements": 153,
+      "widths": [
+        0.55,
+        0.65,
+        0.75,
+        0.85,
+        0.95,
+        1.05
+      ],
+      "edits": {
+        "control": 1,
+        "seed": 42,
+        "move": 110,
+        "trace": 47
+      },
+      "stacks": {
+        "heavy": 200
+      },
+      "per_card": {
+        "integrated": 200
+      },
+      "rejected": {
+        "ValueError": 57,
+        "GEOSException": 22,
+        "MemoryError": 34,
+        "ArithmeticError": 4
+      },
+      "mean_reused_faces": 0.3759554325586851,
+      "full_points": 6000,
+      "checked_points": 4056,
+      "matched_max_abs": {
+        "loss_W": 5.456235463441317e-11,
+        "ripple_V": 3.978761764500405e-13,
+        "max_C": 2.4325714775841334e-09,
+        "headroom_A": 1.7288392939462938e-12,
+        "efficiency": 2.9594104944408173e-12,
+        "peak_A": 1.7288392939462938e-12,
+        "copper_W": 1.537497906767271e-11,
+        "cu_C": 7.261036216732464e-10
+      },
+      "completed_max_abs": {
+        "loss_W": 5.213607323639735e-13,
+        "ripple_V": 1.9172163856495672e-14,
+        "max_C": 2.6631141736288555e-11,
+        "headroom_A": 4.227729277772596e-13
+      },
+      "fronts": {
+        "power": {
+          "size": 14,
+          "ids": [
+            "b00174",
+            "b00229",
+            "b00234",
+            "b00239",
+            "b00249",
+            "b00250",
+            "b00257",
+            "b00258",
+            "b00270",
+            "b00274",
+            "b00276",
+            "b00288",
+            "b00300",
+            "b00309"
+          ],
+          "missing": [],
+          "extra": [],
+          "stress_only_missing": 4,
+          "stress_only_extra": 1
+        },
+        "thermal": {
+          "size": 26,
+          "ids": [
+            "b00130",
+            "b00131",
+            "b00174",
+            "b00186",
+            "b00214",
+            "b00228",
+            "b00229",
+            "b00234",
+            "b00235",
+            "b00239",
+            "b00249",
+            "b00250",
+            "b00257",
+            "b00258",
+            "b00270",
+            "b00274",
+            "b00276",
+            "b00283",
+            "b00286",
+            "b00288",
+            "b00297",
+            "b00300",
+            "b00306",
+            "b00309",
+            "b00311",
+            "b00318"
+          ],
+          "missing": [],
+          "extra": [],
+          "stress_only_missing": 1,
+          "stress_only_extra": 1
+        },
+        "protection": {
+          "size": 28,
+          "ids": [
+            "b00130",
+            "b00131",
+            "b00174",
+            "b00186",
+            "b00214",
+            "b00228",
+            "b00229",
+            "b00234",
+            "b00235",
+            "b00239",
+            "b00249",
+            "b00250",
+            "b00257",
+            "b00258",
+            "b00269",
+            "b00270",
+            "b00274",
+            "b00276",
+            "b00281",
+            "b00283",
+            "b00286",
+            "b00288",
+            "b00297",
+            "b00300",
+            "b00306",
+            "b00309",
+            "b00311",
+            "b00318"
+          ],
+          "missing": [],
+          "extra": [],
+          "stress_only_missing": 1,
+          "stress_only_extra": 1
+        }
+      },
+      "attempts": 321,
+      "generations": [
+        {
+          "generation": 0,
+          "attempts": 80,
+          "routed": 31,
+          "unique": 31
+        },
+        {
+          "generation": 1,
+          "attempts": 130,
+          "routed": 59,
+          "unique": 59
+        },
+        {
+          "generation": 2,
+          "attempts": 180,
+          "routed": 90,
+          "unique": 90
+        },
+        {
+          "generation": 3,
+          "attempts": 230,
+          "routed": 128,
+          "unique": 128
+        },
+        {
+          "generation": 4,
+          "attempts": 280,
+          "routed": 166,
+          "unique": 166
+        },
+        {
+          "generation": 5,
+          "attempts": 314,
+          "routed": 193,
+          "unique": 193
+        },
+        {
+          "generation": 6,
+          "attempts": 321,
+          "routed": 200,
+          "unique": 200
+        }
+      ],
+      "verified": 38,
+      "skipped": 162,
+      "worker_seconds": {
+        "stressed": 2498.8786675005103,
+        "completion": 715.5397862002137,
+        "exhaustive": 5533.433652400388,
+        "placement_routing": 5230.4258023002185,
+        "failed_attempts": 2032.533933600178
+      },
+      "winner": "b00239",
+      "order_stress_vs_full": {
+        "loss_W": {
+          "same": 19900
+        },
+        "ripple_V": {
+          "same": 19869,
+          "changed": 31
+        },
+        "max_C": {
+          "same": 19900
+        },
+        "headroom_A": {
+          "same": 19900
+        }
+      },
+      "order_matched_stress": {
+        "loss_W": {
+          "same": 19900
+        },
+        "ripple_V": {
+          "same": 19900
+        },
+        "max_C": {
+          "same": 19900
+        },
+        "headroom_A": {
+          "same": 19900
+        }
+      },
+      "order_mutations": {
+        "loss_W": {
+          "same": 157
+        },
+        "ripple_V": {
+          "same": 156,
+          "changed": 1
+        },
+        "max_C": {
+          "same": 157
+        },
+        "headroom_A": {
+          "same": 157
+        }
+      },
+      "order_completed": {
+        "loss_W": {
+          "same": 703
+        },
+        "ripple_V": {
+          "same": 703
+        },
+        "max_C": {
+          "same": 703
+        },
+        "headroom_A": {
+          "same": 703
+        }
+      },
+      "qr": {
+        "b00000": {
+          "seconds": 212.92409009998664,
+          "points": 30,
+          "max_abs": {
+            "efficiency": 1.6820989046095747e-12,
+            "loss_W": 3.375655310833281e-11,
+            "ripple_V": 6.451783551852941e-14,
+            "max_C": 1.8335413187742233e-09,
+            "headroom_A": 1.0307310560619953e-12,
+            "peak_A": 1.0307310560619953e-12,
+            "copper_W": 4.919842311323919e-12
+          },
+          "sha": "88a6dd2e4fe0cdef35932bd6b720a3bb03758e120531c8699fca71c9a8940b0e"
+        },
+        "b00239": {
+          "seconds": 245.37708710000152,
+          "points": 30,
+          "max_abs": {
+            "efficiency": 1.4354073485378649e-12,
+            "loss_W": 2.741429305785914e-11,
+            "ripple_V": 2.669739429528306e-14,
+            "max_C": 1.3690453215531306e-09,
+            "headroom_A": 6.52811138479592e-13,
+            "peak_A": 6.52811138479592e-13,
+            "copper_W": 3.9747372060361386e-12
+          },
+          "sha": "3691b302a1026fd1b535dd9fa47bb681f3239f0e481f06e50d8665aa910ce4a9"
+        }
+      },
+      "serial": {
+        "paired": {
+          "b00000": {
+            "edit": "control",
+            "completed": true,
+            "direct_s": 7.905271299998276,
+            "search_s": 7.706804700021166
+          },
+          "b00086": {
+            "edit": "move",
+            "completed": false,
+            "search_s": 4.08980109996628,
+            "direct_s": 7.779749600042123
+          },
+          "b00087": {
+            "edit": "trace",
+            "completed": false,
+            "direct_s": 10.489645700028632,
+            "search_s": 5.036828499985859
+          },
+          "b00095": {
+            "edit": "move",
+            "completed": true,
+            "search_s": 9.238589600019623,
+            "direct_s": 8.714088799955789
+          },
+          "b00186": {
+            "edit": "trace",
+            "completed": true,
+            "direct_s": 8.87151680001989,
+            "search_s": 9.161636599979829
+          }
+        },
+        "max_abs": {
+          "loss_W": 2.397726461822458e-11,
+          "ripple_V": 7.605721608072713e-14,
+          "max_C": 1.4965024774937774e-09,
+          "headroom_A": 1.1226575225009583e-12
+        },
+        "search_s": 35.23366049997276,
+        "direct_s": 43.76027220004471
+      },
+      "recommendation": {
+        "board": "b00239",
+        "network": "integrated-1200-332-4-2-2-0-0-internal",
+        "controller": "integrated",
+        "stack": "heavy",
+        "min_efficiency": 0.8760671128982678,
+        "loss_W": 2.121975907046584,
+        "ripple_V": 0.015098341045622191,
+        "max_C": 128.31685538058127,
+        "headroom_A": 0.23263317965865404
+      },
+      "spec": {
+        "vin_V": [
+          18,
+          30
+        ],
+        "vout_nominal_V": 5,
+        "current_out_A": 3
+      },
+      "failures_by_reason": {
+        "outside resistance curves": 57,
+        "IllegalStateException: Unable to find a convex corner": 22,
+        "dense workspace needs": 34,
+        "nonpositive diffusion time": 4
+      },
+      "witnesses": {
+        "b00002": "b00130",
+        "b00003": "b00130",
+        "b00006": "b00130",
+        "b00010": "b00130",
+        "b00011": "b00130",
+        "b00014": "b00130",
+        "b00017": "b00130",
+        "b00018": "b00130",
+        "b00019": "b00130",
+        "b00027": "b00130",
+        "b00029": "b00130",
+        "b00030": "b00000",
+        "b00033": "b00130",
+        "b00034": "b00131",
+        "b00035": "b00130",
+        "b00037": "b00130",
+        "b00038": "b00130",
+        "b00039": "b00130",
+        "b00042": "b00130",
+        "b00046": "b00131",
+        "b00047": "b00130",
+        "b00053": "b00130",
+        "b00054": "b00130",
+        "b00055": "b00130",
+        "b00058": "b00130",
+        "b00062": "b00130",
+        "b00065": "b00130",
+        "b00074": "b00130",
+        "b00077": "b00130",
+        "b00086": "b00130",
+        "b00087": "b00130",
+        "b00089": "b00130",
+        "b00090": "b00130",
+        "b00093": "b00130",
+        "b00094": "b00174",
+        "b00096": "b00130",
+        "b00097": "b00130",
+        "b00098": "b00130",
+        "b00099": "b00130",
+        "b00100": "b00130",
+        "b00108": "b00130",
+        "b00109": "b00174",
+        "b00110": "b00130",
+        "b00111": "b00131",
+        "b00114": "b00130",
+        "b00117": "b00130",
+        "b00118": "b00130",
+        "b00119": "b00130",
+        "b00120": "b00130",
+        "b00121": "b00130",
+        "b00122": "b00130",
+        "b00125": "b00131",
+        "b00126": "b00250",
+        "b00127": "b00130",
+        "b00128": "b00130",
+        "b00129": "b00130",
+        "b00132": "b00250",
+        "b00134": "b00174",
+        "b00137": "b00130",
+        "b00138": "b00130",
+        "b00141": "b00131",
+        "b00142": "b00130",
+        "b00143": "b00130",
+        "b00145": "b00235",
+        "b00146": "b00174",
+        "b00147": "b00130",
+        "b00149": "b00131",
+        "b00151": "b00130",
+        "b00156": "b00130",
+        "b00157": "b00174",
+        "b00158": "b00130",
+        "b00159": "b00186",
+        "b00160": "b00174",
+        "b00162": "b00174",
+        "b00165": "b00130",
+        "b00166": "b00130",
+        "b00170": "b00130",
+        "b00171": "b00130",
+        "b00172": "b00174",
+        "b00173": "b00234",
+        "b00175": "b00174",
+        "b00176": "b00174",
+        "b00177": "b00131",
+        "b00179": "b00130",
+        "b00181": "b00235",
+        "b00183": "b00130",
+        "b00184": "b00274",
+        "b00185": "b00258",
+        "b00188": "b00174",
+        "b00190": "b00131",
+        "b00192": "b00131",
+        "b00193": "b00130",
+        "b00194": "b00174",
+        "b00195": "b00131",
+        "b00197": "b00234",
+        "b00198": "b00174",
+        "b00199": "b00214",
+        "b00200": "b00300",
+        "b00203": "b00130",
+        "b00204": "b00186",
+        "b00205": "b00174",
+        "b00206": "b00130",
+        "b00207": "b00131",
+        "b00208": "b00250",
+        "b00209": "b00174",
+        "b00211": "b00131",
+        "b00212": "b00174",
+        "b00216": "b00174",
+        "b00217": "b00130",
+        "b00218": "b00130",
+        "b00219": "b00174",
+        "b00220": "b00130",
+        "b00221": "b00130",
+        "b00222": "b00174",
+        "b00225": "b00130",
+        "b00230": "b00174",
+        "b00231": "b00130",
+        "b00233": "b00234",
+        "b00236": "b00300",
+        "b00237": "b00257",
+        "b00240": "b00235",
+        "b00241": "b00130",
+        "b00242": "b00174",
+        "b00243": "b00229",
+        "b00244": "b00274",
+        "b00248": "b00174",
+        "b00253": "b00130",
+        "b00254": "b00250",
+        "b00260": "b00250",
+        "b00261": "b00318",
+        "b00262": "b00131",
+        "b00264": "b00300",
+        "b00265": "b00130",
+        "b00266": "b00130",
+        "b00267": "b00214",
+        "b00268": "b00250",
+        "b00272": "b00174",
+        "b00277": "b00288",
+        "b00278": "b00250",
+        "b00279": "b00250",
+        "b00280": "b00130",
+        "b00284": "b00130",
+        "b00285": "b00300",
+        "b00289": "b00250",
+        "b00290": "b00130",
+        "b00291": "b00229",
+        "b00293": "b00250",
+        "b00296": "b00174",
+        "b00298": "b00186",
+        "b00301": "b00000",
+        "b00302": "b00300",
+        "b00303": "b00174",
+        "b00304": "b00174",
+        "b00307": "b00235",
+        "b00310": "b00250",
+        "b00313": "b00300",
+        "b00314": "b00130",
+        "b00315": "b00130",
+        "b00316": "b00300",
+        "b00317": "b00250",
+        "b00319": "b00186",
+        "b00320": "b00300"
+      },
+      "duplicates": 4
+    },
+    "core": {
+      "controls": [
+        "b00000",
+        "b00001"
+      ],
+      "best_loss": "b00222",
+      "examples": {
+        "b00000": {
+          "card": "compact",
+          "edit": "control",
+          "stack": "thin",
+          "min_efficiency": 0.7687130046943272,
+          "metrics": {
+            "loss_W": 0.8123641508753114,
+            "ripple_V": 0.09475257941392497,
+            "max_C": 103.94540270561994,
+            "headroom_A": 0.7664803921376673
+          },
+          "copper": "051a7a61dc1003dec8641d778aed920d673fdd32e0f322fa6331a650081e7ecf",
+          "sha": "611e9cea5b45b994bb5192e330b2017a59e2fb848129ca6ab68e6dc906af8995"
+        },
+        "b00001": {
+          "card": "integrated",
+          "edit": "control",
+          "stack": "thin",
+          "min_efficiency": 0.7687130046943272,
+          "metrics": {
+            "loss_W": 0.8123641508753114,
+            "ripple_V": 0.09475257941392497,
+            "max_C": 103.94540270561994,
+            "headroom_A": 1.6664803921376672
+          },
+          "copper": "051a7a61dc1003dec8641d778aed920d673fdd32e0f322fa6331a650081e7ecf",
+          "sha": "24f3d16d689912c76bb51697dcea4d84dc1668bd4f5b9c3fc27b1a8667d62129"
+        },
+        "b00123": {
+          "card": "compact",
+          "edit": "trace",
+          "stack": "thin",
+          "min_efficiency": 0.7269747523537831,
+          "metrics": {
+            "loss_W": 1.014021692304992,
+            "ripple_V": 0.005680504078346152,
+            "max_C": 111.24287514189177,
+            "headroom_A": 0.748663794720426
+          },
+          "copper": "1422139114cced3292e7a5fd23b5186777eebd09df5005e19b641e7a456cee13",
+          "sha": "ad9dab526dc3772e23ec197f8cefdc7031b8a3f131e43f782ea526926d9a0aa8"
+        },
+        "b00144": {
+          "card": "integrated",
+          "edit": "trace",
+          "stack": "heavy",
+          "min_efficiency": 0.8688132392011972,
+          "metrics": {
+            "loss_W": 0.4076874501618199,
+            "ripple_V": 0.040784764857867736,
+            "max_C": 46.5879256468451,
+            "headroom_A": 1.6397343509172755
+          },
+          "copper": "fe6389578f47a33c203956278b768cf72f4013bb8f7a47c7f18fe47bebb01514",
+          "sha": "5489cbd0b11621709f746cae18bd6e46cdfcc85400e1c2b8db7443bb04265503"
+        },
+        "b00195": {
+          "card": "integrated",
+          "edit": "trace",
+          "stack": "thin",
+          "min_efficiency": 0.728687621995176,
+          "metrics": {
+            "loss_W": 1.0052914287294896,
+            "ripple_V": 0.35520481614984445,
+            "max_C": 109.69307584345228,
+            "headroom_A": 1.6769284592786402
+          },
+          "copper": "a9a7a8479921d25ccefae6111dbe197284666ac8b394fcf2527729858a28d665",
+          "sha": "6713bd6cf80536ab6529f073226f4e2442c631b69945f6ce91e0298024e0ef5a"
+        },
+        "b00222": {
+          "card": "compact",
+          "edit": "trace",
+          "stack": "heavy",
+          "min_efficiency": 0.8711346628449558,
+          "metrics": {
+            "loss_W": 0.3994059990476407,
+            "ripple_V": 0.007546816830468096,
+            "max_C": 47.88047519498145,
+            "headroom_A": 0.7392559598819877
+          },
+          "copper": "8827a8ec361c46ef29b8305b329e0011ccae2bb8a67c6c26c2dcb0ae051cda72",
+          "sha": "2c9cae01a3488bd4f2fdc64af17d400cb7591373829983d80db5a53ab66cea1e"
+        }
+      },
+      "applications": 202,
+      "unique_copper": 201,
+      "placements": 168,
+      "widths": [
+        0.55,
+        0.65,
+        0.75,
+        0.85,
+        0.95,
+        1.05
+      ],
+      "edits": {
+        "control": 2,
+        "seed": 88,
+        "move": 79,
+        "trace": 33
+      },
+      "stacks": {
+        "thin": 92,
+        "heavy": 64,
+        "standard": 46
+      },
+      "per_card": {
+        "compact": 67,
+        "integrated": 135
+      },
+      "rejected": {
+        "GEOSException": 15,
+        "MemoryError": 3,
+        "ArithmeticError": 1
+      },
+      "mean_reused_faces": 0.3294559715978492,
+      "full_points": 6060,
+      "checked_points": 5760,
+      "matched_max_abs": {
+        "loss_W": 2.5056512420462695e-11,
+        "ripple_V": 2.3245849689601528e-12,
+        "max_C": 2.5136159820249304e-09,
+        "headroom_A": 2.340572180514755e-12,
+        "efficiency": 5.44508882427408e-12,
+        "peak_A": 2.986499936241671e-12,
+        "copper_W": 1.9838630738178153e-11,
+        "cu_C": 7.597407147841295e-10
+      },
+      "completed_max_abs": {
+        "loss_W": 6.350808767763283e-12,
+        "ripple_V": 4.5197179332490123e-13,
+        "max_C": 9.937224376699305e-10,
+        "headroom_A": 1.3360423878339134e-12
+      },
+      "fronts": {
+        "power": {
+          "size": 6,
+          "ids": [
+            "b00068",
+            "b00081",
+            "b00123",
+            "b00180",
+            "b00214",
+            "b00222"
+          ],
+          "missing": [],
+          "extra": [],
+          "stress_only_missing": 0,
+          "stress_only_extra": 1
+        },
+        "thermal": {
+          "size": 7,
+          "ids": [
+            "b00068",
+            "b00081",
+            "b00123",
+            "b00144",
+            "b00180",
+            "b00214",
+            "b00222"
+          ],
+          "missing": [],
+          "extra": [],
+          "stress_only_missing": 0,
+          "stress_only_extra": 4
+        },
+        "protection": {
+          "size": 128,
+          "ids": [
+            "b00001",
+            "b00005",
+            "b00007",
+            "b00011",
+            "b00013",
+            "b00017",
+            "b00018",
+            "b00019",
+            "b00021",
+            "b00023",
+            "b00025",
+            "b00029",
+            "b00031",
+            "b00033",
+            "b00035",
+            "b00037",
+            "b00039",
+            "b00041",
+            "b00043",
+            "b00045",
+            "b00047",
+            "b00051",
+            "b00055",
+            "b00059",
+            "b00061",
+            "b00063",
+            "b00065",
+            "b00067",
+            "b00068",
+            "b00069",
+            "b00071",
+            "b00073",
+            "b00075",
+            "b00077",
+            "b00079",
+            "b00080",
+            "b00081",
+            "b00083",
+            "b00085",
+            "b00086",
+            "b00087",
+            "b00088",
+            "b00089",
+            "b00090",
+            "b00091",
+            "b00092",
+            "b00094",
+            "b00099",
+            "b00101",
+            "b00102",
+            "b00103",
+            "b00104",
+            "b00105",
+            "b00106",
+            "b00107",
+            "b00109",
+            "b00110",
+            "b00111",
+            "b00115",
+            "b00117",
+            "b00119",
+            "b00120",
+            "b00121",
+            "b00122",
+            "b00123",
+            "b00124",
+            "b00125",
+            "b00126",
+            "b00128",
+            "b00129",
+            "b00131",
+            "b00132",
+            "b00134",
+            "b00135",
+            "b00138",
+            "b00139",
+            "b00142",
+            "b00143",
+            "b00144",
+            "b00145",
+            "b00147",
+            "b00152",
+            "b00153",
+            "b00156",
+            "b00157",
+            "b00158",
+            "b00159",
+            "b00161",
+            "b00163",
+            "b00164",
+            "b00165",
+            "b00166",
+            "b00167",
+            "b00170",
+            "b00171",
+            "b00173",
+            "b00174",
+            "b00177",
+            "b00180",
+            "b00181",
+            "b00183",
+            "b00184",
+            "b00185",
+            "b00187",
+            "b00188",
+            "b00189",
+            "b00190",
+            "b00192",
+            "b00193",
+            "b00194",
+            "b00195",
+            "b00197",
+            "b00201",
+            "b00202",
+            "b00203",
+            "b00204",
+            "b00205",
+            "b00206",
+            "b00207",
+            "b00211",
+            "b00213",
+            "b00214",
+            "b00215",
+            "b00217",
+            "b00218",
+            "b00220",
+            "b00221",
+            "b00222"
+          ],
+          "missing": [],
+          "extra": [],
+          "stress_only_missing": 0,
+          "stress_only_extra": 1
+        }
+      },
+      "attempts": 223,
+      "generations": [
+        {
+          "generation": 0,
+          "attempts": 80,
+          "routed": 74,
+          "unique": 73
+        },
+        {
+          "generation": 1,
+          "attempts": 130,
+          "routed": 119,
+          "unique": 118
+        },
+        {
+          "generation": 2,
+          "attempts": 180,
+          "routed": 162,
+          "unique": 161
+        },
+        {
+          "generation": 3,
+          "attempts": 219,
+          "routed": 198,
+          "unique": 197
+        },
+        {
+          "generation": 4,
+          "attempts": 223,
+          "routed": 202,
+          "unique": 201
+        }
+      ],
+      "verified": 177,
+      "skipped": 25,
+      "worker_seconds": {
+        "stressed": 2071.9595161000616,
+        "completion": 1123.291629900108,
+        "exhaustive": 2996.920860299724,
+        "placement_routing": 3635.884428699792,
+        "failed_attempts": 449.1827675997629
+      },
+      "winner": "b00222",
+      "order_stress_vs_full": {
+        "loss_W": {
+          "ties": 1,
+          "same": 20300
+        },
+        "ripple_V": {
+          "ties": 1,
+          "same": 20283,
+          "changed": 17
+        },
+        "max_C": {
+          "ties": 1,
+          "same": 20300
+        },
+        "headroom_A": {
+          "same": 20301
+        }
+      },
+      "order_matched_stress": {
+        "loss_W": {
+          "ties": 1,
+          "same": 20300
+        },
+        "ripple_V": {
+          "ties": 1,
+          "same": 20300
+        },
+        "max_C": {
+          "ties": 1,
+          "same": 20300
+        },
+        "headroom_A": {
+          "same": 20301
+        }
+      },
+      "order_mutations": {
+        "loss_W": {
+          "same": 112
+        },
+        "ripple_V": {
+          "same": 108,
+          "changed": 4
+        },
+        "max_C": {
+          "same": 112
+        },
+        "headroom_A": {
+          "same": 112
+        }
+      },
+      "order_completed": {
+        "loss_W": {
+          "ties": 1,
+          "same": 15575
+        },
+        "ripple_V": {
+          "ties": 1,
+          "same": 15575
+        },
+        "max_C": {
+          "ties": 1,
+          "same": 15575
+        },
+        "headroom_A": {
+          "same": 15576
+        }
+      },
+      "qr": {
+        "b00000": {
+          "seconds": 53.70239109999966,
+          "points": 30,
+          "max_abs": {
+            "efficiency": 8.220766845035143e-09,
+            "loss_W": 3.555293170975915e-08,
+            "ripple_V": 1.2421136064144633e-09,
+            "max_C": 3.163361623137462e-05,
+            "headroom_A": 4.063031688872343e-09,
+            "peak_A": 4.063031688872343e-09,
+            "copper_W": 1.600864973916316e-08
+          },
+          "sha": "611e9cea5b45b994bb5192e330b2017a59e2fb848129ca6ab68e6dc906af8995"
+        },
+        "b00222": {
+          "seconds": 192.31527409999399,
+          "points": 30,
+          "max_abs": {
+            "efficiency": 7.923864897563249e-10,
+            "loss_W": 2.7679670777658316e-09,
+            "ripple_V": 9.283008389759928e-12,
+            "max_C": 5.172517603568849e-06,
+            "headroom_A": 3.19779980273438e-10,
+            "peak_A": 3.282132343684907e-10,
+            "copper_W": 2.486611125340765e-10
+          },
+          "sha": "2c9cae01a3488bd4f2fdc64af17d400cb7591373829983d80db5a53ab66cea1e"
+        }
+      },
+      "serial": {
+        "paired": {
+          "b00000": {
+            "edit": "control",
+            "completed": true,
+            "direct_s": 3.017880100000184,
+            "search_s": 2.92329529998824
+          },
+          "b00080": {
+            "edit": "move",
+            "completed": true,
+            "search_s": 7.591917200013995,
+            "direct_s": 7.11337709997315
+          },
+          "b00081": {
+            "edit": "trace",
+            "completed": true,
+            "direct_s": 3.1944912999751978,
+            "search_s": 2.58751880005002
+          },
+          "b00108": {
+            "edit": "trace",
+            "completed": false,
+            "search_s": 1.9179472000105307,
+            "direct_s": 3.8536729000043124
+          },
+          "b00116": {
+            "edit": "move",
+            "completed": false,
+            "direct_s": 3.4574040000443347,
+            "search_s": 1.912607799982652
+          }
+        },
+        "max_abs": {
+          "loss_W": 2.0815016377184747e-11,
+          "ripple_V": 2.475797344914099e-12,
+          "max_C": 1.023650497700146e-09,
+          "headroom_A": 1.936895088761048e-12
+        },
+        "search_s": 16.933286300045438,
+        "direct_s": 20.63682539999718
+      },
+      "recommendation": {
+        "board": "b00222",
+        "network": "integrated-500-562-4-2-2-0-0-internal",
+        "controller": "compact",
+        "stack": "heavy",
+        "min_efficiency": 0.8711346628449558,
+        "loss_W": 0.39940599904764085,
+        "ripple_V": 0.007546816830468648,
+        "max_C": 47.88047519498146,
+        "headroom_A": 0.7392559598820234
+      },
+      "spec": {
+        "vin_V": [
+          12,
+          16
+        ],
+        "vout_nominal_V": 1.8,
+        "current_out_A": 1.5
+      },
+      "failures_by_reason": {
+        "IllegalStateException: Unable to find a convex corner": 15,
+        "dense workspace needs": 3,
+        "invalid magnetic integral": 1
+      },
+      "witnesses": {
+        "b00006": "b00005",
+        "b00009": "b00204",
+        "b00012": "b00005",
+        "b00024": "b00005",
+        "b00027": "b00069",
+        "b00036": "b00005",
+        "b00042": "b00000",
+        "b00048": "b00005",
+        "b00054": "b00011",
+        "b00057": "b00104",
+        "b00066": "b00005",
+        "b00074": "b00005",
+        "b00078": "b00005",
+        "b00084": "b00018",
+        "b00108": "b00171",
+        "b00116": "b00201",
+        "b00133": "b00105",
+        "b00137": "b00188",
+        "b00155": "b00055",
+        "b00168": "b00005",
+        "b00179": "b00105",
+        "b00182": "b00011",
+        "b00191": "b00188",
+        "b00200": "b00005",
+        "b00209": "b00086"
+      },
+      "duplicates": 2
+    }
+  }
+}

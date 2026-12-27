@@ -349,8 +349,7 @@ class PhysRouter:
                       lambda a, c, zf, nm: bm.m.part(a, c, name=nm, zf=zf))
             net_dc = ES.Network(bm.m)
             bm.m.lumped = ac
-            res_dc = ES.potentials_many(bm.m, [{q: a for q, a in inj.items() if q in ok} for inj in
-                                               (DC.injections(self.dcp, cv, solve=True) for cv in self.dcv)], 0.0,
+            res_dc = ES.potentials_many(bm.m, [{q: a for q, a in inj.items() if q in ok} for inj in self.dc_inj], 0.0,
                                         net=net_dc, op=ES.Operator(net_dc))
             if all(V is not None for V, _ in res_dc):
                 self.dc_obs = [DC.observe(self.dcp, cv, V, info) for cv, (V, info) in zip(self.dcv, res_dc)]
@@ -1420,7 +1419,7 @@ def _drc_errors(board, out):
     import json
     from haslam import proc
     from haslam.route.drc import kicad_cli
-    proc.run("kicad-drc", [*kicad_cli(), "pcb", "drc", "--refill-zones", "--format", "json", "--severity-error",
+    proc.run("kicad-drc", [*kicad_cli(), "pcb", "drc", "--all-track-errors", "--refill-zones", "--format", "json", "--severity-error",
                            "-o", str(out), str(board)], check=True, capture_output=True, timeout=1800)
     return json.loads(Path(out).read_text())
 

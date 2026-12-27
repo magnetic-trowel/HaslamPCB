@@ -1400,7 +1400,7 @@ def judge(path, design=None, refill=True, src=None) -> dict:
             rep = drc.run(path, out)
         else:
             from haslam import proc
-            cmd = [*drc.kicad_cli(), "pcb", "drc", "--format", "json", "--severity-all", "--units", "mm",
+            cmd = [*drc.kicad_cli(), "pcb", "drc", "--all-track-errors", "--format", "json", "--severity-all", "--units", "mm",
                    "-o", str(out), str(Path(path).resolve())]
             try:
                 proc.run(None, cmd, capture_output=True, text=True, cwd=str(Path(path).resolve().parent))

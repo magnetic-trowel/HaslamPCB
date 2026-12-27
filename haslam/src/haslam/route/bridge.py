@@ -162,6 +162,7 @@ DEFAULT_OPTS = dict(
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
                              # reach to that fill with a short stub and via (lastmile.plane_escapes),
                              # unlocked: the plane connections the human boards make first
+    stage_feeders=False,     # trial extra unlocked connections to placed power stages after short escapes
     ball_escapes=True,       # with them, whole-package escape plans for ball grids (escape.run): dog-bones,
                              # escapes, and the certificate of balls no routing can escape (report "blocked")
     escape_share=0.15,       # of the time left: the plane escapes' and escape plans' share at most
@@ -206,6 +207,7 @@ DEFAULT_OPTS = dict(
     strict_planes=None,      # inner layers routed as strict planes whatever `planes` says (a list of layer names)
     physics_guard=None,      # soft copper the last mile may rip: None marks it from the critical stage's physics guard
     thermal_pads=None,       # pads given thermal spokes in the repair loop: "all", a list of pad keys, None (route cli --thermal-pads)
+    reserve_thermals=False,  # protect attainable, contested zone connections before routing
     region_level=False,      # repair: also the region level of rip-up (repair.LEVELS "region")
     no_band=False,           # plan: no escape band around fine-pitch parts (constraints)
     escape_plane_layers=False,  # escape plans: route escapes on plane layers too (escape.run)
@@ -337,6 +339,16 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         if any(hotloop.hard_zone(z.get("name")) for z in info.get("zones") or []):
             opts["crit_zones"] = [z for z in pcbnew_io.zone_fills(input_path)["zones"]
                                   if hotloop.hard_zone(z.get("name"))]
+        if opts.get("reserve_thermals") and opts.get("thermal_pads") is None:
+            from . import thermal_access
+            from haslam.board.kicad_file import load as load_board
+            try:
+                rows = thermal_access.assess(load_board(input_path), input_path, info=info)
+                access = thermal_access.reservations(rows)
+                opts["thermal_pads"] = access["requested"]
+            except Exception as e:  # noqa: BLE001 - advisory planner, keep the normal route and DRC
+                access = dict(error=f"{type(e).__name__}: {e}"[:300])
+            report["thermal_access"] = access
         p = constraints.plan(info, input_path, opts)
         for k in ("ripup_cost_big", "ripup_big_pads"):   # the board's HASLAM_<NAME> text variable, else --set
             opts[k] = constraints.setting(k, input_path, opts)
@@ -376,6 +388,19 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 info = pcbnew_io.export_dsn(input_path, kdsn)
                 p = constraints.plan(info, input_path, opts)
             report["plane_escapes"]["seconds"] = round(clock_now() - te, 1)
+        if opts.get("stage_escape") and left() > 0:
+            from . import host_close
+            try:
+                reserved, evidence = host_close.reserve_branches(
+                    input_path, wd / "stage-branches", opts["stage_escape"], info, p, sev,
+                    clock_now() + opts.get("escape_share", 0.15) * left(), log)
+            except Exception as exc:  # the unmodified host is still routable
+                reserved, evidence = None, dict(accepted=False, error=f"{type(exc).__name__}: {exc}"[:300])
+            report["stage_branches"] = evidence
+            if reserved:
+                input_path = reserved
+                info = pcbnew_io.export_dsn(input_path, kdsn)
+                p = constraints.plan(info, input_path, opts)
         p.plane_policy = plane_policy(opts)
         p.plane_cost = opts.get("plane_cost")
         p.strict_planes = opts.get("strict_planes") or []
@@ -391,6 +416,11 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             log(f"fat pins: {report['fat_pins']}")
         report["permuted"] = translate.permute(tree, seed)
         report["plan"] = plan_summary(p)
+        if "thermal_access" in report:
+            access = report["thermal_access"]
+            access["corridors"] = sum(o.why.startswith("thermal spokes ") for o in p.obstacles)
+            log(f"thermal access: {access['corridors']} corridors, {len(access.get('constrained', []))} "
+                f"constrained lands, {access.get('unknown', 0)} unknown " + access.get("error", ""))
         report.setdefault("hazards", []).extend(p.unheld_rules)
         dsn = wd / "board.dsn"
         specctra.write(tree, dsn)

@@ -317,6 +317,39 @@ def _declared_facts(operating):
     return out
 
 
+def checked_plan(board, operating, *, brief=None, sources=None, boundaries=None):
+    """Use the same terminal currents for ratings and per-net copper solves.
+
+    Kirchhoff balance on the copper alone cannot detect a passive winding
+    misidentified as an external supply. Check two-terminal series parts too.
+    """
+    from haslam.circuit import brief as B
+    from haslam.excite import dc as DC
+    external = set()
+    inj = DC.planned_injections(board, operating, sources=sources, per_net=True, boundaries=external) or {}
+    if boundaries is not None:
+        boundaries.update(external)
+    if not inj:
+        return {}
+    if brief is None:
+        brief = B.build(board, facts=operating)
+    passive = {p["ref"] for p in (brief.get("parts") or {}).values()
+               if p.get("kind") in ("inductor", "fuse", "ferrite") and not p.get("dnp")}
+    for fp in board.footprints:
+        if fp.ref not in passive:
+            continue
+        tokens = {f"{fp.ref}.{p.number}" for p in fp.pads if p.net and p.number}
+        if len(tokens) == 2:
+            # An unresolved upstream feed places an ideal source directly
+            # on the input pad, cancelling its current through the part.
+            if any(t in external and abs(inj.get(t, 0.)) <= 1e-12 for t in tokens):
+                continue
+            a, b = (inj.get(t, 0.) for t in sorted(tokens))
+            if not math.isclose(a, -b, rel_tol=1e-7, abs_tol=1e-12):
+                raise ValueError(f"unbalanced series part {fp.ref} ({a:.6g}, {b:.6g} A)")
+    return inj
+
+
 def estimate(board_path, declared=None, operating=None, margin=None, rise=10.0, gate_margin=0.9, nets=None,
              tiers=None, board=None, brief=None, copper_from=None):
     """{net: {kind, v, i_max, tier, i_max_src, confidence, shape, shape_src}} for the brief's power nets plus
@@ -326,7 +359,6 @@ def estimate(board_path, declared=None, operating=None, margin=None, rise=10.0, 
     meta); nets no tier covers are left out."""
     from haslam.board.kicad_file import load
     from haslam.circuit import brief as B
-    from haslam.excite import dc as DC
     margin = MARGIN if margin is None else float(margin)
     tiers = set(tiers or TIERS)
     board = board or load(Path(board_path))
@@ -342,10 +374,10 @@ def estimate(board_path, declared=None, operating=None, margin=None, rise=10.0, 
     pad_nets = {p.net for f in board.footprints for p in f.pads if p.net}
     names &= pad_nets
     # the DC plan, per net (a series part's current on its own pads, so each net balances on its own)
-    inj, plan_err, srcs = {}, None, {}
+    inj, plan_err, srcs, boundaries = {}, None, {}, set()
     if "dc_plan" in tiers:
         try:
-            inj = DC.planned_injections(board, operating, sources=srcs, per_net=True) or {}
+            inj = checked_plan(board, operating, brief=brief, sources=srcs, boundaries=boundaries)
         except Exception as e:      # noqa: BLE001 - no plan: the other tiers
             plan_err = f"{type(e).__name__}: {e}"
     net_of = {f"{f.ref}.{q.number}": q.net for f in board.footprints for q in f.pads if q.net}
@@ -451,7 +483,7 @@ def estimate(board_path, declared=None, operating=None, margin=None, rise=10.0, 
                 d["confidence"] = "low"
                 d["i_max_src"] += "; no source/load shape, so low"
     meta = dict(power_nets=sum(1 for r in bnets.values() if (r or {}).get("role") in KIND), plan_error=plan_err,
-                margin=margin, tiers=sorted(tiers))
+                margin=margin, tiers=sorted(tiers), unresolved_inputs=sorted(boundaries))
     return out, meta
 
 

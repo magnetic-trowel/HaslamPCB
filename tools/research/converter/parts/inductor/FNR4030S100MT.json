@@ -1,0 +1,182 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FNR4030S100MT",
+ "manufacturer": "Changjiang Microelectronics Tech (cjiang, CJIANG 長江微電)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % wire-wound ferrite power inductor, magnetic-resin shielded (cjiang FNR4030S), 4.0 × 4.0 × 3.0 mm; DCR 100/130 mOhm typ/max at 20 °C; Isat 2.4 A typ (1.95 A in the column printed \"Max.\") at about 30 % drop; Irms 1.6 A typ (1.5 A \"Max.\") at 40 K rise; SRF ≥ 21 MHz. Same table row and footprint as Sunlord SWPA4030S100MT.",
+ "family": "FNR4030S (cjiang FNR series)",
+ "variants": [
+  "FNR4030S100MT (±20 % M, tape carrier package T, standard design code blank)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a0b12ba9dfe6b9e66b6bb852b7c71c03.pdf?productCode=C167874",
+   "revision": "Changjiang Microelectronics \"Wire Wound SMD Power Inductors – FNR Series\" (www.cjiang.tw), no revision or date printed; PDF created 2019-03-22, modified 2019-03-25; 19 pages, vector drawing with text as outlines; LCSC upload 2304140030; the same file is linked for C167874 and C167879",
+   "retrieved": "2026-12-18",
+   "sha256": "0d75da6de91b9af75d47408ced71e790c0806e3b0644e15ac6bdad44e7e2cc3c"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts search \"FNR4030\", 2026-12-18 (C167879 row)",
+   "retrieved": "2026-12-18",
+   "sha256": "7cfc1eb6d2b7dd25458895d776219b6bc6cb5f03b0512fc68d7e367956072ab7"
+  }
+ ],
+ "package": {
+  "name": "FNR4030S (4.0 × 4.0 × 3.0 mm, cjiang Fig. 2)",
+  "body_mm": [4.0, 4.0, 3.0],
+  "pins": {
+   "1": "terminal (no polarity or start-of-winding mark defined in the datasheet)",
+   "2": "terminal"
+  },
+  "lands_mm": [[1, -1.5, 0, 1.1, 3.7], [2, 1.5, 0, 1.1, 3.7]],
+  "src": "ds",
+  "loc": "p. 2 \"Shape and Dimensions\" table row FNR4030S (Fig. 2): A 4.0 ±0.2, B 4.0 ±0.2, C 3.0 max, D 3.3 ±0.2 (electrode length), E 0.95 ±0.2 (electrode width), F 2.1 ±0.2 (gap between electrodes); \"Recommended Land Pattern\" a 1.9 (gap between pad inner edges), b 1.1 (pad width), c 3.7 (pad length), typ.; centres ±(a+b)/2 = ±1.5 mm"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10,
+   "cond": "100 kHz, 1 V; tolerance ±20 % (M)",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT; p. 1 product identification: M = ±20 %"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 FNR4030S table header \"Inductance @100kHz,1V\""
+  },
+  "inductance_test_level_V": {
+   "typ": 1,
+   "cond": "test signal level as printed (1 V)",
+   "src": "ds",
+   "loc": "p. 10 FNR4030S table header \"Inductance @100kHz,1V\""
+  },
+  "dcr_mohm": {
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "20 °C ambient (note ※1)",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT (printed in Ω: Max. then Typ.)"
+  },
+  "srf_MHz": {
+   "min": 21,
+   "cond": "minimum only",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT"
+  },
+  "isat_A": {
+   "typ": 2.4,
+   "cond": "typical DC current at which L drops approximately 30 % from its value without current; 20 °C ambient",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT \"Saturation Current*3\" Typ. column; p. 19 notes ※*3"
+  },
+  "isat_rated_A": {
+   "max": 1.95,
+   "cond": "column printed \"Max.\" but below the typical value: read as the rated (specified) saturation current, not a statistical maximum",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT \"Saturation Current*3\" column headed \"Max.\"; p. 19 notes ※2, ※*3"
+  },
+  "irms_A": {
+   "typ": 1.6,
+   "cond": "typical DC current giving ΔT = 40 °C from 20 °C ambient",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT \"Heat Rating Current*4\" Typ. column; p. 19 notes ※*4"
+  },
+  "irms_rated_A": {
+   "max": 1.5,
+   "cond": "column printed \"Max.\" but below the typical value: read as the rated heating current for ΔT = 40 °C",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT \"Heat Rating Current*4\" column headed \"Max.\"; p. 19 notes ※2, ※*4"
+  },
+  "rated_current_A": {
+   "max": 1.5,
+   "cond": "smaller of the two \"Max.\" (rated) columns",
+   "src": "ds",
+   "loc": "p. 19 notes ※2 \"Rated current: Isat or Irms, whichever is smaller\" applied to p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT",
+   "method": "computed"
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "part temperature including self-heating",
+   "src": "ds",
+   "loc": "p. 1 \"Operating temperature range: -40 ℃~+125 ℃ (Including self-heating)\""
+  },
+  "reference_ambient_C": {
+   "typ": 20,
+   "cond": "test reference ambient",
+   "src": "ds",
+   "loc": "p. 19 notes ※1 \"All test data is referenced to 20°C ambient\""
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [[0, 0], [2.4, 0.3]],
+   "cond": "approximately 30 % drop at the typical Isat (note ※*3); 20 °C",
+   "src": "ds",
+   "loc": "p. 10 \"Specifications FNR4030S Series\" row FNR4030S100MT Isat Typ.; p. 19 notes ※*3",
+   "method": "table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The LCSC-hosted FNR catalogue (19 pages) has \"Typical Electrical Characteristics\" curves only for FNR252010S and FNR252012S (p. 19); no FNR4030S L-vs-I or temperature-rise curve is published in it. The Sunlord SWPA4030S record with the same table row has digitized curves, but they belong to another maker and are not copied here."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "No FNR4030S temperature-rise curve in the LCSC-hosted catalogue (see inductance_vs_current)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "No core-loss data, AC resistance, impedance curve or SPICE model is published in the FNR catalogue; none is linked from the JLC/LCSC listing."
+  },
+  {
+   "key": "srf_typ_MHz",
+   "reason": "Only a minimum SRF is published."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published."
+  },
+  {
+   "key": "storage_temperature_C",
+   "reason": "Not stated in the FNR catalogue."
+  },
+  {
+   "key": "reliability_and_soldering",
+   "reason": "The 19-page LCSC copy holds only the product identification, dimensions, rating tables and two curve sets; no reflow profile, reliability tests or packaging data."
+  }
+ ],
+ "notes": ["The FNR table prints two columns for each current, \"Max.\" and \"Typ.\"; the \"Max.\" values (Isat 1.95 A, Irms 1.50 A) are below the typical values (2.40 A, 1.60 A), the same layout as Sunlord SWPA. Design limits should use isat_rated_A / irms_rated_A; isat_A and irms_A hold the typical values. Note ※2: rated current = the smaller of Isat and Irms (1.50 A here).",
+  "Isat (note ※*3): \"DC current at which the inductance drops approximate 30% from its value without current\". Irms (note ※*4): \"DC current that causes the temperature rise (ΔT = 40 °C) from 20 °C ambient\"; the test board is not described. Operating range -40 to +125 °C includes self-heating, so at Irms the ambient must stay at or below 85 °C.",
+  "Every number in the FNR4030S100MT row (L, DCR max/typ, SRF min, Isat max/typ, Irms max/typ) and the FNR4030S dimensions and land pattern equal Sunlord SWPA4030S100MT (SWPA catalogues 2023/06/01 and 2026/4/30). The FNR series is a pin- and rating-compatible second source; whether the winding and core are the same is not stated, so the Sunlord curves are not copied here.",
+  "JLC listing text for C167879: \"1.6A 10uH 130mΩ 2.4A Magnetic Shielded Inductor ±20% SMD,4x4mm Power Inductors ROHS\"; the listed DCR is the maximum and the two currents are the typical Irms and Isat. JLC library tier extended, not preferred, on 2026-12-18.",
+  "The datasheet text layer is empty (glyphs are vector outlines); values were read from renders at 200 dpi."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C167879",
+   "library": "extended",
+   "count": 178155,
+   "url": "https://jlcpcb.com/partdetail/C167879",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

@@ -11,7 +11,7 @@ from haslam.board import transform as T
 
 
 def pad(num, net, lx, ly, w=0.5, h=0.5):
-    return NS(number=num, net=net, lx=lx, ly=ly, size=(w, h), lrot=0.0)
+    return NS(number=num, net=net, lx=lx, ly=ly, size=(w, h), lrot=0.0, shape="rect", offset=None, rratio=0., drill=None)
 
 
 def fp(ref, pads, x=0.0, y=0.0, rot=0.0, side="F"):
@@ -51,6 +51,20 @@ def test_a_slot_takes_the_part_with_its_nets_and_lands_each_pad_on_its_point():
     assert got["1"] == pytest.approx((7.0, 22.0), abs=1e-6) and got["2"] == pytest.approx((7.0, 24.0), abs=1e-6)
     assert p["slots"][0]["rms_mm"] < 1e-6
     assert set(p["refs"]) == {"U1", "C1"}
+
+
+def test_dual_pitch_slot_preserves_every_physical_land():
+    pads=[pad("1","VIN_NET",0,0),pad("1","VIN_NET",-1,-2),
+          pad("2","GND",5,0),pad("2","GND",6,2)]
+    points=[dict(number=p.number,net="VIN" if p.number=="1" else "PGND",
+                 land=[p.lx,p.ly,*p.size],x=4+p.ly,y=6-p.lx) for p in pads]
+    c=fp("C1",list(reversed(pads)))
+    m=dict(MOD,slots=[dict(pads=points)])
+    p=M.plan(board(ic(),c),m,"U1")
+    assert p["moves"][c.uuid][:3]==pytest.approx((14.,26.,90.))
+    shifted=[dict(point) for point in points]
+    shifted[0]["x"]+=4
+    assert M.plan(board(ic(),c),dict(m,slots=[dict(pads=shifted)]),"U1")["unmatched"]
 
 
 def test_another_package_does_not_fill_a_slot():
@@ -174,3 +188,11 @@ def test_an_internal_lane_that_changes_layer_keeps_its_via():
     p = M.plan(board(u, c), mod, "U1")
     boot = [v for v in p["vias"] if v["net"] == "BOOT"]
     assert len(boot) == 1 and (boot[0]["x"], boot[0]["y"]) == T.to_board(0.0, 2.0, 10, 20, 0, "F")
+
+
+def test_module_capture_excludes_zone_cutout():
+    shape = dict(layer="F.Cu", net="PGND", outline=[[1,1],[5,1],[5,5],[1,5]],
+                 holes=[[[2,2],[4,2],[4,4],[2,4]]])
+    mod = dict(MOD, copper=[shape], vias=[dict(x=3.,y=3.,net="PGND")])
+    result = M.plan(board(ic(),cap("C1","VIN_NET","GND")),mod,"U1")
+    assert not result["vias"] and result["vias_dropped"]==1

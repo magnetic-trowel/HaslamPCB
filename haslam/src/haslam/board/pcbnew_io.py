@@ -130,13 +130,21 @@ def kicad_python():
         cands = [[c] for c in ("/usr/bin/python3", "/usr/bin/python3.12", "/usr/bin/python3.11",
                                "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3",
                                r"C:\Program Files\KiCad\10.0\bin\python.exe") if Path(c).exists()]
+    timed_out = False
     for c in cands:
+        if min(budget.wall_left(), budget.kept_room()) <= 0:
+            raise PcbnewError("pcbnew probe has no wall time remaining before the reserved work or deadline")
         try:
             r = proc.run("pcbnew-probe", [*c, "-c", "import pcbnew"], capture_output=True, timeout=300)
-        except (OSError, subprocess.TimeoutExpired):
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            continue
+        except OSError:
             continue
         if r.returncode == 0:
             return tuple(c)
+    if timed_out:
+        raise PcbnewError("pcbnew probe timed out before a working Python could be confirmed")
     raise PcbnewError("no Python with pcbnew found; set HASLAM_KICAD_PYTHON or HASLAM_KICAD_WRAP")
 
 

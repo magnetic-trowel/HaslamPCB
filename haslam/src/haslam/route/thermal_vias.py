@@ -159,6 +159,8 @@ def _grid(region, pitch, centre):
 def place(sp, board, tgts, fills, board_path=None, opts=None, log=_log):
     """Commit thermal vias into Space `sp` (the routed board) for each target part; `fills`
     {net: {layer: [Polygon]}} is KiCad's refill of that board. Returns ([via Item], report rows)."""
+    from .stage_fill import HeldFill
+    held = HeldFill(sp, fills)
     pitch = float(CN.setting("thermal_via_pitch", board_path, opts))
     vmax = int(CN.setting("thermal_via_max", board_path, opts))
     in_pad_ok = float(CN.setting("thermal_via_in_pad", board_path, opts)) > 0
@@ -221,6 +223,8 @@ def place(sp, board, tgts, fills, board_path=None, opts=None, log=_log):
                             continue
                         if sp.via_violations(net, x, y, first=True):
                             continue
+                        if held.blocks(net, x, y, D):
+                            continue
                         added.append(sp.add_via(net, x, y, owner=("thermal_via", t["ref"])))
                         got["in_pad"] += 1
                         n_part += 1
@@ -243,6 +247,8 @@ def place(sp, board, tgts, fills, board_path=None, opts=None, log=_log):
                     if _too_close(added, x, y, pitch):
                         continue
                     if sp.via_violations(net, x, y, first=True):
+                        continue
+                    if held.blocks(net, x, y, D):
                         continue
                     added.append(sp.add_via(net, x, y, owner=("thermal_via", t["ref"])))
                     got["around"] += 1

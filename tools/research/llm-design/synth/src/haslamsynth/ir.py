@@ -552,6 +552,11 @@ class Block:
             raise DesignError(f"block {self.name}: net {name} is not declared (blk.net(...) or d.net(...) first)")
         return n
 
+    def power_module(self, cards, *, vin, vout, gnd, recipe=None, **facts):
+        """Wire the pipeline's selected converter using host PartDefs and declared rails."""
+        from .power_module import wire
+        return wire(self, cards, vin, vout, gnd, recipe, facts)
+
     def wire(self, defn, ref=None, conns=None, nc=None, nc_reason="", **kw):
         """Add a part and connect its pins: conns={pin: net name or Net}; nc=pins left open with nc_reason."""
         p = self.add(defn, ref=ref, **kw)

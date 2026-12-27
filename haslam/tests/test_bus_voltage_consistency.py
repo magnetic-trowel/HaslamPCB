@@ -93,6 +93,18 @@ def test_a_cells_own_input_pin_is_not_its_supply_victim():
     assert not E.own_input_pin(SimpleNamespace(kind="overshoot", meta=dict(source="x")), cell, parts)
 
 
+def test_external_switch_does_not_hide_its_controllers_supply_response():
+    parts = {CELL: {"U2", "Q1"}}
+    cell = SimpleNamespace(kind="cell", meta=dict(cell=CELL, bus=VIN), pa="Q1.1", pb="Q1.3")
+    observer = SimpleNamespace(kind="supply", meta=dict(ref="U2", rail=VIN))
+    assert not E.own_input_pin(observer, cell, parts)
+    observer.meta["ref"] = "Q1"
+    assert E.own_input_pin(observer, cell, parts)
+    cell.pa, cell.pb = None, "U2.4"
+    observer.meta["ref"] = "U2"
+    assert E.own_input_pin(observer, cell, parts)
+
+
 def test_a_converters_rectified_output_is_a_rail_by_the_circuit():
     """A boost's output on an unnamed net (a solar charger's): a diode from the switch node to a net with capacitors to
     ground. It was a rail only by its pour; the circuit says it without one. A bootstrap diode's net and a buck's

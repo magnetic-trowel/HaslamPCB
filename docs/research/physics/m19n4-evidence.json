@@ -1,0 +1,653 @@
+{
+  "analog1": {
+    "family": "sensor and comparator",
+    "baseline_sources": 0,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 0,
+      "electric": 0,
+      "ripple": 0
+    },
+    "roles": {
+      "U3": "logic",
+      "U1": "sensor",
+      "U2": "opamp"
+    },
+    "models": [
+      {
+        "subject": "dc:U1",
+        "parameter": "I_A",
+        "typ": 5.6e-05,
+        "rail": "VCC"
+      },
+      {
+        "subject": "dc:U2",
+        "parameter": "I_A",
+        "typ": 0.00025,
+        "rail": "VCC"
+      }
+    ],
+    "outputs": [],
+    "cells": [],
+    "parts": {
+      "U3": "SN74LV1T34DCK",
+      "U2": "LM397",
+      "U1": "LM35-LP"
+    },
+    "devices_W": {
+      "U1": 0.000388,
+      "U2": 0.001732,
+      "U3": 0.069282
+    },
+    "winding": [],
+    "uncertain": 11,
+    "complete": true
+  },
+  "analog2": {
+    "family": "quad op amp",
+    "baseline_sources": 0,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 0,
+      "electric": 0,
+      "ripple": 0
+    },
+    "roles": {
+      "U1": "opamp"
+    },
+    "models": [
+      {
+        "subject": "dc:U1",
+        "parameter": "I_A",
+        "typ": 0.0056,
+        "rail": "+12V"
+      }
+    ],
+    "outputs": [],
+    "cells": [],
+    "parts": {
+      "U1": "TL074"
+    },
+    "devices_W": {
+      "U1": 0.1344
+    },
+    "winding": [],
+    "uncertain": 12,
+    "complete": true
+  },
+  "boost4": {
+    "family": "boost",
+    "baseline_sources": 1,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 1,
+      "electric": 1,
+      "ripple": 7
+    },
+    "roles": {
+      "U1": "mcu",
+      "U2": "regulator_switching"
+    },
+    "models": [
+      {
+        "subject": "cell:boost:U2",
+        "parameter": "R_on_ohm",
+        "typ": 0.15
+      },
+      {
+        "subject": "cell:boost:U2",
+        "parameter": "R_sync_ohm",
+        "typ": 0.75
+      },
+      {
+        "subject": "dc:U1",
+        "parameter": "I_A",
+        "typ": 0.0027,
+        "rail": "3V3"
+      },
+      {
+        "subject": "heat:U2",
+        "parameter": "R_on_ohm",
+        "typ": 0.15
+      }
+    ],
+    "outputs": [
+      "Net-(L1-Pad1)"
+    ],
+    "cells": [
+      "cell:cell:boost:U2"
+    ],
+    "parts": {
+      "U1": "ATTINY404-SSNR",
+      "L1": "DFE201612E-2R2M=P2",
+      "U2": "TPS613222A"
+    },
+    "devices_W": {
+      "L1": 0.003388,
+      "U1": 0.00891,
+      "U2": 0.024809
+    },
+    "winding": [
+      "L1: winding 0.116 ohm from Worst-case DCR only. Murata https://datasheet.octopart.com/DFE201612E-2R2M%3DP2-Murata-datasheet-138707436.pdf p1 maximum only"
+    ],
+    "uncertain": 17,
+    "complete": true
+  },
+  "boost5": {
+    "family": "boost",
+    "baseline_sources": 1,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 1,
+      "electric": 1,
+      "ripple": 7
+    },
+    "roles": {
+      "U1": "regulator_switching"
+    },
+    "models": [
+      {
+        "subject": "cell:boost:U1",
+        "parameter": "f_sw_Hz",
+        "typ": 500000.0
+      },
+      {
+        "subject": "cell:boost:U1",
+        "parameter": "R_on_ohm",
+        "typ": 0.4
+      },
+      {
+        "subject": "heat:U1",
+        "parameter": "R_on_ohm",
+        "typ": 0.4
+      }
+    ],
+    "outputs": [
+      "Net-(D1-A)"
+    ],
+    "cells": [
+      "cell:cell:boost:U1"
+    ],
+    "parts": {
+      "U1": "MCP1664T-E/OT",
+      "L1": "4.7uH"
+    },
+    "devices_W": {
+      "L1": 0.006773,
+      "U1": 0.034586
+    },
+    "winding": [
+      "L1: winding 94.4 mOhm (55.3 .. 199): DCR = K L / a^2 for 4.7 uH and a 3.8 mm (courtyard box (an upper bound on the body) 3.8 x 3.8 mm); K 1.7e+05 .. 6.1e+05 ohm mm^2/H from 375 power inductors' datasheets (haslam.excite.models.DCR_K); state parts.<ref>.DCR_ohm"
+    ],
+    "uncertain": 18,
+    "complete": true
+  },
+  "buck2": {
+    "family": "sealed buck",
+    "baseline_sources": 0,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 1,
+      "electric": 0,
+      "ripple": 0
+    },
+    "roles": {
+      "U101": "regulator_module"
+    },
+    "models": [
+      {
+        "subject": "cell:buck:U101",
+        "parameter": "f_sw_Hz",
+        "typ": 1000000.0
+      }
+    ],
+    "outputs": [
+      "/VPV"
+    ],
+    "cells": [
+      "cell:cell:buck:U101"
+    ],
+    "parts": {
+      "U101": "LTM8062AEV-PBF"
+    },
+    "devices_W": {
+      "U101": 0.061131
+    },
+    "winding": [
+      "cell:buck:U101: integrated magnetics, input-port response only. Internal loop, switch peak and winding are unobserved."
+    ],
+    "uncertain": 14,
+    "complete": true
+  },
+  "buck5": {
+    "family": "buck",
+    "baseline_sources": 1,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 1,
+      "electric": 1,
+      "ripple": 7
+    },
+    "roles": {
+      "U1": "regulator_switching"
+    },
+    "models": [
+      {
+        "subject": "cell:buck:U1",
+        "parameter": "f_sw_Hz",
+        "typ": 489897.94855663565
+      },
+      {
+        "subject": "cell:buck:U1",
+        "parameter": "R_on_ohm",
+        "typ": 0.15165750888103102
+      },
+      {
+        "subject": "cell:buck:U1",
+        "parameter": "V_max_V",
+        "typ": 40.0
+      },
+      {
+        "subject": "heat:U1",
+        "parameter": "R_on_ohm",
+        "typ": 0.15165750888103102
+      }
+    ],
+    "outputs": [
+      "Net-(D1-K)"
+    ],
+    "cells": [
+      "cell:cell:buck:U1"
+    ],
+    "parts": {
+      "Q2": "AO3400A",
+      "L1": "100\u00b5H",
+      "Q1": "AO3400A",
+      "U1": "TPS5430DDA"
+    },
+    "devices_W": {
+      "L1": 0.305472,
+      "U1": 0.074775
+    },
+    "winding": [
+      "L1: winding 637 mOhm (374 .. 1.34e+03): DCR = K L / a^2 for 100 uH and a 6.75 mm (courtyard box (an upper bound on the body) 7 x 6.5 mm); K 1.7e+05 .. 6.1e+05 ohm mm^2/H from 375 power inductors' datasheets (haslam.excite.models.DCR_K); state parts.<ref>.DCR_ohm"
+    ],
+    "uncertain": 13,
+    "complete": true
+  },
+  "buck6": {
+    "family": "buck",
+    "baseline_sources": 1,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 1,
+      "electric": 1,
+      "ripple": 7
+    },
+    "roles": {
+      "U7": "regulator_switching",
+      "U3": "current_sense"
+    },
+    "models": [
+      {
+        "subject": "cell:buck:U7",
+        "parameter": "f_sw_Hz",
+        "typ": 500000.0
+      },
+      {
+        "subject": "cell:buck:U7",
+        "parameter": "R_on_ohm",
+        "typ": 0.031
+      },
+      {
+        "subject": "cell:buck:U7",
+        "parameter": "R_sync_ohm",
+        "typ": 0.016
+      },
+      {
+        "subject": "dc:U3",
+        "parameter": "I_A",
+        "typ": 0.00031,
+        "rail": "Net-(U3-VS)"
+      },
+      {
+        "subject": "heat:U7",
+        "parameter": "R_on_ohm",
+        "typ": 0.031
+      }
+    ],
+    "outputs": [
+      "/V_sw"
+    ],
+    "cells": [
+      "cell:cell:buck:U7"
+    ],
+    "parts": {
+      "U7": "TPS565201DDCR",
+      "L1": "XFL4020-472MEC",
+      "U3": "INA260AIPWR"
+    },
+    "devices_W": {
+      "L1": 0.019717,
+      "U3": 0.00155,
+      "U7": 0.045079
+    },
+    "winding": [
+      "L1: winding 0.0522 ohm from Coilcraft https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xfl/xfl4020/xfl4020-472/ typical and max DCR"
+    ],
+    "uncertain": 13,
+    "complete": true
+  },
+  "motor3": {
+    "family": "bridge",
+    "baseline_sources": 0,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 1,
+      "electric": 1,
+      "ripple": 0
+    },
+    "roles": {
+      "U1.B1": "motor_driver"
+    },
+    "models": [
+      {
+        "subject": "cell:half_bridge:U1.B1",
+        "parameter": "R_path_ohm",
+        "typ": 0.5
+      },
+      {
+        "subject": "cell:half_bridge:U1.B1:leg2",
+        "parameter": "R_path_ohm",
+        "typ": 0.5
+      },
+      {
+        "subject": "cell:half_bridge:U1.B1:leg3",
+        "parameter": "R_path_ohm",
+        "typ": 0.5
+      },
+      {
+        "subject": "cell:half_bridge:U1.B1:leg4",
+        "parameter": "R_path_ohm",
+        "typ": 0.5
+      },
+      {
+        "subject": "dc:U1.B1",
+        "parameter": "I_A",
+        "typ": 0.0011,
+        "rail": "/VCC"
+      }
+    ],
+    "outputs": [
+      "/A01B",
+      "/A02B",
+      "/B01B",
+      "/B02B"
+    ],
+    "cells": [
+      "cell:cell:half_bridge:U1.B1",
+      "cell:cell:half_bridge:U1.B1:leg2",
+      "cell:cell:half_bridge:U1.B1:leg3",
+      "cell:cell:half_bridge:U1.B1:leg4"
+    ],
+    "parts": {
+      "U1.B1": "TB6612FNG_C_8_EL"
+    },
+    "devices_W": {
+      "U1.B1": 0.526021
+    },
+    "winding": [],
+    "uncertain": 28,
+    "complete": true
+  },
+  "motor4": {
+    "family": "bridge",
+    "baseline_sources": 1,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 1,
+      "electric": 1,
+      "ripple": 0
+    },
+    "roles": {
+      "U2": "mcu",
+      "U1": "regulator_linear",
+      "U3": "motor_driver"
+    },
+    "models": [
+      {
+        "subject": "cell:half_bridge:U3",
+        "parameter": "R_path_ohm",
+        "typ": 0.4
+      },
+      {
+        "subject": "cell:half_bridge:U3:leg2",
+        "parameter": "R_path_ohm",
+        "typ": 0.4
+      },
+      {
+        "subject": "cell:half_bridge:U3:leg3",
+        "parameter": "R_path_ohm",
+        "typ": 0.4
+      },
+      {
+        "subject": "cell:half_bridge:U3:leg4",
+        "parameter": "R_path_ohm",
+        "typ": 0.4
+      },
+      {
+        "subject": "dc:U2",
+        "parameter": "I_A",
+        "typ": 0.0015,
+        "rail": "+3.3VA"
+      },
+      {
+        "subject": "dc:U2",
+        "parameter": "I_A",
+        "typ": 0.0015,
+        "rail": "+3V3"
+      },
+      {
+        "subject": "dc:U1",
+        "parameter": "I_A",
+        "typ": 2e-05,
+        "rail": "VBUS"
+      },
+      {
+        "subject": "dc:U3",
+        "parameter": "I_A",
+        "typ": 0.0015,
+        "rail": "VBUS"
+      }
+    ],
+    "outputs": [
+      "Net-(J3-Pad1)",
+      "Net-(J3-Pad2)",
+      "Net-(U3-Pad10)",
+      "Net-(U3-Pad8)"
+    ],
+    "cells": [
+      "cell:cell:half_bridge:U3",
+      "cell:cell:half_bridge:U3:leg2",
+      "cell:cell:half_bridge:U3:leg3",
+      "cell:cell:half_bridge:U3:leg4"
+    ],
+    "parts": {
+      "U2": "STM32F030F4Px",
+      "U3": "STSPIN220",
+      "U1": "AP2204R-3.3"
+    },
+    "devices_W": {
+      "U1": 0.01955,
+      "U2": 0.0099,
+      "U3": 0.49422
+    },
+    "winding": [],
+    "uncertain": 35,
+    "complete": true
+  },
+  "motor5": {
+    "family": "bridge",
+    "baseline_sources": 1,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 1,
+      "electric": 1,
+      "ripple": 0
+    },
+    "roles": {
+      "U1": "mcu",
+      "U5": "regulator_linear",
+      "U4": "current_sense",
+      "U2": "motor_driver"
+    },
+    "models": [
+      {
+        "subject": "cell:half_bridge:U2",
+        "parameter": "R_path_ohm",
+        "typ": 0.28
+      },
+      {
+        "subject": "cell:half_bridge:U2:leg2",
+        "parameter": "R_path_ohm",
+        "typ": 0.28
+      },
+      {
+        "subject": "dc:U1",
+        "parameter": "I_A",
+        "typ": 0.0024,
+        "rail": "+3V3"
+      },
+      {
+        "subject": "dc:U2",
+        "parameter": "I_A",
+        "typ": 0.0007,
+        "rail": "+3V3"
+      },
+      {
+        "subject": "dc:U5",
+        "parameter": "I_A",
+        "typ": 1.5e-06,
+        "rail": "+BATT"
+      },
+      {
+        "subject": "dc:U2",
+        "parameter": "I_A",
+        "typ": 0.0008,
+        "rail": "Net-(J10-Pin_1)"
+      }
+    ],
+    "outputs": [
+      "Net-(J7-Pin_1)",
+      "Net-(J8-Pin_1)"
+    ],
+    "cells": [
+      "cell:cell:half_bridge:U2",
+      "cell:cell:half_bridge:U2:leg2"
+    ],
+    "parts": {
+      "U1": "ATtiny804-SS",
+      "U4": "ZXCT1009F",
+      "Q1": "2N7002K-AU_R1_000A2",
+      "U5": "AP7370-33Y-13",
+      "U2": "DRV8837DSGR"
+    },
+    "devices_W": {
+      "U1": 0.00792,
+      "U2": 0.338502,
+      "U5": 0.253364
+    },
+    "winding": [],
+    "uncertain": 23,
+    "complete": true
+  },
+  "power0": {
+    "family": "linear charger",
+    "baseline_sources": 0,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 0,
+      "electric": 0,
+      "ripple": 0
+    },
+    "roles": {
+      "U2": "regulator_linear",
+      "U3": "charger",
+      "U1": "battery_monitor"
+    },
+    "models": [
+      {
+        "subject": "dc:U1",
+        "parameter": "I_A",
+        "typ": 2.3e-05,
+        "rail": "+BATT"
+      },
+      {
+        "subject": "dc:U2",
+        "parameter": "I_A",
+        "typ": 4e-05,
+        "rail": "/V_{SYS}"
+      }
+    ],
+    "outputs": [],
+    "cells": [],
+    "parts": {
+      "U2": "ME6211C33M5",
+      "U3": "TP4056-42-ESOP8",
+      "U1": "MAX17048",
+      "Q1": "IRLML6401"
+    },
+    "devices_W": {
+      "U1": 8.5e-05,
+      "U2": 0.117,
+      "U3": 0.05203
+    },
+    "winding": [],
+    "uncertain": 14,
+    "complete": true
+  },
+  "usb1": {
+    "family": "USB microcontroller",
+    "baseline_sources": 0,
+    "calls": {
+      "dc": 1,
+      "thermal": 1,
+      "loops": 0,
+      "electric": 0,
+      "ripple": 0
+    },
+    "roles": {
+      "U1": "mcu"
+    },
+    "models": [
+      {
+        "subject": "dc:U1",
+        "parameter": "I_A",
+        "typ": 0.005,
+        "rail": "+5V"
+      }
+    ],
+    "outputs": [],
+    "cells": [],
+    "parts": {
+      "U1": "ATtiny85-20S"
+    },
+    "devices_W": {
+      "U1": 0.025
+    },
+    "winding": [],
+    "uncertain": 6,
+    "complete": true
+  }
+}

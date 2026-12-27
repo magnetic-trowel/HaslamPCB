@@ -1,0 +1,199 @@
+{
+  "schema": "haslam.part/1",
+  "mpn": "LT8302ES8E#PBF",
+  "manufacturer": "Analog Devices",
+  "family": "LT8302",
+  "status": "research record",
+  "summary": "Primary-sensing isolated flyback",
+  "package": {
+    "name": "S8E",
+    "lands_mm": [
+      [
+        1,
+        -2.6015,
+        -1.905,
+        1.143,
+        0.76
+      ],
+      [
+        2,
+        -2.6015,
+        -0.635,
+        1.143,
+        0.76
+      ],
+      [
+        3,
+        -2.6015,
+        0.635,
+        1.143,
+        0.76
+      ],
+      [
+        4,
+        -2.6015,
+        1.905,
+        1.143,
+        0.76
+      ],
+      [
+        5,
+        2.6015,
+        1.905,
+        1.143,
+        0.76
+      ],
+      [
+        6,
+        2.6015,
+        0.635,
+        1.143,
+        0.76
+      ],
+      [
+        7,
+        2.6015,
+        -0.635,
+        1.143,
+        0.76
+      ],
+      [
+        8,
+        2.6015,
+        -1.905,
+        1.143,
+        0.76
+      ],
+      [
+        9,
+        0,
+        0,
+        2.26,
+        2.99
+      ]
+    ],
+    "pins": {
+      "1": "EN",
+      "2": "INTVCC",
+      "3": "VIN",
+      "4": "GND",
+      "5": "SW",
+      "6": "RFB",
+      "7": "RREF",
+      "8": "TC",
+      "9": "GND"
+    },
+    "src": "ds",
+    "loc": "p. 24 S8E"
+  },
+  "params": {
+    "vin_V": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "25 C typical unless rated range",
+      "min": 3,
+      "max": 42
+    },
+    "quiescent_uA": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "sleep or non-switching",
+      "typ": 106
+    },
+    "current_limit_A": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "typical switch peak",
+      "typ": 4.5
+    },
+    "clock_kHz": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "maximum nominal for LT8302, otherwise PWM",
+      "typ": 380
+    },
+    "reference_V": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "25 C typical unless rated range",
+      "typ": 1
+    },
+    "high_side_mohm": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "internal DMOS 1.5 A",
+      "typ": 80
+    },
+    "active_uA": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "25 C typical unless rated range",
+      "typ": 380
+    },
+    "on_time_min_ns": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "25 C typical unless rated range",
+      "typ": 160
+    },
+    "burst_peak_A": {
+      "src": "ds",
+      "loc": "Electrical characteristics p. 3",
+      "cond": "25 C typical unless rated range",
+      "typ": 0.87
+    },
+    "blocking_V": {
+      "src": "ds",
+      "loc": "p. 1",
+      "cond": "25 C typical unless rated range",
+      "typ": 65
+    }
+  },
+  "sources": [
+    {
+      "id": "ds",
+      "kind": "datasheet",
+      "revision": "Rev G",
+      "retrieved": "2026-12-21",
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/LT8302-8302-3.pdf"
+    },
+    {
+      "id": "life",
+      "kind": "web",
+      "revision": "Manufacturer listing 2026-12-21",
+      "retrieved": "2026-12-21",
+      "url": "https://www.analog.com/en/products/LT8302.html"
+    }
+  ],
+  "stock": [
+    {
+      "distributor": "other",
+      "part": "LT8302ES8E#PBF",
+      "library": "none",
+      "url": "https://www.digikey.com/en/products/detail/analog-devices-inc/LT8302ES8E-PBF/4488938",
+      "retrieved": "2026-12-21",
+      "count": 764,
+      "note": "Indexed DigiKey snapshot, verify before purchase."
+    }
+  ],
+  "notes": "Recommended for new designs per manufacturer listing.",
+  "class": "controller",
+  "gaps": [
+    {
+      "key": "tj_max_C",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "theta_ja_K_W",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "equations.clock_setting",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    },
+    {
+      "key": "equations.output_setting",
+      "reason": "Not extracted or not applicable to this operating law. No release qualification."
+    }
+  ]
+}

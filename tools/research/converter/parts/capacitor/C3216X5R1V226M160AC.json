@@ -1,0 +1,228 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "C3216X5R1V226M160AC",
+ "manufacturer": "TDK",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "TDK 22 uF +-20 % 35 V X5R MLCC in 1206 (3216); in use as the buck-332 output bank; also a 35 V candidate for the M15 22 uF positions. Catalogue facts from the TDK C-series catalogue; curves are inherited M5 read-offs, not re-verified.",
+ "family": "TDK C3216X5R1V226 (C series, commercial grade)",
+ "sources": [
+  {
+   "id": "ccat",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7afe59ef512a15e6ed2849227536902e.pdf?productCode=C69612",
+   "revision": "TDK \"MULTILAYER CERAMIC CHIP CAPACITORS, Commercial grade, general (Up to 75V), C series\", March 2023, footer \"20230302 / mlcc_commercial_general_en.fm\", 57 pages; distributor mirror (LCSC product C69612)",
+   "retrieved": "2026-12-18",
+   "sha256": "7557b2e8964cee061b4f6ad5c1a070f26c4f306264a51190c0054664a33f9836",
+   "note": "Manufacturer catalogue served by a distributor because product.tdk.com refused (403)."
+  },
+  {
+   "id": "cat13",
+   "kind": "other",
+   "url": "https://github.com/magnetic-trowel/HaslamPCB/blob/1204fce5/tools/research/converter/catalog13.json",
+   "revision": "HaslamPCB commit 1204fce5, catalog13.json components.C3216X5R1V226M160AC (identical values in tools/research/buck/caps5.py)",
+   "retrieved": "2026-12-18",
+   "sha256": "e73f8bbc0021754905ce8287dbe1f50e44cafa46fdbf179115290a8891e3e1a8",
+   "note": "Inherited M5 manual read-offs; locator there: \"Inherited M5 manual read-offs from characteristic sheet. Confirm revision and axes before reuse.\"; uncertainty there: \"Nominal capacitance tolerance only. Curve errors unbounded. No combined temperature and bias data.\""
+  },
+  {
+   "id": "chara",
+   "kind": "characterization",
+   "url": "https://product.tdk.com/info/en/documents/chara_sheet/C3216X5R1V226M160AC.pdf",
+   "revision": "TDK characteristic sheet, revision 2016-01-03 as recorded in catalog13.json (not re-read)",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "Origin of the inherited read-offs. product.tdk.com answered 403 (Akamai \"Access Denied\") for this file, the product page and the catalogue PDF on 2026-12-18; not retried."
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [3.2, 1.6, 1.6]
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 17.6,
+   "typ": 22.0,
+   "max": 26.4,
+   "cond": "nominal and +-20 % tolerance (M)",
+   "src": "ccat",
+   "loc": "p. 45 capacitance range table X5R, row 22 uF / 3216 / 1.60+-0.20 / +-20 %; limits computed as nominal x (1 +- 0.20)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "",
+   "src": "ccat",
+   "loc": "p. 45 row \"22 uF 3216 +-20%\"; p. 4 tolerance code M = +-20%"
+  },
+  "rated_V": {
+   "max": 35,
+   "cond": "rated DC voltage",
+   "src": "ccat",
+   "loc": "p. 45 column \"Rated voltage Edc: 35V\"; p. 4 voltage code 1V = 35V"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "X5R temperature range",
+   "src": "ccat",
+   "loc": "p. 45 header \"X5R (-55 to +85 C, +-15%)\"; p. 4 temperature characteristics table"
+  },
+  "temperature_max_C": {
+   "max": 85,
+   "cond": "X5R temperature range",
+   "src": "ccat",
+   "loc": "p. 45 header \"X5R (-55 to +85 C, +-15%)\"; p. 4 temperature characteristics table"
+  },
+  "capacitance_change_temp_pct": {
+   "min": -15,
+   "max": 15,
+   "cond": "-55 to +85 C, X5R",
+   "src": "ccat",
+   "loc": "p. 4 temperature characteristics table, X5R"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "ccat",
+   "loc": "p. 3 dimension table, C3216"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "ccat",
+   "loc": "p. 3 dimension table, C3216"
+  },
+  "body_thickness_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "ccat",
+   "loc": "p. 45 thickness column \"1.60+-0.20\""
+  },
+  "terminal_width_mm": {
+   "min": 0.2,
+   "cond": "B",
+   "src": "ccat",
+   "loc": "p. 3 dimension table, C3216 \"B 0.20 min.\""
+  },
+  "terminal_spacing_mm": {
+   "min": 1.0,
+   "cond": "G (gap between terminations)",
+   "src": "ccat",
+   "loc": "p. 3 dimension table, C3216 \"G 1.00 min.\""
+  },
+  "capacitance_bias_3p3V_uF": {
+   "typ": 16.97,
+   "cond": "3.3 V DC; sheet temperature and AC level not recorded",
+   "src": "cat13",
+   "loc": "nominal 22 uF x inherited bias fraction at 3.3 V (linear interpolation of the read-offs); assumes the 0 V value equals the nominal",
+   "method": "computed",
+   "uncertainty": "inherited M5 manual read-offs, not re-verified: catalog13.json says \"Curve errors unbounded\" and asks to confirm revision and axes; the TDK sheet could not be fetched to check them"
+  },
+  "capacitance_bias_5V_uF": {
+   "typ": 12.98,
+   "cond": "5 V DC; sheet temperature and AC level not recorded",
+   "src": "cat13",
+   "loc": "nominal 22 uF x inherited bias fraction at 5 V (linear interpolation of the read-offs); assumes the 0 V value equals the nominal",
+   "method": "computed",
+   "uncertainty": "inherited M5 manual read-offs, not re-verified: catalog13.json says \"Curve errors unbounded\" and asks to confirm revision and axes; the TDK sheet could not be fetched to check them"
+  },
+  "capacitance_bias_9V_uF": {
+   "typ": 7.48,
+   "cond": "9 V DC; sheet temperature and AC level not recorded",
+   "src": "cat13",
+   "loc": "nominal 22 uF x inherited bias fraction at 9 V (linear interpolation of the read-offs); assumes the 0 V value equals the nominal",
+   "method": "computed",
+   "uncertainty": "inherited M5 manual read-offs, not re-verified: catalog13.json says \"Curve errors unbounded\" and asks to confirm revision and axes; the TDK sheet could not be fetched to check them"
+  },
+  "esr_400kHz_mohm": {
+   "typ": 2.28,
+   "cond": "400 kHz, 0 V DC; temperature not recorded",
+   "src": "cat13",
+   "loc": "inherited ESR read-offs, log-log interpolation (the same rule as caps5.Pair.resistance)",
+   "method": "computed",
+   "uncertainty": "inherited M5 manual read-offs, not re-verified: catalog13.json says \"Curve errors unbounded\" and asks to confirm revision and axes; the TDK sheet could not be fetched to check them"
+  },
+  "esr_500kHz_mohm": {
+   "typ": 2.17,
+   "cond": "500 kHz, 0 V DC; temperature not recorded",
+   "src": "cat13",
+   "loc": "inherited ESR read-offs, log-log interpolation (the same rule as caps5.Pair.resistance)",
+   "method": "computed",
+   "uncertainty": "inherited M5 manual read-offs, not re-verified: catalog13.json says \"Curve errors unbounded\" and asks to confirm revision and axes; the TDK sheet could not be fetched to check them"
+  },
+  "esr_600kHz_mohm": {
+   "typ": 2.21,
+   "cond": "600 kHz, 0 V DC; temperature not recorded",
+   "src": "cat13",
+   "loc": "inherited ESR read-offs, log-log interpolation (the same rule as caps5.Pair.resistance)",
+   "method": "computed",
+   "uncertainty": "inherited M5 manual read-offs, not re-verified: catalog13.json says \"Curve errors unbounded\" and asks to confirm revision and axes; the TDK sheet could not be fetched to check them"
+  }
+ },
+ "curves": {
+  "capacitance_vs_dc_bias": {
+   "x": "dc_bias_V",
+   "y": "capacitance_fraction",
+   "points": [[0.0, 1.0], [1.0, 0.99], [2.0, 0.91], [3.0, 0.79], [3.32, 0.77], [4.0, 0.69], [5.0, 0.59], [6.0, 0.5], [8.0, 0.38], [10.0, 0.3]],
+   "cond": "temperature and AC level of the sheet not recorded with the read-offs; capacitance relative to the 0 V value. Read-offs end at 10 V.",
+   "src": "cat13",
+   "loc": "catalog13.json components.C3216X5R1V226M160AC.bias_V_fraction, read off the TDK characteristic sheet DC-bias plot (source chara)",
+   "method": "digitized",
+   "uncertainty": "inherited M5 manual read-offs, not re-verified: catalog13.json says \"Curve errors unbounded\" and asks to confirm revision and axes; the TDK sheet could not be fetched to check them"
+  },
+  "esr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [[100000.0, 3.04], [450000.0, 2.22], [500000.0, 2.17], [550000.0, 2.17], [1000000.0, 2.43], [2000000.0, 5.89], [5000000.0, 8.34], [10000000.0, 10.2], [20000000.0, 12.77], [50000000.0, 17.88], [100000000.0, 27.7], [150000000.0, 32.3], [200000000.0, 37.9], [300000000.0, 48.3], [500000000.0, 63.3], [800000000.0, 81.7], [980000000.0, 94.8]],
+   "cond": "0 V DC (\"zero_bias\" in catalog13.json); temperature not recorded with the read-offs",
+   "src": "cat13",
+   "loc": "catalog13.json components.C3216X5R1V226M160AC.zero_bias_Hz_ESR_mohm, read off the TDK characteristic sheet ESR plot (source chara)",
+   "method": "digitized",
+   "uncertainty": "inherited M5 manual read-offs, not re-verified: catalog13.json says \"Curve errors unbounded\" and asks to confirm revision and axes; the TDK sheet could not be fetched to check them"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3216X5R1V226M160AC",
+   "note": "TDK offers SPICE netlists (static and DC-bias dependent) and S-parameters through the product page and its SEAT tool on product.tdk.com, which answered 403 on 2026-12-18; nothing downloaded."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "TDK publishes ESL only through its characteristic sheets, SPICE netlists and S-parameters on product.tdk.com, which answered 403 on 2026-12-18; the inherited M5 data hold no ESL."
+  },
+  {
+   "key": "impedance_vs_frequency",
+   "reason": "Not in the inherited read-offs (ESR only) and the TDK characteristic sheet could not be fetched (403)."
+  },
+  {
+   "key": "capacitance_vs_temperature",
+   "reason": "Not in the inherited read-offs and the TDK characteristic sheet could not be fetched (403); only the catalogue temperature-characteristic band is recorded (capacitance_change_temp_pct)."
+  },
+  {
+   "key": "temperature_rise_vs_ripple_current",
+   "reason": "TDK characteristic sheet (403) not available; no ripple data."
+  }
+ ],
+ "notes": ["In use: buck-332 output bank C6, C7 (two in parallel at 3.32 V). The curves are the inherited M5 read-offs (catalog13.json, caps5.py OUTPUT, identical); they could not be reconciled with TDK data because product.tdk.com refused every request.", "Effective capacitance from the inherited DC-bias fraction: 3.3 V 17 uF, 5 V 13 uF, 9 V 7.48 uF per part. The read-offs stop at 10 V (fraction 0.30), so 12 V and 16 V are not covered; the AC level of the sheet is not recorded.", "Voltage rating: at 35 V this is the highest-rated 22 uF 1206 in the TDK March 2023 C-series catalogue (p. 45: 16, 25 and 35 V columns for 22 uF in 3216; no 50 V), and with Samsung CL32B226KLV6PN (1210 X7R) the only 35 V 22 uF found in 1206/1210. X5R: maximum temperature 85 C, so it suits the M15 stages only if the board stays below 85 C including self-heating.", "The catalogue marks parts not recommended for new designs in grey; the text extraction used here cannot see the colour, so the status of this part in March 2023 is not recorded.", "No lands_mm: the TDK catalogues read here give no land pattern and no other TDK document could be fetched. library13.json carries lands [[1, -1.475, 0, 1.15, 1.8], [2, 1.475, 0, 1.15, 1.8]] for this footprint with no source; for comparison the Samsung MLCC Product Manual reflow footprint for 3216 +-0.20 gives lands at x +-1.475 mm, 1.25 x 1.80 mm (see CL31A226KAHNNNE.json), i.e. the same centres with 0.10 mm longer lands."],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C69612",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C69612",
+   "retrieved": "2026-12-18",
+   "note": "record mpn"
+  }
+ ]
+}

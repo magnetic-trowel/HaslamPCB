@@ -1,0 +1,2372 @@
+{
+ "specs": {
+  "original": {
+   "vin_V": [
+    11,
+    15
+   ],
+   "vout_nominal_V": 3.32,
+   "power_out_W": 5
+  },
+  "industrial": {
+   "vin_V": [
+    18,
+    30
+   ],
+   "vout_nominal_V": 5,
+   "current_out_A": 3
+  },
+  "logic": {
+   "vin_V": [
+    9,
+    12
+   ],
+   "vout_nominal_V": 2.5,
+   "current_out_A": 1.2
+  },
+  "core": {
+   "vin_V": [
+    12,
+    16
+   ],
+   "vout_nominal_V": 1.8,
+   "current_out_A": 1.5
+  },
+  "aux": {
+   "vin_V": [
+    18,
+    24
+   ],
+   "vout_nominal_V": 5,
+   "current_out_A": 1.6
+  },
+  "infeasible": {
+   "vin_V": [
+    18,
+    30
+   ],
+   "vout_nominal_V": 5,
+   "current_out_A": 6
+  }
+ },
+ "runs": {
+  "original": {
+   "status": "research_ready",
+   "excluded": {},
+   "intake_s": 0.3365120000089519,
+   "solve_s": 20.60027529997751,
+   "results": {
+    "compact": {
+     "conditions": 30,
+     "routes": "b95cd80bf3e1cce1cbc85314a85bb423f7e6dad60efc1e349b8ae247acbfa64e",
+     "graph": "c45ac60ae861262645b5c35a2d9dd6ca98dd9b8857f7d2d93fa2ca7b37367fc9",
+     "checks": {
+      "divider_V": [
+       3.2392251842657354,
+       3.4010053959459454
+      ],
+      "enable_V": [
+       1.6779661016949152,
+       2.288135593220339
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.0019067796610169492,
+      "high_trip_min_A": 2.8,
+      "low_trip_min_A": 2,
+      "enabled_typical_max_line_V": 2.320169491525424,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 13.0,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.2888656983265859,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8753551331063378,
+       "loss_W": 0.7119674185912405,
+       "ripple_V": 0.0901294503666531,
+       "peak_A": 2.021286336003143,
+       "max_C": 85.27284955051022
+      },
+      {
+       "vin": 11,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.342533278939178,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.877169207708505,
+       "loss_W": 0.700154492497377,
+       "ripple_V": 0.0898564247710808,
+       "peak_A": 1.98392179352729,
+       "max_C": 83.09929993487594
+      },
+      {
+       "vin": 15,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.24976711307300703,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8731854280571307,
+       "loss_W": 0.7261606061443115,
+       "ripple_V": 0.09030586114464426,
+       "peak_A": 2.0485694639750918,
+       "max_C": 87.83148783537355
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 0.8750236704577933,
+      "ripple_V": 0.09373875983359384,
+      "max_C": 108.01182983935081,
+      "headroom_A": 0.5287365494127534,
+      "peak_A": 2.2712634505872464,
+      "copper_W": 0.4476148814200952,
+      "cu_C": 46.04224093154217
+     },
+     "setting": {
+      "clock_kHz": [
+       450,
+       500,
+       550
+      ],
+      "rt": "",
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    },
+    "discrete": {
+     "conditions": 30,
+     "routes": "7ebc55c4b5977cce7e26340bf4cc16b7a8454a340fe2f4ca2e632deb599f52e6",
+     "graph": "8474aee10dd386625bc1c407900b851e505efb357cd482a876810eaca9c8e6c5",
+     "checks": {
+      "divider_V": [
+       3.2807404602197803,
+       3.3593805798998995
+      ],
+      "enable_V": [
+       1.6779661016949152,
+       2.288135593220339
+      ],
+      "soft_start_s": 0.002,
+      "boot_F": 1e-07,
+      "enable_W": 0.0019067796610169492,
+      "sense_relative_error": -0.002574999999999883,
+      "trip_at_typical_dcr_high_offset_A": 4.198730158730158,
+      "nominal_trip_A": 3.8095238095238098,
+      "boot_sag_V": 0.17,
+      "bias_drop_V": 0.0264,
+      "enabled_typical_max_line_V": 2.31864406779661
+     },
+     "nominal": [
+      {
+       "vin": 13.0,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.2683436665560888,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.9025014316665846,
+       "loss_W": 0.5401574164451561,
+       "ripple_V": 0.0070229286996317175,
+       "peak_A": 1.9981253107019306,
+       "max_C": 48.21269064040136
+      },
+      {
+       "vin": 11,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.3179813843623967,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.9096762385415219,
+       "loss_W": 0.4964610354299989,
+       "ripple_V": 0.007116216880393779,
+       "peak_A": 1.9657389598190718,
+       "max_C": 44.82086763887983
+      },
+      {
+       "vin": 15,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.2321143818706702,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8950421476720257,
+       "loss_W": 0.5863291052883159,
+       "ripple_V": 0.00690559947893322,
+       "peak_A": 2.021702604926233,
+       "max_C": 51.63776219959803
+      }
+     ],
+     "reasons": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "metrics": {
+      "loss_W": 0.8446783412236006,
+      "ripple_V": 0.011241484758887556,
+      "max_C": 68.53905805587178,
+      "headroom_A": 0.4993581262355029,
+      "peak_A": 2.3188447146228803,
+      "copper_W": 0.15563727491174975,
+      "cu_C": 35.368974764305044,
+      "phase_deg": 52.46900448426009,
+      "gain_dB": 21.28669044215055
+     },
+     "setting": {
+      "clock_kHz": [
+       400,
+       500,
+       600
+      ],
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    },
+    "integrated": {
+     "conditions": 30,
+     "routes": "b95cd80bf3e1cce1cbc85314a85bb423f7e6dad60efc1e349b8ae247acbfa64e",
+     "graph": "430ad28530cd6aafde35226c046649b16bf6b747e5e07f2f99d7075b991bfa11",
+     "checks": {
+      "divider_V": [
+       3.2392251842657354,
+       3.4010053959459454
+      ],
+      "enable_V": [
+       1.6779661016949152,
+       2.288135593220339
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.0019067796610169492,
+      "high_trip_min_A": 4.2,
+      "low_trip_min_A": 2.9,
+      "enabled_typical_max_line_V": 2.320169491525424,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 13.0,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.2888656983265859,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8753551331063378,
+       "loss_W": 0.7119674185912405,
+       "ripple_V": 0.0901294503666531,
+       "peak_A": 2.021286336003143,
+       "max_C": 85.27284955051022
+      },
+      {
+       "vin": 11,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.342533278939178,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.877169207708505,
+       "loss_W": 0.700154492497377,
+       "ripple_V": 0.0898564247710808,
+       "peak_A": 1.98392179352729,
+       "max_C": 83.09929993487594
+      },
+      {
+       "vin": 15,
+       "output_V": 3.32,
+       "current_A": 1.5060240963855422,
+       "duty": 0.24976711307300703,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8731854280571307,
+       "loss_W": 0.7261606061443115,
+       "ripple_V": 0.09030586114464426,
+       "peak_A": 2.0485694639750918,
+       "max_C": 87.83148783537355
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 0.8750236704577933,
+      "ripple_V": 0.09373875983359384,
+      "max_C": 108.01182983935081,
+      "headroom_A": 1.7574128008890955,
+      "peak_A": 2.2712634505872464,
+      "copper_W": 0.4476148814200952,
+      "cu_C": 46.04224093154217
+     },
+     "setting": {
+      "clock_kHz": [
+       450,
+       500,
+       550
+      ],
+      "rt": "",
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    }
+   }
+  },
+  "industrial": {
+   "status": "research_ready",
+   "excluded": {
+    "discrete": "recommended input range",
+    "compact": "continuous output current rating"
+   },
+   "intake_s": 0.19415630004368722,
+   "solve_s": 12.75531650002813,
+   "results": {
+    "integrated": {
+     "conditions": 30,
+     "routes": "7a2bcc38e506488a9efb5645446f0b43eee13dd74886259213439e852e21d1ee",
+     "graph": "39759de846e14d2e397e7bbce4b882bfcf62295eecd991e4b4c306a86b2a5b4f",
+     "checks": {
+      "divider_V": [
+       4.876041973776224,
+       5.124342326576576
+      ],
+      "enable_V": [
+       2.7457627118644066,
+       4.576271186440678
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.007627118644067797,
+      "high_trip_min_A": 4.2,
+      "low_trip_min_A": 2.9,
+      "enabled_typical_max_line_V": 4.608305084745763,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 24.0,
+       "output_V": 5,
+       "current_A": 3,
+       "duty": 0.2246176277783929,
+       "frequency_Hz": 1200000.0,
+       "harmonics": 65,
+       "efficiency": 0.8921358069149233,
+       "loss_W": 1.8135836312536233,
+       "ripple_V": 0.03700145153071964,
+       "peak_A": 3.6101538251668503,
+       "max_C": 111.37401194574771
+      },
+      {
+       "vin": 18,
+       "output_V": 5,
+       "current_A": 3,
+       "duty": 0.30060650701270886,
+       "frequency_Hz": 1200000.0,
+       "harmonics": 65,
+       "efficiency": 0.9008272971890698,
+       "loss_W": 1.6513604181465302,
+       "ripple_V": 0.037835448798479374,
+       "peak_A": 3.55201622294581,
+       "max_C": 101.95598319678977
+      },
+      {
+       "vin": 30,
+       "output_V": 5,
+       "current_A": 3,
+       "duty": 0.1793806005009282,
+       "frequency_Hz": 1200000.0,
+       "harmonics": 65,
+       "efficiency": 0.883574169389872,
+       "loss_W": 1.9765035235896957,
+       "ripple_V": 0.03688238998578368,
+       "peak_A": 3.6448418027200895,
+       "max_C": 121.57721207945328
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 2.3493610530467564,
+      "ripple_V": 0.03985296212761721,
+      "max_C": 148.35250456216676,
+      "headroom_A": 0.2230445704787556,
+      "peak_A": 3.9769554295212446,
+      "copper_W": 0.3599984132858781,
+      "cu_C": 54.8481346409053
+     },
+     "setting": {
+      "clock_kHz": [
+       1000,
+       1200,
+       1350
+      ],
+      "rt": "GND",
+      "inductor": "XGL4030-332MEC",
+      "stack": "heavy",
+      "spread": true,
+      "choke": "332"
+     },
+     "stack": "heavy"
+    }
+   }
+  },
+  "logic": {
+   "status": "research_ready",
+   "excluded": {},
+   "intake_s": 0.40085780003573745,
+   "solve_s": 28.17995979997795,
+   "results": {
+    "compact": {
+     "conditions": 30,
+     "routes": "b95cd80bf3e1cce1cbc85314a85bb423f7e6dad60efc1e349b8ae247acbfa64e",
+     "graph": "47d3b0c104ac405e1b56e8f34bd407a1f8aa42a50db8e85393eb8b0f93f73e85",
+     "checks": {
+      "divider_V": [
+       2.440302703671329,
+       2.559852846471472
+      ],
+      "enable_V": [
+       1.3728813559322033,
+       1.8305084745762712
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.0012203389830508474,
+      "high_trip_min_A": 2.8,
+      "low_trip_min_A": 2,
+      "enabled_typical_max_line_V": 1.8625423728813562,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 10.5,
+       "output_V": 2.5,
+       "current_A": 1.2,
+       "duty": 0.26990470970086067,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.870316224854271,
+       "loss_W": 0.44702294904628626,
+       "ripple_V": 0.07202739432502155,
+       "peak_A": 1.5928090343276804,
+       "max_C": 63.85934149389537
+      },
+      {
+       "vin": 9,
+       "output_V": 2.5,
+       "current_A": 1.2,
+       "duty": 0.31582809612048723,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8724484579157192,
+       "loss_W": 0.43859854731935094,
+       "ripple_V": 0.07183017647329162,
+       "peak_A": 1.569116327514474,
+       "max_C": 62.245471353933304
+      },
+      {
+       "vin": 12,
+       "output_V": 2.5,
+       "current_A": 1.2,
+       "duty": 0.2356543133075168,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8679345573625599,
+       "loss_W": 0.4564817987156355,
+       "ripple_V": 0.07219792236232273,
+       "peak_A": 1.6103972223191427,
+       "max_C": 65.63895014435626
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 0.5348457787257995,
+      "ripple_V": 0.07498563333181396,
+      "max_C": 77.80625809982092,
+      "headroom_A": 1.0213595731310656,
+      "peak_A": 1.7786404268689342,
+      "copper_W": 0.2746921622284345,
+      "cu_C": 37.95027883307915
+     },
+     "setting": {
+      "clock_kHz": [
+       450,
+       500,
+       550
+      ],
+      "rt": "",
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    },
+    "discrete": {
+     "conditions": 30,
+     "routes": "7ebc55c4b5977cce7e26340bf4cc16b7a8454a340fe2f4ca2e632deb599f52e6",
+     "graph": "a83405d0fb60e46a858381935bc74130b32b54a2965034879d9cf5d2b3e8828e",
+     "checks": {
+      "divider_V": [
+       2.47669386660989,
+       2.5353909504739733
+      ],
+      "enable_V": [
+       1.3728813559322033,
+       1.8305084745762712
+      ],
+      "soft_start_s": 0.002,
+      "boot_F": 1e-07,
+      "enable_W": 0.0012203389830508474,
+      "sense_relative_error": -0.002574999999999883,
+      "trip_at_typical_dcr_high_offset_A": 4.198730158730158,
+      "nominal_trip_A": 3.8095238095238098,
+      "boot_sag_V": 0.17,
+      "bias_drop_V": 0.0264,
+      "enabled_typical_max_line_V": 1.8610169491525423
+     },
+     "nominal": [
+      {
+       "vin": 10.5,
+       "output_V": 2.506,
+       "current_A": 1.2,
+       "duty": 0.2512168980150605,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8870790565063501,
+       "loss_W": 0.3828022528358191,
+       "ripple_V": 0.005450903415251566,
+       "peak_A": 1.574647214706836,
+       "max_C": 43.424458881073484
+      },
+      {
+       "vin": 9,
+       "output_V": 2.506,
+       "current_A": 1.2,
+       "duty": 0.29379435722097175,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8956117445667717,
+       "loss_W": 0.35050496338751397,
+       "ripple_V": 0.0055254148057326535,
+       "peak_A": 1.554043912021998,
+       "max_C": 40.88994266771225
+      },
+      {
+       "vin": 12,
+       "output_V": 2.506,
+       "current_A": 1.2,
+       "duty": 0.21942046209655724,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8783551146485974,
+       "loss_W": 0.4164722139462776,
+       "ripple_V": 0.005366580038667886,
+       "peak_A": 1.5900058122198484,
+       "max_C": 45.97744981204441
+      }
+     ],
+     "reasons": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+     ],
+     "metrics": {
+      "loss_W": 0.6020422666577826,
+      "ripple_V": 0.008000862909061858,
+      "max_C": 59.322884186673996,
+      "headroom_A": 1.1154169395341356,
+      "peak_A": 1.8147004974309966,
+      "copper_W": 0.09399918205586687,
+      "cu_C": 31.79010125078889,
+      "phase_deg": 43.01404707605916,
+      "gain_dB": 22.114938867743817
+     },
+     "setting": {
+      "clock_kHz": [
+       400,
+       500,
+       600
+      ],
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    },
+    "integrated": {
+     "conditions": 30,
+     "routes": "b95cd80bf3e1cce1cbc85314a85bb423f7e6dad60efc1e349b8ae247acbfa64e",
+     "graph": "a882b8e458e370b3192378c763ba536a02a1f4472d5abbe44fc427e5f508ee63",
+     "checks": {
+      "divider_V": [
+       2.440302703671329,
+       2.559852846471472
+      ],
+      "enable_V": [
+       1.3728813559322033,
+       1.8305084745762712
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.0012203389830508474,
+      "high_trip_min_A": 4.2,
+      "low_trip_min_A": 2.9,
+      "enabled_typical_max_line_V": 1.8625423728813562,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 10.5,
+       "output_V": 2.5,
+       "current_A": 1.2,
+       "duty": 0.26990470970086067,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.870316224854271,
+       "loss_W": 0.44702294904628626,
+       "ripple_V": 0.07202739432502155,
+       "peak_A": 1.5928090343276804,
+       "max_C": 63.85934149389537
+      },
+      {
+       "vin": 9,
+       "output_V": 2.5,
+       "current_A": 1.2,
+       "duty": 0.31582809612048723,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8724484579157192,
+       "loss_W": 0.43859854731935094,
+       "ripple_V": 0.07183017647329162,
+       "peak_A": 1.569116327514474,
+       "max_C": 62.245471353933304
+      },
+      {
+       "vin": 12,
+       "output_V": 2.5,
+       "current_A": 1.2,
+       "duty": 0.2356543133075168,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8679345573625599,
+       "loss_W": 0.4564817987156355,
+       "ripple_V": 0.07219792236232273,
+       "peak_A": 1.6103972223191427,
+       "max_C": 65.63895014435626
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 0.5348457787257995,
+      "ripple_V": 0.07498563333181396,
+      "max_C": 77.80625809982092,
+      "headroom_A": 1.9807036563036702,
+      "peak_A": 1.7786404268689342,
+      "copper_W": 0.2746921622284345,
+      "cu_C": 37.95027883307915
+     },
+     "setting": {
+      "clock_kHz": [
+       450,
+       500,
+       550
+      ],
+      "rt": "",
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    }
+   }
+  },
+  "core": {
+   "status": "research_ready",
+   "excluded": {
+    "discrete": "discrete Qoss model ends at 15 V"
+   },
+   "intake_s": 0.23964809998869896,
+   "solve_s": 8.04744059999939,
+   "results": {
+    "compact": {
+     "conditions": 30,
+     "routes": "b95cd80bf3e1cce1cbc85314a85bb423f7e6dad60efc1e349b8ae247acbfa64e",
+     "graph": "1e583d5b6b4d90a57b70abb691e3dc6c20f5c7d464562e27f532dde6e6a758ac",
+     "checks": {
+      "divider_V": [
+       1.7582957080419583,
+       1.8417957920420422
+      ],
+      "enable_V": [
+       1.8305084745762712,
+       2.440677966101695
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.002169491525423729,
+      "high_trip_min_A": 2.8,
+      "low_trip_min_A": 2,
+      "enabled_typical_max_line_V": 2.47271186440678,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 14.0,
+       "output_V": 1.8,
+       "current_A": 1.5,
+       "duty": 0.15701217228480577,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.7991719586371847,
+       "loss_W": 0.678496918991336,
+       "ripple_V": 0.091503780153496,
+       "peak_A": 1.8580801164129703,
+       "max_C": 81.95496342453556
+      },
+      {
+       "vin": 12,
+       "output_V": 1.8,
+       "current_A": 1.5,
+       "duty": 0.18365559424140396,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8025678086286165,
+       "loss_W": 0.6642017172525404,
+       "ripple_V": 0.09124601424409684,
+       "peak_A": 1.8476012993221276,
+       "max_C": 79.22705550694553
+      },
+      {
+       "vin": 16,
+       "output_V": 1.8,
+       "current_A": 1.5,
+       "duty": 0.13713776806524133,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.7955500448553098,
+       "loss_W": 0.6938782575156051,
+       "ripple_V": 0.09143273127770002,
+       "peak_A": 1.8659783335737088,
+       "max_C": 84.86224851650614
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 0.8123641508749703,
+      "ripple_V": 0.09475257941394975,
+      "max_C": 103.94540270555844,
+      "headroom_A": 0.7664803921378385,
+      "peak_A": 2.0221159022103072,
+      "copper_W": 0.43149126470964916,
+      "cu_C": 45.05606824266283
+     },
+     "setting": {
+      "clock_kHz": [
+       450,
+       500,
+       550
+      ],
+      "rt": "",
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    },
+    "integrated": {
+     "conditions": 30,
+     "routes": "b95cd80bf3e1cce1cbc85314a85bb423f7e6dad60efc1e349b8ae247acbfa64e",
+     "graph": "87fe82b067bbc14d807469b478b594c937a6ed5577be338e6c23216342c5f6bd",
+     "checks": {
+      "divider_V": [
+       1.7582957080419583,
+       1.8417957920420422
+      ],
+      "enable_V": [
+       1.8305084745762712,
+       2.440677966101695
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.002169491525423729,
+      "high_trip_min_A": 4.2,
+      "low_trip_min_A": 2.9,
+      "enabled_typical_max_line_V": 2.47271186440678,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 14.0,
+       "output_V": 1.8,
+       "current_A": 1.5,
+       "duty": 0.15701217228480577,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.7991719586371847,
+       "loss_W": 0.678496918991336,
+       "ripple_V": 0.091503780153496,
+       "peak_A": 1.8580801164129703,
+       "max_C": 81.95496342453556
+      },
+      {
+       "vin": 12,
+       "output_V": 1.8,
+       "current_A": 1.5,
+       "duty": 0.18365559424140396,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8025678086286165,
+       "loss_W": 0.6642017172525404,
+       "ripple_V": 0.09124601424409684,
+       "peak_A": 1.8476012993221276,
+       "max_C": 79.22705550694553
+      },
+      {
+       "vin": 16,
+       "output_V": 1.8,
+       "current_A": 1.5,
+       "duty": 0.13713776806524133,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.7955500448553098,
+       "loss_W": 0.6938782575156051,
+       "ripple_V": 0.09143273127770002,
+       "peak_A": 1.8659783335737088,
+       "max_C": 84.86224851650614
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 0.8123641508749703,
+      "ripple_V": 0.09475257941394975,
+      "max_C": 103.94540270555844,
+      "headroom_A": 1.6664803921378384,
+      "peak_A": 2.0221159022103072,
+      "copper_W": 0.43149126470964916,
+      "cu_C": 45.05606824266283
+     },
+     "setting": {
+      "clock_kHz": [
+       450,
+       500,
+       550
+      ],
+      "rt": "",
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    }
+   }
+  },
+  "aux": {
+   "status": "research_ready",
+   "excluded": {
+    "discrete": "recommended input range"
+   },
+   "intake_s": 0.21201870002551004,
+   "solve_s": 13.670367799990345,
+   "results": {
+    "compact": {
+     "conditions": 30,
+     "routes": "b95cd80bf3e1cce1cbc85314a85bb423f7e6dad60efc1e349b8ae247acbfa64e",
+     "graph": "3d92008a7130465929a69e678c3cf779d6300bcfa6dcf08a0b7ec4736da5eb63",
+     "checks": {
+      "divider_V": [
+       4.876041973776224,
+       5.124342326576576
+      ],
+      "enable_V": [
+       2.7457627118644066,
+       3.6610169491525424
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.0048813559322033895,
+      "high_trip_min_A": 2.8,
+      "low_trip_min_A": 2,
+      "enabled_typical_max_line_V": 3.693050847457627,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 21.0,
+       "output_V": 5,
+       "current_A": 1.6,
+       "duty": 0.2603818559742908,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8979462818920231,
+       "loss_W": 0.909218915794776,
+       "ripple_V": 0.09449654538052243,
+       "peak_A": 2.3842944979896092,
+       "max_C": 107.87623175509955
+      },
+      {
+       "vin": 18,
+       "output_V": 5,
+       "current_A": 1.6,
+       "duty": 0.30431964039011156,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.9007506971699215,
+       "loss_W": 0.8814807750194233,
+       "ripple_V": 0.09419916361091714,
+       "peak_A": 2.3387655302766492,
+       "max_C": 103.36342107721043
+      },
+      {
+       "vin": 24,
+       "output_V": 5,
+       "current_A": 1.6,
+       "duty": 0.2275565931286204,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8950185830370971,
+       "loss_W": 0.9383618973064511,
+       "ripple_V": 0.0948795438823972,
+       "peak_A": 2.418505486974354,
+       "max_C": 112.69365271339974
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 1.2315212265028856,
+      "ripple_V": 0.09903372004447902,
+      "max_C": 140.53516210724175,
+      "headroom_A": 0.04592757901727618,
+      "peak_A": 2.7540724209827236,
+      "copper_W": 0.5362952080666211,
+      "cu_C": 54.89614949820639
+     },
+     "setting": {
+      "clock_kHz": [
+       450,
+       500,
+       550
+      ],
+      "rt": "",
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    },
+    "integrated": {
+     "conditions": 30,
+     "routes": "b95cd80bf3e1cce1cbc85314a85bb423f7e6dad60efc1e349b8ae247acbfa64e",
+     "graph": "cffb2ed30e4ce0e23e37645a7b400aea604d9862329918ccbec09ef7029216bd",
+     "checks": {
+      "divider_V": [
+       4.876041973776224,
+       5.124342326576576
+      ],
+      "enable_V": [
+       2.7457627118644066,
+       3.6610169491525424
+      ],
+      "soft_start_s": 0.0048,
+      "boot_F": 1e-07,
+      "enable_W": 0.0048813559322033895,
+      "high_trip_min_A": 4.2,
+      "low_trip_min_A": 2.9,
+      "enabled_typical_max_line_V": 3.693050847457627,
+      "soft_start_range_s": [
+       0.003980307692307693,
+       0.005984
+      ]
+     },
+     "nominal": [
+      {
+       "vin": 21.0,
+       "output_V": 5,
+       "current_A": 1.6,
+       "duty": 0.2603818559742908,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8979462818920231,
+       "loss_W": 0.909218915794776,
+       "ripple_V": 0.09449654538052243,
+       "peak_A": 2.3842944979896092,
+       "max_C": 107.87623175509955
+      },
+      {
+       "vin": 18,
+       "output_V": 5,
+       "current_A": 1.6,
+       "duty": 0.30431964039011156,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.9007506971699215,
+       "loss_W": 0.8814807750194233,
+       "ripple_V": 0.09419916361091714,
+       "peak_A": 2.3387655302766492,
+       "max_C": 103.36342107721043
+      },
+      {
+       "vin": 24,
+       "output_V": 5,
+       "current_A": 1.6,
+       "duty": 0.2275565931286204,
+       "frequency_Hz": 500000.0,
+       "harmonics": 128,
+       "efficiency": 0.8950185830370971,
+       "loss_W": 0.9383618973064511,
+       "ripple_V": 0.0948795438823972,
+       "peak_A": 2.418505486974354,
+       "max_C": 112.69365271339974
+      }
+     ],
+     "reasons": [
+      []
+     ],
+     "metrics": {
+      "loss_W": 1.2315212265028856,
+      "ripple_V": 0.09903372004447902,
+      "max_C": 140.53516210724175,
+      "headroom_A": 1.4459275790172765,
+      "peak_A": 2.7540724209827236,
+      "copper_W": 0.5362952080666211,
+      "cu_C": 54.89614949820639
+     },
+     "setting": {
+      "clock_kHz": [
+       450,
+       500,
+       550
+      ],
+      "rt": "",
+      "inductor": "XGL4030-562MEC"
+     },
+     "stack": "thin"
+    }
+   }
+  },
+  "infeasible": {
+   "status": "blocked",
+   "excluded": {
+    "integrated": "continuous output current rating",
+    "discrete": "recommended input range",
+    "compact": "continuous output current rating"
+   },
+   "intake_s": 0.6857991999713704
+  }
+ },
+ "original_comparison": {
+  "model": "437e57a94dc1f8fd9ebdc164d1cdbb0a69ca2ac85fcb23ce71986fcde9d9ea63",
+  "packet": "866722f578e3f549c1229f997370d9672933a189d25c6d967015f86c2c1a10ea",
+  "manifest": "871db1e541a923ad1bc025d2a85fd3c083c4a2d362e78adcd3f0d1184523a6c4",
+  "reads": [
+   "build.cases",
+   "build.process",
+   "case.kind",
+   "case.parameters",
+   "choice.choke",
+   "choice.clock",
+   "choice.inputs",
+   "choice.outputs",
+   "choice.scale",
+   "choice.sense",
+   "choice.series",
+   "choice.shunt",
+   "choice.stage",
+   "component.F",
+   "component.H",
+   "component.dcr_ohm",
+   "component.functions",
+   "component.lands",
+   "component.mpn",
+   "component.ohm",
+   "component.package",
+   "component.pins",
+   "component.rating_V",
+   "component.tolerance",
+   "component.value",
+   "corner.ac_excess",
+   "corner.c_in",
+   "corner.c_out",
+   "corner.core",
+   "corner.dcr",
+   "corner.dead",
+   "corner.esl",
+   "corner.fs",
+   "corner.input_esl",
+   "corner.iq",
+   "corner.l_scale",
+   "corner.nominal_uH",
+   "corner.plateau",
+   "corner.qg",
+   "corner.qrr",
+   "corner.rds",
+   "corner.tempco",
+   "fixture.choice",
+   "fixture.half_mm",
+   "fixture.parts",
+   "fixture.seed",
+   "fixture.stack",
+   "fixture.width_mm",
+   "library.builds",
+   "library.kicad_header",
+   "library.line_V",
+   "library.model_revision",
+   "library.stackups",
+   "parameters.caps",
+   "parameters.clock",
+   "parameters.comp",
+   "parameters.corner",
+   "parameters.esr",
+   "parameters.label",
+   "parameters.mismatch",
+   "parameters.series",
+   "parameters.shunt",
+   "parameters.switch",
+   "process.conductivity",
+   "process.core",
+   "process.dx",
+   "process.dy",
+   "process.er",
+   "process.etch",
+   "process.foil",
+   "process.plating",
+   "request.power_out_W",
+   "request.topology",
+   "request.vin_V",
+   "request.vout_nominal_V",
+   "stack.core",
+   "stack.foil"
+  ],
+  "repeat_s": [
+   34.94898739998462,
+   44.8665557000204
+  ],
+  "same_report": true,
+  "controls": {
+   "discrete": {
+    "reference_s": 13.283677599974908,
+    "networks": 6,
+    "operating_points": 30,
+    "max_error": {
+     "loss_W": 0.0,
+     "ripple_V": 0.0,
+     "max_C": 0.0,
+     "headroom_A": 0.0,
+     "peak_A": 0.0,
+     "copper_W": 0.0,
+     "cu_C": 0.0,
+     "phase_deg": 0.0,
+     "gain_dB": 0.0
+    },
+    "same_geometry": true,
+    "same_routes": true
+   },
+   "integrated": {
+    "reference_s": 7.645030299958307,
+    "networks": 1,
+    "operating_points": 30,
+    "max_error": {
+     "loss_W": 1.1102230246251565e-16,
+     "ripple_V": 2.7755575615628914e-17,
+     "max_C": 0.0,
+     "headroom_A": 0.0,
+     "peak_A": 0.0,
+     "copper_W": 0.0,
+     "cu_C": 7.105427357601002e-15
+    },
+    "same_geometry": true,
+    "same_routes": true
+   }
+  },
+  "project_data": [
+   "applications.json",
+   "catalog.json",
+   "catalog13.json",
+   "discrete.json",
+   "discrete.kicad_pcb",
+   "gaps.json",
+   "integrated.json",
+   "integrated.kicad_pcb",
+   "library.json",
+   "library13.json",
+   "manifest.json",
+   "parts.json",
+   "project.json",
+   "report.json",
+   "request.json",
+   "response.schema.json",
+   "reviews13.json",
+   "sources.json"
+  ],
+  "child_tools": [
+   "kicad-cli"
+  ],
+  "blocked_attempts": [],
+  "unreviewed_excluded": "trial",
+  "reported_gaps": 101,
+  "release": false
+ },
+ "stage": {
+  "original/compact/0": {
+   "predicted": {
+    "ripple_V": 0.006459521380587048,
+    "ripple_A": 0.9768827691956796,
+    "peak_A": 1.9952998913066806
+   },
+   "observed": {
+    "cycle_median_V": 0.006400772941051125,
+    "output_V": 3.320027502310177,
+    "drift_V": -5.0185521960344204e-08,
+    "ripple_V": 0.006400807886659088,
+    "peak_A": 1.9921313437404555,
+    "ripple_A": 0.9707637934294555,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.9172825519468297,
+    "ripple_A": 0.6303259152885543,
+    "peak_A": 0.1590531455760269
+   },
+   "solver_s": 0.0015200850000837817,
+   "spice_s": 1.217653000028804,
+   "vin_V": 13.0,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.0023936995033002617,
+    "ripple_A": -0.08115664049295201,
+    "peak_A": -0.022275551007011618
+   }
+  },
+  "original/compact/1": {
+   "predicted": {
+    "ripple_V": 0.00610701703151326,
+    "ripple_A": 0.9133922065797093,
+    "peak_A": 1.9633144491140122
+   },
+   "observed": {
+    "cycle_median_V": 0.006048490388339323,
+    "output_V": 3.3199789067178616,
+    "drift_V": -4.047217316838214e-08,
+    "ripple_V": 0.006048503604920263,
+    "peak_A": 1.9601465111226595,
+    "ripple_A": 0.9072203403996595,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.9674033515562064,
+    "ripple_A": 0.6803050929536036,
+    "peak_A": 0.16161740836089233
+   },
+   "solver_s": 0.0013181199989048763,
+   "spice_s": 1.2797681000083685,
+   "vin_V": 11,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.0004938524241326903,
+    "ripple_A": -0.09474689165159811,
+    "peak_A": -0.024578769022476354
+   }
+  },
+  "original/compact/2": {
+   "predicted": {
+    "ripple_V": 0.006688318129884456,
+    "ripple_A": 1.0232240095893788,
+    "peak_A": 2.0187186231752343
+   },
+   "observed": {
+    "cycle_median_V": 0.006627029325522837,
+    "output_V": 3.3200458251909453,
+    "drift_V": -3.6190169661054483e-07,
+    "ripple_V": 0.006627364022735893,
+    "peak_A": 2.0156221720528724,
+    "ripple_A": 1.0173471497270725,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.9197338027525426,
+    "ripple_A": 0.5776651425113632,
+    "peak_A": 0.1536225967988969
+   },
+   "solver_s": 0.0012990149989491329,
+   "spice_s": 1.2721600000513718,
+   "vin_V": 15,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0005517129930687759,
+    "ripple_A": -0.0629029116233415,
+    "peak_A": -0.01532370472755451
+   }
+  },
+  "original/discrete/0": {
+   "predicted": {
+    "ripple_V": 0.0031900108202764527,
+    "ripple_A": 0.966770364116935,
+    "peak_A": 1.9902860057736436
+   },
+   "observed": {
+    "cycle_median_V": 0.0031777795643148643,
+    "output_V": 3.320052032206816,
+    "drift_V": -4.139421736049087e-06,
+    "ripple_V": 0.0031802071651263475,
+    "peak_A": 1.9888081543353138,
+    "ripple_A": 0.9648547488743138,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.3082709597541422,
+    "ripple_A": 0.1985392355539739,
+    "peak_A": 0.07430839596611616
+   },
+   "solver_s": 0.002301785000599921,
+   "spice_s": 1.1711754000280052,
+   "vin_V": 13.0,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.0005030365646252477,
+    "ripple_A": -0.10942117932917217,
+    "peak_A": -0.026714907606439908
+   }
+  },
+  "original/discrete/1": {
+   "predicted": {
+    "ripple_V": 0.0030198845404411927,
+    "ripple_A": 0.9048615470980808,
+    "peak_A": 1.9590988702075827
+   },
+   "observed": {
+    "cycle_median_V": 0.0030096891202908704,
+    "output_V": 3.3200464181276286,
+    "drift_V": -2.776788492919735e-06,
+    "ripple_V": 0.003011442716772006,
+    "peak_A": 1.958171454485047,
+    "ripple_A": 0.9035892496910469,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.2803248961758653,
+    "ripple_A": 0.1408048410789453,
+    "peak_A": 0.04736131355664863
+   },
+   "solver_s": 0.0020171000011032446,
+   "spice_s": 1.3303882000036538,
+   "vin_V": 11,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -8.04527299780311e-05,
+    "ripple_A": -0.12500638064222303,
+    "peak_A": -0.029795202645588326
+   }
+  },
+  "original/discrete/2": {
+   "predicted": {
+    "ripple_V": 0.003300761427865737,
+    "ripple_A": 1.0119136717822768,
+    "peak_A": 2.013037179014827
+   },
+   "observed": {
+    "cycle_median_V": 0.003285402998953302,
+    "output_V": 3.3200455381596425,
+    "drift_V": -2.0350740652652632e-06,
+    "ripple_V": 0.0032863732595020956,
+    "peak_A": 2.011817548594721,
+    "ripple_A": 1.010305669007721,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.437812969723983,
+    "ripple_A": 0.1591600268990856,
+    "peak_A": 0.060623311540264346
+   },
+   "solver_s": 0.002187815000070259,
+   "spice_s": 1.266978300001938,
+   "vin_V": 15,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.0008734747951821831,
+    "ripple_A": -0.10677245394150603,
+    "peak_A": -0.027321347552622388
+   }
+  },
+  "original/integrated/0": {
+   "predicted": {
+    "ripple_V": 0.006459521380587048,
+    "ripple_A": 0.9768827691956796,
+    "peak_A": 1.9952998913066806
+   },
+   "observed": {
+    "cycle_median_V": 0.006400772941051125,
+    "output_V": 3.320027502310177,
+    "drift_V": -5.0185521960344204e-08,
+    "ripple_V": 0.006400807886659088,
+    "peak_A": 1.9921313437404555,
+    "ripple_A": 0.9707637934294555,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.9172825519468297,
+    "ripple_A": 0.6303259152885543,
+    "peak_A": 0.1590531455760269
+   },
+   "solver_s": 0.0014133699994999915,
+   "spice_s": 1.39676499995403,
+   "vin_V": 13.0,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.0023936995033002617,
+    "ripple_A": -0.08115664049295201,
+    "peak_A": -0.022275551007011618
+   }
+  },
+  "original/integrated/1": {
+   "predicted": {
+    "ripple_V": 0.00610701703151326,
+    "ripple_A": 0.9133922065797093,
+    "peak_A": 1.9633144491140122
+   },
+   "observed": {
+    "cycle_median_V": 0.006048490388339323,
+    "output_V": 3.3199789067178616,
+    "drift_V": -4.047217316838214e-08,
+    "ripple_V": 0.006048503604920263,
+    "peak_A": 1.9601465111226595,
+    "ripple_A": 0.9072203403996595,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.9674033515562064,
+    "ripple_A": 0.6803050929536036,
+    "peak_A": 0.16161740836089233
+   },
+   "solver_s": 0.0015631599992047996,
+   "spice_s": 1.1866140000056475,
+   "vin_V": 11,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.0004938524241326903,
+    "ripple_A": -0.09474689165159811,
+    "peak_A": -0.024578769022476354
+   }
+  },
+  "original/integrated/2": {
+   "predicted": {
+    "ripple_V": 0.006688318129884456,
+    "ripple_A": 1.0232240095893788,
+    "peak_A": 2.0187186231752343
+   },
+   "observed": {
+    "cycle_median_V": 0.006627029325522837,
+    "output_V": 3.3200458251909453,
+    "drift_V": -3.6190169661054483e-07,
+    "ripple_V": 0.006627364022735893,
+    "peak_A": 2.0156221720528724,
+    "ripple_A": 1.0173471497270725,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.9197338027525426,
+    "ripple_A": 0.5776651425113632,
+    "peak_A": 0.1536225967988969
+   },
+   "solver_s": 0.0017622249986743554,
+   "spice_s": 1.2744339000200853,
+   "vin_V": 15,
+   "output_V": 3.32,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0005517129930687759,
+    "ripple_A": -0.0629029116233415,
+    "peak_A": -0.01532370472755451
+   }
+  },
+  "industrial/integrated/0": {
+   "predicted": {
+    "ripple_V": 0.004631715449324536,
+    "ripple_A": 1.195998980424076,
+    "peak_A": 3.5990478959168257
+   },
+   "observed": {
+    "cycle_median_V": 0.004321248732579441,
+    "output_V": 4.9999974162346374,
+    "drift_V": 7.532463541792822e-11,
+    "ripple_V": 0.00432125080769552,
+    "peak_A": 3.596181557462184,
+    "ripple_A": 1.1906815723084239,
+    "clock_Hz": 1199999.9999904055
+   },
+   "signed_percent": {
+    "ripple_V": 7.184601298219562,
+    "ripple_A": 0.44658523649971915,
+    "peak_A": 0.07970505406473816
+   },
+   "solver_s": 0.0013022150000324474,
+   "spice_s": 2.8847234999993816,
+   "vin_V": 24.0,
+   "output_V": 5,
+   "harmonics": 65,
+   "band_vs_512_percent": {
+    "ripple_V": 0.011881735791141601,
+    "ripple_A": -0.08989205120284449,
+    "peak_A": -0.013412108034338566
+   }
+  },
+  "industrial/integrated/1": {
+   "predicted": {
+    "ripple_V": 0.0037799977939264543,
+    "ripple_A": 1.0874671317943423,
+    "peak_A": 3.544448651977872
+   },
+   "observed": {
+    "cycle_median_V": 0.0036220583622088576,
+    "output_V": 5.000121040153523,
+    "drift_V": 2.7492417231655963e-09,
+    "ripple_V": 0.0036220590565898547,
+    "peak_A": 3.5407747733809254,
+    "ripple_A": 1.0804868833341876,
+    "clock_Hz": 1199999.9999904055
+   },
+   "signed_percent": {
+    "ripple_V": 4.360468310124621,
+    "ripple_A": 0.6460280608511226,
+    "peak_A": 0.10375917227400944
+   },
+   "solver_s": 0.0014218299998901784,
+   "spice_s": 3.3400622999761254,
+   "vin_V": 18,
+   "output_V": 5,
+   "harmonics": 65,
+   "band_vs_512_percent": {
+    "ripple_V": 0.02314432605960981,
+    "ripple_A": -0.1165935888795544,
+    "peak_A": -0.019010834817134725
+   }
+  },
+  "industrial/integrated/2": {
+   "predicted": {
+    "ripple_V": 0.005303380808559443,
+    "ripple_A": 1.260067101026726,
+    "peak_A": 3.631338731864133
+   },
+   "observed": {
+    "cycle_median_V": 0.004766797150174806,
+    "output_V": 5.00032557806291,
+    "drift_V": 5.761744859000828e-09,
+    "ripple_V": 0.004766805300725707,
+    "peak_A": 3.6290499851848295,
+    "ripple_A": 1.2560896832287134,
+    "clock_Hz": 1199999.9999904055
+   },
+   "signed_percent": {
+    "ripple_V": 11.256501450815426,
+    "ripple_A": 0.3166507814783337,
+    "peak_A": 0.06306737820220842
+   },
+   "solver_s": 0.0012619250017451122,
+   "spice_s": 2.9226157999946736,
+   "vin_V": 30,
+   "output_V": 5,
+   "harmonics": 65,
+   "band_vs_512_percent": {
+    "ripple_V": -0.06851841708185313,
+    "ripple_A": -0.036134802526288645,
+    "peak_A": -0.00474164465041893
+   }
+  },
+  "logic/compact/0": {
+   "predicted": {
+    "ripple_V": 0.004370136082886432,
+    "ripple_A": 0.7425511256019924,
+    "peak_A": 1.5719781975870972
+   },
+   "observed": {
+    "cycle_median_V": 0.004326847470098372,
+    "output_V": 2.5000190131755757,
+    "drift_V": 1.489513845598367e-07,
+    "ripple_V": 0.004326896375522971,
+    "peak_A": 1.5692470174213027,
+    "ripple_A": 0.7373204131263027,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.9993238481066147,
+    "ripple_A": 0.7094218988880296,
+    "peak_A": 0.17404399278595495
+   },
+   "solver_s": 0.0008681999985128641,
+   "spice_s": 1.2686285999952815,
+   "vin_V": 10.5,
+   "output_V": 2.5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.00027743956769743505,
+    "ripple_A": -0.07161077828838902,
+    "peak_A": -0.017437167524303465
+   }
+  },
+  "logic/compact/1": {
+   "predicted": {
+    "ripple_V": 0.004184678994215725,
+    "ripple_A": 0.7022496667535396,
+    "peak_A": 1.5516420523193126
+   },
+   "observed": {
+    "cycle_median_V": 0.004142839184883229,
+    "output_V": 2.5000106169793894,
+    "drift_V": 1.1049284154296402e-07,
+    "ripple_V": 0.004142874316177991,
+    "peak_A": 1.5490439691995637,
+    "ripple_A": 0.6970754690699636,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 1.00907425249388,
+    "ripple_A": 0.7422722378223057,
+    "peak_A": 0.16772171554895188
+   },
+   "solver_s": 0.0012448950001271442,
+   "spice_s": 1.3521864000358619,
+   "vin_V": 9,
+   "output_V": 2.5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0016742448524342812,
+    "ripple_A": -0.08792920073916743,
+    "peak_A": -0.022291087827430722
+   }
+  },
+  "logic/compact/2": {
+   "predicted": {
+    "ripple_V": 0.004490440375641424,
+    "ripple_A": 0.7725471978328353,
+    "peak_A": 1.587122012783826
+   },
+   "observed": {
+    "cycle_median_V": 0.00444295413248974,
+    "output_V": 2.5000229433029593,
+    "drift_V": 5.968058625072103e-08,
+    "ripple_V": 0.004442974805328959,
+    "peak_A": 1.5844452685103765,
+    "ripple_A": 0.7675172539136765,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 1.0683285949660393,
+    "ripple_A": 0.655352553119859,
+    "peak_A": 0.16893889152549413
+   },
+   "solver_s": 0.0011996050016023219,
+   "spice_s": 1.271630399976857,
+   "vin_V": 12,
+   "output_V": 2.5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0026441914935282362,
+    "ripple_A": -0.06416871905876587,
+    "peak_A": -0.01492868039441042
+   }
+  },
+  "logic/discrete/0": {
+   "predicted": {
+    "ripple_V": 0.002161593750327359,
+    "ripple_A": 0.7353228343027368,
+    "peak_A": 1.5683678400543544
+   },
+   "observed": {
+    "cycle_median_V": 0.002151502507762526,
+    "output_V": 2.506047279030381,
+    "drift_V": 2.961421564862121e-06,
+    "ripple_V": 0.0021526206750497323,
+    "peak_A": 1.5671977845191525,
+    "ripple_A": 0.7335496415146525,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.41684423928611825,
+    "ripple_A": 0.24172771517179115,
+    "peak_A": 0.07465908558317302
+   },
+   "solver_s": 0.0014174250012729318,
+   "spice_s": 1.3094424000009894,
+   "vin_V": 10.5,
+   "output_V": 2.506,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0007546205485375879,
+    "ripple_A": -0.10637374075618267,
+    "peak_A": -0.025091094913320955
+   }
+  },
+  "logic/discrete/1": {
+   "predicted": {
+    "ripple_V": 0.0020715637159188166,
+    "ripple_A": 0.6958758141924591,
+    "peak_A": 1.548484306293634
+   },
+   "observed": {
+    "cycle_median_V": 0.0020634914154871176,
+    "output_V": 2.506003658026785,
+    "drift_V": 3.0874633525357353e-06,
+    "ripple_V": 0.0020646871961016444,
+    "peak_A": 1.5474509258098925,
+    "ripple_A": 0.6943062862963926,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.33305383160004975,
+    "ripple_A": 0.22605699055942008,
+    "peak_A": 0.06677953184206498
+   },
+   "solver_s": 0.0016408100025728344,
+   "spice_s": 1.2015174999833107,
+   "vin_V": 9,
+   "output_V": 2.506,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0014627898259123029,
+    "ripple_A": -0.11968120905354596,
+    "peak_A": -0.027900441030825895
+   }
+  },
+  "logic/discrete/2": {
+   "predicted": {
+    "ripple_V": 0.0022202055686281193,
+    "ripple_A": 0.764734872992229,
+    "peak_A": 1.5831727954789867
+   },
+   "observed": {
+    "cycle_median_V": 0.0022066587780453784,
+    "output_V": 2.5060047768461433,
+    "drift_V": 2.963785356691062e-06,
+    "ripple_V": 0.0022075267825401035,
+    "peak_A": 1.5820398369174722,
+    "ripple_A": 0.7630389026868721,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.5743434774289291,
+    "ripple_A": 0.2222652474709763,
+    "peak_A": 0.07161378209805669
+   },
+   "solver_s": 0.002146764998906292,
+   "spice_s": 1.286042699997779,
+   "vin_V": 12,
+   "output_V": 2.506,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0010809033345604568,
+    "ripple_A": -0.10474320389995961,
+    "peak_A": -0.02699857571965003
+   }
+  },
+  "logic/integrated/0": {
+   "predicted": {
+    "ripple_V": 0.004370136082886432,
+    "ripple_A": 0.7425511256019924,
+    "peak_A": 1.5719781975870972
+   },
+   "observed": {
+    "cycle_median_V": 0.004326847470098372,
+    "output_V": 2.5000190131755757,
+    "drift_V": 1.489513845598367e-07,
+    "ripple_V": 0.004326896375522971,
+    "peak_A": 1.5692470174213027,
+    "ripple_A": 0.7373204131263027,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.9993238481066147,
+    "ripple_A": 0.7094218988880296,
+    "peak_A": 0.17404399278595495
+   },
+   "solver_s": 0.0011456150008598343,
+   "spice_s": 1.363016399962362,
+   "vin_V": 10.5,
+   "output_V": 2.5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.00027743956769743505,
+    "ripple_A": -0.07161077828838902,
+    "peak_A": -0.017437167524303465
+   }
+  },
+  "logic/integrated/1": {
+   "predicted": {
+    "ripple_V": 0.004184678994215725,
+    "ripple_A": 0.7022496667535396,
+    "peak_A": 1.5516420523193126
+   },
+   "observed": {
+    "cycle_median_V": 0.004142839184883229,
+    "output_V": 2.5000106169793894,
+    "drift_V": 1.1049284154296402e-07,
+    "ripple_V": 0.004142874316177991,
+    "peak_A": 1.5490439691995637,
+    "ripple_A": 0.6970754690699636,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 1.00907425249388,
+    "ripple_A": 0.7422722378223057,
+    "peak_A": 0.16772171554895188
+   },
+   "solver_s": 0.0015518200001679362,
+   "spice_s": 1.2367874999763444,
+   "vin_V": 9,
+   "output_V": 2.5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0016742448524342812,
+    "ripple_A": -0.08792920073916743,
+    "peak_A": -0.022291087827430722
+   }
+  },
+  "logic/integrated/2": {
+   "predicted": {
+    "ripple_V": 0.004490440375641424,
+    "ripple_A": 0.7725471978328353,
+    "peak_A": 1.587122012783826
+   },
+   "observed": {
+    "cycle_median_V": 0.00444295413248974,
+    "output_V": 2.5000229433029593,
+    "drift_V": 5.968058625072103e-08,
+    "ripple_V": 0.004442974805328959,
+    "peak_A": 1.5844452685103765,
+    "ripple_A": 0.7675172539136765,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 1.0683285949660393,
+    "ripple_A": 0.655352553119859,
+    "peak_A": 0.16893889152549413
+   },
+   "solver_s": 0.001420495001366362,
+   "spice_s": 1.338220799982082,
+   "vin_V": 12,
+   "output_V": 2.5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.0026441914935282362,
+    "ripple_A": -0.06416871905876587,
+    "peak_A": -0.01492868039441042
+   }
+  },
+  "core/compact/0": {
+   "predicted": {
+    "ripple_V": 0.003776439811772921,
+    "ripple_A": 0.6379113753658086,
+    "peak_A": 1.8198634269677716
+   },
+   "observed": {
+    "cycle_median_V": 0.0035825576283582405,
+    "output_V": 1.800035616341938,
+    "drift_V": 4.51996173822522e-09,
+    "ripple_V": 0.0035825637005466593,
+    "peak_A": 1.8170532993282587,
+    "ripple_A": 0.6322042566102586,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 5.411658449971957,
+    "ripple_A": 0.9027333643955915,
+    "peak_A": 0.15465301103450013
+   },
+   "solver_s": 0.0014774899987969547,
+   "spice_s": 1.3707811000058427,
+   "vin_V": 14.0,
+   "output_V": 1.8,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.09010382060343769,
+    "ripple_A": -0.006641665045803435,
+    "peak_A": -0.0022039397907236413
+   }
+  },
+  "core/compact/1": {
+   "predicted": {
+    "ripple_V": 0.003561474701457723,
+    "ripple_A": 0.621744450415969,
+    "peak_A": 1.8117264132285946
+   },
+   "observed": {
+    "cycle_median_V": 0.003405836313181254,
+    "output_V": 1.800042257868749,
+    "drift_V": 8.83363071579879e-08,
+    "ripple_V": 0.003405897510851519,
+    "peak_A": 1.8085699379846953,
+    "ripple_A": 0.6154763124976954,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 4.56787645871668,
+    "ripple_A": 1.018420659088659,
+    "peak_A": 0.1745287908200277
+   },
+   "solver_s": 0.001325300001190044,
+   "spice_s": 1.3345659999758936,
+   "vin_V": 12,
+   "output_V": 1.8,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.054276586202250954,
+    "ripple_A": -0.028471222915249506,
+    "peak_A": -0.003948280107612945
+   }
+  },
+  "core/compact/2": {
+   "predicted": {
+    "ripple_V": 0.003948467371368258,
+    "ripple_A": 0.650040780073825,
+    "peak_A": 1.8259947552183549
+   },
+   "observed": {
+    "cycle_median_V": 0.00371722880392511,
+    "output_V": 1.8000497884854691,
+    "drift_V": 9.561017755288503e-09,
+    "ripple_V": 0.003717238502245923,
+    "peak_A": 1.823407455362765,
+    "ripple_A": 0.6447164837287651,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 6.220447490324554,
+    "ripple_A": 0.8258353058179013,
+    "peak_A": 0.14189367538124387
+   },
+   "solver_s": 0.001892535001388751,
+   "spice_s": 1.2981460000155494,
+   "vin_V": 16,
+   "output_V": 1.8,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.10371665285615617,
+    "ripple_A": 0.01982189548808133,
+    "peak_A": 0.002250747834886546
+   }
+  },
+  "core/integrated/0": {
+   "predicted": {
+    "ripple_V": 0.003776439811772921,
+    "ripple_A": 0.6379113753658086,
+    "peak_A": 1.8198634269677716
+   },
+   "observed": {
+    "cycle_median_V": 0.0035825576283582405,
+    "output_V": 1.800035616341938,
+    "drift_V": 4.51996173822522e-09,
+    "ripple_V": 0.0035825637005466593,
+    "peak_A": 1.8170532993282587,
+    "ripple_A": 0.6322042566102586,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 5.411658449971957,
+    "ripple_A": 0.9027333643955915,
+    "peak_A": 0.15465301103450013
+   },
+   "solver_s": 0.0014459149999311194,
+   "spice_s": 1.336640499997884,
+   "vin_V": 14.0,
+   "output_V": 1.8,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.09010382060343769,
+    "ripple_A": -0.006641665045803435,
+    "peak_A": -0.0022039397907236413
+   }
+  },
+  "core/integrated/1": {
+   "predicted": {
+    "ripple_V": 0.003561474701457723,
+    "ripple_A": 0.621744450415969,
+    "peak_A": 1.8117264132285946
+   },
+   "observed": {
+    "cycle_median_V": 0.003405836313181254,
+    "output_V": 1.800042257868749,
+    "drift_V": 8.83363071579879e-08,
+    "ripple_V": 0.003405897510851519,
+    "peak_A": 1.8085699379846953,
+    "ripple_A": 0.6154763124976954,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 4.56787645871668,
+    "ripple_A": 1.018420659088659,
+    "peak_A": 0.1745287908200277
+   },
+   "solver_s": 0.0013708699989365414,
+   "spice_s": 1.3795574000105262,
+   "vin_V": 12,
+   "output_V": 1.8,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.054276586202250954,
+    "ripple_A": -0.028471222915249506,
+    "peak_A": -0.003948280107612945
+   }
+  },
+  "core/integrated/2": {
+   "predicted": {
+    "ripple_V": 0.003948467371368258,
+    "ripple_A": 0.650040780073825,
+    "peak_A": 1.8259947552183549
+   },
+   "observed": {
+    "cycle_median_V": 0.00371722880392511,
+    "output_V": 1.8000497884854691,
+    "drift_V": 9.561017755288503e-09,
+    "ripple_V": 0.003717238502245923,
+    "peak_A": 1.823407455362765,
+    "ripple_A": 0.6447164837287651,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 6.220447490324554,
+    "ripple_A": 0.8258353058179013,
+    "peak_A": 0.14189367538124387
+   },
+   "solver_s": 0.0015518050000537186,
+   "spice_s": 1.3523137000156567,
+   "vin_V": 16,
+   "output_V": 1.8,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -0.10371665285615617,
+    "ripple_A": 0.01982189548808133,
+    "peak_A": 0.002250747834886546
+   }
+  },
+  "aux/compact/0": {
+   "predicted": {
+    "ripple_V": 0.013251291838578469,
+    "ripple_A": 1.5025097739988968,
+    "peak_A": 2.3527518222939907
+   },
+   "observed": {
+    "cycle_median_V": 0.013167973298213731,
+    "output_V": 5.000047701380646,
+    "drift_V": 5.061850041343519e-07,
+    "ripple_V": 0.013168131623739754,
+    "peak_A": 2.350140038119952,
+    "ripple_A": 1.4977422429831522,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.6315263031605234,
+    "ripple_A": 0.3183145189421088,
+    "peak_A": 0.11113312958694888
+   },
+   "solver_s": 0.002077070000814274,
+   "spice_s": 1.370127499976661,
+   "vin_V": 21.0,
+   "output_V": 5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 4.720552004844336e-05,
+    "ripple_A": -0.06666531863368519,
+    "peak_A": -0.02112133737605104
+   }
+  },
+  "aux/compact/1": {
+   "predicted": {
+    "ripple_V": 0.01265346807374989,
+    "ripple_A": 1.422245233833884,
+    "peak_A": 2.312291368111227
+   },
+   "observed": {
+    "cycle_median_V": 0.012570546297134388,
+    "output_V": 5.000052458267615,
+    "drift_V": 2.6947057207848957e-07,
+    "ripple_V": 0.012570627704549864,
+    "peak_A": 2.3097301311172163,
+    "ripple_A": 1.4173343449132163,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.6589994640445962,
+    "ripple_A": 0.34648768219671666,
+    "peak_A": 0.11088901510636351
+   },
+   "solver_s": 0.0013527700008125975,
+   "spice_s": 1.2224969000089914,
+   "vin_V": 18,
+   "output_V": 5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.0012572899275253846,
+    "ripple_A": -0.07587169984161202,
+    "peak_A": -0.023676279623574548
+   }
+  },
+  "aux/compact/2": {
+   "predicted": {
+    "ripple_V": 0.013658141408941784,
+    "ripple_A": 1.5623362010905368,
+    "peak_A": 2.382910059403912
+   },
+   "observed": {
+    "cycle_median_V": 0.013570086588661212,
+    "output_V": 4.999986980350117,
+    "drift_V": 4.381003915199244e-08,
+    "ripple_V": 0.013570168163172802,
+    "peak_A": 2.3805203834303255,
+    "ripple_A": 1.5580780486380255,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.6482841237570369,
+    "ripple_A": 0.2732951957210128,
+    "peak_A": 0.10038460456880394
+   },
+   "solver_s": 0.001020175000303425,
+   "spice_s": 1.305251199984923,
+   "vin_V": 24,
+   "output_V": 5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -7.982760622526897e-05,
+    "ripple_A": -0.06491294315916774,
+    "peak_A": -0.02144442942745295
+   }
+  },
+  "aux/integrated/0": {
+   "predicted": {
+    "ripple_V": 0.013251291838578469,
+    "ripple_A": 1.5025097739988968,
+    "peak_A": 2.3527518222939907
+   },
+   "observed": {
+    "cycle_median_V": 0.013167973298213731,
+    "output_V": 5.000047701380646,
+    "drift_V": 5.061850041343519e-07,
+    "ripple_V": 0.013168131623739754,
+    "peak_A": 2.350140038119952,
+    "ripple_A": 1.4977422429831522,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.6315263031605234,
+    "ripple_A": 0.3183145189421088,
+    "peak_A": 0.11113312958694888
+   },
+   "solver_s": 0.0012685850000707433,
+   "spice_s": 1.3630500999861397,
+   "vin_V": 21.0,
+   "output_V": 5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 4.720552004844336e-05,
+    "ripple_A": -0.06666531863368519,
+    "peak_A": -0.02112133737605104
+   }
+  },
+  "aux/integrated/1": {
+   "predicted": {
+    "ripple_V": 0.01265346807374989,
+    "ripple_A": 1.422245233833884,
+    "peak_A": 2.312291368111227
+   },
+   "observed": {
+    "cycle_median_V": 0.012570546297134388,
+    "output_V": 5.000052458267615,
+    "drift_V": 2.6947057207848957e-07,
+    "ripple_V": 0.012570627704549864,
+    "peak_A": 2.3097301311172163,
+    "ripple_A": 1.4173343449132163,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.6589994640445962,
+    "ripple_A": 0.34648768219671666,
+    "peak_A": 0.11088901510636351
+   },
+   "solver_s": 0.0012406449997797609,
+   "spice_s": 1.3085158000467345,
+   "vin_V": 18,
+   "output_V": 5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": 0.0012572899275253846,
+    "ripple_A": -0.07587169984161202,
+    "peak_A": -0.023676279623574548
+   }
+  },
+  "aux/integrated/2": {
+   "predicted": {
+    "ripple_V": 0.013658141408941784,
+    "ripple_A": 1.5623362010905368,
+    "peak_A": 2.382910059403912
+   },
+   "observed": {
+    "cycle_median_V": 0.013570086588661212,
+    "output_V": 4.999986980350117,
+    "drift_V": 4.381003915199244e-08,
+    "ripple_V": 0.013570168163172802,
+    "peak_A": 2.3805203834303255,
+    "ripple_A": 1.5580780486380255,
+    "clock_Hz": 499999.99999999866
+   },
+   "signed_percent": {
+    "ripple_V": 0.6482841237570369,
+    "ripple_A": 0.2732951957210128,
+    "peak_A": 0.10038460456880394
+   },
+   "solver_s": 0.0012723849999019877,
+   "spice_s": 1.255106099997647,
+   "vin_V": 24,
+   "output_V": 5,
+   "harmonics": 128,
+   "band_vs_512_percent": {
+    "ripple_V": -7.982760622526897e-05,
+    "ripple_A": -0.06491294315916774,
+    "peak_A": -0.02144442942745295
+   }
+  }
+ },
+ "vendor": {
+  "logic": {
+   "predicted": {
+    "ripple_V": 0.004370136082886432,
+    "ripple_A": 0.7425511256019924,
+    "peak_A": 1.5719781975870972
+   },
+   "observed": {
+    "cycle_median_V": 0.0043931637409311275,
+    "output_V": 2.5009323815455073,
+    "drift_V": -0.00014438096405777756,
+    "ripple_V": 0.004514842455708212,
+    "peak_A": 1.5734597832805817,
+    "ripple_A": 0.7452226556581492,
+    "clock_Hz": 496174.97471061966
+   },
+   "signed_percent": {
+    "ripple_V": -3.2051256326524724,
+    "ripple_A": -0.35848749845068806,
+    "peak_A": -0.09416101442359937
+   },
+   "vin_V": 10.5,
+   "output_V": 2.5,
+   "at_220us": {
+    "cycle_median_V": 0.004379282294200149,
+    "output_V": 2.502071517929683,
+    "drift_V": -0.0003888306840140743,
+    "ripple_V": 0.004751076481636307,
+    "peak_A": 1.5734895959472928,
+    "ripple_A": 0.745331037694948,
+    "clock_Hz": 496185.68063694023
+   }
+  },
+  "core": {
+   "predicted": {
+    "ripple_V": 0.003776439811772921,
+    "ripple_A": 0.6379113753658086,
+    "peak_A": 1.8198634269677716
+   },
+   "observed": {
+    "cycle_median_V": 0.0036255164700232934,
+    "output_V": 1.8004431558808038,
+    "drift_V": -7.216135285026404e-05,
+    "ripple_V": 0.003789482675591316,
+    "peak_A": 1.8203726909854192,
+    "ripple_A": 0.6394588213798122,
+    "clock_Hz": 496202.1640362945
+   },
+   "signed_percent": {
+    "ripple_V": -0.34418586743795165,
+    "ripple_A": -0.2419930669913417,
+    "peak_A": -0.027975810677094426
+   },
+   "vin_V": 14.0,
+   "output_V": 1.8,
+   "at_220us": {
+    "cycle_median_V": 0.0036270407203947697,
+    "output_V": 1.8009172445187083,
+    "drift_V": -0.00013788829294059113,
+    "ripple_V": 0.0038085431980940943,
+    "peak_A": 1.820338809212049,
+    "ripple_A": 0.638835635800888,
+    "clock_Hz": 496196.1347208275
+   }
+  },
+  "aux": {
+   "predicted": {
+    "ripple_V": 0.013251291838578469,
+    "ripple_A": 1.5025097739988968,
+    "peak_A": 2.3527518222939907
+   },
+   "observed": {
+    "cycle_median_V": 0.01337475481736039,
+    "output_V": 5.001896598964194,
+    "drift_V": -0.0002164532640209771,
+    "ripple_V": 0.013627094585373811,
+    "peak_A": 2.357628789827218,
+    "ripple_A": 1.5119615786109915,
+    "clock_Hz": 496179.51710060204
+   },
+   "signed_percent": {
+    "ripple_V": -2.757761344070342,
+    "ripple_A": -0.6251352379455177,
+    "peak_A": -0.20685900826586945
+   },
+   "vin_V": 21.0,
+   "output_V": 5,
+   "at_220us": {
+    "cycle_median_V": 0.01334904865089337,
+    "output_V": 5.004152239050051,
+    "drift_V": -0.0007662882746206634,
+    "ripple_V": 0.014023050287836902,
+    "peak_A": 2.357576372862591,
+    "ripple_A": 1.5120693702238088,
+    "clock_Hz": 496198.2486596112
+   }
+  }
+ },
+ "notes": [
+  "ngspice 41, nominal electrical only. Errors = 100*(solver/reference - 1).",
+  "Stage uses switched resistances and effective series passives. TI SLUM808 used separately for three midpoints at 320 us.",
+  "Wall times are local observations. Solver time in stage entries averages 20 warmed KKT evaluations. SPICE includes startup and waveform processing. Full board times include KiCad and both process builds."
+ ],
+ "release": false
+}

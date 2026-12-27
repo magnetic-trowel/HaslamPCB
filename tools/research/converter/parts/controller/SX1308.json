@@ -1,0 +1,700 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1308",
+ "manufacturer": "Shenzhen Suosemi Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SX1308: 2-24 V input, non-synchronous (asynchronous) boost regulator with an integrated 80 mohm (150 max) low-side N-MOSFET switch, fixed 1.2 MHz peak current mode with slope compensation and internal compensation, 4 A typical switch current limit, 90 % minimum maximum-duty, FB 0.588/0.6/0.612 V, automatic PFM at light load, internal soft start, output up to 28 V (SW 30 V abs max). External Schottky required. SOT23-6. Electrical table and pinout are identical to the Aerosemi MT3608 (pin-compatible second source).",
+ "family": "SX1308 (single ordering code)",
+ "variants": [
+  {
+   "mpn": "SX1308",
+   "note": "SOT23-6 (drawing titled TSOT23-6/SOT23-6, JEDEC MO-193 AB); no ordering table or top mark given"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ca6631222b4c4b5b8b141bcac3260cdd.pdf?productCode=C78162",
+   "revision": "SX1308 \"High Efficiency 1.2MHz 2A Step Up Converter\" (Suosemi, 7 pages, no revision number; copyright 2010; PDF created 2012-07-05)",
+   "retrieved": "2026-12-18",
+   "sha256": "0a0d971df83cdc8cf72b94fee98b5b0d016415978c41f21f429102ae96372fd3",
+   "note": "LCSC mirror linked from the C78162 listing (wrapper https://www.lcsc.com/datasheet/lcsc_datasheet_1811011513_SX-Shenzhen-Suosemi-Tech-SX1308_C78162.pdf, sha256 f3e6c619548d37106bd05a3730b70170a1772dd9e3602cf17bf5498a75e35a5c). No manufacturer web site was fetched."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C78162",
+   "revision": "JLCPCB assembly parts library search \"SX1308\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "0375a7641385d9cdc3fe492365a65ea3ca7e41813efbd236e0232501ab1a1dfc",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6 / TSOT23-6 (body 2.80-3.00 x 1.50-1.70 mm, lead span 2.60-3.00 mm, 1.45 mm max seated height, 0.95 mm pitch)",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.45
+  ],
+  "pins": {
+   "1": "SW (drain of the internal switch)",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "IN",
+   "6": "NC"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    2,
+    -1.3,
+    0.0,
+    1.2,
+    0.6
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    5,
+    1.3,
+    0.0,
+    1.2,
+    0.6
+   ],
+   [
+    6,
+    1.3,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] with mid-tolerance body 1.60 x 2.90 and 1.45 max height (Figure 4 p. 7). Lands from Figure 4 Recommended Land Pattern: 0.60 x 1.20 mm pads (\"TYP\"), 0.95 mm pitch (BSC), rows 2.60 mm apart centre to centre (\"TYP\"). Pins from the p. 2 pin-out and Pin Description (pin 1 SW, 2 GND, 3 FB on one side; 4 EN, 5 IN, 6 NC opposite)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2,
+   "max": 24,
+   "cond": "operating input voltage; VIN = VEN = 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26,
+   "cond": "IN and EN",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 30,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "fb_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "sw_peak_abs_max_A": {
+   "max": 4,
+   "cond": "peak SW sink and source current (absolute maximum)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "vout_max_V": {
+   "max": 28,
+   "cond": "output voltage up to 28 V; SW can swing between GND and 28 V",
+   "src": "ds",
+   "loc": "Features p. 1; Pin Description SW p. 2",
+   "method": "text"
+  },
+  "uvlo_V": {
+   "max": 1.98,
+   "cond": "under voltage lockout; maximum only, direction not stated",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 100,
+   "cond": "VIN = VEN = 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "quiescent_uA": {
+   "typ": 100,
+   "max": 200,
+   "cond": "PFM, VFB 0.7 V, not switching",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "quiescent_pwm_mA": {
+   "typ": 1.6,
+   "max": 2.2,
+   "cond": "PWM, VFB 0.5 V, switching",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "clock_kHz": {
+   "typ": 1200,
+   "cond": "switching frequency; VIN = VEN = 5 V, TA 25 C; typical only (the p. 5 Freq VS Vin curve reads 0.84-1.13 MHz, 1.01 MHz at 5 V)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "duty_max_pct": {
+   "min": 90,
+   "cond": "VFB 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "EN input high",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN input low",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "FB voltage, TA 25 C (+/-2 %); no limits over temperature",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "fb_bias_nA": {
+   "min": -50,
+   "typ": -10,
+   "cond": "VFB 0.6 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80,
+   "max": 150,
+   "cond": "SW on resistance (internal N-MOSFET); VIN = VEN = 5 V, TA 25 C; guaranteed by design, not tested (Note 1)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "current_limit_A": {
+   "typ": 4,
+   "cond": "SW current limit, VIN 5 V, duty cycle 50 %; typical only; guaranteed by design, not tested (Note 1); title calls the part \"2A\"",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)",
+   "type": "peak"
+  },
+  "sw_leakage_uA": {
+   "max": 1,
+   "cond": "VSW 20 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "tsd_C": {
+   "typ": 155,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (VIN = VEN = 5 V, TA 25 C unless noted)"
+  },
+  "tj_max_C": {
+   "max": 160,
+   "cond": "junction temperature (absolute maximum)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "operating temperature range",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "inductor_uH": {
+   "min": 4.7,
+   "max": 22,
+   "cond": "recommended inductance; low core loss at 1.2 MHz and low DCR",
+   "src": "ds",
+   "loc": "Inductor Selection p. 6",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 22,
+   "cond": "input ceramic, X5R/X7R",
+   "src": "ds",
+   "loc": "Capacitor Selection p. 6",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 22,
+   "cond": "output ceramic, X5R/X7R",
+   "src": "ds",
+   "loc": "Capacitor Selection p. 6",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "clock_vs_vin": {
+   "x": "input_V",
+   "y": "clock_MHz",
+   "points": [
+    [
+     3,
+     0.839
+    ],
+    [
+     4,
+     0.916
+    ],
+    [
+     5,
+     1.008
+    ],
+    [
+     6,
+     0.999
+    ],
+    [
+     7,
+     1.072
+    ],
+    [
+     8,
+     1.113
+    ],
+    [
+     9,
+     1.115
+    ],
+    [
+     10,
+     1.117
+    ],
+    [
+     11,
+     1.118
+    ],
+    [
+     12,
+     1.117
+    ],
+    [
+     13,
+     1.119
+    ],
+    [
+     14,
+     1.121
+    ],
+    [
+     15,
+     1.121
+    ],
+    [
+     16,
+     1.125
+    ]
+   ],
+   "cond": "VOUT, load and temperature not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Freq VS Vin (y axis \"Mhz\")",
+   "uncertainty": "centroids of the Excel data markers in the embedded 430 x 258 px raster (150 ppi), mapped through the printed gridlines; about +/-0.5 px = +/-0.004 MHz"
+  },
+  "efficiency_vs_load_5V_12V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     92.55
+    ],
+    [
+     0.2,
+     93.08
+    ],
+    [
+     0.3,
+     92.83
+    ],
+    [
+     0.4,
+     92.27
+    ],
+    [
+     0.5,
+     91.3
+    ],
+    [
+     0.6,
+     90.41
+    ],
+    [
+     0.7,
+     88.9
+    ],
+    [
+     0.8,
+     88.09
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 12 V; inductor, diode and temperature not stated. The first marker (category labelled 0 mA, 90.92 %) is omitted because efficiency at zero load is undefined.",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency Curve (Vin=5V; Vout=12V), same plot as Figure 2 p. 1",
+   "uncertainty": "centroids of the Excel data markers in the embedded 430 x 258 px raster (150 ppi), mapped through the printed gridlines; about +/-0.5 px = +/-0.03 %"
+  },
+  "efficiency_vs_load_13V_18V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.1,
+     93.68
+    ],
+    [
+     0.2,
+     95.22
+    ],
+    [
+     0.3,
+     95.79
+    ],
+    [
+     0.4,
+     95.59
+    ],
+    [
+     0.5,
+     95.75
+    ],
+    [
+     0.6,
+     95.82
+    ],
+    [
+     0.7,
+     95.78
+    ],
+    [
+     0.8,
+     95.57
+    ],
+    [
+     0.9,
+     95.58
+    ],
+    [
+     1.0,
+     95.36
+    ],
+    [
+     1.1,
+     95.1
+    ],
+    [
+     1.2,
+     94.94
+    ],
+    [
+     1.3,
+     94.93
+    ],
+    [
+     1.4,
+     94.59
+    ],
+    [
+     1.5,
+     94.41
+    ],
+    [
+     1.6,
+     94.4
+    ],
+    [
+     1.7,
+     93.97
+    ]
+   ],
+   "cond": "VIN 13 V, VOUT 18 V; y axis mislabelled \"Current limit(A)\" (values are efficiency in %). First marker (labelled 0 mA, 92.80 %) omitted.",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency Curve (Vin=13V; Vout=18V)",
+   "uncertainty": "centroids of the Excel data markers in the embedded 430 x 258 px raster (150 ppi), mapped through the printed gridlines; about +/-0.5 px = +/-0.02 %"
+  },
+  "efficiency_vs_vin_18V": {
+   "x": "input_V",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     3,
+     80.32
+    ],
+    [
+     4,
+     90.45
+    ],
+    [
+     5,
+     92.42
+    ],
+    [
+     6,
+     93.24
+    ],
+    [
+     7,
+     93.86
+    ],
+    [
+     8,
+     93.9
+    ],
+    [
+     9,
+     94.02
+    ],
+    [
+     10,
+     94.22
+    ],
+    [
+     11,
+     94.19
+    ],
+    [
+     12,
+     94.22
+    ],
+    [
+     13,
+     94.54
+    ],
+    [
+     14,
+     95.07
+    ],
+    [
+     15,
+     95.5
+    ]
+   ],
+   "cond": "VOUT 18 V, IOUT 200 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency VS Vin",
+   "uncertainty": "centroids of the Excel data markers in the embedded 430 x 258 px raster (150 ppi), mapped through the printed gridlines; about +/-0.5 px = +/-0.09 %"
+  },
+  "vout_vs_vin_5V": {
+   "x": "input_V",
+   "y": "output_V",
+   "points": [
+    [
+     2,
+     5.1491
+    ],
+    [
+     2.5,
+     5.1403
+    ],
+    [
+     3,
+     5.1401
+    ],
+    [
+     3.5,
+     5.1407
+    ],
+    [
+     4,
+     5.1423
+    ],
+    [
+     4.2,
+     5.1447
+    ]
+   ],
+   "cond": "nominal 5 V output (divider and load not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 line Regulation",
+   "uncertainty": "centroids of the Excel data markers in the embedded 430 x 258 px raster (150 ppi), mapped through the printed gridlines; about +/-0.5 px = +/-0.05 mV"
+  },
+  "vout_vs_load_5V": {
+   "x": "load_current_A",
+   "y": "output_V",
+   "points": [
+    [
+     0,
+     5.156
+    ],
+    [
+     0.1,
+     5.1462
+    ],
+    [
+     0.2,
+     5.1467
+    ],
+    [
+     0.3,
+     5.1479
+    ],
+    [
+     0.5,
+     5.1477
+    ],
+    [
+     0.6,
+     5.1455
+    ],
+    [
+     0.7,
+     5.1427
+    ],
+    [
+     0.8,
+     5.1361
+    ],
+    [
+     0.9,
+     5.134
+    ],
+    [
+     1.0,
+     5.1
+    ]
+   ],
+   "cond": "nominal 5 V output, VIN not stated. The category axis is labelled 0, 100, 200, 300, 500, ... 1000 mA (no 400) with equal spacing; x values are the printed labels.",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Load regualation",
+   "uncertainty": "centroids of the Excel data markers in the embedded 430 x 258 px raster (150 ppi), mapped through the printed gridlines; about +/-0.5 px = +/-0.3 mV"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed (internal oscillator, no RT pin); automatic PFM at light load.",
+   "src": "ds",
+   "loc": "Features p. 1; Electrical Characteristics p. 3; p. 5 Freq VS Vin",
+   "check": "EC gives 1.2 MHz typ at VIN 5 V (no tolerance) but the p. 5 curve reads 1.008 MHz at 5 V and never exceeds 1.125 MHz (16 V): the curve is 16 % below the table value at the table condition. Inconsistent."
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_REF*(1 + R1/R2), V_REF = 0.6 V, R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "Setting the Output Voltage p. 6; Figure 1 p. 1",
+   "check": "Figure 1 gives no resistor values, so the equation cannot be checked against an example. The 5 V regulation curves sit at 5.134-5.156 V (+2.7 to +3.1 % on 5 V), outside the +/-2 % VFB band if the divider were exactly 5 V; the divider used is not stated."
+  },
+  "diode_rms": {
+   "expr": "I_D(RMS) ~= sqrt(I_OUT*I_PEAK)",
+   "src": "ds",
+   "loc": "Diode Selection p. 6",
+   "check": "I_OUT 1 A, I_PEAK 3 A: 1.73 A (computed). Diode VR must exceed VOUT."
+  },
+  "duty_limit": {
+   "expr": "D = 1 - V_IN/V_OUT (CCM, ideal) must stay <= D_MAX (90 % min) (standard boost relation applied to the EC limit; not printed)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 3 (Maximum Duty Cycle 90 % min)",
+   "check": "Efficiency VS Vin starts at 3 V in, 18 V out: D = 0.833 ideal, inside 90 % (computed); its 80.3 % efficiency at 3 V is the lowest point.",
+   "method": "computed"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The datasheet gives no thermal resistance and no power dissipation rating (only TJ 160 C abs max and TSD 155 C typ). The pin-identical MT3608 datasheet states thetaJA 250 C/W for the same SOT23-6, which is not evidence for this part."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "No minimum on-time, minimum off-time or leading-edge blanking is published."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model in the datasheet or LCSC listing; no manufacturer site was found or fetched."
+  },
+  {
+   "key": "current_limit_A.min_max",
+   "reason": "Single typical 4 A at VIN 5 V, 50 % duty, guaranteed by design; no minimum, maximum or duty dependence."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "1.2 MHz typical only and contradicted by the p. 5 curve (0.84-1.13 MHz)."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "80 mohm typ / 150 mohm max at 25 C only, design-guaranteed."
+  },
+  {
+   "key": "soft_start_ms",
+   "reason": "Internal soft start exists but its time is not given."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internally compensated; no error-amplifier, current-sense gain or slope-compensation values."
+  },
+  {
+   "key": "package.ordering",
+   "reason": "No ordering information, top mark or MSL; the p. 2 pin drawing is also captioned \"SOT23-5 (MT3540)\"."
+  }
+ ],
+ "notes": [
+  "Topology: asynchronous boost; the internal switch is the low-side N-MOSFET (SW = drain), the rectifier is an external Schottky (VR > VOUT, RMS current about sqrt(IOUT*IPEAK)). Conduction loss: switch I^2 x RDS(ON) (80 typ, 150 max mohm) plus diode VF x IOUT.",
+  "Second source: the Electrical Characteristics rows and numbers, absolute maximum voltages, pinout, land pattern and the operation, inductor and diode text match the Aerosemi MT3608 Rev1.1 datasheet; differences: SX1308 omits the thermal rows (thetaJA, thetaJC, PD, ESD) and adds a 4 A peak SW current abs max, its Note 1 marks RDS(ON) and current limit as guaranteed by design, not tested, and its curves are different measurements (12 V and 18 V outputs here, 5 V and 18 V for MT3608).",
+  "Current limit: a single typical 4 A (VIN 5 V, 50 % duty), peak switch current; the abs max table also caps peak SW current at 4 A. The title \"2A\" is not defined in the datasheet.",
+  "Frequency: only \"1.2 MHz\" in the text and table; the one measured curve (VOUT not stated) gives 0.84 MHz at 3 V, 1.01 MHz at 5 V, 1.11-1.13 MHz above 8 V in. Use the curve for ripple and loss estimates and treat 1.2 MHz as nominal.",
+  "Thermal: no thetaJA, thetaJC or PD rating in this datasheet; a converter model must borrow a SOT23-6 value (the MT3608 datasheet states 250 C/W) and say so.",
+  "Datasheet defects: second efficiency plot y axis labelled \"Current limit(A)\"; load-regulation x axis skips 400 mA; \"SOT23-5 (MT3540)\" caption under the SOT23-6 pinout; efficiency markers placed at \"0 mA\" (omitted here: 90.92 % at 5 V to 12 V, 92.80 % at 13 V to 18 V).",
+  "Consistency: Efficiency VS Vin at 13 V in (18 V out, 200 mA) reads 94.54 % against 95.22 % on the 13 V to 18 V load curve at 200 mA (0.7 % apart, separate measurements). Line regulation over 2-4.2 V in spans 9 mV (0.18 %); load regulation 0-1 A spans 56 mV (1.1 %).",
+  "Typical application (Figure 1): L1, C1, C2, D1, R1, R2 without values; recommended L 4.7-22 uH, 22 uF ceramic in and out."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C78162",
+   "library": "extended",
+   "count": 208288,
+   "url": "https://jlcpcb.com/partdetail/C78162",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}

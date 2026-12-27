@@ -24,7 +24,7 @@ macros run in a second compiled loop (haslam.place.slowmoves) on the terms' arra
 """
 from __future__ import annotations
 
-from haslam.budget import charge, cpu_now, work_mode
+from haslam.budget import charge, cpu_now, kept_room, work_mode
 from haslam.budget import now as clock_now
 import math
 import random
@@ -1852,6 +1852,10 @@ class FastAnnealer:
         if n == 0:
             return self.report(0.0)
         N = max_moves or moves_per_part * n
+        start = clock_now()
+        if not math.isfinite(start) or (deadline is not None and start >= deadline):
+            self.ended, self.final_lam = "budget", self.lam0
+            return self.report(0., planned=N)
         adaptive = max_moves is None
         if self.slow or self.mac_np:
             self._slowmoves()                   # loaded, or on a fresh cache compiled, before the clock starts
@@ -1862,7 +1866,7 @@ class FastAnnealer:
         if len(self.fast):
             m = sample_uphill(self.E, self.fast, self.swap_ptr, self.swap_ids, min(200, 20 * n), self.lam0, r0, ups)
         ups = sorted(ups[:m].tolist())
-        if not ups and self.slow:
+        if not ups and self.slow and kept_room() > 0:
             ups = sorted(self._slow_batch(min(200, 20 * n), 1e-12, self.lam0, r0, ups=200))
             self._flush()
         T0 = (ups[len(ups) // 2] / math.log(1 / 0.3) if ups else 1e-3) * t0_scale   # t0_scale < 1: a refinement
@@ -1877,7 +1881,11 @@ class FastAnnealer:
         next_log = log_every
         best = None
         w0 = clock_now()
-        wall = (deadline - w0) if deadline is not None else None
+        # A reserved routing window reports an infinite work clock. If
+        # initialization used up placement's share, inf - inf would silently
+        # disable cooling and run every move through the reservation.
+        expired = not math.isfinite(w0) or (deadline is not None and deadline <= w0)
+        wall = (deadline - w0) if deadline is not None and not expired else None
         self.ended = "moves"
         while done < N:
             # cool on whichever runs out first: planned moves, CPU budget or wall time, so a
@@ -1885,8 +1893,16 @@ class FastAnnealer:
             frac = done / N
             el = cpu_now() - t0
             tf = el / cpu_s if cpu_s > 0 else 0.0
+            if expired:
+                self.ended = "budget"
+                break
             if wall:
-                tf = max(tf, (clock_now() - w0) / wall)
+                now = clock_now()
+                if not math.isfinite(now):
+                    expired = True
+                    self.ended = "budget"
+                    break
+                tf = max(tf, (now - w0) / wall)
             if tf > frac + 0.02:          # only when a budget binds (a seeded run stays repeatable)
                 frac = tf
                 self.ended = "budget"
@@ -1925,9 +1941,12 @@ class FastAnnealer:
                 self.log(f"anneal {100 * done / N:.0f}% T={T:.2e} lam={lam:.1f} r={r} wl={self.wl:.1f} "
                          f"phys={self.phys:.3f} leg={self.leg_total}")
         # a run whose budget went to overheads before it could cool ends with a short quench
-        if getattr(self, "T_last", T0) > 10 * T1:
+        if not expired and getattr(self, "T_last", T0) > 10 * T1:
             self.T_last = T1
             for _ in range(5):
+                if kept_room() <= 0:
+                    self.ended = "budget"
+                    break
                 nf = int(round(batch * share_fast))
                 if nf and len(self.fast):
                     run_batch(self.E, self.fast, self.swap_ptr, self.swap_ids, nf, T1, self.lam1, 1, fstats)
@@ -1988,6 +2007,8 @@ class FastAnnealer:
             lam = self.lam1 * f
             k = 0
             while k < per and self.leg_total > 0:
+                if kept_room() <= 0:
+                    return dict(rep, leg_end=self.leg_total, stopped="wall reservation")
                 viol = sorted(grid_violations(State(self.P, self.E.X, self.E.Y, self.E.K), parts=self.mov))
                 fv = np.array([i for i in viol if i in fset], np.int64)
                 sv = [i for i in viol if i not in fset]
