@@ -1108,23 +1108,47 @@ def test_a_cells_switch_has_an_on_resistance_temperature_coefficient():
     assert ps[("heat:U1", "R_jp")].typ == 16.1 and "JESD51-14" in ps[("heat:U1", "R_jp")].basis
 
 
-@pytest.mark.parametrize("value, function, load", (("DRV8871DDAR", "driver", 1.5), ("X9926", "motor driver", None), ("X9926", "logic", 0.0)))
-def test_a_motor_drivers_own_current_adds_to_its_motors(value, function, load, monkeypatch):
-    """The record of a motor driver states what the chip takes (some mA); its motor's current comes from the same rail. Read as
-    the whole, a 1.5 A class load became 3 mA. A part of no known class is one by its record's function. Only the chip's own part is heat in it."""
+def _driver_loads(pins, monkeypatch, others=(), value="DRV8871DDAR", facts=None):
+    """{net: I_A parameter} of motor driver U1 with pins [(net, name)] and the heat in it; its record states 3 mA."""
     from circuit_fixtures import C, board, fp
     from haslam.excite import dc as DC
     from haslam.excite import heat as H
-    b = board([fp("U1", value, "Package_SO:SOIC-8", [("1", "GND", "GND", "power_in"), ("5", "+12V", "VM", "power_in"), ("6", "/A", "OUT1", "output"), ("8", "/B", "OUT2", "output")]),
-               fp("J1", "Conn_01x02", "TerminalBlock:TerminalBlock_1x02", [("1", "+12V", "", ""), ("2", "GND", "", "")]),
-               fp("J2", "Conn_01x02", "Connector:Conn_01x02", [("1", "/A", "", ""), ("2", "/B", "", "")]), C("C1", "10uF", "+12V", "GND")])
-    if load is None:
-        load = next(p for p in DC._nominal_plan(b, {}, None)[1].params if p.subject == "dc:U1@+12V").typ       # its class current
-    monkeypatch.setattr(DC, "lookup_part", lambda text: {"I_supply_A": (3e-3, 2e-3, 6e-3, "a data sheet")} if value in text else {})
-    monkeypatch.setattr(DC, "parts_table", lambda: [dict(match=value, function=function)])
-    bd, pl, cv = DC._nominal_plan(b, {}, None)
-    p = next(p for p in pl.params if p.subject == "dc:U1@+12V")
-    assert p.typ == pytest.approx(load + 3e-3) and p.source == ("prior" if load else "part_table")
-    assert H.part_heat(bd, pl, cv, {}, {})["U1"] == pytest.approx(12 * 3e-3)
-    _, pl, _ = DC._nominal_plan(b, {"parts": {"U1": {"I_A": 0.4}}}, None)
-    assert next(p for p in pl.params if p.subject == "dc:U1@+12V").typ == 0.4 and not any(ld.get("own_share") for ld in pl.loads)
+    b = board([fp("U1", value, "Package_SO:SOIC-8", [(str(i), net, fn, "power_in" if net[0] in "+G" else "output")
+                                                     for i, (net, fn) in enumerate(pins, 1)]),
+               fp("J1", "Conn_01x03", "TerminalBlock:TerminalBlock_1x03", [("1", "+12V", "", ""), ("2", "GND", "", ""), ("3", "+3V3", "", "")]),
+               fp("J2", "Conn_01x02", "Connector:Conn_01x02", [("1", "/A", "", ""), ("2", "/B", "", "")]), C("C1", "10uF", "+12V", "GND"),
+               C("C2", "1uF", "+3V3", "GND"), *others])
+    monkeypatch.setattr(DC, "lookup_part", lambda text, value=None: {"I_supply_A": (3e-3, 2e-3, 6e-3, "a data sheet")}
+                        if text.startswith(("DRV8871", "PCM5102", "DRV8701")) else {})
+    bd, pl, cv = DC._nominal_plan(b, facts or {}, None)
+    return {p.subject.split("@")[1]: p for p in pl.params if p.subject.startswith("dc:U1@") and p.name == "I_A"}, H.part_heat(bd, pl, cv, {}, {}).get("U1")
+
+
+MOTOR_PINS = [("GND", "GND"), ("+12V", "VM"), ("/A", "OUT1"), ("/B", "OUT2")]
+
+
+def test_a_motor_drivers_own_current_adds_to_its_motors(monkeypatch):
+    """The record of a motor driver states what the chip takes (some mA); its motor's current comes from the same rail. Read as
+    the whole, a 1.5 A class load became 3 mA. Only the chip's own part is heat in it."""
+    ps, heat = _driver_loads(MOTOR_PINS, monkeypatch)
+    assert ps["+12V"].typ == pytest.approx(1.5 + 3e-3) and ps["+12V"].source == "prior" and heat == pytest.approx(12 * 3e-3)
+    ps, _ = _driver_loads(MOTOR_PINS, monkeypatch, facts={"parts": {"U1": {"I_A": 0.4}}})
+    assert ps["+12V"].typ == 0.4
+
+
+@pytest.mark.parametrize("names", (("VM", "VCC"), ("", "")))
+def test_a_motors_current_enters_once(names, monkeypatch):
+    """At the motor supply pin, by its name or as the highest voltage; the logic pin takes the chip's own share alone."""
+    ps, _ = _driver_loads([("GND", "GND"), ("+12V", names[0]), ("+3V3", names[1]), ("/A", "OUT1"), ("/B", "OUT2")], monkeypatch)
+    assert ps["+12V"].typ == pytest.approx(1.5 + 1.5e-3) and ps["+3V3"].typ == pytest.approx(1.5e-3) and ps["+3V3"].source == "part_table"
+
+
+def test_no_motor_current_through_a_driver_of_external_transistors_or_a_converter_ic(monkeypatch):
+    """The external transistors' supply carries the motor's current, and a codec of the audio class passes nothing on."""
+    from circuit_fixtures import fp
+    q = [fp(f"Q{i}", "AO3400", "Package_TO_SOT_SMD:SOT-23", [("1", g, "G", "input"), ("2", s, "S", "passive"), ("3", d, "D", "passive")])
+         for i, (g, s, d) in enumerate((("/GH", "/A", "+12V"), ("/GL", "GND", "/A")), 1)]
+    ps, _ = _driver_loads([("GND", "GND"), ("+12V", "VM"), ("/GH", "GH1"), ("/GL", "GL1"), ("/A", "SH1")], monkeypatch, q, "DRV8701")
+    assert ps["+12V"].typ == pytest.approx(3e-3)
+    ps, _ = _driver_loads([("GND", "GND"), ("+3V3", "AVDD"), ("/A", "OUTL"), ("/B", "OUTR")], monkeypatch, value="PCM5102")
+    assert ps["+3V3"].typ == pytest.approx(3e-3)

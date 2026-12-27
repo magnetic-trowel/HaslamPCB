@@ -27,8 +27,8 @@ each return to where it really goes (a do-not-populate part takes no part in it)
                                            I_in = I_out Vout / (eta Vin); an input with no feed of its own
                                            enters at the controller
 
-Every load draws its own current (the facts' I_A, the part table's supply current, for a motor driver or speaker amplifier
-added to its class's output load, which it passes on, else a class prior:
+Every load draws its own current (the facts' I_A, the part table's supply current, for a motor driver with its own
+output transistors added once to its motor's class current, on the pin that feeds them, else a class prior:
 a sense, monitor or data-converter IC microamperes to milliamperes; a connector's export the facts do not state,
 EXPORT_SHARE of its rating, and the evaluation asks for it), whatever feeds its rail. A rail fed by a cell carries the sum of its loads' currents
 (and of the regulators it feeds, through their ratios); the cell's I_A interval (the AC ledger's, the
@@ -57,9 +57,11 @@ import numpy as np
 from haslam.physics import converter as CV
 from haslam.physics import ipc2152
 
-from .beliefs import Param, best_match, parts_table
+from .beliefs import Param
 from .beliefs import lookup as lookup_part
 
+# a motor driver's supply pin for its output transistors (VM, VMA, VM12, VMOT, VBB1, VS, VSA, VPWR, PVDD), not its logic supply
+MOTOR_PIN = re.compile(r"^(P?VM(OT(OR)?|[ABM]|\d*)|VBB\d?|VS[AB]?\d?|VPWR|PVDD)(_\d+)?$")
 LOSS_SHARE = 0.01       # copper may dissipate 1 % of the delivered power (prior requirement)
 DROP_SHARE = 0.02       # rail + ground drop: 2 % of the rail voltage (as haslam.route.critical_rails)
 DT_MAX = 10.0           # K, track temperature rise (the common IPC design point)
@@ -1014,14 +1016,33 @@ def plan(board, brief, bd, P, srcs, intent=None):
     linear_inputs = {(f["ref"],f.get("rin")) for f in pl.feeds.values() if f["kind"]=="linear"}
     tables = {p["ref"]: lookup_part(f"{p.get('value') or ''} {p.get('lib_id') or ''}")
               for p in parts.values() if p.get("kind") in ("ic","module")}
-    def drives_a_load(ref, sub):
-        """Whether what the outputs of IC or module ref give comes from its supply rail: a motor driver or a speaker amplifier
-        (by its class, or by the function that its board record states)."""
-        if sub in ("motor_driver", "audio_amp"):
-            return True
-        p = parts.get(uuid_of.get(ref)) or {}
-        e = best_match(parts_table(), lambda e: e["match"], f"{p.get('value') or ''} {p.get('lib_id') or ''}")
-        return bool(e) and e["function"] == "motor driver"
+    def motor_supplies(ref):
+        """The rails that feed the motor through motor driver ref's own output transistors: those on a pin named as the motor
+        supply, else the one with the highest voltage that ref draws from (its logic and reference pins take less), at the
+        same voltage the one with the most pins. None where it switches external transistors: their supply carries the
+        motor's current, not the driver's pins."""
+        pp = pads.get(ref, [])
+        signals = {net for _, net, _, _ in pp if net and net not in rails and net not in grounds}
+        near = {net: {net} for net in signals}                    # a gate sits on the pin's net or behind its gate resistor
+        gates = set()
+        for r2, q in pads.items():
+            kind = (parts.get(uuid_of.get(r2)) or {}).get("kind")
+            if kind == "resistor" and len(q) == 2:
+                for (_, x, _, _), (_, y, _, _) in (q, q[::-1]):
+                    if x in near and y and y not in rails and y not in grounds:
+                        near[x].add(y)
+        far = {n: x for x, ns in near.items() for n in ns}
+        for r2, q in pads.items():
+            if (parts.get(uuid_of.get(r2)) or {}).get("kind") == "transistor" and r2 != ref:
+                gates |= {(r2, far[net]) for _, net, _, _ in q if net in far}
+        if min(len(set(x)) for x in zip(*gates or [("", "")])) >= 2:            # two transistors, driven by two pins
+            return ()
+        named = {net for _, net, _, fn in pp if MOTOR_PIN.match((fn or "").upper())}
+        if named:
+            return tuple(sorted(n for n in named if n in pl.feeds))
+        drawn = [n for n in {net for _, net, _, _ in pp} if n in pl.feeds and pl.feeds[n].get("ref") != ref and sgn(n) > 0
+                 and draws_from(pp, n, rails)]
+        return (max(drawn, key=lambda n: (volts(n) or 0.0, len(supply(ref, n)), n)),) if drawn else ()
     conn_g_all = conn_g
     lib_of = {fp.ref: getattr(fp, "lib_id", None) or getattr(fp, "name", None) for fp in board.footprints}
     for r in sorted(pl.feeds):
@@ -1144,13 +1165,14 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 p = Param(f"dc:{ref}@{r}", "I_A", typ, lo, hi, "A", "intent",
                           "the intent file" + (f" ({share:.0%} of the part's current: its share of supply pads)" if share < 1 else "")
                           + (" (its current on this rail)" if ld.get("by_rail") else ""))
-            elif not bias and "I_supply_A" in tab and kind in ("ic", "module") and drives_a_load(ref, sub):
-                # the record states what the chip itself takes; what its outputs give to the motor or the speaker comes from
-                # the same rail and is a load of its own, which no record of the chip tells: its class current. Only the
-                # chip's own part is heat in it (haslam.excite.heat)
+            elif not bias and "I_supply_A" in tab and sub == "motor_driver" and r in (fed := motor_supplies(ref)):
+                # the record states what the chip itself takes; the motor's current enters at the same pin, and no record of
+                # the chip tells it: its class current, once per part. Only the chip's own part is heat in it
+                # (haslam.excite.heat)
                 own, lo, hi, src = tab["I_supply_A"]
-                p = Param(f"dc:{ref}@{r}", "I_A", a + own * share, a / 3 + lo * share, 3 * a + hi * share, "A", "prior",
-                          f"the load on its outputs by class (E5) x/3 .. x3, {a:.3g} A, and its own {own * share * 1e3:.3g} mA ({src})")
+                m = a / len(fed)
+                p = Param(f"dc:{ref}@{r}", "I_A", m + own * share, m / 3 + lo * share, 3 * m + hi * share, "A", "prior",
+                          f"the motor's current by class (E5) x/3 .. x3, {m:.3g} A, and the chip's own {own * share * 1e3:.3g} mA ({src})")
                 ld.update(prior=p.typ, pass_through=True, own_share=own * share / p.typ)
             elif bias or "I_supply_A" in tab:
                 typ, lo, hi, src = bias or tab["I_supply_A"]

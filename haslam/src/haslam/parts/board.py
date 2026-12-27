@@ -168,8 +168,8 @@ def records(root=ROOT):
 
 @lru_cache(maxsize=4)
 def table(root=ROOT):
-    """The board records as ({match, mpn, function, data, source, sources}, ...). Read once per process: do not change it."""
-    return tuple(dict(match=r['match'],mpn=r['mpn'],function=r.get('function') or r.get('class'),data=d,source='; '.join(dict.fromkeys(s.values())),sources=s)
+    """The board records as ({match, mpn, data, source, sources}, ...). Read once per process: do not change it."""
+    return tuple(dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s)
                  for r in records(root).values() if (d := facts(r)) for s in (sources(r),))
 
 
