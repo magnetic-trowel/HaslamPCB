@@ -3,6 +3,8 @@
 """haslam.physics.return_path on synthetic 4-layer boards: the three defects, edge-rate scaling, the fix distance."""
 from types import SimpleNamespace as NS
 
+import math
+
 import pytest
 from shapely.geometry import box
 
@@ -88,6 +90,19 @@ def test_return_within_scales_with_edge_rate():
     assert R.return_within_mm(1.0, 0.3, 0.1) < R.return_within_mm(1.0, 0.3, 1.0)
     l = R.plane_pair_l(1.0, R.return_within_mm(1.0, 0.3, 0.5), 0.3)
     assert R.dv(l, 0.5) == pytest.approx(R.DV_INFO, rel=0.02)
+
+
+@pytest.mark.parametrize("t_mm, t_r_ns", [(0.1, 100.0), (0.08, 100.0), (1e-6, 5.0), (0.0, 5.0)])
+def test_return_within_of_a_slow_edge_or_a_thin_dielectric_is_the_clamp(t_mm, t_r_ns):
+    # exp() of the unclamped distance overflows a float there, which lost the board's whole return-path check
+    assert R.return_within_mm(t_mm, 0.15, t_r_ns) == R.RETURN_MM[1]
+
+
+def test_return_within_keeps_its_clamps_and_the_values_between():
+    for t_mm in (0.1, 0.2, 1.0):
+        for t_r_ns in (0.01, 0.3, 0.5, 1.0, 3.0):
+            d = 0.15 * math.exp(math.pi * R.DV_INFO * R.Z0 * t_r_ns * 1e-9 / (R.MU0 * t_mm * 1e-3))
+            assert R.return_within_mm(t_mm, 0.15, t_r_ns) == round(min(R.RETURN_MM[1], max(R.RETURN_MM[0], d)), 2)
 
 
 def test_interface_edge_is_used_when_the_brief_has_none():
