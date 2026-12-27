@@ -2363,7 +2363,7 @@ M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify re
 ## M19a — opt-in host integration
 
 The main design pipeline now recognizes a single battery buck request before
-schematic build. See the [host workflow](../../../README.md#add-a-converter-to-a-host-design).
+schematic build. See the [host workflow](../../agents/power-converters.md#add-a-converter-to-a-host-design).
 The search uses a fixed host stack and preserves the standalone M18h and M18i
 paths. The recipe carries profile, assumptions, evidence, parts, reference numbers
 and local geometry. A new request gets separate work files. Its recipe checksum
@@ -5329,7 +5329,7 @@ and the relevant physical improvements survive refinement.
 
 The [normal design runner](../../../tools/research/llm-design/synth/scripts/pipeline.py)
 accepts ordinary designs and designs with converter requests. Follow the
-[runner examples](../../../README.md#switching-placement-on-the-main-path)
+[runner examples](../../agents/power-converters.md#switching-placement-on-the-main-path)
 for input files and commands. The default `run` stops after routed physics.
 Warning resolution, independent review and fabrication remain separate gates.
 

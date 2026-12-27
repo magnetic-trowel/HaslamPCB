@@ -195,6 +195,60 @@ def test_sense_resistor_kelvin_loop():
     assert v['loop'] == [['R1', '1'], ['U1', '3'], ['U1', '4'], ['R1', '2']]
 
 
+def test_sense_loop_takes_the_gauges_sense_inputs_past_a_parallel_shunt_and_its_strapped_pins():
+    """A fuel gauge across two shunts in parallel: its ground, exposed pad and an unused open-drain output sit on one side
+    too. The second shunt was read as a filter resistor, which gave both sides every pin of the other, and pin numbers
+    were sorted as text, so both taps were pin 12, the alert output."""
+    parts = [IC('U2', 'MAX17261', 'Package_DFN_QFN:TDFN-14-1EP_3x3mm_P0.4mm', [
+                 ('6', 'BATT', 'VBAT', 'power_in'), ('7', 'CSN', 'PGND', 'passive'), ('8', 'GND', 'BAT_NEG', 'power_in'),
+                 ('9', 'CSPL', 'BAT_NEG', 'passive'), ('12', 'ALRT', 'BAT_NEG', 'open_collector'), ('15', 'EP', 'BAT_NEG', 'power_in')]),
+             R('R1', '20m', 'BAT_NEG', 'PGND'), R('R2', '20m', 'BAT_NEG', 'PGND'), C('C1', '100nF', 'VBAT', 'BAT_NEG')]
+    nl, r, st = structures(parts)
+    for ref in ('R1', 'R2'):
+        v = one(st['victims'], id=f'victim:sense:{ref}')
+        assert v['amp'] == 'U2' and v['filter'] == []
+        assert v['loop'] == [[ref, '1'], ['U2', '9'], ['U2', '7'], [ref, '2']]
+
+
+def test_sense_loop_through_filter_resistors_and_numeric_pin_order():
+    """Taps behind 10 ohm filter resistors win over the supply pin wired straight to the shunt; between two unnamed pins
+    the lower number, not the lower text ('12' < '7')."""
+    parts = [IC('U1', 'INA226', 'Package_SO:VSSOP-10_3x3mm_P0.5mm', [('10', 'IN+', 'F_P', 'input'), ('9', 'IN-', 'F_N', 'input'),
+                                                                   ('6', 'VS', 'BUS', 'power_in'), ('7', 'GND', 'GND', 'power_in')]),
+             R('R1', '0R01', 'BUS', 'LOAD', lib='Resistor_SMD:R_2512_6332Metric'), R('R2', '10', 'BUS', 'F_P'), R('R3', '10', 'LOAD', 'F_N')]
+    nl, r, st = structures(parts)
+    v = one(st['victims'], id='victim:sense:R1')
+    assert v['loop'] == [['R1', '1'], ['U1', '10'], ['U1', '9'], ['R1', '2']] and v['filter'] == ['R2', 'R3']
+    parts = [IC('U1', 'XYZ', 'Package_SO:SOIC-14_3.9x8.7mm_P1.27mm', [('12', '', 'BUS', ''), ('7', '', 'BUS', ''), ('9', '', 'LOAD', '')]),
+             R('R1', '0R01', 'BUS', 'LOAD', lib='Resistor_SMD:R_2512_6332Metric')]
+    nl, r, st = structures(parts)
+    assert one(st['victims'], id='victim:sense:R1')['loop'][1:3] == [['U1', '7'], ['U1', '9']]
+
+
+def test_a_shunt_in_two_halves_and_a_pull_down_and_a_pair_of_unnamed_filters():
+    """An LED driver senses two resistors in series (the node between them has nothing else on it); a stepper driver's
+    enable has a 1 kohm pull-down to the ground its shunts are on: that is no filter resistor."""
+    lib = dict(lib='Resistor_SMD:R_2512_6332Metric')
+    parts = [IC('U1', 'PT4115', 'Package_TO_SOT_SMD:SOT-89-5', [('5', 'VIN', '+12V', 'input'), ('4', 'CSN', 'LEDA', 'bidirectional'),
+                                                               ('2', 'GND', 'GND', 'power_in')]),
+             R('R1', '0R2', '+12V', 'MID', **lib), R('R2', '0R2', 'MID', 'LEDA', **lib)]
+    nl, r, st = structures(parts)
+    for ref in ('R1', 'R2'):
+        v = one(st['victims'], id=f'victim:sense:{ref}')
+        assert v['amp'] == 'U1' and {x[1] for x in v['loop'][1:3]} == {'4', '5'}
+    parts = [IC('U1', 'TMC260', 'Package_QFP:PQFP-44', [('9', '', 'BRA', ''), ('17', '', 'GND', ''), ('19', '', 'EN', '')]),
+             R('R1', '0R18', 'GND', 'BRA', **lib), R('R2', '1k', 'EN', 'GND')]
+    nl, r, st = structures(parts)
+    v = one(st['victims'], id='victim:sense:R1')
+    assert v['loop'][1:3] == [['U1', '9'], ['U1', '17']] and v['filter'] == []
+    # a gauge with bare pads and a filter resistor on each side: both are filters, its own ground pin is no tap
+    parts = [IC('U1', 'BQ34Z100', 'Package_SO:TSSOP-14', [('8', '', 'GND', ''), ('9', '', 'F1', ''), ('10', '', 'F2', '')]),
+             R('R1', '0R005', 'PACK', 'GND', **lib), R('R2', '100', 'F1', 'PACK'), R('R3', '100', 'F2', 'GND')]
+    nl, r, st = structures(parts)
+    v = one(st['victims'], id='victim:sense:R1')
+    assert sorted(v['loop'][1:3]) == [['U1', '10'], ['U1', '9']] and sorted(v['filter']) == ['R2', 'R3']
+
+
 def test_antenna_feed_through_a_matching_network():
     parts = [fp('AE1', '2450AT18A100', 'RF_Antenna:Johanson_2450AT18x100', [('1', 'ANT', 'FEED', 'passive'), ('2', 'NC', '', 'no_connect')]),
              C('C1', '1.5pF', 'ANT', 'GND'), L('L1', '2.7nH', 'ANT', 'RF_M', lib='Inductor_SMD:L_0402_1005Metric'),
