@@ -1,0 +1,78 @@
+{
+ "slug": "farm-truck-reversing-radar-puck",
+ "title": "Reversing and blind-spot radar puck for farm trucks and trailers",
+ "domain": "automotive",
+ "idea_id": "automotive-24",
+ "length_band": "short",
+ "audience": "industrial",
+ "summary": "Sealed 76-81 GHz antenna-on-package radar puck on 12/24 V vehicle power that reports obstacle zones over J1939 CAN and admits when it is blinded.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/awr1843aop.pdf",
+   "what": "Opened: 76-81 GHz antenna-on-package radar, 16 dBm EIRP, +/-60 degree beamwidths, 10 dB noise figure, CAN and CAN-FD, average power 1.29-2.08 W, rail maxima 1 A / 2 A / 0.85 A, junction to 125 C"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iwr6843aop.pdf",
+   "what": "Opened: 60 GHz sibling; RF rail ripple limits from 2 to 648 uV rms depending on rail and frequency"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/95.3331",
+   "what": "Opened: 76-81 GHz radar service permits vehicular radars in the US"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "Opened: load dump up to 120 V and 400 ms, clamped to about 60 V in 24 V systems"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "thermal",
+  "fine-pitch",
+  "automotive-transient",
+  "long-cable",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The antenna is inside a hot BGA facing the lid, so antenna surroundings, back-side heat path and microvolt-quiet multi-amp rails from a truck supply compete for one palm-sized board.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 6,
+ "voltages": "9-32 V in, 36 V jump, 60 V load dump, reverse battery; 3.3, 1.8, 1.3 or 1.0, 1.2 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Antenna-on-package radar for 76-81 GHz with no tall or metallic parts in its field of view, and heat taken out of the opposite side",
+  "Input stage surviving 60 V for 400 ms, 36 V for minutes and continuous reverse battery, not a TVS clamping below 36 V",
+  "RF and VCO rails filtered or regulated to meet the chip ripple table at the converter switching frequency and harmonics",
+  "Rail sequencing, reset and boot-mode straps as the radar chip requires, plus serial flash and its crystal",
+  "CAN transceiver with bus-fault and ESD protection; termination not fixed permanently in all four pucks",
+  "Position-select inputs protected against battery shorts and transients",
+  "Bench access for first flashing (UART and boot mode)",
+  "Converter and heat path sized for about 3 W total dissipation at 65 C air"
+ ],
+ "traps": [
+  "Using a 60 GHz part in a road-vehicle product",
+  "A TVS chosen for 12 V that conducts during a 24 V jump start",
+  "Switching ripple on the RF rail that creates fixed ghost targets",
+  "Fitting bus termination in every puck"
+ ],
+ "left_open": [
+  "radar chip choice",
+  "PMIC or discrete supplies",
+  "spread of rails and ripple filtering",
+  "bus termination arrangement",
+  "cable connector or soldered pigtail",
+  "radome gap and lid material",
+  "how blockage is detected",
+  "10 m drop exceeds the 1 m J1939 stub guideline; whether the harness runs the bus past or through the puck"
+ ],
+ "arithmetic": [
+  "Range resolution c/2B = 3e8/(2 x 4e9) = 3.75 cm, well below zone size and fine for the 0.3 m near limit",
+  "Link at 12 m, 0 dBsm: 16 dBm EIRP - 48.4 (lambda^2 at 79 GHz) - 33 - 43.2 = -108.6 dBm; noise -174 + 10 NF + 20 (10 ms integration) = -144 dBm; 35 dB SNR, about 17 dB after 10 dB two-way cover loss and -8 dBsm person, before receive array gain",
+  "At 45 degrees and 5 m the range term gains 15 dB, covering about 8-10 dB of antenna pattern loss",
+  "Power: about 2 W radar + about 1 W conversion and CAN = 3 W, 0.33 A at 9 V; 10 m cable drop is negligible at normal gauge",
+  "About 3 W from a 0.015 m2 puck at 10 W/m2K gives 20 K rise, so about 85 C case in 65 C air, leaving 40 K to the 125 C junction limit",
+  "10 updates/s leaves 100 ms per frame plus 100 ms processing in the 200 ms limit; a few 8-byte frames at 10 Hz x 4 pucks is about 1-3 % of a 250 kbit/s bus",
+  "10 m CAN stub: about 100 ns round trip against a 4 us bit at 250 kbit/s, tolerable but outside the J1939 stub guideline"
+ ],
+ "notes": "Idea corrected from 60 GHz to 76-81 GHz. AWR1843AOP exists but had zero stock at JLCPCB when checked, so no chip is named; it would be consigned."
+}

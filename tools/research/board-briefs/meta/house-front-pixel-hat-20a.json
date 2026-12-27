@@ -1,0 +1,87 @@
+{
+ "slug": "house-front-pixel-hat-20a",
+ "title": "Four-output pixel HAT for lights on the front of a house",
+ "length_band": "medium",
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-18",
+ "summary": "Raspberry Pi 4 HAT+ with four 5 A protected outputs and 5 V data for 5 V or 12 V addressable strips, 20 A total, powering the Pi from a 12 V supply.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://learn.adafruit.com/neopixels-on-raspberry-pi/raspberry-pi-wiring",
+   "what": "read: 5 V pixels need about 0.7 x VDD, 3.5 V, for logic high"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels",
+   "what": "read: up to 60 mA per pixel, 500-1000 uF across the strip supply, series data resistor"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "read: Power HAT+ must supply at least 3 A at 5.1 V, only source current and tolerate USB-C connected; ID EEPROM rules; one mounting hole minimum"
+  },
+  {
+   "url": "https://github.com/jgarff/rpi_ws281x",
+   "what": "read: usual Pi library offers PWM (2 channels), PCM (1) or SPI (1)"
+  },
+  {
+   "url": "https://www.led-stuebchen.de/download/WS2815.pdf",
+   "what": "read: 12 V pixel, 15 mA per channel constant current"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "what": "read: Pi 4B wants 5 V at 3 A"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "level-shifting",
+  "long-cable",
+  "power-buck",
+  "thermal",
+  "surge-esd"
+ ],
+ "distinct_because": "A shorted strip must be cut off before the shared supply sags enough to reset the Pi, on a HAT that carries 20 A next to 3.3 V logic.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V or 12 V in; 5.1 V Pi and data drivers; 3.3 V logic",
+ "max_current_A": 20,
+ "named_parts": [
+  "Raspberry Pi 4",
+  "WS2812B and WS2815 type strips"
+ ],
+ "good_design_must": [
+  "Fast current limiting or electronic cut-off per output, with reporting and reset, rather than only fuses",
+  "Inrush control or blanking that charges 1000 uF at 12 V without a false trip and within the switch safe area",
+  "Reverse blocking between the board 5.1 V and the Pi rail so USB-C may be connected at the same time",
+  "Pi supply path that cannot pass 12 V whatever the user sets, and gives 3 A at 5.1 V from 12 V",
+  "5 V data drivers with series termination, disabled when the strip supply is absent and defined at boot",
+  "Input terminals and copper rated for 20 A with total loss inside the 6 W limit",
+  "Return current of the strips kept off the header ground pins",
+  "ID EEPROM alone on GPIO0/1 with 3.9 k pull-ups, and no field parts blocking USB, Ethernet or SD",
+  "Surge and ESD protection on the outdoor data terminals"
+ ],
+ "traps": [
+  "Relying on blade fuses, which need several times rated current while the supply has already folded back",
+  "Assuming a buck can make 5.1 V from a 5 V supply",
+  "Planning four library outputs on a Pi 4 that has two PWM channels plus PCM or SPI",
+  "Data buffers fed from the Pi rail back-powering an unpowered strip"
+ ],
+ "left_open": [
+  "how four synchronous data streams are generated",
+  "electronic switch type and trip level",
+  "how the 5 V installation feeds the Pi",
+  "board outline",
+  "connector families",
+  "copper weight"
+ ],
+ "arithmetic": [
+  "4 x 5 A = 20 A; the Pi supply shares this: 15.3 W / 0.9 = 17 W, 1.4 A at 12 V",
+  "300 pixels x 24 bits x 1.25 us = 9 ms, well inside the 33 ms frame",
+  "300 WS2812B x 60 mA = 18 A full white, so software limiting to 5 A is necessary",
+  "300 WS2815 x about 15 mA = 4.5 A",
+  "10 m of 2.5 mm2 copper: 0.0175 x 10 / 2.5 = 70 mohm; 5 A gives 0.35 V per conductor",
+  "Loss: integrated 5.5 A switches (TPS25947 class) are 28 mohm typical at 25 C, 45 mohm maximum hot; at 28 mohm 4 x 5 A squared x 28 mohm = 2.8 W, converter 1.7 W, reverse protection, terminals and copper 20 A squared x 2 mohm = 0.8 W, total 5.3 W; the limit was raised from 5 W to 6 W. The Pi share lowers strip current at 12 V, and external FETs lower the switch loss",
+  "1000 uF charged to 12 V within 20 ms needs 0.6 A; charged by a hard switch it would trip any 5 A limit"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "bedwetting-clip-conductance-sensor",
+ "title": "Bedwetting alarm clip",
+ "domain": "src-accessibility-care",
+ "summary": "Sealed coin-cell clip that tells a sudden urine wetting from slow sweat by charge-balanced conductance sensing and sends a tone to a separate sounder.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Nocturnal_enuresis",
+   "what": "alarms as first-line treatment; 29-69 % relapse, so repeat use"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12524349/fullTextXML",
+   "what": "24 h urine conductivity median about 8.4 mS/cm (6.4-11.8), fasting about 11 mS/cm"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Perspiration",
+   "what": "sweat sodium 30-65 mmol/L"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "high-impedance",
+  "harsh-environment",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "The two liquids differ little in conductivity, so a 1.5 uA circuit must judge rate and amount through electrodes that are part of a washed board and must see no net DC.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 2,
+ "voltages": "3 V lithium coin cell only",
+ "max_current_A": 0.005,
+ "named_parts": [],
+ "good_design_must": [
+  "Charge-balanced or capacitively coupled excitation at both electrodes, including during sleep, alarm and a flat battery",
+  "Series impedance that keeps child current under 10 uA with any single part shorted (at least about 330 kohm still in circuit after the fault at 3.3 V)",
+  "Duty-cycled sensing with total standby below 1.5 uA, including pulls and leakage",
+  "Decision on rise rate plus level, with tracking of slow baseline change that cannot adapt out a real wetting",
+  "Corrosion-resistant electrode finish such as thick gold, with no solder mask edge crevice at the sensing area",
+  "Guarding or generous spacing where electrode nodes enter the potted area",
+  "Tone output tolerant of a shorted, wet or static-zapped lead, isolated in effect from the electrodes",
+  "Tabbed or welded cell fully enclosed, no removable door"
+ ],
+ "traps": [
+  "DC bias or a comparator input with standing pull-up that plates the electrodes",
+  "Simple threshold that trips on sweat, since urine is only about 1-3 times as conductive",
+  "Electrode and lead solder joints sharing a wettable surface",
+  "Coin-cell holder that a child can open"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-accessibility-care-14",
+ "left_open": [
+  "MCU or purely analog detection",
+  "electrode shape and plating",
+  "excitation frequency and duty cycle",
+  "how the tone is ended and the clip re-armed after drying",
+  "shipping mode",
+  "test access before potting",
+  "detection trip rate, which needs trials"
+ ],
+ "arithmetic": [
+  "1.5 uA x 17,520 h = 26 mAh of about 35 mAh in two years",
+  "Alarm: 0.5 mA x 60 s x 100 nights = 0.8 mAh; total 27 mAh, leaving about 20 % for self-discharge and end-of-life resistance",
+  "Sweat 30-65 mmol/L NaCl is roughly 3-7 mS/cm; urine quartiles 6.4-11.8 mS/cm: ratio about 1-3, so the idea's level-only discrimination was dropped in favour of rate",
+  "10 uA at 3.3 V needs 330 kohm",
+  "Cell 12 mm fits a 16 x 24 mm board; 1.6 mm board plus 2 mm cell = 3.6 mm, inside 5 mm",
+  "Idea's 'pea-sized' dropped: a 12 mm cell and electrodes cannot fit a pea",
+  "Tone load: 1 V peak to peak into 10 kohm is 0.1 mA peak to peak, inside the 0.5 mA alarm budget"
+ ]
+}

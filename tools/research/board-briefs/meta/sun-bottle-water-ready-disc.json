@@ -1,0 +1,75 @@
+{
+ "slug": "sun-bottle-water-ready-disc",
+ "title": "Sun meter for water bottles, no battery",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-19",
+ "length_band": "short",
+ "summary": "34 mm battery-free UV-A dose counter that tells households when solar-disinfected bottles have had enough sun.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Solar_water_disinfection",
+   "what": "Opened: 6 h sunny / 2 days cloudy guidance, turbidity limit, earlier dosimeter"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9640691",
+   "what": "Opened: UV-A is about 4.7 % of sunlight; 44-62 Wh/m2 UV-A gives 3-log E. coli reduction near 25 C"
+  },
+  {
+   "url": "https://www.frontiersin.org/journals/water/articles/10.3389/frwa.2025.1679793/full",
+   "what": "Opened: about 500 W/m2 for 6-8 h as the usual requirement"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6361379",
+   "what": "Opened: 158 nA per mW/cm2 for a small UV-A diode"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "photodiode",
+  "picoamp",
+  "battery-ultra-low-power",
+  "sensor-placement",
+  "harsh-environment"
+ ],
+ "distinct_because": "An active counter powered only by the light it measures must keep its total through repeated slow brownouts and err only toward under-reading; the reset gesture itself removes the power.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "Small solar cell, about 2-3 V storage; no battery",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Use a UV-A sensor with strong visible and infrared rejection, not bare silicon with a weak filter",
+  "Make leakage and offset subtract from the count, or measure and cancel them, up to 70 C",
+  "Hold the total in nonvolatile memory rated for the write count, with writes that are safe against power loss",
+  "Use a supervisor with hysteresis so slow dawn ramps give clean starts",
+  "Store enough energy to sense face-down orientation, time five seconds and record the reset in the dark",
+  "Tell face-down from night with an orientation sensor",
+  "Run in heavy cloud from the cell with the indicator included",
+  "Provide programming and calibration pads reachable before sealing, and no shading of the sensor by the cell or indicator"
+ ],
+ "traps": [
+  "Using light level alone for reset, so every night wipes the total",
+  "Counting pulses generated during brownout or restart",
+  "Judging the solar cell output as the UV reading",
+  "Ordinary LED too dim to see in direct sun"
+ ],
+ "left_open": [
+  "Sensor and integration method",
+  "Memory",
+  "Indicator type",
+  "Orientation sensor",
+  "Solar cell and storage capacitor",
+  "How the next-morning restart is recognised"
+ ],
+ "arithmetic": [
+  "500 W/m2 x 4.7 % = 23.5 W/m2 UV-A; x 6 h = 508 kJ/m2 = 141 Wh/m2, 2.3 to 3 times the reported E. coli 3-log dose",
+  "At 50 W/m2: 2.8 h; at 5 W/m2: 28 h, nearly three 10 h days; at 8 W/m2: 17 h, two days",
+  "Diode at 158 nA per mW/cm2: 5 W/m2 (0.5 mW/cm2) = 79 nA, 50 W/m2 = 790 nA; total charge 50 J/cm2 x 158 uC = 7.9 mC",
+  "Visible and infrared 95.3/4.7 = 20 times UV-A: 1 % relative response adds 20 % false dose",
+  "Cell: 2 cm2 at 5 % in 100 W/m2 = 1 mW, against tens of uW for logic and indicator",
+  "Indicator: 2 mA x 20 ms every 3 s = 13 uA; one hour = 48 mC, a 0.1 F capacitor falling 0.5 V",
+  "JLCPCB lookup: a common UV diode had no stock, so none is named; an FRAM MCU family was in stock"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "uno-transistor-curve-tracer-shield",
+ "title": "NPN curve tracer shield",
+ "domain": "easy-arduino-analog",
+ "length_band": "short",
+ "idea_id": "easy-arduino-analog-22",
+ "summary": "Uno R3 shield that pulses small NPN transistors through 0-10 V, 50 mA curve families from USB power.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Semiconductor_curve_tracer",
+   "what": "stepped base current or gate voltage with swept main voltage; both polarities"
+  },
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf",
+   "what": "TO-92: 625 mW, 200 C/W junction to ambient; pulse test 300 us, 2 % duty"
+  },
+  {
+   "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+   "what": "Uno R3 host: ATmega328P, 14 digital I/O, 6 analogue inputs"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf",
+   "what": "ATmega328P has a 10-bit ADC"
+  }
+ ],
+ "challenges": [
+  "mixed-signal",
+  "power-boost",
+  "precision-adc",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A pulsed collector sweep made from 5 V USB must settle and be measured across a 500:1 current range within 300 us.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V from Uno USB; about 12-13 V generated",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Generated supply with headroom above 10 V for sense and drive drops at 50 mA",
+  "No Uno pin taken outside 0-5 V, including with a reversed part or shorted posts",
+  "Hardware current limit a little above 50 mA at the collector post, and a small limit at the base post",
+  "Collector current measured in two ranges or with a better converter than the 10-bit one",
+  "A stable reference independent of USB 5 V for both drive and measurement",
+  "Converter ripple filtered, or the converter paused, during a reading",
+  "Pulse, settling and sample within 300 us at low duty; drive off at reset",
+  "Uno R3 outline and header positions, clear of the USB socket and with reset reachable"
+ ],
+ "traps": [
+  "Using the USB 5 V as the ADC reference",
+  "High-side sense amplifier common-mode error swamping the 100 uA curves",
+  "DAC or PWM filter too slow to settle within the pulse",
+  "A part in backwards breaks down at about 6 V emitter to base and pushes the collector supply into the base drive"
+ ],
+ "left_open": [
+  "DAC and ADC choice",
+  "ranging method",
+  "where the current is sensed",
+  "boost circuit",
+  "socket type",
+  "pin use"
+ ],
+ "arithmetic": [
+  "10 V x 50 mA = 0.5 W; x 200 C/W = 100 C rise if continuous; at 2 % duty the average rise is 2 C",
+  "12.5 V x 50 mA = 0.63 W; /0.85 = 0.74 W, 147 mA from 5 V even if continuous, within a 500 mA USB port",
+  "Base-current settling: a TO-220 part with about 60 pF collector-base (estimate) swept 10 V needs 0.6 nC: 120 us at 5 uA; low-current points may use longer pulses anyway",
+  "Uno converter samples 1.5 clocks after the start, 12 us at 125 kHz, so one sample fits late in a 300 us pulse",
+  "5 uA x gain 20 (old power part) = 100 uA, the bottom of the accuracy range; 500 uA x gain 100 = 50 mA, the top",
+  "50 mA over 1024 counts = 49 uA per count, about half of a 100 uA reading; a second range of 2 mA gives 2 uA, 2 % of 100 uA, inside the 5 % asked"
+ ]
+}

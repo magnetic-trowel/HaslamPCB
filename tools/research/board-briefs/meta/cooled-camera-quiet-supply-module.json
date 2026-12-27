@@ -1,0 +1,68 @@
+{
+ "slug": "cooled-camera-quiet-supply-module",
+ "title": "Quiet four-rail supply module for a cooled astronomy camera",
+ "domain": "src-vendor-refdesign",
+ "summary": "40 x 30 mm module turning a poor 12 V feed into four sequenced rails, 5 W total, with switching residue below 20 uV RMS.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-01579",
+   "what": "Opened. Imaging supply reference claims: ripple under 60 uV, efficiency to 90 %, hot spot under 45 C, from 5 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUEC7",
+   "what": "Opened. Rail loads, millivolt pre-filter ripple goals and an LDO quoted at 55 dB rejection at 1 MHz"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "low-noise-analog",
+  "microvolt",
+  "emi-sensitive",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "The specification is the residue after filtering, so inductor field coupling and shared return copper on a 12 cm2 board decide the result rather than the converters.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 4,
+ "voltages": "9.5-14.5 V in; 3.3, 2.9, 1.8, 1.2 V out",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Fixed-frequency operation down to a tenth of full load, no pulse skipping",
+  "Lock to an external 1 MHz clock and run at a defined frequency when it is absent",
+  "Second-stage filters damped, with post-regulation on at least the 2.9 V rail and headroom that fits the loss budget",
+  "Low-field inductors, oriented and spaced from filter parts and output pins",
+  "Output filter returns at the module pins free of converter input current",
+  "Sequence 1.2, 1.8, 2.9 V up and reverse down, with early input-loss detection, hold-up not drained by the cooler on the same feed, and active discharge",
+  "Loss under 1.5 W with hot parts away from the sensor-side edge and heat led out through the pins",
+  "Input filter stable against the converters' negative input resistance on 3 m of cable"
+ ],
+ "traps": [
+  "Light-load mode producing low-frequency ripple during exposures",
+  "Undamped LC second stage peaking with the camera's own capacitors",
+  "Relying on LDO rejection above 1 MHz, where it falls away",
+  "Unshielded inductor beside the final filter"
+ ],
+ "length_band": "short",
+ "idea_id": "src-vendor-refdesign-13",
+ "left_open": [
+  "one-step or two-step conversion",
+  "switching frequency relative to the 1 MHz clock",
+  "which rails get linear post-regulators",
+  "castellations or headers and their pinout",
+  "shield can footprint",
+  "input transient and reverse protection (not mentioned by the customer)",
+  "3.3 V position in the sequence",
+  "enable and power-good levels and polarity"
+ ],
+ "arithmetic": [
+  "Output: 1.65 + 1.16 + 1.08 + 0.96 = 4.85 W, 2.3 A total",
+  "All-linear from 12 V: 27.6 W in, 22.8 W lost",
+  "Loss below 1.5 W means at least 76 % overall: e.g. 90 % intermediate buck, 92 % second stage and a 0.3 V, 0.4 A LDO (0.12 W) loses about 1.1 W",
+  "20 uV RMS sine is 57 uV p-p, matching the reference claim of 60 uV",
+  "10 mV through 55 dB is 18 uV, so rejection alone meets the line only without magnetic coupling"
+ ],
+ "notes": "Idea's 1.5 A total did not match 5 W on these rails; replaced by a per-rail table. Sequence is the customer's stated sensor requirement, typical of CMOS sensors, not taken from a specific datasheet. est_layers could be 6 if the filter needs it."
+}

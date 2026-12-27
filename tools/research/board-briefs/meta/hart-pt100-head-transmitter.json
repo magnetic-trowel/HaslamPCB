@@ -1,0 +1,82 @@
+{
+ "slug": "hart-pt100-head-transmitter",
+ "title": "Two-wire HART transmitter for a Pt100 connection head",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-02",
+ "length_band": "terse",
+ "summary": "Loop-powered 44 mm Pt100 head transmitter with 4-20 mA output and HART, living on under 3 mA.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/tidu182",
+   "what": "1.4 mA loop-powered RTD transmitter, 0.17 C max error, EMC levels, current split"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-01504",
+   "what": "Loop-powered HART transmitter architecture"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac8740h.pdf",
+   "what": "HART modem 180 uA maximum, 1200/2200 Hz tones"
+  },
+  {
+   "url": "https://library.e.abb.com/public/2480d00852dc6205c1257b0c0054a12b/DS_TTH200-EN-02_2009.pdf",
+   "what": "Form B puck: 44.4 mm diameter, 33 mm M4 spacing, 7 mm hole; alarm currents, 11 V minimum, digital and D/A error"
+  },
+  {
+   "url": "https://cdn.automationdirect.com/static/specs/vendspecs/endresshauser/tmt72mfginfo.pdf",
+   "what": "36 V maximum, 250 ohm minimum HART load, 3.6 and 21 mA alarms, 3.5 mA minimum consumption"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "battery-ultra-low-power",
+  "industrial-24v",
+  "odd-outline",
+  "surge-esd",
+  "thermal"
+ ],
+ "distinct_because": "A precision RTD front end, current regulator and FSK modem share a sub-3 mA supply that is itself the output signal, on an annular board.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "12-36 V loop; about 3 V internal",
+ "max_current_A": 0.023,
+ "named_parts": [],
+ "good_design_must": [
+  "Total consumption including excitation below 3 mA in every mode, start-up included",
+  "All supply current returned through the loop sense element so it is inside the regulated current",
+  "Loop regulator bandwidth separated from HART tones, with modem coupled in and out at correct amplitude and a high receive impedance",
+  "Ratiometric RTD measurement with lead compensation for 2, 3 and 4 wires, and input filtering that does not add lead error",
+  "Reverse polarity protection and a surge clamp that stands off 36 V without leakage that spoils the output",
+  "Loop pass element spread away from ADC reference and RTD terminals",
+  "Outline, hole and M4 positions with clearance to screw heads",
+  "Nonvolatile storage of range, wiring type and alarm choice, changeable over HART"
+ ],
+ "traps": [
+  "Budgeting against 4 mA instead of 3.6 mA less the 0.5 mA HART swing",
+  "A switching regulator or bursty MCU load putting noise in the 500 Hz-10 kHz band",
+  "Transient suppressor leakage at 85 C adding error to the loop current",
+  "Pass transistor heating the reference resistor so error follows output current"
+ ],
+ "left_open": [
+  "discrete loop regulator or integrated loop DAC",
+  "modem IC, or modem in MCU",
+  "linear or low-noise switching pre-regulation",
+  "ADC and excitation scheme",
+  "service programming and calibration access",
+  "one- or two-sided assembly",
+  "update rate",
+  "maximum cable length and how the terminals are reached in the head"
+ ],
+ "arithmetic": [
+  "3.6 mA alarm - 0.5 mA HART peak = 3.1 mA, so under 3 mA usable",
+  "Known design 1.4 mA + modem up to 0.18 mA (plus crystal 0.065 mA) = about 1.65 mA, leaving margin",
+  "36 V x 23 mA = 0.83 W; at 21 mA 0.76 W",
+  "0.05 % of a 1050 K span = 0.5 C, therefore the digital and analogue errors are specified separately",
+  "24 V supply - 23 mA x 250 ohm = 18.3 V, above the 12 V minimum",
+  "850 C is about 390 ohm: at 0.25 mA it is 98 mV, 0.2 C near 0.06 ohm on a slope of 0.29 ohm/K at the hot end, about 15 uV",
+  "DAC8740H has thin JLC stock (20 seen); AD5700-1 family stocked in hundreds",
+  "0.5 C at 850 C is 0.146 ohm in 390, 370 ppm; over a 65 K swing about 5.7 ppm/K for reference resistor and ADC together. Output 0.15 % of 16 mA = 24 uA, about 23 ppm/K of span"
+ ]
+}

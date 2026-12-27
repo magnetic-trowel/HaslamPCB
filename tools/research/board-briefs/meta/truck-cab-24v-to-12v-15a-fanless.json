@@ -1,0 +1,70 @@
+{
+ "slug": "truck-cab-24v-to-12v-15a-fanless",
+ "title": "24 V truck to 12 V, 15 A, no fan",
+ "domain": "easy-power-step",
+ "summary": "Fanless 24 V truck to 13.2 V, 15 A converter in a small aluminium case, with even heat between two sharing halves and no failure path from 24 V to the 12 V loads.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5143-q1.pdf",
+   "what": "automotive 3.5-65 V dual synchronous buck controller with interleaved single-output operation: shows the two-phase approach is available for 24 V vehicles"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "load dump lasts up to 400 ms and is typically clamped to about 60 V in 24 V systems"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Citizens_band_radio",
+   "what": "CB channels span 26.965-27.405 MHz"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "high-current",
+  "thermal",
+  "automotive-transient",
+  "emi-source"
+ ],
+ "distinct_because": "A 200 W converter with only a small still-air case as cooler, where current sharing and heat spreading decide the design and the output must be protected from a shorted high-side switch.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "20-32 V in (60 V for 0.4 s, reverse battery); 13.2 V out",
+ "max_current_A": 22,
+ "named_parts": [],
+ "good_design_must": [
+  "Two interleaved synchronous phases (or an equally justified alternative) with active current sharing within about 10% at 15 A",
+  "Every part on the raw input rated for or disconnected during a 60 V, 400 ms surge",
+  "Reverse-input protection with low loss, since input current reaches about 10.5 A",
+  "Independent output overvoltage detection that disconnects or crowbars the output if a high-side switch shorts",
+  "Losses near 10 W spread over the board and carried to the case through a defined thermal interface",
+  "If phases are used, per-phase current limit so one surviving phase does not carry the full load, while 22 A for 200 ms is delivered with both",
+  "Input and output filtering for conducted noise around 27 MHz",
+  "Ignition-off drain below 1 mA including dividers and protection"
+ ],
+ "traps": [
+  "Two outputs paralleled without current sharing",
+  "Clamping a 24 V load dump with a small TVS that cannot absorb 400 ms of energy",
+  "Relying on the controller that failed to detect its own shorted switch",
+  "Counting the bracket face as cooling area"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-power-step-19",
+ "left_open": [
+  "one converter or several phases",
+  "controller and switching frequency",
+  "surge blocking or high-voltage parts",
+  "failure cut-off method",
+  "layer count and copper weight",
+  "connector type and case heat path",
+  "inductor and capacitor choice"
+ ],
+ "arithmetic": [
+  "13.2 V x 15 A = 198 W; at 95% input 208.4 W, loss 10.4 W",
+  "Input at 20 V: 208.4/20 = 10.4 A",
+  "Duty 13.2/28 = 0.47 (0.41 at 32 V, 0.66 at 20 V), so two opposite phases nearly cancel input ripple near half duty",
+  "Case 160x90x40 mm: total 488 cm2, 344 cm2 without the mounting face; at about 12 W/m2K combined convection and radiation (needs a high-emissivity finish such as black anodising; bare aluminium gives roughly half and would miss 80 C) 0.41 W/K, 25 K rise, about 75 C in a 50 C cab against 80 C allowed",
+  "If two phases: 7.5 A per phase nominal, 10% sharing tolerance is a reasonable target; 22 A surge is 11 A per phase",
+  "Idea gave 12 V and 9 W; 13.2 V chosen so loads see a normal vehicle voltage after cable drop"
+ ]
+}

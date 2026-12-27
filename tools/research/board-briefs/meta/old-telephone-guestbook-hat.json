@@ -1,0 +1,75 @@
+{
+ "slug": "old-telephone-guestbook-hat",
+ "title": "Guestbook HAT for an old telephone",
+ "domain": "easy-pi-hat-comms-av",
+ "summary": "Pi Zero audio board that takes an old telephone handset with carbon or electret microphone, earpiece, hook switch and dial.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/nickpourazima/rotary-phone-audio-guestbook",
+   "what": "Rotary-phone guestbook on a Raspberry Pi, motivated by rental prices"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/nickpourazima/rotary-phone-audio-guestbook/main/docs/hardware.md",
+   "what": "USB sound dongle soldered to the cord, hook switch may be NO or NC, original carbon mic weak and very noisy when boosted digitally"
+  },
+  {
+   "url": "https://github.com/playfultechnology/audio-guestbook",
+   "what": "Converted-handset guestbook; lists commercial services; electret replaced the original capsule"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf",
+   "what": "65 x 30 mm, unpopulated 40-pin header, 2.4 GHz radio with onboard antenna, 5 V 2.5 A input"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "ID EEPROM rules: only the EEPROM on ID_SC/ID_SD, 3.3 V 24Cxx with 16-bit addressing and write protect"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "mixed-signal",
+  "surge-esd"
+ ],
+ "distinct_because": "One microphone input must serve two sources whose bias differs by more than 20:1 and whose signal differs by tens of times, on unshielded wire beside a radio.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi header",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "Raspberry Pi Zero 2 W"
+ ],
+ "good_design_must": [
+  "Digital audio codec or ADC/DAC on the Pi I2S pins, since the Zero has no analogue audio",
+  "Selectable microphone bias of about 20 mA and under 1 mA, both from a filtered supply",
+  "Gain or attenuation switched with the bias so neither source clips nor drowns in noise",
+  "Current-limited bias and protected inputs so shorts and swapped wires are harmless",
+  "RF filtering and ESD protection at the handset terminals",
+  "Earpiece drive with a hardware bound on level and no DC through the receiver",
+  "Hook and dial inputs pulled to 3.3 V, never 5 V, readable in either polarity",
+  "65 x 30 mm outline and hole pattern, ID EEPROM alone on its reserved pins, and no copper or tall metal over the Pi antenna, which is on the long edge opposite the header between the HDMI and USB sockets"
+ ],
+ "traps": [
+  "Electret-only bias, leaving carbon phones nearly silent",
+  "Bias taken straight from the Pi 5 V rail, so processor noise is heard in the recording",
+  "Copper or terminals over the Pi antenna",
+  "One continuous terminal row along the edge opposite the header, which puts it over the antenna"
+ ],
+ "arithmetic": [
+  "Carbon capsule of about 100 ohm at 20 mA drops 2 V and dissipates 40 mW; feasible from 5 V with a series element",
+  "Earpiece 150 ohm at 1 V rms: 6.7 mA rms, 6.7 mW",
+  "Microphone 2, earpiece 2, hook 2, dial 4 (two contacts): 10 ways at 3.5 mm = 35 mm, 25 mm at 2.54 mm; about 50 mm is free between the holes on the long edge, less the antenna gap, so the row may need splitting or a finer pitch",
+  "Bias, signal and earpiece values are typical engineering figures for telephone parts, not taken from a cited datasheet"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-pi-hat-comms-av-03",
+ "left_open": [
+  "codec",
+  "how the microphone type is selected",
+  "whether the dial is decoded in software",
+  "earpiece amplifier and level limit",
+  "terminal type and arrangement"
+ ]
+}

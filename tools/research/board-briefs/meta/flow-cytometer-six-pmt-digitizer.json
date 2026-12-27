@@ -1,0 +1,76 @@
+{
+ "slug": "flow-cytometer-six-pmt-digitizer",
+ "title": "New acquisition board for flow cytometers whose electronics have died",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-15",
+ "length_band": "medium",
+ "summary": "Six-channel simultaneous 14-bit pulse digitizer with FPGA pulse processing, PMT gain DACs and isolated USB, replacing dead flow cytometer electronics.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3969846",
+   "what": "Read through a fetch summary: 12-bit shared ADC on a retrofitted cytometer, about 10.9 effective bits, 0.7 to 2 ms dead time, under 500 events/s, no baseline restoration, pulses near 10 us"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/etd/H10720_H10721_TPMO1062E.pdf",
+   "what": "Opened: PMT module control input is 1 Mohm, maximum +1.1 V"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7835000",
+   "what": "Scout search result only, not opened: 14-bit 40 MS/s free-running pulse capture"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "low-noise-analog",
+  "mixed-signal",
+  "isolation-signal",
+  "usb-hs",
+  "ground-partition"
+ ],
+ "distinct_because": "DC-coupled microsecond pulses over nearly four decades, where baseline tracking and overload recovery matter as much as converter speed, on six simultaneous channels.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 6,
+ "voltages": "+/-15 V and 5 V in; about 3.3, 1.8, 1.0 V and clean analog rails",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "High-impedance differential or pseudo-differential input receivers that reject coax ground offset, with clamping for 13 V overdrive",
+  "DC-coupled path to the ADC with the 0-10 V unipolar span mapped onto most of the converter range",
+  "Six channels sampled from one low-jitter clock, 14 bits at 25 MS/s or faster, with matched anti-alias filters",
+  "Galvanic isolation of USB fast enough for summaries plus raw pulses, with no ground path around it",
+  "DAC outputs with power-on zero and a hardware limit at or below 1.1 V",
+  "FPGA supply sequencing, configuration flash with a fallback image, decoupling and heat path",
+  "Low-noise analog rails derived from +/-15 V within the 300 mA limit, separate from FPGA core converters",
+  "Self-test pulse injection that does not load or add noise to the inputs"
+ ],
+ "traps": [
+  "AC coupling, which shifts baseline with event rate",
+  "Reading 10 V full scale straight into a 2 Vpp converter without mapping the unipolar span, losing a bit",
+  "Putting a high-speed USB PHY behind an ordinary full-speed isolator",
+  "Terminating the preamps in 50 ohm"
+ ],
+ "left_open": [
+  "ADC part and count",
+  "FPGA family",
+  "isolation point and method",
+  "digital or analog baseline restoration",
+  "anti-alias bandwidth",
+  "test pulse circuit",
+  "gain connector type",
+  "USB and supply connector types",
+  "host protocol and PC software"
+ ],
+ "arithmetic": [
+  "Raw rate 6 x 14 bit x 25 MS/s = 2.1 Gbit/s, above USB 2.0, so events must be reduced on board",
+  "Event record: 6 x (2+4+2) + 8 = 56 bytes; at 10,000/s = 560 kB/s",
+  "Raw pulses: 100/s x 6 x 500 samples (20 us) x 2 bytes = 600 kB/s; total 1.2 MB/s, beyond practical full-speed bulk",
+  "14-bit on 10 V: 0.61 mV per LSB; 74.5 dB SNR gives about 0.67 mV rms per sample",
+  "2 mV peak, 2 us FWHM Gaussian: area about 2 x 1.06 x 50 = 106 mV-samples; noise over 100 samples = 6.7; 6 %, leaving room for analog noise and baseline error under 10 %",
+  "PMT gain ~ V^7 (typical, estimate): 0.5 mV at 0.7 V = 0.07 %, x7 = 0.5 %",
+  "Coincidence at 10,000/s with 10 us pulses is about 10 %, inherent",
+  "5 V x 2 A = 10 W, ample for a small FPGA (about 1-2 W) and ADCs (under 1 W)"
+ ],
+ "notes": "JLCPCB stock seen: AD9251BCPZ-80 (dual 14-bit) 169; quad AD9253 and LTC2171 zero, so no part is named. BNCs hand soldered. 13 V preamp limit, 1.5 m cable, bay size and supply ratings are customer assumptions. High-speed USB isolation, or isolating the parallel/serial link between FPGA and USB bridge, is the key architecture choice."
+}

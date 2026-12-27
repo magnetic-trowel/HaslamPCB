@@ -1,0 +1,72 @@
+{
+ "slug": "eight-input-hat-12-to-60v",
+ "title": "Eight machine inputs for a Raspberry Pi, 12 to 60 V, no jumpers",
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-08",
+ "length_band": "short",
+ "summary": "Raspberry Pi HAT+ with eight constant-current isolated inputs accepting 12-60 V in two isolated groups, one GPIO each (the slug still says sixteen).",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "Opened: STANDBY state with 5 V on and 3.3 V off, ID EEPROM rules, one Standard HAT+ per Pi, at least 15 mm and ideally 16 mm spacers"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0534/4392/0067/files/Multi-IO-UsersGuide.pdf",
+   "what": "Opened: commercial card gives two isolated or four common-ground digital inputs, selected by jumpers"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso1212.pdf",
+   "what": "Opened: current-limited isolated input receiver for 24-60 V, about 2.25 mA (3.1 mA maximum at 36-60 V), tolerates -60 V; shows feasibility"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "isolation-signal",
+  "thermal",
+  "long-cable"
+ ],
+ "distinct_because": "A 5:1 input voltage range at constant current turns a simple signal board into a small heat-spreading and isolation problem.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "12-60 V DC inputs; 3.3 V from the Pi",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "Raspberry Pi 4",
+  "HAT+ ID EEPROM"
+ ],
+ "good_design_must": [
+  "Current per input held to 2-3 mA or very near it from about 10 V to 60 V",
+  "Thresholds guaranteed: on at 10 V, off at 3 V, over temperature",
+  "Two group returns kept separate, with spacing for 60 V plus surge between groups and to the Pi",
+  "Dissipation of 0.15 W per input spread over the board, with packages that carry it in 45 °C cabinet air",
+  "Survives continuous -60 V and cable surges and bursts on 30 m lines",
+  "ID EEPROM on the ID pins only, at the Standard address, with 3.9 k pull-ups",
+  "Logic side powered from the Pi's 3.3 V so nothing back-feeds the Pi when it is off",
+  "Terminals on one edge, clear of the Pi's sockets at 16 mm spacing"
+ ],
+ "traps": [
+  "All current limiters in one corner, or in the smallest package",
+  "Returns joined between groups through a shared terminal or copper",
+  "Status light in series with an input whose threshold then rises above 10 V",
+  "60 V rated parts with no surge protection in front"
+ ],
+ "left_open": [
+  "integrated input receivers or discrete current limiter plus optocoupler",
+  "terminal family and pitch",
+  "surge protection parts",
+  "GPIO choice",
+  "input filtering",
+  "how status lights are powered"
+ ],
+ "arithmetic": [
+  "2.5 mA x 60 V = 0.15 W per input; x 8 = 1.2 W; 1.45 W at 3 mA",
+  "Resistor sized for 2.5 mA at 12 V with 1.2 V LED drop: 4.3 k; at 60 V 13.6 mA, 0.80 W in the resistor",
+  "8 inputs + 2 returns = 10 ways x 3.5 mm = 35 mm, or 51 mm at 5.08 mm, on a 65 mm edge",
+  "About 65 x 56 mm, both faces = 73 cm2; 1.2 W at about 7 W/m2K gives a 23 K average rise, 68 °C from 45 °C air",
+  "ISO1212 with no threshold resistor: on by 8.55 V, off not below 6.5 V, so 10 V / 3 V is met; 3.1 mA maximum at 36-60 V",
+  "Series discrete chain: light 2 V + optocoupler 1.2 V + diode 0.6 V + limiter about 1 V = 4.8 V, so on by 10 V and off at 3 V",
+  "Eight lights at 1 mA = 8 mA if fed from 3.3 V"
+ ]
+}

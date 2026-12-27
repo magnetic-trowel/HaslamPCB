@@ -1,0 +1,106 @@
+{
+ "slug": "ethernet-io-box-v1",
+ "title": "Ethernet I/O board for a brewery cabinet: eight inputs, four relays",
+ "domain": "families",
+ "summary": "Modbus TCP remote I/O board powered only by 802.3af PoE: eight isolated 24 V inputs, four relays for 24 V DC valves, one 10/100 port, STM32H563.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.waveshare.com/wiki/Modbus_POE_ETH_Relay",
+   "what": "Opened: commercial Ethernet relay board on PoE or 7-36 V; advises RC snubbers or varistors for inductive loads and fusing the relay circuit"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32h563vg.pdf",
+   "what": "Opened: STM32H563 has one Ethernet MAC with DMA, MII and RMII timing"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso1212.pdf",
+   "what": "Opened: isolated 24 V digital input receiver, 2.2-2.47 mA current limit for type 3 inputs; two channels independent on the field side"
+  },
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5le.pdf",
+   "what": "Opened: G5LE SPDT relay, 8 A at 30 VDC resistive, 4 A inductive; coil to contact only 2000 VAC and 4.5 kV impulse"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/8720a.pdf",
+   "what": "Opened: RMII 10/100 PHY; Ethernet component current about 41 mA in 100BASE-TX on top of the chip's own"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "Opened: class 1 is up to 3.84 W and class 2 up to 6.49 W at the device; 44-57 V source; 5-10 mA minimum load to stay powered"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "poe",
+  "power-isolated",
+  "industrial-24v",
+  "inductive-load",
+  "isolation-signal"
+ ],
+ "distinct_because": "Unsuppressed inductive loads are broken by contacts a few centimetres from an Ethernet PHY, on a board whose edges and holes are already fixed.",
+ "size_class": "L",
+ "est_parts": 165,
+ "est_layers": 4,
+ "voltages": "37-57 V PoE in; 3.3 V logic; 24 V field inputs; 24 V DC contacts",
+ "max_current_A": 2,
+ "named_parts": [
+  "STM32H563"
+ ],
+ "good_design_must": [
+  "RMII, PHY, magnetics and RJ45 grouped on the left edge, away from the relay contacts, with 100 ohm differential pairs",
+  "Two input groups with separate commons, isolated from each other and from logic, thresholds and sink current meeting the 5 V / 1.5 mA off and 11 V on limits",
+  "Relay drivers default off by hardware during power-up and reset, and a hardware watchdog path releases them when the processor hangs",
+  "Contact suppression at the relay terminals suited to the load, with its current loop kept off the logic side",
+  "Contact copper and terminals carry 2 A continuously and survive until a 4 A fuse clears",
+  "Corner holes and standoffs treated as earthed metal, with no logic or field copper under the screw heads",
+  "PoE input accepts either pair set and polarity, declares a class that covers the real draw, and holds 1500 V AC to field wiring and mounting holes"
+ ],
+ "traps": [
+  "Coil flyback diodes fitted but nothing across the contacts, so the arc still upsets the PHY",
+  "Both input groups tied to one common or to logic ground",
+  "Relay pins floating on while the processor is in reset",
+  "Class 1 declared (3.84 W) while the board is allowed to draw up to 4 W"
+ ],
+ "length_band": "medium",
+ "idea_id": "ethernet-io-box-v1",
+ "left_open": [
+  "input isolation method",
+  "relay part and coil voltage",
+  "suppression type",
+  "PHY choice",
+  "supply topology",
+  "address setting method",
+  "debounce split between hardware and firmware",
+  "firmware adaptation to the new pin assignment and network chip, and the programming connector"
+ ],
+ "arithmetic": [
+  "Loads on the board: 4 relay coils x 0.4 W (assumed, typical for this relay class) = 1.6 W; 10/100 PHY and magnetics about 0.3 W; MCU about 0.35 W; lights and isolator logic about 0.1 W; total 2.35 W",
+  "Input current: 8 x 2.5 mA = 20 mA, 0.6 W at 30 V, supplied by the sensors, not by the board supply",
+  "Off state: 1.5 mA leakage must stay below 5 V, so the input must sink at least 1.5 mA at 5 V, consistent with IEC 61131-2 type 3",
+  "Latency: about 3 ms debounce plus 1 ms scan and stack time fits 10 ms",
+  "Bottom edge: 12 ways x 5.08 mm = 61 mm; top edge: 8 inputs + 2 commons = 10 x 5.08 = 51 mm; both fit 160 mm",
+  "PoE: 2.35 W / 0.80 = 2.9 W, about 3.0 W with bridge loss; fits class 1 (3.84 W) with little margin, class 2 (6.49 W) covers the 4 W limit",
+  "Idle, relays off: 0.75 W / 0.80 = 0.94 W, 16 mA at 57 V, above the 10 mA needed to stay powered; a deep sleep mode would not be",
+  "4 W at 37 V is 0.11 A"
+ ],
+ "family": "ethernet-io-box",
+ "changed": "Powered by 802.3af PoE instead of the cabinet's 24 V. Follows from it: 24 V terminal and its range, reversal and shared-supply text removed; RJ45 carries power; isolation and power class wording added; left edge holds only the network connection",
+ "expected_effect": [
+  "PoE front end (both pair sets, signature, class, inrush) near the RJ45",
+  "PoE-capable magnetics with centre taps brought out",
+  "48 V converter; isolated, or non-isolated with every external connection isolated",
+  "1500 V AC barrier from cable-side circuits to field wiring and mounting holes",
+  "24 V input terminal and its protection disappear",
+  "relay coil voltage may change, since there is no 24 V rail"
+ ],
+ "should_not_change": [
+  "STM32H563 and firmware interface",
+  "board outline and hole positions",
+  "two isolated input groups on the top edge",
+  "relays along the bottom edge",
+  "10/100 PHY and RMII",
+  "contact side of the relays",
+  "4 W limit"
+ ]
+}

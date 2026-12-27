@@ -1,0 +1,77 @@
+{
+ "slug": "microscope-tilt-illumination-led-array",
+ "title": "225-point LED illuminator for a computational microscope",
+ "domain": "imaging-sensing",
+ "summary": "15 x 15 RGB LED board at 4 mm pitch that lights one emitter at true DC in step with a camera for Fourier ptychography on converted teaching microscopes.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6520337/",
+   "what": "Read via the Europe PMC full-text service. Low-cost Fourier ptychography with a 16x16, 3.3 mm hobby LED array 60 mm below the sample, about 70 % overlap, long dark-field exposures, LED position calibration"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11280611/",
+   "what": "Read via the Europe PMC full-text service. 32x32 colour panel about 72 mm below stage with 4x objective; weak LED light forces long exposures; multi-LED patterns"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fourier_ptychography",
+   "what": "Method overview: LED array replaces the illuminator"
+  },
+  {
+   "url": "https://hackaday.com/tag/ptychography/",
+   "what": "Opened. Hobby demonstration, one LED per image, monochrome camera advised"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "matrix-routing",
+  "double-sided",
+  "sensor-placement",
+  "mechanical-constraint",
+  "thermal"
+ ],
+ "distinct_because": "A light source for measurement, not a display: one emitter at unmodulated DC with every other emitter dark to 1e-4, so matrix leakage and self-heating matter instead of refresh rate and brightness.",
+ "size_class": "XL",
+ "est_parts": 320,
+ "est_layers": 4,
+ "voltages": "4.5-5.25 V USB; 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "LED sites on an exact 4 mm grid, all packages in the same orientation, front face free of any other part",
+  "Constant-current path with no PWM gap in single-LED mode, and current adjustable over about 0.2-20 mA",
+  "Row and column lines actively returned to a defined off state (precharge/discharge) so leakage and reverse paths cannot light unselected LEDs",
+  "Voltage headroom checked for blue at 4.5 V input: LED plus row switch plus sink",
+  "Total LED current in pattern mode plus logic held under 500 mA",
+  "Hardware-timed camera handshake: 5 V drive for the opto input, conditioned open-collector input with pull-up and ESD protection",
+  "Regulator and driver heat spread or centred, not under one side of the LED field; board temperature readable near the array if red cannot hold 1 % unaided",
+  "LED rotation and die offsets documented"
+ ],
+ "traps": [
+  "Using a PWM LED driver whose maximum code still has an off slot each cycle",
+  "Ghosting through unselected LEDs or stray column capacitance, invisible by eye but larger than the dark-field signal",
+  "Mixed LED rotations to ease routing, which shift the emitting points by colour",
+  "Status LEDs or shiny parts leaking light"
+ ],
+ "length_band": "long",
+ "idea_id": "imaging-sensing-07",
+ "left_open": [
+  "matrix organisation and common-anode or common-cathode LEDs",
+  "current-sink and range-setting method",
+  "whether patterns are scanned",
+  "microcontroller",
+  "layer count",
+  "camera connector type"
+ ],
+ "arithmetic": [
+  "14 x 4 mm = 56 mm span; edge 28 mm at 70 mm: sin(atan(0.4)) = 0.371 NA; corner 39.6 mm gives 0.49",
+  "Step near axis 4/70 = 0.057 NA; pupil diameter 0.20 NA; ratio 0.286 gives 64 % circle overlap",
+  "Bright-field limit 0.10 NA is a 7.0 mm radius = 1.76 pitches, i.e. 9 LEDs",
+  "0.1 mm at 70 mm is 0.0014 NA, 2.5 % of one step; thermal growth over 28 mm for 20 K is about 8 um, so warm-up matters for brightness, not position",
+  "30 LEDs x 10 mA = 300 mA plus under 100 mA logic is inside 500 mA; 30 at 20 mA would not be, so pattern current must be limited",
+  "Blue headroom at 4.5 V input: 4.5 - 3.4 = 1.1 V for row switch and sink",
+  "2 x 225 = 450 LEDs for two boards",
+  "Red AlInGaP output falls very roughly 0.5-1 % per K (general knowledge), so 1 % needs the die steady within 1-2 K; room drift alone can use that, hence the temperature-reading fallback"
+ ],
+ "notes": "The idea claim that board warping on warm-up matters was dropped: expansion is only microns. 1.6 x 1.5 mm RGB LEDs are in large stock at JLCPCB (e.g. C2827305). Matt black mask is a fab option to confirm."
+}

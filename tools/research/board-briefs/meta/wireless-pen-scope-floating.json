@@ -1,0 +1,73 @@
+{
+ "slug": "wireless-pen-scope-floating",
+ "title": "Wireless pen oscilloscope, because mine is no longer made",
+ "domain": "src-crowdfunding",
+ "summary": "Battery-powered pen-shaped 20 MHz, 100 MS/s single-channel oscilloscope with BLE that can float on a 48 V switching node.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2017/03/18/a-wireless-oscilloscope-isnt-as-dumb-as-it-sounds/",
+   "what": "Opened: precedent with one channel, 20 MHz, 100 MS/s, Bluetooth 4.0, SMA tips, 200 dollars; comments on floating use and flat batteries"
+  },
+  {
+   "url": "https://hackaday.com/2016/06/25/crowdfunding-a-wireless-oscilloscope/",
+   "what": "Opened: 20 mV to 10 V per division and 10k-point memory"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/adc08100.pdf",
+   "what": "Opened as feasibility proof: 8-bit 100 MS/s converter at about 130-150 mW, 1 mW power down"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "high-impedance",
+  "rf-2g4",
+  "battery-charging",
+  "odd-outline",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The instrument's own ground jumps 48 V in 20 ns, so stray capacitance of the whole board becomes an input error, with a radio and converters on the same 20 mm strip.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "single lithium cell 3.0-4.2 V; 5 V USB charging; low-voltage analog and logic rails; inputs to +/-40 V",
+ "max_current_A": 0.6,
+ "named_parts": [
+  "Nordic BLE SoC family",
+  "SMA tip connector"
+ ],
+ "good_design_must": [
+  "Frequency-compensated switched attenuator with 1 megohm input rated for +/-40 V, protected against overload to 60 V",
+  "Gain chain with 20 MHz bandwidth and anti-alias filtering ahead of an 8-bit 100 MS/s converter with a clean clock",
+  "FPGA or equivalent capturing 10k samples into on-chip memory with pre-trigger, then handing over to the radio chip",
+  "Common-mode charging current kept out of the input ground path: compact ground, tip ground entry at the front end, few exposed conductors",
+  "Low-noise supplies with converter noise outside or synchronous to the captured band",
+  "Physical or electrical interlock making measuring while charging impossible, not just firmware",
+  "Antenna at a place clear of the hand, battery and SMA, with its keepout",
+  "True low-leakage off state and a battery gauge indication"
+ ],
+ "traps": [
+  "Firmware-only charge lockout that still ties the clip to USB ground",
+  "Antenna mid-board under the user's fist or beside the cell",
+  "Letting common-mode current flow along the analog ground from tip to radio",
+  "Trying to stream samples instead of frames"
+ ],
+ "length_band": "short",
+ "idea_id": "src-crowdfunding-09",
+ "left_open": [
+  "converter, FPGA and amplifier parts",
+  "attenuator switching method",
+  "charge interlock method",
+  "antenna type and position",
+  "shielding"
+ ],
+ "arithmetic": [
+  "8 divisions: 160 mV to 80 V full scale; 1 mV rms is 0.05 division at 20 mV; one 8-bit step there is 0.6 mV",
+  "48 V / 20 ns = 2.4 V/ns, so 2.4 mA per pF",
+  "10,000 x 8 bit = 80 kbit; three frames a second = 240 kbit/s, within practical BLE throughput",
+  "10,000 samples at 100 MS/s = 100 us",
+  "600 mAh x 3.7 V x 0.85 = 1.9 Wh; two hours allows 0.94 W; estimate converter 0.15, logic 0.15, analog 0.25, radio 0.03 W = about 0.6 W",
+  "A month on the shelf: 20 uA x 720 h = 14 mAh"
+ ],
+ "notes": "JLCPCB stock seen: ADC08100CIMTCX 540, nRF52832 over 3000, nRF52840 over 30000, GW1NR-LV9QN88P 355. High-side gate on a 48 V bridge read relative to phase is within the under-60 V limit only for the floating potential; keep the clearances accordingly."
+}

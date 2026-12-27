@@ -1,0 +1,67 @@
+{
+ "slug": "positive-earth-6v-radio-supply",
+ "title": "13.8 V radio supply for 6 V positive-earth cars",
+ "domain": "automotive",
+ "idea_id": "automotive-04",
+ "length_band": "medium",
+ "summary": "Converter from a 6 V positive-chassis battery to 13.8 V, 4 A negative-chassis, quiet enough to sit beside an AM aerial lead.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://mail.mgaguru.com/mgtech/electric/et207.htm",
+   "what": "Search result (the main site refused direct access, 406): negative-earth accessories in positive-earth cars"
+  },
+  {
+   "url": "https://www.powerstream.com/dc6-12.htm",
+   "what": "6 V to 12 V converters: a non-isolated 5 A unit needs the radio insulated from the chassis in positive-ground cars; heavy input current and cable advice"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snva717/snva717.pdf",
+   "what": "Automotive line transients, reverse battery and load dump behaviour"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-current",
+  "emi-source",
+  "automotive-transient",
+  "thermal"
+ ],
+ "distinct_because": "Input positive and output negative are the same chassis, so topology choice is the puzzle, and the converter works inside the band received 10 cm away.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "-5.5 to -7.5 V full power, -4 V cranking, 12 V jump and reverse; +13.8 V out",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Identify that the chassis is common: a boost referenced to the -6 V rail making about 19.8 V (13.8 V above chassis), an inverting buck-boost, or an isolated stage are all valid, with feedback referenced to chassis",
+  "Rate switches for input plus output voltage with margin (about 21 V nominal, more in a 12 V jump) in a non-isolated design, and account for inductor current well above the 11.4 A input if topology requires it",
+  "Full power at 5.5 V input, with gate drive and control bias still adequate there; the output still holds about 12 V at 10 mA with 4 V input",
+  "Low-loss reverse protection and clamping sized for 6 V system spikes, plus survival of 12-15 V input for a minute",
+  "Differential and common-mode filtering at input, output and chassis connections, with a stated frequency plan across 530-1700 kHz; no uncontrolled pulse skipping in the band under load",
+  "Under 1 mA own draw with ignition off, with a light-load mode or small keep-alive regulator feeding the same output terminal; switched 12 V to the radio's switch-on lead, protected against shorts and dropped when the heavy output cannot carry the radio",
+  "Overvoltage protection independent of the main feedback loop, and short-circuit limiting that also works if the topology has a direct path to the output",
+  "Thermal path from power parts to the aluminium case, electrically consistent with the case being at chassis"
+ ],
+ "traps": [
+  "Treating it as an ordinary 6 V to 12 V boost with common negative, which shorts the battery through the radio case",
+  "Running near 500-1000 kHz so the fundamental falls in the band",
+  "Bias supply that drops below gate-drive needs at 5.5 V or during cranking",
+  "Reverse-battery protection drawn for a negative-earth car"
+ ],
+ "arithmetic": [
+  "13.8 V x 4 A = 55.2 W; /0.88 = 62.7 W in; 10.5 A at 6.0 V, 11.4 A at 5.5 V; loss 7.5 W",
+  "Boost referenced to -6 V: output 19.8 V, D = 0.70, ideal inductor current 4/0.30 = 13.2 A, net battery current 9.2 A ideal (load current returns to the positive post)",
+  "Memory 10 mA x 13.8 V = 0.14 W, about 23 mA ideal at 6 V worst case; the 1 mA own draw costs 0.72 Ah a month",
+  "Case area 120x80x35 about 0.033 m2: 7.5 W at about 10 W/m2K gives roughly 23 K rise in still air, less with bulkhead conduction"
+ ],
+ "left_open": [
+  "Topology and whether to isolate",
+  "Switching frequency and any spreading",
+  "How the output is kept alive with the ignition off",
+  "Protection scheme",
+  "Filter design"
+ ],
+ "notes": "Input range and spike behaviour are engineering estimates. Original idea required isolation; that is not necessary because chassis is common to both sides, so the brief leaves it open."
+}

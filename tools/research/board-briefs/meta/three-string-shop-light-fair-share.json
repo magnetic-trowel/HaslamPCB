@@ -1,0 +1,63 @@
+{
+ "slug": "three-string-shop-light-fair-share",
+ "title": "Fair-share board for a shop light with three LED strings",
+ "domain": "easy-power-split-isolated",
+ "summary": "Board that divides a 1.05 A constant-current LED driver equally among three 36-44 V strings and latches the light off, showing the failed string, when one opens.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.meanwell.com/Upload/PDF/LPC-60/LPC-60-SPEC.PDF",
+   "what": "typical 1050 mA driver: 9-48 V constant-current region, +/-5% accuracy, 120 ms rise time, 50.4-60 V over-voltage range"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/LED_circuit",
+   "what": "LEDs in series strings and parallel, sharing problem"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "The source is a constant current with loose tolerance, so the board must balance ratios rather than limit currents, and must survive the source climbing to its open-circuit voltage when it switches off.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "36-48 V from driver, up to 58-60 V open circuit; small internal rail",
+ "max_current_A": 1.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Balance the strings to each other so the shares track a 1.0-1.1 A total, not three fixed 350 mA references",
+  "Leave the pass devices headroom under 48 V with a 44 V string: a few hundred mV drop on the highest string plus the 2 V spread",
+  "Rate every device seeing the driver voltage for at least 60 V plus margin (80-100 V parts)",
+  "Detect a lost string and turn everything off before the remaining pass devices sit at about 20 V and 350 mA for long",
+  "Hold the latch and the fault LED from the 58 V open-circuit supply, or from an equivalent if the driver is shorted",
+  "Blank the open-string detection during driver ramp-up, when all strings are dark",
+  "Handle about 2 W continuous total, and about 1.75 W in one device position with a shorted LED, at 50 C ambient, or trip on heat",
+  "Insulate any thermal path to the earthed channel for 60 V"
+ ],
+ "traps": [
+  "Three independent 350 mA sinks: with 1.1 A available the voltage runs away, with 1.0 A one string starves",
+  "Open string leaves 7-8 W in each remaining linear device while the board makes up its mind",
+  "Bias leakage in the off state makes the LEDs glow",
+  "Undervoltage at switch-on latches a false open-string fault"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-power-split-isolated-17",
+ "left_open": [
+  "balancer circuit (current mirror led by the weakest string, op-amp and MOSFET sinks, or other)",
+  "disconnect strings or crowbar the driver",
+  "logic for the latch",
+  "heatsinking to channel or in copper",
+  "connectors",
+  "how a shorted LED is handled"
+ ],
+ "arithmetic": [
+  "1.05 A / 3 = 350 mA; one open: 525 mA; at +5% 1.10 A / 3 = 367 mA, inside the 400 mA limit",
+  "2 V spread x 0.35 A = 0.7 W per hot string; two hot strings 1.4 W plus about 0.5 V x 1.05 A = 0.5 W overhead, about 2 W total, 5% of 40 W",
+  "Shorted LED: (2 + 3) V x 0.35 A = 1.75 W in one position",
+  "Open string with others limited: (58 - 36) V x 0.35 A = 7.7 W each",
+  "44 V string + overhead leaves up to 4 V below the 48 V regulation limit",
+  "The 58 V open-circuit behaviour is the customer measurement; the cited driver family allows 50.4-60 V"
+ ]
+}

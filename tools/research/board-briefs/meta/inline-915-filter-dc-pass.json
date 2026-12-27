@@ -1,0 +1,75 @@
+{
+ "slug": "inline-915-filter-dc-pass",
+ "title": "In-line 902-928 MHz filter with surge protection and DC feed-through",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-22",
+ "length_band": "medium",
+ "summary": "Passive shielded SMA in-line bandpass for a 22 dBm LoRa gateway with surge protection and a 12 V, 300 mA DC path round the filter.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://forum.rakwireless.com/t/hardening-915mhz-gateways-against-5g-lte-out-of-band-blocking-signals/16977",
+   "what": "915 MHz gateways desensitised by nearby cellular sites; small add-on filter module"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3a4d85a7e5037bf65b90d4c6232a0188.pdf",
+   "what": "B39921B2672P810 SAW: 1.1 dB typical and 1.5 dB maximum loss, 24 dB at 820-884 MHz, 30 dB below 820 MHz, 20 dBm continuous input, 0 V DC without blocking capacitors"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/22ef34659e348cb442c1b1b93c76385b.pdf",
+   "what": "B39921B4344P810 SAW: 15 dBm input, 2.8 dB typical loss"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a61d033e0a60f54d6c9b4b9457b87cab.pdf",
+   "what": "B39921B3588U410 SAW: 15 dBm source power, 18 dBm at 1:10 duty, 2.9 dB typical loss"
+  },
+  {
+   "url": "https://groups.google.com/g/meshtastic-tulsa-network/c/vhLg43CHdaw",
+   "what": "not opened; search result from the idea notes: filter add-on wanted for high sites near 800 MHz public safety transmitters"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "surge-esd",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A passive part whose DC bypass, surge path and shield can each defeat the filter, with transmit power above what common SAW filters are rated for.",
+ "size_class": "S",
+ "est_parts": 22,
+ "est_layers": 4,
+ "voltages": "5-12 V DC passed through; no own supply",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Keep the filter within its power rating at 22 dBm plus mismatch, e.g. two filters between quadrature hybrids, or a ceramic filter with proven skirts",
+  "DC blocking on both sides of the filter",
+  "Bypass chokes with useful impedance at 915 MHz and decoupling between them so 700-2200 MHz does not get past the filter",
+  "Coarse protector at the antenna port plus a linear, low-capacitance second stage or high-pass element that limits let-through",
+  "Protector with arc and holdover behaviour that extinguishes with 12 V at 500 mA available",
+  "High-value bleed for static that does not short the DC feed",
+  "50 ohm line and connector launches, with input and output separated inside the can and a continuous shield joint",
+  "DC path resistance no more than 1 ohm in total"
+ ],
+ "traps": [
+  "Using a 15 dBm receive SAW in a transmit path",
+  "Quarter-wave shorted stub or shunt inductor for surge that also shorts the 12 V feed",
+  "Clamp diodes that generate harmonics at 4-8 V RF peak",
+  "Choke self-resonance near a cellular band"
+ ],
+ "left_open": [
+  "filter technology and count",
+  "can or case",
+  "surge second stage",
+  "layer count",
+  "connector mounting style"
+ ],
+ "arithmetic": [
+  "Loss with paired filters: 1.5 dB filter maximum + about 2 x 0.3 dB hybrids + 0.2 dB launch and protection = 2.3 dB against 2.5 dB",
+  "22 dBm = 158 mW, 4.0 V peak in 50 ohm, up to 8 V peak with the antenna open; split in two gives 19 dBm per filter, below 20 dBm",
+  "Datasheet minimum 24 dB at 820-884 MHz less 1.5 dB passband loss = 22.5 dB relative; 30 dB below 820 MHz gives 28.5 dB relative",
+  "0.3 V / 0.3 A = 1 ohm for both chokes and traces; 90 mW heat",
+  "Filter maximum VSWR 2.0 equals 9.5 dB return loss; typical 1.6 is 12.7 dB, better between hybrids",
+  "The B2672 data sheet guarantees 30 dB only at 1760-1830 MHz within 1.7-2.2 GHz; the rest of that band, and the hybrids' behaviour there, must be read from S-parameters"
+ ]
+}

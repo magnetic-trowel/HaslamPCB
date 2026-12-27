@@ -1,0 +1,70 @@
+{
+ "slug": "reuse-old-alarm-wiring-hat",
+ "title": "Raspberry Pi board for a dead burglar alarm's wiring",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "HAT+ for a Raspberry Pi 4 that reads eight supervised alarm loops on long unshielded cable and passes a current-limited 12 V feed to motion detectors.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "HAT+ rules: 3.3 V GPIO, STANDBY with 5 V but no 3.3 V, ID EEPROM type and 3.9 kohm pull-ups, ID pins reserved, at least one mounting hole, 15-16 mm spacing"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "what": "Pi 4 GPIO bank on 3.3 V, 5 V USB-C supply"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads7828.pdf",
+   "what": "example of a cheap 8-channel I2C ADC, showing one converter covers all loops"
+  }
+ ],
+ "challenges": [
+  "long-cable",
+  "surge-esd",
+  "mixed-signal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Eight resistance measurements on hostile house wiring must survive miswired 12 V and unpowered-Pi states, next to a detector feed that must sit on a short circuit for days.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "11-14 V in; 12 V nominal feed; 5 V and 3.3 V from the Pi",
+ "max_current_A": 0.6,
+ "named_parts": [
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "Loop resistor values that give four well-separated levels with 100 ohm extra resistance and tolerance",
+  "ADC on the board, since the Pi has none, ratiometric to the loop bias",
+  "Per-loop filtering that kills 50/60 Hz yet settles in well under 250 ms",
+  "Per-loop series resistance and clamps surviving continuous 14 V and induced surges, with clamp current not lifting the 3.3 V rail",
+  "No current into the Pi or its rails when only the 12 V supply is on, and safe with 5 V present and 3.3 V absent",
+  "Feed limited near 0.5 A with foldback, latch-off with retry or a thermal scheme, plus a fault signal at 3.3 V",
+  "ID EEPROM with 16-bit addressing, 3.9 kohm pull-ups, nothing else on the ID pins",
+  "At least one mounting hole aligned and connectors clear of the Pi's ports"
+ ],
+ "traps": [
+  "Linear current limit cooking at 7 W on a shorted cable",
+  "Clamping loops straight into the 3.3 V rail with the Pi off",
+  "Bias so weak that leakage and hum blur the states",
+  "Eight-bit-addressed EEPROM that is not HAT+ compliant"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-pi-hat-power-io-23",
+ "left_open": [
+  "loop resistor values and bias",
+  "ADC and interface",
+  "filter split between hardware and software",
+  "single or per-cable feed protection",
+  "terminal arrangement and outline",
+  "input reverse protection"
+ ],
+ "arithmetic": [
+  "Two resistors, contact across one: short about 0, closed R, open 2R, cut infinite; four states",
+  "30 m each way at about 0.09 ohm/m (0.22 mm² copper) = 5 ohm, so the 100 ohm joint allowance dominates; with R in the kilohms it moves a level by a few percent",
+  "Short on the feed with a linear limiter: 14 V x 0.5 A = 7 W continuous",
+  "Detector supply 12 V x 0.5 A = 6 W, not available from the Pi header",
+  "Cable drop at an assumed 20 mA per detector: 0.1 V over 5 ohm",
+  "0.25 s response leaves over 12 cycles of 50 Hz to average"
+ ]
+}

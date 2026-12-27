@@ -1,0 +1,73 @@
+{
+ "slug": "pi5-two-cell-no-dip-ups",
+ "title": "Two-cell backup supply for a classroom Raspberry Pi 5",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "Raspberry Pi 5 backup supply on a protected two-cell pack with 5.1 V 3 A output, dip-free handover and no boot-looping.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "read: Power HAT+ rules, 5 A at 5.1 V recommendation, no GPIO 2-27 for the power class, source-only with USB-C, 15-16 mm spacers, ID EEPROM"
+  },
+  {
+   "url": "https://github.com/raspberrypi/documentation/raw/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+   "what": "read: Pi 5 needs a 5 A supply; USB peripherals limited to 600 mA on a 3 A supply"
+  },
+  {
+   "url": "https://magazine.raspberrypi.com/articles/pipower-5",
+   "what": "read: review of a two-cell 5 V 5 A UPS, 85 x 56 x 65 mm"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "power-buck",
+  "thermal",
+  "hot-swap"
+ ],
+ "distinct_because": "The output must not dip at 3 A as the source changes, and the 5 V must always complete an off-on cycle and never restart from the pack alone.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "12 V in; 6-8.4 V pack; 5.1 V out; 3.3 V logic",
+ "max_current_A": 3,
+ "named_parts": [
+  "Raspberry Pi 5"
+ ],
+ "good_design_must": [
+  "5.1 V converter able to deliver 3 A from a 6 V pack, so with low dropout or high maximum duty",
+  "Power path that hands over without the header falling below 4.9 V",
+  "Two-cell charger at about 1 A using the pack thermistor",
+  "No path from the adapter straight into the pack, or from the pack out to the jack",
+  "5 V removed a minute after the low signal and latched off until the adapter is present",
+  "Full off-on cycle even if the adapter returns during the shutdown minute",
+  "GPIO signals at 3.3 V that do not feed an unpowered Pi",
+  "ID EEPROM on the ID pins with a standard-class address, and nothing else on those pins",
+  "Standby drain from the pack around 100 uA or less"
+ ],
+ "traps": [
+  "Restart decided on pack voltage, which recovers as soon as the load goes",
+  "Parts on the underside that hit the Active Cooler with 16 mm spacers",
+  "Adapter returning while the Pi is shutting down, so 5 V is never interrupted and the Pi stays halted",
+  "A buck that drops out before the pack is empty"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-pi-hat-power-io-02",
+ "left_open": [
+  "charger, converter and power-path arrangement",
+  "small microcontroller or plain logic",
+  "pack-empty threshold",
+  "GPIO pins",
+  "pack connector",
+  "outline and spacer height above 16 mm"
+ ],
+ "arithmetic": [
+  "5.1 V x 3 A = 15.3 W; at 90 % 17.0 W, or 2.8 A from 6 V, with 1.7 W of heat; pack rated 5 A",
+  "Full load plus 1 A charging: 17.0 + 8.4/0.9 = 26.3 W, inside the 36 W adapter, so charging need not yield; heat then about 2.6 W",
+  "Pack 7.4 V x 2.6 Ah = 19 Wh; about 1.1 h at full load, about 3 h for a server averaging 5 W",
+  "Charge 1 A / 2.6 Ah = 0.38 C",
+  "The shutdown minute takes at most 17 W x 60 s = 0.28 Wh, 1.5 % of the pack",
+  "Six weeks at 100 uA = 0.10 Ah, 4 % of 2.6 Ah",
+  "Raspberry Pi documentation: Pi 5 limits USB peripherals to 600 mA unless it has a 5 A supply; acceptable here",
+  "electrical values without a source are engineering estimates"
+ ]
+}

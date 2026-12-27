@@ -1,0 +1,73 @@
+{
+ "slug": "laser-bench-delay-generator",
+ "title": "Four-output delay generator for pulsed laser benches",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-07",
+ "length_band": "medium",
+ "summary": "Rack-box four-channel delay and width generator with asynchronous-trigger correction, 50 ohm drivers and a hardware inhibit.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.thinksrs.com/products/dg645.html",
+   "what": "Commercial reference: under 25 ps jitter, one-clock indeterminacy, trigger holdoff, under 2 ns edges"
+  },
+  {
+   "url": "https://www.thinksrs.com/downloads/pdfs/manuals/DG645m.pdf",
+   "what": "85 ns insertion delay, timebase jitter growing with delay"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tdc7201.pdf",
+   "what": "55 ps timing chip read over a serial port; shows the readout approach is hard to fit in 200 ns"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "clock-jitter",
+  "mixed-signal",
+  "fpga-bga",
+  "safety-interlock",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The trigger phase must be measured and corrected in under 200 ns while four 100 mA drivers switch beside the timing path.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 6,
+ "voltages": "12 V in; about 10 V driver supply; 5 V, 3.3 V, 2.5 V, FPGA core",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Trigger-phase interpolator or restartable timebase with deterministic latency under 200 ns",
+  "Low-jitter oscillator with frequency stability fit for 10 ns at 1 s",
+  "Fine-delay supply and reference isolated from output-driver current steps",
+  "Driver able to give 4 V into 50 ohm and never above 5.5 V into an open load in the matching mode, with source matching",
+  "Outputs held low by hardware through power-up, configuration and power loss",
+  "Inhibit gate after the FPGA, fail-safe on a broken wire",
+  "Isolated USB and filtered or isolated interlock input",
+  "Outputs survive a continuous short",
+  "Protected comparator trigger input with adjustable threshold and selectable termination"
+ ],
+ "traps": [
+  "Serial time-to-digital converter whose readout breaks the 200 ns latency",
+  "10 V open-circuit pulse into the camera",
+  "FPGA pins pulled up before configuration",
+  "Edge crosstalk that varies with programmed delay",
+  "Inhibit implemented only in FPGA logic"
+ ],
+ "left_open": [
+  "trigger interpolation method",
+  "fine-delay method",
+  "driver topology and load selection",
+  "FPGA and controller",
+  "calibration method",
+  "width resolution",
+  "absolute accuracy of long delays",
+  "whether outputs re-arm by themselves after an interlock trip"
+ ],
+ "arithmetic": [
+  "5 V into 50 ohm = 100 mA; source-matched driver needs 10 V open circuit and still only 100 mA; a short draws 200 mA",
+  "Four outputs high into 50 ohm: 4 x 10 V x 0.1 A = 4 W; 12 V x 2 A = 24 W available",
+  "100 MHz clock uncorrected: 10 ns spread, 2.9 ns rms, against 200 ps rms",
+  "10 ns at 1 s = 1e-8 timebase jitter; at 1 ms that is 10 ps, small against 200 ps",
+  "1 s / 250 ps = 4e9 steps, 32 bits; the coarse counter does most of it"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "popcorn-pop-gap-cutoff",
+ "title": "Popcorn listener that cuts the microwave off in time",
+ "domain": "appliances-kitchen",
+ "idea_id": "appliances-kitchen-21",
+ "length_band": "medium",
+ "summary": "Magnetic clip-on piezo listener that times the gaps between popcorn pops and releases a fail-off hold line to a relay box feeding the microwave.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/10/10/why-every-microwave-has-a-popcorn-button-but-every-bag-warns-you-not-to-use-it/",
+   "what": "popcorn buttons range from timers to pop or humidity sensing; bag makers rely on one pop every two seconds; commenters ask for an offline listener"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/21/1030.10",
+   "what": "leakage limit 1 mW/cm2 before sale and 5 mW/cm2 in service at 5 cm"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+   "what": "2.45 GHz operation, transformer and voltage-doubler or inverter supply"
+  }
+ ],
+ "challenges": [
+  "emi-sensitive",
+  "low-noise-analog",
+  "high-impedance",
+  "rf-2g4",
+  "long-cable"
+ ],
+ "distinct_because": "A microvolt-level piezo input must survive mains-modulated 2.45 GHz leakage whose rectified envelope lies in the wanted acoustic band.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "5 V in; 3.3 V logic and analogue",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "RF filtering effective at 2.45 GHz ahead of the first semiconductor junction on the piezo input, using parts with suitable self-resonance",
+  "RF filtering of the 5 V, ground and hold line where the 3 m cable enters",
+  "Low-noise preamp suited to a 20 nF source, with a defined bias path and enough gain range or dynamic range for tens of uV to tens of mV",
+  "Band selection that rejects mains harmonics and fan rumble, with an envelope or sampled detector resolving several pops per second",
+  "Hold line actively driven at 3 V, 5 mA or more and released by reset, crash, cable loss or supply loss (watchdog or equivalent), and not re-driven after a restart until the button is pressed",
+  "Firmware or logic that arms the end-of-bag gap test only after a genuine popping peak",
+  "Input clamp for piezo shock voltage that does not itself demodulate RF",
+  "Service access to the raw or detected signal"
+ ],
+ "traps": [
+  "Filtering the buzz after the preamp when it was created by rectification in the preamp input",
+  "Protection diodes placed directly on the unfiltered sensor lead",
+  "Hold output that stays high when the processor hangs",
+  "Sounder or supply transient coupling into the preamp and being counted as pops"
+ ],
+ "left_open": [
+  "front-end topology",
+  "analogue or digital pop detection",
+  "processor",
+  "cable connector",
+  "shielding method",
+  "service connection",
+  "how the button distinguishes re-energise from arm"
+ ],
+ "arithmetic": [
+  "5 mW/cm2 = 50 W/m2; sqrt(50 x 377) = 137 V/m",
+  "Hold line 5 mA plus sounder about 50 mA plus electronics about 30 mA: well under 200 mA",
+  "3 m of 0.14 mm2 wire, 6 m loop, about 0.8 ohm: 0.16 V drop at 200 mA",
+  "At one pop per second a single missed pop makes a 2 s gap, which trips a 1.5-2 s setting; hence the 95 % capture target",
+  "Signal range at the disc is an assumption stated as unmeasured in the text"
+ ]
+}

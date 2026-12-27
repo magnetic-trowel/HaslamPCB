@@ -1,0 +1,61 @@
+{
+ "domain": "space-highalt",
+ "idea_id": "space-highalt-20",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Processor-free card with three independent series inhibits in both the battery and solar paths of a small satellite, checkable from the access port.",
+ "sources": [
+  {
+   "url": "https://static1.squarespace.com/static/5418c831e4b0fa4ecac1bacd/t/62193b7fc9e72e0053f00910/1645820809779/CDS+REV14_1+2022-02-09.pdf",
+   "what": "CubeSat Design Specification 14.1, 2.3.1-2.3.8 and 2.4.4-2.4.5: power off until deployment, deployment switch, reset when it re-toggles, RBF pin cuts all power, three independent inhibits, timer is not an inhibit, 45 minute radio silence"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "redundancy",
+  "high-current",
+  "battery-ultra-low-power",
+  "harsh-environment"
+ ],
+ "distinct_because": "Six bidirectional blocking switches in two source paths share three control inputs without any common failure, at 1 uA total and with safe external verification.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V battery; solar up to 13 V",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Three series switches in each path, each blocking both directions when off",
+  "Separate gate drive and bias per inhibit; safety pin acts on each channel without a shared node that could turn on two",
+  "The battery and panel switches of one inhibit act together without creating a current path between the two sources",
+  "Total on resistance including connectors under 25 mohm, with full enhancement at 6.0 V",
+  "Default off with plunger wire broken or bias absent; megohm bias so the closed safety contact does not break the 1 uA budget",
+  "Soft turn-on into 1000 uF below the 10 A pack trip and inside FET safe area",
+  "Controlled output discharge to below 1 V after a re-press so the computer resets",
+  "Test points resistor-isolated, with intermediate nodes defined so FET leakage into a 10 Mohm meter does not look like a closed switch",
+  "Minimum off time or latched discharge, so a press just over 100 ms still ends in a full reset"
+ ],
+ "traps": [
+  "Single FETs whose body diodes conduct from umbilical, load or panel",
+  "One pin-controlled gate rail for all three inhibits",
+  "Intermediate node floats up on leakage and the inspector reads battery voltage",
+  "Fast turn-on trips the pack protection and latches the satellite off"
+ ],
+ "left_open": [
+  "FET type and gate drive",
+  "debounce method",
+  "discharge method",
+  "connector families and access port pinout",
+  "how the pin contact is combined independently",
+  "what a broken safety-pin wire does (contact is closed for safe, so a break reads as pin out)"
+ ],
+ "arithmetic": [
+  "100 mV / 4 A = 25 mohm; six FETs in series at 3 mohm = 18 mohm, leaving 7 mohm for connectors and copper; 0.4 W",
+  "1000 uF to 8.4 V below 4 A needs more than 2.1 ms",
+  "1 uA into a 10 Mohm meter = 10 V, so leakage alone could read as a closed switch",
+  "8.4 V / 1 uA = 8.4 Mohm minimum total bias resistance with contacts closed",
+  "1 uA for 6 months = 4.4 mAh"
+ ],
+ "slug": "cubesat-triple-inhibit-switch-card",
+ "title": "Three-inhibit power switch card for a student satellite"
+}

@@ -1,0 +1,79 @@
+{
+ "slug": "backfat-echo-gauge",
+ "title": "Handheld ultrasound backfat gauge for pigs and sheep",
+ "domain": "agriculture",
+ "summary": "Battery handheld that fires a 100 V pulse into one 2.25-3.5 MHz contact transducer, records the echo trace with depth-swept gain and shows fat-layer depth in millimetres.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://doi.org/10.1071/ea9870027",
+   "what": "abstract via Crossref: five live-pig backfat testers compared; most underestimated depth, attributed to missing the third fat layer"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Attenuation",
+   "what": "ultrasound attenuation: fat 0.48, muscle 1.09 dB/cm/MHz"
+  },
+  {
+   "url": "https://dspacecris7.sub.uni-goettingen.de/entities/publication/312f58a9-3401-494e-a14c-a985c5f5cd8f",
+   "what": "search result, not opened: pig backfat layers about 1436-1470 m/s in vitro"
+  },
+  {
+   "url": "https://www.ti.com/product/TDC1000",
+   "what": "integrated threshold-timing front end up to 4 MHz; does not supply an echo trace"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "fast-pulse",
+  "low-noise-analog",
+  "high-speed-adc",
+  "power-boost",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A single shared transmit/receive wire demands recovery from 100 V to 50 uV in 3 us, followed by a glitch-free swept gain, on one cell in a pocket case.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "3.2-4.2 V cell; 5 V USB; about 100 V pulse; analogue and 3.3 V logic rails",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Transmit/receive protection that limits the receiver input to a safe level and recovers within 3 us",
+  "Pulse driver able to charge about 1 nF plus cable in 20-40 ns (about 2.5-5 A) with width selectable for 2.25 and 3.5 MHz",
+  "Survive open and shorted probe",
+  "Low-noise input with noise well under 50 uV over 1-5 MHz",
+  "Smooth gain ramp of at least 40 dB synchronised to the pulse",
+  "Raw sampling at 20 MS/s or more, or envelope detection with bandwidth that resolves 2.8 us spacing, with matching anti-alias filter",
+  "HV converter current limited, gated off during the record and bled below 30 V in a second",
+  "Charging circuit with cell protection and ESD protection at the BNC that does not load the echo",
+  "Cell temperature sensed so that charging is blocked below 0 °C (sheds reach -5 °C)"
+ ],
+ "traps": [
+  "Clamp diodes or coupling capacitors that recover slowly and hide the first few millimetres",
+  "Stepped gain or bias shifts that look like tissue boundaries",
+  "HV converter harmonics in the 1-5 MHz band",
+  "Threshold timing chip that cannot show several layers",
+  "Charging the lithium cell in a shed at -5 °C"
+ ],
+ "length_band": "long",
+ "idea_id": "agriculture-21",
+ "left_open": [
+  "pulser topology and polarity",
+  "T/R protection method",
+  "swept-gain method",
+  "raw RF or envelope capture, ADC and rate",
+  "processor and trace memory",
+  "converter gating",
+  "display size and model"
+ ],
+ "arithmetic": [
+  "2 x 3 mm / 1450 m/s = 4.1 us; 2 x 60 mm / 1450 = 82.8 us; 2 mm spacing = 2.8 us, about 6 cycles at 2.25 MHz",
+  "Half cycle: 222 ns at 2.25 MHz, 143 ns at 3.5 MHz",
+  "1 nF x 100 V / 20 ns = 5 A, / 40 ns = 2.5 A; CV^2 = 10 uJ, x 1 kHz = 10 mW",
+  "60 mm all fat at 2.5 MHz: 12 cm x 2.5 x 0.48 = 14 dB; with 20 mm muscle: 20 dB; plus spread, weak membranes and poor contact, hence 40 dB sweep",
+  "100 mV to 50 uV = 66 dB",
+  "Thermal noise of 50 ohm in 3 MHz is 1.6 uV; 50 uV is comfortable",
+  "Energy: 500 x 10 s x 1.5 W = 2.1 Wh plus 6.6 h x 0.1 W = 0.7 Wh, against 7.4 Wh nominal cell",
+  "20 MS/s x 100 us = 2000 samples"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "pi-zero-bare-epaper-power-cut-hat",
+ "title": "Pi Zero board for bare e-paper panels in picture frames",
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-19",
+ "length_band": "short",
+ "challenges": [
+  "display-interface",
+  "power-boost",
+  "battery-ultra-low-power",
+  "flex-interface"
+ ],
+ "est_layers": 2,
+ "size_class": "M",
+ "summary": "Pi Zero HAT+ that drives bare 24-pin SPI e-paper panels and fully unpowers panel and boost after each refresh, even if software hangs.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.waveshare.com/wiki/E-Paper_Driver_HAT",
+   "what": "Opened: sense resistor 0.47 or 3 ohm by panel; most panels use a 24-pin 0.5 mm tail"
+  },
+  {
+   "url": "https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_Manual",
+   "what": "Opened: panel left in high-voltage state is damaged beyond repair; power may be cut with a switch; refresh interval 180 s or more, at least one refresh per 24 h"
+  },
+  {
+   "url": "https://files.waveshare.com/upload/6/60/7.5inch_e-Paper_V2_Specification.pdf",
+   "what": "Opened: bare 7.5 inch panel, 24-pin interface, 8-12 mA update current, 2-5 uA deep sleep, external boost reference circuit"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Opened: HAT+ ID EEPROM rules, 3.9k pull-ups, 16-bit addressing, STANDBY with 5 V on and 3.3 V off, one mounting hole minimum"
+  }
+ ],
+ "distinct_because": "The board's job is to be reliably off: independent timeout, no back-feeding through six signal lines, and discharged high-voltage rails.",
+ "est_parts": 42,
+ "voltages": "3.3 V in; about +/-20 V gate and +/-15 V source rails",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Raspberry Pi Zero 2 W"
+ ],
+ "good_design_must": [
+  "Load switch on panel logic and boost supply, default off at boot and with 3.3 V absent",
+  "Every panel signal including reset and busy isolated or held low when the panel is off",
+  "Hardware timeout near two minutes that works with the Pi's pins stuck in any state",
+  "Selectable 0.47 / 3 ohm sense path with low added resistance",
+  "25 V or higher rated parts on the drive rails, with a defined discharge path",
+  "ID EEPROM alone on the ID pins, 16-bit addressed, 3.9k pull-ups, write-protect test point",
+  "24-pin connector on a long edge away from the header that accepts either contact side, or two alternative connectors",
+  "65 x 30 mm outline with matching holes, parts under 6 mm"
+ ],
+ "traps": [
+  "Switching only the supply and back-feeding the panel through SPI or chip-select pulled high",
+  "Watchdog that a hung program can keep satisfied by leaving the enable pin high",
+  "Load switch turn-on into the boost capacitors dipping the Pi's 3.3 V rail",
+  "Sense-resistor selector whose contact resistance is comparable with 0.47 ohm",
+  "Single-sided flex connector that mates with only half of the panels"
+ ],
+ "left_open": [
+  "Pi pins",
+  "isolation method for signals",
+  "timeout circuit",
+  "selector type",
+  "flex connector type",
+  "whether the Pi's 3.3 V or a local regulator from 5 V supplies the panel"
+ ],
+ "arithmetic": [
+  "Panel update 8-12 mA at 3.3 V typical, about 40 mW, small beside the Pi",
+  "30 s slowest refresh is a quarter of the 120 s timeout",
+  "Panel deep sleep is already 2-5 uA, so the 10 uA budget is easy only if boost, switch leakage and pull-ups are controlled",
+  "HAT+ ID EEPROM and its pull-ups sit on 3.3 V permanently: about 1 uA standby with the bus idle"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "slug": "photon-coincidence-time-tagger",
+ "title": "Eight-channel time tagger for a photon-counting teaching lab",
+ "domain": "fpga-boards",
+ "idea_id": "fpga-boards-02",
+ "length_band": "terse",
+ "summary": "Eight 50 ohm TTL/NIM inputs with programmable thresholds into Artix-7 delay-line TDCs, streaming 40 million tags/s to a PC with under 30 ps RMS channel-to-channel jitter.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://arxiv.org/pdf/2011.00673",
+   "what": "Opened: 32-channel Artix-7 200 tagger, 8 ps LSB, 16-36 ps total RMS jitter, deterministic components near 150 Hz and 10 kHz, I/O bank rail lacked the extra filter; authors call the cause unconfirmed"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11359025/",
+   "what": "Opened: Artix-7 TDC below 12 ps RMS; parallel 100 MHz interface bus coupled into the delay lines with a 5 ns periodic pattern; 56-bit timestamps plus 8-bit header"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nuclear_Instrumentation_Module",
+   "what": "Opened: fast NIM logic is -16 mA into 50 ohm, -0.8 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlv3604.pdf",
+   "what": "Opened: LVDS-output comparator, 2.4-5.5 V, inputs to 0.3 V beyond rails, 350 ps overdrive dispersion, 3 Gbps"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmh7322.pdf",
+   "what": "Opened: 0.6-0.7 ps random jitter comparator, 75 ps dispersion class"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "fast-pulse",
+  "fpga-bga",
+  "usb-ss",
+  "low-noise-analog",
+  "surge-esd"
+ ],
+ "distinct_because": "Timing error is made in the analogue front end, thresholds, clock and I/O bank supply, so millivolts anywhere before the delay line appear directly in the result.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "12 V in; 5 V, a negative or shifted rail for NIM, 3.3 V, 2.5 V, 1.8 V, 1.0 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "AMD Artix-7 FPGA"
+ ],
+ "good_design_must": [
+  "Eight 50 ohm terminations rated for 0.5 W continuous at 5 V, with clamping that adds little capacitance and leaves the edge fast",
+  "Comparator input range (supply split or shifted) covering -1 V to +2.5 V and surviving +/-5 V",
+  "Per-channel threshold DAC quiet enough to be well under 1 mV RMS at the comparator",
+  "Differential comparator outputs into FPGA differential inputs on a bank whose supply is separately filtered or linearly regulated down to audio frequencies",
+  "Low-jitter sampling clock with 10 MHz reference option feeding the FPGA on a clock-capable input",
+  "PC link sustaining at least 160 MB/s, so USB 3 or equivalent, not USB 2 high speed",
+  "Interface bus and its bank kept away from input channels and their banks",
+  "Matched, isolated channel routes; full FPGA rail sequencing, configuration flash and JTAG"
+ ],
+ "traps": [
+  "Choosing a USB 2 FIFO that cannot carry the tag rate",
+  "Single 3.3 V comparator that cannot see negative NIM pulses",
+  "Taking care of the core rail while the I/O bank shares a noisy 2.5 V or 3.3 V rail",
+  "Small 0402 termination overheated by continuous 5 V"
+ ],
+ "left_open": [
+  "comparator and DAC",
+  "PC link and connector (USB 3 most likely)",
+  "FPGA size and package",
+  "protection scheme",
+  "clock source",
+  "tag buffering, on-chip or external",
+  "board size and layer count",
+  "10 MHz reference level and connector"
+ ],
+ "arithmetic": [
+  "8 x 5 M = 40 M tags/s; at 4 bytes 160 MB/s, at 8 bytes 320 MB/s; USB 2 delivers about 40 MB/s, a 32-bit 100 MHz USB 3 FIFO 400 MB/s raw",
+  "30 ps between two inputs is 21 ps per channel; TDC about 12 ps RMS leaves about 17 ps for front end, clock and supply",
+  "1 mV / (1 V/ns) = 1 ps",
+  "5 V into 50 ohm = 100 mA, 0.5 W in the terminator",
+  "NIM 16 mA x 50 ohm = 0.8 V"
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "slug": "burn-in-64-point-fast-scan-card",
+ "title": "64-point scan card for burn-in racks",
+ "domain": "src-vendor-refdesign",
+ "idea_id": "src-vendor-refdesign-15",
+ "length_band": "terse",
+ "audience": "industrial",
+ "summary": "Isolated 64-channel differential +/-10 V scanner that settles from 20 V steps to 200 uV at 500 kS/s and reports over LVDS.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUCH2",
+   "what": "Opened: three-level mux tree up to 64 inputs, +/-12 V inputs, 1 MSPS SAR, 98.5 dB SNR and 16.07 ENOB measured, LVDS output"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmux7308f.pdf",
+   "what": "Opened: 8:1 fault-protected mux, 30 pF on-capacitance, 245 ns maximum transition at 85 C, 1.2 us fault recovery"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads8900b.pdf",
+   "what": "Opened: 20-bit 1 MSPS SAR, 104.5 dB SNR, 300 ns minimum acquisition"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa828.pdf",
+   "what": "Opened: 150 V/us slew, 120 ns 14-bit settling on +/-15 V class rails"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "dense-connector-pinout",
+  "lvds",
+  "power-isolated",
+  "ground-partition"
+ ],
+ "distinct_because": "The limit is memory between channels: a 20 V jump must decay to 10 ppm in under 2 us through a wide switch tree that also has to shrug off faulted inputs.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "20-28 V in; isolated +/-15 V class analog, 5 V, 3.3 V; LVDS",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Common-node capacitance divided by a multi-level mux tree, with matched paths for both legs",
+  "Mux advanced as soon as the converter has sampled, so nearly the full 2 us is used to settle",
+  "Settling budget to 200 uV shown by calculation or simulation, including source, cable, mux, amplifier and ADC kickback",
+  "Inputs that take +/-30 V powered or unpowered without disturbing other channels",
+  "Zero and reference checks inside the sweep",
+  "Isolated power and isolated data, converter ripple filtered from the analog rails",
+  "Terminated LVDS with channel tags",
+  "Pairs and shields kept orderly from the 68-way connectors"
+ ],
+ "traps": [
+  "Unprotected mux whose clamp diodes pump the shared node when one input is overdriven",
+  "Series protection resistance that ruins settling",
+  "Settling proven only for DC or a single channel",
+  "Slew limit ignored, leaving too little linear settling time",
+  "A scan step onto a faulted pair costs the next reading: fault-protected switches need about 1.2 us to recover, most of the 2 us slot"
+ ],
+ "left_open": [
+  "mux tree shape",
+  "fault-protected switches or per-channel protection",
+  "SAR converter type and count",
+  "amplifier and gain scaling",
+  "board size and layer count",
+  "LVDS protocol and connector",
+  "how faults are flagged",
+  "isolation voltage",
+  "68-way pin assignment, including where the commons go"
+ ],
+ "arithmetic": [
+  "500 kS/s = 2.0 us per reading; 64 points plus 2 checks = 7.6 k sweeps/s",
+  "20 V to 200 uV = 10 ppm = 11.5 time constants",
+  "2.0 us less 0.245 us switching and about 0.15 us slew leaves about 1.5 us, so total time constant up to about 130 ns",
+  "100 ohm source x 300 pF cable = 30 ns; mux 2 x 250 ohm x about 40 pF = 20 ns",
+  "100 uV rms against 7.07 V rms = 97 dB, below the 98.5 dB measured in the vendor design",
+  "500 kS/s x 32 bits = 16 Mb/s, easy for LVDS",
+  "68-way connector holds 32 pairs plus 4 commons",
+  "Stock at JLCPCB for fault-protected muxes and 18-20 bit SARs was thin (single or double digits); connectors and possibly these ICs need consignment or global sourcing"
+ ]
+}

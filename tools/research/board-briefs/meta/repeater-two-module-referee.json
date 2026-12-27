@@ -1,0 +1,73 @@
+{
+ "slug": "repeater-two-module-referee",
+ "title": "Two-computer controller for a mountaintop repeater",
+ "domain": "sbc-carriers",
+ "idea_id": "sbc-carriers-19",
+ "length_band": "medium",
+ "summary": "Carrier for two CM5 modules in active/standby with an independent hardware arbiter owning shared radio, relay, serial and Ethernet I/O.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf",
+   "what": "5 V rail 4.75-5.25 V, no pin powered before 5 V, 400 mA idle, 900 mA operating, 1.3-3 mA shut down, -20 to 85 °C, PMIC_EN and PWR_BUT behaviour"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/97.213",
+   "what": "Three-minute transmission limit on control-link malfunction, the basis for the hardware timeout"
+  },
+  {
+   "url": "https://docs.hatlabs.fi/halpi2/",
+   "what": "Existing CM5 computer on a 10-32 V DC supply, for comparison of input requirements"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "safety-interlock",
+  "hot-swap",
+  "dense-connector-pinout",
+  "surge-esd",
+  "power-buck"
+ ],
+ "distinct_because": "Fault containment between two complete computers and the arbiter between them is the whole design, down to every shared pin.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "11-15 V in; two independent 5 V rails; separate referee rail; 3.3 V per side",
+ "max_current_A": 10,
+ "named_parts": [
+  "Raspberry Pi Compute Module 5"
+ ],
+ "good_design_must": [
+  "Give each module its own fused converter, with a third always-on supply for the referee that survives either failing short",
+  "Isolate every line between a module and shared circuitry with parts that are high-impedance when unpowered",
+  "Guarantee break-before-make ownership in hardware, with safe outputs when neither owns",
+  "Put the transmit timeout in the key path itself, independent of modules and referee state",
+  "Use latching relays or referee-held state so contacts do not move on changeover or module reset",
+  "Require an actual changing heartbeat, not a level, and rate-limit or gate power-cycle requests so a mad module cannot keep the healthy one down",
+  "Protect the 12 V input, RS-232, audio, key and Ethernet lines against tower surges",
+  "Provide a per-side isolate switch with an indicator that the side is discharged"
+ ],
+ "traps": [
+  "Back-powering a dead CM5 through UART, I2C or status lines",
+  "A heartbeat pin that sticks high and counts as healthy",
+  "One shared 3.3 V or 5 V rail for the glue logic of both sides",
+  "Ethernet switch or codec placed on one module's supply"
+ ],
+ "arithmetic": [
+  "One active, one idle: (0.9+0.4) A * 5 V = 6.5 W; at 90 % = 7.2 W, leaving about 2.8 W for Ethernet, audio, referee and relays",
+  "Worst peak 2 * 2.5 A * 5 V = 25 W; at 90 % and 11 V = 2.5 A input",
+  "Four 2 A contacts plus 2.5 A input = 10.5 A if the relay loads are fed through the board",
+  "10 W for 24 h = 240 Wh, or 20 Ah at 12 V; parking the standby saves about 2.2 W, 53 Wh a day"
+ ],
+ "left_open": [
+  "Referee as discrete logic, CPLD or small MCU",
+  "Ethernet sharing: switch chip or changeover",
+  "One shared codec or one per side",
+  "Relay type",
+  "Converter topology and hot-plug protection",
+  "Heartbeat definition",
+  "What clears the transmit timeout",
+  "Service access to each module (console, USB for reflashing)"
+ ],
+ "notes": "CM5 modules and their mezzanine connectors: modules are fitted by the customer. A two-second takeover needs the standby already booted, so the cold option carries its own one-minute allowance."
+}

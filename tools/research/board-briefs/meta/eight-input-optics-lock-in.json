@@ -1,0 +1,74 @@
+{
+ "slug": "eight-input-optics-lock-in",
+ "title": "Eight-channel digital lock-in, 1 Hz to 100 kHz",
+ "domain": "src-dense-monsters",
+ "idea_id": "src-dense-monsters-19",
+ "length_band": "terse",
+ "summary": "Eight simultaneous voltage or photocurrent inputs demodulated on board against a 1 Hz to 100 kHz reference.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.thinksrs.com/downloads/pdfs/manuals/SR830m.pdf",
+   "what": "reference instrument: 6 nV/√Hz at 1 kHz, >100 dB dynamic reserve, sine reference output"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lock-in_amplifier",
+   "what": "early digital units showed clock noise at their inputs; dynamic reserve"
+  },
+  {
+   "url": "https://hackaday.com/2017/09/27/lock-in-amplifiers/",
+   "what": "operating principle and typical contents"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "photodiode",
+  "precision-adc",
+  "emi-sensitive",
+  "mixed-signal",
+  "ground-partition"
+ ],
+ "distinct_because": "Self-generated pickup at the exact reference frequency cannot be averaged away, so the reference output and processing must be about 146 dB below the inputs on the same board.",
+ "size_class": "L",
+ "est_parts": 290,
+ "est_layers": 6,
+ "voltages": "12 V in; low-noise split analogue rails, 3.3 V, core rails",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Eight simultaneously sampled channels with alias rejection adequate for a 100 kHz signal band",
+  "Voltage front end at or below 10 nV/√Hz at 1 kHz on the 1 mV range, including resistor noise and range switches",
+  "Transimpedance ranges from 10 nA to 10 µA with a sensible bandwidth and leakage at the summing node",
+  "Reference output, its driver and return current separated from the inputs so the shorted-input test passes",
+  "Input shields not hard-bonded together: differential or lifted-shield inputs",
+  "Converter clocks and supply switching chosen so that products do not land on the reference",
+  "Processor able to demodulate 8 channels and lock to an external reference down to 1 Hz",
+  "Ethernet and power at the rear, inputs at the front"
+ ],
+ "traps": [
+  "Processing or packet bursts synchronous with the reference",
+  "Sharing a return between the 20 mA reference output and the front ends",
+  "Multiplexed ADC with channel skew",
+  "Promising 100 kHz bandwidth on the 10 nA range without checking the feedback pole"
+ ],
+ "left_open": [
+  "ADC and sample rate",
+  "processor or FPGA",
+  "range-switch method",
+  "current-range bandwidth on the most sensitive ranges",
+  "shield cans",
+  "BNC mounting",
+  "reference input threshold"
+ ],
+ "arithmetic": [
+  "50 nV / 1 V = -146 dB; 500 nV / 1 V = -126 dB",
+  "500 nV across a 50 ohm source at 100 kHz corresponds to 10 nA, or about 16 fF from a 1 V node",
+  "0.1° at 100 kHz = 2.8 ns skew",
+  "10 nV/√Hz in 0.1 Hz = 3 nV, so a 50 nV limit is measurable",
+  "8 x 24 bit x 512 kS/s = 98 Mbit/s raw; 8 x 2 x 32 bit x 1000/s = 0.5 Mbit/s out",
+  "1 V rms into 50 ohm = 20 mA rms",
+  "20 mA at 100 kHz induces 500 nV through only 40 pH of mutual inductance; 50 nV at 1 kHz is 2.5 µΩ of shared return",
+  "10 nA full scale with 100 MΩ gives 1 V, but 100 kHz would need a feedback capacitance near 0.016 pF, so bandwidth must fall on low ranges"
+ ],
+ "notes": "Eight-channel simultaneous 24-bit converters at 256-512 kS/s were in stock at JLCPCB when checked (AD7768 family, ADS127L18)."
+}

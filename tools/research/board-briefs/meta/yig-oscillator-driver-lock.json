@@ -1,0 +1,82 @@
+{
+ "slug": "yig-oscillator-driver-lock",
+ "title": "Driver and phase lock for a surplus 2-8 GHz YIG oscillator",
+ "domain": "rf-test",
+ "idea_id": "rf-test-14",
+ "length_band": "short",
+ "summary": "24 V powered main-coil current source, FM-coil driver, sequenced supplies and microwave PLL for surplus YIG oscillators.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.qsl.net/n9zia/yig/driverappnote2.pdf",
+   "what": "YIG driver application note: 20 MHz/mA example, twisted coil wiring, heatsinking, heater 24 V"
+  },
+  {
+   "url": "https://www.dj9kw.de/dj9kw/hprepairchronicles/03_MLMY/mlmy.htm",
+   "what": "Measured surplus unit: 10 ohm main coil, 150-400 mA, +15 V never without -5 V, 15-24 V heater"
+  },
+  {
+   "url": "https://www.simonsdialogs.com/2014/10/yig-tuned-oscillator-yto-yig-tuned-filter-ytf-driver-digitally-controlled-current-source/",
+   "what": "Need for low-noise coil current; sense-resistor drift as the critical part; 16-bit tuning is enough with an FM-coil PLL"
+  },
+  {
+   "url": "https://www.everythingrf.com/products/yig-oscillators/micro-lambda-wireless-inc/1004-387-mlom-0208",
+   "what": "Search result only: 2-8 GHz unit, main coil 10 ohm / 50 mH, FM 310 kHz/mA"
+  },
+  {
+   "url": "https://everythingrf.com/products/yig-oscillators/micro-lambda-wireless-inc/1004-387-mlos-0208",
+   "what": "Search result only: 24 V heater, 25-250 mA surge, 100 mA steady"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "thermal",
+  "inductive-load",
+  "rf-microwave",
+  "power-buck",
+  "mixed-signal"
+ ],
+ "distinct_because": "A ppm-stable, nanoamp-quiet 400 mA source into 50 mH shares a board with its own watts of heat, switching converters and an 8 GHz phase detector.",
+ "size_class": "L",
+ "est_parts": 180,
+ "est_layers": 4,
+ "voltages": "24 V in; +15 V, -5 V, coil supply, bipolar FM supply, 5 V, 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Interlock ensures +15 V only with valid -5 V, including at power loss and -5 V failure",
+  "Low-tempco four-terminal sense resistor and low-noise reference thermally separated from the pass device",
+  "Coil flyback path for about 4 mJ that does not lift the oscillator supplies",
+  "Current loop stable with 10-50 mH and 30 cm of wire",
+  "PLL chip accepts 8 GHz at the given level and a 100 MHz reference (e.g. a 13 GHz fractional/integer part stocked at JLCPCB)",
+  "50 ohm RF input from SMA to PLL, referenced to continuous ground, away from converters",
+  "Slow path from FM drive to main-coil setting, by analogue integrator or firmware",
+  "Converters followed by quiet linear regulation for coil, FM and oscillator supplies"
+ ],
+ "traps": [
+  "Powering the coil or reference directly from a switching rail",
+  "Sense resistor heated by the pass transistor or by its own 1 W and drifting tens of ppm",
+  "+15 V rising before -5 V",
+  "Buying resolution (20-bit DAC) instead of low noise and drift"
+ ],
+ "arithmetic": [
+  "8 GHz / 20 MHz/mA = 400 mA; 1 nA = 20 Hz",
+  "200 kHz / 20 MHz/mA = 10 uA = 25 ppm of 400 mA",
+  "16 bits over 400 mA = 6.1 uA = 122 kHz; FM range 30 mA x 310 kHz/mA = +/-9.3 MHz, so 16 bits acquires lock",
+  "Coil energy 0.5 x 50 mH x 0.4^2 = 4 mJ",
+  "Pass element from 15 V: about (15-4-2) x 0.4 = 3.6 W",
+  "Slew 300 mA in 20 ms through 50 mH = 0.75 V",
+  "PLL in-band with -224 dBc/Hz floor (from memory for this class), 100 MHz PFD, N=80: -224+80+38 = -106 dBc/Hz; reference at -160 dBc/Hz +38 = -122",
+  "Input power: 6 + 2.5 + 6 (cold heater) + 1.5 = 16 W, about 0.8 A at 24 V with losses",
+  "Adding 1/f noise of about -120 dBc/Hz (10 kHz offset, 1 GHz carrier; from memory for this class) gives -102 dBc/Hz at 8 GHz; with the -106 floor the total is about -100.5, so -100 left no room for loop-filter and driver noise with a stocked -224 class part; the brief asks for -95, about 5 dB of margin",
+  "Surplus YIG hysteresis and nonlinearity can be several MHz, comparable with the +/-9.3 MHz FM range, so acquisition may need calibration or a main-coil search"
+ ],
+ "left_open": [
+  "Loop bandwidth",
+  "DAC resolution",
+  "Supply architecture",
+  "MCU choice",
+  "PLL chip",
+  "How lock is acquired when the cube's tuning error approaches the FM range"
+ ]
+}

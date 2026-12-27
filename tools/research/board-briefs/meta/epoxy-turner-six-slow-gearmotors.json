@@ -1,0 +1,72 @@
+{
+ "slug": "epoxy-turner-six-slow-gearmotors",
+ "title": "Six-station turner for curing epoxy",
+ "domain": "easy-motor-dc-servo-bldc",
+ "summary": "Six-channel speed controller for very slow 12 V brushed gearmotors, regulated without encoders, with per-station jam handling.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/slvafr5",
+   "what": "encoderless speed regulation, ripple counting and soft start in brushed motor drivers"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8214.pdf",
+   "what": "DRV8214 supply range is 1.65-11 V, so it does not suit a 12 V rail"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8234.pdf",
+   "what": "4.5-38 V bridge with speed regulation and stall detection, a possible per-station chip"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "low-noise-analog",
+  "mixed-signal",
+  "long-cable"
+ ],
+ "distinct_because": "The motors are tiny loads; the problem is measuring a volt or so of back-EMF on six noisy, neighbouring channels well enough to hold 1 rpm.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "12 V in; 5 V or 3.3 V logic",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Per-motor speed feedback without an encoder (back-EMF sampling, current-compensated voltage or ripple counting); if back-EMF is sampled, only after the winding current has decayed and with brush noise filtered",
+  "Motor voltage measured relative to the right reference, so 12 V rail movement does not read as speed",
+  "Sampling coordinated so other channels do not switch during a measurement, or shown not to matter",
+  "ADC range and resolution give several counts for 65 mV after scaling 12 V",
+  "Independent current limit or stall cut-off per station, with limited retries",
+  "Starts staggered or current-limited so the 1.5 A adapter is never overloaded",
+  "Automatic restart at knob settings after power loss",
+  "Freewheel path and suppression for each motor lead",
+  "PWM and measurement rhythm chosen to be inaudible"
+ ],
+ "traps": [
+  "Open-loop PWM: speed changes with each turn of a lopsided cup",
+  "Sampling before the freewheel current has died away",
+  "Choosing a driver limited to 11 V on a 12 V rail",
+  "A single shared current limit lets one jam slow all stations"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-motor-dc-servo-bldc-20",
+ "left_open": [
+  "how speed is sensed from two motor wires",
+  "microcontroller",
+  "discrete low-side switches or bridge chips, and whether active braking is needed",
+  "PWM and sampling rate",
+  "connectors",
+  "how trimming is done",
+  "jam retry timing"
+ ],
+ "arithmetic": [
+  "6 x 60 mA = 0.36 A, 4.3 W at 12 V; 1.5 A adapter has 4x margin",
+  "6 x 0.5 A = 3 A if all start together, twice the adapter rating",
+  "12 V / 0.5 A = 24 ohm winding",
+  "12 V / 9 rpm = 1.33 V per rpm (no-load drop ignored); 5% at 1 rpm = 67 mV",
+  "(60 - 10) mA x 24 ohm = 1.2 V shift, about 0.9 rpm",
+  "At 6 rpm and 60 mA: 8.0 + 1.44 = 9.4 V needed from 12 V",
+  "10-bit ADC over 12 V = 11.7 mV per count, about 6 counts for 67 mV; 12-bit gives 23",
+  "Motor figures are representative engineering estimates"
+ ]
+}

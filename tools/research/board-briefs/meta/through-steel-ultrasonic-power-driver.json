@@ -1,0 +1,66 @@
+{
+ "slug": "through-steel-ultrasonic-power-driver",
+ "title": "Drive board for ultrasonic power through a steel wall",
+ "domain": "src-crowdfunding",
+ "summary": "Outside drive board that finds and tracks a piezo-and-steel resonance near 900 kHz, delivers 15 W and demodulates load-switched data.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2607.13797",
+   "what": "through-metal acoustic power: purpose and dependence on bonding and geometry; full text gives a 38.8 x 2.54 mm disc, steel-plate thickness-mode result of 31 W at 926 kHz and 115 V, and silver-epoxy bonding with the metal as electrode"
+  }
+ ],
+ "challenges": [
+  "gate-drive",
+  "high-voltage",
+  "power-isolated",
+  "precision-adc",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "A resonance has to be found and tracked with a capacitive high-current load tied to earth, while a 1 % load change on the same wires is decoded.",
+ "size_class": "M",
+ "est_parts": 140,
+ "est_layers": 4,
+ "voltages": "18-30 V in; adjustable drive rail; up to 120 V peak at 750 kHz-1 MHz out; 3.3 V logic",
+ "max_current_A": 3.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Output galvanically separated from the 24 V input, or an equivalent scheme that tolerates the earthed electrode",
+  "Matching network supplying the roughly 3 A peak capacitive current so the switches do not carry it as loss",
+  "Drive frequency resolution of a few hundred hertz or finer with an agile, low-jitter source",
+  "Current and voltage sensing with phase at 1 MHz for real power and tracking",
+  "Demodulation that resolves well under 1 % at 1 kbit/s, with drive rail ripple filtered below that",
+  "Fast overcurrent protection covering open, short and detuned loads, including overvoltage from matching resonance on open circuit",
+  "Harmonic filtering or a shaped drive, and shielded output cable termination",
+  "Heat conducted to the box, losses about 5-10 W"
+ ],
+ "traps": [
+  "Treating the disc as a resistor and under-rating switches and inductors",
+  "Grounding one bridge leg through the earthed tank wall",
+  "Tracking dither inside the data band",
+  "Matching inductor saturating or overheating in a sealed box"
+ ],
+ "length_band": "short",
+ "idea_id": "src-crowdfunding-19",
+ "left_open": [
+  "bridge or other drive topology",
+  "matching network and transformer",
+  "processor or programmable logic",
+  "demodulation method",
+  "coordination of tracking with data reception",
+  "connectors and board size",
+  "trip margin below the 80 °C softening point, thermistor type"
+ ],
+ "arithmetic": [
+  "Wall half-wave: 5900/(2 x 0.010) = 295 kHz; third multiple 885 kHz, inside the sweep range",
+  "Disc free thickness mode: 2005 m/s / 2.54 mm = 789 kHz",
+  "Capacitance: er about 1275, area 11.8 cm2, 2.54 mm gives 5.2 nF",
+  "Reactance at 900 kHz with 5.2 nF: 34 ohm; 100 V peak gives 2.9 A peak, about 147 VA reactive for 15 W real; the full 120 V peak would be 3.5 A, reached only at poor peaks or lower frequency",
+  "5 W inside from 15 W at the disc needs 33 % wall-path efficiency",
+  "At 75 % driver efficiency 15 W out is 20 W in, 1.1 A at 18 V, inside the 2 A limit",
+  "Sound speed drift about 1e-4 per C x 70 C x 900 kHz = 6 kHz",
+  "1 % of 2.9 A = 29 mA of modulation",
+  "1 kbit/s Manchester occupies roughly 0.5-2 kHz, inside a 10 kHz wide peak and clear of slow tracking"
+ ]
+}

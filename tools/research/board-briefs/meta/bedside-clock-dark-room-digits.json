@@ -1,0 +1,71 @@
+{
+ "slug": "bedside-clock-dark-room-digits",
+ "title": "Bedside clock that goes properly dark",
+ "domain": "easy-gadgets",
+ "idea_id": "easy-gadgets-11",
+ "length_band": "short",
+ "summary": "USB-powered four-digit red LED clock with smooth 1000:1 automatic dimming and battery-free 24-hour timekeeping.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/03/28/saving-a-clock-radio-with-an-lm8562/",
+   "what": "Opened: old clock radio losing about 10 minutes a day because of its time base"
+  },
+  {
+   "url": "https://www.adafruit.com/product/865",
+   "what": "Opened: a stocked red four-digit clock display, 0.56 inch (14 mm) digits with colon"
+  },
+  {
+   "url": "https://www.vishay.com/docs/84286/veml7700.pdf",
+   "what": "Opened: example ambient light sensor covering 0 to about 140 klx with resolution to 0.0042 lx"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq32002.pdf",
+   "what": "Opened: example clock chip with 0.9 uA typical, 1.5 uA maximum backup current"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "sensor-placement",
+  "battery-ultra-low-power",
+  "display-interface"
+ ],
+ "distinct_because": "The deep end of a 1000:1 dimming range, seen by dark-adapted eyes, decides the display drive, and the light sensor shares the display's window.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V logic; supercapacitor backup",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Dimming that combines current control with pulse width, or has enough timer resolution, so steps near the minimum are invisible",
+  "Refresh fast enough to avoid flicker, with blanking and active turn-off between digits to stop ghosting",
+  "Sensor reading taken while the digits are blanked, or otherwise shielded from the display's reflected light",
+  "Sensor with usable response below 1 lux through a red window and range to daylight",
+  "RTC accurate to better than about 7.7 ppm, by compensation or calibration",
+  "Supercapacitor isolated from the 5 V rail, with inrush limited, and sized for 24 h including leakage and ageing",
+  "USB-C sink resistors on both CC pins",
+  "No indicator LEDs and no audible-frequency converter or capacitor noise"
+ ],
+ "traps": [
+  "8-bit PWM on a four-digit multiplex, which cannot reach 1000:1 and visibly steps at the bottom",
+  "A sensor that sees the digits, so the brightness hunts or never falls to minimum",
+  "A green or infrared sensor choice that is blind or misled behind a red window",
+  "Supercapacitor discharging back into the unpowered microcontroller or rail"
+ ],
+ "left_open": [
+  "display module, common anode or cathode",
+  "LED driver chip or direct multiplexing",
+  "sensor type and position",
+  "microcontroller and RTC",
+  "supercapacitor value and charging",
+  "12 or 24 hour display and daylight saving",
+  "programming interface"
+ ],
+ "arithmetic": [
+  "60 s in 91 days (7.86e6 s) = 7.6 ppm",
+  "Four-digit multiplex at 250 Hz: 1 ms slot; 1000:1 by width alone means 1 us pulses with finer steps still needed",
+  "All segments on: 7 x 20 mA peak in each slot = 140 mA average, about 150-200 mA with colon and logic, below 500 mA",
+  "Backup at 1.5 uA for 86 400 s = 0.13 C, plus about 1-2 uA capacitor leakage = 0.3 C; 0.47 F drops about 0.65 V"
+ ]
+}

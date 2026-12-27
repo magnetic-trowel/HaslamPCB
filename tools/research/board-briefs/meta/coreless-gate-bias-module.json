@@ -1,0 +1,68 @@
+{
+ "slug": "coreless-gate-bias-module",
+ "title": "Gate-drive bias supply with a transformer made only of board copper",
+ "domain": "src-odd-physics",
+ "idea_id": "src-odd-physics-16",
+ "length_band": "medium",
+ "summary": "2 W, 12 V to +18/-4 V isolated gate-bias module using a coreless printed spiral transformer with 3 pF target barrier capacitance.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc12050.pdf",
+   "what": "chip-scale comparison: 500 mW, 60 % peak efficiency, about 3.5 pF barrier, 100 V/ns CMTI, 8 MHz clock"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snoa930c/snoa930c.pdf",
+   "what": "printed spiral behaviour: little gain from inner turns, skin effect, self-resonance, nearby metal"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-voltage",
+  "creepage",
+  "emi-source",
+  "gate-drive",
+  "castellated-module"
+ ],
+ "distinct_because": "The transformer is the board outline and stack itself, so coupling, barrier capacitance, insulation and tuning are one shared geometry problem.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "10.8-13.2 V in; +18 V and -4 V isolated; 800 V DC working barrier",
+ "max_current_A": 0.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Barrier capacitance estimate that includes any feedback isolator, and totals 5 pF or less",
+  "Winding spacing and overlap justified against both coupling and capacitance",
+  "Leakage and magnetising inductance tuned out or used by the topology, with trim positions",
+  "No copper or components inside the winding field that would form a shorted turn",
+  "Creepage on surface, through laminate and to internal layers checked as basic insulation for 800 V working, with the standard named",
+  "No-load output clamp or regulation holding 20 V and -5 V",
+  "Fast low-capacitance rectifiers and switches suited to the chosen MHz frequency",
+  "About 1.1 W of loss spread to stay within ratings at 60 C ambient",
+  "Primary-side control unaffected by 0.3 A injected edges"
+ ],
+ "traps": [
+  "Interleaved windings on adjacent layers giving tens of picofarads and thin insulation",
+  "Digital isolator or optocoupler for feedback using up the capacitance budget",
+  "Unregulated resonant output rising far above 20 V at no load",
+  "Tuning the bare module and then losing resonance over the baseplate"
+ ],
+ "left_open": [
+  "operating frequency and topology",
+  "winding geometry and stack",
+  "how +18/-4 V is split",
+  "primary- or secondary-side regulation",
+  "slot in the barrier or not",
+  "control IC or discrete oscillator",
+  "pins or castellations"
+ ],
+ "arithmetic": [
+  "C dV/dt: 3 pF x 100 V/ns = 0.3 A; 5 pF = 0.5 A; an 800 V edge lasts 8 ns",
+  "2 W / 22 V = 91 mA; 300 nC x 300 kHz = 90 mA",
+  "At 65 %: 3.08 W in, 0.28 A at 10.8 V, 1.08 W loss; at 60 % 1.33 W loss (max_current_A allows for circulating tank current)",
+  "25 x 45 mm two sides = 22.5 cm2, about 37 K/W at 12 W/m2K: 40 K rise at 1.08 W, so about 100 C board at 60 C",
+  "Facing annuli 16 mm outer, 9 mm inner = 137 mm2, 70 % copper, 1.5 mm FR-4 at er 4.4: 2.5 pF before fringing, so 3 to 5 pF is feasible for the windings; a 0.2 mm gap would give about 19 pF",
+  "Creepage for 800 V, pollution degree 2, material group III is about 8 mm for basic insulation (recalled value, designer to verify); fits in 45 mm length"
+ ]
+}

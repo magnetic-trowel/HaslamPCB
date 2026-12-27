@@ -1,0 +1,77 @@
+{
+ "slug": "millivolt-fireplace-fail-off-switch",
+ "title": "Battery switch for our gas fireplace that always fails to \"off\"",
+ "domain": "home-automation",
+ "summary": "Two-AA Zigbee wall-box switch for a thermopile-powered fireplace valve with under 10 mV loss, hardware off-timer and no single fail-on fault.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://heatinghelp.com/assets/documents/Procedures-for-Troubleshooting-Powerpile-Systems.pdf",
+   "what": "Opened: 750 mV generator, 540 mV open-circuit minimum, 10 mV maximum drop across any switch, pull-in and drop-out readings"
+  },
+  {
+   "url": "https://hackaday.com/2013/03/15/adding-fireplace-control-to-your-home-automation/",
+   "what": "Opened: remote fireplace control, readers' safety worry and auto-off as the answer"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Thermocouple",
+   "what": "Opened: millivolt systems route thermopile voltage through the thermostat to the main valve"
+  },
+  {
+   "url": "https://forum.heatinghelp.com/discussion/comment/1825787/",
+   "what": "Search result only: thread on millivolt valve faults; the search summary reported one user reading about 2 ohms across the valve coil and wire drop being significant"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "battery-ultra-low-power",
+  "redundancy",
+  "rf-2g4",
+  "isolation-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The load loop has only hundreds of millivolts, so contact resistance is the spec, while fail-off redundancy competes with an 80 uA budget.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "2 x AA (about 1.8-3.2 V); 0-750 mV switched loop",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "Zigbee (protocol)",
+  "2 x AA cells"
+ ],
+ "good_design_must": [
+  "Two series switch elements, independently driven, each able to open the loop alone with either wire polarity (no body-diode path when one has failed short)",
+  "Terminal-to-terminal resistance at or below 50 mohm including both switches, connector and copper at end-of-life battery voltage",
+  "Hardware off-timer independent of processor clock and firmware, triggered by an edge or sequence so a stuck pin cannot renew it",
+  "Loop opens on battery removal or fade; any latching element has reserved, tested energy for opening",
+  "Senses the loop so each element can be proved open before relighting",
+  "Manual on path needs no battery; off breaks both automatic and manual paths",
+  "Average current 80 uA or less with sleepy radio polling",
+  "Antenna at the plastic cover side, clear of cells and steel box"
+ ],
+ "traps": [
+  "Single MOSFET whose body diode or threshold at low battery voltage changes the loop",
+  "Latching relay left closed when the battery dies",
+  "Power-relay contacts used at millivolt level, where film resistance dominates",
+  "Timer refreshed by the same pin that holds the switch on"
+ ],
+ "length_band": "short",
+ "idea_id": "home-automation-07",
+ "left_open": [
+  "MOSFET, relay or a mix",
+  "off-timer circuit",
+  "radio chip or module and antenna",
+  "whether the loop shares the board ground",
+  "battery holder location",
+  "the firmware polling interval",
+  "ESD protection on the valve wires"
+ ],
+ "arithmetic": [
+  "10 mV / 0.2 A = 50 mohm total",
+  "2200 mAh usable / 26280 h = 84 uA",
+  "Loaded loop about 0.3 V / 2 ohm = 0.15 A (coil resistance from a single forum reading, so the current is an estimate)",
+  "Radio poll about 25 uC each 5 s = 5 uA (estimate)"
+ ],
+ "notes": "Moved from behind the firebox (over 60 C) to the wall box, as alkaline AA cells do not suit that heat. The valve current is an engineering estimate; the troubleshooting sheet is a scan and its numbers were read from OCR. The board only replaces the operating switch; valve and pilot safety are untouched."
+}

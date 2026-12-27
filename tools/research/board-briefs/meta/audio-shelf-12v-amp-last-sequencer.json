@@ -1,0 +1,63 @@
+{
+ "slug": "audio-shelf-12v-amp-last-sequencer",
+ "title": "Shelf power strip that wakes the amplifier last",
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-19",
+ "length_band": "short",
+ "summary": "12 V, 16 A four-way sequencer that starts loads in order, stops them in reverse, and mutes the amplifier on stored energy when input power vanishes.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.pololu.com/product/2813",
+   "what": "Opened: MOSFET high-side switch, continuous current falls strongly with allowed temperature rise (6 A at 55 °C against 16 A at 150 °C for the 8.6 mohm version), 16 A terminal block limit"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpa3116d2.pdf",
+   "what": "Opened: a typical class-D amplifier has shutdown and mute logic inputs that act far faster than its supply decays (turn-off 2 us), about 10 ms turn-on"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "surge-esd",
+  "audio-analog",
+  "thermal",
+  "ground-partition"
+ ],
+ "distinct_because": "The sequence must still do its most important step after input power has gone, using only energy stored on the board, while the loads keep running on their own capacitors.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "12 V in (11 V sag allowed, collapsing to 0); 12 V x 4 out; 3.3 V mute line",
+ "max_current_A": 16,
+ "named_parts": [],
+ "good_design_must": [
+  "Control and mute supply fed through a blocking diode or equivalent into local storage, so the collapsing 12 V cannot drain it",
+  "Input-fail detector that ignores 11 V, trips by 10.5 V and closes the mute within 2 ms, sensing ahead of the blocking element",
+  "Mute held at least 1 s without input, by a latch or timer powered from the storage, with timers reset so a returning supply restarts from the first output",
+  "Four high-side switches of roughly 10 mohm or less with controlled turn-on slope and individual short-circuit protection",
+  "Shutdown order is the true reverse of start order across the timer range",
+  "Amplifier return current kept out of the return shared with the streamer output and out of the control reference",
+  "Copper, terminals and any input fuse rated for 16 A continuous with 30 °C rise"
+ ],
+ "traps": [
+  "Taking the power-fail sense from the held-up side of the diode, so it reacts late",
+  "Relying on opening the amplifier feed to silence it, while its own capacitors keep it playing",
+  "Timer capacitors that stay charged after a short interruption, so all outputs return at once",
+  "Uncontrolled turn-on into 2200 uF that dips the common 12 V"
+ ],
+ "left_open": [
+  "timer chain in logic or a small MCU",
+  "integrated eFuse or discrete switches",
+  "reverse-polarity protection",
+  "connector families",
+  "board size"
+ ],
+ "arithmetic": [
+  "4 x 4 A = 16 A from a 20 A supply, 80 % loaded",
+  "Switch at 10 mohm: 16 x 0.01 = 0.16 W each, 0.64 W for four; input path of 3 mohm adds 256 x 0.003 = 0.77 W",
+  "2200 uF to 12 V in 10 ms is 2.6 A on top of the load; an uncontrolled 0.1 ms edge would need 264 A",
+  "Mute and control hold: 5 mA for 1 s with 5 V droop needs 1000 uF, or far less with micropower logic",
+  "Holding up the three other loads instead: 12 A for 100 ms at 2 V droop is 0.6 F, unrealistic, so the board does not try",
+  "Correction to the idea: a full reverse sequence on stored energy is impossible at these currents; muting the amplifier is what is needed"
+ ]
+}

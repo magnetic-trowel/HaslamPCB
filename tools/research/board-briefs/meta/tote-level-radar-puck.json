@@ -1,0 +1,83 @@
+{
+ "slug": "tote-level-radar-puck",
+ "title": "Radar level puck for 1000 litre plastic totes",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-24",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Sealed glue-on LoRaWAN puck that measures liquid level in a plastic IBC through its roof with a 60 GHz pulsed radar for five years on one lithium cell.",
+ "sources": [
+  {
+   "url": "https://developer.acconeer.com/download/a121-datasheet/?tmstv=1798189312",
+   "what": "Opened, datasheet v1.8: 1.8 V supplies, about 64.6 mA VDIG plus RX/TX in measure, 11 uA hibernate, 53x65 degree beam, 30 mm resolution for profile 1, 25 mVpp ripple limit, 50-ball 0.5 mm fcCSP"
+  },
+  {
+   "url": "https://developer.acconeer.com/download/a121-tank-level-reference-application-user-guide-5/?tmstv=1798189312",
+   "what": "Opened: 3 cm minimum distance, 105 kB flash, 14-24 kB RAM, average currents that give charge per update"
+  },
+  {
+   "url": "https://developer.acconeer.com/download/hardware-integration-guideline/?tmstv=1798189312",
+   "what": "Opened: 3 to 75 mA load step, half-wave and quarter-wave cover rules, distance rule, PE permittivity 2.3, lens example of 10 mm focus and 8.1 mm thickness"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Intermediate_bulk_container",
+   "what": "Opened: caged 1000 litre tote about 1200 x 1000 x 1150 mm"
+  },
+  {
+   "url": "https://cdn.sparkfun.com/assets/6/b/5/1/4/SX1262_datasheet.pdf",
+   "what": "Opened: 14 dBm transmit current 25.5 mA at 3.3 V and 48 mA at 1.8 V for one common LoRa transceiver"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "rf-subghz",
+  "antenna-pcb",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "fine-pitch"
+ ],
+ "distinct_because": "The radar looks through an uncontrolled plastic wall millimetres away, so the lens gap, board stack and cell have to be designed together in 24 mm of height.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "primary lithium about 2.0-3.6 V in; 1.8 V radar",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Acconeer A121"
+ ],
+ "good_design_must": [
+  "Radar 1.8 V rail stays within 1.71-1.89 V through a 3 to 75 mA step and under 25 mVpp ripple",
+  "Energy store carries radar burst and 0.4 s LoRa burst from a cold, nearly empty cell, with leakage inside the 5 uA budget",
+  "Stated chip-to-lens distance and lens size, with cell and tall parts outside the beam cone",
+  "Unbroken ground under and around the radar package, no coating or parts over it",
+  "24 MHz crystal with correct load, and SPI lines not back-feeding the radar when it is off",
+  "868 MHz antenna with keep-out and a matching network that can be retuned",
+  "Radar and radio never active at the same time",
+  "Total height with lens, board and cell adds up to 24 mm or less"
+ ],
+ "traps": [
+  "Putting cell on top of the board over the lens stack so that it exceeds the height",
+  "Leaving the radar in hibernate at 11 uA, over twice the entire sleep budget",
+  "Conformal coating over the radar package",
+  "Coin cell sized on capacity alone with no pulse support"
+ ],
+ "left_open": [
+  "cell chemistry and shape",
+  "one-chip or two-chip processor and radio",
+  "lens type, diameter and focal distance",
+  "antenna type",
+  "energy store type",
+  "programming and test access before the puck is sealed"
+ ],
+ "arithmetic": [
+  "Tank guide: (0.18 mA - 0.0095) x 10 s = 1.7 mC per update for 2.7 m, 0.43 mC for 0.3 m; allow 3 mC with start-up",
+  "175,200 x 3 mC = 526 C = 146 mAh",
+  "43,800 uplinks x 20 mC (0.4 s x 50 mA) = 876 C = 243 mAh",
+  "5 uA x 43,800 h = 219 mAh; total about 610 mAh, 41 % of a 1500 mAh CR123A-size cell or 61 % of a 1000 mAh coin cell before derating",
+  "PE: 5 mm / sqrt(2.3) = 3.3 mm; half wave 1.65 mm, three quarter wave 2.5 mm",
+  "Tote about 1000 L over 1 m less ullage: 10 mm is roughly 11 L",
+  "Stack: 10 mm focus + 8.1 mm lens + 1.6 mm board + about 1 mm parts = 20.7 mm; a 17 mm cell fits beside the lens, not above",
+  "868 MHz quarter wave = 86 mm > 70 mm board",
+  "A121 not found at JLCPCB (search returned only unrelated transistors): customer consigned; SX1262 in stock as one radio option"
+ ]
+}

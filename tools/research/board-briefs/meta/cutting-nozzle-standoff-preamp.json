@@ -1,0 +1,74 @@
+{
+ "slug": "cutting-nozzle-standoff-preamp",
+ "title": "Capacitive standoff preamp for a fiber-laser cutting head",
+ "domain": "workshop-tools",
+ "summary": "Potted preamp in a laser cutting head that turns 0.1-1.4 pF of nozzle-to-sheet capacitance into a 1-4 MHz signal on one powered coax.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://laserfocusworld.com/industrial-laser-solutions/article/14215281/height-sensing-makes-sense",
+   "what": "0-10 mm control range, best at 0.5-1.5 mm, 0.1 mm accuracy, drift, stray, plasma and spatter problems, active shielding"
+  },
+  {
+   "url": "https://www.forum.linuxcnc.org/plasma-laser/51568-integrating-a-bcl-amp-capacitive-sensor-to-linuxcnc?start=0",
+   "what": "reverse-engineered commercial head amplifier: small coax to the head, frequency output about 1.4-3 MHz, messy signal"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Capacitive_displacement_sensor",
+   "what": "sensing principle and sensitivity to dirt"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "emi-sensitive",
+  "surge-esd",
+  "long-cable",
+  "mechanical-constraint",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Femtofarad resolution at 1 kHz on a node exposed to plasma, spatter and 8 kV discharge, with a driven guard and with power and signal sharing one moving coax.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "12 V over coax; regulated low-voltage analog rail",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "SMA to the controller"
+ ],
+ "good_design_must": [
+  "Driven guard around the nozzle node on the board and out to the sleeve, stable into the sleeve's capacitance",
+  "Low-leakage, sub-picofarad protection whose capacitance is guarded or stable",
+  "Temperature-stable reference parts, or a reference measurement that cancels drift",
+  "Output buffer isolating the sensing circuit from cable load, with 50 ohm drive",
+  "Bias network separating 12 V from the 1-4 MHz signal with local regulation",
+  "Distinct output state for shorted nozzle versus no signal for a broken cable",
+  "Fast recovery after overload, without slow bias or latched states",
+  "Total height within 8 mm, including the SMA arrangement"
+ ],
+ "traps": [
+  "Ordinary TVS diode on the nozzle adding tens of picofarads that drift with temperature",
+  "Ground copper under the sense node, swamping the 0.7 pF signal",
+  "Cable or supply pulling the oscillator",
+  "A slow capacitance converter that cannot deliver 1 kHz bandwidth"
+ ],
+ "length_band": "short",
+ "idea_id": "workshop-tools-07",
+ "left_open": [
+  "sensing method and frequency",
+  "guard amplifier",
+  "ESD scheme",
+  "use of a microcontroller",
+  "output level and waveform",
+  "temperature compensation",
+  "spring pin landing",
+  "whether the board bonds to the head at the screw"
+ ],
+ "arithmetic": [
+  "Face radius 5 mm: 8.854e-12 x 7.85e-5 / 1e-3 = 0.695 pF at 1 mm; 1.39 pF at 0.5 mm; 0.07 pF at 10 mm, before fringing",
+  "0.02 mm at 1 mm = 14 fF; 1 mm step at 10 mm = about 7 fF",
+  "0.1 mm drift at 1 mm = 70 fF over 45 K; a 20 pF stray may move only 78 ppm/K",
+  "Oscillator with 20 pF total at 2 MHz: 14 fF shifts it 350 ppm, about 700 Hz; the controller resolves 50 ppm in 0.5 ms",
+  "12 V x 50 mA = 0.6 W upper limit",
+  "0.02 mm at 1.5 mm = 6 fF; with 20 pF total that is 150 ppm of frequency, above the controller's 50 ppm; drift allowance of 70 fF exceeds the 1 mm step at 10 mm, so the approach figure is resolution only"
+ ]
+}

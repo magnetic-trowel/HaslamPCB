@@ -1,0 +1,76 @@
+{
+ "slug": "usb-c-48v-soft-start-module",
+ "title": "48 V soft-start inlet for machines run from a USB-C charger",
+ "domain": "usb-pd-power",
+ "summary": "Standalone USB-C EPR sink that accepts only a 48 V 5 A contract, soft-charges 2200 uF within hot-swap SOA, then passes 5 A with reverse blocking and unplug protection.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps26750.pdf",
+   "what": "EPR sink at 28/36/48 V, EEPROM configuration, PD log showing the sink sending EPR_KeepAlive about every 0.4 s"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4s480.pdf",
+   "what": "CC/SBU short-to-VBUS at 48 V, 63 V tolerance, legal VBUS up to 50.4 V and 50.9 V in transitions"
+  },
+  {
+   "url": "https://www.ti.com/document-viewer/TPS25751/datasheet/GUID-A6088219-E03D-4B20-A9A6-E678F1E28CB0",
+   "what": "capacitance on the sink path limited to 100 uF, citing cSnkBulkPd"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5066i.pdf",
+   "what": "hot-swap controller with power limiting and fault timer"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_Power_Delivery",
+   "what": "240 W needs 48 V 5 A and an EPR-marked cable"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "hot-swap",
+  "high-current",
+  "thermal",
+  "surge-esd"
+ ],
+ "distinct_because": "The pass element is sized by one 2.5 J start-up event at 48 V, while the PD contract, a 100 uF bulk limit and live unplug all act on the same node.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "5 V then 48 V (to 50.9 V) on VBUS; 48 V out; 3.3 V local",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "EPR-capable sink control with non-volatile configuration requesting 48 V 5 A only and keeping the EPR contract alive",
+  "Output held off until the 48 V contract, with other contracts shown as a fault",
+  "Pass FET start-up inside its SOA at hot junction temperature, with power or current limiting and a timeout",
+  "CC (and any connected SBU/D) pins protected against short to 48 V VBUS",
+  "VBUS clamp that stands off 50.9 V yet limits below the ratings of the parts behind it",
+  "Reverse blocking so the machine capacitors cannot feed VBUS after unplug",
+  "Bulk visible on VBUS before the pass switch within USB sink limits",
+  "Low-loss 5 A path from connector to terminals for 50 °C still air"
+ ],
+ "traps": [
+  "FET chosen for on-resistance alone fails in linear mode during charging",
+  "Single FET lets the body diode hold the unplugged connector at 48 V",
+  "A 48 V-rated clamp or 50 V capacitors on a rail that can legally reach 50.9 V",
+  "A controller that only reaches 28 V"
+ ],
+ "length_band": "short",
+ "idea_id": "usb-pd-power-19",
+ "left_open": [
+  "EPR controller or a small MCU with PD",
+  "hot-swap controller or discrete limiter",
+  "exact charge current or power limit",
+  "retry or latch after a fault",
+  "clamp type",
+  "board size"
+ ],
+ "arithmetic": [
+  "0.5 x 2200 uF x 48^2 = 2.53 J stored, and the same lost in the pass element",
+  "Constant 0.25 A: 0.42 s, 12 W initial, 6 W mean; fits within one second",
+  "5 A through two 5 mohm FETs = 0.25 W total",
+  "48 V x 5 A = 240 W, exactly the top EPR level",
+  "JLC check: TPS26750 stock 4, HUSB238A about 5800, TPD4S480 about 2100, LM5069 about 12000; none is named, since some are uncertain"
+ ]
+}

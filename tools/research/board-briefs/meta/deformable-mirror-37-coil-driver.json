@@ -1,0 +1,70 @@
+{
+ "slug": "deformable-mirror-37-coil-driver",
+ "title": "37-channel coil driver for a home-made deformable mirror",
+ "domain": "motor-stepper-dc",
+ "summary": "USB-controlled 37-channel bipolar +/-150 mA precision current driver for voice-coil mirror actuators, updated together at 1 kHz.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/10/13/deforming-a-mirror-for-adaptive-optics/",
+   "what": "coil and magnet actuators, both polarities, about 0.1 N, square wave makes audible tone, neighbours oppose each other"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa564.pdf",
+   "what": "power op-amp example: 39 mA typical quiescent each, showing why 37 general power op-amps blow the heat budget"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "mixed-signal",
+  "thermal",
+  "ground-partition",
+  "dense-connector-pinout",
+  "inductive-load"
+ ],
+ "distinct_because": "Thirty-seven simultaneous bidirectional precision current sources share amps of common return current with 0.02 % crosstalk allowed and a no-fan heat limit.",
+ "size_class": "XL",
+ "est_parts": 480,
+ "est_layers": 4,
+ "voltages": "12 V in; low bipolar or single coil-drive rail near 3-5 V, precision analogue rails, 3.3 V",
+ "max_current_A": 5.55,
+ "named_parts": [],
+ "good_design_must": [
+  "Sense each coil current locally with a low-tempco resistor and Kelvin connection, independent of shared return drop",
+  "Update all DACs with a common latch",
+  "Choose rails just above coil + sense + headroom so typical board loss stays below 8 W, including quiescent current of 37 stages",
+  "Rate supplies and return copper for 5.55 A for 10 s with overtemperature or overcurrent protection",
+  "Hold outputs at zero through power-up, reset and USB loss, by hardware enable or safe DAC reset state",
+  "Keep the current loops stable with 0.9-1.1 mH coils plus ribbon capacitance",
+  "Break or manage the PC earth loop on USB",
+  "Spread the output stages for even convection cooling and bring 74 coil wires out along one long edge"
+ ],
+ "traps": [
+  "Shared ground drop appearing in the sense voltage of other channels",
+  "Using +/-12 V rails or 40 mA-quiescent amplifiers and dissipating tens of watts",
+  "DACs that power up at negative full scale or mid-range offset and kick the mirror",
+  "Relying on PWM without considering ripple and radiation from the ribbon"
+ ],
+ "length_band": "long",
+ "idea_id": "motor-stepper-dc-05",
+ "left_open": [
+  "linear or switching output",
+  "bridge-tied or bipolar-rail topology",
+  "rail generation",
+  "DAC count and type",
+  "MCU",
+  "USB isolation method",
+  "connector family"
+ ],
+ "arithmetic": [
+  "37 x 0.15 = 5.55 A; coil power then 37 x 8 x 0.0225 = 6.7 W; at a 3 V rail 16.7 W total, inside the 48 W brick",
+  "60 mA rms gaussian gives about 48 mA mean |I|; 37 x 0.048 x 3 V = 5.3 W drawn, 1.07 W in coils, about 4.3 W on board plus quiescent and converter loss, under 8 W",
+  "Compliance: 8.8 ohm x 0.15 = 1.32 V, plus 1.1 mH x 0.3 A / 0.5 ms = 0.66 V, so 3 V rails work",
+  "300 mA / 65536 = 4.6 uA per step, so a 16-bit DAC meets 10 uA; 15 bits is 9.2 uA",
+  "150 mA / 5 um: 30 uA = 1 nm; 15 uA rms = 0.5 nm",
+  "25 ppm/K x 15 K x 150 mA = 56 uA, inside the 100 uA drift",
+  "37 x 2 B x 1000 = 74 kB/s, full-speed USB is enough",
+  "JLC stock seen: DAC80508M 2970 (five for 40 channels), DAC81416 348 (three for 48)",
+  "Coil values and um/mA are plausible customer figures, not from the source page"
+ ]
+}

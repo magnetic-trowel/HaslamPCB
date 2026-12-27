@@ -1,0 +1,66 @@
+{
+ "slug": "two-player-bent-wire-referee",
+ "domain": "easy-gadgets",
+ "idea_id": "easy-gadgets-24",
+ "length_band": "short",
+ "summary": "Battery-powered referee for a two-player buzz-wire race that latches 50 us touches while surviving static and its own buzzer.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Wire_loop_game",
+   "what": "how the game works, giant garden versions, automated scoring"
+  },
+  {
+   "url": "https://techlib.com/electronics/games.html",
+   "what": "contestant game circuits falsely triggered by buzzer noise; separate buzzer battery recommended"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "long-cable",
+  "inductive-load",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Inputs are long bare conductors touched by charged children, yet a 50 us contact must count while an inductive buzzer shares the battery.",
+ "size_class": "S",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "12 V lead-acid (10.5-14.4 V); 5 V and/or 3.3 V logic",
+ "max_current_A": 1.3,
+ "named_parts": [
+  "Arduino-compatible USB-programmable microcontroller"
+ ],
+ "good_design_must": [
+  "Each touch input has series impedance and ESD clamping at the terminals, with a filter time constant well below 50 us",
+  "Pulled-up contact current of at least about 1 mA for noise immunity, limited to a few mA at 5 V or less",
+  "Touches caught by hardware latch, interrupt or sampling faster than 50 us, independent of display refresh",
+  "Players separable: each loop, wire and two rests give distinct inputs",
+  "Buzzer flyback clamp and its current kept out of the input reference",
+  "Logic supply filtered to ride through buzzer and lamp switching without reset",
+  "Fuse plus reverse-battery protection",
+  "USB connected with the 12 V battery present causes no back-feed",
+  "Low-battery threshold sensible for lead-acid, about 11.5 V"
+ ],
+ "traps": [
+  "Millisecond software debounce or heavy RC that swallows a 50 us brush",
+  "ESD clamp current returning through the microcontroller ground",
+  "Buzzer inductive kick counted as a touch",
+  "Loop lead and bent wire wired straight to microcontroller pins"
+ ],
+ "left_open": [
+  "microcontroller",
+  "display type",
+  "touch sensing circuit and latch",
+  "lamp and buzzer drivers",
+  "supply arrangement",
+  "board size"
+ ],
+ "arithmetic": [
+  "Peak: 0.4 A buzzer + 6 x 0.06 A lamps + 0.5 A both winner lamps + 0.08 A logic = 1.34 A",
+  "Average about 0.36 A lamps + 0.04 A buzzer at 10 % + 0.05 A winner lamp at 20 % + 0.08 A logic = 0.53 A; six hours = 3.2 Ah of 7 Ah",
+  "Loop resistance of 3 m wire and 2 m lead well under 1 ohm",
+  "50 us needs a filter time constant of roughly 10-15 us or less",
+  "Touch duration, load currents and contact limits are design assumptions"
+ ],
+ "title": "Scoring board for a two-player buzz-wire race"
+}

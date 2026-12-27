@@ -1,0 +1,67 @@
+{
+ "slug": "weather-box-preheat-pi-hat",
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-21",
+ "length_band": "short",
+ "summary": "Raspberry Pi 4 power HAT that preheats a sealed outdoor box from a 12 V battery, then starts the Pi and holds the air above its dew point.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "power HAT+ supplies at least 3 A at 5.1 V, must only source and tolerate USB-C power; ID pins reserved; STANDBY state; 15-16 mm spacing for the cooler"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+   "what": "Pi 4 recommended ambient range is 0 to 50 C"
+  }
+ ],
+ "challenges": [
+  "harsh-environment",
+  "thermal",
+  "safety-interlock",
+  "power-buck",
+  "sensor-placement"
+ ],
+ "distinct_because": "The board must work alone at -30 C with its host unpowered, and its own heater is the biggest hazard in the box.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "11-14.8 V lead-acid in; 5.1 V 3 A to the Pi; 3.3 V always-on logic",
+ "max_current_A": 4,
+ "named_parts": [
+  "Raspberry Pi 4 (host)"
+ ],
+ "good_design_must": [
+  "Always-on controller supply separate from the Pi's 5 V, under 5 mA in total while waiting",
+  "Heater power limited against battery voltage (duty scaled with V squared)",
+  "Independent cut-out with its own sensor and its own switching element in series with the heater",
+  "5 V output blocks reverse current when USB-C is also connected",
+  "I2C and GPIO lines do not feed the unpowered Pi",
+  "Temperature and humidity sensor off-board or thermally separated from Pi and converter",
+  "All parts rated to -40 C and bulk capacitance still adequate at -30 C",
+  "Battery thresholds with hysteresis and tolerance for heater-current sag; heater defaults off in reset"
+ ],
+ "traps": [
+  "Cut-out acting on the same MOSFET that may have failed shorted",
+  "Treating the 20 W pad as 20 W at 14.8 V",
+  "Aluminium electrolytics losing capacitance and gaining ESR at -30 C so the converter misbehaves",
+  "Logic powered from the Pi's 3.3 V rail, which is absent when needed"
+ ],
+ "left_open": [
+  "controller type",
+  "cut-out type and whether it resets itself",
+  "sensor",
+  "heater recovery voltage",
+  "how the Pi is told to shut down and reports it is done",
+  "cooler clearance and stacking header"
+ ],
+ "arithmetic": [
+  "20 W pad at 12 V is 7.2 ohm, 1.7 A; at 14.8 V it is 30.4 W, 2.1 A",
+  "Pi: 15.3 W at 90% is 17 W; plus 20 W heat is 37 W, 3.2 A at 11.5 V, inside the 5 A fuse",
+  "Assumed box loss 0.4 W/K: 20 W gives 50 K; time constant about 5000 s with 2 kJ/K",
+  "-30 to 5 C needs 35 of 50 K: 5000 s x ln(1/0.3) = 6000 s, about 100 min, 33 Wh; about 75 min from -25 C",
+  "Heater stuck on at 14.8 V: 30 W / 0.4 = 76 K rise, over 100 C in a 30 C summer",
+  "Converter loss about 1.7 W"
+ ],
+ "title": "HAT that warms a frozen box before the Pi starts"
+}

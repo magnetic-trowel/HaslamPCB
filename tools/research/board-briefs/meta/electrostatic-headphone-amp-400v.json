@@ -1,0 +1,86 @@
+{
+ "slug": "electrostatic-headphone-amp-400v",
+ "title": "Solid-state electrostatic headphone amplifier, stereo, on ±400 V rails",
+ "domain": "audio-analog",
+ "summary": "Stereo direct-coupled electrostatic headphone amp board, 400 Vrms stator-to-stator on +/-400 V rails, with 580 V bias generator and fault shutdown.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://mbrennwa.github.io/OSDEHA/documentation/OSDEHA_documentation.pdf",
+   "what": "Downloaded and read: about 100 pF load, 650 Vpp per stator and 4 mA measured with music, 580 V bias through a high resistance, B- -420 V"
+  },
+  {
+   "url": "https://www.head-case.org/forums/topic/8525-the-diy-electrostatic-amp-thread/page/4/",
+   "what": "Read: 980 V bias with 400 V plates, repeat arcing over charred diaphragm, offset of about 20 V as commercial protection threshold, 5.1k output resistors"
+  },
+  {
+   "url": "https://www.pressreader.com/australia/australian-hifi/20190301/283334703618796",
+   "what": "Search result: commercial energiser 400 V rms (1130 Vpp) maximum and 59 dB gain"
+  },
+  {
+   "url": "https://docs.rs/crate/pcb-toolkit/latest/source/src/spacing.rs",
+   "what": "Read: IPC-2221 table values, B2 2.5 mm + 0.005 mm/V above 500 V, B4/B5 coated"
+  },
+  {
+   "url": "https://www.st.com/en/power-transistors/stn0214.html",
+   "what": "Search result: active 1200 V NPN in SOT-223, shows modern HV NPN parts exist"
+  },
+  {
+   "url": "https://www.alza.sk/stax-sr-507-d2367360.htm",
+   "what": "Search result: headset capacitance 110 pF"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "audio-analog",
+  "thermal",
+  "low-noise-analog",
+  "safety-interlock"
+ ],
+ "distinct_because": "A linear, DC-coupled 60 dB amplifier whose outputs swing hundreds of volts, so voltage spacing, live heatsink tabs, thermal drift and scarce HV complements constrain one another.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 2,
+ "voltages": "+/-400 V, +/-15 V in; 580 V bias generated",
+ "max_current_A": 0.06,
+ "named_parts": [],
+ "good_design_must": [
+  "Spacing of about 4.9 mm uncoated for 980 V and 4 mm for 800 V nets, or documented slots/coating",
+  "Output standing current above 4.3 mA peak demand with margin",
+  "Transistors and current sources rated for the full 800 V or properly stacked",
+  "Split or HV-rated resistors in feedback, bleed and bias-measurement strings",
+  "Insulated tabs with adequate creepage to an earthed heatsink",
+  "Every output limited to about 15 mA into a fault while still delivering 4.3 mA peak",
+  "Bias through several megohms with slow charge and a buffered or scaled test point",
+  "Latching shutdown on offset or missing rail, held from +/-15 V, with start-up blanking so the not-yet-risen HV rails do not trip it",
+  "Bleeders bring HV below 60 V in 10 s without the external supply"
+ ],
+ "traps": [
+  "Single 1206 resistor across hundreds of volts",
+  "Checking spacing only against ground, not bias to the negative rail",
+  "Relying on obsolete high-voltage PNP devices",
+  "Input pair placed in the output-stage heat gradient"
+ ],
+ "arithmetic": [
+  "400 Vrms stator-to-stator = 200 Vrms = 283 V peak per stator, leaving 117 V to each rail; the idea's 800 Vpp per stator cannot be reached from +/-400 V",
+  "I = 2*pi*20 kHz*120 pF*283 V = 4.3 mA peak",
+  "4 outputs x 8 mA x 800 V = 25.6 W; 32 mA per rail plus front ends fits 60 mA",
+  "Gain 1000: 0.4 V rms differential in gives 400 V rms; 2 V input leaves volume-control range",
+  "Bias fault 980 V / 4.7 Mohm = 0.21 mA",
+  "IPC-2221 B2: 2.5 + 480*0.005 = 4.9 mm; at 800 V 4.0 mm"
+ ],
+ "idea_id": "audio-analog-03",
+ "notes": "Several HV transistors are likely consigned or hand-soldered through-hole parts. IPC spacing is a floor, not a product-safety approval.",
+ "length_band": "long",
+ "left_open": [
+  "amplifier topology and high-voltage devices",
+  "standing current",
+  "580 V generator",
+  "offset servo or trimmers",
+  "protection logic and how bias and drive are removed",
+  "insulating and mounting the output devices",
+  "terminals",
+  "layer count"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "buoy-satellite-modem-power-board",
+ "title": "Satellite modem board for a drifting ocean buoy",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-10",
+ "length_band": "terse",
+ "summary": "One-year primary-cell power and control board for an Iridium 9603N in a drifting buoy, bridging weak Li-SOCl2 cells to 1.5 A transmit bursts.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://cdn.sparkfun.com/assets/6/8/6/6/d/DEV_Iridium_9603-9603N_Developers_Guide__v2.2__1_.pdf",
+   "what": "Supply 5 V +/-0.5 V for 9603N, 0.5 V droop limit for 8.3 ms 1.5 A burst, 4 A inrush limit, 158 mA / 0.8 W average in a message transfer, 2 s off time, AT*F flush, 31.5 x 29.6 x 8.1 mm, mating socket"
+  },
+  {
+   "url": "https://docs.groundcontrol.com/iot/rockblock/electrical/power-supply",
+   "what": "Supercapacitor-buffered carrier limited to about 470-500 mA, 10 s charge delay, brownouts from weak sources"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0067/0249/7890/files/ELE-ER34615-BAK.pdf",
+   "what": "D bobbin cell: 19 Ah at 3 mA, 200 mA maximum continuous, 11 Ah at 60 mA, capacity falls in the cold, capacitor advised in severe conditions"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "battery-ultra-low-power",
+  "harsh-environment",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Pulse load twenty times the comfortable per-cell current, with a storage bank that must charge gently, leak microamps and survive repeated failed satellite sessions unattended.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "3.6 V or 7.2 V nominal primary pack; 5 V modem; 3.3 V logic",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "Iridium 9603N",
+  "D-size Li-SOCl2 cells"
+ ],
+ "good_design_must": [
+  "Input current limit that holds pack current to 100 mA per cell in every state, including storage charging from empty",
+  "Storage with low enough ESR and enough capacitance for 1.5 A, 8.3 ms bursts within 0.5 V, balanced if cells are in series",
+  "Soft-start or limited-impedance switch between storage and modem, below 4 A inrush",
+  "Logic supply isolated from storage and modem dips, with a supervisor or watchdog",
+  "Modem kept off at least 2 s between power cycles, flushed before power off, session started only when storage is charged",
+  "Cells protected against charging one another or being reverse charged",
+  "No back-feed into the unpowered modem through its serial lines",
+  "Sockets, modem and tall capacitors mechanically retained against shock"
+ ],
+ "traps": [
+  "Sizing for the average 0.8 W and ignoring boost input current at end-of-life voltage",
+  "Supercapacitor leakage or balancing resistors using up the 60 uA sleep budget",
+  "Passivated cells sagging at the first load after months asleep",
+  "Back-powering the modem through UART pins"
+ ],
+ "left_open": [
+  "series or parallel cell arrangement",
+  "storage type and size, and whether it stays charged",
+  "converter topology",
+  "processor",
+  "instrument and battery connectors",
+  "retry schedule",
+  "service and programming access",
+  "layer count"
+ ],
+ "arithmetic": [
+  "4380 messages a year x 60 s x 0.8 W = 210 kJ = 58 Wh at the modem; about 73 Wh from the cells at 80 % overall efficiency",
+  "Pack 4 x 19 Ah x 3.6 V = 274 Wh nominal; derated to half for cold and rate = 137 Wh, about 1.9x margin",
+  "Sleep 60 uA x 8760 h = 0.53 Ah, about 2 Wh",
+  "Pack power at the limit: 4 x 0.1 A x 3.2 V = 1.28 W, about 1.09 W at 85 %, above 0.8 W average, so a five-minute session is sustainable",
+  "Burst charge 1.5 A x 8.3 ms = 12.5 mC; 0.5 V sag alone needs at least 25 mF before ESR; ESR must be well under 0.33 ohm",
+  "Idea asked for 0.2 V droop; that is the older 9603, the 9603N allows 0.5 V",
+  "Carrier on/off leakage fact dropped: it applies to one third-party board revision, not the bare modem"
+ ]
+}

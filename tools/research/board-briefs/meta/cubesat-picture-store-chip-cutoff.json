@@ -1,0 +1,80 @@
+{
+ "slug": "cubesat-picture-store-chip-cutoff",
+ "title": "Picture store for a student satellite that can drop a sick memory chip",
+ "domain": "gap-memory-compute",
+ "idea_id": "gap-memory-compute-11",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "PC/104-size CubeSat image store: flash-configured FPGA, ECC DDR3 burst buffer and two eMMC copies, each memory domain with independent latch-up cutoff and no back-feeding.",
+ "sources": [
+  {
+   "url": "https://ntrs.nasa.gov/api/citations/20160000788/downloads/20160000788.pdf",
+   "what": "Opened: recent tests show no latch-up susceptibility in DDR2/DDR3, but functional interrupts need a power cycle; corrected the original idea of per-DRAM-chip cutoff"
+  },
+  {
+   "url": "https://pdf.arxiv.org/pdf/2503.18473",
+   "what": "Opened as arxiv.org/pdf/2503.18473: CubeSat computer in PC/104 format with in-house latch-up current limiters and 4 GB NAND; memories went untested in the beam campaign"
+  },
+  {
+   "url": "https://ntrs.nasa.gov/api/citations/20205003052/downloads/Chen-14-055_TAMU20141024_SamsungSSD.pdf",
+   "what": "Search result only: flash SSD hangs under heavy ions recovered by power cycling"
+  }
+ ],
+ "challenges": [
+  "ddr",
+  "fpga-bga",
+  "redundancy",
+  "harsh-environment",
+  "thermal",
+  "hot-swap"
+ ],
+ "distinct_because": "Three memory domains must each be cut and restarted live without being powered through their signal pins, on a card with only conduction cooling.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 6,
+ "voltages": "4.8-5.2 V in; about 1.0 V core, 1.35 V DDR3L, 0.675 V termination, 1.8 V, 2.5 V, 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "PolarFire or similar flash-configured FPGA"
+ ],
+ "good_design_must": [
+  "Separate current sense and switch for each eMMC (covering both its core and I/O supplies) and for the DDR3 group",
+  "Cutoff in hardware within 100 us, with roughly 1 s off time and a retry",
+  "No powered pull-up, terminator or FPGA pin feeding an unpowered memory; separate FPGA I/O bank supply or isolation per eMMC",
+  "DDR3 termination and reference supply switched together with the DDR3 rail",
+  "Fast discharge of a cut rail so it reaches near 0 V",
+  "Trip filter that rides through write bursts and capacitor inrush at restart",
+  "ECC width on the DDR3 bus with matched fly-by routing",
+  "Guard on the FPGA rails that self-recovers with the FPGA dead",
+  "FPGA and regulators thermally tied to the four corner standoffs; no wet electrolytics"
+ ],
+ "traps": [
+  "Cutting only the eMMC core supply and leaving its I/O supply or pull-ups on",
+  "Sharing one I/O bank between both eMMCs so removing one disturbs the other",
+  "Putting the cutoff decision in FPGA logic, which cannot save the FPGA itself",
+  "Large bulk capacitance behind the switch that feeds the latch-up or trips the limiter at restart"
+ ],
+ "left_open": [
+  "DDR3 width and ECC layout",
+  "discrete or integrated current limiters",
+  "regulator tree",
+  "FPGA package and size",
+  "camera connector",
+  "bench test provisions",
+  "debug access",
+  "layer count",
+  "which stack connector pins carry power, CAN and SPI"
+ ],
+ "notes": [
+  "PolarFire parts show almost no JLCPCB stock (checked: 1 pc MPF100T-FCG484E): global sourcing or consignment needed. MT41K256M16 DDR3L is in stock.",
+  "Idea changed: per-chip DRAM cutoff dropped; losing a chip on a shared command bus is not recoverable with ordinary ECC and DDR3 is not known to latch."
+ ],
+ "arithmetic": [
+  "60 x 10 MB = 600 MB in 6 s = 100 MB/s = 800 Mbit/s; camera link 4 x 250 = 1000 Mbit/s",
+  "600 MB in 60 s = 10 MB/s to each eMMC",
+  "600 MB burst fits 1 GB of DDR3; two x16 4 Gbit chips give 1 GB, a third carries check bits",
+  "8 GB / 600 MB = 13 bursts per eMMC",
+  "4 W at 5 V = 0.8 A, below the 1.5 A ceiling",
+  "600 MB at 10 Mbit/s = 480 s, about one pass per burst"
+ ]
+}

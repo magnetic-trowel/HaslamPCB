@@ -1,0 +1,72 @@
+{
+ "slug": "ultrasonic-camera-window-cleaner-ring",
+ "title": "Ring driver for an ultrasonic camera window cleaner",
+ "domain": "src-vendor-refdesign",
+ "summary": "Ring-shaped 100 V peak, 25-40 kHz resonance-tracking piezo driver that clears rain, ice and mud from a camera window.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/gpn/ULC1001",
+   "what": "Dedicated modulator functions: water, de-ice, mud programs, V/I sensing, transducer temperature regulation"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/slau880",
+   "what": "Evaluation module 9-16 V at 8 A, output 0-250 Vp, 3.5 A, 10-400 kHz; differential V and I sensing at the piezo"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/slaaek6",
+   "what": "Ring piezo mechanics, 20-100 kHz preferred, radial resonance about 2000 Hz m / (ID + OD)"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-voltage",
+  "gate-drive",
+  "mixed-signal",
+  "odd-outline",
+  "harsh-environment"
+ ],
+ "distinct_because": "High-voltage resonant drive and the sensing that tracks it share an 18 mm wide annulus around a camera sensor cable.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "9-16 V in; about 100-110 V bridge rail; gate-drive rail; 3.3 V",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Conversion from 9 V to about 100 V at 25-31 W with a topology suited to the ratio, within 8 mm height",
+  "Input current limited below 4 A including rail charge-up and soft start",
+  "Bridge devices and capacitors rated with margin above the rail, with output filter that yields a near sine at 25-40 kHz into 2-5 nF",
+  "Voltage and current of the piezo sampled together with enough phase accuracy to track resonance",
+  "Bridge edges, boost node and output wires placed on the ring away from the sensor cable and the sense amplifiers",
+  "Creepage, slots or coating keep-in suited to condensation at 100 V, and inner and outer edge clearance",
+  "Rail and piezo discharge after a run and at power loss",
+  "Trigger input alone starts the rain program; idle below 1 mA from 16 V"
+ ],
+ "traps": [
+  "A plain single-switch boost at 9 V to 100 V needs about 91 % duty in continuous conduction and runs hot",
+  "Tracking the current peak alone when the piezo capacitance shifts the apparent resonance",
+  "Placing the board as a closed copper ring that carries bridge return current round the camera cable",
+  "Bulk capacitance on the high rail left charged on soldered leads"
+ ],
+ "length_band": "short",
+ "idea_id": "src-vendor-refdesign-02",
+ "left_open": [
+  "step-up topology and whether a transformer or LC resonance supplies part of the gain",
+  "PWM frequency and filter",
+  "microcontroller",
+  "sensing method",
+  "connector type and position",
+  "mud program timing",
+  "how the glass temperature estimate is calibrated",
+  "board mounting inside the housing and length of the camera cable"
+ ],
+ "arithmetic": [
+  "100 Vpk x 0.5 Apk / 2 = 25 W; at 80 % overall 31 W, or 3.5 A at 9 V, under the 4 A limit",
+  "Reactive current into 5 nF at 40 kHz and 100 V: 126 mA peak",
+  "Ring piezo 28 mm ID, 40 mm OD: 2000/0.068 = 29 kHz, inside 25-40 kHz",
+  "Annulus 80/44 mm: 3506 mm2 per side, 18 mm wide, enough for about 115 parts on two sides",
+  "Ice run 30 s x 31 W = 0.26 Wh from the battery",
+  "ULC1001 at JLCPCB: 2 pieces or none in stock, DRV2911-Q1: 10, so the brief rules the chipset out"
+ ]
+}

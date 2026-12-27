@@ -1,0 +1,69 @@
+{
+ "slug": "usb-port-burst-reservoir",
+ "title": "Reservoir box so a small USB port can run a receipt printer",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-23",
+ "length_band": "short",
+ "summary": "In-line USB box that charges two supercapacitors within a 450 mA budget and boosts them to a regulated 5 V, 2 A one-second burst.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.adafruit.com/product/597",
+   "what": "Opened: small thermal printer needing 5-9 V at 1.5 A or more during printing, 5 V 2 A supply suggested"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61094.pdf",
+   "what": "Opened: integrated supercap charger and boost, 2.0 A typical valley current limit and 600 mA maximum charge; too small for this burst"
+  },
+  {
+   "url": "https://hackaday.com/2026/04/28/2026-green-powered-challenge-supercapacitor-enables-high-power-iot/",
+   "what": "Opened: supercapacitor burst supply, with comments on ageing at sustained full voltage and backfeed"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "power-buck",
+  "usb-fs",
+  "high-current"
+ ],
+ "distinct_because": "The input is a hard current budget that includes the running load and dead-empty capacitors, while the output needs four times that current from a sagging store.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "4.4-5.25 V USB in; 0 to about 5 V on the capacitors; 5 V out",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Total input current limited to 450 mA for charger plus load, controlled from zero capacitor volts",
+  "Boost switch and inductor rated for about 4-5 A input at the lowest capacitor voltage, not for 2 A",
+  "Energy for two consecutive bursts with ESR drop, conversion loss and capacitor ageing included",
+  "Cell balancing or per-cell clamping, with a charge voltage below 2.7 V per cell plus margin",
+  "Output enabled only when charged and disabled within 1 s of input loss",
+  "Reverse blocking from capacitors and output to the USB input, no more than about 10 uF directly on VBUS at plug-in",
+  "Output short-circuit protection that disconnects the capacitors, since a plain boost has a diode path",
+  "Data pair passed through as a short USB pair with low-capacitance protection"
+ ],
+ "traps": [
+  "Integrated supercap charger-boost with a 2 A switch limit, which cannot give 2 A at 5 V",
+  "Resistor or diode charging that exceeds the port limit or never finishes at 4.4 V",
+  "Charger limited to 450 mA with the printer idle current added on top",
+  "Output left alive from the capacitors after unplugging"
+ ],
+ "left_open": [
+  "capacitor value and charge voltage",
+  "charger and power-path arrangement",
+  "whether the port helps during a burst",
+  "balancing method",
+  "lowest usable capacitor voltage",
+  "size and capacitor mounting",
+  "ready threshold"
+ ],
+ "arithmetic": [
+  "Burst 5 V x 2 A x 1 s = 10 J; at 85 % 11.8 J from the capacitors if the port does not help",
+  "Two 10 F in series = 5 F; at 4.8 V 57.6 J; after two bursts 34 J = 3.7 V; from 4.4 V, 48.4 J falls to 24.9 J = 3.2 V",
+  "Boost input at 3.2 V: 10 / 0.85 / 3.2 = 3.7 A average, about 4-5 A peak in the inductor; 100 milliohm total ESR drops a further 0.37 V",
+  "Recharge: 14 J through the charger per burst plus 0.5 W idle / 0.85 over 15 s gives about 1.5 W, against 4.4 V x 0.45 A = 1.98 W",
+  "First charge: 57.6 J / 0.85 / 1.98 W = 34 s with a switching charger; linear at 0.45 A 5 F x 4.8 V / 0.45 = 53 s where the input is high enough",
+  "A device in the middle does not enumerate; the printer does. Drawing 450 mA before that is outside strict USB 2.0 but is what the customer asked for"
+ ]
+}

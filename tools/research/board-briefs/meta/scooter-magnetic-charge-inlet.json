@@ -1,0 +1,69 @@
+{
+ "slug": "scooter-magnetic-charge-inlet",
+ "title": "Magnetic charging inlet for loan-fleet mobility scooters",
+ "domain": "bike-micromob",
+ "summary": "Firmware-free scooter-side switch behind four exposed magnetic contacts that stays dead until a genuine charger puck mates, then passes 8 A at 24 V lead-acid voltages.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/03/21/magnetic-power-cable-makes-mobility-scooter-much-better/",
+   "what": "User with MS unable to plug in his scooter; cable built from three 10 A magnetic connectors and XLR plugs, no electronics"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/XLR_connector",
+   "what": "Three-pin XLR used on powered wheelchairs and scooters, 2 to 10 A at 24 V (marked citation needed)"
+  },
+  {
+   "url": "https://batteryuniversity.com/article/bu-403-charging-lead-acid",
+   "what": "Lead-acid topping voltage up to 2.45 V per cell, i.e. 29.4 V for 12 cells"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "battery-charging",
+  "safety-interlock",
+  "battery-ultra-low-power",
+  "thermal",
+  "harsh-environment"
+ ],
+ "distinct_because": "The contacts must be finger-dead yet still wake chargers that need to see a battery, accept either orientation, and unload before a breakaway, all in microamp analogue logic without firmware.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "18-29.4 V battery and charger",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Block both directions between battery and contacts when idle, including for a reversed charger",
+  "Detect the puck by something a key, wet film or finger cannot imitate",
+  "Offer battery voltage through a current-limited path only after a valid mate, for chargers that need to see a battery",
+  "Debounce the mate, then turn on without a current spike, and turn off quickly on loss of mate, using contacts or sensing that give early warning",
+  "Sense temperature at the contacts, not only at the MOSFETs, with hysteresis or latch",
+  "Keep total standing drain below 30 uA at 29.4 V, including gate dividers and TVS leakage",
+  "Limit or interrupt a battery short across the contacts while the switch is on and clamp the inductive kick",
+  "Pull the inhibit wire low while mated even if charging is refused or stopped"
+ ],
+ "traps": [
+  "Using voltage on the contacts as proof of a charger: the battery holds them up once the switch closes",
+  "A single MOSFET whose body diode leaves the battery live on the contacts",
+  "A sense current on the bare contacts that corrodes them in salt water or that a wet film can trigger",
+  "Temperature sensor beside the FETs, which make far less heat than the contacts"
+ ],
+ "length_band": "short",
+ "idea_id": "bike-micromob-23",
+ "left_open": [
+  "mate detection method and contact assignment",
+  "either-way charging or refusal",
+  "switch topology and gate supply",
+  "latched or self-resetting temperature trip",
+  "connector types to the scooter",
+  "contact part, pitch and layout (the customer builds the puck to match)"
+ ],
+ "arithmetic": [
+  "12 cells x 2.45 V = 29.4 V",
+  "8 A^2 x 2 x 20 mohm = 2.56 W contact heat",
+  "5 mohm switch at 8 A = 0.32 W",
+  "30 uA x 8760 h = 0.26 Ah per year, small against a battery of tens of Ah and its self-discharge",
+  "18-29.4 V at 8 A: up to 235 W passed"
+ ]
+}

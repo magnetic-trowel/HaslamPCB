@@ -1,0 +1,81 @@
+{
+ "slug": "cable-free-comb-reference-radiator",
+ "title": "Battery comb source for the morning chamber check",
+ "domain": "rf-test",
+ "idea_id": "rf-test-13",
+ "length_band": "short",
+ "summary": "Cable-free rechargeable comb source with integrated radiator, 10 or 50 MHz line spacing, for daily EMC chamber verification to 0.5 dB.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://incompliancemag.com/harmonic-comb-generators/",
+   "what": "daily turntable checks, edge-based comb theory, shielded-room caution, drop-off of simple circuits"
+  },
+  {
+   "url": "https://qsl.net/n8dmt/rf-comb-generators-part-3-diy-combs/index.html",
+   "what": "clock, capacitor and diode comb seen to 800 MHz"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/1826/1151/files/TBCG1_Manual.pdf",
+   "what": "radiating 100 MHz comb to 6 GHz in an 80 x 61 x 27 mm case, 175 mA, +/-2.5 dB"
+  },
+  {
+   "url": "https://www.batronix.com/files/Tekbox/Datenblaetter/TBCG3-RN2_Manual.pdf",
+   "what": "switchable 5-100 MHz comb to 3 GHz, 96 or 181 mA, exchangeable monopoles"
+  },
+  {
+   "url": "https://com-power.com/comb_generators.html",
+   "what": "search result: battery comb generators with up to 18 h and automatic low-battery shut-down"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "antenna-pcb",
+  "battery-charging",
+  "emi-source",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board, battery and wiring are the antenna, and success is decibel repeatability of the radiated field rather than edge speed into a connector.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB charge; regulated 3.3 V or 2.5 V driver rail",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Driver rail regulated with low drift and enough headroom at battery cut-off",
+  "Radiating element and board ground designed together, from 30 MHz where it is electrically tiny to 3 GHz",
+  "Edge under roughly 200 ps so lines at 3 GHz survive",
+  "Battery mechanically fixed and its leads defined or RF-decoupled",
+  "Low-voltage cut-off with hysteresis that stops output before regulation is lost",
+  "USB present disables output in hardware and power-up default is off",
+  "No converter spurs between lines, or a linear supply",
+  "Bench test connection that does not load the radiator when unused",
+  "Waveform contains every multiple of 10 or 50 MHz, even ones included, with no deep null in the used range"
+ ],
+ "traps": [
+  "A 50 % square wave has almost no even harmonics, and a very narrow pulse has too little energy at 30 MHz",
+  "Loose battery leads that change the pattern each time",
+  "Regulator dropping out near end of charge, lowering the lines slowly",
+  "A switching converter adding its own lines",
+  "Assuming a small board radiates efficiently at 30 MHz"
+ ],
+ "left_open": [
+  "edge generator",
+  "integrated or fixed-element antenna",
+  "cell capacity and type",
+  "controller or plain logic",
+  "regulator type",
+  "how bench measurement connects"
+ ],
+ "arithmetic": [
+  "3.3 V square at 50 MHz, 60th harmonic: 2*3.3/(60*pi) = 35 mV pk; into 50 ohm with source match about -25 dBm; a 150 ps edge costs 3 dB: -28 dBm",
+  "45 dBuV/m at 3 m needs EIRP about 45-95.2 = -50 dBm: 22 dB in hand for antenna loss at 3 GHz",
+  "30 MHz: a 3.3 V square wave gives 0.5 V rms (35 dBuV/m into about 2 pF, 0.19 mA, 5 cm effective length) but only odd lines; a sawtooth-like wave with every 10 MHz line is 6 dB lower, 29 dBuV/m. So 30 needs about 5 V swing (32.6) or drive on both halves of the radiator (+6): achievable, little margin",
+  "200 MHz: field rises 6 dB/octave, so the same all-harmonic wave gives about 46 dBuV/m at 3.3 V, 49 at 5 V, versus 45 required",
+  "1 % rail change = 0.09 dB",
+  "20 ppm at 3 GHz = 60 kHz, inside a 1 MHz bandwidth; at 1 GHz 20 kHz, inside 120 kHz",
+  "8 h at 150 mA = 1.2 Ah; about 1.5 Ah cell with margin",
+  "Legal limits at 3 m: FCC class B 40 dBuV/m at 30-88 MHz, 43.5 to 216 MHz, 46 to 960 MHz, 54 average above; the 45 dBuV/m minimum is near the limit, a design with margin is above it"
+ ]
+}

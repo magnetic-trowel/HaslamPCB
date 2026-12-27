@@ -1,0 +1,69 @@
+{
+ "slug": "house-clock-eight-bnc-from-10mhz",
+ "title": "House word clock: 10 MHz in, eight BNC outputs",
+ "domain": "audio-digital",
+ "summary": "Half-rack word clock master that locks both audio rate families to an external 10 MHz or an internal TCXO and drives eight independent 75 ohm outputs.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Word_clock",
+   "what": "TTL level, 75 ohm source and termination, inconsistent terminators, chaining adds jitter, parallel distribution better"
+  },
+  {
+   "url": "https://www.cirrus.com/products/cs2000/",
+   "what": "the common audio clock multiplier is marked discontinued"
+  },
+  {
+   "url": "https://www.leobodnar.com/shop/index.php?main_page=product_info&products_id=234",
+   "what": "GPS-locked 10 MHz source: 3.3 V CMOS square wave, 50 ohm, BNC"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "long-cable",
+  "low-noise-analog",
+  "ground-partition",
+  "redundancy",
+  "surge-esd"
+ ],
+ "distinct_because": "Rational synthesis of 44.1 kHz family rates from 10 MHz with in-band spur limits, hitless holdover and eight fault-independent coax drivers; the existing genlock boards are video-timing problems.",
+ "size_class": "L",
+ "est_parts": 130,
+ "est_layers": 4,
+ "voltages": "9-15 V in; 5 V drivers, 3.3 V clock and logic",
+ "max_current_A": 0.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Compute the actual phase-comparison rate for both families and show the loop filter or jitter cleaner removes that spur",
+  "Give each output its own driver and 75 ohm source resistance, rated for a continuous short",
+  "Keep the output-driver supply current away from oscillator, PLL and retiming supplies",
+  "Terminate the reference in 50 ohm, accept 0.5 to 5 Vpp sine or square, and break or tolerate the ground loop from the other room (transformer coupling or equivalent)",
+  "Detect loss of reference and hold the control value before the loop is disturbed, then re-lock at a limited rate",
+  "Generate the clocks in hardware that continues if the MCU resets",
+  "Retime the outputs from the clean master clock with matched paths so skew stays below 5 ns",
+  "Provide reverse-polarity protection and low-noise regulation from the noisy 12 V adapter"
+ ],
+ "traps": [
+  "Using a low-cost fractional clock generator directly and leaving its spurs in the audio band",
+  "Sharing one driver or one series resistor between outputs",
+  "Letting an analogue loop drift to a rail when the reference disappears",
+  "Bonding the reference shield so mains current crosses the clock circuit"
+ ],
+ "length_band": "long",
+ "idea_id": "audio-digital-10",
+ "left_open": [
+  "synthesiser architecture",
+  "oscillator choice",
+  "loop bandwidth and holdover method",
+  "shield bonding scheme",
+  "MCU or logic only"
+ ],
+ "arithmetic": [
+  "gcd(10 MHz, 44.1 kHz) = 100 Hz; gcd(10 MHz, 22.5792 MHz) = 3.2 kHz; gcd(10 MHz, 24.576 MHz) = 16 kHz, so integer comparison is possible above 100 Hz via a master-clock oscillator but still in the audio band for 44.1",
+  "5 V/(75+75) = 33 mA per output, 0.27 A for eight high, about 0.13 A average; shorted output 67 mA, eight shorted 0.53 A high-state",
+  "1 Vpp 10 MHz sine slews 31.4 V/us, so 1 mV shifts the crossing 32 ps",
+  "A TCXO at about -100 dBc/Hz at 10 Hz offset gives about 1 ps RMS close-in, so 20 ps is reachable",
+  "Panel: nine BNCs at 19 mm = 171 mm plus the jack fits 200 mm",
+  "Jitter band ends at 20 kHz, below the 22.05 kHz Nyquist limit of a 44.1 kHz edge stream"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "quad-photocell-low-pass-gate",
+ "domain": "synth-modular",
+ "idea_id": "synth-modular-20",
+ "length_band": "short",
+ "summary": "Four-channel Eurorack low pass gate using discrete LED and photocell chambers with a sensing cell to make the channels track and match.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.radiolocman.com/shem/schematics.html?di=684039",
+   "what": "exponential LED drive with a matched LED, 1 k-1 M for 20 Hz-20 kHz, about 0.2 %/K cell drift, one LED lighting several GL55-series cells, need for a black box against outside light"
+  },
+  {
+   "url": "https://low-pass-gate.readthedocs.io/en/stable/theory.html",
+   "what": "filter, VCA and combined modes, two equal photocell resistances per gate, 1 M to 10 k giving 70 Hz-7 kHz"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "sensor-placement",
+  "mechanical-constraint",
+  "photodiode",
+  "high-impedance"
+ ],
+ "distinct_because": "Accuracy depends on board-level optics: each LED must light its own cells evenly while a hundredth of a lux from anywhere else spoils the closed state.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 2,
+ "voltages": "+/-12 V Eurorack",
+ "max_current_A": 0.08,
+ "named_parts": [
+  "GL5528 photocell or similar"
+ ],
+ "good_design_must": [
+  "Each chamber holds one LED with two audio cells and any sensing cell in equal light, with board features to locate an opaque cover",
+  "No exposed laminate path, via or indicator LED light into a chamber; indicators placed or shielded accordingly",
+  "LED current range of at least 200:1, controlled down to microamps, for five octaves",
+  "Loop stable for cell speeds that change by ten times or more, without ringing or hunting",
+  "Loop lets the LED go fully dark so decay is the cell's own",
+  "Offset and scale trims per gate, reachable with the cover on",
+  "LED light matched to the cells' roughly 540 nm peak",
+  "LED return current kept out of the audio reference"
+ ],
+ "traps": [
+  "Servo compensated only at bright light, so it oscillates or overshoots when dim",
+  "Front panel LEDs on the same laminate glowing into the chambers",
+  "Trimmers that can only be turned with the cover off, when the calibration is meaningless",
+  "Assuming the sensing cell matches the audio cells without a trim"
+ ],
+ "left_open": [
+  "LED type and drive law",
+  "feedback scheme",
+  "chamber geometry and cover fixing",
+  "filter component choice and resonance",
+  "which side of the board carries the chambers",
+  "CV attenuator arrangement"
+ ],
+ "arithmetic": [
+  "100 Hz to 3.2 kHz = 32:1 in resistance; with cell gamma 0.65, 32^(1/0.65) = 207:1 in light",
+  "Cell of 15 k at 10 lux reaches 1 M at 10/(67^(1/0.65)) = 0.016 lux, about 1/32,000 of a 500 lux room; a larger filter capacitor moves 100 Hz to a lower resistance and more light",
+  "GL5528 class dark resistance is only guaranteed to about 1 M, so a 100 Hz point at 1 M leaves no sure margin for the closed state; a few hundred k at 100 Hz is safer",
+  "0.2 %/K x 20 K = 4 %, 0.06 octave, inside the third-octave limit",
+  "GL5528 class: 10-20 k at 10 lux is a 2:1 spread, one octave before trimming; listed in stock at JLCPCB as a through-hole part; customer hand-solders it, and CdS is not RoHS whatever the listing says",
+  "14 HP = 71 mm: four columns at about 17 mm; 12 channel jacks plus one mix",
+  "1 M + 1 M into a 10 k load is -46 dB, consistent with 45 dB closed",
+  "Four LEDs at up to 10 mA plus op-amps is below 80 mA",
+  "A two-pole filter at 100 Hz is at best 40 dB down at 1 kHz, so 45 dB needs the LED driven below the 0 V, 100 Hz point; the offset knob does that",
+  "Per gate: 3 jacks, 3 cells, 2 LEDs, pot, switch, 2-3 trims and about 25 op-amp parts = about 37; four gates plus mix and power = about 150"
+ ],
+ "title": "Four matched low pass gates from loose LEDs and photocells"
+}

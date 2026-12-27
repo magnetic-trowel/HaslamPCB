@@ -1,0 +1,59 @@
+{
+ "slug": "room-air-temperature-wall-puck",
+ "title": "Wall temperature puck that isn't fooled by its own heat",
+ "domain": "src-stackexchange",
+ "idea_id": "src-stackexchange-21",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Low-cost RS-485 room temperature puck whose sensor must be thermally decoupled from its own electronics.",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/647822/ad22103-temperature-sensor-seems-to-be-heating-itself-up",
+   "what": "Opened via API: +3 degrees in 2 h, SOIC-8 sensor read the board, leaded sensor still heated through its wires, about 10 mW shifts it 2 degrees, cut-out and sub-board suggestions"
+  }
+ ],
+ "challenges": [
+  "thermal-isolation",
+  "sensor-placement",
+  "mechanical-constraint",
+  "rs485-can",
+  "odd-outline"
+ ],
+ "distinct_because": "Almost trivial electrically; outline, slots, copper and milliwatts of dissipation are the actual sensor design.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "9-14 V in; 3.3 V",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Sensor on a slotted peninsula or neck with minimal copper crossing, no plane beneath it",
+  "Sensor at the lower inlet side when wall-mounted, heat sources above or far away",
+  "Low total dissipation: sleeping MCU, low idle current transceiver, efficient or very lightly loaded regulator",
+  "Sensor of about 0.1-0.2 C accuracy with low self-heating and duty-cycled",
+  "RS-485 terminals tolerant of a sustained 12 V fault, plus reverse polarity and surge protection on 12 V",
+  "Switchable termination and settable address reachable by the installer"
+ ],
+ "traps": [
+  "Linear regulator burning tens of milliwatts next to the sensor",
+  "Ground pour running up the sensor neck",
+  "Always-on bias resistors as a hidden heater, or a termination resistor that burns when 12 V is wired across the pair (12 V across 120 ohm is 1.2 W)",
+  "Neck so thin or placed so that terminal or screw forces crack it"
+ ],
+ "left_open": [
+  "sensor type",
+  "regulator type",
+  "MCU",
+  "address switch style",
+  "outline and slot shape",
+  "which way up the board mounts, to be marked",
+  "Modbus register map and firmware loading header"
+ ],
+ "arithmetic": [
+  "60 mm board: two faces 0.0057 m2 at about 8 W/m2K = 22 K/W in free air, perhaps 40 K/W in a vented case; 60 mW gives 1.3-2.4 K",
+  "5 mA through a linear drop at 12 V = 60 mW total; 1 mA average = 12 mW, about 0.3-0.5 K at the board before isolation",
+  "Source: 10 mW into a small leaded sensor moves it about 2 degrees (200 K/W)",
+  "120 ohm termination only dissipates while driving: 2 V gives 33 mW; a reply of about 8 ms every 30 s is negligible, but continuous bias is not",
+  "8 pucks x 10 mA over 60 m of 0.22 mm2 pair (about 9.5 ohm loop) = 0.76 V drop, inside 9-14 V"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "ring-core-boom-magnetometer-analog",
+ "title": "Three-axis analog fluxgate electronics for a boom sensor",
+ "domain": "space-highalt",
+ "idea_id": "space-highalt-17",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Processor-free drive, second-harmonic detection and field-nulling electronics for a three-axis ring-core fluxgate on a 3 m boom.",
+ "sources": [
+  {
+   "url": "https://gi.copernicus.org/articles/2/213/2013/gi-2-213-2013.pdf",
+   "what": "Opened: ring-core instrument with 65 000 nT range, under 10 pT/rtHz at 1 Hz, magnetic feedback, second-harmonic detection chain, and table of flight instruments at 0.06-6.9 W; feedback with temperature compensation"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv425.pdf",
+   "what": "Opened: integrated fluxgate at 1.5 nT/rtHz and 5 nT/C typical, not good enough here"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fluxgate_magnetometer",
+   "what": "Opened: magnetometer types and fluxgate background"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "inductive-load",
+  "long-cable",
+  "ground-partition",
+  "harsh-environment"
+ ],
+ "distinct_because": "A purely analog lock-in at the second harmonic must resolve microvolts beside amp-level core pulses whose own even harmonics are indistinguishable from field.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "22-34 V in; about +/-12 to 15 V analog, low-voltage core drive and logic",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Drive and detection reference derived from one oscillator with an exact 50 % duty drive",
+  "AC-coupled or balanced core drive so no DC or even harmonics flow in the winding",
+  "Tuned or band-limited sense input at twice the drive frequency ahead of a synchronous detector",
+  "Integrating loop nulling the field through a true current source set by stable resistors, not a voltage across the coil",
+  "Supply converter frequency synchronised or chosen away from drive harmonics, with filtering",
+  "Rails with headroom for +/-10 V outputs and total input power under 2.5 W",
+  "Drive pulse energy supplied locally with its return separated from the signal and recorder returns",
+  "Output stages stable into 5 m of cable, reverse-polarity protected input",
+  "Per-unit trimming for sensor spread (sense tuning, phase, offset or scale as the detector needs), all reachable from one side"
+ ],
+ "traps": [
+  "Feeding the null coil from a voltage so copper resistance sets the scale",
+  "Drive duty-cycle error or half-bridge mismatch creating a false offset",
+  "Free-running converter beating with the detector",
+  "Pulse current sharing the sense-coil return in the boom connector"
+ ],
+ "left_open": [
+  "exact drive frequency",
+  "resonant or bridge core drive",
+  "detector circuit",
+  "rail generation",
+  "connector and pinout",
+  "order of filtering",
+  "board size"
+ ],
+ "arithmetic": [
+  "65 uT / 10 V = 6.5 nT per mV, so 0.1 nT = 15.4 uV",
+  "0.5 nT/C x 90 C = 45 nT over range; 0.2 % of 65 uT = 130 nT",
+  "65 uT / 10 uT per mA = 6.5 mA per axis, 0.26 V in 40 ohm",
+  "Copper 0.39 %/C x 90 C = 35 %",
+  "1.5 A half-sine, 6 us, twice per 80 us: rms^2 = 1.125 x 0.15 = 0.17 A^2, x 2 ohm = 0.34 W; peak inductive voltage 10 uH x 1.5 A x pi / 6 us = 7.9 V",
+  "Power: drive 0.34 W + amplifiers 20 mA on +/-12 V 0.48 W + feedback 3 x 6.5 mA x 12 V 0.23 W = 1.05 W, 1.24 W at 85 % conversion",
+  "0.05 nT x 5 uV/nT = 0.25 uV/rtHz at the sense coil, against nV/rtHz amplifiers and 0.4 nV/rtHz from 10 ohm; 7.7 uV/rtHz at the output",
+  "1 mH resonates at 25 kHz with about 41 nF, so the pF of 3 m of boom cable barely detunes it",
+  "Worst corner 2 A, 6 us, 15 kHz: rms^2 = 2 x 0.18 = 0.36 A^2, 0.72 W in 2 ohm, total about 1.7 W, inside 2.5 W",
+  "Energy left in the saturated winding, 0.5 x 10 uH x 1.5^2 = 11 uJ, 25000 times a second = 0.28 W if the drive burns it instead of recovering it: total about 1.6 W, or about 2.2 W with the worst drive corner too, still inside 2.5 W",
+  "0.2 % over 90 C = 22 ppm/C"
+ ]
+}

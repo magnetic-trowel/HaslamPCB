@@ -1,0 +1,69 @@
+{
+ "slug": "hoisted-orb-two-wire-rgbw-disc",
+ "title": "Round light board for a hanging orb fed by its two suspension wires",
+ "domain": "music-stage-art",
+ "idea_id": "music-stage-art-18",
+ "length_band": "terse",
+ "summary": "85 mm disc inside a hoisted sphere that takes 48 V power and colour data over two resistive stainless suspension wires and drives 15 W peak of RGBW LEDs.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
+   "what": "18/8 austenitic stainless steel 69e-8 ohm m, used for the wire resistance"
+  },
+  {
+   "url": "https://hackaday.com/2023/09/16/kinetic-sculpture-intermittently-lights-up-the-night/",
+   "what": "Kinetic sculpture whose LEDs light intermittently through home-made slip rings"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "long-cable",
+  "led-high-power",
+  "odd-outline",
+  "thermal",
+  "mixed-signal"
+ ],
+ "distinct_because": "A constant-power load fed through a source resistance that varies from near zero to 18 ohm, with data on the same intermittent wires.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "about 37-50 V at the board, either polarity; LED strings and 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Accept either polarity for both power and data",
+  "Limit input current or fold back power when the input falls toward half the feed voltage, and restart cleanly from a collapsed line",
+  "Hold up LED power through a 5 ms break, with bounded recharge current through the contacts",
+  "Couple data out ahead of the bulk storage so the capacitor does not short the signal",
+  "Keep LED ripple and dimming edges out of the data band by filtering or by constant converter input current",
+  "Measure board temperature and reduce brightness gradually",
+  "Spread LEDs and converter heat over the disc, and use wire clamps whose mounting carries the 300 g load without stressing solder joints alone"
+ ],
+ "traps": [
+  "Large input capacitor directly on the line swallows the data and arcs the rolling contacts",
+  "Constant-power latch-up at the low-voltage operating point",
+  "Sizing cooling for 15 W continuous, or ignoring that a sealed sphere cannot shed it",
+  "LED current pulses read as data edges"
+ ],
+ "left_open": [
+  "modulation method",
+  "LED count and string arrangement",
+  "converter topology",
+  "MCU",
+  "dimming resolution",
+  "behaviour when data is lost for long",
+  "board thickness and depth",
+  "room temperature assumed for the thermal limit"
+ ],
+ "arithmetic": [
+  "1 mm wire: 6.9e-7 / 7.85e-7 m2 = 0.88 ohm/m; 20 m loop = 17.6 ohm (contacts bring it to about 18)",
+  "Maximum deliverable at 48 V: 48^2/(4 x 17.6) = 32.7 W",
+  "15 W LED at about 86 % plus logic = 17.5 W in: 40.4 V, 0.43 A at the board, 3.3 W lost in wire; at 45.6 V feed about 37 V",
+  "Hold-up 17.5 W x 5 ms = 88 mJ; 40 V falling to 20 V needs about 146 uF effective",
+  "Sphere area 0.0314 m2: at 10 W/m2K, 5 W gives about 16 K shell rise, 15 W would give nearly 50 K plus internal rise, so 15 W is peak only",
+  "13 W for 10 s into about 18 J/K of bare board adds about 7 K",
+  "4 colours x 12 bits x 40/s = 1.9 kb/s payload, about 5 kb/s with framing and check"
+ ],
+ "notes": "The idea assumed 15 W continuous; changed to 5 W average on thermal grounds. Transmitter at the winch is out of scope."
+}

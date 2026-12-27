@@ -1,0 +1,65 @@
+{
+ "slug": "pi-zoom-lens-triple-stepper-strip",
+ "title": "Lens motor driver for a Raspberry Pi wildlife camera",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-24",
+ "length_band": "terse",
+ "summary": "25 mm wide I2C board that drives three miniature 5 V lens steppers and a latching infrared-cut filter directly behind an image sensor.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://wiki.kurokesu.com/books/scf4/export/html",
+   "what": "Opened: commercial controller for the same lenses: three steppers up to 200 mA at 5 V, one bridge for the day/night filter up to 300 mA, homing against mechanical stops, 180 mA at 5 V moving an 18x lens"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc",
+   "what": "Opened: official GPIO page: 3.3 V logic, not 5 V tolerant, I2C and 5 V on the header"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "emi-sensitive",
+  "mechanical-constraint",
+  "thermal",
+  "inductive-load"
+ ],
+ "distinct_because": "Seven small bridges sit millimetres behind an image sensor, and the filter coil must be time-limited independently of the host.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "5 V in; 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Raspberry Pi (host)"
+ ],
+ "good_design_must": [
+  "Seven H-bridges (two per stepper, one for the filter) in small packages rated for 5 V and at least 300 mA on the filter channel",
+  "Filter pulse ended by a timer that does not depend on I2C traffic or the Pi",
+  "Motors de-energised after a move and when the host goes quiet",
+  "I2C at 3.3 V levels with no path that pulls the lines to 5 V",
+  "Local bulk capacitance so motor steps do not modulate the 5 V lead",
+  "Outputs off during power-up and reset, and idle draw below 10 mA from 5 V",
+  "Lens and Pi connectors usable on a 25 mm wide board, heat sources away from the sensor side"
+ ],
+ "traps": [
+  "Leaving holding current on, which warms the sensor",
+  "I2C expander driving the filter bridge directly, so a hung bus leaves the coil on",
+  "Choosing chopper drivers whose minimum supply is above 5 V or whose switching stripes the image",
+  "Pull-ups to 5 V on the Pi bus"
+ ],
+ "left_open": [
+  "small MCU, or expander with hardware timers",
+  "whether to microstep",
+  "lens connector type and pin order",
+  "mounting",
+  "host timeout length",
+  "whether starting a move is blocked during a filter pulse"
+ ],
+ "arithmetic": [
+  "5 V / 50 ohm = 100 mA per winding; one stepper with both windings on is 200 mA, 1 W, mostly in the motor",
+  "All three at once would be 600 mA, 3 W: excluded by one at a time",
+  "Filter 0.3 A x 5 V x 0.1 s = 0.15 J per change",
+  "Worst overlap: 200 + 300 = 500 mA on the 5 V lead; 20 cm of 26 AWG out and back about 55 mohm, 27 mV drop",
+  "Idle 50 mW is 10 mA at 5 V"
+ ]
+}

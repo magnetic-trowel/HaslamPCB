@@ -1,0 +1,66 @@
+{
+ "slug": "freezer-alarm-supercap-sounder",
+ "title": "Round freezer alarm that outlasts its own plug",
+ "domain": "src-vendor-refdesign",
+ "idea_id": "src-vendor-refdesign-20",
+ "length_band": "terse",
+ "audience": "lab",
+ "summary": "49 mm round freezer alarm with speech, priority lights and an independent supercapacitor-powered backup sounder.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUF38",
+   "what": "Opened: 0.6 A peak into 4 ohm at 3.3 V; 73.3 dBA primary; backup 66.3 dBA for 3 min 52 s or 68.8 dBA for 2 min 50 s from 2.7 V, 5 F"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-010264",
+   "what": "Opened: round alarm board and backup claim"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "redundancy",
+  "power-boost",
+  "odd-outline",
+  "double-sided",
+  "safety-interlock"
+ ],
+ "distinct_because": "Loss of power is itself the main alarm event, and the backup path must share nothing with the parts it backs up.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "5 V USB-C; 3.3 V logic; supercapacitor up to about 2.7 V boosted to 3 V class",
+ "max_current_A": 1.0,
+ "named_parts": [],
+ "good_design_must": [
+  "Backup sounder triggered in hardware by supply loss and by watchdog timeout, with its own drive",
+  "Usable supercapacitor energy above 3 minutes after ageing, with converter minimum input and ESR counted",
+  "Reverse blocking so the store never feeds the amplifier or USB input",
+  "Charge current limited, full in under 10 minutes, cell kept below its rated voltage",
+  "Speaker current peaks decoupled from the logic rail",
+  "Speaker check by current sensing during sound plus inaudible low-level test",
+  "Contact input protected and filtered for a 10 m cable, open treated as alarm",
+  "Round outline with tall capacitor clear of the magnet; USB-C sink resistors"
+ ],
+ "traps": [
+  "Counting all of CV^2/2 as usable: 5 F at louder drive gave under 3 minutes in the vendor test",
+  "Logic held up from the same store, draining the backup",
+  "Watchdog that the hung processor can still mask",
+  "Silence button able to disable the backup for good"
+ ],
+ "left_open": [
+  "processor",
+  "audio storage and how messages are loaded",
+  "amplifier class",
+  "supercapacitor size and backup converter",
+  "whether the button silences the backup, and for how long",
+  "light colours"
+ ],
+ "arithmetic": [
+  "Vendor cell 5 F from 2.5 to 0.9 V: 0.5 x 5 x (6.25 - 0.81) = 13.6 J; x 0.8 = 10.9 J",
+  "Sounder about 3 V x 15 mA = 45 mW gives 242 s; at 20 mA 181 s, consistent with the measured 170-232 s",
+  "Aged 30 %: 9.5 J usable before loss, 7.6 J after, 169 s at 45 mW, so 5 F is marginal and roughly 7-10 F (or lower-power sounder) is needed",
+  "10 F to 2.5 V in 600 s = 42 mA",
+  "0.7 A peak into 4 ohm = 2.8 V, 1 W RMS sine; 5 V adapter ample",
+  "A 10 F 2.7 V cell is typically 10 x 30 mm (12.5 mm at most), so it lies flat within 15 mm on the face away from the magnet; 30 mm does not fit beside a 25 mm magnet on a 49 mm disc"
+ ]
+}

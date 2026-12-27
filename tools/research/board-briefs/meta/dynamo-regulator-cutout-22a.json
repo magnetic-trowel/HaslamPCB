@@ -1,0 +1,77 @@
+{
+ "slug": "dynamo-regulator-cutout-22a",
+ "title": "Solid-state insides for a Lucas dynamo control box",
+ "domain": "automotive",
+ "idea_id": "automotive-05",
+ "length_band": "terse",
+ "summary": "Drop-in electronic regulator, current limiter and reverse-current cut-out for a 12 V 22 A Lucas C40 dynamo, hidden in the original control box.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.gomog.com/allmorgan/Lucas%20Generator%20&%20Control%20Box%20Tests.pdf",
+   "what": "Lucas test sheets: C40/1 rated 12 V 22 A +/-1 A, field current about 2 A, B/D/F/E terminals"
+  },
+  {
+   "url": "https://dynamoregulatorconversions.com/faqs.php",
+   "what": "reproduction RB106 failures: cut-out contacts stick, dynamo tries to motor, wiring melts; demand for electronics hidden under the original lid"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "load-dump amplitude and duration for a disconnected battery"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf",
+   "what": "ideal-diode control with about 20 mV regulated drop and fast reverse turn-off"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "inductive-load",
+  "automotive-transient",
+  "thermal",
+  "harsh-environment",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board is both the one-way switch and the field controller of a self-exciting DC generator, so the supply it regulates does not exist until its own field path lets it build.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "12 V battery (14.2 V charging, transients above); dynamo terminal 0 V to runaway",
+ "max_current_A": 22,
+ "named_parts": [
+  "Lucas C40 dynamo (existing machine)"
+ ],
+ "good_design_must": [
+  "Low-resistance MOSFET cut-out able to carry 22 A continuously at 85 C ambient, with its body diode oriented to block battery-to-dynamo current when off",
+  "Field path conducts by default, or is enhanced from the battery, so build-up from about 1 V residual works",
+  "Freewheel path for the field inductance and a high-side field switch, since the far field end is earthed",
+  "Output current sensing with a limit loop that overrides the voltage loop",
+  "Loss of battery: field removed and output clamped, with semiconductor ratings above the clamp level",
+  "Survives battery voltage applied to F or D while polarising",
+  "Standby draw from the permanently connected battery well under 1 mA",
+  "Copper and wire pads sized for 22 A plus 2 A of field"
+ ],
+ "traps": [
+  "Powering the controller only from the dynamo output so it can never start",
+  "Cut-out MOSFET body diode the wrong way round, or oscillation of the cut-out near zero current at idle",
+  "Assuming a generic load-dump TVS absorbs a sustained full-field runaway",
+  "Counting on the lid volume to shed several watts"
+ ],
+ "left_open": [
+  "build-up when the controller has no supply of its own",
+  "ignition warning lamp behaviour",
+  "chopping frequency or hysteretic control",
+  "current sense method",
+  "fusing",
+  "standby current number",
+  "positive-earth variant is not requested"
+ ],
+ "arithmetic": [
+  "Field: 14.2 V / 6.5 ohm = 2.2 A maximum",
+  "Schottky 0.5 V x 22 A = 11 W; 3 mohm FET 22^2 x 0.003 = 1.45 W at 25 C, about 2.2 W with the FET hot, so a lower-resistance part or a pair is worth having",
+  "Two months = 1460 h; 1 mA would use 1.5 Ah, small against a 40 Ah battery",
+  "Output power 14.2 V x 22 A = 312 W",
+  "A 3 mohm switch drops only 3 mV at 1 A reverse, so cut-out offset must be small to release at 1-2 A"
+ ],
+ "notes": "Field resistance of about 6.5 ohm came from a search summary and agrees with the opened Lucas sheet (about 2 A of field at 12-13 V). Envelope 70 x 50 x 20 mm is the customer's figure, not taken from a published drawing of the control box."
+}

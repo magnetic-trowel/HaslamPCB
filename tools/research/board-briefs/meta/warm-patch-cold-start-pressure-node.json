@@ -1,0 +1,72 @@
+{
+ "slug": "warm-patch-cold-start-pressure-node",
+ "title": "Pressure sensor node that warms its own processor at -55 °C",
+ "domain": "src-stackexchange",
+ "idea_id": "src-stackexchange-09",
+ "length_band": "short",
+ "summary": "30 x 30 mm pressure-bridge node that warms its processor from -55 C to -35 C within 30 s on a 0.5 W supply before starting it.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/462929/warming-pcb-in-cold-environment-using-smd-components-only",
+   "what": "From the idea notes (page refused direct access here): -55 C, 30 x 30 x 5 mm, 0.5 W supply, 0.3 W sensor, 30 s, four layers"
+  },
+  {
+   "url": "https://www.electronics-lab.com/forums/posts/1925137/",
+   "what": "Search result only: resistor heating of a small sensor, and the board's ground plane acting as the heat sink"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
+   "what": "STM32G431: about 27 mA at 170 MHz, 7 x 7 mm QFN, -40 C minimum"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "thermal-isolation",
+  "harsh-environment",
+  "microvolt",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 15 J energy budget forces a thermally isolated patch around one chip that must still be grounded, powered and mechanically sound.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "STM32G431 (7 mm QFN)"
+ ],
+ "good_design_must": [
+  "Isolate a small patch (about 10-12 mm square) with slots and narrow copper so its conductance to the rest is roughly 15 mW/K or less",
+  "Keep heater, processor, clock and temperature sensor together on the patch",
+  "Hold the processor off through a hardware temperature decision using parts rated to -55 C",
+  "Keep total input current under 100 mA in every state, including inrush and heater plus load overlap",
+  "Include a 40 s time-out and an independent upper temperature limit",
+  "Reduce heater power when the electronics start, to about 0.2 W or less",
+  "Place the bridge input and its connections away from thermal gradients, symmetrically",
+  "Leave mechanical support across the slots and keep ceramic capacitors away from the bridges"
+ ],
+ "traps": [
+  "Unbroken inner planes under the processor, which sink the heat into the bracket",
+  "Using a -40 C comparator, reset chip or regulator to run the warm-up",
+  "Heating the board edge or the regulator instead of the chip",
+  "Running heater and full load together and tripping the supply"
+ ],
+ "left_open": [
+  "heater element",
+  "control method",
+  "converter or linear regulator",
+  "where the bridge converter sits",
+  "number and shape of the connections to the patch"
+ ],
+ "arithmetic": [
+  "5 V x 100 mA x 30 s = 15 J; whole board 1.44 cm3 x 1.85 g/cm3 x 1 J/gK = 2.7 J/K plus parts, about 3 J/K, so about 5 K",
+  "Patch 11 x 11 x 0.8 mm: 0.16 J/K laminate + 0.03 copper + 0.06 package + 0.03 parts = about 0.28 J/K; 20 K needs 5.6 J",
+  "At 20 mW/K loss and an average 12 K rise over 30 s: 7 J; total about 13 J against 12.8 J at a practical 4.75 V x 90 mA, so 20 mW/K just fails; at 15 mW/K, 0.43 W gives 28.5 K x (1 - exp(-30/18.7)) = 23 K, which works",
+  "Achievable: still air and radiation about 5 mW/K, 15 thin 5 mm traces about 4 mW/K, laminate bridges under 1 mW/K",
+  "Running: MCU 27 mA x 3.3 V = 0.09 W plus up to 0.2 W heater = 0.29 W / 20 mW/K = 14 K, about -41 C: slightly better isolation (15 mW/K gives 19 K, -36 C) is needed to stay above -40 C",
+  "Hot day: 0.09 W / 15 mW/K = 6 K, processor at 46 C; stuck heater 0.5 W gives 33 K, 73 C, inside 85 C but with little margin once load is added",
+  "Bridge at 3.3 V: 6.6 mV full scale, 0.1 % = 6.6 uV; bridge draws 9.4 mA"
+ ],
+ "notes": "Idea's generic sensor made concrete as a pressure bridge so interfaces and accuracy could be stated. Target rise kept to 20 K because of the energy budget."
+}

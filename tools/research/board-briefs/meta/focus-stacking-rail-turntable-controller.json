@@ -1,0 +1,65 @@
+{
+ "slug": "focus-stacking-rail-turntable-controller",
+ "title": "Controller for a macro focus rail and specimen turntable",
+ "domain": "easy-motor-steppers",
+ "summary": "Standalone USB-C powered controller for a stepper macro rail and turntable with isolated camera focus and shutter outputs.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/193829-diy-focus-stacker",
+   "what": "depth of field down to micrometres, powered rail with controller that also triggers the camera"
+  },
+  {
+   "url": "https://voltaicsystems.com/always-on/",
+   "what": "most battery packs shut off when little or no current is drawn"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "isolation-signal",
+  "display-interface",
+  "power-boost"
+ ],
+ "distinct_because": "The load must stay large enough to keep a power bank awake while the motors hold micrometre positions in stillness and darkness.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V USB-C in; motor rail of the designer's choice; 3.3 V logic",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "USB-C",
+  "2.5 mm camera jack"
+ ],
+ "good_design_must": [
+  "USB-C sink resistors on both CC pins and input current kept under 1.5 A, including start-up of any boost stage",
+  "Keep-awake load that is controlled and low in average power, in addition to the motor hold current",
+  "Microstepping drivers with a steady, unswitched-off hold current during exposure",
+  "Two isolated contact outputs sharing only the camera common, with no copper link to board ground",
+  "Contact polarity handled or stated, with ESD protection on the jack",
+  "Motor leads and end switches protected against ESD and pick-up",
+  "Display and all indicators blankable, stop button able to act during moves and exposures"
+ ],
+ "traps": [
+  "Cutting motor current between shots lets the rotor fall to a detent position",
+  "Relying on hold current alone, which may sit below the bank threshold",
+  "Camera common tied to USB ground through the jack shell",
+  "Boost inrush tripping the power bank"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-motor-steppers-12",
+ "left_open": [
+  "whether to boost the motor supply and to what voltage",
+  "driver and microcontroller",
+  "keep-awake method",
+  "optocoupler, solid-state relay or reed relay",
+  "display and connector types"
+ ],
+ "arithmetic": [
+  "Microstepped winding loss 0.5^2 x 7 = 1.75 W per motor, both at full current 3.5 W; under 5 W with losses against 7.5 W available (1.5 A is a real Type-C advertised level; 2 A is not)",
+  "Hold at 30 %: 0.15^2 x 7 x 2 = 0.32 W, about 60-100 mA at 5 V with losses, near typical cut-off levels",
+  "0.5 A x 7 ohm = 3.5 V, so slow motion is possible from 5 V and a boost is optional",
+  "1 mm / 200 = 5 um per full step; 2 um needs microstepping, 1/16 gives 0.31 um",
+  "50 pictures x 36 angles = 1800; at 6 s each 3 h; about 2 W average = 6 Wh against 37 Wh in a 10 Ah bank",
+  "The half-minute cut-off is typical behaviour and varies by bank; the source gives no threshold"
+ ]
+}

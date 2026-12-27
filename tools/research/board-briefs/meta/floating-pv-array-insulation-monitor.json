@@ -1,0 +1,69 @@
+{
+ "slug": "floating-pv-array-insulation-monitor",
+ "title": "Earth-leakage watchdog for a floating 1000 V solar array",
+ "domain": "solar-power",
+ "summary": "Periodic measurement of resistance from each pole of an unearthed 200-1000 V PV array to earth, with fail-safe relay and RS-485.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-010232",
+   "what": "switched resistive bridge method covering symmetrical and asymmetrical faults"
+  },
+  {
+   "url": "https://www.ti.com/lit/ug/tiduez8d/tiduez8d.pdf",
+   "what": "5 % accuracy from 20 kohm to 1 Mohm, accuracy falling above that; settling set by branch resistance and insulation capacitance; adaptation to 1000 V"
+  },
+  {
+   "url": "https://www.proboat.com/2022/07/solar-charge-controller-failures/",
+   "what": "pinched array wire made a metal frame live and went unnoticed for days"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "high-impedance",
+  "creepage",
+  "isolation-signal",
+  "safety-interlock",
+  "surge-esd"
+ ],
+ "distinct_because": "It measures two unknown leakage resistances through microfarads of stray capacitance on a 1000 V floating source, and every failure of the monitor has to look like a fault.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "200-1000 V DC sensed; 19-29 V in; 5 V and 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "At least two bridge states, solved for both pole resistances, so symmetrical faults are found",
+  "Both pole voltages sampled together so array drift does not appear as leakage",
+  "Settling judged from the signal or allowed for up to 2 µF, not a fixed short delay",
+  "High-voltage resistor strings rated in total for more than 1000 V and for pulse and steady power, with single-fault behaviour considered",
+  "Creepage and clearance chosen for 1000 V, pollution degree 2, reinforced to the 24 V and RS-485 side, with slots where useful",
+  "Relay energised only when healthy, with watchdog behaviour",
+  "Earth-connection check, for example a second earth lead or a test load",
+  "Low array voltage reported as an invalid measurement"
+ ],
+ "traps": [
+  "One unbalanced comparison of pole voltages",
+  "Single resistor taking the full 1000 V",
+  "Isolator package with too little creepage for 1000 V reinforced",
+  "Open earth lead reads as infinite insulation"
+ ],
+ "length_band": "short",
+ "left_open": [
+  "bridge topology and switching device",
+  "isolated amplifier or controller on the high-voltage side",
+  "MCU",
+  "how the trip level is set",
+  "earth-break detection method",
+  "surge protection rating on array and RS-485 terminals",
+  "relay state while the reading is invalid at night"
+ ],
+ "arithmetic": [
+  "1000 V / 3 mA = 333 kohm minimum path to earth, 3 W while switched in",
+  "Settling, 2 µF with 333 kohm: 0.67 s time constant; with 1 Mohm: 2 s, five time constants 10 s, two or three states about 30 s, inside five minutes",
+  "Symmetric 30 kohm faults with a 333 kohm test branch: branch-side pole moves from 500 V to about 478 V, so 10 % needs about 2 V resolution on 500 V, 0.4 %",
+  "30 kohm at 1000 V passes up to 33 mA; matches the common Vmax/30 mA style limit"
+ ],
+ "idea_id": "solar-power-07"
+}

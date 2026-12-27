@@ -1,0 +1,64 @@
+{
+ "slug": "bed-heater-yields-to-motors-24v",
+ "title": "Bed heater that backs off when the motors need the power",
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-23",
+ "length_band": "short",
+ "summary": "24 V power-sharing board that smoothly throttles an 80 W bed heater so a 5 A brick never exceeds 4.8 A while motors run.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.meanwell.com/Upload/PDF/GST120A/GST120A-SPEC.PDF",
+   "what": "typical 24 V 5 A desktop brick: overload trips at 105-160% of rated power, hiccup mode"
+  },
+  {
+   "url": "https://reprap.org/wiki/Choosing_a_Power_Supply_for_your_RepRap",
+   "what": "small-machine power budget where the bed heater dominates the motors"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "power-buck",
+  "thermal",
+  "emi-source",
+  "industrial-24v"
+ ],
+ "distinct_because": "The regulated quantity is the input current of the whole system, and the controlled load must draw smooth current because on/off switching leaves the instantaneous overload in place.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "24 V in and through; 0-24 V to heater; low-voltage control rail",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Heater driven through a filtered step-down stage (or equivalent) so its input current is continuous, not chopped at the brick",
+  "Total current sensed ahead of both branches, including the heater stage input",
+  "Loop responds within 1 ms to a motor step and is stable with the machine input capacitance and brick",
+  "Stage able to pass full supply voltage or nearly so, so the bed gets close to 80 W when motors idle",
+  "Heater off when request wire is open; the 24 V to the machine is never switched by the heater control",
+  "Input capacitors rated for the converter ripple current, and ripple at the machine terminals below 100 mV",
+  "Pass-through path carries 4.8 A with small drop and temperature rise"
+ ],
+ "traps": [
+  "Plain PWM switch with the correct average: peaks still reach 6.3 A",
+  "Linear pass transistor: 20 W at half voltage",
+  "Sensing heater output current instead of draw from the brick",
+  "Sensing only the motor branch and missing converter losses"
+ ],
+ "left_open": [
+  "switching frequency and controller",
+  "analogue loop or small controller",
+  "current sense position and method",
+  "board size",
+  "fusing",
+  "behaviour when motors alone exceed the limit",
+  "behaviour if the current sensing fails"
+ ],
+ "arithmetic": [
+  "80 W / 24 V = 3.33 A, 7.2 ohm; 3.33 + 3 = 6.33 A against 5 A",
+  "Brick overload starts at 105%: 5.25 A; the 4.8 A cap leaves 9%",
+  "4.8 - 3 = 1.8 A x 24 V = 43 W to the bed, before about 2 W loss; bed then at about 17.6 V, 2.4 A",
+  "Linear pass worst case: 24^2/(4 x 7.2) = 20 W at half voltage",
+  "The 1 ms response and 3 A motor peak are engineering estimates"
+ ]
+}

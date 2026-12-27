@@ -1,0 +1,70 @@
+{
+ "slug": "hot-wire-anemometer-bridge",
+ "title": "Constant-temperature hot-wire anemometer channel",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-04",
+ "length_band": "terse",
+ "audience": "education",
+ "summary": "All-analog constant-temperature bridge servo for a 5 um tungsten probe on 5 m of coax with 30 kHz bandwidth and probe protection.",
+ "sources": [
+  {
+   "url": "https://wiki.ucar.edu/download/attachments/543326400/0408_Document_CTA_practical_guide__9040U6151.pdf?api=v2",
+   "what": "Opened: 5 um x 1.2 mm wires, overheat 0.8 giving about 220 °C rise, bridge types, 5 m total cable, small units 10 kHz with 1-2 mV noise, research units 100-250 kHz, square-wave test"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Anemometer",
+   "what": "Opened: hot-wire operating modes"
+  },
+  {
+   "url": "https://czasopisma.pan.pl//Content/131894/PDF/7_MINING_48_1_2003_Ligeza_CONSTANT.pdf",
+   "what": "Search result: cable resistance affects the overheat ratio"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "long-cable",
+  "safety-interlock",
+  "ground-partition"
+ ],
+ "distinct_because": "A power servo loop closed through a few-ohm fragile wire and 5 m of cable, where instability destroys the sensor.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "12 V in; internal analog rails",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Loop stability shown by simulation including about 1.25 uH and 500 pF of cable and the wire's thermal lag",
+  "Hardware current limit at or below 150 mA that acts whatever the loop does",
+  "Power-up, brown-out, open probe and reconnection all latch to standby, needing a deliberate return to run",
+  "Low-drift, low-noise bridge resistors rated for their dissipation, and sense connections that exclude copper and contact drops",
+  "Startup offset so the bridge reliably leaves its zero-current balance state",
+  "Adjustment range covering 3 to 4.5 ohm cold at 1.8 overheat, with drift of the control scaled down at the probe",
+  "Output buffer that drives 2 m coax and tolerates the mains-earthed digitiser",
+  "Quiet rails from the 12 V adapter, with headroom above the peak bridge voltage"
+ ],
+ "traps": [
+  "Bridge that balances at zero current and never starts",
+  "Open probe rails the servo, which burns the wire on reconnection",
+  "Potentiometer wiper resistance directly in the probe arm",
+  "Switching noise on the bridge supply appearing as turbulence"
+ ],
+ "left_open": [
+  "bridge ratio",
+  "negative rail generation",
+  "method of measuring cold resistance to set the operating point",
+  "cable compensation adjustment",
+  "output filter",
+  "board size"
+ ],
+ "arithmetic": [
+  "R = 5.5e-8 x 1.2e-3 / 1.96e-11 = 3.4 ohm; hot 6.1 ohm",
+  "Overheat 0.8 / 0.0036 per K = 220 K",
+  "King-type estimate at 20 m/s: Re 3.8, Nu 1.26, 34 mW, 75 mA; 50 m/s: 49 mW, 89 mA; still air about 10 mW, 40 mA; end losses add some",
+  "With 20 ohm in series the bridge top is about 2.7 V at 100 mA, comfortable from 12 V",
+  "5 m coax about 1.25 uH, 0.24 ohm at 30 kHz",
+  "50 milliohm of 3.4 ohm = 1.5 % of resistance = 4 K of 220 K = about 2 % of heat, roughly 4 % or more in velocity",
+  "1:1 bridge at 100 mA per arm = 0.2 A, inside the 1 A adapter",
+  "Noise at unity gain: bridge sensitivity falls above the wire's roughly 300 Hz corner, so 2-3 nV/rtHz at the amplifier input becomes a few uV/rtHz at 30 kHz, about 0.2-0.3 mV rms integrated; 1 mV is feasible but needs a low-noise front end"
+ ]
+}

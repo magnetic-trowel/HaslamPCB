@@ -1,0 +1,22 @@
+{
+ "slug": "biogas-zone-rs485-power-isolator",
+ "sound": 4,
+ "clear": 4,
+ "open": 4,
+ "interest": 4,
+ "difficulty": 5,
+ "rank": 7,
+ "blocking_questions": [],
+ "fixed": [
+  "sensor current 60 to 50 mA: clamp window between minimum rail and 12.6 V was only about 1.15 V, too little over temperature",
+  "deleted the clamp bullet, which gave away the limiting scheme",
+  "meta arithmetic redone",
+  "read close to a specification: fixed voltage and current limits per pair, edge distortion, terminal voltage and input power figures replaced by what the sensors are certified to accept (15 V, 300 mA, 1.2 W together); the designer now shares the allowance",
+  "bus amplitude with both ends terminated was only just above 500 mV: figure dropped, far-end terminator optional, wider budget gives about 1.2 V with one termination",
+  "meta budget redone, clamp window about 3.8 V"
+ ],
+ "left": [
+  "sensor certification figures are plausible, not taken from one sensor's certificate"
+ ],
+ "keep": true
+}

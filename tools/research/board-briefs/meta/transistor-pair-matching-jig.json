@@ -1,0 +1,75 @@
+{
+ "slug": "transistor-pair-matching-jig",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-07",
+ "length_band": "short",
+ "summary": "Battery jig that shows the base-emitter voltage difference of two small transistors at 100 uA on a multimeter, with a green light inside 0.5 mV.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Silicon_bandgap_temperature_sensor",
+   "what": "base-emitter voltage as a function of temperature and current; difference equation"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor",
+   "what": "about 60 mV per decade of current, 26 mV thermal voltage"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snoa626b/snoa626b.pdf",
+   "what": "matched pairs: offset, drift and thermal gradients in leads and board"
+  },
+  {
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/2n3903-d.pdf",
+   "what": "2N3904 pin order E-B-C, 200 C/W junction to ambient, temperature coefficients"
+  },
+  {
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf",
+   "what": "BC547 pin order C-B-E"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "thermal",
+  "low-noise-analog",
+  "through-hole",
+  "sensor-placement"
+ ],
+ "distinct_because": "A sub-millivolt comparison where socket temperature equality and swap symmetry, rather than amplifier noise, set the accuracy.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "7-9.6 V battery",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Two collector currents near 100 uA matched to about 0.4 % or better, for both polarities",
+  "Total jig offset, amplifier and current mismatch together, within 0.1 mV referred to the sockets for both polarities, with at most one trimmer",
+  "Output scaled 100 mV per mV, both signs, about a reference that works from a single battery",
+  "Window comparator at +/-0.5 mV gated so an empty socket, both empty, or a reversed part gives no light",
+  "Sockets adjacent, symmetrical and thermally coupled, away from LED, regulator and battery",
+  "Socket positions cover EBC, CBE and ECB orders without bending legs",
+  "Works to 7 V with a few milliamps of drain"
+ ],
+ "traps": [
+  "Current-source mismatch of 1 % already reads as 0.26 mV",
+  "Sockets placed apart or one beside a warm part",
+  "Green light on with both sockets empty because both inputs sit at the same rail",
+  "Single-supply amplifier that cannot show negative differences"
+ ],
+ "left_open": [
+  "current source and polarity switching circuit",
+  "amplifier type",
+  "thermal clip or block",
+  "mid-rail generation",
+  "outline"
+ ],
+ "arithmetic": [
+  "exp(1/25.9) = 1.039, so 1 mV is 3.9 % in current; 0.5 mV is 1.9 %",
+  "0.25 C x 2 mV/C = 0.5 mV",
+  "1 % current mismatch = 25.9 mV x ln(1.01) = 0.26 mV; 0.1 mV needs about 0.4 %",
+  "Swapping shows twice the jig's own offset, so the 0.2 mV swap test allows 0.1 mV of offset",
+  "Diode-connected dissipation 100 uA x 0.6 V = 0.06 mW, x 200 C/W = 0.012 C; at 5 V collector 0.1 C, largely common to both",
+  "10 mV difference at x100 = 1 V, inside the swing available at 7 V"
+ ],
+ "title": "A little jig for pairing up transistors"
+}

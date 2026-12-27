@@ -1,0 +1,77 @@
+{
+ "slug": "arc-free-hybrid-relay-16a",
+ "title": "16 A mains relay that doesn't arc and doesn't need a heatsink",
+ "domain": "mains-offline",
+ "idea_id": "mains-offline-02",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Isolated 16 A mains switch in which a triac makes and breaks and a relay carries, closing at a selectable point on the mains wave.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Inrush_current",
+   "what": "Opened: transformer inrush 10-15 times rated, toroids up to 60 times; capacitor charging surge in converters"
+  },
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/moc3023m-d.pdf",
+   "what": "Opened: random-phase triac driver, only 400 V peak, 4170 Vac isolation"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/TRIAC",
+   "what": "Opened: static and commutating dv/dt and di/dt false turn-on and snubbers"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Relay",
+   "what": "Opened: contact materials, arcing at contacts"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "high-current",
+  "creepage",
+  "thermal",
+  "inductive-load",
+  "through-hole"
+ ],
+ "distinct_because": "Two switches in parallel must be sequenced against the mains wave and a drifting mechanical delay so that neither sees the condition that destroys it.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "100-240 Vac switched; 12 V DC supply, 3-24 V control",
+ "max_current_A": 16,
+ "named_parts": [],
+ "good_design_must": [
+  "Triac gated before the relay closes and until after it opens, using a random-phase driver, not a zero-cross one",
+  "Triac and driver blocking voltage of at least 600 V for 240 Vac, plus a surge clamp that leaves margin",
+  "Triac surge rating well above 150 A with acceptable temperature rise after the first half-cycle",
+  "Reinforced creepage and clearance from mains to both control and 12 V, including sensing parts",
+  "Relay closing detected and timed, for example from the voltage across the contacts",
+  "Timeout that removes gate drive when the relay does not close",
+  "16 A copper and terminals sized for heat at 50 °C, away from the triac",
+  "Mains zero sensing that works from 100 to 240 V and at 50 and 60 Hz with low dissipation",
+  "A relay stuck closed is detected and shown on the fault LED"
+ ],
+ "traps": [
+  "A 400 V optotriac on 240 V mains",
+  "A snubber large enough to exceed the leakage limit",
+  "Zero-cross optotriac, which makes peak closing impossible",
+  "Releasing the gate drive before the contacts have really opened"
+ ],
+ "left_open": [
+  "MCU or logic",
+  "triac and relay parts",
+  "snubber or snubberless triac",
+  "how contact closing and mains phase are sensed",
+  "fuse and varistor choice",
+  "which rail feeds the coil"
+ ],
+ "arithmetic": [
+  "16 A rms has 14.4 A average; x about 1.2 V = 17 W",
+  "Two transitions of 5 cycles at 50 Hz = 0.2 s x 17 W = 3.5 J per on/off pair; at six switchings a minute (three pairs) 0.17 W average, at six pairs 0.35 W",
+  "240 Vac peak 339 V (264 V high line: 373 V)",
+  "Snubber 10 nF at 240 V 50 Hz = 0.75 mA, at 60 Hz 0.90 mA, near the 1 mA limit",
+  "16 A squared x 10 mohm contact plus copper = 2.6 W",
+  "0.5 ms is 9 degrees at 50 Hz: 16 % of peak voltage from zero, 99 % at the peak",
+  "Coil 0.4 W at 12 V = 33 mA, leaving 67 mA for logic and opto drive"
+ ],
+ "notes": "The idea's sound-au.com sources refused automated access, so their measured contact figures were not used. JLCPCB lists 600-800 V, 30-40 A triacs (T3035H, BTA41) and 12 V HF115F-family relays; HF115F lists 15 ms operate, 8 ms release, 400 mW coil. Choose a 16 A version."
+}

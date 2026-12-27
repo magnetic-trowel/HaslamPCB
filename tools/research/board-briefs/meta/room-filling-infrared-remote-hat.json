@@ -1,0 +1,85 @@
+{
+ "slug": "room-filling-infrared-remote-hat",
+ "title": "Infrared HAT that reaches the whole living room",
+ "domain": "easy-pi-hat-comms-av",
+ "summary": "Raspberry Pi HAT+ with six 1 A pulsed 940 nm emitters in different directions, a carrier-passing learning receiver and hardware on-time limiting.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/Irdroid/Irdroid-Rpi",
+   "what": "read: existing Pi infrared board, 940 nm, 10+ m range claimed, receiver up to 40 kHz"
+  },
+  {
+   "url": "https://learn.adafruit.com/using-an-infrared-library/hardware-needed",
+   "what": "read: 38 kHz receivers demodulate; protocols use 36 to 57 kHz"
+  },
+  {
+   "url": "https://www.sbprojects.net/knowledge/ir/nec.php",
+   "what": "read: 9 ms leader burst, recommended carrier duty 1/4 or 1/3"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "read: STANDBY state with 5 V on and 3.3 V off, weak pulls at power-on, 15-16 mm spacing for the Active Cooler, keep flex connectors reachable"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81223/vsmy98545.pdf",
+   "what": "read: high-power emitter class (850 nm example) 1.5 A DC, 1.8 V typical and 2.5 V maximum at 1 A, 380 mW/sr, +/-45 degrees"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81011/tsal6400.pdf",
+   "what": "read: ordinary 5 mm 940 nm LED limited to 100 mA DC, 200 mA peak at half duty"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "photodiode",
+  "sensor-placement",
+  "safety-interlock",
+  "thermal"
+ ],
+ "distinct_because": "Six directions of 1 A pulsed light from a weak shared rail, with hardware that distinguishes a valid carrier from a stuck output.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi; possible boosted LED rail",
+ "max_current_A": 3,
+ "named_parts": [
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "Emitters rated for about 1 A pulsed at 940 nm, with heat spreading for one-third duty",
+  "Current set per string by a driver or resistor that tolerates forward-voltage spread, not bare parallel LEDs",
+  "Local storage supplies carrier pulses and the header draw is filtered or limited to 0.8 A averaged over a message",
+  "Pulse limiter cuts a stuck-high input within a fraction of a millisecond, without truncating 36 kHz pulses",
+  "Second limit on long-term average, or thermal design that survives endless carrier",
+  "External pull keeps emitters off at boot and with 5 V present and 3.3 V absent",
+  "Learning receiver outputs the raw carrier over 36-57 kHz at 3.3 V level",
+  "HAT+ ID EEPROM on the ID pins only, 40-way header, holes, and 15-16 mm spacing noted"
+ ],
+ "traps": [
+  "Two emitters in series on 5 V: typical 3.6 V fits but 5.0 V worst case leaves no headroom",
+  "A plain on-time limit that ignores an endless valid carrier",
+  "Using a demodulating 38 kHz receiver for learning",
+  "Emitters hidden behind the USB and Ethernet sockets"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-pi-hat-comms-av-21",
+ "left_open": [
+  "series or parallel grouping and any boost",
+  "aiming method",
+  "limiter circuit",
+  "storage size",
+  "GPIO pins",
+  "receiver part"
+ ],
+ "arithmetic": [
+  "Parallel: 6 x 1 A x 1/3 = 2 A average in carrier",
+  "Two in series: 3 A pulses, 1 A in carrier, 0.5 A over a half-filled message",
+  "Boosted: 6 x 1.8 V x 1/3 = 3.6 W in emitters, about 0.9 A from 5 V in carrier at 80 %, 0.45 A over a message",
+  "36 kHz at 1/3 duty is 9.3 us on, so a limit of tens to hundreds of us is safe",
+  "Stuck on: 6 x 1 A x 1.8 V = 10.8 W continuous",
+  "300 mW/sr at 8 m = 4.7 mW/m2 direct",
+  "Averaging 9 ms leader: 1 A minus 0.5 A supplied leaves 4.5 mC, 4500 uF at 1 V sag, so full smoothing of leaders is costly; the brief limits only message average and carrier ripple",
+  "Eye exposure at 20 cm, one emitter at an assumed 0.4 W/sr and 1/3 duty: 3.3 W/m2 average, 10 W/m2 if stuck on, against the 100 W/m2 long-exposure infrared limit"
+ ]
+}

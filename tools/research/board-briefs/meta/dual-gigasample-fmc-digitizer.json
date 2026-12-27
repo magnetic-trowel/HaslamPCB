@@ -1,0 +1,81 @@
+{
+ "slug": "dual-gigasample-fmc-digitizer",
+ "title": "Two-channel 1 GSPS FMC digitizer that starts up the same way every time",
+ "domain": "fpga-boards",
+ "idea_id": "fpga-boards-20",
+ "length_band": "medium",
+ "summary": "Single-width FMC HPC mezzanine with a dual 1 GSPS JESD204B converter, low-jitter clocking from an external 10 MHz, and sampling phase that repeats across power cycles and cards.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads54j60.pdf",
+   "what": "dual 16-bit 1 GSPS ADC: 2.8 W typical with four lanes, 1.9 Vpp full scale, 120 fs aperture jitter, 71.1 dBFS thermal noise, rail currents"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmk04828.pdf",
+   "what": "JESD204B clock generator: about 90-100 fs output jitter, 565 mA typical at 3.3 V, 3.15-3.45 V supply"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/FPGA_Mezzanine_Card",
+   "what": "69 x 76.5 mm single-width size, HPC pin and transceiver count"
+  },
+  {
+   "url": "https://militaryembedded.com/articles/adopting-fpga-io-headaches/",
+   "what": "search result: FMC supply limits 3 A, 1 A, 4 A, 10 W total module power, 10 mm stacking and component height envelope"
+  },
+  {
+   "url": "https://arxiv.org/abs/2508.14798",
+   "what": "open JESD204B receiver core for Zynq UltraScale+"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "clock-jitter",
+  "dense-connector-pinout",
+  "low-noise-analog",
+  "thermal",
+  "rf-microwave"
+ ],
+ "distinct_because": "The sampling phase must repeat to 100 ps over power cycles and between separately powered cards, while a sub-100 fs clock is made from marginal carrier supplies.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "12 V, 3.3 V, 1.8 V from carrier; low-noise analog, digital and serdes rails around 3.0, 1.9 and 1.15 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "VITA 57.1 HPC mezzanine connector"
+ ],
+ "good_design_must": [
+  "Dual-loop or equivalent clocking: narrow loop to the 10 MHz with a low-noise VCXO, wide loop for the 1 GHz clock",
+  "Device clocks and SYSREF for ADC and FPGA from one generator, with zero-delay or equivalent fixed phase to the 10 MHz and a path for the sync pulse to align dividers",
+  "SYSREF meets setup and hold at the ADC and FPGA, with DC-coupled or gated delivery and matched routing",
+  "Regulated low-noise clock and ADC rails with real headroom, derived where needed from 12 V, with switcher spurs filtered",
+  "Balanced wideband input network with 50 ohm match, DC block rated for 15 V hot-plug, and surge clamping that does not add distortion",
+  "Four 10 Gb/s lanes and transceiver reference clock on the correct FMC pairs at 100 ohm differential",
+  "Identification EEPROM wired to the FMC management bus with the slot address pins",
+  "Total carrier power below 10 W with a thermal path from both exposed pads"
+ ],
+ "traps": [
+  "Powering the clock chip directly from filtered 3.3 V, which at 3.14 V is already below its minimum",
+  "PLL dividers that lock with an arbitrary phase at each power-up",
+  "Treating the 10 MHz as clean far from the carrier",
+  "Letting channel-to-channel leakage in through shared input grounds or adjacent baluns"
+ ],
+ "left_open": [
+  "converter and clock parts",
+  "balun arrangement",
+  "power tree",
+  "whether SYSREF runs continuously or is gated",
+  "front-panel connector type",
+  "layer count"
+ ],
+ "arithmetic": [
+  "2 x 1 GSPS x 16 bit x 10/8 = 40 Gb/s, four lanes at 10 Gb/s",
+  "450 MHz, 200 fs: 65.0 dB. Clock 100 fs with 120 fs aperture = 156 fs: 67.1 dB; with 71.1 dBFS thermal: 65.6 dBFS, so 64 dBFS leaves 1.6 dB",
+  "1.9 Vpp in 100 ohm = 4.5 mW = +6.5 dBm, plus about 1-2 dB input loss = about +8 dBm full scale",
+  "ADC 2.8 W + clock 0.565 A x 3.3 V = 1.9 W: 4.7 W. If every rail came linearly from 3.3 V: about 1.5 A + 0.57 A + oscillator = 2.2 A, 7.3 W, under 3 A and 10 W",
+  "3.3 V - 5 % = 3.135 V against a 3.15 V clock-chip minimum",
+  "100 ps at 450 MHz = 16 degrees"
+ ],
+ "notes": "JLCPCB lists the suitable ADCs seen (ADS54J60, AD9680) with zero stock, so the converter would be consigned; the clock chip and ASP-134488-01 connector are stocked. No converter is named in the brief."
+}

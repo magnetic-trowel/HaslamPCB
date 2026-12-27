@@ -1,0 +1,70 @@
+{
+ "slug": "rain-not-dew-roof-switch",
+ "title": "Rain switch for an observatory roof that ignores dew",
+ "domain": "src-odd-physics",
+ "summary": "Processor-free outdoor capacitive rain switch with a heated sealed copper face and a fail-safe relay for an observatory roof.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ug/tidu736a/tidu736a.pdf",
+   "what": "capacitive water sensing, shield drivers and out-of-phase drive against interference"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rain_sensor",
+   "what": "how optical rain sensors work"
+  },
+  {
+   "url": "https://lunaticoastro.com/aag-cloud-watcher/",
+   "what": "observatory weather unit offering a capacitive or optical rain sensor"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "thermal",
+  "harsh-environment",
+  "double-sided",
+  "surge-esd",
+  "long-cable"
+ ],
+ "distinct_because": "Sensor electrodes and heater occupy the same square of copper, so heat, switching and water must be told apart without firmware.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "11-14.5 V in; one regulated low-voltage rail",
+ "max_current_A": 0.35,
+ "named_parts": [],
+ "good_design_must": [
+  "Interdigitated electrodes fully under mask, with no vias, pads or parts exposed on the face",
+  "Heater arranged as a quiet or driven shield, or steady/synchronised so its drive does not enter the measurement",
+  "Reference or drift compensation that rejects temperature without rejecting slow light rain",
+  "Heater regulated against air temperature, limited to 3 W and to a safe face temperature",
+  "Relay energised only when dry, powered and heater proven, so every fault opens it",
+  "Five-minute dry delay that restarts on rewetting and starts tripped at power-up",
+  "Surge, reverse-polarity and EMI protection on supply and contact wires"
+ ],
+ "traps": [
+  "Heater left at full power in still air",
+  "Heater copper as an uncontrolled ground plane that swallows the fringing field",
+  "Air-temperature sensor placed where the heater warms it",
+  "Relay energised to signal rain"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-odd-physics-20",
+ "left_open": [
+  "sensing circuit and frequency",
+  "heater control method and how air temperature is sensed",
+  "how heater health is detected",
+  "trip threshold adjustment",
+  "connector or cable entry",
+  "board outline outside the sensing face",
+  "layer count (four assumed for face, shield, heater, circuit)",
+  "mast mounting"
+ ],
+ "arithmetic": [
+  "Two faces of 25 cm2 at 12 W/m2K: 0.06 W/K, so 4 K rise needs 0.24 W in still air; 3 W unregulated would give about 50 K",
+  "At 10 m/s wind, about 50 W/m2K: 4 K needs 1 W",
+  "Three 2 mm drops = 3 x 4.2 uL = 12.6 mg, about 30 J to evaporate",
+  "0.2 g left after a shower = about 480 J, near 3-5 minutes at 3 W with losses",
+  "0.3 A over 20 m of 0.5 mm2 pair (1.4 ohm loop) drops 0.4 V; 3 W at 11 V = 0.27 A plus relay"
+ ]
+}

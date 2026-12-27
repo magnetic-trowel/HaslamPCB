@@ -1,0 +1,73 @@
+{
+ "slug": "vfd-tube-led-stand-in",
+ "title": "LED replacement for a dead VFD tube, 1983 tuner, plug-compatible",
+ "domain": "wildcards",
+ "idea_id": "wildcards-03",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Tube-outline board that senses a VFD host's negative high-voltage grid and anode scan and reproduces the display in LEDs from the filament winding.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/12/02/dead-vfd-replaced-by-leds-in-vintage-tuner/",
+   "what": "Opened: one-off tuner conversion, 30 V, 9 V and 3.2 V transformer outputs, lost legends, colon and decimal point trouble, readers wanting a fix for other sets"
+  },
+  {
+   "url": "https://www.noritake-elec.com/technology/general-technical-information/vfd-operation",
+   "what": "Opened: grid scan above 90-100 Hz, 10-50 us blanking, pull-down drivers and ghosting, centre-tapped filament and cut-off bias"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vacuum_fluorescent_display",
+   "what": "Opened: triode structure and multiplexing of grids and plates"
+  }
+ ],
+ "challenges": [
+  "level-shifting",
+  "led-matrix",
+  "display-interface",
+  "emi-sensitive",
+  "matrix-routing",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "It listens passively to 21 weakly pulled lines swinging 35 V below ground, and must light LEDs from a floating filament winding beside an AM antenna.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "3.2 V AC filament at -26 V bias; lines +5/-30 V; about 3.3-3.8 V LED and logic",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Consistent reference choice, with rectified filament supply floating at the bias and every line translated to it",
+  "Per-line loading under 20 uA and 20 pF, powered and unpowered",
+  "All 21 lines sampled fast enough to measure a 100 us grid pulse",
+  "LED average current budget near 65 mA with headroom above 3 V blue-green forward voltage at low mains",
+  "RMS filament winding current checked, not only DC",
+  "No switching fundamental or strong harmonics on AM band, 450 kHz or 10.7 MHz; slowed LED edges and small loop areas",
+  "Colon and decimal point as LEDs within the digit field",
+  "2.0 mm pin row on the bottom edge and parts within the 9 mm depth"
+ ],
+ "traps": [
+  "Assuming logic ground is on the tube pins",
+  "Input clamp diodes that load the lines when the board is unpowered",
+  "Switching boost converter in or near the AM band",
+  "Using ready-made seven-segment modules that cannot hold the inner colon or fit the depth"
+ ],
+ "left_open": [
+  "reference potential",
+  "level sensing circuit",
+  "scanned or static LED drive",
+  "supply topology",
+  "microcontroller",
+  "layer count",
+  "LEDs per segment"
+ ],
+ "arithmetic": [
+  "100 kohm x 20 pF adds 2 us, against 30 us blanking; 20 uA x 100 kohm = 2 V shift of the off level",
+  "7 grids x 1 ms = 7 ms scan = 143 Hz",
+  "7 grids x 14 anodes = 98 possible elements, about 60 used",
+  "Tube filament 3.2 V x 0.16 A = 0.51 W; capacitor-input RMS factor about 1.8 gives 90 mA DC",
+  "Peak 4.5 V less two Schottky drops about 3.8 V; 90 mA x 3.6 V = 0.32 W",
+  "65 mA / 45 lit elements = 1.4 mA average each; 1/7 scan needs 10 mA peak per element",
+  "Parts: about 90 LEDs, 63 for sensing 21 lines, 35 other",
+  "Bias -26 V with off lines at -30 V gives 4 V cut-off"
+ ]
+}

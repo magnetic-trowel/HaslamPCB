@@ -1,0 +1,79 @@
+{
+ "slug": "iv-18-tube-nano-carrier",
+ "domain": "easy-arduino-io",
+ "idea_id": "easy-arduino-io-17",
+ "length_band": "short",
+ "summary": "Arduino Nano carrier with an IV-18 eight-digit fluorescent tube soldered on, its filament drive, anode supply and high-voltage drivers all run from the Nano's USB.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "http://www.tube-tester.com/sites/nixie/dat_arch/IV-18.pdf",
+   "what": "IV-18: filament 5 V 75-95 mA, 20-30 V anode-grid, 11 mA grid, 8 mA segments, 9 grids and pin map"
+  },
+  {
+   "url": "https://www.noritake-elec.com/technology/general-technical-information/vfd-operation",
+   "what": "filament AC drive, luminance slant, cut-off bias, inter-digit blanking, scan rate"
+  },
+  {
+   "url": "https://learn.adafruit.com/ice-tube-clock-kit?view=all",
+   "what": "IV-18 clock kit: about 20 mA measured with one digit lit, simple boost supply, serial high-voltage driver"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf",
+   "what": "Nano 5 V rail fed from USB through a 500 mA resettable fuse and a Schottky diode"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005629A.pdf",
+   "what": "20-output fluorescent display driver: 4.5-5.5 V logic, 20-80 V outputs, blanking input"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "display-interface",
+  "retro-5v-bus",
+  "mechanical-constraint",
+  "through-hole"
+ ],
+ "distinct_because": "A multiplexed tube whose cut-off bias and floating AC filament run from a Nano's fused, diode-dropped USB rail, with a glass tube as the largest mechanical part.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "about 4.5 V in from the Nano's 5 V pin; about 30 V anode/grid supply; 4.2-5 V RMS filament",
+ "max_current_A": 0.4,
+ "named_parts": [
+  "IV-18 tube",
+  "Arduino Nano"
+ ],
+ "good_design_must": [
+  "Filament driven with AC, 4.2 to 5 V RMS from a 4.5 V rail, with no net DC",
+  "Filament biased above driver ground so off grids and segments are cut off",
+  "Supply covers the 25 V lit voltage plus that bias at 20 mA",
+  "All 17 grid and segment lines driven, with a blanking input",
+  "Display defaults to blank while the Nano's pins float in reset or bootloader",
+  "Total under 400 mA",
+  "Tube footprint lets leads bend clear of the glass seal; Nano USB at a board edge",
+  "Driver logic supply valid at the Nano's reduced 5 V rail"
+ ],
+ "traps": [
+  "DC across the filament, giving a brightness slope",
+  "Filament at ground level so off segments ghost",
+  "Counting eight grids and forgetting the ninth for dot and minus",
+  "A 20-output driver specified from 4.5 V logic has no margin on this rail"
+ ],
+ "left_open": [
+  "filament drive circuit and frequency",
+  "bias voltage",
+  "boost circuit and driver chip",
+  "mechanical support for the tube"
+ ],
+ "arithmetic": [
+  "Filament 5 V x 95 mA = 0.48 W; at 80 % from 4.5 V: 132 mA. A bridge straight from the 4.5 V rail gives about 4.3-4.4 V RMS and draws about the filament current itself",
+  "Anode supply: 25 V + 5 V bias = 30 V x 20 mA = 0.6 W; at 80 % from 4.5 V: 167 mA",
+  "Nano about 25 mA; total about 325 mA, under 400 mA and the Nano's 500 mA fuse",
+  "Heat: about 0.27 W lost in the two converters, no heatsinking needed",
+  "17 drive lines (9 grids + 8 segments) + 2 filament = 19 wires",
+  "Parts: tube, 2 Nano sockets, driver, boost with about 10 parts, filament drive with about 8, bias 3, blanking 2, decoupling and bulk 7 = about 35",
+  "JLCPCB lookup on 2026-12-25: 20-output drivers HV5812 at zero stock, MAX6921 at 7; may be hand-soldered"
+ ],
+ "title": "IV-18 display tube on a Nano carrier, everything from USB"
+}

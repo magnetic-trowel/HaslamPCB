@@ -1,0 +1,76 @@
+{
+ "slug": "geophone-footstep-shield-uno",
+ "title": "Footstep and train detector shield for Arduino Uno",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-23",
+ "length_band": "terse",
+ "summary": "Uno R3 shield that damps, amplifies and digitises one 10 Hz geophone at 500 samples/s with microvolt resolution from USB power.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Geophone",
+   "what": "Opened: velocity-to-voltage principle, about 10 Hz corner, damping typically 0.707"
+  },
+  {
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/SM-24%20Brochure.pdf",
+   "what": "Opened: SM-24 10 Hz, 375 ohm, 28.8 V/m/s, open damping 0.25, 0.69 with 1000 ohm"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Opened: Uno R3 connectors, IOREF tied to 5 V logic, 6 analogue inputs"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+   "what": "Opened: 0.55 uV rms at 600 SPS and gain 128, showing that one inexpensive converter is feasible with averaging in band"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "emi-sensitive",
+  "surge-esd"
+ ],
+ "distinct_because": "A single passive coil read at microvolt level from noisy USB power on a 5 V shield, with fast recovery from a stamp, in a classroom rather than a GNSS-timed vault station.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "5 V from Uno (USB); a quiet analogue rail",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "SM-24 geophone",
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Damping load of about 1 kohm across the coil, including the effect of input bias and protection parts",
+  "Differential, balanced input with the cable shield handled separately from the signal return",
+  "Input-referred noise about 0.5 uV rms or better over 5-100 Hz",
+  "External ADC of at least 16 bits (or enough gain for the range) with alias filtering above 100 Hz, sampled by a timer or the ADC clock at 500 per second",
+  "Analogue supply filtered or regulated from the USB 5 V, and a floating sensor biased within the input range",
+  "Recovers within 0.5 s of overload, so no long coupling time constants that charge up when clipped",
+  "Low-leakage, low-capacitance ESD protection at the terminals; logic levels suit 5 V Uno I/O",
+  "Uno R3 outline and headers with the USB connector shell cleared and reset reachable"
+ ],
+ "traps": [
+  "Single-ended amplifier referenced to noisy Uno ground",
+  "Using the 10-bit Uno ADC with so much gain that every footstep clips",
+  "Large AC-coupling capacitor that takes seconds to settle after a stamp",
+  "Forgetting that the damping resistor also lowers sensitivity by 27 %"
+ ],
+ "left_open": [
+  "gain and full-scale range",
+  "amplifier plus ADC or an ADC with built-in gain",
+  "analogue supply voltage",
+  "damping resistor fixed or replaceable",
+  "where the cable shield connects",
+  "level shifting",
+  "indicators",
+  "stacking headers"
+ ],
+ "arithmetic": [
+  "Loaded sensitivity 28.8 x 1000/1375 = 20.9 V per m/s; x 0.1 um/s = 2.1 uV above resonance",
+  "At 5 Hz the response is 0.25/sqrt(0.75^2 + 0.7^2) = 0.24, so 0.1 um/s gives 0.5 uV",
+  "Thermal noise of 375 || 1000 = 273 ohm is 2.1 nV/rtHz, 21 nV rms over 95 Hz: not the limit",
+  "A footfall of 10 mm/s would give 0.2 V, 100 dB above 2 uV, so clipping is allowed",
+  "500 samples/s x about 10 characters = 5 kB/s; 115200 baud carries 11.5 kB/s"
+ ]
+}

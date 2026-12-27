@@ -1,0 +1,79 @@
+{
+ "slug": "forklift-badge-slowdown-box",
+ "title": "Forklift box that slows the truck near people on foot",
+ "domain": "gap-cellular-uwb-gnss",
+ "summary": "Truck-mounted UWB ranging unit with four remote antennas that locates worker badges by side and holds a fail-to-slow speed contact, from any 24-80 V traction battery.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.pozyx.io/solutions/industry-4-0/forklift-collision-avoidance",
+   "what": "commercial system: 15 cm accuracy, 30 m range, 10 updates/s, speed control, -20 to 60 C"
+  },
+  {
+   "url": "https://github.com/Makerfabs/Makerfabs-ESP32-UWB-DW3000",
+   "what": "DW3000 supports channels 5 (6.5 GHz) and 9 (8 GHz)"
+  },
+  {
+   "url": "https://www.mouser.com/datasheet/2/18/1/LMR_240-1826522.pdf",
+   "what": "search result only: LMR-240 class loss 20.4 dB/100 ft at 5.8 GHz, 24.3 at 8 GHz"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
+   "what": "cell voltage range and charge/equalise voltage up to 2.67 V and above"
+  }
+ ],
+ "challenges": [
+  "rf-uwb",
+  "safety-interlock",
+  "power-isolated",
+  "surge-esd",
+  "redundancy",
+  "long-cable"
+ ],
+ "distinct_because": "One UWB radio is shared over four long coax runs whose loss, delay, leakage and integrity all matter, and every failure must open a monitored contact on a chassis-isolated 16-110 V supply.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "16-110 V in plus transients; isolated 12 V lamp, 5 V, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "Qorvo DW3000 family, channel 5 (to match existing badges)"
+ ],
+ "good_design_must": [
+  "Isolated wide-input converter covering 16-110 V plus transient margin, about 15-20 W, with reinforced creepage between battery and chassis side",
+  "Series-redundant, force-guided or read-back speed contacts so one welded relay is detected and slow state is still reached",
+  "Relay drive needing a live dynamic signal or independent window watchdog, not a static GPIO",
+  "Contacts rated for DC at 110 V at the stated current",
+  "Per-port antenna and cable integrity check, for example DC sensing through a bias network, plus ranging plausibility",
+  "RF switch with high port isolation at 6.5 GHz and controlled 50 ohm launches with matched, calibrated port delays",
+  "Per-antenna delay calibration storage; 5 m of coax is about 20 ns",
+  "ESD and surge protection on antenna ports with sub-picofarad capacitance or shunt inductive parts"
+ ],
+ "traps": [
+  "Switch leakage lets a strong antenna answer for a shadowed one, giving the wrong side",
+  "A 100 V rated converter or TVS clamping choice that fails with an 80 V truck on charge",
+  "Battery negative tied to chassis via antenna shields or CAN",
+  "Relay contact chosen on its AC rating"
+ ],
+ "length_band": "terse",
+ "idea_id": "gap-cellular-uwb-gnss-10",
+ "left_open": [
+  "one radio with switch or several radios",
+  "MCU",
+  "relay arrangement",
+  "CAN isolation and connector",
+  "antenna integrity method",
+  "antenna connector type",
+  "enclosure and board size",
+  "how installers set the slow line",
+  "sharing airtime when several trucks meet"
+ ],
+ "arithmetic": [
+  "LMR-240 class at 6.5 GHz about 21.7 dB/100 ft = 0.71 dB/m, 3.6 dB for 5 m; LMR-195 class about 1.04 dB/m, 5.2 dB",
+  "Free-space loss 15 m at 6.5 GHz 72.2 dB; badge -14.3 dBm (-41.3 dBm/MHz over 500 MHz), +4 dBi vehicle antenna, -5 dB cable and switch = -87.6 dBm; assumed sensitivity near -94 dBm at 6.8 Mb/s leaves about 6 dB. At 6 m there is 8 dB more for body blocking. The 25-30 m vendor range was cut to 15 m for this reason",
+  "10 badges x 4 antennas x 5 Hz = 200 rangings/s; about 1.5-2 ms each = 30-40 % airtime for one truck",
+  "10 km/h truck plus 1.4 m/s walker = 4.2 m/s closing; 0.2 s update + reaction is about 1-2 m inside the 6 m line",
+  "80 V = 40 cells x 2.67 V = 107 V on charge",
+  "Lamp 12 W + electronics 3 W = 15 W; at 16 V and 80 % efficiency 1.2 A"
+ ]
+}

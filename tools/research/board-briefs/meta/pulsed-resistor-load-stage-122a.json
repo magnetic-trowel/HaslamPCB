@@ -1,0 +1,72 @@
+{
+ "slug": "pulsed-resistor-load-stage-122a",
+ "title": "122 A switched resistor stage for testing PC power supplies",
+ "domain": "src-hackaday",
+ "summary": "One identical, isolated stage of a pulsed load: switches a 0.1 ohm resistor on a 12 V supply under test at 122 A.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/191642",
+   "what": "0.1 ohm 122 A stage, 100 us on / 200 us off, 300 nH cable and about 5 uH resistor estimates, 72 MHz oscillation, snubber pushing current back into the supply, slow optocoupler delay"
+  },
+  {
+   "url": "https://hackaday.com/2023/09/01/hackaday-prize-2023-10-kw-electronic-load/",
+   "what": "Article and comments on the same load"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ATX",
+   "what": "ATX 3.0 requires handling twice nominal output for 100 microseconds"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "gate-drive",
+  "inductive-load",
+  "isolation-signal",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Repetitive 122 A turn-off with two different inductive energies, neither of which may return to the source, plus a fail-on fault that no fuse can see.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "10.8-13.2 V load input; 24 V housekeeping; isolated logic supply",
+ "max_current_A": 132,
+ "named_parts": [],
+ "good_design_must": [
+  "A freewheel path for the resistor inductance local to the board, so its energy ends mostly in the resistor",
+  "Cable energy absorbed by a one-way clamp or dump stage rated for the average power including the extra delivered by the source while clamping",
+  "No path from any clamp or snubber capacitor back into the supply under test",
+  "Turn-off speed controlled and paralleled switches individually damped, with switch voltage margin shown",
+  "Gate, controller signals and housekeeping supply isolated from the load return; delay below 5 us and consistent",
+  "Kelvin current sensing with 100 kHz bandwidth at 122 A and small dissipation",
+  "Independent detection of current when commanded off, with a fault line that is active when unpowered or unplugged",
+  "Conductors, lugs and fuse rated for 132 A continuous (13.2 V supply) in 45 °C moving air"
+ ],
+ "traps": [
+  "Treating the 5 uH resistor energy like the cable energy: 37 mJ at 3.3 kHz is 123 W in a clamp",
+  "Input decoupling that charges on the spike and then drives reverse current into the supply",
+  "Assuming the fuse protects against a switch that fails shorted",
+  "Sharing the 24 V return between boards and controller and so tying it to the load return"
+ ],
+ "length_band": "short",
+ "idea_id": "src-hackaday-02",
+ "left_open": [
+  "switch type and number",
+  "freewheel and dump circuit",
+  "current sensor",
+  "temperature readback form",
+  "fault line sense",
+  "connector for the controller cable",
+  "board shape and heatsinking",
+  "resistor over-temperature threshold"
+ ],
+ "arithmetic": [
+  "12.2 V / 0.1 ohm = 122 A, 1.49 kW; at 13.2 V 132 A, 1.74 kW; ten boards 1220 A",
+  "Unit of 1.6 kW: 133 A, twice is 267 A, so three boards (366 A) cover it",
+  "Cable: 0.5 x 0.3 uH x 122^2 = 2.23 mJ, 7.4 W at 3.3 kHz; clamped at 30 V the source adds energy: x 30/17.8 = 12.5 W",
+  "Resistor: 0.5 x 5 uH x 122^2 = 37 mJ, 123 W; ratio to cable 16.7",
+  "L/R = 50 us at 5 uH, so a 100 us pulse reaches 86 % (105 A); freewheel through 0.7 V falls to zero in about 146 us, inside the 200 us off time; diode loss about 12 W from full current",
+  "1 mohm of total switch resistance would be 15 W steady; 0.25 mohm is 3.7 W"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "teaching-lab-3a-bias-tee",
+ "title": "Wideband 3 A bias tee for an amplifier measurement class",
+ "domain": "rf-test",
+ "idea_id": "rf-test-21",
+ "length_band": "medium",
+ "summary": "Passive 100 kHz-6 GHz bias tee carrying 3 A at up to 28 V, with safe hot-plug behaviour and a matching through line for de-embedding.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Bias_tee",
+   "what": "why one inductor cannot cover the band (820 uH part self-resonates near 1.8 MHz) and the four-inductor damped example for 50 kHz-1 GHz"
+  },
+  {
+   "url": "https://www.minicircuits.com/pdfs/TCBT-14+.pdf",
+   "what": "existing 10 MHz-10 GHz part limited to 200 mA and 1 W RF, 0.2-0.5 dB typical loss: the gap this board fills"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "high-current",
+  "thermal",
+  "surge-esd"
+ ],
+ "distinct_because": "Five frequency decades and 3 A share one damped choke chain hung on a 50 ohm line, while stored energy in the block and chokes must not reach the analyser.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 4,
+ "voltages": "0-28 V DC through; RF up to 10 W",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Total choke inductance still about 100 uH or more at 3 A bias (80 uH alone already costs 0.96 dB at 100 kHz)",
+  "Chain of inductors with staggered self-resonances, each damped, smallest high-SRF part directly at the line",
+  "First inductor rated for 3 A with its pad capacitance absorbed or minimised in the 50 ohm line",
+  "DC block about 100 nF or more effective at 28 V bias, rated for DC plus 32 V peak RF and ringing, with no low-frequency resonance between paralleled parts",
+  "Bleed resistor and transient limiting that protect the RF port without adding GHz capacitance that breaks the loss limit",
+  "Supply-side clamp and damped bulk for lead ringing and choke energy on disconnect, plus reverse-polarity handling",
+  "Through line matching RF path length, launches and laminate, separated by grounded area",
+  "Choke copper loss of up to 1.35 W spread so surfaces stay under 60 C"
+ ],
+ "traps": [
+  "Inductance chosen from zero-bias datasheet value",
+  "TVS placed on the RF line whose capacitance ruins GHz match",
+  "X7R block that loses most capacitance at 28 V",
+  "Ignoring that a shorted output drives the RF port to about -28 V",
+  "Series P-channel reverse protection that never turns on fully at low supply voltage, although the range starts at 0 V"
+ ],
+ "left_open": [
+  "laminate and layer count",
+  "inductor values and damping",
+  "protection method at each port",
+  "connector style for DC",
+  "how close to 6 GHz the low-cost laminate can go",
+  "reverse-polarity method within the 0.15 ohm budget"
+ ],
+ "arithmetic": [
+  "Shunt choke loss at 100 kHz: 10log(1+(25/X)^2); 80 uH gives 50 ohm and 0.96 dB, 150 uH gives 94 ohm and 0.30 dB, return loss 11.8 dB",
+  "Series block at 100 kHz: 100 nF is 15.9 ohm, 0.11 dB; 220 nF is 7.2 ohm, 0.02 dB",
+  "0.15 ohm x 3 A = 0.45 V drop, 1.35 W",
+  "Block energy at 28 V: 39 uJ for 100 nF, 86 uJ for 220 nF",
+  "Choke energy at 3 A in 150 uH = 0.68 mJ",
+  "10 W in 50 ohm = 31.6 V peak, 0.63 A peak",
+  "The idea's 1 dB to 6 GHz was relaxed to 2 dB at the top for ordinary laminate plus two SMA launches",
+  "Block and choke together at 100 kHz: 100 uH with 100 nF gives 11.7 dB return loss and 0.31 dB; 100 uH with a very large block gives only 8.6 dB, so the two must be chosen together"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "ferrofluid-wall-48-coil-tile",
+ "title": "Drive electronics for a 48-coil ferrofluid display tile",
+ "domain": "music-stage-art",
+ "idea_id": "music-stage-art-09",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "Slim tile board giving 48 electromagnets independent, matched, silent continuous currents, chained to neighbours over a data bus.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2021/08/26/ferrofluid-display-gets-new-better-driver-circuitry/",
+   "what": "Opened: a millisecond off drops a pixel, no multiplexing, strength adjusted for neighbours, PWM chip plus 500 mA Darlington arrays on long thin boards behind coil rows"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "thermal",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "matrix-routing",
+  "rs485-can"
+ ],
+ "distinct_because": "Forty-eight never-interrupted, temperature-compensated current outputs must share a thin board that is heated by its own loads.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 4,
+ "voltages": "11.4-12.6 V in; about 3.3 V logic",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Independent low-loss MOSFET drive and freewheel path for each of 48 coils, no scanning",
+  "PWM above about 20 kHz, with glitch-free duty updates and staggered phases to spread supply ripple",
+  "Per-coil current sensing or resistance estimation (for example shunts multiplexed to an ADC) giving 3 % matching over coil temperature",
+  "Last picture held when messages stop, and drive outputs in a defined state at reset",
+  "Per-channel short protection fast enough to save the switch, and open-coil detection",
+  "Differential multidrop or regenerated chain good for 5 m plus 11 jumpers, with addressing and termination",
+  "Coil connection field matching the 20 mm grid, 2 mm limit on the coil side",
+  "Low-profile 12 V bulk capacitance rated for ripple current at 60 C ambient"
+ ],
+ "traps": [
+  "Current sensing only while the switch is on and mistaking supply current for coil current",
+  "Darlington or linear sinks that add ten watts",
+  "Tall connectors or capacitors on the coil side",
+  "Power inductor saturating or shifting in the coil stray field",
+  "A watchdog reset, late message or picture change that interrupts PWM (only a planned firmware update may drop the picture)"
+ ],
+ "left_open": [
+  "PWM generation (dedicated drivers, MCU timers or FPGA)",
+  "current measurement scheme",
+  "bus type",
+  "coil termination style",
+  "MCU",
+  "mounting hole positions"
+ ],
+ "arithmetic": [
+  "Coil 36 ohm cold, 20 % up when hot: 43 ohm; 230 mA needs 9.9 V, leaving 1.5 V at 11.4 V in for switch, sensing and copper; still 10.8 V if the coil runs 30 % up",
+  "Coil L/R = 30 mH / 43 ohm = 0.7 ms, so a millisecond off loses the drop, while 25 kHz PWM ripples by only 12 V x 0.25 / (30 mH x 25 kHz) = 4 mA",
+  "Hold: 0.15^2 x 43 = 0.97 W per coil, 47 W for 48; supply about 4 A",
+  "Worst: 36 holding (35 W) + 12 catching at 2.3 W (27 W) = 62 W, about 5.5 A at 11.4 V",
+  "Drive loss: 0.4 V diode x 0.15 A x 0.4 x 48 = 1.2 W, plus small conduction loss; under 3 W feasible, tighter with switching and MCU",
+  "Data: 576 coils x 10 bits x 30 Hz = 173 kbit/s raw",
+  "12 x 20 = 240 mm, 4 x 20 = 80 mm; board 2 mm smaller"
+ ]
+}

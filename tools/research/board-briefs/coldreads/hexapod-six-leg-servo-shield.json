@@ -1,0 +1,19 @@
+{
+ "slug": "hexapod-six-leg-servo-shield",
+ "sound": 4,
+ "clear": 4,
+ "open": 4,
+ "interest": 4,
+ "difficulty": 3,
+ "rank": 2,
+ "blocking_questions": [],
+ "fixed": [
+  "simplified: two servos per leg instead of three, 10 A instead of 15 A; per-leg current readout, sketch watchdog and spare-pin quota dropped",
+  "supply fixed at 6 V: at 5 V a stalled leg draws only about 3 A and the trip level would not separate it"
+ ],
+ "left": [
+  "one stalled servo alone stays below the 3 A trip, which the supply can carry",
+  "six repeated protection channels on an Uno outline still need tidy placement"
+ ],
+ "keep": true
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "first-power-up-current-guard",
+ "title": "First power-up guard for new boards",
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-13",
+ "length_band": "medium",
+ "summary": "Inline 3-20 V current limiter set by one knob from 20 mA to 1 A, with hold and latch-off modes, for powering untested boards.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25982.pdf",
+   "what": "integrated eFuse with current limiter and circuit-breaker options, adjustable blanking timer, 2.7-24 V; read for how such limiters time out and its 15 A class rating, far above a 20 mA setting"
+  },
+  {
+   "url": "https://www.ti.com/product/TPS25982",
+   "what": "product page for the same eFuse"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "low-noise-analog",
+  "safety-interlock"
+ ],
+ "distinct_because": "A linear limiter across a 50:1 current range whose own stored output energy, short-circuit speed and MOSFET pulse heating matter more than its steady-state loss.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "3-20 V in and out, internal reference and gate drive derived from input",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Limit in the positive line, so a second ground path through USB or a scope cannot bypass it",
+  "Pass MOSFET with a published linear-mode SOA covering 20 V, 1 A for at least 50 ms from a warm start",
+  "Sense resistor and amplifier offset chosen for 5 mA error at 20 mA with under 0.4 V total drop at 1 A",
+  "Pass device fully enhanced with only 3 V input, and gate protected at 20 V",
+  "Output capacitance about 1 uF or less, with a loop stable from resistive load to 1000 uF",
+  "Separate fast path or fast loop that pulls a hard short back within about 10 us",
+  "Reverse input protection that fits inside the drop budget",
+  "Dissipation-dependent or temperature-dependent cut-off in hold mode, and repeated resets do not accumulate unsafe heat",
+  "Limit is active from the moment input is applied, with no start-up pulse"
+ ],
+ "traps": [
+  "Low-side sensing or switching, defeated by the USB or scope ground",
+  "MOSFET picked on on-resistance alone, which fails in linear mode at 20 V",
+  "Large output capacitor added to stabilise the loop, recreating the original fault",
+  "Linear potentiometer law that makes 20-50 mA impossible to set"
+ ],
+ "left_open": [
+  "discrete loop or controller chip",
+  "sense resistor value or range switching",
+  "knob law",
+  "how hold mode is cut off",
+  "connectors",
+  "whether a microcontroller does the timing"
+ ],
+ "arithmetic": [
+  "Short at 20 V, 1 A: 20 W; for 50 ms 1.0 J",
+  "Hold at 100 mA from 20 V: 2 W; at roughly 35 C/W for a small two-layer board about 70 C rise, so a clip-on heatsink is allowed",
+  "1 uF at 20 V stores 0.2 mJ; 470 uF at 12 V in a bench supply stores 34 mJ",
+  "Healthy board, 100 uF to 5 V at 20 mA: 25 ms; 1000 uF to 12 V at 1 A: 12 ms; both inside 50 ms",
+  "100 mohm shunt: 2 mV at 20 mA, 100 mV at 1 A; 5 mA error = 0.5 mV total offset",
+  "Drop at 1 A: 100 mV shunt + two FETs near 50-100 mohm = 0.2-0.3 V, below 0.4 V"
+ ]
+}

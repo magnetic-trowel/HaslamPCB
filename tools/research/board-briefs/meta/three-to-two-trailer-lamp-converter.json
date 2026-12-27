@@ -1,0 +1,69 @@
+{
+ "slug": "three-to-two-trailer-lamp-converter",
+ "domain": "marine-rv",
+ "title": "Trailer lamp converter for the workshop class",
+ "summary": "Discrete-logic converter merging European stop, left and right signals into two protected American combined lamp outputs.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Trailer_connectors_in_North_America",
+   "what": "three-wire to two-wire converter function; warning that 58L and 58R must not be merged on some German cars"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ISO_standards_for_trailer_connectors",
+   "what": "left and right tail circuits, one-sided parking lamps, 15 A circuit ratings"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Automotive_lamp_types",
+   "what": "21 W signal bulb types at 12 V"
+  }
+ ],
+ "challenges": [
+  "automotive-transient",
+  "high-current",
+  "battery-ultra-low-power",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "Trivial logic fed by untrustworthy inputs (test pulses, dimming, back-feed) driving cold bulbs from a potted board that must sleep on a permanent battery feed.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "12 V vehicle, 9-16 V, with load-dump and reverse battery",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Stop exclusive-OR turn on each side, with defined off state for open inputs",
+  "High-side drive with short-circuit and thermal protection that still starts cold bulbs",
+  "Input filtering that rejects sub-millisecond pulses and holds through 100 Hz dimming without spoiling flash timing",
+  "Tail inputs combined without back-feed, low drop at 2 A",
+  "Reverse-battery survival including current through the switch body diodes and lamps",
+  "Standby below 100 uA including protected-switch leakage and dividers",
+  "Transient clamp on the battery feed and protected inputs",
+  "Losses low enough for potting"
+ ],
+ "traps": [
+  "Simply joining the two tail wires",
+  "Fast current limit that never lets a cold bulb start",
+  "Logic IC or driver idle current draining a parked car",
+  "Exclusive-OR of two dimmed signals producing garbage"
+ ],
+ "length_band": "terse",
+ "idea_id": "marine-rv-16",
+ "left_open": [
+  "logic style",
+  "protected switch or discrete MOSFET with sensing",
+  "reverse protection method",
+  "whether tail is steered passively or switched from battery",
+  "board size",
+  "car-side missing-bulb warnings, which the converter does not promise to satisfy",
+  "ambient temperature range assumed for the potted thermal design"
+ ],
+ "arithmetic": [
+  "42 W / 12.8 V = 3.3 A per side; about 3.7 A at 14 V given filament behaviour",
+  "Both sides plus tail: 2 x 3.7 + 2 = 9.4 A, under the 15 A fuse",
+  "3.7 A squared x 30 mohm = 0.41 W per output",
+  "100 uA for 90 days = 0.22 Ah",
+  "100 Hz period is 10 ms, over ten times the test pulse, and flash half-period is about 330 ms, so a filter of tens of ms separates all three"
+ ]
+}

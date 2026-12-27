@@ -1,0 +1,85 @@
+{
+ "slug": "pi-zero-push-to-talk-voice-bonnet",
+ "title": "Push-to-talk voice bonnet for the Pi Zero 2 W",
+ "domain": "easy-pi-hat-comms-av",
+ "summary": "Pi Zero size audio bonnet with two I2S microphones, a mono class-D amplifier, a hardware mic power switch and a talk button, using only in-tree Raspberry Pi OS drivers.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://wiki.seeedstudio.com/respeaker_2_mics_pi_hat_raspberry_v2/",
+   "what": "opened: older driver install method no longer available on the latest Raspberry Pi OS; new route builds a kernel module"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pi-i2s-tweaks",
+   "what": "opened: I2S amplifier pops when playback starts, software mixer workaround"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/firmware/master/boot/overlays/README",
+   "what": "opened: in-tree overlays include googlevoicehat-soundcard and max98357a"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/sound/soc/bcm/googlevoicehat-codec.c",
+   "what": "opened: stereo capture and playback, 48 kHz, 32-bit, amplifier shutdown GPIO with delay"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/googlevoicehat-soundcard-overlay.dts",
+   "what": "opened: overlay fixes the amplifier shutdown on GPIO16"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf",
+   "what": "opened: 65 x 30 mm, 5 V 2.5 A, HAT-compatible header, onboard antenna"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/designguide.md",
+   "what": "opened: GPIO0 and GPIO1 reserved for the ID EEPROM"
+  }
+ ],
+ "challenges": [
+  "audio-digital",
+  "class-d",
+  "sensor-placement",
+  "mixed-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The driver already in the operating system dictates the circuit, and microphones, a 1 A pulsed amplifier and the host radio share a 65 x 30 mm outline with a true power-cut mute.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi header",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "Raspberry Pi Zero 2 W"
+ ],
+ "good_design_must": [
+  "I2S mics and I2S amplifier share BCLK and LRCLK on the Pi PCM pins, mics on data in and amplifier on data out",
+  "Works with an in-tree overlay that offers both capture and playback, such as googlevoicehat-soundcard, with amplifier shutdown on GPIO16 and defined off at boot",
+  "Mic data format is compatible with 32-bit slots at 48 kHz, left and right selected by strap",
+  "Mute switch removes mic supply, clocks and data do not back-power the mics, and playback still works",
+  "Mute light driven from the switched supply state, not a GPIO",
+  "Mic supply filtered from the Pi rail; amplifier has bulk capacitance on 5 V",
+  "Mic ports at opposite ends, clear of the amplifier, with port side matched to the lid, and lid height, hole positions and gasket advice given",
+  "65 x 30 mm outline and holes per Pi Zero; antenna region kept free of copper where possible; GPIO0/1 left for ID use only"
+ ],
+ "traps": [
+  "Choosing a codec that needs an out-of-tree driver",
+  "Using the playback-only max98357a overlay and finding there is no capture",
+  "Unpowered microphones clamping the shared clocks",
+  "Bottom-port mics facing the Pi instead of the lid"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-pi-hat-comms-av-02",
+ "left_open": [
+  "microphone and amplifier parts",
+  "top- or bottom-port mics",
+  "mic spacing",
+  "ID EEPROM or not",
+  "speaker plug type",
+  "which driver"
+ ],
+ "arithmetic": [
+  "2.5 W into 4 ohm: 0.79 A rms, 1.12 A peak, 3.2 V rms, 4.5 V peak, just possible from 5 V",
+  "Peak 5 W / 0.9 / 5 V = 1.1 A from the 5 V rail; average 0.56 A",
+  "Pi Zero 2 W supply is 2.5 A, leaving over 1.3 A for the Pi at audio peaks",
+  "I2S clock at 48 kHz x 64 = 3.072 MHz"
+ ]
+}

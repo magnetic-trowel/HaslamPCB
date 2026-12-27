@@ -1,0 +1,76 @@
+{
+ "slug": "village-hydro-induction-generator-ballast-governor",
+ "title": "Ballast governor for a 2.2 kW village water turbine",
+ "length_band": "medium",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-01",
+ "audience": "education",
+ "summary": "Self-powered 230 V, 2.2 kW electronic load controller that steers surplus power from a stand-alone induction generator into a water heater, with independent overvoltage shutdown.",
+ "sources": [
+  {
+   "url": "https://koreascience.kr/article/JAKO201030159710924.pdf",
+   "what": "Paper opened: load controller for a self-excited induction generator with single-phase loads, rectifier plus chopper, 18 ohm 12 A dump resistor for 2.3 kW, stray inductance of the dump load, inrush of the DC capacitor"
+  },
+  {
+   "url": "https://ewh.ieee.org/conf/powertech/2009/papers/436.pdf",
+   "what": "Paper opened: autonomous 2.2 kW induction generator, dump load keeps active power constant, mechanical governing is slow"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Induction_generator",
+   "what": "Opened: capacitor excitation, voltage and frequency not self-regulating, stops generating when overloaded"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Pico_hydro",
+   "what": "Opened: definition under 5 kW, Kenyan schemes of 1.1 and 2.2 kW"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "safety-interlock",
+  "emi-source",
+  "mains-isolation",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "The board regulates a self-excited machine that runs away when unloaded and dies when overloaded, is powered by that same machine from standstill, and must fail safe when its only actuator fails.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 2,
+ "voltages": "120-265 V AC working, 400 V AC survival, up to about 570 V DC peak; low-voltage control rails",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "Power stage and housekeeping supply rated for 566 V peak plus switching overshoot, not a 400 V class",
+  "Freewheel or clamp path for the inductance of 10 m of heater cable",
+  "Little or no bulk capacitance after the rectifier, or controlled charging, since it distorts current and loads the machine at start",
+  "Voltage sensing filtered or synchronised so ballast chopping does not alias into the loop",
+  "Overvoltage detector, reference and contactor/trip drive separate from the regulating loop, working from the generator voltage",
+  "Undervoltage lockout holding ballast and contactor off below about 120 V during build-up",
+  "Creepage and clearance for 400 V AC in a humid polluted enclosure, with slots or spacing between line and touchable controls",
+  "Rectifier and switch on one edge for the external heatsink, with insulated mounting and roughly 30 W to remove",
+  "Surge protection that does not conduct continuously at 400 V AC"
+ ],
+ "traps": [
+  "Phase-angle control that takes lagging current and upsets excitation",
+  "Varistors chosen for a 275 V mains that burn during an hour at 400 V",
+  "Overvoltage trip implemented in the same microcontroller as the regulator",
+  "A large DC-link capacitor that stops self-excitation or gives heavy inrush"
+ ],
+ "left_open": [
+  "chopper, burst or segmented ballast switching",
+  "switching frequency",
+  "microcontroller or analogue control",
+  "isolation of controls",
+  "housekeeping supply topology",
+  "EMI filter",
+  "board size"
+ ],
+ "arithmetic": [
+  "3 kW at 230 V = 17.6 ohm; 2.2 kW needs 73 % duty; 244 V gives 3.4 kW full on",
+  "2.2 kW / 230 V = 9.6 A rms; element peak current at 244 V = 345 / 17.6 = 19.6 A",
+  "230 V +/- 6 % = 216-244 V; trips at 190 V and 265 V sit clear of the band",
+  "400 V AC = 566 V peak",
+  "Losses: bridge about 2 V x 8.6 A = 17 W plus switch and diode about 10-15 W = roughly 30 W",
+  "A shorted chopper puts 3 kW on a 2.2 kW source: generator collapses, which is a safe outcome; an open one is the hazardous failure"
+ ]
+}

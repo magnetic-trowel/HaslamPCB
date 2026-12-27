@@ -1,0 +1,76 @@
+{
+ "slug": "two-ear-audiometer-output-stage",
+ "title": "Audiometer board for two ears and a bone vibrator",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-22",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "USB-powered, patient-isolated audiometer with two independent 10 ohm earphone channels and a bone vibrator output, covering about 130 dB down to a third of a microvolt.",
+ "sources": [
+  {
+   "url": "https://wiki.biophysics.science.ru.nl/Radioear_3045_specifications",
+   "what": "Opened: DD45 audiometric headset, 10 ohm, 126.7 dB SPL at 1 V rms, 106.7 dB at 1 mW, linear to 500 mW, two 6.3 mm mono plugs"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Audiometer",
+   "what": "Opened: PC-controlled units with headphones, patient button and bone vibrators; relevant IEC 60645, ISO 389 standards"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Audiometry",
+   "what": "Opened: background on pure-tone testing and attenuation"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "power-isolated",
+  "isolation-signal",
+  "safety-interlock",
+  "usb-fs"
+ ],
+ "distinct_because": "Output noise has to be below hearing threshold on sensitive 10 ohm earphones while another output plays loud masking, so attenuation belongs after the power stage and return resistance sets crosstalk.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "5 V USB; isolated analogue rails",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Coarse attenuation after the power amplifier with a low source impedance at the jack, so amplifier noise is attenuated with the tone",
+  "Two independent signal channels plus a bone output usable together with masking",
+  "Separate return for each 10 ohm load back to its own driver, no shared milliohms",
+  "Relays open by default, forced open by supply loss, reset and a hardware watchdog",
+  "Hardware detector that disconnects an earphone held above about 1.2 V rms within 0.1 s while passing a clean 1 V rms sine, and DC blocking or DC-fault disconnection",
+  "Reinforced-type isolation of both USB data and power with creepage kept through the board, and a low-noise isolated supply filtered below 0.1 uV at the jacks",
+  "Level switching done while muted or at zero so no click is produced",
+  "Patient button input ESD protected on the patient side",
+  "Calibration test points and non-volatile calibration table"
+ ],
+ "traps": [
+  "Meeting the noise figure only by opening the output relays, so the hiss returns with the faintest tones",
+  "Relying on DAC digital volume or a headphone amplifier gain control for the bottom 60 dB",
+  "Common sleeve conductor for the earphone jacks",
+  "Isolated converter ripple or USB frame-rate whine in the output return",
+  "Relay coil transients coupling clicks into the earphone lines",
+  "A simple peak clamp as the 1.2 V rms limit: a 1 V rms sine already peaks at 1.41 V, so a square wave under the same clamp exceeds the limit"
+ ],
+ "left_open": [
+  "split of range among DAC, amplifier and attenuator",
+  "relay or analogue-switch attenuators",
+  "which side of the barrier holds the controller",
+  "converter type and frequency",
+  "MCU and DAC",
+  "jack-side meter access"
+ ],
+ "arithmetic": [
+  "100 dB HL at 1 kHz is about 107.5 dB SPL (threshold about 7.5 dB SPL, from general knowledge of ISO 389, not opened): 107.5-126.7 = -19.2 dB V = 0.11 V",
+  "-10 dB HL: -2.5 dB SPL, -129.2 dB V = 0.35 uV",
+  "250 Hz threshold about 25 dB SPL: 90 dB HL = 115 dB SPL = 0.26 V if sensitivity is flat, inside 1 V",
+  "1 uV over 20 kHz = 7 nV/rtHz, about 0.11 uV in a 230 Hz third-octave at 1 kHz, 10 dB below the faintest tone; 10 ohm Johnson noise is 0.4 nV/rtHz",
+  "1 V to 1 uV = 120 dB, beyond an ordinary headphone amplifier output",
+  "80 dB into 10 ohm = 1 mohm of shared return",
+  "Loads: 1 V into 10 ohm = 0.1 A, 1.5 V = 0.15 A; one earphone masking plus bone: 0.325 W delivered. Class AB at +/-3 V: average supply about 0.9 x 0.25 A x 3 V = 0.7 W; at 75 % converter efficiency 0.9 W plus about 0.5 W electronics, under 2.5 W",
+  "Idea corrected: 2 V full scale was not needed; bone vibrator 1.5 V is an estimate, its data sheet was not found",
+  "Ceiling: 1 V rms sine = 1.41 V peak; a square wave of that peak is 1.41 V rms, so the 1.2 V rms limit needs level detection and a time allowance (0.1 s)"
+ ]
+}

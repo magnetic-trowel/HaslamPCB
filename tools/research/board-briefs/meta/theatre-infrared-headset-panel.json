@@ -1,0 +1,74 @@
+{
+ "slug": "theatre-infrared-headset-panel",
+ "title": "Two-channel infrared transmitter panel for theatre hearing headsets",
+ "domain": "src-small-business",
+ "idea_id": "src-small-business-13",
+ "length_band": "medium",
+ "summary": "Wall panel that turns two balanced audio channels into 2.3 and 2.8 MHz FM infrared light at 3.5 W optical for a small theatre.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Assistive_listening_device",
+   "what": "FM, infrared and loop methods; FM channels at 72-76 MHz"
+  },
+  {
+   "url": "https://archive.org/download/manualsonline-id-791574bc-16ba-42ad-9d15-649a2abe8179/791574bc-16ba-42ad-9d15-649a2abe8179.pdf",
+   "what": "Emitter with 3.5 W IR from 24 V 35 VA, housing size, 2.3/2.8/3.3/3.8 MHz carriers, +/-50 kHz, 50 us, coverage 285-2600 m2 depending on receiver"
+  },
+  {
+   "url": "https://www.listentech.com/shop/product/lt-84-01/",
+   "what": "Same four carrier frequencies and 60 dB SNR in another maker's radiator"
+  },
+  {
+   "url": "https://www.vishay.com/docs/83398/vsmy2850.pdf",
+   "what": "High-speed 850 nm emitter: 10 ns rise time, 55 mW at 100 mA; this one is only +/-10 degrees, so a wide-angle part of the same speed is needed"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "audio-analog",
+  "emi-source",
+  "thermal",
+  "long-cable",
+  "mixed-signal"
+ ],
+ "distinct_because": "Over an amp of LED current must be linearly modulated by two MHz carriers across a large panel without becoming a radio transmitter or intermodulating.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "24 V in; audio and logic rails",
+ "max_current_A": 1.25,
+ "named_parts": [],
+ "good_design_must": [
+  "LEDs with rise time of a few tens of ns or less and wide angle, about 60 at 100 mA class or fewer larger ones, eye-safety considered",
+  "Drivers local to each LED group so the MHz current loops stay small, with local storage",
+  "Separate LED groups per carrier or a demonstrated linear driver, so 2f2-f1 at 3.3 MHz and 2f1-f2 at 1.8 MHz are low",
+  "Crystal-referenced or trimmed carriers within 10 kHz, with +/-50 kHz deviation and a limiter ahead of the modulator",
+  "RF filtering on balanced inputs and common-mode filtering on supply and audio cables",
+  "Heat path from LEDs and linear drivers to the back plate with a temperature sum at 40 C",
+  "String count compatible with 24 V minus cable drop",
+  "Balanced input accepts +20 dBu without clipping"
+ ],
+ "traps": [
+  "One central power stage feeding long string wiring",
+  "940 nm remote-control LEDs with near-microsecond response",
+  "Class-A driver plus LED drop exceeding the 30 W input",
+  "Treating the LEDs as loads for slow bypass capacitors"
+ ],
+ "left_open": [
+  "FM generation by VCO, PLL, DDS or microcontroller/FPGA",
+  "shared or per-channel LEDs",
+  "LED wavelength, count and string length",
+  "linear or switched drive",
+  "limiter and silence detector implementation"
+ ],
+ "arithmetic": [
+  "3.5 W optical at about 35 % LED efficiency = 10 W electrical in LEDs; 60 LEDs x 58 mW each at about 100 mA",
+  "Six strings of ten at 100 mA: 0.6 A average x 24 V = 14.4 W, plus electronics; under 30 W. Shorter strings or lower efficiency still fit",
+  "Peak string current at full modulation about twice average: 1.2 A total",
+  "24 V x 1.25 A = 30 W; 15 m of 0.75 mm2 pair is about 0.7 ohm, 0.9 V drop",
+  "Room 12 x 14 = 168 m2; reference emitter rated 285 m2 on one channel with its least sensitive receiver, times 18/28 for two channels = 183 m2",
+  "2 x 2.8 - 2.3 = 3.3 MHz",
+  "+20 dBu = 7.75 V rms, 22 V peak to peak"
+ ]
+}

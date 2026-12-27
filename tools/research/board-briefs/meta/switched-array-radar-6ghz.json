@@ -1,0 +1,77 @@
+{
+ "slug": "switched-array-radar-6ghz",
+ "title": "6 GHz switched-array radar for snow walls and bridges",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-14",
+ "length_band": "long",
+ "summary": "5.5-6.0 GHz FMCW radar board with 4 switched transmit and 8 switched receive ports, ECP5 and USB 2.0 HS, for snow and bridge imaging.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hforsten.com/third-version-of-homemade-6-ghz-fmcw-radar.html",
+   "what": "Opened: +15 dBm, 40 MHz ADC, about 350 parts, buck spurs needing linear regulators, ADC/PLL clock lock, lines radiating, FR-4 patch 150 MHz shift, switched array suggestion"
+  },
+  {
+   "url": "https://hforsten.com/homemade-polarimetric-synthetic-aperture-radar-drone.html",
+   "what": "Opened: TX-RX leakage saturating the LNA near -20 dBm, isolation needs, range resolution versus bandwidth"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Interferometric_synthetic-aperture_radar",
+   "what": "Opened: ground-based radar interferometry used for displacement of structures and slopes"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "fpga-bga",
+  "clock-jitter",
+  "low-noise-analog",
+  "usb-hs",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Isolation among twelve 6 GHz ports and self-generated spurs, not raw sensitivity, set whether the image can be trusted.",
+ "size_class": "XL",
+ "est_parts": 330,
+ "est_layers": 6,
+ "voltages": "10-15 V in; about 5 V, 3.3 V, 2.5 V, 1.1 V, quiet RF and synthesizer rails",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "Lattice ECP5"
+ ],
+ "good_design_must": [
+  "Synthesizer reference, ADC clock and FPGA sweep timing derived from one low-noise oscillator",
+  "At least 40 dB port-to-port isolation at board level: absorptive or cascaded switches, shielding and grounded separation of 6 GHz lines",
+  "No receiver compression with -25 dBm of leakage; beat-signal high-pass shaping before the ADC",
+  "Anti-alias filtering and enough converter dynamic range, including processing gain, to be receiver-noise limited",
+  "Post-regulated quiet rails for VCO, PLL, LNA and ADC, separate from FPGA supplies",
+  "50 ohm controlled-impedance lines and SMA launches good at 6 GHz",
+  "ECP5 rails, sequencing, decoupling, configuration flash and JTAG access; HS USB as a 90 ohm pair",
+  "Reverse-battery protection, no power path between USB and battery, and a heat path without a fan"
+ ],
+ "traps": [
+  "Taking switch datasheet isolation as the board's isolation",
+  "Independent ADC and PLL oscillators, making sweep-to-sweep sampling slide",
+  "Buck spurs assumed harmless because the switching frequency is above the beat band",
+  "LNA gain so high that transmit leakage compresses the mixer or beat amplifier"
+ ],
+ "left_open": [
+  "synthesizer and VCO",
+  "number of receive chains",
+  "LNA before or after switches",
+  "ADC type and rate",
+  "USB interface chip",
+  "shielding method",
+  "board stackup"
+ ],
+ "arithmetic": [
+  "c/(2 x 500 MHz) = 0.30 m range cell",
+  "32 elements at half wavelength: 2/32 rad = 3.6 degrees",
+  "500 MHz/1 ms x 667 ns = 333 kHz beat at 100 m",
+  "32 sweeps in 50 ms = 1.56 ms per sweep slot with one receiver, enough for a 1 ms sweep",
+  "0.2 mm x 2 / 52.1 mm x 360 = 2.8 degrees",
+  "15 dBm - 40 dB = -25 dBm leakage; 1 m2 at 100 m with 11 dBi antennas returns about -102 dBm; noise in 1 kHz at NF 8 dB = -136 dBm, so 34 dB SNR per sweep",
+  "14-bit 40 MS/s, 72 dB + 46 dB processing gain = 118 dB versus 111 dB leakage-to-noise",
+  "Raw 40 MS/s x 2 bytes = 80 MB/s, beyond USB 2.0; decimated to about 1-2 MS/s x 2 bytes = 2-4 MB/s per chain",
+  "9 W / 12 V x 4 h = 3 Ah; a 7 Ah lead-acid battery gives roughly half its capacity, 3.5 Ah, at -20 C (typical figure, not looked up)"
+ ],
+ "notes": "JLCPCB lookup: LFE5U-25F BG256 in stock (728); HMC7992 SP4T (to 6 GHz, 45 dB) 180 in stock; ADF4159 in stock; HMC431 VCO only 2 in stock so not named. Antennas moved off-board from the original idea because FR-4 detuned the source author's patches. The DTIC paper refused access and is not used."
+}

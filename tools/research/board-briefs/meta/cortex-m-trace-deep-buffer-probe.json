@@ -1,0 +1,81 @@
+{
+ "slug": "cortex-m-trace-deep-buffer-probe",
+ "title": "Trace probe with a few seconds of memory for Cortex-M",
+ "domain": "logic-debug",
+ "summary": "FPGA probe that records 4-bit Cortex-M parallel trace at 1.2 Gbit/s into a triggered DDR3 ring buffer and uploads it over USB 2.0, with SWD on the same header.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://orbcode.org/orbtrace-mini/",
+   "what": "open ECP5 trace probe: 1-4 bit trace, 1.8-3.3 V targets, USB 2.0 HS, only 64 Mbit RAM"
+  },
+  {
+   "url": "https://github.com/orbcode/orbtrace",
+   "what": "trace gateware (README read from the raw file): speed claims removed pending tests, flying wires limit speed"
+  },
+  {
+   "url": "https://www.segger.com/products/debug-probes/j-trace/",
+   "what": "commercial probe supports 150 MHz maximum trace clock, 300 MHz TPIU"
+  },
+  {
+   "url": "https://kb.segger.com/19-pin_JTAG/SWD_and_Trace_Connector",
+   "what": "1.27 mm connector pinout: VTref, SWD, TRACECLK, four data lines, optional 5 V pins; trace clock is usually half the CPU clock"
+  },
+  {
+   "url": "https://www.keil.com/support/man/docs/ulinkpro/ulinkpro_board_design.asp",
+   "what": "trace edges are very fast even at low frequency; crosstalk and stubs matter"
+  }
+ ],
+ "challenges": [
+  "ddr",
+  "fpga-bga",
+  "usb-hs",
+  "level-shifting",
+  "fine-pitch"
+ ],
+ "distinct_because": "Source-synchronous capture on both edges of a foreign clock that stops and changes speed, with per-line deskew, feeding a multi-second lossless ring buffer.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "5 V USB-C in; 1.8-3.3 V target I/O; about 1.1, 1.35, 1.8, 2.5, 3.3 V rails",
+ "max_current_A": 1,
+ "named_parts": [
+  "Lattice ECP5"
+ ],
+ "good_design_must": [
+  "Input stage for 1.8-3.3 V levels referenced to the target pin, good for 150 MHz DDR, low capacitance, matched delay across clock and data",
+  "Trace clock brought to an FPGA clock-capable input with per-line programmable delay, not dependent on a PLL staying locked",
+  "DDR3 or equal of at least 450 MB with sustained write bandwidth well above 150 MB/s, on FPGA pins and bank voltages that suit it",
+  "No back-power into an unpowered target through trace, SWD or reference pins",
+  "SWD and reset drivers following the target voltage",
+  "Bidirectional-safe USB 2.0 high-speed PHY and connection with 90 ohm differential routing",
+  "Rails sequenced and sized within 2.5 W from USB-C 5 V, with correct sink resistors",
+  "Configuration flash and a recovery path for bad gateware"
+ ],
+ "traps": [
+  "PLL-only capture that loses data each time the target changes clock",
+  "Slow auto-direction level shifters in the trace path",
+  "On-chip RAM or a small PSRAM giving milliseconds instead of seconds",
+  "5 V pins on some target headers wired as ground"
+ ],
+ "length_band": "short",
+ "idea_id": "logic-debug-23",
+ "left_open": [
+  "input buffer or comparator type",
+  "memory type and width",
+  "USB PHY or bridge",
+  "power architecture",
+  "side connector and trigger protection",
+  "indicators",
+  "enclosure and size"
+ ],
+ "arithmetic": [
+  "4 lines x 150 MHz x 2 = 1.2 Gbit/s = 150 MB/s",
+  "Bit time 1 / 300 Mbit/s = 3.33 ns",
+  "3 s x 150 MB/s = 450 MB; one 4 Gbit DDR3 (537 MB) holds 3.6 s",
+  "537 MB at about 40 MB/s over USB 2.0 HS = 13 s, inside 20 s",
+  "16-bit DDR3 at 800 MT/s = 1.6 GB/s peak, over ten times the capture rate",
+  "Power estimate: FPGA 1 W, DDR3 0.4 W, PHY 0.2 W, buffers 0.2 W, 85 % conversion = about 2.1 W; inside the 2.5 W (5 V, 0.5 A) of an ordinary USB 2.0 port, with little to spare"
+ ],
+ "notes": "Idea corrected: USB 3 dropped because the buffer makes it unnecessary; low end of target range raised from 1.2 V to 1.8 V. LFE5U-25F-7BG256I (728) and MT41K256M16TW-107 (3045) seen in JLCPCB stock; larger ECP5 parts mostly out."
+}

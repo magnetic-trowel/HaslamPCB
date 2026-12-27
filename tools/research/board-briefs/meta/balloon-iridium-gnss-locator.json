@@ -1,0 +1,86 @@
+{
+ "slug": "balloon-iridium-gnss-locator",
+ "title": "Independent satellite locator for a week-long balloon payload",
+ "domain": "space-highalt",
+ "idea_id": "space-highalt-21",
+ "length_band": "long",
+ "summary": "Self-powered Iridium SBD and GNSS locator with top and bottom antenna pairs for a research group's own week-long stratospheric balloon payload.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://docs.groundcontrol.com/iot/rockblock/user-manual/9603-power-consumption",
+   "what": "2.8 A-s per successful session, 3.8 A-s failed, 20-30 s typical duration"
+  },
+  {
+   "url": "https://docs.groundcontrol.com/iot/rockblock/electrical/power-supply",
+   "what": "1.5 A at 5 V in about 10 ms bursts without supercapacitors (9602 carrier figure); supercapacitor buffering on 9603 carriers"
+  },
+  {
+   "url": "https://docs.groundcontrol.com/iot/rockblock/electrical/rf-specification",
+   "what": "1616-1626.5 MHz, TDD, RHCP, 1.6 W in the transmit slot; do not use a GPS antenna"
+  },
+  {
+   "url": "https://www.groundcontrol.com/product/rockblock-9603/",
+   "what": "current product built on the Iridium 9603N, 340-byte messages, -40 to 85 C"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf",
+   "what": "a receiver with 80 km limit, 25 mW tracking, LNA before SAW, 0 dBm maximum RF input, -148 dBm cold start"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/lithiuml91l92_appman.pdf",
+   "what": "LiFeS2 cells: -40 C rated limit, near full capacity at 25 mA at -40 C, lower voltage at high drain when cold"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "rf-microwave",
+  "battery-ultra-low-power",
+  "harsh-environment",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 1.6 W L-band transmitter can damage the GNSS input 41 MHz away, while cold primary cells cannot supply its bursts and orientation picks between two antenna sets.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "about 5-11 V from cells or 5 V USB; 5 V modem; 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "Iridium 9603N"
+ ],
+ "good_design_must": [
+  "Filtering or limiting before the first GNSS amplifier so burst power at the receiver input stays under its absolute maximum",
+  "GNSS noise-figure cost of that protection stated and justified",
+  "Antenna switches rated above 32 dBm for transmit, low loss, and never switched during a burst",
+  "5 V burst reservoir with ESR and capacitance adequate at -40 C, and cell current limited to 250 mA",
+  "Receiver configured for high altitude after every cold start",
+  "50 ohm controlled-impedance paths from modem and antennas",
+  "Watchdog and hard power cycling of modem and receiver",
+  "Sleep, pull-pin and leakage currents in microamps, including the reservoir"
+ ],
+ "traps": [
+  "A receiver module with internal LNA ahead of its SAW exposed directly to the coupled burst",
+  "Supercapacitors specified only at room temperature",
+  "Drawing 1.5 A from cells at -50 C",
+  "Receiver silently stopping above 18 km after a restart"
+ ],
+ "left_open": [
+  "cell arrangement and converter topology",
+  "receiver",
+  "filter, limiter and switch line-up",
+  "burst reservoir type",
+  "orientation sensor",
+  "coax connector family"
+ ],
+ "arithmetic": [
+  "144 per day x 7 = 1008 sessions; 14 J + 0.3 x 19 J = 20 J average; 20 kJ = 5.6 Wh, 6.6 Wh at 85 percent",
+  "GNSS on continuously 25 mW x 168 h / 0.85 = 4.9 Wh; total about 11.5 Wh",
+  "Six AA x 1.5 V x 3 Ah = 27 Wh; half is 13.5 Wh",
+  "Post landing 56 sessions add about 0.4 Wh",
+  "1.6 W = 32 dBm; minus 15 dB = +17 dBm at the GNSS port against 0 dBm maximum on a typical module",
+  "1.5 A at 5 V for 10 ms = 75 mJ; one burst per 90 ms averages 0.83 W, about 140 mA from 7 V at 85 percent",
+  "1616 - 1575.42 = 40.6 MHz",
+  "Mass: six cells about 90 g"
+ ]
+}

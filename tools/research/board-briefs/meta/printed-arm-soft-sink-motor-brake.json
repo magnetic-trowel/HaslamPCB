@@ -1,0 +1,72 @@
+{
+ "slug": "printed-arm-soft-sink-motor-brake",
+ "title": "Soft-landing board for a printed robot arm that must not slam down",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-16",
+ "length_band": "short",
+ "summary": "In-line board between a six-axis controller and two stepper motors that shorts their windings within 10 ms, unpowered and without firmware, so a printed arm sinks instead of falling.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://learn.watterott.com/silentstepstick/faq/",
+   "what": "Opened: disabling drivers makes motors freewheel, supply must not be removed while motors move, cooling limits per driver, winding power estimate"
+  },
+  {
+   "url": "https://forum.pololu.com/t/back-emf-from-motor-upsetting-supply/15863",
+   "what": "Opened: eight steppers on one 24 V supply; abrupt de-energising lifts the rail to about 32 V or more"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Dynamic_braking",
+   "what": "Opened: shorting the terminals of a permanent-magnet motor brakes it, with the energy lost as heat in the motor"
+  },
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+   "what": "Opened: small two-pole signal relay, 2 A carry, 3 ms maximum release time, 4.6 mA coil at 24 V; shows contacts can meet the 10 ms limit"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "motor-drive",
+  "inductive-load",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A default-shorted, zero-power brake across live chopper outputs needs a break-before-make sequence that holds through every power state, with no processor.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "24 V in; motor phases chopped at 24 V; 3.3 V logic lines",
+ "max_current_A": 2.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Coil shorting closed with no power, for example normally closed contacts or depletion devices, on both phases of both motors",
+  "Drivers enabled only after the short has opened, and short applied only after the drivers are off and winding current has decayed",
+  "Release to short within 10 ms, including release time slowed by any coil flyback diode",
+  "24 V loss detected well above 8 V, with the order kept as the rail collapses",
+  "Enable output releases by default when the board is unpowered",
+  "Latched state needing a low-to-high on the arm line after power is good; a line already high does not count",
+  "No back-feed from the 3.3 V arm and enable lines into an unpowered board",
+  "Latch and stop-loop inputs filtered against the chopped motor currents on the same small board"
+ ],
+ "traps": [
+  "Relay with a plain flyback diode that releases too slowly",
+  "Contacts closing across an enabled driver during brown-out recovery",
+  "Relays and enable driven from the same signal with no delay between them",
+  "Arm input treated as a level, so the arm wakes when power returns"
+ ],
+ "left_open": [
+  "shorting device, in series or parallel arrangement",
+  "sequencing and latch circuit",
+  "undervoltage threshold",
+  "connector families",
+  "whether an actually opened contact is checked"
+ ],
+ "arithmetic": [
+  "Motor current through the board: 1.5 A RMS, 2.1 A peak per phase, only through copper and plugs if the short is in parallel",
+  "Winding current decay after driver off: 3 mH x 2.1 A / 24 V = 0.26 ms",
+  "Time budget: about 1 ms detection, 1 ms decay, 3-4 ms relay release, bounce 1-2 ms: about 7 ms of 10",
+  "Sag: the whole arm holding takes about 43 W, 1.8 A at 24 V; with an assumed 1000 uF, 24 to 19 V takes 2.8 ms and 19 to 8 V a further 6 ms, so drivers can be stopped in time",
+  "Assumed motor 0.45 N m at 2.1 A peak: Kt 0.21 N m/A; about 2 N m at the shoulder through 20:1 is 0.1 N m; shorted torque Kt^2 w R/(R^2+(50 w L)^2) balances at 5 rad/s, 15 deg/s at the arm",
+  "Braking peaks at 50 w L = R: 13 rad/s motor, 38 deg/s arm; unbraked arm, inertia about 0.045 kg m2, 44 rad/s2, reaches that 0.67 rad/s in about 15 ms, so 10 ms is needed",
+  "Shorted current about 0.5 A peak at the sink speed; board heat well under 1 W"
+ ]
+}

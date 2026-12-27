@@ -1,0 +1,74 @@
+{
+ "slug": "class-e-cw-transmitter-40m",
+ "title": "5 W class-E Morse transmitter for 40 metres, no processor",
+ "domain": "rf-transmit",
+ "summary": "Through-hole 5 W class-E 7 MHz CW transmitter for classes and summits, with shaped keying, mismatch survival and receive changeover, no microcontroller.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://g4tgj.github.io/5-Band-CW-QRP-Transceiver-Transmit-Board",
+   "what": "Opened: 5 W class-E board, 700-850 mA total, driver about 100 mA, 60-80 % PA efficiency, drain 50-60 V, post-transmit leakage effect on receive"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/97.307",
+   "what": "Opened: keyclick rule and 43 dB spurious limit below 30 MHz"
+  },
+  {
+   "url": "https://www.vishay.com/docs/91015/irf510.pdf",
+   "what": "Opened: 100 V, 0.54 ohm, Coss 81 pF at 25 V, Qg 8.3 nC, threshold 2-4 V"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "fast-pulse",
+  "inductive-load",
+  "thermal",
+  "through-hole"
+ ],
+ "distinct_because": "Switch-mode RF final whose tuning includes board capacitance, combined with a linear envelope keyer and abuse survival, all in hand-soldered parts without firmware.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "9-13.8 V in; about 50 V drain peak, higher in mismatch; low-voltage logic supply",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Network computed for about 5 W at 13.8 V with device and board capacitance included, and a trim method plus probe point",
+  "Drain clamp or equivalent with energy and capacitance accounted for, and a device rating well above 50 V",
+  "Envelope shaping of the drain supply with series-device dissipation checked for edges, dots and one-minute key-down",
+  "Drive removed or gate held low with no clock; clock present before the envelope rises and until it has fallen",
+  "Low-pass filter giving 50 dB total with realistic toroid Q, in use on transmit",
+  "Receive port isolated by at least 27 dB on transmit with changeover sequenced so no hot switching, and hang time",
+  "Final's drain has a defined bias in receive",
+  "Key-up oscillator or clock leakage addressed without introducing chirp"
+ ],
+ "traps": [
+  "Promising 5 W at 9 V",
+  "Driving a standard-gate MOSFET from 3.3 V or 5 V logic",
+  "Clamp capacitance or board copper detuning class-E",
+  "Clock loss leaving the FET on through the choke",
+  "Gate-drive current pulses pulling the crystal oscillator"
+ ],
+ "length_band": "medium",
+ "idea_id": "rf-transmit-04",
+ "left_open": [
+  "final transistor and driver",
+  "drain clamp method",
+  "filter type and order",
+  "relay or electronic changeover",
+  "oscillator keyed, gated or shielded",
+  "keyer topology",
+  "heatsinking"
+ ],
+ "arithmetic": [
+  "Class-E load R = 0.577 V^2/P = 0.577 x 190 / 5 = 22 ohm at 13.8 V; same network at 9 V gives 5 x (9/13.8)^2 = 2.1 W, so the idea's 5 W over 9-13.8 V was corrected",
+  "Peak drain 3.56 x 13.8 = 49 V",
+  "Shunt capacitance 0.1836/(omega R) = 0.1836/(4.46e7 x 22) = 187 pF at 7.1 MHz, larger than the 81 pF of a typical 100 V part, so feasible",
+  "Input: 5/0.75 = 6.7 W = 0.48 A at 13.8 V, plus about 0.1 A driver and 0.05-0.1 A relay and logic = under 0.7 A",
+  "Gate drive: 8.3 nC x 7.1 MHz = 59 mA average",
+  "Loss in the final about 1.7 W",
+  "Isolation: 5 W to 10 mW = 27 dB",
+  "25 wpm dot = 1.2/25 = 48 ms, so 5 ms edges fit"
+ ],
+ "notes": "IRF510PBF 1212 in stock at JLCPCB when checked; hand assembly is intended. Class-E formulas are standard textbook values, not from an opened page. The 3-cell pack range is about 9-12.6 V. For licensed amateurs."
+}

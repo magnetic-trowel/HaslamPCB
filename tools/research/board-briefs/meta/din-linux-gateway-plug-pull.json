@@ -1,0 +1,79 @@
+{
+ "slug": "din-linux-gateway-plug-pull",
+ "title": "Panel gateway that doesn't mind the breaker being thrown",
+ "domain": "linux-mcu",
+ "idea_id": "linux-mcu-13",
+ "length_band": "short",
+ "summary": "DIN-rail AM3358 Linux gateway with a supercapacitor-class reserve giving 5 s for clean shutdown and defined behaviour on every power flicker.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://jaycarlson.net/embedded-linux/",
+   "what": "AM335x needs about five rails; ignoring its sequencing gave unreliable start-up; dual Ethernet MACs; 0.8 mm BGA"
+  },
+  {
+   "url": "https://docs.beagleboard.org/boards/beaglebone/black/ch06.html",
+   "what": "PMIC rail order, PGOOD and power-off behaviour for AM335x with DDR3L"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/am3358.pdf",
+   "what": "Section 6.1.2 power-down sequencing: reset low first, reverse order, VDDS to VDDSHV difference under 2 V"
+  },
+  {
+   "url": "https://www.vishay.com/docs/28578/_3vedlcsdeliverlongeruseflife.pdf",
+   "what": "Search result: life doubles per 10 C lower and per 0.2 V lower"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "industrial-24v",
+  "isolation-signal",
+  "ddr",
+  "ethernet",
+  "redundancy"
+ ],
+ "distinct_because": "The hard part is the state machine and energy path of repeated power loss and return, down to rail order when the reserve is exhausted, on top of a DDR3L Linux board.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 6,
+ "voltages": "9-36 V in; reserve bus; 5 V, 3.3 V, 1.8 V, 1.35/1.5 V, 1.1 V; two isolated 5 V or 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "TI AM3358"
+ ],
+ "good_design_must": [
+  "Reserve sized for 20 J delivered at end of life, with converter loss and ESR included",
+  "Cells run below rated voltage and balanced, to reach five years at 40 C average",
+  "Charger limits total input to 15 W and handover has no fighting converters or dropout",
+  "Early power-fail interrupt taken from the input side, not the regulated rail",
+  "PMIC or sequencer controls down order when the reserve collapses, with reset asserted first",
+  "A supervisor forces a full off and clean restart if power returns during shutdown, and blocks boot until the reserve can cover a shutdown",
+  "Two independently isolated RS-485 ports with surge protection and no back-feeding",
+  "Reverse polarity and transient protection on the 9-36 V input"
+ ],
+ "traps": [
+  "Sizing the reserve on new capacitance at full rated cell voltage",
+  "Processor halted but never rebooted when input returns during shutdown",
+  "Console, USB or field ports feeding the unpowered SoC through I/O pins",
+  "Relying on the SoC internal RTC from a coin cell, which drains it"
+ ],
+ "left_open": [
+  "Energy storage type and voltage",
+  "PMIC",
+  "Isolation parts",
+  "RS-485 termination and bias",
+  "Isolation rating",
+  "Board depth",
+  "RS-485 two-wire or four-wire (two-wire half duplex is the normal reading)",
+  "eMMC capacity",
+  "whether a memory stick is shed when input power is lost (its draw is not in the 4 W)"
+ ],
+ "arithmetic": [
+  "4 W x 5 s = 20 J; at 85% conversion 23.5 J from store",
+  "Three 10 F cells in series at 2.3 V each: 3.33 F at 6.9 V; to 3.5 V gives 59 J new, 41 J at 70% capacitance",
+  "Life: 2000 h at 65 C/2.7 V x 5.7 (40 C) x 4 (2.3 V) = 45 000 h = 5.2 years; needs 2000 h class cells or more derating",
+  "Charge 59 J in 120 s = 0.5 W; total about 5.5 W, far under 15 W",
+  "At 9 V input 15 W is 1.7 A",
+  "AM3358BZCZA100 and TPS65217C were in JLC stock when checked (896 and 5688)"
+ ]
+}

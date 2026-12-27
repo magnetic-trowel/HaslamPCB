@@ -1,0 +1,79 @@
+{
+ "slug": "quarry-gate-quartz-axle-weigher",
+ "title": "Axle weighing board for quartz strips in a quarry gate",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-10",
+ "length_band": "medium",
+ "summary": "Four-channel charge amplifier and logger for piezo-quartz road strips, accurate for half-second pulses through surge-protected 40 m buried cables, with Ethernet.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Weigh_in_motion",
+   "what": "strip sensor types including piezo-quartz, temperature dependence, cabinet environment"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Charge_amplifier",
+   "what": "charge amplifier gain set by the feedback capacitor"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/sloa033a/sloa033a.pdf",
+   "what": "charge mode versus voltage mode with interface cable capacitance"
+  },
+  {
+   "url": "https://www.kistler.com/AT/en/p/lineas-quartz-sensor-for-weigh-in-motion-9195gc52/000000000018030085",
+   "what": "commercial quartz WIM strip 2 m long with cable up to 100 m, wheel and axle loads under rolling traffic"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "picoamp",
+  "surge-esd",
+  "long-cable",
+  "precision-adc",
+  "harsh-environment"
+ ],
+ "distinct_because": "Half-second charge pulses leave a 50 pA error allowance at inputs that must also take kilovolt surges from buried cables with degraded insulation.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "18-30 V in; bipolar or biased analog rails; 5 V, 3.3 V",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Charge-mode input with stable low-leakage, low-absorption feedback capacitor (C0G or film), range about 50 nC",
+  "Droop time constant long enough for under 0.5 % area error at 0.54 s, or droop corrected numerically",
+  "Low offset amplifier, or offset nulling, so that 20 MOhm cable insulation gives only picoamps",
+  "Staged surge protection with leakage kept off the summing node, e.g. low-leakage clamps held near zero volts behind series resistance",
+  "Guarding, cleanliness and coating plan around the summing nodes and range switches",
+  "Baseline restore or reset gated so that it never acts during a wheel pulse",
+  "Simultaneous sampling at 5 kS/s or more on one timebase",
+  "Test charge injection able to detect open and shorted cable",
+  "Filtered, protected loop inputs and wide-range 24 V input"
+ ],
+ "traps": [
+  "TVS diode straight on the input, leaking nanoamps at 60 C",
+  "High-pass set for road speed, so crawl pulses droop",
+  "Noise gain and stability not checked with 4 nF of cable",
+  "Large input offset multiplied by low cable insulation"
+ ],
+ "left_open": [
+  "amplifier topology and ranges",
+  "ADC",
+  "controller",
+  "protection split",
+  "test injection method",
+  "storage medium",
+  "surge source impedance and test standard"
+ ],
+ "arithmetic": [
+  "Contact length about 0.25 m tyre + 0.05 m strip = 0.30 m; 0.54 s at 2 km/h, 36 ms at 30 km/h",
+  "Strip carries roughly 1/5 to 1/4 of a wheel: 60 kN x 0.25 x 2 pC/N = 30 nC; 5 kN x 0.2 x 2 = 2 nC (the idea's 100 nC ignored this)",
+  "1 % of a 2-2.5 nC peak pulse = 20-25 pC; over 0.5 s = 40-50 pA",
+  "1 mV offset across 20 MOhm = 50 pA",
+  "Exponential droop: area error about T/(2 tau); 0.5 % at 0.54 s needs tau of 54 s",
+  "3 m at 30 km/h = 360 ms; 0.1 ms is 0.03 %",
+  "Cable 40 m x 100 pF/m = 4 nF",
+  "Storage: 4 ch x 2 B x 5 kS/s = 40 kB/s; 16 m truck at 2 km/h = 29 s = 1.2 MB; x 300 x 7 = 2.4 GB worst case",
+  "Feasibility: electrometer op amps in the fA class are stocked at JLCPCB (ADA4530-1, 1751 pcs)"
+ ]
+}

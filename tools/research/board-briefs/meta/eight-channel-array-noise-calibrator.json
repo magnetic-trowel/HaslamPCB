@@ -1,0 +1,75 @@
+{
+ "slug": "eight-channel-array-noise-calibrator",
+ "title": "Eight-channel noise calibrator for a coherent receiver array",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-05",
+ "length_band": "short",
+ "summary": "Switched eight-way noise distribution box, 24 MHz-1.7 GHz, matched to 2 degrees, for calibrating coherent SDR arrays in place.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/tejeez/rtl_coherent",
+   "what": "LO phase and sample offsets are random per start; inputs switched between antennas and a common noise source with a burst per block"
+  },
+  {
+   "url": "https://hackaday.com/2021/08/04/phase-coherent-beamforming-sdr",
+   "what": "21-tuner array with common clock and switchable reference noise"
+  },
+  {
+   "url": "https://github.com/krakenrf/krakensdr_docs/wiki/08.-Calibration",
+   "what": "Predecessor needed antennas disconnected by hand; later unit uses one noise source and five switches; temperature swings upset calibration"
+  },
+  {
+   "url": "https://www.psemi.com/pdf/datasheets/pe42420ds.pdf",
+   "what": "SPDT 20 MHz-6 GHz: 0.95 dB typical loss and 63-65 dB minimum isolation at 1-2 GHz, 300 ns switching"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "rf-subghz",
+  "low-noise-analog",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "Eight equal electrical paths must fan out to connectors at unequal distances, with splitter isolation good enough that badly matched tuners do not disturb each other.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V control",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "All eight noise paths length- and structure-matched, on the same layer type, including bends and vias",
+  "Splitter outputs isolated from one another by about 35-40 dB via padding or isolating splitters",
+  "Absorptive switching that terminates antennas in calibrate mode",
+  "Noise source and its amplifiers unpowered or otherwise silenced in receive mode, with switch isolation in addition",
+  "Source gain covers splitter plus pad loss flat over 24-1700 MHz",
+  "Low-capacitance ESD protection at antenna ports, same on every channel",
+  "Control defaults to receive with a pull-down",
+  "Filtered supply for the noise amplifiers"
+ ],
+ "traps": [
+  "Plain resistive star with no padding, so a reflecting tuner shifts its neighbours by several degrees",
+  "Matching the splitter but not the switch-to-connector runs",
+  "Narrowband Wilkinson used over six octaves",
+  "Coupling or blocking parts that fail at 24 MHz"
+ ],
+ "left_open": [
+  "noise source type",
+  "splitter type",
+  "switch part",
+  "pads and gain plan",
+  "connector mounting style",
+  "shielding",
+  "USB power connector type",
+  "control line connector"
+ ],
+ "arithmetic": [
+  "Wavelength at 1.7 GHz with effective permittivity 3.3: 97 mm; 1 degree = 0.27 mm",
+  "Eight connectors at 16 mm: 112 mm span, outer ones 56 mm off centre",
+  "Resistive 8-way: 18 dB loss and 18 dB isolation; a totally reflecting port gives 0.126, about 7 degrees; 10 dB pad per arm gives 38 dB, 0.7 degrees",
+  "Noise at port -144 dBm/Hz + 28 dB splitter and pads + 2 dB = -114 dBm/Hz at splitter input; over 1.7 GHz (92 dB) -22 dBm total, easy for a gain block; about 60 dB above thermal",
+  "0.1 dB floor rise = added noise 16 dB below thermal, -190 dBm/Hz; 41-51 dB on/off ratio from switch and source shut-off",
+  "Loss: 0.95-1.15 dB switch plus track and connectors under 2 dB"
+ ]
+}

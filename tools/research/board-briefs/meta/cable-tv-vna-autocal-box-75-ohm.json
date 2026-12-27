@@ -1,0 +1,78 @@
+{
+ "slug": "cable-tv-vna-autocal-box-75-ohm",
+ "title": "75 ohm automatic calibration box for a two-port network analyser",
+ "domain": "rf-test",
+ "idea_id": "rf-test-02",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "USB two-port 75 ohm electronic calibration box to 1.8 GHz with switched standards held at constant temperature.",
+ "sources": [
+  {
+   "url": "https://github.com/jankae/LibreCAL",
+   "what": "README opened: 50 ohm four-port module, heater and sensor for repeatability, per-unit measured coefficients stored as Touchstone"
+  },
+  {
+   "url": "https://psemi.com/wp-content/uploads/pdf/datasheets/pe4256ds.pdf",
+   "what": "Opened: 75 ohm SPDT with integrated terminations, 5 MHz-3 GHz, 0.9 dB loss and 65 dB isolation at 1 GHz, 24 dBm maximum"
+  },
+  {
+   "url": "https://www.qorvo.com/products/p/QPC3024",
+   "what": "Search result only: 75 ohm absorptive SPDT, 5-2000 MHz"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/DOCSIS",
+   "what": "Opened: DOCSIS 4.0 uses the cable plant to about 1.8 GHz"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "thermal",
+  "thermal-isolation",
+  "usb-fs",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "75 ohm lines must cross from cold, wrenched connectors to a small oven run on under 2.5 W without upsetting impedance or temperature.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "75 ohm lines and F launches, with the line geometry matched to the actual stackup",
+  "Both ports reach open, short, load and thru, with unused paths left in a defined state",
+  "Switches and load resistors together inside the heated zone with the temperature sensor",
+  "Heated zone partly cut away from the rest of the board, with RF ground still continuous beside each line crossing",
+  "Setpoint above 32 C ambient plus self-heating, about 45-55 C, and total input kept below 500 mA in warm-up",
+  "Heater drive that is linear or filtered so it does not modulate the RF path",
+  "DC blocking or a stated DC limit suited to switches down to 5 MHz",
+  "Non-volatile storage of several hundred kilobytes, and connectors fixed to the case"
+ ],
+ "traps": [
+  "50 ohm line geometry or launches reused",
+  "Slotting away the ground beneath the RF lines to save heat",
+  "Heater and electronics together exceeding 500 mA from cold",
+  "Blocking capacitors too small for 5 MHz",
+  "Long unheated FR-4 lines between connector and oven using up the 0.3 degree phase budget"
+ ],
+ "left_open": [
+  "switch types and topology",
+  "setpoint temperature",
+  "thermal island shape",
+  "board material",
+  "DC tolerance at the ports, which the customer did not state",
+  "processor",
+  "case and board size",
+  "overtemperature protection",
+  "status LEDs"
+ ],
+ "arithmetic": [
+  "Island about 30 x 30 mm: 18 cm2 x 10 W/m2K = 0.018 W/K; 50 C setpoint at 12 C ambient = 38 K, about 0.7 W plus conduction through the necks, inside about 2 W available",
+  "Island thermal mass about 5 J/K x 38 K = 190 J; at 1.5 W net of rising loss, about 3-4 min, inside 10 min",
+  "0.3 degrees at 1.8 GHz is about 0.46 ps, about 0.08 mm of FR-4 microstrip one way (0.04 mm for a reflection), so length and dielectric drift outside the oven matter",
+  "Six one-port states x 2 values + one thru x 8 values = 20 floats; 2000 points x 20 x 4 bytes = 160 kB binary",
+  "At 5 MHz a 100 nF block is 0.3 ohm; 1 nF would be 32 ohm",
+  "Line outside the oven: 20 mm of FR-4 is about 155 degrees there and back at 1.8 GHz; at an assumed 200 ppm/K permittivity drift, +/-10 K moves it roughly 0.1-0.15 degrees, inside 0.3 only if the unheated run stays short or the laminate is stable"
+ ],
+ "notes": "All 75 ohm switch ICs checked at JLCPCB showed zero stock; 50 ohm SOT-size parts such as PE4259 are stocked and may serve since each box is characterised, otherwise consign."
+}

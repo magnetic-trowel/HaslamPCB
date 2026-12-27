@@ -1,0 +1,74 @@
+{
+ "slug": "vrm-step-load-100a-linear",
+ "title": "Linear 100 A step load for low-voltage regulators",
+ "domain": "lab-instruments",
+ "summary": "Board-mounted linear electronic load that follows an analogue command from 0 to 100 A in 1 us on 0.7-1.8 V rails, with a calibrated current monitor.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/document-viewer/lit/html/SSZTCT1/GUID-6CD38018-D34C-498A-B48E-24947043FB89",
+   "what": "Read: parasitic inductance is the limit in high-slew load tests; 3 nH maximum for 15 A at 300 A/us from 0.9 V; an inch of wire adds 20 nH"
+  },
+  {
+   "url": "https://hackaday.com/2017/02/28/beefy-100-amp-electronic-load-uses-two-mosfets/",
+   "what": "Read: 100 A two-MOSFET load, 75 mV sense at 50 A, 1 mV offset over 1 % error"
+  },
+  {
+   "url": "https://ti.com/tool/PMP20967",
+   "what": "Search result: constant-current transient load reference design reaching 100 A/us"
+  },
+  {
+   "url": "https://www.electronicdesign.com/content/article/21186058/high-slew-rate-electronic-load-checks-new-generation-voltage-regulator-modules",
+   "what": "Search result: loop response, resistance and inductance as the challenges of VRM loads"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "fast-pulse",
+  "gate-drive",
+  "thermal",
+  "low-noise-analog"
+ ],
+ "distinct_because": "The load is a closed-loop linear current sink with almost no voltage headroom, portable between regulators, unlike a switched-resistor stepper built into a regulator board.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 6,
+ "voltages": "0.7-1.8 V load input; 12 V supply; local analogue rails",
+ "max_current_A": 100,
+ "named_parts": [],
+ "good_design_must": [
+  "Total loop inductance, attachment and sense included, of about 3 nH or less, with an estimate shown",
+  "Split the current into many cells, each with its own sense and fast loop, so sharing does not depend on threshold matching",
+  "Low-inductance sense elements, or compensation of their inductance, so the monitor has no edge spike",
+  "MOSFETs with enough linear-mode transconductance at a few hundred millivolts of drain voltage, and gate drive able to charge them within the edge",
+  "Differential or otherwise ground-tolerant command and monitor paths",
+  "Hardware average-power limit near 40 W that acts regardless of command, plus defined-off gates without 12 V",
+  "Heat path for 40 W average with fan",
+  "Monitor output able to deliver 1 V into 50 ohm (2 V open if source-terminated)"
+ ],
+ "traps": [
+  "Remote sense amplifiers summing the cells with a slow global loop",
+  "Losing the rail headroom in connectors or a large sense voltage",
+  "Loop windup when the rail is absent, then a current spike as it appears",
+  "BNC shells carrying part of the 100 A return",
+  "Transistors fully off at zero command, so a step from 0 A starts late and overshoots"
+ ],
+ "length_band": "terse",
+ "idea_id": "lab-instruments-03",
+ "left_open": [
+  "Attachment method",
+  "Number and type of transistors",
+  "Sense method",
+  "Behaviour of the power limiter (cut-off or foldback)",
+  "Board size",
+  "Local supply rails",
+  "Response to a command outside 0 to 1 V"
+ ],
+ "arithmetic": [
+  "100 A in 1 us = 100 A/us; 1 nH = 0.1 V, 3 nH = 0.3 V, leaving 0.4 V of a 0.7 V rail",
+  "0.7 V / 100 A = 7 mohm total resistance ceiling when settled",
+  "1.8 V x 100 A = 180 W; 40 W average allows 22 % duty; a 1 ms pulse is 0.18 J",
+  "Return drop: 0.5 mohm x 100 A = 50 mV, 5 % of the 1 V monitor signal",
+  "The idea's 0.6 V lower limit was raised to 0.7 V to leave headroom"
+ ]
+}

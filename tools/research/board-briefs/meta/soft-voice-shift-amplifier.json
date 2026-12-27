@@ -1,0 +1,69 @@
+{
+ "slug": "soft-voice-shift-amplifier",
+ "title": "Waist-worn voice amplifier with 5 Hz anti-howl shift",
+ "domain": "src-accessibility-care",
+ "summary": "Battery-powered all-analog voice amplifier that frequency-shifts speech by 5 Hz to raise the gain available before acoustic feedback.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Parkinson%27s_disease",
+   "what": "soft (hypophonic) speech is a common symptom"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Audio_feedback",
+   "what": "some feedback suppressors work by shifting the frequency slightly"
+  },
+  {
+   "url": "https://github.com/makersmakingchange/Chatterbox/issues",
+   "what": "open issue on low playback volume in an open speech device"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "class-d",
+  "low-noise-analog",
+  "mixed-signal",
+  "battery-charging",
+  "emi-sensitive"
+ ],
+ "distinct_because": "An analog single-sideband shifter with tight quadrature matching shares a small battery board with a millivolt microphone input and a 5 W switching amplifier.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "lithium-ion cell(s); 5 V USB-C; analog rails as needed",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Two audio paths in quadrature within about 2 degrees and 1 to 2 % gain across 300 Hz to 3.4 kHz, using close-tolerance parts",
+  "Low-distortion 5 Hz quadrature oscillator with matched amplitudes",
+  "Multiplier offsets low or trimmed so the unshifted voice is 35 dB down, within two adjustments in total",
+  "Filtered low-noise electret bias and preamp noise well below 1 mV rms signal, around 3 uV rms or less in band",
+  "Separate clean analog supply that rejects battery sag from amplifier bursts, including subsonic sag",
+  "Enough supply voltage for 5 W into 4 ohm at low battery",
+  "Cell protection, charge termination and thermal limit suited to a body-worn product"
+ ],
+ "traps": [
+  "Sideband error budget spent on phase alone, ignoring gain mismatch and offsets",
+  "Multipliers run from too little supply so they clip or hiss",
+  "Converter or class-D switching products folding into the audio through multipliers and preamp",
+  "Headset jack leads picking up the amplifier output edges"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-accessibility-care-17",
+ "left_open": [
+  "cell count and type; charging current",
+  "shift up or down",
+  "band limiting outside the speech band",
+  "multiplier type",
+  "operation while charging",
+  "limiter or compressor on loud words",
+  "speaker and battery connector"
+ ],
+ "arithmetic": [
+  "Sideband rejection = -20 log10(tan(phi/2)): 2 degrees gives 35.2 dB with perfect gain; 1.5 degrees plus 1.5 % gain error gives about 36 dB",
+  "5 W into 4 ohm: 4.5 V rms, 6.3 V peak, 1.6 A peak, so one cell needs a boost",
+  "0.5 W average at 80 % = 0.63 W plus about 0.2 to 0.3 W analog = 0.9 W; 8 h = 7.2 Wh worst case; one 3 Ah cell is 10.8 Wh",
+  "5 W electrical / 0.8 / 3.3 V = 1.9 A from one cell, more with boost loss",
+  "1 mV rms against 3 uV rms noise is 50 dB; a 58 to 60 dB SNR electret giving 1 mV at about 80 dB SPL has 45 dB, or 5 to 6 uV, of its own noise, so 3 uV adds about 1 dB"
+ ]
+}

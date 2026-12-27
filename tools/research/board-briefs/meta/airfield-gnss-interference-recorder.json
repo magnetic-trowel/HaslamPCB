@@ -1,0 +1,81 @@
+{
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-19",
+ "length_band": "medium",
+ "audience": "education",
+ "summary": "PoE roof station with two GNSS receivers, a calibrated band power detector and a triggered 20 MHz raw recorder that documents GNSS interference.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/html/2509.13600v1",
+   "what": "Opened: F9P plus small computer for RFI monitoring; 500 kHz SPAN bins, AGC correction, outdoor day/night power drift, no raw IQ available, DME in L5"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf",
+   "what": "Opened: 17-50 dB external gain, 10 dBm RF input limit, 85 mA tracking / 130 mA peak"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/GPS_signals",
+   "what": "Opened: L1 1575.42, L2 1227.60, L5 1176.45 MHz"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "Opened: 12.95 W guaranteed at an 802.3af device"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "emi-sensitive",
+  "mixed-signal",
+  "poe",
+  "surge-esd",
+  "thermal"
+ ],
+ "distinct_because": "The receiver must quantify overload truthfully while its own Ethernet, converter and power supply sit on harmonics of the bands it judges.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 6,
+ "voltages": "37-57 V PoE; 5 V antenna bias; 3.3 V, 1.8 V and core rails",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "u-blox ZED-F9P"
+ ],
+ "good_design_must": [
+  "Clock plan checked so no harmonic falls in 1565-1586, 1217-1238 or 1166-1187 MHz, or the source is filtered and shielded below the noise",
+  "Split one antenna feed four ways with loss made up and levels inside every receiver input range (F9P 17-50 dB external gain)",
+  "Hardware detector per band with response well under 10 ms, not dependent on 1 Hz receiver messages",
+  "Continuous ring buffer in RAM deep enough for pre-trigger samples",
+  "Selectable known gain steps and a switchable reference (noise source or level) plus temperature sensor near the front end",
+  "Current-limited antenna bias with short detection",
+  "Surge protection on coax and Ethernet, isolated 802.3af converter",
+  "TCXO-class timebase disciplined by GNSS with coasting under 1.4 ppm",
+  "Front end shielded and separated from PoE converter, PHY and logic; band filtering rejects 1030/1090 MHz and DME below 1165 MHz",
+  "Lower-band detector tells microsecond DME pulses inside 1165-1215 MHz from sustained interference by duration or duty, since filtering cannot remove them"
+ ],
+ "traps": [
+  "25 MHz Ethernet reference harmonics at 1175, 1225 and 1575 MHz",
+  "Triggering on receiver messages, so the onset is already gone",
+  "Letting automatic gain hide overload in the record",
+  "Holdover clock heated by the PoE converter",
+  "Lower-band detector that triggers on every transponder or DME pulse, or relies on filtering alone when ground DME replies fall in band"
+ ],
+ "left_open": [
+  "L1/L5 receiver",
+  "tuner and converter architecture (integrated transceiver used receive-only, or mixer plus ADC)",
+  "FPGA or fast MCU and memory type",
+  "calibration method",
+  "shielding and layer count",
+  "board size"
+ ],
+ "arithmetic": [
+  "Noise at board: -174 + 2.5 NF + 35 gain - 2 coax = -138.5 dBm/Hz; +73 dB for 20 MHz = -65.5 dBm; +50 dB = -15.5 dBm, below the 10 dBm F9P input limit",
+  "25 MHz x 63 = 1575 (L1 1575.42), x49 = 1225 (L2 1227.6), x47 = 1175 (L5 1176.45)",
+  "25 MS/s x 2 bytes x 0.2 s = 10 MB; about 1 s at 100 Mbit/s, inside 10 s",
+  "5 ms in 3600 s = 1.4 ppm",
+  "Load about 0.4 W receivers + 3 W tuner/logic/RAM + 0.5 W PHY + 0.3 W antenna, about 5 W with losses; under 7 W and 12.95 W",
+  "A 50 MHz clock has no harmonic in the three 20 MHz signal bands (1150/1200/1250, 1550/1600); 125 MHz has none either, so an Ethernet clock plan exists",
+  "Self-noise limit: load noise in 10 kHz at 6 dB system noise figure = -174 + 40 + 6 = -128 dBm; a 1 dB rise is a spur at about -134 dBm referred to the input. Five 200 ms captures = 1 s, 10,000 averages, scatter about 0.04 dB"
+ ],
+ "notes": "ZED-F9P-04B has JLCPCB stock (665 seen). MAX2771 stock was about 11 pieces and it samples at only 1-3 bits, and AD9361 stock 12, so no tuner is named. The idea said both receivers were a stated design; only the F9P approach was confirmed.",
+ "slug": "airfield-gnss-interference-recorder",
+ "title": "Interference recorder for an airfield that keeps losing GPS"
+}
