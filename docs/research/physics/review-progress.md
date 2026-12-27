@@ -1,0 +1,30 @@
+# Haslam Review development
+
+## R1.1 — Saved copper
+
+Active checkout is main-delivery on review/standalone-physics, based on
+190d1e92. Follow pcb-review-skill.md. No publishing or privacy changes.
+The hourly task continues through R5. Keep other worktrees intact.
+
+Added haslam.review.fills.read_saved_copper and six focused tests.
+Validated on copied USB, battery and solar boards against native KiCad
+LoadBoard and SHAPE_POLY_SET.Unfracture without refill. Compared zone UUID,
+layer, net and physical area. All 56 zone-layer keys and nets matched.
+The 16 filled rows differed by at most 0.00000167 mm². All 40 solar rows
+were empty in both readers. Standalone reads with subprocesses and network
+blocked took 23, 10 and 69 ms respectively in one warm run. This tests
+saved geometry only. Neither area equality nor a board hash proves freshness.
+The first implementation parses a second tree. Profile memory on larger
+boards before optimizing. Validate spatial differences and footprint zones,
+and detect stale fills across edits before trusting contact graphs.
+
+Next implement the shared read-only snapshot with pad shapes, holes, via
+spans, track arcs, copper thickness and contact connectivity. Feed
+physics.width.physics_net directly. Use explicit evidence for missing
+coverage and provide a useful first command with comparison against a
+baseline. Verify on analytically known and real circuits. Preserve the
+existing full workflow. Earlier Linux sessions use ~/.cache/h19 on Ubuntu.
+Reusable functions.exec keys include ws21, env352, r1test and r1audit.
+Release346 completed with USB and battery independent checks and reselection,
+three mesh-sensitive alternatives unranked. Collect outstanding release351
+session 61601 and release343 session 73383 once. PR 362 already merged.

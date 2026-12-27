@@ -1,0 +1,102 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Read copper actually saved in a board. Never substitute zone outlines."""
+from dataclasses import dataclass
+from hashlib import sha256
+from math import isfinite
+from pathlib import Path
+
+from shapely import Polygon, make_valid
+
+from haslam.board import geom, sexpr
+from haslam.board.kicad_file import _Reader, _pts, legacy_names
+from haslam.board.sexpr import first, kids, value
+
+
+@dataclass(frozen=True)
+class ZoneLayer:
+    zone: str
+    net: str
+    layer: str
+    polygons: tuple[Polygon, ...]
+    status: str
+
+
+@dataclass(frozen=True)
+class SavedCopper:
+    board_sha256: str
+    layers: tuple[ZoneLayer, ...]
+    warnings: tuple[str, ...]
+
+
+def _areas(g):
+    if g.geom_type == "Polygon":
+        if g.area > 0:
+            yield g
+    elif hasattr(g, "geoms"):
+        for part in g.geoms:
+            yield from _areas(part)
+
+
+def _rings(fill):
+    pts = first(fill, "pts")
+    if not pts or any(not isinstance(p, list) or not p or p[0] not in ("xy", "arc") for p in pts[1:]):
+        raise ValueError("unsupported polygon points")
+    points = _pts(pts, geom.ARC_TOL)
+    if len(points) < 3 or not all(isfinite(x) and isfinite(y) for x, y in points):
+        raise ValueError("invalid polygon coordinates")
+    # KiCad walks a zero-width bridge into and out of each hole. The
+    # even-odd linework repair retains holes. Discard leftover bridge lines.
+    polygon = Polygon(points)
+    areas = tuple(_areas(polygon if polygon.is_valid else make_valid(polygon)))
+    if not areas:
+        raise ValueError("no filled area")
+    return areas
+
+
+def read_saved_copper(path):
+    """Return saved islands per zone and layer, including copper with no net.
+
+    A board hash identifies the snapshot, never the freshness of its fills.
+    Missing layers may be empty by design or awaiting a refill.
+    """
+    path = Path(path)
+    raw = path.read_bytes()
+    tree = legacy_names(sexpr.parse(sexpr.strip_blocks(raw.decode("utf-8"), ("embedded_files",))))
+    if tree[0] != "kicad_pcb":
+        raise ValueError("expected kicad_pcb")
+    reader = _Reader(tree, path, geom.ARC_TOL)
+    rows = []
+    warnings = reader.warnings
+    for i, z in enumerate(kids(tree, "zone")):
+        if first(z, "keepout") is not None:
+            continue
+        key = value(z, "uuid") or value(z, "tstamp") or f"zone-{i}"
+        net = reader._zone_net(z)
+        names = [name for tag in ("layer", "layers") for e in kids(z, tag) for name in e[1:]]
+        layers = {ly: [] for ly in reader.expand_layers(names) if ly in reader.cu_set}
+        if not layers:
+            if not names or any(n.endswith(".Cu") for n in names):
+                warnings.append(f"{key} unknown copper layers")
+            continue
+        invalid = set()
+        for fill in kids(z, "filled_polygon"):
+            ly = value(fill, "layer")
+            if ly is None and len(layers) == 1:
+                ly = next(iter(layers))
+            if ly not in layers:
+                warnings.append(f"{key} ambiguous or undeclared fill layer {ly!r}")
+                invalid.update(layers)
+                continue
+            try:
+                layers[ly].extend(_rings(fill))
+            except (ValueError, IndexError, TypeError) as exc:
+                warnings.append(f"{key} {ly} invalid saved fill ({exc})")
+                invalid.add(ly)
+        if first(z, "fill_segments") is not None:
+            warnings.append(f"{key} unsupported legacy fill segments")
+            invalid.update(layers)
+        for ly, polygons in layers.items():
+            status = "unavailable" if ly in invalid else "saved_unverified" if polygons else "absent"
+            rows.append(ZoneLayer(key, net, ly, () if ly in invalid else tuple(polygons), status))
+    return SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings))
