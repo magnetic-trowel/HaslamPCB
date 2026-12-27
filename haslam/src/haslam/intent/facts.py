@@ -23,6 +23,7 @@ router and the default testbench all start from the same operating points:
 - nets.<net>.V_V: the net's volts (role 'rail' when it names a source), with a belief carrying range_V;
 - cells.<id> and parts.<controller>: a commutation cell's excite (V, I, f_sw_Hz, t_sw_ns, V_abs); a part's
   facts apply to every cell it controls, a cell's own facts win;
+- For a floating buck V_out_V is the voltage across vout and output_return. A net voltage cannot replace it.
 - cells.<id>.{I_out_A, V_in_V, V_out_V, eta, I_switch_A}: a converter's operating point (the facts compiler's
   output); the cell's excite I is its commutated current by topology (haslam.physics.converter.from_intent, as the
   evaluator reads it), unless the cell states I_A;
@@ -279,6 +280,14 @@ def check_facts(f):
                     raise FactsError(f"facts.parts.{ref}.{k}: {{rail net: value}}, not {v!r}")
                 for r, x in v.items():
                     _interval(x, f"facts.parts.{ref}.{k}.{r}")
+            elif k == "pins":
+                # what the part's pins respond to, {pin function: {name: value}} (haslam.excite.receivers)
+                if not isinstance(v, dict) or not all(isinstance(x, dict) for x in v.values()):
+                    raise FactsError(f"facts.parts.{ref}.pins: {{pin name: {{f_c_Hz, V_th_rise_V, ...: value}}}}, not {v!r}")
+                for fn, x in v.items():
+                    for name, y in x.items():
+                        if name != "why" and not isinstance(y, (str, bool)):
+                            _interval(y, f"facts.parts.{ref}.pins.{fn}.{name}")
             elif k != "why" and not isinstance(v, (str, bool)):      # a yes/no fact (cff_required) is no interval
                 _interval(v, f"facts.parts.{ref}.{k}")
     return f
@@ -309,6 +318,7 @@ def apply(brief, facts, origin="intent"):
             lo, hi = interval(d.get("range_V", v), name)[1:]
             rec["applied"].append(dict(what=f"nets.{name}.volts", value=v, was=n.get("volts")))
             n["volts"] = v
+            n.pop("volts_assumed", None)
             n["volts_belief"] = {"value": v, "unit": "V", "exactness": "E4", "relative_to": f"{origin}: nets.{name}",
                                  "interval": [lo, hi], "lineage": [d.get("why") or "the commander's intent"]}
         if "t_r_s" in d:
@@ -330,6 +340,9 @@ def apply(brief, facts, origin="intent"):
     for ref in (facts.get("parts") or {}):
         if ref not in uuid_of:
             rec["unmatched"].append(f"parts.{ref}: no such part on the board")
+        elif facts["parts"][ref].get("pins"):    # its pins' responses (haslam.excite.receivers), for the placer's coupling
+            brief["parts"][uuid_of[ref]]["pins"] = facts["parts"][ref]["pins"]
+            rec["applied"].append(dict(what=f"parts.{ref}.pins", value=sorted(facts["parts"][ref]["pins"]), was=None))
     known = {s["id"] for s in cells}
     for cid in (facts.get("cells") or {}):
         if cid not in known:
@@ -371,7 +384,7 @@ def apply(brief, facts, origin="intent"):
                 ex["V_abs_source"] = "intent"
                 basis[:] = [x for x in basis if not x.startswith("V_abs = ")]
             basis.append(f"{field} = {typ * scale:g} [{lo * scale:g}, {hi * scale:g}] from the {origin}")
-        if "I_A" not in merged and ("I_switch_A" in merged or "I_out_A" in merged):
+        if "I_switch_A" in merged or ("I_A" not in merged and "I_out_A" in merged):
             _cell_current(s, merged, nets, facts.get("nets") or {}, brief.get("structures") or [], rec, origin)
         if "V_V" not in merged:                  # the cell's own V_V stands; else its operating point's; else its bus's
             if not _cell_operating_volts(s, merged, rec, origin):
@@ -379,6 +392,17 @@ def apply(brief, facts, origin="intent"):
     _heat(brief, facts, rec, origin)
     brief["facts"] = rec
     return brief
+
+
+def four_switch_rails(s, structs):
+    """Identify the two physical rails without borrowing another channel's winding."""
+    ctrl, coil = s.get("controller"), s.get("inductor")
+    pair = [x for x in structs if x.get("topology")=="buck_boost_4switch"
+            and x.get("controller")==ctrl and x.get("inductor")==coil]
+    if ctrl and coil and len(pair)==2 and {x.get("class") for x in pair}=={"buck","boost"}:
+        rails = {x["class"]:x.get("rail") for x in pair}
+        return rails["buck"],rails["boost"]
+    return (s.get("rail"),None) if s.get("class")=="buck" else (None,s.get("rail"))
 
 
 def _cell_current(s, merged, nets, fn, structs, rec, origin):
@@ -390,14 +414,16 @@ def _cell_current(s, merged, nets, fn, structs, rec, origin):
     volts = lambda net: (nets.get(net) or {}).get("volts") if net else None
     cls = s.get("class") or ""
     vi, vo = (volts(s.get("vin")), volts(s.get("rail"))) if cls == "boost" else (volts(s.get("rail")), volts(s.get("vout")))
-    if s.get("topology") == "buck_boost_4switch":
-        sib = next((x for x in structs if x.get("topology") == "buck_boost_4switch" and x.get("id") != s.get("id")
-                    and x.get("controller") == s.get("controller")), {})
-        so = volts(sib.get("rail"))
-        vi, vo = (volts(s.get("rail")), so) if cls == "buck" else (so, volts(s.get("rail")))
-    vo_c = CV._iv(merged.get("V_out_V"))
-    top, leg = CV.topology_of(cls, s, vo_c[0] if vo_c else vo)
     eta_net = s.get("vout") or (s.get("rail") if cls == "boost" else None)
+    if s.get("topology") == "floating_buck":
+        vo,eta_net = None,None
+    elif s.get("topology") == "buck_boost_4switch":
+        rail_in,rail_out = four_switch_rails(s,structs)
+        eta_net = s.get("vout") or rail_out
+        vi,vo = volts(s.get("vin") or rail_in),volts(eta_net)
+    vo_c = CV._iv(merged.get("V_out_V"))
+    vi_c = CV._iv(merged.get("V_in_V"))
+    top, leg = CV.topology_of(cls, s, vo_c[0] if vo_c else vo,vi_c[0] if vi_c else vi)
     eta_n = _interval(fn[eta_net]["eta"], f"nets.{eta_net}.eta") if (fn.get(eta_net) or {}).get("eta") is not None else None
     try:
         cc = CV.from_intent(merged, top, leg, vi, vo, eta_n)     # eta_n (typ, lo, hi), as params.cell passes it
@@ -491,7 +517,8 @@ def _loss(m, ref, cells, nets, fn, fp, touched, fc=None):
                 return None
             f = lambda i: min(3.0, 0.15 * i ** 1.5)
             return f(I), f(ilo), f(ihi), f"integrated bridge conduction and switching loss, class estimate at {I:g} A", used
-        vo_net = c.get("vout")
+        floating = c.get("topology")=="floating_buck"
+        vo_net = None if floating else c.get("vout")
         vo = volts(vo_net)
         if vo_net in fn and "V_V" in fn[vo_net]:
             used.append(f"nets.{vo_net}.V_V")
@@ -501,6 +528,8 @@ def _loss(m, ref, cells, nets, fn, fp, touched, fc=None):
             t_, lo_, hi_ = _interval(cf["V_out_V"], f"cells.{c['id']}.V_out_V")
             vo, vr = t_, tuple(sorted((abs(lo_), abs(hi_))))
             used.append(f"cells.{c['id']}.V_out_V")
+        if floating and not vo:
+            return None  # half of Vin is no evidence of the differential LED voltage
         eta, eta_at = (fn.get(vo_net, {}).get("eta"), f"nets.{vo_net}.eta") if vo_net else (None, None)
         if eta is None and cf.get("eta") is not None:      # the cell's own stated efficiency
             eta, eta_at = cf["eta"], f"cells.{c['id']}.eta"

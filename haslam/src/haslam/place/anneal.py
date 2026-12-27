@@ -32,7 +32,7 @@ does not bind.
 """
 from __future__ import annotations
 
-from haslam.budget import charge, cpu_now
+from haslam.budget import charge, cpu_now, kept_room
 from haslam.budget import now as clock_now
 import math
 import random
@@ -805,6 +805,10 @@ class Annealer:
             return self.report(0.0)
         N = max_moves or moves_per_part * n
         self.leg_total = self.total_leg()
+        start = clock_now()
+        if not math.isfinite(start) or (deadline is not None and start >= deadline):
+            self.ended, self.final_lam = "budget", self.lam0
+            return self.report(0., planned=N)
         t0 = cpu_now()
         r0 = max(2, int(0.25 * self._span()))
         # initial temperature from uphill deltas of sampled moves (not applied)
@@ -827,7 +831,11 @@ class Annealer:
         next_log = log_every
         best = None
         w0 = clock_now()
-        wall = (deadline - w0) if deadline is not None else None
+        # A reserved routing window reports an infinite work clock. If
+        # initialization used up placement's share, inf - inf would silently
+        # disable cooling and run every move through the reservation.
+        expired = not math.isfinite(w0) or (deadline is not None and deadline <= w0)
+        wall = (deadline - w0) if deadline is not None and not expired else None
         self.ended = "moves"
         while done < N:
             # cool on whichever runs out first: planned moves, CPU budget or wall time, so a
@@ -835,8 +843,16 @@ class Annealer:
             frac = done / N
             el = cpu_now() - t0
             tf = el / cpu_s if cpu_s > 0 else 0.0
+            if expired:
+                self.ended = "budget"
+                break
             if wall:
-                tf = max(tf, (clock_now() - w0) / wall)
+                now = clock_now()
+                if not math.isfinite(now):
+                    expired = True
+                    self.ended = "budget"
+                    break
+                tf = max(tf, (now - w0) / wall)
             if tf > frac + 0.02:          # only when a budget binds (a seeded run stays repeatable)
                 frac = tf
                 self.ended = "budget"
@@ -867,14 +883,18 @@ class Annealer:
                 self.log(f"anneal {100 * done / N:.0f}% T={T:.2e} lam={lam:.1f} r={r} wl={self.wl:.1f} "
                          f"phys={self.phys:.3f} leg={self.leg_total} acc={self.stats['accepted'] / max(1, self.stats['moves']):.2f}")
         # a run whose budget went to overheads before it could cool ends with a short quench
-        if getattr(self, "T_last", T0) > 10 * T1:
+        if not expired and getattr(self, "T_last", T0) > 10 * T1:
             self.T_last = T1
-            for _ in range(5 * batch):
-                mv = self.propose(1)
-                if mv is not None:
-                    self.try_move(mv[0], mv[1], T1, self.lam1, mv[2])
-            charge("anneal_move_py", 5 * batch)
-            done += 5 * batch
+            for _ in range(5):
+                if kept_room() <= 0:
+                    self.ended = "budget"
+                    break
+                for _ in range(batch):
+                    mv = self.propose(1)
+                    if mv is not None:
+                        self.try_move(mv[0], mv[1], T1, self.lam1, mv[2])
+                charge("anneal_move_py", batch)
+                done += batch
         self.final_lam = self.lam0 * (self.lam1 / self.lam0) ** min(1.0, done / N)
         self.best_legal = best
         return self.report(cpu_now() - t0, planned=N, done=done)
@@ -893,6 +913,8 @@ class Annealer:
             lam = self.lam1 * f
             k = 0
             while k < per and self.leg_total > 0:
+                if kept_room() <= 0:
+                    return dict(rep, leg_end=self.leg_total, stopped="wall reservation")
                 viol = sorted(grid_violations(State(self.P, self.X, self.Y, self.K), parts=self.active))
                 for i in viol:
                     X, Y = self._clamp(i, self.X[i] + self.rng.randint(-r, r), self.Y[i] + self.rng.randint(-r, r),

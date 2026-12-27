@@ -299,7 +299,10 @@ def test_parallel_vias(board, tmp_path, mode):
     config = dict(nets={"VIN": dict(LIMITS, drop_mv=35)}, objective=mode, budget=8,
                   price_per_via=.05, price_per_mm2=.001)
     obj = planner(p, config)
-    obj.vector_or_widen()
+    receipt = pc.plan_operations(obj,dict(widen=True,vias=False,stitch=False))
+    evidence = receipt['operators']['widen']['evidence']['search']['VIN']
+    assert evidence['array_calls'] and evidence['proposed_arrays'] >= evidence['evaluated_arrays'] > 0
+    assert evidence['selected_array']
     result = obj.stats["optimization"]["VIN"]
     assert result["status"] == "pass"
     selected = result["selected"]

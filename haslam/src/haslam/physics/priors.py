@@ -81,6 +81,7 @@ class Knobs:
     power_feeds: object = None    # {"REF.NUM": A into the net's copper} for 'i2r'; None: the evaluator's DC plan of
     #                               the board under its own facts (haslam.physics.feeds.pad_currents)
     distribution: bool = False    # place term (g): rail copper for the drop budget (haslam.physics.distribution)
+    feedback_returns: bool = False  # experimental straight-hop compensation loops, not validated as a ranking
 
     def detour(self, kind):
         """c of a structure kind's expected hop detour 1 + c sqrt(l) (see HOP_DETOUR)."""
@@ -350,6 +351,18 @@ def decap_budget(v_rail=3.3, n_ic_pins=32, n_power_pins=1, ripple=0.05, f_handov
     lpin = n * zt / (2.0 * math.pi * f_handover_ghz)
     return Belief(lpin, 'nH', f'target impedance {zt * 1e3:.0f} mOhm ({ripple:.0%} of {v_rail:g} V at {i * 1e3:.0f} mA)'
                               f' x {n} power pins of the IC up to {f_handover_ghz * 1e3:.0f} MHz')
+
+
+def decap_band_budget(pin, c_next):
+    """Loop budget (nH, a Belief) of a capacitor with a smaller one on the same power pin: it holds the pin's target
+    impedance Z = 2 pi f_h L_pin (decap_budget's, `pin`) up to where the next smaller capacitance c_next (F, the sum of equal
+    ones) reaches it, f = 1 / (2 pi c_next Z), so L <= Z / (2 pi f) = Z^2 c_next; never below the pin's own budget. Terms
+    then holds it to the careful layout's loop (decap_careful) like every decap's."""
+    z = 2.0 * math.pi * 0.1 * pin.value                  # ohm, at decap_budget's f_h of 0.1 GHz (nH)
+    v = z * z * c_next * 1e9
+    if v <= pin.value:
+        return pin
+    return Belief(v, 'nH', f'holds {z * 1e3:.0f} mOhm up to where the pin\'s next smaller capacitance ({c_next * 1e9:g} nF) does', pin.cls)
 
 
 # ----------------------------------------------------------------------------- (c) victims

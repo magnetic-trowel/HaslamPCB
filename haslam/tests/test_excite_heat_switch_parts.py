@@ -67,6 +67,37 @@ def test_a_four_switch_stage_heats_the_two_fets_in_the_inductors_path():
     assert H.switch_parts(c, 0.4, boosting=True) == [("Q5", 0.5, False), ("Q8", 0.2, True), ("Q7", 0.3, False)]
 
 
+def test_four_switch_heat_evidence_tracks_active_leg_and_two_channels():
+    import json
+    cell = _cell(cls="buckboost", src2="cell:b", rect=None, high=None)
+    pl = _plan(cell, False)
+    for vin, active, volts, freq in [(18., "cell:c", 18., 300000.), (10., "cell:b", 13.5, 600000.)]:
+        pl.volts["VIN"] = vin
+        cv = {key: dict(I_A=2., V_V=v, R_on_ohm=.03, f_sw_Hz=f, C_sw_F=1e-10, t_i_s=2e-9)
+              for key, v, f in [("cell:c", vin, 300000.), ("cell:b", 13.5, 600000.)]}
+        rows = []
+        result = H.part_heat(BD, pl, cv, {}, {}, evidence=rows)
+        row, = json.loads(json.dumps(rows))
+        assert row["active_source"] == active
+        assert row["scale"] == 1
+        assert row["raw_conduction_W"] == pytest.approx(.24)
+        switching = (volts * 2 * 2e-9 + volts**2 * 1e-10) * freq
+        assert result == row["allocated_W"] == {"U1": pytest.approx(.24 + switching)}
+
+
+def test_heat_evidence_distinguishes_idle_efficiency_and_prior_cap():
+    rows = []
+    pl = _plan(_cell(), True)
+    H.part_heat(BD, pl, {"cell:c": {"I_q_A": .001}}, {}, {}, evidence=rows)
+    H.part_heat(BD, pl, CV, {}, {}, evidence=rows)
+    H.part_heat(BD, _plan(_cell(), False), {"cell:c": dict(CV["cell:c"], C_sw_F=1e-6)}, {}, {}, evidence=rows)
+    idle, stated, capped = rows
+    assert idle["allocated_W"] == {"U1": pytest.approx(.0165)}
+    assert stated["allocated_W"]["Q1"] + stated["rectifier_W"] == pytest.approx(.9)
+    assert capped["scale"] < 1
+    assert capped["allocated_W"]["Q1"] + capped["rectifier_W"] == pytest.approx(capped["cap_W"])
+
+
 def test_sustained_load_corner_applies_rail_share_and_keeps_other_parameters():
     plan = DC.Plan()
     key = ("dc:U2@OUT", "I_A")

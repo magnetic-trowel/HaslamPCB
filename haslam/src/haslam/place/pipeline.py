@@ -803,6 +803,9 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         if staged_fixed:
             rep["fixed"]["staged"] = staged_fixed
             log(f"fixed parts off the board (they stay there): {', '.join(staged_fixed[:8])}")
+    # Report assembly assumptions before any heuristic pinning or body relaxation.
+    from . import envelopes
+    envelopes.report(board, fixed, rep, log)
     # user-facing connectors (USB, barrel, audio, RJ, video: on an edge on every human board,
     # haslam.place.edge_check) the caller left free: pinned to the board edge, facing out, at the
     # free edge spot nearest their seed position, then held like fixed parts (audit P4)
@@ -867,8 +870,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
     rep["severity"] = dict(mode=P.severity_mode, project_downgrades=dict(P.downgraded))
     rep["severity_used"] = P.severity_mode
     rep.setdefault("hazards", []).extend(P.severity_hazards())
-    if fixed_text(board):
-        # board-level copper text: KiCad's glyphs for the exact check (and the silk texts with
+    if fixed_text(board) or P.inner_text or any(p.fp.cu_text for p in P.parts):
+        # copper text (the board's on any layer, a footprint's own): KiCad's glyphs for the exact check (and the silk texts with
         # them, one pcbnew call)
         rep["silk_text"] = exactmod.refine_silk_text(P, log=log)
     if angle_step:
@@ -1014,8 +1017,13 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         smods = (opts or {}).get("stage_module_dir") or os.environ.get("HASLAM_STAGE_MODULES")
         if smods:  # opt-in (PST4): synthesized power stages as macro layouts; rigid: the stage's layout only
             from haslam.stage.macro import add_module_layouts
+            choices = []
             rep["stage_module_layouts"] = add_module_layouts(P, macros, smods, log=log,
-                                                             rigid=bool((opts or {}).get("stage_rigid")))
+                                                             rigid=bool((opts or {}).get("stage_rigid")),
+                                                             alternatives=(opts or {}).get("stage_macro_alternatives"),
+                                                             selections=choices)
+            if choices:
+                rep["stage_macro_selection"] = choices
         order = clusters.protection_order(P, brief)
         P.order_rules = order          # the closed loop's repair keeps them (haslam.place.exact)
         if rel is not None:

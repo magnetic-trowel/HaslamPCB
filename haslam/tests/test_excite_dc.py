@@ -107,6 +107,41 @@ def _net_sums(pl, inj, lumped):
     return sums
 
 
+def test_series_load_pin_direction_current_and_heat():
+    from types import SimpleNamespace
+    from haslam.excite import heat
+
+    pl = _plan()
+    del pl.feeds["5V"]
+    pl.pads.update(R=[("1", "A", "", ""), ("2", "3V3", "", "")],
+                   D=[("1", "K", "", "K_1"), ("2", "A", "", "A_2")],
+                   Q=[("1", "GND", "", "S"), ("2", "K", "", "D"), ("3", "ctl", "", "G")])
+    parts = dict(R=dict(kind="resistor", value="150"), D=dict(kind="led"),
+                 Q=dict(kind="transistor", subtype="nmos"))
+
+    def paths():
+        return list(DC.series_loads(pl.pads, parts, pl.feeds, pl.grounds, set()))
+
+    pl.loads = paths()
+    load, = pl.loads
+    load["key"] = ("dc:D", "I_A")
+    for amps in [0.0, 0.008, 0.011, 0.022]:
+        cv = {load["key"]: amps}
+        inj = DC.injections(pl, cv)
+        for t in ["J1.1", "U1.2", "R.1", "D.1", "Q.1"]:
+            assert inj.get(t, 0) == pytest.approx(amps)
+        assert all(abs(i) < 1e-12 for i in _net_sums(pl, inj, []).values())
+        watts = heat.part_heat(SimpleNamespace(part_kind={}), pl, cv, {}, inj)
+        assert watts.get("R", 0) == pytest.approx(150 * amps**2)
+        assert watts.get("D", 0) == pytest.approx(amps * (3.3 - 150 * amps))
+        assert sum(watts.values()) == pytest.approx(5 * amps)
+    pl.pads["tap"] = [("1", "K", "", "")]
+    assert not paths()
+    del pl.pads["tap"]
+    pl.pads["D"] = [("1", "K", "", "A"), ("2", "A", "", "K")]
+    assert not paths()
+
+
 def test_power_flow_balances_through_ldo_and_boost():
     pl = _plan()
     cv = {("dc:U2", "I_A"): 0.2, ("dc:J2", "I_A"): 0.4, "cell:c": {"I_A": 1.0, "D": 0.6}}

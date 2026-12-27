@@ -41,6 +41,8 @@ Limits:
 
 ## 5. Results
 
+Measured before the merge with #356 and #362, which also moved the switched current to the external FETs; where both did the same, theirs is kept. On the merged code the charger's plan and width needs match the ones below; layouts and scores were not rerun.
+
 DC plan of the charger at its stated 14.9 A (typical point), before (main 83377eb8) and after:
 
 | net | before | after |

@@ -258,7 +258,8 @@ class Scene:
     """Obstacles and net targets for placing the movable members of one stage."""
 
     def __init__(self, board, cell, info, members, clearance=None, fills=None, via_in_pad="warn", margin=None):
-        from shapely.geometry import LineString, Point
+        from shapely.geometry import Point
+        from haslam.board.geom import track_line
         from shapely.ops import unary_union
         from shapely.prepared import prep
         from haslam.route.critical_recheck import pad_poly
@@ -347,7 +348,7 @@ class Scene:
         for t in board.tracks:
             if t.layer != self.layer:
                 continue
-            g = LineString([t.start, t.end]).buffer(t.width / 2)
+            g = track_line(t).buffer(t.width / 2)
             if t.net in nets and cut_region is not None and cut_region.contains(g) and \
                     not any(pp.distance(Point(e)) < 1e-6 for e in (t.start, t.end) for pp in outer):
                 continue
@@ -364,6 +365,8 @@ class Scene:
         for n, by_layer in (board.copper or {}).items():
             for g in (by_layer or {}).get(self.layer) or []:
                 add(g, "copper", n or "", RB.item("Graphic", n), ("copper", n))
+        for g in (getattr(board, "netless", None) or {}).get(self.layer) or []:     # artwork, marks, texts
+            add(g, "copper", "", RB.item("Graphic", ""), ("copper", ""))
         # other nets' zones: a moved pad must not land on another net's pour; their KiCad fill when given (an outline
         # overstates a zone that higher-priority zones cut), else their outline
         if fills is not None:

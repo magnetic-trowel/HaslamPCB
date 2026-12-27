@@ -1,0 +1,1504 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62160DGKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62160: 3-17 V input, 1-A synchronous step-down converter with integrated 300/120 mohm MOSFETs; DCS-Control (fixed on time, direct VOS sensing) at about 2.25 MHz, seamless power-save mode, 17 uA IQ, 100 % duty mode, internal soft start, power good, internal 25 pF feed-forward capacitor; 8-pin VSSOP (DGK, no exposed pad).",
+ "family": "TPS6216x (data sheet SLVSAM2E): TPS62160 adjustable 0.9-6 V; TPS62161/2/3 fixed 1.8/3.3/5.0 V",
+ "variants": [
+  {
+   "mpn": "TPS62160DGKR",
+   "note": "VSSOP-8, 2500-unit reel, marking 62160, MSL 1 260 C unlimited; this record (JLC C60726)"
+  },
+  {
+   "mpn": "TPS62160DGKT",
+   "note": "VSSOP-8, 250-unit reel (JLC C2070781, stock 18 on 2026-12-18)"
+  },
+  {
+   "mpn": "TPS62160DSGR",
+   "note": "2 x 2 mm WSON-8 with exposed pad (DSG), 3000-unit reel, marking QTV, MSL 2; RthetaJA 61.8 C/W (JLC C324077, stock 4484)"
+  },
+  {
+   "mpn": "TPS62162DSGR",
+   "note": "fixed 3.3 V, WSON-8 (JLC C40256, stock 6857)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62160.pdf",
+   "revision": "SLVSAM2E - NOVEMBER 2011 - REVISED MAY 2017",
+   "retrieved": "2026-12-18",
+   "sha256": "abc824ca04ee985ede3a513172ccdd2a42c8e1fdcfc3af5acdbe2c1af31aaa72",
+   "note": "orderable addendum pp. 30-31 and DGK0008A drawings (4214862/A 04/2023) pp. 35-37"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS62160",
+   "revision": "product page, viewed 2026-12-19",
+   "retrieved": "2026-12-18",
+   "sha256": "89900302740b2c6d378931e62b05092d7c8387c9bf9378dc8d887a41ff193acc"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVM428",
+   "revision": "SLVM428B \"TPS62160 PSpice Unencrypted Transient Model\"; TPS62160_TRANS.lib Final 1.10 dated 10/17/2013 (references SLVSAM2 and EVM TPS62160EVM-627 / SLVU483)",
+   "retrieved": "2026-12-18",
+   "sha256": "362c3341b245ee2bd531c269c700a5c7989ba5ad6be3f927298ab554d37231f4",
+   "note": "inner TPS62160_TRANS.lib sha256 1b8d8b1883d445100823e3bbf9373b1f72035bc294cb9f612e7baff1117b4391; plain-text behavioural netlist; product page also lists SLVM501A and SLVM502A (TINA-TI), not fetched"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C60726",
+   "revision": "JLCPCB assembly parts library, search API result for TPS6216, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "selectSmtComponentList API, cached response sha256 119714f8cd18cd2c6e198324e86e52511055f697465496a359c5841145296221"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3,
+   "max": 17,
+   "cond": "VIN (functional down to UVLO)",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions; 7.5"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "VIN (EN and SW to VIN + 0.3 V)",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "sw_transient_V": {
+   "min": -2,
+   "max": 24.5,
+   "cond": "SW AC transient for less than 10 ns",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "logic_abs_max_V": {
+   "min": -0.3,
+   "max": 7,
+   "cond": "FB, PG, VOS",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "pg_sink_abs_max_mA": {
+   "max": 10,
+   "cond": "PG sink current",
+   "src": "ds",
+   "loc": "7.1 Absolute Maximum Ratings"
+  },
+  "esd_hbm_V": {
+   "min": -2000,
+   "max": 2000,
+   "cond": "JS-001",
+   "src": "ds",
+   "loc": "7.2 ESD Ratings"
+  },
+  "esd_cdm_V": {
+   "min": -500,
+   "max": 500,
+   "cond": "JESD22-C101",
+   "src": "ds",
+   "loc": "7.2 ESD Ratings"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature (absolute maximum 150 C)",
+   "src": "ds",
+   "loc": "7.3 Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "max": 1,
+   "cond": "continuous output current",
+   "src": "ds",
+   "loc": "title; 1 Features",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 6.0,
+   "cond": "adjustable output range (TPS62160), VIN >= VOUT",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, Output voltage range"
+  },
+  "quiescent_uA": {
+   "typ": 17,
+   "max": 30,
+   "cond": "EN high, IOUT 0, not switching, TJ -40 to 125 C (25 uA max at TJ -40 to 85 C)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 25,
+   "cond": "EN low, into VIN (4 uA max at TJ -40 to 85 C)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ISD"
+  },
+  "uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.7,
+   "max": 2.82,
+   "cond": "falling input voltage",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VUVLO"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 180,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VUVLO"
+  },
+  "tsd_C": {
+   "typ": 160,
+   "cond": "thermal shutdown, rising",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "EN high-level input (input above 0.9 V reads high; typical threshold 0.6 V)",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VEN_H"
+  },
+  "en_threshold_rising_V": {
+   "typ": 0.6,
+   "cond": "EN typical high-level threshold",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VEN_H"
+  },
+  "en_threshold_falling_V": {
+   "typ": 0.56,
+   "cond": "EN typical low-level threshold",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VEN_L"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "EN low-level input",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VEN_L"
+  },
+  "en_leakage_uA": {
+   "typ": 0.01,
+   "max": 1,
+   "cond": "EN = VIN or GND",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ILKG_EN"
+  },
+  "en_pulldown_kohm": {
+   "typ": 400,
+   "cond": "internal pull-down connected while EN is low",
+   "src": "ds",
+   "loc": "8.3.1 Enable / Shutdown",
+   "method": "text"
+  },
+  "pg_rising_pct": {
+   "min": 92,
+   "typ": 95,
+   "max": 98,
+   "cond": "power-good threshold, rising, % of VOUT",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VTH_PG"
+  },
+  "pg_falling_pct": {
+   "min": 87,
+   "typ": 90,
+   "max": 93,
+   "cond": "power-good threshold, falling, % of VOUT",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VTH_PG"
+  },
+  "pg_vol_V": {
+   "typ": 0.07,
+   "max": 0.3,
+   "cond": "PG output low at 2 mA sink",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VOL_PG"
+  },
+  "pg_leakage_nA": {
+   "typ": 1,
+   "max": 400,
+   "cond": "VPG 1.8 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ILKG_PG"
+  },
+  "startup_delay_us": {
+   "typ": 50,
+   "cond": "EN high to first switching",
+   "src": "ds",
+   "loc": "8.4.1 Soft Start",
+   "method": "text"
+  },
+  "ss_slope_mV_per_us": {
+   "typ": 25,
+   "cond": "internal soft-start VOUT slope (named per microsecond)",
+   "src": "ds",
+   "loc": "8.4.1 Soft Start",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300,
+   "max": 600,
+   "cond": "VIN >= 6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)"
+  },
+  "switch_high_side_low_vin_mohm": {
+   "typ": 430,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120,
+   "max": 200,
+   "cond": "VIN >= 6 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)"
+  },
+  "switch_low_side_low_vin_mohm": {
+   "typ": 165,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, RDS(ON)"
+  },
+  "current_limit_A": {
+   "min": 1.45,
+   "typ": 1.95,
+   "max": 2.45,
+   "cond": "high-side MOSFET forward (static) current limit, VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ILIMF",
+   "type": "peak (high side)",
+   "note": "dynamic peak higher by (VIN - VOUT)/L x 30 ns (Eq. 2)"
+  },
+  "current_limit_valley_A": {
+   "typ": 1.2,
+   "cond": "low-side current limit: high side turns on again only below it",
+   "src": "ds",
+   "loc": "8.3.2 Current Limit and Short Circuit Protection",
+   "method": "text"
+  },
+  "propagation_delay_ns": {
+   "typ": 30,
+   "cond": "t_PD used for the dynamic current limit",
+   "src": "ds",
+   "loc": "8.3.2 Equation 2",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.8,
+   "max": 0.824,
+   "cond": "FB regulation voltage 0.8 V typ (VREF); min/max = 0.8 V x (1 -/+ 3 %) from the initial output voltage accuracy, PWM, VIN >= VOUT + 1 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, VREF and VOUT initial accuracy",
+   "method": "computed"
+  },
+  "vout_accuracy_pwm_pct": {
+   "min": -3,
+   "max": 3,
+   "cond": "initial output voltage accuracy, PWM, VIN >= VOUT + 1 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "vout_accuracy_psm_pct": {
+   "min": -3.5,
+   "max": 4,
+   "cond": "initial output voltage accuracy, power-save mode, COUT 22 uF",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "fb_leakage_nA": {
+   "typ": 5,
+   "max": 400,
+   "cond": "TPS62160, VFB 1.2 V",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics, ILKG_FB"
+  },
+  "load_regulation_pct_per_A": {
+   "typ": 0.05,
+   "cond": "VIN 12 V, VOUT 3.3 V, PWM",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "line_regulation_pct_per_V": {
+   "typ": 0.02,
+   "cond": "VIN 3-17 V, VOUT 3.3 V, 0.5 A, PWM",
+   "src": "ds",
+   "loc": "7.5 Electrical Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 2250,
+   "cond": "nominal PWM switching frequency in CCM; DCS-Control fixed on time, frequency varies with VIN, VOUT, inductance and load (Figures 20-21)",
+   "src": "ds",
+   "loc": "8.4.2 Pulse Width Modulation (PWM) Operation",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 80,
+   "cond": "absolute minimum on time (frequency drops below nominal for very small VOUT)",
+   "src": "ds",
+   "loc": "8.4.3 Power Save Mode",
+   "method": "text"
+  },
+  "psm_disable_pct": {
+   "typ": 15,
+   "cond": "power-save mode disabled (PWM kept) when VIN falls to this margin above VOUT",
+   "src": "ds",
+   "loc": "8.4.3 Power Save Mode",
+   "method": "text"
+  },
+  "ff_capacitor_pF": {
+   "typ": 25,
+   "cond": "internal feed-forward capacitor between VOS and FB",
+   "src": "ds",
+   "loc": "9.2.2.6 Output Filter and Loop Stability",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 184.3,
+   "cond": "DGK (VSSOP), JEDEC",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 74.6,
+   "cond": "DGK",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 105.8,
+   "cond": "DGK",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 13.3,
+   "cond": "DGK",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 104.2,
+   "cond": "DGK",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "theta_ja_dsg_K_W": {
+   "typ": 61.8,
+   "cond": "DSG (WSON, exposed pad) package variant",
+   "src": "ds",
+   "loc": "7.4 Thermal Information"
+  },
+  "cin_uF": {
+   "typ": 10,
+   "cond": "input capacitor, sufficient for most applications",
+   "src": "ds",
+   "loc": "9.2.2.5 Capacitor Selection; Table 4",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 22,
+   "cond": "typical-application output capacitor (Table 2 LC combinations 10-400 uF with 2.2-3.3 uH)",
+   "src": "ds",
+   "loc": "Table 2; Table 4",
+   "method": "text"
+  },
+  "inductor_uH": {
+   "min": 2.2,
+   "typ": 2.2,
+   "max": 3.3,
+   "cond": "2.2 uH minimum (standard with 22 uF); 3.3 uH recommended for low VIN to allow full output current",
+   "src": "ds",
+   "loc": "9.2.2.4 Inductor Selection; Table 2",
+   "method": "text"
+  },
+  "fb_bottom_resistor_kohm": {
+   "max": 400,
+   "cond": "R2 maximum so the divider carries at least 2 uA",
+   "src": "ds",
+   "loc": "9.2.2.2 Programming the Output Voltage",
+   "method": "text"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 370,
+   "cond": "VSWITCH Ron, high side (_U7_S3)",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib .MODEL _U7_S3",
+   "method": "model",
+   "note": "data sheet 300 mohm typ"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 145,
+   "cond": "VSWITCH Ron, low side (_U7_S4)",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib .MODEL _U7_S4",
+   "method": "model",
+   "note": "data sheet 120 mohm typ"
+  },
+  "model_current_limit_A": {
+   "typ": 1.6,
+   "cond": "high-side limit on the 1 V/A sense, 1.6 A in every branch (also with VOS < 0.5 V)",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib E_U5_ABM5, E_U5_ABM6",
+   "method": "model"
+  },
+  "model_current_limit_valley_A": {
+   "typ": 1.2,
+   "cond": "low-side limit",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib E_U5_ABM4",
+   "method": "model"
+  },
+  "model_off_time_min_ns": {
+   "typ": 50,
+   "cond": "6.4 uA into 480 fF to 0.667 V",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib minimum off-time timer",
+   "method": "computed"
+  },
+  "model_on_time_min_ns": {
+   "typ": 68,
+   "cond": "absolute minimum on time: 4.7 mA into 480 pF to 0.667 V",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib minimum on-time timer",
+   "method": "computed"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.9,
+   "cond": "VIN comparator 2.9 V rising, 2.7 V falling (200 mV hysteresis)",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib E_U5_ABM2, E_U5_ABM1",
+   "method": "model"
+  },
+  "model_ss_current_uA": {
+   "typ": 2.5,
+   "cond": "internal soft-start source 2.5 uA; reference = 0.64 x min(V(SS), 1.25 V) = 0.8 V",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib soft-start block",
+   "method": "model"
+  },
+  "model_logic_threshold_V": {
+   "typ": 0.895,
+   "cond": "EN logic threshold",
+   "src": "model",
+   "loc": "TPS62160_TRANS.lib enable block",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "rdson_high_side_vs_vin_tjm40": {
+   "x": "vin_V",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     6.001,
+     248.4
+    ],
+    [
+     12.0,
+     200.1
+    ],
+    [
+     17.0,
+     214.6
+    ]
+   ],
+   "cond": "TJ -40 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_high_side_vs_vin_tjm20": {
+   "x": "vin_V",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     6.001,
+     266.9
+    ],
+    [
+     12.0,
+     215.9
+    ],
+    [
+     17.0,
+     228.7
+    ]
+   ],
+   "cond": "TJ -20 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_high_side_vs_vin_tj25": {
+   "x": "vin_V",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     6.001,
+     335.9
+    ],
+    [
+     12.0,
+     298.3
+    ],
+    [
+     17.0,
+     296.2
+    ]
+   ],
+   "cond": "TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_high_side_vs_vin_tj85": {
+   "x": "vin_V",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     6.001,
+     415.1
+    ],
+    [
+     12.0,
+     387.4
+    ],
+    [
+     17.0,
+     361.4
+    ]
+   ],
+   "cond": "TJ 85 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_high_side_vs_vin_tj125": {
+   "x": "vin_V",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     6.001,
+     471.8
+    ],
+    [
+     12.0,
+     447.5
+    ],
+    [
+     17.0,
+     400.5
+    ]
+   ],
+   "cond": "TJ 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_low_side_vs_vin_tjm40": {
+   "x": "vin_V",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     6.001,
+     100.4
+    ],
+    [
+     12.0,
+     98.12
+    ],
+    [
+     17.0,
+     97.62
+    ]
+   ],
+   "cond": "TJ -40 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_low_side_vs_vin_tjm20": {
+   "x": "vin_V",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     6.001,
+     105.7
+    ],
+    [
+     12.0,
+     103.1
+    ],
+    [
+     17.0,
+     102.8
+    ]
+   ],
+   "cond": "TJ -20 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_low_side_vs_vin_tj25": {
+   "x": "vin_V",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     6.001,
+     126.5
+    ],
+    [
+     12.0,
+     122.7
+    ],
+    [
+     17.0,
+     122.6
+    ]
+   ],
+   "cond": "TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_low_side_vs_vin_tj85": {
+   "x": "vin_V",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     6.001,
+     151.5
+    ],
+    [
+     12.0,
+     145.8
+    ],
+    [
+     17.0,
+     145.9
+    ]
+   ],
+   "cond": "TJ 85 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "rdson_low_side_vs_vin_tj125": {
+   "x": "vin_V",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     6.001,
+     169.6
+    ],
+    [
+     12.0,
+     162.5
+    ],
+    [
+     17.0,
+     162.4
+    ]
+   ],
+   "cond": "TJ 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "plotted as straight segments through 6, 12 and 17 V only; colour-to-temperature by label order and monotonic ordering (lowest -40 C, highest 125 C); the 25 C curve reads about 298 and 123 mohm at 12 V"
+  },
+  "efficiency_vin5_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     9.976e-05,
+     64.1
+    ],
+    [
+     0.0003156,
+     77.5
+    ],
+    [
+     0.0009978,
+     83.0
+    ],
+    [
+     0.002507,
+     84.7
+    ],
+    [
+     0.00998,
+     85.5
+    ],
+    [
+     0.03157,
+     89.3
+    ],
+    [
+     0.09981,
+     91.0
+    ],
+    [
+     0.2108,
+     92.8
+    ],
+    [
+     0.3058,
+     92.7
+    ],
+    [
+     0.5026,
+     91.2
+    ],
+    [
+     0.7293,
+     88.9
+    ],
+    [
+     0.9983,
+     85.81
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 3.3 V, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 12, p. 18",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "colour-to-VIN from the leader-line labels (blue VIN=5 V, magenta 12 V, yellow 17 V)"
+  },
+  "efficiency_vin12_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     9.976e-05,
+     41.7
+    ],
+    [
+     0.0003156,
+     61.6
+    ],
+    [
+     0.0009978,
+     72.6
+    ],
+    [
+     0.003156,
+     77.0
+    ],
+    [
+     0.00998,
+     78.4
+    ],
+    [
+     0.03157,
+     80.5
+    ],
+    [
+     0.09981,
+     83.0
+    ],
+    [
+     0.2108,
+     84.0
+    ],
+    [
+     0.3058,
+     86.0
+    ],
+    [
+     0.4438,
+     86.9
+    ],
+    [
+     0.7293,
+     86.3
+    ],
+    [
+     0.9983,
+     84.93
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 12, p. 18",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "colour-to-VIN from the leader-line labels (blue VIN=5 V, magenta 12 V, yellow 17 V)"
+  },
+  "efficiency_vin17_vout3p3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     9.976e-05,
+     31.1
+    ],
+    [
+     0.0003156,
+     51.6
+    ],
+    [
+     0.0009978,
+     65.0
+    ],
+    [
+     0.003156,
+     70.89
+    ],
+    [
+     0.00998,
+     72.8
+    ],
+    [
+     0.03157,
+     75.3
+    ],
+    [
+     0.09981,
+     78.1
+    ],
+    [
+     0.2108,
+     79.7
+    ],
+    [
+     0.3058,
+     81.4
+    ],
+    [
+     0.5026,
+     83.5
+    ],
+    [
+     0.7293,
+     83.5
+    ],
+    [
+     0.9983,
+     82.53
+    ]
+   ],
+   "cond": "VIN 17 V, VOUT 3.3 V, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 12, p. 18",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "colour-to-VIN from the leader-line labels (blue VIN=5 V, magenta 12 V, yellow 17 V)"
+  },
+  "efficiency_vin6_vout6": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     9.976e-05,
+     9.845
+    ],
+    [
+     0.0003156,
+     25.69
+    ],
+    [
+     0.0009978,
+     52.29
+    ],
+    [
+     0.003156,
+     77.7
+    ],
+    [
+     0.00998,
+     91.5
+    ],
+    [
+     0.03157,
+     97.0
+    ],
+    [
+     0.09981,
+     98.4
+    ],
+    [
+     0.2108,
+     98.1
+    ],
+    [
+     0.3058,
+     97.6
+    ],
+    [
+     0.5026,
+     96.3
+    ],
+    [
+     0.7293,
+     94.7
+    ],
+    [
+     0.9983,
+     92.42
+    ]
+   ],
+   "cond": "VIN 6 V, VOUT 6 V, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 18",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "colour-to-VIN from the leader-line labels (blue VIN=6 V, magenta 12 V, yellow 17 V); the data sheet labels this curve VIN=6V with VOUT = 6 V (as printed)"
+  },
+  "efficiency_vin12_vout6": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     9.976e-05,
+     55.4
+    ],
+    [
+     0.0003156,
+     73.5
+    ],
+    [
+     0.0009978,
+     82.0
+    ],
+    [
+     0.003156,
+     85.2
+    ],
+    [
+     0.00998,
+     86.01
+    ],
+    [
+     0.03157,
+     86.5
+    ],
+    [
+     0.09981,
+     88.9
+    ],
+    [
+     0.2108,
+     90.0
+    ],
+    [
+     0.3058,
+     90.5
+    ],
+    [
+     0.5026,
+     91.5
+    ],
+    [
+     0.7293,
+     91.3
+    ],
+    [
+     0.9983,
+     90.44
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 6 V, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 18",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "colour-to-VIN from the leader-line labels (blue VIN=6 V, magenta 12 V, yellow 17 V)"
+  },
+  "efficiency_vin17_vout6": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     9.976e-05,
+     45.1
+    ],
+    [
+     0.0003156,
+     65.9
+    ],
+    [
+     0.0009978,
+     77.3
+    ],
+    [
+     0.003156,
+     81.7
+    ],
+    [
+     0.00998,
+     82.9
+    ],
+    [
+     0.03157,
+     83.7
+    ],
+    [
+     0.09981,
+     85.7
+    ],
+    [
+     0.2108,
+     86.6
+    ],
+    [
+     0.3058,
+     87.3
+    ],
+    [
+     0.5026,
+     88.6
+    ],
+    [
+     0.644,
+     89.1
+    ],
+    [
+     0.9983,
+     88.84
+    ]
+   ],
+   "cond": "VIN 17 V, VOUT 6 V, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 18",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "colour-to-VIN from the leader-line labels (blue VIN=6 V, magenta 12 V, yellow 17 V)"
+  },
+  "fsw_vs_iout": {
+   "x": "current_A",
+   "y": "clock_MHz",
+   "points": [
+    [
+     0.0008167,
+     0.01103
+    ],
+    [
+     0.001843,
+     0.02378
+    ],
+    [
+     0.00582,
+     0.06694
+    ],
+    [
+     0.007808,
+     0.0889
+    ],
+    [
+     0.009861,
+     0.1143
+    ],
+    [
+     0.01987,
+     0.2272
+    ],
+    [
+     0.02987,
+     0.347
+    ],
+    [
+     0.03982,
+     0.4384
+    ],
+    [
+     0.04982,
+     0.5492
+    ],
+    [
+     0.05983,
+     0.6991
+    ],
+    [
+     0.06983,
+     0.775
+    ],
+    [
+     0.07984,
+     0.8772
+    ],
+    [
+     0.08982,
+     0.9899
+    ],
+    [
+     0.09983,
+     1.136
+    ],
+    [
+     0.1499,
+     1.562
+    ],
+    [
+     0.1999,
+     2.266
+    ],
+    [
+     0.2999,
+     2.278
+    ],
+    [
+     0.3999,
+     2.314
+    ],
+    [
+     0.4999,
+     2.333
+    ],
+    [
+     1.0,
+     2.415
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 20, p. 20",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "frequency rises roughly linearly with load in power-save mode up to about 0.2 A, then about 2.27-2.42 MHz in PWM"
+  },
+  "fsw_vs_vin_iout0p5": {
+   "x": "vin_V",
+   "y": "clock_MHz",
+   "points": [
+    [
+     3.998,
+     1.05
+    ],
+    [
+     4.998,
+     2.099
+    ],
+    [
+     5.998,
+     2.139
+    ],
+    [
+     6.998,
+     2.213
+    ],
+    [
+     7.999,
+     2.256
+    ],
+    [
+     8.999,
+     2.27
+    ],
+    [
+     9.999,
+     2.293
+    ],
+    [
+     11.0,
+     2.312
+    ],
+    [
+     12.0,
+     2.326
+    ],
+    [
+     13.0,
+     2.346
+    ],
+    [
+     14.0,
+     2.365
+    ],
+    [
+     15.0,
+     2.375
+    ],
+    [
+     16.0,
+     2.386
+    ],
+    [
+     17.0,
+     2.402
+    ]
+   ],
+   "cond": "VOUT 3.3 V, IOUT 0.5 A, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 21, p. 20",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "colour-to-load from leader lines (IOUT=0.5A to blue, IOUT=1A to red); 4 V point is in dropout"
+  },
+  "fsw_vs_vin_iout1": {
+   "x": "vin_V",
+   "y": "clock_MHz",
+   "points": [
+    [
+     3.998,
+     1.042
+    ],
+    [
+     4.998,
+     2.272
+    ],
+    [
+     5.998,
+     2.225
+    ],
+    [
+     6.998,
+     2.306
+    ],
+    [
+     7.999,
+     2.333
+    ],
+    [
+     8.999,
+     2.363
+    ],
+    [
+     9.999,
+     2.39
+    ],
+    [
+     11.0,
+     2.38
+    ],
+    [
+     12.0,
+     2.422
+    ],
+    [
+     13.0,
+     2.424
+    ],
+    [
+     14.0,
+     2.456
+    ],
+    [
+     15.0,
+     2.463
+    ],
+    [
+     16.0,
+     2.482
+    ],
+    [
+     17.0,
+     2.486
+    ]
+   ],
+   "cond": "VOUT 3.3 V, IOUT 1 A, L 2.2 uH VLF3012ST-2R2M1R4, CIN 10 uF, COUT 22 uF (Table 4), TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 21, p. 20",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "colour-to-load from leader lines (IOUT=0.5A to blue, IOUT=1A to red); 4 V point is in dropout"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_ON = V_OUT/V_IN x 420 ns (Eq. 3; about 2.25 MHz nominal in PWM); minimum on time about 80 ns; in power-save mode frequency falls with load",
+   "src": "ds",
+   "loc": "8.4.2; 8.4.3 Equation 3",
+   "check": "V_IN 12 V, V_OUT 3.3 V: t_ON 115.5 ns, f = D/t_ON = 2.38 MHz (computed); Figure 21 reads about 2.33-2.42 MHz at 12 V"
+  },
+  "output_setting": {
+   "expr": "R1 = R2 * (V_OUT/0.8 V - 1) (Eq. 6), R2 <= 400 kohm (>= 2 uA divider current); fixed versions: FB to AGND",
+   "src": "ds",
+   "loc": "9.2.2.2 Equation 6",
+   "check": "V_OUT 3.3 V, R2 100 k: R1 = 312.5 k (computed)"
+  },
+  "soft_start": {
+   "expr": "internal: switching starts about 50 us after EN, V_OUT rises at about 25 mV/us",
+   "src": "ds",
+   "loc": "8.4.1 Soft Start",
+   "check": "V_OUT 3.3 V: about 132 us ramp, 182 us total (computed)",
+   "method": "text"
+  },
+  "current_limit_dynamic": {
+   "expr": "I_peak(typ) = I_LIMF + (V_IN - V_OUT)/L x t_PD, t_PD 30 ns (Eq. 1-2); I_LPSM(peak) = (V_IN - V_OUT)/L x t_ON (Eq. 4)",
+   "src": "ds",
+   "loc": "8.3.2 Equations 1-2; 8.4.3 Equation 4",
+   "check": "17 V, 1.8 V, 2.2 uH: 1.95 + 0.207 = 2.16 A (computed)",
+   "method": "text"
+  },
+  "vin_min_100pct": {
+   "expr": "V_IN(min) = V_OUT(min) + I_OUT x (R_DS(on) + R_L) (Eq. 5)",
+   "src": "ds",
+   "loc": "8.4.4 Equation 5",
+   "check": "3.3 V, 1 A, 300 mohm, 100 mohm DCR: 3.7 V (computed)",
+   "method": "text"
+  },
+  "inductor_current": {
+   "expr": "I_L(max) = I_OUT(max) + dI_L/2; dI_L = V_OUT x (1 - V_OUT/V_IN(max))/(L(min) x f_SW) (Eq. 7-8)",
+   "src": "ds",
+   "loc": "9.2.2.4 Equations 7-8",
+   "check": "12 V, 3.3 V, 2.2 uH, 2.25 MHz, 1 A: dI_L 0.484 A, I_L(max) 1.24 A (computed)",
+   "method": "text"
+  },
+  "feedforward": {
+   "expr": "internal 25 pF VOS-FB: f_zero = 1/(2 pi R1 25 pF) (Eq. 11); f_pole = 1/(2 pi 25 pF) x (1/R1 + 1/R2) (Eq. 12); L-C corner f_LC = 1/(2 pi sqrt(L C)) (Eq. 10)",
+   "src": "ds",
+   "loc": "9.2.2.6 Equations 10-12",
+   "check": "R1 312.5 k, R2 100 k: f_zero 20.4 kHz, f_pole 84.0 kHz (computed)",
+   "method": "text"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM428",
+   "kind": "spice",
+   "note": "TPS62160 PSpice transient model (SLVM428B, LIB Final 1.10; TI as-is licence). Plain-text behavioural netlist: subckt TPS62160_TRANS VIN EN AGND PGND ETPAD PG FB VOS SW. Element values are in params model_*. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "off_time_min_ns",
+   "reason": "Data sheet gives no minimum off time (model: 50 ns)."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "Not specified."
+  },
+  {
+   "key": "ss_current_uA",
+   "reason": "Soft start is internal (no SS pin); only the 25 mV/us slope is given."
+  }
+ ],
+ "notes": [
+  "Control: DCS-Control (fixed on time with direct VOS sensing); internally compensated with a 25 pF feed-forward capacitor; seamless PWM/power-save transition at the DCM boundary; 100 % duty when VIN approaches VOUT (low side off).",
+  "EC lists VEN_H 0.9 V in the MIN column and 0.6 V typical, recorded as en_high_V min 0.9 and en_threshold_rising_V typ 0.6; VEN_L 0.56 V typ and 0.3 V max.",
+  "reference_V min/max are computed from the +/-3 % initial output-voltage accuracy (the EC gives VREF 0.8 V typical only).",
+  "Model vs data sheet: Ron 370/145 mohm (DS 300/120), HS limit 1.6 A (DS 1.95 typ), LS limit 1.2 A (DS text 1.2 A), UVLO 2.9/2.7 V (DS falling 2.7 V, 180 mV hysteresis), logic threshold 0.895 V.",
+  "DGK has no exposed pad, hence RthetaJA 184.3 C/W; the DSG (WSON) version is 61.8 C/W.",
+  "Layout (11.1): CIN as close as possible to VIN and PGND with short wide traces; COUT ground close to PGND; inductor close to SW; R1/R2 close to FB and AGND; VOS straight to VOUT at COUT away from the inductor; AGND, PGND (and thermal pad on DSG) joined at one point."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C60726",
+   "library": "extended",
+   "count": 469,
+   "url": "https://jlcpcb.com/partdetail/C60726",
+   "retrieved": "2026-12-18"
+  }
+ ],
+ "package": {
+  "name": "DGK0008A (VSSOP-8, 3 x 3 mm body, 0.65 mm pitch, 1.1 mm max, no exposed pad)",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "EN (high = enabled; about 400 kohm pull-down when low)",
+   "4": "AGND",
+   "5": "FB (adjustable version divider tap; fixed versions: connect to AGND)",
+   "6": "VOS (output sense and control-loop input)",
+   "7": "SW",
+   "8": "PG (open drain, pull-up below 7 V)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    2,
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    3,
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    4,
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    5,
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    6,
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    7,
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    8,
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "DGK0008A outline p. 35 (4214862/A 04/2023): body 2.9-3.1 x 2.9-3.1, lead span 4.75-5.05, pitch 0.65, leads 0.25-0.38 wide, 1.1 max high. Example Board Layout p. 36: 8X (1.4) x 8X (0.45), 6X (0.65) pitch, rows (4.4) apart centre to centre, NSMD 0.05 mask (preferred). Pin 1 at top of the left row, counter-clockwise; y down; pins from 6 Pin Configuration and Functions."
+ }
+}

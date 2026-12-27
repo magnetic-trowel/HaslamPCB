@@ -743,6 +743,23 @@ def _facts_of(board_path):
         return {}
 
 
+def _rated_widths(board_path, board):
+    """Planning targets for rated conductors, including nets absent from the DC model."""
+    from .electrical import loads
+    ratings = loads(board_path)
+    if not ratings:
+        return {}
+    from haslam.excite import dc
+    from haslam.intent import facts
+    from haslam.physics.distribution import ipc_width_mm, outer_cu_mm
+    doc, _ = facts.for_board(board_path)
+    requirements = (facts.facts_of(doc) or {}).get("requirements") or {}
+    rise = float(requirements.get("dT_max_K") or dc.DT_MAX)
+    thickness = outer_cu_mm(board)
+    nets = {p.net for f in board.footprints for p in f.pads}
+    return {n: ipc_width_mm(a, rise, thickness) for n, a in ratings.items() if n in nets}
+
+
 def drop_targets(board_path, opts, copper):
     """({net: {layer: mm}}, {net: mm}, [net]): drop_widths; each rail's need (rail_targets: its drop and heat width,
     without the widening toward its feed width) and each ground's (distribution.ground_needs: the heat width of the
@@ -752,6 +769,7 @@ def drop_targets(board_path, opts, copper):
     if not float(setting("width_drop", board_path, opts)) or board_path is None:
         return {}, {}, []
     from . import power_copper as PC
+    board = brief = None
     try:
         from haslam.board.kicad_file import load
         from haslam.circuit.brief import build
@@ -762,13 +780,15 @@ def drop_targets(board_path, opts, copper):
         brief = build(board)
         T = Terms(board, brief, knobs=Knobs(distribution=True, jit='off'))
         tn = rail_targets(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
-    except Exception as e:      # noqa: BLE001 - no plan: class widths, never a failed route
+    except Exception as e:      # noqa: BLE001 - retain independent declared loads
         _no_widths("the drop and heat width of the rails", e)
-        return {}, {}, []
+        if board is None:
+            return {}, {}, []
+        tn = {}
     try:
         from haslam.physics.distribution import ground_needs
         # a switch node carries its converter's inductor current: its heat width too, and no more (its area couples)
-        gnd = {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") in ("ground", "switch_node")}
+        gnd = {n for n, r in ((brief or {}).get("nets") or {}).items() if (r or {}).get("role") in ("ground", "switch_node")}
         gn = ground_needs(board, gnd) if gnd else {}
     except Exception as e:      # noqa: BLE001 - no DC plan: grounds without a need
         _no_widths("the heat width of the grounds", e)
@@ -790,6 +810,12 @@ def drop_targets(board_path, opts, copper):
             # a ground's width is its need: the return current's heat width (no drop budget of its own here)
             need[n] = min(cap, nd)
             widths[n] = {l: need[n] for l in copper}
+    # Rated current is a sizing scenario, not an injection on each branch.
+    # Preserve stronger drop targets. Realized branch currents still need the
+    # post-route field check, including when a pad requires a neck.
+    for n, w in _rated_widths(board_path, board).items():
+        need[n] = max(need.get(n, 0.0), min(cap, w))
+        widths[n] = {l: max(widths.get(n, {}).get(l, 0.0), need[n]) for l in copper}
     return (widths, need,
             sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
 
@@ -848,6 +874,48 @@ def _width_notice(net, layer, netclass, w, w2, board_path, opts):
     notice("setting_overrides_kicad_net_class", f"net {net}: tracks planned {w2:.3g} mm wide on {layer}, wider than "
            f"its KiCad net class {netclass!r} ({w:.3g} mm), by {why}", objects=[net],
            evidence=dict(net=net, layer=layer, netclass=netclass, class_mm=w, planned_mm=w2))
+
+
+def _net_selectors(condition, distinct_names):
+    """One-sided net predicates needed before taking a class representative.
+
+    In a pair rule such as A.NetName == 'X' && B.NetName == 'Y', evaluating
+    the whole condition with B absent never distinguishes X or Y. Keep the
+    two selectors separately, including when guarded by a layer, geometry
+    or type check. A union of names on one side stays a single selector.
+    A comparison with a dynamic operand needs the actual net identity.
+    """
+    def visit(node):
+        op = node[0]
+        if op in ("and", "or", "not"):
+            children = [visit(child) for child in node[1:]]
+            side = children[0][0]
+            if side and all(s == side for s, _ in children):
+                return side, [node]
+            return None, [expr for _, exprs in children for expr in exprs]
+        if op == "cmp":
+            # A.Net != B.Net is constant for any two different nets. Keep
+            # them together so a pad on the representative still gets a
+            # distinct peer. Name matching may fold case or expand a glob.
+            if (distinct_names and node[1] in ("==", "!=")
+                    and all(p[0] == "prop" and p[2].lower() in R._NET_PROPS for p in node[2:])
+                    and node[2][2].lower() == node[3][2].lower()
+                    and {p[1].upper() for p in node[2:]} == {"A", "B"}):
+                return None, []
+            for prop, value in ((node[2], node[3]), (node[3], node[2])):
+                if (prop[0] == "prop" and prop[2].lower() in R._NET_PROPS
+                        and value[0] == "str"):
+                    return prop[1], [node]
+        if op == "call":
+            if node[2].lower() == "indiffpair" and all(arg[0] == "str" for arg in node[3]):
+                return node[1], [node]
+            if node[2].lower() == "iscoupleddiffpair":
+                return None, []   # both coupled and uncoupled pairs are sampled below
+        reads = set()
+        R._reads(node, reads)
+        return None, [None] if ("item", "net") in reads else []
+
+    return visit(condition)[1]
 
 
 def unheld_rules(info, rb, sev=None):
@@ -923,6 +991,8 @@ def plan(info, board_path, opts=None):
     nets = [n for n in info["nets"] if n]
     custom_net_rules = [r for r in rb.rules if not r.implicit and r.text and
                         any(k in r.text.lower() for k in ("net", "indiffpair", "fromto", "memberof"))]
+    distinct_names = len({n.lower() for n in nets}) == len(nets) and not any(R._wild(n) for n in nets)
+    selectors = [s for r in custom_net_rules if r.condition for s in _net_selectors(r.condition, distinct_names)]
     sig_of, per_net = {}, {}
     by_current = current_widths(board_path, opts, cu)
     drop_w, drop_need, p.need_assumed = drop_targets(board_path, opts, cu)
@@ -960,7 +1030,10 @@ def plan(info, board_path, opts=None):
             if via_checked[nc_name]:
                 via_notice(via_checked[nc_name], [net])
         dp = R.diff_base(net) is not None and R.complement_net(net) in info["nets"]
-        rsig = []
+        # Each selector mentions only one side. Supply this net to either side.
+        item = net_item(info, net, "track", cu[0], widths[cu[0]])
+        ctx = R.Ctx(item, item, cu[0], "", False, rb)
+        rsig = [net if s is None else R.truth(R.ev(s, ctx)) for s in selectors]
         for r in custom_net_rules:
             for kind in ("track", "via"):
                 it = net_item(info, net, kind, cu[0], widths[cu[0]])
@@ -1152,6 +1225,15 @@ def _poly(rings):
         return None
     g = Polygon(rings[0], [h for h in rings[1:] if len(h) >= 3])
     return g if g.is_valid else g.buffer(0)
+
+
+def pad_join(a, b, curved):
+    """KiCad includes a shared edge between polygonal pads. With a
+    rounded land it requires interior overlap, even along a straight
+    edge of a roundrect. The bridge supplies conn_by_layer on layers
+    whose arc approximation changes between inside and outside.
+    """
+    return a.relate_pattern(b, "T********") if curved else a.intersects(b)
 
 
 def _pad_shapes(pad):
@@ -1460,6 +1542,9 @@ def _obstacles(info, rb, p, sev, opts):
                 v = net_item(info, rc.rep, "via", l)
                 tw = max(zc, _strict_min(rb, "clearance", zi, t, l))
                 vw = max(zc, _strict_min(rb, "clearance", zi, v, l), _strict_min(rb, "hole_clearance", zi, v, l) - ring)
+                web = z.get("reserved_web", 0.0)
+                tw += web
+                vw += web
                 vec[(n, l)] = (up(max(tw, EPS_SHORT)), up(max(vw, EPS_SHORT)))
         cls = _obstacle_class(p, "haslam_crit", vec)
         port = (opts.get("stage_ports") or {}).get(z.get("name"))   # opt-in (haslam.stage.integrate, PST9)

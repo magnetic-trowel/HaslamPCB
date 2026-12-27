@@ -11,7 +11,7 @@ only its controller's 3 A capped it). Without a stated load the evaluator now as
 
 The ratings (each converted to the output current it allows, haslam.physics.converter, at the typical duty):
 1. the controller's I_out max: the part table (haslam.parts.board, the datasheet library), else the switcher table
-   (haslam.circuit.structures.SWITCHER_TABLE), else the library's class prior (CLASS_A, an interval);
+   (haslam.circuit.part_limits.SWITCHER_TABLE), else the library's class prior (CLASS_A, an interval);
 2. the inductor's current rating: an "<x> A" in its value, else estimated from its self-heating (inductor_rating);
 3. its external switches' I_D max and its rectifier's I_F max (part table), the rectifier carrying I_L (1 - D);
 4. the output connector's class rating (haslam.route.critical_rails.CONNECTOR_A, by name, else by drill), when the
@@ -96,22 +96,13 @@ RTH_1MM, RTH_P = 176.0, 0.577    # K/W at a 1 mm body, size exponent (inductor_r
 # the estimate over the tables' ratings, 5 % and 95 %: with the DCR prior, and with a known DCR (stated or written)
 I_EST_SPREAD = {"prior": (0.57, 2.1), "known": (0.67, 1.65)}
 DCDC = ("buck", "boost", "boost_led", "inverting_buck_boost", "inverting_buck", "buck_boost_4switch")
-RATING_TEXT = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*A(?![a-zA-Z])")
-
-
-def _num(text):
-    m = RATING_TEXT.search(text or "")
-    if m:
-        v = float(m.group(1))
-        if 0.05 <= v <= 100:
-            return v
-    return None
 
 
 def inductor_rating(ref, value, bd):
     """dict(I, lo, hi, source, basis) of inductor ref's current rating (the inductor's DC current): an "<x> A" in its
     value ("board"), else the 40 K self-heating estimate from its DCR and body size ("prior"); None without either."""
-    v = _num(value)
+    from haslam.circuit.values import current_rating
+    v = current_rating(value)
     if v:
         return dict(I=v, lo=v, hi=v, source="board", basis=f"inductor {ref} {v:g} A (its value)")
     d = (getattr(bd, "inductors", None) or {}).get(ref) if bd is not None else None
@@ -202,11 +193,14 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         add(v, CV.output_from_inductor(top, v, D), f"controller {c} switch limit {v:g} A",
             f"datasheet switch current limit, no output current rated ({str(tab['I_sw_max_A'][3])[:120]})")
     else:
-        from haslam.circuit.structures import SWITCHER_TABLE, _table
-        pat, vals = _table(text, SWITCHER_TABLE)
-        if vals and len(vals) > 1 and vals[1]:
-            add(float(vals[1]), float(vals[1]), f"controller {c} {vals[1]:g} A",
-                f"rated output in haslam.circuit.structures.SWITCHER_TABLE ({pat})")
+        from haslam.circuit.part_limits import table_row
+        row = table_row(text)
+        if row and row[2]:
+            add(row[2], row[2], f"controller {c} {row[2]:g} A",
+                f"rated output in haslam.circuit.part_limits.SWITCHER_TABLE ({row[5]})")
+        elif row and row[3]:
+            add(row[3], CV.output_from_inductor(top, row[3], D), f"controller {c} switch limit {row[3]:g} A",
+                f"switch current limit in haslam.circuit.part_limits.SWITCHER_TABLE ({row[5]})")
         elif st.get("controller"):
             # a controller no table knows still carries the stage's current (an integrated switch): its rating is a
             # prior from the library's converters of its class and package, an interval (CLASS_A)

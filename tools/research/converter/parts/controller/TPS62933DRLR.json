@@ -1,0 +1,1006 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62933DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62933: 3.8-30 V input, 3-A synchronous buck converter with integrated 76/32 mohm switches, fixed-frequency peak current mode (internally compensated), 200 kHz-2.2 MHz (RT float 500 kHz, RT GND 1.2 MHz, or RT resistor), external soft start on SS, peak (high side) and valley (low side) current limits, SOT583 DRL0008A (1.2 x 2.1 mm).",
+ "family": "TPS6293x (TPS62933, TPS62932, TPS62933F, TPS62933P, TPS62933O) - one data sheet SLUSEA4D",
+ "variants": [
+  {
+   "mpn": "TPS62933DRLR",
+   "note": "3 A, IHS_LIMIT 4.2/5/5.8 A, ILS_LIMIT 2.9/3.8/4.5 A, IPEAK_MIN 0.75 A"
+  },
+  {
+   "mpn": "TPS62932DRLR",
+   "note": "2 A, IHS_LIMIT 2.8/3.4/4 A, ILS_LIMIT 2/2.5/3 A, IPEAK_MIN 0.53 A"
+  },
+  {
+   "mpn": "TPS62933F/P/O",
+   "note": "FCCM, power-good (pin 7 = PG, fixed 2 ms soft start) and out-of-audio variants; not used here"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+   "revision": "SLUSEA4D - JUNE 2021 - REVISED AUGUST 2022",
+   "retrieved": "2026-12-18",
+   "sha256": "16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6",
+   "note": "catalog13 cites https://www.ti.com/lit/ds/symlink/tps62932.pdf; both symlinks serve the shared SLUSEA4D document"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS62933",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "2c7d76a077fc19e6274d3f3a75adc633e064cb918805de98eb7fcb47c275e628"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLUM790",
+   "revision": "TPS62933 PSpice Transient Model; TPS62933_TRANS.LIB dated 16JUN2021, refs SLUSEA4 (encrypted)",
+   "retrieved": "2026-12-18",
+   "sha256": "ee41af11a583021a23a3c7e347f8e2a8353417b7b9c5dad7c010d1ec3fe2ad26",
+   "note": "inner TPS62933_TRANS.LIB sha256 fcdb938f34a9cf16c5b1884d2b3377fd474b960b1da554340fc488a127962468"
+  },
+  {
+   "id": "modelp",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLUM818",
+   "revision": "TPS62933P Unencrypted PSpice Transient Model; TPS62933P_TRANS.lib Final 1.00 dated 24MAY2022, refs SLUSEA4B",
+   "retrieved": "2026-12-18",
+   "sha256": "35b9b0d36fe5e08ff413230c1cfae13e8741e7dccfc2806619d57f059582abec",
+   "note": "inner TPS62933P_TRANS.lib sha256 8da0906f99774c9cc9cb1c0f11ce40f630703797d859569e15cc30f9d52db25b"
+  }
+ ],
+ "package": {
+  "name": "DRL0008A (SOT583, 8 pins, 0.6 mm max)",
+  "body_mm": [
+   1.2,
+   2.1,
+   0.6
+  ],
+  "pins": {
+   "1": "RT",
+   "2": "EN",
+   "3": "VIN",
+   "4": "GND",
+   "5": "SW",
+   "6": "BST",
+   "7": "SS",
+   "8": "FB"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.74,
+    -0.75,
+    0.67,
+    0.3
+   ],
+   [
+    2,
+    -0.74,
+    -0.25,
+    0.67,
+    0.3
+   ],
+   [
+    3,
+    -0.74,
+    0.25,
+    0.67,
+    0.3
+   ],
+   [
+    4,
+    -0.74,
+    0.75,
+    0.67,
+    0.3
+   ],
+   [
+    5,
+    0.74,
+    0.75,
+    0.67,
+    0.3
+   ],
+   [
+    6,
+    0.74,
+    0.25,
+    0.67,
+    0.3
+   ],
+   [
+    7,
+    0.74,
+    -0.25,
+    0.67,
+    0.3
+   ],
+   [
+    8,
+    0.74,
+    -0.75,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] (body 1.1-1.3 x 2.0-2.2, lead span 1.5-1.7, 0.6 max; outline p. 48). Lands from DRL0008A Example Board Layout p. 49: 8X (0.67) x 8X (0.3), 6X 0.5 pitch, rows (1.48) apart. Pins from Table 7-1."
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 30,
+   "cond": "TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, POWER SUPPLY (also 8.3 ROC)"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 32,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "8.1 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 32,
+   "cond": "SW DC (transient < 10 ns: -3 to 33 V)",
+   "src": "ds",
+   "loc": "8.1 Absolute Maximum Ratings"
+  },
+  "bst_sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "BST-SW",
+   "src": "ds",
+   "loc": "8.1 Absolute Maximum Ratings"
+  },
+  "pin_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "EN, FB, SS/PG, RT",
+   "src": "ds",
+   "loc": "8.1 Absolute Maximum Ratings"
+  },
+  "en_max_V": {
+   "min": -0.1,
+   "max": 5.5,
+   "cond": "recommended EN, FB, PG range",
+   "src": "ds",
+   "loc": "8.3 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 22,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "8.3 Recommended Operating Conditions"
+  },
+  "iout_max_A": {
+   "min": 0,
+   "max": 3,
+   "cond": "recommended output current, TPS62933",
+   "src": "ds",
+   "loc": "8.3 Recommended Operating Conditions"
+  },
+  "quiescent_uA": {
+   "typ": 12,
+   "cond": "nonswitching; EN 5 V, VFB 0.85 V (TPS62932, TPS62933, TPS62933P)",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 2,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, ISHDN"
+  },
+  "uvlo_rising_V": {
+   "min": 3.4,
+   "typ": 3.6,
+   "max": 3.8,
+   "cond": "TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, VIN_UVLO"
+  },
+  "uvlo_falling_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, VIN_UVLO"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 300,
+   "cond": "TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "en_rising_V": {
+   "typ": 1.21,
+   "max": 1.28,
+   "cond": "TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, VEN_RISE"
+  },
+  "en_falling_V": {
+   "min": 1.1,
+   "typ": 1.17,
+   "cond": "TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, VEN_FALL"
+  },
+  "en_pullup_uA": {
+   "typ": 0.7,
+   "cond": "VEN 1.0 V (Ip)",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "en_hysteresis_current_uA": {
+   "typ": 1.4,
+   "cond": "VEN 1.5 V (Ih, added above the threshold)",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, VFB"
+  },
+  "reference_25C_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, VFB"
+  },
+  "reference_0_85C_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, VFB"
+  },
+  "fb_leakage_uA": {
+   "max": 0.15,
+   "cond": "VFB 0.8 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 76,
+   "cond": "TJ 25 C, VBST-SW 5 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, RDSON_HS"
+  },
+  "switch_low_side_mohm": {
+   "typ": 32,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, RDSON_LS"
+  },
+  "current_limit_A": {
+   "min": 4.2,
+   "typ": 5,
+   "max": 5.8,
+   "cond": "TPS62933; TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, IHS_LIMIT",
+   "note": "peak current in the high-side switch, sensed after the tON_MIN blanking (9.3.12)"
+  },
+  "current_limit_valley_A": {
+   "min": 2.9,
+   "typ": 3.8,
+   "max": 4.5,
+   "cond": "TPS62933; TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, ILS_LIMIT",
+   "note": "valley (low-side) limit; LS stays on until the current falls below it"
+  },
+  "peak_current_min_A": {
+   "typ": 0.75,
+   "cond": "TPS62933 (PFM minimum peak)",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, IPEAK_MIN"
+  },
+  "soft_start_uA": {
+   "min": 4.5,
+   "typ": 5.5,
+   "max": 6.5,
+   "cond": "TPS62932, TPS62933, TPS62933F",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, ISS"
+  },
+  "ss_cap_min_nF": {
+   "min": 6.8,
+   "cond": "SS must not float; 6.8 nF gives about 1 ms",
+   "src": "ds",
+   "loc": "Table 7-1 SS/PG",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "min": 450,
+   "typ": 500,
+   "max": 550,
+   "cond": "RT floating (> 280 kohm); TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, OSCILLATOR"
+  },
+  "clock_rt_gnd_kHz": {
+   "min": 1000,
+   "typ": 1200,
+   "max": 1350,
+   "cond": "RT to GND (< 1 kohm); TJ -40 to 150 C, VIN 3.8-30 V",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, OSCILLATOR"
+  },
+  "clock_rt71k5_kHz": {
+   "typ": 310,
+   "cond": "RT 71.5 kohm",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, OSCILLATOR"
+  },
+  "clock_rt9k09_kHz": {
+   "typ": 2100,
+   "cond": "RT 9.09 kohm",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, OSCILLATOR"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 2200,
+   "cond": "RT 8.9-111 kohm to GND; RT state sampled at enable",
+   "src": "ds",
+   "loc": "9.3.5, Table 9-1",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 70,
+   "cond": "specified by design, not production tested; also the HS current-sense blanking time",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, tON_MIN"
+  },
+  "off_time_min_ns": {
+   "typ": 140,
+   "cond": "specified by design",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, tOFF_MIN"
+  },
+  "on_time_max_us": {
+   "typ": 7,
+   "cond": "specified by design (dropout frequency foldback)",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, tON_MAX"
+  },
+  "ovp_pct": {
+   "min": 112,
+   "typ": 115,
+   "max": 118,
+   "cond": "OVP detect, % of VREF",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "ovp_hysteresis_pct": {
+   "typ": 5,
+   "cond": "",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "uvp_pct": {
+   "typ": 65,
+   "cond": "UVP detect (H to L), % of VREF",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "hiccup_on_us": {
+   "typ": 256,
+   "cond": "UV hiccup on time after soft start ends",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "hiccup_off_tss_ratio": {
+   "typ": 10.5,
+   "cond": "hiccup off time = 10.5 x tSS",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "specified by design",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30,
+   "cond": "specified by design",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics"
+  },
+  "spread_spectrum_pct": {
+   "typ": 6,
+   "cond": "+/-6 % internal spread, modulation frequency fSW/128",
+   "src": "ds",
+   "loc": "8.5 Electrical Characteristics, SPREAD SPECTRUM"
+  },
+  "tj_max_C": {
+   "max": 150,
+   "cond": "recommended operating junction temperature -40 to 150 C",
+   "src": "ds",
+   "loc": "8.3 Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 112.2,
+   "cond": "JEDEC board (comparison only, per footnote)",
+   "src": "ds",
+   "loc": "8.4 Thermal Information"
+  },
+  "theta_ja_evm_K_W": {
+   "typ": 60.2,
+   "cond": "TI EVM, 2 layers, 2 oz",
+   "src": "ds",
+   "loc": "8.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 29.1,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "8.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.3,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "8.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.6,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "8.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.2,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "8.4 Thermal Information"
+  },
+  "bst_cap_nF": {
+   "typ": 100,
+   "cond": "ceramic BST-SW capacitor, X5R or better, >= 16 V",
+   "src": "ds",
+   "loc": "Table 7-1 BST; 10.2.2.5",
+   "method": "text"
+  },
+  "bst_resistor_ohm": {
+   "max": 10,
+   "cond": "optional series BST resistor to reduce SW spikes",
+   "src": "ds",
+   "loc": "10.2.2.5",
+   "method": "text"
+  },
+  "ripple_ratio_pct": {
+   "min": 20,
+   "typ": 40,
+   "max": 60,
+   "cond": "K = inductor ripple / IOUT_MAX; 40 % best",
+   "src": "ds",
+   "loc": "10.2.2.7",
+   "method": "text"
+  },
+  "ripple_min_pct": {
+   "min": 10,
+   "cond": "minimum inductor ripple vs device maximum rated current, rule of thumb against subharmonic oscillation",
+   "src": "ds",
+   "loc": "10.2.2.7",
+   "method": "text"
+  },
+  "cout_min_effective_uF": {
+   "min": 15,
+   "cond": "VOUT 3.3 V, fSW 500 kHz, L 4.7 uH (Table 10-2 minimum effective COUT; 10 uF in the other four rows)",
+   "src": "ds",
+   "loc": "10.2.2.8 Table 10-2",
+   "method": "text"
+  },
+  "cout_typ_effective_uF": {
+   "typ": 40,
+   "cond": "VOUT 3.3 V, fSW 500 kHz, L 4.7 uH (Table 10-2 typical effective COUT)",
+   "src": "ds",
+   "loc": "10.2.2.8 Table 10-2",
+   "method": "text"
+  },
+  "switch_high_side_model_mohm": {
+   "typ": 75,
+   "cond": "TPS62933P model switch _U7_S5 Ron",
+   "src": "modelp",
+   "loc": "SLUM818 TPS62933P_TRANS.lib",
+   "method": "model"
+  },
+  "switch_low_side_model_mohm": {
+   "typ": 28.1,
+   "cond": "TPS62933P model switch _U7_S4 Ron",
+   "src": "modelp",
+   "loc": "SLUM818 TPS62933P_TRANS.lib",
+   "method": "model"
+  },
+  "current_sense_gain_model_A_V": {
+   "typ": 4.4,
+   "cond": "COMP-to-peak-current gain gps_peak, ISET clamp 5.5 A, COMP clamp 1.5 V",
+   "src": "modelp",
+   "loc": "SLUM818 TPS62933P_TRANS.lib",
+   "method": "model"
+  },
+  "valley_limit_model_A": {
+   "typ": 3.8,
+   "cond": "IVALLEY clamp",
+   "src": "modelp",
+   "loc": "SLUM818 TPS62933P_TRANS.lib",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "rds_on_high_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     -40.0,
+     59.76
+    ],
+    [
+     0.0,
+     69.12
+    ],
+    [
+     25.0,
+     75.94
+    ],
+    [
+     85.0,
+     94.94
+    ],
+    [
+     125.0,
+     108.6
+    ],
+    [
+     150.0,
+     118.1
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-3, p. 9",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "rds_on_low_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     -40.0,
+     23.81
+    ],
+    [
+     0.0,
+     27.43
+    ],
+    [
+     25.0,
+     29.81
+    ],
+    [
+     85.0,
+     36.6
+    ],
+    [
+     125.0,
+     41.87
+    ],
+    [
+     150.0,
+     45.28
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-4, p. 9",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale",
+   "note": "reads 29.8 mohm at 25 C vs EC typ 32 mohm"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -40.0,
+     796.2
+    ],
+    [
+     0.0,
+     799.6
+    ],
+    [
+     25.0,
+     801.0
+    ],
+    [
+     85.0,
+     802.3
+    ],
+    [
+     125.0,
+     802.1
+    ],
+    [
+     150.0,
+     801.4
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-5, p. 9",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "shutdown_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "shutdown_uA",
+   "points": [
+    [
+     -40.0,
+     2.043
+    ],
+    [
+     0.0,
+     2.129
+    ],
+    [
+     25.0,
+     2.189
+    ],
+    [
+     85.0,
+     2.35
+    ],
+    [
+     125.0,
+     2.355
+    ],
+    [
+     150.0,
+     2.975
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-2, p. 9",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.0,
+     499.9
+    ],
+    [
+     0.0,
+     503.7
+    ],
+    [
+     25.0,
+     506.3
+    ],
+    [
+     85.0,
+     509.0
+    ],
+    [
+     125.0,
+     508.7
+    ],
+    [
+     150.0,
+     508.3
+    ]
+   ],
+   "cond": "VIN 12 V, RT floating",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-10, p. 10",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "soft_start_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "soft_start_uA",
+   "points": [
+    [
+     -40.0,
+     5.557
+    ],
+    [
+     0.0,
+     5.529
+    ],
+    [
+     25.0,
+     5.516
+    ],
+    [
+     85.0,
+     5.494
+    ],
+    [
+     125.0,
+     5.51
+    ],
+    [
+     150.0,
+     5.518
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-17, p. 11",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -40.0,
+     12.08
+    ],
+    [
+     0.0,
+     12.67
+    ],
+    [
+     25.0,
+     13.01
+    ],
+    [
+     85.0,
+     13.87
+    ],
+    [
+     125.0,
+     14.68
+    ],
+    [
+     150.0,
+     16.0
+    ]
+   ],
+   "cond": "VIN 12 V, TPS62933",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-1, p. 9",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "current_limit_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -40.0,
+     4.99
+    ],
+    [
+     0.0,
+     4.98
+    ],
+    [
+     25.0,
+     4.97
+    ],
+    [
+     85.0,
+     4.99
+    ],
+    [
+     125.0,
+     4.99
+    ],
+    [
+     150.0,
+     5.0
+    ]
+   ],
+   "cond": "VIN 12 V, TPS62933 high side",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-11, p. 10",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  },
+  "current_limit_valley_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_valley_A",
+   "points": [
+    [
+     -40.0,
+     3.691
+    ],
+    [
+     0.0,
+     3.73
+    ],
+    [
+     25.0,
+     3.75
+    ],
+    [
+     85.0,
+     3.8
+    ],
+    [
+     125.0,
+     3.8
+    ],
+    [
+     150.0,
+     3.79
+    ]
+   ],
+   "cond": "VIN 12 V, TPS62933 low side",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8-12, p. 10",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.3 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW_kHz = 17293*R_T_kohm**-0.942 (R_T from RT to GND, 8.9-111 kohm for 200-2200 kHz); RT floating = 500 kHz, RT to GND (< 1 kohm) = 1200 kHz; RT is sampled only at enable",
+   "src": "ds",
+   "loc": "9.3.5 Equation 2, Table 9-1",
+   "check": "RT 71.5 kohm: 309.8 kHz vs EC typ 310 kHz; RT 9.09 kohm: 2162 kHz vs EC typ 2100 kHz"
+  },
+  "output_setting": {
+   "expr": "R_FBT = (V_OUT - V_REF)/V_REF*R_FBB, V_REF = 0.8 V (R_FBB 10 kohm suggested)",
+   "src": "ds",
+   "loc": "9.3.4 Equation 1 (10.2.2.2 Equation 14)",
+   "check": "V_OUT 3.3 V, R_FBB 10 kohm: R_FBT = 31.25 kohm (Table 10-2 lists 31.3 kohm)"
+  },
+  "soft_start": {
+   "expr": "t_SS_s = C_SS_F*V_REF_V/I_SS_A (0-100 %), V_REF 0.8 V, I_SS 5.5 uA",
+   "src": "ds",
+   "loc": "9.3.7 Equation 6",
+   "check": "C_SS 33 nF: 4.80 ms (10.2.2.4: about 5 ms); C_SS 6.8 nF: 0.99 ms (Table 7-1: about 1 ms)"
+  },
+  "duty_limits": {
+   "expr": "D_MIN = t_ON_MIN*f_SW (Eq. 7); D_MAX = 1 - t_OFF_MIN*f_SW (Eq. 8); V_OUT,min = V_IN*f_SW*t_ON_MIN (Eq. 9); V_IN,min = V_OUT/(1 - f_SW*t_OFF_MIN) (Eq. 10)",
+   "src": "ds",
+   "loc": "9.3.9 Equations 7-10",
+   "check": "f_SW 500 kHz: D_MIN = 3.5 %, D_MAX = 93 %; dropout foldback floor 1/(t_ON_MAX + t_OFF_MIN) = 140 kHz",
+   "method": "computed"
+  },
+  "output_current_limit": {
+   "expr": "I_OMAX ~= (I_HS_LIMIT + I_LS_LIMIT)/2 (Eq. 11); if ripple is large, I_OMAX ~= I_HS_LIMIT - (V_IN - V_OUT)/(2*L*f_SW)*V_OUT/V_IN (Eq. 12)",
+   "src": "ds",
+   "loc": "9.3.12 Equations 11-12",
+   "check": "TPS62933 typ: (5 + 3.8)/2 = 4.4 A; Eq. 12 at V_IN 24 V, V_OUT 5 V, L 6.8 uH, 500 kHz: 4.42 A",
+   "method": "computed"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R1 (VIN to EN) and R2 (EN to GND) set start/stop with Ip 0.7 uA and Ih 1.4 uA: Equations 3-5 (VEN must stay below 5.5 V at VIN max)",
+   "src": "ds",
+   "loc": "9.3.6 Equations 3-5",
+   "check": "Design example Table 10-1: V_START 8 V, V_STOP 7 V (values in 10.2.2.6)",
+   "method": "text",
+   "note": "Equation text not reproduced; see data sheet."
+  },
+  "inductor_min": {
+   "expr": "L_min = (V_IN - V_OUT)/(f_SW*K*I_OUT_MAX)*V_OUT/V_IN (Eq. 16), K = 0.2-0.6",
+   "src": "ds",
+   "loc": "10.2.2.7 Equation 16",
+   "check": "V_IN 30 V, V_OUT 5 V, 500 kHz, K 0.4, 3 A: 6.94 uH (text: 6.94 uH, 6.8 uH chosen)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM790",
+   "kind": "spice",
+   "note": "TPS62933 PSpice transient model; the LIB is encrypted, no facts extracted. TI as-is disclaimer. Not committed."
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM818",
+   "kind": "spice",
+   "note": "TPS62933P unencrypted PSpice transient model (same power stage, PG variant). Extracted: HS 75 mohm, LS 28.1 mohm, COMP-to-ISET 4.4 A/V with 5.5 A clamp, IVALLEY clamp 3.8 A, ilpeakcomp0 0.74 A, VREF 0.8 V, EN pullup 770 nA, spread +/-6 % triangle; temperature effects not modelled. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internally compensated; SLUSEA4D publishes no error-amplifier transconductance, current-sense gain or slope compensation (model: 4.4 A/V COMP-to-peak-current)."
+  },
+  {
+   "key": "clock_rt_resistor.min_max",
+   "reason": "RT-resistor frequency accuracy is given only as typical points (310 kHz at 71.5 kohm, 2100 kHz at 9.09 kohm); min/max are published only for RT floating and RT to GND."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "Anti-shoot-through dead time not specified."
+  }
+ ],
+ "notes": [
+  "Current limits: peak limit on the high-side switch (IHS_LIMIT) and valley limit on the low-side switch (ILS_LIMIT). Peak is sensed after the tON_MIN blanking. Maximum output current is about the average of the two (Eq. 11) or set by the peak limit when ripple is large (Eq. 12). Hiccup when FB < 65 % of VREF for 256 us after soft start.",
+  "Minimum on/off times (70/140 ns) and tON_MAX 7 us are specified by design only (typical). D_MAX = 1 - 140 ns*fSW; in dropout the frequency folds back down to about 140 kHz.",
+  "RDSON: EC gives typ only (76 mohm HS at 25 C with 5 V BST-SW, 32 mohm LS at 25 C); Figure 8-4 reads 29.8 mohm LS at 25 C, the models use 75/28.1 mohm. Use the figure curves for temperature scaling (HS x1.55, LS x1.52 from 25 to 150 C).",
+  "Thermal: RthetaJA 112.2 C/W is a JEDEC comparison figure (footnote says not for design); the EVM measures 60.2 C/W.",
+  "EN pull-up: 0.7 uA below threshold plus 1.4 uA hysteresis current above it (catalog13 en_pullup_uA 2.1 is their sum).",
+  "Inductor: saturation current should be at least IHS_LIMIT (max 5.8 A); minimum ripple about 10 % of the rated current (0.3 A for 3 A) to avoid subharmonic oscillation.",
+  "Spread spectrum: +/-6 % at fSW/128.",
+  "Table 10-2 (TPS62933 only; VOUT / fSW / RTOP / RDOWN / L / typical effective COUT / minimum effective COUT): 3.3 V / 500 kHz / 31.3 k / 10 k / 4.7 uH / 40 uF / 15 uF; 3.3 V / 1200 kHz / 2.2 uH / 30 / 10; 5 V / 500 kHz / 52.5 k / 10 k / 6.8 uH / 20 / 10; 5 V / 1200 kHz / 3.3 uH / 20 / 10; 12 V / 500 kHz / 140 k / 10 k / 12 uH / 15 / 10. catalog13 output_bank_minima reproduce the 3.3 V and 5 V rows; the 12 V row is not in catalog13.",
+  "Models: the TPS62933 PSpice model (SLUM790) is encrypted; numbers marked model come from the unencrypted TPS62933P model (SLUM818), which shares the power stage and limits but has PG on pin 7 and internal soft start.",
+  "catalog13 integrated card (recommended 3.8-30 V, abs 32 V, clock 450/500/550, feedback 0.784/0.8/0.816, rated 3 A, high_min 4.2 A, low_min 2.9 A, channels 76/32 mohm, pulse 70/140 ns, output 0.8-22 V, en 1.28/5.5 V, ss_min 6.8 nF, soft start 4.5/5.5/6.5 uA) agrees with SLUSEA4D; lands and pinout agree with the DRL0008A land pattern."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C3200405",
+   "library": "extended",
+   "count": 7132,
+   "url": "https://jlcpcb.com/partdetail/C3200405",
+   "retrieved": "2026-12-18",
+   "note": "record mpn"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C3032935",
+   "library": "extended",
+   "count": 12316,
+   "url": "https://jlcpcb.com/partdetail/C3032935",
+   "retrieved": "2026-12-18",
+   "note": "variant TPS62932DRLR: 2 A, different current limits"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C5219272",
+   "library": "extended",
+   "count": 4117,
+   "url": "https://jlcpcb.com/partdetail/C5219272",
+   "retrieved": "2026-12-18",
+   "note": "variant TPS62933F (FCCM), not used here"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C5219254",
+   "library": "extended",
+   "count": 5111,
+   "url": "https://jlcpcb.com/partdetail/C5219254",
+   "retrieved": "2026-12-18",
+   "note": "variant TPS62933P (power good), not used here"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C6290372",
+   "library": "extended",
+   "count": 2277,
+   "url": "https://jlcpcb.com/partdetail/C6290372",
+   "retrieved": "2026-12-18",
+   "note": "variant TPS62933O (out of audio), not used here"
+  }
+ ]
+}

@@ -125,11 +125,11 @@ def _board(tmp_path, nets, fps, segs):
     return p
 
 
-def _evaluate(p, facts):
+def _evaluate(p, facts, *, cells=False):
     from haslam.board import kicad_file
     from haslam.excite.evaluate import evaluate
     b = kicad_file.load(p, rules=False)
-    return evaluate(str(p), b=b, intent=facts, cells=False, drc=False, fills={}, log=lambda m: None)
+    return evaluate(str(p), b=b, intent=facts, cells=cells, drc=False, fills={}, log=lambda m: None)
 
 
 def test_a_synthetic_boards_drop_and_copper_loss_are_ohms_law(tmp_path):
@@ -145,8 +145,9 @@ def test_a_synthetic_boards_drop_and_copper_loss_are_ohms_law(tmp_path):
                                                  _pad("2", 0, 3, 2, "GND", pt="passive")], 2)]
     p = _board(tmp_path, nets, fps, [_seg((10, 10), (50, 10), 0.5, 1), _seg((10, 13), (50, 13), 2.0, 2)])
     r = _evaluate(p, {"nets": {"VIN": {"V_V": 5.0, "source": "J1", "kind": "external"}}, "parts": {"J2": {"I_A": 1.0}},
-                      "requirements": {"thermal": {"T_amb_C": 20}}})
+                      "requirements": {"thermal": {"T_amb_C": 20}}}, cells=True)
     assert r["total"]["complete"]
+    assert set(r["capabilities"]["observed"]) == {"loss.copper","heat.track"}
     rows = {h["observer"]: h for h in r["harms"]}
     drop, loss = rows["dc:drop:J2@VIN"], rows["dc:copper_loss"]
     R = _R(39.0, 0.5) + _R(39.0, 2.0)                    # between the pads' facing edges

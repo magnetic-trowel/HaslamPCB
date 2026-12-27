@@ -889,10 +889,25 @@ def route_info(board, probes=True):
 
 def export_dsn(path, dsn, out, probes=True):
     board = _load(path)
+    # KiCad exports an arc as its endpoint chord. It can also join a fixed
+    # arc to an unlocked segment in one wire with a single lock state.
+    # Supply the original tracks for just those nets, before export.
+    curved = {t.GetNetname() for t in board.GetTracks() if t.GetClass() == "PCB_ARC"}
+    wiring = []
+    if curved:
+        for t in board.GetTracks():
+            if t.GetClass() == "PCB_VIA" or t.GetNetname() not in curved:
+                continue
+            wiring.append(dict(net=t.GetNetname(), layer=board.GetStandardLayerName(t.GetLayer()),
+                               width=_mm(t.GetWidth()), locked=bool(t.IsLocked()),
+                               start=_xy(t.GetStart()), end=_xy(t.GetEnd()),
+                               mid=_xy(t.GetMid()) if t.GetClass() == "PCB_ARC" else None))
     ok = pcbnew.ExportSpecctraDSN(board, dsn)
     if ok is not True:
         raise RuntimeError("ExportSpecctraDSN failed")
     info = route_info(board, probes=probes)
+    if wiring:
+        info["arc_wiring"] = wiring
     _write(out, dict(ok=True, path=path, dsn=dsn, **info))
     _status(dict(ok=True, pads=len(info["pads"])))
 
@@ -1068,17 +1083,23 @@ def text_shapes(path, out):
     KiCad's own shapes for DRC): footprint fields and texts with their footprint's uuid, and
     board texts (owner ''). Board frame, mm."""
     board = _load_plain(path)
-    want = {pcbnew.F_SilkS, pcbnew.B_SilkS, pcbnew.F_Cu, pcbnew.B_Cu}
+    want = {pcbnew.F_SilkS, pcbnew.B_SilkS, *board.GetEnabledLayers().CuStack()}
     max_error = board.GetDesignSettings().m_MaxError
+
+    def outlines(t):
+        # a knockout text on copper is the copper round its glyphs
+        if pcbnew.IsCopperLayer(t.GetLayer()) and t.IsKnockout():
+            return _item_poly(t, t.GetLayer(), max_error, inside=True)
+        ps = pcbnew.SHAPE_POLY_SET()
+        t.TransformTextToPolySet(ps, 0, max_error, pcbnew.ERROR_INSIDE)
+        ps.Simplify()
+        return _polyset(ps)
 
     def rec(t, owner):
         if not t.IsVisible() or t.GetLayer() not in want:
             return None
-        ps = pcbnew.SHAPE_POLY_SET()
-        t.TransformTextToPolySet(ps, 0, max_error, pcbnew.ERROR_INSIDE)
-        ps.Simplify()
         return dict(owner=owner, uuid=t.m_Uuid.AsString(), layer=board.GetStandardLayerName(t.GetLayer()),
-                    text=t.GetShownText(True), polys=_polyset(ps))
+                    text=t.GetShownText(True), polys=outlines(t))
     texts = []
     quarter = pcbnew.EDA_ANGLE(90.0, pcbnew.DEGREES_T)
     for fp in board.GetFootprints():
@@ -1093,10 +1114,7 @@ def text_shapes(path, out):
             for d in (90, 180, 270):
                 fp.Rotate(fp.GetPosition(), quarter)
                 for t, r in recs:
-                    ps = pcbnew.SHAPE_POLY_SET()
-                    t.TransformTextToPolySet(ps, 0, max_error, pcbnew.ERROR_INSIDE)
-                    ps.Simplify()
-                    r.setdefault("turns", {})[str(d)] = _polyset(ps)
+                    r.setdefault("turns", {})[str(d)] = outlines(t)
             fp.Rotate(fp.GetPosition(), quarter)
             texts += [r for _, r in recs]
     for d in board.GetDrawings():

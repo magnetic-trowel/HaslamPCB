@@ -326,7 +326,7 @@ def test_a_converters_stored_transfer_gives_its_own_values_with_the_turn_off_cur
     assert not AD._reproduces(ob, [dict(c, I_pk_A=c["I_A"]) for c in corners])
 
 
-@pytest.mark.parametrize("topology, Vin, Vout", [("buck", 12.0, 3.3), ("boost", 5.0, 24.0), ("inverting", 12.0, 5.0)])
+@ pytest.mark.parametrize("topology, Vin, Vout", [("buck", 12.0, 3.3), ("boost", 5.0, 24.0), ("inverting", 12.0, 5.0)])
 def test_a_pinned_current_or_duty_moves_the_turn_off_current_through_either_conduction_mode(topology, Vin, Vout):
     """The ripple by hand from the volts across the inductor while the switch is on, V_in - V_out of a buck and V_in of the others, over
     D / f; the turn-off current: I + dI / 2, or sqrt(2 I dI) once the valley would be below zero."""
@@ -400,7 +400,7 @@ def test_a_targeted_re_solve_and_a_sessions_verify_take_the_evaluations_own_poin
     assert asked == [16, 16]
 
 
-@pytest.mark.parametrize("name, value, edit, refused", [("t_i_s", 5e-9, "remove:C1", True), ("I_pk_A", 9.0, "remove:C1", True),
+@ pytest.mark.parametrize("name, value, edit, refused", [("t_i_s", 5e-9, "remove:C1", True), ("I_pk_A", 9.0, "remove:C1", True),
                                                         ("I_pk_A", 9.0, "value:L1:22u", False)])
 def test_a_re_solve_at_other_corners_is_refused(name, value, edit, refused, monkeypatch):
     """An evaluation of 19 points is asked for 14 samples and gets 19 other points: as many values, of other corners."""
@@ -481,7 +481,7 @@ def test_a_sessions_prediction_reads_the_circuit_with_the_intents_facts(monkeypa
     assert asked == [INTENT]
 
 
-@pytest.mark.parametrize("source,name", [("core:U9:OUT", "I_A"), ("core:U9:OUT", "t_i_s"), ("cell:buck:U3", "t_i_s"),
+@ pytest.mark.parametrize("source,name", [("core:U9:OUT", "I_A"), ("core:U9:OUT", "t_i_s"), ("cell:buck:U3", "t_i_s"),
                                          ("cell:buck:U3", "D")])
 def test_a_question_names_facts_that_replace_the_assumed_value(source, name):
     """A core's question asked for parts.<ref>.I_A (the part's supply draw, not its core's step) and parts.<ref>.t_i_s

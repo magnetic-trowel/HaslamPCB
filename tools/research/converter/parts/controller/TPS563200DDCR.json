@@ -1,0 +1,1496 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS563200DDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS563200: 4.5-17 V input, 3-A synchronous buck converter with integrated 68/39 mohm switches, D-CAP2 adaptive on-time control (no external compensation), quasi-fixed 650 kHz, Advanced Eco-mode pulse skipping, fixed 1 ms soft start, valley (low-side) cycle-by-cycle current limit, hiccup UVP, SOT-23-6 DDC0006A.",
+ "family": "TPS56x200 (TPS562200 2 A, TPS563200 3 A) - one data sheet SLVSCB0E",
+ "variants": [
+  {
+   "mpn": "TPS563200DDCR",
+   "note": "3 A, 3000-unit reel; this record"
+  },
+  {
+   "mpn": "TPS563200DDCT",
+   "note": "3 A, 250-unit reel; same die and package"
+  },
+  {
+   "mpn": "TPS562200DDCR",
+   "note": "2 A sibling: RDS(on) 122/72 mohm, Iocl 2.5/3.2/4.3 A, IQ 230/330 uA, RthetaJA 89.0 C/W; not covered by this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps563200.pdf",
+   "revision": "SLVSCB0E - JANUARY 2014 - REVISED MAY 2023",
+   "retrieved": "2026-12-18",
+   "sha256": "ec98a636c386d233ed2dfa01cc84cb6c73cd3cc25b0cadd27a2f1c6ca4a45df2"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/TPS563200",
+   "revision": "product page, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "4245c8908004148944bf61d36b2c482cc192565aa60f0760e8af74d1e82a1a46"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMAE9",
+   "revision": "SLVMAE9A TPS563200 Unencrypted PSpice Transient Model Package (Rev. A); TPS563200_TRANS.LIB Final 1.00 dated 13AUG2014",
+   "retrieved": "2026-12-18",
+   "sha256": "c16d0e83f839707f647b1b24b14f527589a58970d3e0dac41425731408cc2171",
+   "note": "inner TPS563200_TRANS.LIB sha256 711f073112578cd1635f8533f896b73ea9e89abb32d1e88b044955654b0b3fb6"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C97253",
+   "revision": "JLCPCB assembly parts library, search API result for TPS5632, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "stock and library tier from the selectSmtComponentList API (cached response sha256 67ec051ca5a0d2dacbb387587facf1423a1a68efe398598067e7b57eee707b23)"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 17,
+   "cond": "recommended operating",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 19,
+   "cond": "VIN, EN",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2,
+   "max": 19,
+   "cond": "SW DC (10 ns transient -3.5 to 21 V)",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "vbst_abs_max_V": {
+   "min": -0.3,
+   "max": 25,
+   "cond": "VBST to GND (10 ns transient 27.5 V)",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "bst_sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VBST vs SW",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "vfb_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VFB",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.76,
+   "max": 7,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "1 Features",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "TPS563200 rated output current",
+   "src": "ds",
+   "loc": "3 Device Information table"
+  },
+  "ambient_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "operating free-air temperature",
+   "src": "ds",
+   "loc": "6.3 Recommended Operating Conditions"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "operating junction temperature (absolute maximum table); recommended TA -40 to 85 C",
+   "src": "ds",
+   "loc": "6.1 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 190,
+   "max": 290,
+   "cond": "VIN current, non-switching, TA 25 C, EN 5 V, VFB 0.8 V, TPS563200",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, I(VIN)"
+  },
+  "shutdown_uA": {
+   "typ": 3,
+   "max": 10,
+   "cond": "VIN current, TA 25 C, EN 0 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, I(VINSDN)"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "EN high-level input voltage",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VEN(H)"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "EN low-level input voltage",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VEN(L)"
+  },
+  "en_resistance_kohm": {
+   "min": 225,
+   "typ": 450,
+   "max": 900,
+   "cond": "EN pin resistance to GND, VEN 12 V",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, REN"
+  },
+  "reference_V": {
+   "min": 0.758,
+   "typ": 0.765,
+   "max": 0.772,
+   "cond": "VFB threshold, TA 25 C, VO 1.05 V, continuous mode",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VFB(TH)",
+   "note": "only a 25 C tolerance is published; Fig. 6-12 gives the temperature drift"
+  },
+  "reference_eco_V": {
+   "typ": 0.772,
+   "cond": "VFB threshold in Eco-mode, TA 25 C, VO 1.05 V, IO 10 mA",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VFB(TH)"
+  },
+  "fb_current_uA": {
+   "typ": 0,
+   "max": 0.1,
+   "cond": "VFB 0.8 V, TA 25 C (max +/-0.1 uA)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, I(VFB)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 68,
+   "cond": "TA 25 C, VBST-SW 5.5 V, TPS563200",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDS(on)h"
+  },
+  "switch_low_side_mohm": {
+   "typ": 39,
+   "cond": "TA 25 C, TPS563200",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, RDS(on)l"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 4.2,
+   "max": 5.3,
+   "cond": "TPS563200 DC output current at the limit, VOUT 1.05 V, LOUT 1.5 uH (printed \"uF\"); not production tested",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, Iocl",
+   "type": "valley-detect limit, quoted as DC output current",
+   "note": "valley detection on the low-side FET VDS (7.3.4); load current at the limit exceeds the valley threshold by half the ripple"
+  },
+  "tsd_C": {
+   "typ": 155,
+   "cond": "not production tested",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, TSDN"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35,
+   "cond": "not production tested",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, TSDN"
+  },
+  "ovp_pct": {
+   "typ": 125,
+   "cond": "OVP detect, % of VFB(TH); non-latching, both FETs off",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VOVP"
+  },
+  "uvp_pct": {
+   "typ": 65,
+   "cond": "hiccup detect, % of VFB(TH)",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, VUVP"
+  },
+  "hiccup_on_ms": {
+   "typ": 1,
+   "cond": "relative to soft-start time",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tHiccupOn"
+  },
+  "hiccup_off_ms": {
+   "typ": 7,
+   "cond": "relative to soft-start time",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, tHiccupOff",
+   "note": "7.3.4 text says restart after the hiccup time, typically 12 ms; the model uses 11.95 ms"
+  },
+  "hiccup_restart_ms": {
+   "typ": 12,
+   "cond": "restart after UVP shutdown",
+   "src": "ds",
+   "loc": "7.3.4 Current Protection",
+   "method": "text"
+  },
+  "uvp_delay_us": {
+   "typ": 14,
+   "cond": "UVP delay before shutdown",
+   "src": "ds",
+   "loc": "7.3.4 Current Protection",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "min": 3.45,
+   "typ": 3.75,
+   "max": 4.05,
+   "cond": "wake-up VIN voltage",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, UVLO"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.13,
+   "typ": 0.32,
+   "max": 0.55,
+   "cond": "hysteresis VIN voltage",
+   "src": "ds",
+   "loc": "6.5 Electrical Characteristics, UVLO"
+  },
+  "on_time_vin12_vout1v05_ns": {
+   "typ": 150,
+   "cond": "adaptive on-time at VIN 12 V, VO 1.05 V",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, tON"
+  },
+  "off_time_min_ns": {
+   "typ": 260,
+   "max": 310,
+   "cond": "TA 25 C, VFB 0.5 V",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, tOFF(MIN)"
+  },
+  "soft_start_ms": {
+   "min": 0.7,
+   "typ": 1,
+   "max": 1.3,
+   "cond": "internal, TA 25 C (reference ramp)",
+   "src": "ds",
+   "loc": "6.6 Timing Requirements, tss"
+  },
+  "clock_kHz": {
+   "typ": 650,
+   "cond": "quasi-fixed CCM frequency, no setting pin; no tolerance published",
+   "src": "ds",
+   "loc": "1 Features; 7.4.1 Normal Operation",
+   "method": "text"
+  },
+  "duty_max_recommended_pct": {
+   "max": 65,
+   "cond": "maximum recommended operating duty cycle; minimum VIN = VO/0.65",
+   "src": "ds",
+   "loc": "8.3 Power Supply Recommendations",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 87.9,
+   "cond": "JEDEC (SPRA953 metrics)",
+   "src": "ds",
+   "loc": "6.4 Thermal Information, TPS563200 DDC"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42.2,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13.6,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.9,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 13.3,
+   "cond": "JEDEC",
+   "src": "ds",
+   "loc": "6.4 Thermal Information"
+  },
+  "bst_cap_nF": {
+   "typ": 100,
+   "cond": "ceramic VBST-SW capacitor",
+   "src": "ds",
+   "loc": "Table 5-1 VBST; 8.2.1.2.5",
+   "method": "text"
+  },
+  "cin_uF": {
+   "min": 10,
+   "cond": "ceramic input decoupling, rated above VIN max (optional extra 0.1 uF at pin 3)",
+   "src": "ds",
+   "loc": "8.2.1.2.4",
+   "method": "text"
+  },
+  "cout_uF": {
+   "min": 20,
+   "max": 68,
+   "cond": "recommended output capacitance (C5+C6+C7), ceramic or low-ESR",
+   "src": "ds",
+   "loc": "Table 8-4",
+   "method": "text"
+  },
+  "inductor_vout1v05_uH": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 4.7,
+   "cond": "VOUT 1.05 V (R2 3.74 k, R3 10 k)",
+   "src": "ds",
+   "loc": "Table 8-4",
+   "method": "text"
+  },
+  "inductor_vout3v3_uH": {
+   "min": 1.5,
+   "typ": 2.2,
+   "max": 4.7,
+   "cond": "VOUT 3.3 V (R2 33.2 k, R3 10 k)",
+   "src": "ds",
+   "loc": "Table 8-4",
+   "method": "text"
+  },
+  "inductor_vout5_uH": {
+   "min": 2.2,
+   "typ": 3.3,
+   "max": 4.7,
+   "cond": "VOUT 5 V (R2 54.9 k, R3 10 k)",
+   "src": "ds",
+   "loc": "Table 8-4",
+   "method": "text"
+  },
+  "switch_high_side_model_mohm": {
+   "typ": 68,
+   "cond": "VSWITCH _U5_U21_S17 Ron",
+   "src": "model",
+   "loc": "SLVMAE9 TPS563200_TRANS.LIB",
+   "method": "model"
+  },
+  "switch_low_side_model_mohm": {
+   "typ": 39,
+   "cond": "VSWITCH _U5_U21_S18 Ron",
+   "src": "model",
+   "loc": "SLVMAE9 TPS563200_TRANS.LIB",
+   "method": "model"
+  },
+  "current_limit_valley_model_A": {
+   "typ": 4.2,
+   "cond": "OCL threshold -163.8 mV on 39 mohm low-side sense (H_U5_U21_H1); after repeated OC cycles -152.1 mV = 3.90 A and fixed on-time from 0.33 V",
+   "src": "model",
+   "loc": "SLVMAE9 TPS563200_TRANS.LIB, E_U5_U10_ABM35",
+   "method": "model"
+  },
+  "off_time_min_model_ns": {
+   "typ": 260,
+   "cond": "one_shot T=260 (X_U5_U13_U12)",
+   "src": "model",
+   "loc": "SLVMAE9 TPS563200_TRANS.LIB",
+   "method": "model"
+  },
+  "soft_start_model_ms": {
+   "typ": 1.053,
+   "cond": "0.7125 mA into 1 uF until the 0.75 V clamp (MODE 0)",
+   "src": "model",
+   "loc": "SLVMAE9 TPS563200_TRANS.LIB, G_U1_ABMII4, E_U1_ABM20",
+   "method": "model"
+  },
+  "hiccup_off_model_ms": {
+   "typ": 11.95,
+   "cond": "40 uA into 0.956 uF to 0.5 V",
+   "src": "model",
+   "loc": "SLVMAE9 TPS563200_TRANS.LIB, G_U3_ABMII5, C_U3_C1",
+   "method": "model"
+  }
+ },
+ "curves": {
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -40.01,
+     152.1
+    ],
+    [
+     0.004791,
+     171.5
+    ],
+    [
+     25.0,
+     182.0
+    ],
+    [
+     85.01,
+     206.4
+    ]
+   ],
+   "cond": "VIN 12 V, non-switching (Fig. 6-10 \"Supply Current\")",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-10, p. 10",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "reads 182 uA at 25 C vs EC typ 190 uA"
+  },
+  "shutdown_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "shutdown_uA",
+   "points": [
+    [
+     -40.01,
+     2.313
+    ],
+    [
+     -0.003625,
+     2.685
+    ],
+    [
+     24.99,
+     2.893
+    ],
+    [
+     84.97,
+     3.393
+    ]
+   ],
+   "cond": "VIN 12 V, EN 0 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-11, p. 10",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -39.96,
+     0.7623
+    ],
+    [
+     0.01953,
+     0.7643
+    ],
+    [
+     25.03,
+     0.7654
+    ],
+    [
+     85.0,
+     0.7679
+    ]
+   ],
+   "cond": "VIN 12 V, IO 1 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-12, p. 10",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "0.7623 V at -40 C to 0.7679 V at 85 C (-0.40 %/+0.33 % about the 25 C reading 0.7654 V)"
+  },
+  "en_current_vs_voltage": {
+   "x": "en_V",
+   "y": "en_current_uA",
+   "points": [
+    [
+     0.001875,
+     -0.6205
+    ],
+    [
+     0.4019,
+     0.4161
+    ],
+    [
+     0.8019,
+     1.551
+    ],
+    [
+     1.002,
+     1.891
+    ],
+    [
+     2.002,
+     5.34
+    ],
+    [
+     3.002,
+     8.054
+    ],
+    [
+     4.003,
+     10.72
+    ],
+    [
+     6.003,
+     16.25
+    ],
+    [
+     8.004,
+     21.62
+    ],
+    [
+     10.0,
+     26.97
+    ],
+    [
+     12.0,
+     32.45
+    ],
+    [
+     14.0,
+     37.88
+    ],
+    [
+     16.0,
+     43.28
+    ],
+    [
+     17.01,
+     46.04
+    ]
+   ],
+   "cond": "VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-13, p. 10",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "slope 2.7 uA/V above 2 V, i.e. about 370 kohm vs REN typ 450 kohm"
+  },
+  "efficiency_vin12_vout5": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001021,
+     66.02
+    ],
+    [
+     0.002,
+     76.54
+    ],
+    [
+     0.004997,
+     84.96
+    ],
+    [
+     0.009993,
+     88.25
+    ],
+    [
+     0.01996,
+     90.04
+    ],
+    [
+     0.05,
+     91.16
+    ],
+    [
+     0.09986,
+     91.55
+    ],
+    [
+     0.1997,
+     91.85
+    ],
+    [
+     0.2998,
+     92.15
+    ],
+    [
+     0.4991,
+     93.36
+    ],
+    [
+     0.6988,
+     93.95
+    ],
+    [
+     0.9992,
+     94.57
+    ],
+    [
+     1.399,
+     94.57
+    ],
+    [
+     1.798,
+     94.27
+    ],
+    [
+     2.198,
+     93.75
+    ],
+    [
+     2.596,
+     93.06
+    ],
+    [
+     2.997,
+     92.36
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, TA 25 C; inductor not stated in 6.8",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-14, p. 10 (black 5 V, red 3.3 V, grey 1.8 V)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vin12_vout3v3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001021,
+     57.48
+    ],
+    [
+     0.002,
+     69.45
+    ],
+    [
+     0.004997,
+     79.86
+    ],
+    [
+     0.009993,
+     84.15
+    ],
+    [
+     0.01996,
+     86.55
+    ],
+    [
+     0.05,
+     87.94
+    ],
+    [
+     0.09986,
+     88.55
+    ],
+    [
+     0.1997,
+     88.85
+    ],
+    [
+     0.2998,
+     89.06
+    ],
+    [
+     0.4991,
+     89.57
+    ],
+    [
+     0.6988,
+     90.96
+    ],
+    [
+     0.9992,
+     91.55
+    ],
+    [
+     1.599,
+     91.85
+    ],
+    [
+     1.798,
+     91.65
+    ],
+    [
+     2.198,
+     91.16
+    ],
+    [
+     2.596,
+     90.36
+    ],
+    [
+     2.997,
+     89.57
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C; inductor not stated in 6.8",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-14, p. 10 (black 5 V, red 3.3 V, grey 1.8 V)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vin12_vout1v8": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001021,
+     44.11
+    ],
+    [
+     0.002,
+     57.65
+    ],
+    [
+     0.004997,
+     71.47
+    ],
+    [
+     0.009993,
+     77.67
+    ],
+    [
+     0.01996,
+     81.18
+    ],
+    [
+     0.05,
+     83.45
+    ],
+    [
+     0.09986,
+     84.36
+    ],
+    [
+     0.1997,
+     84.85
+    ],
+    [
+     0.2998,
+     85.45
+    ],
+    [
+     0.4991,
+     87.26
+    ],
+    [
+     0.6988,
+     88.25
+    ],
+    [
+     0.9992,
+     88.96
+    ],
+    [
+     1.399,
+     88.77
+    ],
+    [
+     1.798,
+     88.05
+    ],
+    [
+     2.198,
+     86.96
+    ],
+    [
+     2.596,
+     85.77
+    ],
+    [
+     2.997,
+     84.36
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.8 V, TA 25 C; inductor not stated in 6.8",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-14, p. 10 (black 5 V, red 3.3 V, grey 1.8 V)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vin5_vout3v3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001021,
+     75.12
+    ],
+    [
+     0.002,
+     82.95
+    ],
+    [
+     0.004997,
+     88.85
+    ],
+    [
+     0.009993,
+     91.06
+    ],
+    [
+     0.01996,
+     92.25
+    ],
+    [
+     0.04998,
+     92.87
+    ],
+    [
+     0.09983,
+     93.25
+    ],
+    [
+     0.1997,
+     93.55
+    ],
+    [
+     0.2998,
+     95.06
+    ],
+    [
+     0.4989,
+     95.65
+    ],
+    [
+     0.6986,
+     95.65
+    ],
+    [
+     0.9988,
+     95.25
+    ],
+    [
+     1.398,
+     94.46
+    ],
+    [
+     1.797,
+     93.45
+    ],
+    [
+     2.196,
+     92.25
+    ],
+    [
+     2.595,
+     90.96
+    ],
+    [
+     2.994,
+     89.36
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 3.3 V; inductor not stated in 6.8",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-15, p. 10 (black 3.3 V, red 1.8 V)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_vin5_vout1v8": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001021,
+     64.23
+    ],
+    [
+     0.002,
+     74.67
+    ],
+    [
+     0.004997,
+     83.06
+    ],
+    [
+     0.009993,
+     86.35
+    ],
+    [
+     0.01996,
+     88.15
+    ],
+    [
+     0.04998,
+     89.26
+    ],
+    [
+     0.09983,
+     89.66
+    ],
+    [
+     0.1997,
+     90.25
+    ],
+    [
+     0.2998,
+     91.17
+    ],
+    [
+     0.4989,
+     92.36
+    ],
+    [
+     0.6986,
+     92.66
+    ],
+    [
+     0.9988,
+     92.25
+    ],
+    [
+     1.398,
+     91.27
+    ],
+    [
+     1.797,
+     89.96
+    ],
+    [
+     2.196,
+     88.45
+    ],
+    [
+     2.595,
+     86.75
+    ],
+    [
+     2.994,
+     84.96
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 1.8 V; inductor not stated in 6.8",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-15, p. 10 (black 3.3 V, red 1.8 V)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_vin_vout1v05": {
+   "x": "input_voltage_V",
+   "y": "clock_kHz",
+   "points": [
+    [
+     4.498,
+     663.3
+    ],
+    [
+     4.999,
+     662.8
+    ],
+    [
+     6.0,
+     655.5
+    ],
+    [
+     6.999,
+     654.6
+    ],
+    [
+     7.999,
+     653.3
+    ],
+    [
+     9.0,
+     649.2
+    ],
+    [
+     10.0,
+     645.3
+    ],
+    [
+     11.0,
+     646.2
+    ],
+    [
+     12.0,
+     643.6
+    ],
+    [
+     13.0,
+     635.2
+    ],
+    [
+     14.0,
+     624.9
+    ],
+    [
+     15.0,
+     616.0
+    ],
+    [
+     16.0,
+     608.6
+    ],
+    [
+     17.0,
+     601.7
+    ]
+   ],
+   "cond": "IOUT 1 A, VO 1.05 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-17, p. 11 (black)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_vin_vout7": {
+   "x": "input_voltage_V",
+   "y": "clock_kHz",
+   "points": [
+    [
+     9.0,
+     732.6
+    ],
+    [
+     10.0,
+     731.1
+    ],
+    [
+     11.0,
+     730.9
+    ],
+    [
+     12.0,
+     731.6
+    ],
+    [
+     13.0,
+     732.7
+    ],
+    [
+     14.0,
+     733.9
+    ],
+    [
+     15.0,
+     735.0
+    ],
+    [
+     16.0,
+     736.4
+    ],
+    [
+     17.0,
+     737.2
+    ]
+   ],
+   "cond": "IOUT 1 A, VO 7 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-17, p. 11 (red)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_iout_vout1v05": {
+   "x": "current_A",
+   "y": "clock_kHz",
+   "points": [
+    [
+     0.001308,
+     3.32
+    ],
+    [
+     0.003,
+     7.095
+    ],
+    [
+     0.01001,
+     21.77
+    ],
+    [
+     0.01999,
+     23.67
+    ],
+    [
+     0.04998,
+     59.51
+    ],
+    [
+     0.09994,
+     118.5
+    ],
+    [
+     0.1999,
+     235.8
+    ],
+    [
+     0.3,
+     351.6
+    ],
+    [
+     0.3997,
+     468.5
+    ],
+    [
+     0.4394,
+     505.8
+    ],
+    [
+     0.4593,
+     651.2
+    ],
+    [
+     0.4993,
+     650.9
+    ],
+    [
+     0.6991,
+     648.9
+    ],
+    [
+     0.9995,
+     644.1
+    ],
+    [
+     1.399,
+     636.3
+    ],
+    [
+     1.998,
+     622.5
+    ],
+    [
+     2.596,
+     607.7
+    ],
+    [
+     2.996,
+     598.9
+    ]
+   ],
+   "cond": "VIN 12 V, VO 1.05 V (Eco-mode below about 0.46 A)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-18, p. 11 (black)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_iout_vout7": {
+   "x": "current_A",
+   "y": "clock_kHz",
+   "points": [
+    [
+     0.001222,
+     3.32
+    ],
+    [
+     0.003,
+     7.886
+    ],
+    [
+     0.01001,
+     26.2
+    ],
+    [
+     0.01999,
+     31.09
+    ],
+    [
+     0.04998,
+     65.03
+    ],
+    [
+     0.09994,
+     130.0
+    ],
+    [
+     0.1999,
+     261.0
+    ],
+    [
+     0.3,
+     395.2
+    ],
+    [
+     0.3997,
+     529.7
+    ],
+    [
+     0.4394,
+     674.2
+    ],
+    [
+     0.4593,
+     734.0
+    ],
+    [
+     0.4796,
+     733.8
+    ],
+    [
+     0.6991,
+     733.4
+    ],
+    [
+     0.9995,
+     732.9
+    ],
+    [
+     1.399,
+     732.3
+    ],
+    [
+     1.998,
+     732.0
+    ],
+    [
+     2.596,
+     732.0
+    ],
+    [
+     2.996,
+     732.3
+    ]
+   ],
+   "cond": "VIN 12 V, VO 7 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-18, p. 11 (red)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "output_current_derating_vout3v3": {
+   "x": "ambient_C",
+   "y": "iout_max_A",
+   "points": [
+    [
+     0.0,
+     2.999
+    ],
+    [
+     64.98,
+     2.999
+    ],
+    [
+     99.71,
+     1.263
+    ]
+   ],
+   "cond": "VIN 12 V, VO 0.76-3.3 V (JEDEC-like board, not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-16, p. 11",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "straight segments: 3 A flat, then linear to the 100 C point"
+  },
+  "output_current_derating_vout5": {
+   "x": "ambient_C",
+   "y": "iout_max_A",
+   "points": [
+    [
+     0.0,
+     2.999
+    ],
+    [
+     60.58,
+     2.999
+    ],
+    [
+     99.71,
+     1.172
+    ]
+   ],
+   "cond": "VIN 12 V, VO 5 V (JEDEC-like board, not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-16, p. 11",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "straight segments: 3 A flat, then linear to the 100 C point"
+  },
+  "output_current_derating_vout7": {
+   "x": "ambient_C",
+   "y": "iout_max_A",
+   "points": [
+    [
+     0.0,
+     2.999
+    ],
+    [
+     57.26,
+     2.999
+    ],
+    [
+     99.71,
+     1.132
+    ]
+   ],
+   "cond": "VIN 12 V, VO 7 V (JEDEC-like board, not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6-16, p. 11",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "straight segments: 3 A flat, then linear to the 100 C point"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "no frequency-setting pin: quasi-fixed f_SW = 650 kHz in CCM (adaptive on-time, t_ON proportional to V_OUT/V_IN, so f_SW ~= V_OUT/(V_IN*t_ON)); f_SW falls in Eco-mode below I_OUT(LL) = (V_IN - V_OUT)*V_OUT/(2*L*f_SW*V_IN) (Eq. 1)",
+   "src": "ds",
+   "loc": "7.3.1, 7.3.2 Equation 1, 7.4.1",
+   "check": "tON 150 ns at VIN 12 V, VO 1.05 V (6.6) gives V_OUT/(V_IN*t_ON) = 583 kHz with ideal duty; Fig. 6-17 reads 645 kHz at 12 V, 1 A (losses raise the duty). Eq. 1 at VIN 12 V, VO 1.05 V, L 1.5 uH, 650 kHz: I_OUT(LL) = 0.49 A; Fig. 6-18 leaves Eco-mode at about 0.46 A.",
+   "method": "text"
+  },
+  "on_time_model": {
+   "expr": "t_ON = 5.9 pF*(0.30769*V_SW,avg + V_off)/(1.36 uA/V*V_IN), V_off = 30 mV/A*I_L (limited 1-90 mV); V_SW,avg ~= V_OUT; in CCM f_SW = D/t_ON ~= 749 kHz*V_OUT/(V_OUT + 3.25*V_off)",
+   "src": "model",
+   "loc": "SLVMAE9 TPS563200_TRANS.LIB: C_U5_U13_C5 5.9p, G_U5_U13_ABM2I3 V(SW)*1.36u, R_U5_U18_R37/R39 900k/400k, E_U5_U13_ABM26 30m, E_U5_U13_ABM25 LIMIT(1m,90m)",
+   "check": "VIN 12 V, VO 1.05 V: t_ON = 117 ns at 0 A, 128 ns at 1 A, 149 ns at 3 A (EC tON 150 ns). Lossless f_SW at 1 A / 3 A: 686 / 586 kHz vs Fig. 6-18 644 / 599 kHz; VO 7 V at 1 A: 739 kHz vs Fig. 6-17 732 kHz.",
+   "method": "model"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765*(1 + R2/R3) (R2 top, R3 bottom, 1 % or better; R3 10 kohm in Table 8-4)",
+   "src": "ds",
+   "loc": "8.2.1.2.2 Equation 2",
+   "check": "R2 33.2 k, R3 10 k: 3.305 V (Table 8-4 row 3.3 V); R2 54.9 k: 4.965 V (row 5 V)"
+  },
+  "soft_start": {
+   "expr": "internal: t_SS = 1 ms typ (0.7-1.3 ms) reference ramp; no SS pin. Pre-biased start: switching begins when the internal reference exceeds VFB.",
+   "src": "ds",
+   "loc": "6.6 tss; 7.3.3",
+   "check": "model: 0.7125 mA into 1 uF to the 0.75 V clamp = 1.053 ms",
+   "method": "text"
+  },
+  "inductor_ripple": {
+   "expr": "I_LP-P = V_OUT/V_IN(MAX)*(V_IN(MAX) - V_OUT)/(L_O*f_SW) (Eq. 4, use 650 kHz); I_LPEAK = I_O + I_LP-P/2 (Eq. 5); I_LO(RMS) = sqrt(I_O^2 + I_LP-P^2/12) (Eq. 6)",
+   "src": "ds",
+   "loc": "8.2.1.2.3 Equations 4-6 (8.2.2.2 Eq. 8-10)",
+   "check": "VIN 17 V, VO 1.05 V, 1.5 uH, 650 kHz, IO 3 A: ripple 1.01 A, peak 3.505 A, RMS 3.014 A (text: 3.505 A and 3.014 A)"
+  },
+  "output_cap_ripple_current": {
+   "expr": "I_CO(RMS) = V_OUT*(V_IN - V_OUT)/(sqrt(12)*V_IN*L_O*f_SW) (Eq. 7)",
+   "src": "ds",
+   "loc": "8.2.1.2.3 Equation 7",
+   "check": "VIN 17 V, VO 1.05 V, 1.5 uH, 650 kHz: 0.292 A (text: 0.292 A for the TPS563200 design)",
+   "note": "printed as 12*V_IN under the root; the TPS563200 result 0.292 A matches ripple/sqrt(12). The TPS562200 text value 0.286 A (2.2 uH) matches neither form."
+  },
+  "output_filter_pole": {
+   "expr": "F_P = 1/(2*pi*sqrt(L_OUT*C_OUT)) must sit below the D-CAP2 internal zero; use Table 8-4 L and C ranges",
+   "src": "ds",
+   "loc": "8.2.1.2.3 Equation 3",
+   "check": "L 1.5 uH, 66 uF: 16.0 kHz",
+   "method": "text"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMAE9",
+   "kind": "spice",
+   "note": "TPS563200 unencrypted PSpice transient model (SLVMAE9A, LIB Final 1.00, 13AUG2014; TI as-is licence). Extracted: HS 68 mohm, LS 39 mohm, valley OCL 163.8/152.1 mV on 39 mohm (4.2/3.9 A), on-time capacitor 5.9 pF charged by V(SW)*1.36 uA/V against 0.3077*V_SW + 30 mV/A*I_L, min off one-shot 260 ns, soft start 1.053 ms to 0.75 V, internal ramp 39.33 uA into 1 nF clipped at 121 mV x 0.2 added to the reference, OVP 1.25x and UVP 0.65x of 0.765 V, UVP delay 14 us, hiccup 11.95 ms, UVLO 3.75 V with 0.32 V hysteresis, EN comparator 1.6 V with 0.6 V hysteresis. No temperature dependence. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "D-CAP2 adaptive on-time: no minimum on-time is specified. Only tON 150 ns typ at VIN 12 V, VO 1.05 V (on_time_vin12_vout1v05_ns) and tOFF(MIN) 260/310 ns are published; VO 0.76 V at VIN 17 V and 650 kHz would need about 69 ns (computed, not a spec)."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "Only the nominal 650 kHz is given (Features, 7.4.1); the frequency varies with VIN, VOUT and load (Fig. 6-17, 6-18: 599-737 kHz in CCM)."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "D-CAP2 has no external compensation; the internal ramp and zero are not specified (the model ramp is in the model note)."
+  },
+  {
+   "key": "reference_V.over_temperature",
+   "reason": "VFB min/max is specified at TA 25 C only; Figure 6-12 gives the typical drift."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "Not specified."
+  },
+  {
+   "key": "current_limit_high_side_A",
+   "reason": "No high-side (peak) limit: only the valley-detect low-side limit exists."
+  }
+ ],
+ "notes": [
+  "Control: D-CAP2 adaptive on-time with Advanced Eco-mode (pulse skipping, diode emulation) at light load; frequency is pseudo-fixed at 650 kHz in CCM and varies with VIN, VOUT and load (Fig. 6-17, 6-18).",
+  "Current limit: valley detect on the low-side FET VDS, temperature compensated. Iocl 3.5/4.2/5.3 A is the DC output current at the limit (VOUT 1.05 V, 1.5 uH), not production tested. After consecutive OC cycles the threshold drops to a lower level (model 3.9 A valley with a fixed on-time). UVP at 65 % VFB after 14 us shuts down; restart after about 12 ms (EC lists tHiccupOff 7 ms relative to soft-start time).",
+  "RDS(on): typical only at 25 C (68/39 mohm); no temperature curve is published.",
+  "Reference: 0.758/0.765/0.772 V at 25 C only (1 % accuracy claim is at 25 C); Eco-mode threshold 772 mV typ (light-load output sits about 0.9 % high).",
+  "Maximum recommended duty 65 %, so VIN,min = VOUT/0.65 (8.3); VOUT max 7 V.",
+  "Table 8-4 (VOUT V / R2 kohm / R3 kohm / L min-typ-max uH / C5+C6+C7 uF): 1 / 3.09 / 10 / 1.0-1.5-4.7 / 20-68; 1.05 / 3.74; 1.2 / 5.76; 1.5 / 9.53 (all 1.0-1.5-4.7); 1.8 / 13.7; 2.5 / 22.6; 3.3 / 33.2 (1.5-2.2-4.7); 5 / 54.9; 6.5 / 75 (2.2-3.3-4.7). Reference design (Fig. 8-16): 2x10 uF + 0.1 uF in, 1.5 uH TDK CLF7045T-1R5N, 3x22 uF C3216X5R0J226M out.",
+  "Thermal: RthetaJA 87.9 C/W JEDEC; Fig. 6-16 derates 3 A above about 65 C ambient (VO <= 3.3 V), 61 C (5 V), 57 C (7 V).",
+  "Model: the unencrypted SLVMAE9 netlist reproduces EC RDS(on), tOFF(MIN), UVLO and soft start; its lossless frequency is 6.5 % above Fig. 6-18 at 1 A and 2.2 % below at 3 A (VO 1.05 V)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C97253",
+   "library": "extended",
+   "count": 39267,
+   "url": "https://jlcpcb.com/partdetail/C97253",
+   "retrieved": "2026-12-18"
+  }
+ ],
+ "package": {
+  "name": "DDC0006A (SOT-23-THIN 6 pins, 1.1 mm max)",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.1
+  ],
+  "pins": {
+   "1": "GND (low-side source and controller ground)",
+   "2": "SW",
+   "3": "VIN (high-side drain)",
+   "4": "VFB",
+   "5": "EN (active high, 450 kohm to GND internally)",
+   "6": "VBST (0.1 uF to SW)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    2,
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    3,
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    4,
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    5,
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    6,
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x across rows, y along rows, height] nominal of the DDC0006A outline p. 33 (body 1.45-1.75 x 2.75-3.05, lead span 2.55-3.05, 1.1 max; drawing 4214841/E 08/2024). Lands from DDC0006A Example Board Layout p. 34: 6X (1.1) x 6X (0.6), 4X (0.95) pitch, rows (2.7) apart centre to centre; pin 1 top left, y down. Pins from Table 5-1."
+ }
+}

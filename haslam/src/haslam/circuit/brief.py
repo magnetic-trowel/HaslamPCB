@@ -89,6 +89,9 @@ def _rewrite(d: dict, ids: _Ids) -> dict:
             out[k] = [[ids(x) for x in grp] for grp in v] if v else v
         elif k in KEYED_FIELDS:
             out[k] = {ids(r): p for r, p in v.items()}
+        elif k == "power_links":
+            out[k] = {role: ids(value) if role in ("series","shunt") else value
+                      for role,value in v.items()}
         elif k in NESTED and isinstance(v, list):          # power_path switches: a list of references
             out[k] = [ids(x) for x in v]
         elif k in NESTED and isinstance(v, dict):
@@ -283,8 +286,8 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
     # ---- a converter's input and output carry supply current whatever their names and pins say (a charger's input
     # behind its blocking FET has only FETs and capacitors on it): rails, so that they get a voltage, a feed and copper
     for c in st['commutation_cells']:
-        if c['class'] not in ('buck', 'boost', 'inverting'):
-            continue
+        if c['class'] not in ('buck', 'boost', 'inverting') or c.get('topology') == 'floating_buck':
+            continue            # (a floating buck's output pair has no level against ground: no rail)
         for n, what in ((c.get('vin'), 'input'), (c.get('vout'), 'output'), (c.get('rail'), 'bus')):
             nr = roles.nets.get(n)
             if nr is not None and nr.role in ('signal', 'unknown') and n not in roles.rails:
@@ -396,6 +399,7 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
         'converters_without_cell': [dict(u, ic=nl.parts[u['ic']].refdes, ic_value=nl.parts[u['ic']].value,
                                          inductors=[nl.parts[x].refdes for x in u['inductors']])
                                     for u in st.get('converters_without_cell') or []],
+        'cells_not_priced': st.get('cells_not_priced') or [],
         'runtime_s': round(time.perf_counter() - t0, 3),
     }
     out = {'schema': SCHEMA, 'board': {'path': str(getattr(board, 'path', '') or ''), 'footprints': len(nl.parts),

@@ -331,6 +331,19 @@ def _rated_voltage(v: str) -> float | None:
     return None
 
 
+_LINK = re.compile(r'\S+://\S*|\bwww\.\S*|\S+\.(?:pdf|html?|aspx?|php)\b\S*', re.I)
+_AMPS = re.compile(r'(?<![\w.])' + NUM + r'\s*(m?)A(?![a-zA-Z])')
+
+
+def current_rating(*texts) -> float | None:
+    """The current rating (A) a part's value and fields state ('10uH/2.2A', '500mA', '.5 A'): the lowest of those written,
+    as an inductor's is the lower of its saturation and its heating current. Links and file names are not read (a data
+    sheet's URL ends in '-2a.pdf', a distributor's in '/4A'). Only 0.05 to 100 A: outside it the text is no power part's
+    rating."""
+    v = [float(n) * (1e-3 if m else 1.0) for t in texts for n, m in _AMPS.findall(_LINK.sub(' ', str(t or '')))]
+    return min((round(x, 6) for x in v if 0.05 <= x <= 100), default=None)
+
+
 _KINDS = {'capacitance': (_capacitance, 'F'), 'resistance': (_resistance, 'Ω'), 'inductance': (_inductance, 'H'),
           'frequency': (_frequency, 'Hz'), 'rated_voltage': (_rated_voltage, 'V')}
 

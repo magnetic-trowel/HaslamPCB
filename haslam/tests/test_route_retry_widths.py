@@ -108,6 +108,27 @@ def test_the_forks_necking_counts_go_to_the_runs_log(capsys):
     assert capsys.readouterr().out == ""
 
 
+def test_restart_uses_declared_switch_current_even_without_dc_plan(tmp_path, monkeypatch):
+    import json
+    from critical_fixtures import write_board
+    from haslam.route import constraints as C
+    from haslam.circuit import brief
+    from haslam import settings
+    board = write_board(tmp_path / "restart")
+    src = tmp_path / "netlist.json"
+    net = "Net-(U1-SW)"
+    src.write_text(json.dumps(dict(nets=[dict(name=net, i_max=3), dict(name="absent", i_max=3)])))
+    monkeypatch.setenv("HASLAM_POWER_NETLIST", str(src))
+    def unavailable(board):
+        raise ValueError("DC model unavailable")
+    monkeypatch.setattr(brief, "build", unavailable)
+    widths, need, _ = C.drop_targets(board, dict(width_drop=1), ["F.Cu", "B.Cu"])
+    assert settings.notices()
+    assert set(need) == {net} and need[net] > 0
+    assert widths[net] == {"F.Cu": need[net], "B.Cu": need[net]}
+    assert C.drop_targets(board, dict(width_drop=0), ["F.Cu"]) == ({}, {}, [])
+
+
 def test_a_grounds_need_is_also_its_width(monkeypatch):
     # a ground in a signal class (0.2 mm) whose return current needs 0.302 mm gets that width, as a rail gets its target
     from types import SimpleNamespace as NS

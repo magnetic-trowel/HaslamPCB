@@ -568,7 +568,7 @@ def _width_fit(sp, net, src, others, wmin, rt, floor_w=None):
 
 def _route(gr, sp, net, src, others, widths):
     for m in WINDOWS:
-        got = LM._try(gr, sp, net, src, others, LM._window(src, others, m), widths)
+        got = LM._try(gr, sp, net, None, others, LM._window(src, others, m), widths, fixed_src=src)
         if got:
             sp.remove(got[1])
             return got[0]

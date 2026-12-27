@@ -796,6 +796,15 @@ class CircuitChecks:
         lo, hi = rng.get("min"), rng.get("max")
         for x, n in self.supply_pins(p)[:1]:
             nom = self.nominal(n) if n is not None else None
+            # Some records only publish an absolute maximum. It can rule out
+            # an input, but cannot establish a valid operating range.
+            if hi is None and n is not None:
+                absolute = r.value("vin_abs_max_V", ("max",))
+                peak = self._over_ground(p, n)
+                if absolute is not None and peak is not None and peak > absolute:
+                    self.add("circuit.input_range", "error" if r.exact else "warning",
+                             f"{p.ref} ({p.value}): {n.full_name} reaches {peak:g} V, above the input "
+                             f"absolute maximum of {absolute:g} V ({r.label})", [p.ref])
             if n is not None and nom is None and self.top(n):
                 self._input_top(p, r, n, lo, hi)
             if nom is None:
