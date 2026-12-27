@@ -133,6 +133,20 @@ def _one(snapshot, request, pitch):
         return dict(error=str(exc))
 
 
+def compare_meshes(row, fine):
+    """Annotate a finer observation with resolution and polarity checks."""
+    fine["sign_reversal"] = [k for k in ("mutual_nH", "shared_ohm")
+                             if k in fine and fine[k]*row[k] < 0]
+    fine["same_node_counts"] = all(
+        [leg["nodes"] for leg in row[name]["legs"]] ==
+        [leg["nodes"] for leg in fine[name]["legs"]]
+        for name in ("drive", "receiver") if name in row)
+    fine["unrefined_legs"] = [
+        [name,b["net"]] for name in ("drive","receiver") if name in row
+        for a,b in zip(row[name]["legs"],fine[name]["legs"])
+        if a["mesh_sha256"]==b["mesh_sha256"] or a["sample_count"]>=b["sample_count"]]
+
+
 def analyze(snapshot, requests, *, pitch=.125, refine=False):
     """By ID, with an explicit ordered drive and optional adjoint receiver."""
     if not isinstance(requests, dict) or not requests:
@@ -150,14 +164,5 @@ def analyze(snapshot, requests, *, pitch=.125, refine=False):
         if refine:
             fine = row["refinement"] = _one(snapshot, request, pitch/2)
             if "error" not in fine:
-                fine["sign_reversal"] = [k for k in ("mutual_nH", "shared_ohm")
-                                         if k in fine and fine[k]*row[k] < 0]
-                fine["same_node_counts"] = all(
-                    [leg["nodes"] for leg in row[name]["legs"]] ==
-                    [leg["nodes"] for leg in fine[name]["legs"]]
-                    for name in ("drive", "receiver") if name in row)
-                fine["unrefined_legs"] = [
-                    [name,b["net"]] for name in ("drive","receiver") if name in row
-                    for a,b in zip(row[name]["legs"],fine[name]["legs"])
-                    if a["mesh_sha256"]==b["mesh_sha256"] or a["sample_count"]>=b["sample_count"]]
+                compare_meshes(row, fine)
     return results

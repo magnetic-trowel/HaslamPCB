@@ -51,7 +51,9 @@ adds 9.83 mΩ. Doubling only the feed width should reduce total loss from
 
     haslam-review --portfolio example/portfolio.json --actions
     haslam-review --portfolio example/portfolio.json > comparison.json
+    haslam-review --report comparison.json --next
     haslam-review --report comparison.json --summary --limit 0
+    haslam-review --portfolio example/portfolio.json --refine --next
 
 These synthetic parser fixtures illustrate the math. They do not specify
 a manufacturable board. Use your own currents, returns, switching nodes,

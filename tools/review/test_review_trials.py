@@ -96,7 +96,7 @@ class TrialHost(unittest.TestCase):
         report["results"]["V"]["injection_A"]={"J1.1":.01,"J2.1":-.01}
         check(self.board,report,"terminal currents")
 
-    def execute(self, effect, *kinds, out=None):
+    def execute(self, effect, *kinds, out=None, jobs=1):
         """Drive the real host and let each case control only the native result."""
         def command(argv, *, cwd, **kwargs):
             self.assertEqual(argv[:3], [str(self.exe), "pcb", "drc"])
@@ -114,7 +114,38 @@ class TrialHost(unittest.TestCase):
 
         with patch.object(host.subprocess, "run", command):
             return host.run(self.board, self.report, LOADS, CHECKS, out or self.out,
-                            ids=[self.ids[k] for k in kinds], exe=self.exe, timeout=17)
+                            ids=[self.ids[k] for k in kinds], exe=self.exe, timeout=17, jobs=jobs)
+
+    def test_overlap_only_on_eligible_parent_and_same_decisions(self):
+        from threading import Barrier
+        for value in (0, -1, True, 1.5):
+            with self.assertRaisesRegex(ValueError,"positive"):
+                self.execute(None,jobs=value)
+            self.assertFalse(self.out.exists())
+        calls = []
+        def fail(folder,report):
+            calls.append(folder.name)
+            report["unconnected_items"].append({"type":"open"})
+        blocked = self.execute(fail,"joint","balanced",out=self.folder/"blocked",jobs=2)
+        self.assertEqual(calls,["input"])
+        self.assertFalse(blocked["boards"])
+        self.assertIsNone(blocked["selected"])
+        barrier = Barrier(2,timeout=15)
+        def mixed(folder,report):
+            if folder.name!="input" and folder.parent==self.out:
+                self.assertTrue((folder.parent/"input"/"drc.json").is_file())
+                barrier.wait()
+            if folder.name=="trial-01":
+                raise subprocess.TimeoutExpired("test-cli",17)
+        parallel = self.execute(mixed,"paired","joint",jobs=2)
+        serial = self.execute(mixed,"paired","joint",out=self.folder/"sequential")
+        self.assertEqual(host.brief(serial),host.brief(parallel))
+        self.assertEqual(list(parallel["rows"]),["input","trial-01","trial-02"])
+        self.assertEqual(parallel["rows"]["trial-01"]["status"],"failed")
+        self.assertEqual(parallel["selected"],"trial-02")
+        self.assertGreater(parallel["compare_s"],0.)
+        for row in parallel["rows"].values():
+            self.assertGreater(row["native_s"],0.)
 
     def test_stage_only_cli_preserves_source_and_never_selects(self):
         before = {p: p.read_bytes() for p in self.folder.iterdir()}
@@ -123,6 +154,7 @@ class TrialHost(unittest.TestCase):
         self.assertEqual(proc.returncode, 1, proc.stderr)
         brief = json.loads(proc.stdout)
         self.assertIsNone(brief["selected"])
+        self.assertNotIn("teardrops", brief)
         self.assertTrue(brief["pending"])
         self.assertEqual(set(brief["trials"]), {"input", "trial-01", "trial-02"})
         self.assertFalse((self.out / "comparison.json").exists())
@@ -142,6 +174,37 @@ class TrialHost(unittest.TestCase):
         self.assertEqual(before, {p: p.read_bytes() for p in before})
         with self.assertRaises(FileExistsError):
             host.run(self.board, self.report, LOADS, CHECKS, self.out)
+
+    def test_native_teardrop_counts_follow_the_checked_copies(self):
+        self.board.write_text(BOARD.replace('(net "V")', '(net "V")(teardrops(enabled yes))', 1))
+        with redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(review(self.args[:5] + ["--pitch", ".3", "--refine", "--assist"]), 0)
+            self.report = json.loads(buf.getvalue())
+        self.ids = {r["kind"]: r["id"] for r in host.assist.options(self.report)["trials"]}
+        staged = host.run(self.board, self.report, LOADS, CHECKS, self.folder/"pending",
+                          ids=[self.ids["joint"]])
+        evidence = host.brief(staged)["teardrops"]
+        self.assertEqual(evidence["source"]["enabled_items"], 1)
+        self.assertEqual(evidence["source"]["generated_zones"], 0)
+        self.assertEqual(evidence["after_refill"], {})
+        self.assertIn("KiCad", evidence["action"])
+
+        def regenerate(folder, report):
+            if folder.name == "input":
+                path = folder / host.BOARD
+                pts = "(pts(xy 0 -.4)(xy 0 .4)(xy 2 .1)(xy 2 -.1))"
+                zone = f'(zone(net "V")(layer "F.Cu")(attr(teardrop(type padvia)))' \
+                       f'(polygon {pts})(filled_polygon {pts}))'
+                path.write_text(path.read_text()[:-1] + zone + ")")
+
+        result = self.execute(regenerate, "joint")
+        evidence = host.brief(result)["teardrops"]
+        self.assertEqual(evidence["source"]["generated_zones"], 0)
+        self.assertEqual(evidence["after_refill"]["input"]["generated_with_fill"], 1)
+        self.assertEqual(evidence["after_refill"]["trial-01"]["generated_zones"], 0)
+        self.assertIn("equal counts", evidence["action"])
+        self.assertEqual(result["rows"]["input"]["native"]["teardrops"]["generated_nets"], ["V"])
+        self.assertIsNotNone(result["selected"])
 
     def test_replay_compares_only_eligible_copies(self):
         def effect(folder, report):
@@ -163,6 +226,12 @@ class TrialHost(unittest.TestCase):
                          {"copper_sliver":1,"silk_overlap":-1})
         self.assertNotIn("warning_delta_by_type",host.brief(result)["trials"]["trial-01"])
         self.assertEqual(host.brief(result)["trials"]["input"]["ignored"], 1)
+        card = host.brief(result,short=True)
+        self.assertNotIn("table",card)
+        self.assertEqual(card["selected"],card["decision"]["recommended"])
+        self.assertEqual(card["decision"]["primary"]["loss"],"lower")
+        self.assertEqual(card["trials"],host.brief(result)["trials"])
+        self.assertEqual(card["pending"],host.brief(result)["pending"])
         comparison = host.read_json(self.out / "comparison.json")
         self.assertEqual(set(comparison["records"]), {"input", "trial-03"})
         self.assertEqual(comparison["compared_to_parent"]["probe_W"]["direction"], "lower")
@@ -178,7 +247,7 @@ class TrialHost(unittest.TestCase):
 
         for kind, expected in (("joint", 0), ("paired", 1)):
             args = [str(SCRIPT), *self.args[:-1], str(self.out / kind),
-                    "--variant", self.ids[kind], "--kicad-cli", str(self.exe)]
+                    "--variant", self.ids[kind], "--kicad-cli", str(self.exe), "--next"]
             with self.subTest(kind=kind), patch.object(host.subprocess, "run", command), \
                  patch.object(sys, "argv", args), redirect_stdout(io.StringIO()) as buf:
                 self.assertEqual(host.main(), expected)

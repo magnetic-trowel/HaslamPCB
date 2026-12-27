@@ -60,6 +60,71 @@ def test_cli_portfolio_navigation(tmp_path,capsys):
     assert json.loads(capsys.readouterr().out)["table"]==comparison
 
 
+def test_third_grid_keeps_capped_rail_and_checks_remainder(tmp_path,capsys,monkeypatch):
+    from test_review_loops import branch,rect
+    from haslam.review import portfolio
+    p = pcb(tmp_path,branch("P",0)+branch("G",3)+branch("S",6),"one")
+    spec=tmp_path/"confirm.json"
+    loads={n:{n+"a.1":1,n+"b.1":-1} for n in ("P","G")}
+    checks=dict(loops=dict(test=dict(drive=rect("P","G"),receiver=rect("S","G"),current_A=-2)))
+    spec.write_text(json.dumps(dict(boards={"a":p.name,"b":p.name},baseline="a",
+                                     pitch_mm=.5,loads=loads,checks=checks)))
+    old=portfolio.load(spec)
+    initial=old["records"]["a"]
+    solve=Snapshot.solve
+    def capped(self,net,amps,**kw):
+        if kw["pitch"]==.125 and net=="G":
+            r=solve(self,net,amps,**dict(kw,pitch=.25))
+            r["pitch_mm"]=.125
+            return r
+        return solve(self,net,amps,**kw)
+    monkeypatch.setattr(Snapshot,"solve",capped)
+    assert main(["--portfolio",str(spec),"--refine"])==0
+    report=json.loads(capsys.readouterr().out)
+    row=report["records"]["a"]
+    assert row["signature"]!=initial["signature"]
+    assert row["confirmation"]["repeated"]==["G"]
+    assert row["confirmation"]["limited_loops"]["test"]==[["drive","G"],["receiver","G"]]
+    for m,x in initial["samples"].items():
+        assert row["samples"][m][:len(x)]==x
+    assert len(row["samples"]["loss_W/G"])==2 and len(row["samples"]["loss_W/P"])==3
+    assert row["samples"]["probe_W"][2]==pytest.approx(
+        row["samples"]["loss_W/P"][2]+row["samples"]["loss_W/G"][1])
+    assert len(row["signed"]["shared_V/test"])==3
+    saved=tmp_path/"measured.json"
+    saved.write_text(json.dumps(report))
+    for flag in ("--next","--actions","--summary"):
+        assert main(["--report",str(saved),flag])==0
+        view=json.loads(capsys.readouterr().out)
+        assert view["refinement"]["repeated_nets"]==["G"]
+        assert view["refinement"]["limited_loops"]==["test"]
+    # A repeated pair alone must remain blocked.
+    spec.write_text(json.dumps(dict(boards={"a":p.name,"b":p.name},baseline="a",
+                                    pitch_mm=.25,loads=loads,checks=checks)))
+    assert main(["--portfolio",str(spec),"--refine","--next"])==1
+    blocked=json.loads(capsys.readouterr().out)
+    assert blocked["recommended"] is None and "repeated mesh on G" in blocked["blocked"]["reasons"][0]
+
+
+def test_finer_failure_and_wrong_mesh_must_block(tmp_path,monkeypatch):
+    from haslam.review import portfolio
+    path=line(tmp_path,"demo",.3)
+    spec=tmp_path/"case.json"
+    spec.write_text(json.dumps(dict(boards={"a":path.name,"b":path.name},baseline="a",pitch_mm=.5,loads=LOAD)))
+    solve=Snapshot.solve
+    def bad(self,net,amps,**kw):
+        if kw["pitch"]==.125:
+            return dict(error="mesh failure")
+        return solve(self,net,amps,**kw)
+    monkeypatch.setattr(Snapshot,"solve",bad)
+    r=portfolio.load(spec,refine=True)
+    assert r["recommended"] is None and "mesh failure" in str(r["unresolved"])
+    assert portfolio.load(spec)["recommended"]=="a"
+    spec.write_text(json.dumps(dict(boards={"a":path.name,"b":path.name},axes=[["results","V","loss_W"]],loads=LOAD)))
+    with pytest.raises(ValueError,match="requires a baseline"):
+        portfolio.load(spec,refine=True)
+
+
 def test_uncertain_design_and_changed_brief_kept_apart(tmp_path):
     a=record(measure(Snapshot(line(tmp_path,"a",.2)),LOAD,{},.25))
     b=record(measure(Snapshot(line(tmp_path,"b",.4)),LOAD,{},.25))

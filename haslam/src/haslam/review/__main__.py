@@ -139,7 +139,7 @@ def main(argv=None, *, session=None):
     parser.add_argument("--probe-width-mm", type=float, action="append", default=[],
                         help="try widening one unlocked track per loaded net in memory (repeatable)")
     parser.add_argument("--two-pad", action="store_true", help="also measure unloaded two-terminal nets in ohms")
-    parser.add_argument("--refine", action="store_true", help="repeat loaded nets at half pitch and report sensitivity")
+    parser.add_argument("--refine", action="store_true", help="one additional mesh for loaded nets or a baseline portfolio")
     parser.add_argument("--before", type=Path, help="compare using the same loads and mesh settings")
     parser.add_argument("--inspect", action="store_true", help="show pin, mechanical and role evidence")
     parser.add_argument("--intent", type=Path, help="inspect scenarios and access. Pass one scenario's complete loads via --loads")
@@ -167,11 +167,11 @@ def main(argv=None, *, session=None):
         return (table if args.summary else compact)(report,limit)
 
     if getattr(args, "portfolio", None):
-        if any(k not in {"portfolio","actions","next","summary","limit"} and v != parser.get_default(k) for k, v in vars(args).items()):
-            parser.error("--portfolio accepts --next, --summary or --actions with a baseline and optional --limit")
+        if any(k not in {"portfolio","actions","next","summary","limit","refine"} and v != parser.get_default(k) for k, v in vars(args).items()):
+            parser.error("--portfolio accepts --next, --summary or --actions with a baseline and optional --limit or --refine")
         from .portfolio import load
         try:
-            result = load(args.portfolio)
+            result = load(args.portfolio,refine=args.refine)
         except (OSError, KeyError, TypeError, ValueError) as exc:
             parser.error(str(exc))
         if result.get("schema")=="haslam.review.choices/1":

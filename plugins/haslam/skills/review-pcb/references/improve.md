@@ -121,7 +121,9 @@ By default this writes pending copies and returns 1 for missing checks.
 If the user allows local native verification and KiCad 10 is installed,
 add `--kicad-cli /absolute/path/to/kicad-cli` to that command. The host
 refills and checks copies of the parent and each trial. It compares the
-survivors and writes evidence under the output directory. Read
+survivors and writes evidence under the output directory. If the native
+environment supports concurrent checks, `--jobs 2` overlaps the two
+trial checks after the parent passes. It uses more memory. Read
 `result.json` before acting on `selected`. Inspect ignored rules and
 warnings. Check `warning_delta_by_type` for new copper slivers or assembly
 issues even when the total warning count stays the same. Inspect locations
@@ -196,10 +198,21 @@ declared probes. Use another reported axis, such as `max_drop_V`, if it
 better reflects the brief. Read trade-offs for individual rails, drop,
 returns, switch area, plate overlap and land balance. Mesh samples
 are sensitivity observations. When they overlap, refine all layouts
-at a matched pitch before declaring a winner. Halve `pitch_mm` in a
-copy of the manifest and rerun the portfolio. Check that the actual
-meshes changed. Repeating a capped mesh adds no convergence evidence.
-Do not give
+at a matched pitch before declaring a winner. On the same baseline
+manifest run the following once for a closer check.
+
+```sh
+haslam-review --portfolio trials/portfolio.json --refine > confirmed.json
+haslam-review --report confirmed.json --next
+```
+
+This adds a third requested pitch and retains the first two samples
+in the comparison. Check `refinement.repeated_nets` and `limited_loops`.
+A large plane may already have reached the mesh budget. Repeating its
+mesh adds no new evidence. If even the first pair repeats, start at
+twice the previous `pitch_mm` for all candidates and use `--refine`.
+A sign reversal, failed solve or remaining overlap calls for further
+investigation. Do not give
 credit for missing measurements. The `readout` field gives fine samples
 in µW and mV. The preferred layout can lose on another axis. A
 `verification.next` ID points to an extra candidate worth checking for

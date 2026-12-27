@@ -113,6 +113,8 @@ def record(report):
         issues.append("unresolved checks")
     axes, missing, signed = {}, [], {}
     for n,r in sorted(report["results"].items()):
+        if r.get("refinement",{}).get("same_mesh"):
+            issues.append("repeated mesh on "+n+". Start one pitch coarser and use --portfolio with --refine.")
         for metric in ("loss_W","drop_V","rise_K"):
             if metric=="rise_K" and not report["assumptions"].get("effective_film_W_m2K"):
                 continue
@@ -403,7 +405,14 @@ def alternative(result):
     return result
 
 
-def _regeneration(result, out, limit):
+def _conditions(result, out, limit):
+    checks = [r["confirmation"] for r in result["records"].values() if "confirmation" in r]
+    if checks:
+        nets = sorted({n for c in checks for n in c["repeated"]})
+        loops = sorted({k for c in checks for k in c["limited_loops"]})
+        out["refinement"] = dict(requested_mm=checks[0]["requested_mm"],repeated_nets=nets,
+                                 limited_loops=loops,
+                                 scope="All sampled ranges retained. Repetition adds no convergence evidence.")
     rows = [(k,r["teardrops"]) for k,r in result["records"].items() if r.get("teardrops")]
     if rows:
         out["teardrops"] = dict(boards=dict(rows[:limit or None]), count=len(rows),
@@ -424,7 +433,7 @@ def decision(result, limit=0):
     base = records[parent]
     out = dict(baseline=parent, prefer=axis, recommended=key,
                frontier_count=len(result["frontier"]))
-    _regeneration(result,out,limit)
+    _conditions(result,out,limit)
 
     def show(row, name, items):
         if items:
@@ -491,7 +500,7 @@ def decision(result, limit=0):
     if other:
         option = out["alternative"] = choice(other["choice"])
         show(option,"avoids",other["avoids"])
-    out["scope"] = ("Fine DC probes. Changes vs input use both grids or saved geometry. "
+    out["scope"] = ("Fine DC probes. Changes vs input use all grids or saved geometry. "
                     "Plate and land screens cannot establish EMI or assembly yield.")
     out["step"] = ("Keep the input and check the remaining trade-offs." if key==parent else
                    "Check other rails, returns, switching, heat, native refill, rules and assembly before accepting.")
@@ -551,10 +560,10 @@ def table(result, limit=0):
         if record["missing"]:
             row["missing"] = record["missing"]
     out = dict(baseline=baseline,recommended=best,prefer=result["prefer"],total=len(records),
-                rows=rows,scope="Fine DC probes and worst drop. Directions use both meshes against the input. "
+                rows=rows,scope="Fine DC probes and worst drop. Directions use all meshes against the input. "
                 "Null land changes mean missing coverage. Plate estimates omit fringing. "
                 "Check native refill, design rules and assembly before accepting.")
-    _regeneration(result,out,limit)
+    _conditions(result,out,limit)
     return out
 
 
@@ -574,7 +583,7 @@ def compact(result, limit=5):
                                    next=more["queue"][0])
     if not limit:
         out["table"] = table(result)
-    _regeneration(result,out,limit)
+    _conditions(result,out,limit)
     for name in dict.fromkeys((result["baseline"], key)):
         flags = result["records"].get(name, {}).get("return_concerns")
         if flags:

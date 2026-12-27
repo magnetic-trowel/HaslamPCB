@@ -67,7 +67,8 @@ its costs and a contrasting option when available. Use `--summary --limit 0`
 on that report for every measured layout or `--actions` for the rationale.
 Check all required operating states before choosing. A return can cover
 the whole path without a connection to the intended reference.
-Check finer grids when the decision is close. Keep unresolved alternatives.
+If the choice is close, run `haslam-review --portfolio portfolio.json --refine --next`
+on the same baseline portfolio. Keep unresolved alternatives.
 Offer one feasible choice, its most important sacrifice, missing evidence
 and access to the other trade-offs. Use only stated requirements. Stop
 when the budget is spent, results repeat or no clear gain remains.

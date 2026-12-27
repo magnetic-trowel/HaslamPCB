@@ -91,6 +91,9 @@ def smoke(root, cli):
     assert card == run("--portfolio", spec, "--next")
     assert card["recommended"] == "trial" and card["primary"]["loss"] == "lower"
     assert card["primary"]["saved_uW"] > 0
+    confirmed = run("--portfolio", spec, "--refine", "--next")
+    assert confirmed["recommended"] == "trial"
+    assert confirmed["refinement"]["requested_mm"] == [.25, .125, .0625]
     assert set(run("--report", measured, "--summary")["rows"]) == {"input", "trial"}
 
     draft = root / "draft.kicad_pcb"

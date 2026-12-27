@@ -21,7 +21,7 @@ from haslam_review.review.actions import next_step
 from haslam_review.review.dc import Snapshot
 from haslam_review.review.stage import stage, _files, _write
 from haslam_review.review.summary import digest, read_json
-from haslam_review.review.trade import compact, preserved, table
+from haslam_review.review.trade import compact, decision, preserved, table
 
 
 BOARD = "board.kicad_pcb"
@@ -71,9 +71,10 @@ def assembly(snapshot, protected):
 
 
 class GeometryChange(ValueError):
-    def __init__(self, changes):
+    def __init__(self, changes, teardrops=None):
         super().__init__("design, placement or protected geometry changed during native refill")
         self.changes = changes
+        self.teardrops = teardrops
 
 
 def native(exe, directory, original, protected, timeout, *, source, intent=None, loads=None):
@@ -89,10 +90,29 @@ def native(exe, directory, original, protected, timeout, *, source, intent=None,
     if rules!={s:v for s,v in _files(path).items() if s!=".kicad_pcb"}:
         raise ValueError("project or custom rules changed during native refill")
     saved = Snapshot(path)
+    teardrops = getattr(saved.saved, "teardrops", None)
     if assembly(saved, protected)!=original:
-        raise GeometryChange(access_guard.protected_changes(source,saved,protected))
+        raise GeometryChange(access_guard.protected_changes(source,saved,protected), teardrops)
     access_guard.require(saved,intent,loads=loads)
+    if teardrops:
+        row["teardrops"] = teardrops
     return dict(row, board_sha256=saved.saved.board_sha256, refilled=True)
+
+
+def regeneration(source, rows):
+    """Expose generator counts separately from DRC, including rejected refills."""
+    before = getattr(source.saved, "teardrops", None)
+    after = {k:r.get("native", r).get("teardrops") for k,r in rows.items()
+             if "native" in r or "teardrops" in r}
+    if not before and not any(after.values()):
+        return None
+
+    def counts(row):
+        return {k:(row or {}).get(k, 0) for k in ("enabled_items", "generated_zones", "generated_with_fill")}
+
+    action = ("Regenerated teardrops can change losses even at equal counts. Compare only the "
+              "natively refilled input and trials together." if after else before["action"])
+    return dict(source=counts(before), after_refill={k:counts(r) for k,r in after.items()}, action=action)
 
 
 def select(report, ids, count):
@@ -118,7 +138,9 @@ def select(report, ids, count):
     return options[:count]
 
 
-def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W", exe=None, timeout=300):
+def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W", exe=None, timeout=300, jobs=1):
+    if type(jobs) is not int or jobs<1:
+        raise ValueError("provide a positive number of native jobs")
     if board.suffix!=".kicad_pcb":
         raise ValueError("provide the original .kicad_pcb file")
     if exe and (not exe.is_absolute() or not exe.is_file()):
@@ -155,35 +177,77 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
     old = assembly(source,protected)
     original = _files(board)
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
-    rows, boards = {}, {}
+    rows = {}
     started = perf_counter()
-    todo = [dict(id=None,kind="parent"), *options]
-    for i,item in enumerate(todo):
+    # UUID seeding and all writes performed by the editor stay serial.
+    # Only run external checks on independent copies concurrently, after
+    # the parent passes. Consume their results in the requested order.
+    def failed(info, exc):
+        info.update(status="failed", reason=str(exc))
+        if isinstance(exc,GeometryChange):
+            if exc.changes:
+                info["protected_changes"] = exc.changes
+            if exc.teardrops or getattr(source.saved, "teardrops", None):
+                info["teardrops"] = exc.teardrops
+
+    def check(key):
+        start = perf_counter()
+        try:
+            data = native(exe,out/key,old,protected,timeout,source=source,intent=intent,loads=loads)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            return perf_counter()-start,exc
+        return perf_counter()-start,data
+
+    def complete(key, checked):
+        info = rows[key]
+        seconds, value = checked
+        info["native_s"] = seconds
+        if isinstance(value,Exception):
+            failed(info,value)
+        else:
+            info.update(native=value, status="checked" if value["eligible"] else "rejected")
+
+    def prepare(i,item):
         key = f"trial-{i:02d}" if i else "input"
         child = out/key
         info = rows[key] = dict(id=item["id"], kind=item["kind"], status="pending")
+        start = perf_counter()
         try:
             if i:
                 receipt = stage(source,report,item["id"],child)
                 save(child/"stage.json",receipt)
             else:
                 _write(child,original)
-            if exe:
-                result = native(exe,child,old,protected,timeout,source=source,intent=intent,loads=loads)
-                info.update(native=result, status="checked" if result["eligible"] else "rejected")
-                if not result["eligible"]:
-                    if not i:
-                        break
-                    continue
-            else:
-                info["status"] = "awaiting refill and checks"
-            boards[key] = key+"/"+BOARD
-        except (ValueError, OSError, subprocess.SubprocessError) as exc:
-            info.update(status="failed", reason=str(exc))
-            if isinstance(exc,GeometryChange) and exc.changes:
-                info["protected_changes"] = exc.changes
-            if not i:
-                break
+        except (ValueError, OSError) as exc:
+            failed(info,exc)
+            return None
+        info["stage_s"] = perf_counter()-start
+        if not exe:
+            info["status"] = "awaiting refill and checks"
+        return key
+
+    parent = prepare(0,dict(id=None,kind="parent"))
+    if parent and exe:
+        complete(parent,check(parent))
+    if parent and (not exe or rows[parent]["status"]=="checked"):
+        if exe and jobs>1 and len(options)>1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=min(jobs,len(options))) as pool:
+                work = {}
+                for i,item in enumerate(options,1):
+                    key = prepare(i,item)
+                    if key:
+                        work[key] = pool.submit(check,key)
+                for key,future in work.items():
+                    complete(key,future.result())
+        else:
+            for i,item in enumerate(options,1):
+                key = prepare(i,item)
+                if key and exe:
+                    complete(key,check(key))
+    eligible = "checked" if exe else "awaiting refill and checks"
+    boards = {key:key+"/"+BOARD for key,row in rows.items() if row["status"]==eligible}
+
     def check_files():
         if original!=_files(board):
             raise ValueError("source board or sidecar changed during review")
@@ -199,6 +263,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
                   pending=["Confirm mechanical fit, access, assembly, return paths and role assignments.",
                            "Inspect native warnings, ignored rules, project exclusions and schematic parity.",
                            "Check switching, thermal and coupling risks separately."])
+    if evidence := regeneration(source, rows):
+        result["teardrops"] = evidence
     if len(boards)>1 and "input" in boards:
         manifest = dict(boards=boards, baseline="input", loads=loads, checks=checks, pitch_mm=pitch,
                         film=report["assumptions"].get("effective_film_W_m2K"), prefer=prefer)
@@ -207,14 +273,16 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
         path = out/("portfolio.json" if exe else "pending.json")
         save(path, manifest)
         if exe:
+            start = perf_counter()
             comparison = portfolio.load(path)
+            result["compare_s"] = perf_counter()-start
             check_files()
             for key,record in comparison["records"].items():
                 if record["board_sha256"] != rows[key]["native"]["board_sha256"]:
                     raise ValueError("revision changed after native checks")
             save(out/"comparison.json",comparison)
             result.update(selected=comparison["recommended"], decision=compact(comparison,limit=3),
-                          table=table(comparison))
+                          next=decision(comparison), table=table(comparison))
     if not exe:
         result["pending"].insert(0,"Refill and run native checks on each copy. Exclude failed boards before comparing.")
     elif not result["selected"]:
@@ -224,7 +292,7 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
     return result
 
 
-def brief(result):
+def brief(result, *, short=False):
     baseline = result["rows"]["input"].get("native")
     def native_counts(row):
         data = row.get("native")
@@ -245,8 +313,10 @@ def brief(result):
         info = row.get("protected_changes")
         return (dict(protected_changes=dict(info,layers=info["layers"][:2],layer_count=len(info["layers"])))
                 if info else {})
-    return dict(selected=result["selected"], decision=result.get("decision"), pending=result["pending"],
-                table=result.get("table"),
+    return dict(selected=result["selected"], pending=result["pending"],
+                decision=result.get("next" if short else "decision"),
+                **({} if short else {"table":result.get("table")}),
+                **({"teardrops":result["teardrops"]} if "teardrops" in result else {}),
                 trials={k:dict(kind=v["kind"], status=v["status"], **({"reason":v["reason"]} if "reason" in v else {}),
                          **protected(v), **native_counts(v)) for k,v in result["rows"].items()})
 
@@ -263,16 +333,18 @@ def main():
     group.add_argument("--count", type=int, default=2,
                        help="up to N proposals, including an option without switch additions when offered")
     p.add_argument("--prefer", default="probe_W")
+    p.add_argument("--next", action="store_true", help="one choice and one trade with native results")
     p.add_argument("--kicad-cli", type=Path, help="absolute path to trusted kicad-cli 10, otherwise stage only")
     p.add_argument("--timeout", type=float, default=300, help="native time per copy in seconds")
+    p.add_argument("--jobs", type=int, default=1, help="concurrent native trial checks after the input passes")
     args = p.parse_args()
     try:
         result = run(args.board,read_json(args.report),read_json(args.loads),
                      read_json(args.checks) if args.checks else {},args.out,ids=args.variant,
-                     count=args.count,prefer=args.prefer,exe=args.kicad_cli,timeout=args.timeout)
+                     count=args.count,prefer=args.prefer,exe=args.kicad_cli,timeout=args.timeout,jobs=args.jobs)
     except (KeyError, TypeError, OSError, ValueError) as exc:
         p.error(str(exc))
-    print(json.dumps(brief(result),allow_nan=False))
+    print(json.dumps(brief(result,short=args.next),allow_nan=False))
     return int(result["selected"] is None or bool(result["decision"].get("unresolved"))
                or any(row["status"]=="failed" for row in result["rows"].values()))
 

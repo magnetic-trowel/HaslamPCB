@@ -70,6 +70,10 @@ Exit 1 calls for inspecting the report before editing. Reuse a saved report
 for alternatives and individual findings. A proposal predicts local effects.
 Refill and remeasure the separate revision before comparing it with its parent.
 Use fresh reports from version 0.5 or newer for protected-geometry comparisons.
+For a close decision, use `haslam-review --portfolio trials/portfolio.json --refine --next`
+to request a third mesh on all baseline portfolio entries. This keeps
+the earlier measurements in the sensitivity ranges and identifies
+repeated meshes and partially refined loops.
 
 ## Optional native trial host
 
@@ -80,15 +84,23 @@ each copy, compare the survivors and produce a short decision. Use only
 trusted local projects and reports. Keep the original board.
 
 ```sh
-python -I tools/review/review_trials.py board.kicad_pcb --report run.json --loads loads.json --checks checks.json --out trials --kicad-cli /absolute/path/to/kicad-cli
+python -I tools/review/review_trials.py board.kicad_pcb --report run.json --loads loads.json --checks checks.json --out trials --kicad-cli /absolute/path/to/kicad-cli --next
 ```
 
 Omit `--kicad-cli` to stage only. Supply `--variant ID` once per selected
 edit to override the default two trials. Use a new output directory.
+With spare RAM and an editor that supports simultaneous jobs, add `--jobs 2`
+to check the two copies in parallel after the parent passes. The default
+is one native process. Staging stays serial. Reports preserve request
+order and include separate staging, native and comparison timings.
 Exit 1 signals a pending, failed or unresolved check. Inspect
 `trials/result.json`, the native DRC reports and `trials/comparison.json`
 when available. The short output includes counts by changed warning type,
-relative to the input. Warnings, ignored rules, configured exclusions, schematic
+relative to the input. Read `haslam-review --report trials/comparison.json --next`
+for the saved choice and a measured alternative, `--summary --limit 0` for
+all trials or `--actions` for details. Compare newly generated teardrops and
+protected fills on the refilled parent and edits. Equal counts can still
+mean different copper. Warnings, ignored rules, configured exclusions, schematic
 parity, access constraints and assembly still need review. Each run uses
 one operating state. Remeasure the saved alternatives under every required
 state before selecting a layout.
