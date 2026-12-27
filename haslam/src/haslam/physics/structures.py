@@ -499,11 +499,12 @@ class _Coupled:
     kind_code = 0
     engine = None
 
-    def _setup(self, al, an, tl, tn, k_l, k_c, k_c2):
+    def _setup(self, al, an, tl, tn, k_l, k_c, k_c2, k_c3=0.0):
         self.tl, self.tn = tl, tn
         self.k_l = float(k_l) if (al is not None and tl is not None and k_l > 0) else 0.0
         self.k_c = float(k_c) if (an is not None and tn is not None and k_c > 0) else 0.0
         self.k_c2 = float(k_c2)
+        self.k_c3 = float(k_c3)
         self.subparts = (_sub_parts(al, tl) if self.k_l else (), _sub_parts(an, tn) if self.k_c else ())
         ps = set()
         for o in (al, an, tl, tn):
@@ -529,16 +530,25 @@ class _Coupled:
 
 class CouplingComp(_Coupled):
     """Noise (mV) one aggressor puts on one victim: |M| di/dt (inductive) + the charge
-    division dV Cm / (Cm + C_victim + t_sw / Z_v) of the aggressor's swing (capacitive)."""
+    division dV Cm / (Cm + C_victim + t_sw / Z_v) of the aggressor's swing (capacitive).
+
+    rx (haslam.physics.victims.Response): what of it the victim's pin responds to, in mV against the pin's budget: the
+    inductive part |M| x rx.ind_mV_per_nH (the switching fundamental and the edge, each through the pin's pole:
+    haslam.excite.harm.pair_u, the evaluator's own), the capacitive spike through the same pole with the capacitors
+    on the victim's net (rx.c_net_pF). None: the raw peaks."""
     kind_code = 0
 
-    def __init__(self, bv, agg_loop, agg_node, vic_loop, vic_node, didt, dv, t_sw, z_v, gnd_plane):
+    def __init__(self, bv, agg_loop, agg_node, vic_loop, vic_node, didt, dv, t_sw, z_v, gnd_plane, rx=None):
         self.bv = bv
         self.al, self.an, self.vl, self.vn = agg_loop, agg_node, vic_loop, vic_node
         self.didt, self.dv, self.tsw, self.zv = didt, dv, t_sw, z_v
         self.gp = gnd_plane
         # nH * A/ns = V -> mV; dV Cm / (Cm + Cv + t_sw / Z_v) with t_sw / Z_v in pF (ns * 1e3 / ohm)
-        self._setup(agg_loop, agg_node, vic_loop, vic_node, didt * 1e3, dv, t_sw * 1e3 / z_v)
+        if rx is None:
+            self._setup(agg_loop, agg_node, vic_loop, vic_node, didt * 1e3, dv, t_sw * 1e3 / z_v)
+        else:
+            self._setup(agg_loop, agg_node, vic_loop, vic_node, rx.ind_mV_per_nH if didt else 0.0, dv * rx.cap_scale,
+                        t_sw * 1e3 / z_v + rx.c_net_pF, 2e-12 * math.pi * rx.f_rx_Hz * z_v if rx.f_rx_Hz else 0.0)
 
 
 # ============================================================================ crystal
@@ -767,7 +777,7 @@ class CouplingEngine:
             if c.k_c:
                 c.pid[1] = len(Cp)
                 Cp.append((node(c.an), node(c.tn), c.kind_code))
-                Ck.append((c.k_c, c.k_c2))
+                Ck.append((c.k_c, c.k_c2, c.k_c3))
         i64 = np.int64
         self.LT_i = np.array(LT_i or [0], i64)
         self.LT_xy = np.array(LT_xy or [(0.0, 0.0)], float).reshape(-1, 2)
@@ -780,7 +790,7 @@ class CouplingEngine:
         self.Lp = np.array(Lp or [(0, 0, 0)], i64).reshape(-1, 3)
         self.Lk = np.array(Lk or [0.0], float)
         self.Cp = np.array(Cp or [(0, 0, 0)], i64).reshape(-1, 3)
-        self.Ck = np.array(Ck or [(0.0, 0.0)], float).reshape(-1, 2)
+        self.Ck = np.array(Ck or [(0.0, 0.0, 0.0)], float).reshape(-1, 3)
         nL = self.L_meta.shape[0]
         nN = self.N_meta.shape[0]
         self.GP = np.zeros((max(1, len(LT_i)), 2))
