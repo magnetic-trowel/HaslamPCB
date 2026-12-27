@@ -861,9 +861,10 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
     elif ind is not None and re.search(r'H\b|H\s|[nu]H|\d[nu]\d', val, re.I):
         add('inductor', 1.5, ev('value', f"value '{val}' reads as {V.si(ind, 'H')}", 1.5))
     res = V.resistance(val)
-    if res is not None and (re.search(r'\d\s*[kKM]\b|\d[kKMR]\d|\dR\b|^R\d|\dm\b|^0$|^0R$', val) or re.search(r'\d\s*(Ω|ohm)', val, re.I)):
+    e_ohm = V.e_ohms(val)[0] is not None          # '330E': E for ohm, as '330R'
+    if res is not None and (e_ohm or re.search(r'\d\s*[kKM]\b|\d[kKMR]\d|\dR\b|^R\d|\dm\b|^0$|^0R$', val) or re.search(r'\d\s*(Ω|ohm)', val, re.I)):
         add('resistor', 1.2, ev('value', f"value '{val}' reads as {V.si(res, 'Ω')}", 1.2))
-        if re.search(r'Ω|ohm|\dR\b', val, re.I) and sc.get('inductor', 0) > 0 and res >= 10:
+        if (e_ohm or re.search(r'Ω|ohm|\dR\b', val, re.I)) and sc.get('inductor', 0) > 0 and res >= 10:
             # inductors are never specified in ohms; beads are (impedance at 100 MHz)
             add('ferrite', 4.0, ev('value', f"impedance value '{val}' on an inductor-like part", 4.0))
             sc['inductor'] -= 1.5

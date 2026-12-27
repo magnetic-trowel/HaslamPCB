@@ -534,7 +534,9 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
         R = V.resistance(part.value)
         if R is None:
             R = 1e3
-            bd.assumptions.append(f"{ref}: value '{part.value}' unread; 1 kOhm assumed")
+            two = V.e_ohms(part.value)[1]
+            bd.assumptions.append(f"{ref}: value '{part.value}' unread" + (f" ({two[0]:g} or {two[1]:g} ohm: the text does not say which)"
+                                                                          if two else "") + "; 1 kOhm assumed")
         a, b = tw
         c.z(ref, a.net, b.net, _rl(max(R, 1e-4), 0.5e-9), tok(a), tok(b), "R")
     elif kind == "fuse" and len(tw) == 2:
@@ -578,6 +580,13 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
         m = re.search(r"(?<![\d.])" + V.NUM + r"\s*(R|ohm|Ω)", part.value or "", re.I)
         if m:
             R100 = float(m.group(1))
+        else:
+            e, two = V.e_ohms(part.value)
+            if e:
+                R100 = e
+            elif two:
+                bd.assumptions.append(f"{ref}: impedance '{part.value}' unread ({two[0]:g} or {two[1]:g} ohm: the text does not say "
+                                      f"which); {R100:g} ohm at 100 MHz assumed")
         Lb = R100 / (2 * 3.14159 * 50e6)
         c.z(ref, a.net, b.net, _par(_rl(0.05, Lb), _rl(R100, 0)), tok(a), tok(b), "FB")
     elif kind == "diode" and len(tw) == 2:
