@@ -9,7 +9,8 @@ code by an LLM, placed and routed by haslam. [How it was designed](tools/researc
 It has not been built yet.*
 
 > **Are you an LLM or coding agent?** Skip this page. To design a board, read
-> [docs/agents/design-a-board.md](docs/agents/design-a-board.md). To change haslam itself, read
+> [docs/agents/design-a-board.md](docs/agents/design-a-board.md). To review or improve a saved layout,
+> use the [offline review skill](plugins/haslam/skills/review-pcb/SKILL.md). To change haslam itself, read
 > [docs/agents/improve-haslam.md](docs/agents/improve-haslam.md).
 
 ## How it works
@@ -23,6 +24,23 @@ It has not been built yet.*
 Haslam never calls an AI model. It is free, open source, and runs on your own computer.
 
 ## Try it
+
+### Review an existing layout without KiCad
+
+Give a coding agent the [review-pcb skill](plugins/haslam/skills/review-pcb/SKILL.md)
+and the [small Python package](tools/review/README.md). After installation try
+
+```sh
+haslam-review board.kicad_pcb --two-pad --summary
+```
+
+The agent supplies the circuit intent and operating currents. Haslam computes
+where current flows, which paths lose power or drop voltage, and what copper
+changes might help. Ask for one next step or compare several alternatives.
+The program can stage a separate board. Refill pours and verify native design
+rules and mechanics in an editor before accepting a change.
+
+### Run the full design pipeline
 
 You need Ubuntu 22.04 or 24.04 on a 64-bit Intel or AMD computer. On anything else, use [Docker](#docker).
 

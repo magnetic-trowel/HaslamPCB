@@ -18,7 +18,7 @@ from haslam.board.geom import track_line
 from haslam.board.transform import place_geom
 from haslam.place.legalize import hole_shape, pad_shape
 from .intent import approach
-from .placement import _extent, _front, project
+from .placement import _extent, _front, _with_corrections, project
 from .probe import _clearance
 from .summary import digest
 
@@ -789,13 +789,13 @@ def propose(snapshot, requested, *, fixed=(), loads=None, drive=(), preserve_net
     elif not names:
         result["reason"]="no eligible movable components"
     if "reason" in result:
-        return result
+        return _with_corrections(result,b)
     scene = _Scene(b,names,set(fixed),protected)
     target = ({n:(x,y,a%360) for n,(x,y,a) in sorted(requested.items())}
               if requested else dict(scene.origin))
     if any(scene.shape(n,p[2])[1] is None for n,p in target.items()):
         result["reason"]="missing component extent and land geometry"
-        return result
+        return _with_corrections(result,b)
     score = _Score(scene,pairs,owners)
     result["baseline"]=score.score(target,True)
     result["drive_closed"]=score.closed
@@ -814,7 +814,7 @@ def propose(snapshot, requested, *, fixed=(), loads=None, drive=(), preserve_net
             repaired = {**scene.origin,**prior["place"]}
             if prior["status"]=="rollback" or scene.check(snapshot,repaired):
                 result["reason"]="no joint placement found, retain the unmodified parent"
-                return result
+                return _with_corrections(result,b)
             seed = repaired
     seen = set()
     proposals = []
@@ -849,4 +849,4 @@ def propose(snapshot, requested, *, fixed=(), loads=None, drive=(), preserve_net
     result["frontier_axes"]=axes
     vectors = {i:tuple(a["estimates"][k] for k in axes) for i,a in enumerate(proposals)}
     result["frontier"]=[proposals[i] for i,_ in _front(vectors)]
-    return result
+    return _with_corrections(result,b)

@@ -15,13 +15,13 @@ from pathlib import Path
 import subprocess
 from time import perf_counter
 
-from haslam_review.review import assist, portfolio
+from haslam_review.review import access_guard, assist, portfolio
 from haslam_review.review.__main__ import _design
 from haslam_review.review.actions import next_step
 from haslam_review.review.dc import Snapshot
 from haslam_review.review.stage import stage, _files, _write
 from haslam_review.review.summary import digest, read_json
-from haslam_review.review.trade import compact, preserved
+from haslam_review.review.trade import compact, preserved, table
 
 
 BOARD = "board.kicad_pcb"
@@ -70,7 +70,13 @@ def assembly(snapshot, protected):
     return digest([_design(snapshot.board), parts, keepouts, preserved(snapshot, protected)])
 
 
-def native(exe, directory, original, protected, timeout):
+class GeometryChange(ValueError):
+    def __init__(self, changes):
+        super().__init__("design, placement or protected geometry changed during native refill")
+        self.changes = changes
+
+
+def native(exe, directory, original, protected, timeout, *, source, intent=None, loads=None):
     """Refill a new copy. Check the settings and protected copper after saving."""
     path = directory/BOARD
     rules = {s:v for s,v in _files(path).items() if s!=".kicad_pcb"}
@@ -84,7 +90,8 @@ def native(exe, directory, original, protected, timeout):
         raise ValueError("project or custom rules changed during native refill")
     saved = Snapshot(path)
     if assembly(saved, protected)!=original:
-        raise ValueError("design, placement or protected geometry changed during native refill")
+        raise GeometryChange(access_guard.protected_changes(source,saved,protected))
+    access_guard.require(saved,intent,loads=loads)
     return dict(row, board_sha256=saved.saved.board_sha256, refilled=True)
 
 
@@ -121,6 +128,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
     if not loads or digest(loads)!=report["loads_sha256"] or digest(checks)!=report["assist"]["policy"]["checks_sha256"]:
         raise ValueError("supply the original loads and checks")
     source = Snapshot(board)
+    intent = access_guard.bound_intent(report)
+    access_guard.require(source,intent,loads=loads)
     if (report["board_sha256"]!=source.saved.board_sha256
             or report["fill_inputs_sha256"]!=digest(source.saved.inputs)):
         raise ValueError("board or rules changed")
@@ -160,7 +169,7 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
             else:
                 _write(child,original)
             if exe:
-                result = native(exe,child,old,protected,timeout)
+                result = native(exe,child,old,protected,timeout,source=source,intent=intent,loads=loads)
                 info.update(native=result, status="checked" if result["eligible"] else "rejected")
                 if not result["eligible"]:
                     if not i:
@@ -171,6 +180,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
             boards[key] = key+"/"+BOARD
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             info.update(status="failed", reason=str(exc))
+            if isinstance(exc,GeometryChange) and exc.changes:
+                info["protected_changes"] = exc.changes
             if not i:
                 break
     def check_files():
@@ -191,6 +202,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
     if len(boards)>1 and "input" in boards:
         manifest = dict(boards=boards, baseline="input", loads=loads, checks=checks, pitch_mm=pitch,
                         film=report["assumptions"].get("effective_film_W_m2K"), prefer=prefer)
+        if intent is not None:
+            manifest["intent"] = intent
         path = out/("portfolio.json" if exe else "pending.json")
         save(path, manifest)
         if exe:
@@ -200,7 +213,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
                 if record["board_sha256"] != rows[key]["native"]["board_sha256"]:
                     raise ValueError("revision changed after native checks")
             save(out/"comparison.json",comparison)
-            result.update(selected=comparison["recommended"], decision=compact(comparison,limit=3))
+            result.update(selected=comparison["recommended"], decision=compact(comparison,limit=3),
+                          table=table(comparison))
     if not exe:
         result["pending"].insert(0,"Refill and run native checks on each copy. Exclude failed boards before comparing.")
     elif not result["selected"]:
@@ -211,11 +225,30 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
 
 
 def brief(result):
+    baseline = result["rows"]["input"].get("native")
+    def native_counts(row):
+        data = row.get("native")
+        if not data:
+            return {}
+        out = dict(opens=data["opens"], errors=data["errors"],
+                   warnings=sum(data["warnings"].values()), ignored=len(data["ignored"]))
+        if baseline:
+            delta = Counter(data["warnings"])
+            delta.subtract(baseline["warnings"])
+            if any(delta.values()):
+                out["warning_delta_by_type"] = {k:v for k,v in sorted(delta.items()) if v}
+            if set(data["ignored"])!=set(baseline["ignored"]):
+                out["ignored_changed"] = True
+        return out
+
+    def protected(row):
+        info = row.get("protected_changes")
+        return (dict(protected_changes=dict(info,layers=info["layers"][:2],layer_count=len(info["layers"])))
+                if info else {})
     return dict(selected=result["selected"], decision=result.get("decision"), pending=result["pending"],
+                table=result.get("table"),
                 trials={k:dict(kind=v["kind"], status=v["status"], **({"reason":v["reason"]} if "reason" in v else {}),
-                         **(dict(opens=v["native"]["opens"], errors=v["native"]["errors"],
-                                 warnings=sum(v["native"]["warnings"].values()), ignored=len(v["native"]["ignored"]))
-                            if "native" in v else {})) for k,v in result["rows"].items()})
+                         **protected(v), **native_counts(v)) for k,v in result["rows"].items()})
 
 
 def main():

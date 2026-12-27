@@ -29,12 +29,47 @@ Supply `--intent intent.json` to check declarations, for example
 }
 ```
 
-Scenario validation does not apply a load. Pass one scenario's loads object
-as a separate `--loads` file. Check each relevant state. Where output power
+Scenario validation does not apply a load. Pass one scenario's exact loads
+object as a separate `--loads` file. Repeat `--intent` for access on every
+realized board. Declared `antenna` and `fingers` regions reserve copper on
+the specified side. Use a board keepout for all-layer exclusions. Check the
+saved refill. For example, with the declarations above, use
+
+```sh
+haslam-review board.kicad_pcb --intent intent.json --actions
+haslam-review board.kicad_pcb --intent intent.json --loads run.loads.json --checks checks.json --refine --assist > run.json
+haslam-review trial/board.kicad_pcb --before board.kicad_pcb --intent intent.json --loads run.loads.json --checks checks.json --refine --actions
+```
+
+Each portfolio applies one load case. Check every relevant state. Where output power
 varies, average energy over the duty cycle before computing efficiency.
 Unknown operating conditions remain unknown.
 
 ## Explore placement
+
+Try a joint request before hand-tuning coordinates. Supply the fixed
+references from the actual enclosure, the load case and any known ordered
+switching loop. A `requested` map confines proposals to those references.
+Omit it to have the program explore current partners or connectivity.
+
+```sh
+haslam-review board.kicad_pcb --settle settle.json --loads loads.json --checks checks.json --actions
+```
+
+```json
+{"fixed":["J1"],"requested":{"U1":[10,9,90],"C1":[8,9,0]},
+ "drive":[["VIN","C1.1","U1.3"],["GND","U1.2","C1.2"]],"limit":3}
+```
+
+The command proposes absolute poses. Check `correction` for omitted parts,
+changed angles and the largest displacement from your request. A rollback
+shows `retained_correction`. Both placement modes require a new access and
+orientation check on the resulting positions. Try each proposal on its own copy.
+Rebuild routing from the new positions. Check pin orientation, collision
+and access, route and check each candidate. A better pre-route estimate
+can still lead to an unroutable board. Preserve the original. If a move
+does not fit, inspect the blocker and try a different grouping. For
+explicit placement paths or a radius search use the following planner.
 
 ```sh
 haslam-review board.kicad_pcb --plan moves.json --actions
@@ -66,6 +101,10 @@ routed electrical quantities after editing. Never translate area into an
 inductance guarantee.
 
 ## Try copper changes
+
+Use [the edit loop](improve.md) for a recommended copper edit and
+automatic alternatives. To inspect individual connection choices,
+the following command offers the lower-level copper search.
 
 ```sh
 haslam-review routed.kicad_pcb --loads loads.json --checks checks.json --tracks --refine --copper --copper-limit 6 > variants.json
@@ -99,7 +138,12 @@ Add `checks` and related axes for loop or victim priorities. Compare only
 within a matched group. A finer requested pitch may yield the same mesh on
 a large pour. The portfolio retries the group from a coarser pitch and keeps
 the fine observations. Sample ranges describe sensitivity, not error bounds.
-Repeated or sign-changing measurements require review.
+Repeated or sign-changing measurements require review. When using a named
+`baseline`, save the full comparison, then use
+`--report comparison.json --summary --limit 0` for a small table or
+`--report comparison.json --actions` for the provisional decision.
+For saved reports regenerate each with version 0.5 or later to match
+protected copper, poses and keepouts. Use the same rules on every copy.
 
 ## Handoff
 

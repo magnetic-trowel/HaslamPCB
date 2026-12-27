@@ -54,7 +54,7 @@ def replay(keys, evaluate, axes, *, pitch=.125, attempts=4):
         trace = {}
         for key, report in reports.items():
             signature = digest([report.get(x) for x in (
-                "solver_version", "loads_sha256", "checks_sha256", "assumptions",
+                "solver_version", "loads_sha256", "checks_sha256", "assumptions", "intent",
                 "design_sha256", "preserved_sha256", "board_sha256", "fill_inputs_sha256", "connectivity")])
             if signatures.setdefault(key, signature) != signature:
                 raise ValueError("changed geometry or operating assumptions during replay")
@@ -104,8 +104,11 @@ def load(path):
 
     spec = read_json(path)
     if not isinstance(spec, dict) or spec.keys() - {
-            "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer"}:
-        raise ValueError("expected boards, axes or baseline, loads, checks, pitch_mm, attempts, film or prefer")
+            "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer", "intent"}:
+        raise ValueError("expected boards, axes or baseline, loads, checks, pitch_mm, attempts, film, prefer or intent")
+    request = spec.get("intent")
+    if "intent" in spec and not isinstance(request,dict):
+        raise ValueError("intent must be an inline JSON object")
     files = spec["boards"]
     if not isinstance(files, dict) or len(files) < 2 or not all(
             isinstance(v, str) and v for v in files.values()):
@@ -125,10 +128,18 @@ def load(path):
         if type(pitch) not in (int,float) or not math.isfinite(pitch) or pitch<=0:
             raise ValueError("provide a positive finite pitch")
         records, identities = {}, {}
+        baseline = spec["baseline"]
+        fixed = protected(checks)
         with quadratures():
-            for key,name in files.items():
-                snapshot=session.snapshot(path.parent/Path(name))
-                records[key]=record(assess(snapshot,loads,checks,pitch,spec.get("film")))
+            for key in dict.fromkeys([baseline,*files]):
+                snapshot=session.snapshot(path.parent/Path(files[key]))
+                report=assess(snapshot,loads,checks,pitch,spec.get("film"),request=request)
+                records[key]=record(report)
+                if key==baseline:
+                    parent, stamp = snapshot,report["preserved_sha256"]
+                elif report["preserved_sha256"]!=stamp:
+                    from .access_guard import protected_changes
+                    records[key]["protected_changes"]=protected_changes(parent,snapshot,fixed)
                 identities[key]=copper_identity(snapshot)
         return verification(rank(records, spec["baseline"], prefer=spec.get("prefer","probe_W")), identities)
     if "prefer" in spec:
@@ -138,6 +149,10 @@ def load(path):
     def measure(key, pitch):
         snapshot = session.snapshot(path.parent / Path(files[key]))
         report = inspect(snapshot, loads, pitch=pitch, refine=True, film=spec.get("film"), fixed=fixed)
+        if request is not None:
+            from .access_guard import conflicts
+            report["intent"] = request
+            report["intent_conflicts"] = conflicts(snapshot,request,loads=loads)
         if checks:
             report["checks"] = analyze(snapshot, checks, pitch, True)
             report["checks_sha256"] = digest(checks)

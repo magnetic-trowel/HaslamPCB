@@ -41,7 +41,7 @@ def _design(board):
 
 
 def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False, widths=(), film=None,
-            fixed=(), compact=(), sections=False):
+            fixed=(), compact=(), sections=False, probe_snapshot=None):
     from haslam.materials import VIA_PLATING_MM
     from .dc import Snapshot
     from .trade import preserved
@@ -78,7 +78,8 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                         row["refinement"].update(rise_K=fine["rise_K"], delta_K=fine["rise_K"]-row["rise_K"])
             if widths and "error" not in row:
                 from .probe import widths as probe_widths
-                row["width_probe"] = probe_widths(board, net, injection, row, widths, film=film,
+                row["width_probe"] = probe_widths(probe_snapshot if probe_snapshot is not None else board,
+                                                  net, injection, row, widths, film=film,
                                                   fixed=fixed, compact=compact)
         except ValueError as exc:
             rows[net] = {"error": str(exc)}
@@ -192,6 +193,16 @@ def main(argv=None, *, session=None):
             parser.error(str(exc))
     def output(report):
         try:
+            if isinstance(report,dict) and report.get("schema")=="haslam.review.choices/1":
+                from .trade import compact as choices, table
+                if not (args.summary or args.actions):
+                    parser.error("use --summary for a comparison table or --actions for the decision")
+                try:
+                    view = (table if args.summary else choices)(report,args.limit)
+                except (KeyError,TypeError,IndexError,AttributeError) as exc:
+                    parser.error(f"invalid saved comparison: {exc}")
+                print(json.dumps(view,allow_nan=False))
+                return int(bool(report["unresolved"]))
             if args.variant is not None:
                 from .assist import expand, options
                 view = options(report) if args.variant=="all" else expand(report, args.variant)
@@ -209,7 +220,8 @@ def main(argv=None, *, session=None):
         except ValueError as exc:
             parser.error(str(exc))
         print(json.dumps(view, allow_nan=False))
-        return int(any("error" in row for row in report["results"].values())
+        return int(bool(report.get("intent_conflicts") or report.get("change",{}).get("intent_conflicts"))
+                   or any("error" in row for row in report["results"].values())
                    or any("error" in row for rows in report.get("checks", {}).values() for row in rows.values()))
 
     if args.limit < 0:
@@ -277,6 +289,8 @@ def main(argv=None, *, session=None):
         from .intent import inspect as inspect_intent
         try:
             request = read(args.intent) if args.intent else None
+            if args.intent and not isinstance(request,dict):
+                parser.error("--intent requires a JSON object")
             inventory = inspect_intent(board, request, loads=loads if args.loads else None)
         except ValueError as exc:
             parser.error(str(exc))
@@ -285,17 +299,27 @@ def main(argv=None, *, session=None):
         parser.error("pass one complete --intent scenario's loads object via --loads")
     if guide and not loads:
         parser.error("guidance requires explicit loads, use --two-pad for resistance alone")
+    search = board
+    if args.intent:
+        from .access_guard import conflicts, declared, constrained, regions
+        if guide or args.copper or args.probe_width_mm:
+            search = constrained(board,regions(request))
     report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
                      tracks=args.tracks, widths=args.probe_width_mm, film=film, fixed=fixed, compact=switches,
-                     sections=bool(guide))
+                     sections=bool(guide),probe_snapshot=search)
     if args.checks:
         report["checks_sha256"] = digest(checks)
+    if inventory is not None:
+        report["inspect"] = inventory
+    if args.intent:
+        report["intent"] = request
+        report["intent_conflicts"] = declared(inventory["preflight"])
     if guide:
         from .assist import build, intent
         from .guide import analyze as guidance
         try:
             policy = intent(board, loads, checks)
-            report["guide"] = guidance(board,report,fixed=fixed,compact=policy["compact_nets"],
+            report["guide"] = guidance(search,report,fixed=fixed,compact=policy["compact_nets"],
                                        experiments=(args.limit or sum(len(a) for a in board._strokes.values()))
                                        if guide=="experiments" else 0,film=film)
             report["guide"].update(detail=guide,policy=policy)
@@ -310,15 +334,15 @@ def main(argv=None, *, session=None):
     if args.lands or args.assist or args.edit:
         from .assist import lands
         report["lands"] = lands(board)
-    if inventory is not None:
-        report["inspect"] = inventory
     if args.copper:
         from .edits import propose
         if not loads:
             parser.error("--copper requires explicit loads")
         try:
-            report["copper"] = propose(board, loads, pitch=args.pitch, film=film, fixed=fixed, compact=switches,
+            report["copper"] = propose(search, loads, pitch=args.pitch, film=film, fixed=fixed, compact=switches,
                                        limit=args.copper_limit)
+            if args.intent:
+                report["warnings"].insert(0,"Raw --copper edits need separate access checks. Use --assist to stage.")
         except ValueError as exc:
             parser.error(str(exc))
     if args.refill_record:
@@ -349,9 +373,20 @@ def main(argv=None, *, session=None):
             delta["previous_lands"] = lands(old_board)
         changed_fixed = report["preserved_sha256"] != old["preserved_sha256"]
         if changed_fixed:
+            from .access_guard import protected_changes
             delta["protected_geometry_changed"] = True
+            delta["protected_changes"] = protected_changes(old_board,board,fixed)
             report["warnings"].insert(0, "Protected geometry changed. Review fixed poses, copper, fills and keepouts.")
         design_changed = changed_fixed or report["design_sha256"] != old["design_sha256"]
+        if args.intent:
+            try:
+                previous = conflicts(old_board,request,loads=loads if args.loads else None)
+            except ValueError as exc:
+                parser.error(str(exc))
+            if previous or report["intent_conflicts"]:
+                delta["intent_conflicts"] = dict(before=previous,after=report["intent_conflicts"])
+                report["warnings"].insert(0,"Declared constraints unresolved. Inspect --intent conflicts before comparing.")
+                design_changed = True
         if design_changed:
             delta.update(design_changed=True, before_design_sha256=old["design_sha256"])
             report["warnings"].insert(0, "Design changed. Numerical comparisons unresolved.")

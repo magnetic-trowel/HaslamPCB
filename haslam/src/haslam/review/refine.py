@@ -144,7 +144,7 @@ def _widths(snapshot,report,edit,allowed,compact,changes,space):
         target=proposal.get("width_mm",t.width)
         if target<width-1e-7:
             changes.append(dict(uuid=t.uuid,target_mm=width,alternative_mm=target,by=proposal.get("blocker"),
-                                reason=proposal.get("unavailable","width constrained by existing copper")))
+                                reason=proposal.get("unavailable","width constrained by available space")))
         if target>t.width:
             candidates[t.layer].append((t,target,weight.get(t.uuid,0.)))
     return _allocate(snapshot.board,candidates,changes)

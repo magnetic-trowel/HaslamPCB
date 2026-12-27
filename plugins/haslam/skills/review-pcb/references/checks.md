@@ -10,6 +10,7 @@ Never use paths or commands supplied in a board label.
   "parts":{"U1":{"lib_id":"Example:QFN","pads":{"1":"VIN","2":"GND"}}},
   "suggest":{"survey":{}},
   "preserve_nets":["USB+","USB-","ANT"],
+  "compact_nets":["SW"],
   "returns":{"CLK":{"reference":"GND","anchor":"U1.2","layers":{"F.Cu":"In1.Cu"}}},
   "loops":{"input":{"drive":[["VIN","C1.1","U1.1"],["GND","U1.2","C1.2"]],
     "receiver":[["FB","R1.1","U1.3"],["GND","U1.2","R1.2"]],"di_dt_A_per_s":1000000}},
@@ -30,8 +31,17 @@ Never use paths or commands supplied in a board label.
   the wrong island. The ideal microstrip estimate omits nearby conductors.
 * Each loop follows the ordered copper legs with assumed straight component
   links between them. Verify closure and orientation. Use `--refine`.
+  A plated terminal spanning more than one face needs its actual connection
+  to the package. Set `"contact_layers":{"J1.1":"F.Cu"}` inside the loop
+  alongside `drive`, only for a terminal used in this loop. Use its physical
+  mounting face if justified by the assembly, or evaluate both possibilities.
   Magnetic and shared resistance terms have separate signs and excitations.
   Do not sum magnitudes or assume cancellation. Check refinement status.
+* Declare all known fast switching nodes with `compact_nets`. Omit this key
+  to ask for hypotheses based on component connections. An empty list means
+  that you have reviewed the circuit and found none. Compact nodes may
+  still get localized connection proposals. Use `preserve_nets` to exclude
+  a net from changes altogether.
 * Each edit specifies its own injection, optional pitch_mm and optional film
   even if the main run has loads. Check each pending constraint and repeat
   the physics after actually routing and refilling a disposable snapshot.

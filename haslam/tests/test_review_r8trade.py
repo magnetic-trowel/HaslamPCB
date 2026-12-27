@@ -7,7 +7,7 @@ import pytest
 from haslam.review.__main__ import inspect, main
 from haslam.review.dc import Snapshot
 from haslam.review.guide import analyze, centered
-from haslam.review.trade import rank,record,measure,exposure
+from haslam.review.trade import rank,record,measure,exposure,table
 from test_review_dc import pad,pcb,track
 
 LOAD={"V":{"A.1":.002,"B.1":-.002}}
@@ -37,6 +37,19 @@ def test_cli_portfolio_navigation(tmp_path,capsys):
     assert c["readout"]["saved_uW"]==pytest.approx(
         (c["primary"]["probe_W"]["before"][-1]-c["primary"]["probe_W"]["after"][-1])*1e6,rel=1.e-5)
     assert c["primary"]["probe_W"]["after"][0]==pytest.approx(c["primary"]["probe_W"]["before"][0]/2)
+    saved=tmp_path/"measured.json"
+    saved.write_text(json.dumps(r))
+    assert main(["--report",str(saved),"--actions"])==0
+    assert json.loads(capsys.readouterr().out)==c
+    assert main(["--report",str(saved),"--summary"])==0
+    comparison=json.loads(capsys.readouterr().out)
+    row=comparison["rows"]["alternative"]
+    assert row["probe_uW"]==c["readout"]["after_uW"]
+    assert row["worst_mV"]==c["readout"]["after_worst_mV"]
+    assert row["loss"]==row["drop"]=="lower" and row["worst_rails"]==["V"]
+    assert row["new_land_warnings"] is None
+    assert main(args+["--actions","--limit","0"])==0
+    assert json.loads(capsys.readouterr().out)["table"]==comparison
 
 
 def test_uncertain_design_and_changed_brief_kept_apart(tmp_path):
@@ -49,11 +62,55 @@ def test_uncertain_design_and_changed_brief_kept_apart(tmp_path):
     blocked=rank(dict(a=d,b=b),"a")
     assert blocked["recommended"] is None and set(blocked["unresolved"])=={"a","b"}
     assert "baseline" in blocked["unresolved"]["b"][0]
+    assert table(blocked)["rows"]["b"]==dict(status="unresolved",issues=blocked["unresolved"]["b"])
+    assert list(table(r,2)["rows"])==["a","b"] and table(r,2)["total"]==4
     # Preserve the lower-loss layout as an option when a risk axis is missing.
     b["missing"].append("drive closure")
     assert set(rank(dict(a=a,b=b),"a")["frontier"])=={"a","b"}
     with pytest.raises(ValueError):
         rank(dict(a=a,b=b),"a",prefer="invented")
+
+
+def test_declared_access_follows_saved_reports_and_both_comparators(tmp_path,capsys):
+    from haslam.review.frontier import compare
+    from haslam.review.portfolio import load
+    from test_review_r8assist import EDGE
+    def build(name,width):
+        return pcb(tmp_path,EDGE+pad("A",0)+pad("B",11)+track(0,11,width),name)
+    a,b=build("input",.2),build("wide",.7)
+    request={"access":[dict(kind="antenna",ref="A",side="F",source="connector drawing",
+                             confidence="declared",ring=[[2,.13],[9,.13],[9,1],[2,1]])]}
+    intent,loads,path=[tmp_path/x for x in ("intent.json","loads.json","portfolio.json")]
+    intent.write_text(json.dumps(request))
+    loads.write_text(json.dumps(LOAD))
+    args=["--refine","--pitch",".5","--intent",str(intent),"--loads",str(loads)]
+    assert main([str(a),*args])==0
+    original=json.loads(capsys.readouterr().out)
+    assert main([str(a),*args,"--probe-width-mm",".7"])==0
+    probe=json.loads(capsys.readouterr().out)
+    assert probe["preserved_sha256"]==original["preserved_sha256"]
+    assert probe["results"]["V"]["width_probe"]["trials"][0]["skipped"]["keepout"]==1
+    assert main([str(b),*args,"--before",str(a)])==1
+    changed=json.loads(capsys.readouterr().out)
+    assert changed["change"]["results"]["V"]["unresolved"]
+    assert "antenna" in changed["change"]["intent_conflicts"]["after"][0]
+    axes=[["results","V","loss_W"]]
+    assert "antenna" in compare({"a":original,"b":changed},axes)["unresolved"]["b"]
+    legacy=dict(original)
+    del legacy["intent"]
+    assert "intent" in compare({"a":original,"b":legacy},axes)["unresolved"]["b"]
+    spec=dict(boards={"a":a.name,"b":b.name},pitch_mm=.5,loads=LOAD,intent=request)
+    path.write_text(json.dumps(dict(spec,baseline="a")))
+    choice=load(path)
+    assert choice["recommended"]=="a" and "antenna" in choice["unresolved"]["b"][0]
+    path.write_text(json.dumps(dict(spec,axes=axes)))
+    assert "antenna" in load(path)["ranking"]["unresolved"]["b"]
+    # A different explicit brief cannot be silently compared even if both pass.
+    request["access"][0]["source"]="revised drawing"
+    intent.write_text(json.dumps(request))
+    assert main([str(a),*args])==0
+    revised=json.loads(capsys.readouterr().out)
+    assert len(compare({"a":original,"b":revised},axes)["groups"])==2
 
 
 def test_opposing_plate_preserves_switch_area_trade(tmp_path):
@@ -69,7 +126,53 @@ def test_opposing_plate_preserves_switch_area_trade(tmp_path):
     r={k:record(measure(s,LOAD,{"compact_nets":["V"]},.25)) for k,s in (("a",a),("b",b))}
     view=rank(r,"a")
     assert view["frontier"]==["a","b"] and view["recommended"]=="b"
+    rows=table(view)["rows"]
+    assert rows["a"]["switch_mm2"]["V"]<rows["b"]["switch_mm2"]["V"]
+    assert rows["a"]["plate_pF"]["V"]<rows["b"]["plate_pF"]["V"]
+    for name,warnings in (("a",["R2"]),("b",["C1","R2"])):
+        r[name].update(land_warnings=warnings,lands_checked=2)
+        r[name]["samples"]["land_warnings"]=[len(warnings)]
+    assert table(rank(r,"a"))["rows"]["b"]["new_land_warnings"]==["C1"]
     assert rank(r,"a",prefer="plate_pF/V")["recommended"]=="a"
+
+
+def test_offer_a_measured_trade_without_changing_frontier(tmp_path):
+    from haslam.review.trade import compact
+    records={}
+    for key,width in (("base",.2),("middle",.4),("low",.6)):
+        row=record(measure(Snapshot(line(tmp_path,key,width)),LOAD,{},.25))
+        row.update(land_warnings=["C1"] if key=="low" else [],lands_checked=1)
+        row["samples"].update({"land_warnings":[len(row["land_warnings"])],
+                               "area_mm2/SW":[10 if key=="low" else 7],"plate_pF/SW":[.2]})
+        records[key]=row
+    result=rank(records,"base")
+    assert result["recommended"]=="low" and set(result["frontier"])=={"low","middle"}
+    before=json.dumps(result)
+    view=compact(result)
+    assert view["alternative"]["choice"]=="middle"
+    assert set(view["alternative"]["avoids"])=={"area_mm2/SW","land/C1"}
+    assert 0<view["alternative"]["readout"]["saved_uW"]<view["readout"]["saved_uW"]
+    assert json.dumps(result)==before
+    # Prefer the distinct choice over a second near-identical one if both
+    # improve loss but one still adds a flag that the other avoids.
+    extra=record(measure(Snapshot(line(tmp_path,"extra",.5)),LOAD,{},.25))
+    extra.update(land_warnings=["C1"],lands_checked=1)
+    extra["samples"].update({"land_warnings":[1],"area_mm2/SW":[7],"plate_pF/SW":[.2]})
+    larger=rank(dict(records,extra=extra),"base")
+    assert "extra" in larger["frontier"] and compact(larger)["alternative"]["choice"]=="middle"
+    records["middle"]["samples"]["plate_pF/SW"]=[.3]
+    assert "alternative" not in compact(rank(records,"base"))
+    # A refill can change plate overlap by less than a display digit. Keep
+    # that measured increase while showing other penalties that disappeared.
+    records["low"]["samples"]["plate_pF/SW"]=[.4]
+    records["middle"]["samples"]["plate_pF/SW"]=[.2+1.e-11]
+    other=compact(rank(records,"base"))["alternative"]
+    assert other["avoids"]==["area_mm2/SW","land/C1"]
+    assert 0<other["remaining_vs_input"]["plate_pF/SW"]["delta"]<2.e-11
+    records["middle"]["samples"]["plate_pF/SW"]=[.5]
+    assert "alternative" not in compact(rank(records,"base"))
+    del records["middle"]["samples"]["plate_pF/SW"]
+    assert "alternative" not in compact(rank(records,"base"))
 
 
 def test_follow_up_checks_are_distinct_and_never_rerank(tmp_path):
@@ -149,6 +252,14 @@ def test_protected_measurements_include_real_copper_and_locks(tmp_path):
     records={key:record(measure(s,LOAD,fixed,.25)) for key,s in (("a",a),("b",b))}
     ranking=rank(records,"a")
     assert ranking["recommended"]=="a" and "b" in ranking["unresolved"]
+    from haslam.review.portfolio import load
+    path=tmp_path/"protected.json"
+    path.write_text(json.dumps(dict(boards=dict(b="b.kicad_pcb",a="a.kicad_pcb"),baseline="a",
+                                    pitch_mm=.25,loads=LOAD,checks=fixed)))
+    result=load(path)
+    assert result["recommended"]=="a"
+    change=table(result)["rows"]["b"]["protected_changes"]["layers"][0]
+    assert (change["net"],change["layer"],change["changes"])==("V","F.Cu",["solid"])
     report=inspect(a,LOAD,pitch=.25,sections=True)
     report["checks_sha256"]=digest(fixed)
     with pytest.raises(ValueError,match="same check"):

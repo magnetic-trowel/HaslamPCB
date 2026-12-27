@@ -35,6 +35,48 @@ def test_joint_positions_share_correction(tmp_path):
     assert first==json.loads(json.dumps(first,allow_nan=False))
     assert s.board.footprints[0].x==-5
     assert request=={"A":[0,0,0],"B":[.5,0,180]}
+    brief=first["correction"]
+    assert brief["rms_mm"]==pytest.approx(.35,abs=1e-5)
+    assert brief["max_mm"]==pytest.approx(.35,abs=1e-5)
+    assert brief["angle_changes"]==brief["omitted"]==0
+    assert "correction" not in result["frontier_axes"]
+    assert set(result["corrections"][first["id"]])=={"A","B"}
+
+
+def test_corrections_on_rollback_distinguish_noop_and_unmeasurable(tmp_path):
+    from haslam.review.placement import project
+    s=make(tmp_path)
+    req={"A":[7,0,270],"B":[5,0,360],"unknown":[0,1,90]}
+    for planner in (propose,project):
+        r=planner(s,req,fixed=["A"])
+        assert not r["alternatives"]
+        brief=r["baseline"]["retained_correction"]
+        assert brief==dict(requested=3,unknown=1,rms_mm=round(12/math.sqrt(2),6),
+                           max_ref="A",max_mm=12,angle_changes=1,omitted=1)
+        assert r["corrections"]["retained"]=={
+            "A":dict(dx_mm=-12,dy_mm=0,angle_deg=90,omitted=True),
+            "unknown":dict(unknown=True)}
+        assert planner(s,{"unknown":[0,1,0]})["baseline"]["retained_correction"]["max_mm"] is None
+        assert "corrections" not in planner(s,{})
+
+
+def test_actions_show_size_and_keep_per_part_detail_in_saved_report(tmp_path,capsys):
+    from haslam.review.__main__ import main
+    path=pcb(tmp_path,FRAME+pad("A",-5)+pad("B",5)+track(-5,5))
+    request=tmp_path/"requested.json"
+    request.write_text(json.dumps({"requested":{"A":[5,0,0]}}))
+    for flag in ("--settle","--plan"):
+        assert main([str(path),flag,str(request)])==0
+        full=json.loads(capsys.readouterr().out)
+        saved=tmp_path/"result.json"
+        saved.write_text(json.dumps(full))
+        assert main(["--report",str(saved),"--actions","--limit","1"])==0
+        small=json.loads(capsys.readouterr().out)["placement"]
+        assert "corrections" not in small
+        trial,=small["alternatives"]
+        assert trial["correction"]["max_ref"]=="A"
+        assert trial["correction"]["max_mm"]>=1
+        assert set(full["placement"]["corrections"][trial["id"]])=={"A"}
 
 
 def test_row_reflows_instead_of_rejecting_middle_part(tmp_path):

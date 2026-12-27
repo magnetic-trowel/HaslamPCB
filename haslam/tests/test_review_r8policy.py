@@ -47,12 +47,22 @@ def test_declared_state_requires_exact_explicit_loads(tmp_path, capsys):
     case.write_text(json.dumps({"G": loads["G"], "V": {"B.1": -1., "A.1": 1.}}))
     regular = command(capsys, args + ["--assist", "--refine"])
     run = command(capsys, args + ["--assist", "--refine", "--intent", str(intent)])
-    assert regular["assist"] == run["assist"]
+    # The physical edits are the same. An ID cannot be taken to a different
+    # brief, even one with an identical current vector on the same copper.
+    def geometry(assist):
+        return dict(assist,variants=[{k:v for k,v in r.items() if k!="id"} for r in assist["variants"]])
+    assert geometry(regular["assist"]) == geometry(run["assist"])
+    assert {v["id"] for v in regular["assist"]["variants"]}.isdisjoint(
+        v["id"] for v in run["assist"]["variants"])
     assert "matching_scenarios" not in next_step(regular)
     saved = tmp_path / "run.json"
     saved.write_text(json.dumps(run))
     card = command(capsys, ["--report", str(saved), "--next"])
     assert card["loads_sha256"] == run["loads_sha256"] and card["scenario_count"] == 3
+    assert card["sample"]=="coarse" and card["pitch_mm"]==.3
+    assert card["fine"]["pitch_mm"]==.15
+    assert card["fine"]["probe_uW"]==pytest.approx(
+        sum(r["refinement"]["loss_W"] for r in run["results"].values())*1.e6,rel=1.e-5)
     assert card["matching_scenarios"] == ["bench", "run"] and card["inferred_scenarios"] == ["bench"]
     assert card["matching_scenarios"] == compact(run)["inspect"]["matching_scenarios"]
     assert card["matching_scenarios"] == present(run)["inspect"]["matching_scenarios"]

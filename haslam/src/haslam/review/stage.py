@@ -20,7 +20,7 @@ from haslam.board import sexpr
 from haslam.board.model import Track, Via
 from haslam.route import critical_write as W
 from haslam.route.arcs import track_coords
-from . import __version__, assist
+from . import __version__, access_guard, assist
 from .__main__ import _design
 from .dc import Snapshot
 from .distribute import _ZONE_GAP, _ZONE_WEB
@@ -231,6 +231,13 @@ def protected_zone_conflicts(snapshot, edit, protected):
                     changed.add(z.net)
                     break
 
+    _visit_edit(snapshot, edit, planes, near)
+    return sorted(changed)
+
+
+def _visit_edit(snapshot, edit, layers, near):
+    """Inspect the actual rounded edits on each affected face, including drill lands."""
+    b = snapshot.board
     widths = _widths(b,edit,set(b.nets))
     for t in b.tracks:
         if t.uuid in widths:
@@ -239,11 +246,29 @@ def protected_zone_conflicts(snapshot, edit, protected):
     for t in geometry.get("tracks", ()):
         near(t["net"],t["layer"],sh.LineString([_point(t["start"]),_point(t["end"])]),_mm(t["width"])/2)
     for v in geometry.get("vias", ()):
-        for layer in planes:
+        for layer in layers:
             near(v["net"],layer,sh.Point(_point(v["at"])),_mm(v["size"])/2,drill=_mm(v["drill"]))
     for p in geometry.get("pours", ()):
         near(p["net"],p["layer"],sh.Polygon(_polygon(p["ring"])),pour=True)
-    return sorted(changed)
+
+
+def access_conflicts(snapshot, edit, regions):
+    """Reject new copper in an external access area before writing a copy.
+
+    Use the whole proposed pour as its possible extent. An editor does not
+    know to clip around a region that only appears in the intent manifest.
+    Existing, indirectly changed fills still need a native recheck.
+    """
+    blocked = set()
+
+    def near(net, layer, geom, radius=0., *, drill=0., pour=False):
+        for name, area in regions.get(layer, ()):
+            if (geom.intersection(area).area > 0 if pour else geom.distance(area) < radius):
+                blocked.add(f"{name} {layer} {net}")
+
+    if regions:
+        _visit_edit(snapshot, edit, regions, near)
+    return sorted(blocked)
 
 
 def _screen(live, widths, items, protected):
@@ -395,6 +420,8 @@ def stage(snapshot, report, key, destination):
             handoff["design_sha256"] != _design(live.board) or handoff["solver_version"] != __version__):
         raise ValueError("variant does not match current board, rules or solver")
     editable, compact, protected = _policy(live, handoff, report)
+    intent = access_guard.bound_intent(report)
+    access_guard.require(live, intent)
     request = handoff["trial"]["edit"]
     if not isinstance(request, dict) or request.keys() - {"tracks", "width", "geometry"}:
         raise ValueError("only width and additive geometry edits are supported")
@@ -412,6 +439,9 @@ def stage(snapshot, report, key, destination):
         raise ValueError("empty geometry edit")
     if protected_zone_conflicts(live,request,protected):
         raise ValueError("edit may change a protected fill during native refill")
+    blocked = access_conflicts(live, request, access_guard.regions(intent))
+    if blocked:
+        raise ValueError("board intent conflict: " + blocked[0])
     _screen(live,widths,items,protected)
     edits.append((end, end, "".join(additions)))
     output, prev = [], 0
@@ -425,9 +455,13 @@ def stage(snapshot, report, key, destination):
     files.pop(".kicad_pcb")
     files[".kicad_pcb"] = data
     hashes = _write(destination,files)
-    return dict(schema="haslam.review.staged/1", variant=key, board="board.kicad_pcb",
+    receipt = dict(schema="haslam.review.staged/1", variant=key, board="board.kicad_pcb",
                 board_sha256=hashes["board.kicad_pcb"], parent_sha256=handoff["board_sha256"],
                 parent_fill_inputs_sha256=handoff["fill_inputs_sha256"], loads_sha256=handoff["loads_sha256"],
                 files=hashes, counts=dict(counts), refilled=False, protected_nets=sorted(protected),
                 pending=["Refill all zones and compare protected fills with the original in the native editor.",
                          "Check connectivity, native DRC, masks, assembly and actual electrical performance."])
+    if intent is not None:
+        receipt["intent_sha256"] = handoff["intent_sha256"]
+        receipt["pending"].append("Recheck the refilled board with the original --intent, including access areas.")
+    return receipt

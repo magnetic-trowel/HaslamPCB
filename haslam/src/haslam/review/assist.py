@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Offer bounded editor requests. Keep geometry out of the model context."""
+from . import access_guard
 from .summary import digest
 
 
@@ -116,9 +117,12 @@ def intent(snapshot, loads, checks):
 
 
 def _binding(report):
-    return {k:report.get(k) for k in (
+    binding = {k:report.get(k) for k in (
         "board_sha256", "design_sha256", "fill_inputs_sha256", "loads_sha256",
         "checks_sha256", "solver_version")}
+    if access_guard.bound_intent(report) is not None:
+        binding["intent_sha256"] = report["inspect"]["intent_sha256"]
+    return binding
 
 
 def _identity(report, policy, item):
@@ -144,11 +148,29 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
                         "Confirm roles, permitted geometry, impedance and access.",
                         "Edit a separate copy, refill, check connectivity, protected geometry, masks and native DRC.",
                         "Compare actual copper, drop, loop, pickup, thermal relief and assembly with the parent."])
+    request_intent = access_guard.bound_intent(report)
+    if request_intent is not None:
+        issues = access_guard.declared(report["inspect"]["preflight"])
+        if issues:
+            response["warnings"].append("Resolve board intent conflict: " + issues[0])
+            response["skipped"]["all"] = issues[0]
+            return response
+    regions = access_guard.regions(request_intent)
+    snapshot = access_guard.constrained(snapshot, regions)
     seen = set()
 
     def add(kind, request, **details):
         if not request or digest(request) in seen:
             return
+        if regions:
+            from .stage import access_conflicts
+            blocked = access_conflicts(snapshot, request, regions)
+            if blocked:
+                reason = "board intent conflict: " + ", ".join(blocked)
+                response["skipped"][kind] = reason
+                if reason not in response["warnings"]:
+                    response["warnings"].append(reason)
+                return
         if locked or options["fixed"]:
             from .stage import protected_zone_conflicts
             affected = protected_zone_conflicts(snapshot, request, options["fixed"])
@@ -166,9 +188,10 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
         add("projected", result["alternative"], changes=len(result["changes"]))
     if automatic:
         distribution = propose(snapshot, loads, pitch=pitch, limit=None, _results=report["results"], **options)
-        for k in ("warnings", "skipped", "errors"):
-            if k in distribution:
-                response[k] = distribution[k]
+        response["warnings"].extend(distribution.get("warnings", ()))
+        response["skipped"].update(distribution.get("skipped", {}))
+        if "errors" in distribution:
+            response["errors"] = distribution["errors"]
         from .guarded import propose as shield
         shielded = shield(snapshot, loads, pitch=pitch, trials=distribution["trials"],
                           loops=loops, sensitive=policy["preserve_nets"], **options)

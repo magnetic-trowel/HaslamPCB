@@ -44,6 +44,19 @@ def _dominates(a, b):
             and any(x[1] < y[0] for x,y in zip(a,b)))
 
 
+def intent_issues(report):
+    """Legacy preflight data alone cannot demonstrate a post-edit recheck."""
+    stamp = report.get("inspect",{}).get("intent_sha256")
+    if "intent" in report:
+        if (not isinstance(report["intent"],dict) or not isinstance(report.get("intent_conflicts"),list)
+                or stamp is not None and stamp!=digest(report["intent"])):
+            return ["rerun review with the original intent"]
+        return report["intent_conflicts"]
+    if stamp is not None and stamp!=digest({}):
+        return ["rerun review with the original intent"]
+    return []
+
+
 def compare(reports, axes):
     allowed = {"results": {"drop_V", "loss_W", "rise_K"},
                "returns": {"uncovered_mm"},
@@ -61,6 +74,10 @@ def compare(reports, axes):
         if not isinstance(r, dict) or r.get("schema") != "haslam.review.dc/1":
             raise ValueError("use full review reports")
         c = r["connectivity"]
+        conflicts = intent_issues(r)
+        if conflicts:
+            unresolved[name] = "unresolved intent: "+str(conflicts[0])
+            continue
         terminals = {k: sorted(p for group in groups_ for p in group)
                      for k, groups_ in c["terminal_groups"].items()}
         if not r.get("design_sha256"):
@@ -89,6 +106,8 @@ def compare(reports, axes):
             continue
         signature = digest([r["solver_version"], r["loads_sha256"], r.get("checks_sha256"),
                             r["assumptions"], terminals, r.get("design_sha256"), r["preserved_sha256"], pitches])
+        if "intent" in r:
+            signature = digest([signature,r["intent"]])
         groups.setdefault(signature, {})[name] = dict(board_sha256=r["board_sha256"], ranges=ranges,
                                                      design_sha256=r.get("design_sha256"),
                                                      preserved_sha256=r["preserved_sha256"],

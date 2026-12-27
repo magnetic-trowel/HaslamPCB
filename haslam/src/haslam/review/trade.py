@@ -4,15 +4,14 @@
 from collections import defaultdict
 import math
 
-import shapely as sh
-
-from .frontier import _dominates
+from .frontier import _dominates, intent_issues
 from .returns import concerns
 from .summary import digest, uncertain_refinement
 
 
 def exposure(snapshot, compact):
     """Adjacent faces only. Keep area and estimated capacitance separate."""
+    import shapely as sh
     if not compact:
         return {}
     stack = snapshot.board.stackup
@@ -97,7 +96,9 @@ def record(report):
     pitch = {n:r.get("pitch_mm") for n,r in report["results"].items()}
     signature = digest([report.get(k) for k in ("design_sha256","solver_version","assumptions",
                         "loads_sha256","checks_sha256","preserved_sha256")]+[pins,pitch])
-    issues = []
+    if "intent" in report:
+        signature = digest([signature,report["intent"]])
+    issues = list(intent_issues(report))
     if not report.get("design_sha256") or not report.get("results"):
         issues.append("missing design or loads")
     for name in ("split_nets","possible_shorts","refill_required"):
@@ -163,12 +164,16 @@ def record(report):
     return result
 
 
-def measure(snapshot, loads, checks, pitch, film=None):
+def measure(snapshot, loads, checks, pitch, film=None, *, request=None):
     from .__main__ import inspect
     from .assist import intent, lands
     from .checks import analyze
     policy = intent(snapshot,loads,checks)
     report = inspect(snapshot,loads,pitch=pitch,refine=True,film=film,fixed=policy["preserve_nets"])
+    if request is not None:
+        from .access_guard import conflicts
+        report["intent"] = request
+        report["intent_conflicts"] = conflicts(snapshot,request,loads=loads)
     if checks:
         report["checks"] = analyze(snapshot, checks, pitch, True)
     report["checks_sha256"] = digest(checks)
@@ -219,7 +224,9 @@ def rank(records, baseline, *, prefer="probe_W"):
     blocked = {k:r["issues"] for k,r in records.items() if r["issues"]}
     for name,r in records.items():
         if r["signature"]!=base["signature"]:
-            blocked[name] = ["design, protected geometry, operating case, pins or mesh settings changed"]
+            reason = ("protected geometry changed" if r.get("protected_changes") else
+                      "design, protected geometry, operating case, pins or mesh settings changed")
+            blocked[name] = [reason,*blocked.get(name,())]
     if baseline in blocked:
         for name in records:
             blocked.setdefault(name, ["unchanged baseline unresolved"])
@@ -270,6 +277,7 @@ def rank(records, baseline, *, prefer="probe_W"):
 
 def copper_identity(snapshot):
     """Suppress repeated copper in the follow-up queue, without merging observations."""
+    import shapely as sh
     layers = defaultdict(list)
     for layer, items in snapshot._shapes.items():
         for net, geom, _ in items:
@@ -333,6 +341,120 @@ def readout(result):
                 after_worst_mV=value(row["max_drop_V"][-1]*1e3))
 
 
+def alternative(result):
+    """Explain one measured trade without changing the recommendation or frontier.
+
+    Offer an intermediate option when it improves the chosen axis and
+    removes a subset of the observed land or switch penalties without
+    introducing another. Show residual increases at full precision.
+    """
+    parent, best = result["baseline"], result["recommended"]
+    if best is None or parent==best:
+        return None
+    data = result["records"]
+    base, chosen = data[parent],data[best]
+    physical = [k for k in base["samples"] if k.startswith(("area_mm2/","plate_pF/"))]
+    def penalties(row):
+        if not (base["samples"].keys()<=row["samples"].keys() and
+                set(row["missing"])<=set(base["missing"])):
+            return None
+        values = [k for k in physical if interval(row,k)[1]>interval(base,k)[0]]
+        if "land_warnings" in base["samples"]:
+            values.extend("land/"+k for k in set(row["land_warnings"])-set(base["land_warnings"]))
+        return sorted(values)
+    costs = penalties(chosen)
+    if not costs:
+        return None
+    axis = result["prefer"]
+    old = interval(base,axis)
+    options = {}
+    for k in result["frontier"]:
+        if k in (parent,best):
+            continue
+        row = data[k]
+        remaining = penalties(row)
+        if remaining is None or not set(remaining)<set(costs):
+            continue
+        if any(interval(row,m)[1]>interval(chosen,m)[1] for m in remaining if m in physical):
+            continue
+        if direction(interval(row,axis),old)=="lower":
+            options[k] = remaining
+    if not options:
+        return None
+    # Give the caller a real contrast. Suppress a partial relief here when
+    # another option removes every one of the same warnings and more. Sets
+    # with different risks remain incomparable. The full menu stays intact.
+    distinct = [k for k,v in options.items() if not any(set(w)<set(v) for w in options.values())]
+    key = min(distinct,key=lambda k:(interval(data[k],axis)[1],data[k]["samples"][axis][-1],k))
+    result = dict(choice=key,avoids=sorted(set(costs)-set(options[key])),
+                  readout=readout(dict(result,recommended=key)),
+                  scope="Improves the preferred axis vs input. Only observed switch area, plate estimates "
+                        "and new land warnings checked here. Inspect all other trade-offs.")
+    if options[key]:
+        result["remaining_vs_input"] = {
+            m:dict(delta=data[key]["samples"][m][-1]-base["samples"][m][-1]) if m in physical
+            else "new warning" for m in options[key]}
+    return result
+
+
+def table(result, limit=0):
+    """One row per measured choice, including blocked and dominated alternatives.
+
+    Display the fine values for cost and the two-grid direction for confidence.
+    No extra solves or changes to the ranking. Unknowns never become zeros.
+    """
+    baseline, best = result["baseline"], result["recommended"]
+    records = result["records"]
+    base = records[baseline]
+    front = set(result["frontier"])
+    order = dict.fromkeys([baseline, *([best] if best is not None else []), *sorted(front), *sorted(records)])
+    rows = {}
+    def rounded(x):
+        return float(f"{x:.6g}")
+    for name in list(order)[:limit or None]:
+        if name in result["unresolved"]:
+            rows[name] = dict(status="unresolved", issues=result["unresolved"][name])
+            info = records[name].get("protected_changes")
+            if info:
+                rows[name]["protected_changes"] = dict(info,layers=info["layers"][:limit or None],
+                                                       layer_count=len(info["layers"]))
+            continue
+        record = records[name]
+        values = record["samples"]
+        row = rows[name] = dict(status="frontier" if name in front else "dominated",
+                                probe_uW=rounded(values["probe_W"][-1]*1e6),
+                                worst_mV=rounded(values["max_drop_V"][-1]*1e3))
+        if name!=baseline:
+            for key,label in (("probe_W","loss"),("max_drop_V","drop")):
+                row[label] = direction(interval(record,key),interval(base,key))
+        row["worst_rails"] = sorted(m[7:] for m,x in values.items()
+                                    if m.startswith("drop_V/") and x[-1]==values["max_drop_V"][-1])
+        for prefix,label in (("area_mm2/","switch_mm2"),("plate_pF/","plate_pF")):
+            by_net = {k[len(prefix):]:rounded(v[-1]) for k,v in values.items() if k.startswith(prefix)}
+            if by_net:
+                row[label] = by_net
+        if "land_warnings" in values and "land_warnings" in base["samples"]:
+            warnings = set(record["land_warnings"])
+            row["new_land_warnings"] = sorted(warnings-set(base["land_warnings"]))
+            if name==baseline or warnings:
+                row["land_warnings"] = sorted(warnings)
+        else:
+            row["new_land_warnings"] = None
+        if record.get("return_concerns"):
+            row["check_returns"] = sorted(record["return_concerns"])
+        if record.get("conditional_nets"):
+            row["conditional_nets"] = record["conditional_nets"]
+        polarity = _changed_signs(base,record)
+        if polarity:
+            row["sign_changes"] = polarity
+        if record["missing"]:
+            row["missing"] = record["missing"]
+    return dict(baseline=baseline,recommended=best,prefer=result["prefer"],total=len(records),
+                rows=rows,scope="Fine DC probes and worst drop. Directions use both meshes against the input. "
+                "Null land changes mean missing coverage. Plate estimates omit fringing. "
+                "Check native refill, design rules and assembly before accepting.")
+
+
 def compact(result, limit=5):
     key = result["recommended"]
     changes = result.get("compared_to_parent",{})
@@ -347,12 +469,24 @@ def compact(result, limit=5):
         more = result["verification"]
         out["verification"] = dict(scope=more["scope"], extra_count=len(more["queue"]),
                                    next=more["queue"][0])
+    if not limit:
+        out["table"] = table(result)
     for name in dict.fromkeys((result["baseline"], key)):
         flags = result["records"].get(name, {}).get("return_concerns")
         if flags:
             out.setdefault("return_concerns", {})[name] = dict(list(flags.items())[:limit or None])
     if key is not None:
         out["readout"] = readout(result)
+        option = alternative(result)
+        if option:
+            if limit and len(option["avoids"])>limit:
+                option["avoids_count"] = len(option["avoids"])
+                option["avoids"] = option["avoids"][:limit]
+            remaining = option.get("remaining_vs_input",{})
+            if limit and len(remaining)>limit:
+                option["remaining_count"] = len(remaining)
+                option["remaining_vs_input"] = dict(list(remaining.items())[:limit])
+            out["alternative"] = option
         out["conditional_nets"] = result["records"][key]["conditional_nets"]
         out["land_warnings"] = result["records"][key]["land_warnings"]
         out["lands_checked"] = result["records"][key]["lands_checked"]

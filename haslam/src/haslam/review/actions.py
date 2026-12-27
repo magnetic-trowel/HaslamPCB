@@ -54,6 +54,11 @@ def compact(report, limit=5):
                trials=take(trials), trial_count=len(trials), fill_status=summary["fill_status"],
                coverage="Screen only. Confirm intent, reroute, refill and verify. Retrieve omitted evidence by ID.")
     out["next_experiment"] = summary["next_experiment"]
+    changes = report.get("change",{}).get("protected_changes")
+    if changes:
+        out["protected_changes"] = dict(changes,layers=take(changes["layers"]),layer_count=len(changes["layers"]))
+    if report.get("intent_conflicts"):
+        out["intent_conflicts"] = take(report["intent_conflicts"])
     if "lands" in report:
         from .assist import land_summary
         out["lands"]=land_summary(report["lands"], limit)
@@ -169,8 +174,16 @@ def next_step(report):
     if not info["rails"]:
         return out
     rail=max(info["rails"],key=lambda r:r["uW"])
-    out.update(largest_rail=rail,rail_count=len(info["rails"]),
-               total_uW=float(f"{sum(r['loss_W'] for r in report['results'].values())*1e6:.6g}"))
+    import math
+    samples = list(report["results"].values())
+    def total(rows):
+        return float(f"{math.fsum(r['loss_W'] for r in rows)*1e6:.6g}")
+    fine = [sample.get("refinement",{}) for sample in samples]
+    out.update(largest_rail=rail,rail_count=len(info["rails"]),total_uW=total(samples),
+               sample="coarse" if any(fine) else "single",pitch_mm=samples[0]["pitch_mm"])
+    if all("loss_W" in r and "drop_V" in r for r in fine):
+        out["fine"] = dict(pitch_mm=fine[0]["pitch_mm"],probe_uW=total(fine),
+                           worst_mV=float(f"{max(r['drop_V'] for r in fine)*1e3:.6g}"))
     paths=info.get("traces",[])
     if paths:
         out["largest_exclusive_stroke"]=max(paths,key=lambda r:r["exclusive_uW"])

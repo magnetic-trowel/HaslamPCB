@@ -149,6 +149,8 @@ class TrialHost(unittest.TestCase):
                 report["violations"].append(dict(type="clearance", severity="error"))
             if folder.name == "trial-02":
                 report["unconnected_items"].append(dict(type="unconnected_items"))
+            if folder.name == "trial-03":
+                report["violations"] = [dict(type="copper_sliver",severity="warning")]
 
         result = self.execute(effect, "paired", "balanced", "joint")
         self.assertEqual(result["selected"], "trial-03")
@@ -157,6 +159,9 @@ class TrialHost(unittest.TestCase):
         self.assertEqual(result["rows"]["trial-03"]["id"], self.ids["joint"])
         self.assertEqual(host.brief(result)["trials"]["trial-02"]["opens"], 1)
         self.assertEqual(host.brief(result)["trials"]["trial-03"]["warnings"], 1)
+        self.assertEqual(host.brief(result)["trials"]["trial-03"]["warning_delta_by_type"],
+                         {"copper_sliver":1,"silk_overlap":-1})
+        self.assertNotIn("warning_delta_by_type",host.brief(result)["trials"]["trial-01"])
         self.assertEqual(host.brief(result)["trials"]["input"]["ignored"], 1)
         comparison = host.read_json(self.out / "comparison.json")
         self.assertEqual(set(comparison["records"]), {"input", "trial-03"})
@@ -184,6 +189,33 @@ class TrialHost(unittest.TestCase):
                     self.assertIn("trial-01", brief["decision"]["unresolved"])
                 else:
                     self.assertEqual(brief["selected"], "trial-01")
+
+    def test_host_carries_access_constraints_and_rechecks_native_copper(self):
+        request={"access":[dict(kind="antenna",ref="J1",side="F",confidence="declared",
+                                 ring=[[2,2],[8,2],[8,3],[2,3]],source="module datasheet")]}
+        path=self.folder/"intent.json"
+        path.write_text(json.dumps(request))
+        edit=self.folder/"request.json"
+        edit.write_text(json.dumps({"width":{"V":.4}}))
+        with redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(review(self.args[:5]+["--refine","--pitch",".3","--intent",str(path),
+                                                  "--edit",str(edit)]),0)
+        self.report=json.loads(buf.getvalue())
+        self.ids={r["kind"]:r["id"] for r in host.assist.options(self.report)["trials"]}
+        result=host.run(self.board,self.report,LOADS,CHECKS,self.out/"pending",count=1)
+        self.assertIsNone(result["selected"])
+        self.assertEqual(host.read_json(self.out/"pending"/"pending.json")["intent"],request)
+        def change(folder,report):
+            if folder.name!="input":
+                path=folder/host.BOARD
+                # Simulate a clean native process putting metal inside a region
+                # that only exists in the separate constraints.
+                path.write_text(path.read_text().rstrip()[:-1]+
+                      '(segment (start 3 2.1) (end 7 2.1) (width 0.2) (layer "F.Cu") (net "V")))')
+        result=self.execute(change,"projected",out=self.out/"native")
+        self.assertIsNone(result["selected"])
+        self.assertEqual(result["rows"]["trial-01"]["status"],"failed")
+        self.assertIn("antenna",result["rows"]["trial-01"]["reason"])
 
     def test_missing_report_or_timeout_stops_at_parent(self):
         for i, error in enumerate([None, subprocess.TimeoutExpired("kicad-cli", 1),
@@ -246,6 +278,10 @@ class TrialHost(unittest.TestCase):
                 self.assertEqual(result["rows"]["trial-01"]["status"], "failed")
                 self.assertIsNone(result["selected"])
                 self.assertNotIn("trial-01", result["boards"])
+                if old=="(width 0.3)":
+                    change=host.brief(result)["trials"]["trial-01"]["protected_changes"]
+                    self.assertEqual(change["layers"][0]["net"],"G")
+                    self.assertIn("solid",change["layers"][0]["changes"])
 
     def test_changed_prior_copy_blocks_replay(self):
         def effect(folder, report):

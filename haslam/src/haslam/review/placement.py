@@ -2,7 +2,7 @@
 """Bounded local placement search. All dimensions in mm. No route is assumed."""
 from collections import Counter, defaultdict
 from functools import lru_cache
-from math import dist, isfinite
+from math import dist, hypot, isfinite, sqrt
 from statistics import mean
 
 import shapely as sh
@@ -12,6 +12,55 @@ from haslam.board.geom import track_line
 from haslam.board.transform import courtyard, place_geom, rotate
 from haslam.place.legalize import hole_shape, pad_shape
 from .summary import digest
+
+
+def _with_corrections(report, board):
+    """Explain the final edit relative to the request, after all ranking.
+
+    Omission means retaining a requested change's original pose. A part
+    already in its requested pose needs no edit. Unknown poses are reported
+    separately and contribute neither a distance nor an angle.
+    """
+    requested = report["request"]["requested"]
+    if not requested:
+        return report
+    counts = Counter(f.ref for f in board.footprints)
+    def pose(x,y,a):
+        return round(x,6),round(y,6),round(a%360,6)%360
+    origin = {f.ref:pose(f.x,f.y,f.rot) for f in board.footprints
+              if f.ref in requested and counts[f.ref]==1 and "haslam_pose_unknown" not in f.attrs}
+    details = report["corrections"] = {}
+    for option in report["alternatives"] or [None]:
+        moves = option["place"] if option else {}
+        changed = details[option["id"] if option else "retained"] = {}
+        distances = {}
+        omitted = angles = 0
+        for n,target in sorted(requested.items()):
+            if n not in origin:
+                changed[n] = dict(unknown=True)
+                continue
+            want = pose(*target)
+            actual = pose(*moves.get(n,origin[n]))
+            distances[n] = dist(want[:2],actual[:2])
+            if actual==want:
+                continue
+            kept = actual==origin[n]
+            omitted += kept
+            angles += actual[2]!=want[2]
+            changed[n] = dict(dx_mm=round(actual[0]-want[0],6),dy_mm=round(actual[1]-want[1],6),
+                              angle_deg=round((actual[2]-want[2]+180)%360-180,6),omitted=kept)
+        size = len(distances)
+        rms = hypot(*distances.values())/sqrt(size) if size else None
+        peak = max(distances.values(),default=None)
+        brief = dict(requested=len(requested),unknown=len(requested)-size,
+                     rms_mm=round(rms,6) if size else None,max_mm=round(peak,6) if size else None,
+                     max_ref=max(distances,key=distances.get) if peak else None,
+                     angle_changes=angles,omitted=omitted)
+        if option:
+            option["correction"] = brief
+        else:
+            report["baseline"]["retained_correction"] = brief
+    return report
 
 
 def _front(rows):
@@ -151,7 +200,7 @@ def project(snapshot, requested, *, fixed=(), protected=(), radius_mm=3., step_m
                   baseline=dict(requested_count=len(target)))
     result = report["projection"] = dict(status="rollback",place={},coverage=coverage,conflicts=blocked)
     if blocked:
-        return report
+        return _with_corrections(report,board)
     if not target:
         result["status"]="unchanged"
         return report
@@ -175,7 +224,7 @@ def project(snapshot, requested, *, fixed=(), protected=(), radius_mm=3., step_m
         else:
             fixed_rows.extend((s,False,f.ref,translate(g,f.x,f.y)) for s,g in shapes.items())
     if blocked:
-        return report
+        return _with_corrections(report,board)
     for k in board.keepouts:
         if not (k.footprints or k.pads):
             continue
@@ -285,7 +334,7 @@ def project(snapshot, requested, *, fixed=(), protected=(), radius_mm=3., step_m
         if best is None:
             result.update(reason="no complete placement found within search budget",
                           exhausted_refs=sorted(failed))
-            return report
+            return _with_corrections(report,board)
         placed=best
     move = {n:placed[n] for n in target if placed[n]!=origin[n]}
     result.update(place=move,status=("projected" if blocked else "exact") if move else "unchanged",
@@ -294,7 +343,7 @@ def project(snapshot, requested, *, fixed=(), protected=(), radius_mm=3., step_m
         estimates = dict(max_deviation_mm=cost(placed)[1],sum_squared_deviation_mm2=cost(placed)[0])
         entry = dict(id=digest([snapshot.saved.board_sha256,move])[:16],place=move,estimates=estimates)
         report.update(legal=1,alternatives=[entry],frontier=[entry])
-    return report
+    return _with_corrections(report,board)
 
 
 def plan(snapshot, spec, protected=()):

@@ -1,0 +1,129 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Package a trusted local wheel, the offline skill and an analytic example."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from posixpath import normpath
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+import smoke_install as example
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SKILL = Path("plugins/haslam/skills/review-pcb")
+START = """# Haslam Review
+
+Give your agent [the skill](plugins/haslam/skills/review-pcb/SKILL.md) with its
+references folder. For example, ask it to review the saved board, confirm
+your load cases and protected nets, and bring back one feasible alternative
+with its most important trade-off. The review runs locally without KiCad.
+
+## Install
+
+Use a trusted package. Verify the wheel against an independently obtained
+checksum before installation. Python 3.11+, NumPy, SciPy 1.12+ and Shapely
+2.1+ are required. With those dependencies installed, run the following
+from the extracted directory in your chosen Python environment.
+
+    python -m pip install --no-index dist/{wheel}
+    python -m pip check
+    haslam-review --help
+
+To fetch missing dependencies with permission, omit the --no-index option.
+For a separate offline machine prepare the wheelhouse on a matching system.
+See [the installation guide](tools/review/README.md). In a clean isolated
+review environment you can test the installation with
+`python -I tools/review/smoke_install.py`.
+
+## Try two power paths
+
+    haslam-review example/input.kicad_pcb --loads example/loads.json --checks example/checks.json --refine --pitch 0.25 --edit example/idea.json --assist > run.json
+    haslam-review --report run.json --next
+    haslam-review --report run.json --variant all
+
+A 1 A diagnostic load crosses 10 mm of 35 µm copper between equipotential
+pads. The 0.2 mm feed has about 24.57 mΩ of resistance. Its 0.5 mm return
+adds 9.83 mΩ. Doubling only the feed width should reduce total loss from
+34.4 to about 22.11 mW. Compare the two complete saved files directly.
+
+    haslam-review --portfolio example/portfolio.json --actions
+    haslam-review --portfolio example/portfolio.json > comparison.json
+    haslam-review --report comparison.json --summary --limit 0
+
+These synthetic parser fixtures illustrate the math. They do not specify
+a manufacturable board. Use your own currents, returns, switching nodes,
+sensitive signals, connector constraints and real saved copper for a review.
+The [optional driver](tools/review/review_trials.py) stages separate copies.
+With an explicitly supplied KiCad 10 CLI it can also run native checks.
+Before accepting edits, check the actual refill, connectivity, mechanical
+fit, assembly, board rules, circuit function and unmeasured risks.
+"""
+
+
+def guide():
+    """Keep the offline instructions and omit checkout-only research links."""
+    text=(ROOT/"tools/review/README.md").read_text(encoding="utf-8")
+    installation=text[text.index("For a target machine"):text.index("## Verify an installation")]
+    return ("# Install and use the local wheel\n\n"
+            "Start at [START.md](../../START.md) for an example and the exact filename. "
+            "Use the [skill](../../plugins/haslam/skills/review-pcb/SKILL.md) with its references.\n\n"
+            +installation).rstrip()+"\n"
+
+
+def package(wheel, target):
+    if not re.fullmatch(r"haslam_review-[0-9.]+-py3-none-any\.whl", wheel.name):
+        raise ValueError("expected the trusted Haslam Review build output")
+    data=wheel.read_bytes()
+    checksum=sha256(data).hexdigest()
+    line=checksum+"  "+wheel.name
+    if wheel.with_suffix(".whl.sha256").read_text().strip()!=line:
+        raise ValueError("changed wheel or digest")
+    with ZipFile(wheel) as archive:
+        if archive.testzip() is not None or "haslam_review/review/__main__.py" not in archive.namelist():
+            raise ValueError("invalid review package")
+    entries={"dist/"+wheel.name:data, "dist/"+wheel.name+".sha256":(line+"\n").encode(),
+             "tools/review/README.md":guide().encode(),
+             "START.md":START.format(wheel=wheel.name).encode()}
+    for rel in [SKILL/"SKILL.md", *sorted((ROOT/SKILL/"references").glob("*.md")),
+                Path("tools/review/smoke_install.py"),
+                Path("tools/review/review_trials.py"),Path("tools/review/test_review_trials.py"),
+                Path("LICENSE"),Path("LICENSES/CC-BY-4.0.txt")]:
+        path=(ROOT/rel).resolve()
+        entries[path.relative_to(ROOT).as_posix()]=path.read_text(encoding="utf-8").encode()
+    parent=example.BOARD.format(tracks=example.TRACKS)
+    entries["example/input.kicad_pcb"]=parent.encode()
+    entries["example/wider.kicad_pcb"]=parent.replace("(width 0.2)","(width 0.4)").encode()
+    for name,value in {
+        "checks":example.CHECKS,"loads":example.LOADS,"idea":{"tracks":{example.VIN_ID:.4}},
+        "portfolio":dict(baseline="input",loads=example.LOADS,checks=example.CHECKS,pitch_mm=.25,
+                         boards=dict(input="input.kicad_pcb",wider="wider.kicad_pcb"))
+    }.items():
+        entries["example/"+name+".json"]=(json.dumps(value,indent=2)+"\n").encode()
+    for name,raw in entries.items():
+        if name.endswith(".md"):
+            for href in re.findall(r"\]\(([^)]+)\)",raw.decode()):
+                if normpath((Path(name).parent/href).as_posix()) not in entries:
+                    raise ValueError(f"missing offline reference in {name}: {href}")
+    entries["SHA256SUMS"]="".join(f"{sha256(v).hexdigest()}  {k}\n" for k,v in sorted(entries.items())).encode()
+    with ZipFile(target,"x") as archive:
+        for name,raw in sorted(entries.items()):
+            entry=ZipInfo(name,date_time=(2026,1,1,0,0,0))
+            entry.create_system=3
+            entry.external_attr=0o100644<<16
+            archive.writestr(entry,raw,compress_type=ZIP_DEFLATED)
+    with ZipFile(target) as archive:
+        if archive.testzip() or any(archive.read(k)!=v for k,v in entries.items()):
+            raise ValueError("package contents changed")
+    print(wheel.name,checksum)
+    print(target.name,target.stat().st_size,sha256(target.read_bytes()).hexdigest())
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("wheel",type=Path)
+    parser.add_argument("destination",type=Path)
+    args=parser.parse_args()
+    package(args.wheel,args.destination)
