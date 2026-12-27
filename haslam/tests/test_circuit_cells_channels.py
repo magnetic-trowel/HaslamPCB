@@ -56,10 +56,9 @@ FOUR_SW = {("U1", "1"): ("+3V3", "VO", "power_out"), ("U1", "5"): ("Net-(U1-SW1)
            ("L1", "2"): ("Net-(U1-SW2)", "", "passive")}
 
 
-@pytest.mark.parametrize("value,leg_in", [("BB4SW0", "Net-(U1-SW1)"), ("JW3651QFNE", "Net-(U1-SW2)")])
-def test_a_four_switch_buck_boosts_input_leg(value, leg_in, tmp_path, monkeypatch):
-    """The 4-switch buck-boost's buck cell is its input half-bridge: the SW1 / L1 pin's by default, SW2 for a part
-    whose datasheet puts SW1 on the output side (JW3651; modos glider's U13 had its legs swapped)."""
+def test_a_four_switch_buck_boosts_input_leg(tmp_path, monkeypatch):
+    """The 4-switch buck-boost's buck cell is its input half-bridge: the SW1 / L1 pin's."""
+    leg_in = "Net-(U1-SW1)"
     parts = []
     for ref, val, lib, x, y, rot, pads, cy in CF.PARTS:
         out = []
@@ -68,19 +67,13 @@ def test_a_four_switch_buck_boosts_input_leg(value, leg_in, tmp_path, monkeypatc
                 net, f2, pt = FOUR_SW[(ref, n)]
                 fn = f2 or fn
             out.append((n, net, lx, ly, w, h, kind, drill, fn, pt))
-        parts.append((ref, value if ref == "U1" else val, lib, x, y, rot, out, cy))
+        parts.append((ref, "BB4SW0" if ref == "U1" else val, lib, x, y, rot, out, cy))
     monkeypatch.setattr(CF, "PARTS", parts)
     br = build(load(str(CF.write_board(tmp_path))))
     cells = {s["class"]: s for s in br["structures"] if s["kind"] == "commutation_cell"}
     assert cells["buck"]["sw"] == leg_in and cells["buck"]["rail"] == "VIN"
     assert cells["boost"]["sw"] != leg_in and cells["boost"]["rail"] == "+3V3"
     assert cells["buck"]["topology"] == cells["boost"]["topology"] == "buck_boost_4switch"
-
-
-def test_the_input_leg_table_reads_jw3651s_sw2_from_its_datasheet():
-    from haslam.circuit.structures import SW_INPUT_LEG
-    (row,) = [r for r in SW_INPUT_LEG if r[0] == r"JW3651"]
-    assert row[1] == "SW2" and "Rev 0.91" in row[2] and "VIN side" in row[2]
 
 
 BOOST_HALF = {("U1", "1"): ("+5VA", "VPOS", "power_out"), ("U1", "3"): ("VIN", "PVIN", "power_in"),

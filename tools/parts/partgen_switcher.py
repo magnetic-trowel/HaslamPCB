@@ -25,38 +25,6 @@ RT = 'the package drawing gives no land pattern'
 NOMODEL = 'The sheet and the listing offer no SPICE model.'
 PEAK = dict(type='peak')
 F = {}
-F['SY8089AAAC'] = dict(file='C78988',maker='Silergy',revision='AN_SY8089/A Rev. 0.9A',printed='SY8089AAAC',family='SY8089A (SY8089A1AAC is a later 1.5 MHz part with its own sheet)',
- summary='2.7 to 5.5 V input, 2 A (3 A peak) synchronous buck, 110/80 mohm switches, 1 MHz, internal compensation, hiccup short-circuit protection, 100 % duty, SOT23-5',
- pins='EN GND LX IN FB',package=dict(name='SOT23-5',body_mm=[2.95,1.6,1.3],
-  lands_mm=[[1,-1.2,-.95,.8,.55],[2,-1.2,0.,.8,.55],[3,-1.2,.95,.8,.55],[4,1.2,.95,.8,.55],[5,1.2,-.95,.8,.55]],
-  loc='p. 9 "Recommended Pad Layout": pads 0.80 x 0.55 mm, 0.95 pitch, rows 2.40 apart centre to centre; body at mid tolerance, highest height. Pins from p. 2'),
- rows='''vin_V|2|2.7//5.5|1|recommended operating conditions
-vin_abs_max_V|2|-0.3//6.0|1|IN
-uvlo_V|4|//2.5|1|input lockout threshold (direction not stated), hysteresis 0.2 V
-quiescent_uA|4|/55/|1|IOUT 0, VFB 105 % of the reference (not switching)
-shutdown_uA|4|/0.1/1|1|EN 0
-reference_V|4|0.588/0.6/0.612|1|TA 25 C, VIN 5 V
-switch_high_side_mohm|4|/110/|1|PFET, TA 25 C, VIN 5 V
-switch_low_side_mohm|4|/80/|1|NFET, TA 25 C, VIN 5 V
-current_limit_A|4|3.5//|1|PFET (peak) current limit
-clock_kHz|4|/1/|1000|IOUT 500 mA
-on_time_min_ns|4|/75/|1|minimum on time
-duty_max_pct|4|100//|1|maximum duty cycle
-soft_start_ms|4|/1.2/|1|internal
-en_high_V|4|1.5//|1|EN rising
-en_low_V|4|//0.4|1|EN falling
-lx_discharge_ohm|4|/50/|1|output discharge switch
-tsd_C|4|/160/|1|thermal shutdown
-tj_max_C|2|-40//125|1|recommended junction temperature
-tj_abs_max_C|2|-40//150|1|absolute maximum junction temperature
-theta_ja_K_W|2|/170/|1|2 x 2 inch FR-4, 2 oz copper (note 2)
-theta_jc_K_W|2|/130/|1|note 2
-iout_max_A|1|//2|1|continuous; 3 A peak''',
- clock=('f_SW = 1 MHz fixed','p. 4 oscillator frequency','Typical only.'),
- output=('V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND, both 10 kohm to 1 Mohm','p. 2 pin FB, p. 7','R1 100 kohm, R2 50 kohm: 1.8 V, the example of p. 7'),
- more=dict(inductor_ripple=dict(expr='L = V_OUT*(1 - V_OUT/V_IN,MAX)/(F_SW*I_OUT,MAX*40 %)',src='ds',loc='p. 7 output inductor',check='1.8 V, 5.5 V, 2 A, 1 MHz: 1.51 uH; the circuit of p. 1 uses 2.2 uH')),
- gaps={'efficiency':'The efficiency figures are pictures.'},
- notes=['SY8089A folds the clock back to about 30 % and the current limit to 3.0 A on a short circuit (p. 7) and does not latch off; SY8089AAC, the other part of this sheet, latches.','A 22 pF capacitor across R1 is recommended for large load steps (p. 8).'])
 F['XL4015E1'] = dict(file='C51661',maker='XLSEMI',revision='Rev 2.0',printed='XL4015E1',family='XL4015',
  summary='8 to 36 V input, 5 A buck with an internal 60 mohm P-channel switch and an external Schottky diode, 180 kHz, internal compensation, 100 % duty, TO263-5L',
  pins='GND FB SW VC VIN',tab=('6','SW'),package=dict(name='TO263-5L',loc='p. 9 package information; pins and tab from p. 2'),
