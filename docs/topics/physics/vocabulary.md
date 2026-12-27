@@ -66,7 +66,7 @@ Keys: glossary, symbols, notation, atoms, Port, Node, Loop, Body, Reference, Cha
 | σ_u, s | candidate-specific error spread, true spread among contenders | — | [lens-in](lens-in.md) |
 | n* | perturbation order a victim needs, ln(B/S)/ln ε | — | [lens-ls](lens-ls.md) |
 | τ (budget) | budget/floor ratio ranking a structure's tier | — | [worked-thought-experiments](worked-thought-experiments.md) |
-| LII | layout-induced impairment index (≤ 1 passes) | — | [lens-in](lens-in.md) |
+| LII | layout invisibility index: largest output deviation ÷ budget (≤ 1 passes) | — | [schematic-to-physics](schematic-to-physics.md#outputs-deviation-and-the-invisibility-index) |
 | D (damage) | life fraction Σ∫ḋ dt ≤ 1 (Miner) | — | [lens-th](lens-th.md) |
 | r^(π/α−1) | field/current scaling near a wedge of interior angle α | — | [lens-sy](lens-sy.md) |
 | F1–F7, T1–T13 | first principles, design theorems | — | [foundations](foundations.md) |
@@ -151,7 +151,7 @@ Rule packs gain an `applies_if: {regime: ...}` key to pick the variant per regim
 
 ## Use in haslam
 
-Status at HEAD (2026-12-03): the four lines below are proposals [I]. Code uses neither the 12 atoms nor `pcb-intent/0.3`; its units are the brief's structures (`haslam.circuit`), the evaluator's sources and observers (`haslam.excite`) and `haslam.intent/1` terms. Regimes are not computed per structure; of the two fidelities, closed forms (`haslam.physics.place_terms`) and our PEEC (`haslam.physics.exact`, `haslam.em`) exist, FasterCap and full-wave paths do not.
+Status at 2026-12-25: the four lines below are proposals [I]. Code uses neither the 12 atoms nor `pcb-intent/0.3`; its units are the brief's structures (`haslam.circuit`), the evaluator's sources and observers (`haslam.excite`) and `haslam.intent/1` terms. Regimes are not computed per structure; of the two fidelities, closed forms (`haslam.physics.place_terms`) and our PEEC (`haslam.physics.exact`, `haslam.em`) exist, FasterCap and full-wave paths do not.
 
 - Adopt the 12 atoms and 5 value types as the `physics:` block of `pcb-intent/0.3` ([physics-ir](physics-ir.md)); the LLM reasons in them, never draws copper [I].
 - Make port pairs and closed loops validation errors, not warnings: most "DRC-clean but physically wrong" layouts have an unnamed return path [I].

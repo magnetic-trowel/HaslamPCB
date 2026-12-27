@@ -8,6 +8,8 @@ Keys: node and branch classification, dv/dt, di/dt, I_rms, width trade w*, Z0* =
 - Width trades L, C and R; only length lowers all three (§2). LV buck SW width is limited by EMI, not loss; at 400 V capacitive switching loss itself limits SW copper [C].
 - Widen entries (pads, via rows, parallel parts) before the body: a large share of a pour's loss sits next to the pads (§3). Corners don't matter for steady current; for pulses ≲ 1 ms a sharp inside corner crowds J², so round inside corners only on surge, fault, fuse, ESD paths (§4). AC resistance matters little below ~1 MHz; the big AC effect is where the return flows (§5) [C].
 
+Status at 2026-12-25: loops, rails and switch nodes are priced by role ([place-terms](place-terms.md)). Widening is built (finish part `power`, on by default, by watts saved per mm²; [haslam-power-copper](../../research/routing/haslam-power-copper.md)), as is rail feed loss in the placer (rail loss −16.9% [−25.7, −9.5]; clean boards undecided). Entry-first widening and corner rounding for surge paths are not built.
+
 [C] scripts: [pw_cells.py](../../../tools/research/physics/pw_cells.py) (closed forms), [pw_sheet.py](../../../tools/research/physics/pw_sheet.py) (2-D Laplace on copper masks, electro-thermal), [pw_xsec.py](../../../tools/research/physics/pw_xsec.py) (2-D skin and proximity solver); seconds to about a minute, numpy/scipy only.
 
 ## 1. Node and branch classification (the decision procedure)

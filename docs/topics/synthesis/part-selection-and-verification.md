@@ -3,7 +3,20 @@
 Scope: where part data comes from, how to keep MPNs and pinouts real, reported failure rates, checks beyond ERC, and how schematic-time placement intent reaches layout. Not here: schematic generators, papers, KiCad writer pitfalls -> [schematic-generation-landscape.md](schematic-generation-landscape.md).
 Keys: part selection, MPN, catalog-first, part card, pinout, three-way pin check, DigiKey API, Mouser API, Nexar, Octopart, element14, JLCPCB, LCSC, jlcparts, pcbparts MCP, EasyEDA, easyeda2kicad, lifecycle, NRND, package hallucination, kicad-happy, pin-role predicates, ERC, derating, MLCC DC bias, ngspice, PySpice, InSpice, spicelib, reviewer LLM, DRCY, placement intent, Component Class, placement rule areas, Repeat Layout, design blocks, rooms, `pcb-intent`
 
-Tags: [P] primary; [S] snippet/secondary; [V] vendor; [I] inference. Research done 2026-10-23.
+Tags: [P] primary; [S] snippet/secondary; [V] vendor; [I] inference. Research done 2026-10-23; the state of our own code is of 2026-12-25.
+
+## What haslam has of this
+
+The rules marked [I] below were written before the code. Built since:
+
+| Rule | In code | Not built |
+|---|---|---|
+| Catalog-first | haslamsynth `partsearch.py` and `jlc.py`: search, stock and LCSC codes from JLCPCB/LCSC; checks `bom.no_mpn` (warning), `bom.lifecycle` | DigiKey, Mouser and Nexar adapters; an unresolved MPN as a hard error |
+| Part card | [parts library](../data/parts-library.md) (`haslam.parts`): sourced records with ratings, curves, pins and lands, conditions and declared gaps | layout predicates per part |
+| Pin check | `lib.pad_mismatch`, `lib.symbol_missing`, `lib.footprint_missing`, provenance warnings | comparing the datasheet's pin table by code |
+| Check stack | haslamsynth `checks.py`: connectivity, pin types, voltage and power ratings, MLCC DC bias, rail currents, standby budget, isolation barriers, protection per external connector | topology templates; interface rules (pull-ups, addresses, TX/RX); reviewer LLM as a pipeline step |
+| Safety domains | domains, barriers and grades declared in the design; `barrier.*` checks; spacing written as DRC rules | — |
+| Placement intent | `d.place.*` and `d.haslam.*` relations, carried as [haslam.intent/1](../workflow/layout-intent-from-datasheets.md); hierarchical sheets; net classes | Component Class fields, design blocks |
 
 ## Part data sources (Q2)
 
@@ -78,7 +91,7 @@ Rules [I]:
 1. **Typed IR.** Typed interfaces (power, I²C, SPI, USB, diff pair) carry parameters; connecting them unifies voltage, sums current, requires pull-ups and unique addresses (atopile semantics). Every pin is **accounted for**: connected, explicit NC, or strapped, each with a reason from the card ("every pin wired" is the wrong invariant).
 2. **Check stack, in order:** (1) IR invariants and pin-role predicates; (2) block topology templates; (3) interface rules; (4) domain and derating (net stress vs absolute max, MLCC DC bias, worst-case tolerance); (5) budgets; (6) ngspice testbenches per block; (7) KiCad ERC and [parity](schematic-generation-landscape.md#writer-and-parity-gate-design) on emitted files; (8) fresh-context reviewer LLM that must cite datasheet pages. Every finding is localized to pins ([+24 points](schematic-generation-landscape.md#papers-and-benchmarks-20242026)) in the shared findings schema ([critic-stack](../verification/critic-stack.md)).
 3. **Safety domains.** Each net gets a voltage class and isolation domain, LLM-proposed and human-confirmed (mains products, e.g. the 120 V outlet board). A cross-domain part must be isolation-rated with working voltage covering the difference; the PCB engine enforces spacing later.
-4. **Protection per external connector:** threat class (ESD, surge, reverse polarity, load dump for automotive) → required protector and ratings. No open tool checks this.
+4. **Protection per external connector:** threat class (ESD, surge, reverse polarity, load dump for automotive) → required protector and ratings. No open tool found in the survey checks this; haslamsynth's `protect.threat` and `protect.entry_fuse` check that a declared threat has a protector.
 
 ## What LLM-generated schematics most often get wrong
 

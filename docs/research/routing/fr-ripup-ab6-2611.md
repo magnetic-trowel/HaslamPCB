@@ -73,10 +73,9 @@ Net 0 boards closed.
 - But it is **fragile**: it rests on 3-4 near-clean boards, and the delivered near-miss closure nets zero.
 - On the many-opens boards the effect is -0.9 % [-2.4 %, +0.7 %]: undecided, and closed by the plan's rule if read
   on its own.
-- **Next (per the rule for a decided gain):** one canary run on canary-big (10 boards, k = 1, prio 5), experiment
-  `fr-ripup-canary` (owner `exp-fr-ripup-canary`, 20 jobs, the same two methods), before any PR.
-- No default change on this result alone. A PR needs the canary not to contradict it, plus a confirmation on fresh
-  near-clean boards, where the effect sits.
+- **Canary (per the rule for a decided gain):** one run on canary-big (10 boards, k = 1, prio 5), experiment
+  `fr-ripup-canary` (the same two methods); result below. It did not contradict the gain and the default changed (commit 3358fbed).
+- The planned confirmation on fresh near-clean boards, where the effect sits, has no stored experiment.
 
 ## Canary (fr-ripup-canary, canary-big, 10 boards, k = 1, 2026-11-21)
 - Opens 3,359 -> 3,300 (-1.8 %): 7 boards lower, 1 higher (why2025 badge 1 -> 3), 2 the same.

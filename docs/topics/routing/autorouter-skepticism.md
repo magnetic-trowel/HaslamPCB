@@ -30,7 +30,8 @@ Keys: autorouter skepticism, too many vias, XY layer bias, cleanup burden, setup
 
 ## Practitioner metrics to score
 
-Score next to completion and DRC [I]:
+Score next to completion and DRC [I]. Built, report-only: vias per lane, skew and coupled share of buses and pairs (`haslam.bus.scorecard`); return path, which finish also repairs with `return_vias` ([physics critics](../physics/physics-critics.md)). One gap is measured: ground directly under the track is 3.7 points [1.0, 6.3] lower on bridge-routed boards than on the human's, 9.8 [6.1, 13.7] when haslam also places ([dead ends](../../research/dead-ends-2611.md#14-ground-skeleton-first-on-boards-without-a-plane)) [C].
+
 | Complaint | Check |
 |---|---|
 | Vias | Via count, via density per dm² (Luzin thresholds), vias per net |

@@ -29,6 +29,9 @@ Tags: [P] primary, [S] snippet, [I] inference, [VR] verification_rules.md.
 ## Skew as UI formula
 Store budgets given as UI fractions (HDMI 0.15·Tbit, D-PHY UI/50 and 0.1 UI) as formulas; resolve to ps at the configured data rate; convert to mm through KiCad 10's per-layer delay; emit time-domain `skew`. Vendor ps-to-length constants (5–6.1 mil/ps) are not portable ([ddr.md#delay-to-length-conversions](ddr.md#delay-to-length-conversions)).
 
+- **± limits and spreads.** "Within ±a of the clock" lets two data nets differ by up to 2a; a limit on max − min across the group is a different number. Compare each net with its clock or strobe, not the group's spread with a.
+- **Source limits are not board budgets.** HDMI's 0.15·Tbit and DisplayPort's 20 ps are what the transmitter may emit; the board has to stay well inside them (TI's SoC tables: 5 mil).
+
 ## Loss budget instead of length
 SerDes (USB3, PCIe, UFS, MIPI): `L_max ≈ (budget − Σ via/cap/connector/ESD allowances) / (dB/in at Nyquist)` per stackup material [I]. Per-via allowance: ~1 in at 5 Gb/s (Heck), ~2 in at PCIe Gen2 (SLLU149E). Budgets and material tables: [pcie.md#pcie-loss-budget-ti-snla426](pcie.md#pcie-loss-budget-ti-snla426), [usb3-usb4-typec.md](usb3-usb4-typec.md), [mipi.md](mipi.md).
 

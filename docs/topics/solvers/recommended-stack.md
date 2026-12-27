@@ -7,7 +7,7 @@ Keys: engine stack, division of responsibility, subproblem mapping, licence, GPL
 
 - LLM owns intent: hierarchy, sides, relations/constraints with ordinal magnitudes, priorities, per-class engine choice, topology hints, pin-swap proposals. Solvers own geometry. KiCad DRC + domain checkers own legality [I].
 - Placement pipeline: clusters/sides from LLM + netlist → per-cluster CP-SAT soft macros → Cypress-style differentiable global placement (or CP-SAT soft-macro floorplan) → CP-SAT min-displacement legalization → Rust SA + windowed CP-SAT LNS → multi-tier metrics + conflict list back to the LLM.
-- Routing pipeline: escape by exact solvers → diff pairs/buses by centerline A* + PNS DP placer with reserved meander area → bulk by Freerouting (a pinned, tested build, today the project's fork; not waiting for 2.6.0, whose RC16 is worse than 2.5.0 on zoned fixtures; `-mt 1` in final runs) and/or in-house Rust A*/PathFinder → PNS shove repair/smoothing (+ search over PNS) → KiCad tuning → KiCad DRC + SI checks.
+- Routing pipeline: escape by exact solvers → diff pairs/buses by centerline A* + PNS DP placer with reserved meander area → bulk by Freerouting (a pinned, tested build, today the project's fork; 2.6.0 final is clean on more of upstream's zoned fixtures than 2.5.0 but has not been compared with the fork, → [Freerouting](../routing/freerouting.md#nightly-benchmark); `-mt 1` in final runs) and/or in-house Rust A*/PathFinder → PNS shove repair/smoothing (+ search over PNS) → KiCad tuning → KiCad DRC + SI checks.
 - Tuning/improvement: Optuna MOTPE (+ LLAMBO warm start); pyribs portfolios; offline LLM evolution of orders/costs/objectives through restricted APIs.
 
 ## Evidence behind the stack
@@ -43,9 +43,9 @@ Licences re-assessed for GPL-3.0-or-later.
 | Geometry | Shapely 2 (batch), pyclipper (offset, Minkowski), grid hash/NumPy inner loop, jagua-rs (Rust exact) | rtree, PythonCDT, CGAL (GPLv3+) | BSD / MIT / MPL / GPL | OK; **avoid `triangle`** |
 | Verification | `kicad-cli pcb drc --format json --schematic-parity --severity-all --refill-zones --exit-code-violations` (add `--all-track-errors` in repair loops) + PCBWorld clean-pass metric + SI/practitioner checks ([skepticism](../routing/autorouter-skepticism.md)) | Freerouting `-drc` JSON | GPL | OK |
 
-## Integrated at HEAD (2026-12-03)
+## Integrated at HEAD
 
-Dependencies: `haslam/pyproject.toml` = numpy, scipy, shapely ≥ 2, ortools (optional numba); `bench/pyproject.toml` = none. External programs: KiCad (`kicad-cli`, `pcbnew`), Freerouting fork, ngspice, TraceMaker (opt-in).
+Checked 2026-12-25. Dependencies: `haslam/pyproject.toml` = numpy, scipy ≥ 1.12, shapely ≥ 2.1, ortools (optional numba, optuna); `bench/pyproject.toml` = none. External programs: KiCad (`kicad-cli`, `pcbnew`), Freerouting fork, ngspice, TraceMaker (opt-in).
 
 | Subproblem | Built in `haslam` | Recommended, not integrated |
 |---|---|---|
@@ -56,7 +56,7 @@ Dependencies: `haslam/pyproject.toml` = numpy, scipy, shapely ≥ 2, ortools (op
 | Legalization | windowed CP-SAT min-displacement + greedy grid legalizer + exact check (`place/legalize.py`, `place/exact.py`) | sparrow / jagua-rs, Tetris + Abacus |
 | Orientation/side cleanup | none | DEE + A*/ILP |
 | Detailed placement | simulated annealing in Python, numba when installed (`place/anneal.py`, `place/engine.py`); CP-SAT regional refine | Rust SA; tabu |
-| Weight tuning, diverse alternatives, self-improvement | none (QD only as the pnr-lab prototype `tools/research/qd_archive`, no merit) | Optuna, pyribs, LLM evolution |
+| Weight tuning, diverse alternatives, self-improvement | none in the placer; Optuna only in the power-stage search (`tools/research/power/search.py`) (QD only as the pnr-lab prototype `tools/research/qd_archive`, no merit) | Optuna, pyribs, LLM evolution |
 | Escape / fan-out | Yan–Wong tile-network LP for ball grids, SciPy `linprog` HiGHS (`route/escape.py`) | MonoSAT, CBS/ECBS |
 | Topology tier | none (taut post-pass keeps each route's homotopy class: `route/taut.py`) | CDT + SURF cut check |
 | Diff pairs / buses | detection, hazards and a report-only scorecard (`route/pairs.py`, `haslam/src/haslam/bus/`); pairs routed by Freerouting | KRT centerline A*, PNS DP placer |
@@ -65,6 +65,8 @@ Dependencies: `haslam/pyproject.toml` = numpy, scipy, shapely ≥ 2, ortools (op
 | Length tuning | none | reserved-area planning + PNS meanders |
 | Geometry | Shapely 2 (STRtree), NumPy grids | pyclipper, rtree, jagua-rs, PythonCDT (pyclipper and rtree only in `tools/research/solver-bench`) |
 | Verification | `kicad-cli pcb drc --format json --refill-zones --severity-all` (`route/drc.py`, `bench/src/haslambench/score.py`); physics evaluators `haslam.excite`, `haslam.em`; ngspice via `haslam.sim` | SI/practitioner checks as a gate |
+
+Recommended pieces we have tested since [C]: an in-house negotiated grid router is a cheap probe, not a bulk router (2,749 vs 1,435 opens, [PathFinder](../routing/pathfinder-negotiated-congestion.md)); TraceMaker as a replacement engine did not work ([dead ends](../../research/dead-ends-2611.md#12-tracemaker-as-a-replacement-engine)); a differentiable loss did not work as a driver ([analytical](analytical-differentiable.md#formulation-b-differentiable-loss-with-domain-terms)); QD had no merit ([QD](metaheuristics-and-qd.md#pcb-qd-pipeline-warehouse-port)). Untested: sparrow, DEE, CDT topology tier, PNS search, MonoSAT.
 
 End-to-end loop: steps 3 and 5 (bulk + repair) exist; no LLM runs inside `haslam` (the commanding LLM writes intent files; `haslam.intent.session`). Steps 2, 6 and 7 are not built.
 

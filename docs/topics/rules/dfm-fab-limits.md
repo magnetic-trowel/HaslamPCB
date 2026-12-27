@@ -11,7 +11,7 @@ Keys: DFM, DFA, fab limits, JLCPCB, PCBWay, OSH Park, Eurocircuits, trace/space,
 5. Mounting-hole keep-outs have no standard: screw head + margin; RP2040 reference 6 mm around a 2.75 mm hole.
 
 ## Fab profiles
-Official pages read 2026-10-20; compiled in [interface_rule_packs.md § 10](../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md)) [P]:
+Official pages read 2026-10-20; compiled in [interface_rule_packs.md § 10](../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md) [P]:
 
 | Parameter | JLCPCB 2L (rec / abs) | JLCPCB ML (rec / abs) | PCBWay std | OSH Park 2L | OSH Park 4L | KiCad check |
 |---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@ Sources: [JLCPCB PCB](https://jlcpcb.com/capabilities/pcb-capabilities); [JLCPCB
 Sources: [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) (incl. its HDI section); [JLCPCB BGA design guidelines](https://jlcpcb.com/help/article/bga-design-guidelines---pcb-layout-recommendations-for-bga-packages) (trace-to-BGA-pad 0.10 mm on 2 and 4 layers, 0.076 mm "on some traces", via-in-pad free on 6–20 layers); [JLCPCB POFV](https://jlcpcb.com/blog/Free-Via-in-Pad-on-6-20-Layer-PCBs-with-POFV); [PCBWay capabilities](https://www.pcbway.com/capabilities.html) (its advanced table grades 3–3.5 mil as medium/high difficulty without one number per class, so haslam lists no PCBWay HDI class); OSH Park as above. **Conflict:** JLCPCB's capabilities page allows 0.09 mm pad-to-track at BGAs on multilayer boards, its BGA guideline says 0.10 mm; haslam calls 0.10 standard and 0.09 advanced. Eurocircuits' pattern and drill classes are an image on its page and were not read.
 
 ## JLCPCB detail
-Incl. V-cut, castellation and panel geometry; [interface_rule_packs.md § 10](../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md)) [P]:
+Incl. V-cut, castellation and panel geometry; [interface_rule_packs.md § 10](../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md) [P]:
 - **haslamsynth's board profiles** (`tools/research/llm-design/synth/src/haslamsynth/fab/`, page read again 2026-12-24) are chosen from the board's layers and outer copper: `jlc-2layer-1oz`, `jlc-4layer-1oz` (any multilayer), `jlc-2layer-2oz`, `jlc-4layer-2oz`. They differ in minimum track, PTH ring (0.18 / 0.15 / 0.254 / 0.254 mm), hole to inner copper and mask bridge (0.10 mm at 1 oz, 0.20 mm at 2 oz in every colour). A weight without a profile (2.5 oz and up) is a build error. `haslam.route.fab` knows only the 1 oz limits.
 - **Copper weight → min track/space:** 2 oz 0.16 (2L) / 0.15 mm (ML); 2.5 oz 0.20; 3.5 oz 0.25; 4.5 oz 0.30 mm (2L only). Available weights: 2L 1/2/2.5/3.5/4.5 oz; ML outer 1–2 oz, inner 0.5 oz default.
 - **Tolerances:** track width ±20%. PTH annular ring at 2 oz ≥0.254 mm; NPTH ring ≥0.45 mm.

@@ -23,6 +23,7 @@ Keys: PCBench, PCBWorld-Bench, D3-A, D3-B, D3-C, OmniRouting, ASP-DAC 2021 PCBBe
 | Benchmark | Result |
 |---|---|
 | PCBWorld D3-A / D3-B @5 and @1 | Freerouting 2.1.0 (`-mp 10`), KRT, PPO, GPT-5.4 on 99 D3-A + 10 D3-B boards → [PCBWorld](pcbworld.md#results-table-21-5) |
+| PCBWorld D3-A / D3-B, haslam bridge, own run [C] | 1.00 / 1.00 at @1 and @5, by our scorer and PCBWorld's → [pcbworld-d3](../../research/routing/pcbworld-d3-2611.md) |
 | PCBWorld-Bench (DeepPCB, vendor @1) | 0.929 / 0.800, vendor-run → [DeepPCB](../landscape/deeppcb.md#vendor-reported-numbers) [V] |
 | OmniRouting NRR / PRR | PcbRouter 56.20 / 71.37%; best agentic LMM 27.98 / 30.34%; human 93.58 / 95.91% |
 | FanoutNet industrial | FanoutNet 100%, NB-A* 95%, ELECTRA 91%, Freerouting 1.4.5.1 81% |
@@ -38,7 +39,7 @@ Keys: PCBench, PCBWorld-Bench, D3-A, D3-B, D3-C, OmniRouting, ASP-DAC 2021 PCBBe
 [I]
 - PCBWorld D3-A/B with @1 and @5 next to published Freerouting/KRT/PPO/DeepPCB numbers; D3-C + Freerouting Tier C/D as stress sets; OmniRouting multilayer subset (EAGLE, needs conversion); a custom SI-constraint harness (coupling, skew, length-group spread, return vias, plane-reference changes) plus practitioner metrics → [skepticism](autorouter-skepticism.md#practitioner-metrics-to-score).
 - Re-score every router with KiCad DRC; pin router versions and flags; report seed means and tokens/time per board.
-- First key experiment: LLM relational planner + classical realizers vs Freerouting/DeepPCB on real multilayer boards with SI constraints.
+- First key experiment (not run): LLM relational planner + classical realizers vs Freerouting/DeepPCB on real multilayer boards with SI constraints.
 
 ## Open questions
 

@@ -5,6 +5,8 @@ Keys: derivation audit, derivable, derivable-with-regime, habit-wrong, conventio
 
 [C] = [da_derivations.py](../../../tools/research/physics/da_derivations.py) (§A–§H), [da_inductor_cutout.py](../../../tools/research/physics/da_inductor_cutout.py), [da_coverage.py](../../../tools/research/physics/da_coverage.py) (parses the table). Other numbers: genealogy docs and lenses, cited inline.
 
+Status at 2026-12-25: an audit, nothing to build; what haslam computes of these rules is in [physics-coverage](../../research/physics-coverage-2612.md).
+
 ## Method
 
 160 rules = [P01–P59](rule-genealogy-power-analog-thermal.md), [S01–S55](rule-genealogy-si-emi-rf.md), [R01–R46](rule-genealogy-routing-style-dfm.md); one attempted derivation each, one line in the [table](derivation-audit-table.md). **Derived** = the line yields the rule's direction (and number, if any) from principles, geometry and material constants, and states the regime where it holds.
@@ -27,10 +29,10 @@ Verdicts: **derivable** (holds wherever the rule's object exists), **derivable-w
 | Verdict | Rules | Share | Examples |
 |---|---|---|---|
 | derivable | 51 | 32% | Kelvin taps, TVS at the connector, cables on one edge, annular ring |
-| derivable-with-regime | 81 | 51% | 3W, decap distance, guard traces, thermal reliefs |
+| derivable-with-regime | 82 | 51% | 3W, decap distance, guard traces, thermal reliefs |
 | convention | 9 | 6% | 45° routing, layer direction bias, placement order |
 | legal | 5 | 3% | creepage, clearance, IPC-2221B spacing, creepage slots, spread spectrum |
-| habit-wrong | 12 | 8% | three values per pin, 0.1 µF per pin, split AGND/DGND, 20-H, no 90° corners |
+| habit-wrong | 11 | 7% | three values per pin, 0.1 µF per pin, split AGND/DGND, 20-H, no 90° corners |
 | not derivable | 2 | 1% | MLCC DC-bias derating (a material law), vendor skew tables (undisclosed margins) |
 
 | Origin ([genealogy](rule-genealogy-power-analog-thermal.md)) | Rules | derivable | with regime | convention or legal | habit-wrong | not derivable |
@@ -38,8 +40,10 @@ Verdicts: **derivable** (holds wherever the rule's object exists), **derivable-w
 | Physics | 91 | 41 | 49 | 0 | 0 | 1 |
 | Simplicity proxy | 23 | 0 | 22 | 1 | 0 | 0 |
 | Manufacturing | 16 | 10 | 5 | 1 | 0 | 0 |
-| Habit or legacy | 15 | 0 | 3 | 0 | 11 | 1 |
+| Habit or legacy | 15 | 0 | 4 | 0 | 10 | 1 |
 | Cognition, tool, legal, contested | 15 | 0 | 2 | 12 | 1 | 0 |
+
+R28 (ground fill on multilayer boards) moved from habit-wrong to with-regime on 2026-12-19, after an experiment on plane-free boards. The table below and the numbered points still count the 132 rules derived before that.
 
 | Principle use in the 132 derived rules | P4 | P2 | P3 | P1 | P5 | MP | P6 | P7 |
 |---|---|---|---|---|---|---|---|---|

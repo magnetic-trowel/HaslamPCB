@@ -5,8 +5,8 @@
 Scope: hot-loop (commutation-cell) copper: expert practice, haslam's shortfall, evaluator fidelity, design options, a pre-registered A/B. Not here: hot-loop rules and membership → [hot-loops](../../topics/rules/power/hot-loops.md); loop physics tables → [pdn-and-commutation § 1](../../topics/physics/pdn-and-commutation.md#1-commutation-loop-geometry); critical router mechanism → [critical-net routing](../../topics/routing/critical-net-routing.md).
 Keys: hot loop, commutation cell, loss.loop, loss.loop_ac, loss.swnode, R_loop, L_loop, open cell, cells-first, hot-loop pour, return-via array, reference keep-out, trim_tol, mesh bias, lumped cap body, PowerSynth, hotloop-ab
 
-**Status:** design; R1–R5 built behind settings `hotloop_*` (off) in [`haslam.route.hotloop`](../../../haslam/src/haslam/route/hotloop.py), branch `hotloop-route`, A/B pending. **First published:** 2026-11-14, branch `hotloop-research` (off `power-copper-tht` 4392518).
-Status at HEAD (2026-12-03): `haslam.route.hotloop` is on main as the bridge's first stage (`bridge.route`, before the plan and Freerouting); settings `hotloop_keepout` (R5), `hotloop_cells` (R1 + R2), `hotloop_vias` (R4), `hotloop_pours` (R3), `hotloop_clear` (approach D) in `constraints.DEFAULTS`, all 0, env `HASLAM_HOTLOOP_*`. Runs: hotloop-ab arm K (keep-out) helped some cells, hurt others and cost completion 0.950 → 0.930 ([hotloop-choose PLAN](../../../tools/haslamres/experiments/hotloop-choose/PLAN.md)); the hotloop-sw round reports are not on main (Sources). No option moved a default.
+**Status:** design; R1–R5 built behind settings `hotloop_*` (off) in [`haslam.route.hotloop`](../../../haslam/src/haslam/route/hotloop.py), no option adopted. **First published:** 2026-11-14, branch `hotloop-research` (off `power-copper-tht` 4392518).
+Status at HEAD (2026-12-25): `haslam.route.hotloop` is on main as the bridge's first stage (`bridge.route`, before the plan and Freerouting); settings `hotloop_keepout` (R5), `hotloop_cells` (R1 + R2), `hotloop_vias` (R4), `hotloop_pours` (R3), `hotloop_clear` (approach D) in `constraints.DEFAULTS`, all 0, env `HASLAM_HOTLOOP_*`. Runs: hotloop-ab arm K (keep-out) helped some cells, hurt others and cost completion 0.950 → 0.930 ([hotloop-choose PLAN](../../../tools/haslamres/experiments/hotloop-choose/PLAN.md)); the hotloop-sw round reports are not on main (Sources). No option moved a default.
 
 **Results**
 1. The default router (bridge + finish) has no hot-loop stage. The gap (loss.loop_ac ≈ 1.8×, loss.loop 1.1–1.3× human) comes from class-width tracks, return detours, layer changes, open hops and foreign tracks on the return layer, not from mesh bias [C].
@@ -21,7 +21,7 @@ Status at HEAD (2026-12-03): `haslam.route.hotloop` is on main as the bridge's f
 |---|---|---|---|
 | X1 | Smallest-package ceramic CIN_HF at VIN/PGND pins, same layer, no vias | < 2 mm from the pins | MPS AN065 [P] via [buck](../../topics/rules/power/buck.md) |
 | X2 | Solid ground on the next layer, thin dielectric | ground plane +4 dBµV/m margin; cutting it under the high-current path −6 dB; cap placement −3.6 V spike, −28 mV ripple | TI SNVA638 [P] |
-| X3 | Vertical loop through L2 | 2 mm² < 0.5 nH vs 20 mm² lateral > 1 nH; ~4 V less overshoot | TI SNVA803 [P] |
+| X3 | Vertical loop through L2 | 2 mm² < 0.5 nH vs 20 mm² lateral > 1 nH; ~4 V less overshoot | TI SNVA803 [P], bounds stated without a method |
 | X4 | First inner layer as return ("optimal" loop) | ~65 % below best conventional; L +80 % when board 31 → 62 mil (both simulated by EPC) | EPC WP009/WP010 [P] |
 | X5 | Wide VIN/PGND copper, minimal SW copper | SW > 2.54 mm "too much capacitive loading" (LM10504); doubling SW length < 1 dB far field | TI [P]; SNVA638 [P] |
 | X6 | Many vias, spread, outside the CIN–IC path | ≥ 1 via/A; > 20 between input caps (NB675); 4 vias at 2 mm pitch = 16 at 0.6 mm | SLYT614, AN065 [P]; [pdn § 2](../../topics/physics/pdn-and-commutation.md#2-vias-parallel-count-pitch-and-current-sharing) [C] |
@@ -109,8 +109,8 @@ The cut return plane (X9) is the largest single cause on this board; the three e
 | Open cells | fixed (E1): an open cell is observed at its caps (overshoot at V_abs, losses at V·I) and priced; paired comparisons rank it worst | [hot-loop-evaluation § 2](../../topics/physics/hot-loop-evaluation.md#2-open-cells) |
 | loss.loop in W | ½·L·I²·f underrates EPC's measured sensitivity ~2×; a per-cell constant, so ratios hold | above |
 
-Verdict [I]: the evaluator's L and R respond to length, width, vias and plane continuity, the levers haslam lacks, so optimizing them is real improvement. Before it judges the A/B:
-- E1 and E2 are done (branch `hotloop-eval`; [hot-loop-evaluation](../../topics/physics/hot-loop-evaluation.md)); E3 was not added (§ 5 there).
+Verdict [I]: the evaluator's L and R respond to length, width, vias and plane continuity, the levers haslam lacks, so optimizing them is real improvement. Evaluator work asked for before the A/B:
+- E1 and E2 are done (on main; [hot-loop-evaluation](../../topics/physics/hot-loop-evaluation.md)); E3 was not added (§ 5 there).
 - **E1 open cells count.** Report cells evaluated per arm; an arm's open cell is a loss in the paired table (rank-based test: worst rank), never a dropped row. Separate commit; it makes no score easier.
 - **E2 local refinement.** Re-solve each cell's window (hull + 3 mm) at 0.0625 mm (16× cells of a ~10 × 10 mm window, seconds) and report `L_loop`, `R_loop` from it beside the 0.25 mm board solve.
 - **E3 cap bodies as bars.** Replace the lumped L of 2-pad caps on cell and decap loops by a bar at body height between the pads (as the router's `Loop.body` in `critical_physics`), so orientation and alternation count. Validate on the [pdn § 3](../../topics/physics/pdn-and-commutation.md#3-decoupling-capacitors-mounting-orientation-spreading) cases.
@@ -141,6 +141,22 @@ Gain is against the default arm N, per cell, on the converter boards; [I] unless
 6. Price all of this with the existing commutation term in `place_terms`, not a mm rule.
 
 ## Recommended plan and A/B (hotloop-ab)
+
+State on 2026-12-25 (line still open, no verdict):
+
+| Plan item | Done since |
+|---|---|
+| E1, E2 | done; E3 not added |
+| R5, R1 + R2, R4, R3 | built: `hotloop_keepout`, `hotloop_cells`, `hotloop_vias`, `hotloop_pours`, with `hotloop_clear`, `hotloop_lift` and a budget `hotloop_budget_s` = 120; all off |
+| Arm K (hotloop-ab, 24 boards) | ran: completion 0.950 → 0.930; some cells better, others worse |
+| Arms H, HP | not run as planned; replaced by `hotloop-choose` and the `hotloop-sw` rounds |
+| `hotloop-choose` (11 boards) | completion N 0.950, keep-out 0.907, keep-out + vias 0.891, cells-first 0.953, cells-first + vias 0.958; cells against N, L / R: keep-out 1.20 / 1.61, cells-first 1.03 / 0.97 |
+| `hotloop-sw` round 4 (2026-11-25), portfolio choosing per board | completion 0.9743 → 0.9742, cp1 0.3259 → 0.3185; cells L 0.960, R 0.953 on 60 regulator boards. Not made default: on arvsom it kept a board whose lost connections were hops never laid |
+| `hotloop-sw` round 4, cells-first on 80 dense boards | cells L 0.853, R 0.777; completion 0.9560 → 0.9536, interval to −0.0070 against the −0.005 gate; stays opt-in |
+| T1 | setting `critical_taut`, off; no A/B found |
+| J1, P1 | no run found |
+
+The plan as registered:
 
 Rank by expected gain per cost: R5 > R1 + R2 > R4 > R3 > J1 > T1. Order: E1 + E2 first → R5 alone as the cheapest arm → R1 + R2 + R4 + R5 → R3 → T1, J1, P1 later.
 

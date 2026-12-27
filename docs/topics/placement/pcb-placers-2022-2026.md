@@ -33,6 +33,10 @@ Keys: SA-PCB, NS-Place, PcbRouter, HiePlace, PCBAgent, ModuPlace, PCB-Migrator, 
 **Commercial** [V]: Trace (Claude + SA, KiCad-integrated), Quilter (RL + physics checks; HiePlace wrongly calls it open source), DeepPCB placement, Cadence Allegro X AI (>10× turnaround claim). NVIDIA's ISPD'24 talk calls PCB layout "typically semi-automated or fully manual" [S].
 
 ## Use in haslam
+Tested since [C]:
+- Cypress was never forked or run by us. Its crossing idea, as a term in our annealer, cuts crossings (×0.62) but not clearly opens (−1.7 % [−7.1, +3.7]); on by default for the cleaner ratsnest ([routability](../../research/placement/placement-routability-2611.md)). The paper's step from fewer crossings to better routability is not confirmed here.
+- What moved opens was room: a gated channel term (−13.6 % [−17.7, −9.4], 96 boards, [channel term](../../research/placement/channel-term-and-custom-pads-2611.md)) and a density-gated margin (−14.0 % [−23.4, −4.4], 44 dense boards, [margin gate](../../research/placement/margin-gate-2611.md)).
+
 - Fork Cypress or reimplement its terms in JAX/PyTorch; add Chen DAC'25 power/signal wire-area, pad-to-pad clearance and pad-type two-sided density, plus NTU power-flow anchors and pad alignment ([analytical](../solvers/analytical-differentiable.md)) [I].
 - Let the LLM own hierarchy, sides, regions and priorities ([LLM-guided](llm-guided-placement.md)); legalize exactly ([legalization](legalization.md)) [I].
 - Beat Chen DAC'25 and Quilter, not just academic placers; LMM zero-shot RR is a non-trivial baseline → [benchmark ladder](benchmarks-and-metrics.md#use-in-haslam) [I].

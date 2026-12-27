@@ -5,7 +5,7 @@
 Scope: the 2026-11-20 gap audit: conclusions, beliefs the stored data corrects, one-way stage boundaries, what stays unverified. Not here: the code-bug audit -> [audit-2611](audit-2611.md); host-load drift -> [benchmark-drift-2611](benchmark-drift-2611.md).
 Keys: gap audit, audit-2611b, s2-merit213, corrected beliefs, near-miss metric, pooled A/B null, stage coupling, one-way boundaries, prices and bounds, winnable ceiling, undecided
 
-**Status:** findings only; nothing run, no code changed. **Date:** 2026-11-20. **Repo state read:** main c2dd008a. **Data:** stored experiment `s2-merit213` (213 merit boards), the haslamres index. **Method:** thirteen read-only agent reports (routing to state of the art), merged into one synthesis; the reports are not published.
+**Status:** dated record (code and stored data of 2026-11-20); later work is in the [area pages](README.md#areas). Findings only; nothing run, no code changed. **Date:** 2026-11-20. **Repo state read:** main c2dd008a. **Data:** stored experiment `s2-merit213` (213 merit boards), the haslamres index. **Method:** thirteen read-only agent reports (routing to state of the art), merged into one synthesis; the reports are not published.
 
 Evidence marks (the audit's own; here [V] is not the docs' vendor tag): **[V]** re-checked in code or stored data; **[2+]** computed independently by two or more agents; **[A]** one agent's claim, not re-checked.
 

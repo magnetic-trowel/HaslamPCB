@@ -4,7 +4,7 @@ Scope: datasheet layout language → typed constraints; hard / soft / context-sw
 Keys: datasheet layout guidelines, statement types, translation table, comparative constraint, distance ratio, rank order, applies_if, source_scope, statement_strength, contested_by, hard rule, soft rule, context switch, severity S1 S2 S3, fab floor, relative_placement_template, placement_priority
 
 ## Datasheet translation rules
-Status at HEAD (2026-12-03): no translator in code; the commanding LLM does the translation by hand into `design.py` (`d.haslam.*`, `d.place.*`), following [layout-intent-from-datasheets](../workflow/layout-intent-from-datasheets.md). The rule record fields below (`source_scope`, `statement_strength`, `contested_by`) are not a schema in code; a relation or fact carries `why`, `source`, `strength`, `category` (`haslam/src/haslam/intent/relations.py`).
+Status at HEAD (2026-12-25): no translator in code; the commanding LLM does the translation by hand into `design.py` (`d.haslam.*`, `d.place.*`), following [layout-intent-from-datasheets](../workflow/layout-intent-from-datasheets.md). The rule record fields below (`source_scope`, `statement_strength`, `contested_by`) are not a schema in code; a relation or fact carries `why`, `source`, `strength`, `category` (`haslam/src/haslam/intent/relations.py`). Numeric datasheet facts (ratings, currents, thermal resistances) have a sourced record per part in the [parts library](../data/parts-library.md); layout sentences do not.
 1. Datasheet layout sections mix five statement kinds (qualitative proximity, relative priority, pin/point connectivity, explicit numbers, ordered procedures) plus reference figures/designs; each maps to a constraint type (tables below). Parse "Layout Guidelines" and "Layout Example" sections into typed constraints with strength and scope; extract figures as relative templates.
 2. Prefer comparative constraints (rank orders, distance ratios) over invented mm: more faithful, still checkable. The LLM's value-add is this translation plus explaining *why* a rule is hard or soft; disagreements are surfaced, not hidden.
 3. Every rule carries a match pattern, typed units, `source_scope`, `statement_strength`, `contested_by`, provenance (URL + tag) and precedence. Authority [P] > [S] > [V] > [I]. Conflicts are recorded, never silently resolved. Datasheet constraints override generic design-intent defaults (for haslam, as facts and terms its physics prices, not distances that compete with it: [layout-intent-from-datasheets](../workflow/layout-intent-from-datasheets.md)), never fab or safety floors.
@@ -75,7 +75,7 @@ VR.
 - Datasheet "mandatory" maps to hard.
 
 ## Why vendors disagree
- they optimise different objectives. Rohm targets conducted HF noise and inductor Q; TI and MPS target loop area and shielding. Store both, with the condition that selects between them.
+They optimise different objectives. Rohm targets conducted HF noise and inductor Q; TI and MPS target loop area and shielding. Store both, with the condition that selects between them.
 
 ## Anti-folklore
 - Hubing: boards laid out "by people trying to adhere to a long list of EMC guidelines are worse than boards laid out by people with no EMC guidance at all"; "Blindly adhering" heads his error list ([slides](https://r6.ieee.org/scv-emcs/wp-content/uploads/sites/111/022019ToddHubing.pdf)) [P].

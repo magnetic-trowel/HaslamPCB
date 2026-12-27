@@ -53,7 +53,7 @@ Here removing a slot or split beats edge-rate and series-R tweaks by 20–35 dB.
 
 ## 4. Consistency checks
 - **1 mV rule** (LearnEMC: about 1 mV between antenna parts can fail Class B [P]). MREMC gives 60.9 dBµV/m for 1 mV at 100 MHz, 21 dB over the limit. At a typical 150 Ω, 1 mV is 6.7 µA, close to Ott's 5 µA. The two rules are one rule at typical common-mode impedance; MREMC's resonant worst case (~36 Ω) is ~13 dB harsher.
-- **5 µA rule** (Ott: Class B for cables ≥ 1 m [P]). Ott's short-antenna formula with 1 m at 3 m and 100 MHz gives 46 dBµV/m for 5 µA: 3 dB over the FCC 88–216 MHz limit and 6 dB over CISPR 32's 40 dBµV/m. So 5 µA is a typical-case rule with no margin. Ott's own tip ([tips-cm](https://hott.shielddigitaldesign.com/techtips/tips-cm.html) [P]) states "less than 5 microamps" for class B on cables ≥ 1 m with no frequency; the short-cable formula meets it near 30–50 MHz. haslam's placer and evaluator both use the chain's 2.6 µA at 100 MHz.
+- **5 µA rule** (Ott: Class B for cables ≥ 1 m [P]). Ott's short-antenna formula with 1 m at 3 m and 100 MHz gives 46 dBµV/m for 5 µA: 3 dB over the FCC 88–216 MHz limit and 6 dB over CISPR 32's 40 dBµV/m. So 5 µA is a typical-case rule with no margin. Ott's own tip ([tips-cm](https://hott.shielddigitaldesign.com/techtips/tips-cm.html) [P]) states "less than 5 microamps" for class B on cables ≥ 1 m with no frequency; the short-cable formula meets it near 30–50 MHz. haslam's placer and evaluator both use the chain's 2.6 µA at 100 MHz as a receiver reads it, which is 3.7 µA of peak harmonic amplitude (`PEAK_PER_RMS` in `haslam.physics.criteria`). The I_cm column in §2 holds peak amplitudes, so against 5 µA read by a receiver it is √2 pessimistic.
 - **Base case** A: MREMC says fail by 6 dB, the 5 µA check says pass by 8 dB. The 14 dB spread is the difference between a resonant and a typical cable impedance. Treat MREMC as the upper bound and the 5 µA check as the median.
 
 ## 5. Other source mechanisms
@@ -74,6 +74,8 @@ Ship fe_emi_budget as the reference spend model: inputs net spectra, outline, co
 - **Router:** each slot crossing, edge approach or reference change has a ΔL price in nH. The router compares prices instead of obeying a forbid list ([R2](../../ideas/original/routing.md)).
 - **Same-edge term (to add to fe_emi_budget.py and in_emi_voi.py):** I_same ≈ ω·c_far·ΔV/|1 + jω·C_tot·Z_cm|, c_far = capacitance to the world of the board region beyond the return's voltage drop ([rt_world_cm](../../../tools/research/physics/rt_world_cm.py)); plus a ring term with the edge floor ([lens-th](lens-th.md)).
 - **Ledger:** I1 rows such as "USB connector ↔ DC jack: V_cm ≤ 100 µV at 150–450 MHz; top spenders: CLK50 (62%), SDIO_CLK (21%)".
+
+Status at 2026-12-25: step 5' is built (`haslam.physics.criteria`: placer world term, router price, evaluator `cable_cm.v`), uncalibrated. Not built: κ_ab maps, the per-net margin cost, same-edge term, slot prices in the router. No board was measured. The step's own limits, against a thin-wire cable of 1 m [C]: the capped field is 6 dB high at 30–50 MHz, right at 150 and up to 5.5 dB low above 200; |Z_cm| swings from 64 to 1885 Ω, so 150 Ω reads the current 11× high at 30 MHz and 2.3× low at resonance ([errors by regime](verification-and-limits.md#6-closed-forms-by-regime-where-they-stop-being-valid)).
 
 ## Open questions
 - MREMC is a worst case; how far real boards in plastic enclosures sit below it (6 dB? 20 dB?) is not known for our corpus. Measurement or full-wave calibration is needed.

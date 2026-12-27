@@ -11,6 +11,8 @@ Keys: haslam.sim.budget, `budgets`, board.budgets.json, `Vloop`, cell_body_floor
 
 Split from [functional-evaluator](functional-evaluator.md) (§5a there). Tags: [M] measured here, [I] design choice.
 
+Provenance (checked 2026-12-25): the table's percentages follow from its values, but the routed boost board behind the loop measures is not stored, so 13.2, 10.59, 9.25, 9.37 and 6.57 nH cannot be reproduced without routing it again.
+
 ## Key facts
 
 ### Budgets

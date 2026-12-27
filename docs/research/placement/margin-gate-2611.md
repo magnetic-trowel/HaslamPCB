@@ -5,9 +5,7 @@
 Scope: the routing margin (`place_margin`) after margin-ab. Follows [pair swaps and margin](pair-swaps-margin-2611.md).
 Keys: place_margin, place_margin_gate, place_margin_regions, auto_margin, haslam.place.margin_gate, margin-gate
 
-**Status:** experiment `margin-gate` registered and queued; no result yet. Plan, boards and decision rule:
-[PLAN.md](../../../tools/haslamres/experiments/margin-gate/PLAN.md). Branch `margin-gate`, not on main.
-Status at HEAD (2026-12-03): result in [RESULT-m6.md](../../../tools/haslamres/experiments/margin-gate/RESULT-m6.md) (44 dense boards: per-attempt opens −14.0 % [−23.4, −4.4], guards held; region caps untested). On main and default: `place_margin` −1 (auto), `place_margin_gate` 4, `place_margin_regions` 1 (`haslam/src/haslam/place/margin_gate.py`, `haslam.route.constraints.DEFAULTS`).
+**Status:** worked; on by default (`place_margin` −1, `place_margin_gate` 4, `place_margin_regions` 1; `haslam/src/haslam/place/margin_gate.py`). The region caps are untested: they acted on almost no board.
 
 ## Mechanism
 The auto margin (`Problem.auto_margin`: 2 × (0.7 − utilization), 0..1 mm) grows every movable part's
@@ -17,7 +15,7 @@ early clean stops. It hurt one board through a cause density does not explain: d
 panel of sub-boards between cutouts with most parts locked, where the margin pushed movable parts across the
 cutouts.
 
-Two settings in `haslam.place.margin_gate`, both off by default:
+Two settings in `haslam.place.margin_gate`:
 - **Gate** (`place_margin_gate`): the margin only on boards with at least that many pads per cm² per copper
   layer. On margin-ab, 4 split the 13 boards that moved cleanly (6 helped above, 6 hurt below); fine pad gaps
   did not separate them.
@@ -26,10 +24,21 @@ Two settings in `haslam.place.margin_gate`, both off by default:
   region's own auto margin. On davang the board-wide auto margin is 0.27 mm; the region caps are 0.09-0.44 mm.
 
 ## Test
-Control (margin 0, main's default), MA ungated and MA gated with caps, side by side on 163 boards that
+[Plan](../../../tools/haslamres/experiments/margin-gate/PLAN.md). Control (margin 0, main's default then), MA ungated and MA gated with caps, side by side on 163 boards that
 margin-ab did not use (dense ≥ 4 pads/cm²/layer, dense below it, sparse, barrier boards), counted work,
 Freerouting d137fd1, per-attempt opens paired by seed as the primary. Below the threshold the gated arm runs
 the control's code path, which gives the test its own A/A floor.
 
 ## Results
-Pending.
+`margin-gate-m6` (2026-11-21, haslam c8e79ec1, 70 of the 163 boards run after the queue was trimmed, k = 1; [full read](../../../tools/haslamres/experiments/margin-gate/RESULT-m6.md)):
+
+| boards | arm | per-attempt opens against control | verdict |
+|---|---|---|---|
+| 44 dense, ≥ 4 pads/cm²/layer | gated | −14.0 % [−23.4, −4.4], 23 lower, 10 higher | gain; legality equal (14 boards), DRC errors 1,153 → 1,126 |
+| 19 dense below the gate | ungated | −15.5 % [−32.7, +0.2] | undecided; the gate may give a gain away |
+| 7 with barriers | gated | +0.6 % [−1.5, +2.7] | no effect |
+
+Canary (10 big boards): 7 identical, opens 5,487 against 5,510; one dense 2-layer board got worse (0xd6 flip-card, 151 → 172 opens).
+
+## Open questions
+A lower gate threshold; the region caps on boards where they act.

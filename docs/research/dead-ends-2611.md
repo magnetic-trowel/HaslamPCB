@@ -62,6 +62,8 @@ Keys: dead ends 2611, place_phys_hinge, satisficing physics, part slides, cut ov
 - **Evidence** [C]: model minus best single feature +0.04 to +0.075 in within-board ρ, intervals include 0. On 201 same-arm seed pairs, flyline crossings alone order pairs at 0.629 [0.567, 0.686], every model 0.52-0.56; HPWL at chance. Within-board share of log-opens variance 1.7-5.5 %; model-based selection −2.4 % opens, oracle −12 %.
 - **Why dead:** little within-board variance to learn, and one feature already captures it.
 - **Reopen if:** labels exist per connection on haslam placements (connection ledger). Net-level signal is real: within-board AUC 0.847 vs 0.804 for MST length (+0.043 [+0.015, +0.074]), +0.115 [+0.063, +0.167] on 2-3 pad signal nets, human placement only.
+- **Condition met (2026-12-25):** `starts-16` holds 1,626 placements with a cause for 4,595 of 4,706 open connections; nobody has fitted a model to them ([unbuilt](unbuilt-2612.md)).
+- **Reopened and run 2026-12-25** with labels per connection: the open connection is found, a better start is not -> [open connections](placement/open-connections-2612.md).
 - **Code:** tag `archive/d5-stage0-tools` c7b00198179cde24dec413c071cfadc6769caed3 (`tools/research/diagnostics/placement_rank.py`).
 
 ## 5. Pin and gate swaps as a search variable
@@ -72,6 +74,8 @@ Keys: dead ends 2611, place_phys_hinge, satisficing physics, part slides, cut ov
 - **Evidence** [C]: inversion density staged 0.284 vs human 0.266, +0.018 [−0.022, +0.061] (435 buses, 105 boards). An optimal in-group swap removes 76-79 % of inversions under either placement (40 % with strict classes). 34 % of diagnosed staged opens sit on a bus with a swappable end (15 % strict), half of them on three big boards. Within boards, inverted buses have more opens on 7, fewer on 6.
 - **Why parked:** the premise (pin-outs co-adapted to the human placement, so our placements invert buses) is not supported; whether inversion causes opens is undecided. **Not refuted for FPGA boards:** there the pin-out is a free choice inside banks, swap groups are far larger than the census's classes, and few merit boards carry one.
 - **Reopen if:** the connection ledger shows opens tied to inversion (board as a random effect), or an FPGA/CPLD suite is built.
+- **Now testable (2026-12-25):** the open connections of `starts-16` now carry causes, so the inversion test can be run; it has not been ([unbuilt](unbuilt-2612.md)).
+- **Tested 2026-12-25:** opens go with inversion between connections, not for the same connection over starts; still undecided -> [pin order](placement/open-connections-2612.md#pin-order-and-open-connections).
 - **Code:** tag `archive/d5-stage0-tools` c7b00198179cde24dec413c071cfadc6769caed3 (`tools/research/diagnostics/bus_inversions.py`).
 
 ## 6. LLM diagnosis-from-report test on past A/Bs
@@ -160,9 +164,9 @@ Keys: dead ends 2611, place_phys_hinge, satisficing physics, part slides, cut ov
 
 - **Tried:** stored-data analysis (`s0_return.py`, design-session scratch) on 46 2-layer boards finished by the human, bridge and staged: reserved ground bands as `haslam-crit:` zones, which `constraints.py` treats as hard obstacles, laid before signals.
 - **Evidence** [C]: ground within 1 mm on the same layer or directly opposite (`cov_any`): bridge − human −1.3 points [−3.2, +0.5], within noise. Ground directly under the track (`cov_opp`): bridge −3.7 [−6.3, −1.0], staged −9.8 [−13.7, −6.1]. 2-10 % of opens involve a zone, so a skeleton buys no completion.
-- **Why dead:** the gap is `cov_opp`, which the price form closes: `ground-side-ab` +8.4 points [+5.5, +11.6] (0.507 → 0.591), a candidate at the time. It raised coverage again in its follow-ups but lost finished boards: `ground-side-ladder` (84 boards, price 2) coverage +9.4 points [+6.7, +12.4], clean +1 / −6; `ground-side-repair-ab` (36 board-seeds) clean +1 / −4, "did not work" (2026-11-26). It is not in the code on main, so the gap is still open there. On the 6 of 43 boards with no ground zone the human is no reference (`cov_any` 5 %); the skeleton's value there rests on a secondary source only.
-- **Reopen if:** another way to close `cov_opp` without losing finished boards also fails, or a measured return-path row shows a gap on plane-less boards.
-- **Code:** design-session scratch, not committed (no tag); the ground-side cost has no code on main; plans and verdicts are in the `ground-side-*` experiments of the results store.
+- **Why dead:** the gap is `cov_opp`, which the price form closes: `ground-side-ab` +8.4 points [+5.5, +11.6] (0.507 → 0.591), a candidate at the time. In its follow-ups it raised coverage again but lost finished boards (84 boards, both seeds of the ladder: clean +3 / −10 at price 4, +5 / −8 at price 2; `ground-side-repair-ab` +1 / −4). Its last verdict read "in, at price 4", but the confirming run was never submitted and it never merged. Main has since closed the gap with ground pours after routing: [2612-router § 1](dead-ends-2612-router.md#1-ground-side-price-signals-kept-off-the-pour-side-of-a-two-layer-board). On the 6 of 43 boards with no ground zone the human is no reference (`cov_any` 5 %); the skeleton's value there rests on a secondary source only.
+- **Reopen if:** a measured return-path row shows a gap on plane-less boards.
+- **Code:** design-session scratch, not committed (no tag); the ground-side price is at 565777e3 and af8c22ce (branches `route/ground-side-gate-main`, `route/ground-side-default-on-main`; 2612-router § 1); plans and verdicts are in the `ground-side-*` experiments of the results store.
 
 ## 15. More budget and seed restarts for big boards
 
@@ -172,6 +176,7 @@ Keys: dead ends 2611, place_phys_hinge, satisficing physics, part slides, cut ov
 - **Evidence** [C]: opens fall as CPU^b, median b = −0.27 (−0.14 to −0.65): halving opens costs about 13× CPU; 10 opens only after thousands of CPU-h on every board but gecko5. Best of 110-234 methods, 2,731 CPU-h: never 0 opens. kocer (956 of 989 unconnected) and jetson (117 unconnected, 1,615 errors) are unfinished human layouts holding 54 % of big-board opens. Seeds: the fork from 9a5512d (upstream #1022, `DsnReadOptions.REFERENCE_NAME`) creates components in reference-name order whatever the DSN's, so `translate.permute` changes only net numbers; pass 1 never reads them. First pass identical within seed parity on all 206 boards; 3 extra seeds in wave 0 cleaned 0 boards. `permute_pins=1`: −0.011 [−0.074, +0.048], undecided.
 - **Why dead:** budget is a 13×-per-halving lever, and seeds never diversified route-only runs.
 - **Reopen if:** an engine change steepens b (a 20 % curve shift equals 2.3× CPU at b = −0.27); seeds: a fork fix (pass-1 order from `autorouter.item_order_seed`, or `DsnReadOptions.INPUT_ORDER`).
+- **Partly met (2026-12-25):** for the budget: fork 2f6c369 (bounded first pass) cut opens on 19 large boards from 13,383 to 5,035, and the budget curve was not measured again. For seeds: only `route_open` sets `autorouter.item_order_seed`; the bridge still permutes net numbers.
 - **Code:** design-session scratch, not committed (no tag); `permute_pins`: tag `archive/route-budget-fixes` (§ 10).
 
 ## Sources

@@ -10,6 +10,8 @@ Keys: physics terms, spend model, hot-loop kernel, filament PEEC, L vs perimeter
 - Routing splits by physics: power nets are shapes (width ∝ current on a Steiner topology minimizing Σ I·l); signals are paths with physics-priced edges; one copper price field per layer arbitrates; PathFinder history costs, area multipliers and resource-sharing duals are one kind of variable [C/I].
 - Spend compute on binding budgets; fab and DRC rules are constraints or projections, never penalties; every candidate ends with a physics re-solve and `kicad-cli` DRC.
 
+Status at 2026-12-25: spend terms in the placer are built ([place-terms](place-terms.md)). Adjoint copper prices are built only in opt-in power stages (`haslam/stage/adjoint.py`); the physics-priced router `em/pnr.py` is called by nothing. Tested: choosing among attempts on physics −0.162 [−0.300, −0.038], not default; exact physics before routing changed 0 of 50 decisions ([study](../../research/placement/haslam-exact-physics-before-routing.md)). No copper price field or shared duals.
+
 ## Where physics sits in the joint state
 
 | State element ([joint-place-route](joint-place-route.md#4-the-joint-state)) | Physics terms that read it | Evaluator |

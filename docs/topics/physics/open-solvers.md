@@ -4,7 +4,7 @@ Scope: inventory of open engines per fidelity rung (closed forms, 2-D, quasi-sta
 Keys: FastHenry licence, FastCap2, FasterCap, PyPEEC, Palace, openEMS, openEMS GPU engine, Meep, gprMax, EMerge, Elmer, padne, KiPI, Ki-PIDA AGPL, Tidy3D, Hammerstad-Jensen, IPC-2141, Grover, Ruehli, Goldfarb-Pucel, Johnson via formula, cavity model, image-plane PEEC, PEEC1, MS, MS2, vector fitting, scikit-rf, ngspice, Xyce, gerber2ems, kicad-si-simulation-wrapper, CNN-Cap, surrogates
 
 **Results:**
-- Every fidelity rung has a licence-compatible open engine; the gap is plumbing (KiCad copper → geometry + ports → solver → budget ledger), not solvers. No maintained KiCad → PEEC/FastHenry-deck exporter exists; our physics graph fills it ([physics-ir](physics-ir.md)).
+- Every fidelity rung has a licence-compatible open engine; the gap is plumbing (KiCad copper → geometry + ports → solver → budget ledger), not solvers. No maintained KiCad → PEEC/FastHenry-deck exporter existed in 2026-10. For our own solvers `haslam.em.kicad` now reads a board's copper into a mesh; a bridge to openEMS, Palace or Elmer is not built.
 - Licence traps: FastHenry, Ki-PIDA, Tidy3D; clean quasi-static engines: PyPEEC, FasterCap, Palace, our PEEC [P].
 - Closed forms are accurate inside their range and useless outside it [C].
 - Image-plane PEEC (numpy, 0.1–1.7 ms per loop) is the loop workhorse: within 1.3% of FastHenry (7–115 s) on 4 loops [C]; filament caveats -> [verification-and-limits](verification-and-limits.md#1-claims-verified-by-an-independent-method). FDTD is the wrong tool for electrically small structures (a hot loop needs ~2×10⁵ time steps).
@@ -70,7 +70,9 @@ Quasi-static is the default for anything electrically small (largest dimension <
 | [tm_board_thermal_fv.py](../../../tools/research/physics/tm_board_thermal_fv.py) | multi-layer 2-D FV thermal, via barrels, convection | ours | ~1 s at 0.5 mm, 2 layers ([thermal-physics](thermal-physics.md)) | copper raster per layer |
 | Own 2.5-D FV IR drop | sheet FV + SuperLU | ours | 40×30 mm pour: 27k cells 0.08–0.2 s, 109k 0.6–1.5 s, 436k 6–9 s factorization; 6–300 ms per extra RHS [C] | raster of filled zones |
 
-**Merge the three PEEC prototypes** behind the evaluator contract, keeping FastHenry decks as regression tests: [sl_loop_peec.py](../../../tools/research/physics/sl_loop_peec.py) (image plane, proxies), [pw_peec.py](../../../tools/research/physics/pw_peec.py) (nodal R + jωL with vias and capacitor bodies), [fe_peec_plane.py](../../../tools/research/physics/fe_peec_plane.py) (meshed plane, slot crossings); they share the Grover kernels [I]. Own the F1/F2 kernels (each < 300 lines, ms-fast); wrap openEMS (gerber2ems/si-wrapper slices) and Palace for F3 [I].
+**Status at 2026-12-25:** the solvers haslam runs are `haslam.em` (whole-board copper), `haslam.physics.exact` (placement-time PEEC) and ngspice through `haslam.sim`; the prototypes below stay research scripts.
+
+**Merge the three PEEC prototypes** behind the evaluator contract (not done), keeping FastHenry decks as regression tests: [sl_loop_peec.py](../../../tools/research/physics/sl_loop_peec.py) (image plane, proxies), [pw_peec.py](../../../tools/research/physics/pw_peec.py) (nodal R + jωL with vias and capacitor bodies), [fe_peec_plane.py](../../../tools/research/physics/fe_peec_plane.py) (meshed plane, slot crossings); they share the Grover kernels [I]. Own the F1/F2 kernels (each < 300 lines, ms-fast); wrap openEMS (gerber2ems/si-wrapper slices) and Palace for F3 [I].
 
 ## F3: full-wave (minutes–hours)
 

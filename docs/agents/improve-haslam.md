@@ -43,4 +43,4 @@ directory, results in `$HASLAM_RESULTS` (default `~/haslam-baselines`, `tools/ha
   one change. Both run on counted-work budgets.
 - A method's only score is `kicad-cli` on its re-opened output board.
 
-Background: [`docs/INDEX.md`](../INDEX.md) (digests, then topic docs; `research_notes/` is raw evidence).
+What the code does by default: [`docs/STATE.md`](../STATE.md) (generated). Background: [`docs/INDEX.md`](../INDEX.md) (digests, then topic docs; `research_notes/` is raw evidence).

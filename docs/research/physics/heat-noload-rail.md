@@ -4,6 +4,7 @@
 
 **Status:** scorer change, measured; model against model, no hardware.
 **First published:** 2026-11-25 on branch `fix/heat-noload-rail` (code f4971d15), against its parent fe11ce9e (main).
+**At HEAD (2026-12-25, `ff8ae7808`):** merged (#177); `idle_cells` and `NOLOAD_IQ_A` unchanged. Since `b8f9cc4d1` (2026-12-04) a stage whose load nobody states gets an assumed load, so the rule acts where the facts state a zero load or the cell gets no assumed load. The tier totals below were re-read from the stored runs on 2026-12-25 and match.
 Scope: the heat band's treatment of a converter cell whose output rail has no load (`haslam/src/haslam/excite/heat.py`: `idle_cells`, `cell_points`, `noload_params`, `part_heat`).
 Keys: no-load converter, idle cell, quiescent current, NOLOAD_IQ_A, I_q_A, pi.lo, robertpheller U401, buildacubesat BQ25306 charger, jrsteensen TPS563300
 

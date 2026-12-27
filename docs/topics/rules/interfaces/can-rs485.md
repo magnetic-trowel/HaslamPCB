@@ -32,7 +32,7 @@ Source: [TI SLLA272D](https://www.ti.com/lit/pdf/slla272) Rev. May 2021 [P].
 |---|---|---|
 | CAN-TERM | 120 Ω only at the 2 ends, or 2 × 60 Ω + 4.7 nF. Ask or infer end-node role; flag termination on a non-end node or missing on an end node | M: node role |
 | CAN-PROT | Path order connector → TVS/CMC/filter → transceiver, hard topology ([../emc-placement.md](../emc-placement.md)); ≥2 vias on protection GND | G |
-| CAN-STUB | ≤0.3 m at 1 Mb/s; ≤⅓ critical length | Calc; G checks daisy-chain T-junctions |
+| CAN-STUB | ≤0.3 m at 1 Mb/s and ≤⅓ critical length: the smaller applies | Calc; G checks daisy-chain T-junctions |
 | 485-STUB | < t_r·v·c/10 | Calc + K `length` |
 | 485-FS | 2 × 523 Ω failsafe on one node | M |
 

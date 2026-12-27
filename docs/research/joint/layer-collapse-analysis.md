@@ -70,7 +70,7 @@ Keys: layer collapse, layer-count bound, capacity cut, graph thickness, BGA esca
 - Only 7 of 33 boards have a qualifying bus.
 - `seq_collapse`'s clean losses are all `starved_thermal`. Bus vias drop 22 → 12 in `seq` (outside the joint loop).
 
-**Verdict.** No merit: proxies drop, routed vias do not; the router already avoids the vias these terms predict, and the terms pull against physics. `seq_collapse --opt w_fv=4 w_x=1 w_ovf=0` is nevertheless a merit arm ([merit list](README.md#merit-list)).
+**Verdict.** No merit: proxies drop, routed vias do not; the router already avoids the vias these terms predict, and the terms pull against physics. `seq_collapse --opt w_fv=4 w_x=1 w_ovf=0` was selected as a merit arm and pruned before it finished ([merit list](README.md#merit-list)).
 
 ## Code
 

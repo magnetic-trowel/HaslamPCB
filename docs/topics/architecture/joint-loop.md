@@ -1,11 +1,11 @@
 # The joint loop: routing feedback into local re-placement
 
-Scope: design of `haslam.joint`: place and route the whole board once, then repair **windows** (a few parts and the nets touching them) where routing failed, DRC complained or a module's routed physics shifted; parameters, feedback, windows, congestion penalty, rip-up, acceptance rule, budgets. Not here: measured numbers and the evidence behind each design rule -> [haslam-joint-loop](../../research/joint/haslam-joint-loop.md); theory -> [joint-place-route](../physics/joint-place-route.md); the month-plan precursor -> [month-plan](month-plan.md#the-joint-loop-modules-routed-physics-re-tweak).
-Keys: `haslam.joint`, `haslam.route.incremental`, `joint_stops.py`, windows, feedback spots, `CongestionHistory`, RUDY, `cong_history`, shortfall bump, rip-up, guard pours, `route_open`, `lastmile.close`, kept-board last mile, `haslam.route.blocked`, hazards, `eff_tiebreak`, lexicographic acceptance, per-item physics slack, finishing stage, `--route-parallel`, `freerouting._Slot`, Starfish
+Scope: design of `haslam.joint`: place and route the whole board once, then repair **windows** (a few parts and the nets touching them) where routing failed, DRC complained or a module's routed physics shifted; parameters, feedback, windows, congestion penalty, rip-up, acceptance rule, budgets. Not here: measured numbers and the evidence behind each design rule -> [haslam-joint-loop](../../research/joint/haslam-joint-loop.md); theory -> [joint-place-route](../physics/joint-place-route.md); what is on by default -> [STATE](../../STATE.md).
+Keys: `haslam.joint`, `haslam.route.incremental`, `joint_stops.py`, windows, feedback spots, `CongestionHistory`, RUDY, `cong_history`, shortfall bump, rip-up, guard pours, `route_open`, `lastmile.close`, kept-board last mile, `haslam.route.blocked`, hazards, `eff_tiebreak`, lexicographic acceptance, per-item physics slack, finishing stage, final power copper, patience_cycles, staged control, `--route-parallel`, `freerouting._Slot`, Starfish
 
 ## Why a loop, and why windows
 
-The placer cannot see where the router will fail; the router cannot move a part. Staged place-then-route gets stuck: placement proxies cannot see routing, and the physics exists only once copper does ([joint-place-route](../physics/joint-place-route.md)). Fully joint search pays a route per move; a full re-place would lose the copper that already works, so repair only where it failed. What scaled in VLSI is cell moves with partial reroute (Starfish); this loop is that pattern at PCB scale, judged by the benchmark's KiCad DRC. It generalizes the [month plan](month-plan.md)'s module loop, whose re-tweak cannot move parts. Worst case = the staged pipeline, because every iteration is judged by KiCad and accepted lexicographically.
+The placer cannot see where the router will fail; the router cannot move a part. Staged place-then-route gets stuck: placement proxies cannot see routing, and the physics exists only once copper does ([joint-place-route](../physics/joint-place-route.md)). Fully joint search pays a route per move; a full re-place would lose the copper that already works, so repair only where it failed. What scaled in VLSI is cell moves with partial reroute (Starfish); this loop is that pattern at PCB scale, judged by the benchmark's KiCad DRC. Worst case = the staged pipeline, because every iteration is judged by KiCad and accepted lexicographically.
 
 ## The loop
 
@@ -13,9 +13,10 @@ The placer cannot see where the router will fail; the router cannot move a part.
 
 | Step | What | Module |
 |---|---|---|
+| 0. Feasibility | a board that cannot be built under its rules stops here ([feasibility-check](feasibility-check.md)) | haslam.feasibility |
 | 0. Place | `haslam.place.pipeline.place` (brief macros, seed, compiled annealer, legalize), written by `haslam.place.writer` | haslam.place |
 | 0. Modules | `optimize_modules`: module parts and critical copper together, locked; guard pours (`haslam-crit:`) per module | haslam.route.critical |
-| 0. Route | the bridge around all locked copper and the guards; afterwards non-critical copper unlocked, guards dropped | haslam.route |
+| 0. Route | the bridge (reference planes, escapes, Freerouting, repair, last mile) around all locked copper and the guards; afterwards non-critical copper unlocked, guards dropped | haslam.route |
 | 0. Judge | kicad-cli DRC (zones refilled) and `critical_recheck.recheck` against the module-stage values | haslam.route |
 | 1. Feedback | spots from unrouted items, DRC errors, flagged modules; corridors into the congestion history | [feedback.py](../../../haslam/src/haslam/joint/feedback.py) |
 | 2. Window | spots clustered into windows; the least-tried, highest-priority one is repaired | feedback.plan_windows |
@@ -24,14 +25,17 @@ The placer cannot see where the router will fail; the router cannot move a part.
 | 5. Re-route | open connections only, everything else locked; then `lastmile.close` (`haslam.route.lastmile`) on the window's nets | [incremental.py](../../../haslam/src/haslam/route/incremental.py) |
 | 6. Judge | DRC + recheck; accept or revert | [scorecard.py](../../../haslam/src/haslam/joint/scorecard.py) |
 | 7. Finish | full bridge (repair rounds `auto`, then the last mile) over the whole board, critical copper locked; judged the same way | stages.route(finish=True) |
+| 8. Power copper | on the kept board: power copper, reference planes and return vias (`haslam.route.finish` parts), DRC-gated; kept unless worse on rank or routed physics (`scorecard.no_worse`); if worse, the power part alone is tried | stages.power_copper |
 
-**Stopping (time-driven, no iteration cap).** Steps 1–6 repeat until the board is clean with no module flagged, or the time left for windows is below what a window has been taking. Reserves set aside up front: finishing stage max(120 s, 20 %), final write max(25 s, 4 %). When every window is exhausted, a new cycle samples them again with new seeds and the history so far. End the loop after two consecutive cycles that keep nothing ("no improvement (cycle k)") or a cycle in which nothing could be routed (< 5 s).
+`--no-modules` skips the module stage and `--max-iters 0` the windows (steps 1–6); the benchmark's staged control uses both. The finishing stage (7) and the power copper (8) still run; `--no-finish` and `--set final_power_copper=0` turn them off.
+
+**Stopping (budget-driven, no iteration cap).** Steps 1–6 repeat until the board is clean with no module flagged, or the time left for windows is below what a window has been taking. Reserves set aside up front: finishing stage max(120 s, 20 %), final write max(25 s, 4 %). When every window is exhausted, a new cycle samples them again with new seeds and the history so far. End the loop after two consecutive cycles that keep nothing (`patience_cycles`; "no improvement (cycle k)") or a cycle in which nothing could be routed (< 5 s).
 
 **Stop reasons.** No stage burns the clock; each reports why it stopped: placer (planned moves done or clock); closed-loop legality (legal or round cap); Freerouting (COMPLETED, STAGNATION, NO_IMPROVEMENT or TIMED_OUT, plus the optimizer's reason); bridge repair (clean, no improvement, time); the loop's own reason. `tools/research/joint/joint_stops.py` tabulates them per arm.
 
 **Several starts** (`starts` 2, `starts_max` 8, `haslam.joint.starts`): the command line runs the whole flow twice with different seeds, each a process with its own full `--time`, and delivers the best finished board by the loop's own rule (`scorecard.accept`). While no finished board is clean it makes two more, up to eight; errors the input board already has between items no placement moves do not count (`drc_items.own_errors`, the benchmark's rule). Every start settles its silkscreen artwork last; where silkscreen findings are errors on the board, its card is then counted again, so starts are compared on the boards they deliver. Start 0 has the run's seed; a crashed start costs that start only; another start is begun only when the longest finished one still fits the run's wall limit. One start with `--start`, in a stage run and under restart.py; `--set starts=N` makes exactly N. Measured: four starts against one (starts-rail-1, 110 boards): clean +6.4 points [+1.8, +10.9], open connections −0.97 per board [−1.60, −0.49], physics sum −1.25 [−1.85, −0.70], CPU 3.3×. This rule against four starts, replayed on the 102 boards × 16 stored starts of starts-16: clean +2.2 points [+1.0, +3.7], open connections −0.24 [−0.38, −0.12], equal CPU, but on always-clean boards the physics gain over one start is 10.0 % instead of 17.0 %. The rule itself has not run in an experiment.
 
-**Finishing stage (step 7)** runs in its reserve: it brings the staged pipeline's completion without giving up the module copper. If connections stay open, a second finishing try releases the critical copper of the modules on their corridors, priced by the acceptance rule. The staged baseline (`--max-iters 0`) has no finishing stage.
+**Finishing stage (step 7)** runs in its reserve: it brings the staged pipeline's completion without giving up the module copper. If connections stay open, a second finishing try releases the critical copper of the modules on their corridors, priced by the acceptance rule. It runs only when the board is not clean and more than 60 s are left.
 
 **The kept board always gets a last mile:** with ≤ 60 s left for step 7, `lastmile.close` runs on its open nets instead, for at least 60 s, into the write reserve if need be (OUTPUT is renamed into place).
 
@@ -86,7 +90,7 @@ Sequence after rip-up:
 3. Re-route by **`haslam.route.incremental.route_open`**: the bridge's constraint translation, but cheap: only open connections; up to 3 autorouter passes in one run (the fork's `autorouter.max_passes`), > 1 only while connections are open; optimizer off (`optimizer.enabled=false`); item order from the seed (`autorouter.item_order_seed`); no repair rounds; the loop's evaluation is the single DRC.
 4. Everything except critical copper unlocked; `lastmile.close` joins what is still split on the window's nets (grid router with negotiated rip-up of unlocked tracks, critical copper fixed).
 
-Because `route_open`'s cost grows with open connections (Freerouting ≈ 1–2 CPU s per open connection, [evidence](../../research/joint/haslam-joint-loop.md#results)), the window's rip-up is local: every net loses only the items inside the window and at the moved pads; none is ripped whole. `--set window_router=bridge` restores the full bridge for windows. The first route skips the bridge's last mile (on by default since c9c49d6) when a finishing stage follows, because there it only took the windows' time; the staged baseline keeps it.
+Because `route_open`'s cost grows with open connections (Freerouting ≈ 1–2 CPU s per open connection, [evidence](../../research/joint/haslam-joint-loop.md#results)), the window's rip-up is local: every net loses only the items inside the window and at the moved pads; none is ripped whole. `--set window_router=bridge` restores the full bridge for windows. The first route keeps the bridge's last mile: 7 % fewer open connections at the same CPU (`loop-window-bench`, 69 boards, p 0.020); `--set first_last_mile=0` turns it off.
 
 ## Acceptance
 
@@ -103,8 +107,8 @@ Thresholds scale by max(1, Σu); copper length and vias are reported, a tie-brea
 
 ## Determinism and budgets
 
-- Stage seeds derive from the run's seed and the iteration (`derive_seed`); windows ordered by priority then position; Freerouting is deterministic for an item order; window anneal uses a fixed move count. So a seed repeats whenever no time budget binds; on a loaded host the clocks can bind.
-- Budget = wall seconds: 30 % placer, 60 % of the rest for the first route, then windows, the finishing reserve and the write reserve.
+- Stage seeds derive from the run's seed and the iteration (`derive_seed`); windows ordered by priority then position; Freerouting is deterministic for an item order; window anneal uses a fixed move count. So a seed repeats whenever no wall-clock budget binds; new items get uuids seeded from the input and options, because KiCad saves in uuid order and later stages read in file order.
+- Budget (`--time`) = seconds of wall time, or of counted work with `HASLAM_BUDGET=work` (every benchmark control and `layout.sh`; [budget.py](../../../haslam/src/haslam/budget.py)), where a deadline means the same work on any host: 30 % placer; for the first route 60 % of what was left before the module stage (`module_clock`), so modules cannot starve it; then windows, the finishing reserve and the write reserve. Step 8 has a budget of its own on top (`stages.power_copper_need`), not what the loop left.
 - A Freerouting slot wait (`freerouting._Slot`) is subtracted from the budget; after the budget the router runs without a slot (`slot_gave_up`). Reason: outside the haslambench sandbox, where slot locks are shared with other jobs, a finishing bridge once ran past its budget waiting for one.
 
 ## Measured

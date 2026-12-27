@@ -36,7 +36,7 @@ Keys: `haslam.em`, `haslam.excite`, `haslam.intent`, reduced-order model, R2 gat
 
 ## Open: the neutral area price
 
-`AREA_COST` = 0.05 mW_eq/mm² (`haslam/src/haslam/intent/route.py`, since 5199c80 without a stated basis) sets every power width when an intent is silent, w* = 3.1 mm/A on 35 µm copper.
+Closed by the A/B below: `AREA_COST` = 0.2 mW_eq/mm² (`haslam/src/haslam/intent/route.py`) sets the power widths of `haslam.em.pnr --intent` when an intent is silent, w* = 1.6 mm/A on 35 µm copper. It was 0.05 (3.1 mm/A) from 5199c80, without a stated basis.
 - **Economic basis [S][I]:** a 2-layer board at volume costs $0.0003–0.0008/mm² ([PCBCart](https://www.pcbcart.com/article/content/how-much-does-a-pcb-cost)); 1 mW for 5 years at $0.15/kWh is $0.0066; so 0.05–0.12 for an always-on board, about 4× more at 25 % duty.
 - **Human layouts [M]:** 147 rail nets carrying ≥ 0.1 A in haslam's DC plan on 59 of the 112 suite boards (`tools/research/physics/area_cost_widths.py`). The human p90 width implies a median 0.64 (IQR 0.18–3.4). At 0.3–3 A the median human width is 0.4–0.5 mm, where w*(0.05) is 0.9–3.5 mm; 3 % of human nets are that wide. The plan's currents are priors (0.15–1× ratings), which biases the implied price up.
 - **Router widths at 0.05 [M]:** battery and VBUS rails 1.5–3 mm (aura, chaac, echoplayer, boost), 1V8_SYS 2 mm (ddr5); the locked power copper is where completion suffered above.
@@ -52,8 +52,10 @@ Keys: `haslam.em`, `haslam.excite`, `haslam.intent`, reduced-order model, R2 gat
 
 ## Next
 
-1. Give the intent's widths to the completion router as KiCad net-class rules (one routing pass, power at intent widths, DRC checks the same rules).
-2. Price with the evaluator's two bands before trusting contracts.
-3. Per-section field windows.
+State at `ff8ae7808` (2026-12-25): `haslam.em.pnr` stays a standalone tool that no default stage calls.
+
+1. Power at planned widths in the completion router: done another way. The bridge plans rail widths from the DC plan's drop budget and heat (`width_drop`, #219; need-width retry, #281), not from the intent's prices ([power-net-track-width](../routing/power-net-track-width.md)).
+2. Price with the evaluator's two bands before trusting contracts: not done.
+3. Per-section field windows: not done.
 
 Comparison pages of these runs: published privately as artifacts, regenerated with `route_view.py`.

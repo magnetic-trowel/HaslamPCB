@@ -75,10 +75,19 @@ Sprint, both suites pooled (255-256 pairs on 128 boards):
 
 ## 4. The change
 
-`haslam.route.bridge` option `power_boards` (default 1.4; `--set power_boards=0` turns it off): on a board with a
-routing class at least that factor wider than its narrowest class, `router_settings` sends
+First form (2026-11-30, #198; the one measured in § 3): `haslam.route.bridge` option `power_boards=1.4`. On a board with
+a routing class at least that factor wider than its narrowest class, `router_settings` sent
 `autorouter.start_necked=false` and `automatic_neckdown=true` (floored at the board's legal minimum, as `--neckdown`);
-other boards get exactly the settings they got before. No fork change (control build 37b1a8b).
+other boards got exactly the settings they got before. No fork change (control build 37b1a8b).
+
+Form on main since 2026-12-17 (#281): the policy is per net, with no width ratio. `power_boards=True` (default;
+`--set power_boards=0` turns it off) sends every net with a planned current, with the width its current needs
+(`constraints.current_nets`: drop and heat need of rails, heat need of grounds), as the fork's
+`autorouter.current_net_widths_um`. Such a net never starts necked, necks down at pins, and retries a failed connection
+at its need before the neck; other nets route as before. Reason for the change: a per-board gate turned the policy off
+on boards whose needs lie below the neck, `start_necked` came back, and copper loss doubled on diode663. Measured in
+`rcw4-broad` (44 boards x 3 seeds, joint-fixed, against main 04029cd, 2026-12-17): boards clean on any seed 0.977 both,
+on seed 0 0.977 -> 0.955 (one board), physics sum 10.85 -> 10.68 per board.
 
 ## 5. Measurement hazards met
 
@@ -90,7 +99,9 @@ other boards get exactly the settings they got before. No fork change (control b
    never below FV; 0.72 K vs 0.56 K FV at 0.8 mm). Main's evaluator also misses the LTC3115-1 converter without
    `gfix-pvout-cell` (PVOUT). Both are separate changes.
 3. `power_copper` leaves VBAT and VBUS of obd-solar unwidened: its quiet-net rule (a net is widened only when every
-   load current on it is stated) counts them quiet. Open.
+   load current on it is stated) counts them quiet. Fixed on 2026-11-27 (#194): a net is quiet, and left alone, only
+   when every load current on it is stated and the loss is under `widen_min_loss_uW`; a current from a prior no longer
+   makes a net quiet (`PowerCopper.quiet_nets`).
 
 ## Sources
 

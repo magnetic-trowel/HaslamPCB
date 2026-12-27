@@ -57,7 +57,7 @@ $K sprint f54-main   --base staged --commit b798c5bc --note "F54 neutrality: ori
 $K sprint f54-branch --base staged --commit <pushed branch head> --note "F54 neutrality: bme280-array fixes"
 ```
 
-Verdict: neutral if f54-branch equals f54-main per board and seed (DRC, physics). Baselines to re-run: none for intent-less boards; haslamres `--intent` evaluations and any run with `HASLAM_HOTLOOP_OWN_WINDOW=1`.
+This check was not run (no `f54-*` experiment in the store on 2026-12-25); the branch was merged as [a6b6b4f95](https://github.com/magnetic-trowel/HaslamPCB/commit/a6b6b4f95) (#194), so the branch commits named here are not on main. Verdict it was to give: neutral if f54-branch equals f54-main per board and seed (DRC, physics). Baselines to re-run: none for intent-less boards; haslamres `--intent` evaluations and any run with `HASLAM_HOTLOOP_OWN_WINDOW=1`.
 
 ## 2026-12-24: parts library
 
@@ -90,4 +90,4 @@ Sample: 23 boards (19 with a changed lookup, 4 without), same settings, 22 finis
 
 ## Sources
 
-Scratch results (not committed, third-party boards): `scratchpad/f54/out2/{before,after,own}/<stage>/<board>/`. Commits: c6d719a, 7cad586, 0a5e45f, 6379503, 51d1737, e360ef7, faae92a8, f686563, bf7a5de, 0ebfad6a, 4398cfa, e4fd6d79.
+Scratch results (not committed and not in the results store, so the tables cannot be recomputed from stored runs): `scratchpad/f54/out2/{before,after,own}/<stage>/<board>/`. Commits: c6d719a, 7cad586, 0a5e45f, 6379503, 51d1737, e360ef7, faae92a8, f686563, bf7a5de, 0ebfad6a, 4398cfa, e4fd6d79.

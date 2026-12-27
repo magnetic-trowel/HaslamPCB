@@ -71,7 +71,7 @@ No study applies LLM -> MILP formulation to PCB placement; RAC's fixed relation 
 
 ## Loop design for our system
 
-Status at HEAD (2026-12-03): no agent loop in the repo: no model call, planner, token ledger or repair menu. The commanding LLM (e.g. Claude Code) drives file-based commands. Built pieces: relation bundle in (`haslam.intent.relations`), per-relation status and hazards out (`relation_unmet`, `relation_conflict`), independent KiCad DRC recheck (`haslam.board_hazards`), advice/decide/verify rounds with a log (`haslam.intent.session`). Not built: items 2, 4, 5, 8, 9; item 6 exists only as the session folder (no in-memory board session, no rollback command).
+Status at HEAD (2026-12-24): no agent loop in the repo: no model call, planner, token ledger or repair menu. The commanding LLM (e.g. Claude Code) drives file-based commands. Built pieces: relation bundle in (`haslam.intent.relations`), per-relation status and hazards out (`relation_unmet`, `relation_conflict`), independent KiCad DRC recheck (`haslam.board_hazards`), advice/decide/verify rounds with a log (`haslam.intent.session`). Not built: items 2, 4, 5, 8, 9; item 6 exists only as the session folder (no in-memory board session, no rollback command).
 
 1. Loop: LLM proposes a relation bundle -> KiCad-side solvers realize it (group placement, MILP/CP-SAT legalization, critical-net routing, bulk routing via Freerouting or PNS, width/impedance/clearance calculators) -> independent checkers (kicad-cli DRC/ERC, parity, per-relation oracles) -> structured conflicts and relaxations back [I].
 2. Repairs from rule-engine-generated menus with DFS, backtracking, anti-cycle memory (DRC-Aid) [I].

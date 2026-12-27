@@ -457,6 +457,24 @@ Use: `grep -w XD113 docs/IDS.md`.
 | PC42 | Human-relative physics | [ideas/physics-first/critics#f-reporting-and-the-repair-loop](ideas/physics-first/critics.md#f-reporting-and-the-repair-loop) |
 | PC43 | Physics best-of-k as a separate column | [ideas/physics-first/critics#f-reporting-and-the-repair-loop](ideas/physics-first/critics.md#f-reporting-and-the-repair-loop) |
 | PC44 | Layer-type hygiene probe | [ideas/physics-first/critics#f-reporting-and-the-repair-loop](ideas/physics-first/critics.md#f-reporting-and-the-repair-loop) |
+| PD1 | Rail copper demand as a placement term | [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant) |
+| PD2 | Rail-sheet sources | [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant) |
+| PD3 | Converter cells as rail terminals with orientation freedom | [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant) |
+| PD4 | Load clusters and cluster bulk capacitance | [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant) |
+| PD5 | Power verdict in the joint loop and restart ranking | [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant) |
+| PD6 | Width as a priced resource in the last stages | [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant) |
+| PD7 | Corridors with an exact path, not demand maps | [ideas/physics-first/power-distribution#2-ideas-common-to-every-variant](ideas/physics-first/power-distribution.md#2-ideas-common-to-every-variant) |
+| PD8 | Layer roles from one decision | [ideas/physics-first/power-distribution#3-two-layer-variant-v2](ideas/physics-first/power-distribution.md#3-two-layer-variant-v2) |
+| PD9 | Cut damage priced as ΔL and ΔR | [ideas/physics-first/power-distribution#3-two-layer-variant-v2](ideas/physics-first/power-distribution.md#3-two-layer-variant-v2) |
+| PD10 | Power pair routing for boards without a ground pour | [ideas/physics-first/power-distribution#3-two-layer-variant-v2](ideas/physics-first/power-distribution.md#3-two-layer-variant-v2) |
+| PD11 | Top-side rail pours from leftover space | [ideas/physics-first/power-distribution#3-two-layer-variant-v2](ideas/physics-first/power-distribution.md#3-two-layer-variant-v2) |
+| PD12 | Plane assignment by physics benefit | [ideas/physics-first/power-distribution#4-multilayer-variant-v4-planes](ideas/physics-first/power-distribution.md#4-multilayer-variant-v4-planes) |
+| PD13 | Plane partition as a multi-label graph cut | [ideas/physics-first/power-distribution#4-multilayer-variant-v4-planes](ideas/physics-first/power-distribution.md#4-multilayer-variant-v4-planes) |
+| PD14 | Placement that makes partitions easy | [ideas/physics-first/power-distribution#4-multilayer-variant-v4-planes](ideas/physics-first/power-distribution.md#4-multilayer-variant-v4-planes) |
+| PD15 | Via contact design | [ideas/physics-first/power-distribution#4-multilayer-variant-v4-planes](ideas/physics-first/power-distribution.md#4-multilayer-variant-v4-planes) |
+| PD16 | Stackup-aware defaults when the stackup is unknown | [ideas/physics-first/power-distribution#4-multilayer-variant-v4-planes](ideas/physics-first/power-distribution.md#4-multilayer-variant-v4-planes) |
+| PD17 | Parallel layers plus stitching for high current | [ideas/physics-first/power-distribution#5-high-current-variant-any-layer-count-rails--5-a-or-drop-limited-ℓ--20-mm](ideas/physics-first/power-distribution.md#5-high-current-variant-any-layer-count-rails--5-a-or-drop-limited-ℓ--20-mm) |
+| PD18 | Electro-thermal check in the loop | [ideas/physics-first/power-distribution#5-high-current-variant-any-layer-count-rails--5-a-or-drop-limited-ℓ--20-mm](ideas/physics-first/power-distribution.md#5-high-current-variant-any-layer-count-rails--5-a-or-drop-limited-ℓ--20-mm) |
 | PST1 | Stage ledger | [architecture/power-stage-synthesis#3-pst1-stage-ledger-operating-point-and-device-facts](topics/architecture/power-stage-synthesis.md#3-pst1-stage-ledger-operating-point-and-device-facts) |
 | PST2 | Stage objective | [architecture/power-stage-synthesis#4-pst2-stage-objective-in-physical-units](topics/architecture/power-stage-synthesis.md#4-pst2-stage-objective-in-physical-units) |
 | PST3 | Stage synthesis | [architecture/power-stage-synthesis#5-pst3-stage-synthesis](topics/architecture/power-stage-synthesis.md#5-pst3-stage-synthesis) |
@@ -464,7 +482,7 @@ Use: `grep -w XD113 docs/IDS.md`.
 | PST5 | Physics-aware board rank | [architecture/power-stage-synthesis#8-pst5-physics-in-the-delivered-board-key](topics/architecture/power-stage-synthesis.md#8-pst5-physics-in-the-delivered-board-key) |
 | PST6 | Converter scoreboard | [architecture/power-stage-synthesis#9-pst6-converter-scoreboard](topics/architecture/power-stage-synthesis.md#9-pst6-converter-scoreboard) |
 | PST7 | Staged plan | [architecture/power-stage-synthesis#10-pst7-staged-plan-with-kill-criteria](topics/architecture/power-stage-synthesis.md#10-pst7-staged-plan-with-kill-criteria) |
-| PST8 | Active-line map | [architecture/power-stage-synthesis#11-pst8-relation-to-active-lines](topics/architecture/power-stage-synthesis.md#11-pst8-relation-to-active-lines) |
+| PST8 | Active-line map | [architecture/power-stage-synthesis#10-pst7-staged-plan-with-kill-criteria](topics/architecture/power-stage-synthesis.md#10-pst7-staged-plan-with-kill-criteria) |
 | PST9 | Port negotiation | [architecture/power-stage-synthesis#7-pst9-port-negotiation-between-stage-placer-and-router](topics/architecture/power-stage-synthesis.md#7-pst9-port-negotiation-between-stage-placer-and-router) |
 | PST10 | Library dominance | [architecture/power-stage-human-parity#2-the-parity-principle](topics/architecture/power-stage-human-parity.md#2-the-parity-principle) |
 | PST11 | Chip library and retrieval | [architecture/power-stage-human-parity#3-work-items](topics/architecture/power-stage-human-parity.md#3-work-items) |

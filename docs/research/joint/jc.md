@@ -1,6 +1,6 @@
 # Joint layer collapse by continuation (jc), its predecessor negotiate, and jc2
 
-**Status:** jc worked (best family); negotiate partial; jc2 likely worked, unconfirmed (stopped at 61–62 of 99 attempts).
+**Status:** jc worked on ab33 (best pnr family) and lost to the haslam line on the 213 merit boards; negotiate partial; jc2 undecided (tie with jc on the merit boards).
 **First published:** 2026-10-24, commit [e55d880](https://github.com/magnetic-trowel/HaslamPCB/commit/e55d880d62b400dafeda64c771d763fedf44f1ca) on branch `claude/keen-wright-mlkjv6` (results [0d4b7e9](https://github.com/magnetic-trowel/HaslamPCB/commit/0d4b7e94061b3ca99bc19a76658eb0e8d0363677); idea doc [1a36bd0](https://github.com/magnetic-trowel/HaslamPCB/commit/1a36bd0caa665eacade6cf757d6e4521db492cb8); negotiate [44831ff](https://github.com/magnetic-trowel/HaslamPCB/commit/44831ff3f802b1758b9c1299e0ae0b212d581f9a); jc2 [7c80c05](https://github.com/magnetic-trowel/HaslamPCB/commit/7c80c052c3007e04658122c452002e256c0399b0), results [36270e7](https://github.com/magnetic-trowel/HaslamPCB/commit/36270e7711003e2565fd4cb3b172f1bacf624d1d)).
 
 Scope: start with every part at its own optimum and every net routed alone (overlaps allowed), then raise one price β on shared space so parts and wires both move apart until the board is legal. Not here: extensions on top of jc -> [jc-extensions.md](jc-extensions.md); pour-damage maps in jc -> [pour-models.md](pour-models.md#pour-damage-maps-in-jc-t4); haslam's own joint loop -> [haslam-joint-loop.md](haslam-joint-loop.md).
@@ -54,7 +54,7 @@ v7, joint tasks, engine v6.3, 3 seeds, **partial** (jc 88, jc_lv 94 of 99 attemp
 
 xf3 jc baselines (fixed engine 4c4330a, all 33 boards, 3 seeds): rows "base jc" in [pour-models.md](pour-models.md#pour-damage-maps-in-jc-t4) and [jc-extensions.md](jc-extensions.md#min-plus-best-response-maps-t1).
 
-**Verdict: worked (best family).** Best legality and clean rate in both eras, best fast physics in v5. Caveats: v5 is one seed; v7 clean gains over `combo` within seed noise and the jc runs incomplete; more vias than combo (+70% v5, +50% v7); weaker on large B boards; `RoutedPhys` time (`jc_full`) outside the CPU clock. Bugs found later are fixed in jc2. Merit arms: `jc`, `jc_lv`, `jc_full`; merit-suite result → [below](#jc-on-the-213-board-merit-suite-2026-10-2930).
+**Verdict: worked (best family).** Best legality and clean rate in both eras, best fast physics in v5. Caveats: v5 is one seed; v7 clean gains over `combo` within seed noise and the jc runs incomplete; more vias than combo (+70% v5, +50% v7); weaker on large B boards; `RoutedPhys` time (`jc_full`) outside the CPU clock. Bugs found later are fixed in jc2. Merit arm finished: `jc` (`jc_lv`, `jc_full` pruned); result → [below](#jc-on-the-213-board-merit-suite-2026-10-2930).
 
 ## jc2: jc hardened
 
@@ -88,27 +88,23 @@ xf3 jc baselines (fixed engine 4c4330a, all 33 boards, 3 seeds): rows "base jc" 
 - jc2_fix's lower legality comes from the 5 boards engine v6.4 changes; on the 28-board subset legal is 0.981 for both.
 - 5-board devB screen (1 seed): the fix stack does not hurt routed physics (1.14 vs jc 1.23); min-plus does (1.54).
 
-**Verdict: likely worked, unconfirmed.** A cleanup of jc, not a new method: fewer vias and open connections, equal length, clean within seed spread; most of the gain from end-phase bug fixes. Merit arms: `jc2_fix`, `jc2_fixmp_lv`.
+**Verdict: undecided; ties jc on the merit boards.** A cleanup of jc, not a new method: fewer vias and open connections, equal length, clean within seed spread; most of the gain from end-phase bug fixes. Merit arm finished: `jc2_fix` (`jc2_fixmp_lv` pruned).
 
 ## jc on the 213-board merit suite (2026-10-29/30)
-The v5 headline (legal 0.879, clean 0.667, physics 0.82× human) is one seed on 33 boards, and 0.82 is fast physics; routed physics there was 1.05. On the merit suite jc loses to the haslam line and is not worth porting into `haslam` [C].
+Full table, setup and limits: [merit-213](merit-213.md). The v5 headline (legal 0.879, clean 0.667, physics 0.82× human) is one seed on 33 boards, and 0.82 is fast physics; routed physics there was 1.05.
 
-| all 213 merit boards, attempt 0 | cp1 | completion | opens | CPU h | no output |
-|---|---|---|---|---|---|
-| pnr jc / jc2_fix / pjc2 | 0.225 / 0.230 / 0.230 | 0.850 / 0.847 / 0.842 | 4,386 / 4,050 / 4,644 | 149 / 142 / 151 | 12 |
-| haslam staged / haslam joint loop | 0.291 / 0.305 | 0.906 / 0.898 | 4,884 / 5,675 | 127 / 133 | 6 / 6 |
-| haslam bridge on the human placement | 0.268 | 0.927 | 6,160 | 107 | 4 |
-| jc2_fix placement + haslam bridge (hybrid, branch `hybrid-pnr-haslam`) | 0.258 | 0.786 | 4,969 | 169 | 21 |
+- jc cp1 0.225, staged 0.291, joint loop 0.305; jc loses to staged 2 against 16 boards (p 0.0013).
+- By split: B jc 0.375, staged and joint loop 0.458; C jc 0.087, joint loop 0.175, staged 0.151.
+- jc2_fix against jc: 2 boards won, 1 lost; opens Δlog1p −0.015 [−0.059, +0.026]: a tie.
+- Physics: no advantage over the haslam line (jc vs joint loop lower on 19 boards, higher on 25; vs staged 24 and 21). An earlier version of this page gave module ratios to human of 0.47 (jc), 0.87 and 1.19; the stored results do not reproduce them.
+- jc2_fix's placement routed by the haslam bridge (tag `archive/hybrid-pnr-kae`): cp1 0.258, completion 0.786, 21 boards without output: below the bridge on the human placement (0.268, 0.927).
+- `pnr route_only` costs 7 CPU-h for 213 boards against the bridge's 107 and leaves more opens (3,112 against 1,728 on the 197 boards both finished; 2 boards won, 19 lost).
 
-- By split, cp1: B (72 boards) staged 0.458, joint loop 0.458, jc 0.375; C (126) joint loop 0.175, staged 0.151, jc 0.087.
-- Physics: module ratio on the 28 A+B human-clean boards jc **0.47**, joint loop 0.87, staged 1.19; on fully routed boards jc / joint loop 1.10 (n 28, jc worse), jc / staged 0.815.
-- Engine 957a37f (fast router, anytime output), 120 CPU-s per attempt as in the scorecard, under the restart wrapper. Sources: haslamres experiments `merit-500r3` (pnr arms) and `merit-500r3k` (haslam arms), same days and evaluators (DRC 98dc632c1679).
-- Verdict: jc's legality and clean-rate lead does not carry over from ab33 to the merit suite; it keeps good physics on small boards. `pnr route_only` (7 CPU-h for 213 boards vs bridge 107 h; opens 2,749 vs 1,435 on 195 common boards) is cheap but weaker: a possible fast probe, not a finisher [I].
+**Verdict:** jc's lead on ab33 does not carry over to the merit boards; not worth porting into `haslam` [C].
 
 ## Open questions
 
-- v7 jc baselines unfinished (88 and 94 of 99) and without physics scores.
-- jc2: the remaining 37–38 attempts, physics scores, a base-vs-fix ablation.
+None worth running while the family trails the haslam line. The v7 baselines (88 and 94 of 99 attempts) and jc2 (61–62 of 99) were never finished or scored for physics.
 
 ## Code
 

@@ -5,12 +5,12 @@ Keys: differential pair, diff pair, skew, running skew, common mode, V_cm, coupl
 Tags: [P] primary, [S] snippet, [I] inference; VR statuses as in [si-fundamentals.md](si-fundamentals.md).
 
 ## Diff-pair design rules
-1. Each leg returns under itself: pairs are not self-returning; every return-path rule applies per leg.
+1. Along the route each leg returns under itself: pairs are not self-returning, and the rules on splits, voids and plane edges apply per leg. At a layer change the two legs' plane currents largely cancel, so a missing return via matters much less than for a single-ended via; symmetry matters more (rule 6).
 2. Skew budget: `skew_max = min(spec or vendor value, k·t_r)`, k ≈ 0.1, tighter for balanced links (Ethernet). 20% skew relative to t_r → 10% common mode; common mode dominates EMI and crosstalk. Convert ps → mm with the per-layer delay (KiCad 10 profiles; fallback Ott 150/180 ps/in).
 3. Running-skew compensation: walk both legs, insert a tune near the mismatch wherever |running skew| > ~0.2 × budget [I]; end-of-route totals alone are not enough. Rounded corners do **not** remove skew.
 4. Coupling closer than ~0.5 mm buys no extra EMI benefit (driver imbalance dominates): choose the gap for Zdiff and density.
 5. Placer: pair leaves the driver heading the same way it enters the receiver (left/right turns cancel); cost on exit/entry direction alignment.
-6. Router: symmetric breakouts; short or uncoupled serpentine switchbacks; GND vias beside every diff via pair; equal via counts on both legs; enter connector pads from the non-stub end.
+6. Router: symmetric breakouts; short or uncoupled serpentine switchbacks; GND vias beside a diff via pair only in symmetric positions (one on each side, or none): a single lopsided via raises conversion to common mode; equal via counts on both legs; enter connector pads from the non-stub end.
 7. Constraints to emit: `diff_pair_gap`, `diff_pair_uncoupled (max 1.14mm)`, `skew within_diff_pairs`, `via_count`; for high-speed interface pairs (TI scope) pair-to-other clearance 0.762 mm (30 mil) and 1.27 mm (50 mil to clocks). Other pairs take spacing from the crosstalk budget ([si-fundamentals.md](si-fundamentals.md)). Interface packs override ([interfaces/usb3-usb4-typec.md](interfaces/usb3-usb4-typec.md), [interfaces/pcie.md](interfaces/pcie.md), [interfaces/ddr.md](interfaces/ddr.md)).
 
 ## Diff-pair physics
@@ -59,7 +59,7 @@ Source: [KiCad 9 docs](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html) [P].
 
 ## Open questions
 - Vendor intra-pair skew differs up to 14× for USB3 ([interfaces/usb3-usb4-typec.md](interfaces/usb3-usb4-typec.md)).
-- **No general primary rule for the number or distance of return GND vias per differential via**, beyond TI's 200 mil and the XFP figure, whose dimensions are illegible.
+- **Return vias at differential vias.** Archambeault and Connor (IEEE EMC Society Newsletter, Winter 2011) [P]: little noise couples between the planes even without one; one asymmetric GND via raises mode conversion, and symmetric placement gave over 40 dB less on their board. TI asks for symmetric vias within 200 mil. No primary source gives a number or a distance beyond that. haslam's critic and `return_vias` still treat the two legs as two single-ended vias.
 - **The SPRAAR7J bend-figure annotations** (">1.5 x Trace Width", ">5 x Trace Width") are unexplained.
 
 ## Sources

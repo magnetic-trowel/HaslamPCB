@@ -12,7 +12,7 @@ Keys: buck, synchronous buck, CIN, CBYPASS, SW node, inductor dot, VOS, FB, Kelv
 6. Contested defaults need a context switch (Open questions): copper under the inductor, CIN/COUT ground separation, PMIC ground cuts.
 
 ## Buck numeric quick reference
- ([interface_rule_packs.md § 8](../../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md), cross-checked with VR):
+([interface_rule_packs.md § 8](../../../../research_notes/LLM%20driven%20PCB%20placement%20and%20routing/interface_rule_packs.md), cross-checked with VR):
 
 | Item | Value | Source |
 |---|---|---|
@@ -22,7 +22,7 @@ Keys: buck, synchronous buck, CIN, CBYPASS, SW node, inductor dot, VOS, FB, Kelv
 | CIN vs COUT ground | Rohm: **1–2 cm apart**. TI/MPS: short common return. **CONTESTED** | Rohm, [TI SNVA803](https://www.ti.com/lit/pdf/snva803), MPS [P] |
 | Power trace width | >1 mm/A (1 oz), >0.7 mm/A (2 oz) (Rohm) | [high-current.md#trace-width](high-current.md#trace-width) |
 | Thermal vias | **0.3 mm ID at ~1.2 mm pitch** (TI/Renesas: 0.3 mm at 1.0–1.2 mm) | Rohm [P]; [../thermal.md](../thermal.md) |
-| SW trace width | ≤100 mil (2.54 mm) | [TI LM10504](https://ti.com/document-viewer/LM10504/datasheet/layout) [P] |
+| SW trace width | ≤100 mil (2.54 mm), this part only; above ~2.5 A the 1 mm/A rule wins | [TI LM10504](https://ti.com/document-viewer/LM10504/datasheet/layout) [P] |
 | Loop anchors, overshoot, L1–L2 ≤0.127 mm, loop tiers | SNVA803 / EPC / AN-139 / SLYT682 values | [hot-loops.md](hot-loops.md) |
 
 ## Buck order and CIN
@@ -88,7 +88,7 @@ Keys: buck, synchronous buck, CIN, CBYPASS, SW node, inductor dot, VOS, FB, Kelv
 - "Star ground everything" is context-dependent. On multilayer boards, a plane + local hot loop + AGND island + single tie works; a literal star of traces adds inductance [I].
 
 ## PMIC ground cuts
- Renesas DA9080 ([AN](https://www.renesas.com/en/document/apn/da9080-pcb-layout-recommendations)) [P]: input caps on the device layer; L2 as the power-GND return, **with GND cuts between bucks**; output current on the top layer without vias.
+Renesas DA9080 ([AN](https://www.renesas.com/en/document/apn/da9080-pcb-layout-recommendations)) [P]: input caps on the device layer; L2 as the power-GND return, **with GND cuts between bucks**; output current on the top layer without vias.
 
 ## Buck rule IDs
 (RPA §1; full classes in [../datasheet-to-constraints.md](../datasheet-to-constraints.md)):
@@ -110,7 +110,7 @@ Keys: buck, synchronous buck, CIN, CBYPASS, SW node, inductor dot, VOS, FB, Kelv
 ## IRP buck_sync rule pack
 Precedence 20, summarised:
 - **Roles:** `cin_hf` ≤1 µF on VIN/PGND, preferring the smallest package; `cin_bulk` >1 µF; `ind` on SW; `cout`; `rfb_top` / `rfb_bot`.
-- **Parameters:** cin ≤2 mm (IRP marks it `hard: true`; here a soft objective scoped to MPS NB67x, per VR §3); bulk ≤20 mm; loop 2 / 10 / 20 mm²; di/dt 5 A/ns; L1–L2 ≤0.127 mm; 1 via/A; 1 mm/A; SW width ≤2.54 mm (LM10504); FB ≤3 mm [I].
+- **Parameters:** cin ≤2 mm (IRP marks it `hard: true`; here a soft objective scoped to MPS NB67x, per VR §3); bulk ≤20 mm; loop 2 / 10 / 20 mm²; di/dt 5 A/ns; L1–L2 ≤0.127 mm; 1 via/A; 1 mm/A; SW width ≤2.54 mm (LM10504 only; not above ~2.5 A); FB ≤3 mm [I].
 - **Placement:** priority order; same side. The F.Cu keep-out ring around the inductor applies only when the copper-under-inductor selector picks TI's variant (contested; see Conflicts).
 - **Routing:** SW = pad + minimum link, 0 vias, except the WCSP case above. FB node (divider → FB pin): 0 vias, on the IC side (MPS). VOUT sense trace (COUT pad → divider): may run on another layer, GND-shielded (LM5163/TPS560430). Neither runs parallel to SW or VIN. IRP's single `fb_trace` rule (0 vias *and* a layer other than SW) cannot be met when the divider sits beside the IC, so it is split here.
 - **Override:** a datasheet reference layout (precedence 40) sets the target loop area measured from the eval board.

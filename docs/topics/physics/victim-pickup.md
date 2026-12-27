@@ -5,6 +5,8 @@ Keys: pickup.peak, victim, receiver, haslam.excite.receivers, rx_budget_V, rx_f_
 
 Tags: [C] computed by the code named; [P] primary source (datasheet); [I] inference.
 
+Status at 2026-12-27: built in the evaluator (`excite.receivers`) and in the placer's coupling term (`haslam.physics.victims`, #358; §5).
+
 ## 1. The criterion
 
 The pickup at a victim pad, from one aggressor, is two terms (`haslam.excite.harm.peak`):

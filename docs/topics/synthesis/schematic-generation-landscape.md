@@ -7,7 +7,7 @@ Tags: [P] primary (paper, docs or source read); [S] snippet/secondary; [V] vendo
 
 ## Code-first tools and commercial generators
 
-Every open system that reaches a board has the LLM write code or a typed IR; a deterministic writer emits KiCad [P]. Our typed-IR plan has that shape [I].
+Every open system that reaches a board has the LLM write code or a typed IR; a deterministic writer emits KiCad [P]. haslamsynth has that shape ([built writer](#writer-and-parity-gate-design)).
 
 | Tool | Representation | Parts: chosen and checked | Checks | Output, readability | Licence; activity |
 |---|---|---|---|---|---|
@@ -26,7 +26,7 @@ Every open system that reaches a board has the LLM write code or a typed IR; a d
 - Diode: in blind comparisons of generated reference designs, Diode engineers preferred Sonnet 4.5 over Opus 4 (60:40) and over Sonnet 4 (82:18); testbenches grade requirements ("≥22 µF between power and ground"), not exact parts ([Anthropic](https://claude.com/blog/making-claude-a-better-electrical-engineer)) [V].
 - Not generators: Quilter and DeepPCB consume an existing schematic and board ([quilter](../landscape/quilter.md), [deeppcb](../landscape/deeppcb.md)); Cadstrom ("Sigma Engine", $6.8M seed) and AllSpice DRCY review designs [S]/[V]. Commercial context: [commercial-incumbents-and-startups](../landscape/commercial-incumbents-and-startups.md).
 - Readable vs exact: writers either auto-place and draw wires (schematizer, tscircuit, JITX, Weave) or write labels only (exact by construction). Wire-drawing writers have shipped shorts (→ [field evidence](#field-evidence-one-prompt-nine-tools)) [P].
-- Reuse **schematizer** (MIT) `labels` mode as the first `.kicad_sch` backend: emit its JSON netlist from our IR, one sheet per functional block; pretty layouts are a later optional view [I].
+- We wrote our own labels-only `.kicad_sch` writer, one sheet per block, instead of reusing **schematizer** (MIT) `labels` mode, the choice this survey first proposed ([below](#writer-and-parity-gate-design)).
 - Take ideas, not packages: atopile set-valued parameters with tolerances, bus parameters that alias voltage and sum current, `requires_pulls`; Diode topology test benches; Weave equivalence certificates; pcbGPT valid-pin-list errors ([tools table](part-selection-and-verification.md#how-tools-keep-parts-real-and-pinouts-right)) [I].
 - Do not ship atopile as a dependency: its required LCSC importer is AGPL-3.0 and its picker needs a hosted API key ([reuse-matrix](../licensing/reuse-matrix.md)) [I].
 
@@ -85,9 +85,9 @@ Every open system that reaches a board has the LLM write code or a typed IR; a d
 
 ## Writer and parity-gate design
 
-[I], from the facts above:
-1. **One writer interface** (schematizer first, our own if needed) providing: the harness-pinned format (10.0 = `20260306`, or `20250114` if 9.x users must open files); `lib_symbols` from a **pinned** KiCad library version; deterministic UUIDs and refdes; explicit no-connect flags; a PWR_FLAG insertion rule; project-name binding.
-2. **Parity gate, mandatory for any writer:** export the `kicad-cli` netlist, compare with the IR pin by pin, ignoring `#` references. Triage ERC JSON against an explicit expected-warning list; every other ERC item blocks.
+Built in haslamsynth (`tools/research/llm-design/synth/src/haslamsynth/`, [README](../../../tools/research/llm-design/synth/README.md)); the rules behind it [I]:
+1. **One writer** (`emit/kicad_sch.py`): format `20260306` (KiCad 10; 9.x cannot open it); a root sheet plus one sheet per block; a label on every pin stub, no drawn wires; UUIDv5 identifiers; no-connect and PWR_FLAG symbols.
+2. **Parity gate, mandatory for any writer** (`emit/netlist.py`, `compare`): export the `kicad-cli` netlist, compare with the IR pin by pin, ignoring `#` references. Triage ERC JSON against an explicit expected-warning list; every other ERC item blocks.
 3. **Board from netlist** in pcbnew Python on 10.x; switch to KiCad 11 IPC netlist import when it ships. Carry block, class and intent data across (→ [placement intent](part-selection-and-verification.md#placement-intent-at-schematic-time-q4)).
 4. Never let the LLM author `.kicad_sch` text or schematic coordinates; never commit unseeded random layouts; never treat ERC-clean as done.
 

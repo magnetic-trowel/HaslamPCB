@@ -8,7 +8,7 @@ Tags: [P] primary, [S] snippet, [I] inference.
 1. Rules depend on the controller; vendor spread 12.5–25×. DQ↔DQS: 2 ps (TI AM62x), 3.5 ps (Intel Agilex 5 [S]), 10 ps (Intel DDR3 [S]), 25 ps (Microchip PolarFire). ADDR↔CK: 4 ps (TI) to 100 ps (Microchip). Key every pack by controller vendor. Unknown controller: general policy is tightest [P] value (under review, [../rule-pack-format.md](../rule-pack-format.md)); this pack instead scales the Micron 1% rule linearly with clock period.
 2. Fly-by matching is per SDRAM: one `fromTo()` length/skew rule per SDRAM per group, plus `within_diff_pairs` for CK and DQS, in ps (KiCad 10 time domain) with per-layer and via delay from the stackup. A net-class-wide skew rule cannot express fly-by.
 3. Match only within a byte lane; cross-byte matching is "neither required nor recommended" (DDR4/LPDDR4).
-4. TI policy: match in the tool to <20% of each limit, keep full limit as `max`, confirm by power-aware IBIS simulation across PVT. Micron default: ~1% of clock period to matching (±1 mm address, ±0.5 mm data at 800 MHz).
+4. TI LPDDR4 policy (SPRAD06C ch. 3): match in the tool to <20% of each skew limit (not of propagation maxima or windows; for DDR4 this is our extension [I]), keep full limit as `max`, confirm by power-aware IBIS simulation across PVT. Micron default: ~1% of clock period to matching (±1 mm address, ±0.5 mm data at 800 MHz).
 5. Delay-to-length conversions differ (5–6.1 mil/ps): use the stackup delay model, not a constant.
 6. Placement: fly-by order controller → SDRAM1 → … → termination; VTT regulator and termination resistors at the far end.
 
@@ -88,7 +88,7 @@ Source: SPRAD06C Tables 3-6/3-7 [P].
 | LP4-DLY / STUB | Delays in ps; CA stub ≤0.51 mm, data stub ≤1.02 mm | K + S; G |
 | DDR-VIA | ≤20 ps per via when counts differ | G / K time-domain via model |
 | DDR-XBYTE | Never emit cross-byte skew rules | Pack policy |
-| DDR-DERATE | `opt` = 20% of each ps limit; `max` = the limit | Pack policy |
+| DDR-DERATE | `opt` = 20% of each skew limit; `max` = the limit. Not for propagation maxima or windows | Pack policy |
 
 ## Open questions
 - No JEDEC primary document read. ST AN5122, NXP i.MX8M guides, Xilinx UG583 and Intel EMIF tables not reachable as primary text.

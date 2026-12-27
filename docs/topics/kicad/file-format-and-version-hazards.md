@@ -9,7 +9,7 @@ Rules [I]: a subprocess may compute, never write ("A subprocess may compute, nev
 | Hazard | Detail |
 |---|---|
 | Format stamps | Highest KiCad 9 board stamp **20241229** (`_NUMERIC_NET_VERSION_MAX`); pcbnew 10 upgrades a KiCad 9 board to **20260206** through a bare `LoadBoard` + `SaveBoard` [P] ([POA CLAUDE.md](https://github.com/ProductOfAmerica/mcp-server-kicad/blob/f5f82e02ffe17bbcba806fec35f3302ee332fefc/CLAUDE.md)) |
-| Net references | Numeric `(net N)` in a KiCad 10 board "is accepted and silently rebound by load order (a real miswire, measured: `(net 2)` landed on GND with no error)"; named `(net "NAME")` in a KiCad 9 board is a hard reject [P] ([adr-cst-substrate.md](https://github.com/ProductOfAmerica/mcp-server-kicad/blob/f5f82e02ffe17bbcba806fec35f3302ee332fefc/docs/adr-cst-substrate.md)) |
+| Net references | Numeric `(net N)` in a KiCad 10 board "is accepted and silently rebound by load order (a real miswire, measured: `(net 2)` landed on GND with no error)"; named `(net "NAME")` is a hard reject in KiCad 9. On pcbnew 10.0.7 a numeric `(net 2)` in a 20260206 file loaded with no net and no error, and a named net in a 20241229 file loaded correctly [C] [P] ([adr-cst-substrate.md](https://github.com/ProductOfAmerica/mcp-server-kicad/blob/f5f82e02ffe17bbcba806fec35f3302ee332fefc/docs/adr-cst-substrate.md)) |
 | Net table | KiCad 10 boards have no top-level net table. Konnect read the name "at index 2 unconditionally", got `""` for every pad, reported 0 nets; wrote zones as `(net 0)`, "an electrically orphaned pour reported as success" (#192) [P] ([1a11f69](https://github.com/mixelpixx/Konnect/commit/1a11f69771c5566f6b621ae4ae4eeffdf9a05cd2), [f2372ca](https://github.com/mixelpixx/Konnect/commit/f2372ca429688ce955c68d2790ca379869adc637)) |
 | Unknown layers | `Dwgs.User`, `User.1–45`, inner copper beyond In2 mapped to `BL_UNDEFINED`; KiCad 10.0.5 indexes its layer bitset with the unvalidated value; placing a stock USB-C footprint "faulted KiCAD at `0xc0000005` … discarding the session's unsaved board"; client saw only an NNG timeout [P] ([ff518c8](https://github.com/mixelpixx/Konnect/commit/ff518c80235c6d546d0b93266fdaad4a57ee0cc4)) |
 | Socket probe | a raw connect "never completes NNG's handshake, and afterwards KiCad answers no client at all … until pcbnew restarts" (#498); discover the socket through filesystem metadata only [P] ([7e2d787](https://github.com/mixelpixx/Konnect/commit/7e2d787603406e6def19fed28f432d77696a55b3)) |
@@ -24,7 +24,7 @@ Emit version-gated: numeric nets up to stamp 20241229, named nets above; canonic
 **`pcbnew.SaveBoard` "is not a reformat: it drops data"** [P] ([adr-cst-substrate.md](https://github.com/ProductOfAmerica/mcp-server-kicad/blob/f5f82e02ffe17bbcba806fec35f3302ee332fefc/docs/adr-cst-substrate.md)):
 | Loss | Measurement |
 |---|---|
-| Coincident `PCB_SHAPE`s de-duplicated (writer's `std::set` ignores UUIDs) | vme-wren 554 → 552 |
+| Coincident `PCB_SHAPE`s de-duplicated (writer's `std::set` ignores UUIDs) | vme-wren 554 → 552; two equal silk lines → 1 on 10.0.7 [C] |
 | Hidden `fp_text` destroyed at load (KiCad 9) | 32 → 0 |
 | `fill_zones` on KiCad's `multichannel_mixer-unrouted` | format upgraded in place, 114 footprint property UUIDs dropped, user layers renamed, returned `status="ok"` |
 | No-op round trip on Windows | 760 LF → CRLF |

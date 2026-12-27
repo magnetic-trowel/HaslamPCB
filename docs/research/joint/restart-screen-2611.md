@@ -31,4 +31,4 @@ Keys: --screen, --screen-s, successive halving, ASHA, rung_plan, Halving, restar
 - Source: haslamres experiment `j1-screen`, `analyze.py` at b8fd7f6.
 
 ## Verdict
-Did not work on the joint method: the effect (−1.6 % opens, +6.8 % physics) is inside the A/A spread, at 5.5 % more CPU, and the screen leaves fewer boards with any joint window (20 vs 30). Extending to the other 129 merit boards (about 90 CPU-h) was judged low value [I].
+Undecided on the joint method: the effect (−1.6 % opens, +6.8 % physics) is inside the A/A spread, at 5.5 % more CPU, and the screen leaves fewer boards with any joint window (20 vs 30). Extending to the other 129 merit boards (about 90 CPU-h) was judged low value [I].

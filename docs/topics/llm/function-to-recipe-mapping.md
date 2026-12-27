@@ -60,7 +60,7 @@ Field example: the JLCPCB build fixed an FB trace beside the SW node with a 1.2 
 
 ## Draft recipe table
 
-Status at HEAD (2026-12-03): no recipe table or rule pack in code. haslam turns recognized structures into physics terms (loop inductance, overshoot, PDN impedance, heat, pickup) and prices those; stated distances enter only as relations with a `source` ([layout-intent-from-datasheets](../workflow/layout-intent-from-datasheets.md)). The Hard column's DRC compilation exists only for voltage spacing (haslamsynth `emit/project.py`).
+Status at HEAD (2026-12-24): no recipe table or rule pack in code. haslam turns recognized structures into physics terms (loop inductance, overshoot, PDN impedance, heat, pickup) and prices those; stated distances enter only as relations with a `source` ([layout-intent-from-datasheets](../workflow/layout-intent-from-datasheets.md)). Of the Hard column's DRC compilation only voltage spacing, creepage, edge clearance and pad-to-zone connection exist (haslamsynth `emit/project.py`).
 
 [I]. Hard = compiled to DRC or physics checks; soft = placer weight; `null` = qualitative only.
 

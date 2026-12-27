@@ -18,12 +18,12 @@ Keys: state at HEAD, current state, default flow, what is on by default, main sw
 
 ## Default flow
 
-1. `python -m haslam.route.cli route` (the bridge, on a placed board): reference planes on inner layers (`haslam.route.ref_planes`; per board: none, ground, or ground and one rail), plane and ball escapes, Freerouting, DRC repair rounds, the last mile, then the finish stage.
+1. `python -m haslam.route.cli route` (the bridge, on a placed board): feasibility check, reference planes on inner layers (`haslam.route.ref_planes`; per board: none, ground, or ground and one rail), plane and ball escapes, Freerouting, DRC repair rounds, the last mile, then the finish stage.
 2. Finish stage of the bridge: every part in `haslam.route.finish.PARTS` (see the versions table), behind a journaled KiCad DRC gate. The command line turns it on over the `bridge.finish` default below; `limits.finish_return_vias` acts only when a caller names `parts` without `return_vias`.
-3. `python -m haslam.joint.cli run` (from the circuit and outline): feasibility check, `haslam.place`, the module stage (`optimize_modules`; `--no-modules` skips it), the bridge, repair windows until nothing improves (`--max-iters 0`: none), then power copper, planes and return vias on the kept board (`haslam.route.finish.COPPER_PARTS`).
-4. The benchmark's staged control turns the module stage and the repair windows off: `--max-iters 0 --no-modules` (`SPRINT_BASES`), one attempt per seed, seeds 0 and 1, `HASLAM_BUDGET=work`.
+3. `python -m haslam.joint.cli run` (from the circuit and outline): feasibility check, `haslam.place`, the module stage (`optimize_modules`; `--no-modules` skips it), the bridge, repair windows until nothing improves (`--max-iters 0`: none), a finishing stage while the board is not clean (the whole bridge again, critical copper locked; `--no-finish`), then power copper, planes and return vias on the kept board (`haslam.route.finish.COPPER_PARTS`).
+4. The benchmark's staged control turns the module stage and the repair windows off, not the finishing stage: `--max-iters 0 --no-modules` (`SPRINT_BASES`), one attempt per seed, seeds 0 and 1, `HASLAM_BUDGET=work`.
 5. Synthesized power stages (`haslam.stage`) are opt-in: nothing is held unless `stages.stage_modules` is set.
-6. Design pipeline stages: build, board, preflight, size, layout, physics, warnings, review, fab. No stage calls the advisor (`haslam.intent.advise`) or `haslam.sim`; `review` checks the header and age of `REVIEW.md`.
+6. Design pipeline stages: build, board, preflight, size, layout, physics, warnings, review, fab. No stage calls the advisor (`haslam.intent.advise`) or `haslam.sim`; `review` checks the header and age of `REVIEW.md`. Layout (`layout.sh`) runs four joint attempts (`restart.py`), breaks ties by routed physics and then widens power copper.
 
 ## Switches
 

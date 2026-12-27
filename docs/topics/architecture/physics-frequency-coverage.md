@@ -7,9 +7,13 @@ Keys: model order reduction, MOR, reduced basis, PRIMA, Galerkin projection, two
 
 Copper and passive parts have frequency-independent R, L (and P once added), so the response at every frequency and in time lies in a small subspace spanned by solutions at a few frequencies. Skin effect does not break this: it emerges from the filaments through the thickness, and what `nsub` filaments cannot hold is a per-layer surface-impedance factor applied at evaluation ([field-solver-accuracy](../../research/physics/field-solver-accuracy.md)). A band list combines samples by interpolation, with no error estimate; projection combines them by the physics (Galerkin), so resonances between samples come out right.
 
+Provenance (checked 2026-12-25): no stored raw run was found for the boost evidence (§3), R2, R4 and the snapshot costs; treat them as recorded once. Scripts in `tools/research/physics/`: `em_reduced_basis_check.py`, `em_reduce_gate.py`, `em_r4_check.py`, `em_r4_cost.py`.
+
 ## 1. What the range has to cover
 
-| Range | Physics that sets it | Harm it decides | Now |
+The last column is the state when this page was written. Built since: the whole-spectrum evaluator (`haslam.excite.wideband`, `excite.spectrum`), which covers the rows from kHz to 300 MHz, and capacitive coupling (`excite.capacitive`, `em.static`). Still not modelled: anything above the quasi-static limit.
+
+| Range | Physics that sets it | Harm it decides | When written |
 |---|---|---|---|
 | DC | resistance | copper loss, rail drop, heating | DC band ([dc](../../../haslam/src/haslam/excite/dc.py)) |
 | ~1 kHz – 1 MHz | R–L transition: return current moves from least resistance to least inductance | ground currents through analog/audio returns; regulator loop ripple | not covered |
@@ -89,7 +93,7 @@ Script [`tools/research/physics/em_reduced_basis_check.py`](../../../tools/resea
 | R3 | harms from the reduced model: waveform peaks, harmonics vs limit lines, low-frequency bands | boost ring frequency and overshoot vs a direct transient of the full system at one corner | built (`haslam.excite.wideband`, `haslam.excite.spectrum`: waveform peaks, CISPR per harmonic, AC losses); direct-transient gate not recorded |
 | R4 | router prices weighted over the spectrum; basis recycling between refreshes | predicted vs actual dL per pair within the current 0.93–1.06 band | built; holds on check geometry, and on boost where a hop carries the pair's current (below) |
 | R4b | hops priced through the ports of the connections they replace | exact for coupling 1 kHz – 300 MHz | built: [physics-hop-ports](physics-hop-ports.md) |
-| R5 | P operator (EQS) and capacitive prices | microstrip C per length vs closed form; two-trace mutual C vs FastCap | capacitive prices built, checks and smoke route in [physics-driven-build §3b](physics-driven-build.md#3b-capacitive-prices-stage-e3); FastCap comparison to run |
+| R5 | P operator (EQS) and capacitive prices | microstrip C per length vs closed form; two-trace mutual C vs FastCap | capacitive prices built, checks and smoke route in [physics-driven-build §3b](physics-driven-build.md#3b-capacitive-prices-stage-e3); FastCap comparison not run |
 | R6 | θ screen and quasi-TEM constraints for long nets | Z₀ vs closed form per layer of the stackup | not built (the evaluator stops at f_max and reports no quasi-TEM constraints) |
 | R7 | SPICE export of the reduced model; nonlinear sign-off | waveform vs the reduced model's own linear transient at small signal | not built |
 

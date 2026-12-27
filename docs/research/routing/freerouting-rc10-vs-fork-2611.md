@@ -34,7 +34,7 @@ The nightly replaces the fork only if all hold: (1) total opens ≥ 5 % lower wi
 - Sources: haslamres `r11-rc10` and `r11-bridge` reports; 100 human-reference runs in the report were scored by an older evaluator (marked there).
 
 ## Verdict
-Did not work: the nightly fails rules 1 and 2 (more opens, fewer clean boards); the fork stays. Upstream changes reach haslam only by porting single commits and testing each (RipupMemory: [freerouting-ripupmemory](freerouting-ripupmemory.md), no gain). A full rebase onto 2.6.0 (ledger R12, estimated 2–3 days thin, 5–8 days full) waits for the 2.6.0 tag.
+Did not work: the nightly fails rules 1 and 2 (more opens, fewer clean boards); the fork stays. Upstream changes reach haslam only by porting single commits and testing each (RipupMemory: [freerouting-ripupmemory](freerouting-ripupmemory.md), no gain). A full rebase onto 2.6.0 (ledger R12, estimated 2–3 days thin, 5–8 days full) was to wait for the 2.6.0 tag; 2.6.0 came out on 2026-11-25 and no rebase or re-test has been made (2026-12-25; the fork's own work since: [counted budgets](../counted-budgets-2611.md)).
 
 ## Lessons for running routers
 - A test build installed under the bridge's default prefix becomes the default: when `HASLAM_BRIDGE_FREEROUTING` is unset, `haslam.route.freerouting.command()` picks the newest `haslam-freerouting-fork-*` by mtime, so this experiment's no-cap wrapper (and later test builds) became the default for unpinned runs on 2026-11-08/10; haslamres methods set the variable and were unaffected. Test builds now go under another prefix (`haslam-fr-*`).

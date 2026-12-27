@@ -1,7 +1,7 @@
 # Digest: expert practice, trust, verification and constraint IR
 
 Scope: expert workflow, trust, review, evaluation, benchmarks, our harness and dev-eval, constraint IR. Not here: KiCad tools -> [ecosystem](ecosystem.md); rules -> [rules-hs-emi-interfaces](rules-hs-emi-interfaces.md), [rules-power-rf-analog-dfm](rules-power-rf-analog-dfm.md); physics scorecard -> [physics-first](physics-first.md). Ideas: [inventory](../ideas/inventory-practice-evaluation.md).
-Keys: expert state machine, review gates, Olney 85% gate, layer count, EVM reuse, delegation, autorouter distrust, trust requirements, review checklist, critic stack, respins, fab holds, looks-right metrics, evaluation tiers, haslambench, score v2, harness defects, cp1_mean, pcb-intent
+Keys: expert state machine, review gates, Olney 85% gate, layer count, EVM reuse, delegation, autorouter distrust, trust requirements, review checklist, critic stack, respins, fab holds, looks-right metrics, evaluation tiers, haslambench, control is main, Pareto, joint-fixed, harness defects, cp1_mean, pcb-intent
 
 ## Expert workflow
 - Experts work constraint-first and spend judgment on placement: an 18-state backtracking state machine, three review gates (Gates 1, 3 human); placement → routing gate is Olney's 2012 test autoroute ≥85% (one source, uncalibrated). → [states](../topics/workflow/expert-state-machine.md#state-table)
@@ -29,14 +29,15 @@ Keys: expert state machine, review gates, Olney 85% gate, layer count, EVM reuse
 ## Benchmarks, harness and dev-eval
 - No ISPD/ICCAD PCB contest exists; PCBWorld-Bench (routing) and Cypress (placement) are de-facto standards; re-run Freerouting: the pinned fork, not the published 2.1.0. → [conclusions](../topics/verification/benchmarks.md#benchmark-conclusions)
 - LLMs must act through the engine: GPT-5.4 CP 0.65 interactive vs 0.02 engine-free (D3-A); PCBWorld evaluates 99 D3-A and 10 of 287 D3-B boards. → [LLM agents](../topics/routing/pcbworld.md#llm-agents), [datasets](../topics/routing/pcbworld.md#datasets)
-- Plan: 11 tracks: routing/placement leaderboards plus intent, physics, checklist, trust, blind review. → [tracks](../topics/verification/benchmark-plan.md#benchmark-tracks)
-- haslambench: no method scores itself; the scorer (rule since score v2; `SCORE_VERSION` 14 at HEAD) rebuilds the board from allowed changes only and runs `kicad-cli` DRC in a fresh process; external methods run sandboxed; 112 of 297 boards qualify on KiCad 10.0.7. → [invariants](../topics/verification/harness.md#harness-invariants), [yield](../topics/verification/harness.md#qualification-yield-and-first-baseline)
-- Dev-eval plan: fix harness defects H1–H12 first, then routing/placement strategies; LLM arms only after measured headroom, against zero-token controls. → [summary](../topics/verification/dev-eval-plan.md#plan-summary), [defects](../topics/verification/dev-eval-plan.md#harness-defects-found)
-- Protocol: gate `valid`; primary `cp1_mean`; report `cp1` and `cpk`; boards paired; guardrails fixed in advance. → [protocol](../topics/verification/dev-eval-protocol.md#evaluation-protocol)
+- Changes are judged against current main, sprint suites first, `joint-fixed` as headline, by the non-dominated set over completion, DRC errors and physics. → [rules](../topics/verification/experiment-tiers.md#rules)
+- Proposed 11 tracks, mostly unbuilt. → [tracks](../topics/verification/benchmark-plan.md#benchmark-tracks)
+- haslambench: no method scores itself; the scorer (version: [STATE](../STATE.md)) rebuilds the board from allowed changes only and runs `kicad-cli` DRC in a fresh process; external methods run sandboxed; 112 of 297 boards qualify on KiCad 10.0.7. → [invariants](../topics/verification/harness.md#harness-invariants), [yield](../topics/verification/harness.md#qualification-yield-and-first-baseline)
+- Dev-eval plan (2026-10-21, historical): harness defects H1–H12, mostly fixed; LLM arms never built. → [summary](../topics/verification/dev-eval-plan.md#plan-summary), [defects](../topics/verification/dev-eval-plan.md#harness-defects-found)
+- Paired statistics over boards; `cp1_mean`, `cp1`, `cpk`. → [protocol](../topics/verification/dev-eval-protocol.md#evaluation-protocol)
 
 ## Constraint and intent representation
-- `pcb-intent`: strict, specificity-resolved IR compiled to `.kicad_dru`, Python checkers (authoritative) and penalties; LLM proposes with provenance, human confirms. → [definition](../topics/architecture/constraint-ir.md#definition)
-- Build `proximity`, `via_to_plane`, `loop_area`, `layer_switch_count` checkers first: KiCad DRC cannot express them. → [compiling](../topics/architecture/constraint-ir.md#compiling-to-kicad-10)
+- `pcb-intent`: proposed IR compiled to `.kicad_dru` and Python checkers; not built, `haslam.intent/1` carries intent. → [definition](../topics/architecture/constraint-ir.md#definition)
+- KiCad DRC cannot express `proximity`, `via_to_plane`, `loop_area`, `layer_switch_count`. → [compiling](../topics/architecture/constraint-ir.md#compiling-to-kicad-10)
 - Resolution differs: KiCad last match (net-class values floored at board minimum, custom rules not), Altium priority, JITX specificity, Allegro CSets; timing belongs on pad-to-pad paths. → [families](../topics/architecture/constraint-models-compared.md#three-families), [KiCad](../topics/kicad/drc-rule-language-reference.md#clearance-resolution)
 - IPC-2581C carries impedance specs but no clearance or length/skew rules. → [why an IR](../topics/architecture/constraint-ir.md#why-an-ir-evidence)
 

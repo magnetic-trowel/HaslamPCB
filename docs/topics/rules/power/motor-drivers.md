@@ -57,7 +57,7 @@ RPA §11 [I].
 
 | ID | Rule | Numeric | Check | Sev |
 |---|---|---|---|---|
-| MOT-01 | Per half-bridge HF bypass from HS drain to LS source, same layer, no vias | ≤~5 mm (TI <0.5 cm); L/W ≤3 | Loop polygon {C_byp, Q_HS.D, Q_LS.S}; via count | S1 |
+| MOT-01 | Per half-bridge HF bypass from HS drain to LS source, same layer, no vias | "As close as possible" (TI); ≤~5 mm [I], borrowed from TI's <0.5 cm for the driver IC's own bypass; L/W ≤3 | Loop polygon {C_byp, Q_HS.D, Q_LS.S}; via count | S1 |
 | MOT-02 | Switch node short and wide | Minimise length/width | Per-phase SW length / minimum width | S2 |
 | MOT-03 | Gate paired with its return | ≥20 mil @ 1 oz | GHx/SHx coupling; width | S2 |
 | MOT-04 | Shunt to star; Kelvin pair via net ties; ~1 nF at the CSA | No parallel run with SW or gate | Net-tie presence; diff pair; coupling | S1 |

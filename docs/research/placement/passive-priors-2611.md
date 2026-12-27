@@ -63,7 +63,7 @@ Facts:
 | physics place terms (decap, commutation, coupling, crystal) | on | price decap loops and hot loops; feedback dividers only through coupling to an aggressor | feedback dividers 5.1 vs 2.5 mm: no term holds a divider at its FB pin when no switch node is near |
 | intent relations `near` (#141/#170/#174) | needs `--intent` | label-term pull only when one side is fixed; "near between two movable parts" is measured but not optimized; physics demotes soft relations on structure members to weak | inert for passives in the staged control (no intent file; passive and IC both movable) |
 | `rel_{tight,close,loose}_decap` 2.5 / 4.9 / 15 mm | settings | relation magnitudes | consistent with the corpus: 0402 2-layer decap p50 2.19, all decaps p50 2.82, p75 4.61 mm |
-| crossing term `place_w_xing` 2 | on | ratsnest crossings of signal nets | passives point toward their far net at least as often as the human (`through < 0`: series 0.10 vs 0.23) |
+| crossing term `place_w_xing` 2 | on | ratsnest crossings of signal nets | series parts, dividers and LED resistors point toward their far net at least as often as the human (`through < 0`: series 0.10 vs 0.23); inductors, ferrites and pull-ups less often |
 | channel gate (#186), crowded headers, anchors | #186 on main after w48; others off / on | not passive-specific | not measured here |
 | array macros, bus pose, learned failure model | dead ends | — | — |
 | pose oracle (`pose_tier=small`) | diagnostic | holds human passive poses | g_P 0.33 [0.10, 0.60] (pose-transplant-3) |
@@ -119,5 +119,5 @@ Held-out accuracy (`eval-permissive.md`), MAE of log d, board-averaged, with 95 
 
 ## Open questions
 
-- The tier-interaction share of pose-transplant (about 40 %) is not explained by served distance, side or orientation. The placer matches the human on all three. What the human poses carry beyond them is still unmeasured: which side of the IC, and whether escape channels are left clear.
+- The tier-interaction share of pose-transplant (about 40 %) is not explained by served distance, side or orientation. The placer matches the human on side and on most roles' distance; feedback dividers, series terminations, inductors, ferrites and bulk capacitors sit farther out. What the human poses carry beyond them is still unmeasured: which side of the IC, and whether escape channels are left clear.
 - A divider-only spring would close the one large gap (feedback dividers) without touching decaps or bulk caps. Tested 2026-11-26 (`fb-springs`): opens worse, FB pickup ×1.16 ([dead-ends-2611d § 15](../dead-ends-2611d.md#15-served-pin-springs-for-feedback-dividers-only-fb-springs)).

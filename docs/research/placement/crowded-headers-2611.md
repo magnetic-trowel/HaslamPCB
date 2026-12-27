@@ -9,10 +9,10 @@ Keys: crowded boards, utilization, edge header, Feather, ItsyBitsy, QT Py, hasla
 place_edge_slot, place_edge_header_pairs, place_edge_pose_clear, place_fine_grid_util, edge_pose, score 13.
 
 **Status:** no-harm, uncertain gain. The fixed version (`place_edge_pose_clear`) leaves every do-no-harm board as
-control left it. It cuts part-to-part shorts on the failing boards, but the pooled CI includes 0. Off by default,
-branch `crowded-pinclear`. Not proposed for default.
+control left it. It cuts part-to-part shorts on the failing boards, but the pooled CI includes 0. On main
+(`haslam/src/haslam/place/crowded.py`), every setting off. The header detector is in use: the channel term's default
+header gate (`pipeline.header_gate`) reads it.
 **First published:** 2026-11-22, branch `crowded-pinclear`.
-Status at HEAD (2026-12-03): the code is on main (`haslam/src/haslam/place/crowded.py`), every setting still off (`place_edge_headers`, `place_edge_slot`, `place_edge_header_pairs`, `place_edge_pose_clear` 0, `place_fine_grid_util` 0). Its header detector feeds the channel term's default header gate (`pipeline.header_gate`).
 
 ## How this was found
 In the chan-gated-m6 A/B, the channel term (`place_w_chan` 3) added shorting_items and clearance errors on three
@@ -126,7 +126,7 @@ on every board-seed of every test.
 ## Data and code
 - **Plans and results:** `tools/research/placement/crowded-ab4/` on main; `crowded-ab`, `crowded-ab2`, `crowded-ab3`
   (each `PLAN.md`, `RESULT.md` where run, addenda, scripts) only on the archive tags below; `chan-room` on the
-  `chan-util-gate` branch.
+  tag `archive/chan-util-gate` a48690d46.
 - **Branches** (superseded by `crowded-pinclear`; tag = branch tip, pre-rename `kae` paths):
   - crowded-ab: tag [`archive/crowded-fixes`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/crowded-fixes/tools/research/placement/crowded-ab)
     2b7e75e5a2688f2f8c089632e1193306703c2c48 (the three helps: ce093dc4);

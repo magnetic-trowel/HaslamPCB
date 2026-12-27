@@ -85,12 +85,16 @@ staged CPU at x1 (room-plan head-to-head), so about 16 T at x4. With K = 8: roug
 CPU, e.g. about 100 CPU-h on a 40-footprint board (T = 900 s), wall about one candidate's run when the queue has
 room. Wall limit per job: 4 x the counted budget (restart.py's work ceiling), doubled for the stage search.
 
-## Pinned code (until the PRs merge)
+## Pinned code
 
 | key | branch | commit | carries |
 |---|---|---|---|
 | stage | power/m3-satellites | ddfe9b74 | #228 (stage modules, soft output, pick axes, cleaner fallback) plus budget/alloc 7cfaf7c..5f9ecbc picked in (need budgets with floor, finishing stage, rate stop, round cap, loop.branches, loop.branch_end) |
 
 Both staged flows and the stage synthesis of elastic-auto (`HASLAM_STAGE_SRC`) run from this pin. The elastic engine
-(#229), the judge and this launcher run from main. When #228 and budget/alloc merge, drop `PINS` in `run.py` and run
-the staged flows from the launcher's own checkout.
+(#229), the judge and this launcher run from main.
+
+**Behind main (2026-12-25).** #228 and the finishing stage (#232) are merged; the need split and the branches of
+budget/alloc were dropped ([dead-ends-2612-stages § 3](../../docs/research/dead-ends-2612-stages.md)). The pin and
+`FREEROUTING_FORK` (37b1a8b, not the pin in `bench/freerouting.ref`) keep the staged flows on code older than main:
+drop `PINS` in `run.py` and measure again before trusting them on a board that matters.

@@ -24,7 +24,7 @@ spec-8 harness, so its runs landed on the old task and were discarded; haslamres
 ## Results
 
 One attempt per method (restart portfolio, 900 s × sqrt(footprints/40)), against the same methods' runs in
-`merge3-ab` (pre-audit). Open connections are pcbnew's count past KiCad's 499 cap.
+`merge3-ab` (pre-audit). Open connections are pcbnew's count past KiCad's 499 cap; totals cover the boards with a result in both runs (212 Freerouting, 210 staged, 213 bridge). All recomputed from the stored runs on 2026-12-25.
 
 On all boards Freerouting, a fixed binary, also "improved" by 10.6 %: on 12 large boards it reached
 different results within its own time limit (bastardkb dilemma 300 → 94 open, sdi-mipi 920 → 730), so host

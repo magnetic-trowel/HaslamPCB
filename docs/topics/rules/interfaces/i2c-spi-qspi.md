@@ -15,14 +15,14 @@ Source: [TI SLVA689A](https://www.ti.com/lit/pdf/slva689) Rev. Oct 2026 [P] (TI'
 
 - `R_P(min) = (VCC − VOL)/I_OL`, `R_P(max) = t_r/(0.8473·C_b)`.
 - Fm+ with 3 mA gives an empty window (3.3 V, 300 pF: R_min 967 Ω > R_max 472 Ω); with 20 mA R_min = 145 Ω.
-- Check: C_b = trace length × C′(stackup pF/mm) + Σ pin capacitance → R_P window. Catches a common real-world failure.
+- Check: C_b = trace length × C′(stackup pF/mm) + Σ pin capacitance → R_P window. Pins dominate on short buses: 100 mm at 50 Ω is only ≈12 pF [I].
 
 ## SPI / QSPI rules
 | Item | Value | Source |
 |---|---|---|
 | QSPI at 133 MHz | IO-to-IO ±30 mil, SCK–IO ±200 mil, ±1500 mil (first-pass snippet; re-read what each tolerance applies to) | [Infineon AN240090](https://www.infineon.com/assets/row/public/documents/10/42/infineon-an240090-design-and-layout-guide-for-cyrs17b-cyel17b-flash-quad-devices-applicationnotes-en.pdf) [S] |
 | QSPI group | Matched group SCK + IO lines, skew in mm or ps; series R at the flash controller's SCK | [I] |
-| Series termination | Default series R near the driver on capacitively loaded digital nets; remove where clearly unnecessary. Resistors, not ferrites. Net is electrically long at t_r/6 | [LearnEMC](https://learnemc.com/pcb-layout) [P] |
+| Series termination | Default series R near the driver on capacitively loaded digital nets; remove where clearly unnecessary. Resistors, not ferrites. Review at a delay of t_r/6 (Johnson), terminate from t_r/2 (LearnEMC): [si-fundamentals](../si-fundamentals.md#rise-time-critical-length-termination-stubs) | [LearnEMC](https://learnemc.com/pcb-layout) [P] |
 
 ## Slow multi-drop clock topology limits
 | Topology | Limit | Source |

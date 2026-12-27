@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Bus yardstick: a bare-board bus detector and a report-only bus scorecard (A1), with a skew decomposition (A2)
 
-**Status:** built (report-only tooling). Changes no score, cost or selection. The corpus run is queued (haslamq owner `bus-yardstick-1`; `haslamres bus report yardstick-1` writes `~/haslam-baselines/bus/yardstick-1/BUS.md`).
+**Status:** built (report-only tooling). Changes no score, cost or selection. The corpus run finished on 2026-11-11 (`haslamres bus report yardstick-1`).
 **First published:** 2026-11-09, branch `bus-yardstick`.
 Keys: bus scorecard, bus detector, lanes open, coupled share, via parity, skew budget, controller-keyed limits, skew decomposition, haslam.bus
 
@@ -46,8 +46,28 @@ Delay terms: copper length at the bus's mean speed, the layer speed mix, via fli
 
 Smoke (3 `bus_ddr` boards, human vs `fr-fork master`): the router leaves 69% of DDR byte lanes open (human 2%); on the one class
 complete in both (RGB LCD, 4 buses) the router has more vias per lane (2.33 vs 2.00), fewer equal-via buses (25% vs 75%) and lower layer
-agreement (0.68 vs 0.84). Corpus numbers (`bus_any`, 6,423 boards, human / `fr-fork master` / Freerouting 2.5.0): queued, owner
-`bus-yardstick-1`; this page gets them when the run finishes.
+agreement (0.68 vs 0.84). 
+
+Corpus (`bus_any`, 6,423 boards, `yardstick-1`, evaluator e23411b7ce30, 2026-11-11). Buses complete, % (lanes open, %):
+
+| class | buses | human | `fr-fork master` | Freerouting 2.5.0 |
+|---|---|---|---|---|
+| pair | 20,912 | 90.9 (7.9) | 35.3 (59.7) | 25.7 (70.0) |
+| connector_ribbon | 9,779 | 94.5 (5.9) | 68.5 (21.0) | 54.9 (29.8) |
+| gpio_bank | 5,092 | 95.4 (4.0) | 54.3 (32.9) | 40.5 (43.5) |
+| serdes_lanes | 2,818 | 88.5 (8.7) | 33.9 (65.6) | 21.3 (76.8) |
+| spi_i2s | 1,275 | 95.7 (4.2) | 55.2 (37.8) | 41.8 (48.2) |
+| qspi | 710 | 93.4 (5.4) | 30.7 (57.0) | 21.8 (63.5) |
+| ddr_byte | 607 | 88.6 (6.5) | 9.1 (79.6) | 4.3 (86.0) |
+| ddr_addr | 200 | 88.0 (5.7) | 11.1 (75.0) | 5.5 (85.5) |
+
+- Bus counts are the human layout's; the routers' are lower (Freerouting 2.5.0: up to 23 %, `ddr_byte` 469).
+- On buses connected in both the human layout and the fork's: pairs coupled within 3 widths 0.89 vs 0.08 of their
+  length, skew 0.54 vs 2.20 mm; DDR bytes vias per lane 0.00 vs 1.75, skew 4.84 vs 12.99 mm (n = 41).
+- Skew decomposition (A2): copper length carries 0.87-0.99 of the delay spread in every class, for the fork and the
+  human layout; layer mix and vias carry the rest. Straight-line pad-to-pad differences (placement and pin positions)
+  are 0.30-0.60 of the fork's length spread.
+- Full table: `~/haslam-baselines/bus/yardstick-1/BUS.md`. The haslam bridge is not in this run.
 
 Census bug found on the way: the census's DRC parser (`\[([^\]]*)\]`) truncates net names that contain brackets (`sdram_dq[0]`), so their
 opens were not counted as bus opens. 172 of 56,864 detected buses (10 DDR bytes) have such names: the census's shares move by well under

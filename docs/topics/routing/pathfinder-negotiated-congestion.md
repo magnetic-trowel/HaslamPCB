@@ -6,9 +6,10 @@ Keys: PathFinder, negotiated congestion, pres_fac, acc_fac, history cost, VPR, V
 **Results**
 1. Every production PCB router negotiates conflicts across passes (Specctra, Situs, gEDA, PcbRouter, Freerouting): route first tolerating conflicts, then raise penalties.
 2. PathFinder (b_n + h_n)·p_n with the VPR default schedule is a sound start for an in-house router, after normalizing base costs (see below).
-3. Pure lattice PathFinder (OrthoRoute) fails on ordinary boards (PCBWorld CP 0.02, run without board rules); negotiation works best inside a detailed router (FanoutNet MCR) or as a coarse global planner.
-4. Learned schedules (VLSI): CQL 1.56× faster convergence; LSTM variant −92% DRVs. No PCB-specific schedule study exists; transfer is unproven.
-5. haslam's one test was a non-standard variant: `lastmile_region.py` (experimental, off) left 8-15 conflicts on fm4dd after 20 rounds, but with present price 2.0 from round 1 ×1.5, per-net history multiplied into the price, every net re-routed each round and a 20-round cap ([haslam-closing-open-connections](../../research/routing/haslam-closing-open-connections.md)) [C]. The VPR schedule, per-cell history and offender-only reroute are untested on PCBs here.
+3. Pure lattice PathFinder (OrthoRoute) fails on ordinary boards (PCBWorld CP 0.02, run without board rules on a 0.4 mm grid); that is the lattice and the missing rules, not negotiation: our own rule-aware 0.1 mm grid version works on small boards (5). Published uses work best inside a detailed router (FanoutNet MCR) or as a coarse global planner.
+4. Learned schedules (VLSI): CQL 1.56× faster convergence; LSTM variant −92% DRVs. No PCB-specific study of the negotiation schedule exists; transfer is unproven.
+5. Own results [C]. Whole boards: the research engine `tools/research/pnr` negotiates every net on a 0.1 mm grid (cost (1 + history)·(1 + present·foreign), present 0.5 ×1.6 per pass, per-cell history 0.3, ≤ 30 passes, then drops what still conflicts). On human placements it is clean on 0.923 / 0.500 of 13 small / 20 medium boards ([engine](../../research/joint/engine.md#results)); on 195 merit boards it leaves 2,749 open against 1,435 for the Freerouting bridge, at 7 against 107 CPU-h for the 213-board suite ([jc](../../research/joint/jc.md)): a cheap probe, not a finisher.
+6. Regions of a routed board: did not work, in two variants. First, `lastmile_region.py` (experimental, off) left 8-15 conflicts on fm4dd after 20 rounds, but with present price 2.0 from round 1 ×1.5, per-net history multiplied into the price, every net re-routed each round and a 20-round cap ([haslam-closing-open-connections](../../research/routing/haslam-closing-open-connections.md)) [C]. Second, the archived [`region.py`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/route-bga-next/kae/src/kae/route/region.py) with VPR's schedule (present 0, then 0.5 ×1.3, capped at 5; per-cell history 1; offenders only), then neighbourhood repair: a whole BGA window (nekoink U100, 208 nets) went from 110 to 17 conflicts but 51 to 104 open, and small windows kept only on improvement did not help either ([window repair](../../research/routing/bga-window-repair.md)). So the schedule alone does not explain the failure [I].
 
 ## PathFinder cost and VPR defaults
 
@@ -67,7 +68,7 @@ for it in range(50):
 ```
 Use in haslam [I]:
 - Base costs normalized to ~1 per grid step; A* windowed to the net bbox, growing per iteration; reroute only offenders.
-- Schedule (initial conflict cost, growth per pass, history weight, via-cost ramp, bbox factor) as a typed knob set; LLM picks presets per board class (dense 2-layer, BGA 6-layer, RF); later an offline-RL scheduler on logged runs.
+- Schedule (initial conflict cost, growth per pass, history weight, via-cost ramp, bbox factor) as a typed knob set; LLM picks presets per board class (dense 2-layer, BGA 6-layer, RF; for Freerouting's static costs such presets gained nothing measurable, [ML/RL routing](ml-rl-routing.md#transferability-ranking)); later an offline-RL scheduler on logged runs.
 - Conflict-tolerant first pass = seconds-scale feasibility probe (layer count, hotspot map) for placement/stackup revisions → [autorouter skepticism](autorouter-skepticism.md).
 - LLM sets per-net-class cost multipliers and priorities, never paths.
 

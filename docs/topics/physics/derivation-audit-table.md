@@ -115,7 +115,7 @@ Legend (code definitions: [derivation-audit method](derivation-audit.md#method))
 | S09 | Terminate beyond λ/4; series R above 1 V/ns; Z ≥ Z0/4 | Hb | P4 θ | reflections matter when round trip ≳ t_r; clock's λ is wrong variable | none (wrong variable) | arbitrary | habit-wrong |
 | S10 | Slow edges first; series R by default | Ph | P4 θ | trapezoid spectrum falls at 40 dB/decade above f_knee ≈ 0.35/t_r; slowing source removes content every structure would otherwise have to suppress | timing slack exists | — | derivable |
 | S11 | Minimise every high-speed length | Sp | P4 θ; P3 lead | delay and loss ∝ ℓ, but emission follows overlap with antenna-mode current, ∫L_ret(x)·I dx, not length | loss- or timing-limited nets | — | derivable-with-regime |
-| S12 | Stubs < min(15 mil, 0.3/Gbps) | Ph | P4 θ | quarter-wave notch c/(4ℓ√εe) must sit well above Nyquist (1.27 mm → 28 GHz) | data rate sets ℓ | instance | derivable-with-regime |
+| S12 | Stubs < min(15 mil, 0.3/Gbps) | Ph | P4 θ | quarter-wave notch c/(4ℓ√εe) must sit well above Nyquist (1.27 mm → 24–28 GHz) | data rate sets ℓ | instance | derivable-with-regime |
 | S13 | Via-count limits (≤ 2; 0 on some SoCs) | Sp | P4 θ; P2 energy | each via is a Z step, a stub and a return transition; budget per via (RL, loss), not count | per-via budget | arbitrary | derivable-with-regime |
 | S14 | Avoid power-pin corner ICs; paired P/G pins | Ph | P2 energy; P3 image | adjacent opposite currents enclose little flux: negative mutual, low package loop L | always | — | derivable |
 

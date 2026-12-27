@@ -8,6 +8,8 @@ Keys: hot loop, commutation loop, loop inductance, height × squares μ0·h·N�
 - Parallel vias and caps are coupled: cluster outer size beats via count, decap orientation matters (§2, §3). N8 optimises via-cluster spread and decap orientation (site L from PEEC, spreading L from a one-off Laplace map per rail), not count; count vias for DC ampacity separately.
 - Kelvin, gate and inductor coupling are computable (§5–§7): keep the plane under inductors (MPS), never cut a body-sized hole.
 
+Status at 2026-12-25: loop nH instead of area is built and default (`physics.fastloop`); limits in [verification-and-limits](verification-and-limits.md#6-closed-forms-by-regime-where-they-stop-being-valid). Pour spreading is built (r 0.15 mm: decap loops 0.95× [0.88, 1.05], undecided). Split-cell templates exist only in opt-in power stages. Not built: via-cluster spread and decap orientation (N8), Kelvin L_err critic, copper-under-inductor choice; the rail screen is report only ([pdn-screener](../../research/physics/pdn-screener.md)).
+
 [C] scripts: [pw_peec.py](../../../tools/research/physics/pw_peec.py) (filament PEEC with an image plane), [pw_sheet.py](../../../tools/research/physics/pw_sheet.py) (2-D Laplace: plane and terminal spreading, via clusters), [pw_eddy.py](../../../tools/research/physics/pw_eddy.py) (Dodd–Deeds coil over a copper sheet), [pw_cells.py](../../../tools/research/physics/pw_cells.py) (current sharing, ringing).
 
 ## 1. Commutation-loop geometry

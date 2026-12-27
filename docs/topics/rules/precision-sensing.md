@@ -21,11 +21,11 @@ Source: ([TI SBAA274](https://www.ti.com/lit/pdf/sbaa274)) [P]:
 Source: ([TI SBAA532A](https://www.ti.com/lit/an/sbaa532a/sbaa532a.pdf); [TIDUB00](https://www.ti.com/lit/pdf/tidub00)) [P]:
 - 6-wire: V_SENSE± form a Kelvin connection that removes lead-resistance error and makes V_REF equal the voltage driving the bridge (ratiometric).
 - Parasitic thermocouples give temperature-varying offset; ADC bias current through lead and filter R adds offset. AC excitation (polarity swap, subtract) cancels them.
-- TIDUB00: bridge and common-mode resistor traces "as short and balanced as possible"; terminal block placed (bottom) for close connection of the input resistors; R_G as close to the amplifier pins as possible; solid plane; decoupling close.
+- TIDUB00: bridge and common-mode resistor traces "as short and balanced as possible"; terminal block placed (bottom) for close connection of the input resistors; R_G as close to the amplifier pins as possible; solid plane; decoupling close. Trace resistance itself seldom matters in the sense path (10 mm of 0.25 mm 1 oz = 20 mΩ; at 10 nA bias 0.2 nV). It does in the excitation path (20 mΩ in 350 Ω = 56 ppm of gain without 6-wire); balance also cancels thermocouples and coupled noise [I].
 
 ## Photodiode TIA, high-speed
 Source: ([TI TIDU535](https://www.ti.com/lit/pdf/tidu535), 1 MHz) [P]:
-- Parasitic capacitance at the inverting input can destabilise the circuit: "the ground pour of the PCB is removed in the areas around the inverting input of the op amp on both layers".
+- Parasitic capacitance at the inverting input can destabilise the circuit: "the ground pour of the PCB is removed in the areas around the inverting input of the op amp on both layers". Size: 10 mm² of copper 0.2 mm above a plane is 1.9 pF; it matters when comparable with photodiode + input capacitance, or C_F [I].
 - C_F is necessary for stability.
 - 49.9 Ω output resistor isolates cable capacitance, with a 50 Ω microstrip to the connector.
 
@@ -47,7 +47,7 @@ RPA §15 [I].
 | ID | Rule | Numeric | Check | Sev |
 |---|---|---|---|---|
 | SEN-01 | TC connector is an isothermal block (pours both layers, stitched); CJ sensor on it; TC± symmetric (same layer, same vias) | Error ~40 µV/°C (K) per degree | CJ-sensor distance to the connector island; TC± length/via/layer symmetry | S1 |
-| SEN-02 | Heat sources away from the TC connector/CJ block and input path | ≥15–20 mm from >0.5 W parts [I] | Thermal-distance check | S2 |
+| SEN-02 | Heat sources away from the TC connector/CJ block and input path | ≥15–20 mm from >0.5 W parts [I]; on shared copper this is not enough ([thermal](thermal.md#thermal-rule-ids)) | Thermal-distance check | S2 |
 | SEN-03 | Bridge: ratiometric REF, 6-wire Kelvin, balanced input traces, R_G at the INA pins | Equal ± geometry | Pairwise length/geometry match; R_G distance | S1 |
 | SEN-04 | TIA regime. **High-speed** (BW ≳100 kHz, R_F ≲1 MΩ): remove GND under/around IN− on all layers. **Ultra-low** (fA–pA, R_F ≳100 MΩ): driven guard at IN+ potential, both sides incl. TH pins, low-leakage parts | Thresholds are [I] | IN− copper area per layer, or guard-net presence | S1 |
 | SEN-05 | R_F ∥ C_F directly across IN−/OUT; shortest IN− copper; photodiode next to IN− | 0.5–1 pF strays rival C_F | IN− total copper | S1 |

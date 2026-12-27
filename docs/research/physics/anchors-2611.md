@@ -1,6 +1,7 @@
 # Physics anchors 2026-11: three checks against published data
 
 **Status:** worked as a check: AN-139 fails as posed and anchors only the trend; shipped boards mark the commutation and ESD budgets as priors, decap at the line, crystal and antenna as limits; track heating passes after two doc cells were corrected, and "IPC-2221 is conservative" is rejected.
+**Re-run 2026-12-25** at `ff8ae7808`: checks 1 and 3 print the same numbers (check 1 fail, L0 = 0; check 3 26 of 26 values); check 2 was not re-run.
 **First published:** 2026-11-20, branch `physics-anchors`; criteria in commit 825e4e95, before any run.
 
 Scope: first checks of the project's physics against published measurements and shipped products, with pass and fail lines written before each run: AN-139 loop inductance vs plane distance, budget utilisation on boards of vendors that sell assembled products, track heating by IPC-2221 and IPC-2152. Not here: the validation plan with fabricated coupons -> [validation-program](validation-program.md); the measured tables -> [hot-loops](../../topics/rules/power/hot-loops.md), [high-current](../../topics/rules/power/high-current.md).
@@ -64,7 +65,7 @@ Run: `PYTHONPATH=haslam/src python tools/research/physics/anchors/an139_fit.py` 
 Meaning:
 - `haslam.physics.kernels.loop_L` and the loop terms built on it: no constant changes. The table is consistent with L − L0 ∝ h for h ≪ w; it does not fix the magnitude, because the unknown trace width absorbs any constant factor.
 - Evidence class of loop inductance vs plane distance stays cross-model (PEEC, FastHenry, closed forms). AN-139 is a trend anchor only ([hot-loops rule 3](../../topics/rules/power/hot-loops.md#hot-loop-rules-all-topologies)); "anchored within 1.3–2×" cannot cite it.
-- The anchors that can test the magnitude have known geometry: the EPC layout matrix and the Antmicro VNA board (gap-audit checks 5 and 3), both open.
+- An anchor that tests the magnitude needs a known geometry and a measured nH. The EPC layout matrix is not one: WP010 captions its loop-inductance chart as simulated, and SNVA803 gives bounds without a method ([what each source measured](../../topics/rules/power/hot-loops.md#what-each-source-measured)). Open: the Antmicro VNA board (gap-audit check 3) and our own coupons ([validation-program](validation-program.md)).
 
 ## Check 2 result: shipped-product quantiles
 
@@ -132,17 +133,17 @@ Run: `PYTHONPATH=haslam/src python tools/research/physics/anchors/track_heating.
 | 40 K, 1 oz | 3.44 A (0.71 mm) | ×1.14, ×1.47 | ×0.50 |
 | 10 K, 2 oz | 0.97 A (0.14 mm) | ×1.80, ×2.31 | ×0.79 |
 
-Inner layers: IPC-2221 internal (k = 0.024) asks for 0.78 / 7.2 / 18.7 mm at 1 / 5 / 10 A (10 K, 1 oz), wider than the external-chart fit (0.28 / 4.6 / 15.2 mm) and than the inner-chart fit found later (0.25 / 4.0 / 13.4 mm).
+Inner layers: IPC-2221 internal (k = 0.024) asks for 0.78 / 7.2 / 18.7 mm at 1 / 5 / 10 A (10 K, 1 oz), wider than the external-chart fit (0.28 / 4.6 / 15.2 mm) and than the inner-chart fit found later (0.25 / 4.0 / 13.4 mm). On 0.5 oz, JLC's inner default, the chart doubles; a solve needs about half of it: [inner-layer track width](../../topics/rules/power/high-current.md#inner-layer-track-width).
 
 Changes:
-- `haslam.excite.dc`: the comment now says where each formula is the hotter; `ipc2152_dT` added beside `ipc_dT`. The heating observer still reports IPC-2221 (an evaluator is not changed by a check).
+- `haslam.excite.dc`: the comment now says where each formula is the hotter; `ipc2152_dT` added beside `ipc_dT`. The heating observer reports IPC-2221 on outer layers (an evaluator is not changed by a check); since #337 it reads inner tracks by IPC-2152's inner fit.
 - `haslam.route.critical_physics`: `ipc2152_width`, and `track_width`, which the critical router, the intent widths and `haslam.em.pnr` now size with. Setting `HASLAM_TRACK_HEAT` = `ipc2221` (default, widths unchanged), `ipc2152` (the fit on outer layers) or `hotter` (the wider of the two on outer layers); inner layers keep IPC-2221 internal; since 2026-12 only the evaluators' `heat.track` reads them by the inner-chart fit ([high-current](../../topics/rules/power/high-current.md#trace-width)).
 - Tests (`haslam/tests/test_excite_dc.py`): both formulas against the tabulated values, the crossing, the default returning `ipc2221_width` exactly.
 
 Meaning:
 - `DT_MAX` (10 K) in the DC evaluator and the IPC width in the router: for outer tracks wider than 0.41 mm the evaluator's rise is 1.4–1.9× below the IPC-2152 fit (1 oz, 3 mm, 5–15 A). The fit has no plane under the track; a plane on the far side of a 63 mil board halved the rise in Brooks and Adam's test ([high-current](../../topics/rules/power/high-current.md#trace-width)), so on boards with planes the truth lies between the two formulas.
 - Evidence class: unchanged, two published fits (IPC-2221 to 1950s charts, Brooks-Adam to IPC-2152's paid chart).
-- Ready for an A/B, not run: `HASLAM_TRACK_HEAT=hotter` against the default; cost, 1.65–2.1× wider power tracks at 5–10 A.
+- Ready for an A/B, not run as of 2026-12-25: `HASLAM_TRACK_HEAT=hotter` against the default; cost, 1.65–2.1× wider power tracks at 5–10 A.
 
 ## Sources
 

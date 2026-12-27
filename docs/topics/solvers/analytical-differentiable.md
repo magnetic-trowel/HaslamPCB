@@ -58,6 +58,8 @@ def loss(params, key, k):                                 # k = continuation ste
 - Expose loss weights as the LLM's knob surface; tune with MOTPE against Freerouting RR on calibration boards [I].
 - Always follow with an exact legalizer and detailed placement [I].
 
+Tested since [C]: a small in-house version (weighted-average HPWL blended into soft routing, Adam, nearest legal pose) did not work as a driver: the routing gradient did not beat HPWL (HPWL steps improved the routed cost in 36 % of moves, the soft route in 33 %) and routed length was 7–15 % above greedy + descent. With the physics term it gave the best routed physics of its era, 1 seed, 10 boards ([soft-route gradients](../../research/joint/forces-and-fields.md#soft-route-gradients-ideas-22-23-17)). Formulation B as written, with Gumbel orientation and two-sided density, is untested, so Results 4 stays an inference.
+
 ## Transplant terms
 
 [I]: VeoPlace weak anchors λ_A·Σ‖x − x̂‖² for LLM/VLM regions (VeoPlace's best λ_A = 0.01 is absolute in its units; calibrate ours by sweep vs a random-region control) → [LLM-guided](../placement/llm-guided-placement.md); NTU power-flow anchors; centroid-direction no-overlap gradient + repel-then-no-repel schedule → [scene transplants](../placement/scene-layout-transplants.md); TRouter-style differentiable thermal surrogate; Qplacer frequency-aware repulsion for aggressor/victim pairs; CoEvoP&R-style LLM-evolved objective over a restricted observable API → [LLM-evolved heuristics](llm-evolved-heuristics.md).

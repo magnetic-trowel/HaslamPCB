@@ -3,7 +3,7 @@
 # Physics advisor trial: solar-small L3b, an LLM commanding through the session loop
 
 2026-11-24, branch `physics-advisor` (advisor v2, `haslam.intent.session`), evaluator: the facts/mesh/DC scratch
-evaluator plus this branch (not pushed). Status: **one trial, two rounds**; the commanding LLM was the agent that
+evaluator plus this branch (not pushed). Not repeated since (2026-12-25); F3 and F8 of T4 are still open (`decide` takes no count and no relation), the other open rows were not re-checked. Status: **one trial, two rounds**; the commanding LLM was the agent that
 wrote the code, so this log tests the protocol's mechanics and the advice's content, not an independent reader.
 
 Scope: what the advisor said on solar-small's best layout run, what the LLM decided and why, what haslam verified, and

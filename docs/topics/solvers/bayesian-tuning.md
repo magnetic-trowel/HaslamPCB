@@ -29,6 +29,8 @@ LLAMBO's benefit lies in the sparse early phase on low-dimensional spaces; small
 5. LLM chooses from the Pareto front and explains the trade-off.
 - Tune both placer weights and router negotiation schedules ([PathFinder](../routing/pathfinder-negotiated-congestion.md)).
 
+Own evidence on the lever's size [C] (no BO run on the placer or router was made): the best arm per board, picked on one seed and scored on another, is worth −2.1 % opens [−5.1, +0.7], one global arm −2.5 % [−5.8, +0.6] ([dead ends § 6](../../research/dead-ends-2611.md#6-llm-diagnosis-from-report-test-on-past-abs)); no static Freerouting cost factor moved opens by more than 2.4 % ([settings](../../research/routing/freerouting-settings-2611.md)). Per-board tuning of today's knobs would mostly fit seed noise [I]. Optuna is used only in the power-stage search ([stack](recommended-stack.md#integrated-at-head)).
+
 ## Open questions
 
 - No published study applies LLAMBO or other LLM-BO to EDA/PCB parameters; original LLAMBO repo URL unverified (aggregator lists `tennisonliu/LLAMBO`, MIT).

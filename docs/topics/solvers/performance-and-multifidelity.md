@@ -53,6 +53,11 @@ Evidence:
 - Freerouting versions differ across papers, so their results are not comparable → [freerouting](../routing/freerouting.md).
 - Published correlation between routing proxies and PCB router completion is scarce and weak: one unreviewed third-party 64-board study, one Cadence patent dataset of one board → [learned scores](../data/imitation-and-learned-scores.md).
 
+Calibrated since [C]:
+- L1 failed within a board: HPWL median Spearman +0.01 with opens, RUDY flat, crossings best but weak (sign agreement 61 %) ([routability](../../research/placement/placement-routability-2611.md#why-crossings)); a 60 s real route ranks at 0.53 ([dead ends § 3](../../research/dead-ends-2611.md#3-cut-overflow-routability-term)).
+- Successive halving over placements on the joint method (`restart.py --screen`) is undecided and was not extended: opens −1.6 %, inside the A/A spread, at 5.5 % more CPU ([screen](../../research/joint/restart-screen-2611.md)).
+- So use a short real route (L3) as the cheap level, and L0/L1 only to discard broken candidates [I].
+
 Rules [I]:
 - Calibrate L1/L2 proxies against Freerouting-on-2-layers (L3) on a held-out set: PCBWorld D3 boards outside the 99 D3-A + 10 D3-B evaluation boards (never calibrate on those); Cypress small suite once outlines are synthesized (its KiCad files have none). Check rank correlation before using proxies in Optuna.
 - Expose `evaluate(candidate, level)` to the LLM so L3/L4 are spent only on Pareto finalists.

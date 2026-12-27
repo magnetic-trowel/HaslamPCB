@@ -10,6 +10,8 @@ Keys: corner capacitance, |Γ| ≈ Z0·ΔC/(2t_r), mitre, Douville–James, Kirs
 - Pad voids are impedance matching with a stackup-specific answer: Z_pad 25 Ω unvoided, 32 Ω 60% void, 39 Ω 100%, 46 Ω void 0.1 mm past the pad: the TI 60%-vs-100% conflict is settled by solving (§4).
 - RF rules decompress: fence rows closer than TE10 cut-off c/(2f√εr), one row's isolation ≈ 20·log(2s·ln(s/2πr)/λ_d) (finite boards scatter it); antenna keep-out = Chu sphere, radius ≥ 7.5 mm for VSWR 2 over the 2.4 GHz band; "match at the pin" scales with pin Q (2 mm costs 0.03 dB at Q = 0.3, 3 dB at Q = 4); "only GND under RF on every layer" is a proxy: one solid plane absorbs 46 dB at 100 MHz, 146 dB at 1 GHz.
 
+Status at 2026-12-25: none of these (|Γ| budget, stub length, weave angle, voids, fences) is computed in the package or was tested on routed boards; of RF, only feed loss and antenna keep-outs are ([unbuilt](../../research/unbuilt-2612.md)).
+
 [C] scripts: [fe_geometry.py](../../../tools/research/physics/fe_geometry.py) (closed forms), [fe_field2d.py](../../../tools/research/physics/fe_field2d.py) (2-D field), [fe_cavity.py](../../../tools/research/physics/fe_cavity.py) (fences); corner closed forms cross-checked with [rg_corners.py](../../../tools/research/physics/rg_corners.py) ([rule-genealogy-si-emi-rf](rule-genealogy-si-emi-rf.md)).
 
 ## 1. "Geometry matters above X" (50 Ω microstrip, h = 0.1 mm, w = 0.19 mm, εr 4.3) [C fe_geometry A]
@@ -77,7 +79,7 @@ A 0.5 mm wide pad on a 50 Ω line, with L2 at h = 0.1 mm and L3 0.235 mm below L
 - The same method sizes antipads under connector pins, BGA balls and AC caps: choose the cut-out so the local Z equals the line Z, then check that the hole does not form a slot for neighbouring nets ([fields-si-emi](fields-si-emi.md) §2).
 
 ## 5. Via transitions and stubs [C fe_geometry C]
-- **Quarter-wave frequency** f_qw = c/(4L√εr): stubs of 0.25 / 0.5 / 1.0 / 1.4 / 2.4 mm resonate at 145 / 72 / 36 / 26 / 15 GHz (εr 4.3; pads and non-functional pads lower it).
+- **Quarter-wave frequency** f_qw = c/(4L√εr): stubs of 0.25 / 0.5 / 1.0 / 1.4 / 2.4 mm resonate at 145 / 72 / 36 / 26 / 15 GHz with the laminate's εr 4.3. These are upper bounds: barrel-to-antipad capacitance raises the effective Dk to 6.1–6.4 on measured and simulated differential vias (Simonovich [S]), which gives about 121 / 60 / 30 / 22 / 13 GHz (f ≈ 1.19/L, GHz and inches) [C].
 - **Reflection budget:**
 
   | Data rate (NRZ) | Longest stub, \|S11\| ≤ 0.1 at Nyquist | Telian 0.3/Gbps in |

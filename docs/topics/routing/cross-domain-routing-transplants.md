@@ -6,8 +6,8 @@ Keys: MAPF, CBS, MC-CBS, UGPCB-CBS, PIBT, LaCAM*, lifelong MAPF, libMultiRobotPl
 **Results**
 1. LLMs fail at direct MAPF (complete failure on a 32×32 maze with only 2 agents): the LLM is a meta-controller (priorities, conflict choices, homotopy hints, per-class costs) for CBS/PIBT/LaCAM/PathFinder, never the path planner.
 2. CBS has been applied to PCB routing on Delaunay meshes (UGPCB-CBS, 2025; numbers inaccessible); fast MAPF (PIBT ~5 s for 1,000 agents; LaCAM* 99% of instances ≤1,000 agents in 10 s) suits dense fan-out regions.
-3. LLM as PUCT prior over the DATE'23 polygon MCTS router is the most concrete LLM+search hook.
-4. Numberlink/Factorio-SAT pattern: human/LLM picks topology, SAT realizes or refutes, for small windows.
+3. LLM as PUCT prior over the DATE'23 polygon MCTS router is the most concrete LLM+search hook; not built, and plain MCTS over our own steps did not work at its budget while beam search did ([tree search](../../research/joint/tree-search.md)) [C].
+4. Numberlink/Factorio-SAT pattern: human/LLM picks topology, SAT realizes or refutes, for small windows. Our CP-SAT windows (parts and routes together) beat the rip-up heuristic in 0 of 112 runs ([CP-SAT windows](../../research/joint/anneal-and-repair.md#verdict)) [C]; a fixed-topology window is untested.
 
 ## MAPF and robotics
 
@@ -26,7 +26,7 @@ Keys: MAPF, CBS, MC-CBS, UGPCB-CBS, PIBT, LaCAM*, lifelong MAPF, libMultiRobotPl
 | Warehouse layout for MAPF throughput | MAP-Elites + MILP repair + surrogate; up to 2× robots → [QD](../solvers/metaheuristics-and-qd.md) |
 | libMultiRobotPlanning (MIT, C++14) | A*, focal A*, SIPP, CBS, ECBS; no Python bindings ([README](https://raw.githubusercontent.com/whoenig/libMultiRobotPlanning/main/README.md) [P]) |
 
-LLM as MAPF/negotiation meta-controller [I]: (1) net priorities/ordering for prioritized planning or PIBT-style inheritance; (2) choose the conflict to branch on and the net to yield at stalled CBS nodes; (3) homotopy hints ("USB pair passes north of U4"); (4) per-net-class cost multipliers in PathFinder. PIBT/LaCAM-style fast first feasible routing for hundreds of short fan-out escapes, improved by CBS or rip-up, with spreading guidance against central congestion [I].
+LLM as MAPF/negotiation meta-controller [I]: (1) net priorities/ordering for prioritized planning or PIBT-style inheritance; (2) choose the conflict to branch on and the net to yield at stalled CBS nodes; (3) homotopy hints ("USB pair passes north of U4"); (4) per-net-class cost multipliers in PathFinder. PIBT/LaCAM-style fast first feasible routing for hundreds of short fan-out escapes, improved by CBS or rip-up, with spreading guidance against central congestion [I]. None of the MAPF solvers is built; net priorities alone did not help on Freerouting ([net ordering](net-ordering.md#ordering-in-haslam)).
 
 ## Game search
 

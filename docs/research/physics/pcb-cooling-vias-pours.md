@@ -35,12 +35,13 @@ A_barrel = π(r² − (r − t_p)²). This gives TI's 261 K/W for a 12 mil drill
   to 27% because it ignores spreading in the copper. A circular-fin model with die spreading is within 6%. [12][S]
   TI PowerPAD: 5-9 vias suffice for a small die; more only because space exists. [4][V]
   ROHM: omitting the vias raises θJA by up to 35% (58.4 → 78.8 °C/W for a VQFN 3 × 3 mm). [15][S]
-- *Optimum drill and pattern (Shen et al., IEEE TPEL 2019).* Spacing should be as small as manufacturable.
+- *Optimum drill and pattern (Shen et al., IEEE TPEL 2019).* Spacing should be as small as manufacturable. The optima below
+  hold at a fixed 0.2 mm of copper between hole edges, not at a fixed pitch.
   - Unfilled vias have an optimal drill near 0.25 mm. Using 0.8 mm instead gives +44%.
   - Solder-filled vias have an optimal drill near 0.8 mm. Using 0.2 mm instead gives +23%.
   - A hexagonal pattern has 86.6% of the resistance of a square pattern in the same area.
   - Following the optimal trajectory cut array resistance by 46-90% compared with the vendor reference layouts (GaN Systems, TI).
-  - Measured DPAK diodes on 13 × 14 mm pads gave top-case-to-ambient 15.1-17.9 °C/W. Solder-filled vias beat open vias by about 2.5 °C/W (−14%).
+  - Measured DPAK diodes on 13 × 14 mm pads gave top-case-to-ambient 14.5-18.4 °C/W over all drills. At 0.25 mm, solder-filled vias beat open vias by 2.4 °C/W (17.5 → 15.1, −14%).
   [8][S/M]
 - *Small vs large pads (TI AN-1520, FEA on 4L JEDEC).* 0.2 mm instead of 0.33 mm raises θJA by 15-25% when the
   pad holds ≤ 4 vias, and by less than 10% when it holds ≥ 9. Recommended: 0.33 mm vias and 1.2 mm pitch; if the
@@ -93,9 +94,25 @@ Read-outs:
 3. Extra layers matter more as the pour gets larger.
 
 For small boards (b < L) the board is nearly isothermal, and TI's area rule (≈15 cm²/W for 40 °C, two faces)
-reproduces these numbers. [1][V]
+reproduces these numbers. [1][V] TI's two area rules imply h = 8.2 (15.3 cm²/W) and 10 W/m²K per face (500 °C·cm²/W);
+the table uses 12, `haslam.em.thermal` 10. A lower h raises the floors.
 
-**Evidence from vendors/papers.**
+### Check against haslam.em.thermal
+
+Computed 2026-12-25, same discs and h = 12, the board's 2.5-D solve against the fin formula (model against model):
+
+| copper | b = 10 mm | 20 | 40 | 80 |
+|---|---|---|---|---|
+| 1 layer 1 oz, one face cooled | 272 (299) | 83 (82) | 40 (38) | 33 (31) K/W |
+| 2 layers 1 oz | 136 (150) | 41 (41) | 19.7 (19) | – |
+| 4 layers 1 oz | 134 (148) | 37 (38) | 14.4 (14) | – |
+
+- In brackets: the fin formula of the table above. The difference is at most 9 %.
+- Stitching on the 2-layer disc, b = 40 mm: vias under the source only 19.76 K/W, plus a ring to 6 mm 19.72, plus a via
+  every 5 mm 19.75, every 10 mm 19.76, no vias at all 26.0. The vias under the source do the work.
+- At h = 10 and b = 43 mm (the area of a 3 × 3 in board): 2 oz instead of 1 oz: 20.5 → 14.8 K/W (−28 %; TI measured −25 %). Four 1 oz layers instead of two: 20.5 → 15.0 (−27 %).
+
+### Evidence from vendors and papers
 - One vs two faces: LFPAK at 0.5 W on a 40 × 40 mm board: Tj 92.1 °C (top 10 × 10 mm only) → 63.0 °C with a
   full bottom plane. [7][S]
 - TI 2-layer: a full bottom pour on 3 × 3 in with minimal top copper gave θJA 28.3 °C/W (1 oz) and 21.2 (2 oz). [1][M]
@@ -103,7 +120,7 @@ reproduces these numbers. [1][V]
   - one layer: Tj stops falling at about 40-50 °C, i.e. about 40-60 K/W;
   - four layers with ≤ 25 vias (0.7 mm, 2.5 mm pitch): Tj stops falling at about 33-36 °C, i.e. about 26-32 K/W.
   [6][S]
-- Inner planes: 4-layer vs 2-layer −42% [2][M]. EDN: going from 2-layer ½ oz to 4-layer 1.5 oz improves by up to 3×. [20][H/S]
+- Inner planes: 4-layer vs 2-layer −42% [2][M], between boards that also differ in layout. EDN: going from 2-layer ½ oz to 4-layer 1.5 oz improves by up to 3×. [20][H/S]
 - Where stitching helps:
   - On a 4-layer board with solid inner GND, vias outside the pad region changed θJA by 0.5% or less. [2][S]
   - On 2-layer boards the outer pours are the only spreaders. There, a ring of vias around the part (the

@@ -7,7 +7,7 @@ Keys: intent, objective, temp.rise, exchange rate, mW_eq, lexicographic tiers, �
 
 Tags: [P] primary source read, [S] secondary or search summary, [M] measured here, [I] our inference.
 
-Status at HEAD (2026-12-03): built in `haslam/src/haslam/intent/` as a CLI over files, not a server ([build](intent-driven-objectives-build.md#code-changes-in-order)). Differences from the text below: a term's scope is a `where` object (`{"obs": "drop.rail", "where": {"rail": "+1V8"}}`; keys `objective.SCOPE_KEYS`), not a bracket suffix; tiers are `hard`, `limit`, `cost`, `report`, `ignore`; `agg` is `worst`, `cvar20` or `typ` (no `joint`); `evaluate(intent)` is `python -m haslam.intent status EVAL.json --intent I.json` on a saved `haslam.excite.evaluate` evaluation. Not built: `haslam://` resources, `describe`, `what_if`, `route(intent)`/`place(intent)` as calls, `derive`, `buys`, the `out_of_model` validity field, `environment` keys other than `cables`, `coupling.band`.
+Status at HEAD (2026-12-25): built in `haslam/src/haslam/intent/` as a CLI over files, not a server ([build](intent-driven-objectives-build.md#code-changes-in-order)). Differences from the text below: a term's scope is a `where` object (`{"obs": "drop.rail", "where": {"rail": "+1V8"}}`; keys `objective.SCOPE_KEYS`), not a bracket suffix; tiers are `hard`, `limit`, `cost`, `report`, `ignore`; `agg` is `worst`, `cvar20` or `typ` (no `joint`); `evaluate(intent)` is `python -m haslam.intent status EVAL.json --intent I.json` on a saved `haslam.excite.evaluate` evaluation. Not built: `haslam://` resources, `describe`, `what_if`, `route(intent)`/`place(intent)` as calls, `derive`, `buys`, the `out_of_model` validity field, `environment` keys other than `cables`, `coupling.band`.
 
 ## Failure of score-set priorities
 
@@ -111,7 +111,7 @@ Top-level keys: `schema`, `generation`, `currency`, `defaults`, `environment`, `
 
 Rules:
 - Every term says why (`why` or `source`). A bound without a `source` is priced as written but marked `assumed` in its row and in `assumed_limits`. A `limit` needs a `rate`; an unpriced bound is a `report` term (`load` rejects a rate-less limit rather than downgrade it). A `hard` term takes no rate.
-- Temperatures: °C is absolute for `temp.junction`, a rise for `heat.track` (IPC-2221's wording) and `temp.rise`; K is a rise only, rejected against an absolute temperature. `temp.rise` is the same junction less the corner's ambient (Tj − T_amb): a bound that must hold at every ambient, e.g. a sensor's self-heating error `{"obs": "temp.rise", "where": {"part": ["U101"]}, "max": "10 mK"}`, which an absolute `temp.junction` bound could only fake at one ambient corner.
+- Temperatures: °C is absolute for `temp.junction`, a rise for `heat.track` (the IPC charts' wording) and `temp.rise`; K is a rise only, rejected against an absolute temperature. `temp.rise` is the same junction less the corner's ambient (Tj − T_amb): a bound that must hold at every ambient, e.g. a sensor's self-heating error `{"obs": "temp.rise", "where": {"part": ["U101"]}, "max": "10 mK"}`, which an absolute `temp.junction` bound could only fake at one ambient corner.
 - Specificity: part-scoped term > section-scoped > board-scoped, as in [constraint-ir](constraint-ir.md#eight-design-rules). Ties are errors, returned with both term ids. Terms compete only within one tier and bound side, so a `min` and a `max` term make a window (`objective.resolve` lists which `where` keys are part or section scope).
 - Exchange rates are explicit and local: "20 mW_eq/dB" = paying 20 mW of loss for 1 dB of GNSS margin is acceptable. haslam checks only units and sign. Lacking a rate, the LLM reads each term's marginal cost along the knobs from `evaluate` and answers pairwise ("is 1 dB worth more than 20 mW?"), Keeney–Raiffa style [I].
 
@@ -145,10 +145,10 @@ minimize lexicographically   ( H_hard,  H_limit,  C )
 ## Status: what the LLM reads
 
 ```json
-{"observedGeneration": 7, "complete": true, "tiers": {"hard": 0, "limit": 41.0, "cost": 212.4},
+{"observedGeneration": 7, "complete": true, "tiers": {"hard": 0, "limit": 176.0, "cost": 212.4},
  "terms": [
   {"id": "T4", "value": "-171.2 dBm/Hz", "limit": "-180 dBm/Hz", "met": false, "margin": "-8.8 dB",
-   "contribution": 176.0, "share": 0.46, "dominant": "buck5 SW harmonic 1575.0 MHz via L4-C30 loop",
+   "contribution": 176.0, "share": 0.45, "dominant": "buck5 SW harmonic 1575.0 MHz via L4-C30 loop",
    "validity": "out_of_model: 1.575e9 Hz > f_max 3.0e8 Hz; value extrapolated from the trapezoid envelope",
    "rests_on": ["prior cell:U3 t_i_s [1e-9, 2e-8]"],
    "buys": [{"knob": "place.distance[buck5,gnss_fe]", "per": "+5 mm", "delta": "-3.1 dB", "how": "first-order"}]}],

@@ -42,7 +42,7 @@ Keys: decap distance, decoupling prior, same side, GND zone, track width, power/
 
 ## Using the priors [I]
 
-The cheap learnable signal in human boards is relational and per-package; it seeds soft constraints now, without an ML model. Corpus priors are looser than datasheet guidance.
+The cheap learnable signal in human boards is relational and per-package. haslam does not use it as a placement force: tested, it cost completion ([open questions](#open-questions)). The list below is the original proposal; what is left of it is estimates and checks. Corpus priors are looser than datasheet guidance.
 
 1. Ship prior tables now as soft constraints keyed by (anchor package, pin function, satellite package, layer count, tier): Δx, Δy, Δθ, side, pad-to-pad distance percentiles.
 2. Calibrate relation magnitudes: "tight" for a 0402 decap ≈ p25–p50 of its slice. No 0402 × 4-layer slice measured yet; all-package p25 = 2.21 mm, 0402 median (all layer counts) = 2.51 mm, both centre-to-centre. A datasheet bound, if any, overrides: datasheet distances are *tight* targets scoped to that part; single-vendor millimetre numbers are soft objectives, not DRC.
@@ -54,7 +54,7 @@ The cheap learnable signal in human boards is relational and per-package; it see
 ## Open questions
 
 - Heuristic, unvalidated against human annotation; 82 boards.
-- Nobody has measured whether these priors raise clean-route rates on held-out boards; coarse hints did not ([layout-retrieval-and-reuse](layout-retrieval-and-reuse.md#how-much-do-coarse-human-derived-constraints-transfer)).
+- **Do such priors help placement? Tested, did not work** (2026-11, 140 held-out boards, seeds 0-1): springs of every 2-pad passive to its served pin at corpus distances (refitted on 2,694 permissive boards, [passive-priors-2611](../../research/placement/passive-priors-2611.md)) made opens worse, Δlog1p +0.065 [+0.007, +0.124]; springs for feedback dividers alone +0.034 [+0.003, +0.067] and raised pickup ([dead-ends-2611d § 14](../../research/dead-ends-2611d.md#14-served-pin-springs-for-2-pad-passives-from-corpus-priors-place_passive_springs), [§ 15](../../research/dead-ends-2611d.md#15-served-pin-springs-for-feedback-dividers-only-fb-springs)) [C]. The staged placer already matches human distances for decaps, pull-ups and series resistors. Coarse hints did not help either ([layout-retrieval-and-reuse](layout-retrieval-and-reuse.md#how-much-do-coarse-human-derived-constraints-transfer)).
 - Cross-board variance per motif (how consistently the same buck is laid out) unmeasured.
 
 ## Sources

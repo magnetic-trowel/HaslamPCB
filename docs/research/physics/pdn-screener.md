@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # PDN impedance screener: validation and corpus check (2026-11)
 
-**Status:** built, report-only. It runs in `haslam place` and `haslam.route.critical_cli physics`. It changes no placement or routing, so it has no A/B.
+**Status:** built, report-only. It runs in `haslam place` and `haslam.route.critical_cli physics`. It changes no placement or routing, so it has no A/B. Unchanged at `ff8ae7808` (2026-12-25): still report-only, the published cases recompute to the values below, the regulator stand-in is still 50 mΩ + 0.2 µH. The corpus table was not re-run.
 **First published:** 2026-11-22 on branch `pdn-screener` (audit physics-power #12).
 
 Scope: how `haslam.excite.pdn` was checked against published Z(f) cases and ngspice, and what it reports on 80 human boards. Not here: the rule and the screen's definition -> [decoupling-pdn](../../topics/rules/decoupling-pdn.md#pdn-screener-haslamexcitepdn); the capacitor models -> [component-priors](component-priors.md).
@@ -78,7 +78,7 @@ The rules changed accordingly:
 
 - No cavity mode met a stated clock harmonic. Most plane pairs are 2-layer pours 1.5 mm apart, with f₁₀ ≥ 700 MHz. The crystals the briefs know (8–40 MHz) have no strong harmonic there.
 - **Open:**
-  - the 0.2 µH regulator stand-in makes the 27 `supply_stand_in` rails. A datasheet output impedance (parts.json) or a stated load current would turn them into findings;
+  - the 0.2 µH regulator stand-in makes the 27 `supply_stand_in` rails. A datasheet output impedance (parts library: no record holds one) or a stated load current would turn them into findings;
   - a "BUCK_SW" net that the brief calls a rail was screened (fujinet);
   - capacitor values written as ".1uF" are not read by `haslam.circuit.values.capacitance`; the model then assumes 100 nF. Status at HEAD (2026-12-03): closed, `capacitance(".1uF")` reads 100 nF.
 

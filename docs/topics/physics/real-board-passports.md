@@ -128,6 +128,8 @@ In both higher-inductance cells, a plane that is not part of the loop lies betwe
 4. Fixes from exact counterfactuals: Thevenin via sites (CD3), plane order, tap position, Woodbury batch removals (CD25); one solve per candidate.
 5. Calibrate the stack-local HF model against FastHenry or openEMS on the three loops of §5, with a fringing correction; until then use shares, rankings and ratios, not nanohenries.
 
+Status at 2026-12-25: none of the four critics nor the counterfactual fixes is in the package; return terminals from pin roles are (`haslam.circuit`). The calibration of item 5 was never run.
+
 ## Open questions
 
 **Model limits** (they bound the confidence of the numbers above):

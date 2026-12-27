@@ -15,7 +15,7 @@ Keys: drc.v1.json, violation type keys, description, rule name, unconnected_item
 ## All 67 type keys in 10.0
 unconnected_items, shorting_items, items_not_allowed, text_on_edge_cuts, clearance, creepage, tracks_crossing, copper_edge_clearance, zones_intersect, isolated_copper, starved_thermal, via_dangling, track_dangling, hole_clearance, hole_to_hole, holes_co_located, connection_width, track_width, track_angle, track_segment_length, annular_width, drill_out_of_range, via_diameter, padstack, padstack_invalid, microvia_drill_out_of_range, courtyards_overlap, missing_courtyard, malformed_courtyard, pth_inside_courtyard, npth_inside_courtyard, item_on_disabled_layer, invalid_outline, duplicate_footprints, missing_footprint, extra_footprint, net_conflict, footprint_symbol_mismatch, footprint_filters_mismatch, footprint_symbol_field_mismatch, lib_footprint_issues, lib_footprint_mismatch, unresolved_variable, assertion_failure, generic_warning, generic_error, copper_sliver, solder_mask_bridge, silk_over_copper, silk_edge_clearance, silk_overlap, text_height, text_thickness, length_out_of_range, skew_out_of_range, too_many_vias, diff_pair_gap_out_of_range, diff_pair_uncoupled_length_too_long, footprint, footprint_type_mismatch, through_hole_pad_without_hole, mirrored_text_on_front_layer, nonmirrored_text_on_back_layer, missing_tuning_profile, tuning_profile_track_geometries, track_on_post_machined_layer, track_not_centered_on_via [P] ([drc_item.cpp @10.0](https://gitlab.com/kicad/code/kicad/-/blob/10.0/pcbnew/drc/drc_item.cpp)).
 
-**Master** adds footprint_scaled_with_pads, hole_aspect_ratio, malformed_microvia_stack_span, microvia_crosses_core, microvia_stack_depth, microvia_stack_not_filled, net_chain_return_path, net_chain_stub_length, net_chain_tuning_profiles, via_stitch_overlap, and **drops zones_intersect** [P] ([@master](https://gitlab.com/kicad/code/kicad/-/blob/master/pcbnew/drc/drc_item.cpp)).
+**11.0.0-RC1** adds copper_outside_board, line_width, footprint_scaled_with_pads, hole_aspect_ratio, malformed_microvia_stack_span, microvia_crosses_core, microvia_stack_depth, microvia_stack_not_filled, net_chain_return_path, net_chain_stub_length, net_chain_tuning_profiles, via_stitch_overlap, (all 12 present in RC1's binary [C]) and **drops zones_intersect** [P] ([@master](https://gitlab.com/kicad/code/kicad/-/blob/master/pcbnew/drc/drc_item.cpp)).
 
 ## Failures seen in MCP servers
 | Failure | Detail |
@@ -39,7 +39,7 @@ unconnected_items, shorting_items, items_not_allowed, text_on_edge_cuts, clearan
 
 ## Parser and loop requirements
 [I]
-Status at HEAD (2026-12-03): built: `haslam.drc_items` (errors by `type`, unconnected count past `kicad-cli`'s 499-item list cap, the nets and reference of an item; `haslambench` keeps equal copies) and `haslam.route.drc.run` (`kicad-cli pcb drc --format json --refill-zones --severity-all --units mm`). Not built: a reader of Freerouting's drc.v1, schematic parity in haslam's DRC (haslam reads no schematic), live-board synchronization, mapping a violation back to an IR rule (haslamsynth names its rules `IR:<kind>.<object>`, `emit/project.py`; nothing parses them out of `description`).
+Status at HEAD (2026-12-24): built: `haslam.drc_items` (errors by `type`, unconnected count past `kicad-cli`'s 499-item list cap, the nets and reference of an item; `haslambench` keeps equal copies) and `haslam.route.drc.run` (`kicad-cli pcb drc --format json --refill-zones --severity-all --units mm`). Not built: a reader of Freerouting's drc.v1, schematic parity in haslam's DRC (haslam reads no schematic), live-board synchronization, mapping a violation back to an IR rule (haslamsynth names its rules `IR:<kind>.<object>`, `emit/project.py`; nothing parses them out of `description`).
 - One tolerant parser for KiCad and Freerouting drc.v1: accept the trailing comma and extra keys; keep `unconnected_items`, `schematic_parity`, each item's position, the rule key. Parity not run → `null`, not `0`.
 - Referee: the command in [kicad-cli.md](kicad-cli.md#referee-command), on a saved copy; lint `.kicad_dru` on a scratch copy first.
 - On a live board, synchronize (save, compare, refill) before trusting DRC.
@@ -47,7 +47,6 @@ Status at HEAD (2026-12-03): built: `haslam.drc_items` (errors by `type`, unconn
 - Add checks DRC misses (signals on plane layers, plane splits under high-speed nets, decap distance, diff-pair skew, via counts) in the `rules/` area.
 
 ## Open questions
-- Does `solder_mask_sliver` emit a dedicated key? Not found.
 - How stable is `description` wording across point releases? Untested; the regex depends on it.
 
 ## Sources

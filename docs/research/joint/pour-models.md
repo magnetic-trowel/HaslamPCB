@@ -1,6 +1,6 @@
 # Pour models: minimal-partition (soap-film) pours, and pour-damage maps in jc
 
-**Status:** minimal-partition pours did not work; layer-coupled pour-damage maps worked on the physics objective (needs confirming).
+**Status:** minimal-partition pours did not work; layer-coupled pour-damage maps worked on the physics objective on ab33, and gave no gain on the 213 merit boards.
 **First published:** 2026-10-24, commit [014cf29](https://github.com/magnetic-trowel/HaslamPCB/commit/014cf29fb3604d6c15b36cc2295509de7ae3bc56) on branch `claude/keen-wright-mlkjv6` (pours; final [e0a8cab](https://github.com/magnetic-trowel/HaslamPCB/commit/e0a8cabaef167886085dbf28bd5a47fa415e4835)); pour-damage maps [553ae9f](https://github.com/magnetic-trowel/HaslamPCB/commit/553ae9fe88141481bd998d1c9976b4a5952f6538), results [ecaa86a](https://github.com/magnetic-trowel/HaslamPCB/commit/ecaa86a78322c0fdcd1021568a3e29185d6aacfd).
 
 Scope: pours carry power and return current, so their shape and the holes parts punch into them matter; two models: pours drawn as minimal partitions, and first-order pour-damage maps from the pour potential fed into jc. Not here: T11 extremal-length bounds, T12 parametric min-cut splits -> [untested-ideas.md](untested-ideas.md); idea -> [layer-collapse.md](../../ideas/original/layer-collapse.md).
@@ -47,7 +47,7 @@ Keys: minimal partition, soap film, Wulff shape, MBO threshold dynamics, Esedogl
 
 - pjc2 pour R per seed 0.89 / 0.89 / 0.74 (< 0.9 on every seed); vs human, pour R 1.43× for base jc, 1.20× for pjc2. All 396 attempts ran; DRC error types match the baselines'.
 
-**Verdict: worked on the physics objective, needs confirming.** pjc2 meets all three pre-set criteria (pour R ≤ 0.9× baseline, lower routed physics, completion held). Caveats: routed-physics gap ~1.6 pooled sd, on 10 boards and 3 seeds; K not re-tuned on the fixed engine; dev6 had only 3 pour pairs. `pjc2_lv_nopol` fails the pour criterion (0.985×) although clean and routed physics improve; per-layer maps fail (0.939×, 1.123×). Merit arms: `pjc2`, `pjc2_lv_nopol`.
+**Verdict: worked on the physics objective on ab33, not confirmed.** pjc2 meets all three pre-set criteria (pour R ≤ 0.9× baseline, lower routed physics, completion held). Caveats: routed-physics gap ~1.6 pooled sd, on 10 boards and 3 seeds; K not re-tuned on the fixed engine; dev6 had only 3 pour pairs. `pjc2_lv_nopol` fails the pour criterion (0.985×) although clean and routed physics improve; per-layer maps fail (0.939×, 1.123×). Merit boards (213, k = 1): `pjc2` ties jc on clean (3 against 2) with slightly more opens (Δlog1p +0.047 [+0.010, +0.090]); pour resistance was not measured there ([merit-213](merit-213.md)). `pjc2_lv_nopol` was pruned.
 
 ## Open questions
 

@@ -5,9 +5,9 @@ Keys: original ideas, I1-I7, N1-N9, P1-P10, R1-R8, S1-S6, V1-V5, L1-L6, U1-U7, t
 
 Tags: **new** (not in the corpus), **combo** (novel combination), **sharp** (existing idea made buildable). Theme files give idea, mechanism, evidence, builds-on, test, effort/risk. All [I] until tested.
 
-## Status at HEAD (2026-12-03)
+## Status at HEAD (2026-12-25)
 
-No original idea was run under its own test protocol; per-idea test status: [research/ideas](../../research/ideas.md#original-ideas-58). Ideas with code or a closest test (every other idea: nothing in `haslam/`, `bench/` or `tools/research/`):
+Checked at `ff8ae7808`. No original idea was run under its own test protocol; per-idea test status: [research/ideas](../../research/ideas.md#original-ideas-58). Ideas with code or a closest test (every other idea: nothing in `haslam/`, `bench/` or `tools/research/`):
 
 | Id | State | Code / page |
 |---|---|---|
@@ -17,14 +17,17 @@ No original idea was run under its own test protocol; per-idea test status: [res
 | N7 | built in another form: commutation cells are CP-SAT micro-placed macros priced by the fast loop-inductance term; N7's 30-converter test not run | `haslam/src/haslam/place/clusters.py`, `haslam/src/haslam/physics/fastloop.py`, [haslam-physics-terms](../../research/placement/haslam-physics-terms.md) |
 | N8 | partly built: the brief pairs caps with pins (`pin_caps`, ownership 74.7%) and CP-SAT picks among pin clusters; no L_mount assignment | `haslam/src/haslam/place/clusters.py`, [comprehension brief](../../research/placement/haslam-comprehension-brief.md) |
 | N9 | partly built: `connector_chain` structures become placement macros | `haslam/src/haslam/circuit/structures.py`, `haslam/src/haslam/place/clusters.py` |
-| P1 | partial (discrete form) | [research/ideas](../../research/ideas.md#original-ideas-58) |
+| N1 | closest test partly worked: parts and wires in one priced market (`negotiate`); prices and pressure in opt-in `haslam.elastic` | [jc](../../research/joint/jc.md), `haslam/src/haslam/elastic/{plan,price,negotiate}.py` |
+| P1 | partial (discrete form, twice); the opt-in elastic placer turns routing prices into part forces, without a router probe's failure list | [research/ideas](../../research/ideas.md#original-ideas-58), `haslam/src/haslam/elastic/relax.py` |
 | P4 | closest test undecided: sides by rule vs the human's sides (not a graph cut); code only at tag `archive/place-side-force-front` | [side-front-ab-verdict-2611](../../research/placement/side-front-ab-verdict-2611.md) |
 | P6 | closest tests did not work: pair swaps of equal two-pad parts; Hungarian assignment on HPWL (no gain); code on branch `place-pair-swaps`, not on main | [pair-swaps-margin-2611](../../research/placement/pair-swaps-margin-2611.md) |
 | P7 | related term built: ratsnest crossings `place_w_xing` (on by default, weight 2; effect on opens undecided); no rubber-band sketch objective | `haslam/src/haslam/place/crossings.py`, [placement-routability-2611](../../research/placement/placement-routability-2611.md) |
 | P9 | parked, undecided: pin and gate swaps as a search variable | [dead-ends-2611 § 5](../../research/dead-ends-2611.md#5-pin-and-gate-swaps-as-a-search-variable) |
 | R5 | fixed restart portfolio built; no bandit | `haslam/src/haslam/route/portfolio.py` |
+| R2, R3 | related: layer changes without a return via are found and get one after routing (default finish part `return_vias`); the return is not a net the router sees, nor solved inside escape | `haslam/src/haslam/physics/return_path.py`, `haslam/src/haslam/route/return_vias.py` |
+| R7 | related: each board gets no plane, ground, or ground and one rail (default); no plane splits | `haslam/src/haslam/route/ref_planes.py` |
 | S4 | partly built: each advice decision stores haslam's prediction and its verification; no surprise-triggered replanning | `haslam/src/haslam/intent/session.py` |
-| S6 | partial (best-of-N by in-loop DRC) | [research/ideas](../../research/ideas.md#original-ideas-58) |
+| S6 | partial (best-of-N by in-loop DRC); `restart.py --screen` did not work | [research/ideas](../../research/ideas.md#original-ideas-58) |
 | V2 | partial: fixed red-team suite, no adversarial agent | `bench/tests/redteam_cheats.py` |
 
 ## Intent and the "why" — [intent-and-why.md](intent-and-why.md)

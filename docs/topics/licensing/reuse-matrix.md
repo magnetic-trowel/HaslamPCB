@@ -99,10 +99,13 @@ Licences verified from LICENSE files by the licensing survey, 2026-10-20 [P].
 
 ## Components used at HEAD (2026-12-03)
 
+Re-checked against the imports and `pyproject.toml` on 2026-12-24.
+
 | Component | How | Where |
 |---|---|---|
 | OR-Tools (CP-SAT), NumPy, SciPy (incl. its HiGHS `linprog`), Shapely 2 / GEOS | DEP | `haslam/pyproject.toml` |
 | numba | DEP, optional extra `fast` | `haslam/pyproject.toml` |
+| Optuna | DEP, optional extra `stage` (the power-stage search) | `haslam/pyproject.toml`, `tools/research/power/search.py` |
 | kicad-cli; SWIG `pcbnew` | PROC | `haslam/src/haslam/route/drc.py`, `haslam/src/haslam/board/pcbnew_io.py`, `bench/src/haslambench/tools.py` |
 | Freerouting: fork magnetic-trowel/freerouting (pin `bench/freerouting.ref`) for haslam's bridge, upstream release for the `freerouting` adapter | PROC, built outside the repository; one unmerged patch in `tools/research/routing/freerouting-patches/` | `haslam/src/haslam/route/freerouting.py`, `tools/research/routing/install_freerouting_fork.sh` |
 | TraceMaker | PROC, opt-in | [TraceMaker](#tracemaker) |
@@ -110,8 +113,9 @@ Licences verified from LICENSE files by the licensing survey, 2026-10-20 [P].
 | FastHenry | PROC, reference oracle in research scripts only | `tools/research/physics/ref_fasthenry.py` |
 | PCBWorld evaluation chain, PCBWorld-Engine (KiCad 9.0.8) | PROC, report-only scoring | `tools/research/pcbworld/` |
 | pyclipper, rtree | research micro-benchmarks only | `tools/research/solver-bench/geom_bench.py` |
+| PyAMG | research solver studies only | `tools/research/physics/hl_node_solver/` |
 
-Every other row of this matrix (kipy, PNS bindings, KRT, Cypress, DREAMPlace, HiGHS/SCIP as direct dependencies, MonoSAT, Optuna, pyribs, PyTorch/JAX, NetworkX/rustworkx, PythonCDT, jagua-rs/sparrow, openEMS, Elmer, PySpice, scikit-rf, MCP SDKs): not used by any code in the repository.
+Every other row of this matrix (kipy, PNS bindings, KRT, Cypress, DREAMPlace, HiGHS/SCIP as direct dependencies, MonoSAT, pyribs, PyTorch/JAX, NetworkX/rustworkx, PythonCDT, jagua-rs/sparrow, openEMS, Elmer, PySpice, scikit-rf, MCP SDKs): not used by any code in the repository.
 
 ## TraceMaker
 

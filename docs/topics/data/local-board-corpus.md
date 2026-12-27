@@ -34,7 +34,7 @@ Builder [corpus.py](../../../tools/research/board-sourcing/corpus.py): add a col
 
 ### Hosts and robots.txt
 
-778 `wide` rows tagged `host-robots-restricted` (host's robots.txt disallows raw-file or git paths):
+778 rows of the two wide manifests are tagged `host-robots-restricted` (host's robots.txt disallows raw-file or git paths):
 
 | Host | Rows |
 |---|---|
@@ -47,7 +47,7 @@ Builder [corpus.py](../../../tools/research/board-sourcing/corpus.py): add a col
 | gitlab.cern.ch | 16 |
 
 - `build-corpus.sh` passes `--no-fetch-tag host-robots-restricted`: those boards are included only when the work dir's cache already holds them.
-- Fresh build ≈ 13,837 boards. The original sourcing host fetched 760 before the tag existed and keeps them: 14,597.
+- Fresh build ≈ 13,837 boards. The original sourcing host fetched 760 of the 778 before the tag existed and keeps them: 14,597 (recounted 2026-12-24).
 - `raw.githubusercontent.com` has no robots.txt; GitHub rows fetch normally.
 
 ## Layout
@@ -57,9 +57,9 @@ haslam-boards/
   manifest.jsonl              one JSON row per board (= boards/<id>/row.json)
   boards/<id>/
     board.kicad_pcb           opens in KiCad 10; converted and load-fixed if needed
-    board.kicad_pro           project settings and design rules, when upstream has one (6,737)
-    board.kicad_dru           custom DRC rules, when upstream has them (475)
-    source.brd|.pcbdoc|.asc   original file, for converted boards (2,922)
+    board.kicad_pro           project settings and design rules, when upstream has one (7,347)
+    board.kicad_dru           custom DRC rules, when upstream has them (526)
+    source.brd|.pcbdoc|.asc   original file, for converted boards (2,937)
     drc.json                  kicad-cli DRC report, as saved, under the board's own rules
     row.json                  manifest row
 ```

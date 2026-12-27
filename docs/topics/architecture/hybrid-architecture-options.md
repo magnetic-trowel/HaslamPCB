@@ -3,6 +3,8 @@
 Scope: four end-to-end hybrid architectures (A staged intent-compiler spine, B market of priority domain agents, C topology-first co-design, D search over LLM decisions), their shared substrate, comparison and phased recommendation. All untested [I]. Idea ids (I1, N7, R2, …) refer to the [original-ideas catalog](../../ideas/original/README.md). Not here: the chosen architecture -> [system-design](system-design.md).
 Keys: Option A–D, staged spine, intent compiler, domain market, priority domains, specialist submodules, reservations, topology-first, homotopy, decision search, ε-lexicographic, A-core, B-lite
 
+Status at HEAD (2026-12-25): historical options study. What was built is closest to Option A: fixed stages with a local repair loop ([joint-loop](joint-loop.md)). No LLM runs inside `haslam`; it writes the intent and reads the reports. B, C and D were not built.
+
 ## Common substrate (all options)
 
 In every option the LLM never emits copper or coordinates ([llm-routing-evidence](../routing/llm-routing-evidence.md)).

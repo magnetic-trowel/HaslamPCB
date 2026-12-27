@@ -1,6 +1,6 @@
 # Wide open-board corpus
 
-**Status:** worked (data infrastructure).
+**Status:** worked (data infrastructure). Every count of the first [Results](#results) table that the manifests hold (boards, repos, layers, sizes, routed, clean, imports, duplicates, licences) was recomputed from `bench/manifests/wide*.jsonl` on 2026-12-25 and matches; the local folder still has 14,597 boards.
 **First published:** 2026-10-21, commit [c03ad19](https://github.com/magnetic-trowel/HaslamPCB/commit/c03ad199c26ea51932bd798bc05d00d068d9dfb0) on branch `claude/compassionate-ramanujan-lo56ee`.
 
 Scope: method and results of the second sourcing pass: 14,318 open-hardware boards from 8,757 repos, each pinned by commit or sha256, licence read, de-duplicated by content, loaded in KiCad 10.0.7 with stats and DRC; ≈17% DRC-clean as committed under their own rules. Not here: licence policy table and source sectors -> [wide-board-corpus](../../topics/data/wide-board-corpus.md); building and using the local folder -> [local-board-corpus](../../topics/data/local-board-corpus.md).
@@ -110,7 +110,7 @@ Known limits:
 - Interface tags heuristic; `rf` fires on any MCU with a radio module.
 - Revision-cluster representative is usually, not always, the latest revision.
 - 202 boards report 16 layers: mostly Eagle conversions declaring every Eagle layer.
-- **Possible missed duplicates:** `sig.py` builds MinHash signatures with Python's salted `hash()` and caches them in the work dir; signatures from different processes are not comparable, so a resumed run can miss near-duplicate pairs. It cannot merge unrelated boards (the exact Jaccard check decides). Set `PYTHONHASHSEED` or use a stable hash before re-running.
+- **Possible missed duplicates:** `sig.py` builds MinHash signatures with Python's salted `hash()` and caches them in the work dir; signatures from different processes are not comparable, so a resumed run can miss near-duplicate pairs. It cannot merge unrelated boards (the exact Jaccard check decides). Not fixed (2026-12-25). Set `PYTHONHASHSEED` or use a stable hash before re-running.
 
 ## Code
 

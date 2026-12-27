@@ -21,7 +21,7 @@ Keys: harmonic field routing, field pressure, hjc_press, hjc_press_lv, streamlin
 - v7, 28 boards, 3 seeds: `hjc_press` legal 0.988, clean 0.714 ± 0.036, completion 0.935 vs `combo` 0.917 / 0.667 / 0.935; routed physics 1.16 / 1.10 / 1.08 per seed vs combo 1.29 / 1.23 / 1.30.
 - vs jc on the 24 boards jc finished: clean 0.667 ± 0.042 vs 0.694 ± 0.062; `hjc_press_lv` 0.694 vs `jc_lv` 0.722.
 
-**Verdict.** Router: did not work. Pressure: ties jc within seed spread (partial); keep only as an obstacle-aware congestion map. `hjc_press` is a merit arm.
+**Verdict.** Router: did not work. Pressure: ties jc within seed spread (partial); keep only as an obstacle-aware congestion map. On the 213 merit boards `hjc_press` ties jc again (2 boards won, 2 lost; [merit-213](merit-213.md)).
 
 ## Learned value of partial boards
 
@@ -44,7 +44,7 @@ Keys: harmonic field routing, field pressure, hjc_press, hjc_press_lv, streamlin
 - 28-board headline set: `qd_lv` clean 0.671 vs `jc_lv` 0.747; `qd` vs `combo` legal 0.988 vs 0.917, clean 0.738 vs 0.667.
 - Archive ~8 cells per board; on large boards only 2–3 continuations fit in 120 CPU-s (archive ≈ jc's restarts); on small boards fresh restarts reach basins that mutations do not.
 
-**Verdict: did not work vs jc** (beats combo, inherited from jc). `qd` is a merit arm.
+**Verdict: did not work vs jc** (beats combo, inherited from jc). `qd` was pruned from the merit comparison.
 
 ## Min-plus best-response maps (T1)
 
@@ -65,7 +65,7 @@ Keys: harmonic field routing, field pressure, hjc_press, hjc_press_lv, streamlin
 
 - Vias fall 9–28% on every seed in all 4 arms (baseline via noise ~±9%), spread over ~10 boards. Length gains ≥ 5% come from one board (noisecard); without it 0–3%. Routed physics equal (jc) or worse (lv, w = 1). Round 1 (old engine, place tasks, not comparable) had read −27% vias, −6.5% length.
 
-**Verdict: inconclusive, leaning merit on vias.** Kept in jc2 (`minplus_w = 0.5` from β ≥ 1). An earlier negative-distance bug (`NOTES.md`) fixed and unit-tested against Bellman–Ford. `xf_h` is a merit arm.
+**Verdict: inconclusive, leaning merit on vias.** Kept in jc2 (`minplus_w = 0.5` from β ≥ 1). An earlier negative-distance bug (`NOTES.md`) fixed and unit-tested against Bellman–Ford. `xf_h` was pruned from the merit comparison.
 
 ## Exact physics maps (T2)
 
@@ -81,7 +81,7 @@ Keys: harmonic field routing, field pressure, hjc_press, hjc_press_lv, streamlin
 
 ## Open questions
 
-- Re-compare harmonic pressure and QD against a complete jc baseline.
+- QD against a complete jc baseline: not run (harmonic pressure was: it ties).
 
 ## Code
 

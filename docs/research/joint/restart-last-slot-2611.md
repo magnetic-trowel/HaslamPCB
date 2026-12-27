@@ -35,7 +35,9 @@ Keys: restart.py, last slot, k = 3, resume from best, P-k3, polish-replay, windo
 - **Main's default** (completion-first with `--open-alt`): it already gives the kept board of phase 1 a resumed
   bridge pass plus windows, with half the budget. It needs no change, and Rresume's flags would break its
   4-lane phase 1.
-- **Open question:** at the default's larger slot, do windows beat a plain resumed pass? At 10.9 % they tie.
+- **At the default's larger slot windows win:** a plain resumed bridge pass in place of windows leaves ×1.163
+  [1.100, 1.238] the opens (`openalt-ladder`, [dead-ends-2611b § 1](../dead-ends-2611b.md#1-exact-legality-for-windows-and-a-resumed-bridge-instead-of-windows-legal_exact-openalt)).
+  At 10.9 % they tie.
 
 ## Related
 [window-budget-2611.md](window-budget-2611.md) (windows pay only with compute),

@@ -36,7 +36,20 @@ Tags: [P] primary/code read, [S] snippet, [V] unverified project claim, [I] infe
   - The SWIG bindings do not expose the stackup, so it has to be parsed from `.kicad_pcb`.
 
 ## Custom checker specifications
-Status at HEAD (2026-12-03): checkers A–I are not built as specified and nothing reads IPC data. Partial counterparts: B/C for differential pairs only (`haslam.route.pairs.reference_stats`: length with no plane on an adjacent layer, reference-net changes, from zone outlines, not fills; report and hazard only); D by a loop-inductance solve for commutation cells and decap loops (`haslam.physics.fastloop`, `haslam.excite`), not loop area; F's consequence metric only (cable common-mode field against CISPR 32 class B, `haslam.physics.criteria`; no connector clustering or between-ness test); skew, coupled share and vias per lane in the report-only bus scorecard (`haslam.bus.scorecard`); edge rate vs length (I, in part) as `edge_ringing_risk`/`edge_si_review` (`haslam.circuit.edges`). No code for A as a map from zone fills, E crosstalk, G stitching/fence pitch, H via stubs, I protection topology.
+Status at HEAD (2026-12-25): the specifications below are not built as written, and nothing reads IPC data. What haslam has instead:
+
+| ID | In code |
+|---|---|
+| A | No map of its own; `haslam.physics.return_path` finds the nearest reference copper per track from KiCad's zone fills |
+| B, C | `haslam.physics.return_path` ([critic](../physics/physics-critics.md#7-package-critic-haslamphysicsreturn_path)): voids, same-net layer changes without a return via, changes between two nets. Severity is the induced step L/(Z0·t_r); its thresholds (1 % info, 5 % warn) are uncalibrated. The finish part `return_vias` (on by default) adds the missing same-net vias. For pairs also `haslam.route.pairs.reference_stats` (zone outlines, report only) |
+| D | A loop-inductance solve for commutation cells and decap loops (`haslam.physics.fastloop`, `haslam.excite`), not loop area |
+| E | No checker. Power copper and taut keep a gap from sensitive nets solved from K = 0.05 (`power_copper.victim_gap`, bounded to 0.5–2 mm) |
+| F | The consequence metric only: cable common-mode field against CISPR 32 class B (`haslam.physics.criteria`); no clustering or between-ness test |
+| G | No checker. `haslam.route.ref_planes` joins fill islands and lays a stitching lattice whose pitch keeps the plane cavity cut off at the board's knee frequency |
+| H | None |
+| I | Edge rate against length only (`edge_ringing_risk`, `edge_si_review`, `haslam.circuit.edges`); no protection topology |
+| Skew | Skew, coupled share and vias per lane in the report-only `haslam.bus.scorecard` |
+
 [HS] §11 synthesis [I]; physics in [si-fundamentals.md](si-fundamentals.md) / [emc-placement.md](emc-placement.md).
 
 | ID | Checker | Algorithm |
@@ -48,9 +61,9 @@ Status at HEAD (2026-12-03): checkers A–I are not built as specified and nothi
 | E | Crosstalk | 1. Spatially hash the segments. 2. Pair segments within ≤5° of parallel, with D = s + (w1+w2)/2; include broadside pairs on adjacent layers. 3. K = 1/(1+(D/H)²) × min(1, 2T/t_r); add microstrip FEXT ∝ L/t_r. 4. Per victim, sum the two nearest aggressors plus the next two. Use stricter budgets for I/O and analog victims. EMI Guardian's (h/s)² × overlap/critical-length is a cruder proxy |
 | F | Connector clustering and "between" | 1. Each cabled connector's reference point is the centroid of its GND/shield pins. 2. Score whether they fit one edge band or corner quadrant (maximum pairwise distance, angular spread). 3. For each fast net and connector pair, classify the sides, then run MREMC: L_ret → V_cm → E_max. 4. Flag E_max within 6 dB of the limit (emcvisual), or V_cm >1 mV (100 µV for strict limits). Use as both a placement cost and a post-route check |
 | G | Stitching and fences | 1. Clip the GND vias spanning a plane pair to the overlap of both fills. 2. Find the **largest empty circle** (farthest Voronoi vertex), with diameter d_max. 3. Require cavity resonance c/(2√εr·d_max) > f_knee; for apertures or fences, require d_max ≤ λ/20. 4. Prefer distributed vias. For GUARD fences, check the maximum gap along the offset polyline (the KiCad master generator can create the fence) |
-| H | Via stubs | 1. Take z-depths from the stackup. 2. Use the drilled span minus any backdrill, and the used span from attached tracks. 3. Stub = plated barrel beyond the used span + pad rings + unremoved NFPs. 4. f_res = c/(4·stub·√ε_eff), ε_eff ≈ 6.2 for a barrel in FR-4, not the laminate's ([si-fundamentals](si-fundamentals.md)); on nets ≳3 Gb/s, flag if > min(15 mil, 0.3/Gbps in), or if f_res < 3× Nyquist (any stub within 0.3/Gbps already has f_res ≳ 10× Nyquist, so the second test never fires on its own) [I]. Shares the stackup model with KiCad 10's via delay |
+| H | Via stubs | 1. Take z-depths from the stackup. 2. Use the drilled span minus any backdrill, and the used span from attached tracks. 3. Stub = plated barrel beyond the used span + pad rings + unremoved NFPs. 4. f_res = c/(4·stub·√ε_eff), ε_eff ≈ 6.2 for a barrel in FR-4, not the laminate's ([si-fundamentals](si-fundamentals.md)); on nets ≳3 Gb/s, flag if > min(15 mil, 0.3/Gbps in), or if f_res < 3× Nyquist (a stub of 0.3/Gbps has f_res ≈ 8× Nyquist at that ε_eff, so the second test never fires on its own) [I]. Shares the stackup model with KiCad 10's via delay |
 | I | Other checks | I/O corridor ("no unrelated trace between connector and device"); TVS/filter/CMC nearer the connector than the IC, with a short GND via; floating copper and metal islands; clock edge/period <10%; series R near the driver; running skew |
-| IF | Interface-pack geometry | Path order with zero vias; offset-polygon GND coverage; no T-junctions or test points; distance windows and annuli; plane-edge offset (or a shrunken keep-in rule area); loop polygon → L estimate → overshoot L·dI/dt (warn above 0.2·Vds_max); trace capacitance (crystal, I2C C_b); AC cap near either endpoint; edge-finger keep-outs |
+| IF | Interface-pack geometry | Path order with zero vias; offset-polygon GND coverage; no T-junctions or test points; distance windows and annuli; plane-edge offset (or a shrunken keep-in rule area); loop polygon → L estimate → overshoot L·dI/dt (peak ≤ 0.85·V_abs, [hot-loops](power/hot-loops.md#hot-loop-principle)); trace capacitance (crystal, I2C C_b); AC cap near either endpoint; edge-finger keep-outs |
 
 **Simulation backend (S):** loss budgets (Σ length × dB/in + allowances), DDR IBIS PVT, termination current (Archambeault), guard traces (3-D), and width/gap field solves. The MREMC estimate serves as a pre-screen.
 

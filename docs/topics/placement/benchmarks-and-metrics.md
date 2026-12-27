@@ -61,6 +61,8 @@ OmniLayout notes most PCB works use private sets of 10–20 boards and lists Cyp
 - Calibrate proxies against Freerouting on a held-out set before trusting them inside tuners ([multi-fidelity](../solvers/performance-and-multifidelity.md)) [I].
 - Return structured text conflict lists to the LLM, not images ([LLM-guided](llm-guided-placement.md)) [I].
 
+- Calibrated since [C]: within a board, HPWL hardly predicts opens (median Spearman +0.01, 11,803 placements, 213 boards) and RUDY is flat; ratsnest crossings are the best single feature (seed-pair sign agreement 61 %) ([routability](../../research/placement/placement-routability-2611.md#why-crossings)). A cut-overflow proxy reaches 0.275 against 0.53 for a 60 s real route ([dead ends § 3](../../research/dead-ends-2611.md#3-cut-overflow-routability-term)). So the calibration rule holds, and HPWL or RUDY must not rank placements of one board.
+
 ## Open questions
 - OmniLayout/OmniRouting "EMNLP Findings 2026" venue claim: NOT FOUND.
 - OmniLayout per-model tables were first unextractable; VP values above come from Tab. 2.

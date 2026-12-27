@@ -57,7 +57,7 @@ K = σ_s·E and A = μ0K/(2|k|) give K(k) = −I·F(k)·e^{−kh}·Γ(k), with �
 
   Tuned on these two cases, the 4- and 6-image sets are exact out of sample on pw_eddy's 3-D coil. Each term is an image at a complex depth, so existing PEEC formulas carry over ([DCIM](https://sharif.edu/~aborji/25120/files/A%20Direct%20Discrete%20Complex%20Image%20Method%20from%20the%20Closed-Form%20Greens%20Functions%20in%20Multilayered%20Media.PDF) [S]).
 - **Thin-sheet Carson law.** For h ≪ ℓ_m ≪ W the plane's return resistance tends to ωμ0/4, about 2 mΩ/mm per MHz, whatever the copper weight (0.98–0.99 of it at 1 kHz) [C]. Thicker copper localizes the return but does not cut its loss.
-- **The mirror window.** ℓ_m and λ/10 both scale as 1/f, with ratio πη0/(10√εr·R_s) ≈ 1.2×10⁵: a 10 mm structure is mirrored and lumped from 12 kHz to 1.45 GHz. A 1 oz plane holds a 5 mm loop's image for 6.4 µs.
+- **The mirror window.** ℓ_m and λ/10 both scale as 1/f, with ratio πη0/(10√εr·R_s) ≈ 1.2×10⁵: a 10 mm structure is lumped to 1.45 GHz and starts to be mirrored at 12 kHz (half at about 16–56 kHz). A 1 oz plane holds a 5 mm loop's image for 6.4 µs.
 
 ## 4. Derivation C: decaps and stitching vias are one wire medium
 
@@ -166,7 +166,7 @@ A conductor's job depends on the frequency and on the length scale of the questi
 
 ## Use in haslam
 
-Status at HEAD (2026-12-03): not built. The field core (`em/solve.py`) meshes planes on the raster instead of using complex images; no regime classifier, wire-medium module, ℓ–f regime plane or causal stackup model in `haslam/src/haslam/`; prototypes [ls_thin_sheet.py](../../../tools/research/physics/ls_thin_sheet.py), [ls_post_lattice.py](../../../tools/research/physics/ls_post_lattice.py), [ls_regime_map.py](../../../tools/research/physics/ls_regime_map.py); no coupon built.
+Status at 2026-12-25: not built. The field core (`em/solve.py`) meshes planes on the raster instead of using complex images; no regime classifier, wire-medium module, ℓ–f regime plane or causal stackup model in `haslam/src/haslam/`; prototypes [ls_thin_sheet.py](../../../tools/research/physics/ls_thin_sheet.py), [ls_post_lattice.py](../../../tools/research/physics/ls_post_lattice.py), [ls_regime_map.py](../../../tools/research/physics/ls_regime_map.py); no coupon built.
 
 1. Give each structure θ, Z/Z0, ε_L, ε_C per band; switch to co-simulation or modes when the edit's (or back-annotation's) Woodbury radius r reaches 1; ε·Q ≥ 1 is its modal estimate (LS5, LS15; [physics-core-v2](physics-core-v2.md) §4).
 2. Put 4–6 complex images into the PEEC core (SIM16, SIM46); mesh only slots and edges (LS1–LS4).

@@ -97,7 +97,7 @@ Build **(e)** first, then **(b)** with thermal by **(h)**.
 ## Open questions
 
 - The reference is not unique before routing: every flip is relative to our router's route; real copper, layer changes and the critical router's choices move it. Module-stage numbers on fixed copper are the trustworthy ones.
-- PEEC is not ground truth: ideal image plane, no foreign copper, uncalibrated; the real-copper HF model reads narrow strips 1.5–3× high. Flips are against a better model, not measurement ([validation-program](validation-program.md)).
+- PEEC is not ground truth: ideal image plane, no foreign copper, uncalibrated; the real-copper HF model of [suite-physics-results](suite-physics-results.md) (`rb_board_passports.py`, one cell of standoff for L′; not `haslam.em`) reads narrow strips 1.5–3× high. Flips are against a better model, not measurement ([validation-program](validation-program.md)).
 - Thermal sits between surface and stack bounds until part data (exposed pads, via arrays) narrows it.
 - The polish experiment is small (10 boards, ≤ 10 parts each, two greedy sweeps): sign and spread, not a full placer run's gain.
 

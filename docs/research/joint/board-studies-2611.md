@@ -46,9 +46,8 @@ except 2–5 DDR3 necks on sdi-mipi.
 2. **Arrays get scattered.** gecko5's 12 × 10 RGB LED matrix (with its row resistors, column
    transistors and decoders: 37 % of the connections) was spread over the whole board in four
    rotations, about 165 of 247 opens; locking only the LEDs to the human grid removed about 110. On
-   nekoink the series resistor arrays ended 20–30 mm from both their ends. Untested idea: place a
-   rows × columns array as one rigid grid, its drivers on its edges; keep series arrays between their
-   ends in pin order.
+   nekoink the series resistor arrays ended 20–30 mm from both their ends. Placing arrays as rigid grids was tested
+   and did not work ([array macros](../placement/array-macros-2611.md)).
 3. **The router fails deep ball-grid rings.** sdi-mipi: 75–80 % of the opens are balls in rings 1–6 of the
    FPGA, on the human placement too ("congestion, a path exists" for 48–58 of ~60 checked). One seed with
    no extra cost on the outer layers left 163 instead of 185 open and doubled bottom-layer track (the

@@ -3,6 +3,8 @@
 Scope: experiment log and method index of the pnr lab (own Freerouting-free place-and-route engine, 33 A/B boards); one line + link per method. Mechanism, numbers and provenance live on the method pages in [research/joint](../../research/joint/README.md). Not here: haslam's own joint loop -> [haslam-joint-loop](../../research/joint/haslam-joint-loop.md). [M] = measured by the pnr scripts.
 Keys: pnr, joint place-and-route, halo grid, negotiated-congestion router, FFT legal-position maps, seq, seq_phys, anneal, anneal_phys, grow, beam, combo, combo_lv, combo_full, jc, jc_lv, jc_frozen, joint collapse, negotiate, grad, soft-min routing gradient, Physarum, LLM move proposer, seq_margin, CP-SAT windows, Numberlink, Terms.delta, RoutedPhys, score v7, v7-bugs, silk_overlap, solder_mask_bridge, starved_thermal
 
+Status (2026-12-25): a closed lab from October 2026; its engine is not used in haslam. haslam's own joint loop now serves as the chassis of the staged flow (`python -m haslam.joint.cli run … --max-iters 0 --no-modules`); its windows lost to plain restarts ([dead ends 2611 § 13](../../research/dead-ends-2611.md#13-joint-loop-windows-as-built)).
+
 ## Setup and eras
 
 - Suites ab33 / phys10 / dev6, 120 CPU-s per board, KiCad 10.0.7; eras v5 (place tasks, mostly 1 seed), v7 (joint tasks, engine v6.3, 3 seeds), xf3 (engine 4c4330a) → [eras and caveats](../../research/joint/README.md#eras-and-caveats). Compare only runs of one engine version.
@@ -34,10 +36,10 @@ Verdict per idea: [scorecard](../../ideas/original/scorecard.md). Merit arms in 
 
 DRC types no method's objective sees (`silk_overlap`, `solder_mask_bridge`, `starved_thermal`, `shorting_items`, unenterable 0.5 mm-pitch pads), each traced to placement crowding → [engine verdict](../../research/joint/engine.md#verdict).
 
-## Use in haslam
+## Conclusions of the lab
 
 - Make physics a first-class term in every placement objective (`Terms.delta` ~50 µs per move); score routed physics on the final copper. HPWL alone gives electrically wrong boards that route well → [physics-objective](../../research/joint/physics-objective.md#verdict).
-- Use `combo` as the baseline to beat ([mcts.py](../../../tools/research/pnr_mcts/mcts.py), [methods_combo.py](../../../tools/research/pnr/methods_combo.py)) → [combo](../../research/joint/combo.md).
+- Within the lab, `combo` was the baseline to beat ([mcts.py](../../../tools/research/pnr_mcts/mcts.py), [methods_combo.py](../../../tools/research/pnr/methods_combo.py)) → [combo](../../research/joint/combo.md).
 - Put every DRC type that blocks clean into the search score: silkscreen, mask apertures, spoke room. Clean depends on these, not on wirelength.
 - Use LLMs for diagnosis and structure (blocked parts, connector-to-edge), not move-by-move proposals → [llm-proposer](../../research/joint/llm-proposer.md#verdict).
 

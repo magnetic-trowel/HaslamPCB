@@ -1,6 +1,6 @@
 # Red team: verdicts, 76 corrections and independent re-derivations
 
-**Status:** worked (as a verification pass; it found and fixed errors). Everything checked is still model vs model.
+**Status:** worked (as a verification pass; it found and fixed errors). Everything checked is still model vs model (2026-12-25: none of the open points under [Verdict](#verdict) has been done).
 **First published:** 2026-10-22, commit [91f22fa](https://github.com/magnetic-trowel/HaslamPCB/commit/91f22faad5ebda7c28519a13ba33511a2c67cad9) on branch `claude/vigilant-mayer-i91rrr`; corrections applied in [7fd127b](https://github.com/magnetic-trowel/HaslamPCB/commit/7fd127b819838f14a0be1e22327c6367a8ce68f9) and [287e1f2](https://github.com/magnetic-trowel/HaslamPCB/commit/287e1f23aa2ccc12b4e407db2990758395ff16cd); folded into [verification-and-limits](../../topics/physics/verification-and-limits.md) at [91671c8](https://github.com/magnetic-trowel/HaslamPCB/commit/91671c8dd253b6b08c5a5df98bd8f9acce5057c7).
 
 Scope: third round that re-implemented each load-bearing physics claim by a method its author did not use: 15 claim verdicts, 76 verbatim text corrections, where rule-following beats physics-first. Canonical home for corrections; other pages in this area cite rows here. Not here: full write-up -> [verification-and-limits](../../topics/physics/verification-and-limits.md).
@@ -40,6 +40,19 @@ Checks without a new script (PEECN vs FastHenry, grid-dependent floors, wire-med
 | numbers replaced by converged ones | fill-gap Z0, damping dB, loop-proxy drift, VOI share |
 | claims withdrawn as wrong | 12 kHz mirroring, copper never damps, Z0-matching invisibility, 40 dB cable benefit |
 | results re-labelled as inputs | `same_edge_db` |
+
+Re-run 2026-12-25: `rt_cut_law`, `rt_sheet_return`, `rt_damping`, `rt_impedance_match`, `rt_world_cm`, `rt_loop_proxy`, `rt_voi_sensitivity`, `rt_jpr_stats` and `rt_fill_z0` give the numbers of the table above.
+
+What the corrections asked of haslam, state at `ff8ae7808`:
+
+| Deduction | State |
+|---|---|
+| Reference with ≥ 31 graded filaments for wide strips | met: the package's PEEC splits a strip into filaments narrower than h/3, up to 60 (`haslam/src/haslam/physics/exact.py`) |
+| Plain length × h/w is nearly as good as MS2 at a fixed stackup | not acted on: the placer keeps the MS2 family (`haslam/src/haslam/physics/kernels.py`) |
+| Joint placement and routing is a refiner, not better than an equal-CPU portfolio | consistent with later runs on real boards, where a second independent start buys more than a finishing step for the same CPU ([physics-coverage](../physics-coverage-2612.md#changed-since-to-ff8ae7808)); state of the joint loop: [joint](../joint/README.md) |
+| Off-board unknowns carry only part of the emission risk; absolute levels need a pre-scan | open: the evaluator reports `cable_cm.v`, nothing measured |
+| Cables on one edge help by 6–30 dB, not 40 | not acted on: the placer does not group cabled connectors ([physics-coverage](../physics-coverage-2612.md)) |
+| Damping by tuned snubbers | not built |
 
 ## Verdict
 

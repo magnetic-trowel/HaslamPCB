@@ -17,7 +17,7 @@ Paper, datasets, CP@5 definition (best-Φ rollout of 5, not "any of 5 clean"), @
 |---|---|---|
 | Freerouting self-reported suites | v2.5.0 release notes: 30.9% → 75.0% clean on 1,157 boards; nightly (1,142 fixtures without zones): 2.6.0-RC3 87.7%, RC4 92.4% on tiers A+B only; with zones restored 2.5.0 63.5%, RC16 58.8% ([PR 1184](https://github.com/freerouting/freerouting/pull/1184)), 2.6.0 final 90.0% ([release](https://github.com/freerouting/freerouting/releases/tag/v2.6.0)); "clean" = Freerouting's own check → [../routing/freerouting.md](../routing/freerouting.md#nightly-benchmark) | [P] self-reported |
 | fastroute vs Freerouting (20 boards) | 510 s (420 s with PGO) vs 2,102 s; 20–300 MB vs 1–2 GB | [P] self-reported |
-| Trouting 0.5.x (MIT) | D3-A / B / C 1.00 / 1.00 / 1.00; 34 of 37 PCBench boards with ≥4 layers clean (KRT 0.24 8, human copper 36). haslam: D3-A/B 1.00 / 1.00, D3-C 0.90 → [pcbworld](../routing/pcbworld.md#datasets) | [P] author-run, PCBWorld's scorer |
+| Trouting 0.5.x (MIT) | D3-A / B / C 1.00 / 1.00 / 1.00; 34 of 37 PCBench boards with ≥4 layers clean (KRT 0.24 8, human copper 36). haslam: D3-A/B 1.00 / 1.00, D3-C 0.90 (haslambench's scorer, one attempt, 2026-11-21) → [pcbworld](../routing/pcbworld.md#datasets) | [P] author-run, PCBWorld's scorer |
 | Koppar router, Dec 2026 | own harness ([autorouter-bench](https://github.com/Koppar-AI/autorouter-bench), MIT): 17 of 25 "zap25" boards connected, 12 clean; 8 of 8 on its own set | [V] |
 | kicad-tools TraceMaker | ≈0.99 / 1.00 / 0.90 vs Freerouting 2.2.4 ≈0.7 / 0.7 / 0.2 (single 60 s runs) | [P] self-reported (corrected baseline, VK) |
 | KRT | 47/47 FTDI nets in 8.6 s; 28/28 LVDS pairs in 29.7 s; ongoing A/B on open-source boards | [P] self-reported |

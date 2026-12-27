@@ -5,7 +5,7 @@ Keys: Exactness E0–E5, Belief, EpochKey, ModelScope, DirtyRegion, Piece, World
 
 Tags as in [physics-engine-design](physics-engine-design.md).
 
-Status at HEAD (2026-12-03): not built; no `haslam.units`, `PhysicsSession` or `schemas/` exists, and no step E0–E5 was run ([physics-engine-design](physics-engine-design.md), Status line).
+Status at HEAD (2026-12-25): not built; no `haslam.units`, `PhysicsSession` or `schemas/` exists, and no step E0–E5 was run ([physics-engine-design](physics-engine-design.md), Status line).
 
 ## Types
 

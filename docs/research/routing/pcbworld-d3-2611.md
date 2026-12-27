@@ -6,6 +6,8 @@
 **First published:** 2026-11-11, branch `pcbworld-d3`. Plan: [`tools/haslamres/experiments/pcbworld-d3/PLAN.md`](../../../tools/haslamres/experiments/pcbworld-d3/PLAN.md) (pre-registered), smoke and profile: [`SMOKE.md`](../../../tools/haslamres/experiments/pcbworld-d3/SMOKE.md).
 Keys: PCBWorld, PCBWorld-Bench, D3-A, D3-B, clean pass, CP@5, CP@1, potential gain, transplant_v9, KiCad 9.0.8 engine, ProtoFlow, Koppar, DeepPCB, TraceMaker, KRT
 
+**Check, 2026-12-25:** the results store holds the plan and job lists of `pcbworld-d3` and `pcbworld-d3-fr` but no `results.csv` or report, so the numbers below could not be recomputed.
+
 **Results**
 1. haslam bridge is clean on every D3-A and D3-B board, on every one of 5 seeds: cp1 = cpk@5 = CP@5 = CP@1 = 1.00 / 1.00, under our scorer (KiCad 10.0.7) and PCBWorld's own (KiCad 9.0.8 engine). The paper's best is 0.94 / 0.42 (@5).
 2. Freerouting fork d137fd1 `-mp 10`, one run: 0.929 / 0.900, against PCBWorld's published Freerouting 2.1.0 `-mp 10` 0.80 / 0.78 (theirs, not rerun).

@@ -5,6 +5,8 @@ Keys: zeroth order, gentleness, loop gain G, spectral radius, convergence radius
 
 [C] = uncalibrated, by [fd_gentleness.py](../../../tools/research/physics/fd_gentleness.py) or [fd_impedance_level.py](../../../tools/research/physics/fd_impedance_level.py). Idea ids: [catalog](../../ideas/physics-first/README.md).
 
+Status at 2026-12-25: ideal against routed circuit is built (`haslam.excite` prices the copper's share; `haslam.sim` in ngspice, called by no pipeline stage). T1's impedance choice is not: no Z0 target is computed.
+
 ## The circuit is the zeroth order
 
 Maxwell = exact metric-free half (charge conservation, Faraday per cycle; [lens-ct](lens-ct.md)) + approximate half (ε, μ, σ, geometry). A schematic keeps the first and lumps the second into parts. Valid while these are small ([lens-ls](lens-ls.md)):

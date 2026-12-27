@@ -45,7 +45,7 @@ Shared lesson: on boards that route at about HPWL length, the routing signal add
 | grad_hpwl | 0.879 | 0.485 | 0.860 | 3132 | 4.38 | 1.64 | 1.86 |
 | **grad_phys post=phys** (phys10) | — | — | 0.837 | — | **1.37** | **1.08** | **1.00** |
 
-**Verdict: did not work as a driver; partial for physics.** The routing gradient does not beat HPWL; the analytic placer loses 7–15% routed length to greedy + descent. Continuous placement with the physics term + `descent_phys` gave the best routed physics of the v5 era (1.00× human; `seq_phys` 1.26×), at lower completion; 1 seed, 10 boards. Merit arm: `grad_phys --opt post=phys`.
+**Verdict: did not work as a driver; partial for physics.** The routing gradient does not beat HPWL; the analytic placer loses 7–15% routed length to greedy + descent. Continuous placement with the physics term + `descent_phys` gave the best routed physics of the v5 era (1.00× human; `seq_phys` 1.26×), at lower completion; 1 seed, 10 boards. On the 213 merit boards `grad_phys --opt post=phys` reached cp1 0.216 and left more opens than jc ([merit-213](merit-213.md)).
 
 ## Physarum networks (idea 20)
 

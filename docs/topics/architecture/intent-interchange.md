@@ -24,7 +24,7 @@ None of the vendor-tool formats appears in our corpus.
 
 ## What our corpus carries
 
-300 random boards of the 14,597 (seed 3, 2026-10-27) [M]:
+300 random boards of the 14,597 (seed 3, 2026-10-27; a recount on 2026-12-25 gave the same shares within 3 points) [M]:
 
 | Channel | Boards |
 |---|---|
@@ -88,8 +88,8 @@ ngspice 44.2 (in the KiCad 10.0.7 container) [C]:
 - folds names to lower case (`CLK` and `clk` merged);
 - a top-level node `x1.n` shorts silently to subcircuit X1's internal node `n` (5.0 V where 0 V was due);
 - `10uF 35V` reads as 35 F;
-- a failed `.meas` or a malformed line still exits 0;
-- no `.step`: corner sweeps run as separate decks.
+- a failed `.meas` still exits 0; a malformed element line stops the run with exit 1 (rechecked 2026-12-25);
+- `.step` is refused ("unimplemented dot command", exit 1): corner sweeps run as separate decks.
 
 Hence pins and nets are written `<…>` (illegal in node names, so never passed through unresolved), the program generates every simulator name, and a missing measurement is a failure.
 
