@@ -247,3 +247,71 @@ def test_a_name_below_its_sources_voltage_states_the_diodes_drop():
     assert pl.volts["+3V3"] < 3.1
     pl, _, _, val, _ = _named("+1V8")                                                         # 1.5 V: more than a diode drops
     assert pl.volts["+1V8"] == 1.8 and val["heat:D5", "V_f_V"] < 1. and any("its name states 1.8 V" in n for n in pl.notes)
+
+
+def _fused(jack="+BATT", rail="VBUS", *extra):
+    return [_two("J1", "DC jack", jack, "GND", JACK), C("C4", "10uF", jack, "GND"), FUSE(jack, rail), C("C1", "10uF", rail, "GND"), *extra,
+            _two("J2", "Out", rail, "GND", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")]
+
+
+def _brief_plan(parts, intent):
+    b = board(parts)
+    br = B.build(b, facts=intent)
+    bd = M.build(b, br)
+    srcs = S.add_all(bd, br)
+    P, _ = ledger_for(bd, br, srcs, intent)
+    return DC.plan(b, br, bd, P, srcs, intent), br
+
+
+def test_an_assumed_net_before_a_fuse_has_the_stated_voltage_behind_it():
+    """No diode on the board: the net at the jack was assumed apart from the 5 V that VBUS, behind the fuse, has by its name."""
+    pl, br = _brief_plan(_fused(), dict(parts=dict(J2=dict(I_A=.2)), nets={}))
+    assert br["nets"]["+BATT"]["volts_assumed"] and pl.feeds["VBUS"]["rin"] == "+BATT"
+    assert pl.volts["VBUS"] == 5. and 5. < pl.volts["+BATT"] < 5.1 and not pl.volt_params       # the fuse's own few milliohm; nothing to ask
+    assert not [a for a in br["assumptions"] if a["subject"] == "+BATT"] and not br["nets"]["+BATT"]["volts_dc"]["assumed"]
+    pl, _ = _brief_plan(_fused(), dict(parts=dict(J2=dict(I_A=.2)), nets={"+BATT": dict(V_V=4.8)}))
+    assert pl.volts["+BATT"] == 4.8                                                              # a stated one stays
+
+
+def test_a_usb_socket_beats_a_programming_header_on_the_other_side_of_a_fuse():
+    isp = fp("J3", "AVR-ISP-6", "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical", [("2", "+5V", "", "passive"), ("6", "GND", "", "passive"), ("1", "MISO", "", "passive")])
+    usb = fp("J1", "USB_C_Receptacle_USB2.0", "Connector_USB:USB_C_Receptacle", [("A4", "VCC", "", "passive"), ("A1", "GND", "", "passive")])
+    parts = [usb, C("C4", "10uF", "VCC", "GND"), FUSE("VCC", "+5V"), C("C1", "10uF", "+5V", "GND"), isp]
+    for order in (parts, parts[::-1]):
+        nets = B.build(board(order))["nets"]
+        assert nets["VCC"]["source"]["ref"] == "J1" and nets["+5V"]["source"]["upstream"] == "VCC"
+
+
+def _assumed_battery():
+    pl, _ = _low()
+    f = dict(kind="linear", ref="D3", rin="+BATT", out=["D3.1"], inp=["D3.2"], gnd=[])
+    pl.feeds = {"+BATT": dict(kind="external", ref="J1", out=["J1.1"], gnd=["J1.2"]), "VIN2": f}
+    pl.volts = {"+BATT": 10.95, "VIN2": 3.8}
+    pl.loads = [dict(ref="J2", rail="VIN2", sup=["J2.1"], gnd=["J2.2"], key=("k", "I"), prior=False, part_share=1.)]
+    brief = dict(nets={n: dict(volts=v, volts_assumed=dict(interval=[2., 60.])) for n, v in pl.volts.items()}, structures=[], parts={})
+    DC._lower_rails(pl, {"D3": dict(kind="diode", subtype="rectifier")}, board([]), {}, brief, {}, {("k", "I"): .2}, {})
+    return pl
+
+
+def test_an_assumed_rail_follows_an_assumed_source_that_lies_above_it():
+    pl = _assumed_battery()
+    assert pl.volts["+BATT"] == 10.95 and 9.5 < pl.volts["VIN2"] < 10.6
+
+
+def test_no_regulation_check_behind_an_ac_rail():
+    for name, is_ac in (("12VAC", True), ("15V_AC", True), ("AC_IN", True), ("+3V3_ACC", False), ("VACC", False), ("VCC", False)):
+        assert bool(DC._AC_NAME.search(name)) == is_ac, name
+    for jack, said in (("6VAC", "is an AC rail by its name"), ("6V", "out of regulation")):
+        parts = [_two("J1", "DC jack", jack, "GND", JACK), C("C4", "10uF", jack, "GND"), D("D5", "1N4007", "VR", jack, lib=SMA), C("C1", "10uF", "VR", "GND"),
+                 IC("U1", "L7805CV", "Package_TO_SOT_THT:TO-220-3_Vertical", [("1", "VI", "VR", "power_in"), ("2", "GND", "GND", "power_in"), ("3", "VO", "+5V", "power_out")]),
+                 C("C2", "10uF", "+5V", "GND"), _two("J2", "Out", "+5V", "GND", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")]
+        pl, _ = _brief_plan(parts, dict(parts=dict(J2=dict(I_A=.2)), nets={}))
+        notes = [n for n in pl.notes if "is an AC rail" in n or "out of regulation" in n]
+        assert len(notes) == 1 and said in notes[0], pl.notes
+
+
+@pytest.mark.parametrize("farads,is_switch", [(470e-12, True), (22e-6, False), (None, False)])
+def test_only_a_capacitor_that_holds_the_net_over_a_cycle_makes_it_an_output(farads, is_switch):
+    pads = {"L1": [("1", "SW", "", ""), ("2", "VIN", "", "")], "U1": [("1", "SW", "", ""), ("2", "GND", "", "")], "C1": [("1", "SW", "", ""), ("2", "GND", "", "")]}
+    parts = {"L1": dict(kind="inductor", value="10uH"), "U1": dict(kind="ic"), "C1": dict(kind="capacitor", attrs=dict(farads=farads))}
+    assert (DC._switched(pads, parts, {"GND"}, {}) == {"SW"}) == is_switch

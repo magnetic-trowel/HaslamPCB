@@ -2384,7 +2384,8 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
         nr.attrs['source'] = src
     # two rails joined by a fuse or a bead each name the other upstream: the one with a connector pin, else the one that
     # another way in reaches (the input's diode: J1 -> D1 -> +12V -> F1 -> +12VA), else the one whose name states its voltage
-    # is where the supply enters
+    # is where the supply enters. A USB socket comes before any
+    # other connector: a programming header takes the rail as often as it gives it
     def ancestors(n):
         out = []
         while n in roles.rails and n not in out:
@@ -2402,7 +2403,8 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
         return _through(path) if path and path[-1][2] == 'connector' else None
 
     def root_key(n, other):
-        return (any(roles.parts[p.ref].kind in ('connector', 'battery') for p in nl.nets[n].pins), way_in(n, other) is not None,
+        on = [roles.parts[p.ref] for p in nl.nets[n].pins if roles.parts[p.ref].kind in ('connector', 'battery')]
+        return (any(x.subtype == 'usb' for x in on), bool(on), way_in(n, other) is not None,
                 V.net_voltage(nl.nets[n].short) is not None)
     for net, nr in sorted(roles.rails.items()):
         src = nr.attrs.get('source') or {}
