@@ -161,7 +161,9 @@ frontier checks and open limitations. The editor skill now documents
 neutral inputs, role suggestions, reference and loop requests, guarded
 one-sided widening and parallel vias, exact snapshot reuse and comparison
 on explicitly selected axes. Saved pours remain conditional. No publication.
-Local Ubuntu artifacts are under accept26, review2/final10 and
-review2/isolated10. Helpers s9, real10, drc9 and survey9 reproduce the runs
+Local Ubuntu artifacts are under accept26, review2/final11 and
+review2/isolated11. Helpers suite11, real11, drc9 and survey9 reproduce the runs
 with the corresponding fixture directories. A native refill assertion
 requires independent provenance. Never infer one from unchanged islands.
+Blind editor choices prompted a second iteration. The summary identifies
+the highest-loss blocked stroke, and evidence gives the individual reasons.

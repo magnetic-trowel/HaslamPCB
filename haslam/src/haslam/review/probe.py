@@ -101,12 +101,15 @@ def widths(snapshot, net, loads, base, targets, film=None):
         trial = dict(width_mm=width, skipped=skipped)
         outcomes.append(trial)
         for loss, t in strokes:
-            if t.locked or t.width >= width or loss <= 0:
-                skipped["locked" if t.locked else "not_wider" if t.width >= width else "no_exclusive_loss"] += 1
+            if not t.locked and (t.width >= width or loss <= 0):
+                skipped["not_wider" if t.width >= width else "no_exclusive_loss"] += 1
                 continue
-            screen = _screen(snapshot, t, width)
+            screen = "locked" if t.locked else _screen(snapshot, t, width)
             if isinstance(screen, str):
                 skipped[screen] += 1
+                trial.setdefault("blocked", []).append(
+                    dict(reason=screen, uuid=t.uuid, layer=t.layer, start_mm=t.start, end_mm=t.end,
+                         mid_mm=t.mid, from_mm=t.width, exclusive_loss_W=loss))
                 continue
             trial.update(uuid=t.uuid, layer=t.layer, start_mm=t.start, end_mm=t.end, mid_mm=t.mid,
                          from_mm=t.width, exclusive_loss_W=loss, **screen)

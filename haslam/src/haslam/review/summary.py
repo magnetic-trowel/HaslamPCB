@@ -63,7 +63,10 @@ def present(report, *, limit=5, evidence=None):
                     supported = [t for t in trials if t.get("loss_direction") == "lower_on_both_meshes"
                                  and not t.get("sign_reversal")]
                     solved = [t for t in trials if "delta_W" in t]
-                    brief["example_width_trial"] = (supported or solved or trials)[0]
+                    example = (supported or solved or trials)[0]
+                    brief["example_width_trial"] = {k:v for k,v in example.items() if k != "blocked"}
+                    if example.get("blocked"):
+                        brief["highest_loss_blocked_stroke"] = example["blocked"][0]
             if value.get("vias"):
                 brief["highest_loss_via"] = max(value["vias"], key=lambda v: v[-1])
             if value.get("mesh_peaks"):

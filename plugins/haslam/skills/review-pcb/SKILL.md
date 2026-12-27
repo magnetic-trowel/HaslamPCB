@@ -52,6 +52,9 @@ Work on copies for edits. Keep board reports local.
    geometry must stay fixed. Trial strokes may differ by width. Read the
    pending checks and refined deltas in the evidence. A lower DC loss is
    not sufficient justification to change an RF line or a deliberate step.
+   Check highest_loss_blocked_stroke and the trial's blocked list before
+   substituting a higher-loss stroke. A native error count can stay unchanged
+   when an existing violation gets worse. Compare locations and distances.
    Never add the savings from independent trials.
 5. Propose the change with the clearest physical benefit and explain its
    costs. If editing is in scope, make the edit in the original design tool.

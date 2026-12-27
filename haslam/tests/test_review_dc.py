@@ -275,6 +275,7 @@ def test_probe_guards_foreign_copper_locks_and_keepouts(tmp_path):
         result = inspect(path, {"V": {"A.1": 1, "B.1": -1}}, widths=[1.])
         trial, = result["results"]["V"]["width_probe"]["trials"]
         assert trial["skipped"] == {reason: 1}
+        assert trial["blocked"][0]["reason"] == reason
         assert "delta_W" not in trial
 
 

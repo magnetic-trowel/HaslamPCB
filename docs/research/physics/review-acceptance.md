@@ -8,8 +8,8 @@ conditions used here are test stimuli.
 ## Reproduction
 
 See the [build guide](../../../tools/review/README.md) and [DC experiment](review-dc.md).
-The small wheel is 264512 bytes, SHA256
-`7e6df9fc318186963799df729e3f20acccc6f20e479aea0b3a61b92a849fec64`.
+The small wheel is 264616 bytes, SHA256
+`b215fe91f876a9c0befa2a33bd699f77e99ce89a9ad4719b22ea5356dbc528e3`.
 Installed offline in a new Ubuntu Python 3.12.3 environment with NumPy 2.5.5,
 SciPy 1.18.1 and Shapely 2.2.0. These dependencies dominate the approximately
 182 MiB environment. No KiCad, network or external executables on the
@@ -71,7 +71,7 @@ conversion. Both paths used the same refilled output bytes.
 
 ## Runtime and edit selection
 
-The final isolated 26-board run took 26.05 s and peaked at 172640 KiB RSS.
+The final isolated 26-board run took 30.14 s and peaked at 175172 KiB RSS.
 The table reports in-process elapsed times, including cold board reads.
 No startup, output serialization or editor time is charged to the rows.
 Full reference timing includes native extraction. Host load varied, so these
@@ -81,9 +81,9 @@ and expected scaling. A real geometry change still pays for a new snapshot.
 | Measurement | Median | p95 |
 |---|---:|---:|
 | Full native reference | 2228 ms | 5585 ms |
-| Review with cold geometry and fields | 473 ms | 1493 ms |
-| Repeat snapshot and conditions | 1.93 ms | 5.87 ms |
-| Same geometry at half current | 1.53 ms | 5.49 ms |
+| Review with cold geometry and fields | 558 ms | 1727 ms |
+| Repeat snapshot and conditions | 2.49 ms | 8.59 ms |
+| Same geometry at half current | 2.03 ms | 5.56 ms |
 
 Batch sessions retain three parsed snapshots with contact graphs keyed by
 path, board, sidecars and comparison baseline. The sheet kernel reuses meshes
@@ -99,12 +99,36 @@ is JSON bytes, not agent tokens. Times include the verification.
 
 | Policy | Optimal choices | Mean fraction of best saving | Median time | Median summary |
 |---|---:|---:|---:|---:|
-| Length only | 13/24 | 73.95% | 122 ms | 0 B |
-| Diagnostics | 19/24 | 94.08% | 119 ms | 2455 B |
-| Measured probes | 24/24 | 100% | 184 ms | 5474 B |
+| Length only | 13/24 | 73.95% | 93 ms | 0 B |
+| Diagnostics | 19/24 | 94.08% | 90 ms | 2455 B |
+| Measured probes | 24/24 | 100% | 137 ms | 5474 B |
 
 This deterministic comparison isolates choice quality. It does not measure
-a live LLM's end-to-end performance. Live model token accounting, cross-OS
+a live LLM's end-to-end performance.
+
+## Blind editor follow-up
+
+Four fresh agents each chose one stroke on the same 12 real net cases from
+the successful native trials above. Each list contained the screened edit
+and up to six other narrower strokes in shuffled order. Geometry alone led
+to nine choices matching the screened edit. Adding exclusive loss gave ten.
+Adding measured coarse and refined loss changes also gave ten. Identifying
+the exact rejected strokes and reasons gave twelve. The four input tables
+were 3228, 3714, 4501 and 4774 bytes. The agent interface did not expose
+total token counts. These were selection tasks, not autonomous CAD sessions.
+
+Native replay of the three distinct alternative choices showed why scalar
+loss and error counts are insufficient. The down4 alternative reduced loss
+by 2.20 mW at 1 A versus 1.27 mW but introduced a 0.25 mm edge-clearance
+reading against the board's 0.50 mm rule without changing the error count.
+The solar1 alternative saved 1.80 mW versus 0.21 mW and failed conservative
+clearance screening, with no new native error description. The up3 alternative
+saved 1.41 mW versus 2.42 mW. The screened edits are a biased sample, not
+proof of global optimality or a guarantee that all rejected edits are unsafe.
+
+## Further evaluation
+
+Live model token accounting, cross-OS
 installation, a bundled executable comparison, production EMI correlation,
 broader part models, moving components, stitching and local pour optimization
 remain follow-ups. An unverified edit should remain a hypothesis.
