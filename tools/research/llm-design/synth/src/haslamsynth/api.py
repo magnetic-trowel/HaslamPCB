@@ -118,12 +118,12 @@ def sections():
     return [
         ("Design: d = Design(...)", [constructor(ir.Design, "Design")] + methods(ir.Design, "d.")),
         ("Blocks: blk = d.block(...)", methods(ir.Block, "blk.")),
-        ("Wiring helper: w = Wiring(d, name, ...), a block whose parts come with their pin -> net map",
+        ("w = Wiring(d, name, ...) • pin → net maps",
          [constructor(wiring.Wiring, "Wiring")] + methods(wiring.Wiring, "w.")),
         ("Parts: u = blk.add(defn) (u[pin] is a pin)", methods(ir.Part, "u.")),
         ("Nets: n = d.net(...) / blk.net(...)", methods(ir.Net, "n.")),
-        ("Placement relations: d.place.*", methods(placement.Placement, "d.place.")),
-        ("Operating intent for haslam: d.haslam.*", methods(HaslamIntent, "d.haslam.")),
+        ("Placement • d.place.*", methods(placement.Placement, "d.place.")),
+        ("Intent • d.haslam.*", methods(HaslamIntent, "d.haslam.")),
         ("Part cards: haslamsynth.lib", functions(lib, "lib.") + consts),
         ("Types: from haslamsynth import ...", [constructor(c, c.__name__) for c in
                                                (ir.PartDef, ir.PinDef, ir.Ratings, ir.VLimit, ir.Isolation,
@@ -136,5 +136,5 @@ def text():
     for title, rows in sections():
         lines += ["", f"## {title}"]
         for name, sig, doc in rows:
-            lines.append(f"{name}{sig}" + (f"  # {doc}" if doc else ""))
+            lines.append(f"{name}{sig}" + (f" # {doc}" if doc else ""))
     return "\n".join(lines) + "\n"

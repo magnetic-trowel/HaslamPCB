@@ -1,0 +1,1286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT8640SEV#PBF",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LT8640S: 3.4-42 V input, 6 A continuous (7 A peak) synchronous step-down Silent Switcher 2 regulator with internal 66/27 mohm switches and internal input bypass capacitors, peak current mode with internal compensation, 200 kHz-3 MHz RT-set clock with sync and spread spectrum, Burst Mode 1.7 uA, 0.970 V reference, 30 ns minimum on-time; LQFN-24 4 x 4 mm.",
+ "family": "LT8640S (internal compensation) and LT8643S (external VC compensation, same EC table otherwise); E/I grades -40..125 C. LT8640 (non-S, QFN 3 x 4) is a different datasheet.",
+ "variants": [
+  {
+   "mpn": "LT8640SEV#PBF",
+   "note": "LQFN-24 4 x 4 x 0.94 mm, E grade (guaranteed 0..125 C), tray"
+  },
+  {
+   "mpn": "LT8640SIV#PBF",
+   "note": "I grade (guaranteed -40..125 C)"
+  },
+  {
+   "mpn": "LT8640SIV#WPBF",
+   "note": "automotive (AEC-Q100) I grade"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.ampnuts.ru/analog.com.datasheet/lt8640s/lt8640s-8643s.pdf",
+   "revision": "LT8640S/LT8643S Rev. B (PDF dated 2021-03-26), 30 pages, Analog Devices",
+   "retrieved": "2026-12-18",
+   "sha256": "d57ce5d53397c83917b60604fb38417b10731c640a137e55ad41d1632595ad1b",
+   "note": "Mirror of the ADI file lt8640s-8643s.pdf (www.analog.com reset every HTTP/2 stream from this host on 2026-12-18). Rev. B printed on every page; a later ADI revision was not checked."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C514429",
+   "revision": "JLCPCB assembly parts search, keyword LT8640, viewed 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "467cad9398a4492576dbdaa5dcf119732d96441b0e86a45f7d81f3f64c07a7cf",
+   "note": "sha256 of the cached JSON response of the JLCPCB component search API for \"LT8640\""
+  }
+ ],
+ "package": {
+  "name": "LQFN-24 (4 mm x 4 mm x 0.94 mm, four exposed GND pads 25-28)",
+  "body_mm": [
+   4.0,
+   4.0,
+   0.94
+  ],
+  "pins": {
+   "1": "BIAS",
+   "2": "INTVCC",
+   "3": "GND",
+   "4": "NC",
+   "5": "VIN",
+   "6": "VIN",
+   "7": "BST",
+   "8": "SW",
+   "9": "SW",
+   "10": "SW",
+   "11": "SW",
+   "12": "SW",
+   "13": "VIN",
+   "14": "VIN",
+   "15": "NC",
+   "16": "GND",
+   "17": "EN/UV",
+   "18": "RT",
+   "19": "CLKOUT",
+   "20": "SYNC/MODE",
+   "21": "TR/SS",
+   "22": "GND",
+   "23": "PG",
+   "24": "FB",
+   "25": "GND pad",
+   "26": "GND pad",
+   "27": "GND pad",
+   "28": "GND pad"
+  },
+  "src": "ds",
+  "loc": "p. 2 Pin Configuration (LT8640S, top view; 4 x 4 x 0.94 mm). Land pattern not transcribed (see gaps)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.4,
+   "max": 42,
+   "cond": "guaranteed input range: 3.4 V is the full-temperature MAX of the Minimum Input Voltage row (typ 3.0 V, param vin_min_V), i.e. the lowest VIN that is guaranteed to work; 42 V is the feature-list range end and the VIN absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 Features (3.4V to 42V); p. 3 Electrical Characteristics, Minimum Input Voltage; p. 2 Absolute Maximum Ratings"
+  },
+  "vin_min_V": {
+   "typ": 3.0,
+   "max": 3.4,
+   "cond": "minimum input voltage, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 42,
+   "cond": "VIN, EN/UV, PG",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 6,
+   "cond": "6 A maximum continuous, 7 A peak output",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "shutdown_uA": {
+   "typ": 0.75,
+   "max": 3,
+   "cond": "VEN/UV = 0 V, 25 C (10 max over temperature)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1.7,
+   "max": 4,
+   "cond": "sleep, VEN/UV 2 V, VFB > 0.97 V, VSYNC 0 V, 25 C (10 max over temperature)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, LT8640S VIN Quiescent Current in Sleep"
+  },
+  "quiescent_regulating_uA": {
+   "typ": 21,
+   "max": 60,
+   "cond": "VOUT 0.97 V, VIN 6 V, ILOAD 100 uA, Burst Mode, full temperature (220/390 uA at 1 mA)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "reference_V": {
+   "min": 0.958,
+   "typ": 0.97,
+   "max": 0.982,
+   "cond": "VIN 6 V, full temperature (0.964/0.976 at 25 C)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Feedback Reference Voltage"
+  },
+  "fb_line_regulation_pct_V": {
+   "typ": 0.004,
+   "max": 0.02,
+   "cond": "VIN 4.0 V to 36 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "fb_bias_nA": {
+   "min": -20,
+   "max": 20,
+   "cond": "VFB = 1 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "bias_current_mA": {
+   "typ": 14,
+   "cond": "BIAS pin consumption, VBIAS 3.3 V, fSW 2 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 30,
+   "max": 50,
+   "cond": "ILOAD 1.5 A, SYNC 0 V, full temperature (45 max with SYNC 2 V)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Minimum On-Time"
+  },
+  "off_time_min_ns": {
+   "typ": 80,
+   "max": 110,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Minimum Off-Time"
+  },
+  "clock_kHz": {
+   "min": 665,
+   "typ": 700,
+   "max": 735,
+   "cond": "RT = 60.4k, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Oscillator Frequency"
+  },
+  "clock_210k_kHz": {
+   "min": 180,
+   "typ": 210,
+   "max": 240,
+   "cond": "RT = 221k, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "clock_1M95_kHz": {
+   "min": 1800,
+   "typ": 1950,
+   "max": 2100,
+   "cond": "RT = 18.2k, full temperature (printed 1.8/1.95/2.1 MHz)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 3000,
+   "cond": "RT-programmable range; synchronization range 200 kHz-3 MHz",
+   "src": "ds",
+   "loc": "p. 18-19 Synchronization; Setting the Switching Frequency",
+   "method": "text"
+  },
+  "spread_spectrum_pct": {
+   "typ": 22,
+   "cond": "modulation range, RT 60.4k, VSYNC 3.3 V (3 kHz modulation rate)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "switch_high_mohm": {
+   "typ": 66,
+   "cond": "top NMOS, ISW 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Top Power NMOS On-Resistance"
+  },
+  "switch_low_mohm": {
+   "typ": 27,
+   "cond": "bottom NMOS, VINTVCC 3.4 V, ISW 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Bottom Power NMOS On-Resistance"
+  },
+  "current_limit_A": {
+   "min": 7.5,
+   "typ": 10,
+   "max": 12.5,
+   "cond": "top NMOS current limit, full temperature; 10 A at low duty falling linearly to 7 A at DC 0.8",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics, Top Power NMOS Current Limit; p. 20 Inductor Selection",
+   "type": "peak",
+   "note": "Peak top-switch current limit; IOUT(MAX) = ILIM - dIL/2 (equations.max_output_current)."
+  },
+  "fcm_sink_current_A": {
+   "min": 0.25,
+   "typ": 0.6,
+   "max": 1.1,
+   "cond": "output sink current in forced continuous mode, VFB 1.01 V, L 6.8 uH, RT 60.4k",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "fcm_disable_vin_V": {
+   "min": 35,
+   "typ": 37,
+   "max": 39,
+   "cond": "VIN rising above which forced continuous mode is disabled",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics"
+  },
+  "sw_leakage_uA": {
+   "min": -1.5,
+   "max": 1.5,
+   "cond": "VIN 42 V, VSW 0 V or 42 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "en_threshold_V": {
+   "min": 0.94,
+   "typ": 1.0,
+   "max": 1.06,
+   "cond": "EN/UV rising, full temperature (hysteresis 40 mV)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "pg_upper_pct": {
+   "min": 5,
+   "typ": 7.5,
+   "max": 10.25,
+   "cond": "PG upper threshold offset from VFB (VFB falling)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "pg_lower_pct": {
+   "min": -10.75,
+   "typ": -8,
+   "max": -5.25,
+   "cond": "PG lower threshold offset from VFB (VFB rising)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "pg_pulldown_ohm": {
+   "typ": 700,
+   "max": 2000,
+   "cond": "VPG 0.1 V, full temperature",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "sync_dc_high_V": {
+   "min": 2.2,
+   "typ": 2.55,
+   "max": 2.9,
+   "cond": "SYNC/MODE DC high level (forced continuous / spread spectrum selection)",
+   "src": "ds",
+   "loc": "p. 3 Electrical Characteristics"
+  },
+  "soft_start_current_uA": {
+   "min": 1.2,
+   "typ": 1.9,
+   "max": 2.6,
+   "cond": "TR/SS source current, full temperature",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics, TR/SS Source Current"
+  },
+  "duty_max_pct": {
+   "typ": 99,
+   "cond": "approximately 99 %; dropout then limited by top switch RDS(on) (cycle skipping)",
+   "src": "ds",
+   "loc": "p. 20 Setting the Switching Frequency (continued)",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 180,
+   "cond": "overtemperature protection, \"approximately\"",
+   "src": "ds",
+   "loc": "p. 25 Thermal Considerations and Peak Output Current",
+   "method": "text"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10,
+   "cond": "restart when about 10 C cooler",
+   "src": "ds",
+   "loc": "p. 25 Thermal Considerations and Peak Output Current",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "E and I grades operating junction",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 38,
+   "cond": "JEDEC 51-7 board (Note 3)",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "theta_jc_K_W": {
+   "typ": 7,
+   "cond": "junction to GND pads, JEDEC 51-12 (Note 3)",
+   "src": "ds",
+   "loc": "p. 2 Pin Configuration"
+  },
+  "fb_phase_lead_pF": {
+   "min": 4.7,
+   "max": 22,
+   "cond": "phase-lead capacitor VOUT to FB when large FB resistors are used",
+   "src": "ds",
+   "loc": "p. 19 FB Resistor Network",
+   "method": "text"
+  },
+  "inductor_dcr_max_mohm": {
+   "max": 20,
+   "cond": "recommended inductor DCR for high efficiency",
+   "src": "ds",
+   "loc": "p. 20 Inductor Selection and Maximum Output Current",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_5V_vin12": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     92.3977
+    ],
+    [
+     0.5,
+     93.6056
+    ],
+    [
+     1.0,
+     95.9012
+    ],
+    [
+     1.5,
+     96.2009
+    ],
+    [
+     2.0,
+     95.8999
+    ],
+    [
+     3.0,
+     95.0997
+    ],
+    [
+     4.0,
+     93.9001
+    ],
+    [
+     5.0,
+     92.5991
+    ],
+    [
+     5.9983,
+     91.0023
+    ]
+   ],
+   "cond": "VOUT 5 V, VIN 12 V, fSW 1 MHz, L IHLP3232DZ-01 3.3 uH, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency at 5VOUT (8640S G03)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_5V_vin24": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     88.3029
+    ],
+    [
+     0.5,
+     88.6544
+    ],
+    [
+     1.0,
+     92.503
+    ],
+    [
+     1.5,
+     93.7027
+    ],
+    [
+     2.0,
+     94.1015
+    ],
+    [
+     3.0,
+     93.8005
+    ],
+    [
+     4.0,
+     93.0996
+    ],
+    [
+     5.0,
+     92.0
+    ],
+    [
+     5.9983,
+     90.8024
+    ]
+   ],
+   "cond": "VOUT 5 V, VIN 24 V, fSW 1 MHz, L 3.3 uH",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency at 5VOUT (8640S G03)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "efficiency_5V_vin36": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.25,
+     81.8602
+    ],
+    [
+     0.5,
+     82.9048
+    ],
+    [
+     1.0,
+     87.8066
+    ],
+    [
+     1.5,
+     90.4031
+    ],
+    [
+     2.0,
+     91.5021
+    ],
+    [
+     3.0,
+     91.9007
+    ],
+    [
+     4.0,
+     91.4016
+    ],
+    [
+     5.0,
+     90.5006
+    ],
+    [
+     5.4985,
+     90.0013
+    ]
+   ],
+   "cond": "VOUT 5 V, VIN 36 V, fSW 1 MHz, L 3.3 uH",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency at 5VOUT (8640S G03)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "power_loss_5V_vin12": {
+   "x": "load_current_A",
+   "y": "power_loss_W",
+   "points": [
+    [
+     0.25,
+     0.1038
+    ],
+    [
+     0.5,
+     0.1695
+    ],
+    [
+     1.0,
+     0.2107
+    ],
+    [
+     1.5,
+     0.2987
+    ],
+    [
+     2.0,
+     0.4218
+    ],
+    [
+     3.0,
+     0.7739
+    ],
+    [
+     4.0,
+     1.2811
+    ],
+    [
+     5.0,
+     1.9915
+    ],
+    [
+     5.9983,
+     2.96
+    ]
+   ],
+   "cond": "same circuit, total converter loss (right axis 0-3 W)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency at 5VOUT (8640S G03)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale",
+   "note": "check: 2 A at 5 V and 95.9 % gives 10/0.959 - 10 = 0.428 W; curve 0.422 W."
+  },
+  "power_loss_5V_vin24": {
+   "x": "load_current_A",
+   "y": "power_loss_W",
+   "points": [
+    [
+     0.25,
+     0.1659
+    ],
+    [
+     0.5,
+     0.3173
+    ],
+    [
+     1.0,
+     0.4056
+    ],
+    [
+     1.5,
+     0.4997
+    ],
+    [
+     2.0,
+     0.6258
+    ],
+    [
+     3.0,
+     0.9779
+    ],
+    [
+     4.0,
+     1.4811
+    ],
+    [
+     5.0,
+     2.1514
+    ],
+    [
+     5.7483,
+     2.79
+    ]
+   ],
+   "cond": "same circuit, VIN 24 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency at 5VOUT (8640S G03)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "power_loss_5V_vin36": {
+   "x": "load_current_A",
+   "y": "power_loss_W",
+   "points": [
+    [
+     0.25,
+     0.275
+    ],
+    [
+     0.5,
+     0.5108
+    ],
+    [
+     1.0,
+     0.6876
+    ],
+    [
+     1.5,
+     0.7907
+    ],
+    [
+     2.0,
+     0.9288
+    ],
+    [
+     3.0,
+     1.3108
+    ],
+    [
+     4.0,
+     1.8611
+    ],
+    [
+     5.0,
+     2.5915
+    ],
+    [
+     5.2485,
+     2.81
+    ]
+   ],
+   "cond": "same circuit, VIN 36 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Efficiency at 5VOUT (8640S G03)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "current_limit_vs_duty": {
+   "x": "duty_ratio",
+   "y": "current_limit_A",
+   "points": [
+    [
+     0.1002,
+     10.6198
+    ],
+    [
+     0.2,
+     10.0603
+    ],
+    [
+     0.3,
+     9.4469
+    ],
+    [
+     0.4,
+     8.8917
+    ],
+    [
+     0.5,
+     8.4406
+    ],
+    [
+     0.6,
+     8.0578
+    ],
+    [
+     0.7,
+     7.6485
+    ],
+    [
+     0.8,
+     7.1978
+    ],
+    [
+     0.9001,
+     6.5998
+    ]
+   ],
+   "cond": "top FET current limit, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Top FET Current Limit vs Duty Cycle (8640S G19)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "current_limit_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -49.9523,
+     9.7186
+    ],
+    [
+     -25.0,
+     9.97
+    ],
+    [
+     0.0,
+     10.1711
+    ],
+    [
+     25.0,
+     10.2993
+    ],
+    [
+     50.0,
+     10.3534
+    ],
+    [
+     75.0,
+     10.3641
+    ],
+    [
+     100.0,
+     10.3508
+    ],
+    [
+     125.0145,
+     10.3264
+    ]
+   ],
+   "cond": "top FET current limit at 5 % duty",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Top FET Current Limit (8640S G20)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "switch_drop_vs_temperature_top": {
+   "x": "temperature_C",
+   "y": "switch_drop_mV",
+   "points": [
+    [
+     -50.0332,
+     43.9813
+    ],
+    [
+     -25.0,
+     50.0555
+    ],
+    [
+     0.0,
+     57.1134
+    ],
+    [
+     25.0,
+     65.597
+    ],
+    [
+     50.0,
+     75.5265
+    ],
+    [
+     75.0,
+     86.3003
+    ],
+    [
+     100.0,
+     97.5437
+    ],
+    [
+     124.9337,
+     108.9719
+    ]
+   ],
+   "cond": "top switch at 1 A (mV = mohm)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Switch Drop vs Temperature (8640S G21)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "switch_drop_vs_temperature_bottom": {
+   "x": "temperature_C",
+   "y": "switch_drop_mV",
+   "points": [
+    [
+     -50.0332,
+     18.6869
+    ],
+    [
+     -25.0,
+     20.8416
+    ],
+    [
+     0.0,
+     23.4441
+    ],
+    [
+     25.0,
+     26.6943
+    ],
+    [
+     50.0,
+     30.6008
+    ],
+    [
+     75.0,
+     34.8905
+    ],
+    [
+     100.0,
+     39.3932
+    ],
+    [
+     124.9337,
+     43.9813
+    ]
+   ],
+   "cond": "bottom switch at 1 A (mV = mohm)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Switch Drop vs Temperature (8640S G21)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "switch_drop_vs_current_top": {
+   "x": "switch_current_A",
+   "y": "switch_drop_mV",
+   "points": [
+    [
+     1.0,
+     65.8137
+    ],
+    [
+     2.0,
+     133.1152
+    ],
+    [
+     3.0,
+     206.2164
+    ],
+    [
+     4.0,
+     293.2587
+    ],
+    [
+     4.9986,
+     413.097
+    ]
+   ],
+   "cond": "top switch, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Switch Drop vs Switch Current (8640S G22)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "switch_drop_vs_current_bottom": {
+   "x": "switch_current_A",
+   "y": "switch_drop_mV",
+   "points": [
+    [
+     1.0,
+     26.8879
+    ],
+    [
+     2.0,
+     54.1846
+    ],
+    [
+     3.0,
+     82.2956
+    ],
+    [
+     4.0,
+     112.3932
+    ],
+    [
+     4.9986,
+     144.7534
+    ]
+   ],
+   "cond": "bottom switch, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Switch Drop vs Switch Current (8640S G22)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "dropout_vs_load": {
+   "x": "load_current_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     -0.0004,
+     21.0778
+    ],
+    [
+     0.5,
+     62.5184
+    ],
+    [
+     1.0,
+     98.2382
+    ],
+    [
+     2.0,
+     171.2191
+    ],
+    [
+     3.0,
+     250.4219
+    ],
+    [
+     4.0,
+     341.7398
+    ],
+    [
+     4.9986,
+     456.5995
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT set to 5 V, L IHLP3232DZ-01 1 uH",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Dropout Voltage (8640S G23)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "on_time_min_vs_temperature_burst": {
+   "x": "temperature_C",
+   "y": "on_time_min_ns",
+   "points": [
+    [
+     -50.0135,
+     25.0352
+    ],
+    [
+     -25.0,
+     26.0778
+    ],
+    [
+     0.0,
+     27.4218
+    ],
+    [
+     25.0,
+     29.2008
+    ],
+    [
+     50.0,
+     31.4198
+    ],
+    [
+     75.0,
+     33.8965
+    ],
+    [
+     100.0,
+     36.5161
+    ],
+    [
+     124.9534,
+     39.1958
+    ]
+   ],
+   "cond": "Burst Mode operation",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Minimum On-Time (8640S G24)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "on_time_min_vs_temperature_fcm": {
+   "x": "temperature_C",
+   "y": "on_time_min_ns",
+   "points": [
+    [
+     -50.0135,
+     23.0337
+    ],
+    [
+     -25.0,
+     24.0115
+    ],
+    [
+     0.0,
+     24.9986
+    ],
+    [
+     25.0,
+     26.0002
+    ],
+    [
+     50.0,
+     27.0159
+    ],
+    [
+     75.0,
+     28.0401
+    ],
+    [
+     100.0,
+     29.069
+    ],
+    [
+     124.9534,
+     30.098
+    ]
+   ],
+   "cond": "forced continuous mode, ILOAD 2 A, VOUT 0.97 V, fSW 3 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Minimum On-Time (8640S G24)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -50.0124,
+     703.7306
+    ],
+    [
+     -25.0,
+     703.8435
+    ],
+    [
+     0.0,
+     703.8578
+    ],
+    [
+     25.0,
+     703.7303
+    ],
+    [
+     50.0,
+     703.4586
+    ],
+    [
+     75.0,
+     703.1026
+    ],
+    [
+     100.0,
+     702.6999
+    ],
+    [
+     124.9492,
+     702.2771
+    ]
+   ],
+   "cond": "RT = 60.4k",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Switching Frequency (8640S G25)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale (full scale 80 kHz)"
+  },
+  "burst_frequency_vs_load": {
+   "x": "load_current_mA",
+   "y": "clock_kHz",
+   "points": [
+    [
+     50.0,
+     126.2877
+    ],
+    [
+     100.0,
+     277.0836
+    ],
+    [
+     150.0,
+     407.2246
+    ],
+    [
+     200.0,
+     560.9548
+    ],
+    [
+     250.0,
+     685.4021
+    ],
+    [
+     300.0,
+     829.6448
+    ],
+    [
+     350.0,
+     1009.3062
+    ],
+    [
+     400.0,
+     1009.3062
+    ],
+    [
+     500.0,
+     1009.3062
+    ],
+    [
+     599.833,
+     1009.3062
+    ]
+   ],
+   "cond": "front-page application, VIN 12 V, VOUT 5 V (RT 41.2k, 1 MHz)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Burst Frequency (8640S G26)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame; about +/-0.5 % of full scale"
+  },
+  "rt_vs_clock_table": {
+   "x": "clock_MHz",
+   "y": "rt_kohm",
+   "points": [
+    [
+     0.2,
+     232
+    ],
+    [
+     0.3,
+     150
+    ],
+    [
+     0.4,
+     110
+    ],
+    [
+     0.5,
+     88.7
+    ],
+    [
+     0.6,
+     71.5
+    ],
+    [
+     0.7,
+     60.4
+    ],
+    [
+     0.8,
+     52.3
+    ],
+    [
+     1.0,
+     41.2
+    ],
+    [
+     1.2,
+     33.2
+    ],
+    [
+     1.4,
+     28.0
+    ],
+    [
+     1.6,
+     23.7
+    ],
+    [
+     1.8,
+     20.5
+    ],
+    [
+     2.0,
+     17.8
+    ],
+    [
+     2.2,
+     15.8
+    ],
+    [
+     3.0,
+     10.7
+    ]
+   ],
+   "cond": "1 % values",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 19 Table 1. SW Frequency vs RT Value"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT[kohm] = 46.5/fSW[MHz] - 5.2 (Eq. 4)",
+   "src": "ds",
+   "loc": "p. 19 Setting the Switching Frequency, Eq. 4",
+   "check": "1 MHz: 46.5 - 5.2 = 41.3k (Table 1 and front page 41.2k); 0.7 MHz: 61.2k (EC RT 60.4k gives 665/700/735 kHz); 2 MHz: 18.05k (Table 1 17.8k)."
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(VOUT/0.970 V - 1) (Eq. 2); R1 VOUT to FB, R2 FB to GND; 4.7-22 pF phase lead with large resistors",
+   "src": "ds",
+   "loc": "p. 19 FB Resistor Network, Eq. 2",
+   "check": "Front page 5 V: R2 243k gives R1 = 243k*(5/0.97 - 1) = 1009.6k (1M used, VOUT = 0.97*(1 + 1000/243) = 4.96 V)."
+  },
+  "no_load_current": {
+   "expr": "IQ = 1.7 uA + (VOUT/(R1 + R2))*(VOUT/VIN)*(1/n) (Eq. 3), n = light-load efficiency",
+   "src": "ds",
+   "loc": "p. 19 Eq. 3",
+   "check": "Datasheet example 3.3 V, R1 1M, R2 412k: divider 2.34 uA, at VIN 12 V and n 0.8 adds 0.80 uA, total 2.5 uA."
+  },
+  "max_clock": {
+   "expr": "fSW(MAX) = (VOUT + VSW(BOT))/(tON(MIN)*(VIN - VSW(TOP) + VSW(BOT))) (Eq. 5); VIN(MIN) = (VOUT + VSW(BOT))/(1 - fSW*tOFF(MIN)) - VSW(BOT) + VSW(TOP) (Eq. 6); VSW(TOP) ~0.4 V, VSW(BOT) ~0.15 V at full load",
+   "src": "ds",
+   "loc": "p. 19-20 Eq. 5-6",
+   "check": "Arithmetic: 24 V to 3.3 V, tON(MIN) 50 ns: 3.45/(50n*23.75) = 2.9 MHz; 5 V out at 2 MHz, tOFF(MIN) 110 ns: VIN(MIN) = 5.15/0.78 - 0.15 + 0.4 = 6.85 V."
+  },
+  "inductor_selection": {
+   "expr": "L[uH] = 0.7*(VOUT + VSW(BOT))/fSW[MHz] (Eq. 7); IL(PEAK) = ILOAD(MAX) + dIL/2 (Eq. 8); dIL = VOUT/(L*fSW)*(1 - VOUT/VIN(MAX)) (Eq. 10); LMIN = VIN*(2*DC - 1)/(3.5*fSW) for DC > 0.5 (Eq. 11)",
+   "src": "ds",
+   "loc": "p. 20-21 Inductor Selection and Maximum Output Current",
+   "check": "Front page 5 V at 1 MHz: L = 0.7*5.15 = 3.6 uH (3.3 uH used); dIL at VIN 42 V = 5/(3.3u*1M)*(1 - 5/42) = 1.33 A."
+  },
+  "max_output_current": {
+   "expr": "IOUT(MAX) = ILIM - dIL/2 (Eq. 9); ILIM 10 A at low duty falling linearly to 7 A at DC 0.8",
+   "src": "ds",
+   "loc": "p. 20 Eq. 9",
+   "check": "Front page at VIN 42 V (DC 0.12, dIL 1.33 A): typical ILIM about 10.5 A from the duty curve gives 10.5 - 0.67 = 9.8 A; with the 7.5 A EC minimum, 6.8 A; both above the 6 A continuous rating, which (thermal) limits."
+  },
+  "soft_start": {
+   "expr": "tSS ~= CSS*0.97 V/1.9 uA (derived here: the TR/SS pin overrides the 0.970 V reference from 0 to 0.97 V while a 1.9 uA source charges CSS)",
+   "src": "ds",
+   "loc": "p. 23 Output Voltage Tracking and Soft-Start; p. 4 TR/SS Source Current",
+   "check": "Arithmetic: CSS 10 nF gives 10n*0.97/1.9u = 5.1 ms (2.6-8.1 ms over the 1.2-2.6 uA source range).",
+   "method": "computed"
+  },
+  "junction_temperature": {
+   "expr": "TJ = TA + PD*theta_JA (Note 2); PD from the measured efficiency minus the inductor loss",
+   "src": "ds",
+   "loc": "p. 4 Note 2; p. 25 Thermal Considerations",
+   "check": "theta_JA 38 C/W: 38 K rise per watt in the IC. Front-page 12 V to 5 V at 5 A loses 1.99 W in total (curve power_loss_5V_vin12, inductor included), so the IC rise there is below 1.99*38 = 75.6 K on the JEDEC board."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.analog.com/en/products/lt8640s.html",
+   "note": "LTspice macromodel LT8640S in the LTspice component library; Linear Technology models are encrypted and run only in LTspice, so no element values were extracted. analog.com unreachable from this host on 2026-12-18."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The LQFN-24 drawing (p. 28) gives pad positions as a coordinate table with four GND pads; not transcribed in this session."
+  },
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "LT8640S is internally compensated; gm 1.7 mS and VC-to-switch gain 5 A/V are given only for the LT8643S (external compensation)."
+  },
+  {
+   "key": "slope_compensation_A_us",
+   "reason": "Set internally by RT (p. 18); amplitude not published. Minimum inductance for DC > 0.5 is Eq. 11."
+  },
+  {
+   "key": "current_sense_gain_A_V",
+   "reason": "Not published for the LT8640S (LT8643S: 5 A/V VC-to-switch-current gain, p. 3)."
+  },
+  {
+   "key": "spice_model_parameters",
+   "reason": "LTspice model encrypted; analog.com unreachable."
+  }
+ ],
+ "notes": [
+  "Silent Switcher 2: internal hot-loop bypass capacitors; still needs two small (<1 uF, 0402/0603) ceramic capacitors one on each side plus bulk input capacitance (p. 21).",
+  "Burst Mode at light load (1.7 uA sleep), forced continuous or spread spectrum by SYNC/MODE; forced continuous is disabled above VIN 37 V and during soft start.",
+  "Top-switch limit falls with duty (10.6 A at D 0.1 to 6.6 A at D 0.9 from the curve), so high-duty designs have less output current headroom.",
+  "Digitized 25 C typicals agree with the EC table: top switch 65.6 mohm (EC 66), bottom 26.7 mohm (EC 27), fSW 703.7 kHz at RT 60.4k (EC 700), Burst Mode minimum on-time 29.2 ns (EC 30), current limit 10.3 A (EC 10)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C514429",
+   "library": "extended",
+   "count": 252,
+   "url": "https://jlcpcb.com/partdetail/C514429",
+   "retrieved": "2026-12-18",
+   "note": "record mpn LT8640SEV#PBF, QFN-24-EP(4x4)"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C674126",
+   "library": "extended",
+   "count": 253,
+   "url": "https://jlcpcb.com/partdetail/C674126",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8640SIV#PBF"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C18166968",
+   "library": "extended",
+   "count": 1,
+   "url": "https://jlcpcb.com/partdetail/C18166968",
+   "retrieved": "2026-12-18",
+   "note": "variant LT8640SIV#WPBF"
+  }
+ ]
+}

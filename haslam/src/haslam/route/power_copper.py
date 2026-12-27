@@ -173,8 +173,19 @@ def _fact_hi(v):
         return None
 
 
+def stated_net_currents(operating):
+    """{net: A} the facts state for nets themselves (nets.<net>.I_A, the upper end)."""
+    out = {}
+    for n, f in ((operating or {}).get("nets") or {}).items():
+        a = _fact_hi((f or {}).get("I_A")) if isinstance(f, dict) else None
+        if isinstance(a, (int, float)) and a > 0:
+            out[n] = float(a)
+    return out
+
+
 def net_currents(operating, pads_by_ref, power, ground):
-    """{net: A} from operating facts: each part's current (the upper end of I_A, else I_sustained_A)
+    """{net: A} from operating facts: a power or ground net's own stated current (nets.<net>.I_A) at least, and each
+    part's current (the upper end of I_A, else I_sustained_A)
     on every power net it has a pad on. Charge a unique local return when known.
     With ambiguous or missing returns retain the conservative all-ground fallback.
     pads_by_ref: {ref: set of nets of its pads}."""
@@ -194,6 +205,9 @@ def net_currents(operating, pads_by_ref, power, ground):
             for g in (local if len(local) == 1 else returns):
                 returns[g] += float(a)
     out.update(returns)
+    for n, a in stated_net_currents(operating).items():
+        if n in power or n in ground:
+            out[n] = max(a, out.get(n, 0.0))
     return out
 
 
@@ -784,13 +798,15 @@ def ground_via_pads(sp, brief, ground):
     return out
 
 
-def lay_ground_vias(sp, pads, fills, necks, o, cache=None, owner="pc-via"):
+def lay_ground_vias(sp, pads, fills, necks, o, cache=None, owner="pc-via", held=None):
     """One through via per pad of `pads` (ground_via_pads) with no ground barrel within
     o["via_reach"], as close as is legal, where the same ground has fill on another layer, with
     a pad-to-via track no wider than o["via_track_max"], the land and its neck (`necks`: {id(pad
     Item): width}; a necked land's via keeps o["neck_via_gap"] from it, or with neck_via "track"
     sits on the land's routed track). Committed to `sp` as found. Yields (pad, (x, y), D, d,
     track) with track (layer, width, a, b) or None."""
+    from .stage_fill import HeldFill
+    held = held or HeldFill(sp, fills)
     cache = {} if cache is None else cache
     for pad in pads:
         net = pad.net
@@ -830,6 +846,12 @@ def lay_ground_vias(sp, pads, fills, necks, o, cache=None, owner="pc-via"):
             track_ok = not entries and not sp.track_violations(net, layer, wt, pos, (x, y), first=True)
             if not entries and not track_ok and not (not own.is_empty and own.contains(p)):
                 continue
+            if held.blocks(net, x, y, D):
+                continue
+            if track_ok and held.blocks(net, x, y, D, (layer, wt, pos, (x, y))):
+                if own.is_empty or not own.contains(p):
+                    continue
+                track_ok = False
             sp.add_via(net, x, y, owner=(owner, pad.uuid))
             track = None
             if track_ok:
@@ -867,6 +889,8 @@ class PowerCopper:
             from .critical_recheck import fills_of
             fills = fills_of(self.path)
         self.fills = fills
+        from .stage_fill import HeldFill
+        self.core = HeldFill(self.sp, fills, core=True)
         self.power, self.ground, self.switch, self.victims = classify(brief, self.board.nets)
         self.antenna_fps = {s.get("part") for s in brief.get("structures") or [] if s.get("kind") == "antenna"}
         cu = self.sp.cu
@@ -882,6 +906,9 @@ class PowerCopper:
         declared = design_currents(self.project, op, nets_of, self.power, self.ground)   # + the design's rated loads
         for n, a in declared.items():
             if a > self.current.get(n, 0.0):
+                self.current[n], self.current_src[n] = a, "declared"
+        for n, a in stated_net_currents(op or self._intent_facts()).items():
+            if (n in self.switch or n in self.power or n in self.ground) and a > self.current.get(n, 0.0):
                 self.current[n], self.current_src[n] = a, "declared"
         self.plan_inj, self.plan_src = {}, {}   # the evaluator's DC plan: {"REF.NUM": A}, {"REF.NUM": sources}
         self.track_amps = {}      # {track uuid: A} through each routed track under the plan (branch_currents)
@@ -948,12 +975,37 @@ class PowerCopper:
             f"{len(self.victims)} victim nets; setup {self.t_setup:.1f}s")
 
     # ---------------------------------------------------------------- currents
+    def _intent_facts(self):
+        """The facts of the board's own intent file ({} without one, or where it cannot be read: said)."""
+        from haslam.excite.beliefs import board_facts
+        try:
+            return board_facts(None, str(self.path)) or {}
+        except Exception as e:      # noqa: BLE001 - no facts: the plan's currents alone, never a failed pass
+            self.log(f"[power-copper] intent facts unread ({type(e).__name__}: {e})")
+            return {}
+
+    def _switch_widths(self):
+        """{net: dict(amps, from_mm, to_mm)} as rated_widths, of the switch nodes with a planned or stated current whose
+        routed copper is narrower than its IPC-2221 width: the ladder width that carries it (None: above current_cap, the
+        widest track; the rest is a pour, stranded_rails). Copper of a switch node is grown to its current's need and no
+        further: its area couples into its neighbours."""
+        out = {}
+        for n in sorted(self.switch):
+            need = ipc_width(self.current.get(n, 0.0))
+            ws = [t.width for t in self.board.tracks if t.net == n]
+            if ws and min(ws) < need - 1e-6:
+                steps = [w for w in self.o["ladder"] if need <= w <= self.o["current_cap"]]
+                out[n] = dict(amps=self.current[n], from_mm=min(ws), to_mm=min(steps) if steps else None,
+                              src=self.current_src.get(n))
+        return out
+
     def _plan_currents(self, op):
         """The evaluator's DC plan (haslam.excite.dc.planned_injections, per net, at the typical point) of this board
         under its operating facts, else its intent file, else the class priors the evaluator itself uses: every
         power/ground net the operating facts give no current takes the plan's (the sum of what enters its copper).
         A net whose load currents rest on a class prior is marked "plan (assumed)": a prior, estimated from the
         parts, that the evaluator scores the same way; "plan" when every load is a stated fact or a curated part.
+        A switch node takes the plan's inductor current alike (_switch_widths, stranded_rails).
         No plan (no rail with a source and a load): nothing changes."""
         from haslam.board.kicad_file import load
         from haslam.excite import dc as DC
@@ -975,7 +1027,7 @@ class PowerCopper:
         amps, known = {}, {}
         for tok, a in inj.items():
             n = net_of.get(tok)
-            if n in self.power or n in self.ground:
+            if n in self.power or n in self.ground or n in self.switch:
                 if a > 0:
                     amps[n] = amps.get(n, 0.0) + float(a)
                 known[n] = known.get(n, True) and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
@@ -1007,14 +1059,16 @@ class PowerCopper:
         """{net: dict(amps, from_mm, to_mm)} of the nets with a declared current that are neither rail nor ground (a
         converter's switch node) and whose routed copper fails the width gate: the narrowest ladder width at which
         the gate passes (to_mm None: none does, the net gets the widest). A switch node takes no more copper than that:
-        its area couples into its neighbours. widen() then grows it where the board has room."""
+        its area couples into its neighbours. widen() then grows it where the board has room. A switch node the design
+        states no rated current for takes the DC plan's (_switch_widths)."""
         from dataclasses import replace
         from haslam.physics import width_check as WC
         from .electrical import injections, loads, netlist
         amps = {n: a for n, a in loads(self.project).items() if n not in self.power | self.ground}
         amps = {n: a for n, a in amps.items() if any(t.net == n for t in self.board.tracks)}
+        own = {n: r for n, r in self._switch_widths().items() if n not in amps}
         if not amps:
-            return {}
+            return own
         nl = netlist(self.project)
         inj = injections(self.project, nl)
         inj = json.loads(inj.read_text()) if inj else None
@@ -1041,8 +1095,8 @@ class PowerCopper:
                 todo = left
         except Exception as e:      # noqa: BLE001 - the gate itself says why it cannot judge this board
             self.log(f"[power-copper] rated nets not judged ({type(e).__name__}: {e})")
-            return {}
-        return out
+            return own
+        return {**own, **out}
 
     def beside(self, net, x, y, layer):
         """(text, gap mm) of the nearest copper or keepout of another net to (x, y) on `layer`, or None."""
@@ -1115,6 +1169,9 @@ class PowerCopper:
         poured = {z.net for z in getattr(self.board, "zones", []) or []
                   if z.net and not str(getattr(z, "name", "") or "").startswith("haslam-")}
         nets = ((self.power & poured) if poured_only else set(self.power)) - self.switch
+        if not poured_only:
+            # a switch node whose current asks for more copper than the widest track: a pour carries the rest
+            nets |= {n for n in self.switch if ipc_width(self.current.get(n, 0.0)) > self.o["current_cap"]}
         if not nets:
             return {}
         out = {}
@@ -1158,7 +1215,7 @@ class PowerCopper:
         base = self.sp.need(it, "__power__", "track", layer) or 0.0
         return signal_gap(base, it.width if it.kind == "track" else 0.0, self.o["signal_clr_mult"], self.o["signal_w_mult"])
 
-    def _constraints(self, net, layer, geom, reach, ignore):
+    def _constraints(self, net, layer, geom, reach, ignore, *, pour=False):
         """[(geometry, radius, required gap, share f, floor)] around `geom` for grown copper of `net` on `layer`.
 
         floor is None where the gap is the board's own requirement (clearance, keepouts, necks); where this pass's
@@ -1170,6 +1227,10 @@ class PowerCopper:
         out = []
         seen = set()
         mc = self.min_cu.get(layer)
+        if getattr(self, "core", None) and self.core.pieces:
+            for piece, gap in self.core.obstacles(net, layer, pour=pour):
+                if piece.distance(geom) <= reach + gap:
+                    out.append((piece, 0.0, gap, 1.0, None))
         if mc is not None and mc.intersects(shapely.box(x0 - reach, y0 - reach, x1 + reach, y1 + reach)):
             # a minimal-copper rule area (setting minimal_copper): grown copper keeps out of it entirely; the routed
             # track inside keeps its width (power copper never narrows)
@@ -1634,7 +1695,11 @@ class PowerCopper:
                 own = [it for it in sp.items[layer] if it.net == net and it.kind in ("track", "pad")]
                 if not any(it.kind == "track" for it in own):
                     continue
-                cap = width_cap(self.o["max_width"], self.current.get(net), self.o["current_margin"], self.o["current_cap"])
+                # a pour is as wide as its net's current asks for where that is more than the widest track; a switch
+                # node's no wider than that (its area couples)
+                heat = ipc_width(self.current.get(net) or 0.0)
+                cap = heat if net in self.switch else max(heat, width_cap(
+                    self.o["max_width"], self.current.get(net), self.o["current_margin"], self.o["current_cap"]))
                 seeds = unary_union([it.geom.buffer(it.r) if it.r else it.geom for it in own])
                 corridor = seeds.buffer(cap / 2)
                 if sp.outline is not None:
@@ -1644,7 +1709,7 @@ class PowerCopper:
                 # polygon margin: chord sag of round shapes (pads are already polygons inscribed in their
                 # arcs) and the 0.01 mm simplification below
                 obs = [g.buffer(r + req + VTOL, quad_segs=8) for g, r, req, *_ in
-                       self._constraints(net, layer, corridor, reach, ())]
+                       self._constraints(net, layer, corridor, reach, (), pour=True)]
                 # (a necked land comes back as (land, 0, neck_len, -w): grown copper stays neck_len
                 # away and only the routed track, no wider than the neck, enters the land)
                 fills = []
@@ -1776,21 +1841,27 @@ class PowerCopper:
         return ground_via_pads(self.sp, self.brief, self.ground)
 
     def ground_vias(self):
+        from .stage_fill import HeldFill
+        held = HeldFill(self.sp, self.fills, include_ground=True)
         cache = getattr(self, "_gf", {})
         self._gf = cache
         n = 0
         for pad, (x, y), D, d, track in lay_ground_vias(self.sp, self._target_pads(), self.fills, self.necks, self.o,
-                                                        cache=cache):
+                                                        cache=cache, held=held):
             self.vias.append((pad.net, x, y, D, d, W.new_uuid(), "pad"))
             if track is not None:
                 layer, wt, a, b = track
                 self.tracks.append((pad.net, layer, wt, a, b, W.new_uuid(), self.vias[-1][5]))
             n += 1
         self.stats["ground_vias"] = n
+        if held.pieces:
+            self.stats["stage_fill_pad_sites_skipped"] = held.rejected
         return n
 
     # ---------------------------------------------------------------- 3. stitch weak pour pieces
     def stitch(self):
+        from .stage_fill import HeldFill
+        held = HeldFill(self.sp, self.fills, include_ground=True)
         sp = self.sp
         added = 0
         nk = [it.geom for it in sp.pads if id(it) in self.necks]
@@ -1851,11 +1922,15 @@ class PowerCopper:
                             continue        # vias keep off small lands (thermal balance)
                         if sp.via_violations(net, x, y, first=True):
                             continue
+                        if held.blocks(net, x, y, D):
+                            continue
                         sp.add_via(net, x, y, owner=("pc-stitch", l))
                         self.vias.append((net, x, y, D, d, W.new_uuid(), "stitch"))
                         placed.append((x, y))
                     added += len(placed)
         self.stats["stitch_vias"] = added
+        if held.pieces:
+            self.stats["stage_fill_stitch_sites_skipped"] = held.rejected
         return added
 
     # ---------------------------------------------------------------- writing
@@ -2637,6 +2712,32 @@ def journal_keys(pc, kinds):
     return keys
 
 
+def plan_operations(pc, options, log=print):
+    """Execute the public route contract with independent receipts before rollback."""
+    from haslam.optimization import Operator, Registry
+
+    def invoke(name, method):
+        def call(board):
+            method()
+            counts = dict(tracks=len(board.edits), arrays=len(board.array_vias),
+                          zones=len(board.zones), strips=len(board.vector), vias=len(board.vias))
+            if name == 'widen':
+                counts['search'] = {n: result.get('coverage', {'status':result.get('status')})
+                                    for n,result in board.stats.get('optimization',{}).items()}
+            return counts
+        return Operator(name, call, (name,))
+
+    plan = Registry().register(invoke('widen',pc.vector_or_widen),
+                               invoke('vias',pc.ground_vias),invoke('stitch',pc.stitch))
+    required = ('widen','vias','stitch')
+    receipt = plan.execute(pc, required=required,
+                           unavailable={k:'Disabled by route settings' for k in required if not options[k]})
+    for name,event in receipt['operators'].items():
+        if event['status']=='ran':
+            log(f"[power-copper] {name}: {event['seconds']:.1f}s")
+    return receipt
+
+
 def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=print, gate=True, project=None):
     """The DRC-gated pass: plan, write, check, revert what made DRC worse. Returns a report.
     `gate=False` (haslam.route.finish): no DRC; the whole plan is written and returned as
@@ -2650,11 +2751,7 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
     staged = W.stage(inp, wd / "in", "board")
     pc = PowerCopper(staged, o, log=log, project=project or inp)
     vec = o.get("mode") == "vector"
-    for k, f in (("widen", pc.vector_or_widen), ("vias", pc.ground_vias), ("stitch", pc.stitch)):
-        if o[k]:
-            t1 = clock_now()
-            f()
-            log(f"[power-copper] {k}: {clock_now() - t1:.1f}s")
+    coverage = plan_operations(pc, o, log)
     t_plan = clock_now() - t0
     log(f"[power-copper] planned {pc.stats} in {t_plan:.1f}s")
     kinds = ["vector" if vec else "widen", "pad", "stitch"] + (["vector"] if pc.zone_nets and not vec else [])
@@ -2668,7 +2765,7 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
         kind_of = {}
         for u in set(groups.values()):
             kind_of[u] = dict(kind=pc.group_kind(u) or ("zone" if any(z[3] == u for z in pc.zones) else "vector"))
-        return dict(board=str(inp), planned=pc.stats, kept=dict(pc.stats), kinds=kinds, reverted=0, gate=False,
+        return dict(board=str(inp), coverage=coverage, planned=pc.stats, kept=dict(pc.stats), kinds=kinds, reverted=0, gate=False,
                     hazards=pc.land_hazards() + pc.tht_hazards(), tht=pc.tht_stats(),
                     nets=dict(power=sorted(pc.power), ground=sorted(pc.ground), switch=sorted(pc.switch),
                               victims=sorted(pc.victims), zones=sorted(pc.zone_nets)),
@@ -2746,6 +2843,13 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
         skip, final = best["skip"], best["summary"]
         log(f"[power-copper] budget spent: keeping the best checked board ({len(skip)} changes left out)")
     electrical = None
+    retention = None
+    if final is not None and pc.core.pieces:
+        from .stage_fill import verify_core
+        retention = verify_core(staged, cand)
+        if not retention["ok"]:
+            log(f"[power-copper] held fill rollback: {retention}")
+            final = None
     if final is not None:
         from .electrical import Gate
         # what is left of this pass's own timeout, not the whole of it
@@ -2783,8 +2887,8 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
         if decision["reverted"]:
             decision["status"] = ("recheck after electrical rollback" if electrical and not electrical["accepted"]
                                   else "recheck after DRC rollback")
-    return dict(board=str(inp), planned=pc.stats, kept=kept, kinds=kinds, reverted=len(skip), hazards=pc.land_hazards() + pc.tht_hazards(), tht=pc.tht_stats(),
-                drc_in=base, drc_out=final or base, rounds=rounds, electrical=electrical, widths=widths,
+    return dict(board=str(inp), coverage=coverage, planned=pc.stats, kept=kept, kinds=kinds, reverted=len(skip), hazards=pc.land_hazards() + pc.tht_hazards(), tht=pc.tht_stats(),
+                drc_in=base, drc_out=final or base, rounds=rounds, electrical=electrical, widths=widths, held_fill=retention,
                 nets=dict(power=sorted(pc.power), ground=sorted(pc.ground), switch=sorted(pc.switch),
                           victims=sorted(pc.victims)),
                 plan_s=round(t_plan, 2), total_s=round(clock_now() - t0, 2))
@@ -2811,6 +2915,8 @@ def width_report(pc, electrical, skip):
     for n in sorted(set(rated) | set(fail)):
         r, f = rated.get(n), fail.get(n)
         t = f"{n}: {'still fails' if f else 'passes'} the width gate at {(r or f).get('amps', (f or {}).get('i_max')):g} A"
+        if r and r.get("src") and not f:
+            t = f"{n}: a switch node at {r['amps']:.3g} A ({r['src']})"       # no design current: the gate judged none
         if r:
             t += (f"; routed {r['from_mm']:g} mm, needs {r['to_mm']:g} mm" if r["to_mm"] else
                   f"; routed {r['from_mm']:g} mm, no width up to {pc.o['current_cap']:g} mm passes")

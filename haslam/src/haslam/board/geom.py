@@ -76,6 +76,14 @@ def arc_points(s, m, e, tol=ARC_TOL):
     return pts
 
 
+def track_line(track, tol=ARC_TOL):
+    """Ordered KiCad track centerline, including arcs beyond a semicircle."""
+    mid = getattr(track, "mid", None)
+    if mid is None:
+        return LineString([track.start, track.end])
+    return LineString(arc_points(track.start, mid, track.end, tol))
+
+
 def arc_center_points(c, p, angle_deg, tol=ARC_TOL):
     """KiCad 5 arcs: center c, start p, sweep angle (degrees, clockwise on screen when
     positive, i.e. counter-clockwise in y-down math)."""

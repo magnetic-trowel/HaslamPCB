@@ -39,6 +39,7 @@ Reported, not priced (no measured demand turns them into displaced copper):
 from __future__ import annotations
 
 import math
+from haslam.board.geom import track_line
 
 from haslam.stage.copper import STAGE_ZONE_PREFIX, _track_spec, net_clearance, stage_info
 
@@ -202,7 +203,7 @@ def stage_items_human(board, cell, margin=1.0):
     ground plane, stay on every trial board too: not the stage's), their tracks that reach into it (any layer) and
     their vias inside it. For the yardstick only."""
     import copy
-    from shapely.geometry import LineString, Point
+    from shapely.geometry import Point
     from haslam.stage.copper import region_of
     info = stage_info(board, cell)
     R = region_of(board, info, margin)
@@ -214,7 +215,7 @@ def stage_items_human(board, cell, margin=1.0):
             zc = copy.copy(z)
             zc.outline = z.outline.intersection(R)
             zones.append(zc)
-    tracks = [t for t in board.tracks if t.net in nets and LineString([t.start, t.end]).intersects(R)]
+    tracks = [t for t in board.tracks if t.net in nets and track_line(t).intersects(R)]
     vias = [v for v in board.vias if v.net in nets and R.contains(Point(v.x, v.y))]
     return zones, tracks, vias
 
@@ -240,7 +241,7 @@ def account(board, cell, zones, tracks, vias, fills=None, demand=None, pads=True
     zones_taken={net: mm2})}, vias=dict(count, by_net, layer_passes), plane_cuts=[dict(layer, net, mm2,
     signal_over_cut_mm)], crossings=dict(blocked_all_layers_mm2, nets, edges, length_mm), routing_mm2,
     zones_taken_mm2, objective_mm2, n_layers)."""
-    from shapely.geometry import LineString, Point
+    from shapely.geometry import Point
     from shapely.ops import unary_union
     from haslam.route.critical_recheck import pad_poly
     info = stage_info(board, cell)
@@ -262,7 +263,7 @@ def account(board, cell, zones, tracks, vias, fills=None, demand=None, pads=True
         for l in z.layers or ():
             put(l, "pours", z.net, z.outline, clearance(board, z.net))
     for t in tracks:
-        g = (LineString([t.start, t.mid, t.end]) if t.mid else LineString([t.start, t.end]))
+        g = track_line(t)
         put(t.layer, "tracks", t.net, g.buffer(t.width / 2), clearance(board, t.net))
     by_net, passes = {}, 0
     for v in vias:
@@ -317,7 +318,7 @@ def account(board, cell, zones, tracks, vias, fills=None, demand=None, pads=True
             over = 0.0
             for t in board.tracks:
                 if t.layer in adj[l] and t.net != zn and t.net not in stage_nets:
-                    over += LineString([t.start, t.end]).intersection(cut).length
+                    over += track_line(t).intersection(cut).length
             plane_cuts.append(dict(layer=l, net=zn, mm2=round(a_mm2, 3), signal_over_cut_mm=round(over, 3)))
         layers[l] = dict(taken_mm2=round(_area(taken), 3),
                          **{f"{k}_mm2": round(_area(g), 3) for k, g in per_kind.items()},

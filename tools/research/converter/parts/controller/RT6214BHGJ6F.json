@@ -1,0 +1,2271 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT6214BHGJ6F",
+ "manufacturer": "Richtek Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT6214B: 4.5-18 V input, 3 A synchronous buck, 100/50 mohm, ACOT constant on-time at about 500 kHz, forced PWM, VREF 0.8 V +/-1.5 %, valley current limit 4 A min, tON(min) 60 ns, tOFF(min) 240 ns, 1 ms internal soft start, hiccup UVP, TSOT-23-6 (FC).",
+ "family": "RT6214A/B: A = automatic PSM, B = forced PWM; H = hiccup UVP; R = 0.765 V reference (no R = 0.8 V, J6F only); J6F TSOT-23-6 (FC) 500 kHz, J8F TSOT-23-8 (FC) 650 kHz with SS and PGOOD. Marking 1F= for RT6214BHGJ6F.",
+ "variants": [
+  {
+   "mpn": "RT6214BHGJ6F",
+   "note": "forced PWM, VREF 0.8 V, TSOT-23-6 (FC); JLC C411868"
+  },
+  {
+   "mpn": "RT6214AHRGJ6F",
+   "note": "automatic PSM, VREF 0.765 V, TSOT-23-6 (FC), UVLO 3.45/3.75/4.05 V, EN 1.32/1.43/1.55 V; JLC C3034217 (121 in stock)"
+  },
+  {
+   "mpn": "RT6214AHGJ6F",
+   "note": "automatic PSM, VREF 0.8 V, TSOT-23-6 (FC)"
+  },
+  {
+   "mpn": "RT6214BHRGJ6F",
+   "note": "forced PWM, VREF 0.765 V, TSOT-23-6 (FC)"
+  },
+  {
+   "mpn": "RT6214AHRGJ8F",
+   "note": "PSM, 0.765 V, TSOT-23-8 (FC), 650 kHz, SS pin (ISS 6 uA), PGOOD 90/85 %, valley limit 3.5/4.2/6.3 A"
+  },
+  {
+   "mpn": "RT6214BHRGJ8F",
+   "note": "forced PWM, 0.765 V, TSOT-23-8 (FC), 650 kHz"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588893636754329600-C411868.pdf",
+   "revision": "DS6214A/B-04 August 2017",
+   "retrieved": "2026-12-18",
+   "sha256": "eb6065cd86c2b86b70014a3eea5b0f2747024e8646a42a89e2ebbabb0879c0d2",
+   "note": "JLCPCB-hosted copy linked from the C411868 listing (signed expiring link; object path given without the signature). JLC also names https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Richtek-Tech-RT6214BHGJ6F_C411868.pdf (not fetched)."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C411868",
+   "revision": "JLCPCB assembly parts library search \"RT6214\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "cefd914624128b0dfa54d503ee71d46c48d369ee97490d4fa6a00b35b9ada7db",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-6 (FC) flip-chip, no exposed pad",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.0
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "LX",
+   "3": "VIN",
+   "4": "FB",
+   "5": "EN",
+   "6": "BOOT"
+  },
+  "src": "ds",
+  "loc": "p. 22 Outline Dimension TSOT-23-6 (FC): A 0.700-1.000, A1 0.000-0.100, B (body width) 1.397-1.803, b (lead width) 0.300-0.559, C (lead span) 2.591-3.000, D (body length) 2.692-3.099, e 0.950, H 0.080-0.254, L 0.300-0.610 mm. body_mm = [B mid, D mid, A max] (rounded). Pin map p. 2 (top view: 1 GND, 2 LX, 3 VIN on one side; 4 FB, 5 EN, 6 BOOT opposite). No recommended land pattern is printed."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18,
+   "cond": "Recommended Operating Conditions",
+   "src": "ds",
+   "loc": "p. 7 Recommended Operating Conditions; EC VIN"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "cond": "LX -0.3 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings",
+   "note": "upper limit is VIN + 0.3 V"
+  },
+  "sw_transient_abs_max_V": {
+   "min": -5,
+   "max": 25,
+   "cond": "LX for < 50 ns",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "bst_sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "BOOT to LX (BOOT pin also limited to VIN + 6.3 V)",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "other_pins_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "other pins",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 6.5,
+   "cond": "output voltage range \"up to 6.5V\"",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "output_current_A": {
+   "max": 3,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 General Description",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "4.5 V <= VIN <= 18 V, TA 25 C, RT6214A/BHGJ6F (0.8 V option)",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Feedback Reference Voltage VREF",
+   "note": "R options (RT6214A/BHRGJ6F/J8F): 0.753/0.765/0.777 V"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100,
+   "cond": "VBOOT - VLX 4.8 V",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, High-Side On-Resistance"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Low-Side On-Resistance"
+  },
+  "current_limit_A": {
+   "min": 4,
+   "typ": 4.5,
+   "cond": "valley current (low-side), TSOT-23-6 options",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Current Limit ILIM",
+   "type": "valley",
+   "note": "cycle-by-cycle valley limit through the low-side switch, temperature compensated; a high-side peak limit also exists but its level is not published (p. 5). TSOT-23-8 option: 3.5/4.2/6.3 A valley."
+  },
+  "clock_kHz": {
+   "min": 420,
+   "typ": 500,
+   "cond": "VIN 12 V, TA 25 C, TSOT-23-6 options (ACOT: frequency nearly constant over line, load and VOUT)",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Switching Frequency fSW",
+   "note": "TSOT-23-8 options: 650 kHz typ"
+  },
+  "on_time_min_ns": {
+   "typ": 60,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Minimum On-Time tON_MIN"
+  },
+  "off_time_min_ns": {
+   "typ": 240,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Minimum Off-Time tOFF_MIN"
+  },
+  "uvlo_rising_V": {
+   "min": 3.6,
+   "typ": 3.9,
+   "max": 4.2,
+   "cond": "RT6214A/BHGJ6F",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Under-Voltage Lockout Threshold VUVLO",
+   "note": "RT6214A/BHRGJ6F: 3.45/3.75/4.05 V; J8F: 3.7 V typ"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 340,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Under-Voltage Lockout Threshold Hysteresis"
+  },
+  "en_rising_V": {
+   "min": 1.38,
+   "typ": 1.5,
+   "max": 1.62,
+   "cond": "VEN rising, RT6214A/BHGJ6F",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Enable Voltage Threshold VEN_R",
+   "note": "R options: 1.32/1.43/1.55 V"
+  },
+  "en_hysteresis_V": {
+   "typ": 0.18,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Enable Voltage Hysteresis"
+  },
+  "en_pullup_resistor_kohm": {
+   "typ": 100,
+   "cond": "EN to VIN for automatic start-up",
+   "src": "ds",
+   "loc": "p. 18 Enable Operation (EN)",
+   "method": "text"
+  },
+  "shutdown_uA": {
+   "max": 5,
+   "cond": "VEN 0 V",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Supply Current (Shutdown) ISHDN"
+  },
+  "quiescent_uA": {
+   "typ": 500,
+   "cond": "VEN 2 V, VFB 0.85 V (not switching)",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Supply Current (Quiescent) IQ"
+  },
+  "soft_start_ms": {
+   "typ": 1,
+   "cond": "RT6214A/BHGJ6F and A/BHRGJ6F, internal",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Soft-Start Time tSS (printed 1000 us)"
+  },
+  "uvp_threshold_pct": {
+   "min": 45,
+   "typ": 50,
+   "max": 55,
+   "cond": "UVP detect, FB relative to VREF, TSOT-23-6 options; hysteresis 10 % typ; hiccup restart",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, UVP Trip Threshold",
+   "note": "TSOT-23-8: 57.5/62.5/67.5 %"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Thermal Shutdown Threshold TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7-8 Electrical Characteristics (VIN 12 V, TA 25 C), RT6214A/BHGJ6F rows, Thermal Shutdown Hysteresis"
+  },
+  "bst_cap_uF": {
+   "typ": 0.1,
+   "cond": "low-ESR ceramic BOOT to LX",
+   "src": "ds",
+   "loc": "p. 3 Functional Pin Description BOOT; p. 6",
+   "method": "text"
+  },
+  "bst_resistor_ohm": {
+   "max": 47,
+   "cond": "optional series resistor BOOT to CBOOT to slow the high-side turn-on for EMI",
+   "src": "ds",
+   "loc": "p. 19 External BOOT Bootstrap Diode, Resistor at BOOT Pin",
+   "method": "text"
+  },
+  "input_cap_uF": {
+   "typ": 22,
+   "cond": "one 22 uF, or two 10 uF plus 0.1 uF ceramics",
+   "src": "ds",
+   "loc": "p. 3 Functional Pin Description VIN; p. 17 Input Capacitor Selection",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "Junction Temperature Range -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 60,
+   "cond": "TSOT-23-6 (FC), JEDEC 51-7 four-layer board, still air, TA 25 C, first layer filled with copper (Note 2)",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings Package Thermal Resistance; p. 20 Thermal Considerations"
+  },
+  "theta_jc_K_W": {
+   "typ": 8,
+   "cond": "TSOT-23-6 (FC), measured at the lead of the package (Note 2)",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings Package Thermal Resistance"
+  },
+  "power_dissipation_W": {
+   "max": 1.667,
+   "cond": "TSOT-23-6 (FC), TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "esd_hbm_V": {
+   "max": 2000,
+   "cond": "Human Body Model (printed 2 kV)",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings ESD Susceptibility"
+  }
+ },
+ "curves": {
+  "efficiency_vs_iout_5V_3V3": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009882,
+     10.26
+    ],
+    [
+     0.001191,
+     12.54
+    ],
+    [
+     0.001437,
+     14.5
+    ],
+    [
+     0.001691,
+     16.78
+    ],
+    [
+     0.001992,
+     18.73
+    ],
+    [
+     0.002517,
+     22.32
+    ],
+    [
+     0.002964,
+     25.9
+    ],
+    [
+     0.003492,
+     29.16
+    ],
+    [
+     0.004018,
+     32.08
+    ],
+    [
+     0.004961,
+     36.64
+    ],
+    [
+     0.005979,
+     41.2
+    ],
+    [
+     0.007037,
+     45.12
+    ],
+    [
+     0.008295,
+     50.0
+    ],
+    [
+     0.009998,
+     53.91
+    ],
+    [
+     0.01206,
+     58.8
+    ],
+    [
+     0.01387,
+     62.06
+    ],
+    [
+     0.01595,
+     65.63
+    ],
+    [
+     0.0188,
+     68.89
+    ],
+    [
+     0.02213,
+     72.15
+    ],
+    [
+     0.02607,
+     75.73
+    ],
+    [
+     0.03,
+     78.01
+    ],
+    [
+     0.0345,
+     80.61
+    ],
+    [
+     0.03973,
+     82.57
+    ],
+    [
+     0.04569,
+     84.19
+    ],
+    [
+     0.05384,
+     86.16
+    ],
+    [
+     0.06194,
+     87.78
+    ],
+    [
+     0.07123,
+     89.41
+    ],
+    [
+     0.082,
+     90.39
+    ],
+    [
+     0.09434,
+     91.37
+    ],
+    [
+     0.1085,
+     92.34
+    ],
+    [
+     0.1308,
+     93.31
+    ],
+    [
+     0.1615,
+     94.29
+    ],
+    [
+     0.1994,
+     94.95
+    ],
+    [
+     0.2403,
+     95.6
+    ],
+    [
+     0.2766,
+     95.93
+    ],
+    [
+     0.3181,
+     95.93
+    ],
+    [
+     0.3834,
+     96.25
+    ],
+    [
+     0.4413,
+     96.25
+    ],
+    [
+     0.5075,
+     96.25
+    ],
+    [
+     0.5839,
+     95.93
+    ],
+    [
+     0.6879,
+     95.93
+    ],
+    [
+     0.7915,
+     95.6
+    ],
+    [
+     0.9111,
+     95.28
+    ],
+    [
+     1.048,
+     94.95
+    ],
+    [
+     1.206,
+     94.29
+    ],
+    [
+     1.388,
+     93.64
+    ],
+    [
+     1.596,
+     92.67
+    ],
+    [
+     1.836,
+     91.69
+    ],
+    [
+     2.114,
+     90.39
+    ],
+    [
+     2.432,
+     88.43
+    ],
+    [
+     2.797,
+     85.17
+    ],
+    [
+     3.0,
+     83.87
+    ]
+   ],
+   "cond": "RT6214B (forced PWM), VIN 5 V, VOUT 3.3 V, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 Typical Operating Characteristics, Efficiency vs. Output Current (RT6214B, VIN 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text; the dense path was thinned to one vertex per 0.06 decade of current (log x axis)"
+  },
+  "efficiency_vs_iout_5V_1V8": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001012,
+     2.77
+    ],
+    [
+     0.001219,
+     3.42
+    ],
+    [
+     0.001437,
+     4.07
+    ],
+    [
+     0.001732,
+     4.73
+    ],
+    [
+     0.001992,
+     5.38
+    ],
+    [
+     0.002517,
+     6.68
+    ],
+    [
+     0.002964,
+     7.66
+    ],
+    [
+     0.003412,
+     8.96
+    ],
+    [
+     0.003924,
+     10.26
+    ],
+    [
+     0.004961,
+     12.54
+    ],
+    [
+     0.005979,
+     14.5
+    ],
+    [
+     0.006876,
+     16.78
+    ],
+    [
+     0.007915,
+     18.73
+    ],
+    [
+     0.009998,
+     22.64
+    ],
+    [
+     0.0115,
+     25.25
+    ],
+    [
+     0.01387,
+     29.16
+    ],
+    [
+     0.01595,
+     31.76
+    ],
+    [
+     0.0188,
+     35.67
+    ],
+    [
+     0.02213,
+     39.58
+    ],
+    [
+     0.02607,
+     43.81
+    ],
+    [
+     0.03,
+     47.06
+    ],
+    [
+     0.0345,
+     51.3
+    ],
+    [
+     0.03973,
+     54.24
+    ],
+    [
+     0.04569,
+     57.82
+    ],
+    [
+     0.05384,
+     61.4
+    ],
+    [
+     0.06194,
+     64.65
+    ],
+    [
+     0.07123,
+     67.92
+    ],
+    [
+     0.082,
+     70.52
+    ],
+    [
+     0.09434,
+     73.12
+    ],
+    [
+     0.1085,
+     76.06
+    ],
+    [
+     0.1308,
+     78.99
+    ],
+    [
+     0.1505,
+     80.94
+    ],
+    [
+     0.1732,
+     82.57
+    ],
+    [
+     0.1994,
+     84.52
+    ],
+    [
+     0.2293,
+     87.46
+    ],
+    [
+     0.2638,
+     88.43
+    ],
+    [
+     0.3036,
+     89.41
+    ],
+    [
+     0.3574,
+     90.39
+    ],
+    [
+     0.4211,
+     91.04
+    ],
+    [
+     0.4845,
+     91.69
+    ],
+    [
+     0.5571,
+     91.69
+    ],
+    [
+     0.6417,
+     92.01
+    ],
+    [
+     0.7379,
+     92.01
+    ],
+    [
+     0.8486,
+     91.69
+    ],
+    [
+     0.9773,
+     91.37
+    ],
+    [
+     1.125,
+     91.04
+    ],
+    [
+     1.293,
+     90.39
+    ],
+    [
+     1.489,
+     89.73
+    ],
+    [
+     1.712,
+     88.43
+    ],
+    [
+     1.97,
+     87.13
+    ],
+    [
+     2.267,
+     85.51
+    ],
+    [
+     2.607,
+     83.55
+    ],
+    [
+     3.0,
+     80.94
+    ]
+   ],
+   "cond": "RT6214B (forced PWM), VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 Typical Operating Characteristics, Efficiency vs. Output Current (RT6214B, VIN 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text; the dense path was thinned to one vertex per 0.06 decade of current (log x axis)"
+  },
+  "efficiency_vs_iout_5V_1V05": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009656,
+     2.13
+    ],
+    [
+     0.00137,
+     3.42
+    ],
+    [
+     0.001653,
+     3.75
+    ],
+    [
+     0.001901,
+     4.4
+    ],
+    [
+     0.002403,
+     5.71
+    ],
+    [
+     0.002896,
+     6.68
+    ],
+    [
+     0.003412,
+     7.98
+    ],
+    [
+     0.003924,
+     8.96
+    ],
+    [
+     0.004845,
+     10.92
+    ],
+    [
+     0.005839,
+     12.87
+    ],
+    [
+     0.006876,
+     14.82
+    ],
+    [
+     0.008295,
+     17.75
+    ],
+    [
+     0.009768,
+     20.04
+    ],
+    [
+     0.01178,
+     23.29
+    ],
+    [
+     0.01387,
+     26.23
+    ],
+    [
+     0.01595,
+     29.16
+    ],
+    [
+     0.0188,
+     32.41
+    ],
+    [
+     0.02162,
+     35.67
+    ],
+    [
+     0.02489,
+     38.93
+    ],
+    [
+     0.03,
+     43.16
+    ],
+    [
+     0.03533,
+     47.06
+    ],
+    [
+     0.04162,
+     51.63
+    ],
+    [
+     0.04789,
+     54.88
+    ],
+    [
+     0.05642,
+     58.47
+    ],
+    [
+     0.06641,
+     62.38
+    ],
+    [
+     0.07641,
+     65.31
+    ],
+    [
+     0.08795,
+     68.57
+    ],
+    [
+     0.1012,
+     71.5
+    ],
+    [
+     0.1191,
+     74.43
+    ],
+    [
+     0.1403,
+     77.03
+    ],
+    [
+     0.1615,
+     78.99
+    ],
+    [
+     0.1994,
+     81.6
+    ],
+    [
+     0.2403,
+     83.55
+    ],
+    [
+     0.2831,
+     84.85
+    ],
+    [
+     0.3256,
+     86.16
+    ],
+    [
+     0.3834,
+     87.13
+    ],
+    [
+     0.4413,
+     87.46
+    ],
+    [
+     0.5075,
+     87.78
+    ],
+    [
+     0.5839,
+     87.78
+    ],
+    [
+     0.6879,
+     87.78
+    ],
+    [
+     0.7915,
+     88.1
+    ],
+    [
+     0.9111,
+     87.46
+    ],
+    [
+     1.048,
+     87.46
+    ],
+    [
+     1.206,
+     86.48
+    ],
+    [
+     1.388,
+     85.51
+    ],
+    [
+     1.596,
+     84.19
+    ],
+    [
+     1.836,
+     82.89
+    ],
+    [
+     2.114,
+     80.94
+    ],
+    [
+     2.432,
+     78.67
+    ],
+    [
+     2.797,
+     75.73
+    ],
+    [
+     3.0,
+     74.75
+    ]
+   ],
+   "cond": "RT6214B (forced PWM), VIN 5 V, VOUT 1.05 V, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 Typical Operating Characteristics, Efficiency vs. Output Current (RT6214B, VIN 5 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text; the dense path was thinned to one vertex per 0.06 decade of current (log x axis)"
+  },
+  "efficiency_vs_iout_12V_5V": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001732,
+     6.69
+    ],
+    [
+     0.001992,
+     7.66
+    ],
+    [
+     0.002764,
+     9.94
+    ],
+    [
+     0.003256,
+     11.57
+    ],
+    [
+     0.003744,
+     13.19
+    ],
+    [
+     0.004728,
+     16.13
+    ],
+    [
+     0.005705,
+     18.73
+    ],
+    [
+     0.006717,
+     21.34
+    ],
+    [
+     0.007736,
+     23.94
+    ],
+    [
+     0.009764,
+     28.17
+    ],
+    [
+     0.01124,
+     31.44
+    ],
+    [
+     0.01323,
+     35.02
+    ],
+    [
+     0.01558,
+     38.93
+    ],
+    [
+     0.01794,
+     42.5
+    ],
+    [
+     0.02064,
+     45.76
+    ],
+    [
+     0.02374,
+     49.35
+    ],
+    [
+     0.02797,
+     52.94
+    ],
+    [
+     0.03216,
+     57.5
+    ],
+    [
+     0.03791,
+     60.42
+    ],
+    [
+     0.04362,
+     64.01
+    ],
+    [
+     0.05016,
+     66.94
+    ],
+    [
+     0.05773,
+     70.19
+    ],
+    [
+     0.06642,
+     72.8
+    ],
+    [
+     0.07638,
+     75.4
+    ],
+    [
+     0.08796,
+     78.01
+    ],
+    [
+     0.1012,
+     80.95
+    ],
+    [
+     0.1191,
+     83.22
+    ],
+    [
+     0.1404,
+     85.17
+    ],
+    [
+     0.1614,
+     86.81
+    ],
+    [
+     0.1994,
+     88.76
+    ],
+    [
+     0.2403,
+     90.39
+    ],
+    [
+     0.2831,
+     91.36
+    ],
+    [
+     0.3255,
+     92.66
+    ],
+    [
+     0.3834,
+     92.99
+    ],
+    [
+     0.4412,
+     93.32
+    ],
+    [
+     0.5077,
+     93.97
+    ],
+    [
+     0.5837,
+     94.29
+    ],
+    [
+     0.6881,
+     94.61
+    ],
+    [
+     0.7916,
+     94.61
+    ],
+    [
+     0.9112,
+     94.95
+    ],
+    [
+     1.048,
+     94.95
+    ],
+    [
+     1.205,
+     94.61
+    ],
+    [
+     1.387,
+     94.61
+    ],
+    [
+     1.596,
+     94.29
+    ],
+    [
+     1.837,
+     93.97
+    ],
+    [
+     2.114,
+     93.32
+    ],
+    [
+     2.432,
+     92.66
+    ],
+    [
+     2.798,
+     91.69
+    ],
+    [
+     3.0,
+     91.04
+    ]
+   ],
+   "cond": "RT6214B (forced PWM), VIN 12 V, VOUT 5 V, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 Typical Operating Characteristics, Efficiency vs. Output Current (RT6214B, VIN 12 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text; the dense path was thinned to one vertex per 0.06 decade of current (log x axis)"
+  },
+  "efficiency_vs_iout_12V_3V3": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009884,
+     3.42
+    ],
+    [
+     0.001437,
+     5.05
+    ],
+    [
+     0.001692,
+     5.71
+    ],
+    [
+     0.001992,
+     6.69
+    ],
+    [
+     0.002293,
+     7.66
+    ],
+    [
+     0.003034,
+     10.26
+    ],
+    [
+     0.003492,
+     11.57
+    ],
+    [
+     0.004958,
+     15.48
+    ],
+    [
+     0.005976,
+     18.08
+    ],
+    [
+     0.007038,
+     20.69
+    ],
+    [
+     0.008896,
+     25.25
+    ],
+    [
+     0.01098,
+     29.16
+    ],
+    [
+     0.01293,
+     32.73
+    ],
+    [
+     0.01487,
+     36.0
+    ],
+    [
+     0.01712,
+     38.93
+    ],
+    [
+     0.02016,
+     42.83
+    ],
+    [
+     0.02374,
+     47.39
+    ],
+    [
+     0.02797,
+     51.3
+    ],
+    [
+     0.03216,
+     54.23
+    ],
+    [
+     0.03791,
+     58.8
+    ],
+    [
+     0.04362,
+     62.38
+    ],
+    [
+     0.05016,
+     65.3
+    ],
+    [
+     0.05773,
+     68.57
+    ],
+    [
+     0.06642,
+     71.17
+    ],
+    [
+     0.07638,
+     74.1
+    ],
+    [
+     0.08796,
+     77.04
+    ],
+    [
+     0.1012,
+     78.99
+    ],
+    [
+     0.1191,
+     81.92
+    ],
+    [
+     0.1404,
+     84.2
+    ],
+    [
+     0.1614,
+     85.51
+    ],
+    [
+     0.1903,
+     87.78
+    ],
+    [
+     0.2188,
+     89.08
+    ],
+    [
+     0.2637,
+     90.07
+    ],
+    [
+     0.3036,
+     91.04
+    ],
+    [
+     0.3575,
+     92.01
+    ],
+    [
+     0.4115,
+     92.66
+    ],
+    [
+     0.4734,
+     92.99
+    ],
+    [
+     0.5444,
+     93.32
+    ],
+    [
+     0.6269,
+     93.64
+    ],
+    [
+     0.7209,
+     93.64
+    ],
+    [
+     0.8294,
+     93.97
+    ],
+    [
+     0.9546,
+     93.97
+    ],
+    [
+     1.098,
+     93.64
+    ],
+    [
+     1.264,
+     93.64
+    ],
+    [
+     1.454,
+     93.32
+    ],
+    [
+     1.672,
+     92.66
+    ],
+    [
+     1.924,
+     92.34
+    ],
+    [
+     2.216,
+     91.36
+    ],
+    [
+     2.548,
+     90.39
+    ],
+    [
+     2.931,
+     89.08
+    ],
+    [
+     3.0,
+     89.08
+    ]
+   ],
+   "cond": "RT6214B (forced PWM), VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 Typical Operating Characteristics, Efficiency vs. Output Current (RT6214B, VIN 12 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text; the dense path was thinned to one vertex per 0.06 decade of current (log x axis)"
+  },
+  "efficiency_vs_iout_12V_1V8": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0009656,
+     1.48
+    ],
+    [
+     0.001371,
+     2.12
+    ],
+    [
+     0.001615,
+     2.45
+    ],
+    [
+     0.001901,
+     2.77
+    ],
+    [
+     0.002189,
+     3.1
+    ],
+    [
+     0.002964,
+     4.4
+    ],
+    [
+     0.003492,
+     5.05
+    ],
+    [
+     0.004958,
+     7.33
+    ],
+    [
+     0.005976,
+     8.63
+    ],
+    [
+     0.007038,
+     9.94
+    ],
+    [
+     0.008896,
+     12.54
+    ],
+    [
+     0.01047,
+     14.17
+    ],
+    [
+     0.01206,
+     15.8
+    ],
+    [
+     0.01387,
+     18.08
+    ],
+    [
+     0.01595,
+     20.36
+    ],
+    [
+     0.0188,
+     22.96
+    ],
+    [
+     0.02213,
+     25.89
+    ],
+    [
+     0.02609,
+     29.16
+    ],
+    [
+     0.03,
+     32.09
+    ],
+    [
+     0.03451,
+     35.67
+    ],
+    [
+     0.03972,
+     38.61
+    ],
+    [
+     0.0457,
+     42.18
+    ],
+    [
+     0.05384,
+     46.09
+    ],
+    [
+     0.06194,
+     49.35
+    ],
+    [
+     0.07123,
+     53.26
+    ],
+    [
+     0.08203,
+     56.18
+    ],
+    [
+     0.09432,
+     59.77
+    ],
+    [
+     0.1085,
+     63.03
+    ],
+    [
+     0.1309,
+     66.94
+    ],
+    [
+     0.1614,
+     71.17
+    ],
+    [
+     0.1903,
+     74.42
+    ],
+    [
+     0.2188,
+     76.71
+    ],
+    [
+     0.2517,
+     78.99
+    ],
+    [
+     0.2966,
+     80.95
+    ],
+    [
+     0.3412,
+     82.89
+    ],
+    [
+     0.4018,
+     84.52
+    ],
+    [
+     0.4623,
+     85.83
+    ],
+    [
+     0.5444,
+     87.14
+    ],
+    [
+     0.6269,
+     87.78
+    ],
+    [
+     0.7209,
+     88.11
+    ],
+    [
+     0.8294,
+     88.43
+    ],
+    [
+     0.9546,
+     88.43
+    ],
+    [
+     1.098,
+     88.76
+    ],
+    [
+     1.264,
+     88.76
+    ],
+    [
+     1.454,
+     88.43
+    ],
+    [
+     1.672,
+     88.76
+    ],
+    [
+     1.924,
+     88.11
+    ],
+    [
+     2.216,
+     86.81
+    ],
+    [
+     2.548,
+     85.51
+    ],
+    [
+     2.931,
+     83.55
+    ],
+    [
+     3.0,
+     83.55
+    ]
+   ],
+   "cond": "RT6214B (forced PWM), VIN 12 V, VOUT 1.8 V, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 Typical Operating Characteristics, Efficiency vs. Output Current (RT6214B, VIN 12 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text; the dense path was thinned to one vertex per 0.06 decade of current (log x axis)"
+  },
+  "efficiency_vs_iout_12V_1V05": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001653,
+     2.12
+    ],
+    [
+     0.001946,
+     2.45
+    ],
+    [
+     0.002459,
+     3.42
+    ],
+    [
+     0.002964,
+     4.07
+    ],
+    [
+     0.003658,
+     5.05
+    ],
+    [
+     0.004619,
+     6.36
+    ],
+    [
+     0.005573,
+     7.66
+    ],
+    [
+     0.006563,
+     8.96
+    ],
+    [
+     0.007554,
+     9.94
+    ],
+    [
+     0.008691,
+     11.25
+    ],
+    [
+     0.01047,
+     13.52
+    ],
+    [
+     0.01263,
+     15.48
+    ],
+    [
+     0.01453,
+     17.75
+    ],
+    [
+     0.01673,
+     19.71
+    ],
+    [
+     0.01925,
+     21.99
+    ],
+    [
+     0.02374,
+     25.57
+    ],
+    [
+     0.02733,
+     28.82
+    ],
+    [
+     0.03144,
+     31.44
+    ],
+    [
+     0.03619,
+     34.69
+    ],
+    [
+     0.04161,
+     37.62
+    ],
+    [
+     0.04788,
+     40.88
+    ],
+    [
+     0.05511,
+     44.46
+    ],
+    [
+     0.0634,
+     47.71
+    ],
+    [
+     0.0729,
+     51.3
+    ],
+    [
+     0.08396,
+     54.23
+    ],
+    [
+     0.09659,
+     57.5
+    ],
+    [
+     0.1137,
+     61.4
+    ],
+    [
+     0.1309,
+     64.01
+    ],
+    [
+     0.1505,
+     66.94
+    ],
+    [
+     0.1731,
+     69.22
+    ],
+    [
+     0.1994,
+     71.82
+    ],
+    [
+     0.2403,
+     74.42
+    ],
+    [
+     0.2831,
+     76.39
+    ],
+    [
+     0.3255,
+     77.69
+    ],
+    [
+     0.3834,
+     79.31
+    ],
+    [
+     0.4412,
+     80.61
+    ],
+    [
+     0.5077,
+     81.59
+    ],
+    [
+     0.5837,
+     82.57
+    ],
+    [
+     0.6723,
+     83.22
+    ],
+    [
+     0.7916,
+     83.55
+    ],
+    [
+     0.9112,
+     83.55
+    ],
+    [
+     1.048,
+     83.87
+    ],
+    [
+     1.205,
+     83.55
+    ],
+    [
+     1.387,
+     82.89
+    ],
+    [
+     1.596,
+     82.24
+    ],
+    [
+     1.837,
+     81.27
+    ],
+    [
+     2.114,
+     79.96
+    ],
+    [
+     2.432,
+     78.66
+    ],
+    [
+     2.798,
+     76.39
+    ],
+    [
+     3.0,
+     75.4
+    ]
+   ],
+   "cond": "RT6214B (forced PWM), VIN 12 V, VOUT 1.05 V, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 12 Typical Operating Characteristics, Efficiency vs. Output Current (RT6214B, VIN 12 V)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text; the dense path was thinned to one vertex per 0.06 decade of current (log x axis)"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.06,
+     0.795
+    ],
+    [
+     -36.52,
+     0.79578
+    ],
+    [
+     -32.99,
+     0.79643
+    ],
+    [
+     -29.45,
+     0.79721
+    ],
+    [
+     -25.04,
+     0.79786
+    ],
+    [
+     -19.73,
+     0.79851
+    ],
+    [
+     -13.1,
+     0.79902
+    ],
+    [
+     -6.9,
+     0.79955
+    ],
+    [
+     -0.29,
+     0.80006
+    ],
+    [
+     12.08,
+     0.80084
+    ],
+    [
+     24.91,
+     0.80124
+    ],
+    [
+     37.27,
+     0.80149
+    ],
+    [
+     50.1,
+     0.80137
+    ],
+    [
+     62.91,
+     0.80097
+    ],
+    [
+     75.28,
+     0.80033
+    ],
+    [
+     87.66,
+     0.79942
+    ],
+    [
+     100.03,
+     0.79825
+    ],
+    [
+     112.41,
+     0.79695
+    ],
+    [
+     125.22,
+     0.79565
+    ]
+   ],
+   "cond": "VIN 12 V, IOUT 1 A, RT6214A/BHGJ6F",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 13 Typical Operating Characteristics, Reference Voltage vs. Temperature",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale (+/-0.0002 V)"
+  },
+  "en_rising_vs_temperature": {
+   "x": "temperature_C",
+   "y": "en_rising_V",
+   "points": [
+    [
+     -40.06,
+     1.521
+    ],
+    [
+     -36.52,
+     1.5242
+    ],
+    [
+     -32.99,
+     1.5275
+    ],
+    [
+     -29.45,
+     1.5291
+    ],
+    [
+     -25.04,
+     1.5308
+    ],
+    [
+     -19.73,
+     1.5291
+    ],
+    [
+     -13.1,
+     1.5275
+    ],
+    [
+     -6.9,
+     1.5242
+    ],
+    [
+     -0.29,
+     1.5226
+    ],
+    [
+     5.9,
+     1.5226
+    ],
+    [
+     12.08,
+     1.5242
+    ],
+    [
+     18.72,
+     1.5242
+    ],
+    [
+     21.81,
+     1.5226
+    ],
+    [
+     24.91,
+     1.521
+    ],
+    [
+     27.99,
+     1.5177
+    ],
+    [
+     31.1,
+     1.5129
+    ],
+    [
+     37.27,
+     1.4998
+    ],
+    [
+     43.9,
+     1.4884
+    ],
+    [
+     47.01,
+     1.4835
+    ],
+    [
+     50.1,
+     1.4803
+    ],
+    [
+     56.28,
+     1.4803
+    ],
+    [
+     62.91,
+     1.4852
+    ],
+    [
+     69.1,
+     1.4917
+    ],
+    [
+     75.28,
+     1.4917
+    ],
+    [
+     78.38,
+     1.4884
+    ],
+    [
+     81.47,
+     1.4852
+    ],
+    [
+     87.66,
+     1.4738
+    ],
+    [
+     93.85,
+     1.4624
+    ],
+    [
+     96.94,
+     1.4575
+    ],
+    [
+     100.03,
+     1.4526
+    ],
+    [
+     106.23,
+     1.4461
+    ],
+    [
+     112.41,
+     1.4396
+    ],
+    [
+     125.22,
+     1.4298
+    ]
+   ],
+   "cond": "VOUT 1.2 V, IOUT 0 A, RT6214A/BHGJ6",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 13 Typical Operating Characteristics, EN Threshold vs. Temperature (Rising)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale (+/-0.003 V)"
+  },
+  "en_falling_vs_temperature": {
+   "x": "temperature_C",
+   "y": "en_falling_V",
+   "points": [
+    [
+     -40.06,
+     1.3598
+    ],
+    [
+     -36.52,
+     1.3581
+    ],
+    [
+     -32.99,
+     1.3565
+    ],
+    [
+     -29.45,
+     1.3533
+    ],
+    [
+     -25.04,
+     1.35
+    ],
+    [
+     -19.73,
+     1.3435
+    ],
+    [
+     -13.1,
+     1.3353
+    ],
+    [
+     -6.9,
+     1.3272
+    ],
+    [
+     -0.29,
+     1.3223
+    ],
+    [
+     2.81,
+     1.3207
+    ],
+    [
+     5.9,
+     1.3207
+    ],
+    [
+     12.08,
+     1.3239
+    ],
+    [
+     21.81,
+     1.3239
+    ],
+    [
+     24.91,
+     1.3223
+    ],
+    [
+     27.99,
+     1.3191
+    ],
+    [
+     31.1,
+     1.3141
+    ],
+    [
+     37.27,
+     1.3044
+    ],
+    [
+     43.9,
+     1.2913
+    ],
+    [
+     50.1,
+     1.28
+    ],
+    [
+     62.91,
+     1.2604
+    ],
+    [
+     69.1,
+     1.2507
+    ],
+    [
+     75.28,
+     1.2392
+    ],
+    [
+     81.47,
+     1.2279
+    ],
+    [
+     87.66,
+     1.2132
+    ],
+    [
+     93.85,
+     1.2002
+    ],
+    [
+     100.03,
+     1.1888
+    ],
+    [
+     106.23,
+     1.179
+    ],
+    [
+     112.41,
+     1.1692
+    ],
+    [
+     125.22,
+     1.1496
+    ]
+   ],
+   "cond": "VOUT 1.2 V, IOUT 0 A, RT6214A/BHGJ6",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 13 Typical Operating Characteristics, EN Threshold vs. Temperature (Falling)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale (+/-0.003 V)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "ACOT (advanced constant on-time): no RT or SYNC pin; on-time set internally for a nearly constant 500 kHz (TSOT-23-6) or 650 kHz (TSOT-23-8) over line, load and VOUT; fSW 420 kHz min, no max published",
+   "src": "ds",
+   "loc": "p. 1 General Description, Features; p. 8 EC fSW",
+   "check": "tON(nominal) = VOUT/(VIN*fSW) = 200 ns at 12 V to 1.2 V, 500 kHz (computed), above tON_MIN 60 ns; at 18 V to 0.8 V it is 89 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "VOUT = 0.8 V*(1 + R1/R2) (RT6214A/BHGJ6F); VOUT = 0.765 V*(1 + R1/R2) (A/BHRGJ6/8F); R2 10-100 kohm, R1 = R2*(VOUT - VREF)/VREF; place divider within 5 mm of FB; with CFF across R1 add RT = 10 kohm in series to FB",
+   "src": "ds",
+   "loc": "p. 19 Output Voltage Setting; p. 10 Typical Application Circuit note",
+   "check": "Table 1 (0.8 V): 1.2 V 20.5k/41.2k -> 1.198 V; 1.05 V 10k/32.4k -> 1.047 V; 3.3 V 40.2k/13k -> 3.274 V; 5 V 40.2k/7.68k -> 4.988 V (computed; the 3.3 V row sits 0.8 % low)"
+  },
+  "inductor": {
+   "expr": "L = VOUT*(VIN - VOUT)/(VIN*fSW*dIL), dIL 20-50 % of full load; IL(PEAK) = IOUT(MAX) + dIL/2",
+   "src": "ds",
+   "loc": "p. 16 Inductor Selection",
+   "check": "datasheet example 12 V to 1.2 V, 3 A, dIL 0.9 A: L = 2.4 uH, IL(PEAK) 3.45 A (recomputed: 2.40 uH); Table 1 uses 2.2 uH, dIL 0.98 A (computed)"
+  },
+  "input_rms": {
+   "expr": "IRMS = IOUT*VOUT/VIN*sqrt(VIN/VOUT - 1); maximum about 0.5*IOUT(MAX) at VIN = 2*VOUT",
+   "src": "ds",
+   "loc": "p. 17 Input Capacitor Selection",
+   "check": "IOUT 3 A: 1.5 A rms worst case (computed)"
+  },
+  "output_ripple": {
+   "expr": "VRIPPLE = dIL*RESR + dIL/(8*COUT*fSW)",
+   "src": "ds",
+   "loc": "p. 18 Output Ripple",
+   "check": "datasheet example dIL 0.9 A, 2 x 22 uF, 5 mohm, 500 kHz: 4.5 mV + 5.11 mV = 9.61 mV (recomputed 5.11 mV capacitive; the text says \"inductor ripple of 0.4A\" but uses 0.9 A)"
+  },
+  "soft_start_j8f": {
+   "expr": "tSS = CSS*0.7/11 uA + CSS*VFB/6 uA (TSOT-23-8 options with SS pin; 8.2 nF suggested)",
+   "src": "ds",
+   "loc": "p. 20 Soft-Start (For RT6214A/BHRGJ8F)",
+   "check": "CSS 8.2 nF, VFB 0.765 V: 0.52 ms + 1.05 ms = 1.57 ms (computed); not applicable to the J6F part recorded here"
+  },
+  "power_dissipation": {
+   "expr": "PD(MAX) = (TJ(MAX) - TA)/thetaJA",
+   "src": "ds",
+   "loc": "p. 20 Thermal Considerations",
+   "check": "(125 - 25)/60 = 1.667 W for TSOT-23-6 (FC) (computed; matches the abs-max PD)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz.max",
+   "reason": "fSW is 420 kHz min / 500 kHz typ only (ACOT); no max or frequency-vs-VIN curve."
+  },
+  {
+   "key": "current_limit_A.max",
+   "reason": "TSOT-23-6 valley limit 4 A min / 4.5 A typ, no max (the J8F option prints 6.3 A max). The high-side peak limit level is not published."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "tON_MIN 60 ns and tOFF_MIN 240 ns are typicals only."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "DS6214A/B-04 prints only the package outlines (p. 22-23), no recommended land pattern."
+  },
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "ACOT with internal ripple injection; no loop parameters published. CFF 22-68 pF (with RT 10 kohm) is suggested for VOUT >= 2.5 V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Richtek product page https://www.richtek.com/en/product-specifications/rt62/rt6214b returned 404 (one attempt); no model retrieved."
+  },
+  {
+   "key": "rt6214a_curves",
+   "reason": "Output voltage vs. output current and vs. temperature plots (p. 12) are labelled RT6214A or not labelled by option; not recorded."
+  }
+ ],
+ "notes": [
+  "Typical application (TSOT-23-6, Table 1 at VIN 12 V, 0.8 V option; VOUT: R1/R2 kohm, L uH, COUT uF effective, CFF pF): 1.05: 10/32.4, 2.2, 44, none; 1.2: 20.5/41.2, 2.2, 44, none; 1.8: 40.2/32.4, 3.6, 44, none; 2.5: 40.2/19.1, 3.6, 44, 22-68; 3.3: 40.2/13, 4.7, 44, 22-68; 5: 40.2/7.68, 4.7, 44, 22-68. CIN 22 uF, CBOOT 0.1 uF.",
+  "Capacitances in Tables 1-3 are effective values after DC-bias derating (Note 1, p. 11).",
+  "External bootstrap diode (1N4148 or BAT54) from a 5 V rail recommended when VIN < 5.5 V; VBOOT must stay below 5.5 V (p. 19, Figure 7).",
+  "EN: 100 kohm to VIN for auto start; RC delay (Figure 2), MOSFET pull-down (Figure 3) or VIN divider for a higher lock-out threshold (Figure 4).",
+  "Layout (p. 21, Figure 9): input capacitor next to VIN/GND, keep LX copper small, FB divider within 5 mm of FB away from LX, wide GND copper (pin 1 carries the heat).",
+  "Curves: VREF reads 0.8012 V at 25 C and 0.7950-0.8015 V over -40 to 125 C; EN rising 1.52 V and falling 1.32 V at 25 C."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C411868",
+   "library": "extended",
+   "count": 1826,
+   "url": "https://jlcpcb.com/partdetail/C411868",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

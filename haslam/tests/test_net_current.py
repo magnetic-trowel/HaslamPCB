@@ -18,6 +18,43 @@ def _pad(num, net, fn="", pt="passive", drill=0.0):
     return NS(number=num, net=net, pinfunction=fn, pintype=pt, drill=drill)
 
 
+def test_plan_requires_opposite_currents_on_passive_series_terminals(monkeypatch):
+    from haslam.excite import dc
+    board = NS(footprints=[NS(ref="L7", pads=[_pad("1", "in"), _pad("2", "sw")])])
+    brief = {"parts":{"L7":{"ref":"L7","kind":"inductor"}}}
+    currents = {"L7.1":0.3,"L7.2":0.3}
+    def plan(*args, **kwargs):
+        assert kwargs["per_net"]
+        return currents
+    monkeypatch.setattr(dc,"planned_injections",plan)
+    with pytest.raises(ValueError, match="unbalanced series part L7"):
+        nc.checked_plan(board,None,brief=brief)
+    currents["L7.1"] = -0.3
+    assert nc.checked_plan(board,None,brief=brief) == currents
+    del currents["L7.1"]
+    with pytest.raises(ValueError, match="unbalanced series part"):
+        nc.checked_plan(board,None,brief=brief)
+    def partial(*args, **kwargs):
+        kwargs["boundaries"].add("L7.1")
+        return currents
+    monkeypatch.setattr(dc,"planned_injections",partial)
+    boundary = set()
+    assert nc.checked_plan(board,None,brief=brief,boundaries=boundary) == currents
+    assert boundary == {"L7.1"}
+
+
+def test_replayed_dc_estimate_is_not_a_user_limit(tmp_path,monkeypatch):
+    report=dict(nets=[dict(name="rail",kind="power",tier="dc_plan",i_max=.08,shape={"L1.1":.08}),
+                      dict(name="other",kind="power",i_max=.2)])
+    def estimate(path,**kw):
+        assert kw["declared"]=={"other":.2}
+        return {"rail":dict(i_max=2.6,tier="dc_plan",kind="power")},{}
+    monkeypatch.setattr(nc,"estimate",estimate)
+    first,other=wc.netlist_with_estimates(tmp_path/"board.kicad_pcb",report)["nets"]
+    assert first["i_max"]==2.6 and "shape" not in first
+    assert other["i_max"]==.2 and report["nets"][0]["i_max"]==.08
+
+
 def _fp(ref, value, lib_id, pads, side=None):
     cy = [box(0, 0, side, side)] if side else []
     return NS(ref=ref, value=value, lib_id=lib_id, fields={}, attrs=[], pads=pads, courtyard=cy, body=[])

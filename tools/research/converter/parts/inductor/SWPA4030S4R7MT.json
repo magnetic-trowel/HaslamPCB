@@ -1,0 +1,250 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SWPA4030S4R7MT",
+ "manufacturer": "Sunlord (Shenzhen Sunlord Electronics)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % wire-wound ferrite power inductor, magnetic-resin shielded (Sunlord SWPA4030S), 4.0 × 4.0 × 3.0 mm; DCR 60/78 mOhm typ/max at 20 °C; Isat 3.2 A typ (2.9 A rated) at about 30 % drop; Irms 2.3 A typ (2 A rated) at 40 K rise; SRF ≥ 31 MHz.",
+ "family": "SWPA4030S (Sunlord SWPA series)",
+ "variants": [
+  "SWPA4030S4R7MT (±20 %, tape and reel T)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sunlordinc.com/uploads/files/20260507/en/SWPA%20Series%20of%20Wire%20Wound%20SMD%20Power%20Inductor.pdf",
+   "revision": "Sunlord \"Wire Wound SMD Power Inductor - SWPA Series\", Revised 2026/4/30 (file dated 2026-05-07, 20 pages, raster scan)",
+   "retrieved": "2026-12-18",
+   "sha256": "79be37e3ff1f5daa52f510d655deae504241a44de3914ce22793e8df34201621"
+  },
+  {
+   "id": "ds2023",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dc27f0913034a1bfb18554ababd47a88.pdf?productCode=C38117",
+   "revision": "Sunlord \"Wire Wound SMD Power Inductors - SWPA Series\", Revised 2023/06/01 (LCSC-hosted copy, 20 pages, raster scan)",
+   "retrieved": "2026-12-18",
+   "sha256": "435da2e32ce68b2df1fe14b42aa26f5e841b281aaf423890a3e8c03912e0e2b0"
+  },
+  {
+   "id": "api",
+   "kind": "web",
+   "url": "https://www.sunlordinc.com/api/v1/getProductSdatas",
+   "revision": "Sunlord online catalogue product data (POST getProductSdatas, category 34 \"Wire Wound (Magnetic Resin)\", keyword SWPA4030S), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "f8edfb427f0ab94f32937d64677faa64cd6a76de3e6c0163b12da2ac4d98b3e5"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts search \"SWPA4030\", 2026-12-18 (C57269 and C9900213478 rows)",
+   "retrieved": "2026-12-18",
+   "sha256": "57d781df75ae4b32d81390f772513d0ff93283b6a0461b9aec84d752a5bdbb83"
+  }
+ ],
+ "package": {
+  "name": "SWPA4030S (4.0 × 4.0 × 3.0 mm, Sunlord Fig. 2)",
+  "body_mm": [4.0, 4.0, 3.0],
+  "pins": {
+   "1": "terminal (no polarity or start-of-winding mark defined in the datasheet)",
+   "2": "terminal"
+  },
+  "lands_mm": [[1, -1.5, 0, 1.1, 3.7], [2, 1.5, 0, 1.1, 3.7]],
+  "src": "ds",
+  "loc": "p. 2 \"Shape and Dimensions\" table row SWPA4030S (Fig. 2): A 4.0 ±0.2, B 4.0 ±0.2, C 3.0 max, D 3.3 ±0.2 (electrode length), E 0.95 ±0.2 (electrode width); \"Recommended Land Pattern\" a 1.9 (gap between pads), b 1.1 (pad width), c 3.7 (pad length), typ.; centres ±(a+b)/2 = ±1.5 mm"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "cond": "100 kHz, 1 V; tolerance ±20 % (M)",
+   "src": "ds",
+   "loc": "p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT; part-number code M = ±20 % (p. 1)"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 table header \"Inductance @100kHz,1V\""
+  },
+  "inductance_test_level_V": {
+   "typ": 1,
+   "cond": "test signal level as printed (1 V)",
+   "src": "ds",
+   "loc": "p. 8 table header \"Inductance @100kHz,1V\""
+  },
+  "dcr_mohm": {
+   "typ": 60.0,
+   "max": 78.0,
+   "cond": "20 °C ambient (note ※1)",
+   "src": "ds",
+   "loc": "p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT"
+  },
+  "srf_MHz": {
+   "min": 31,
+   "cond": "minimum only",
+   "src": "ds",
+   "loc": "p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT"
+  },
+  "isat_A": {
+   "typ": 3.2,
+   "cond": "typical DC current at which L drops about 30 % from its zero-current value; 20 °C ambient",
+   "src": "ds",
+   "loc": "p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT \"Saturation Current\" Typ. column; p. 16 note ※3"
+  },
+  "isat_rated_A": {
+   "max": 2.9,
+   "cond": "rated saturation current (column printed \"Max.\"; it is below the typical value, so it is the maximum current the part is specified for, not a statistical maximum)",
+   "src": "ds",
+   "loc": "p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT \"Saturation Current\" column headed \"Max.\"; p. 16 notes ※2, ※3"
+  },
+  "irms_A": {
+   "typ": 2.3,
+   "cond": "typical DC current giving ΔT = 40 °C from 20 °C ambient",
+   "src": "ds",
+   "loc": "p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT \"Heat Rating Current\" Typ. column; p. 16 note ※4"
+  },
+  "irms_rated_A": {
+   "max": 2.0,
+   "cond": "rated heating current for ΔT = 40 °C (column printed \"Max.\", below the typical value)",
+   "src": "ds",
+   "loc": "p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT \"Heat Rating Current\" column headed \"Max.\"; p. 16 notes ※2, ※4"
+  },
+  "rated_current_A": {
+   "max": 2.0,
+   "cond": "smaller of the two \"Max.\" (rated) columns",
+   "src": "ds",
+   "loc": "p. 16 note ※2 \"Rated current: Isat or Irms, whichever is smaller\" applied to p. 8 \"Specifications SWPA4030S Series\" row SWPA4030S4R7MT",
+   "method": "computed"
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "part temperature including self-heating",
+   "src": "ds",
+   "loc": "p. 1 \"Operating Temp -40°C ~+125°C (Including self-heating)\""
+  },
+  "reference_ambient_C": {
+   "typ": 20,
+   "cond": "test reference ambient",
+   "src": "ds",
+   "loc": "p. 16 note ※1 \"All test data is referenced to 20°C ambient\""
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 4.989,
+   "cond": "typical curve",
+   "src": "ds2023",
+   "loc": "p. 18 (2023) L-vs-I panel, 4.7 µH trace at 0.02 A",
+   "method": "digitized",
+   "uncertainty": "±1.5 px on a 192 dpi raster: ±5 % in L (63 px per decade), ±2.5 % in I (133 px per decade); black dotted/solid lines separated by tracking, running median over ±6 px for the dotted line; y axis label \"0\" is the 0.1 µH decade"
+  },
+  "isat_30pct_figure_A": {
+   "typ": 3.42,
+   "cond": "typical curve, 20 °C",
+   "src": "ds2023",
+   "loc": "p. 18 (2023) L-vs-I panel, 4.7 µH trace: current where L = 0.7 × L(0.02 A), linear interpolation",
+   "method": "digitized",
+   "uncertainty": "±0.05 A"
+  },
+  "irms_40K_figure_A": {
+   "typ": 2.01,
+   "cond": "typical curve, 20 °C ambient",
+   "src": "ds2023",
+   "loc": "p. 18 (2023) temperature-rise panel, 4.7 µH trace where ΔT = 40 K",
+   "method": "digitized",
+   "uncertainty": "±1.5 px on a 192 dpi raster: ±0.4 K and ±0.012 A (39 px per 10 K, 133 px per A); dash-dot line read as the upper of two traces"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [[0.02, 4.989], [0.1, 4.809], [0.5, 4.809], [1.0, 4.809], [1.5, 4.552], [2.0, 4.469], [2.5, 4.326], [2.8, 4.23], [3.0, 4.153], [3.2, 3.911], [3.4, 3.536], [3.5, 3.34], [3.6, 3.086], [3.8, 2.543], [4.0, 2.124], [4.2, 1.546], [4.4, 1.303], [4.6, 1.076], [4.8, 0.951], [5.0, 0.914]],
+   "cond": "typical, DC bias; 20 °C ambient reference (note ※1); 4.7 µH trace of the 2023 SWPA4030S panel (4.7/10/100 µH)",
+   "src": "ds2023",
+   "loc": "p. 18 \"SWPA4030S Series - Inductance vs. DC Current Characteristics\" (Revised 2023/06/01 catalogue), 4.7 µH (solid) trace; log-log axes 0.01-10 A, 0.1-~500 µH",
+   "method": "digitized",
+   "uncertainty": "±1.5 px on a 192 dpi raster: ±5 % in L (63 px per decade), ±2.5 % in I (133 px per decade); black dotted/solid lines separated by tracking, running median over ±6 px for the dotted line; y axis label \"0\" is the 0.1 µH decade",
+   "note": "The 2026 catalogue no longer plots 4.7 µH (it shows 1.0/3.3/10 µH), so this is the only published curve for the part. Trace ends at 5.086 A, 0.906 µH; between 4.1 and 4.3 A it overlaps the end of the 10 µH trace. 30 % below its 0 A value (4.989 µH) at 3.42 A; table Isat typ 3.20 A, rated 2.90 A."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [[0, 0], [3.2, 0.3]],
+   "cond": "about 30 % drop at the typical Isat (note ※3); 20 °C",
+   "src": "ds",
+   "loc": "p. 8 row SWPA4030S4R7MT Isat Typ.; p. 16 note ※3",
+   "method": "table"
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [[0.6, 3.044], [0.8, 5.343], [1.0, 8.668], [1.2, 13.218], [1.4, 18.486], [1.6, 24.55], [1.8, 31.535], [2.0, 39.704], [2.1, 44.042], [2.2, 48.423]],
+   "cond": "DC current, 20 °C ambient, vendor test conditions (board not stated); typical; 2023 drawing",
+   "src": "ds2023",
+   "loc": "p. 18 \"SWPA4030S Series - Temperature vs. DC Current Characteristics\" (2023), 4.7 µH (solid) trace; axes 0-3 A, 0-60 °C",
+   "method": "digitized",
+   "uncertainty": "±1.5 px on a 192 dpi raster: ±0.4 K and ±0.012 A (39 px per 10 K, 133 px per A); dash-dot line read as the upper of two traces",
+   "note": "Reaches 40 K at 2.01 A (table Irms typ 2.30 A, rated 2.00 A: the 2023 curve sits at the rated value). With DCR 60 mOhm typ, P = 0.24 W at 2.0 A: about 167 K/W in the vendor setup. Below 0.55 A the trace overlaps the other traces and is not read."
+  }
+ },
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "Sunlord publishes no core-loss data, AC resistance, impedance curve or SPICE model for the SWPA series: the 2026/4/30 and 2023/06/01 catalogues hold only the rating table, dimensions and typical L-vs-I and temperature-rise curves, and the online catalogue (getProductSdatas) rows for SWPA4030S carry no \"spice\" link (the field exists for other Sunlord families)."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "Only one L-vs-I curve per value is published, with no temperature stated (test data referenced to 20 °C ambient, note ※1)."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published."
+  },
+  {
+   "key": "srf_typ_MHz",
+   "reason": "Only a minimum SRF is published; no impedance curve."
+  },
+  {
+   "key": "storage_temperature_C",
+   "reason": "Not stated in the SWPA catalogue."
+  },
+  {
+   "key": "inductance_vs_current_rev2026",
+   "reason": "The 2026/4/30 catalogue plots only 1.0, 3.3 and 10 µH for SWPA4030S; the 4.7 µH curve exists only in the 2023/06/01 catalogue."
+  }
+ ],
+ "notes": ["Sunlord prints \"Max.\" and \"Typ.\" columns for Isat and Irms; the \"Max.\" values (2.90 A, 2.00 A) are below the typical ones (3.20 A, 2.30 A): they are the rated currents. Design limits should use isat_rated_A / irms_rated_A. Note ※2: rated current = smaller of Isat and Irms (2.00 A).",
+  "The 2023 typical curve is soft: relative to its 0.02 A value it is 9 % down at 1.5 A, 13 % down at 2.5 A, 22 % down at 3.2 A, and reaches the 30 % point at about 3.42 A, above the typical table Isat of 3.20 A (the trace is 1 px higher below 0.1 A than at 0.1-1 A, so the reference value carries ±4 %; use the table for ratings).",
+  "Irms is for a 40 °C rise from 20 °C ambient (note ※4); operating range -40 to +125 °C includes self-heating.",
+  "Both catalogue revisions print the same row for SWPA4030S4R7MT (0.078/0.060 Ω, 31 MHz, 2.90/3.20 A, 2.00/2.30 A); the Sunlord online catalogue row matches (0.078, 2.9, 2.0, 31 MHz).",
+  "Pin-compatible second source on JLC with the same table numbers: Changjiang (cjiang) FNR4030S4R7MT (JLC C167874, 178k in stock): listing text \"2.3A 3.2A 4.7uH 78mΩ\".",
+  "JLC also lists C9900213478 \"SWPA4030S4R7MT\" under brand \"JLCPCB Assembly\" (a JLC-held consigned code) with 0 stock; recorded in stock for completeness."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C57269",
+   "library": "extended",
+   "count": 55770,
+   "url": "https://jlcpcb.com/partdetail/C57269",
+   "retrieved": "2026-12-18"
+  },
+  {
+   "distributor": "JLCPCB",
+   "part": "C9900213478",
+   "library": "extended",
+   "count": 0,
+   "url": "https://jlcpcb.com/partdetail/C9900213478",
+   "retrieved": "2026-12-18",
+   "note": "JLC code under brand \"JLCPCB Assembly\", package \"SMD\"; 0 in stock on 2026-12-18"
+  }
+ ]
+}

@@ -256,6 +256,11 @@ class Clock:
             self.keep_at = (w, max(float(f()) for f in self.keeps))
         return self.keep_at[1]
 
+    def refresh_keeps(self):
+        """A reservation changed between phases. Do not use the previous
+        phase's cached allowance for the next subprocess."""
+        self.keep_at = (-math.inf, 0.0)
+
     def kept_room(self):
         """room() less what the open keep_wall()s hold back (inf with neither)."""
         r = wall_left()
@@ -597,16 +602,21 @@ class Deadline:
     `now() > t0 + s` (inf > inf) never held, so its loop ran on to its round or evaluation cap;
     `end - now()` was nan, which min() and max() hide. Here every deadline has passed once the
     clock is infinite, and left() is -1 (as Clock.left)."""
-    __slots__ = ("kind", "t0", "end")
+    __slots__ = ("kind", "t0", "end", "_start")
 
     def __init__(self, seconds, kind="poll", t0=None):
         self.kind = kind
         self.t0 = now(kind) if t0 is None else t0
+        # An expired wall reservation is an infinite deadline sentinel,
+        # while the counted-work ledger still has a finite reading.
+        self._start = clock().spent if self.t0 == math.inf else self.t0
         self.end = self.t0 + float(seconds)
 
     def part(self, seconds):
         """A deadline `seconds` after this one's start (a share of its budget); reads no clock."""
-        return Deadline(seconds, self.kind, t0=self.t0)
+        child = Deadline(seconds, self.kind, t0=self.t0)
+        child._start = self._start
+        return child
 
     def left(self):
         n = now(self.kind)
@@ -617,7 +627,8 @@ class Deadline:
         return math.inf in (n, self.t0) or n > self.end
 
     def elapsed(self):
-        return now(self.kind) - self.t0
+        n = now(self.kind)
+        return (clock().spent if n == math.inf else n) - self._start
 
 
 def left(deadline):
@@ -666,12 +677,12 @@ def keep_wall(need):
     bounded (its deadlines are wall seconds already; a caller cuts them itself)."""
     c = clock()
     c.keeps.append(need)
-    c.keep_at = (-math.inf, 0.0)
+    c.refresh_keeps()
     try:
         yield
     finally:
         c.keeps.remove(need)
-        c.keep_at = (-math.inf, 0.0)
+        c.refresh_keeps()
         c.keep_hit = False
 
 

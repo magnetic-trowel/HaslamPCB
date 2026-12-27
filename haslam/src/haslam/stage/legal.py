@@ -15,6 +15,8 @@ repair can act where KiCad found the fault.
 """
 from __future__ import annotations
 
+from collections import defaultdict
+import re
 import tempfile
 from pathlib import Path
 
@@ -47,6 +49,48 @@ def summarize(rep):
     return by_type, by_net, unc, errs
 
 
+def thermal_delta(rep, reference):
+    """Match starved thermals by KiCad object identities and copper layer.
+
+    A footprint can move or a spoke count can change without changing the
+    affected pad and zone. Never identify a thermal by proximity, order in a
+    report, or the excess of the total counts. Retain unmatched evidence if
+    an old KiCad report omitted the object IDs.
+    """
+    def index(report):
+        known, unknown = defaultdict(list), []
+        for v in report.get("violations") or []:
+            if v.get("type") != "starved_thermal" or v.get("severity") != "error":
+                continue
+            items = v.get("items") or []
+            row = summarize({"violations": [v]})[3][0]
+            row["description"] = v.get("description") or ""
+            if not items or any(not (i.get("uuid") or "").strip("0-") for i in items):
+                unknown.append(row)
+                continue
+            ids = tuple(sorted(i["uuid"] for i in items))
+            layer = re.search(r"\blayer\s+([^;,()]+)", row["description"])
+            known[ids, layer.group(1).strip() if layer else None].append(row)
+        return known, unknown
+
+    before, unpaired_before = index(reference or {})
+    after, unpaired_after = index(rep)
+    introduced, resolved, persistent = [], [], 0
+    for key in dict.fromkeys((*before, *after)):
+        prior, current = before[key], after[key]
+        matched = min(len(prior), len(current))
+        persistent += matched
+        introduced.extend(current[matched:])
+        resolved.extend(prior[matched:])
+    if unpaired_before or unpaired_after:
+        # An unidentified item could match any one of the remaining rows.
+        unpaired_before.extend(resolved)
+        unpaired_after.extend(introduced)
+        introduced, resolved = [], []
+    return dict(introduced=introduced, resolved=resolved, persistent=persistent,
+                unidentified_before=unpaired_before, unidentified_after=unpaired_after)
+
+
 def compare(rep, reference):
     """Legality of DRC report `rep` against `reference` (a report of the reference board)."""
     t1, n1, unc, errs = summarize(rep)
@@ -55,10 +99,13 @@ def compare(rep, reference):
     unconnected_nets = sorted(n for n, c in n1.items() if c > n0.get(n, 0) and n is not None)
     if any(c > n0.get(None, 0) for n, c in n1.items() if n is None):
         unconnected_nets.append("")
-    new_types = set(new_errors)
+    thermal = thermal_delta(rep, reference)
+    errors = [e for e in errs if e["type"] in new_errors and e["type"] != "starved_thermal"]
+    if "starved_thermal" in new_errors:
+        errors.extend(thermal["introduced"] or thermal["unidentified_after"])
     return dict(ok=not new_errors and not unconnected_nets, unconnected_nets=unconnected_nets, new_errors=new_errors,
                 unconnected=[u for u in unc if u["net"] in unconnected_nets],
-                errors=[e for e in errs if e["type"] in new_types])
+                errors=errors, thermal_delta=thermal)
 
 
 def check(board_path, cell, reference_drc, out_json=None, repairs=None):
@@ -67,6 +114,7 @@ def check(board_path, cell, reference_drc, out_json=None, repairs=None):
 
     - unconnected_nets: nets with more unconnected items than on the reference (KiCad's fill and connectivity);
     - new_errors: {type: excess count} of error-level violations beyond the reference;
+    - thermal_delta: introduced, resolved and persistent starved thermal evidence, even at equal counts;
     - unconnected / errors: the offending DRC items with net and position (for repairs);
     - stage_nets_open: which of the cell's stage nets (input rail, switch node, ground, output) are among them;
     - repairs: passed through (the list the caller's repair loop keeps), [] when none."""
@@ -84,7 +132,8 @@ def check(board_path, cell, reference_drc, out_json=None, repairs=None):
         if tmpdir is not None:
             tmpdir.cleanup()
     res = compare(rep, reference_drc)
-    stage = {n for n in (cell.get("vin") or cell.get("rail"), cell.get("sw"), cell.get("gnd"), cell.get("vout")) if n}
+    stage = {n for n in (cell.get("vin") or cell.get("rail"), cell.get("sw"), cell.get("sw_out"),
+                         cell.get("gnd"), cell.get("vout")) if n}
     res["stage_nets_open"] = [n for n in res["unconnected_nets"] if n in stage]
     res["repairs"] = list(repairs or [])
     return res

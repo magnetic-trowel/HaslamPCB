@@ -21,8 +21,9 @@ closes (reported); a loop open on the whole board is an open cell (haslam.excite
 
 The window's truncation (copper beyond it that the return or a bulk cap still uses: up to +12 % on a 2-layer board
 24 mm across) is measured at the board's pitch and removed: the cell's value is the fine window solve plus (board
-solve minus the same window at the board's pitch), the two-grid correction (truncation and pitch errors add to first
-order). Both terms are reported (window.L_raw_nH, window.trunc_L_nH; R likewise at f_sw, whose truncation term is
+solve minus its covering cells on the board's grid), the two-grid correction (truncation and pitch errors add to first
+order). Only the coarse crop snaps outward to preserve the board's grid phase. The fine window stays fixed.
+Both terms are reported (window.L_raw_nH, window.trunc_L_nH; R likewise at f_sw, whose truncation term is
 applied to the harmonics too).
 
 Per frequency the quantities are those of the board solve, on the window's copper, for the cell's own pattern (its
@@ -316,6 +317,21 @@ def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, 
     return out, info, bm.m
 
 
+def _coarse_window(win, board, pitch):
+    """Smallest covering crop on the board raster, clipped to its physical bounds.
+
+    A free origin paints even the central copper differently, so a difference
+    of two solves at equal pitch would include a change of grid phase.
+    """
+    def bound(i, x):
+        start, stop = board[i % 2], board[i % 2 + 2]
+        q = (x - start) / pitch
+        # Match Mesh.over's cell-count convention at a grid line.
+        k = math.floor(q + 1e-9) if i < 2 else math.ceil(q - 1e-9)
+        return min(stop, max(start, start + k * pitch))
+    return tuple(bound(i, x) for i, x in enumerate(win))
+
+
 def _truncation_too_large(g, zc, Lc, f_fund):
     """True when the window at the board's pitch (zc, its L_loop Lc) differs from the board solve (g = (Le, Zf)) by
     more than TRUNC_MAX of the board's L_loop or R_loop: the window's copper then closes the loop elsewhere than the
@@ -401,11 +417,12 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
                 if global_pitch and pc >= global_pitch:
                     break                        # no finer than the board solve: nothing to refine
                 whole = win == tuple(board_window)
-                zc, infc = None, None
+                zc, infc, coarse = None, None, None
                 if z is not None and global_pitch:
-                    # the same window at the board's pitch, for the truncation correction below; it must close too (a
+                    # the window on the board grid, for the truncation correction below; it must close too (a
                     # neck the fine raster resolves and the coarse one loses: the board solve then closes outside)
-                    zc, infc, _ = _solve_window(path, b, bd, s, o, win, global_pitch, nsub, bm.fills, [f_fund, f_edge],
+                    coarse = _coarse_window(win, board_window, global_pitch)
+                    zc, infc, _ = _solve_window(path, b, bd, s, o, coarse, global_pitch, nsub, bm.fills, [f_fund, f_edge],
                                                 False, log, edge=f_edge)
                 # the window's L_loop at the edge band at both pitches: the copper's stored energy (lcu)
                 Lw = info["lcu"][f_edge] if z is not None else None
@@ -470,10 +487,12 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
             peaks.append(HA.peak(Zf, Le, val["I_A"], val.get("D", 0.5), val["t_i_s"], val.get("I_pk_A"))[0])
         val0 = {k[1]: v for k, v in cps[s.name][0].items()}
         rows.append(dict(row, state="ok", L_loop_nH=round(Le * 1e9, 4), R_loop_mohm=R[0]["R_mohm"], R_harmonics=R,
-                         overshoot_V=dict(typ=round(peaks[0], 4), worst=round(max(peaks), 4)),
+                         overshoot_V=dict(typ=round(peaks[0], 4), worst=round(max(peaks), 4),
+                                          corners=[float(p) for p in peaks]),
                          di_dt_A_per_ns=round(val0.get("I_pk_A", val0["I_A"]) / val0["t_i_s"] * 1e-9, 4),
                          f_edge_MHz=round(f_edge / 1e6, 4),
                          window=dict(box=[round(x, 3) for x in win], pitch=pc, margin_mm=margin, grown=grown,
+                                     coarse_box=list(coarse) if coarse is not None else None,
                                      L_raw_nH=round(Lw * 1e9, 4), trunc_L_nH=round(dLe * 1e9, 4),
                                      R_raw_mohm=round(rw.get(f_fund, 0.0) * 1e3, 4),
                                      trunc_R_mohm=round(dR * 1e3, 4), corrected=zc is not None, refined=True,

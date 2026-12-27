@@ -59,6 +59,24 @@ def _via_key(v):
             str(getattr(v, "uuid", "") or ""))
 
 
+def _ordered_fills(geo):
+    """Order refill groups in this window by layer and copper geometry.
+
+    KiCad can return identical polygons in different orders on successive
+    fills. Two disjoint pieces with equal cell coverage compete for the same
+    panel in Mesh.paint. Use names only to break an exact geometry tie.
+    """
+    from shapely import to_wkb
+
+    groups = []
+    for (net, layer), shapes in geo.items():
+        pieces = [g.normalize() for g in shapes]
+        keys = [(g.bounds, to_wkb(g, byte_order=1)) for g in pieces]
+        order = sorted(range(len(keys)), key=keys.__getitem__)
+        groups.append((layer, tuple(keys[i] for i in order), net, [pieces[i] for i in order]))
+    return {(net, layer): pieces for layer, _, net, pieces in sorted(groups)}
+
+
 def canonical_order(b):
     """Put a board's tracks (and arcs) and vias in an order set by their content, not by the file. The raster
     is painted item by item, and where two pieces of copper claim one cell the later wins (Mesh.paint,
@@ -119,6 +137,8 @@ class BoardMesh:
             for layer, pgs in per.items():
                 for pg in pgs:
                     add(net, layer, pg)
+        if geo:
+            geo = _ordered_fills(geo)
         # board-level copper shapes with a net (gr_poly, gr_rect, ... on a copper layer): KiCad 8+ connects them like a
         # small pour. Left out, a board whose VIN, SW and output copper are such shapes read open on every net they
         # carry (aravind7s' ADP2384 evaluation board) while KiCad found it connected

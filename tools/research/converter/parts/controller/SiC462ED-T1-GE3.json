@@ -1,0 +1,1362 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SiC462ED-T1-GE3",
+ "manufacturer": "Vishay Siliconix",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SiC462 microBUCK: 4.5-60 V input, 6 A synchronous buck with integrated high- and low-side MOSFETs, voltage-mode constant on-time control with VSNS ripple injection, fsw up to 2 MHz set by RfSW and VOUT, 0.8 V reference, resistor-set valley current limit, power-save/ultrasonic modes, PowerPAK MLP55-27L 5 x 5 mm with VIN and PGND exposed pads.",
+ "family": "SiC46x microBUCK (SiC461 10 A, SiC462 6 A, SiC463 4 A, SiC464 2 A; shared data sheet 65124)",
+ "variants": [
+  {
+   "mpn": "SiC461ED-T1-GE3",
+   "note": "10 A, KLIM 780K, valley limit 10.4/13/15.6 A at RILIM 60 kohm; JLC C499531, 17894 in stock"
+  },
+  {
+   "mpn": "SiC463ED-T1-GE3",
+   "note": "4 A, KLIM 240K, valley limit 4.8/6/7.2 A at RILIM 40 kohm; JLC C3191905, 5948 in stock"
+  },
+  {
+   "mpn": "SiC464ED-T1-GE3",
+   "note": "2 A, KLIM 240K, valley limit 3.2/4/4.8 A at RILIM 60 kohm; JLC C499569, 2920 in stock"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.vishay.com/doc?65124",
+   "revision": "S25-1437-Rev. S, 17-Nov-2025 (29 pages, includes package doc 69722 and land pattern doc 74550)",
+   "retrieved": "2026-12-18",
+   "sha256": "0cef2db3d1a1b022d13de380a3038cf9f3a2c5155bc12cbd44daae708eaba175"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C335617",
+   "revision": "JLCPCB assembly parts library, search API result for SiC4, 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": null,
+   "note": "selectSmtComponentList API, cached response sha256 67cb0208ca4e989939f689b44c18ae6bc410c3b643838215f7ff96b0341c8592; JLC lists MLP55-27L(5x5), 100kHz~2MHz, 235uA, 4.5V~60V, 6A"
+  }
+ ],
+ "package": {
+  "name": "PowerPAK MLP55-27L (pin 29 VIN pad, pin 30 PGND pad)",
+  "body_mm": [
+   5.0,
+   5.0,
+   0.75
+  ],
+  "pins": {
+   "1": "VCIN (supply for internal VDD/VDRV regulators; RC filter from VIN, 0.1 uF to AGND)",
+   "2": "PGOOD (open drain)",
+   "3": "EN (60 V tolerant; 5 Mohm internal pull-down)",
+   "4": "BOOT (cap + resistor in series to PHASE)",
+   "5": "PHASE (high-side driver return)",
+   "6": "PHASE",
+   "7": "VIN",
+   "8": "VIN",
+   "9": "PGND",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "SW",
+   "13": "SW",
+   "14": "SW",
+   "15": "GL (low-side gate)",
+   "16": "VDRV (driver supply / LDO output, 4.7 uF to PGND)",
+   "17": "PGND",
+   "18": "ULTRASONIC (float = off, VDD = on)",
+   "19": "SS (capacitor to AGND)",
+   "20": "VSNS (ripple-injection feedback, Ry 65 kohm)",
+   "21": "COMP (EA output; RC to AGND)",
+   "22": "VFB (0.8 V)",
+   "23": "AGND",
+   "24": "fSW (resistor to AGND sets on-time)",
+   "25": "ILIMIT (resistor to AGND sets valley current limit)",
+   "26": "VDD (internal LDO output, 1 uF to AGND)",
+   "27": "MODE (resistor to AGND, Table 1)",
+   "28": "AGND",
+   "29": "VIN (exposed pad)",
+   "30": "PGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 3 Ordering Information; p. 2 Pin Description; p. 26 package doc 69722 (D = E = 5.00 BSC, A 0.70/0.75/0.80 mm, e 0.50 BSC)"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 60,
+   "cond": "recommended operating; below 5 V supply VCIN from a separate >= 5 V source",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions VIN"
+  },
+  "vcin_V": {
+   "min": 4.5,
+   "max": 60,
+   "cond": "recommended operating",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions VCIN"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 66,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vcin_abs_max_V": {
+   "min": -0.3,
+   "max": 66,
+   "cond": "VCIN to AGND",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "en_abs_max_V": {
+   "min": -0.3,
+   "max": 60,
+   "cond": "EN to AGND",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 66,
+   "cond": "SW/PHASE to PGND, DC",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_ac_abs_max_V": {
+   "min": -10,
+   "max": 72,
+   "cond": "SW/PHASE to PGND, 100 ns",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vdrv_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "VDRV to PGND; VDD to AGND same rating",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "max 0.92 x VIN",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions VOUT"
+  },
+  "ambient_C": {
+   "min": -40,
+   "max": 105,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "tj_operating_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 150,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings TJ"
+  },
+  "theta_ja_K_W": {
+   "typ": 12,
+   "cond": "board not stated",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings, Power Dissipation"
+  },
+  "theta_jc_K_W": {
+   "typ": 2,
+   "cond": "junction to case, conditions not stated",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings, Power Dissipation"
+  },
+  "esd_hbm_V": {
+   "typ": 2000,
+   "cond": "JESD22-A114",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "esd_cdm_V": {
+   "typ": 500,
+   "cond": "JESD22-A101",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vdd_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VIN = VCIN = 6 to 60 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VDD"
+  },
+  "vdd_dropout_mV": {
+   "typ": 70,
+   "cond": "VIN = VCIN = 5 V, IVDD = 1 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VDD_DROPOUT"
+  },
+  "vdd_uvlo_V": {
+   "min": 4,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "rising; VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VDD_UVLO"
+  },
+  "vdd_uvlo_hysteresis_mV": {
+   "typ": 225,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VDD_UVLO_HYST"
+  },
+  "vdd_current_max_mA": {
+   "min": 3,
+   "cond": "VIN = VCIN = 6 to 60 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications IDD"
+  },
+  "vdrv_V": {
+   "min": 4.75,
+   "typ": 5.3,
+   "max": 5.55,
+   "cond": "VIN = VCIN = 6 to 60 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VDRV"
+  },
+  "vdrv_dropout_mV": {
+   "typ": 160,
+   "cond": "VIN = VCIN = 5 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VDRV_DROPOUT"
+  },
+  "vdrv_current_max_mA": {
+   "min": 30,
+   "cond": "VIN = VCIN = 6 to 60 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications maximum VDRV current"
+  },
+  "vdrv_uvlo_V": {
+   "min": 4,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "rising; VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VDRV_UVLO"
+  },
+  "vdrv_uvlo_hysteresis_mV": {
+   "typ": 295,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VDRV_UVLO_HYST"
+  },
+  "quiescent_uA": {
+   "typ": 235,
+   "max": 325,
+   "cond": "VCIN input current, non-switching, VFB > 0.8 V; VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications IVCIN"
+  },
+  "shutdown_uA": {
+   "typ": 4,
+   "max": 8,
+   "cond": "VEN = 0 V; VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications IVCIN_SHDN"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "TJ -40 to 125 C (guaranteed by design)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VFB (printed in mV)"
+  },
+  "reference_25C_V": {
+   "min": 0.796,
+   "typ": 0.8,
+   "max": 0.804,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VFB (printed in mV)"
+  },
+  "fb_bias_nA": {
+   "typ": 2,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications IFB"
+  },
+  "ea_gm_uS": {
+   "typ": 300,
+   "cond": "printed 0.3 mS; VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications gm"
+  },
+  "ea_output_resistance_Mohm": {
+   "typ": 40,
+   "cond": "transconductance amplifier output resistance Ro",
+   "src": "ds",
+   "loc": "p. 8 error amplifier transfer function",
+   "method": "text"
+  },
+  "vsns_resistance_kohm": {
+   "typ": 65,
+   "cond": "internal VSNS pin impedance Ry",
+   "src": "ds",
+   "loc": "p. 8 control-to-output transfer function",
+   "method": "text"
+  },
+  "comp_source_uA": {
+   "min": 15,
+   "typ": 20,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications ICOMP_SOURCE"
+  },
+  "comp_sink_uA": {
+   "min": 15,
+   "typ": 20,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications ICOMP_SINK"
+  },
+  "on_time_min_ns": {
+   "typ": 90,
+   "max": 110,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications tON_MIN"
+  },
+  "on_time_accuracy_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications tON_ACCURACY"
+  },
+  "on_time_range_ns": {
+   "min": 110,
+   "max": 8000,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications tON_RANGE"
+  },
+  "clock_kHz": {
+   "min": 20,
+   "max": 2000,
+   "cond": "switching frequency range with ultrasonic mode enabled; set by RfSW and VOUT (fSW = VOUT/(1.9e-10*RfSW)), on-time accuracy +/-10 %",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications fsw",
+   "note": "No single-frequency spec: COT on-time is set by RfSW and VOUT (on-time adjusts with VIN when VIN and VCIN are tied). Ultrasonic mode disabled: 0 to 2000 kHz. The p. 6 text gives 100 kHz to 2 MHz depending on VIN and VOUT."
+  },
+  "clock_no_ultrasonic_kHz": {
+   "min": 0,
+   "max": 2000,
+   "cond": "ultrasonic mode disabled",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications fsw"
+  },
+  "off_time_min_ns": {
+   "min": 190,
+   "typ": 250,
+   "max": 310,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications tOFF_MIN"
+  },
+  "soft_start_current_uA": {
+   "min": 3,
+   "typ": 5,
+   "max": 7,
+   "cond": "VIN = VCIN = 48 V, VEN = 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications ISS"
+  },
+  "soft_start_voltage_V": {
+   "typ": 1.5,
+   "cond": "when VOUT reaches regulation",
+   "src": "ds",
+   "loc": "p. 4 Electrical Specifications VSS"
+  },
+  "current_limit_A": {
+   "min": 6.4,
+   "typ": 8,
+   "max": 9.6,
+   "cond": "SiC462, RILIM = 60 kohm, TJ -10 to 125 C; valley limit on low-side MOSFET current (RDS(on) sensing)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications IOCP",
+   "type": "valley",
+   "note": "Pulse by pulse: the high-side MOSFET stays off until the inductor current falls below the threshold (p. 9). Set by RLIM to AGND via KLIM 480K (Table 2); keep the setting below 2x rated current and within inductor saturation."
+  },
+  "ovp_pct": {
+   "typ": 20,
+   "cond": "VFB with respect to 0.8 V reference",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VOVP"
+  },
+  "ovp_threshold_V": {
+   "typ": 0.96,
+   "cond": "FB rising; resumes below 0.91 V",
+   "src": "ds",
+   "loc": "p. 9 Output Over Voltage Protection",
+   "method": "text"
+  },
+  "uvp_pct": {
+   "typ": -80,
+   "cond": "VFB with respect to 0.8 V reference",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VUVP"
+  },
+  "uvp_threshold_V": {
+   "typ": 0.16,
+   "cond": "FB below this for more than 25 us; retry after 20 soft-start periods; active after soft start",
+   "src": "ds",
+   "loc": "p. 9 Output Undervoltage Protection",
+   "method": "text"
+  },
+  "uvp_delay_us": {
+   "typ": 25,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Output Undervoltage Protection",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 150,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications TOTP_RISING"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35,
+   "cond": "restart below 115 C (p. 9)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications TOTP_HYST"
+  },
+  "pgood_ov_pct": {
+   "typ": 20,
+   "cond": "VFB rising above 0.8 V reference",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VFB_RISING_VTH_OV"
+  },
+  "pgood_uv_pct": {
+   "typ": -10,
+   "cond": "VFB falling below 0.8 V reference",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VFB_FALLING_VTH_UV"
+  },
+  "pgood_hysteresis_mV": {
+   "typ": 50,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VFB_HYST"
+  },
+  "pgood_on_resistance_ohm": {
+   "typ": 7.5,
+   "max": 15,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications RON_PGOOD"
+  },
+  "pgood_delay_us": {
+   "min": 15,
+   "typ": 25,
+   "max": 35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications tDLY_PGOOD"
+  },
+  "en_high_V": {
+   "min": 1.29,
+   "typ": 1.35,
+   "max": 1.42,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VEN_H"
+  },
+  "en_low_V": {
+   "min": 1.13,
+   "typ": 1.2,
+   "max": 1.26,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VEN_L"
+  },
+  "en_hysteresis_V": {
+   "typ": 0.15,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VHYST"
+  },
+  "en_pulldown_Mohm": {
+   "min": 5,
+   "typ": 7,
+   "max": 9,
+   "cond": "the p. 9 text says 5 Mohm",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications REN"
+  },
+  "ultrasonic_high_V": {
+   "min": 2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VULTRASONIC_H"
+  },
+  "ultrasonic_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications VULTRASONIC_L"
+  },
+  "mode_pullup_uA": {
+   "min": 3.75,
+   "typ": 5,
+   "max": 6.25,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications IMODE"
+  },
+  "mode1_rmode_kohm": {
+   "min": 0,
+   "typ": 2,
+   "max": 100,
+   "cond": "power save enabled, internal VDD and VDRV regulators on",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications RMODE Mode 1"
+  },
+  "mode2_rmode_kohm": {
+   "min": 298,
+   "typ": 301,
+   "max": 304,
+   "cond": "power save disabled (forced CCM), VDD and VDRV regulators on",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications RMODE Mode 2"
+  },
+  "mode3_rmode_kohm": {
+   "min": 494,
+   "typ": 499,
+   "max": 504,
+   "cond": "power save disabled, VDRV regulator off (external 5 V +/-5 % on VDRV), VDD on",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications RMODE Mode 3"
+  },
+  "mode4_rmode_kohm": {
+   "min": 900,
+   "typ": 1000,
+   "max": 1100,
+   "cond": "power save enabled, VDRV regulator off (external 5 V on VDRV), VDD on",
+   "src": "ds",
+   "loc": "p. 5 Electrical Specifications RMODE Mode 4"
+  },
+  "ultrasonic_min_clock_kHz": {
+   "min": 20,
+   "cond": "ULTRASONIC tied to VDD, DCM",
+   "src": "ds",
+   "loc": "p. 9 Power-Save Mode",
+   "method": "text"
+  },
+  "vramp_max_mV": {
+   "typ": 900,
+   "cond": "maximum ripple-injection amplitude used in the Cx sizing",
+   "src": "ds",
+   "loc": "p. 7 ripple injection step 2",
+   "method": "text"
+  },
+  "vramp_min_mV": {
+   "min": 100,
+   "cond": "recommended minimum ripple-injection amplitude for CCM, DCM and ultrasonic",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "text"
+  },
+  "klim_kohm": {
+   "typ": 480,
+   "cond": "SiC462 KLIM (printed 480K); RLIM(kohm) = KLIM/(IOUT_MAX - ripple/2), unit as printed (kohm x A)",
+   "src": "ds",
+   "loc": "p. 12 Table 2",
+   "method": "table"
+  }
+ },
+ "curves": {
+  "efficiency_vin12_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     93.8047
+    ],
+    [
+     0.1,
+     94.581
+    ],
+    [
+     0.2,
+     94.9276
+    ],
+    [
+     0.3,
+     95.0123
+    ],
+    [
+     0.5,
+     95.4128
+    ],
+    [
+     0.75,
+     95.7215
+    ],
+    [
+     1.0,
+     96.0561
+    ],
+    [
+     1.5,
+     96.9685
+    ],
+    [
+     2.0,
+     97.1011
+    ],
+    [
+     2.5,
+     97.0035
+    ],
+    [
+     3.0,
+     96.8536
+    ],
+    [
+     3.5,
+     96.6261
+    ],
+    [
+     4.0,
+     96.3021
+    ],
+    [
+     4.5,
+     96.0021
+    ],
+    [
+     5.0,
+     95.6507
+    ],
+    [
+     5.5,
+     95.3505
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, L 5.6 uH (Vishay IHLP5050FDER, Table 3), fsw 300 kHz (page header), Vishay 6-layer 2 oz evaluation board (p. 13)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 Fig. 17 SiC462 Efficiency vs. Output Current, VOUT = 5 V, red series (VIN = 12 V, L = 5.6 uH)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes mapped through tick labels snapped to grid lines; about +/-0.3 efficiency points, x +/-0.03 A"
+  },
+  "efficiency_vin24_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     87.2963
+    ],
+    [
+     0.1,
+     89.1456
+    ],
+    [
+     0.2,
+     89.6566
+    ],
+    [
+     0.3,
+     89.9003
+    ],
+    [
+     0.5,
+     90.437
+    ],
+    [
+     0.75,
+     90.8243
+    ],
+    [
+     1.0,
+     91.3476
+    ],
+    [
+     1.5,
+     93.4234
+    ],
+    [
+     2.0,
+     93.8669
+    ],
+    [
+     2.5,
+     94.369
+    ],
+    [
+     3.0,
+     94.6031
+    ],
+    [
+     3.5,
+     94.5657
+    ],
+    [
+     4.0,
+     94.6059
+    ],
+    [
+     4.5,
+     94.4876
+    ],
+    [
+     5.0,
+     94.3018
+    ],
+    [
+     5.5,
+     94.0653
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, L 6.8 uH (Vishay IHLP5050FDER, Table 3), fsw 300 kHz (page header), Vishay 6-layer 2 oz evaluation board (p. 13)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 Fig. 17, green series (VIN = 24 V, L = 6.8 uH)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes mapped through tick labels snapped to grid lines; about +/-0.3 efficiency points, x +/-0.03 A"
+  },
+  "efficiency_vin36_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     83.6694
+    ],
+    [
+     0.1,
+     85.1406
+    ],
+    [
+     0.2,
+     86.6358
+    ],
+    [
+     0.3,
+     87.0433
+    ],
+    [
+     0.5,
+     87.7375
+    ],
+    [
+     0.75,
+     88.1545
+    ],
+    [
+     1.0,
+     88.7596
+    ],
+    [
+     1.5,
+     91.4049
+    ],
+    [
+     2.0,
+     92.2516
+    ],
+    [
+     2.5,
+     92.9966
+    ],
+    [
+     3.0,
+     93.348
+    ],
+    [
+     3.5,
+     93.5154
+    ],
+    [
+     4.0,
+     93.5715
+    ],
+    [
+     4.5,
+     93.5336
+    ],
+    [
+     5.0,
+     93.3921
+    ],
+    [
+     5.5,
+     93.1857
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 5 V, L 8.2 uH (Vishay IHLP5050FDER, Table 3), fsw 300 kHz (page header), Vishay 6-layer 2 oz evaluation board (p. 13)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 Fig. 17, orange series (VIN = 36 V, L = 8.2 uH)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes mapped through tick labels snapped to grid lines; about +/-0.3 efficiency points, x +/-0.03 A"
+  },
+  "efficiency_vin48_vout5": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     80.7887
+    ],
+    [
+     0.1,
+     82.521
+    ],
+    [
+     0.2,
+     84.2354
+    ],
+    [
+     0.3,
+     84.5979
+    ],
+    [
+     0.5,
+     85.3927
+    ],
+    [
+     0.75,
+     85.3967
+    ],
+    [
+     1.0,
+     85.7599
+    ],
+    [
+     1.5,
+     89.2094
+    ],
+    [
+     2.0,
+     90.5215
+    ],
+    [
+     2.5,
+     91.5113
+    ],
+    [
+     3.0,
+     92.1676
+    ],
+    [
+     3.5,
+     92.396
+    ],
+    [
+     4.0,
+     92.5548
+    ],
+    [
+     4.5,
+     92.6051
+    ],
+    [
+     5.0,
+     92.5838
+    ],
+    [
+     5.5,
+     92.4939
+    ]
+   ],
+   "cond": "VIN 48 V, VOUT 5 V, L 8.2 uH (Vishay IHLP5050FDER, Table 3), fsw 300 kHz (page header), Vishay 6-layer 2 oz evaluation board (p. 13)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 Fig. 17, blue series (VIN = 48 V, L = 8.2 uH)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes mapped through tick labels snapped to grid lines; about +/-0.3 efficiency points, x +/-0.03 A"
+  },
+  "efficiency_vin24_vout12": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     93.4406
+    ],
+    [
+     0.1,
+     94.2772
+    ],
+    [
+     0.2,
+     94.7307
+    ],
+    [
+     0.3,
+     95.0076
+    ],
+    [
+     0.5,
+     95.3662
+    ],
+    [
+     0.75,
+     95.5698
+    ],
+    [
+     1.0,
+     95.8624
+    ],
+    [
+     1.5,
+     96.9955
+    ],
+    [
+     2.0,
+     96.8805
+    ],
+    [
+     2.5,
+     97.1009
+    ],
+    [
+     3.0,
+     97.1754
+    ],
+    [
+     3.5,
+     97.1041
+    ],
+    [
+     4.0,
+     97.0028
+    ],
+    [
+     4.5,
+     96.8832
+    ],
+    [
+     5.0,
+     96.7021
+    ],
+    [
+     5.5,
+     96.5023
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 12 V, L 10 uH (Vishay IHLP5050FDER, Table 3), fsw 300 kHz (page header), Vishay 6-layer 2 oz evaluation board (p. 13)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 Fig. 18 SiC462 Efficiency vs. Output Current, VOUT = 12 V, green series (VIN = 24 V, L = 10 uH)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes mapped through tick labels snapped to grid lines; about +/-0.3 efficiency points, x +/-0.03 A"
+  },
+  "efficiency_vin36_vout12": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     89.3408
+    ],
+    [
+     0.1,
+     92.3285
+    ],
+    [
+     0.2,
+     92.7808
+    ],
+    [
+     0.3,
+     93.1822
+    ],
+    [
+     0.5,
+     93.6948
+    ],
+    [
+     0.75,
+     93.6123
+    ],
+    [
+     1.0,
+     93.7343
+    ],
+    [
+     1.5,
+     95.4956
+    ],
+    [
+     2.0,
+     95.7884
+    ],
+    [
+     2.5,
+     96.1642
+    ],
+    [
+     3.0,
+     96.3376
+    ],
+    [
+     3.5,
+     96.4253
+    ],
+    [
+     4.0,
+     96.4054
+    ],
+    [
+     4.5,
+     96.3343
+    ],
+    [
+     5.0,
+     96.2018
+    ],
+    [
+     5.5,
+     96.0019
+    ]
+   ],
+   "cond": "VIN 36 V, VOUT 12 V, L 15 uH (Vishay IHLP5050FDER, Table 3), fsw 300 kHz (page header), Vishay 6-layer 2 oz evaluation board (p. 13)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 Fig. 18, orange series (VIN = 36 V, L = 15 uH)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes mapped through tick labels snapped to grid lines; about +/-0.3 efficiency points, x +/-0.03 A"
+  },
+  "efficiency_vin48_vout12": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.05,
+     88.2748
+    ],
+    [
+     0.1,
+     90.2451
+    ],
+    [
+     0.2,
+     90.8583
+    ],
+    [
+     0.3,
+     91.1541
+    ],
+    [
+     0.5,
+     91.7711
+    ],
+    [
+     0.75,
+     91.5228
+    ],
+    [
+     1.0,
+     91.5498
+    ],
+    [
+     1.5,
+     93.7604
+    ],
+    [
+     2.0,
+     94.3674
+    ],
+    [
+     2.5,
+     95.0257
+    ],
+    [
+     3.0,
+     95.4291
+    ],
+    [
+     3.5,
+     95.5692
+    ],
+    [
+     4.0,
+     95.6816
+    ],
+    [
+     4.5,
+     95.7008
+    ],
+    [
+     5.0,
+     95.6729
+    ],
+    [
+     5.5,
+     95.6135
+    ]
+   ],
+   "cond": "VIN 48 V, VOUT 12 V, L 15 uH (Vishay IHLP5050FDER, Table 3), fsw 300 kHz (page header), Vishay 6-layer 2 oz evaluation board (p. 13)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 Fig. 18, blue series (VIN = 48 V, L = 15 uH)",
+   "uncertainty": "vertices of the plotted series in the vector figure (pdftocairo SVG), linear axes mapped through tick labels snapped to grid lines; about +/-0.3 efficiency points, x +/-0.03 A"
+  },
+  "case_temperature_vs_load_vin48_vout5": {
+   "x": "load_current_A",
+   "y": "case_temperature_C",
+   "points": [
+    [
+     0.75,
+     36.3643
+    ],
+    [
+     1.0,
+     39.4992
+    ],
+    [
+     1.5,
+     40.6997
+    ],
+    [
+     2.0,
+     41.6995
+    ],
+    [
+     2.5,
+     43.1016
+    ],
+    [
+     3.0,
+     44.5009
+    ],
+    [
+     3.5,
+     45.9009
+    ],
+    [
+     4.0,
+     47.8018
+    ],
+    [
+     4.5,
+     50.0044
+    ],
+    [
+     5.0,
+     52.6036
+    ],
+    [
+     5.5,
+     55.6075
+    ]
+   ],
+   "cond": "VIN 48 V, VOUT 5 V, fsw 300 kHz (page header); ambient and inductor not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 15 Fig. 19 SiC462 Load Current vs. Case Temperature",
+   "uncertainty": "vector figure vertices (pdftocairo SVG), linear axes from tick labels snapped to grid lines; about +/-0.7 C, x +/-0.03 A"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -39.95,
+     0.7202
+    ],
+    [
+     -20.0,
+     0.7885
+    ],
+    [
+     0.0,
+     0.8654
+    ],
+    [
+     20.0,
+     0.9731
+    ],
+    [
+     40.0,
+     1.0894
+    ],
+    [
+     60.0,
+     1.2151
+    ],
+    [
+     80.0,
+     1.3503
+    ],
+    [
+     100.0,
+     1.4952
+    ],
+    [
+     120.0,
+     1.6468
+    ],
+    [
+     125.0,
+     1.6847
+    ]
+   ],
+   "cond": "normalized on-state resistance; which MOSFET (high or low side) and the normalization point are not stated",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 18 Fig. 37 RDS(ON) vs. Temperature",
+   "uncertainty": "vector figure vertices (pdftocairo SVG), linear axes from tick labels snapped to grid lines; about +/-0.02 (normalized), x +/-0.5 C; first point is the curve start at -40 C"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -39.95,
+     798.4046
+    ],
+    [
+     -20.0,
+     799.1279
+    ],
+    [
+     0.0,
+     799.7185
+    ],
+    [
+     20.0,
+     799.9769
+    ],
+    [
+     40.0,
+     800.0247
+    ],
+    [
+     60.0,
+     800.006
+    ],
+    [
+     80.0,
+     799.9287
+    ],
+    [
+     100.0,
+     799.7033
+    ],
+    [
+     120.0,
+     799.3015
+    ],
+    [
+     125.0,
+     799.2024
+    ]
+   ],
+   "cond": "VFB",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 18 Fig. 40 Voltage Reference vs. Temperature",
+   "uncertainty": "vector figure vertices (pdftocairo SVG), linear axes from tick labels snapped to grid lines; about +/-0.15 mV, x +/-0.5 C; first point is the curve start at -40 C"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = V_OUT/(1.9e-10*R_fSW); R_fSW = V_OUT/(1.9e-10*f_SW) (p. 6 prints 190e-12); actual fsw falls below this at very low load and low duty, so use a lower R_fSW",
+   "src": "ds",
+   "loc": "p. 11 Switching Frequency Selection; p. 6 Control Scheme",
+   "check": "VOUT 5 V, 500 kHz: R_fSW = 52.63 kohm (computed; Fig. 10, 500 kHz / 5 V, lists 52.3 kohm parts)"
+  },
+  "output_setting": {
+   "expr": "R_FB_H = R_FB_L*(V_OUT - V_FB)/V_FB, V_FB 0.8 V, R_FB_L <= 10 kohm (prevents no-load drift)",
+   "src": "ds",
+   "loc": "p. 11 Output Voltage Adjustment",
+   "check": "VOUT 5 V, R_FB_L 10 kohm: R_FB_H = 52.50 kohm; 52.3 kohm gives 4.984 V (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/5 uA",
+   "src": "ds",
+   "loc": "p. 9 Soft-Start",
+   "check": "C_SS 33 nF (Fig. 10): t_SS = 5.28 ms (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_LIM_kohm = K_LIM/(I_OUT_MAX - (V_IN - V_OUT)*V_OUT/(2*f_sw*V_IN*L)); K_LIM 480 for SiC462 (Table 2); I_OUT_MAX is the desired DC current limit",
+   "src": "ds",
+   "loc": "p. 12 current limit equation, Table 2",
+   "check": "48 V to 5 V, 500 kHz, L 4.7 uH, I_OUT_MAX 7 A: half ripple 0.953 A, R_LIM = 79.4 kohm; EC point: 480/60 kohm = 8 A typ valley (computed)"
+  },
+  "inductor_selection": {
+   "expr": "t_ON = V_OUT/(V_IN*f_sw); L = (V_IN - V_OUT)*t_ON/(I_OUT_MAX*K), K = ripple fraction (25-50 % typical)",
+   "src": "ds",
+   "loc": "p. 11 Inductor Selection",
+   "check": "48 V to 5 V, 500 kHz, 6 A, K 0.3: t_ON = 208.3 ns, L = 4.98 uH (computed)"
+  },
+  "ripple_injection": {
+   "expr": "R_x = V_IN_MAX*V_OUT*(1 - D)/P_RX_MAX; C_X_MIN = P_RX_MAX/(V_IN_MAX*f_sw*V_RAMP_MAX), V_RAMP_MAX 900 mV; if V_RAMP_MIN > 200 mV use C_X_MIN else C_X_MIN*V_RAMP_MIN/200 mV; C_y = 1/(820*f_sw)",
+   "src": "ds",
+   "loc": "p. 7 Choosing the Ripple Injection Component Values",
+   "check": "V_IN_MAX 60 V, 5 V, 500 kHz, P_RX_MAX 25 mW (0603): R_x = 11.0 kohm, C_X_MIN = 0.926 nF, C_y = 2.44 nF (computed)"
+  },
+  "compensation": {
+   "expr": "R_COMP = 1/(G_H*gm*r_FB), gm 300 uS, r_FB = R_FB_L/(R_FB_L + R_FB_H), G_H = control-to-output gain at crossover; C_COMP = 5*sqrt(L*C)/R_COMP (zero at 1/5 of the LC pole); EA G(s) = gm*Ro*(1 + s*R_COMP*C_COMP)*r_FB/(1 + s*(R_COMP*C_COMP + Ro*C_COMP)), Ro 40 Mohm",
+   "src": "ds",
+   "loc": "p. 8 compensation steps 3-4 and EA transfer function",
+   "check": "r_FB = 10/(10+52.3) = 0.1605, assumed G_H 10 (20 dB): R_COMP = 2.077 kohm; L 4.7 uH, C 128 uF (example values): C_COMP = 59.1 nF (computed, G_H assumed for the example)"
+  }
+ },
+ "models": [
+  {
+   "kind": "simulation-tool",
+   "url": "https://www.vishay.com/doc?65124",
+   "note": "The data sheet points to the Vishay PowerCAD online design tool (p. 1 features, p. 11); not used."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "models.spice",
+   "reason": "The data sheet names no SPICE model; vishay.com was not searched for one."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The p. 28 recommended land pattern (doc 74550) has 27 pins and 3 exposed pads given as chained dimensions; not resolved into pad coordinates."
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "The SiC46x data sheet gives no RDS(on) values for the integrated MOSFETs; only the normalized Fig. 37."
+  },
+  {
+   "key": "clock_kHz.typ",
+   "reason": "Frequency is set by RfSW and VOUT; the EC gives only the 20-2000 kHz range and +/-10 % on-time accuracy."
+  },
+  {
+   "key": "theta_ja_K_W.cond",
+   "reason": "The board for the 12 C/W junction-to-ambient figure is not stated."
+  }
+ ],
+ "notes": [
+  "Current limit is a valley limit on the low-side MOSFET current, 6.4/8/9.6 A at RILIM 60 kohm (TJ -10 to 125 C). The peak inductor current is the valley limit plus the full ripple.",
+  "Voltage-mode constant on-time: the on-time tracks VIN when VIN and VCIN are tied, so fsw stays nearly constant over VIN; ESR*COUT > tON/2 is needed without the VSNS ripple-injection network (Rx, Cx, Cy).",
+  "Efficiency curves (Figs. 17-18) are at fsw 300 kHz on a 6-layer 2 oz copper evaluation board; the light-load log-scale Figs. 20-21 were not digitized.",
+  "EN pull-down: EC REN 5/7/9 Mohm; the p. 9 text says 5 Mohm.",
+  "Below 5 V input, VCIN needs a separate >= 5 V supply (Recommended Operating Conditions note 1).",
+  "AGND pins 23 and 28 tie with a short wide trace, and pin 28 to PGND pad 30 directly under the package (p. 2 pin table)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C335617",
+   "library": "extended",
+   "count": 19739,
+   "url": "https://jlcpcb.com/partdetail/C335617",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

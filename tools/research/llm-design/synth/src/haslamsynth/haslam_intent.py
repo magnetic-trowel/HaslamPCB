@@ -83,6 +83,7 @@ class HaslamIntent:
     def __init__(self, design):
         self.d = design
         self.nets, self.parts, self.cells, self.cables, self.terms = {}, {}, {}, [], []
+        self.cell_channels = {}  # keep controller refs intact until serializing board cell IDs
         self.knobs = {}
         self._part_whys = {}            # ref -> [(fact keys, why)]: one reason per value
 
@@ -426,7 +427,8 @@ class HaslamIntent:
                 if f.get(k):
                     row[k] = self._net(f[k], problems, f"haslam.cell {cid}.{k}")
             row["why"] = f["why"]
-            cells[cid] = row
+            channel = self.cell_channels.get(cid)
+            cells[f"{cid}:{channel}" if channel else cid] = row
         lo, hi = d.ambient_c            # haslam reads it as facts.requirements.thermal.T_amb_C (haslam.excite.heat)
         env = {}
         if self.cables:

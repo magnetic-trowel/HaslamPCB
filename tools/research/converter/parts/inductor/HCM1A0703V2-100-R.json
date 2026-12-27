@@ -1,0 +1,619 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HCM1A0703V2-100-R",
+ "manufacturer": "Eaton (Electronics Division, Coiltronics)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % AEC-Q200 alloy-powder molded power inductor (Eaton HCM1A0703V2), 7.0 × 6.6 × 3.0 mm; DCR 65 typ / 75 max mOhm; Isat 4.4 A (about 20 % roll-off); Irms 3.3 A (about 30 K rise); SRF 12 MHz typ; core-loss charts with a K-factor (177).",
+ "family": "HCM1A0703V2 automotive high-current power inductors",
+ "variants": [
+  "HCM1A0703V2-100-R (RoHS)"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/100c1930cd3a4e2cc38e0f7c7298b870.pdf?productCode=C2618827",
+   "revision": "Technical Data 10911, Effective April 2019 (Publication No. 10911 BU-MC19047, April 2019), 14 pages; LCSC mirror linked from the JLC listing (eaton.com refused the download with 403)",
+   "retrieved": "2026-12-19",
+   "sha256": "d0500b304626d5a35ca0945f9ba4accde3bcc56e09bf1df89490b375a8b434ce"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts search \"HCM1A\", 2026-12-18 (C2618827 row)",
+   "retrieved": "2026-12-18",
+   "sha256": "06a79a7675dd6aec0cad6e6e0dd5a452e74682d3bfb8ef82804ae40723b1400f"
+  }
+ ],
+ "package": {
+  "name": "HCM1A0703V2 (7.0 × 6.6 × 3.0 mm max)",
+  "body_mm": [
+   7.0,
+   6.6,
+   3.0
+  ],
+  "pins": {
+   "1": "terminal (winding start dot in the schematic)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    2.9,
+    0,
+    2.3,
+    3.4
+   ],
+   [
+    2,
+    -2.9,
+    0,
+    2.3,
+    3.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 2 \"Dimensions (mm)\": body 7.0 ±0.3 × 6.6 ±0.2, height 3.0 max, terminals 2.9 ±0.2 wide × 1.35 ±0.2 long, 4.3 typ between terminals, pin 1 on the right of the top view; \"Recommended pad layout\": 8.10 outside span, 3.50 between pads, pads 2.30 × 3.40; centres ±2.90 mm (computed)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10,
+   "cond": "OCL, 100 kHz, 0.25 Vrms, 0 A, 25 °C; tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R \"OCL (µH) ± 20%\"; note 1"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "OCL test conditions",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "0.25 Vrms, 0 A, 25 °C",
+   "src": "ds",
+   "loc": "p. 2 note 1"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.25,
+   "cond": "Vrms, 100 kHz",
+   "src": "ds",
+   "loc": "p. 2 note 1"
+  },
+  "inductance_full_load_min_uH": {
+   "min": 6.4,
+   "cond": "FLL at Isat (4.4 A), 100 kHz, 0.25 Vrms, 25 °C",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R \"FLL (µH) minimum\"; note 2"
+  },
+  "dcr_mohm": {
+   "typ": 65,
+   "max": 75,
+   "cond": "20 °C, measured between points a and b of the drawing",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R \"DCR (mΩ) typical @ +20 °C\", \"maximum @ +20 °C\""
+  },
+  "isat_A": {
+   "typ": 4.4,
+   "cond": "peak current for about 20 % roll-off at 25 °C (approximate, not a min/max)",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R \"Isat (A)\"; note 4"
+  },
+  "isat_20pct_A": {
+   "typ": 4.4,
+   "cond": "about 20 % roll-off, 25 °C",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R"
+  },
+  "irms_A": {
+   "typ": 3.3,
+   "cond": "DC current for about 30 °C rise without core loss; derate for AC current",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R \"Irms (A)\"; note 3"
+  },
+  "irms_30K_rise_A": {
+   "typ": 3.3,
+   "cond": "about 30 °C rise, DC, no core loss",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R"
+  },
+  "srf_MHz": {
+   "typ": 12,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R \"SRF (MHz) typical\""
+  },
+  "temperature_max_C": {
+   "max": 155,
+   "cond": "ambient plus self-temperature rise; the part should not exceed 155 °C in the worst case",
+   "src": "ds",
+   "loc": "p. 1 \"Environmental data\"; p. 2 note 3"
+  },
+  "operating_temperature_C": {
+   "min": -55,
+   "max": 155,
+   "cond": "ambient plus self-temperature rise",
+   "src": "ds",
+   "loc": "p. 1 \"Environmental data\""
+  },
+  "storage_temperature_C": {
+   "min": -55,
+   "max": 155,
+   "cond": "component",
+   "src": "ds",
+   "loc": "p. 1 \"Environmental data\""
+  },
+  "switching_frequency_max_kHz": {
+   "max": 1000,
+   "cond": "DC-DC converter use, as stated in the features",
+   "src": "ds",
+   "loc": "p. 1 \"Product features\""
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 10.66,
+   "cond": "typical curve at 0 A",
+   "src": "ds",
+   "loc": "p. 13 chart HCM1A0703V2-100-R",
+   "method": "digitized",
+   "uncertainty": "±0.03 A and ±0.03 µH / ±0.3 K: vector chart (pdftocairo SVG); x axis from the frame (0 and 8 A) checked against the 1 A gridlines (within 0.05 A), y from 7 major gridlines (0-12 µH left, 0-100 °C right; residual 0.003 µH)",
+   "note": "6.6 % above the 10 µH nominal."
+  },
+  "isat_20pct_figure_A": {
+   "typ": 4.2,
+   "cond": "typical curve: current where L = 0.8 × 10.66 µH",
+   "src": "ds",
+   "loc": "p. 13 chart HCM1A0703V2-100-R, linear interpolation",
+   "method": "digitized",
+   "uncertainty": "±0.03 A and ±0.03 µH / ±0.3 K: vector chart (pdftocairo SVG); x axis from the frame (0 and 8 A) checked against the 1 A gridlines (within 0.05 A), y from 7 major gridlines (0-12 µH left, 0-100 °C right; residual 0.003 µH)"
+  },
+  "isat_30pct_figure_A": {
+   "typ": 5.88,
+   "cond": "typical curve: current where L = 0.7 × 10.66 µH",
+   "src": "ds",
+   "loc": "p. 13 chart HCM1A0703V2-100-R, linear interpolation",
+   "method": "digitized",
+   "uncertainty": "±0.03 A and ±0.03 µH / ±0.3 K: vector chart (pdftocairo SVG); x axis from the frame (0 and 8 A) checked against the 1 A gridlines (within 0.05 A), y from 7 major gridlines (0-12 µH left, 0-100 °C right; residual 0.003 µH)"
+  },
+  "irms_40K_figure_A": {
+   "typ": 3.68,
+   "cond": "typical curve, DC",
+   "src": "ds",
+   "loc": "p. 13 chart HCM1A0703V2-100-R, temperature-rise trace where ΔT = 40 K",
+   "method": "digitized",
+   "uncertainty": "±0.03 A and ±0.03 µH / ±0.3 K: vector chart (pdftocairo SVG); x axis from the frame (0 and 8 A) checked against the 1 A gridlines (within 0.05 A), y from 7 major gridlines (0-12 µH left, 0-100 °C right; residual 0.003 µH)"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     10.655
+    ],
+    [
+     0.5,
+     10.628
+    ],
+    [
+     1.0,
+     10.551
+    ],
+    [
+     1.5,
+     10.338
+    ],
+    [
+     2.0,
+     10.055
+    ],
+    [
+     2.5,
+     9.733
+    ],
+    [
+     3.0,
+     9.383
+    ],
+    [
+     3.5,
+     9.026
+    ],
+    [
+     4.0,
+     8.667
+    ],
+    [
+     4.5,
+     8.318
+    ],
+    [
+     5.0,
+     7.983
+    ],
+    [
+     5.5,
+     7.678
+    ],
+    [
+     6.0,
+     7.388
+    ],
+    [
+     6.5,
+     7.101
+    ],
+    [
+     7.0,
+     6.827
+    ],
+    [
+     7.5,
+     6.57
+    ],
+    [
+     8.0,
+     6.329
+    ]
+   ],
+   "cond": "typical, DC bias, 25 °C (Isat note)",
+   "src": "ds",
+   "loc": "p. 13 \"Inductance and temperature rise vs. current\", chart HCM1A0703V2-100-R, \"Inductance\" trace (OCL (uH) 0-12 vs Idc (A) 0-8)",
+   "method": "digitized",
+   "uncertainty": "±0.03 A and ±0.03 µH / ±0.3 K: vector chart (pdftocairo SVG); x axis from the frame (0 and 8 A) checked against the 1 A gridlines (within 0.05 A), y from 7 major gridlines (0-12 µH left, 0-100 °C right; residual 0.003 µH)",
+   "note": "Read at round currents from the vector trace (65 vertices). 10 % below its 0 A value (10.66 µH) at 2.71 A, 20 % at 4.20 A, 30 % at 5.88 A; 8.39 µH at the table Isat 4.4 A (21 % below the curve's 0 A value, 16 % below the 10 µH nominal) and 6.33 µH at 8 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     1.07
+    ],
+    [
+     1.0,
+     3.11
+    ],
+    [
+     1.5,
+     6.38
+    ],
+    [
+     2.0,
+     11.1
+    ],
+    [
+     2.5,
+     17.41
+    ],
+    [
+     3.0,
+     25.59
+    ],
+    [
+     3.5,
+     35.78
+    ],
+    [
+     4.0,
+     48.25
+    ],
+    [
+     4.5,
+     63.13
+    ],
+    [
+     5.0,
+     80.64
+    ],
+    [
+     5.46,
+     100.0
+    ]
+   ],
+   "cond": "DC current, typical; ambient and test board not stated",
+   "src": "ds",
+   "loc": "p. 13 chart HCM1A0703V2-100-R, \"Temperature rise\" trace (right axis 0-100 °C)",
+   "method": "digitized",
+   "uncertainty": "±0.03 A and ±0.03 µH / ±0.3 K: vector chart (pdftocairo SVG); x axis from the frame (0 and 8 A) checked against the 1 A gridlines (within 0.05 A), y from 7 major gridlines (0-12 µH left, 0-100 °C right; residual 0.003 µH)",
+   "note": "30 K at 3.23 A (table Irms 3.3 A for about 30 °C rise), 40 K at 3.68 A; 31.4 K at 3.3 A. The trace leaves the chart at 100 K, 5.46 A."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     4.4,
+     0.2
+    ]
+   ],
+   "cond": "Isat definition: about 20 % roll-off, 25 °C, peak current",
+   "src": "ds",
+   "loc": "p. 2 \"Product specifications\" row HCM1A0703V2-100-R; note 4",
+   "method": "table"
+  },
+  "core_loss_vs_Bpp_50kHz": {
+   "x": "ripple_current_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.0565,
+     0.0105
+    ],
+    [
+     0.113,
+     0.0602
+    ],
+    [
+     0.1695,
+     0.167
+    ],
+    [
+     0.2825,
+     0.606
+    ],
+    [
+     0.3955,
+     1.42
+    ],
+    [
+     0.565,
+     3.48
+    ],
+    [
+     0.8475,
+     9.68
+    ],
+    [
+     0.904,
+     11.4
+    ]
+   ],
+   "cond": "50 kHz, triangular ripple; x = Bp-p / (K × L) with K-factor 177 and L 10 µH, so 0.0565-0.904 A pp is the charted 100-1600 G",
+   "src": "ds",
+   "loc": "p. 6 \"Core loss vs Bp-p\", chart HCM1A0703V2-100-R, 50 kHz line",
+   "method": "digitized",
+   "uncertainty": "±0.01 decade in B and loss: vector chart; x axis log10 fitted to the 100-1000 G gridlines and the 2000 G frame (residual 0.0003 decade), y to six decade gridlines 0.01-1000 mW (residual 0.0014 decade); lines run 100-1600 G",
+   "note": "Chart x axis is Bp-p in gauss (100-2000); points read at 100, 200, 300, 500, 700, 1000, 1500, 1600 G and converted to ripple current (the schema has no flux-density unit). Straight on log-log axes; own slope 2.52 (log-log fit residual within 0.02 decade)."
+  },
+  "core_loss_vs_Bpp_100kHz": {
+   "x": "ripple_current_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.0565,
+     0.0154
+    ],
+    [
+     0.113,
+     0.1
+    ],
+    [
+     0.1695,
+     0.299
+    ],
+    [
+     0.2825,
+     1.19
+    ],
+    [
+     0.3955,
+     2.94
+    ],
+    [
+     0.565,
+     7.7
+    ],
+    [
+     0.8475,
+     23.0
+    ],
+    [
+     0.904,
+     27.4
+    ]
+   ],
+   "cond": "100 kHz, triangular ripple; x = Bp-p / (K × L) with K-factor 177 and L 10 µH, so 0.0565-0.904 A pp is the charted 100-1600 G",
+   "src": "ds",
+   "loc": "p. 6 \"Core loss vs Bp-p\", chart HCM1A0703V2-100-R, 100 kHz line",
+   "method": "digitized",
+   "uncertainty": "±0.01 decade in B and loss: vector chart; x axis log10 fitted to the 100-1000 G gridlines and the 2000 G frame (residual 0.0003 decade), y to six decade gridlines 0.01-1000 mW (residual 0.0014 decade); lines run 100-1600 G",
+   "note": "Chart x axis is Bp-p in gauss (100-2000); points read at 100, 200, 300, 500, 700, 1000, 1500, 1600 G and converted to ripple current (the schema has no flux-density unit). Straight on log-log axes; own slope 2.70 (log-log fit residual within 0.02 decade)."
+  },
+  "core_loss_vs_Bpp_300kHz": {
+   "x": "ripple_current_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.0565,
+     0.0781
+    ],
+    [
+     0.113,
+     0.43
+    ],
+    [
+     0.1695,
+     1.19
+    ],
+    [
+     0.2825,
+     4.2
+    ],
+    [
+     0.3955,
+     9.7
+    ],
+    [
+     0.565,
+     24.0
+    ],
+    [
+     0.8475,
+     65.1
+    ],
+    [
+     0.904,
+     76.2
+    ]
+   ],
+   "cond": "300 kHz, triangular ripple; x = Bp-p / (K × L) with K-factor 177 and L 10 µH, so 0.0565-0.904 A pp is the charted 100-1600 G",
+   "src": "ds",
+   "loc": "p. 6 \"Core loss vs Bp-p\", chart HCM1A0703V2-100-R, 300 kHz line",
+   "method": "digitized",
+   "uncertainty": "±0.01 decade in B and loss: vector chart; x axis log10 fitted to the 100-1000 G gridlines and the 2000 G frame (residual 0.0003 decade), y to six decade gridlines 0.01-1000 mW (residual 0.0014 decade); lines run 100-1600 G",
+   "note": "Chart x axis is Bp-p in gauss (100-2000); points read at 100, 200, 300, 500, 700, 1000, 1500, 1600 G and converted to ripple current (the schema has no flux-density unit). Straight on log-log axes; own slope 2.49 (log-log fit residual within 0.02 decade)."
+  },
+  "core_loss_vs_Bpp_500kHz": {
+   "x": "ripple_current_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.0565,
+     0.157
+    ],
+    [
+     0.113,
+     0.856
+    ],
+    [
+     0.1695,
+     2.28
+    ],
+    [
+     0.2825,
+     7.98
+    ],
+    [
+     0.3955,
+     18.6
+    ],
+    [
+     0.565,
+     45.9
+    ],
+    [
+     0.8475,
+     120.0
+    ],
+    [
+     0.904,
+     140.0
+    ]
+   ],
+   "cond": "500 kHz, triangular ripple; x = Bp-p / (K × L) with K-factor 177 and L 10 µH, so 0.0565-0.904 A pp is the charted 100-1600 G",
+   "src": "ds",
+   "loc": "p. 6 \"Core loss vs Bp-p\", chart HCM1A0703V2-100-R, 500 kHz line",
+   "method": "digitized",
+   "uncertainty": "±0.01 decade in B and loss: vector chart; x axis log10 fitted to the 100-1000 G gridlines and the 2000 G frame (residual 0.0003 decade), y to six decade gridlines 0.01-1000 mW (residual 0.0014 decade); lines run 100-1600 G",
+   "note": "Chart x axis is Bp-p in gauss (100-2000); points read at 100, 200, 300, 500, 700, 1000, 1500, 1600 G and converted to ripple current (the schema has no flux-density unit). Straight on log-log axes; own slope 2.46 (log-log fit residual within 0.02 decade)."
+  },
+  "core_loss_vs_Bpp_700kHz": {
+   "x": "ripple_current_pp_A",
+   "y": "core_loss_mW",
+   "points": [
+    [
+     0.0565,
+     0.233
+    ],
+    [
+     0.113,
+     1.23
+    ],
+    [
+     0.1695,
+     3.28
+    ],
+    [
+     0.2825,
+     11.5
+    ],
+    [
+     0.3955,
+     26.9
+    ],
+    [
+     0.565,
+     68.4
+    ],
+    [
+     0.8475,
+     177.0
+    ],
+    [
+     0.904,
+     205.0
+    ]
+   ],
+   "cond": "700 kHz, triangular ripple; x = Bp-p / (K × L) with K-factor 177 and L 10 µH, so 0.0565-0.904 A pp is the charted 100-1600 G",
+   "src": "ds",
+   "loc": "p. 6 \"Core loss vs Bp-p\", chart HCM1A0703V2-100-R, 700 kHz line",
+   "method": "digitized",
+   "uncertainty": "±0.01 decade in B and loss: vector chart; x axis log10 fitted to the 100-1000 G gridlines and the 2000 G frame (residual 0.0003 decade), y to six decade gridlines 0.01-1000 mW (residual 0.0014 decade); lines run 100-1600 G",
+   "note": "Chart x axis is Bp-p in gauss (100-2000); points read at 100, 200, 300, 500, 700, 1000, 1500, 1600 G and converted to ripple current (the schema has no flux-density unit). Straight on log-log axes; own slope 2.47 (log-log fit residual within 0.02 decade)."
+  }
+ },
+ "loss_model": {
+  "expr": "P_core_mW = k*f_kHz**alpha*Bpp_G**beta; Bpp_G = K*L_uH*dI_A",
+  "coefficients": {
+   "k": 1.057e-09,
+   "alpha": 1.135,
+   "beta": 2.525,
+   "K": 177,
+   "L_uH": 10
+  },
+  "valid": "core loss only, triangular ripple dI_A peak-to-peak at f_kHz 50-700 kHz and Bpp_G 100-1600 G (the charted range); fit residual rms 0.034 decade, worst 0.157 decade (×1.44) on the 100 kHz line at 100 G, within 0.07 decade elsewhere; DC copper loss I²·DCR and AC winding loss are not included (not published)",
+  "method": "fit",
+  "src": "ds",
+  "loc": "p. 6 \"Core loss vs Bp-p\" chart HCM1A0703V2-100-R (50/100/300/500/700 kHz lines, digitized as the core_loss_vs_Bpp_* curves); K-factor 177 from p. 2 \"Product specifications\" row HCM1A0703V2-100-R and note 5",
+  "note": "Least-squares fit of log10 P on log10 f and log10 Bpp over 12 samples per line. Example 12 V to 5 V buck at 500 kHz, dI 0.583 A pp: Bpp 1032 G, P_core 49.9 mW (the 500 kHz line alone gives 49.7 mW). The 100 kHz line is steeper (slope 2.70) than the others (2.46-2.52), so per-line curves are more accurate than this single fit."
+ },
+ "gaps": [
+  {
+   "key": "ac_winding_loss",
+   "reason": "Eaton gives no AC resistance or AC winding-loss data; Irms is DC without core loss."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "One curve at 25 °C only."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published (DCR at 20 °C only)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model linked from this datasheet; the eaton.com host refused downloads (403), so the product page was not checked."
+  }
+ ],
+ "notes": [
+  "Isat (about 20 % roll-off) and Irms (about 30 °C rise) are approximate typical values, not limits; the only guaranteed inductance under load is FLL 6.40 µH minimum at Isat.",
+  "The curve is consistent with the table: 20 % below its 0 A value at 4.20 A against Isat 4.4 A, 30 K at 3.23 A against Irms 3.3 A. Irms is rated at a 30 K rise, not the 40 K used by most other makers here (curve: 40 K at 3.68 A).",
+  "Rows are not monotonic: 8R2 has a lower DCR (53/64 mOhm) than 6R8 (54/65), so check each row.",
+  "The impedance and L vs frequency chart for this value is on p. 9 (not digitized)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2618827",
+   "library": "extended",
+   "count": 333,
+   "url": "https://jlcpcb.com/partdetail/C2618827",
+   "retrieved": "2026-12-18",
+   "note": "JLC \"describe\": 10uH 3.3A 4.4A 75mΩ ±20%, SMD 7x6.6mm; low stock"
+  }
+ ]
+}

@@ -230,7 +230,35 @@ def placer_layout(P, mac, module):
     return clusters._layout(P, off, 0.0)
 
 
-def add_module_layouts(P, macros, folder, log=None, rigid=False):
+def choose_rigid(P, macros, variants):
+    """Install the first menu variant with a legalizer origin in any turn.
+
+    The placement grid rounds slot offsets and may use several independent
+    board rectangles for one member. Ask the macro legalizer itself before
+    annealing. A surviving turn is only a possible fit. Interference with
+    other parts and the full copper hold are evaluated downstream.
+    """
+    from haslam.place import clusters, cpsat
+    result = dict(selected=None, rejected=[])
+    for name, module in variants:
+        trial = list(macros)
+        why = stage_macro(P, trial, module)
+        if not why:
+            item = clusters.macro_item(P, trial[-1])
+            # Never mistake the legalizer's usual search cap for proof of
+            # infeasibility. Retain every non-contained box at each step.
+            turns = [q for q in range(len(item.variants))
+                     if cpsat.allowed_boxes(P, cpsat._rects_of(P, item, q)[1], cap=None)]
+            if turns:
+                macros[:] = trial
+                result.update(selected=name, quarter_turns=turns)
+                return result
+            why = "no permitted rotation fits the placement grid cover"
+        result["rejected"].append(dict(module=name, reason=why))
+    return result
+
+
+def add_module_layouts(P, macros, folder, log=None, rigid=False, *, alternatives=None, selections=None):
     """Prepend layouts from every stage module in `folder` (*.module.json) to the macro whose anchor and members it names
     (opt-in: haslam.place.pipeline calls this when HASLAM_STAGE_MODULES or the stage_module_dir option is set).
     rigid: the module's layout replaces the macro's own (the placer chooses only its position and rotation; the M3
@@ -241,6 +269,17 @@ def add_module_layouts(P, macros, folder, log=None, rigid=False):
     for f in sorted(Path(folder).glob("*.module.json")):
         mod = json.loads(f.read_text())
         if rigid:
+            if alternatives is not None and f.name in alternatives:
+                decision = choose_rigid(P, macros, [(f.name, mod), *alternatives[f.name]])
+                if selections is not None:
+                    selections.append(decision)
+                if log:
+                    for row in decision["rejected"]:
+                        log(f"stage module {row['module']}: {row['reason']} (initial placement only)")
+                    if decision["selected"]:
+                        log(f"stage module {decision['selected']}: a rigid macro of its members")
+                n += decision["selected"] is not None
+                continue
             why = stage_macro(P, macros, mod)
             if log:
                 log(f"stage module {f.name}: " + (why or "a rigid macro of its members"))

@@ -253,6 +253,17 @@ def test_physics_verdict_fails_a_hard_term_that_tested_nothing():
     assert not pl.physics_verdict(None)[0]
 
 
+def _ordinary_seed(run,slug):
+    import hashlib
+    e=run/"eval"
+    e.mkdir(parents=True)
+    (run/f"{slug}.kicad_pcb").write_bytes(b"board")
+    (e/"modules.json").write_text(json.dumps(dict(schema="haslam.modules/1",implementation="M19m+M19n",
+        cells=[],complete=True,output_sha256=hashlib.sha256(b"board").hexdigest())))
+    (e/"drc.json").write_text(json.dumps(dict(track_check="all-track-errors/1",violations=[],unconnected_items=[])))
+    (e/"width.json").write_text(json.dumps(dict(fail=[])))
+
+
 def test_physics_stage_evaluates_every_passing_seed_and_keeps_the_best(tmp_path, monkeypatch):
     """Every seed that passed DRC and width is evaluated; the kept seed is the passing one with the lowest
     limit + cost, not the first; fab and warnings then use it."""
@@ -263,7 +274,7 @@ def test_physics_stage_evaluates_every_passing_seed_and_keeps_the_best(tmp_path,
     lay = c.work / "layout"
     verdicts = {"s1": _status(cost=5.0), "s2": _status(hard=0.1, cost=0.1), "s3": _status(cost=2.0)}
     for name in verdicts:
-        (lay / name / "eval").mkdir(parents=True)
+        _ordinary_seed(lay/name,c.slug)
     c.status["layout"] = dict(ok=True, best=str(lay / "s1"), passing=[str(lay / n) for n in verdicts])
     c.save()
     calls = []
@@ -279,6 +290,10 @@ def test_physics_stage_evaluates_every_passing_seed_and_keeps_the_best(tmp_path,
     st = json.loads(c.status_p.read_text())["physics"]
     assert Path(st["best"]).name == "s3" and st["seeds"]["s2"]["ok"] is False
     assert Path(pl._chosen(c)).name == "s3"
+    verdicts["s3"]["capabilities"] = dict(plan=dict(required=["dc","thermal"]))
+    verdicts["s1"]["capabilities"] = dict(plan=dict(required=["dc"]))
+    assert pl.st_physics(c,a)==1
+    assert "Different physics" in json.loads(c.status_p.read_text())["physics"]["detail"]
     verdicts["s3"] = _status(cost=2.0, terms=[dict(id="heat", tier="hard", matched=0)])
     verdicts["s1"] = _status(hard=1.0)
     assert pl.st_physics(c, a) == 1                     # every seed fails: the least bad is kept, the gate fails
@@ -294,7 +309,7 @@ def test_return_path_gate_fails_a_warning_on_a_net_with_a_stated_edge(tmp_path, 
     c = pl.Ctx(tmp_path / "d" / "obd")
     lay = c.work / "layout"
     for name in ("s1", "s2"):
-        (lay / name / "eval").mkdir(parents=True)
+        _ordinary_seed(lay/name,c.slug)
         (lay / name / f"{c.slug}.haslam_intent.json").write_text(json.dumps(
             {"schema": "haslam.intent/1", "facts": {"nets": {"USB_DP": {"t_r_s": 5e-10}, "VBUS": {"V_V": 5}}}}))
     c.status["layout"] = dict(ok=True, best=str(lay / "s1"), passing=[str(lay / n) for n in ("s1", "s2")])

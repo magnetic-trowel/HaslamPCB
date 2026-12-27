@@ -215,9 +215,23 @@ def coarsen_pitch(window, pitch, n_layers, max_cells):
                    f"scales with the pitch, the same for every layout of this board")
 
 
+def passive_evidence(bd):
+    """Nominal host circuit before any what-if or corner substitution."""
+    rows = {ref: dict(kind="L", L_H=d["L"], DCR_ohm=d["DCR"], DCR_source=d["source"],
+                      nominal_source=d.get("nominal_source"), basis=d["basis"])
+            for ref, d in bd.inductors.items()}
+    for e in bd.circuit.elems:
+        if e.kind == "C" and "C_nominal" in e.par:
+            rows[e.name] = dict(kind="C", nominal_F=e.par["C_nominal"], effective_F=e.par["C"],
+                                ESR_ohm=e.par["ESR"], ESL_H=e.par["ESL"],
+                                nominal_source=e.par.get("nominal_source"), bias_curve=e.par.get("bias_curve"))
+    return rows
+
+
 def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=None, log=print, lumped=True,
              intent=None, n_corners=16, seed=0, dc=True, max_cells=None, cells=True, cell_pitch=None, cell_skin=True,
-             drc=None, scope=None, add_parts=(), remove_parts=(), edits=(), sources=None, project=None):
+             drc=None, scope=None, add_parts=(), remove_parts=(), edits=(), sources=None, project=None, controller_evidence=None,
+             signed=False, transfer_probe=None, stitch_sites=()):
     """Every harm of a laid-out board, across the parameters' intervals.
 
     Each aggressor's pattern is solved in two bands: its switching fundamental (current split by the
@@ -267,15 +281,26 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     # inverting buck-boost cells: recognised for the evaluator unless HASLAM_CELLS_INVERTING=0 (haslam.circuit.roles)
     from haslam.circuit.roles import cells_inverting
     brief = brief or B.build(b, facts=intent or None, inverting=cells_inverting(True))   # the same facts as the physics
+    brief, intent = S.resolved_legs(brief, intent)
     bd = M.build(b, brief)
+    passives = passive_evidence(bd)
     bd.radios = dict((intent or {}).get("radios") or {})        # the operating facts' radios
     added = [apply_edit(bd, b, e) for e in [f"add:{a}" for a in add_parts] + [f"remove:{r}" for r in remove_parts]
              + list(edits)]
     srcs = S.add_all(bd, brief, intent=intent)
     obs = O.observers(bd, brief, srcs)
+    bd.controller_evidence = controller_evidence or {}
     P, ledger = ledger_for(bd, brief, srcs, intent)
     O.rate_overshoot(obs, P)
     obs = O.rate_victims(obs, P, ledger, bd, brief, srcs, intent)
+    if stitch_sites and transfer_probe is None:
+        raise ValueError("stitch gradients require a transfer probe")
+    if transfer_probe is not None:
+        if not sources or scope or not lumped or signed:
+            raise ValueError("transfer probe requires targeted lumped sources without other scope or signed mode")
+        if sum(o.kind == "victim" and o.name == transfer_probe for o in obs) != 1:
+            raise ValueError("unknown or ambiguous victim " + transfer_probe)
+        cells = False
     if sources is not None:
         unknown = set(sources) - {s.name for s in srcs}
         if unknown:
@@ -284,6 +309,9 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         obs = [o for o in obs if o.kind != "overshoot" or o.meta.get("source") in set(sources)]
         dc = False
     dcp = DC.plan(b, brief, bd, P, srcs, intent) if dc else None
+    from haslam.physics.coverage import host_plan, finish
+    plan = host_plan(b, brief, intent or {}, srcs, obs, dcp, n_points(n_corners),
+                     diagnostic=bool(scope or sources is not None or not dc or not cells or not cell_skin))
     for p in (dcp.params if dcp else []):
         ledger.add(p)
     key = "Ja" if lumped else "J"
@@ -379,10 +407,17 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         # a switching cell's loop is open only when more than CELL_LEAK of its current has no way out: a driver's or
         # sensor's unrouted island taking a few per mille (kestrel's half bridges: 0.1-0.4 % into the gate driver's
         # supply island at 20 kHz) changes its loop values by under 2 % and is no open hot loop
-        band_res = ES.potentials_many(bm.m, injs, f, net=net, op=op, light=True,
+        probe_system = ES.System(op, f) if transfer_probe is not None and keys else None
+        band_res = ES.potentials_many(bm.m, injs, f, net=net, op=op, light=True, system=probe_system,
                                       x0=[_band_start(last.get(k[0]), inj, f, net.n_br) for k, inj in zip(keys, injs)],
                                       leak=[CELL_LEAK if k[0] in cell_names else 1e-3 for k in keys]) \
             if keys else []
+        if (signed or transfer_probe is not None) and band_res:
+            from .decompose import work
+            probes = obs if signed else [o for o in obs if o.name == transfer_probe]
+            work(bm.m,net,op,f,band_res,probes,opats,detail=transfer_probe is not None,
+                 system=probe_system,sites=stitch_sites)
+        del probe_system
         for k, inj, res in zip(keys, injs, band_res):
             v, info = res
             if not info.get("converged", True):
@@ -500,6 +535,14 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 # the layout's share: the copper solve minus the same parts with ideal copper
                 z[band] = O.bilinear(Jk, v) - (O.bilinear(Jk, vid[(s.name, band)]) if lumped else 0.0)
                 tr[band] = transfer(jfull.get((o.name, f)), v, vid[(s.name, band)], f, z[band])
+                if (signed or o.name == transfer_probe) and o.kind=="victim":
+                    from .decompose import report
+                    ideal=O.bilinear(Jk,vid[s.name,band]) if lumped else 0j
+                    tr[band]["work_ohm"]=report(solved[s.name,band][1]["signed"][o.name],ideal,z[band])
+                    if transfer_probe is not None:
+                        tr[band]["net_work_ohm"] = solved[s.name,band][1]["net_work"][o.name]
+                        if stitch_sites:
+                            tr[band]["stitch_gradients"] = solved[s.name,band][1]["stitches"][o.name]
             w_e = 2 * math.pi * res["edge"][0]
             # Lz: the layout's share at the edge band (the open check below); Le: a cell's own loop at its copper's
             # stored energy with the capacitors at their edge model (lcu, _edge_loops); other pairs (a mutual) at the
@@ -586,7 +629,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         harms.append(dict(observer=o.name, source=s.name, kind=o.kind, u=us[0], u_lo=min(us), u_hi=max(us),
                           L_nH=round(pr["Le"] * 1e9, 4), Zf_mohm=round(abs(pr["Zf"]) * 1e3, 3),
                           basis=o.basis, src_class=o.src_class, **(parts_ or {})))
-        if o.kind == "overshoot":
+        if o.kind == "overshoot" and transfer_probe is None:
             # the hot loop's efficiency cost: its copper inductance's energy, dumped into the switch at
             # every turn-off (1/2 L I^2 per cycle), at each corner's operating current and frequency. L_loop is the
             # copper's stored energy (never negative); a zero (no copper solved) costs nothing, but the cell keeps
@@ -620,8 +663,13 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             ob["scope"]["kind"] = "loop_ac_loss"
             ob["scope"]["R_loop_ohm"] = R
             observations.append(QT.check(ob))
-    observations += _ripple_observations(bd, brief, bm, net, op, srcs, obs, bands, cps, ncp, uncomputed, notes, key, nsub,
-                                         log)
+    if transfer_probe is None:
+        observations += _ripple_observations(bd, brief, bm, net, op, srcs, obs, bands, cps, ncp, uncomputed, notes, key, nsub,
+                                             log)
+    else:
+        from .decompose import check_probe
+        check_probe(observations, sources, transfer_probe)
+        notes.append("diagnostic transfer probe " + transfer_probe + ": no ripple, loop losses, DC, heat or cell windows")
     for name, where in open_cells.items():
         s = next(x for x in srcs if x.name == name)
         o = next((x for x in obs if x.kind == "overshoot" and x.meta.get("source") == name), None)
@@ -662,6 +710,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             ob["scope"]["C_sw_F"] = C
             observations.append(QT.check(ob))
     part_power = {}
+    cell_heat = []
     tcr = {}                 # hazards: the list above (overshoot); TCR and mesh hazards append to it
     if dcp:
         # the DC band and the heat band solve the same network at f = 0: one factorization for both, handed to the
@@ -676,7 +725,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             from . import heat as HT
             harms += HT.evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, [0.0] * ncp, notes,
                                  intent, log=log, ledger=ledger, obs_out=observations,   # not in the legacy total
-                                 power_out=part_power, system=sys_dc, tcr_out=tcr)
+                                 power_out=part_power, system=sys_dc, tcr_out=tcr, evidence_out=cell_heat)
             if tcr.get("incomplete"):
                 uncomputed.append("thermal")
         # the DC network and operator serve the DC and heat bands only: freed before the cells' window solves
@@ -781,7 +830,17 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if bad:
         notes.append(f"{len(bad)} observation(s) fail their type, marked invalid and left unpriced (haslam.excite.quantity): "
                      + "; ".join(ob["invalid_why"] for ob in bad[:8]) + (" ..." if len(bad) > 8 else ""))
-    return dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
+    # A module with no exposed switch pin has only a measurable input port.
+    # Preserve its copper objectives but identify the boundary in every report.
+    ports = {s.name for s in srcs if s.meta.get("external_port")}
+    for ob in observations:
+        if ob.get("scope",{}).get("source") in ports:
+            ob["scope"]["external_port"] = True
+            ob["label"] = "Module input port only. "+ob["label"]
+    for row in cell_rows:
+        if row.get("source") in ports:
+            row["external_port"] = True
+    result = dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
                 ledger=ledger.rows(), questions=_questions(ledger, dcp),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
@@ -792,27 +851,34 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 observers=[dict(name=o.name, kind=o.kind, bound=o.bound, basis=o.basis) for o in obs],
                 harms=harms, observations=observations, hazards=hazards, mesh=mesh_rep,
                 corners={s.name: [{k[1]: v for k, v in cp.items()} for cp in cps[s.name]] for s in srcs},
-                capacitive=capacitive, added_parts=added,
-                partial=dict(sources=sorted(sources)) if sources is not None else None,
+                capacitive=capacitive, added_parts=added, base_passives=passives,
+                partial=(dict(sources=sorted(sources), transfer_probe=transfer_probe) if transfer_probe is not None
+                         else dict(sources=sorted(sources)) if sources is not None else None),
                 part_power_W={k: round(v, 6) for k, v in sorted(part_power.items())},
+                cell_heat=cell_heat,
                 solver_stats=solver_stats,
                 notes=notes + [f"pad {p}: not in the copper model" for p in missing][:20],
                 assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps),
                                                           cu_source=b.stackup.cu_source, cu_mm=list(b.stackup.cu_thickness)),
                 pins=(intent or {}).get("pins") or None, **(dict(named_parts=named) if named else {}))
+    return finish(result, plan)
 
 
 
 def own_input_pin(o, s, cell_parts):
-    """True for the pair (a supply observer at a cell's own switch or controller on that cell's bus net, that cell as
+    """True for the pair (a supply observer at the switching device on that cell's bus net, that cell as
     the aggressor). The voltage there is the cell's own hot-loop voltage, L_loop di/dt between its input pin and its
     ground pin: the quantity the cell's overshoot observation judges against the switch's rating. A converter's input
     pin has no logic noise margin for the 5 %-of-rail supply criterion to protect; read as a supply victim too, one
     effect was counted twice, and only on boards where the input net is a recognised rail. Another aggressor's noise at
-    that pin is still observed."""
+    that pin is still observed. A separate controller on the same rail sees a different transfer impedance."""
     if o.kind != "supply" or s.kind != "cell":
         return False
-    return o.meta.get("rail") == s.meta.get("bus") and o.meta.get("ref") in (cell_parts.get(s.meta.get("cell")) or ())
+    ref = o.meta.get("ref")
+    if o.meta.get("rail") != s.meta.get("bus") or ref not in (cell_parts.get(s.meta.get("cell")) or ()):
+        return False
+    terminals = {O._ref(getattr(s, key, None)) for key in ("pa", "pb")} - {None}
+    return not terminals or ref in terminals
 
 
 def _questions(ledger, dcp):
@@ -1313,7 +1379,11 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
     else:
         notes.append(f"DC: copper open after {OPEN_PASSES} passes: the DC band is not computed")
         return []
-    trk = DC.track_currents(bm, b.tracks, net_dc, nets=set(dcp.feeds) | set(dcp.grounds))
+    # Rail labels alone omit active terminals such as the low-side switch
+    # and a floating load's return. Use the solved injections at every corner.
+    dc_nets = set(dcp.feeds) | set(dcp.grounds)
+    dc_nets.update(net_of[t] for inj in injs for t, amps in inj.items() if amps and net_of.get(t))
+    trk = DC.track_currents(bm, b.tracks, net_dc, nets=dc_nets)
     loss, drops, heat = [], {}, []
     for c, (V, info) in enumerate(res):
         ob = DC.observe(dcp, cvs[c], V, info, tracks=trk)
@@ -1343,7 +1413,7 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         tot[c] += HA.phi(us[c])
     obs = [] if obs_out is None else obs_out
     obs.append(dict(id="loss.copper", unit="W", values=[x[1] for x in loss], u=us,
-                    scope=dict(kind="dc_loss", nets=sorted(set(dcp.feeds) | set(dcp.grounds)),
+                    scope=dict(kind="dc_loss", nets=sorted(dc_nets),
                                # W at the typical point: DC dissipation by the net of the copper it is in; the rest
                                # of the DC loss (via barrels, bridges, well links) and the switching harmonics apart
                                by_net=by_net, dc_other_W=None if by_net is None else dc_typ - sum(by_net.values()),
@@ -1352,7 +1422,11 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
                     label="copper dissipation" + (" (DC and switching harmonics)" if ac_copper is not None else " (DC)")))
     QT.check(obs[-1])
     rows[0]["_tcr"]["obs"] = obs[-1]
+    floating_returns = {(ld["ref"],ld["rail"]):ld["negative_net"] for ld in dcp.loads if ld.get("negative_net")}
     for (ref, rail), vals in drops.items():
+        ret = floating_returns.get((ref,rail))
+        pair = [rail,ret] if ret else [rail]
+        span = "differential output voltage" if ret else "rail's voltage"
         u_ = [v[0] if v else 0.0 for v in vals]
         for c in range(ncp):
             tot[c] += HA.phi(u_[c])
@@ -1362,15 +1436,16 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         # its source's (another rail's return current in shared ground copper)
         obs.append(dict(id="drop.rail", unit="V", values=[v[1] if v else 0.0 for v in vals], u=u_,
                         signed=[v[3] if v else 0.0 for v in vals],
-                        scope=dict(kind="dc_drop", load=ref, rail=rail, parts=[ref], nets=[rail]),
-                        reference=dict(value=v0[2], basis=f"{dcp.drop_share:.0%} of the rail's voltage"),
-                        label=f"DC drop from {rail}'s source to {ref}"))
+                        scope=dict(kind="dc_drop", load=ref, rail=rail, parts=[ref], nets=pair),
+                        reference=dict(value=v0[2], basis=f"{dcp.drop_share:.0%} of the {span}"),
+                        label=f"DC drop from {' / '.join(pair)}'s source to {ref}"))
         QT.check(obs[-1])
         rows.append(dict(observer=f"dc:drop:{ref}@{rail}", source="dc", kind="dc_drop", u=u_[0], u_lo=min(u_), u_hi=max(u_),
                          dV_mV=round(v0[1] * 1e3, 3), budget_mV=round(v0[2] * 1e3, 2),
-                         _tcr=dict(us=list(u_), vals=[v[1] if v else 0.0 for v in vals], nets=[rail] + sorted(dcp.grounds),
+                         _tcr=dict(us=list(u_), vals=[v[1] if v else 0.0 for v in vals], nets=pair if ret else [rail] + sorted(dcp.grounds),
                                    key="dV_mV", scale=1e3, obs=obs[-1]),
-                         basis=f"rail + ground drop from the rail's source against {dcp.drop_share:.0%} of its voltage"))
+                         basis=f"{'differential' if ret else 'rail + ground'} drop from the source "
+                               f"against {dcp.drop_share:.0%} of the {span}"))
     if any(heat):
         u_ = [h[1] if h else 0.0 for h in heat]
         for c in range(ncp):
@@ -1751,6 +1826,7 @@ def apply_tcr(rows, tcr, tot, notes, hazards):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="haslam.excite.evaluate")
     ap.add_argument("board")
+    ap.add_argument("--components", help="Measured controller facts bound to the board's component identities")
     ap.add_argument("--pitch", type=float, default=0.25)
     ap.add_argument("--nsub", type=int, default=2, help="filaments through each copper layer's thickness (haslam.em.mesh.Layer)")
     ap.add_argument("--window", type=float, nargs=4)
@@ -1784,6 +1860,7 @@ def main(argv=None):
                          "the exact check of a haslam.intent.advise entry (apply_edit)")
     ap.add_argument("--sources", nargs="+", help="solve only these aggressors (a targeted re-solve: no DC, heat, "
                     "switch-node capacitance)")
+    ap.add_argument("--transfer-probe", help="victim for per-net signed work with --sources, omits ripple, loop losses and cell windows")
     a = ap.parse_args(argv)
     from .beliefs import load_intent
     facts = load_intent(a.intent) if a.intent else None     # None: the board's own intent file (board_facts)
@@ -1795,11 +1872,22 @@ def main(argv=None):
             ap.error(f"{a.intent} is a haslam.intent/1 document without operating facts; --intent takes the operating "
                      f"facts (<board>.operating.json beside it)")
         facts = facts["facts"]
+    controllers = None
+    if a.components:
+        from haslam.stage import evidence
+        from haslam.board.kicad_file import load as load_board
+        with open(a.components, encoding="utf8") as f:
+            controllers = evidence.bind(load_board(a.board), json.load(f))
+        if not controllers:
+            ap.error("empty controller evidence")
     r = evaluate(a.board, a.pitch, tuple(a.window) if a.window else None, nsub=a.nsub, log=lambda m: print(m, file=sys.stderr),
+                 controller_evidence=controllers, transfer_probe=a.transfer_probe,
                  lumped=not a.no_lumped, intent=facts, seed=a.seed,
                  max_cells=int(a.max_cells) if a.max_cells else None, cells=not a.no_cells, cell_pitch=a.cell_pitch,
                  cell_skin=not a.no_cell_skin, drc=False if a.no_drc else a.drc, scope=a.scope,
                  add_parts=a.add_part, remove_parts=a.remove_part, edits=a.edit, sources=a.sources, project=a.project)
+    if controllers:
+        r["component_evidence"] = evidence.receipt(r, controllers)
     print_total(r["total"])
     print("assumptions:")
     for p in r["ledger"]:

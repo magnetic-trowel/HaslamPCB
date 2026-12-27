@@ -1,0 +1,519 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "JW5026SOTB#TRPBF",
+ "manufacturer": "JoulWatt Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "JW5026: 4.7-40 V input, 1 A synchronous current-mode buck with integrated 500 mohm top and 220 mohm bottom N-FETs, fixed 0.75/1.1/1.25 MHz, forced CCM at light load, VFB 0.78/0.80/0.82 V, top-FET peak limit 1.7 min/2.04 A typ, -0.38 A negative limit, 80 ns minimum on-time, 40 uA IQ, internal soft start, valley-current run-away and short-circuit protection. SOT23-6 (BST, GND, FB, EN, VIN, SW).",
+ "family": "JW5026 (JoulWatt; one ordering code)",
+ "variants": [
+  {
+   "mpn": "JW5026SOTB#TRPBF",
+   "note": "SOT23-6, tape and reel, Pb-free; top mark JWBH + date/lot code"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f83872ed2237628ee0705043f9e45a8d.pdf?productCode=C185109",
+   "revision": "JW5026 Rev.1.02, 2020/07/14 (JoulWatt, 12 pages)",
+   "retrieved": "2026-12-18",
+   "sha256": "31a1b41d6483c408c35f6c29aa113b18d370cf18623caf9c2a7f7ecc69a7f975",
+   "note": "LCSC mirror linked from the C185109 listing via https://www.lcsc.com/datasheet/lcsc_datasheet_2404111510_JoulWatt-Tech-JW5026_C185109.pdf (HTML wrapper, sha256 f5419abc7a1b380d58127692f5eac8fd7809fbe4b7ce065f535c3d9527c61dfb). joulwatt.com was not tried."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C185109",
+   "revision": "JLCPCB assembly parts library search \"Joulwatt\" page 1 (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "cb721eb51bd83338f838c1ae9e233a2262ac85de4fbfc8673ab1138a405264a1",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6 (body D 2.72/2.92/3.12 x E1 1.40/1.60/1.80 mm, lead span E 2.60/2.80/3.00 mm, A 1.05/1.15/1.25 mm, 0.95 mm pitch)",
+  "body_mm": [
+   1.6,
+   2.92,
+   1.25
+  ],
+  "pins": {
+   "1": "BST",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "src": "ds",
+  "loc": "body_mm = [E1 nom, D nom, A max] from the p. 11 package outline table; pins from the p. 2 pin configuration and p. 5 pin description. No recommended land pattern is published (lands_mm omitted)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.7,
+   "max": 40,
+   "cond": "recommended operating input range",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 2; Features p. 1"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 44,
+   "cond": "VIN, EN, SW pins",
+   "src": "ds",
+   "loc": "Absolute Maximum Rating p. 2"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 44,
+   "cond": "SW DC; -7 V and 45 V allowed for 5 ns",
+   "src": "ds",
+   "loc": "Absolute Maximum Rating p. 2"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 37,
+   "cond": "recommended output range 0.8 V to VIN - 3 V (max shown for VIN 40 V)",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 2",
+   "method": "text",
+   "note": "upper limit is VIN - 3 V"
+  },
+  "uvlo_rising_V": {
+   "min": 4,
+   "typ": 4.3,
+   "max": 4.6,
+   "cond": "VIN rising; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 140,
+   "typ": 250,
+   "max": 360,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "VEN 0 V; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 40,
+   "max": 60,
+   "cond": "VEN 5 V, VFB 1.2 V (not switching); VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "reference_V": {
+   "min": 0.78,
+   "typ": 0.8,
+   "max": 0.82,
+   "cond": "4.7 V < VIN < 40 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 500,
+   "max": 600,
+   "cond": "top switch RDS(ON); VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 220,
+   "max": 264,
+   "cond": "bottom switch RDS(ON); VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_leakage_top_uA": {
+   "max": 1,
+   "cond": "VIN 40 V, VEN 0 V, VSW 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_leakage_bottom_uA": {
+   "max": 1,
+   "cond": "VIN = VSW = 40 V, VEN 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.7,
+   "typ": 2.04,
+   "cond": "top switch current limit at minimum duty cycle; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Output Short Protection p. 7",
+   "type": "peak",
+   "note": "cycle-by-cycle peak limit on the top FET; a valley limit (value not published) gates the next top-FET turn-on at start-up and in short circuit"
+  },
+  "current_limit_negative_A": {
+   "typ": -0.38,
+   "cond": "ILIM_NEG, bottom-switch negative current limit (forced CCM); VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4",
+   "type": "valley"
+  },
+  "clock_kHz": {
+   "min": 750,
+   "typ": 1100,
+   "max": 1250,
+   "cond": "fSW; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 80,
+   "max": 96,
+   "cond": "TON_MIN; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 100,
+   "max": 120,
+   "cond": "TOFF_MIN, VFB 0 V; VIN 12 V, TA 25 C (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_rising_V": {
+   "min": 1.18,
+   "typ": 1.3,
+   "max": 1.42,
+   "cond": "VEN rising, FB 0 V; VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_hysteresis_mV": {
+   "min": 80,
+   "typ": 120,
+   "max": 180,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_shutdown_V": {
+   "typ": 0.3,
+   "cond": "full shutdown (supply below 0.1 uA) when EN is below 0.3 V",
+   "src": "ds",
+   "loc": "Shut-Down Mode p. 7",
+   "method": "text"
+  },
+  "bst_rail_V": {
+   "typ": 3.3,
+   "cond": "internal rail that charges the BST capacitor when SW is low",
+   "src": "ds",
+   "loc": "Power Switch p. 7",
+   "method": "text"
+  },
+  "tsd_C": {
+   "min": 120,
+   "typ": 135,
+   "max": 150,
+   "cond": "thermal shutdown (Note 5: guaranteed by design)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15,
+   "cond": "thermal shutdown hysteresis (Note 5: guaranteed by design); p. 7 text says restart below 120 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Thermal Protection p. 7"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 2"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "Absolute Maximum Rating p. 2"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "JESD51-7 4-layer PCB (Note 4)",
+   "src": "ds",
+   "loc": "Thermal Performance p. 2"
+  },
+  "theta_jc_K_W": {
+   "typ": 130,
+   "cond": "JESD51-7 4-layer PCB (Note 4)",
+   "src": "ds",
+   "loc": "Thermal Performance p. 2"
+  },
+  "r_fb_low_kohm": {
+   "typ": 2.1,
+   "cond": "R3 (FB to GND), \"choose around 2.1 k\"; table uses 2.1-4.99 k",
+   "src": "ds",
+   "loc": "Output Voltage Set p. 8",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 4.7,
+   "cond": "4.7 uF ceramic recommended; extra 47 uF electrolytic for hot plug",
+   "src": "ds",
+   "loc": "Input Capacitor p. 8",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 10,
+   "cond": "10 uF ceramic recommended",
+   "src": "ds",
+   "loc": "Output Capacitor p. 8",
+   "method": "text"
+  },
+  "cbst_uF": {
+   "typ": 0.1,
+   "cond": "0.1 uF low-ESR ceramic BST-SW",
+   "src": "ds",
+   "loc": "External Bootstrap Capacitor p. 9",
+   "method": "text"
+  },
+  "inductor_uH": {
+   "typ": 10,
+   "cond": "reference designs 24 V to 3.3 V and 5 V, 1 A",
+   "src": "ds",
+   "loc": "Reference Design p. 10; Typical Performance Characteristics p. 6",
+   "method": "text"
+  },
+  "ripple_fraction": {
+   "typ": 0.3,
+   "cond": "inductor ripple \"typically allowed to be 30 % of the maximum switch current limit\"",
+   "src": "ds",
+   "loc": "Inductor pp. 8-9",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_8V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     61.58
+    ],
+    [
+     0.03,
+     81.03
+    ],
+    [
+     0.05,
+     87.12
+    ],
+    [
+     0.07,
+     89.85
+    ],
+    [
+     0.1,
+     91.67
+    ],
+    [
+     0.3,
+     93.96
+    ],
+    [
+     0.5,
+     92.46
+    ],
+    [
+     0.7,
+     90.85
+    ],
+    [
+     1.0,
+     87.22
+    ]
+   ],
+   "cond": "VIN 8 V, VOUT 5 V, TA 25 C assumed; Typical Application circuit p. 1 (L 10 uH, C2 10 uF, R2 11.2 k, R3 2.1 k), inductor part not named; the curve also has a vertex at 0 mA, 0 % (omitted)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 1 Efficiency vs Load Current (Vout = 5V) (dark red trace, legend Vin=8V)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (linear x 0-1000 mA, linear y 0-100 %); the vertices sit at 10, 30, 50, 70, 100, 300, 500, 700 and 1000 mA (x rounded to these); the plotted line is an Excel smoothed curve through them; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_12V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     48.01
+    ],
+    [
+     0.03,
+     72.91
+    ],
+    [
+     0.05,
+     81.42
+    ],
+    [
+     0.07,
+     85.51
+    ],
+    [
+     0.1,
+     88.55
+    ],
+    [
+     0.3,
+     92.7
+    ],
+    [
+     0.5,
+     92.17
+    ],
+    [
+     0.7,
+     90.44
+    ],
+    [
+     1.0,
+     87.73
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, TA 25 C assumed; Typical Application circuit p. 1 (L 10 uH, C2 10 uF, R2 11.2 k, R3 2.1 k), inductor part not named; the curve also has a vertex at 0 mA, 0 % (omitted)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 1 Efficiency vs Load Current (Vout = 5V) (orange trace, legend Vin=12V)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (linear x 0-1000 mA, linear y 0-100 %); the vertices sit at 10, 30, 50, 70, 100, 300, 500, 700 and 1000 mA (x rounded to these); the plotted line is an Excel smoothed curve through them; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_24V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.01,
+     31.66
+    ],
+    [
+     0.03,
+     57.71
+    ],
+    [
+     0.05,
+     68.88
+    ],
+    [
+     0.07,
+     75.09
+    ],
+    [
+     0.1,
+     80.26
+    ],
+    [
+     0.3,
+     88.33
+    ],
+    [
+     0.5,
+     89.09
+    ],
+    [
+     0.7,
+     88.39
+    ],
+    [
+     1.0,
+     86.22
+    ]
+   ],
+   "cond": "VIN 24 V, VOUT 5 V, TA 25 C assumed; Typical Application circuit p. 1 (L 10 uH, C2 10 uF, R2 11.2 k, R3 2.1 k), inductor part not named; the curve also has a vertex at 0 mA, 0 % (omitted)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 1 Efficiency vs Load Current (Vout = 5V) (blue trace, legend Vin=24V)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines (linear x 0-1000 mA, linear y 0-100 %); the vertices sit at 10, 30, 50, 70, 100, 300, 500, 700 and 1000 mA (x rounded to these); the plotted line is an Excel smoothed curve through them; about +/-0.1 % of full scale"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.1 MHz fixed (0.75-1.25 MHz); no RT/FREQ pin; forced CCM at all loads",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Continuous Conduction Mode p. 7",
+   "check": "Minimum on-time 96 ns max at 1.25 MHz gives D_min = 0.12, i.e. VOUT >= 4.8 V at VIN 40 V; at 1.1 MHz typ and 80 ns, D_min = 0.088 (VOUT >= 3.5 V at 40 V). The 24 V to 3.3 V reference design (D = 0.1375) stays above D_min even at 1.25 MHz and 96 ns (0.12). Computed."
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(R2 + R3)/R3; R2 = R3*(V_OUT/0.8 V - 1); R2 from VOUT to FB, R3 from FB to GND",
+   "src": "ds",
+   "loc": "Output Voltage Set p. 8 and its table",
+   "check": "Table: 5 V with R3 2.1 k, R2 11.2 k gives 0.8*(13.3/2.1) = 5.067 V (+1.3 %); 3.3 V with 2.4 k/7.5 k gives 3.300 V; 2.5 V with 4.99 k/11 k gives 2.564 V (+2.6 %). Computed."
+  },
+  "inductor_ripple": {
+   "expr": "L = V_OUT/(f_s*dI_L)*(1 - V_OUT/V_IN)",
+   "src": "ds",
+   "loc": "Inductor p. 9",
+   "check": "24 V to 5 V, 1.1 MHz, dI_L = 0.3*2.04 A = 0.61 A: L = 5/(1.1e6*0.61)*(1 - 5/24) = 5.9 uH; the reference design uses 10 uH (ripple 0.36 A). Computed."
+  },
+  "output_ripple": {
+   "expr": "dV_OUT = V_OUT/(f_s*L)*(1 - V_OUT/V_IN)*(R_ESR + 1/(8*f_s*C2))",
+   "src": "ds",
+   "loc": "Output Capacitor p. 8",
+   "check": "24 V to 5 V, 10 uH, 1.1 MHz, 10 uF, ESR 0: 0.36 A*11.4 mohm = 4.1 mV. Computed."
+  },
+  "input_capacitor": {
+   "expr": "I_C1 = I_LOAD*sqrt(V_OUT/V_IN*(1 - V_OUT/V_IN)); C1 = I_LOAD/(f_s*dV_IN)*V_OUT/V_IN*(1 - V_OUT/V_IN)",
+   "src": "ds",
+   "loc": "Input Capacitor p. 8",
+   "check": "1 A, 24 V to 5 V: I_C1 = 0.406 A rms. Computed."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE or other simulation model in the datasheet or on the LCSC listing; joulwatt.com not checked."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "No recommended land pattern in the datasheet (package outline only, p. 11)."
+  },
+  {
+   "key": "current_limit_valley_A",
+   "reason": "A valley current limit is described (run-away and short-circuit protection, p. 7) but its value is not published."
+  },
+  {
+   "key": "soft_start_ms",
+   "reason": "Internal soft start is listed as a feature; no time is given."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "Internally compensated; no error-amplifier, current-sense gain or slope-compensation values."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Switch resistances are 25 C typ/max only (guaranteed by design); no temperature curve."
+  }
+ ],
+ "notes": [
+  "Forced CCM at all loads (p. 7): the inductor current goes negative at light load, down to the -0.38 A negative limit; light-load efficiency is therefore low (31.7-61.6 % at 10 mA, VOUT 5 V).",
+  "Current limit: cycle-by-cycle peak on the top FET (1.7 A min, 2.04 A typ, at minimum duty; no maximum). In short circuit the bottom FET stays on until the inductor current falls below an unpublished valley limit, then the top FET is retried (p. 7).",
+  "Conduction loss at 25 C: I^2*(D*500 + (1 - D)*220) mohm typ, 600/264 mohm max (guaranteed by design).",
+  "Thermal: thetaJA 220 C/W, thetaJC 130 C/W (JESD51-7 4-layer). At 1 A, 24 V to 5 V and 86.2 % efficiency (24 V curve) the whole converter loses 0.80 W (computed); at 220 C/W the IC can dissipate only (125 - 25)/220 = 0.45 W at TA 25 C, so its share of that loss matters. The IC/inductor loss split is not published.",
+  "Pinout BST/GND/FB/EN/VIN/SW matches MP2451DT-LF-Z and MP2359DJ-LF-Z (both in this library) on the same SOT23-6 pins, but JW5026 is synchronous (no external diode), 40 V, 1.1 MHz: not a drop-in where the MPS layout has a catch diode, and not data-identical.",
+  "Thermal shutdown hysteresis: EC table 15 C typ; p. 7 text says shutdown above 135 C and restart below 120 C (consistent)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C185109",
+   "library": "extended",
+   "count": 17063,
+   "url": "https://jlcpcb.com/partdetail/C185109",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}

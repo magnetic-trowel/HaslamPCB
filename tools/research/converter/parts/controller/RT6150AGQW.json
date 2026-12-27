@@ -1,0 +1,4044 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT6150AGQW",
+ "manufacturer": "Richtek Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT6150A: synchronous 4-switch BUCK-BOOST, 1.8-5.5 V in, 1.8-5.5 V out (adjustable), average current mode, 0.15 ohm switches, ILIM >= 1.6 A, fixed 1 MHz, PSM via PS pin (IQ 60 uA), output disconnect, VFB 0.5 V +/-1 %, WDFN-10L 3x3.",
+ "family": "RT6150A (WDFN-10L 3x3, mark 0N=) and RT6150B (WDFN-10L 2.5x2.5; RT6150B-33 fixed 3.3 V). G = green, QW = WDFN W-type. The task named RT6150AGQUF; the datasheet and JLC list RT6150AGQW.",
+ "variants": [
+  {
+   "mpn": "RT6150AGQW",
+   "note": "WDFN-10L 3x3; JLC C147971"
+  },
+  {
+   "mpn": "RT6150BGQW",
+   "note": "WDFN-10L 2.5x2.5 (theta-JA 40.9, theta-JC 18.6 C/W); JLC C147972 (361 in stock 2026-12-18)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588881876061077504-C147971.pdf",
+   "revision": "DS6150A/B-05 July 2015",
+   "retrieved": "2026-12-18",
+   "sha256": "048971dce8b8a2c3992a7d16a14c84eac8d0e421dc4a21f3854de2b48e379e08",
+   "note": "JLCPCB-hosted copy linked from the C147971 listing (signed expiring link; object path given without the signature). JLC also names https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Richtek-Tech-RT6150AGQW_C147971.pdf (not fetched). The Richtek product page URL tried (https://www.richtek.com/en/product-specifications/rt61/rt6150a) returned 404."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C147971",
+   "revision": "JLCPCB assembly parts library search \"RT6150\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "77377cbc4fc2c3d8c2eb9f27a3eb9c6679a63d4a77cc7504141e8e832318d6c5",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "WDFN-10L 3x3 (W-type), exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.8
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "LX2",
+   "3": "GND",
+   "4": "LX1",
+   "5": "VIN",
+   "6": "EN",
+   "7": "PS",
+   "8": "VINA",
+   "9": "GND",
+   "10": "FB",
+   "11": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 12 Outline Dimension W-Type 10L DFN 3x3: D 2.950-3.050, E 2.950-3.050, A 0.700-0.800, exposed pad D2 2.300-2.650 x E2 1.500-1.750, lead width b 0.180-0.300, pitch e 0.500, lead length L 0.350-0.450 mm. body_mm = [D mid, E mid, A max]. Pin map p. 2 (top view: 1-5 on one side, 6-10 on the other, 11 exposed pad). No recommended land pattern is printed."
+ },
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "Recommended Operating Conditions",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "VOUT, VIN, EN, PS, VINA, FB pins",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "LX1, LX2; -2 V to 7.5 V for < 10 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 2 Functional Pin Description (FB); p. 9 Application Information",
+   "method": "text"
+  },
+  "output_current_A": {
+   "max": 0.8,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text",
+   "note": "\"Up to 800mA\"; see curve max_output_current_vs_vin"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.65,
+   "max": 1.8,
+   "cond": "VIN = VOUT = 3.6 V, TA 25 C; VINA must exceed 1.65 V to enable (p. 9)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), Input Voltage UVLO High-Level"
+  },
+  "uvlo_falling_V": {
+   "min": 1.4,
+   "typ": 1.55,
+   "cond": "VIN = VOUT = 3.6 V, TA 25 C; converter disabled when VINA drops below 1.55 V (p. 9)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), Input Voltage UVLO Low-Level"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "VPS = VIN",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), VFB"
+  },
+  "fb_leakage_nA": {
+   "typ": 1,
+   "max": 50,
+   "cond": "VFB 0.5 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), Feedback Input Current"
+  },
+  "quiescent_uA": {
+   "typ": 60,
+   "cond": "Power Save Mode, IOUT 0 mA, PS = 0 V, not switching (Note 5)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), Quiescent Current"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "EN = 0 V, not including switch leakage",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), Shutdown current"
+  },
+  "switch_n_leakage_uA": {
+   "typ": 0.1,
+   "max": 5,
+   "cond": "VIN = VOUT = 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), N-MOSFET Switch Leakage"
+  },
+  "switch_p_leakage_uA": {
+   "typ": 0.1,
+   "max": 10,
+   "cond": "VIN = VOUT = 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), P-MOSFET Switch Leakage"
+  },
+  "switch_n_mohm": {
+   "typ": 150,
+   "cond": "each N-MOSFET (two N, two P switches; printed 0.15 ohm)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), RDS(ON)_N"
+  },
+  "switch_p_mohm": {
+   "typ": 150,
+   "cond": "each P-MOSFET (printed 0.15 ohm)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), RDS(ON)_P"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "cond": "VIN 3.6 V; switch current limit (average and peak input current are monitored, p. 9)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), ILIM",
+   "note": "only a minimum is published; peak/average not stated"
+  },
+  "clock_kHz": {
+   "min": 800,
+   "typ": 1000,
+   "max": 1200,
+   "cond": "VIN = VOUT = 3.6 V, TA 25 C (printed 0.8/1/1.2 MHz)",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), fOSC"
+  },
+  "soft_start_ms": {
+   "typ": 0.65,
+   "max": 1,
+   "cond": "from EN asserted to output in regulation, IOUT 0 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical Characteristics (VIN = VOUT = 3.6 V, TA 25 C), tSS"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN and PS logic high",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics continued (VIN = VOUT = 3.6 V, TA 25 C), EN and PS Input Voltage"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN and PS logic low",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics continued (VIN = VOUT = 3.6 V, TA 25 C), EN and PS Input Voltage"
+  },
+  "en_current_uA": {
+   "typ": 0.01,
+   "max": 1,
+   "cond": "VEN = VPS = VIN",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics continued (VIN = VOUT = 3.6 V, TA 25 C), EN and PS Input Current"
+  },
+  "tsd_C": {
+   "typ": 140,
+   "cond": "VIN = VOUT = 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics continued (VIN = VOUT = 3.6 V, TA 25 C), TSD"
+  },
+  "fb_r2_range_kohm": {
+   "min": 80,
+   "max": 500,
+   "cond": "R2 (FB to GND); divider current about 100 x FB current",
+   "src": "ds",
+   "loc": "p. 9 Output Voltage Setting",
+   "method": "text"
+  },
+  "inductance_recommended_uH": {
+   "min": 1.5,
+   "max": 4.7,
+   "cond": "recommended range; 2.2 uH for 3.3 V from a 2.5-4.2 V Li-ion cell",
+   "src": "ds",
+   "loc": "p. 10 Inductor Selection",
+   "method": "text"
+  },
+  "input_cap_min_uF": {
+   "min": 10,
+   "cond": "ceramic close to VIN and GND",
+   "src": "ds",
+   "loc": "p. 2 Functional Pin Description (VIN); p. 10 Input Capacitor Selection",
+   "method": "text"
+  },
+  "output_cap_min_uF": {
+   "min": 10,
+   "cond": "X7R 1206 ceramic for stability; typical application 20 uF",
+   "src": "ds",
+   "loc": "p. 10 Output Capacitor Selection",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "max": 125,
+   "cond": "Junction Temperature Range -40 to 125 C (ambient -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.5,
+   "cond": "WDFN-10L 3x3, JEDEC 51-7 four-layer board, TA 25 C (Note 2)",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings, Package Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.5,
+   "cond": "WDFN-10L 3x3, measured at the exposed pad (Note 2)",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings, Package Thermal Resistance"
+  },
+  "power_dissipation_W": {
+   "max": 3.28,
+   "cond": "WDFN-10L 3x3, TA 25 C, four-layer board",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings; p. 11 Thermal Considerations"
+  }
+ },
+ "curves": {
+  "efficiency_vs_iout_1V8_3V3_psl": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     86.68
+    ],
+    [
+     0.001191,
+     86.34
+    ],
+    [
+     0.001445,
+     86.02
+    ],
+    [
+     0.001722,
+     85.7
+    ],
+    [
+     0.002016,
+     85.38
+    ],
+    [
+     0.00228,
+     84.72
+    ],
+    [
+     0.002532,
+     83.75
+    ],
+    [
+     0.002764,
+     83.11
+    ],
+    [
+     0.00302,
+     82.45
+    ],
+    [
+     0.003536,
+     82.45
+    ],
+    [
+     0.003724,
+     82.77
+    ],
+    [
+     0.003995,
+     83.11
+    ],
+    [
+     0.005978,
+     83.11
+    ],
+    [
+     0.006531,
+     82.77
+    ],
+    [
+     0.006999,
+     82.45
+    ],
+    [
+     0.008054,
+     81.81
+    ],
+    [
+     0.008492,
+     82.13
+    ],
+    [
+     0.008954,
+     82.13
+    ],
+    [
+     0.009269,
+     81.81
+    ],
+    [
+     0.009943,
+     81.47
+    ],
+    [
+     0.010484,
+     81.47
+    ],
+    [
+     0.011442,
+     81.15
+    ],
+    [
+     0.013869,
+     81.15
+    ],
+    [
+     0.016827,
+     80.83
+    ],
+    [
+     0.025178,
+     80.83
+    ],
+    [
+     0.027481,
+     81.15
+    ],
+    [
+     0.035118,
+     81.15
+    ],
+    [
+     0.039721,
+     81.47
+    ],
+    [
+     0.044927,
+     81.81
+    ],
+    [
+     0.055403,
+     82.45
+    ],
+    [
+     0.060469,
+     83.11
+    ],
+    [
+     0.064868,
+     83.75
+    ],
+    [
+     0.069587,
+     84.08
+    ],
+    [
+     0.08008,
+     85.05
+    ],
+    [
+     0.085906,
+     85.7
+    ],
+    [
+     0.090576,
+     86.02
+    ],
+    [
+     0.093762,
+     86.34
+    ],
+    [
+     0.11575,
+     86.34
+    ],
+    [
+     0.13789,
+     86.68
+    ],
+    [
+     0.17022,
+     86.68
+    ],
+    [
+     0.18579,
+     86.34
+    ],
+    [
+     0.19931,
+     86.02
+    ],
+    [
+     0.22543,
+     85.05
+    ],
+    [
+     0.25033,
+     83.43
+    ],
+    [
+     0.29821,
+     79.86
+    ],
+    [
+     0.34916,
+     75.97
+    ],
+    [
+     0.40181,
+     72.05
+    ]
+   ],
+   "cond": "VIN 1.8 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS low (power save), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = L)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_2V4_3V3_psl": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     82.13
+    ],
+    [
+     0.001191,
+     82.45
+    ],
+    [
+     0.001445,
+     83.11
+    ],
+    [
+     0.001722,
+     83.43
+    ],
+    [
+     0.002016,
+     84.08
+    ],
+    [
+     0.00228,
+     84.72
+    ],
+    [
+     0.002532,
+     85.7
+    ],
+    [
+     0.002764,
+     86.68
+    ],
+    [
+     0.00302,
+     87.32
+    ],
+    [
+     0.003536,
+     87.98
+    ],
+    [
+     0.003995,
+     88.3
+    ],
+    [
+     0.004286,
+     87.98
+    ],
+    [
+     0.004519,
+     87.66
+    ],
+    [
+     0.004759,
+     87.32
+    ],
+    [
+     0.005018,
+     87.0
+    ],
+    [
+     0.005291,
+     87.32
+    ],
+    [
+     0.005477,
+     87.66
+    ],
+    [
+     0.005775,
+     88.3
+    ],
+    [
+     0.005978,
+     88.61
+    ],
+    [
+     0.006195,
+     88.61
+    ],
+    [
+     0.006531,
+     88.3
+    ],
+    [
+     0.006999,
+     87.98
+    ],
+    [
+     0.007508,
+     87.66
+    ],
+    [
+     0.008054,
+     87.32
+    ],
+    [
+     0.008347,
+     87.66
+    ],
+    [
+     0.008791,
+     88.61
+    ],
+    [
+     0.008954,
+     88.61
+    ],
+    [
+     0.00911,
+     88.3
+    ],
+    [
+     0.00943,
+     86.34
+    ],
+    [
+     0.009943,
+     86.02
+    ],
+    [
+     0.010484,
+     86.02
+    ],
+    [
+     0.011442,
+     86.34
+    ],
+    [
+     0.013869,
+     87.0
+    ],
+    [
+     0.016827,
+     87.66
+    ],
+    [
+     0.018686,
+     87.98
+    ],
+    [
+     0.022673,
+     87.98
+    ],
+    [
+     0.025178,
+     87.32
+    ],
+    [
+     0.029994,
+     86.68
+    ],
+    [
+     0.032772,
+     86.68
+    ],
+    [
+     0.035118,
+     87.0
+    ],
+    [
+     0.037027,
+     87.32
+    ],
+    [
+     0.039721,
+     87.66
+    ],
+    [
+     0.044927,
+     87.66
+    ],
+    [
+     0.049891,
+     87.32
+    ],
+    [
+     0.055403,
+     87.66
+    ],
+    [
+     0.060469,
+     87.98
+    ],
+    [
+     0.064868,
+     88.3
+    ],
+    [
+     0.067223,
+     88.61
+    ],
+    [
+     0.069587,
+     88.95
+    ],
+    [
+     0.072113,
+     89.59
+    ],
+    [
+     0.07465,
+     90.89
+    ],
+    [
+     0.077359,
+     91.87
+    ],
+    [
+     0.08008,
+     92.53
+    ],
+    [
+     0.082987,
+     92.85
+    ],
+    [
+     0.085906,
+     92.85
+    ],
+    [
+     0.087404,
+     92.53
+    ],
+    [
+     0.090576,
+     92.53
+    ],
+    [
+     0.093762,
+     92.85
+    ],
+    [
+     0.19931,
+     92.85
+    ],
+    [
+     0.22543,
+     92.53
+    ],
+    [
+     0.25033,
+     92.19
+    ],
+    [
+     0.29821,
+     91.23
+    ],
+    [
+     0.34916,
+     90.25
+    ],
+    [
+     0.40181,
+     88.95
+    ],
+    [
+     0.44621,
+     87.66
+    ],
+    [
+     0.49604,
+     86.34
+    ],
+    [
+     0.55084,
+     85.05
+    ],
+    [
+     0.60122,
+     83.43
+    ],
+    [
+     0.6562,
+     81.47
+    ],
+    [
+     0.70394,
+     79.54
+    ]
+   ],
+   "cond": "VIN 2.4 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS low (power save), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = L)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_3V3_3V3_psl": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     87.98
+    ],
+    [
+     0.001191,
+     88.3
+    ],
+    [
+     0.001445,
+     88.61
+    ],
+    [
+     0.002016,
+     88.61
+    ],
+    [
+     0.00228,
+     87.98
+    ],
+    [
+     0.002532,
+     87.32
+    ],
+    [
+     0.002764,
+     86.34
+    ],
+    [
+     0.00302,
+     85.7
+    ],
+    [
+     0.003296,
+     85.38
+    ],
+    [
+     0.003536,
+     85.38
+    ],
+    [
+     0.003995,
+     85.7
+    ],
+    [
+     0.004519,
+     86.34
+    ],
+    [
+     0.004759,
+     86.68
+    ],
+    [
+     0.005291,
+     86.68
+    ],
+    [
+     0.005477,
+     86.34
+    ],
+    [
+     0.005775,
+     86.02
+    ],
+    [
+     0.005978,
+     85.7
+    ],
+    [
+     0.006195,
+     85.7
+    ],
+    [
+     0.006531,
+     86.02
+    ],
+    [
+     0.006761,
+     86.34
+    ],
+    [
+     0.007253,
+     86.34
+    ],
+    [
+     0.007508,
+     86.02
+    ],
+    [
+     0.008054,
+     85.38
+    ],
+    [
+     0.011442,
+     85.38
+    ],
+    [
+     0.013869,
+     85.7
+    ],
+    [
+     0.016827,
+     85.7
+    ],
+    [
+     0.018686,
+     86.02
+    ],
+    [
+     0.020046,
+     86.02
+    ],
+    [
+     0.022673,
+     86.34
+    ],
+    [
+     0.025178,
+     86.34
+    ],
+    [
+     0.027481,
+     86.68
+    ],
+    [
+     0.029994,
+     87.0
+    ],
+    [
+     0.035118,
+     87.98
+    ],
+    [
+     0.039721,
+     88.95
+    ],
+    [
+     0.044927,
+     89.27
+    ],
+    [
+     0.049891,
+     89.6
+    ],
+    [
+     0.055403,
+     90.25
+    ],
+    [
+     0.060469,
+     90.89
+    ],
+    [
+     0.064868,
+     91.23
+    ],
+    [
+     0.069587,
+     91.87
+    ],
+    [
+     0.08008,
+     93.82
+    ],
+    [
+     0.085906,
+     94.14
+    ],
+    [
+     0.090576,
+     94.46
+    ],
+    [
+     0.10058,
+     94.46
+    ],
+    [
+     0.10605,
+     94.8
+    ],
+    [
+     0.11575,
+     94.8
+    ],
+    [
+     0.13789,
+     95.76
+    ],
+    [
+     0.17022,
+     96.42
+    ],
+    [
+     0.18579,
+     96.73
+    ],
+    [
+     0.25033,
+     96.73
+    ],
+    [
+     0.29821,
+     96.1
+    ],
+    [
+     0.34916,
+     95.76
+    ],
+    [
+     0.40181,
+     95.12
+    ],
+    [
+     0.44621,
+     94.8
+    ],
+    [
+     0.49604,
+     94.14
+    ],
+    [
+     0.55084,
+     93.82
+    ],
+    [
+     0.60122,
+     93.16
+    ],
+    [
+     0.70394,
+     92.19
+    ],
+    [
+     0.75515,
+     91.55
+    ],
+    [
+     0.7962,
+     90.89
+    ],
+    [
+     0.90055,
+     89.6
+    ],
+    [
+     1.0,
+     88.3
+    ]
+   ],
+   "cond": "VIN 3.3 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS low (power save), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = L)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_4V2_3V3_psl": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     87.32
+    ],
+    [
+     0.001191,
+     87.32
+    ],
+    [
+     0.001445,
+     87.0
+    ],
+    [
+     0.002016,
+     87.0
+    ],
+    [
+     0.00228,
+     87.66
+    ],
+    [
+     0.002532,
+     88.61
+    ],
+    [
+     0.002764,
+     89.6
+    ],
+    [
+     0.002914,
+     89.91
+    ],
+    [
+     0.00302,
+     89.91
+    ],
+    [
+     0.003296,
+     89.6
+    ],
+    [
+     0.003536,
+     88.61
+    ],
+    [
+     0.003724,
+     87.32
+    ],
+    [
+     0.003995,
+     86.34
+    ],
+    [
+     0.004519,
+     84.72
+    ],
+    [
+     0.004759,
+     84.08
+    ],
+    [
+     0.005018,
+     84.08
+    ],
+    [
+     0.005105,
+     84.4
+    ],
+    [
+     0.005291,
+     84.72
+    ],
+    [
+     0.005477,
+     86.02
+    ],
+    [
+     0.005775,
+     87.32
+    ],
+    [
+     0.005875,
+     87.66
+    ],
+    [
+     0.005978,
+     87.98
+    ],
+    [
+     0.006089,
+     87.98
+    ],
+    [
+     0.006531,
+     86.68
+    ],
+    [
+     0.006761,
+     86.02
+    ],
+    [
+     0.006999,
+     85.38
+    ],
+    [
+     0.007253,
+     85.38
+    ],
+    [
+     0.007781,
+     86.68
+    ],
+    [
+     0.008054,
+     87.0
+    ],
+    [
+     0.008492,
+     87.0
+    ],
+    [
+     0.008954,
+     86.68
+    ],
+    [
+     0.009269,
+     86.68
+    ],
+    [
+     0.009943,
+     87.0
+    ],
+    [
+     0.010484,
+     87.0
+    ],
+    [
+     0.011442,
+     87.32
+    ],
+    [
+     0.013869,
+     87.32
+    ],
+    [
+     0.016827,
+     87.66
+    ],
+    [
+     0.025178,
+     87.66
+    ],
+    [
+     0.027481,
+     87.32
+    ],
+    [
+     0.049891,
+     87.32
+    ],
+    [
+     0.052603,
+     87.66
+    ],
+    [
+     0.055403,
+     87.98
+    ],
+    [
+     0.058415,
+     88.3
+    ],
+    [
+     0.060469,
+     88.61
+    ],
+    [
+     0.069587,
+     88.61
+    ],
+    [
+     0.08008,
+     88.95
+    ],
+    [
+     0.090576,
+     89.6
+    ],
+    [
+     0.093762,
+     89.6
+    ],
+    [
+     0.10058,
+     89.91
+    ],
+    [
+     0.10605,
+     90.25
+    ],
+    [
+     0.11575,
+     91.23
+    ],
+    [
+     0.13789,
+     92.84
+    ],
+    [
+     0.17022,
+     94.46
+    ],
+    [
+     0.18579,
+     95.12
+    ],
+    [
+     0.19931,
+     95.44
+    ],
+    [
+     0.22543,
+     95.76
+    ],
+    [
+     0.25033,
+     96.1
+    ],
+    [
+     0.29821,
+     95.76
+    ],
+    [
+     0.34916,
+     95.44
+    ],
+    [
+     0.40181,
+     95.12
+    ],
+    [
+     0.44621,
+     95.12
+    ],
+    [
+     0.49604,
+     94.8
+    ],
+    [
+     0.55084,
+     94.46
+    ],
+    [
+     0.60122,
+     94.14
+    ],
+    [
+     0.70394,
+     93.48
+    ],
+    [
+     0.75515,
+     93.16
+    ],
+    [
+     0.7962,
+     92.53
+    ],
+    [
+     0.90055,
+     91.87
+    ],
+    [
+     1.0,
+     91.23
+    ]
+   ],
+   "cond": "VIN 4.2 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS low (power save), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = L)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_5V5_3V3_psl": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     67.85
+    ],
+    [
+     0.001191,
+     67.53
+    ],
+    [
+     0.001445,
+     67.19
+    ],
+    [
+     0.001722,
+     66.87
+    ],
+    [
+     0.002016,
+     66.55
+    ],
+    [
+     0.002764,
+     66.55
+    ],
+    [
+     0.00302,
+     66.87
+    ],
+    [
+     0.003296,
+     67.19
+    ],
+    [
+     0.003536,
+     67.53
+    ],
+    [
+     0.003724,
+     68.17
+    ],
+    [
+     0.003995,
+     68.17
+    ],
+    [
+     0.004286,
+     67.85
+    ],
+    [
+     0.004519,
+     67.19
+    ],
+    [
+     0.004759,
+     66.87
+    ],
+    [
+     0.005018,
+     66.55
+    ],
+    [
+     0.005291,
+     66.87
+    ],
+    [
+     0.005477,
+     67.53
+    ],
+    [
+     0.005775,
+     68.17
+    ],
+    [
+     0.005978,
+     68.48
+    ],
+    [
+     0.006999,
+     68.48
+    ],
+    [
+     0.007508,
+     68.82
+    ],
+    [
+     0.008054,
+     69.15
+    ],
+    [
+     0.022673,
+     69.15
+    ],
+    [
+     0.025178,
+     69.47
+    ],
+    [
+     0.027481,
+     69.8
+    ],
+    [
+     0.029994,
+     70.12
+    ],
+    [
+     0.035118,
+     70.76
+    ],
+    [
+     0.039721,
+     71.73
+    ],
+    [
+     0.044927,
+     72.72
+    ],
+    [
+     0.049891,
+     73.69
+    ],
+    [
+     0.055403,
+     74.99
+    ],
+    [
+     0.058415,
+     75.62
+    ],
+    [
+     0.060469,
+     76.95
+    ],
+    [
+     0.06159,
+     77.9
+    ],
+    [
+     0.062664,
+     78.88
+    ],
+    [
+     0.064868,
+     81.15
+    ],
+    [
+     0.067223,
+     83.43
+    ],
+    [
+     0.068395,
+     84.4
+    ],
+    [
+     0.069587,
+     85.05
+    ],
+    [
+     0.072113,
+     85.7
+    ],
+    [
+     0.07465,
+     86.02
+    ],
+    [
+     0.08008,
+     86.02
+    ],
+    [
+     0.090576,
+     87.0
+    ],
+    [
+     0.093762,
+     87.32
+    ],
+    [
+     0.10058,
+     87.98
+    ],
+    [
+     0.10605,
+     88.3
+    ],
+    [
+     0.11575,
+     88.61
+    ],
+    [
+     0.13789,
+     89.27
+    ],
+    [
+     0.17022,
+     90.25
+    ],
+    [
+     0.18579,
+     90.57
+    ],
+    [
+     0.19931,
+     90.89
+    ],
+    [
+     0.22543,
+     91.55
+    ],
+    [
+     0.25033,
+     91.87
+    ],
+    [
+     0.29821,
+     92.53
+    ],
+    [
+     0.34916,
+     92.85
+    ],
+    [
+     0.40181,
+     93.16
+    ],
+    [
+     0.55084,
+     93.16
+    ],
+    [
+     0.60122,
+     92.85
+    ],
+    [
+     0.70394,
+     92.19
+    ],
+    [
+     0.75515,
+     92.19
+    ],
+    [
+     0.7962,
+     91.87
+    ],
+    [
+     0.90055,
+     91.23
+    ],
+    [
+     1.0,
+     90.57
+    ]
+   ],
+   "cond": "VIN 5.5 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS low (power save), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = L)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_1V8_3V3_psh": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     15.9
+    ],
+    [
+     0.00119,
+     18.82
+    ],
+    [
+     0.001441,
+     21.75
+    ],
+    [
+     0.001717,
+     24.67
+    ],
+    [
+     0.002009,
+     27.27
+    ],
+    [
+     0.002268,
+     29.54
+    ],
+    [
+     0.00252,
+     31.82
+    ],
+    [
+     0.002749,
+     33.76
+    ],
+    [
+     0.002999,
+     35.72
+    ],
+    [
+     0.003509,
+     39.27
+    ],
+    [
+     0.003966,
+     42.21
+    ],
+    [
+     0.004479,
+     44.81
+    ],
+    [
+     0.004976,
+     47.4
+    ],
+    [
+     0.005523,
+     49.68
+    ],
+    [
+     0.006025,
+     51.62
+    ],
+    [
+     0.007049,
+     55.19
+    ],
+    [
+     0.007559,
+     56.81
+    ],
+    [
+     0.007968,
+     58.43
+    ],
+    [
+     0.008544,
+     60.07
+    ],
+    [
+     0.009006,
+     61.69
+    ],
+    [
+     0.009321,
+     62.66
+    ],
+    [
+     0.009996,
+     63.96
+    ],
+    [
+     0.010537,
+     65.26
+    ],
+    [
+     0.011495,
+     66.56
+    ],
+    [
+     0.012541,
+     68.5
+    ],
+    [
+     0.013919,
+     70.45
+    ],
+    [
+     0.016871,
+     74.35
+    ],
+    [
+     0.018725,
+     75.97
+    ],
+    [
+     0.02008,
+     77.27
+    ],
+    [
+     0.022698,
+     79.22
+    ],
+    [
+     0.025192,
+     80.52
+    ],
+    [
+     0.027483,
+     81.82
+    ],
+    [
+     0.030016,
+     82.8
+    ],
+    [
+     0.035115,
+     84.74
+    ],
+    [
+     0.03965,
+     86.04
+    ],
+    [
+     0.044819,
+     87.02
+    ],
+    [
+     0.049743,
+     87.66
+    ],
+    [
+     0.060296,
+     88.63
+    ],
+    [
+     0.070541,
+     89.29
+    ],
+    [
+     0.075645,
+     89.61
+    ],
+    [
+     0.093183,
+     89.61
+    ],
+    [
+     0.099926,
+     89.29
+    ],
+    [
+     0.10533,
+     88.95
+    ],
+    [
+     0.11491,
+     88.63
+    ],
+    [
+     0.13929,
+     87.99
+    ],
+    [
+     0.16866,
+     87.02
+    ],
+    [
+     0.18739,
+     86.7
+    ],
+    [
+     0.20095,
+     86.04
+    ],
+    [
+     0.2269,
+     84.74
+    ],
+    [
+     0.2521,
+     83.44
+    ],
+    [
+     0.27504,
+     81.82
+    ],
+    [
+     0.30005,
+     80.18
+    ],
+    [
+     0.32735,
+     78.25
+    ],
+    [
+     0.35103,
+     76.29
+    ],
+    [
+     0.39679,
+     72.39
+    ],
+    [
+     0.44803,
+     68.5
+    ],
+    [
+     0.4978,
+     64.94
+    ]
+   ],
+   "cond": "VIN 1.8 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS high (fixed frequency), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = H)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_2V4_3V3_psh": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     21.75
+    ],
+    [
+     0.00119,
+     24.99
+    ],
+    [
+     0.001441,
+     28.57
+    ],
+    [
+     0.002009,
+     34.74
+    ],
+    [
+     0.002268,
+     37.02
+    ],
+    [
+     0.00252,
+     39.27
+    ],
+    [
+     0.002749,
+     40.91
+    ],
+    [
+     0.002999,
+     42.85
+    ],
+    [
+     0.003509,
+     46.74
+    ],
+    [
+     0.003699,
+     49.02
+    ],
+    [
+     0.003966,
+     50.64
+    ],
+    [
+     0.004479,
+     53.58
+    ],
+    [
+     0.004976,
+     56.17
+    ],
+    [
+     0.005523,
+     58.43
+    ],
+    [
+     0.006025,
+     60.71
+    ],
+    [
+     0.006573,
+     62.33
+    ],
+    [
+     0.007049,
+     63.96
+    ],
+    [
+     0.007559,
+     65.58
+    ],
+    [
+     0.007968,
+     66.88
+    ],
+    [
+     0.009006,
+     69.16
+    ],
+    [
+     0.009996,
+     71.09
+    ],
+    [
+     0.011495,
+     73.69
+    ],
+    [
+     0.013919,
+     76.95
+    ],
+    [
+     0.016871,
+     80.52
+    ],
+    [
+     0.018725,
+     81.82
+    ],
+    [
+     0.02008,
+     83.12
+    ],
+    [
+     0.022698,
+     84.74
+    ],
+    [
+     0.025192,
+     86.04
+    ],
+    [
+     0.027483,
+     87.02
+    ],
+    [
+     0.030016,
+     87.66
+    ],
+    [
+     0.035115,
+     88.95
+    ],
+    [
+     0.03965,
+     89.93
+    ],
+    [
+     0.044819,
+     90.91
+    ],
+    [
+     0.049743,
+     91.55
+    ],
+    [
+     0.055269,
+     91.89
+    ],
+    [
+     0.060296,
+     92.21
+    ],
+    [
+     0.070541,
+     92.85
+    ],
+    [
+     0.075645,
+     93.19
+    ],
+    [
+     0.07965,
+     93.19
+    ],
+    [
+     0.090033,
+     93.51
+    ],
+    [
+     0.16866,
+     93.51
+    ],
+    [
+     0.18739,
+     93.19
+    ],
+    [
+     0.20095,
+     93.19
+    ],
+    [
+     0.2269,
+     92.85
+    ],
+    [
+     0.2521,
+     92.21
+    ],
+    [
+     0.27504,
+     91.89
+    ],
+    [
+     0.30005,
+     91.23
+    ],
+    [
+     0.35103,
+     90.25
+    ],
+    [
+     0.39679,
+     88.95
+    ],
+    [
+     0.44803,
+     87.66
+    ],
+    [
+     0.4978,
+     86.36
+    ],
+    [
+     0.60276,
+     83.44
+    ],
+    [
+     0.65758,
+     81.82
+    ],
+    [
+     0.70517,
+     79.86
+    ]
+   ],
+   "cond": "VIN 2.4 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS high (fixed frequency), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = H)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_3V3_3V3_psh": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     33.12
+    ],
+    [
+     0.00119,
+     36.68
+    ],
+    [
+     0.001441,
+     40.57
+    ],
+    [
+     0.001717,
+     44.15
+    ],
+    [
+     0.002009,
+     47.4
+    ],
+    [
+     0.002268,
+     50.32
+    ],
+    [
+     0.00252,
+     53.24
+    ],
+    [
+     0.002749,
+     55.83
+    ],
+    [
+     0.002999,
+     58.11
+    ],
+    [
+     0.003272,
+     60.07
+    ],
+    [
+     0.003509,
+     61.37
+    ],
+    [
+     0.003699,
+     62.66
+    ],
+    [
+     0.003966,
+     63.96
+    ],
+    [
+     0.004479,
+     66.88
+    ],
+    [
+     0.004976,
+     69.48
+    ],
+    [
+     0.005523,
+     71.43
+    ],
+    [
+     0.007049,
+     75.97
+    ],
+    [
+     0.007968,
+     78.25
+    ],
+    [
+     0.008544,
+     78.89
+    ],
+    [
+     0.009006,
+     79.22
+    ],
+    [
+     0.009996,
+     81.16
+    ],
+    [
+     0.010537,
+     81.82
+    ],
+    [
+     0.011495,
+     83.12
+    ],
+    [
+     0.013919,
+     85.4
+    ],
+    [
+     0.016871,
+     87.66
+    ],
+    [
+     0.018725,
+     88.63
+    ],
+    [
+     0.02008,
+     89.61
+    ],
+    [
+     0.022698,
+     90.59
+    ],
+    [
+     0.025192,
+     91.23
+    ],
+    [
+     0.027483,
+     91.89
+    ],
+    [
+     0.030016,
+     92.21
+    ],
+    [
+     0.035115,
+     93.19
+    ],
+    [
+     0.03965,
+     93.83
+    ],
+    [
+     0.044819,
+     94.49
+    ],
+    [
+     0.049743,
+     94.81
+    ],
+    [
+     0.060296,
+     95.44
+    ],
+    [
+     0.070541,
+     96.1
+    ],
+    [
+     0.075645,
+     96.42
+    ],
+    [
+     0.090033,
+     96.42
+    ],
+    [
+     0.093183,
+     96.74
+    ],
+    [
+     0.2269,
+     96.74
+    ],
+    [
+     0.2521,
+     96.42
+    ],
+    [
+     0.27504,
+     96.42
+    ],
+    [
+     0.30005,
+     96.1
+    ],
+    [
+     0.35103,
+     95.78
+    ],
+    [
+     0.39679,
+     95.13
+    ],
+    [
+     0.44803,
+     94.81
+    ],
+    [
+     0.4978,
+     94.15
+    ],
+    [
+     0.60276,
+     93.19
+    ],
+    [
+     0.70517,
+     92.21
+    ],
+    [
+     0.75619,
+     91.55
+    ],
+    [
+     0.79709,
+     90.91
+    ],
+    [
+     0.90002,
+     89.61
+    ],
+    [
+     0.99999,
+     88.31
+    ]
+   ],
+   "cond": "VIN 3.3 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS high (fixed frequency), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = H)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_4V2_3V3_psh": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     17.52
+    ],
+    [
+     0.00119,
+     20.11
+    ],
+    [
+     0.001441,
+     22.71
+    ],
+    [
+     0.001717,
+     25.31
+    ],
+    [
+     0.002009,
+     27.91
+    ],
+    [
+     0.002268,
+     30.52
+    ],
+    [
+     0.00252,
+     32.78
+    ],
+    [
+     0.002999,
+     37.34
+    ],
+    [
+     0.003272,
+     39.27
+    ],
+    [
+     0.003509,
+     40.91
+    ],
+    [
+     0.003966,
+     43.83
+    ],
+    [
+     0.004479,
+     46.42
+    ],
+    [
+     0.004976,
+     49.02
+    ],
+    [
+     0.005523,
+     51.62
+    ],
+    [
+     0.006025,
+     53.9
+    ],
+    [
+     0.006573,
+     55.83
+    ],
+    [
+     0.007049,
+     57.79
+    ],
+    [
+     0.007559,
+     59.09
+    ],
+    [
+     0.007968,
+     60.39
+    ],
+    [
+     0.008544,
+     62.01
+    ],
+    [
+     0.009006,
+     63.62
+    ],
+    [
+     0.009321,
+     64.28
+    ],
+    [
+     0.009996,
+     65.58
+    ],
+    [
+     0.010537,
+     66.88
+    ],
+    [
+     0.018725,
+     78.89
+    ],
+    [
+     0.02008,
+     80.18
+    ],
+    [
+     0.022698,
+     82.14
+    ],
+    [
+     0.025192,
+     83.44
+    ],
+    [
+     0.027483,
+     84.1
+    ],
+    [
+     0.030016,
+     85.06
+    ],
+    [
+     0.032746,
+     86.04
+    ],
+    [
+     0.035115,
+     86.7
+    ],
+    [
+     0.03965,
+     87.99
+    ],
+    [
+     0.041794,
+     88.95
+    ],
+    [
+     0.044819,
+     89.93
+    ],
+    [
+     0.047242,
+     90.91
+    ],
+    [
+     0.049743,
+     91.55
+    ],
+    [
+     0.052433,
+     91.89
+    ],
+    [
+     0.055269,
+     92.21
+    ],
+    [
+     0.060296,
+     92.21
+    ],
+    [
+     0.070541,
+     92.85
+    ],
+    [
+     0.075645,
+     93.19
+    ],
+    [
+     0.07965,
+     93.51
+    ],
+    [
+     0.085414,
+     93.83
+    ],
+    [
+     0.090033,
+     94.15
+    ],
+    [
+     0.10533,
+     94.15
+    ],
+    [
+     0.11491,
+     94.49
+    ],
+    [
+     0.13929,
+     95.13
+    ],
+    [
+     0.16866,
+     95.44
+    ],
+    [
+     0.18739,
+     95.78
+    ],
+    [
+     0.35103,
+     95.78
+    ],
+    [
+     0.39679,
+     95.44
+    ],
+    [
+     0.44803,
+     95.13
+    ],
+    [
+     0.4978,
+     94.81
+    ],
+    [
+     0.60276,
+     94.15
+    ],
+    [
+     0.70517,
+     93.51
+    ],
+    [
+     0.75619,
+     93.19
+    ],
+    [
+     0.79709,
+     92.53
+    ],
+    [
+     0.90002,
+     91.89
+    ],
+    [
+     0.99999,
+     91.23
+    ]
+   ],
+   "cond": "VIN 4.2 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS high (fixed frequency), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = H)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_iout_5V5_3V3_psh": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.001,
+     6.49
+    ],
+    [
+     0.00119,
+     7.79
+    ],
+    [
+     0.001441,
+     8.75
+    ],
+    [
+     0.001717,
+     10.05
+    ],
+    [
+     0.002009,
+     11.37
+    ],
+    [
+     0.002268,
+     12.66
+    ],
+    [
+     0.00252,
+     13.96
+    ],
+    [
+     0.002999,
+     16.56
+    ],
+    [
+     0.003509,
+     18.5
+    ],
+    [
+     0.003966,
+     20.45
+    ],
+    [
+     0.004479,
+     22.39
+    ],
+    [
+     0.006025,
+     27.91
+    ],
+    [
+     0.007049,
+     30.84
+    ],
+    [
+     0.007559,
+     32.14
+    ],
+    [
+     0.007968,
+     33.44
+    ],
+    [
+     0.008544,
+     35.06
+    ],
+    [
+     0.009006,
+     36.36
+    ],
+    [
+     0.009321,
+     37.34
+    ],
+    [
+     0.009996,
+     38.95
+    ],
+    [
+     0.010537,
+     40.57
+    ],
+    [
+     0.011495,
+     42.21
+    ],
+    [
+     0.012541,
+     44.47
+    ],
+    [
+     0.013919,
+     47.08
+    ],
+    [
+     0.016871,
+     51.94
+    ],
+    [
+     0.018725,
+     53.9
+    ],
+    [
+     0.02008,
+     55.83
+    ],
+    [
+     0.022698,
+     58.77
+    ],
+    [
+     0.025192,
+     61.37
+    ],
+    [
+     0.027483,
+     63.62
+    ],
+    [
+     0.030016,
+     65.58
+    ],
+    [
+     0.032746,
+     67.54
+    ],
+    [
+     0.035115,
+     69.16
+    ],
+    [
+     0.03965,
+     71.75
+    ],
+    [
+     0.049743,
+     75.97
+    ],
+    [
+     0.055269,
+     77.59
+    ],
+    [
+     0.065781,
+     80.18
+    ],
+    [
+     0.070541,
+     81.48
+    ],
+    [
+     0.075645,
+     82.46
+    ],
+    [
+     0.07965,
+     83.12
+    ],
+    [
+     0.090033,
+     84.74
+    ],
+    [
+     0.093183,
+     85.4
+    ],
+    [
+     0.099926,
+     86.04
+    ],
+    [
+     0.10533,
+     86.7
+    ],
+    [
+     0.11491,
+     87.33
+    ],
+    [
+     0.13929,
+     88.95
+    ],
+    [
+     0.16866,
+     90.25
+    ],
+    [
+     0.18739,
+     90.91
+    ],
+    [
+     0.20095,
+     91.55
+    ],
+    [
+     0.2269,
+     92.21
+    ],
+    [
+     0.2521,
+     92.53
+    ],
+    [
+     0.27504,
+     92.85
+    ],
+    [
+     0.30005,
+     92.85
+    ],
+    [
+     0.35103,
+     93.19
+    ],
+    [
+     0.4978,
+     93.19
+    ],
+    [
+     0.60276,
+     92.85
+    ],
+    [
+     0.70517,
+     92.21
+    ],
+    [
+     0.75619,
+     92.21
+    ],
+    [
+     0.79709,
+     91.89
+    ],
+    [
+     0.90002,
+     91.23
+    ],
+    [
+     0.99999,
+     90.59
+    ]
+   ],
+   "cond": "VIN 5.5 V, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS high (fixed frequency), TA 25 C, log x axis read in mA, stored in A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Buck-Boost 3.3V Efficiency (PS/SYNC = H)",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_vin_500mA": {
+   "x": "vin_V",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1.8,
+     64.94
+    ],
+    [
+     1.8556,
+     67.2
+    ],
+    [
+     1.9021,
+     69.48
+    ],
+    [
+     1.9492,
+     71.44
+    ],
+    [
+     1.9675,
+     72.39
+    ],
+    [
+     1.9956,
+     73.37
+    ],
+    [
+     2.0237,
+     74.67
+    ],
+    [
+     2.0421,
+     76.31
+    ],
+    [
+     2.0702,
+     77.93
+    ],
+    [
+     2.0983,
+     79.23
+    ],
+    [
+     2.1258,
+     80.2
+    ],
+    [
+     2.1448,
+     81.16
+    ],
+    [
+     2.2004,
+     82.46
+    ],
+    [
+     2.2566,
+     83.76
+    ],
+    [
+     2.3496,
+     85.72
+    ],
+    [
+     2.3966,
+     86.36
+    ],
+    [
+     2.4895,
+     88.0
+    ],
+    [
+     2.5922,
+     89.29
+    ],
+    [
+     2.6949,
+     90.25
+    ],
+    [
+     2.797,
+     91.23
+    ],
+    [
+     2.8997,
+     91.89
+    ],
+    [
+     2.9461,
+     92.53
+    ],
+    [
+     3.0024,
+     92.85
+    ],
+    [
+     3.0488,
+     93.19
+    ],
+    [
+     3.1045,
+     93.19
+    ],
+    [
+     3.1607,
+     93.51
+    ],
+    [
+     3.2072,
+     93.83
+    ],
+    [
+     3.2444,
+     94.15
+    ],
+    [
+     3.3379,
+     94.15
+    ],
+    [
+     3.3936,
+     94.49
+    ],
+    [
+     3.44,
+     94.81
+    ],
+    [
+     3.4963,
+     95.13
+    ],
+    [
+     3.841,
+     95.13
+    ],
+    [
+     3.8967,
+     94.81
+    ],
+    [
+     4.242,
+     94.81
+    ],
+    [
+     4.2885,
+     94.49
+    ],
+    [
+     4.5403,
+     94.49
+    ],
+    [
+     4.5959,
+     94.15
+    ],
+    [
+     4.7451,
+     94.15
+    ],
+    [
+     4.8013,
+     93.83
+    ],
+    [
+     5.0434,
+     93.83
+    ],
+    [
+     5.0898,
+     93.51
+    ],
+    [
+     5.239,
+     93.51
+    ],
+    [
+     5.2952,
+     93.19
+    ],
+    [
+     5.3973,
+     93.19
+    ],
+    [
+     5.5,
+     92.85
+    ]
+   ],
+   "cond": "IOUT 500 mA, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS low",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Efficiency vs. Input Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_vin_100mA": {
+   "x": "vin_V",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1.8,
+     86.36
+    ],
+    [
+     1.9021,
+     86.04
+    ],
+    [
+     1.9302,
+     86.04
+    ],
+    [
+     1.9492,
+     85.72
+    ],
+    [
+     1.9675,
+     85.72
+    ],
+    [
+     1.9956,
+     86.04
+    ],
+    [
+     2.0237,
+     87.02
+    ],
+    [
+     2.0421,
+     88.64
+    ],
+    [
+     2.0702,
+     90.25
+    ],
+    [
+     2.0983,
+     91.23
+    ],
+    [
+     2.1258,
+     91.55
+    ],
+    [
+     2.1448,
+     91.89
+    ],
+    [
+     2.2004,
+     91.89
+    ],
+    [
+     2.3031,
+     92.53
+    ],
+    [
+     2.3966,
+     92.85
+    ],
+    [
+     2.4895,
+     93.51
+    ],
+    [
+     2.536,
+     94.15
+    ],
+    [
+     2.5922,
+     94.15
+    ],
+    [
+     2.6203,
+     93.83
+    ],
+    [
+     2.6387,
+     93.19
+    ],
+    [
+     2.6668,
+     92.53
+    ],
+    [
+     2.6949,
+     91.89
+    ],
+    [
+     2.7414,
+     91.23
+    ],
+    [
+     2.7695,
+     91.23
+    ],
+    [
+     2.797,
+     91.55
+    ],
+    [
+     2.8251,
+     92.21
+    ],
+    [
+     2.8435,
+     93.19
+    ],
+    [
+     2.8716,
+     94.15
+    ],
+    [
+     2.8997,
+     94.81
+    ],
+    [
+     2.9278,
+     94.81
+    ],
+    [
+     2.9461,
+     94.49
+    ],
+    [
+     2.9743,
+     93.83
+    ],
+    [
+     3.0024,
+     93.83
+    ],
+    [
+     3.0299,
+     94.15
+    ],
+    [
+     3.0488,
+     94.49
+    ],
+    [
+     3.0769,
+     95.13
+    ],
+    [
+     3.1045,
+     95.45
+    ],
+    [
+     3.1326,
+     95.45
+    ],
+    [
+     3.1607,
+     95.13
+    ],
+    [
+     3.2072,
+     94.81
+    ],
+    [
+     3.2444,
+     94.49
+    ],
+    [
+     3.3379,
+     94.49
+    ],
+    [
+     3.3936,
+     94.15
+    ],
+    [
+     3.4963,
+     93.83
+    ],
+    [
+     3.5989,
+     93.19
+    ],
+    [
+     3.6546,
+     92.85
+    ],
+    [
+     3.7011,
+     92.21
+    ],
+    [
+     3.7481,
+     91.89
+    ],
+    [
+     3.7946,
+     91.55
+    ],
+    [
+     3.8227,
+     91.23
+    ],
+    [
+     3.841,
+     90.59
+    ],
+    [
+     3.8691,
+     90.25
+    ],
+    [
+     3.8967,
+     90.25
+    ],
+    [
+     3.9064,
+     90.59
+    ],
+    [
+     3.9248,
+     90.91
+    ],
+    [
+     3.9437,
+     91.89
+    ],
+    [
+     3.9712,
+     93.19
+    ],
+    [
+     3.9902,
+     93.51
+    ],
+    [
+     3.9994,
+     93.51
+    ],
+    [
+     4.0085,
+     93.19
+    ],
+    [
+     4.0275,
+     92.85
+    ],
+    [
+     4.0556,
+     91.89
+    ],
+    [
+     4.0739,
+     90.59
+    ],
+    [
+     4.102,
+     89.61
+    ],
+    [
+     4.1301,
+     89.29
+    ],
+    [
+     4.1485,
+     89.29
+    ],
+    [
+     4.195,
+     89.93
+    ],
+    [
+     4.2139,
+     90.25
+    ],
+    [
+     4.242,
+     90.91
+    ],
+    [
+     4.2604,
+     91.23
+    ],
+    [
+     4.2885,
+     91.55
+    ],
+    [
+     4.3166,
+     91.55
+    ],
+    [
+     4.3349,
+     90.91
+    ],
+    [
+     4.363,
+     90.59
+    ],
+    [
+     4.3912,
+     90.25
+    ],
+    [
+     4.4376,
+     89.93
+    ],
+    [
+     4.4933,
+     89.93
+    ],
+    [
+     4.5959,
+     89.61
+    ],
+    [
+     4.6986,
+     89.61
+    ],
+    [
+     4.8013,
+     89.29
+    ],
+    [
+     4.9034,
+     88.95
+    ],
+    [
+     4.9596,
+     88.64
+    ],
+    [
+     5.0898,
+     88.64
+    ],
+    [
+     5.1363,
+     88.31
+    ],
+    [
+     5.1925,
+     88.0
+    ],
+    [
+     5.2952,
+     88.0
+    ],
+    [
+     5.3417,
+     88.31
+    ],
+    [
+     5.3973,
+     88.31
+    ],
+    [
+     5.4444,
+     88.0
+    ],
+    [
+     5.5,
+     87.66
+    ]
+   ],
+   "cond": "IOUT 100 mA, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS low",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Efficiency vs. Input Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "efficiency_vs_vin_10mA": {
+   "x": "vin_V",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     1.8,
+     81.82
+    ],
+    [
+     1.8556,
+     80.84
+    ],
+    [
+     1.8746,
+     80.52
+    ],
+    [
+     1.9021,
+     80.52
+    ],
+    [
+     1.9302,
+     80.84
+    ],
+    [
+     1.9492,
+     81.16
+    ],
+    [
+     1.9675,
+     81.82
+    ],
+    [
+     1.9956,
+     82.14
+    ],
+    [
+     2.0983,
+     82.14
+    ],
+    [
+     2.1448,
+     82.46
+    ],
+    [
+     2.1729,
+     82.8
+    ],
+    [
+     2.2004,
+     83.12
+    ],
+    [
+     2.2285,
+     83.76
+    ],
+    [
+     2.2566,
+     84.74
+    ],
+    [
+     2.275,
+     86.04
+    ],
+    [
+     2.3031,
+     86.7
+    ],
+    [
+     2.3496,
+     87.66
+    ],
+    [
+     2.3966,
+     88.0
+    ],
+    [
+     2.4149,
+     88.0
+    ],
+    [
+     2.4431,
+     87.66
+    ],
+    [
+     2.4895,
+     87.66
+    ],
+    [
+     2.5176,
+     88.31
+    ],
+    [
+     2.536,
+     89.29
+    ],
+    [
+     2.5641,
+     89.93
+    ],
+    [
+     2.5922,
+     90.59
+    ],
+    [
+     2.6203,
+     90.59
+    ],
+    [
+     2.6387,
+     90.25
+    ],
+    [
+     2.6949,
+     89.61
+    ],
+    [
+     2.7414,
+     89.29
+    ],
+    [
+     2.797,
+     89.29
+    ],
+    [
+     2.8251,
+     89.61
+    ],
+    [
+     2.8435,
+     89.93
+    ],
+    [
+     2.8716,
+     90.25
+    ],
+    [
+     2.8997,
+     90.25
+    ],
+    [
+     2.9461,
+     89.93
+    ],
+    [
+     3.0024,
+     89.61
+    ],
+    [
+     3.0488,
+     89.29
+    ],
+    [
+     3.0769,
+     88.95
+    ],
+    [
+     3.1045,
+     88.31
+    ],
+    [
+     3.1326,
+     87.34
+    ],
+    [
+     3.1607,
+     86.04
+    ],
+    [
+     3.179,
+     84.74
+    ],
+    [
+     3.2072,
+     84.1
+    ],
+    [
+     3.2261,
+     84.1
+    ],
+    [
+     3.2444,
+     84.42
+    ],
+    [
+     3.2725,
+     84.74
+    ],
+    [
+     3.2909,
+     85.06
+    ],
+    [
+     3.319,
+     84.74
+    ],
+    [
+     3.3379,
+     84.42
+    ],
+    [
+     3.3655,
+     83.76
+    ],
+    [
+     3.3936,
+     83.44
+    ],
+    [
+     3.44,
+     83.44
+    ],
+    [
+     3.4963,
+     83.76
+    ],
+    [
+     3.5244,
+     84.1
+    ],
+    [
+     3.5427,
+     84.42
+    ],
+    [
+     3.5708,
+     84.74
+    ],
+    [
+     3.5989,
+     84.74
+    ],
+    [
+     3.6265,
+     84.42
+    ],
+    [
+     3.6546,
+     83.76
+    ],
+    [
+     3.6735,
+     83.12
+    ],
+    [
+     3.7011,
+     82.8
+    ],
+    [
+     3.7946,
+     82.8
+    ],
+    [
+     3.8227,
+     82.46
+    ],
+    [
+     3.841,
+     82.14
+    ],
+    [
+     3.8691,
+     81.82
+    ],
+    [
+     3.8967,
+     81.5
+    ],
+    [
+     3.9437,
+     81.5
+    ],
+    [
+     3.9712,
+     81.82
+    ],
+    [
+     3.9994,
+     82.14
+    ],
+    [
+     4.0275,
+     83.12
+    ],
+    [
+     4.0556,
+     84.42
+    ],
+    [
+     4.0739,
+     85.72
+    ],
+    [
+     4.102,
+     86.7
+    ],
+    [
+     4.1301,
+     87.02
+    ],
+    [
+     4.2604,
+     87.02
+    ],
+    [
+     4.2885,
+     86.36
+    ],
+    [
+     4.2976,
+     85.72
+    ],
+    [
+     4.3166,
+     85.06
+    ],
+    [
+     4.3349,
+     83.44
+    ],
+    [
+     4.363,
+     81.82
+    ],
+    [
+     4.3814,
+     81.16
+    ],
+    [
+     4.3912,
+     80.84
+    ],
+    [
+     4.4187,
+     80.52
+    ],
+    [
+     4.4376,
+     80.84
+    ],
+    [
+     4.4657,
+     81.5
+    ],
+    [
+     4.4933,
+     81.82
+    ],
+    [
+     4.5959,
+     81.82
+    ],
+    [
+     4.6424,
+     81.16
+    ],
+    [
+     4.6986,
+     80.2
+    ],
+    [
+     4.7267,
+     79.55
+    ],
+    [
+     4.7451,
+     78.57
+    ],
+    [
+     4.7732,
+     77.93
+    ],
+    [
+     4.8013,
+     77.27
+    ],
+    [
+     4.8288,
+     77.27
+    ],
+    [
+     4.8478,
+     77.61
+    ],
+    [
+     4.8753,
+     77.61
+    ],
+    [
+     4.9034,
+     77.93
+    ],
+    [
+     4.9596,
+     77.93
+    ],
+    [
+     5.0061,
+     77.61
+    ],
+    [
+     5.0434,
+     76.95
+    ],
+    [
+     5.0898,
+     75.97
+    ],
+    [
+     5.118,
+     75.33
+    ],
+    [
+     5.1363,
+     74.03
+    ],
+    [
+     5.1644,
+     73.05
+    ],
+    [
+     5.1925,
+     72.39
+    ],
+    [
+     5.2206,
+     72.07
+    ],
+    [
+     5.239,
+     71.75
+    ],
+    [
+     5.2671,
+     71.44
+    ],
+    [
+     5.2952,
+     71.1
+    ],
+    [
+     5.3227,
+     70.46
+    ],
+    [
+     5.3417,
+     69.8
+    ],
+    [
+     5.3698,
+     69.16
+    ],
+    [
+     5.3973,
+     68.84
+    ],
+    [
+     5.4254,
+     68.84
+    ],
+    [
+     5.4444,
+     69.48
+    ],
+    [
+     5.5,
+     70.46
+    ]
+   ],
+   "cond": "IOUT 10 mA, VOUT 3.3 V, L 2.2 uH, COUT 20 uF, PS low",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Efficiency vs. Input Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale; colour mapped by the coloured legend text"
+  },
+  "max_output_current_vs_vin": {
+   "x": "vin_V",
+   "y": "output_current_mA",
+   "points": [
+    [
+     1.8,
+     350.5
+    ],
+    [
+     1.8747,
+     415.3
+    ],
+    [
+     1.9495,
+     480.4
+    ],
+    [
+     2.0242,
+     545.2
+    ],
+    [
+     2.099,
+     597.1
+    ],
+    [
+     2.1737,
+     642.7
+    ],
+    [
+     2.2485,
+     675.1
+    ],
+    [
+     2.3232,
+     714.2
+    ],
+    [
+     2.398,
+     746.6
+    ],
+    [
+     2.697,
+     902.5
+    ],
+    [
+     2.996,
+     1052.0
+    ],
+    [
+     3.1454,
+     1129.9
+    ],
+    [
+     3.2294,
+     1168.7
+    ],
+    [
+     3.3041,
+     1201.4
+    ],
+    [
+     3.3697,
+     1227.0
+    ],
+    [
+     3.4352,
+     1246.6
+    ],
+    [
+     3.51,
+     1266.2
+    ],
+    [
+     3.5474,
+     1279.0
+    ],
+    [
+     3.6031,
+     1298.6
+    ],
+    [
+     3.6595,
+     1318.2
+    ],
+    [
+     3.725,
+     1350.5
+    ],
+    [
+     3.8745,
+     1408.9
+    ],
+    [
+     3.9493,
+     1441.7
+    ],
+    [
+     4.0332,
+     1467.6
+    ],
+    [
+     4.1172,
+     1486.8
+    ],
+    [
+     4.2011,
+     1500.0
+    ],
+    [
+     4.2949,
+     1500.0
+    ],
+    [
+     4.388,
+     1493.6
+    ],
+    [
+     4.5001,
+     1480.4
+    ],
+    [
+     4.603,
+     1467.6
+    ],
+    [
+     4.8089,
+     1428.5
+    ],
+    [
+     4.9112,
+     1415.7
+    ],
+    [
+     4.9958,
+     1402.5
+    ],
+    [
+     5.1453,
+     1389.7
+    ],
+    [
+     5.2666,
+     1376.5
+    ],
+    [
+     5.3787,
+     1363.7
+    ],
+    [
+     5.5,
+     1350.5
+    ]
+   ],
+   "cond": "VOUT 3.3 V, COUT 20 uF, PS high",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Typical Operating Characteristics, Maximum Output Current vs. Input Voltage",
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot grid lines; about +/-0.5 % of full scale (+/-10 mA)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "fOSC fixed 1 MHz (0.8-1.2 MHz); no RT or SYNC pin; PS low enables power save mode at light load, PS high forces fixed-frequency PWM",
+   "src": "ds",
+   "loc": "p. 4 EC fOSC; p. 9 Power Save Mode",
+   "check": "fixed; use the 0.8 MHz minimum in the inductor equations (p. 10: f is the minimum switching frequency)"
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(VOUT/VFB - 1), VFB 0.5 V, R2 80-500 kohm; feed-forward Cff across R1: Cff = [(487 kohm/R1) x 20] - 20 (pF)",
+   "src": "ds",
+   "loc": "p. 9 Output Voltage Setting; p. 6 Typical Application Circuit",
+   "check": "Typical application: R1 487k, R2 86.6k gives 3.31 V; the printed Cff formula gives 0 pF at R1 = 487 kohm and 20 pF at R1 = 243.5 kohm (computed)"
+  },
+  "inductor": {
+   "expr": "Buck: L1 > VOUT*(VIN(MAX) - VOUT)/(f*dIL*VIN(MAX)); boost: L2 > VIN(MIN)*(VOUT - VIN(MIN))/(f*dIL*VOUT); f = minimum switching frequency; use the larger",
+   "src": "ds",
+   "loc": "p. 10 Inductor Selection",
+   "check": "3.3 V from 2.5-4.2 V with the example 2.2 uH at f 0.8 MHz: buck dIL = 0.40 A, boost dIL = 0.34 A (computed); no target dIL is printed"
+  },
+  "output_ripple": {
+   "expr": "Buck: dVOUT = VOUT*(VIN - VOUT)/(VIN*8*L*fOSC^2*COUT); boost: dVOUT = ILOAD*(VOUT - VIN)/(COUT*VOUT*fOSC)",
+   "src": "ds",
+   "loc": "p. 10 Output Capacitor Selection",
+   "check": "COUT 20 uF, 1 MHz: boost 2.5 V to 3.3 V at 0.8 A gives 9.7 mV; buck 4.2 V to 3.3 V with 2.2 uH gives 2.0 mV (computed, no DC-bias derating)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "No minimum on- or off-time is published (buck-boost; the controller blends modes near VIN = VOUT)."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "DS6150A/B-05 prints only the package outline, no recommended land pattern."
+  },
+  {
+   "key": "current_limit_A.typ",
+   "reason": "Only ILIM >= 1.6 A at VIN 3.6 V; whether it limits peak or average current is not stated, and no curve."
+  },
+  {
+   "key": "switch_mohm_limits",
+   "reason": "0.15 ohm typicals only; which switch is which (buck high side, boost low side) is not given per switch."
+  },
+  {
+   "key": "tsd_hysteresis_C",
+   "reason": "Thermal shutdown hysteresis exists (p. 9) but no value is printed."
+  },
+  {
+   "key": "regulation_curves",
+   "reason": "Output voltage vs. output current / input voltage plots (p. 7) were not digitized."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Richtek product page for RT6150A returned 404 at the guessed URL; no SIMPLIS/SPICE model reference found."
+  }
+ ],
+ "notes": [
+  "Buck-boost: buck mode when VIN > VOUT, boost when VIN < VOUT, buck-boost blend near VIN = VOUT with minimum inductor ripple (p. 3). Two N and two P switches; VOUT is disconnected from VIN in shutdown, so VOUT may fall below VIN (p. 9).",
+  "Typical application (p. 6): CIN 10 uF, COUT 20 uF, L 2.2 uH, R1 487k, R2 86.6k, VINA tied to VIN.",
+  "Maximum output current (VOUT 3.3 V, PS high) reads 0.35 A at VIN 1.8 V, 1.0 A near 2.9 V, peak 1.50 A at 4.2-4.3 V (curve max_output_current_vs_vin); 0.8 A is reached at about 2.5 V (interpolated).",
+  "Layout (p. 11): EP and both GND pins to a solid ground plane; output capacitors connect directly to the feedback network."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C147971",
+   "library": "extended",
+   "count": 4510,
+   "url": "https://jlcpcb.com/partdetail/C147971",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

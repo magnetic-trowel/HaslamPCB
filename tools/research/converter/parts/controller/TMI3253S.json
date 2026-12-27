@@ -1,0 +1,1577 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMI3253S",
+ "manufacturer": "TOLL Microelectronic (TMI)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TMI3253S: 4.5-18 V input, 3 A (3.5 A at 1.2 V out) synchronous buck, constant on-time (COT) control with an OTA error amplifier and internal compensation, 600 kHz (450-750), 70/35 mohm integrated FETs, 3.7/4/4.5 A low-side valley current limit, VFB 0.588/0.6/0.612 V (S variant), 80 ns minimum on-time, 90 % maximum duty, power-save mode at light load, input OVP 19.3 V, hiccup short-circuit protection. SOT23-6 with bootstrap (BS) pin.",
+ "family": "TMI3253/S/T: TMI3253 (VFB 0.8 V) and TMI3253T (0.765 V) share one pinout (GND 1, LX 2, IN 3, FB 4, EN 5, BS 6); TMI3253S (0.6 V) has a different pinout. TMI3253SH, TMI3253TH and TMI32530 are separate parts not in this datasheet.",
+ "variants": [
+  {
+   "mpn": "TMI3253S",
+   "note": "SOT23-6, top mark TS3XXX, VFB 0.6 V, pinout BS 1, GND 2, FB 3, EN 4, IN 5, LX 6 (this record)"
+  },
+  {
+   "mpn": "TMI3253",
+   "note": "SOT23-6, top mark TM3XXX, VFB 0.784/0.8/0.816 V, different pinout; JLC C478941 (not used here)"
+  },
+  {
+   "mpn": "TMI3253T",
+   "note": "SOT23-6, top mark TT3XXX, VFB 0.750/0.765/0.780 V, same pinout as TMI3253"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b217894d0567069215c9e521e2d81ef4.pdf?productCode=C478943",
+   "revision": "TMI3253/S/T V2.3 2024.08 (TOLL Microelectronic, 16 pages; PDF created 2024-08-07)",
+   "retrieved": "2026-12-18",
+   "sha256": "b58c2a4a18985f81d26111bafe99d608bf913da3ef10ecf34bb12e7d17e9ad4d",
+   "note": "LCSC mirror linked from the C478943 listing (wrapper https://www.lcsc.com/datasheet/lcsc_datasheet_2409031609_TMI-TMI3253S_C478943.pdf, sha256 631374db2d8be8686d1dd399c07e1ae0e5769a398173cf5b4a50acf09ae3f13e). www.toll-semi.com was not fetched."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C478943",
+   "revision": "JLCPCB assembly parts library search \"TMI3253\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "54fb8da95bef9352e569db9b88a2376e5cb80a91b8031624762a738a9d564443",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6 (A 2.80-3.00 x B1 1.50-1.70 mm body, lead span B 2.60-3.00 mm, 1.05 mm max height, 0.95 mm pitch)",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.05
+  ],
+  "pins": {
+   "1": "BS (bootstrap; 0.1 uF to LX)",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "IN",
+   "6": "LX"
+  },
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] using typical B1 1.60 and A 2.90 and maximum C 1.05 (p. 14 Package Information table). TMI3253S pins from the p. 2 package drawing (right) and the p. 3 Pin Functions TMI3253S column. No land pattern is published."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18,
+   "cond": "input voltage range; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Recommended Operating Conditions p. 3"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "input supply and EN",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "lx_abs_max_V": {
+   "min": -0.3,
+   "max": 20,
+   "cond": "LX DC",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "lx_transient_abs_max_V": {
+   "min": -4.5,
+   "max": 22,
+   "cond": "LX, < 10 ns transient",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "bs_abs_max_V": {
+   "min": -0.3,
+   "max": 26,
+   "cond": "BS to GND (BS to LX -0.3 to 6 V)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "fb_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "ovp_V": {
+   "min": 18.7,
+   "typ": 19.3,
+   "max": 19.8,
+   "cond": "input OVP threshold; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "uvlo_V": {
+   "typ": 4.3,
+   "cond": "UVLO rising threshold; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.35,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 300,
+   "cond": "VEN 2 V, VFB = 105 % of VREF (not switching); VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 5,
+   "max": 10,
+   "cond": "VIN 12 V, EN 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TMI3253S regulated feedback voltage, TA 25 C, 4.5 V <= VIN <= 18 V (+/-2 %)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 70,
+   "cond": "high-side switch on-resistance; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 35,
+   "cond": "low-side switch on-resistance; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "hs_leakage_uA": {
+   "min": 1,
+   "max": 10,
+   "cond": "high-side switch leakage, VEN 0 V, VLX 0 V; the 1 uA is printed in the Min column",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "current_limit_A": {
+   "min": 3.7,
+   "typ": 4,
+   "max": 4.5,
+   "cond": "switch valley current limit (low-side FET, cycle by cycle), minimum duty cycle; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Over-Current-Protection p. 6",
+   "type": "valley"
+  },
+  "on_time_ns": {
+   "min": 132,
+   "typ": 166,
+   "max": 200,
+   "cond": "on time, VIN 12 V, VOUT 1.2 V, IOUT 1 A",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "clock_kHz": {
+   "min": 450,
+   "typ": 600,
+   "max": 750,
+   "cond": "oscillation frequency (condition printed as \"Maximum Duty Cycle\"); VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 90,
+   "cond": "maximum duty cycle; VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 80,
+   "cond": "minimum on-time; guaranteed by design (Note 4)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "internal soft-start time",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4; Internal Soft-Start p. 6"
+  },
+  "hiccup_on_ms": {
+   "typ": 1.2,
+   "cond": "hiccup on time; guaranteed by design (Note 4)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "hiccup_off_ms": {
+   "typ": 3.6,
+   "cond": "hiccup time before restart; guaranteed by design (Note 4)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "uvp_threshold_pct": {
+   "typ": 46,
+   "cond": "output under-voltage (hiccup entry) threshold, % of VREF",
+   "src": "ds",
+   "loc": "Over-Current-Protection and Short Circuits Protection p. 6",
+   "method": "text"
+  },
+  "en_rising_V": {
+   "min": 0.85,
+   "typ": 0.95,
+   "max": 1.05,
+   "cond": "EN rising threshold",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "en_hysteresis_mV": {
+   "typ": 180,
+   "cond": "EN hysteresis",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tsd_C": {
+   "typ": 165,
+   "cond": "thermal shutdown threshold; guaranteed by design (Note 4)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30,
+   "cond": "thermal shutdown hysteresis (Note 4)",
+   "src": "ds",
+   "loc": "Electrical Characteristics p. 4"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "Recommended Operating Conditions p. 3"
+  },
+  "tj_abs_max_C": {
+   "max": 160,
+   "cond": "junction temperature (absolute maximum, Note 2)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "theta_ja_K_W": {
+   "typ": 100,
+   "cond": "JESD51-7 4-layer PCB (Note 3)",
+   "src": "ds",
+   "loc": "Thermal Resistance p. 3"
+  },
+  "theta_jc_K_W": {
+   "typ": 56,
+   "cond": "junction to case (top), JESD51-7 4-layer PCB",
+   "src": "ds",
+   "loc": "Thermal Resistance p. 3"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.2,
+   "cond": "junction to board, JESD51-7 4-layer PCB",
+   "src": "ds",
+   "loc": "Thermal Resistance p. 3"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.0,
+   "cond": "junction-to-case(top) characterization parameter psiJC",
+   "src": "ds",
+   "loc": "Thermal Resistance p. 3"
+  },
+  "power_dissipation_W": {
+   "max": 1.0,
+   "cond": "power dissipation (absolute maximum, 1000 mW; no TA stated)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings p. 2"
+  },
+  "esd_hbm_V": {
+   "min": 2000,
+   "cond": "HBM, all pins, +/-2000 V (JS-001)",
+   "src": "ds",
+   "loc": "ESD Rating p. 3"
+  },
+  "esd_cdm_V": {
+   "min": 1000,
+   "cond": "CDM, all pins, +/-1000 V",
+   "src": "ds",
+   "loc": "ESD Rating p. 3"
+  },
+  "inductor_uH": {
+   "min": 1.0,
+   "max": 4.7,
+   "cond": "recommended range; DC rating at least 25 % above maximum load",
+   "src": "ds",
+   "loc": "Selecting the Inductor p. 7",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 22,
+   "cond": "CIN1 22 uF plus CIN2 100 nF in every typical circuit",
+   "src": "ds",
+   "loc": "Typical Application p. 1; Figures 4-9 pp. 10-12",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 44,
+   "cond": "CO1 + CO2 = 2 x 22 uF in every typical circuit",
+   "src": "ds",
+   "loc": "Typical Application p. 1; Figures 4-9 pp. 10-12",
+   "method": "text"
+  },
+  "cbs_uF": {
+   "typ": 0.1,
+   "cond": "bootstrap capacitor C4",
+   "src": "ds",
+   "loc": "Typical Application p. 1",
+   "method": "text"
+  },
+  "cfb_pF": {
+   "min": 20,
+   "max": 100,
+   "cond": "feed-forward capacitor across R1 (Table 1 uses 33 pF)",
+   "src": "ds",
+   "loc": "Figure 2 and Table 1 p. 6",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "efficiency_vs_load_9V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0101,
+     75.44
+    ],
+    [
+     0.0203,
+     85.66
+    ],
+    [
+     0.0502,
+     88.15
+    ],
+    [
+     0.0804,
+     88.93
+    ],
+    [
+     0.0993,
+     89.23
+    ],
+    [
+     0.2002,
+     90.31
+    ],
+    [
+     0.3503,
+     92.07
+    ],
+    [
+     0.5005,
+     93.35
+    ],
+    [
+     0.8001,
+     93.57
+    ],
+    [
+     0.9999,
+     93.48
+    ],
+    [
+     1.2,
+     93.41
+    ],
+    [
+     1.5,
+     92.79
+    ],
+    [
+     1.8,
+     92.19
+    ],
+    [
+     2.0,
+     91.57
+    ],
+    [
+     2.2,
+     90.98
+    ],
+    [
+     2.5,
+     90.1
+    ],
+    [
+     2.799,
+     89.07
+    ],
+    [
+     3.0,
+     88.42
+    ],
+    [
+     3.1,
+     87.68
+    ],
+    [
+     3.2,
+     87.31
+    ]
+   ],
+   "cond": "VIN 9 V, VOUT 3.3 V, L 4.7 uH, DCR 30 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 3.3 V, L 4.7 uH, DCR 30 mohm (same plot on p. 1) (red trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_12V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0101,
+     72.39
+    ],
+    [
+     0.0204,
+     83.36
+    ],
+    [
+     0.0502,
+     85.94
+    ],
+    [
+     0.0805,
+     86.48
+    ],
+    [
+     0.0993,
+     87.06
+    ],
+    [
+     0.2003,
+     88.31
+    ],
+    [
+     0.3503,
+     89.97
+    ],
+    [
+     0.5005,
+     91.69
+    ],
+    [
+     0.798,
+     92.11
+    ],
+    [
+     0.9999,
+     92.27
+    ],
+    [
+     1.2,
+     92.22
+    ],
+    [
+     1.5,
+     91.86
+    ],
+    [
+     1.8,
+     91.34
+    ],
+    [
+     2.0,
+     90.74
+    ],
+    [
+     2.2,
+     90.22
+    ],
+    [
+     2.5,
+     89.28
+    ],
+    [
+     2.799,
+     88.3
+    ],
+    [
+     3.0,
+     87.42
+    ],
+    [
+     3.1,
+     86.98
+    ],
+    [
+     3.2,
+     86.44
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, L 4.7 uH, DCR 30 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 3.3 V, L 4.7 uH, DCR 30 mohm (same plot on p. 1) (blue trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_16V_3V3": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0101,
+     68.6
+    ],
+    [
+     0.0205,
+     80.65
+    ],
+    [
+     0.0503,
+     83.97
+    ],
+    [
+     0.0801,
+     84.64
+    ],
+    [
+     0.0995,
+     85.36
+    ],
+    [
+     0.2004,
+     86.81
+    ],
+    [
+     0.3505,
+     88.34
+    ],
+    [
+     0.5033,
+     90.05
+    ],
+    [
+     0.8001,
+     91.18
+    ],
+    [
+     0.9999,
+     91.42
+    ],
+    [
+     1.2,
+     91.56
+    ],
+    [
+     1.5,
+     91.11
+    ],
+    [
+     1.8,
+     90.58
+    ],
+    [
+     2.0,
+     90.02
+    ],
+    [
+     2.2,
+     89.41
+    ],
+    [
+     2.5,
+     88.5
+    ],
+    [
+     2.799,
+     87.58
+    ],
+    [
+     3.0,
+     86.8
+    ],
+    [
+     3.1,
+     86.26
+    ],
+    [
+     3.2,
+     85.72
+    ]
+   ],
+   "cond": "VIN 16 V, VOUT 3.3 V, L 4.7 uH, DCR 30 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 3.3 V, L 4.7 uH, DCR 30 mohm (same plot on p. 1) (green trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_9V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0104,
+     86.5
+    ],
+    [
+     0.0195,
+     89.01
+    ],
+    [
+     0.0491,
+     90.96
+    ],
+    [
+     0.0793,
+     91.48
+    ],
+    [
+     0.0994,
+     91.88
+    ],
+    [
+     0.1989,
+     92.91
+    ],
+    [
+     0.349,
+     93.88
+    ],
+    [
+     0.4999,
+     95.12
+    ],
+    [
+     0.7999,
+     95.96
+    ],
+    [
+     0.9998,
+     95.72
+    ],
+    [
+     1.2,
+     95.57
+    ],
+    [
+     1.5,
+     95.18
+    ],
+    [
+     1.8,
+     94.72
+    ],
+    [
+     1.999,
+     94.25
+    ],
+    [
+     2.2,
+     93.94
+    ],
+    [
+     2.499,
+     93.14
+    ],
+    [
+     2.8,
+     92.26
+    ],
+    [
+     3.0,
+     91.65
+    ],
+    [
+     3.099,
+     91.21
+    ],
+    [
+     3.2,
+     90.8
+    ],
+    [
+     3.5,
+     88.95
+    ]
+   ],
+   "cond": "VIN 9 V, VOUT 5 V, L 4.7 uH, DCR 30 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 5 V, L 4.7 uH, DCR 30 mohm (red trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_12V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0106,
+     84.25
+    ],
+    [
+     0.0197,
+     87.02
+    ],
+    [
+     0.0493,
+     89.09
+    ],
+    [
+     0.0795,
+     89.83
+    ],
+    [
+     0.0997,
+     90.12
+    ],
+    [
+     0.1992,
+     90.91
+    ],
+    [
+     0.3493,
+     91.91
+    ],
+    [
+     0.4995,
+     93.14
+    ],
+    [
+     0.7999,
+     94.36
+    ],
+    [
+     0.9998,
+     94.55
+    ],
+    [
+     1.2,
+     94.51
+    ],
+    [
+     1.5,
+     94.29
+    ],
+    [
+     1.8,
+     94.02
+    ],
+    [
+     1.999,
+     93.64
+    ],
+    [
+     2.2,
+     93.21
+    ],
+    [
+     2.499,
+     92.44
+    ],
+    [
+     2.8,
+     91.66
+    ],
+    [
+     3.0,
+     91.08
+    ],
+    [
+     3.099,
+     90.64
+    ],
+    [
+     3.2,
+     90.23
+    ],
+    [
+     3.5,
+     88.03
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, L 4.7 uH, DCR 30 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 5 V, L 4.7 uH, DCR 30 mohm (blue trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_16V_5V": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0106,
+     80.99
+    ],
+    [
+     0.0208,
+     84.87
+    ],
+    [
+     0.0505,
+     87.16
+    ],
+    [
+     0.0807,
+     87.95
+    ],
+    [
+     0.0996,
+     88.31
+    ],
+    [
+     0.2004,
+     89.63
+    ],
+    [
+     0.3506,
+     90.05
+    ],
+    [
+     0.4999,
+     91.07
+    ],
+    [
+     0.7999,
+     92.94
+    ],
+    [
+     0.9998,
+     93.17
+    ],
+    [
+     1.2,
+     93.05
+    ],
+    [
+     1.5,
+     92.85
+    ],
+    [
+     1.8,
+     92.56
+    ],
+    [
+     1.999,
+     91.97
+    ],
+    [
+     2.2,
+     91.7
+    ],
+    [
+     2.499,
+     91.08
+    ],
+    [
+     2.8,
+     90.28
+    ],
+    [
+     3.0,
+     89.92
+    ],
+    [
+     3.099,
+     89.45
+    ],
+    [
+     3.5,
+     87.18
+    ]
+   ],
+   "cond": "VIN 16 V, VOUT 5 V, L 4.7 uH, DCR 30 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 5 V, L 4.7 uH, DCR 30 mohm (green trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_9V_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0095,
+     66.01
+    ],
+    [
+     0.0193,
+     76.5
+    ],
+    [
+     0.049,
+     80.62
+    ],
+    [
+     0.0792,
+     81.95
+    ],
+    [
+     0.0994,
+     82.47
+    ],
+    [
+     0.199,
+     84.16
+    ],
+    [
+     0.3528,
+     86.29
+    ],
+    [
+     0.5001,
+     88.37
+    ],
+    [
+     0.8,
+     89.35
+    ],
+    [
+     1.0,
+     88.94
+    ],
+    [
+     1.2,
+     88.33
+    ],
+    [
+     1.5,
+     87.23
+    ],
+    [
+     1.8,
+     85.83
+    ],
+    [
+     2.0,
+     84.98
+    ],
+    [
+     2.2,
+     84.02
+    ],
+    [
+     2.5,
+     82.35
+    ],
+    [
+     2.8,
+     80.68
+    ],
+    [
+     3.0,
+     79.53
+    ],
+    [
+     3.1,
+     78.99
+    ],
+    [
+     3.199,
+     78.42
+    ],
+    [
+     3.499,
+     76.61
+    ]
+   ],
+   "cond": "VIN 9 V, VOUT 1.2 V, L 2.2 uH, DCR 20 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 1.2 V, L 2.2 uH, DCR 20 mohm (red trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_12V_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0102,
+     62.67
+    ],
+    [
+     0.0217,
+     73.73
+    ],
+    [
+     0.0515,
+     77.99
+    ],
+    [
+     0.0805,
+     79.58
+    ],
+    [
+     0.1006,
+     80.2
+    ],
+    [
+     0.2015,
+     82.08
+    ],
+    [
+     0.35,
+     84.16
+    ],
+    [
+     0.5001,
+     86.01
+    ],
+    [
+     0.8,
+     87.76
+    ],
+    [
+     1.0,
+     87.67
+    ],
+    [
+     1.2,
+     86.94
+    ],
+    [
+     1.5,
+     85.66
+    ],
+    [
+     1.8,
+     84.35
+    ],
+    [
+     2.0,
+     83.43
+    ],
+    [
+     2.2,
+     82.38
+    ],
+    [
+     2.5,
+     80.94
+    ],
+    [
+     2.8,
+     79.19
+    ],
+    [
+     3.0,
+     78.21
+    ],
+    [
+     3.1,
+     77.49
+    ],
+    [
+     3.199,
+     76.82
+    ],
+    [
+     3.499,
+     74.55
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1.2 V, L 2.2 uH, DCR 20 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 1.2 V, L 2.2 uH, DCR 20 mohm (blue trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "efficiency_vs_load_16V_1V2": {
+   "x": "load_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0095,
+     56.47
+    ],
+    [
+     0.0193,
+     68.33
+    ],
+    [
+     0.049,
+     74.49
+    ],
+    [
+     0.0792,
+     76.54
+    ],
+    [
+     0.0994,
+     77.3
+    ],
+    [
+     0.1989,
+     79.5
+    ],
+    [
+     0.3489,
+     81.78
+    ],
+    [
+     0.4992,
+     83.8
+    ],
+    [
+     0.7994,
+     84.81
+    ],
+    [
+     1.004,
+     84.7
+    ],
+    [
+     1.203,
+     84.29
+    ],
+    [
+     1.503,
+     83.32
+    ],
+    [
+     1.8,
+     81.91
+    ],
+    [
+     2.0,
+     81.06
+    ],
+    [
+     2.2,
+     80.35
+    ],
+    [
+     2.5,
+     78.48
+    ],
+    [
+     2.8,
+     77.01
+    ],
+    [
+     3.0,
+     75.89
+    ],
+    [
+     3.1,
+     75.02
+    ],
+    [
+     3.199,
+     74.43
+    ],
+    [
+     3.499,
+     72.5
+    ]
+   ],
+   "cond": "VIN 16 V, VOUT 1.2 V, L 2.2 uH, DCR 20 mohm; TA 25 C (stated on the p. 1 copy only); measured on the 0.8 V-reference TMI3253 circuits of Figures 4-9 (variant not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Efficiency, VOUT 1.2 V, L 2.2 uH, DCR 20 mohm (green trace)",
+   "uncertainty": "vertices of the PDF vector curve (pdftocairo SVG) mapped through the vector grid lines; the plotted curve has only these vertices; about +/-0.1 % of full scale"
+  },
+  "load_regulation_5V": {
+   "x": "load_current_A",
+   "y": "vout_error_pct",
+   "points": [
+    [
+     0.0002,
+     0.683
+    ],
+    [
+     0.0014,
+     0.538
+    ],
+    [
+     0.0024,
+     0.456
+    ],
+    [
+     0.0054,
+     0.357
+    ],
+    [
+     0.0085,
+     0.316
+    ],
+    [
+     0.0104,
+     0.295
+    ],
+    [
+     0.0206,
+     0.286
+    ],
+    [
+     0.0503,
+     0.286
+    ],
+    [
+     0.0809,
+     0.3
+    ],
+    [
+     0.1003,
+     0.269
+    ],
+    [
+     0.2004,
+     0.274
+    ],
+    [
+     0.5005,
+     0.279
+    ],
+    [
+     0.8008,
+     0.275
+    ],
+    [
+     1.001,
+     0.236
+    ],
+    [
+     1.201,
+     0.185
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.801,
+     -0.185
+    ],
+    [
+     2.001,
+     -0.259
+    ],
+    [
+     2.201,
+     -0.263
+    ],
+    [
+     2.501,
+     -0.224
+    ],
+    [
+     2.8,
+     -0.169
+    ],
+    [
+     3.0,
+     -0.075
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 5 V, TA 25 C; normalised to 0 % at 1.5 A by the vendor",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Load Regulation (blue trace)",
+   "uncertainty": "vertices of the PDF vector curve mapped through the vector grid lines; about +/-0.01 %"
+  },
+  "load_regulation_3V3": {
+   "x": "load_current_A",
+   "y": "vout_error_pct",
+   "points": [
+    [
+     0.0002,
+     0.83
+    ],
+    [
+     0.0014,
+     0.608
+    ],
+    [
+     0.0024,
+     0.515
+    ],
+    [
+     0.0054,
+     0.391
+    ],
+    [
+     0.0085,
+     0.359
+    ],
+    [
+     0.0104,
+     0.364
+    ],
+    [
+     0.0206,
+     0.32
+    ],
+    [
+     0.0503,
+     0.302
+    ],
+    [
+     0.0809,
+     0.304
+    ],
+    [
+     0.1003,
+     0.316
+    ],
+    [
+     0.2004,
+     0.3
+    ],
+    [
+     0.5005,
+     0.316
+    ],
+    [
+     0.8008,
+     0.266
+    ],
+    [
+     1.001,
+     0.247
+    ],
+    [
+     1.201,
+     0.184
+    ],
+    [
+     1.501,
+     0.0
+    ],
+    [
+     1.801,
+     -0.12
+    ],
+    [
+     2.001,
+     -0.155
+    ],
+    [
+     2.201,
+     -0.144
+    ],
+    [
+     2.501,
+     -0.087
+    ],
+    [
+     2.8,
+     -0.006
+    ],
+    [
+     3.0,
+     0.074
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C; normalised to 0 % at 1.5 A by the vendor",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Load Regulation (red trace)",
+   "uncertainty": "vertices of the PDF vector curve mapped through the vector grid lines; about +/-0.01 %"
+  },
+  "load_regulation_1V": {
+   "x": "load_current_A",
+   "y": "vout_error_pct",
+   "points": [
+    [
+     0.0,
+     0.858
+    ],
+    [
+     0.0012,
+     0.892
+    ],
+    [
+     0.0021,
+     0.96
+    ],
+    [
+     0.0054,
+     0.882
+    ],
+    [
+     0.0085,
+     0.91
+    ],
+    [
+     0.0104,
+     0.846
+    ],
+    [
+     0.0206,
+     0.71
+    ],
+    [
+     0.0503,
+     0.707
+    ],
+    [
+     0.0809,
+     0.694
+    ],
+    [
+     0.1003,
+     0.673
+    ],
+    [
+     0.2004,
+     0.681
+    ],
+    [
+     0.5005,
+     0.629
+    ],
+    [
+     0.8008,
+     0.543
+    ],
+    [
+     1.001,
+     0.442
+    ],
+    [
+     1.201,
+     0.274
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.801,
+     -0.259
+    ],
+    [
+     2.001,
+     -0.329
+    ],
+    [
+     2.201,
+     -0.438
+    ],
+    [
+     2.501,
+     -0.462
+    ],
+    [
+     2.8,
+     -0.499
+    ],
+    [
+     3.0,
+     -0.57
+    ]
+   ],
+   "cond": "VIN 12 V, VOUT 1 V, TA 25 C; normalised to 0 % at 1.5 A by the vendor",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Load Regulation (green trace)",
+   "uncertainty": "vertices of the PDF vector curve mapped through the vector grid lines; about +/-0.01 %"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "COT: t_ON set internally so that f_SW = V_OUT/(V_IN*t_ON) ~= 600 kHz (no RT pin); power-save mode at light load",
+   "src": "ds",
+   "loc": "Description p. 1; Electrical Characteristics p. 4 (On Time, Oscillation Frequency)",
+   "check": "EC on time 166 ns typ at 12 V to 1.2 V gives 1.2/(12 x 166 ns) = 602 kHz (computed, lossless), matching the 600 kHz typical; the 132-200 ns on-time range maps to 500-758 kHz, close to the 450-750 kHz frequency limits."
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_FB*(1 + R1/R2); R2 = R1/(V_OUT/V_FB - 1), R1 ~= 39 k; V_FB = 0.6 V for TMI3253S (0.8 V TMI3253, 0.765 V TMI3253T)",
+   "src": "ds",
+   "loc": "Setting the Output Voltage and Table 1 p. 6; Figures 4-9 pp. 10-12",
+   "check": "Table 1 and every typical circuit use VFB 0.8 V (TMI3253): 39 k/7.43 k gives 5.000 V, 39/12.5 3.296 V, 39/18.3 2.505 V, 39/31.2 1.800 V, 39/44.6 1.500 V, 39/78 1.200 V, 18/72 1.000 V (all consistent at 0.8 V). With the TMI3253S (0.6 V) the same resistors give 0.75 x the label (3.3 V row -> 2.47 V); for the S part use R2 = R1/(VOUT/0.6 - 1), e.g. 3.3 V: 39 k/8.67 k, 5 V: 39 k/5.32 k (computed)."
+  },
+  "inductor_ripple": {
+   "expr": "L = V_OUT*(V_IN - V_OUT)/(V_IN*dI_L*f_OSC), dI_L ~= 30 % of 3 A; I_L(MAX) = I_LOAD + dI_L/2",
+   "src": "ds",
+   "loc": "Selecting the Inductor p. 7",
+   "check": "12 V in, 0.9 A ripple, 600 kHz: 3.3 V -> 4.43 uH (table 4.7), 5 V -> 5.40 uH (table 4.7), 1.8 V -> 2.83 uH (table 2.2), 1.2 V -> 2.00 uH (table 1.5, efficiency plot 2.2), 1.0 V -> 1.70 uH (table 1.0; 51 % ripple) (computed). Table values run below the 30 % rule at low VOUT."
+  },
+  "output_ripple": {
+   "expr": "dV_OUT = V_OUT/(f_S*L)*(1 - V_OUT/V_IN)*(R_ESR + 1/(8*f_S*C2)); ceramic: dV_OUT = V_OUT/(8*f_S^2*L*C2)*(1 - V_OUT/V_IN)",
+   "src": "ds",
+   "loc": "Selecting the Output Capacitor p. 7",
+   "check": "12 V to 3.3 V, 4.7 uH, 44 uF, 600 kHz: 3.3/(8 x 0.36e12 x 4.7e-6 x 44e-6) x 0.725 = 4.0 mV (computed, before DC-bias derating)."
+  },
+  "thermal": {
+   "expr": "T_J = T_A + P_D*theta_JA; P_D(MAX) = (T_J(MAX) - T_A)/theta_JA",
+   "src": "ds",
+   "loc": "Note 2 p. 4",
+   "check": "(125 - 25)/100 = 1.0 W matches the 1000 mW absolute-maximum PD, i.e. it uses the 125 C operating limit (160 C abs max would give 1.35 W)."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The datasheet gives the SOT23-6 outline table only (p. 14), no recommended land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model in the datasheet or LCSC listing; www.toll-semi.com was not checked."
+  },
+  {
+   "key": "current_limit_peak_A",
+   "reason": "Only the low-side valley limit (3.7/4/4.5 A) is specified; no high-side peak limit or negative limit."
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "Minimum off-time not printed; 90 % maximum duty is typical only (about 167 ns at 600 kHz, computed)."
+  },
+  {
+   "key": "reference_V.temperature",
+   "reason": "VFB limits at TA 25 C only."
+  },
+  {
+   "key": "rds_on_max",
+   "reason": "70/35 mohm typical only; no maximum or temperature data."
+  },
+  {
+   "key": "ea_gm_uS",
+   "reason": "OTA error amplifier and internal compensation described, no gm, ramp or compensation values."
+  },
+  {
+   "key": "psm_threshold",
+   "reason": "Power-save mode at light load is listed as a feature; no entry threshold or zero-cross behaviour values."
+  },
+  {
+   "key": "efficiency_variant",
+   "reason": "Efficiency and regulation plots do not say which variant (0.8 V TMI3253 circuits of Figures 4-9 assumed)."
+  }
+ ],
+ "notes": [
+  "Control: constant on-time with an OTA error amplifier whose VCOMP sets the trigger against the low-side current-sense signal; current limit is cycle-by-cycle valley on the low-side FET (3.7 A min), so the peak inductor current can exceed it by the full ripple: 12 V to 3.3 V, 4.7 uH, 600 kHz gives dI_L 0.85 A and an output current limit of about 4.1 A minimum (computed).",
+  "Variant trap: Table 1, the p. 1 circuit and Figures 4-9 are all for the 0.8 V TMI3253; copying them onto a TMI3253S (0.6 V) gives 75 % of the labelled output. The TMI3253S pinout also differs from TMI3253/T (BS 1, GND 2, FB 3, EN 4, IN 5, LX 6 vs GND 1, LX 2, IN 3, FB 4, EN 5, BS 6), so footprints and layouts are not interchangeable.",
+  "Thermal: thetaJA 100 C/W on a JESD51-7 4-layer board (thetaJC(top) 56, thetaJB 16.2, psiJC 2.0 C/W); a 2-layer board will be worse. PD 1 W = (125 - 25)/100.",
+  "Hiccup: on 1.2 ms + restart wait 3.6 ms = 4.8 ms period, matching the text (p. 6); entered when VFB < 46 % of VREF.",
+  "Input OVP 18.7-19.8 V sits between the 18 V operating maximum and 20 V absolute maximum on IN; LX transients to 22 V for < 10 ns are allowed.",
+  "EC oddities: the frequency row's condition reads \"Maximum Duty Cycle\"; the high-side leakage prints 1 uA in the Min column (probably typical).",
+  "Efficiency peaks: 95.96 % (9 V to 5 V, 0.8 A), 93.57 % (9 V to 3.3 V, 0.8 A), 89.35 % (9 V to 1.2 V, 0.8 A); at 3 A and 12 V in: 91.08 %, 87.42 %, 78.21 % (5, 3.3, 1.2 V). The p. 1 copy of the 3.3 V plot has the same vertices plus a 3.5 A point on the 9 V trace (86.02 %).",
+  "Load regulation (VIN 12 V, normalised at 1.5 A) spans +0.96 % to -0.57 % from no load to 3 A; the rise below 10 mA is the power-save mode offset."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C478943",
+   "library": "extended",
+   "count": 12908,
+   "url": "https://jlcpcb.com/partdetail/C478943",
+   "retrieved": "2026-12-18",
+   "note": "JLC preferred flag false"
+  }
+ ]
+}

@@ -1,0 +1,1266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP62200TWU-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP62200T: 4.2-18 V input, 2 A synchronous buck converter with integrated 90/65 mohm switches, constant on-time control (pseudo-fixed 750 kHz at VOUT 5 V), 0.763 V reference (0.747/0.763/0.778 V over temperature), adjustable 0.763-7 V output, PFM at light load (135 uA IQ), LS valley current limit 2.0/2.4/2.8 A with hiccup, internal 2.5 ms soft start, TSOT26.",
+ "family": "AP62200/AP62201/AP62200T (DS41957): AP62200 PFM/PWM 0.8 V, AP62201 forced PWM 0.8 V (SOT563 Z6 or TSOT26 WU), AP62200T PFM/PWM 0.763 V (TSOT26 only). 2 A sibling of AP62300/AP62301/AP62300T.",
+ "variants": [
+  {
+   "mpn": "AP62200WU-7",
+   "note": "0.8 V reference, otherwise the same (JLC C1323282, 50 in stock)"
+  },
+  {
+   "mpn": "AP62200Z6-7",
+   "note": "0.8 V reference, SOT563 (different pinout), theta_JA 110 C/W (JLC C2158024, 2132 in stock)"
+  },
+  {
+   "mpn": "AP62201WU-7",
+   "note": "forced PWM, 270 uA IQ, 0.8 V (JLC C3194236, 2905 in stock)"
+  },
+  {
+   "mpn": "AP62201Z6-7",
+   "note": "forced PWM, SOT563 (JLC C5125505, 92 in stock)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8560089911950147584-C2895288.pdf",
+   "revision": "DS41957 Rev. 6 - 2, July 2023",
+   "retrieved": "2026-12-18",
+   "sha256": "33d13b59c3ae9208457fab4d71c3c99ccb2dda50076c088cb99ca58f5b80bda7",
+   "note": "JLCPCB-hosted copy of the Diodes data sheet linked from the C2895288 listing (the link is signed and expires; the object path is given without the signature). www.diodes.com/assets/Datasheets/AP62200T.pdf returned 404 on 2026-12-18, so the Diodes copy and any newer revision were not checked."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C2895288",
+   "revision": "JLCPCB assembly parts library search \"AP6220\" (selectSmtComponentList API), 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "408c65f42870b31c3c7a402ae8243bf45a240b40ff4f088d87f08c4e2bf63e0e",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "TSOT26 (Standard) (WU), 6 leads, 0.95 mm pitch, 1.0 mm max height",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.0
+  ],
+  "pins": {
+   "1": "GND (power ground)",
+   "2": "SW",
+   "3": "VIN",
+   "4": "FB",
+   "5": "EN",
+   "6": "BST"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.1,
+    0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.1,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.1,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.1,
+    0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.1,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 Package Outline Dimensions TSOT26 (Standard) (D 2.70-3.10, E 2.60-3.00, E1 1.50-1.70, A 1.00 max, b 0.30-0.50, e 0.95 BSC, L 0.30-0.50; the typ column is clipped in the PDF) and p. 22 Suggested Pad Layout (C 0.950, X 0.700, Y 1.000, Y1 3.200; pad centres +/-1.10 mm). body_mm = [E1, D, A] with E1 and D at the mid-range 1.6 and 2.9 mm. Lands drawn KiCad-style: pins 1-3 down the left column (y down), pins 4-6 up the right column. Pin map p. 3 (TSOT26 column; the SOT563 pinout differs)."
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.2,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 7.0,
+   "cond": "recommended output voltage (AP62200T regulates down to 0.763 V, p. 17 section 9)",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "DC; -0.3 to +22.0 V for 400 ms",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vin_abs_max_400ms_V": {
+   "max": 22.0,
+   "cond": "transient, 400 ms",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "DC -1.0 to VIN + 0.3 V; -2.5 to VIN + 2.0 V for 20 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_min_20ns_V": {
+   "min": -2.5,
+   "cond": "20 ns transient (upper limit VIN + 2.0 V)",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "bst_sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VBST - VSW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "en_abs_max_V": {
+   "min": -0.3,
+   "max": 8.0,
+   "cond": "VEN; EN must not be tied to VIN above 8 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "fb_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VFB",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "max": 160,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "lead_temp_C": {
+   "max": 260,
+   "cond": "lead temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "esd_hbm_V": {
+   "typ": 2000,
+   "cond": "HBM +/-2000 V",
+   "src": "ds",
+   "loc": "p. 4 ESD Susceptibility"
+  },
+  "esd_cdm_V": {
+   "typ": 500,
+   "cond": "CDM +/-500 V",
+   "src": "ds",
+   "loc": "p. 4 ESD Susceptibility"
+  },
+  "theta_ja_K_W": {
+   "typ": 70,
+   "cond": "TSOT26 (Standard) on FR-4, two-layer board, 2 oz copper, minimum recommended pad layout (Note 6); SOT563: 110 C/W",
+   "src": "ds",
+   "loc": "p. 4 Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 12,
+   "cond": "TSOT26 (Standard), same board; SOT563: 8 C/W",
+   "src": "ds",
+   "loc": "p. 4 Thermal Resistance"
+  },
+  "shutdown_uA": {
+   "typ": 1.3,
+   "cond": "VEN = 0 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, ISHDN"
+  },
+  "quiescent_uA": {
+   "typ": 135,
+   "cond": "AP62200/AP62200T, VFB = 0.85 V (non-switching)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, IQ"
+  },
+  "quiescent_ap62201_uA": {
+   "typ": 270,
+   "cond": "AP62201 (forced PWM), VFB = 0.85 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, IQ"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.9,
+   "max": 4.15,
+   "cond": "VIN power-on reset rising; TJ 25 C, VIN 12 V typ; min/max over TJ -40 to 125 C and VIN 4.2-18 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, POR"
+  },
+  "uvlo_falling_V": {
+   "typ": 3.6,
+   "cond": "VIN undervoltage lockout falling",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, UVLO"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90,
+   "cond": "TJ 25 C, VIN 12 V (Note 8)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, RDS(ON)1"
+  },
+  "switch_low_side_mohm": {
+   "typ": 65,
+   "cond": "TJ 25 C, VIN 12 V (Note 8)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, RDS(ON)2"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.4,
+   "max": 2.8,
+   "cond": "LS valley current limit, source to drain; TJ 25 C, VIN 12 V typ; min/max over TJ -40 to 125 C and VIN 4.2-18 V (Note 8)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, IVALLEY_LIMIT",
+   "type": "valley",
+   "note": "the only cycle-by-cycle limit; there is no HS peak limit (p. 15 section 6)"
+  },
+  "valley_limit_tempco_pct_C": {
+   "typ": 0.4,
+   "cond": "temperature coefficient of the VLIMIT threshold, compensating the LS RDS(ON) rise",
+   "src": "ds",
+   "loc": "p. 15 section 6",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "typ": 750,
+   "cond": "VOUT = 5 V, CCM; pseudo-fixed frequency set by the on-time generator (no min/max published)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, fSW"
+  },
+  "on_time_min_ns": {
+   "typ": 90,
+   "cond": "typ only",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, tON_MIN"
+  },
+  "off_time_min_ns": {
+   "typ": 220,
+   "cond": "typ only",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, tOFF_MIN"
+  },
+  "reference_V": {
+   "min": 0.747,
+   "typ": 0.763,
+   "max": 0.778,
+   "cond": "AP62200T FB regulation in CCM over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VFB"
+  },
+  "reference_25C_V": {
+   "min": 0.755,
+   "typ": 0.763,
+   "max": 0.77,
+   "cond": "AP62200T, TA 25 C, CCM",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VFB"
+  },
+  "reference_ap62200_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "AP62200/AP62201 CCM over temperature (25 C: 0.792/0.800/0.808)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VFB"
+  },
+  "en_rising_V": {
+   "typ": 1.2,
+   "max": 1.25,
+   "cond": "EN logic high",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VEN_H"
+  },
+  "en_falling_V": {
+   "min": 1.04,
+   "typ": 1.1,
+   "cond": "EN logic low",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VEN_L"
+  },
+  "en_current_1V5_uA": {
+   "typ": 7.0,
+   "cond": "VEN = 1.5 V (1.5 uA pull-up plus 5.5 uA hysteresis source)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, IEN"
+  },
+  "en_pullup_uA": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "IEN at VEN = 1 V (pull-up only)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, IEN"
+  },
+  "en_hysteresis_current_uA": {
+   "typ": 5.5,
+   "cond": "I2, switched on above the threshold",
+   "src": "ds",
+   "loc": "p. 3 Figure 4; p. 14 Figure 39",
+   "method": "text"
+  },
+  "en_series_kohm": {
+   "typ": 20,
+   "cond": "internal series resistor",
+   "src": "ds",
+   "loc": "p. 3 Figure 4; p. 14 Figure 39",
+   "method": "text"
+  },
+  "soft_start_ms": {
+   "typ": 2.5,
+   "cond": "internal, fixed",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, tSS"
+  },
+  "tsd_C": {
+   "typ": 160,
+   "cond": "Note 8",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, TSD"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20,
+   "cond": "Note 8; restart at 140 C typical (p. 15 section 7)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, THys"
+  },
+  "uvp_fb_mV": {
+   "typ": 495,
+   "cond": "VFB below 495 mV enters hiccup",
+   "src": "ds",
+   "loc": "p. 15 section 6",
+   "method": "text"
+  },
+  "hiccup_trigger_ms": {
+   "typ": 2.5,
+   "cond": "LS at the valley limit for 2.5 ms enters hiccup",
+   "src": "ds",
+   "loc": "p. 15 section 6",
+   "method": "text"
+  },
+  "hiccup_off_ms": {
+   "typ": 20,
+   "cond": "down time before restart",
+   "src": "ds",
+   "loc": "p. 15 section 6",
+   "method": "text"
+  },
+  "bst_cap_nF": {
+   "min": 100,
+   "typ": 100,
+   "max": 330,
+   "cond": "100 nF for most applications; 330 nF recommended when VOUT > 3 V; Table 1 C6 100-220 nF at 2.5 V, 100-330 nF at 3.3-5 V",
+   "src": "ds",
+   "loc": "p. 3 pin BST; p. 18 section 13; p. 17 Table 1",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "continuous output current",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "inductance_recommended_uH": {
+   "min": 1.2,
+   "typ": 3.3,
+   "max": 4.7,
+   "cond": "approximately 1.2-4.7 uH; Table 1: 2.2 uH (1.2-1.5 V), 3.3 uH (1.8-3.3 V), 4.7 uH (5 V)",
+   "src": "ds",
+   "loc": "p. 17 section 10, Table 1",
+   "method": "text"
+  },
+  "inductor_dcr_max_mohm": {
+   "max": 50,
+   "cond": "for highest efficiency",
+   "src": "ds",
+   "loc": "p. 17 section 10",
+   "method": "text"
+  },
+  "inductor_current_margin_pct": {
+   "min": 35,
+   "cond": "DC current rating at least 35 % above the maximum load",
+   "src": "ds",
+   "loc": "p. 17 section 10",
+   "method": "text"
+  },
+  "ripple_ratio_pct": {
+   "min": 30,
+   "max": 50,
+   "cond": "delta IL as % of the 2 A maximum load",
+   "src": "ds",
+   "loc": "p. 17 section 10",
+   "method": "text"
+  },
+  "cin_uF": {
+   "min": 10,
+   "cond": "ceramic 10 uF or greater; RMS rating > half the maximum load current",
+   "src": "ds",
+   "loc": "p. 18 section 11",
+   "method": "text"
+  },
+  "cout_uF": {
+   "min": 22,
+   "typ": 44,
+   "max": 68,
+   "cond": "22-68 uF ceramic; typ = Table 1 value 2 x 22 uF",
+   "src": "ds",
+   "loc": "p. 18 section 12; p. 17 Table 1",
+   "method": "text"
+  },
+  "ff_cap_pF": {
+   "min": 10,
+   "max": 100,
+   "cond": "optional C5 across R1 (Table 1: open at 1.2-1.5 V, 10-100 pF above)",
+   "src": "ds",
+   "loc": "p. 17 Table 1",
+   "method": "text"
+  },
+  "weight_g": {
+   "typ": 0.013,
+   "cond": "TSOT26 (Standard), approximate",
+   "src": "ds",
+   "loc": "p. 22 Mechanical Data"
+  }
+ },
+ "curves": {
+  "rds_on_high_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     -40.0,
+     79.3
+    ],
+    [
+     0.0,
+     91.7
+    ],
+    [
+     25.0,
+     93.6
+    ],
+    [
+     85.0,
+     108.8
+    ],
+    [
+     125.0,
+     125.7
+    ]
+   ],
+   "cond": "AP62200/AP62201/AP62200T (section heading), TA 25 C, VIN 12 V, VOUT 5 V, BOM Table 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points",
+   "note": "25 C reading 93.6 vs EC typ 90"
+  },
+  "rds_on_low_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     -40.0,
+     55.5
+    ],
+    [
+     0.0,
+     64.4
+    ],
+    [
+     25.0,
+     65.8
+    ],
+    [
+     85.0,
+     76.5
+    ],
+    [
+     125.0,
+     88.0
+    ]
+   ],
+   "cond": "AP62200/AP62201/AP62200T (section heading), TA 25 C, VIN 12 V, VOUT 5 V, BOM Table 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 5",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points",
+   "note": "25 C reading 65.8 vs EC typ 65"
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.0,
+     0.7627
+    ],
+    [
+     -25.0,
+     0.7633
+    ],
+    [
+     0.0,
+     0.7641
+    ],
+    [
+     25.0,
+     0.7645
+    ],
+    [
+     50.0,
+     0.7649
+    ],
+    [
+     100.0,
+     0.7654
+    ],
+    [
+     125.0,
+     0.766
+    ]
+   ],
+   "cond": "AP62200T",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 7",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points"
+  },
+  "reference_ap62200_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.0,
+     0.799
+    ],
+    [
+     25.0,
+     0.8006
+    ],
+    [
+     85.0,
+     0.8005
+    ],
+    [
+     125.0,
+     0.8004
+    ]
+   ],
+   "cond": "AP62200/AP62201",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 6",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points"
+  },
+  "shutdown_current_vs_temperature": {
+   "x": "temperature_C",
+   "y": "shutdown_uA",
+   "points": [
+    [
+     -40.0,
+     1.069
+    ],
+    [
+     25.0,
+     1.265
+    ],
+    [
+     85.0,
+     1.793
+    ],
+    [
+     125.0,
+     3.102
+    ]
+   ],
+   "cond": "AP62200/AP62201/AP62200T (section heading), TA 25 C, VIN 12 V, VOUT 5 V, BOM Table 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 8",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points"
+  },
+  "uvlo_rising_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_rising_V",
+   "points": [
+    [
+     -40.0,
+     3.877
+    ],
+    [
+     25.0,
+     3.883
+    ],
+    [
+     85.0,
+     3.89
+    ],
+    [
+     125.0,
+     3.9
+    ]
+   ],
+   "cond": "AP62200/AP62201/AP62200T (section heading), TA 25 C, VIN 12 V, VOUT 5 V, BOM Table 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 9 (VIN rising POR)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points"
+  },
+  "uvlo_falling_vs_temperature": {
+   "x": "temperature_C",
+   "y": "uvlo_falling_V",
+   "points": [
+    [
+     -40.0,
+     3.547
+    ],
+    [
+     25.0,
+     3.567
+    ],
+    [
+     85.0,
+     3.569
+    ],
+    [
+     125.0,
+     3.602
+    ]
+   ],
+   "cond": "AP62200/AP62201/AP62200T (section heading), TA 25 C, VIN 12 V, VOUT 5 V, BOM Table 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 9 (VIN falling UVLO)",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points"
+  },
+  "efficiency_vs_iout_12V_5V": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.00169,
+     68.9
+    ],
+    [
+     0.00278,
+     76.5
+    ],
+    [
+     0.00381,
+     81.4
+    ],
+    [
+     0.00494,
+     83.9
+    ],
+    [
+     0.00592,
+     84.5
+    ],
+    [
+     0.00699,
+     85.2
+    ],
+    [
+     0.00806,
+     85.9
+    ],
+    [
+     0.00912,
+     86.9
+    ],
+    [
+     0.0102,
+     87.6
+    ],
+    [
+     0.0198,
+     89.7
+    ],
+    [
+     0.0304,
+     90.2
+    ],
+    [
+     0.0399,
+     90.6
+    ],
+    [
+     0.0506,
+     91.0
+    ],
+    [
+     0.0602,
+     91.2
+    ],
+    [
+     0.0698,
+     91.4
+    ],
+    [
+     0.0803,
+     91.4
+    ],
+    [
+     0.0899,
+     91.5
+    ],
+    [
+     0.101,
+     91.6
+    ],
+    [
+     0.2,
+     92.2
+    ],
+    [
+     0.3,
+     92.6
+    ],
+    [
+     0.4,
+     93.2
+    ],
+    [
+     0.5,
+     93.3
+    ],
+    [
+     0.6,
+     93.7
+    ],
+    [
+     0.699,
+     93.9
+    ],
+    [
+     0.799,
+     94.1
+    ],
+    [
+     0.9,
+     94.2
+    ],
+    [
+     0.999,
+     94.2
+    ],
+    [
+     1.2,
+     94.1
+    ],
+    [
+     1.4,
+     94.0
+    ],
+    [
+     1.6,
+     93.7
+    ],
+    [
+     1.8,
+     93.4
+    ],
+    [
+     2.0,
+     93.0
+    ]
+   ],
+   "cond": "AP62200/AP62200T (PFM/PWM), VIN 12 V, VOUT 5 V, L 4.7 uH, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 14",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points; log x axis"
+  },
+  "efficiency_vs_iout_12V_3V3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.00166,
+     63.3
+    ],
+    [
+     0.00276,
+     72.3
+    ],
+    [
+     0.00384,
+     77.2
+    ],
+    [
+     0.0049,
+     79.4
+    ],
+    [
+     0.0059,
+     80.0
+    ],
+    [
+     0.00701,
+     82.2
+    ],
+    [
+     0.00803,
+     82.4
+    ],
+    [
+     0.00915,
+     83.8
+    ],
+    [
+     0.0102,
+     84.2
+    ],
+    [
+     0.0197,
+     86.4
+    ],
+    [
+     0.0304,
+     87.7
+    ],
+    [
+     0.04,
+     88.1
+    ],
+    [
+     0.0505,
+     88.3
+    ],
+    [
+     0.0602,
+     88.5
+    ],
+    [
+     0.0698,
+     88.8
+    ],
+    [
+     0.0804,
+     88.8
+    ],
+    [
+     0.0899,
+     88.9
+    ],
+    [
+     0.101,
+     89.0
+    ],
+    [
+     0.2,
+     89.5
+    ],
+    [
+     0.3,
+     89.7
+    ],
+    [
+     0.4,
+     89.9
+    ],
+    [
+     0.5,
+     90.2
+    ],
+    [
+     0.6,
+     90.8
+    ],
+    [
+     0.699,
+     90.8
+    ],
+    [
+     0.799,
+     91.1
+    ],
+    [
+     0.9,
+     91.2
+    ],
+    [
+     0.999,
+     91.3
+    ],
+    [
+     1.2,
+     91.2
+    ],
+    [
+     1.4,
+     91.0
+    ],
+    [
+     1.6,
+     90.7
+    ],
+    [
+     1.8,
+     90.3
+    ],
+    [
+     2.0,
+     89.8
+    ]
+   ],
+   "cond": "AP62200/AP62200T (PFM/PWM), VIN 12 V, VOUT 3.3 V, L 3.3 uH, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 14",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points; log x axis"
+  },
+  "quiescent_vs_temperature": {
+   "x": "temperature_C",
+   "y": "quiescent_uA",
+   "points": [
+    [
+     -40.0,
+     121.56
+    ],
+    [
+     25.0,
+     127.34
+    ],
+    [
+     85.0,
+     133.97
+    ],
+    [
+     125.0,
+     140.12
+    ]
+   ],
+   "cond": "AP62200/AP62200T, VIN 12 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 17",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points",
+   "note": "25 C reading 127.3 vs EC typ 135"
+  },
+  "clock_vs_iout": {
+   "x": "current_A",
+   "y": "clock_kHz",
+   "points": [
+    [
+     0.003,
+     4.3
+    ],
+    [
+     0.01,
+     15.5
+    ],
+    [
+     0.03,
+     45.1
+    ],
+    [
+     0.05,
+     75.9
+    ],
+    [
+     0.1,
+     153.8
+    ],
+    [
+     0.2,
+     306.0
+    ],
+    [
+     0.3,
+     456.0
+    ],
+    [
+     0.4,
+     597.1
+    ],
+    [
+     0.5,
+     750.0
+    ],
+    [
+     0.6,
+     752.5
+    ],
+    [
+     0.7,
+     752.8
+    ],
+    [
+     0.8,
+     752.8
+    ],
+    [
+     0.9,
+     752.9
+    ],
+    [
+     1.0,
+     753.7
+    ],
+    [
+     1.5,
+     752.2
+    ],
+    [
+     2.0,
+     751.6
+    ]
+   ],
+   "cond": "AP62200/AP62200T (PFM/PWM), VIN 12 V, VOUT 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 18",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points; log x axis",
+   "note": "vertex for vertex the same as Figure 18 of the 3 A AP62300T data sheet (DS41958) up to 2 A, although that board used 3.3 uH and this one 4.7 uH; possibly reused data"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_kHz",
+   "points": [
+    [
+     -40.0,
+     749.5
+    ],
+    [
+     -25.0,
+     751.8
+    ],
+    [
+     0.0,
+     751.6
+    ],
+    [
+     25.0,
+     750.4
+    ],
+    [
+     50.0,
+     749.8
+    ],
+    [
+     85.0,
+     748.4
+    ],
+    [
+     100.0,
+     746.7
+    ],
+    [
+     125.0,
+     743.2
+    ]
+   ],
+   "cond": "AP62201 (forced PWM), IOUT 0 A, VIN 12 V, VOUT 5 V; same on-time generator",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10 Figure 30",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points"
+  },
+  "iout_max_vs_ambient_5V": {
+   "x": "temperature_C",
+   "y": "current_A",
+   "points": [
+    [
+     0.0,
+     2.0
+    ],
+    [
+     85.7,
+     2.0
+    ],
+    [
+     122.7,
+     0.01
+    ]
+   ],
+   "cond": "TSOT26 (Standard), VIN 12 V, VOUT 5 V; straight segments between the plotted vertices (board not stated)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 16 Figure 41",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points",
+   "note": "SOT563 (Figure 40): 2 A to 66.8 C, 0 A at 121.5 C"
+  },
+  "iout_max_vs_ambient_3V3": {
+   "x": "temperature_C",
+   "y": "current_A",
+   "points": [
+    [
+     0.0,
+     2.0
+    ],
+    [
+     86.8,
+     2.0
+    ],
+    [
+     122.6,
+     0.01
+    ]
+   ],
+   "cond": "TSOT26 (Standard), VIN 12 V, VOUT 3.3 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 16 Figure 41",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG), mapped through the gridlines; about +/-0.2 % of full scale; vertices are the plotted data points",
+   "note": "1.2 V trace knees at 87.7 C; SOT563 3.3 V (Figure 40) at 68.3 C"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Constant on-time: tON = VOUT/(VIN*fSW) (Eq. 1) with fSW = 750 kHz typ at VOUT 5 V in CCM; no RT pin; Q1 turns on again when FB falls below the reference after tOFF >= tOFF_MIN 220 ns",
+   "src": "ds",
+   "loc": "p. 13 section 1, Eq. 1; p. 5 EC fSW",
+   "check": "VIN 12 V, VOUT 5 V: tON = 555.6 ns (computed); Figure 18 reads 750-754 kHz from 0.5 to 2 A, Figure 30 (AP62201) 750.4 kHz at 25 C"
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(VOUT/VFB - 1) (Eq. 8), VFB = 0.763 V for AP62200T, 0.8 V for AP62200/AP62201; R1 VOUT-FB, R2 FB-GND",
+   "src": "ds",
+   "loc": "p. 17 section 9, Eq. 8, Table 1",
+   "check": "Table 1 AP62200T column, R2 10 kohm: 5 V gives 55.5 kohm (table 56.2); 3.3 V gives 33.25 (33.2); 1.8 V gives 13.59 (13.7); 1.2 V gives 5.73 (5.76) (computed)"
+  },
+  "pfm_boundary": {
+   "expr": "ILOAD = (VIN - VOUT)/(2*L)*tON (Eq. 2): load at the PFM/CCM boundary",
+   "src": "ds",
+   "loc": "p. 13 section 2, Eq. 2",
+   "check": "VIN 12 V, VOUT 5 V, L 4.7 uH, tON 555.6 ns: 0.414 A (computed); Figure 18 reaches 750 kHz at about 0.5 A (597 kHz at 0.4 A)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R3 = (0.917*VON - VOFF)/5.625 uA (Eq. 4); R4 = 1.1*R3/(VOFF - 1.1 V + 7 uA*R3) (Eq. 5); R3 VIN-EN, R4 EN-GND; VON > 4.15 V, VOFF > 3.85 V",
+   "src": "ds",
+   "loc": "p. 14 section 5, Eq. 4-5, Figure 39",
+   "check": "VON 10 V, VOFF 8 V: R3 208.0 kohm, R4 27.38 kohm (computed); same equations as the AP62300T"
+  },
+  "enable_delay": {
+   "expr": "Cd_nF ~= 0.278*td_ms (EN floating, starting from 0 V)",
+   "src": "ds",
+   "loc": "p. 14 section 3, Eq. 3",
+   "check": "td 10 ms: Cd 2.78 nF; a plain 1.5 uA charge to 1.2 V would need 12.5 nF (computed): the equation is 4.5 times lower than that model"
+  },
+  "inductor": {
+   "expr": "L = VOUT*(VIN - VOUT)/(VIN*dIL*fSW) (Eq. 9), dIL = 30-50 % of 2 A; IL_PEAK = ILOAD + dIL/2 (Eq. 10)",
+   "src": "ds",
+   "loc": "p. 17 section 10, Eq. 9-10",
+   "check": "Table 1 5 V, 4.7 uH, 750 kHz: dIL 0.83 A at VIN 12 V (41 %), 1.02 A at VIN 18 V (51 %) (computed)"
+  },
+  "output_capacitor": {
+   "expr": "VOUT_ripple = dIL*(ESR + 1/(8*fSW*COUT)) (Eq. 11); COUT > max(L*ITrans^2/(dVover*VOUT), L*ITrans^2/(dVunder*(VIN - VOUT))) (Eq. 12)",
+   "src": "ds",
+   "loc": "p. 18 section 12, Eq. 11-12",
+   "check": "dIL 0.83 A, ESR 3 mohm, 44 uF: ripple 5.6 mV; L 4.7 uH, ITrans 1 A, dV 0.1 V, 12 V to 5 V: COUT > max(9.4, 6.7) = 9.4 uF (computed)"
+  },
+  "output_current_limit": {
+   "expr": "IOUT_limit ~= IVALLEY + dIL/2 (valley limit on Q2; no peak limit)",
+   "src": "ds",
+   "loc": "p. 15 section 6 (valley limit description)",
+   "check": "IVALLEY min 2.0 A, dIL 0.83 A (12 V to 5 V, 4.7 uH): 2.41 A minimum (computed)",
+   "method": "computed"
+  },
+  "thermal": {
+   "expr": "TJ = TA + PD*theta_JA (Eq. 6-7), theta_JA 70 C/W (TSOT26), TJ <= 125 C",
+   "src": "ds",
+   "loc": "p. 15-16 section 8",
+   "check": "Figure 41 5 V: 2 A to 85.7 C ambient, so PD at 2 A is about (125 - 85.7)/70 = 0.56 W; SOT563 (Figure 40, 110 C/W): (125 - 66.8)/110 = 0.53 W (computed)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.diodes.com/part/view/AP62200T",
+   "note": "Diodes product page, where design tools and SPICE models are listed. Not retrieved: www.diodes.com/part/view/* and the design/tools/spice-models index returned HTTP 403 (Cloudflare challenge) on 2026-12-18. Whether a model exists was not confirmed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No model obtained: product page and SPICE index blocked (403)."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "fSW 750 kHz typ only (VOUT 5 V, CCM); frequency at other VOUT not stated."
+  },
+  {
+   "key": "on_time_min_ns.max",
+   "reason": "tON_MIN 90 ns and tOFF_MIN 220 ns typ only."
+  },
+  {
+   "key": "current_limit_peak_A",
+   "reason": "No high-side peak limit; protection is the LS valley limit only."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "Not published."
+  }
+ ],
+ "notes": [
+  "Current limit is a valley limit on the LS switch (2.0/2.4/2.8 A); peak inductor current = valley + dIL. VLIMIT tempco +0.4 %/C tracks RDS(ON). Hiccup after 2.5 ms at the limit or VFB < 495 mV; restart after 20 ms.",
+  "COT control: frequency is pseudo-fixed near 750 kHz (VOUT 5 V CCM); tON = VOUT/(VIN*fSW). At 18 V input the 90 ns tON_MIN corresponds to VOUT 1.215 V at 750 kHz (computed), so 1.2 V from 18 V is at the limit; tOFF_MIN 220 ns limits D_max to about 83.5 % (computed).",
+  "Reference: AP62200T 0.763 V (+/-1 % at 25 C; 0.747-0.778 V over TJ -40 to 125 C); AP62200/AP62201 0.8 V.",
+  "EN absolute maximum is 8 V: do not tie EN to an input above 8 V; leave it floating (1.5 uA pull-up) or use a divider. The enable-delay Eq. 3 (0.278 nF/ms) disagrees with the 1.5 uA pull-up and 1.2 V threshold.",
+  "RDS(ON): EC 90/65 mohm; Figure 5 reads 93.6/65.8 mohm at 25 C and x1.34 (both switches) from 25 to 125 C.",
+  "Thermal: theta_JA 70 C/W (TSOT26) and 110 C/W (SOT563) on a two-layer 2 oz board with minimum pads. Thermal shutdown 160 C, restart 140 C. Figure 41 (TSOT26) derates 2 A from about 86 C to 0 A at 123 C.",
+  "Same family, pages and equations as the 3 A AP62300T (DS41958); the AP62200T has higher RDS(ON) (90/65 vs 75/45 mohm), a 2.0-2.8 A valley limit and 135 uA IQ.",
+  "Typical-performance curves: Figures 5-9 cover all three parts; Figures 14-18 are AP62200/AP62200T; Figure 30 is AP62201 (forced PWM)."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C2895288",
+   "library": "extended",
+   "count": 25321,
+   "url": "https://jlcpcb.com/partdetail/C2895288",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}

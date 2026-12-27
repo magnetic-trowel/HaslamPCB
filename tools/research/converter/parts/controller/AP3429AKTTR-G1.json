@@ -1,0 +1,811 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3429AKTTR-G1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3429A: 2.7-5.5 V input, 2 A synchronous buck converter (P-channel high side 110 mohm, N-channel low side 80 mohm), fixed 1 MHz current-mode PWM with internal compensation, 0.6 V +/-2 % reference, 100 % duty-cycle dropout, peak inductor current limit 3 A min with hiccup short-circuit protection, VIN OVP 6.25 V, 1.8 ms soft start, 90 uA IQ, TSOT25. Marked not recommended for new design.",
+ "family": "AP3429/AP3429A (DS36561): AP3429 latches off on short circuit (VFB < 0.3 V) and on output OVP (120 % for 40 us); AP3429A uses hiccup short-circuit protection and has no latching OVP",
+ "variants": [
+  {
+   "mpn": "AP3429KTTR-G1",
+   "note": "latch-off short-circuit and output-OVP protection; same ratings"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://jlc-prod-smt.oss-eu-central-1.aliyuncs.com/smtDataManualFile/8588885236318932992-C441814.pdf",
+   "revision": "DS36561 Rev. 4 - 3, January 2021",
+   "retrieved": "2026-12-18",
+   "sha256": "81148b4230491ef2439f174e69f54b334bb11c08c04c3109c8d67e06fca731fd",
+   "note": "JLCPCB-hosted copy of the Diodes data sheet linked from the C441814 listing (signed link; object path given without the signature). www.diodes.com/assets/Datasheets/AP3429A.pdf returned 404 on 2026-12-19, so the Diodes copy and any newer revision were not checked."
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/partdetail/C441814",
+   "revision": "JLCPCB assembly parts library search \"AP342\" (selectSmtComponentList API), 2026-12-19",
+   "retrieved": "2026-12-18",
+   "sha256": "873b1f21c1ed31403c3a087d5b8a06922cf0ce826299567dd1740dfd855d00aa",
+   "note": "sha256 of the cached API response"
+  }
+ ],
+ "package": {
+  "name": "TSOT25 (KT), 5 leads, 0.95 mm pitch, 1.0 mm max height",
+  "body_mm": [
+   1.6,
+   2.9,
+   1.0
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "LX (switch node)",
+   "4": "VIN",
+   "5": "FB"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0995,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.0995,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.0995,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.0995,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.0995,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 10 Package Outline Dimensions TSOT25 (D 2.90 typ, E 2.80 typ, E1 1.60 typ, A 1.00 max, A1 0.01-0.10, A2 0.84-0.90, b 0.30-0.45, e 0.95 BSC, e1 1.90 BSC, L 0.30-0.50) and Suggested Pad Layout (C 0.950, X 0.700, Y 1.000, Y1 3.199; pad centres +/-(Y1 - Y)/2 = +/-1.10 mm). body_mm = [E1, D, A]. Lands drawn KiCad-style: pins 1-3 down the left column (y down), pin 4 opposite pin 3, pin 5 opposite pin 1. Pin map p. 1-2."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "adjustable from 0.6 V to VIN",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "pins_abs_max_V": {
+   "min": -0.3,
+   "cond": "EN, LX and FB: -0.3 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "pd_max_W": {
+   "max": 0.4,
+   "cond": "power dissipation on PCB, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220,
+   "cond": "junction to ambient; board not stated",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 130,
+   "cond": "junction to case, simulation",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "junction temperature range",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "tj_abs_max_C": {
+   "max": 150,
+   "cond": "listed as \"Operating Junction Temperature +150 C\" in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "ta_operating_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "operating ambient",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "esd_hbm_V": {
+   "typ": 2000,
+   "cond": "HBM",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "esd_mm_V": {
+   "typ": 200,
+   "cond": "machine model",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "regulated feedback voltage; VIN 5 V, VOUT 1.8 V, L 2.2 uH, CIN 22 uF, COUT 2 x 22 uF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VFB"
+  },
+  "fb_leakage_uA": {
+   "max": 0.2,
+   "cond": "VFB = 1 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, IFB"
+  },
+  "quiescent_uA": {
+   "typ": 90,
+   "cond": "VFB = 0.65 V (non-switching)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, IQ"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1,
+   "cond": "VEN = 0 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, ISD"
+  },
+  "current_limit_A": {
+   "min": 3,
+   "cond": "peak inductor current (P-channel switch current), cycle by cycle; VIN 5 V, VOUT 1.8 V, L 2.2 uH, CIN 22 uF, COUT 2 x 22 uF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, ILIM",
+   "type": "peak"
+  },
+  "scp_fb_V": {
+   "typ": 0.3,
+   "cond": "short-circuit threshold on FB: AP3429 latches off, AP3429A enters hiccup",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VSCP; p. 8 Over Current Protection"
+  },
+  "clock_kHz": {
+   "typ": 1000,
+   "cond": "oscillator frequency, typ only; VIN 5 V, VOUT 1.8 V, L 2.2 uH, CIN 22 uF, COUT 2 x 22 uF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, fOSC"
+  },
+  "switch_high_side_mohm": {
+   "typ": 110,
+   "cond": "P-channel, ILX = 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, RDS(ON)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80,
+   "cond": "N-channel, ILX = 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, RDS(ON)"
+  },
+  "en_rising_V": {
+   "min": 1.5,
+   "cond": "EN high threshold",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VENH"
+  },
+  "en_falling_V": {
+   "max": 0.4,
+   "cond": "EN low threshold",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VENL"
+  },
+  "en_leakage_uA": {
+   "min": -1.0,
+   "max": 1.0,
+   "cond": "VIN = VEN = 5 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, IEN"
+  },
+  "uvlo_V": {
+   "typ": 2.4,
+   "max": 2.7,
+   "cond": "input UVLO threshold",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VUVLO"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VHYS"
+  },
+  "duty_max_pct": {
+   "min": 100,
+   "cond": "maximum duty cycle",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Maximum Duty Cycle"
+  },
+  "discharge_ohm": {
+   "typ": 50,
+   "cond": "output discharge switch on-resistance",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, RDSCH"
+  },
+  "tsd_C": {
+   "typ": 160,
+   "cond": "over-temperature protection",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, TOTP"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30,
+   "cond": "restart at 130 C (p. 8 Over Temperature Protection)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, TOTH"
+  },
+  "vin_ovp_V": {
+   "typ": 6.25,
+   "cond": "input OVP: switching stops, output off",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VIOVP"
+  },
+  "vin_ovp_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "recovers below 6 V (p. 8 Input Over Voltage Protection)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VIHSY"
+  },
+  "soft_start_ms": {
+   "typ": 1.8,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, tSS"
+  },
+  "ovp_out_pct": {
+   "typ": 120,
+   "cond": "AP3429 only: VOUT above 120 % of regulation for more than 40 us latches off",
+   "src": "ds",
+   "loc": "p. 8 Over Voltage Protection; p. 3 block diagrams",
+   "method": "text"
+  },
+  "ovp_out_delay_us": {
+   "typ": 40,
+   "cond": "AP3429 only",
+   "src": "ds",
+   "loc": "p. 8 Over Voltage Protection",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "output current up to 2 A",
+   "src": "ds",
+   "loc": "p. 1 Features",
+   "method": "text"
+  },
+  "inductance_uH": {
+   "typ": 2.2,
+   "cond": "typical application and EC test condition (L1 2.2 uH)",
+   "src": "ds",
+   "loc": "p. 2 Typical Applications Circuit",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 22,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 2 Typical Applications Circuit",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 44,
+   "cond": "2 x 22 uF in the typical application",
+   "src": "ds",
+   "loc": "p. 2 Typical Applications Circuit",
+   "method": "text"
+  },
+  "ff_cap_pF": {
+   "typ": 22,
+   "cond": "C1 across R1 in the typical application (R1 300k, R2 150k, 1.8 V)",
+   "src": "ds",
+   "loc": "p. 2 Typical Applications Circuit",
+   "method": "text"
+  }
+ },
+ "curves": {
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_V",
+   "points": [
+    [
+     -40.0,
+     0.599
+    ],
+    [
+     -20.0,
+     0.5994
+    ],
+    [
+     0.0,
+     0.6
+    ],
+    [
+     25.0,
+     0.6004
+    ],
+    [
+     50.0,
+     0.6008
+    ],
+    [
+     85.0,
+     0.6012
+    ],
+    [
+     105.0,
+     0.601
+    ],
+    [
+     125.0,
+     0.6009
+    ]
+   ],
+   "cond": "AP3429/A, TA 25 C, VIN 5 V, VOUT 1.8 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Feedback Reference Voltage vs. Temperature",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG, black curves), mapped through the frame and gridlines; about +/-0.3 % of full scale"
+  },
+  "rds_on_high_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_high_side_mohm",
+   "points": [
+    [
+     -40.0,
+     111.0
+    ],
+    [
+     -20.0,
+     118.0
+    ],
+    [
+     0.0,
+     124.0
+    ],
+    [
+     25.0,
+     134.0
+    ],
+    [
+     50.0,
+     143.0
+    ],
+    [
+     85.0,
+     156.0
+    ],
+    [
+     105.0,
+     165.0
+    ],
+    [
+     125.0,
+     171.0
+    ]
+   ],
+   "cond": "AP3429/A, TA 25 C, VIN 5 V, VOUT 1.8 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 PFET Drain-Source On-State Resistance vs. Temperature",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG, black curves), mapped through the frame and gridlines; about +/-0.3 % of full scale",
+   "note": "25 C reading 134 mohm vs EC typ 110 (ILX 100 mA)"
+  },
+  "rds_on_low_side_vs_temperature": {
+   "x": "temperature_C",
+   "y": "switch_low_side_mohm",
+   "points": [
+    [
+     -40.0,
+     62.7
+    ],
+    [
+     -20.0,
+     66.5
+    ],
+    [
+     0.0,
+     70.6
+    ],
+    [
+     25.0,
+     76.1
+    ],
+    [
+     50.0,
+     82.0
+    ],
+    [
+     85.0,
+     90.1
+    ],
+    [
+     105.0,
+     95.3
+    ],
+    [
+     125.0,
+     100.5
+    ]
+   ],
+   "cond": "AP3429/A, TA 25 C, VIN 5 V, VOUT 1.8 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 NFET Drain-Source On-State Resistance vs. Temperature",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG, black curves), mapped through the frame and gridlines; about +/-0.3 % of full scale",
+   "note": "25 C reading 76.1 mohm vs EC typ 80"
+  },
+  "current_limit_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -40.0,
+     4.06
+    ],
+    [
+     -20.0,
+     3.961
+    ],
+    [
+     0.0,
+     3.9
+    ],
+    [
+     25.0,
+     3.799
+    ],
+    [
+     50.0,
+     3.7
+    ],
+    [
+     75.0,
+     3.64
+    ],
+    [
+     100.0,
+     3.601
+    ],
+    [
+     125.0,
+     3.5
+    ]
+   ],
+   "cond": "AP3429/A, TA 25 C, VIN 5 V, VOUT 1.8 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Inductor Current Limit vs. Temperature",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG, black curves), mapped through the frame and gridlines; about +/-0.3 % of full scale"
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "clock_MHz",
+   "points": [
+    [
+     -40.0,
+     0.942
+    ],
+    [
+     -25.0,
+     0.965
+    ],
+    [
+     0.0,
+     0.996
+    ],
+    [
+     25.0,
+     1.017
+    ],
+    [
+     50.0,
+     1.029
+    ],
+    [
+     75.0,
+     1.027
+    ],
+    [
+     100.0,
+     1.016
+    ],
+    [
+     125.0,
+     0.994
+    ]
+   ],
+   "cond": "AP3429/A, TA 25 C, VIN 5 V, VOUT 1.8 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Oscillation Frequency vs. Temperature",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG, black curves), mapped through the frame and gridlines; about +/-0.3 % of full scale"
+  },
+  "efficiency_vs_iout_5V_1V0": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.002,
+     70.1
+    ],
+    [
+     0.005,
+     78.1
+    ],
+    [
+     0.01,
+     84.2
+    ],
+    [
+     0.02,
+     85.9
+    ],
+    [
+     0.05,
+     87.6
+    ],
+    [
+     0.1,
+     88.1
+    ],
+    [
+     0.2,
+     87.6
+    ],
+    [
+     0.5,
+     89.2
+    ],
+    [
+     1.0,
+     86.2
+    ],
+    [
+     1.5,
+     81.9
+    ],
+    [
+     2.0,
+     77.3
+    ]
+   ],
+   "cond": "TA 25 C, VIN 5 V, VOUT 1.0 V (solid trace)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG, black curves), mapped through the frame and gridlines; about +/-0.3 % of full scale; log x axis; resampled by linear interpolation in log(I) between the plotted vertices"
+  },
+  "efficiency_vs_iout_5V_1V8": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.002,
+     79.9
+    ],
+    [
+     0.005,
+     85.5
+    ],
+    [
+     0.01,
+     89.4
+    ],
+    [
+     0.02,
+     90.8
+    ],
+    [
+     0.05,
+     91.8
+    ],
+    [
+     0.1,
+     92.2
+    ],
+    [
+     0.2,
+     92.4
+    ],
+    [
+     0.5,
+     92.8
+    ],
+    [
+     1.0,
+     90.9
+    ],
+    [
+     1.5,
+     88.0
+    ]
+   ],
+   "cond": "TA 25 C, VIN 5 V, VOUT 1.8 V (dashed trace; dash midpoints)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG, black curves), mapped through the frame and gridlines; about +/-0.3 % of full scale; log x axis; resampled by linear interpolation in log(I) between the plotted vertices",
+   "note": "last dash midpoint at 1.89 A; not extended to 2 A"
+  },
+  "efficiency_vs_iout_5V_3V3": {
+   "x": "current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.002,
+     87.5
+    ],
+    [
+     0.005,
+     90.9
+    ],
+    [
+     0.01,
+     93.6
+    ],
+    [
+     0.02,
+     94.3
+    ],
+    [
+     0.05,
+     95.0
+    ],
+    [
+     0.1,
+     95.3
+    ],
+    [
+     0.2,
+     95.5
+    ],
+    [
+     0.5,
+     95.8
+    ],
+    [
+     1.0,
+     94.4
+    ],
+    [
+     1.5,
+     92.5
+    ]
+   ],
+   "cond": "TA 25 C, VIN 5 V, VOUT 3.3 V (dotted trace)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Efficiency vs. Load Current",
+   "uncertainty": "vector path vertices extracted from the PDF figure (pdftocairo SVG, black curves), mapped through the frame and gridlines; about +/-0.3 % of full scale; log x axis; resampled by linear interpolation in log(I) between the plotted vertices",
+   "note": "last dot at 1.94 A; not extended to 2 A"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "fSW = 1 MHz typ, fixed internal oscillator; no frequency-setting pin or sync input",
+   "src": "ds",
+   "loc": "p. 5 EC fOSC; p. 1 Features",
+   "check": "Figure on p. 6 reads 1.017 MHz at 25 C, 0.942 MHz at -40 C and 0.994 MHz at 125 C"
+  },
+  "output_setting": {
+   "expr": "VOUT = 0.6 V*(1 + R1/R2); R1 VOUT-FB, R2 FB-GND (relation not printed; from the 0.6 V FB threshold and the typical circuit)",
+   "src": "ds",
+   "loc": "p. 2 Typical Applications Circuit; p. 2 pin FB",
+   "check": "R1 300 kohm, R2 150 kohm gives 1.80 V, the VOUT of the typical circuit (computed)",
+   "method": "computed"
+  },
+  "dropout": {
+   "expr": "VOUT ~= VIN - IOUT*(RDS(ON)_P + DCR) at 100 % duty (relation not printed)",
+   "src": "ds",
+   "loc": "p. 1 Description (100 % duty cycle operation); p. 5 EC",
+   "check": "2 A through 110 mohm: 0.22 V drop plus inductor DCR (computed)",
+   "method": "computed"
+  },
+  "thermal": {
+   "expr": "TJ = TA + PD*theta_JA, theta_JA 220 C/W (relation not printed)",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings",
+   "check": "PD 0.4 W at TA 25 C gives TJ 113 C; the 125 C operating limit allows 0.45 W at 25 C (computed)",
+   "method": "computed"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.diodes.com/part/view/AP3429A",
+   "note": "Diodes product page, where design tools and SPICE models are listed. Not retrieved: www.diodes.com/part/view/* and the spice-models index returned HTTP 403 (Cloudflare challenge) on 2026-12-18. Whether a model exists was not confirmed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No model obtained: product page and SPICE index blocked (403)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Minimum on-time not published."
+  },
+  {
+   "key": "clock_kHz.min_max",
+   "reason": "fOSC 1 MHz typ only."
+  },
+  {
+   "key": "current_limit_A.max",
+   "reason": "Peak inductor current limit min 3 A only."
+  },
+  {
+   "key": "theta_ja_board",
+   "reason": "theta_JA 220 C/W given without board conditions."
+  },
+  {
+   "key": "design_equations",
+   "reason": "No inductor, capacitor or output-divider equations in the data sheet; only the typical circuit."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "Not published."
+  }
+ ],
+ "notes": [
+  "Not recommended for new design: p. 1 banner \"NOT RECOMMENDED FOR NEW DESIGN - NO ALTERNATE PART\"; the ordering table lists both AP3429AKTTR-G1 and AP3429KTTR-G1 as NRND. JLC listed 23014 in stock on 2026-12-19.",
+  "Short circuit: cycle-by-cycle limit on the P-channel switch; when VFB falls below 0.3 V the AP3429A enters hiccup and recovers when VFB rises above 0.3 V (the AP3429 latches off until VIN or EN is cycled).",
+  "Electrical characteristics are given at TA 25 C only (VIN 5 V, VOUT 1.8 V); no limits over temperature.",
+  "RDS(ON): the PFET curve reads 134 mohm at 25 C against the 110 mohm EC typical; NFET 76 vs 80 mohm. Both rise about x1.28-1.32 from 25 to 125 C.",
+  "The block diagrams show a FREQ SHIFT block driven by FB (frequency foldback at low FB); the text does not describe it.",
+  "PD 0.4 W at TA 25 C with theta_JA 220 C/W gives TJ 113 C (computed), below both the 125 C operating and the 150 C absolute limits; the data sheet does not say which limit the 0.4 W rating is derived from."
+ ],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C441814",
+   "library": "extended",
+   "count": 23014,
+   "url": "https://jlcpcb.com/partdetail/C441814",
+   "retrieved": "2026-12-18"
+  }
+ ]
+}
