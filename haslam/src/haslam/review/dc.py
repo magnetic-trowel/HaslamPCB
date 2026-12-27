@@ -14,6 +14,25 @@ from haslam.route.arcs import track_coords
 from .fills import read_saved_copper
 
 
+def _finite_joins(shapes, pairs):
+    """Require a conducting cross section at the sheet clip precision.
+
+    A shared edge joins abutting copper. A single vertex does not. Snap
+    the intersection, never the shapes, so rounding cannot close a gap.
+    The grid is the numerical precision in copper_sheet._triangles, not
+    an assumed manufacturing clearance. Bound temporary overlay storage.
+    """
+    import numpy as np
+    metal = np.asarray(shapes,dtype=object)
+    for i in range(0,len(pairs),512):
+        batch = pairs[i:i+512]
+        a,b = np.asarray(batch).T
+        joint = sh.intersection(metal[a],metal[b])
+        width = sh.length(sh.set_precision(joint, 1e-7))
+        for (left,right),touch,resolved in zip(batch,joint,width>0):
+            yield left,right,None if resolved else touch
+
+
 def _mesh(points):
     """Identify sampled cells independently of triangle order and pitch requests."""
     import numpy as np
@@ -50,6 +69,7 @@ class Snapshot:
         self.zones = defaultdict(set)
         self._shapes = defaultdict(list)
         self._terminals = defaultdict(list)
+        self._electrodes = {}
         self._parent = []
         self._holes = []
         self._plated = defaultdict(list)
@@ -79,6 +99,7 @@ class Snapshot:
                 contact = self._node()
                 if p.net:
                     self._terminals[p.net].append((key, contact))
+                    self._electrodes[contact] = key
                 lands = []
                 for l in layers:
                     shape = place_geom(pad_shape(p, l), f.x, f.y, f.rot, f.side)
@@ -99,6 +120,7 @@ class Snapshot:
             self._add(t.layer, t.net, shape)
         for v in b.vias:
             node = self._node()
+            self._electrodes[node] = f"via({v.x:g},{v.y:g})"
             point = sh.Point(v.x, v.y)
             drill = point.buffer(v.drill/2)
             land = point.buffer(v.size/2).difference(drill)
@@ -138,20 +160,22 @@ class Snapshot:
         return i
 
     def _connect(self):
-        shorts = {}
+        shorts, thin = {}, []
         for layer, items in self._shapes.items():
             shapes = [row[1] for row in items]
             tree = sh.STRtree(shapes)
             for hole in self._holes:
                 for i in tree.query(hole, predicate="intersects"):
                     self.issues[items[i][0]].add("nonplated hole intersects copper")
+            same = []
             for i, j in tree.query(shapes, predicate="intersects").T:
                 if i >= j:
                     continue
                 a, ga, u = items[i]
                 b, gb, v = items[j]
                 if a == b:
-                    self._parent[self._root(u)] = self._root(v)
+                    if u!=v:
+                        same.append((i,j))
                 else:
                     pair = tuple(sorted((a, b)))
                     if (layer, pair) not in shorts:
@@ -159,14 +183,41 @@ class Snapshot:
                         shorts[layer, pair] = dict(layer=layer, nets=pair, xy_mm=[p.x, p.y])
                     for n in pair:
                         self.issues[n].add("foreign or unassigned copper contact")
+            for i,j,touch in _finite_joins(shapes,same):
+                a,ga,u = items[i]
+                _,gb,v = items[j]
+                if touch is None:
+                    self._parent[self._root(u)] = self._root(v)
+                else:
+                    p = touch.representative_point() if not touch.is_empty else sh.shortest_line(ga,gb).centroid
+                    thin.append((layer,a,u,v,p,"point" if touch.length==0 else "below sheet precision"))
+            # Rotation can leave a sub-ulp separation. The field kernel may
+            # identify these electrodes. Never use its idealization to prove
+            # connectivity in the saved geometry.
+            electrodes = [i for i,(_,_,node) in enumerate(items) if node in self._electrodes]
+            lands = [shapes[i] for i in electrodes]
+            if lands:
+                for i,j in sh.STRtree(lands).query(lands,predicate="dwithin",distance=1e-10).T:
+                    if i>=j:
+                        continue
+                    a,ga,u = items[electrodes[i]]
+                    b,gb,v = items[electrodes[j]]
+                    if a==b and u!=v and ga.disjoint(gb):
+                        thin.append((layer,a,u,v,sh.shortest_line(ga,gb).centroid,"numerical gap"))
         groups = {}
         for net, terminals in self._terminals.items():
             parts = defaultdict(list)
             for key, i in terminals:
                 parts[self._root(i)].append(key)
             groups[net] = sorted(sorted(s) for s in parts.values())
-        return dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
-                    possible_shorts=list(shorts.values()))
+        result = dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
+                      possible_shorts=list(shorts.values()))
+        if thin:
+            result["contact_limits"] = [
+                dict(layer=l,net=n,xy_mm=[p.x,p.y],kind=reason,
+                     electrodes=[self._electrodes[k] for k in (u,v) if k in self._electrodes],
+                     alternate_path=self._root(u)==self._root(v)) for l,n,u,v,p,reason in thin]
+        return result
 
     def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, film=None, sections=False,
               _widen=None, _closed=False):
@@ -199,6 +250,9 @@ class Snapshot:
         if self.issues.get(net):
             return dict(error=sorted(self.issues[net]))
         if not any(set(injection).issubset(group) for group in self.connectivity["terminal_groups"][net]):
+            if any(r["net"]==net and not r["alternate_path"]
+                   for r in self.connectivity.get("contact_limits",[])):
+                return dict(error="injected terminals disconnected without a point or unresolved contact")
             return dict(error="injected terminals disconnected")
         b = self.board
         pads = [(key if counts[key] == 1 else f"{key}#{i}", g, ll)

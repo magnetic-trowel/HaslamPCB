@@ -5,7 +5,7 @@ from collections import defaultdict
 import math
 
 from .frontier import _dominates, intent_issues
-from .summary import digest, uncertain_refinement
+from .summary import contact_limits, digest, uncertain_refinement
 
 
 def exposure(snapshot, compact):
@@ -221,6 +221,8 @@ def record(report):
                   lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
     if links:
         result["unverified_links"] = links
+    if limits:=contact_limits(report):
+        result["contact_limits"] = limits
     if report["exposure"]:
         result["facing"] = {net:_opposite(row["facing"]) for net,row in report["exposure"].items()
                             if "facing" in row and "error" not in row and not incomplete}
@@ -492,6 +494,12 @@ def _conditions(result, out, limit):
         out["build"] = parent["build"]
     if parent.get("unverified_links"):
         out["unverified_links"] = parent["unverified_links"]
+    limits = {k:r["contact_limits"] for k,r in result["records"].items() if r.get("contact_limits")}
+    if limits:
+        if len(limits)==len(result["records"]) and all(x==limits[result["baseline"]] for x in limits.values()):
+            out["contact_limits"] = limits[result["baseline"]]
+        else:
+            out["contact_limits"] = dict(count=len(limits),boards=dict(list(limits.items())[:limit or None]))
     checks = [r["confirmation"] for r in result["records"].values() if "confirmation" in r]
     if checks:
         nets = sorted({n for c in checks for n in c["repeated"]})
@@ -540,6 +548,8 @@ def decision(result, limit=0):
     show(out,"missing",result["missing"])
     if "verification" in result:
         out["extra_checks"] = len(result["verification"]["queue"])
+        out["check_next"] = dict(choice=result["verification"]["queue"][0],
+                                 reason="Other copper may matter for unmeasured pickup, heat or switching loss.")
 
     def fine(v):
         return float(f"{v:.6g}")

@@ -64,6 +64,8 @@ def compact(report, limit=5):
                coverage="Screen only. Confirm intent, reroute, refill and verify. Retrieve omitted evidence by ID.")
     out["next_experiment"] = summary["next_experiment"]
     _manufacturing(report, out)
+    if "contact_limits" in summary:
+        out["contact_limits"] = summary["contact_limits"]
     changes = report.get("change",{}).get("protected_changes")
     if changes:
         out["protected_changes"] = dict(changes,layers=take(changes["layers"]),layer_count=len(changes["layers"]))
@@ -121,6 +123,8 @@ def next_step(report):
     out = dict(schema="haslam.review.next/1", board_sha256=report["board_sha256"],
                step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
     _manufacturing(report, out)
+    if "contact_limits" in s:
+        out["contact_limits"] = s["contact_limits"]
     if s["warning_count"]:
         out.update(warnings=s["warnings"], warning_count=s["warning_count"])
     if s["fill_status"]:

@@ -361,6 +361,8 @@ def test_follow_up_checks_are_distinct_and_never_rerank(tmp_path):
     assert result["verification"]["queue"]==["b","a"]
     view=compact(result)["verification"]
     assert view["next"]=="b" and view["extra_count"]==2 and "queue" not in view
+    from haslam.review.trade import decision
+    assert decision(result)["check_next"]["choice"]==view["next"]
 
 
 def test_thermal_assumptions_and_mixed_receipts(tmp_path):

@@ -21,6 +21,9 @@ def test_small_current_keeps_resistance_and_units(tmp_path,capsys):
     assert card["board_sha256"]==r["board_sha256"]
     assert card["trial"]["id"]==r["assist"]["variants"][0]["id"]
     assert card["largest_exclusive_stroke"]["uuid"]==ID
+    stroke=card["largest_exclusive_stroke"]
+    assert stroke["isolated_mohm_per_mm"]==pytest.approx(1e3*1.72e-5/(.2*.035),rel=1.e-4)
+    assert 0<stroke["exclusive_pct_of_net"]<=100
     assert card["largest_rail"]["path_mohm"]==pytest.approx(card["total_uW"]*1000,rel=1.e-4)
     assert card["total_uW"]==pytest.approx(r["results"]["V"]["loss_W"]*1e6,rel=1.e-5)
     assert "trial" not in command(capsys,[args[0],"--next"])

@@ -44,6 +44,10 @@ def brief(guide, *, detail="experiments", limit=5):
                   signed_A=[_sig(i) for i in currents] if currents else None,section_status=r["section_status"])
         if not r["uuid"]:
             item.update(start_mm=r["start_mm"],end_mm=r["end_mm"])
+        if r.get("isolated_mohm_per_mm") is not None:
+            item["isolated_mohm_per_mm"] = _sig(r["isolated_mohm_per_mm"])
+        if r.get("loss_fraction") is not None:
+            item["exclusive_pct_of_net"] = _sig(100*r["loss_fraction"])
         if detail=="experiments":
             t=r["trial"]
             if "unavailable" in t:

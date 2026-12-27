@@ -67,6 +67,26 @@ def needs_review(finding):
                 or finding.get("sign_reversal") or finding.get("loss_direction", "").startswith("unresolved"))
 
 
+def contact_limits(report):
+    """Summarize contacts for which the sheet's idealization could matter."""
+    c = report["connectivity"]
+    if not c.get("contact_limits"):
+        return None
+    relevant = set(report.get("results",{})) | set(report.get("two_pad",{})) | set(c["split_nets"])
+    for row in report.get("checks",{}).get("loops",{}).values():
+        relevant.update(leg["net"] for path in ("drive","receiver") for leg in row.get(path,{}).get("legs",()))
+    items = [r for r in c["contact_limits"] if not relevant or r["net"] in relevant]
+    if not items:
+        return None
+    absent = [r for r in items if not r["alternate_path"]]
+    info = dict(by_net=dict(Counter(r["net"] for r in items)), without_alternate=len(absent))
+    if absent:
+        info.update(witness=absent[0], scope="A point or unresolved contact cannot prove continuity.")
+    else:
+        info["scope"] = "Finite paths exist. Ideal point contacts can understate resistance."
+    return info
+
+
 def present(report, *, limit=5, evidence=None):
     if report.get("schema") != "haslam.review.dc/1":
         raise ValueError("expected a full haslam.review.dc/1 report")
@@ -191,6 +211,8 @@ def present(report, *, limit=5, evidence=None):
         header["before_sha256"] = delta["before_sha256"]
         if delta.get("design_changed"):
             header["design_changed"] = True
+    if limits:=contact_limits(report):
+        header["contact_limits"] = limits
     if "inspect" in report:
         info = report["inspect"]
         pre, survey = info["preflight"], info["survey"]

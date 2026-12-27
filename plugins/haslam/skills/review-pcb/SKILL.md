@@ -48,6 +48,8 @@ Handle exit 1 as incomplete evidence. Inspect its JSON. Resolve contact,
 split, fill or measurement issues first. A thin path can waste little
 power yet dominate drop. Check actual branch current, resistance,
 shared copper and the return. Verify assumed stackup and copper thickness.
+Check `contact_limits`. A point alone cannot connect a rail. Even with
+a bridging track, modeled pads and via lands can act as ideal shortcuts.
 The highest-loss stroke may stay at its existing width (`direct_resize_mm`
 is null). A `refill` warning on it means the trial needs space from a
 pour. Recheck the affected net's loss, drop and continuity.
@@ -72,6 +74,7 @@ on that report for every measured layout or `--actions` for the rationale.
 Inspect `check_facing` for switching copper over a new or more exposed
 victim. Equal overlap totals can hide a shift from a shield to a sensor.
 Keep `withheld` choices available, with savings marked unresolved.
+For effects outside the screen, include `check_next` in deeper checks.
 Check all required operating states before choosing. A return can cover
 the whole path without a connection to the intended reference.
 If the choice is close, run `haslam-review --portfolio portfolio.json --refine --next`
