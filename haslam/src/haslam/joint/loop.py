@@ -249,13 +249,12 @@ class JointLoop:
             # cannot hold even the need (then the loop comes first)
             from haslam.route.bridge import finish_wall_need
             pc_need = float(st.power_copper_need())
-            if o.get("second_router") and hasattr(st, "second_route"):
-                pc_need += o["route_share"] * float(time_s)
             if o.get("final_link_repair") and hasattr(st, "link_repair_need"):
                 pc_need += float(st.link_repair_need())
             if _budget.room() >= pc_need:
                 need = FinalCopper(finish_wall_need(board, pc_need, _budget.mark()))
                 self._keep.enter_context(_budget.keep_wall(need))
+        run_mark = _budget.mark()
         t0 = clock_now()
         reserve = max(float(o["reserve"]), 0.04 * time_s)
         deadline = t0 + time_s
@@ -484,10 +483,17 @@ class JointLoop:
                 self._save(st, best, output, rep)
         # ---- the second router: what one router leaves open is often no property of the board but of its search, and a
         # router built on another search closes more of it than the same one started again
-        # (docs/research/second-router-2612.md). After every try of our own, so it costs nothing on a board they close
+        # (docs/research/second-router-2612.md). After every try of our own, so it costs nothing on a board they close,
+        # and only in wall time they left: held back for it, that time cost a large board 36 -> 180 open connections
         name = o.get("second_router")
         if name and hasattr(st, "second_route") and best_card.unconnected and best_card.checked.get("drc", True):
             why_not = st.second_router_missing(name)
+            room = min(_budget.room(), _budget.kept_room())
+            if not why_not and routed is not None and Path(routed).exists():
+                from haslam.route.bridge import finish_wall_need
+                wall = finish_wall_need(routed, route_s, run_mark)()
+                if room < wall:
+                    why_not = f"{room:.0f} s of wall time left, about {wall:.0f} s needed"
             if why_not:
                 rep["second_router"] = dict(router=name, skipped=why_not)
                 self.log(f"second router not run: {why_not}")

@@ -84,10 +84,10 @@ def tree_cpu_s(pid):
 
 
 def run(argv, log_path, cpu_limit_s, env=None):
-    """Run a command to its end, its CPU limit or the run's own wall limit (budget.room). Returns dict(rc, seconds,
+    """Run a command to its end, its CPU limit or the wall time the run has for it (budget.room, kept_room). Returns dict(rc, seconds,
     cpu_s, max_rss_mb, killed)."""
     t0, killed, seen = time.monotonic(), None, 0.0
-    wall_s = min(WALL_FACTOR * cpu_limit_s + 300, max(0.0, budget.room()))
+    wall_s = min(WALL_FACTOR * cpu_limit_s + 300, max(0.0, min(budget.room(), budget.kept_room())))
     with open(log_path, "ab") as lf:
         p = subprocess.Popen(list(map(str, argv)), stdout=lf, stderr=subprocess.STDOUT, start_new_session=True, env=env)
         while True:
@@ -115,9 +115,12 @@ def _beside(board, folder, exts=PROJECT_FILES):
 
 
 # Its own driver (cli.route_portfolio) limits and stops its setups by the wall clock, so what it returns depends on the
-# machine's load. This one gives cli and router a clock that reads the search steps done, and applies the portfolio's
-# rule (a setup past three times the steps of the leanest full route, and past 20 s, stops) to the finished setups too,
-# so which setups count does not depend on which finished first.
+# machine's load. This one gives cli and router a clock that reads the search steps done, and counts by setup order, not
+# by which finished first: the portfolio's rule (a setup past three times the steps of the leanest full route, and past
+# 20 s, stops) applies to the finished setups too, a setup stops at the whole budget (a round is finished once begun, so on a
+# large board one setup can take several shares), and one whose predecessors used the budget up does not count. The best so far is written
+# after every batch, so a run killed at its limit still has it. A terminal without a grid cell has an empty box, on which
+# Trouting e795e70a fails; the whole board is searched instead, and the connection stays open when nothing reaches it.
 _TROUTING = """import json, os, struct, sys, types
 sys.path[:0] = ["/trouting", "/trouting/site"]
 from trouting import cli, core, router
@@ -125,26 +128,47 @@ from trouting.parallel import pmap
 a = json.loads(sys.argv[1])
 clock = types.SimpleNamespace(time=lambda: core.WORK * a["step_s"])
 cli.time = router.time = clock
-stop, grace, least = "stop", 20.0, None
-with open(stop, "wb") as f:
-    f.write(struct.pack("<dd", 0.0, 0.0))
+if hasattr(router, "Router"):
+    box = router.Router.bbox_of
+    router.Router.bbox_of = lambda self, nodes, mm: box(self, nodes, mm) if len(nodes) else self.full()
+stop, grace = "stop", 20.0
+
+def put(limit):         # in place: the setups that run have it mapped
+    with open(stop, "r+b") as f:
+        f.write(struct.pack("<dd", limit, grace))
+
+def write(path, d):
+    with open(path + ".part", "w") as f:
+        json.dump(d, f)
+    os.replace(path + ".part", path)
+
+budget = a["tries"] * a["seconds"] / a["step_s"]        # steps
+open(stop, "wb").close()
+put(budget)
 cli._init_route(a["board"], None, a["seconds"], stop)
-setups, done, steps = cli.portfolio(a["tries"]), [], 0
-for r in pmap(cli._route, setups, cli.fit_jobs(a["jobs"], len(setups), print)):
-    steps += r["work"]
-    print({k: v for k, v in r.items() if k in ("setup", "stopped", "unrouted", "vias", "work", "out_of_time")}, flush=True)
-    if r.get("stopped"):
-        continue
-    done.append(r)
-    if r["unrouted"] == 0 and (least is None or r["work"] < least):
-        least = r["work"]
-        with open(stop, "r+b") as f:
-            f.write(struct.pack("<dd", 3.0 * least, grace))
-if least is not None:
-    done = [r for r in done if r["work"] <= 3.0 * least or r["work"] * a["step_s"] <= grace]
-best = min(done, key=lambda r: (r["unrouted"], r["vias"], r["length"], r["setup"]))
-json.dump(best["out"], open(a["out"], "w"))
-json.dump(dict(steps=steps, setup=best["setup"], unrouted=best["unrouted"]), open(a["out"] + ".summary", "w"))
+setups = cli.portfolio(a["tries"])
+jobs, done = cli.fit_jobs(a["jobs"], len(setups), print), {}
+for i in range(0, len(setups), jobs):
+    for r in pmap(cli._route, setups[i:i + jobs], jobs):
+        done[tuple(r["setup"])] = r
+        print({k: v for k, v in r.items() if k in ("setup", "stopped", "unrouted", "vias", "work", "out_of_time")}, flush=True)
+        full = [r["work"] for r in done.values() if r.get("unrouted") == 0]
+        if full:
+            put(min(budget, 3.0 * min(full)))
+    limit = max(min([budget, *(3.0 * w for w in full)]), grace / a["step_s"])
+    count, spent = [], 0.0
+    for s in setups[:i + jobs]:
+        r = done[tuple(s)]
+        if spent < budget and not r.get("stopped") and r["work"] <= limit:
+            count.append(r)
+        spent += min(r["work"], limit)
+    if count:
+        best = min(count, key=lambda r: (r["unrouted"], r["vias"], r["length"], r["setup"]))
+        write(a["out"] + ".summary", dict(steps=sum(r["work"] for r in done.values()), setups=len(count), setup=best["setup"],
+                                          unrouted=best["unrouted"]))
+        write(a["out"], best["out"])
+    if spent >= budget:
+        break
 """
 
 
@@ -171,7 +195,7 @@ def trouting(board, workdir, *, cpu_s, setups=4, jobs=1, log=print):
         # the limit is the counted one; the kill allows for what follows a setup's negotiation (at least as long again)
         steps.append(run(sandbox(["/usr/bin/python3", "-I", wd / "drive.py", json.dumps(a)], wd, {inst: "/trouting"}), lg,
                          3.0 * cpu_s + 300))
-        if routes.exists() and not steps[-1]["rc"]:
+        if routes.exists():      # also after a kill: the best of the setups that ended before it
             summary = json.loads(routes.with_name(routes.name + ".summary").read_text())
             steps.append(_kicad_python(script, ["apply", wd / "board.kicad_pcb", routes, out, "--rip-up"], wd, inst, lg))
     res = dict(rc=steps[-1]["rc"], killed=steps[-1]["killed"], max_rss_mb=max(r["max_rss_mb"] for r in steps),

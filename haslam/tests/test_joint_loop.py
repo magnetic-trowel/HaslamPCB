@@ -601,6 +601,14 @@ def test_link_repair_runs_after_the_power_copper_in_its_own_budget_and_is_judged
     assert not [c for c in st3.calls if c[0] == "link_repair"]
 
 
+def test_a_board_whose_drc_did_not_run_never_replaces_a_checked_one():
+    """Its placement errors read 0, so it ranked above every illegal board, whatever its 10**6 open connections."""
+    old, new = card(unc=3, err=2, pe=1), card(unc=10**6, err=10**6)
+    new.checked["drc"] = False
+    assert not accept(old, new)[0]
+    assert accept(new, card(unc=3, err=2))[0]
+
+
 class TwoRouters(LinkStages):
     """LinkStages with a second router that leaves `after` open (None: it raises); `why`: why it cannot run."""
 
@@ -644,6 +652,20 @@ def test_the_second_router_is_not_asked_when_it_is_not_needed_not_installed_or_o
     rep = _run(st, max_iters=0, finish=False)
     assert not [c for c in st.calls if c[0] == "second_route"]
     assert rep["second_router"] == dict(router="trouting", skipped="trouting is not installed")     # said, not silent
+
+
+def test_the_second_router_runs_only_in_wall_time_our_own_stages_left(tmp_path, monkeypatch):
+    from haslam import budget
+    from haslam.route import bridge
+    (tmp_path / "in.kicad_pcb").write_text("(kicad_pcb)\n")
+    monkeypatch.setattr(bridge, "finish_wall_need", lambda board, need, mark: lambda: 500.0)
+    for room, runs in ((499.0, False), (501.0, True)):
+        monkeypatch.setattr(budget, "room", lambda: room)
+        st = TwoRouters(broken=("R1",))
+        st.input = str(tmp_path / "in.kicad_pcb")
+        rep = _run(st, max_iters=0, finish=False, final_power_copper=False)
+        assert bool([c for c in st.calls if c[0] == "second_route"]) is runs
+        assert runs or rep["second_router"]["skipped"] == "499 s of wall time left, about 500 s needed"
 
 
 def test_carry_pc_zones_appends_only_power_copper_pours(tmp_path):

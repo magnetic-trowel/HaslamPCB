@@ -139,6 +139,8 @@ def accept(old, new, phys_tol=0.005, eff_tiebreak=False, eff_tol=0.01):
     phys_tol, keep a board whose copper dominates: no more vias and track length shorter by more
     than `eff_tol`, or fewer vias and no longer track."""
     from haslam.rank import FIELDS
+    if old.checked.get("drc", True) and not new.checked.get("drc", True):
+        return False, "DRC did not run"     # its placement errors read 0, which would rank it above any illegal board
     r0, r1 = card_rank(old), card_rank(new)
     if r1 != r0:
         k = next(i for i, (a, b) in enumerate(zip(r0, r1)) if a != b)
