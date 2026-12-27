@@ -15,7 +15,7 @@ def _clearance(board, net):
     return max(board.rules.clearance, (nc.clearance if nc else None) or 0.)
 
 
-def _screen(snapshot, track, width):
+def _screen(snapshot, track, width, index=None):
     b = snapshot.board
     layer = track.layer
     shape = sh.LineString(track_coords(track)).buffer(width/2, quad_segs=12)
@@ -27,13 +27,31 @@ def _screen(snapshot, track, width):
         return "keepout"
     if any(shape.intersects(h) or shape.distance(h) < b.rules.hole_clearance for h in snapshot._holes):
         return "hole"
+    if any(net!=track.net and (shape.intersects(h) or shape.distance(h)<b.rules.hole_clearance)
+           for net,h in snapshot._plated.get(layer,())):
+        return "plated_hole"
     minimum = _clearance(b, track.net)
     nearest = math.inf
-    for net, obstacle, _ in snapshot._shapes[layer]:
+    obstacles = snapshot._shapes[layer]
+    if index is not None:
+        # Within one clearance class the nearest foreign feature gives
+        # both the minimum distance and the tightest constraint. A local
+        # override is part of the class, even on the same physical net.
+        key = track.net, layer
+        if key not in index:
+            groups = {}
+            for row in obstacles:
+                net, g, _ = row
+                if net != track.net:
+                    gap = max(minimum, _clearance(b, net), snapshot._local_gap.get(id(g), 0.))
+                    groups.setdefault(gap, []).append(row)
+            index[key] = [(rows, sh.STRtree([g for _, g, _ in rows])) for rows in groups.values()]
+        obstacles = (rows[i] for rows, tree in index[key] if (i := tree.nearest(shape)) is not None)
+    for net, obstacle, _ in obstacles:
         if net == track.net:
             continue
         distance = shape.distance(obstacle)
-        if distance <= 0 or distance < max(minimum, _clearance(b, net)):
+        if distance <= 0 or distance < max(minimum, _clearance(b, net), snapshot._local_gap.get(id(obstacle),0.)):
             return "foreign_copper_or_clearance"
         nearest = min(distance, nearest)
     checks = ["native DRC", "impedance and intentional width changes"]
@@ -53,6 +71,8 @@ def _change(base, after):
         return dict(error=after.get("error") or base.get("error"))
     change = dict(delta_W=after["loss_W"]-base["loss_W"], delta_V=after["drop_V"]-base["drop_V"],
                   loss_W=after["loss_W"], drop_V=after["drop_V"], worst_sink=after["worst_sink"])
+    if after.get("mesh_sha256"):
+        change.update(mesh_sha256=after["mesh_sha256"], sample_count=after["sample_count"])
     if "rise_K" in base:
         change.update(rise_K=after["rise_K"], delta_K=after["rise_K"]-base["rise_K"])
     return change
@@ -69,6 +89,11 @@ def _direction(base, trial):
         return "unresolved_monotonicity"
     if refined is None:
         return "single_mesh"
+    for first,second in ((base,base.get("refinement",{})), (trial,refined)):
+        if first.get("mesh_sha256") and first["mesh_sha256"]==second.get("mesh_sha256"):
+            return "unresolved_repeated_mesh"
+        if first.get("sample_count") and second.get("sample_count",math.inf)<=first["sample_count"]:
+            return "unresolved_coarsening"
     if "error" in refined:
         return "unresolved_refinement"
     # Sample ranges are diagnostics, not rigorous error bounds.
@@ -77,12 +102,16 @@ def _direction(base, trial):
     return "lower_on_both_meshes"
 
 
-def widths(snapshot, net, loads, base, targets, film=None):
+def widths(snapshot, net, loads, base, targets, film=None, *, fixed=(), compact=()):
     """For each tested width choose the largest eligible exclusive-loss contributor.
 
     All results are individual what-ifs against the same fixed geometry. No
     combination, DRC approval or inferred impedance intent is implied.
     """
+    from .checks import probe_restrictions
+    reason = probe_restrictions(snapshot, fixed, compact).get(net)
+    if reason in ("preserve_nets", "compact_nets"):
+        return dict(trials=[dict(width_mm=w, unavailable=reason) for w in targets])
     layers = base["attribution"]
     if any("error" in d for d in layers.values()):
         return {"error": "incomplete track attribution"}
@@ -101,10 +130,13 @@ def widths(snapshot, net, loads, base, targets, film=None):
         trial = dict(width_mm=width, skipped=skipped)
         outcomes.append(trial)
         for loss, t in strokes:
-            if not t.locked and (t.width >= width or loss <= 0):
+            if not reason and (t.width >= width or loss <= 0):
                 skipped["not_wider" if t.width >= width else "no_exclusive_loss"] += 1
                 continue
-            screen = "locked" if t.locked else _screen(snapshot, t, width)
+            if reason:
+                screen = "locked" if t.locked else "locked_net"
+            else:
+                screen = _screen(snapshot, t, width)
             if isinstance(screen, str):
                 skipped[screen] += 1
                 trial.setdefault("blocked", []).append(
@@ -124,5 +156,5 @@ def widths(snapshot, net, loads, base, targets, film=None):
             trial["loss_direction"] = _direction(base, trial)
             break
         else:
-            trial["unavailable"] = "no eligible stroke at this width"
+            trial["unavailable"] = reason or "no eligible stroke at this width"
     return dict(model="one widened stroke per trial, other copper fixed", trials=outcomes)

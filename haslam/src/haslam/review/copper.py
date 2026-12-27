@@ -284,14 +284,16 @@ def _price(snapshot, overlay, loads, cuts, pitch, film):
     return costs
 
 
-def propose(snapshot, loads, *, pitch, film, fixed, limit, targets):
+def propose(snapshot, loads, *, pitch, film, fixed, limit, targets, compact=()):
+    from .checks import probe_restrictions
     if not isinstance(loads, dict) or not loads:
         raise ValueError("copper proposals require explicit loads by net")
     if type(pitch) not in (int, float) or not math.isfinite(pitch) or pitch <= 0:
         raise ValueError("pitch must be positive and finite")
-    if (not isinstance(fixed, (list, tuple, set, frozenset))
-            or not all(isinstance(n, str) and n for n in fixed)):
-        raise ValueError("fixed must list protected net names")
+    for label, nets in (("fixed", fixed), ("compact", compact)):
+        if (not isinstance(nets, (list, tuple, set, frozenset))
+                or not all(isinstance(n, str) and n for n in nets)):
+            raise ValueError(f"{label} must list protected net names")
     if limit is not None and (type(limit) is not int or limit < 1):
         raise ValueError("limit must be a positive integer")
     if targets is None:
@@ -300,6 +302,7 @@ def propose(snapshot, loads, *, pitch, film, fixed, limit, targets):
             or not all(isinstance(n, str) and n and n in loads for n in targets)):
         raise ValueError("targets must list loaded nets")
     trials, ready = [], []
+    restrictions = probe_restrictions(snapshot, fixed, compact)
     report = dict(model="Independent additive DC trials with local clearance cuts in saved planes "
                         "(0.01 mm minimum model gap), solid pours, pending native refill and verification",
                   board_sha256=snapshot.saved.board_sha256, loads_sha256=digest(loads),
@@ -310,6 +313,11 @@ def propose(snapshot, loads, *, pitch, film, fixed, limit, targets):
         request = dict(net=net, pitch_mm=pitch, injection_A=injection, film=film)
         if net in fixed:
             trials.append(dict(request=request, unavailable="preserve_nets"))
+            continue
+        if net in restrictions:
+            # Older callers index these trials by kind, including locked tracks.
+            trials.extend(dict(request=dict(request, kind=kind), unavailable=restrictions[net])
+                          for kind in KINDS)
             continue
 
         def solve(board, p, tracks=False, net=net, injection=injection):
@@ -324,7 +332,7 @@ def propose(snapshot, loads, *, pitch, film, fixed, limit, targets):
             continue
         ready.append((net, request, solve, base))
     for net, request, solve, base in sorted(ready, key=lambda item: -item[3]["loss_W"]):
-        view, movable = _screening_copy(snapshot, net, fixed)
+        view, movable = _screening_copy(snapshot, net, restrictions)
         for kind in KINDS:
             skipped = Counter()
             trial = dict(request=dict(request, kind=kind), skipped=skipped)

@@ -55,7 +55,7 @@ def replay(keys, evaluate, axes, *, pitch=.125, attempts=4):
         for key, report in reports.items():
             signature = digest([report.get(x) for x in (
                 "solver_version", "loads_sha256", "checks_sha256", "assumptions",
-                "design_sha256", "board_sha256", "fill_inputs_sha256", "connectivity")])
+                "design_sha256", "preserved_sha256", "board_sha256", "fill_inputs_sha256", "connectivity")])
             if signatures.setdefault(key, signature) != signature:
                 raise ValueError("changed geometry or operating assumptions during replay")
             trace[key] = dict(board_sha256=report["board_sha256"], samples=[])
@@ -98,14 +98,14 @@ def load(path):
     """Trusted local manifest. Keep editor eligibility separate from numerical ranking."""
     from pathlib import Path
     from .__main__ import inspect
-    from .checks import analyze
+    from .checks import analyze, protected
     from .session import Session
     from haslam.physics.incremental import quadratures
 
     spec = read_json(path)
     if not isinstance(spec, dict) or spec.keys() - {
-            "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film"}:
-        raise ValueError("expected boards, axes and optional loads, checks, pitch_mm, attempts and film")
+            "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer"}:
+        raise ValueError("expected boards, axes or baseline, loads, checks, pitch_mm, attempts, film or prefer")
     files = spec["boards"]
     if not isinstance(files, dict) or len(files) < 2 or not all(
             isinstance(v, str) and v for v in files.values()):
@@ -115,10 +115,29 @@ def load(path):
     if not isinstance(loads, dict) or not isinstance(checks, dict):
         raise ValueError("expected named loads and checks")
     session = Session()
+    if "baseline" in spec:
+        from .trade import measure as assess, copper_identity, rank, record, verification
+        if "axes" in spec or "attempts" in spec:
+            raise ValueError("baseline comparison uses all available axes and one paired mesh check")
+        if spec["baseline"] not in files or not loads:
+            raise ValueError("provide explicit loads and name the unchanged baseline in boards")
+        pitch = spec.get("pitch_mm",.125)
+        if type(pitch) not in (int,float) or not math.isfinite(pitch) or pitch<=0:
+            raise ValueError("provide a positive finite pitch")
+        records, identities = {}, {}
+        with quadratures():
+            for key,name in files.items():
+                snapshot=session.snapshot(path.parent/Path(name))
+                records[key]=record(assess(snapshot,loads,checks,pitch,spec.get("film")))
+                identities[key]=copper_identity(snapshot)
+        return verification(rank(records, spec["baseline"], prefer=spec.get("prefer","probe_W")), identities)
+    if "prefer" in spec:
+        raise ValueError("prefer requires an explicit baseline")
+    fixed = protected(checks)
 
     def measure(key, pitch):
         snapshot = session.snapshot(path.parent / Path(files[key]))
-        report = inspect(snapshot, loads, pitch=pitch, refine=True, film=spec.get("film"))
+        report = inspect(snapshot, loads, pitch=pitch, refine=True, film=spec.get("film"), fixed=fixed)
         if checks:
             report["checks"] = analyze(snapshot, checks, pitch, True)
             report["checks_sha256"] = digest(checks)

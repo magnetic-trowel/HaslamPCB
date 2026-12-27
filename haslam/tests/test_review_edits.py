@@ -65,7 +65,9 @@ def test_ineligible_edits_and_invalid_requests(tmp_path):
     report = analyze(snapshot, [VIA, OFFSET, dict(VIA, wrong=True), dict(OFFSET, width_mm=False)])
     json.dumps(report, allow_nan=False)
     via_trial, offset, typo, invalid = report["trials"]
-    assert "missing_outer_contacts" in via_trial["skipped"]
+    assert via_trial["unavailable"] == "locked" and "geometry" not in via_trial
+    free = Snapshot(pcb(tmp_path, parts+via(5), "free"))
+    assert "missing_outer_contacts" in analyze(free, [VIA])["trials"][0]["skipped"]
     assert "unavailable" in offset and "delta_W" not in offset
     assert "error" in typo and "error" in invalid
     disconnected = Snapshot(pcb(tmp_path, parts, "broken"))

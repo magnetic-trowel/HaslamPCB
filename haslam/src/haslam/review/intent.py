@@ -203,8 +203,8 @@ def _preflight(snapshot, request, bodies, approaches, conflicts, unknown):
                       "and rule applicability in the editor. Inferred conflicts are advisory.")
 
 
-def inspect(snapshot, request=None):
-    """Return inspectable geometry and evidence. Never activate a proposed load."""
+def inspect(snapshot, request=None, *, loads=None):
+    """Validate supplied currents against complete cases. Never select or apply a load."""
     from .suggest import analyze
     request = {} if request is None else request
     _fields(request, "", "survey scenarios access orientation")
@@ -212,6 +212,15 @@ def inspect(snapshot, request=None):
     if "error" in survey:
         raise ValueError(survey["error"])
     scenarios = _scenarios(snapshot, request.get("scenarios", {}))
+    matched = []
+    if scenarios and loads is not None:
+        # JSON true equals 1 in Python. Compare only numeric currents, accepting
+        # equivalent representations such as 1 and 1.0 and any object order.
+        if isinstance(loads, dict) and all(isinstance(pins, dict) and
+                all(type(v) in (int, float) for v in pins.values()) for pins in loads.values()):
+            matched = sorted(name for name, spec in scenarios.items() if spec["loads"] == loads)
+        if not matched:
+            raise ValueError("--loads must match one complete --intent scenario's loads, including returns")
     board = snapshot.board
     conflicts, unknown = [], []
     outline = sh.union_all(board.outline)
@@ -225,10 +234,13 @@ def inspect(snapshot, request=None):
                     nets=len(board.nets), locked=[f.ref for f in board.footprints if f.locked],
                     layers=board.stackup.copper, bounds_mm=None if outline.is_empty else outline.bounds,
                     keepouts=len(board.keepouts), no_pads=[f.ref for f in board.footprints if not f.pads])
-    return dict(schema="haslam.review.inspect/1", board_sha256=snapshot.saved.board_sha256,
-                intent_sha256=digest(request), overview=overview, parts=parts, preflight=preflight,
-                outline=mapping(outline), keepouts=[k.to_dict() for k in board.keepouts],
-                rules=board.rules.to_dict(), stackup=board.stackup.to_dict(),
-                locked_copper={key:[item.uuid for item in getattr(board, key) if item.locked]
-                               for key in ("tracks", "vias", "zones")},
-                survey=survey, scenarios=scenarios)
+    result = dict(schema="haslam.review.inspect/1", board_sha256=snapshot.saved.board_sha256,
+                  intent_sha256=digest(request), overview=overview, parts=parts, preflight=preflight,
+                  outline=mapping(outline), keepouts=[k.to_dict() for k in board.keepouts],
+                  rules=board.rules.to_dict(), stackup=board.stackup.to_dict(),
+                  locked_copper={key:[item.uuid for item in getattr(board, key) if item.locked]
+                                 for key in ("tracks", "vias", "zones")},
+                  survey=survey, scenarios=scenarios)
+    if scenarios:
+        result["matching_scenarios"] = matched
+    return result

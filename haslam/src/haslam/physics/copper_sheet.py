@@ -12,7 +12,6 @@ from functools import lru_cache
 import numpy as np
 import shapely as sh
 from scipy import sparse
-from scipy.spatial import cKDTree
 from scipy.sparse.linalg import spsolve
 from scipy.sparse.csgraph import connected_components
 
@@ -47,6 +46,7 @@ def _sustained_density(pts, area, current, incumbent=0.0):
     peak = int(np.argmax(current))
     if current[peak] <= incumbent:
         return incumbent, None
+    from scipy.spatial import cKDTree
     tree = cKDTree(pts)
     radius = 0.1
     energy = area * current**2
@@ -171,6 +171,7 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
         r[key] *= ratio
     if loss_map == 'closed':
         r['moments']=r['moments'].copy()
+        r['pad_origins_mm']=r['pad_origins_mm'].copy()
     if loss_map == "vectors":
         r["vectors"] = [(l,x.copy(),j.copy()) for l,x,j in r["vectors"]]
     if loss_map in _REVIEW_MAPS:
@@ -475,7 +476,9 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             raise Unsupported("power balance")
         review = dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()),
                     **({"pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if ports_only else {}),
-                    **({'moments':np.vstack(moments)} if loss_map=='closed' else {}),
+                    **({'moments':np.vstack(moments),
+                        'pad_origins_mm':{k:tuple(origins[i]) for i,(k,_,_) in enumerate(ps) if k in loads}}
+                       if loss_map=='closed' else {}),
                     **({"vectors":vectors} if loss_map == "vectors" else {}),
                     **({"density": vectors, "via_dc": tuple(currents)} if loss_map in _REVIEW_MAPS else {}),
                     **({"barrel_loss": tuple(barrel_loss), "loss_map": samples, "pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if loss_map else {}))

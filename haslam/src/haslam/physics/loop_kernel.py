@@ -4,7 +4,6 @@
 """Patch compression and mutual inductance for signed current moments."""
 import math
 import numpy as np
-from scipy.spatial.distance import cdist
 
 
 def compress(points,current,width,origin):
@@ -27,6 +26,7 @@ def mutual(a,b,radius):
     """Regularized partial inductance in nH. Adjoint product has no conjugate."""
     if not math.isfinite(radius) or radius<=0:
         raise ValueError("invalid magnetic kernel radius")
+    from scipy.spatial.distance import cdist
     x,u=a
     y,v=b
     total=[]

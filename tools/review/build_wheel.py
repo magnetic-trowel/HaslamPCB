@@ -17,11 +17,11 @@ MODULES = {
     "": "budget drc_items materials proc",
     "board": "drawings dru_check dru_vocab geom kicad_file model sexpr stackup transform",
     "circuit": "names netlist values",
-    "em": "kernels mesh near skin",
+    "em": "skin",
     "physics": "copper_sheet incremental kernels loop_kernel",
     "place": "legalize problem state",
-    "review": "__main__ actions archive checks copper dc edits fills frontier intent loops loss neutral placement portfolio probe returns session suggest summary",
-    "route": "arcs critical_write",
+    "review": "__main__ actions archive assist checks copper dc distribute edits fills frontier guarded guide intent loops loss neutral placement portfolio probe refine reinforce returns session settle stage suggest summary trade",
+    "route": "arcs copper critical_write land_balance land_model tombstone",
 }
 
 

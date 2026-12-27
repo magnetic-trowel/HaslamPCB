@@ -1,0 +1,248 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Try alternatives on copies. Optional host for an installed Haslam Review.
+
+The wheel never runs another program. This separate script runs KiCad 10
+only if the user passes a trusted absolute CLI path. All board paths and
+editor arguments are constructed here. No shell, no commands from reports.
+"""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+import subprocess
+from time import perf_counter
+
+from haslam_review.review import assist, portfolio
+from haslam_review.review.__main__ import _design
+from haslam_review.review.actions import next_step
+from haslam_review.review.dc import Snapshot
+from haslam_review.review.stage import stage, _files, _write
+from haslam_review.review.summary import digest, read_json
+from haslam_review.review.trade import compact, preserved
+
+
+BOARD = "board.kicad_pcb"
+
+
+def save(path, data):
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(data, stream, allow_nan=False, ensure_ascii=False, indent=1)
+
+
+def drc_summary(data):
+    """Never pass a missing check by treating it as an empty list."""
+    required = ("included_severities","unconnected_items","violations","ignored_checks")
+    if (not isinstance(data,dict) or data.get("source")!=BOARD
+            or not isinstance(data.get("kicad_version"),str) or not data["kicad_version"].startswith("10.")
+            or not all(isinstance(data.get(k),list) for k in required)
+            or not all(isinstance(v,str) for v in data["included_severities"])
+            or "error" not in data["included_severities"]
+            or not all(isinstance(r,dict) for k in required[1:] for r in data[k])):
+        raise ValueError("expected a KiCad 10 report including errors and unconnected items")
+    ignored = [r.get("key") for r in data["ignored_checks"]]
+    if any(not isinstance(v,str) or not v for v in ignored):
+        raise ValueError("invalid ignored check")
+    if {"unconnected_items","shorting_items","shorting_items_net","shorting_nets","short_circuit"} & set(ignored):
+        raise ValueError("ignored open or short checks cannot establish connectivity")
+    errors, warnings = Counter(), Counter()
+    for item in data["violations"]:
+        if item.get("severity") not in ("error", "warning") or not isinstance(item.get("type"),str) or not item["type"]:
+            raise ValueError("unknown severity or type in native report")
+        (errors if item["severity"]=="error" else warnings)[item["type"]] += 1
+    opens = len(data["unconnected_items"])
+    return dict(eligible=not errors and not opens, opens=opens, errors=dict(errors),
+                warnings=dict(warnings), ignored=ignored,
+                version=data["kicad_version"])
+
+
+def assembly(snapshot, protected):
+    """A copper experiment cannot change any component, placement or protected net."""
+    def component(p):
+        fields = p.to_dict()
+        return digest({k:fields[k] for k in ("ref","x","y","rot","side","locked","courtyard",
+                      "courtyard_back","body","edge_cuts","graphics","on_board")})
+    parts = sorted(component(p) for p in snapshot.board.footprints)
+    keepouts = sorted(digest({k:v for k,v in obj.to_dict().items() if k!="uuid"})
+                      for obj in snapshot.board.keepouts)
+    return digest([_design(snapshot.board), parts, keepouts, preserved(snapshot, protected)])
+
+
+def native(exe, directory, original, protected, timeout):
+    """Refill a new copy. Check the settings and protected copper after saving."""
+    path = directory/BOARD
+    rules = {s:v for s,v in _files(path).items() if s!=".kicad_pcb"}
+    with (directory/"native.log").open("xb") as log:
+        subprocess.run([str(exe), "pcb", "drc", "--all-track-errors", "--format", "json",
+                        "--refill-zones", "--save-board", "-o", "drc.json", BOARD],
+                       cwd=directory, stdin=subprocess.DEVNULL, stdout=log,
+                       stderr=subprocess.STDOUT, check=True, timeout=timeout)
+    row = drc_summary(read_json(directory/"drc.json"))
+    if rules!={s:v for s,v in _files(path).items() if s!=".kicad_pcb"}:
+        raise ValueError("project or custom rules changed during native refill")
+    saved = Snapshot(path)
+    if assembly(saved, protected)!=original:
+        raise ValueError("design, placement or protected geometry changed during native refill")
+    return dict(row, board_sha256=saved.saved.board_sha256, refilled=True)
+
+
+def select(report, ids, count):
+    card = next_step(report)
+    if not isinstance(card.get("trial"), dict):
+        raise ValueError(card["step"])
+    options = assist.options(report)["trials"]
+    by_id = {x["id"]:x for x in options}
+    if len(by_id)!=len(options):
+        raise ValueError("ambiguous trial ID")
+    if ids:
+        if len(ids)!=len(set(ids)) or not set(ids)<=by_id.keys():
+            raise ValueError("specify unique IDs from this report")
+        return [by_id[k] for k in ids]
+    if count<1:
+        raise ValueError("provide a positive trial count or explicit IDs")
+    # Try the contrasting compact-node edit on a separate child. A measured
+    # comparison can resolve this choice. A geometric estimate cannot.
+    other = card["trial"].get("without_compact_additions")
+    if count>1 and other and other["id"] in by_id:
+        alternate = by_id[other["id"]]
+        options = [options[0], alternate, *(r for r in options[1:] if r!=alternate)]
+    return options[:count]
+
+
+def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W", exe=None, timeout=300):
+    if board.suffix!=".kicad_pcb":
+        raise ValueError("provide the original .kicad_pcb file")
+    if exe and (not exe.is_absolute() or not exe.is_file()):
+        raise ValueError("provide an absolute path to a trusted kicad-cli executable")
+    if not math.isfinite(timeout) or timeout<=0:
+        raise ValueError("timeout must be positive and finite")
+    if not loads or digest(loads)!=report["loads_sha256"] or digest(checks)!=report["assist"]["policy"]["checks_sha256"]:
+        raise ValueError("supply the original loads and checks")
+    source = Snapshot(board)
+    if (report["board_sha256"]!=source.saved.board_sha256
+            or report["fill_inputs_sha256"]!=digest(source.saved.inputs)):
+        raise ValueError("board or rules changed")
+    options = select(report, ids, count)
+    pitches = {row.get("pitch_mm") for row in report["results"].values()}
+    if len(pitches)!=1 or any("refinement" not in r for r in report["results"].values()):
+        raise ValueError("use --refine with a common pitch")
+    pitch = pitches.pop()
+    if type(pitch) not in (int,float) or not math.isfinite(pitch) or pitch<=0:
+        raise ValueError("invalid pitch")
+    policy = report["assist"]["policy"]
+    if set(loads)!=set(report["results"]) or not set(policy["editable_nets"])<=loads.keys():
+        raise ValueError("saved editable nets do not match the operating case")
+    for net, pins in loads.items():
+        if (not isinstance(pins,dict) or any(type(i) not in (float,int) or not math.isfinite(i)
+                                             for i in pins.values()) or
+                report["results"][net].get("injection_A")!={k:v for k,v in pins.items() if v}):
+            raise ValueError("terminal currents differ from the operating case")
+    roles = assist.intent(source,loads,checks)
+    if any(policy.get(k)!=roles[k] for k in ("compact_nets","preserve_nets","compact_declared")):
+        raise ValueError("saved policy does not match the supplied roles")
+    protected = policy["preserve_nets"]
+    old = assembly(source,protected)
+    original = _files(board)
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    rows, boards = {}, {}
+    started = perf_counter()
+    todo = [dict(id=None,kind="parent"), *options]
+    for i,item in enumerate(todo):
+        key = f"trial-{i:02d}" if i else "input"
+        child = out/key
+        info = rows[key] = dict(id=item["id"], kind=item["kind"], status="pending")
+        try:
+            if i:
+                receipt = stage(source,report,item["id"],child)
+                save(child/"stage.json",receipt)
+            else:
+                _write(child,original)
+            if exe:
+                result = native(exe,child,old,protected,timeout)
+                info.update(native=result, status="checked" if result["eligible"] else "rejected")
+                if not result["eligible"]:
+                    if not i:
+                        break
+                    continue
+            else:
+                info["status"] = "awaiting refill and checks"
+            boards[key] = key+"/"+BOARD
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            info.update(status="failed", reason=str(exc))
+            if not i:
+                break
+    def check_files():
+        if original!=_files(board):
+            raise ValueError("source board or sidecar changed during review")
+        for key,name in boards.items():
+            current = _files(out/name)
+            if any(current.get(k)!=original.get(k) for k in (".kicad_pro",".kicad_dru")):
+                raise ValueError("rule sidecar changed since staging")
+            if exe and sha256(current[".kicad_pcb"]).hexdigest()!=rows[key]["native"]["board_sha256"]:
+                raise ValueError("revision changed after native checks")
+    check_files()
+    result = dict(schema="haslam.review.trials/1", parent_sha256=source.saved.board_sha256,
+                  selected=None, boards=boards, rows=rows,
+                  pending=["Confirm mechanical fit, access, assembly, return paths and role assignments.",
+                           "Inspect native warnings, ignored rules, project exclusions and schematic parity.",
+                           "Check switching, thermal and coupling risks separately."])
+    if len(boards)>1 and "input" in boards:
+        manifest = dict(boards=boards, baseline="input", loads=loads, checks=checks, pitch_mm=pitch,
+                        film=report["assumptions"].get("effective_film_W_m2K"), prefer=prefer)
+        path = out/("portfolio.json" if exe else "pending.json")
+        save(path, manifest)
+        if exe:
+            comparison = portfolio.load(path)
+            check_files()
+            for key,record in comparison["records"].items():
+                if record["board_sha256"] != rows[key]["native"]["board_sha256"]:
+                    raise ValueError("revision changed after native checks")
+            save(out/"comparison.json",comparison)
+            result.update(selected=comparison["recommended"], decision=compact(comparison,limit=3))
+    if not exe:
+        result["pending"].insert(0,"Refill and run native checks on each copy. Exclude failed boards before comparing.")
+    elif not result["selected"]:
+        result["pending"].insert(0,"No comparable revision. Inspect input and trial diagnostics. Keep the original.")
+    result["elapsed_s"] = perf_counter()-started
+    save(out/"result.json",result)
+    return result
+
+
+def brief(result):
+    return dict(selected=result["selected"], decision=result.get("decision"), pending=result["pending"],
+                trials={k:dict(kind=v["kind"], status=v["status"], **({"reason":v["reason"]} if "reason" in v else {}),
+                         **(dict(opens=v["native"]["opens"], errors=v["native"]["errors"],
+                                 warnings=sum(v["native"]["warnings"].values()), ignored=len(v["native"]["ignored"]))
+                            if "native" in v else {})) for k,v in result["rows"].items()})
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("board", type=Path)
+    p.add_argument("--report", required=True, type=Path, help="saved --assist --refine report")
+    p.add_argument("--loads", required=True, type=Path)
+    p.add_argument("--checks", type=Path)
+    p.add_argument("--out", type=Path, required=True, help="new output directory")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--variant", action="append", help="ID from the saved report, repeat for multiple edits")
+    group.add_argument("--count", type=int, default=2,
+                       help="up to N proposals, including an option without switch additions when offered")
+    p.add_argument("--prefer", default="probe_W")
+    p.add_argument("--kicad-cli", type=Path, help="absolute path to trusted kicad-cli 10, otherwise stage only")
+    p.add_argument("--timeout", type=float, default=300, help="native time per copy in seconds")
+    args = p.parse_args()
+    try:
+        result = run(args.board,read_json(args.report),read_json(args.loads),
+                     read_json(args.checks) if args.checks else {},args.out,ids=args.variant,
+                     count=args.count,prefer=args.prefer,exe=args.kicad_cli,timeout=args.timeout)
+    except (KeyError, TypeError, OSError, ValueError) as exc:
+        p.error(str(exc))
+    print(json.dumps(brief(result),allow_nan=False))
+    return int(result["selected"] is None or bool(result["decision"].get("unresolved"))
+               or any(row["status"]=="failed" for row in result["rows"].values()))
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

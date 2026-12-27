@@ -11,9 +11,15 @@ def digest(value):
     return sha256(data.encode()).hexdigest()
 
 
+def _object(pairs):
+    row = dict(pairs)
+    if len(row) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return row
+
+
 def read_json(path):
     """Use one strict reader for direct inputs, portfolios and report replay."""
-    from .neutral import _object
 
     def number(token):
         import math
@@ -23,6 +29,41 @@ def read_json(path):
         return value
     return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=_object,
                       parse_float=number, parse_constant=number)
+
+
+def mesh_stalled(fine):
+    return bool(fine.get("same_mesh") or fine.get("denser") is False or
+                fine.get("same_node_counts") or fine.get("unrefined_legs"))
+
+
+def uncertain_refinement(fine):
+    return "error" in fine or mesh_stalled(fine) or bool(fine.get("sign_reversal"))
+
+
+def compare_refinements(change, before, after):
+    """Compare paired measurements only when both layouts actually refined."""
+    samples = {"before": before.get("refinement", {}), "after": after.get("refinement", {})}
+    blocked = {}
+    for side, fine in samples.items():
+        if uncertain_refinement(fine):
+            blocked[side] = {k: fine[k] for k in ("error", "same_mesh", "denser", "same_node_counts",
+                                                  "unrefined_legs", "sign_reversal") if k in fine}
+        elif any(k not in fine for k in change):
+            blocked[side] = {"error": "missing refined measurement"}
+    if blocked:
+        change.update(unresolved=True, unresolved_refinement=blocked)
+        return
+    refined = {k: samples["after"][k] - samples["before"][k] for k in change}
+    change.update(refined=refined, sign_reversal=[k for k,v in refined.items() if change[k]*v < 0])
+
+
+def needs_review(finding):
+    """Keep the first action and the sorted evidence consistent about uncertainty."""
+    change = finding.get("change", {})
+    return bool("error" in finding or "attribution_errors" in finding or finding.get("unavailable")
+                or change.get("unresolved") or change.get("sign_reversal")
+                or uncertain_refinement(finding.get("refinement", {}))
+                or finding.get("sign_reversal") or finding.get("loss_direction", "").startswith("unresolved"))
 
 
 def present(report, *, limit=5, evidence=None):
@@ -95,7 +136,10 @@ def present(report, *, limit=5, evidence=None):
                     candidates = [t for d in layers.values() for t in d["tracks"] if t["exclusive_loss_W"] > 0]
                     if candidates:
                         brief["highest_exclusive_loss_track"] = max(candidates, key=lambda t: t["exclusive_loss_W"])
-            record(kind, net, dict(value=value, change=change, groups=c["terminal_groups"].get(net, [])),
+            extra = {}
+            if kind=="loaded" and net in report.get("guide",{}).get("nets",{}):
+                extra["guide"]=report["guide"]["nets"][net]
+            record(kind, net, dict(value=value, change=change, groups=c["terminal_groups"].get(net, []), **extra),
                    net=net, conditional=net in conditional, **brief)
 
     for kind, checks in report.get("checks", {}).items():
@@ -115,7 +159,8 @@ def present(report, *, limit=5, evidence=None):
                 brief["hypotheses"] = len(row.get("hypotheses", []))
             if "refinement" in row:
                 fine = row["refinement"]
-                brief["refinement"] = {k: fine[k] for k in ("error", "sign_reversal", "same_node_counts") if k in fine}
+                brief["refinement"] = {k: fine[k] for k in ("error", "sign_reversal", "same_node_counts",
+                                                          "same_mesh", "denser", "unrefined_legs") if k in fine}
             if kind == "loops" and "model" in row:
                 brief["model"] = row["model"]
             old = prior.get(key)
@@ -126,8 +171,17 @@ def present(report, *, limit=5, evidence=None):
                                    if isinstance(row.get(k), (int,float)) and isinstance(old.get(k), (int,float))}
                 if "error" in old or "error" in row or any((k in old) != (k in row) for k in axes):
                     brief["change"]["unresolved"] = True
+                elif kind == "loops" and ("refinement" in old or "refinement" in row):
+                    compare_refinements(brief["change"], old, row)
+                elif kind == "returns":
+                    from .returns import concerns
+                    unverified = [side for side, value in (("before", old), ("after", row))
+                                  if concerns(value).get("unverified")]
+                    if unverified:
+                        brief["change"].update(unresolved=True, return_unverified=unverified)
             record(kind, [report["checks_sha256"], key], dict(value=row, previous=old), request=key, **brief)
-    header = {k: report[k] for k in ("board_sha256", "design_sha256", "solver_version", "loads_sha256", "checks_sha256", "coverage",
+    header = {k: report[k] for k in ("board_sha256", "design_sha256", "preserved_sha256", "solver_version",
+                                    "loads_sha256", "checks_sha256", "coverage",
                                     "assumptions", "via_columns", "fill_inputs_sha256", "refill_evidence") if k in report}
     if delta:
         header["before_sha256"] = delta["before_sha256"]
@@ -139,6 +193,8 @@ def present(report, *, limit=5, evidence=None):
         header["inspect"] = dict(overview=info["overview"], intent_sha256=info["intent_sha256"],
                                  scenarios=list(info["scenarios"]), scope=pre["scope"],
                                  warnings=survey["warnings"])
+        if info["scenarios"]:
+            header["inspect"]["matching_scenarios"] = info.get("matching_scenarios", [])
         for key in ("conflicts", "unresolved", "hypotheses", "unresolved_roles"):
             items = pre[key] if key in pre else survey[key]
             header["inspect"][key+"_count"] = len(items)
@@ -161,13 +217,10 @@ def present(report, *, limit=5, evidence=None):
         change = r.get("change", {})
         if r["kind"] in ("contact", "split", "refill", "terminals_changed") or (r["kind"] == "parts" and "error" in r):
             return 0
-        if ("error" in r or "attribution_errors" in r or "error" in r.get("refinement", {}) or change.get("unresolved")
-                or change.get("sign_reversal") or r.get("refinement", {}).get("sign_reversal")
-                or r.get("refinement", {}).get("same_node_counts") or r.get("unavailable")):
+        if needs_review(r):
             return 1
-        if r.get("sign_reversal") or r.get("loss_direction", "").startswith("unresolved"):
-            return 1
-        if r.get("uncovered_mm") or any(r.get("transitions", {}).get(k) for k in ("no_direct_contact", "unmapped_contact")):
+        if (r.get("uncovered_mm") or (r["kind"] == "returns" and r.get("warnings")) or
+                any(r.get("transitions", {}).get(k) for k in ("no_direct_contact", "unmapped_contact"))):
             return 2
         if any(change.get(metric, 0) > 0 for metric in ("loss_W", "drop_V", "rise_K", "resistance_ohm")):
             return 2
@@ -199,7 +252,10 @@ def present(report, *, limit=5, evidence=None):
             action = "Inspect the skipped reasons before trying another width or route."
         else:
             action = "Resolve numerical uncertainty before crediting this width change."
-    if header.get("inspect", {}).get("conflicts_count"):
+    inspection = header.get("inspect", {})
+    if inspection.get("scenarios") and not inspection.get("matching_scenarios") and not rows:
+        action = "Pass one complete scenario's loads object via --loads with --intent."
+    if inspection.get("conflicts_count"):
         action = "Check the preflight witnesses before editing or routing."
     if header.get("design_changed"):
         action = "Confirm the changed design before comparing measurements."

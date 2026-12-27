@@ -61,10 +61,11 @@ def test_conservative_replay(tmp_path):
     assert len(result["history"])==2
     assert next(iter(result["choices"].values()))["retained"]==["a","b"]
     assert next(iter(result["ranking"]["groups"].values()))["a"]["ranges"]==[[1,5]]
-    def changed(k,h):
-        return dict(measure(k,h),board_sha256=str(h))
-    with pytest.raises(ValueError):
-        replay(["a","b"],changed,axes)
+    for field in ("board_sha256", "preserved_sha256"):
+        def changed(k,h):
+            return {**measure(k,h), field:str(h)}
+        with pytest.raises(ValueError, match="changed geometry"):
+            replay(["a","b"],changed,axes)
     def missing(k,h):
         r = measure(k,h)
         if k=="a" and h==.125:
@@ -166,7 +167,14 @@ def test_design_identity_is_pose_independent(tmp_path):
     stack["dielectrics"][0]["gap_mm"] = .57
     different = report(stack)
     assert first["design_sha256"] == other["design_sha256"] != different["design_sha256"]
-    ranks = compare({"one":first,"two":other,"three":different}, [["results","V","loss_W"]])
+    axes = [["results","V","loss_W"]]
+    # The neutral fixture locks its track. Moving its endpoint changes protected
+    # geometry even though the underlying design is still the same.
+    assert first["preserved_sha256"] != other["preserved_sha256"]
+    assert len(compare({"one":first, "two":other}, axes)["groups"]) == 2
+    for spec in (source, moved, stack):
+        spec["tracks"][0]["locked"] = False
+    ranks = compare({"one":report(source), "two":report(moved), "three":report(stack)}, axes)
     assert sorted(map(len, ranks["groups"].values())) == [1,2]
     key = first["design_sha256"]
     for value in ("1k","10k"):

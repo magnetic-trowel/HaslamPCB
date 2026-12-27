@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Short editor messages. Keep the full measurements for audit and selection."""
-from .summary import present
+from .summary import needs_review, present
 from .frontier import compare
 
 
@@ -20,7 +20,7 @@ def compact(report, limit=5):
             value = report["checks"][kind][item["request"]]
             if value.get("gaps"):
                 row["longest_gap"] = max(value["gaps"], key=lambda gap: gap["length_mm"])
-            for key in ("shared_by_net_ohm", "excitation", "geometry", "skipped", "refined"):
+            for key in ("shared_by_net_ohm", "excitation", "geometry", "skipped", "refined", "contact_layers"):
                 if key in value:
                     row[key] = value[key]
             if kind == "edits" and isinstance(value.get("request"), dict):
@@ -30,7 +30,8 @@ def compact(report, limit=5):
                                if k in ("mutual_nH", "shared_ohm", "magnetic_V", "shared_V")}
         if "refinement" in item:
             row.setdefault("mesh", {}).update({k:v for k,v in item["refinement"].items()
-                           if k in ("error","delta_W","delta_V","delta_K","same_node_counts","sign_reversal")})
+                           if k in ("error","delta_W","delta_V","delta_K","same_node_counts","sign_reversal",
+                                    "same_mesh","denser","unrefined_legs")})
         rows.append(row)
         if item["kind"]!="loaded":
             continue
@@ -53,6 +54,19 @@ def compact(report, limit=5):
                trials=take(trials), trial_count=len(trials), fill_status=summary["fill_status"],
                coverage="Screen only. Confirm intent, reroute, refill and verify. Retrieve omitted evidence by ID.")
     out["next_experiment"] = summary["next_experiment"]
+    if "lands" in report:
+        from .assist import land_summary
+        out["lands"]=land_summary(report["lands"], limit)
+        if "previous_lands" in report.get("change", {}):
+            out["previous_lands"]=land_summary(report["change"]["previous_lands"], limit)
+    if "guide" in report:
+        from .assist import brief
+        out["guide"]=brief(report["guide"],detail=report["guide"]["detail"],limit=limit)
+        if "assist" in report:
+            from .assist import preview
+            out["assist"]=preview(report,limit)
+        elif "policy" in report["guide"]:
+            out["guide"]["policy"]=report["guide"]["policy"]
     if "copper" in report:
         copper = report["copper"]
         rows = copper.get("trials", [])
@@ -65,6 +79,8 @@ def compact(report, limit=5):
         pre, survey = info["preflight"], info["survey"]
         view = out["inspect"] = dict(overview=info["overview"], scenarios=list(info["scenarios"]),
                                      warnings=survey["warnings"], intent_sha256=info["intent_sha256"])
+        if info["scenarios"]:
+            view["matching_scenarios"] = summary["inspect"]["matching_scenarios"]
         for key in ("conflicts", "unresolved", "hypotheses", "unresolved_roles"):
             data = pre[key] if key in pre else survey[key]
             view[key], view[key+"_count"] = take(data), len(data)
@@ -77,6 +93,116 @@ def compact(report, limit=5):
                               alternatives=take(p["alternatives"]))
         if "projection" in p:
             out["placement"]["projection"]=p["projection"]
+        if "conflicts" in p:
+            out["placement"].update(conflicts=take(p["conflicts"]),reason=p.get("reason"),
+                                    conflicts_count=len(p["conflicts"]),coverage=p["coverage"])
+    return out
+
+
+def next_step(report):
+    """One specific next step. Expand the same report for details or alternatives."""
+    s = present(report, limit=0)
+    c = report["connectivity"]
+    out = dict(schema="haslam.review.next/1", board_sha256=report["board_sha256"],
+               step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
+    if s["warning_count"]:
+        out.update(warnings=s["warnings"], warning_count=s["warning_count"])
+    if s["fill_status"]:
+        out["fills"] = s["fill_status"]
+    inspection = report.get("inspect", {})
+    scenarios = inspection.get("scenarios", {})
+    matches = inspection.get("matching_scenarios", [])
+    if scenarios:
+        out.update(loads_sha256=report["loads_sha256"], scenario_count=len(scenarios),
+                   matching_scenarios=matches)
+        if not matches:
+            out["available_scenarios"] = sorted(scenarios)[:3]
+        elif any(scenarios[k]["confidence"] == "inferred" for k in matches):
+            out["inferred_scenarios"] = [k for k in matches if scenarios[k]["confidence"] == "inferred"]
+    returns = report.get("checks", {}).get("returns", {})
+    if returns:
+        from .returns import concerns
+        notices = []
+        for finding in s["findings"]:
+            if finding["kind"] == "returns":
+                signal = finding["request"]
+                flags = concerns(returns[signal])
+                if flags:
+                    notices.append(dict(id=finding["id"], signal=signal, **flags))
+        if notices:
+            notices.sort(key=lambda r: (not r.get("unverified"), -r.get("uncovered_mm", 0)))
+            out.update(return_concerns=notices[:2], return_concern_count=len(notices))
+    conflicts = inspection.get("preflight",{}).get("conflicts",[])
+    if conflicts:
+        return dict(out,step="Resolve fixed geometry and access before routing.",
+                    witness=conflicts[0],conflicts=len(conflicts))
+    if report.get("change",{}).get("design_changed"):
+        return dict(out, step="Check the changed design before comparing physical results.")
+    if c["split_nets"] or c["possible_shorts"] or c["refill_required"]:
+        return dict(out, witness=s["findings"][0], counts=s["counts"])
+    if any(k!="saved_unverified" for k in s["fill_status"]):
+        return dict(out, step="Resolve absent or unsupported zone fills in the editor and repeat.")
+    problems = [r for r in s["findings"] if needs_review(r)]
+    if problems:
+        return dict(out, step="Resolve missing inputs or numerical uncertainty before comparing changes.",
+                    witness=problems[0], problems=len(problems))
+    if scenarios and not matches:
+        return dict(out, step="Pass one complete scenario's loads object via --loads with --intent. Check each state separately.")
+    if "placement" in report:
+        p=report["placement"]
+        if p.get("conflicts"):
+            return dict(out,step="Resolve placement constraints.",witness=p["conflicts"][0])
+        if p.get("alternatives"):
+            return dict(out,step="Route the first trial separately and compare it with the original.",
+                        trial=p["alternatives"][0]["id"],alternatives=len(p["alternatives"])-1)
+    if not report["results"]:
+        return dict(out,step="Read the netlist. Supply balanced simultaneous pin currents including returns.",
+                    resistance_paths=len(report.get("two_pad",{})))
+    if "guide" not in report:
+        return dict(out, witness=s["findings"][0]) if s["findings"] else out
+    from .assist import brief
+    g=report["guide"]
+    info=brief(g, detail=g["detail"], limit=0)
+    if any("unavailable" in r for r in info["rails"]):
+        return dict(out,step="Resolve unavailable rails before optimizing copper.",
+                    witness=next(r for r in info["rails"] if "unavailable" in r))
+    if not info["rails"]:
+        return out
+    rail=max(info["rails"],key=lambda r:r["uW"])
+    out.update(largest_rail=rail,rail_count=len(info["rails"]),
+               total_uW=float(f"{sum(r['loss_W'] for r in report['results'].values())*1e6:.6g}"))
+    paths=info.get("traces",[])
+    if paths:
+        out["largest_exclusive_stroke"]=max(paths,key=lambda r:r["exclusive_uW"])
+        out["interpretation"]="At equal length a thinner path has higher resistance. I²R sets absolute loss. Remeasure edits."
+    if "lands" in report:
+        z=report["lands"]
+        out["assembly"]=dict(two_land_checked=z["checked"],complete=z["complete"],
+                             warnings=len(z["warnings"]))
+        if z["warnings"]:
+            out["assembly"]["refs"]=[r["ref"] for r in z["warnings"][:3]]
+    policy=g.get("policy",{})
+    if policy:
+        out["roles"]={k:policy[k] for k in ("compact_declared","compact_nets","preserve_nets")}
+    if "assist" not in report:
+        out["step"]="Inspect the costly path and its return. Request --assist to generate trial edits."
+        return out
+    from .assist import preview
+    a=preview(report,1)
+    if a["warnings"] or a.get("errors"):
+        out["cautions"]=a["warnings"][:2]
+        if a.get("errors"):
+            out["unresolved"]=a["errors"]
+    if a["try_first"] is None:
+        out["step"]="Keep the board. Review blocked changes and consider alternate placement."
+        return out
+    if a.get("adjustment_count"):
+        out["adjustments"]=a["adjustment_count"]
+        out["example_adjustment"]=a["adjustments"][0]
+    if "projection" in report["assist"] and a["try_first"]["kind"]!="projected":
+        out["proposal"]="Requested edit did not survive projection. This is a different trial."
+    out.update(trial=a["try_first"],alternatives=a["alternative_count"],
+               step="Confirm roles and locks. Try this ID on a copy. Refill, run native checks and compare loss, drop, returns, coupling and assembly.")
     return out
 
 

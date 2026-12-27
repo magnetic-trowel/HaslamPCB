@@ -12,6 +12,16 @@ import shapely as sh
 from .probe import _change, _clearance, _direction, _screen
 
 
+def resolved_weight(watts, total):
+    """Retain raw losses in reports. Avoid routing on floating-point dust.
+
+    A contribution below one unit in the last place of the rail total
+    cannot reliably inform its allocation. Scale this test with that
+    rail alone so an entire microampere circuit stays eligible.
+    """
+    return watts if watts >= math.ulp(total) else 0.
+
+
 def _ranked(snapshot, base, net):
     strokes = []
     for layer, data in base["attribution"].items():
@@ -20,8 +30,9 @@ def _ranked(snapshot, base, net):
         lookup = {(t.uuid, t.start, t.mid, t.end, t.width): t
                   for t, _ in snapshot._strokes.get((net, layer), ())}
         for row in data["tracks"]:
-            t = lookup[row["uuid"], row["start_mm"], row["mid_mm"], row["end_mm"], row["width_mm"]]
-            strokes.append((row["exclusive_loss_W"], t))
+            mid = tuple(row["mid_mm"]) if row["mid_mm"] else None
+            t = lookup[row["uuid"], tuple(row["start_mm"]), mid, tuple(row["end_mm"]), row["width_mm"]]
+            strokes.append((resolved_weight(row["exclusive_loss_W"],base["loss_W"]), t))
     return sorted(strokes, key=lambda p: -p[0])
 
 
@@ -63,7 +74,8 @@ def _via_screen(snapshot, via, *, require_contacts=True):
     rules = b.rules
     p = sh.Point(via.x, via.y)
     land, hole = via.size/2, via.drill/2
-    if via.size < rules.via_min or via.drill < rules.via_drill_min or land-hole < rules.annular_min:
+    if (not land>hole>0 or via.size < rules.via_min or via.drill < rules.via_drill_min
+            or land-hole < rules.annular_min):
         return "via_dimensions"
     if b.outline:
         outline = sh.union_all(b.outline)
@@ -90,13 +102,17 @@ def _via_screen(snapshot, via, *, require_contacts=True):
     faces = set()
     annulus = p.buffer(land).difference(p.buffer(hole))
     for layer in via.layers:
+        if any(net!=via.net and p.distance(g)<land+rules.hole_clearance
+               for net,g in snapshot._plated.get(layer,())):
+            return "plated_hole"
         for net, shape, _ in snapshot._shapes.get(layer, ()):
             if net == via.net:
                 if layer not in faces and shape.intersects(annulus) and shape.intersection(annulus).area > 0:
                     faces.add(layer)
                 continue
             d = p.distance(shape)
-            if d <= land or d-land < max(minimum, _clearance(b, net)) or d-hole < rules.hole_clearance:
+            if (d <= land or d-land < max(minimum, _clearance(b, net), snapshot._local_gap.get(id(shape),0.))
+                    or d-hole < rules.hole_clearance):
                 return "foreign_copper_or_clearance"
             nearest = min(nearest, d-land)
     if require_contacts and not {via.layers[0], via.layers[-1]}.issubset(faces):
@@ -146,7 +162,7 @@ def _parallel(snapshot, base, net, spacing, skipped):
                 layers=v.layers, **screen)
 
 
-def _trial(snapshot, request):
+def _trial(snapshot, request, restrictions):
     if not isinstance(request, dict):
         raise ValueError("expected an edit object")
     kind, net = request.get("kind"), request.get("net")
@@ -159,6 +175,8 @@ def _trial(snapshot, request):
     for name, value in ((key, target), ("pitch_mm", pitch)):
         if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise ValueError(f"positive finite {name} required")
+    if net in restrictions:
+        return dict(unavailable=restrictions[net])
     def solve(board, pitch, tracks=False):
         return board.solve(net, request.get("injection_A"), pitch=pitch, film=request.get("film"), tracks=tracks)
     base = solve(snapshot, pitch, tracks=kind == "offset")
@@ -204,16 +222,18 @@ def _measure(snapshot, overlay, base, solve, pitch, geometry, skipped):
     return trial
 
 
-def propose(snapshot, loads, *, pitch=.125, film=None, fixed=(), limit=None, targets=None):
+def propose(snapshot, loads, *, pitch=.125, film=None, fixed=(), compact=(), limit=None, targets=None):
     """Generate independent screened alternatives for explicitly loaded nets."""
     from .copper import propose as generate
-    return generate(snapshot, loads, pitch=pitch, film=film, fixed=fixed, limit=limit, targets=targets)
+    return generate(snapshot, loads, pitch=pitch, film=film, fixed=fixed, compact=compact, limit=limit, targets=targets)
 
 
-def analyze(snapshot, requests, *, fixed=()):
+def analyze(snapshot, requests, *, fixed=(), compact=()):
     """One screened experiment per request, with no cumulative changes."""
     if not isinstance(requests, list):
         raise ValueError("expected a list of edits")
+    from .checks import probe_restrictions
+    restrictions = probe_restrictions(snapshot, fixed, compact)
     trials = []
     for request in requests:
         try:
@@ -222,10 +242,7 @@ def analyze(snapshot, requests, *, fixed=()):
             trials.append(dict(error="expected finite JSON inputs"))
             continue
         try:
-            if isinstance(request, dict) and isinstance(request.get("net"), str) and request["net"] in fixed:
-                trial = dict(unavailable="preserve_nets")
-            else:
-                trial = _trial(snapshot, request)
+            trial = _trial(snapshot, request, restrictions)
         except (ValueError, OverflowError, sh.errors.GEOSException) as exc:
             trial = dict(error=str(exc))
         trials.append(dict(request=request, **trial))

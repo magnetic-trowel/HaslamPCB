@@ -52,25 +52,47 @@ def _parts(snapshot, expected):
     return rows
 
 
-def protected(requests):
+def _names(requests, key):
     if not isinstance(requests, dict):
         raise ValueError("expected checks object")
-    nets = requests.get("preserve_nets", [])
+    nets = requests.get(key, [])
     if not isinstance(nets, list) or not all(isinstance(n,str) and n for n in nets):
-        raise ValueError("preserve_nets must list explicit net names")
+        raise ValueError(f"{key} must list explicit net names")
     return set(nets)
+
+
+def protected(requests):
+    return _names(requests, "preserve_nets")
+
+
+def compact_nets(requests):
+    return _names(requests, "compact_nets")
+
+
+def probe_restrictions(snapshot, fixed=(), compact=()):
+    """Legacy probes cannot enforce a switch-node envelope. Reserve the whole net."""
+    board = snapshot.board
+    reasons = {item.net: "locked" for group in (board.tracks, board.vias, board.zones)
+               for item in group if item.locked and item.net}
+    reasons.update(dict.fromkeys(compact, "compact_nets"))
+    reasons.update(dict.fromkeys(fixed, "preserve_nets"))
+    return reasons
 
 
 def analyze(snapshot, requests, pitch, refine):
     if not isinstance(requests, dict) or not requests or requests.keys() - {
-            "returns", "loops", "edits", "parts", "preserve_nets", "suggest"}:
-        raise ValueError("checks expects returns, loops, edits, parts, suggest or preserve_nets")
+            "returns", "loops", "edits", "parts", "preserve_nets", "compact_nets", "suggest"}:
+        raise ValueError("checks expects returns, loops, edits, parts, suggest, compact_nets or preserve_nets")
     result = {}
     if "suggest" in requests:
         from . import suggest
         result["suggest"] = suggest.analyze(snapshot, requests["suggest"])
     fixed = protected(requests)
-    if "preserve_nets" in requests:
+    compact = compact_nets(requests)
+    if compact:
+        result["compact_nets"] = {n:dict(compact=True) if n in snapshot.board.nets
+                                  else dict(error="unknown compact net") for n in sorted(compact)}
+    if fixed:
         result["preserve_nets"] = {net: (dict(protected=True) if net in snapshot.board.nets
                                           else dict(error="unknown protected net")) for net in sorted(fixed)}
     if "parts" in requests:
@@ -86,7 +108,7 @@ def analyze(snapshot, requests, pitch, refine):
         result["loops"] = loops.analyze(snapshot, requests["loops"], pitch=pitch, refine=refine)
     if "edits" in requests:
         from . import edits
-        probes = edits.analyze(snapshot, requests["edits"], fixed=fixed)
+        probes = edits.analyze(snapshot, requests["edits"], fixed=fixed, compact=compact)
         result["edits"] = {str(i): dict(row, model=probes.get("model"))
                            for i, row in enumerate(probes["trials"])}
     if not all(result.values()):

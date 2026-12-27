@@ -1,0 +1,359 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Small, comparable decision records for an editor's independently checked branches."""
+from collections import defaultdict
+import math
+
+import shapely as sh
+
+from .frontier import _dominates
+from .returns import concerns
+from .summary import digest, uncertain_refinement
+
+
+def exposure(snapshot, compact):
+    """Adjacent faces only. Keep area and estimated capacitance separate."""
+    if not compact:
+        return {}
+    stack = snapshot.board.stackup
+    metal = defaultdict(list)
+    for layer,items in snapshot._shapes.items():
+        for n,g,_ in items:
+            metal[n,layer].append(g)
+    rows = {}
+    for net in sorted(compact):
+        area, facing = {}, []
+        for i,layer in enumerate(stack.copper):
+            if (net,layer) not in metal:
+                continue
+            face = sh.union_all(metal[net,layer])
+            area[layer] = face.area
+            for j in (i-1,i+1):
+                if not 0<=j<len(stack.copper):
+                    continue
+                k = min(i,j)
+                h,er = stack.gaps[k],stack.er[k]
+                for (n,l),shapes in metal.items():
+                    if n==net or l!=stack.copper[j]:
+                        continue
+                    near = [g for g in shapes if g.intersects(face)]
+                    overlap = face.intersection(sh.union_all(near)).area if near else 0
+                    if overlap:
+                        cap = (.0088541878128*overlap*er/h if h and h>0 and er and er>=1 else None)
+                        facing.append(dict(layer=layer, opposite=l, net=n, mm2=overlap, plate_pF=cap))
+        if not area:
+            rows[net] = dict(error="no compact copper")
+            continue
+        rows[net] = dict(area_mm2=math.fsum(area.values()), by_layer_mm2=area,
+                         overlap_mm2=math.fsum(x["mm2"] for x in facing), facing=facing,
+                         plate_pF=math.fsum(x["plate_pF"] for x in facing)
+                         if all(x["plate_pF"] is not None for x in facing) else None)
+    return rows
+
+
+def preserved(snapshot, fixed):
+    """Bind edits to actual protected geometry, not just existing net names.
+
+    Routing locks reserve their whole net, as for trial generation. Compare
+    saved fill polygons independently of zone IDs and serialization order.
+    Footprint-owned keepouts legitimately move with unlocked components.
+    """
+    b = snapshot.board
+    copper = (b.tracks, b.vias, b.zones)
+    keep = set(fixed) | {item.net for items in copper for item in items if item.locked}
+    def shape(g):
+        return g.normalize().wkb_hex
+    def primitive(item):
+        data = item.to_dict()
+        data.pop("uuid",None)
+        if hasattr(item,"outline"):
+            data["outline"] = shape(item.outline)
+        return digest(data)
+    poses = sorted((f.ref,f.x,f.y,f.rot,f.side) for f in b.footprints if f.locked)
+    areas = sorted(primitive(k) for k in b.keepouts if not k.footprint)
+    paths = sorted(primitive(obj) for items in copper for obj in items if obj.net in keep)
+    contacts = sorted((net,terminal,shape(g),sorted(layers))
+                      for net in keep for terminal,g,layers in snapshot.pads.get(net,()))
+    fills = sorted((net,layer,shape(g)) for net in keep
+                   for layer,geoms in snapshot.fills.get(net,{}).items() for g in geoms)
+    return digest([sorted(keep), poses, areas, paths, contacts, fills])
+
+
+def _pair(row, metric):
+    other = row.get("refinement", {})
+    if "error" in row or uncertain_refinement(other):
+        return None
+    x, y = row.get(metric), other.get(metric)
+    if (not all(type(v) in (int,float) and math.isfinite(v) for v in (x,y))
+            or x*y<0 or not row.get("pitch_mm") or other.get("pitch_mm")!=row["pitch_mm"]/2):
+        return None
+    return [abs(x),abs(y)]
+
+
+def record(report):
+    """Use complete physical axes. No imputation on missing or repeated grids."""
+    c = report["connectivity"]
+    pins = {n:sorted(k for g in groups for k in g) for n,groups in c["terminal_groups"].items()}
+    pitch = {n:r.get("pitch_mm") for n,r in report["results"].items()}
+    signature = digest([report.get(k) for k in ("design_sha256","solver_version","assumptions",
+                        "loads_sha256","checks_sha256","preserved_sha256")]+[pins,pitch])
+    issues = []
+    if not report.get("design_sha256") or not report.get("results"):
+        issues.append("missing design or loads")
+    for name in ("split_nets","possible_shorts","refill_required"):
+        if c[name]:
+            issues.append(name)
+    if any(row["status"]!="saved_unverified" for row in report["zone_layers"]):
+        issues.append("incomplete saved fills")
+    if any("error" in row for group in report.get("checks",{}).values() for row in group.values()):
+        issues.append("unresolved checks")
+    axes, missing, signed = {}, [], {}
+    for n,r in sorted(report["results"].items()):
+        for metric in ("loss_W","drop_V","rise_K"):
+            if metric=="rise_K" and not report["assumptions"].get("effective_film_W_m2K"):
+                continue
+            key = metric+"/"+n
+            sample = _pair(r,metric)
+            if sample is None:
+                issues.append("unresolved "+key)
+            else:
+                axes[key] = sample
+    nets = report["results"]
+    if not issues:
+        axes["probe_W"] = [math.fsum(axes["loss_W/"+n][j] for n in nets) for j in (0,1)]
+        axes["max_drop_V"] = [max(axes["drop_V/"+n][j] for n in nets) for j in (0,1)]
+    for k,row in report.get("checks",{}).get("loops",{}).items():
+        for m in ("drive_area_mm2","drive_resistance_ohm","mutual_nH","magnetic_V","shared_ohm","shared_V"):
+            if m not in row:
+                continue
+            key = m+"/"+k
+            sample = _pair(row,m)
+            if sample is None:
+                missing.append(key)
+            else:
+                axes[key] = sample
+                if m in ("mutual_nH","shared_ohm","magnetic_V","shared_V"):
+                    signed[key] = [row[m],row["refinement"][m]]
+    return_concerns = {}
+    for k,row in report.get("checks",{}).get("returns",{}).items():
+        flags = concerns(row)
+        if flags:
+            return_concerns[k] = flags
+        if flags.get("unverified"):
+            missing.append("uncovered_mm/"+k)
+        else:
+            axes["uncovered_mm/"+k] = [row["uncovered_mm"]]
+    for n,r in sorted(report["exposure"].items()):
+        for m in ("area_mm2","overlap_mm2","plate_pF"):
+            if r.get(m) is not None:
+                axes[m+"/"+n] = [r[m]]
+            else:
+                missing.append(m+"/"+n)
+    lands = report["lands"]
+    if lands["complete"]:
+        axes["land_delta_K"] = [max(r["entry_reflow"]["worst_abs_dt"] for r in lands["rows"])]
+        axes["land_warnings"] = [len(lands["warnings"])]
+    elif lands["checked"] or lands["incomplete"]:
+        missing.append("land balance")
+    result = dict(board_sha256=report["board_sha256"], signature=signature, samples=axes,
+                  signed=signed, issues=issues, missing=sorted(missing), conditional_nets=c["conditional_nets"],
+                  lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
+    if return_concerns:
+        result["return_concerns"] = return_concerns
+    return result
+
+
+def measure(snapshot, loads, checks, pitch, film=None):
+    from .__main__ import inspect
+    from .assist import intent, lands
+    from .checks import analyze
+    policy = intent(snapshot,loads,checks)
+    report = inspect(snapshot,loads,pitch=pitch,refine=True,film=film,fixed=policy["preserve_nets"])
+    if checks:
+        report["checks"] = analyze(snapshot, checks, pitch, True)
+    report["checks_sha256"] = digest(checks)
+    report["exposure"] = exposure(snapshot,policy["compact_nets"])
+    report["lands"] = lands(snapshot)
+    return report
+
+
+def _range(v):
+    return [min(v), max(v)]
+
+
+def interval(record, axis):
+    """Avoid error cancellation between feed and return or between two sinks.
+
+    Keep actual simultaneous samples separately. Extrema of per-net samples
+    are a sensitivity check, not a guarantee of numerical accuracy.
+    """
+    axes = record["samples"]
+    if axis in ("probe_W","max_drop_V"):
+        prefix, combine = ("loss_W/",math.fsum) if axis=="probe_W" else ("drop_V/",max)
+        values = [v for m,v in axes.items() if m.startswith(prefix)]
+        if values:
+            return [combine(op(v) for v in values) for op in (min,max)]
+    return _range(axes[axis])
+
+
+def _changed_signs(a, b):
+    x,y = a.get("signed",{}),b.get("signed",{})
+    return sorted(k for k in x.keys() & y.keys() if min(x[k]+y[k])<0<max(x[k]+y[k]))
+
+
+def direction(values, baseline):
+    if max(values)<min(baseline):
+        return "lower"
+    if min(values)>max(baseline):
+        return "higher"
+    return "same" if values==baseline else "overlap"
+
+
+def rank(records, baseline, *, prefer="probe_W"):
+    """Offer one provisional minimum, retain every trade and all unresolved rows."""
+    if not isinstance(baseline,str) or baseline not in records:
+        raise ValueError("name the unchanged baseline in boards")
+    if not isinstance(prefer,str) or not prefer:
+        raise ValueError("prefer must name a reported axis")
+    base = records[baseline]
+    blocked = {k:r["issues"] for k,r in records.items() if r["issues"]}
+    for name,r in records.items():
+        if r["signature"]!=base["signature"]:
+            blocked[name] = ["design, protected geometry, operating case, pins or mesh settings changed"]
+    if baseline in blocked:
+        for name in records:
+            blocked.setdefault(name, ["unchanged baseline unresolved"])
+    eligible = {k:v for k,v in records.items() if k not in blocked}
+    axes = sorted(set.intersection(*(set(r["samples"]) for r in eligible.values()))) if eligible else []
+    if eligible and prefer not in axes:
+        raise ValueError("preferred axis is unavailable or unmatched")
+    all_axes = set().union(*(r["samples"] for r in eligible.values()))
+    missing = sorted(all_axes.difference(axes).union(*(set(r["missing"]) for r in eligible.values())))
+    bounds = {k:[interval(r,m) for m in axes] for k,r in eligible.items()}
+    dominated = {k:[p for p,b in bounds.items() if p!=k and _dominates(b,a)] for k,a in bounds.items()}
+    # A missing axis on C cannot undo A's dominance over B. Only prune
+    # fully observed pairs with compatible polarity on all requested axes.
+    complete = {k:[interval(r,m) for m in sorted(all_axes)] for k,r in eligible.items()
+                if not r["missing"] and all_axes==r["samples"].keys()}
+    dropped = {k:[p for p,b in complete.items() if p!=k and _dominates(b,a) and
+                  not _changed_signs(eligible[p],eligible[k])] for k,a in complete.items()}
+    front = sorted(k for k in eligible if not dropped.get(k))
+    result = dict(schema="haslam.review.choices/1",baseline=baseline,prefer=prefer,
+                  recommended=None,frontier=front,unresolved=blocked,axes=axes,missing=missing,
+                  dominated_on_common_axes=dominated,records=records,
+                  dominated_by={k:v for k,v in dropped.items() if v},
+                  coverage="Saved geometry screen. Verify roles, native refill, rules, access and assembly. "
+                           "Adjacent-face plate proxy excludes fringing. Mesh samples are not error bounds.")
+    if not front:
+        return result
+    ref = base["samples"]
+    def order(k):
+        x = records[k]["samples"][prefer]
+        return interval(records[k],prefer)[1],max(x),x[-1],k!=baseline,k
+    # Missing diagnostics are never a reason to win a default recommendation.
+    comparable = [k for k in front if ref.keys() <= records[k]["samples"].keys()
+                  and set(records[k]["missing"]) <= set(base["missing"])]
+    best = min(comparable,key=order)
+    if direction(interval(records[best],prefer),interval(base,prefer))!="lower" and baseline in front:
+        best = baseline
+    after = records[best]["samples"]
+    result.update(recommended=best, sign_changes=_changed_signs(base,records[best]), compared_to_parent={
+        m:dict(direction=direction(interval(records[best],m),interval(base,m)),
+               before=ref[m],after=after[m]) for m in sorted(after.keys() & ref.keys())})
+    for m in ("probe_W","max_drop_V"):
+        if m in result["compared_to_parent"]:
+            r = result["compared_to_parent"][m]
+            if interval(base,m)!=_range(ref[m]) or interval(records[best],m)!=_range(after[m]):
+                r.update(per_net_envelopes=[interval(base,m),interval(records[best],m)])
+    return result
+
+
+def copper_identity(snapshot):
+    """Suppress repeated copper in the follow-up queue, without merging observations."""
+    layers = defaultdict(list)
+    for layer, items in snapshot._shapes.items():
+        for net, geom, _ in items:
+            layers[net,layer].append(geom)
+    def shape(parts):
+        return sh.union_all(sorted(parts,key=lambda g:g.wkb)).normalize().simplify(0).normalize().wkb_hex
+    copper = [(net,layer,shape(parts)) for (net,layer),parts in sorted(layers.items())]
+    board = snapshot.board
+    poses = sorted((p.ref,p.x,p.y,p.rot,p.side) for p in board.footprints)
+    vias = sorted((v.net,v.x,v.y,v.size,v.drill,v.layers,v.type) for v in board.vias)
+    return digest([poses,vias,copper])
+
+
+def verification(result, identities):
+    """Extra candidates for field checks on axes beyond the measured front.
+
+    The original stays available. Use the stated objective to order the
+    rest. Never change the choice or pretend extra checks already happened.
+    """
+    parent = result["baseline"]
+    retained = {parent,*result["frontier"],*result["unresolved"]}
+    records = result["records"]
+    others = set(records)-retained
+    if not others:
+        return result
+    axis = result["prefer"]
+    def order(name):
+        row = records[name]
+        values = row["samples"][axis]
+        return interval(row,axis)[1],max(values),values[-1],name
+    # Incompatible boards cannot represent a verified design.
+    seen = {identities[name] for name in retained-set(result["unresolved"])}
+    queue = []
+    for name in sorted(others,key=order):
+        identity = identities[name]
+        if identity not in seen:
+            seen.add(identity)
+            queue.append(name)
+    if queue:
+        result["verification"] = dict(queue=queue, scope=(
+            "Outside the measured front. Check distinct copper for omitted effects such as "
+            "switching loss, victim pickup and component heating before discarding."))
+    return result
+
+
+def readout(result):
+    """Render the fine samples with explicit units. Keep sensitivity separate."""
+    key = result["recommended"]
+    if key is None:
+        return None
+    base = result["records"][result["baseline"]]["samples"]
+    row = result["records"][key]["samples"]
+    if any(not r.get(k) for r in (base,row) for k in ("probe_W","max_drop_V")):
+        return None
+    before,after = base["probe_W"][-1],row["probe_W"][-1]
+    def value(x):
+        return float(f"{x:.6g}")
+    return dict(sample="fine",before_uW=value(before*1e6),after_uW=value(after*1e6),
+                saved_uW=value((before-after)*1e6),
+                before_worst_mV=value(base["max_drop_V"][-1]*1e3),
+                after_worst_mV=value(row["max_drop_V"][-1]*1e3))
+
+
+def compact(result, limit=5):
+    key = result["recommended"]
+    changes = result.get("compared_to_parent",{})
+    metrics = {m:changes[m] for m in (result["prefer"],"probe_W","max_drop_V") if m in changes}
+    remaining = [m for m in changes if m not in metrics and changes[m]["direction"]!="same"]
+    remaining.sort(key=lambda m:(changes[m]["direction"]!="higher",changes[m]["direction"]=="lower",m))
+    out = {k:v for k,v in result.items() if k not in ("records","compared_to_parent","dominated_on_common_axes","dominated_by","frontier")}
+    out.update(primary=metrics,tradeoffs={m:changes[m] for m in remaining[:limit or None]},
+               other_metrics=len(remaining),retained_count=len(result["frontier"]),
+               alternatives=[k for k in result["frontier"] if k!=key][:limit or None])
+    if "verification" in result:
+        more = result["verification"]
+        out["verification"] = dict(scope=more["scope"], extra_count=len(more["queue"]),
+                                   next=more["queue"][0])
+    for name in dict.fromkeys((result["baseline"], key)):
+        flags = result["records"].get(name, {}).get("return_concerns")
+        if flags:
+            out.setdefault("return_concerns", {})[name] = dict(list(flags.items())[:limit or None])
+    if key is not None:
+        out["readout"] = readout(result)
+        out["conditional_nets"] = result["records"][key]["conditional_nets"]
+        out["land_warnings"] = result["records"][key]["land_warnings"]
+        out["lands_checked"] = result["records"][key]["lands_checked"]
+    return out

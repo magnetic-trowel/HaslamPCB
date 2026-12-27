@@ -3,7 +3,7 @@
 import math
 from pathlib import Path
 
-from .summary import digest, read_json
+from .summary import digest, mesh_stalled, read_json
 
 
 def _ranges(report, axes):
@@ -15,7 +15,8 @@ def _ranges(report, axes):
         else:
             row = report["checks"][section][key]
         if section == "returns":
-            if row.get("warnings"):
+            from .returns import concerns
+            if concerns(row).get("unverified"):
                 raise ValueError("conditional return coverage")
             samples = [row[metric]]
         else:
@@ -24,7 +25,7 @@ def _ranges(report, axes):
                 raise ValueError("sign reversal across refinement")
             # Keep checking all axes. A repeated mesh must never mask missing
             # measurements just because it came first in the manifest.
-            if fine.get("same_node_counts") or ("nodes" in row and fine.get("nodes") == row["nodes"]):
+            if mesh_stalled(fine) or ("nodes" in row and fine.get("nodes") == row["nodes"]):
                 repeated = True
             pitches.append((row.get("pitch_mm"), fine.get("pitch_mm")))
             samples = [row[metric], fine[metric]]
@@ -64,6 +65,9 @@ def compare(reports, axes):
                      for k, groups_ in c["terminal_groups"].items()}
         if not r.get("design_sha256"):
             legacy.append(name)
+        if not r.get("preserved_sha256"):
+            unresolved[name] = "rerun review to fingerprint protected geometry and locks"
+            continue
         if any("error" in row or "error" in row.get("refinement", {})
                for row in r["results"].values()):
             unresolved[name] = "resolve requested load failures"
@@ -80,13 +84,14 @@ def compare(reports, axes):
             unresolved[name] = f"missing or uncertain measurement ({exc})"
             continue
         if repeated:
-            unresolved[name] = "unchanged node count"
+            unresolved[name] = "unchanged node count or incomplete mesh refinement"
             retryable.append(name)
             continue
         signature = digest([r["solver_version"], r["loads_sha256"], r.get("checks_sha256"),
-                            r["assumptions"], terminals, r.get("design_sha256"), pitches])
+                            r["assumptions"], terminals, r.get("design_sha256"), r["preserved_sha256"], pitches])
         groups.setdefault(signature, {})[name] = dict(board_sha256=r["board_sha256"], ranges=ranges,
                                                      design_sha256=r.get("design_sha256"),
+                                                     preserved_sha256=r["preserved_sha256"],
                                                      conditional_nets=c["conditional_nets"])
     for group in groups.values():
         for name, row in group.items():

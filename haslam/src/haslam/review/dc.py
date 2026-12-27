@@ -14,6 +14,20 @@ from haslam.route.arcs import track_coords
 from .fills import read_saved_copper
 
 
+def _mesh(points):
+    """Identify sampled cells independently of triangle order and pitch requests."""
+    import numpy as np
+    stamp = sha256()
+    count = 0
+    for layer,xy in points:
+        p = xy.mean(axis=1) if xy.ndim==3 else xy
+        order = np.lexsort((p[:,1],p[:,0]))
+        count += len(p)
+        stamp.update(layer.encode()+b"\0"+len(p).to_bytes(8, "little"))
+        stamp.update(np.ascontiguousarray(p[order], dtype="<f8"))
+    return dict(mesh_sha256=stamp.hexdigest(), sample_count=count)
+
+
 class Snapshot:
     def __init__(self, path, *, previous=None):
         path = Path(path)
@@ -38,6 +52,8 @@ class Snapshot:
         self._terminals = defaultdict(list)
         self._parent = []
         self._holes = []
+        self._plated = defaultdict(list)
+        self._local_gap = {}
         self.warnings = list(self.saved.warnings) + list(b.warnings)
         for f in b.footprints:
             if f.cu_text:
@@ -54,6 +70,9 @@ class Snapshot:
                     hole = place_geom(hole, f.x, f.y, f.rot, f.side)
                     if p.kind == "np_thru_hole":
                         self._holes.append(hole)
+                    else:
+                        for l in self.z:
+                            self._plated[l].append((p.net,hole))
                 if not layers or p.kind == "np_thru_hole":
                     continue
                 key = f"{f.ref}.{p.number}"
@@ -64,7 +83,10 @@ class Snapshot:
                 for l in layers:
                     shape = place_geom(pad_shape(p, l), f.x, f.y, f.rot, f.side)
                     lands.append(shape)
-                    self._add(l, p.net, shape.difference(hole) if hole is not None else shape, contact)
+                    land = shape.difference(hole) if hole is not None else shape
+                    mask = p.mask_margin if p.mask_margin is not None else b.rules.mask_margin
+                    self._local_gap[id(land)] = max(p.clearance, b.rules.mask_to_copper + mask, 0.)
+                    self._add(l, p.net, land, contact)
                 if any(not lands[0].equals(g) for g in lands[1:]):
                     self.issues[p.net].add("layer-dependent padstack")
                 if len(layers) > 1 and p.kind != "thru_hole":
@@ -78,8 +100,10 @@ class Snapshot:
         for v in b.vias:
             node = self._node()
             point = sh.Point(v.x, v.y)
-            land = point.buffer(v.size/2).difference(point.buffer(v.drill/2))
+            drill = point.buffer(v.drill/2)
+            land = point.buffer(v.size/2).difference(drill)
             for l in v.layers:
+                self._plated[l].append((v.net,drill))
                 self._add(l, v.net, land, node)
         for row in self.saved.layers:
             self.zones[row.net].add(row.status)
@@ -144,9 +168,11 @@ class Snapshot:
         return dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
                     possible_shorts=list(shorts.values()))
 
-    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, film=None, _widen=None, _closed=False):
+    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, film=None, sections=False,
+              _widen=None, _closed=False):
         """Positive currents enter copper. No demand is inferred from trace width."""
         from haslam.physics import copper_sheet
+        tracks = tracks or sections
         if not math.isfinite(pitch) or pitch <= 0:
             raise ValueError("pitch must be positive and finite")
         films = dict.fromkeys(self.z, 0.)
@@ -198,13 +224,14 @@ class Snapshot:
             return dict(error=str(exc))
         if _closed:
             # Internal normalized unit-current moments including pad and barrel links.
+            r.update(_mesh((l,xy) for l,xy,_ in r["loss_map"]))
             return r
         out = dict(drop_V=r["drop"]*amps, loss_W=r["power"]*amps**2, worst_sink=r["load"],
                    reference_pad=min(injection), injection_A=injection,
                    pad_V={p: v.real*amps for p, v in r["pad_V"].items()},
                    vias=[(x, y, l, a*amps, w*amps**2) for x, y, l, a, w in r["via_dc"]],
                    nodes=r["nodes"], fills=sorted(status), copper_source=b.stackup.cu_source,
-                   pitch_mm=pitch)
+                   pitch_mm=pitch, **_mesh((l,xy) for l,xy,_,_ in r["density"]))
         out["sheet_loss_W"] = {}
         if film is not None:
             out["rise_K"] = r["rise"]*amps**2
@@ -219,8 +246,15 @@ class Snapshot:
             if tracks:
                 from .loss import attribute
                 try:
+                    contacts = []
+                    if sections:
+                        contacts = [g for _,g,layers in pads if l in layers]
+                        contacts.extend(sh.Point(v.x,v.y).buffer(v.size/2) for v in b.vias
+                                        if v.net==net and l in v.layers)
                     out["attribution"][l] = attribute(self._strokes.get((net, l), []),
-                                                       self.fills.get(net, {}).get(l, []), xy, watts*amps**2)
+                                                       self.fills.get(net, {}).get(l, []), xy, watts*amps**2,
+                                                       density=j*amps if sections else None,
+                                                       thickness=self.thickness[l],contacts=contacts)
                 except (ValueError, sh.errors.GEOSException) as exc:
                     out["attribution"][l] = dict(error=str(exc))
                 xy = xy.mean(axis=1)

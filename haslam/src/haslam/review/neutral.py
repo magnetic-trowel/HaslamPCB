@@ -6,13 +6,7 @@ import math
 
 from shapely import Polygon
 from haslam.board.transform import rotate
-
-
-def _object(pairs):
-    row = dict(pairs)
-    if len(row) != len(pairs):
-        raise ValueError("duplicate JSON field")
-    return row
+from .summary import _object
 
 
 def _fields(obj, required, optional=""):

@@ -5,13 +5,28 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from math import dist
 
-import shapely as sh
 
-from haslam.route.arcs import track_coords
+def concerns(row):
+    """Separate a measured gap from a projection with unverified continuity."""
+    trouble = Counter(t["status"] for t in row.get("transitions", ())
+                      if t["status"] in ("no_direct_contact", "unmapped_contact"))
+    flags = {}
+    if "error" in row:
+        flags["error"] = row["error"]
+    if row.get("warnings"):
+        flags["warnings"] = row["warnings"][:3]
+    if trouble:
+        flags["transitions"] = dict(trouble)
+    if flags or "uncovered_mm" not in row:
+        flags["unverified"] = True
+    if flags or row.get("uncovered_mm"):
+        flags.update({k: row[k] for k in ("reference", "uncovered_mm") if k in row})
+    return flags
 
 
 def _bridges(board, net, root):
     """Find vertical contacts with copper *other than their own land* on each face."""
+    import shapely as sh
     contacts = defaultdict(list)
     spans = Counter(node for items in board._shapes.values() for n, _, node in items if n == net)
     if not any(count > 1 for count in spans.values()):
@@ -38,6 +53,8 @@ def _bridges(board, net, root):
 
 
 def _screen(board, signal, reference, layers, anchor):
+    import shapely as sh
+    from haslam.route.arcs import track_coords
     if reference == signal:
         return dict(error="signal and reference must be different nets")
     if any(a == b or a not in board.z or b not in board.z for a, b in layers.items()):
@@ -129,6 +146,7 @@ def _screen(board, signal, reference, layers, anchor):
 
 def analyze(snapshot, requests):
     """Return one screen per signal. Unknown geometry is never an empty success."""
+    import shapely as sh
     if not isinstance(requests, dict) or not requests:
         raise ValueError("expected a nonempty return request keyed by signal")
     result = {}

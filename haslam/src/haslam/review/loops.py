@@ -17,7 +17,7 @@ def _link(a, b, pitch):
     return np.c_[a+(np.arange(n)[:, None]+.5)*step, np.broadcast_to(step, (n, 3))]
 
 
-def _loop(snapshot, legs, pitch):
+def _loop(snapshot, legs, pitch, contact_layers=None):
     if not isinstance(legs, list) or not legs:
         raise ValueError("expected ordered [net, source pad, sink pad] legs")
     rows, voltages, contacts, parts = [], {}, [], []
@@ -33,13 +33,25 @@ def _loop(snapshot, legs, pitch):
         pins = {}
         for key, g, layers in snapshot.pads[net]:
             if key in (a, b):
-                if len(layers) != 1:
+                declared = (contact_layers or {}).get(key)
+                if declared and declared not in layers:
+                    raise ValueError(f"{key} has no copper on {declared}")
+                if not declared and len(layers) != 1:
                     raise ValueError(f"{key} needs an explicit package contact layer")
-                pins[key] = np.array([*g.centroid.coords[0], snapshot.z[layers[0]]])
+                pins[key] = np.array([*g.centroid.coords[0], snapshot.z[declared or layers[0]]])
+                # Use the actual terminal of the solved current moments. A
+                # plated land can exist on faces absent from this net's mesh.
+                # Two missing links can cancel in the closure residual while
+                # halving the projected loop area.
+                root = np.asarray(response["pad_origins_mm"][key])
+                if not np.array_equal(pins[key],root):
+                    start,end = (pins[key],root) if key==a else (root,pins[key])
+                    parts.append(_link(start,end,pitch))
         contacts.append((pins[a], pins[b]))
         parts.append(response["moments"].real)
         voltages[net] = response["pad_V"]
         rows.append(dict(net=net, source=a, sink=b, resistance_ohm=response["power"],
+                         mesh_sha256=response["mesh_sha256"],sample_count=response["sample_count"],
                          nodes=response["nodes"], fills=sorted(snapshot.zones.get(net, ()))))
     for i, (_, stop) in enumerate(contacts):
         j = (i+1) % len(contacts)
@@ -58,13 +70,24 @@ def _loop(snapshot, legs, pitch):
 
 
 def _evaluate(snapshot, request, pitch):
-    drive, volts, a = _loop(snapshot, request["drive"], pitch)
+    contacts = request.get("contact_layers",{})
+    if not isinstance(contacts,dict) or not all(
+            isinstance(k,str) and isinstance(v,str) and v in snapshot.z for k,v in contacts.items()):
+        raise ValueError("contact_layers maps terminal names to their package contact copper layer")
+    if contacts:
+        known = {terminal for key in ("drive","receiver") for leg in request.get(key,[])
+                 if isinstance(leg,list) for terminal in leg[1:] if isinstance(terminal,str)}
+        if contacts.keys()-known:
+            raise ValueError("contact_layers names an unused terminal")
+    drive, volts, a = _loop(snapshot, request["drive"], pitch, contacts)
     out = dict(pitch_mm=pitch, drive=drive,
                drive_area_mm2=math.hypot(*drive["area_vector_mm2"]),
                drive_resistance_ohm=sum(r["resistance_ohm"] for r in drive["legs"]))
+    if contacts:
+        out["contact_layers"] = dict(contacts)
     if "receiver" not in request:
         return out
-    sense, _, b = _loop(snapshot, request["receiver"], pitch)
+    sense, _, b = _loop(snapshot, request["receiver"], pitch, contacts)
     shared = {}
     for net, src, dst in request["receiver"]:
         if net in volts:
@@ -97,7 +120,7 @@ def _one(snapshot, request, pitch):
     try:
         if not isinstance(request, dict) or "drive" not in request:
             raise ValueError("expected drive and optional receiver")
-        if set(request)-{"drive", "receiver", "di_dt_A_per_s", "current_A"}:
+        if set(request)-{"drive", "receiver", "di_dt_A_per_s", "current_A", "contact_layers"}:
             raise ValueError("unrecognized loop input")
         for k in ("di_dt_A_per_s", "current_A"):
             if k in request:
@@ -106,7 +129,7 @@ def _one(snapshot, request, pitch):
                 if type(request[k]) not in (float, int) or not math.isfinite(request[k]):
                     raise ValueError(f"expected finite {k}")
         return _evaluate(snapshot, request, pitch)
-    except (ValueError, ArithmeticError) as exc:
+    except (TypeError, ValueError, ArithmeticError) as exc:
         return dict(error=str(exc))
 
 
@@ -133,4 +156,8 @@ def analyze(snapshot, requests, *, pitch=.125, refine=False):
                     [leg["nodes"] for leg in row[name]["legs"]] ==
                     [leg["nodes"] for leg in fine[name]["legs"]]
                     for name in ("drive", "receiver") if name in row)
+                fine["unrefined_legs"] = [
+                    [name,b["net"]] for name in ("drive","receiver") if name in row
+                    for a,b in zip(row[name]["legs"],fine[name]["legs"])
+                    if a["mesh_sha256"]==b["mesh_sha256"] or a["sample_count"]>=b["sample_count"]]
     return results
