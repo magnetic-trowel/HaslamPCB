@@ -220,6 +220,170 @@ def test_every_cell_has_its_own_id():
     assert len(ids) == 2 == len(set(ids))
 
 
+# ----------------------------------------------------------------------------- pin names that come from a record
+def _by_record(monkeypatch, value, pins, topologies=None, exposed=()):
+    """The parts library states these pins ({pad: name}), and the topologies, for the part `value`; the board draws none."""
+    from haslam.circuit import roles
+    own, own_limits = roles._record_pins, S.limits
+    monkeypatch.setattr(roles, '_record_pins', lambda t: ((value, pins, set(exposed)),) if value in t else own(t))
+    if topologies:
+        monkeypatch.setattr(S, 'limits', lambda t: {'topologies': frozenset(topologies)} if value in t else own_limits(t))
+
+
+def _pads(ref, value, nets, lib='Package_DFN_QFN:QFN-24'):
+    return IC(ref, value, lib, [(str(i + 1), '', n, '') for i, n in enumerate(nets)])
+
+
+def _load(net):
+    return fp('J2', 'Load', 'Connector:Screw', [('1', net, '', 'passive'), ('2', 'GND', '', 'passive')])
+
+
+def test_a_records_pin_name_that_is_not_read_leaves_the_pin_to_the_circuit(monkeypatch):
+    # TLV61225, a fixed step-up converter: its record calls the switch pin L, which no rule reads
+    parts = lambda: [_pads('U1', 'TLV61225', ['+3V3', 'GND', 'VBAT', 'N1', 'VBAT', 'GND'], 'Package_TO_SOT_SMD:SOT-363'),
+                     L('L1', '4.7uH', 'VBAT', 'N1'), C('C1', '10uF', 'VBAT', 'GND'), C('C2', '10uF', '+3V3', 'GND'), _jack('VBAT'), _load('+3V3')]
+    before = _cells(parts())[1]['U1', 'L1']
+    assert before['class'] == 'boost' and before['rail'] == '+3V3'
+    _by_record(monkeypatch, 'TLV61225', {'1': 'VOUT', '2': 'GND', '3': 'VIN', '4': 'L', '5': 'EN', '6': 'FB'})
+    after = _cells(parts())[1]['U1', 'L1']
+    assert after['class'] == 'boost' and after['rail'] == '+3V3' and after['vin'] == 'VBAT'
+
+
+@pytest.mark.parametrize('pad', ['9', 'EP', None])
+def test_a_records_exposed_pad_may_have_another_number_on_the_board_or_none(pad):
+    from haslam.parts import board as PB
+    nets = {'1': 'NBST', '2': 'VDC', '3': 'VDC', '4': 'NSS', '5': 'NFB', '6': 'NCOMP', '7': 'GND', '8': 'NSW'} | ({pad: 'GND'} if pad else {})
+    for r in ({'9': 'EP'}, {'9': 'GND (exposed pad)'}, {'EP': 'AGND (exposed pad)'}):
+        pins = {'1': 'BST', '2': 'VIN', '3': 'EN', '4': 'SS', '5': 'FB', '6': 'COMP', '7': 'GND', '8': 'SW'} | r
+        with pytest.MonkeyPatch.context() as mp:
+            from haslam.circuit import roles
+            from haslam.parts import library
+            mp.setattr(PB, 'full', lambda t: (('x',), False, t))
+            mp.setattr(library, 'load', lambda path: {'mpn': 'AP64501', 'class': 'controller', 'package': {'pins': pins}})
+            mp.setattr(roles, '_record_pins', roles._record_pins.__wrapped__)
+            parts = [IC('U1', 'AP64501', 'Package_SO:SOIC-8', [(k, '', n, '') for k, n in nets.items()])]
+            nl = roles.Netlist.from_board(board(parts))
+            roles._library_pins(nl)
+            assert {p.number: p.fn for p in nl.parts['U1'].pins if p.number in '45678'} == {'4': 'SS', '5': 'FB', '6': 'COMP', '7': 'GND', '8': 'SW'}
+
+
+def test_a_second_record_that_words_its_pins_otherwise_takes_no_name_away():
+    from haslam.circuit.roles import _agreed
+    ti = {'1': 'SWC', '4': 'GND', '6': 'VCC', '8': 'VOUT'}
+    assert _agreed([ti]) == ti
+    assert _agreed([ti, {'1': '', '4': 'GND', '6': 'VCC', '8': 'OUT'}]) == ti           # MC34063A of two makers
+    assert _agreed([{'1': 'SW1', '2': 'GND', '3': 'EN'}, {'1': 'SW2', '2': 'GND', '3': ''}]) == {'2': 'GND'}        # another package's order
+    assert _agreed([]) == {}
+
+
+def test_a_net_named_as_a_supply_stays_a_rail_when_a_record_calls_its_pin_an_enable(monkeypatch):
+    from haslam.circuit.netlist import Netlist
+    from haslam.circuit.roles import infer_roles
+    def rails(pulled=6):
+        parts = [_pads('U1', 'TPS62420', ['VRAW', 'GND', 'N1', 'NFB', '+2V5'], 'Package_SON:SON-10'), _jack('+2V5'),
+                 *(R(f'R{i}', '4K7', '+2V5', f'GPIO{i}') for i in range(pulled))]
+        return infer_roles(Netlist.from_board(board(parts))).rails
+    assert '+2V5' in rails()
+    _by_record(monkeypatch, 'TPS62420', {'1': 'VIN', '2': 'GND', '3': 'SW', '4': 'FB', '5': 'EN2'})
+    assert '+2V5' in rails() and '+2V5' not in rails(1)                 # (with one pull-up it is the enable's own net)
+
+
+def test_a_converters_output_has_the_volts_of_the_rail_behind_its_shunt(monkeypatch):
+    # OKL-T/3 feeds +1V2 through a 12 mohm shunt; its output net has no name of its own
+    from haslam.circuit.netlist import Netlist
+    from haslam.circuit.roles import infer_roles
+    _by_record(monkeypatch, 'OKL-T/3', {'1': 'EN', '2': 'VIN', '3': 'GND', '4': 'VOUT', '5': 'TRIM'})
+    parts = [_pads('U9', 'OKL-T/3-W12P-C', ['EN1', 'VBUS12', 'GND', 'N7', 'TRIM'], 'mod:LGA'), C('C1', '22uF', 'N7', 'GND'), R('R9', '1k', 'TRIM', 'GND'),
+             C('C2', '22uF', 'VBUS12', 'GND'), _jack('VBUS12'), R('R1', '0.012', 'N7', '+1V2'), C('C3', '22uF', '+1V2', 'GND'), _load('+1V2')]
+    n = infer_roles(Netlist.from_board(board(parts))).rails['N7'].attrs
+    assert n['source']['ref'] == 'U9' and n['volts']['value'] == 1.2
+
+
+def test_a_feedback_divider_on_a_pin_the_record_calls_def_1_sets_the_rail(monkeypatch):
+    # TPS62420: DEF_1 is the feedback pin of its first converter
+    parts = lambda: [_pads('U1', 'TPS62420', ['VRAW', 'GND', 'N1', 'DIV', 'VRAW', 'GND'], 'Package_SON:SON-10'),
+                     L('L1', '2.2uH', 'N1', 'VCORE'), C('C1', '10uF', 'VRAW', 'GND'), C('C2', '22uF', 'VCORE', 'GND'),
+                     R('R1', '150k', 'VCORE', 'DIV'), R('R2', '180k', 'DIV', 'GND'), _jack('VRAW'), _load('VCORE')]
+    b, cells = _cells(parts())
+    volts = b['nets']['VCORE']['volts']
+    assert volts and cells['U1', 'L1']['vout'] == 'VCORE'
+    _by_record(monkeypatch, 'TPS62420', {'1': 'VIN', '2': 'GND', '3': 'SW1', '4': 'DEF_1', '5': 'EN1', '6': 'GND'})
+    b, cells = _cells(parts())
+    assert b['nets']['VCORE']['volts'] == volts and cells['U1', 'L1']['vout'] == 'VCORE'
+
+
+def test_the_output_pads_on_an_inductor_are_the_switch_pin(monkeypatch):
+    # BQ24103: the data sheet calls its switch pin OUT, and gives it two pads
+    _by_record(monkeypatch, 'BQ24103', {'1': 'OUT', '2': 'OUT', '3': 'IN', '4': 'IN', '5': 'PGND', '6': 'PGND', '7': 'SNS', '8': 'BAT'})
+    parts = [_pads('U1', 'BQ24103', ['N1', 'N1', 'VDC', 'VDC', 'GND', 'GND', 'NSNS', 'VPACK']), L('L1', '10uH', 'N1', 'NSNS'),
+             C('C1', '10uF', 'VDC', 'GND'), C('C2', '10uF', 'NSNS', 'GND'), C('C4', '10uF', 'NSNS', 'GND'), R('R1', '0.1', 'NSNS', 'VPACK'),
+             C('C3', '10uF', 'VPACK', 'GND'), _jack('VDC'), _load('VPACK')]
+    c = _cells(parts)[1]['U1', 'L1']
+    assert c['class'] == 'buck' and c['rail'] == 'VDC' and c['vout'] == 'NSNS'
+
+
+@pytest.mark.parametrize('out', ['SYS', 'SNS'])
+def test_a_step_up_charger_delivers_to_the_net_with_its_output_capacitors(monkeypatch, out):
+    # BQ25883 (SYS), BQ25887 (SNS): VBUS passes a FET to PMID, the converter steps PMID up, the battery is behind another FET
+    _by_record(monkeypatch, 'BQ25883', {'1': 'VBUS', '2': 'PMID', '3': 'SW', '4': out, '5': 'BAT', '6': 'GND', '7': 'BTST', '8': 'REGN'}, {'boost'})
+    parts = [_pads('U1', 'BQ25883', ['VUSB', 'NPMID', 'NSW', 'NSYS', 'NBAT', 'GND', 'NBST', 'NREG']), L('L1', '1uH', 'NPMID', 'NSW'),
+             C('C1', '1uF', 'VUSB', 'GND'), C('C2', '10uF', 'NPMID', 'GND'), C('C3', '22uF', 'NSYS', 'GND'), C('C4', '22uF', 'NSYS', 'GND'),
+             C('C5', '10uF', 'NBAT', 'GND'), C('C6', '47nF', 'NBST', 'NSW'), C('C7', '4.7uF', 'NREG', 'GND'), _jack('VUSB'), _load('NBAT')]
+    c = _cells(parts)[1]['U1', 'L1']
+    assert c['class'] == 'boost' and c['rail'] == 'NSYS' and c['vin'] == 'NPMID'
+
+
+def test_an_output_a_record_names_makes_a_rail_of_a_part_of_unknown_kind(monkeypatch):
+    from haslam.circuit.netlist import Netlist
+    from haslam.circuit.roles import infer_roles
+    parts = [_pads('U9', 'OKL-T/3-W12P-C', ['EN1', 'VBUS12', 'GND', 'N7', 'TRIM'], 'mod:LGA'), C('C1', '22uF', 'N7', 'GND'), R('R9', '1k', 'TRIM', 'GND'),
+             C('C2', '22uF', 'VBUS12', 'GND'), _jack('VBUS12')]
+    _by_record(monkeypatch, 'OKL-T/3', {'1': 'EN', '2': 'VIN', '3': 'GND', '4': 'VOUT', '5': 'TRIM'})
+    assert 'N7' in infer_roles(Netlist.from_board(board(parts))).rails
+
+
+def test_a_controllers_out_on_a_gate_is_no_supply(monkeypatch):
+    # UC3845 with an IRF740 and a UF4007: OUT drives the gate behind a resistor; the boost makes 170 V from VCC
+    _by_record(monkeypatch, 'UC3845', {'1': 'COMP', '2': 'FB', '3': 'CS', '4': 'RC', '5': 'GND', '6': 'OUT', '7': 'VCC', '8': 'VREF'})
+    parts = [_pads('U1', 'UC3845', ['NCOMP', 'NFB', 'NCS', 'NRC', 'GND', 'NOUT', 'VCC', 'NREF'], 'Package_DIP:DIP-8'), C('C1', '470uF', 'VCC', 'GND'),
+             L('L1', '100uH', 'VCC', 'NSW'), Q('Q1', 'IRF740', 'NG', 'NSW', 'NS', lib='Package_TO_SOT_THT:TO-220-3'), R('R5', '47', 'NOUT', 'NG'),
+             R('R6', '0.1', 'NS', 'GND'), D('D1', 'UF4007', 'NHV', 'NSW'), C('C8', '4.7uF', 'NHV', 'GND'), C('C5', '10nF', 'NREF', 'GND'),
+             R('R2', '470k', 'NHV', 'NFB'), R('R3', '6.8k', 'NFB', 'GND'), _jack('VCC'), _load('NHV')]
+    b, cells = _cells(parts)
+    assert b['nets']['NOUT'].get('role') != 'rail'
+    assert [(c['class'], c['rail']) for c in cells.values()] == [('boost', 'NHV')]
+
+
+def test_an_enable_pin_on_a_load_switchs_supply_is_no_gate_drive():
+    # Q1 switches +5V, on which a TPS62172's EN sits, to the VUSB net; VUSB is also the gate of Q2, whose pads have no names:
+    # two transistors on one net and an enable are no half bridge
+    from haslam.circuit.netlist import Netlist
+    from haslam.circuit.roles import infer_roles
+    def switched(pin):
+        parts = _buck('TPS62172', vin='VBAT', vout='+3V3')
+        parts[0].pads[0].net, parts[0].pads[0].pinfunction = '+5V', pin
+        sot = lambda ref, value, *nets: fp(ref, value, 'Package_TO_SOT_SMD:SOT-23', [(str(i + 1), n, '', '') for i, n in enumerate(nets)])
+        parts += [sot('Q1', 'FDN360P', 'NG', '+5V', 'VUSB'), sot('Q2', '2N7002', 'VUSB', 'GND', 'NG'), C('C9', '10uF', '+5V', 'GND'),
+                  fp('J3', 'USB', 'Connector_USB:USB_Micro-B', [('1', 'VUSB', '', ''), ('5', 'GND', '', '')])]
+        return 'VUSB' in infer_roles(Netlist.from_board(board(parts))).switch_nodes
+    assert not switched('EN')
+    assert switched('LG')                                   # a gate drive there is still one
+
+
+def test_a_divider_on_the_reference_pin_is_no_output(monkeypatch):
+    # TPS63710, an inverting buck: its divider hangs between the reference pin, which here has no capacitor to ground, and FB;
+    # the flying capacitor from CP shifts the switch node below ground
+    names = {'1': 'VAUX', '2': 'EN', '4': 'VREF', '5': 'FB', '6': 'CAP', '7': 'VOUT', '8': 'SW', '9': 'GND', '11': 'CP', '12': 'VIN'}
+    nets = {'1': 'NAUX', '2': 'P12V0', '4': 'NREF', '5': 'NFB', '6': 'NCAP', '7': 'N3V5', '8': 'NSW', '9': 'GND', '11': 'NCP', '12': 'P12V0'}
+    _by_record(monkeypatch, 'TPS63710', names)
+    parts = [IC('U1', 'TPS63710', 'Package_SON:WSON-12', [(k, '', n, '') for k, n in nets.items()]), C('C1', '22uF', 'P12V0', 'GND'),
+             C('C2', '100nF', 'NAUX', 'GND'), C('C3', '1uF', 'NCAP', 'GND'), C('C4', '10uF', 'NCP', 'NSW'), L('L1', '2.2uH', 'NSW', 'N3V5'),
+             C('C5', '22uF', 'N3V5', 'GND'), C('C6', '22uF', 'N3V5', 'GND'), R('R1', '150k', 'NREF', 'NFB'), R('R2', '43k', 'NFB', 'GND'),
+             _jack('P12V0'), _load('N3V5')]
+    c = [s for s in build(board(parts), inverting=True)['structures'] if s['kind'] == 'commutation_cell']
+    assert [(s['class'], s.get('topology'), s['rail'], s['vout']) for s in c] == [('inverting', 'inverting_buck', 'P12V0', 'N3V5')]
+
+
 # ----------------------------------------------------------------------------- bridges
 def test_a_gate_drivers_bridge_has_its_fets_edge_and_its_driver_no_cell():
     drv = IC('U1', 'DRV8300DRGER', 'Package_DFN_QFN:VQFN-24', [
