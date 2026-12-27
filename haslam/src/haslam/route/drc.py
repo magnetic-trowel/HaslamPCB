@@ -107,10 +107,14 @@ def _run(board, out_json, timeout, cache, mb):
         if cache and stepcache.enabled():   # HASLAM_STEP_CACHE: a board DRC'd before, with the same rules, replays its report
             r = stepcache.run("kicad-drc", cmd, inputs=stepcache.kicad_inputs(board), outputs={"report": out_json},
                               wd=board.parent, timeout=timeout, tool=stepcache.kicad_version(kicad_cli()),
-                              cwd=board.parent, runner=lambda *a, **k: proc.run(None, *a, **k))
+                              cwd=board.parent, runner=lambda *a, **k: proc.run(None, *a, stall=True, **k))
         else:
             r = proc.run(None, cmd, capture_output=True, text=True, timeout=timeout, cwd=board.parent,
-                         errors="replace")
+                         errors="replace", stall=True)
+    except proc.Stalled as exc:
+        raise DrcError(f"DRC of {board} stalled: kicad-cli was alive but did no work for {exc.timeout:.0f}s, and was "
+                       "stopped. Zones of different nets that overlap with one priority and one uuid do this (KiCad 4 "
+                       "boards: tstamp 0); give them different priorities") from exc
     except subprocess.TimeoutExpired as exc:
         # proc.run can impose a much tighter enclosing reservation.
         raise DrcError(f"DRC timed out after {exc.timeout}s") from exc
@@ -459,7 +463,7 @@ def uncapped_unconnected(board, timeout=None):
     from haslam.board.pcbnew_io import PcbnewError, _charge, kicad_python
     try:
         r = proc.run("pcbnew-unconnected", [*kicad_python(), "-c", UNCONNECTED_PY, str(board)], capture_output=True,
-                     text=True, timeout=budget.wall_timeout(timeout), cwd=Path(board).parent, errors="replace")
+                     text=True, timeout=budget.wall_timeout(timeout), cwd=Path(board).parent, errors="replace", stall=True)
         return int(json.loads(r.stdout.strip().splitlines()[-1])["unconnected"])
     except (PcbnewError, OSError, subprocess.TimeoutExpired, ValueError, IndexError, KeyError):
         return None
