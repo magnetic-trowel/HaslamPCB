@@ -5397,3 +5397,36 @@ by default while investigating competing access to the same corridors.
 Use the held checkpoint separately from the delivered board when the
 ordinary routing comparison wins. Neither a checkpoint nor a reduction
 in the number of opens qualifies an incomplete board for selection.
+
+#### Assembled host routing and independent acceptance
+
+For a complete hold, check escape access separately for every module so
+inter-module nets remain visible. A proposed host translation must preserve
+the held parts and existing planar access. For signals that depend on a
+layer change at a locked breakout, try joining the branches before the host
+router occupies their landing area. If KiCad still finds opens, retry from
+the original copper with those branches first. Keep the retry only when
+open counts improve without increasing on any net, adding an error or
+cutting into the held pours. These signal reservations are independent of
+the optional power feeders. Inspect `stage.rounds[].stage_branches` for the
+actual order and recovered connections.
+
+Thermal relief can now run while routing a partially connected host.
+It must reduce errors without increasing opens on any net. The final
+connectivity gate still requires zero opens.
+
+At revision `8d05f285`, the 97 × 67 mm solar host (seed 1000, 1386 work
+units, two held modules) closed all six reserved connections on replay.
+The delivered board matched the checkpoint, both modules and the parts
+netlist. An independent KiCad refill found zero opens, zero errors and
+185 warnings. **The electrical gate still failed.** At the specified 3 A
+branch load the two switch paths dissipated 32.17 and 22.14 mW. Both
+exceeded the current density limit and the first exceeded the temperature
+rise limit. Keep this board in the diagnostic set.
+
+The next placement trials should compare local widening with the original
+paths. Split a constrained span according to its width and let the pieces
+grow independently with copper containment and clearance checks. Retain
+the original alternatives because a lower loss can accompany a higher
+peak current density. Recheck the assembled, refilled board before drawing
+conclusions from the tracks-only screen.

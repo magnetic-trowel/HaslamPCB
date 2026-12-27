@@ -118,6 +118,18 @@ def test_switch_candidate_uses_narrower_landing_and_preserves_parent(monkeypatch
     wide, route, _ = switching.switch_offset(b, cell, state, 2., spread=True)
     assert list(route[2]) == [t.width for t in wide.tracks] == [.9, .2]
     assert child.tracks[0].width == .5
+    # A narrow opening between drills must not constrain a whole long segment.
+    vias = [dict(net="G",x=2.,y=y,size=.6) for y in (2.42,3.58)]
+    neck = (*state[:3],vias)
+    tapered, route, _ = switching.switch_offset(b, cell, neck, 2., spread=True, steer=True, taper=True)
+    assert len(tapered.tracks) == len(route[1]) == len(route[2]) > len(b.tracks)
+    assert len(set(t.uuid for t in tapered.tracks)) == len(tapered.tracks)
+    assert route[2][0] < max(route[2]) and route[2][-1] == .2
+    assert route[1][-1] == traces[-1]
+    original = sh.LineString(traces[0][2:]).buffer(.1)
+    grown = sh.union_all([sh.LineString([t.start,t.end]).buffer(t.width/2,quad_segs=128)
+                          for t in tapered.tracks if t.net=="S"])
+    assert grown.buffer(.00001).covers(original)
 
     def clip(candidate, *args, **kw):
         candidate.tracks[0].width = .19

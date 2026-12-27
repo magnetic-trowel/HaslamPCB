@@ -418,7 +418,7 @@ def _offers(board,path,folder,cells,trials,feedback):
                         family(parent, evidence, suffix)
                         for child, detail in challengers:
                             try:
-                                mode = next((s for s in ("steer","spread") if child["source"].get("switch_"+s)), "offset")
+                                mode = next((s for s in ("taper","steer","spread") if child["source"].get("switch_"+s)), "offset")
                                 family(child, detail, suffix+"."+mode)
                             except Exception as exc:
                                 c.setdefault("offset_failures", []).append(

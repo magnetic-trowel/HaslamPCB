@@ -311,7 +311,32 @@ def host_envelope(board, module):
     return (w, h) if (a >= b) == (w >= h) else (h, w)
 
 
-def switch_offset(board, cell, state, limit, *, spread=False, steer=False):
+def _split_necks(board, state, caps):
+    """Localize a clearance bottleneck to spans of one local track width.
+
+    Keep the router's logical nets aligned with physical tracks. The union
+    of the round-ended pieces is the original capsule before growth.
+    """
+    plan, lines, widths, vias = state
+    child = deepcopy(board)
+    child.tracks = []
+    spans, sizes = [], []
+    for track, (net, z, a, b), width in zip(board.tracks, lines, widths, strict=True):
+        count = 1
+        if 0 < width < caps.get(track.net, 0):
+            count = max(1, math.ceil(math.dist(a,b) / width))
+        points = np.linspace(a,b,count+1) if count > 1 else (a,b)
+        for start, end in zip(points, points[1:]):
+            piece = deepcopy(track)
+            piece.start, piece.end = tuple(start), tuple(end)
+            piece.uuid = str(len(spans))
+            child.tracks.append(piece)
+            spans.append((net,z,piece.start,piece.end))
+            sizes.append(width)
+    return child, (plan,spans,np.array(sizes),vias)
+
+
+def switch_offset(board, cell, state, limit, *, spread=False, steer=False, taper=False):
     """Offer pad-scale switch-node growth without altering the quiet baseline."""
     from .shoulder import continuous
     from .commutation import clear_tracks
@@ -326,6 +351,11 @@ def switch_offset(board, cell, state, limit, *, spread=False, steer=False):
                 caps[net] = cap
     if not caps:
         return None
+    if taper:
+        board, state = _split_necks(board, state, caps)
+        if len(state[1]) == len(lines):
+            return None
+        plan, lines, widths, vias = state
     restricted = tuple(plan.voids) + tuple(g for k, g, _, _ in plan.areas if k.tracks)
     gap = .206
     if spread:
@@ -485,6 +515,7 @@ def variant(board, cell, seed, store, extra=(), prior=None, *, avoid=False, feed
         return variant(board,cell,seed,store,extra,prior,avoid=True,feedback=feedback,pair_rules=pair_rules,
                        reserve=reserve,envelope_mm=envelope_mm,offsets=offsets,routing_A=routing_A)
     def emit(b, state):
+        lines = state[1]
         weights=state_weights(drive)
         field,contact_cases=contact_screen(b,drive,weights,alternatives,moments=bool(feedback))
         # Attribute sheet loss to the closest track of the same net and layer.
@@ -586,14 +617,16 @@ def variant(board, cell, seed, store, extra=(), prior=None, *, avoid=False, feed
     if offsets is not None:
         modes = ["switch_offset"]
         if cell.get("winding_limit_A"):
-            modes.extend(("switch_spread", "switch_steer"))
+            modes.extend(("switch_spread", "switch_steer", "switch_taper"))
         for key in modes:
             try:
                 trial = switch_offset(b, cell, state, min(3.1, .8 + 3*spacing),
-                                      spread=key != "switch_offset", steer=key == "switch_steer")
+                                      spread=key != "switch_offset", steer=key in ("switch_steer","switch_taper"),
+                                      taper=key == "switch_taper")
                 if trial is None:
                     note[key] = dict(status="no additional width")
-                elif any(all((a.start,a.end,a.width) == (b.start,b.end,b.width)
+                elif any(len(trial[0].tracks)==len(old[0].tracks) and
+                         all((a.start,a.end,a.width) == (b.start,b.end,b.width)
                              for a,b in zip(trial[0].tracks,old[0].tracks,strict=True)) for _,old in pending):
                     note[key] = dict(status="duplicate")
                 else:
