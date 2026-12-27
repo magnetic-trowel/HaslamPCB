@@ -41,7 +41,7 @@ def obstacles(board, fills, net, window, layers=None):
     clearance applies, on every layer)."""
     from shapely.geometry import Point
     from haslam.route.critical_recheck import pad_poly
-    from .copper import _track_geom, footprint_copper, margin_edges, net_clearance
+    from .copper import _track_geom, margin_edges, net_clearance, netless_copper
     cu = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
     layers = [l for l in cu if layers is None or l in layers]
     own = net_clearance(board, net)
@@ -92,7 +92,7 @@ def obstacles(board, fills, net, window, layers=None):
                     out[l].append(("copper", n, max(own, net_clearance(board, n)), g))
     me = margin_edges(board)
     for l in layers:
-        for g in footprint_copper(board, l):
+        for g in netless_copper(board, l):
             if g.intersects(window):
                 out[l].append(("copper", "", own, g))
         for k in board.keepouts:

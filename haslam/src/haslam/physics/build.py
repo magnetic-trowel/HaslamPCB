@@ -61,6 +61,7 @@ from .structures import (
     _Coupled,
 )
 from haslam.circuit.values import NUM
+from .victims import Receivers, divider_ohm
 from haslam.circuit.names import GND_RE
 
 
@@ -93,6 +94,11 @@ class _Ctx:
         self.gnd = gn
         gm = self.bv.gmask(gn) if gn else None
         self.has_plane = bool(gm is not None and gm.any())
+
+    def receivers(self):
+        if getattr(self, '_rx', None) is None:
+            self._rx = Receivers(self.bv, self.t.brief or {})
+        return self._rx
 
     def part(self, key):
         if key is None:
@@ -280,6 +286,9 @@ def build_structures(terms):
                 if st:
                     S.append(st)
                     cells.append((st, s))
+                else:
+                    # said, not skipped in silence: neither the placer nor the router pulls this converter together
+                    terms.warnings.append(f"{s.get('id')}: hot loop not priced: " + _unpriced(ctx, s))
             elif kind == 'power_path':
                 st = _power_path(ctx, s, Struct)
                 if st:
@@ -363,6 +372,15 @@ def build_structures(terms):
 
 
 # ----------------------------------------------------------------------------- (a)
+def _unpriced(ctx, s):
+    """Why _commutation has no loop for a cell: too few members, or a member with no pad on the board."""
+    loop = s.get('loop') or []
+    gone = [f"{(ctx.parts.get(m[0]) or {}).get('ref') or m[0]} pad {m[1]}" for m in loop if ctx.member_term(m) is None]
+    if gone:
+        return f"no such pad on the board: {', '.join(gone)}"
+    return f"its loop has {len(loop)} terminals (no commutation capacitor or switch found on '{s.get('rail')}')"
+
+
 def _commutation(ctx, s, Struct):
     """Hot loop through the candidate input caps (those whose calibrated ownership is at least half the best one's)
     as one network: the switches' path shared, each cap's branch (its body and its hops to the first and last switch
@@ -414,7 +432,7 @@ def _commutation(ctx, s, Struct):
                   alloc=alloc, comps=comps, reduce='loopnet', labels=labels,
                   info=dict(cls=cls, V_in=vin, excite=excite, ownership=pmax, sw=s.get('sw'), L_abs_nH=l_abs,
                             V_abs=ex.get('V_abs') or PR.v_abs_rating(vin), V_abs_known=bool(ex.get('V_abs')),
-                            V_abs_source=PR.v_abs_source(ex), V_in_prior=vin_prior,
+                            V_abs_source=PR.v_abs_source(ex), V_in_prior=vin_prior, f_sw_Hz=ex.get('f_sw_Hz'),
                             sw_nets=s.get('sw_nets') or ([s.get('sw')] if s.get('sw') else [])))
 
 
@@ -759,7 +777,8 @@ def _unowned(s):
 def _decap(ctx, s, Struct, pool):
     """A decap spec's structures. pairing 'pin' (and briefs without a pairing): one
     structure per power-pin cluster, its paired capacitors and the spec's other owned ones
-    in parallel; 'nearest_pin': one structure per owned capacitor, charged its loop to the
+    in parallel, and with several under pairing 'pin' one per capacitor beside it, which then
+    carries the price (_each_cap); 'nearest_pin': one structure per owned capacitor, charged its loop to the
     nearest of the IC's pin clusters at the current poses. Unowned capacitors (caps_p <
     0.5) go to `pool`, the nearest-load decaps."""
     side = _decap_side(ctx, s)
@@ -839,12 +858,36 @@ def _decap(ctx, s, Struct, pool):
             pair = _loop_comp(ctx, [tp, ra, ca, tg, cb, rb], False, 'decap')
             comps.append(DecapPairLoop(comps[a], comps[b], pair))
             labels.append(f'{la}|{lb}')
+        a = cluster_alloc(ks)
+        each = [] if s.get('pairing') != 'pin' or len(use) < 2 else \
+            _each_cap(ctx, s, Struct, use, comps, weights, a, per_pin, sid, dict(
+                rail=rail, pins=[P.pad_num[k] for k in ks], pairing='each', pour_pairs=[f'{x}/{y}' for x, y, _ in pairs],
+                function=s.get('function')))
+        out.extend(each)
+        # with a structure per capacitor the network keeps its value (the routed check reads its budget) and prices
+        # nothing: it is never above its lowest loop, so capacitors within their own budgets put it within its own
         out.append(Struct(id=sid + (f'#{gi}' if len(groups) > 1 else ''),
-                          kind='decap', conf=ctx.conf(s) * max(weights), alloc=cluster_alloc(ks), comps=comps,
+                          kind='decap', conf=0.0 if each else ctx.conf(s) * max(weights), alloc=a, comps=comps,
                           reduce='loopnet', labels=labels,
                           info=dict(rail=rail, pins=[P.pad_num[k] for k in ks], pairing=s.get('pairing') or 'pin',
                                     pour_pairs=[f'{x}/{y}' for x, y, _ in pairs],
                                     ownership=max(weights), function=s.get('function'), _careful=per_pin)))
+    return out
+
+
+def _each_cap(ctx, s, Struct, use, comps, weights, a, per_pin, sid, info):
+    """One structure per capacitor of a power pin with several, each its own loop to the pin against the budget of its
+    own band (priors.decap_band_budget). As one parallel network the nearest capacitor takes the current and the others
+    have no pull at all (a 10 nF capacitor 13.7 mm from VDDA behind a 1 uF one beside it), although each serves the band the
+    others cannot: the smallest up to the package's handover, a larger one up to where the next smaller takes over."""
+    parts = ctx.bv.parts
+    farads = [_cap_farads(parts[i]) for i, _, _ in use]
+    out = []
+    for (i, _, _), lp, w, c in zip(use, comps, weights, farads):
+        smaller = [x for x in farads if x and c and x < 0.99 * c]
+        b = PR.decap_band_budget(a, sum(x for x in smaller if x > 0.99 * max(smaller))) if smaller and per_pin else a
+        out.append(Struct(id=f'{sid}|{parts[i].ref}', kind='decap', conf=ctx.conf(s) * w, alloc=b, comps=[lp],
+                          reduce='single', labels=[parts[i].ref], info=dict(info, ownership=w, _careful=per_pin)))
     return out
 
 
@@ -1042,21 +1085,31 @@ def _victim(ctx, s, aggs, Struct):
         return None
     cls = s.get('class') or 'analog'
     alloc, zv = PR.victim_budget(cls)
+    zv = divider_ohm(s.get('divider')) or zv
+    # what the net's pins respond to, by the evaluator's receivers; the raw peak only where no IC pin says
+    agg = [(st.id, ex, st.info.get('f_sw_Hz')) for st, _, _, ex in aggs]
+    seen = ctx.receivers().of(nets, cls, alloc.value, s.get('divider'), zv, agg)
+    if seen is not None and seen[0] is None:
+        return None             # every IC pin on the net is an output or a supply: nothing here receives
+    rx = seen[1] if seen else [None] * len(aggs)
+    if seen:
+        alloc = PR.Belief(seen[0], 'mV', '; '.join(dict.fromkeys(f'{r.kind}: {r.budget.basis}' for r in seen[2])))
     alloc = ctx.budget(s, 'V_mV') or alloc
-    comps, labels = [], []
+    comps, labels, pins = [], [], []
     gp = bool(ctx.gnd)
     vparts = set((loop.parts if loop else ()) + (node.parts if node else ()))
-    for st, aloop, anode, ex in aggs:
+    for (st, aloop, anode, ex), r in zip(aggs, rx):
         own = set(st.comps[0].parts) if st.comps else set(getattr(st, 'comps_parts', ()))
         if own & vparts and st.kind == 'commutation' and s.get('class') != 'feedback':
             continue        # the victim is part of the aggressor's own cell
-        comps.append(CouplingComp(bv, aloop, anode, loop, node, ex['didt'], ex['V'], ex['t_sw'], zv, gp))
+        comps.append(CouplingComp(bv, aloop, anode, loop, node, ex['didt'], ex['V'], ex['t_sw'], zv, gp, rx=r))
         comps[-1].kern = ctx.t.kern
         labels.append(st.id)
+        pins.append(r and {'pin': r.pin, 'kind': r.kind, 'f_rx_Hz': r.f_rx_Hz, 'c_net_pF': round(r.c_net_pF, 3)})
     if not comps:
         return None
     return Struct(id=s.get('id') or f'victim:{cls}', kind='coupling', conf=ctx.conf(s), alloc=alloc, comps=comps,
-                  reduce='sum', labels=labels, info=dict(cls=cls, z_victim=zv))
+                  reduce='sum', labels=labels, info=dict(cls=cls, z_victim=zv, receivers=pins))
 
 
 # ----------------------------------------------------------------------------- (f)

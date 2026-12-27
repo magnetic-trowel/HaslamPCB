@@ -63,6 +63,10 @@ def test_sepic_switch_carries_both_inductors():
     o = CV.operating("sepic", 3.3, 5.0, 0.5, 0.9)
     assert o.D == pytest.approx(5.0 / (3.3 * 0.9 + 5.0))
     assert o.I_sw == pytest.approx(0.5 * 5.0 / (3.3 * 0.9) + 0.5)
+    # it turns off both peaks (TI SLYT309): with a known L the second inductor's ripple counts too
+    p = CV.operating("sepic", 3.3, 5.0, 0.5, 0.9, L=10e-6, f_sw=1e6)
+    ripple = 3.3 * p.D / (10e-6 * 1e6)
+    assert p.I_pk == pytest.approx((0.5 * 5.0 / (3.3 * 0.9) + ripple / 2) + (0.5 + ripple / 2), rel=0.02)
 
 
 def test_intent_override_and_legacy_current():

@@ -35,21 +35,21 @@
    [
     1,
     -5.075,
-    -14.355,
+    14.355,
     5.33,
     5.59
    ],
    [
     2,
     5.075,
-    -14.355,
+    14.355,
     5.33,
     5.59
    ],
    [
     3,
     0,
-    7.72,
+    -7.72,
     6.35,
     5.28
    ]
@@ -164,6 +164,14 @@
    "src": "ds",
    "loc": "Doc 644-1 (p. 1) electrical table, row SER2915H-222KL, Irms 40 °C rise; note 6"
   },
+  "inductance_zero_current_figure_uH": {
+   "typ": 2.328,
+   "cond": "25 °C, typical curve at 0 A",
+   "src": "ds",
+   "loc": "Doc 644, p. 3, \"L vs Current\", curve labelled 2.2 µH; axes log 0.1-100.4 A, log 1-100.3 µH",
+   "method": "digitized",
+   "uncertainty": "±1.1 % in L and ±1.6 % in current: logarithmic axes fitted to the grid lines of the labels (largest residual 0.08% of an axis); vector path; smoothed typical vendor curve"
+  },
   "inductance_1MHz_figure_uH": {
    "typ": 2.435,
    "cond": "typical curve, 1 MHz, 0 Adc",
@@ -174,6 +182,50 @@
   }
  },
  "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     2.328
+    ],
+    [
+     0.1,
+     2.328
+    ],
+    [
+     0.3932,
+     2.372
+    ],
+    [
+     0.8081,
+     2.395
+    ],
+    [
+     2.75,
+     2.435
+    ],
+    [
+     13.91,
+     2.49
+    ],
+    [
+     44.06,
+     2.529
+    ],
+    [
+     100.9,
+     2.557
+    ]
+   ],
+   "cond": "25 °C, DC bias, typical vendor curve",
+   "src": "ds",
+   "loc": "Doc 644, p. 3, \"L vs Current\", curve labelled 2.2 µH; axes log 0.1-100.4 A, log 1-100.3 µH",
+   "method": "digitized",
+   "uncertainty": "±1.1 % in L and ±1.6 % in current: logarithmic axes fitted to the grid lines of the labels (largest residual 0.08% of an axis); vector path; smoothed typical vendor curve",
+   "note": "Curve ends at 100.9 A, 2.557 µH. From its own 0 A value (2.328 µH, +5.8% from nominal) it drops 10 % not reached (table 100 A)."
+  },
   "inductance_drop_vs_current": {
    "x": "current_A",
    "y": "drop_fraction",
@@ -277,14 +329,6 @@
    "reason": "Doc 644 prints >100 A: the 30 % drop lies beyond its last measured current."
   },
   {
-   "key": "inductance_vs_current_figure",
-   "reason": "Doc 644 draws no L against current curve for this value."
-  },
-  {
-   "key": "inductance_vs_current",
-   "reason": "Doc 644 draws no curve for this value; the table gives only the 10 % point (inductance_drop_vs_current)."
-  },
-  {
    "key": "ac_resistance_vs_frequency",
    "reason": "No SPICE model: Coilcraft's web address for the SPICE table of this series answers 404, and the model pages of the site refuse automated requests."
   },
@@ -305,7 +349,19 @@
    "reason": "Not published in Doc 644."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_10pct_A",
+    "inductance_vs_current"
+   ],
+   "says": "inductance_vs_current, figure vs table: at the table saturation currents 100 A (10 %) the curve is down -9.8 % from its 0 A value. The table (isat_10pct_A) is the typical rating.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
+  "The 2.2 µH curve of the figure is one straight line that rises slowly to the end of the axis (100 A) and shows no saturation, although the table gives a 10 % drop at 100 A.",
   "Isat and Irms are typical 25 °C values; Irms depends on the board. Pin numbers are this record's convention."
  ]
 }

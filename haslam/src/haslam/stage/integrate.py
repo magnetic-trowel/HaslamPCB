@@ -176,12 +176,14 @@ def _poly_layers(p, cu):
 
 
 def fixed_copper(board, exclude=()):
-    """Copper that placement does not move: the board's net-carrying copper graphics (a task input's drawn pours) and
-    its locked tracks and vias (uuids in `exclude` left out: a held module's own). [(net, layer, geometry)]."""
+    """Copper that placement does not move: the board's copper graphics (a task input's drawn pours by their net;
+    artwork, marks and texts under the net "") and its locked tracks and vias (uuids in `exclude` left out: a held
+    module's own). [(net, layer, geometry)]."""
     from shapely.geometry import LineString, Point
     cu = list(board.stackup.copper) if board.stackup and board.stackup.copper else ["F.Cu", "B.Cu"]
     out = [(n, l, g) for n, per in (getattr(board, "copper", None) or {}).items() for l, polys in per.items()
            for g in polys]
+    out += [("", l, g) for l, polys in (getattr(board, "netless", None) or {}).items() for g in polys]
     for t in board.tracks:
         if t.locked and t.uuid not in exclude:
             out.append((t.net, t.layer, LineString([t.start, t.end]).buffer(t.width / 2)))

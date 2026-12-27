@@ -52,7 +52,7 @@ import re
 
 from haslam.budget import passed
 from haslam.circuit.resolve import bound, need
-from haslam.circuit.values import NUM
+from haslam.circuit.values import current_rating
 from haslam.circuit.names import SUPPLY_PIN
 
 from .critical_grid import Anchor
@@ -221,17 +221,17 @@ def source_rating(ctx, u, net, cells):
     if kind == "module":
         return 0.3
     if kind == "inductor":
-        a = re.search(r"(?<![\d.])" + NUM + r"\s*A\b", p.get("value") or "")
-        return 0.6 * float(a.group(1)) if a else 1.0
+        a = current_rating(p.get("value"))
+        return 0.6 * a if a else 1.0
     return None
 
 
 def source_rating_basis(ctx, u):
     """Where source_rating's number comes from: what is read off the board, and what is assumed about it."""
     p = ctx.parts.get(u) or {}
-    a = re.search(r"(?<![\d.])" + NUM + r"\s*A\b", p.get("value") or "") if p.get("kind") == "inductor" else None
+    a = current_rating(p.get("value")) if p.get("kind") == "inductor" else None
     if a:
-        return f"0.6 x the {float(a.group(1)):g} A in its value '{p['value']}': the {float(a.group(1)):g} A is on the board, the factor 0.6 is assumed"
+        return f"0.6 x the {a:g} A in its value '{p['value']}': the {a:g} A is on the board, the factor 0.6 is assumed"
     what = {"connector": "its connector family or pin size", "ic": "its kind and package", "inductor": "every inductor whose value names no current"}
     return f"a class value by {what.get(p.get('kind'), 'its kind')}, nothing about it is on the board"
 
