@@ -1012,8 +1012,9 @@ def plan(board, brief, bd, P, srcs, intent=None):
         """The rails that feed the motor through motor driver ref's own output transistors: those on a pin named as the motor
         supply (a pin without a name: on a net named so); else the one of the rails it draws from that no regulator makes from
         another of them and that has the highest voltage
-        (its logic and reference pins take less), at the same voltage the one with the most pins. None where such a rail has
-        no known feed or voltage, or where ref switches external transistors: their supply carries the motor's current."""
+        (its logic and reference pins take less), at the same voltage the one with the most pins. None where ref switches
+        external transistors: their supply carries the motor's current. None, with a note that asks, where such a rail has no
+        known feed or voltage, or is the supply of the board's digital parts: ref's pin on it may be its logic supply alone."""
         pp = pads.get(ref, [])
         near = {net: net for _, net, _, _ in pp if net and net not in rails and net not in grounds}
         for r2, q in pads.items():                                # a gate sits on the pin's net or behind its gate resistor
@@ -1035,9 +1036,17 @@ def plan(board, brief, bd, P, srcs, intent=None):
         drawn = [n for n in {net for _, net, _, _ in pp} if n in rails and n not in grounds and sgn(n) > 0 and draws_from(pp, n, rails)
                  and (pl.feeds.get(n) or {}).get("ref") != ref and (n in pl.feeds or n in decoupled)]
         first = [n for n in drawn if not any(m in up and any(made(x) for x in up[:up.index(m)]) for up in [_chain(pl, n)] for m in drawn)]
-        if not first or any(n not in pl.feeds or len(first) > 1 and volts(n) is None for n in first):
-            return ()
-        return (max(first, key=lambda n: (volts(n) or 0.0, len(supply(ref, n)), n)),)
+        if first and not any(n not in pl.feeds or len(first) > 1 and volts(n) is None for n in first):
+            top = max(first, key=lambda n: (volts(n) or 0.0, len(supply(ref, n)), n))
+            if not feeds_logic(top):
+                return (top,)
+        pl.notes.append(f"{ref}: the board does not say which of its pins is the motor's supply, and its motor's current is not in "
+                        f"the DC band; name the pin or its net (VM), or state parts.{ref}.I_A_by_rail (and the rail's voltage and source)")
+        return ()
+    def feeds_logic(r):
+        """Whether a digital part (a controller, FPGA, memory or logic IC) draws from rail r."""
+        return any(p2.get("kind") == "ic" and (p2.get("subtype") in ("memory", "logic") or compute_class("ic", p2.get("subtype"), ctx.npins(u2)))
+                   and draws_from(pads.get(p2["ref"], []), r, rails) for u2, p2 in parts.items())
     def made(r):
         """Whether a converter or a linear regulator feeds rail r, not a fuse, shunt or switch from a rail of the same voltage."""
         f = pl.feeds[r]
@@ -1056,6 +1065,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
               for p in parts.values() if p.get("kind") in ("ic","module")}
     conn_g_all = conn_g
     lib_of = {fp.ref: getattr(fp, "lib_id", None) or getattr(fp, "name", None) for fp in board.footprints}
+    motors = {}                      # {motor driver: the rails its motor's current comes from}
     for r in sorted(pl.feeds):
         for ref, pp in pads.items():
             u = uuid_of.get(ref)
@@ -1136,6 +1146,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
             rating = a if kind == "connector" else None
             if kind == "connector":
                 a = EXPORT_SHARE * a                 # an export: 1 % of its rating unless the facts say (EXPORT_SHARE)
+            # a motor driver whose record states what the chip itself takes; the motor's current enters at the same pin as well
+            motor = 0.0
+            if kind == "ic" and sub == "motor_driver" and iv is None and r not in by_rail(ref) and (bias or pin_specific or "I_supply_A" in tab):
+                if ref not in motors:
+                    motors[ref] = motor_supplies(ref)
+                motor = a / len(motors[ref]) if r in motors[ref] else 0.0
             if bias and iv is None:
                 a = bias[0]
             if a <= 0:
@@ -1164,7 +1180,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
             elif through and iv is None:
                 ld["pass_through"] = True
                 pl.notes.append(f"{ref}: {r} current is a load prior, excluded from driver heat")
-            elif pin_specific and iv is None:
+            elif pin_specific and iv is None and not motor:
                 continue  # e.g. measuring a rail does not make it a supply
             # every load draws its own current, whatever feeds its rail: a converter cell's output is what its
             # loads take (haslam.excite.heat sets its operating current from them), not a current its rail's loads
@@ -1176,15 +1192,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 p = Param(f"dc:{ref}@{r}", "I_A", typ, lo, hi, "A", "intent",
                           "the intent file" + (f" ({share:.0%} of the part's current: its share of supply pads)" if share < 1 else "")
                           + (" (its current on this rail)" if ld.get("by_rail") else ""))
-            elif not bias and "I_supply_A" in tab and sub == "motor_driver" and r in (fed := motor_supplies(ref)):
-                # the record states what the chip itself takes; the motor's current enters at the same pin, and no record of
-                # the chip tells it: its class current, once per part. Only the chip's own part is heat in it
-                # (haslam.excite.heat)
-                own, lo, hi, src = tab["I_supply_A"]
-                m = a / len(fed)
-                p = Param(f"dc:{ref}@{r}", "I_A", m + own * share, m / 3 + lo * share, 3 * m + hi * share, "A", "prior",
-                          f"the motor's current by class (E5) x/3 .. x3, {m:.3g} A, and the chip's own {own * share * 1e3:.3g} mA ({src})")
-                ld.update(prior=p.typ, pass_through=True, own_share=own * share / p.typ)
+            elif motor:
+                # no record of the chip tells the motor's current: its class current, once per part. Only the chip's own part is
+                # heat in it (haslam.excite.heat), and only the motor's gives way where the feed delivers less (load_currents)
+                own, lo, hi, src = bias or (tab["I_supply_A"] if not pin_specific else (0.0, 0.0, 0.0, "its record gives this pin none"))
+                p = Param(f"dc:{ref}@{r}", "I_A", motor + own * share, motor / 3 + lo * share, 3 * motor + hi * share, "A", "prior",
+                          f"the motor's current by class (E5) x/3 .. x3, {motor:.3g} A, and the chip's own {own * share * 1e3:.3g} mA ({src})")
+                ld.update(prior=p.typ, pass_through=True, own_share=own * share / p.typ, guess=motor / p.typ)
             elif bias or "I_supply_A" in tab:
                 typ, lo, hi, src = bias or tab["I_supply_A"]
                 p = Param(f"dc:{ref}@{r}", "I_A", typ * share, lo * share, hi * share, "A", "part_table", src)
@@ -1207,6 +1221,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
                           f"({lo / rating * 100:.3g} % .. {hi / rating * 100:.3g} %); state parts.{ref}.I_A")
             else:
                 p = Param(f"dc:{ref}@{r}", "I_A", a, a / 3, 3 * a, "A", "prior", f"{kind} load current by class (E5) x/3 .. x3")
+                if kind == "ic" and sub == "motor_driver":
+                    ld["guess"] = 1.0             # its class current is its motor's
             pl.params.append(p)
             ld["key"] = (p.subject, p.name)
             pl.loads.append(ld)
@@ -1536,6 +1552,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
     from .series_supply import inspect
     pl.series_limits = inspect(pl, parts, facts, _typical(pl, srcs, P))
     pl.notes.extend(row["note"] for row in pl.series_limits)
+    typ = _typical(pl, srcs, P)
+    for ld, x in zip(pl.loads, load_currents(pl, typ)):
+        if ld.get("guess") and x < typ[ld["key"]] * (1 - 1e-9):
+            pl.notes.append(f"{ld['rail']}: its feed cannot deliver the {typ[ld['key']]:.3g} A assumed for {ld['ref']} and its motor "
+                            f"beside the other loads; {x:.3g} A is taken; state parts.{ld['ref']}.I_A")
     return pl
 
 
@@ -1564,7 +1585,8 @@ def default_loads(pl, srcs, P, export_load):
     haslam.excite.loads.stage_default) where no load on its rail, or below it, is stated by the facts:
     - power role: its power connector exports the load (its existing export, else a new one, export_load);
     - onboard role: the unstated loads on the rail and on the rails it feeds are scaled together so that the rail
-      delivers it at the typical point (their relative currents stay their own priors'). A downstream cell's load
+      delivers it at the typical point (their relative currents stay their own priors'; a motor's guessed current is what they
+      leave of it). A downstream cell's load
       counts as given; a stage whose rail nothing draws from stays idle.
     Records pl.assumed_loads (one per stage, with the loads it set) and notes; drops the connector-export assumption
     of an export it now sets."""
@@ -1619,9 +1641,19 @@ def default_loads(pl, srcs, P, export_load):
                 pl.notes.append(f"{r}: the stages below {f['cell']['id']} already draw {given:.3g} A, its default "
                                 f"{typ:.3g} A or more; its other loads keep their own currents")
                 continue
-            k = rest / F
+            # a motor's current by guess takes what the other loads leave of the stage's, and at most itself; the others fill the rest
+            G = sum(params[ld["key"]].typ * ld.get("guess", 0.0) * _up_to(pl, ld["rail"], r, cv) for ld in free)
+            m = min(1.0, max(0.0, rest - (F - G)) / G) if G > 0 and F > G else rest / F
+            k0 = (rest - m * G) / (F - G) if F > G else rest / F
+            if G > 0 and m < 1.0:
+                pl.notes.append(f"{r}: {f['cell']['id']}'s {typ:.3g} A leaves {m * G:.3g} A of the {G:.3g} A assumed for the motor of "
+                                f"{', '.join(sorted({ld['ref'] for ld in free if ld.get('guess')}))}; state parts.<ref>.I_A")
             for ld in free:
                 q = params[ld["key"]]
+                g = ld.get("guess", 0.0)
+                k = g * m + (1.0 - g) * k0
+                if g and "own_share" in ld and k > 0:
+                    ld.update(own_share=(1.0 - g) * k0 / k, guess=g * m / k)
                 p = Param(q.subject, q.name, q.typ * k, q.lo * k, q.hi * k, q.unit,
                           d["source"] if d["source"] == "intent" else "prior",
                           f"{q.typ * k * 1e3:.3g} mA: its share ({q.basis[:60]}) of {f['cell']['id']}'s "
@@ -1798,7 +1830,8 @@ def cell_topology(st, nets):
 def load_currents(pl, cv):
     """Each load's current at one corner: its own parameter, scaled down where a rail on its chain would
     carry more than its feed delivers (a source's rating, a cell's top operating current: it current-limits). A
-    limit the facts do not state is a class prior: it never scales a rail below the currents they do state on it."""
+    motor's current that no record or fact states (a load's guess, a share of it) gives way first, to what the other loads leave of it:
+    a guess makes no other part look cooler. A limit the facts do not state is a class prior: it never scales a rail below the currents they do state on it."""
     stated = {(p.subject, p.name) for p in getattr(pl, "params", ()) if p.source == "intent"}
     xs = []
     for ld in pl.loads:
@@ -1807,26 +1840,33 @@ def load_currents(pl, cv):
             xs.append(v["I_A"] if "I_A" in v else v["I"])
         else:
             xs.append(cv.get(ld["key"], 0.0))
-    # each rail's total, through the chain's conversion ratios
-    tot, floor = {}, {}
-    for ld, x in zip(pl.loads, xs):
-        for r0 in [ld["rail"]] + ([ld["ret"]] if ld.get("ret") else []):
-            a = x
-            for r in _chain(pl, r0):
-                tot[r] = tot.get(r, 0.0) + a
-                if ld["key"] in stated and not pl.feeds[r].get("I_hi_stated"):
-                    floor[r] = floor.get(r, 0.0) + a
-                a *= _ratio(pl, r, cv)
-    cap = {r: pl.feeds[r].get("rating") or _cell_cap(pl, r, cv) for r in tot}
-    out = []
-    for ld, x in zip(pl.loads, xs):
-        k = 1.0
-        for r in _chain(pl, ld["rail"]) + (_chain(pl, ld["ret"]) if ld.get("ret") else []):
-            R = cap.get(r) and max(cap[r], floor.get(r, 0.0))
-            if R and tot.get(r, 0.0) > R:
-                k = min(k, R / tot[r])
-        out.append(x * k)
-    return out
+    chains = [_chain(pl, ld["rail"]) + (_chain(pl, ld["ret"]) if ld.get("ret") else []) for ld in pl.loads]
+
+    def totals(ys, which=lambda ld, r: True):
+        """Each rail's total, through the chain's conversion ratios."""
+        tot = {}
+        for ld, y in zip(pl.loads, ys):
+            for r0 in [ld["rail"]] + ([ld["ret"]] if ld.get("ret") else []):
+                a = y
+                for r in _chain(pl, r0):
+                    if which(ld, r):
+                        tot[r] = tot.get(r, 0.0) + a
+                    a *= _ratio(pl, r, cv)
+        return tot
+    tot = totals(xs)
+    floor = totals(xs, lambda ld, r: ld["key"] in stated and not pl.feeds[r].get("I_hi_stated"))
+    cap = {}
+    for r in tot:
+        R = pl.feeds[r].get("rating") or _cell_cap(pl, r, cv)
+        if R:
+            cap[r] = max(R, floor.get(r, 0.0))
+    motor = [x * ld.get("guess", 0.0) for ld, x in zip(pl.loads, xs)]
+    if any(motor) and any(tot[r] > R for r, R in cap.items()):
+        guess = totals(motor)
+        left = {r: max(0.0, R - (tot[r] - guess[r])) / guess[r] for r, R in cap.items() if guess[r] > 0 and tot[r] > R}
+        xs = [x - m * (1.0 - min([1.0] + [left[r] for r in ch if r in left])) if m else x for x, m, ch in zip(xs, motor, chains)]
+        tot = totals(xs)
+    return [x * min([1.0] + [cap[r] / tot[r] for r in ch if r in cap and tot[r] > cap[r]]) for x, ch in zip(xs, chains)]
 
 
 def load_volts(pl, ld):

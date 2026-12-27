@@ -1108,7 +1108,7 @@ def test_a_cells_switch_has_an_on_resistance_temperature_coefficient():
     assert ps[("heat:U1", "R_jp")].typ == 16.1 and "JESD51-14" in ps[("heat:U1", "R_jp")].basis
 
 
-def _driver_loads(pins, monkeypatch, others=(), value="DRV8871DDAR", facts=None):
+def _driver_loads(pins, monkeypatch, others=(), value="DRV8871DDAR", facts=None, table=None):
     """{net: I_A parameter} of motor driver U1 with pins [(net, name)] and the heat in it; its record states 3 mA."""
     from circuit_fixtures import C, board, fp
     from haslam.excite import dc as DC
@@ -1118,7 +1118,7 @@ def _driver_loads(pins, monkeypatch, others=(), value="DRV8871DDAR", facts=None)
                fp("J1", "Conn_01x03", "TerminalBlock:TerminalBlock_1x03", [("1", "+12V", "", ""), ("2", "GND", "", ""), ("3", "+3V3", "", "")]),
                fp("J2", "Conn_01x02", "Connector:Conn_01x02", [("1", "/A", "", ""), ("2", "/B", "", "")]), C("C1", "10uF", "+12V", "GND"),
                C("C2", "1uF", "+3V3", "GND"), *others])
-    monkeypatch.setattr(DC, "lookup_part", lambda text, value=None: {"I_supply_A": (3e-3, 2e-3, 6e-3, "a data sheet")}
+    monkeypatch.setattr(DC, "lookup_part", lambda text, value=None: table or {"I_supply_A": (3e-3, 2e-3, 6e-3, "a data sheet")}
                         if text.startswith(("DRV8871", "PCM5102", "DRV8701")) else {})
     bd, pl, cv = DC._nominal_plan(b, facts or {}, None)
     return {p.subject.split("@")[1]: p for p in pl.params if p.subject.startswith("dc:U1@") and p.name == "I_A"}, H.part_heat(bd, pl, cv, {}, {}).get("U1")
@@ -1152,3 +1152,67 @@ def test_no_motor_current_through_a_driver_of_external_transistors_or_a_converte
     assert ps["+12V"].typ == pytest.approx(3e-3)
     ps, _ = _driver_loads([("GND", "GND"), ("+3V3", "AVDD"), ("/A", "OUTL"), ("/B", "OUTR")], monkeypatch, value="PCM5102")
     assert ps["+3V3"].typ == pytest.approx(3e-3)
+
+
+def test_an_unnamed_pin_on_the_controllers_supply_is_not_taken_as_the_motors(monkeypatch):
+    """An L298 whose motor supply sits on a net named VSS had its motor on the 5 V of the board's controller. Unknown is said,
+    and asked for; a rail that feeds no digital part, or a pin named VM, is the motor's."""
+    from haslam.excite import dc as DC
+    from circuit_fixtures import fp
+    mcu = [fp("U2", "ATmega328P-AU", "Package_QFP:TQFP-32", [("4", "+3V3", "VCC", "power_in"), ("3", "GND", "GND", "power_in"), ("9", "/X", "PD5", "bidirectional")])]
+    notes, plan = [], DC.plan
+    monkeypatch.setattr(DC, "plan", lambda *a, **k: (lambda pl: (notes.append(pl.notes), pl)[1])(plan(*a, **k)))
+
+    def loads(name, others):
+        ps, _ = _driver_loads([("GND", "GND"), ("+3V3", name), ("/A", "OUT1"), ("/B", "OUT2")], monkeypatch, others)
+        return ps["+3V3"].typ, any("which of its pins is the motor's supply" in n for n in notes[-1])
+    assert loads("", mcu) == (pytest.approx(3e-3), True)
+    assert loads("", ()) == (pytest.approx(1.5 + 3e-3), False)
+    assert loads("VM", mcu) == (pytest.approx(1.5 + 3e-3), False)
+
+
+def test_a_record_of_each_pins_current_keeps_the_motors(monkeypatch):
+    """A record that states the current of each supply pin was read as the whole load, without the motor."""
+    pins = [("GND", "GND"), ("+12V", "VM"), ("+3V3", "VCC"), ("/A", "OUT1"), ("/B", "OUT2")]
+    table = {"I_supply_A": (1.5e-3, 1e-3, 3e-3, "a data sheet"), "I_pin_VM_A": (8e-4, 8e-4, 8e-4, "a data sheet"),
+             "I_pin_VCC_A": (7e-4, 7e-4, 7e-4, "a data sheet")}
+    ps, heat = _driver_loads(pins, monkeypatch, table=table)
+    assert ps["+12V"].typ == pytest.approx(1.5 + 8e-4) and ps["+3V3"].typ == pytest.approx(7e-4)
+    assert heat == pytest.approx(12 * 8e-4 + 3.3 * 7e-4)
+
+
+@pytest.mark.parametrize("rating, motor, others", ((2.0, 1.5, 0.3), (1.0, 0.69, 0.3), (0.2, 0.0, 0.2 * 0.3 / 0.31)))
+def test_an_assumed_motor_current_gives_way_before_the_other_loads(rating, motor, others):
+    """A 1.5 A guess for a motor on a rail whose source gives less made the controller beside it draw, and heat, less.
+    The motor takes what the others leave; the chip's own current is no guess. Without the guess all loads scale as before."""
+    from types import SimpleNamespace as NS
+
+    from haslam.excite import dc as DC
+    own = 0.01
+    pl = NS(params=(), feeds={"5V": dict(kind="external", rating=rating), "3V3": dict(kind="linear", rin="5V")}, volts={"5V": 5.0, "3V3": 3.3},
+            loads=[dict(ref="U1", rail="5V", key="m", own_share=own / (1.5 + own), guess=1.5 / (1.5 + own)), dict(ref="U2", rail="3V3", key="c")])
+    m, c = DC.load_currents(pl, {"m": 1.5 + own, "c": 0.3})
+    assert c == pytest.approx(others) and m == pytest.approx(motor + own * others / 0.3)
+
+
+@pytest.mark.parametrize("stage, motor, others", ((0.2, 0.0, 0.2 * 0.3 / 0.31), (1.0, 0.69, 0.3), (3.0, 1.5, 1.5 * 0.3 / 0.31)))
+def test_an_assumed_motor_current_takes_what_a_stages_other_loads_leave(stage, motor, others):
+    """A stage's default load, shared by its loads' priors, went mostly to a 1.5 A guess for a motor: the FPGA beside it kept a
+    fraction of its own."""
+    from types import SimpleNamespace as NS
+
+    from haslam.excite import dc as DC
+    from haslam.excite.beliefs import Param
+    own = 0.01
+    pl = DC.Plan()
+    pl.feeds = {"3V3": dict(kind="cell", cell=dict(id="c", src="cell:c", cls="buck", vin="VIN"))}
+    pl.volts = {"3V3": 3.3, "VIN": 5.0}
+    pl.params = [Param("m", "I_A", 1.5 + own, 0.5, 4.5, "A", "prior", "x"), Param("u", "I_A", 0.3, 0.1, 0.9, "A", "prior", "x")]
+    pl.loads = [dict(ref="U1", rail="3V3", key=("m", "I_A"), own_share=own / (1.5 + own), guess=1.5 / (1.5 + own)),
+                dict(ref="U2", rail="3V3", key=("u", "I_A"))]
+    load = dict(I_out=(stage, stage / 3, stage * 3), source="prior", role="onboard", connectors=[], basis="a test", field="cells.c.I_out_A")
+    DC.default_loads(pl, [NS(kind="cell", name="cell:c", meta={"default_load": load})], {}, None)
+    m, u = (p.typ for p in pl.params)
+    assert u == pytest.approx(others) and m == pytest.approx(motor + own * others / 0.3)
+    assert m * pl.loads[0]["own_share"] == pytest.approx(own * others / 0.3)
+    assert any("assumed for the motor of U1" in n for n in pl.notes) == (motor < 1.5)

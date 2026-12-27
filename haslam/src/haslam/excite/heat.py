@@ -320,8 +320,8 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
                 add(ref, x*x*ohms)
                 remaining -= x*x*ohms
             add(ld["ref"], remaining, loss=False)
-        elif ld.get("own_share"):
-            add(ld["ref"], x * ld["own_share"] * DC.load_volts(dcp, ld), loss=False)
+        elif "own_share" in ld:                          # a motor driver: its own current, all of it where the motor's gave way
+            add(ld["ref"], min(x, cv.get(ld["key"], x) * ld["own_share"]) * DC.load_volts(dcp, ld), loss=False)
         elif not ld.get("pass_through") and not ld.get("off_board") and pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
             add(ld["ref"], x * DC.load_volts(dcp, ld), loss=False)
     # One switch conducts on each physical output. A paired winding
