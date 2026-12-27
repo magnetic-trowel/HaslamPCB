@@ -284,7 +284,10 @@ def noload_params(dcp, cells, intent=None):
 
 
 def switching_loss(V, IL, v):
-    """A hard-switched cell's switching loss (W): V I_L t_i f_sw for the current's commutation, plus the switch
+    """A hard-switched cell's switching loss (W): 1/2 V I_L t f_sw over the time t in which the switch carries current and voltage at
+    once, plus the switch node's charge. t is the ledger's t_overlap_s where an external switch's gate charge gives it (the current's
+    and the voltage's time at both edges, haslam.parts.commutation). For a switch inside a converter no such data exist: t is then 2 t_i, the
+    current's two edges, and the voltage's transition at the gate's plateau is left out (the evaluation says so). The switch
     node's charge, V I_L t_v f_sw with t_v = C_sw V / I_L (haslam.excite.params' law), i.e. C_sw V^2 f_sw, at the
     current the cell carries here. The ledger's t_v interval spans C_sw V / I over the whole current interval,
     the heat band then sets I_L to the rail's sustained demand, so a corner's light-load
@@ -295,6 +298,8 @@ def switching_loss(V, IL, v):
     f = v.get("f_sw_Hz", 1e6)
     C = v.get("C_sw_F")
     edge = C * V * V if C is not None else V * IL * v.get("t_v_s", 1e-9)
+    if "t_overlap_s" in v:
+        return V * IL * v["t_overlap_s"] / 2 * f + edge * f
     return V * IL * v.get("t_i_s", 3e-9) * f + edge * f
 
 
@@ -430,7 +435,7 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
                                      topology=c["cls"], controller=c["ctrl"], external_bridge=bool(c.get("ext")),
                                      rail_input_V=dcp.volts.get(c.get("vin")), output_V=vo, output_A=I_out,
                                      inductor_A=IL, primary_duty=D, swing_V=abs(V), f_sw_Hz=v.get("f_sw_Hz", 1e6),
-                                     t_i_s=v.get("t_i_s", 3e-9), C_sw_F=v.get("C_sw_F"),
+                                     t_i_s=v.get("t_i_s", 3e-9), t_overlap_s=v.get("t_overlap_s"), C_sw_F=v.get("C_sw_F"),
                                      fallback_t_v_s=None if "C_sw_F" in v else v.get("t_v_s", 1e-9),
                                      R_on_ohm=v.get("R_on_ohm", own(sws[0][0])), alpha_per_K=alpha, reference_C=R_ON_T_REF_C,
                                      raw_conduction_W=cond, raw_switching_W=w_sw, raw_rectifier_W=w_r,

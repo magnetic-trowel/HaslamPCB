@@ -35,6 +35,17 @@ def peak(Zf, Le, I, D, ti, I_off=None):
     return vf + ve, vf, ve
 
 
+def ring_edge(val, L_loop):
+    """The current edge (s) that rings a cell's hot loop at one point of its intervals: the turn-off (t_i_s), or the turn-on (t_on_s, known for
+    a switch outside its controller) where that is faster. While the current rises at turn-on, the loop and the switch share the bus voltage,
+    so its slope is at most V / L_loop: L I / t <= V. That bounds the slope, NOT the ring. The ring follows when the other switch lets go of
+    the node: the loop then rings with that switch's C_oss and carries its reverse recovery current. Neither is counted here, and the
+    ring can exceed the bus voltage: TI SLYT465 measures 18 V at the node on an 8 V bus. So this edge can read far too low."""
+    if "t_on_s" not in val or not val.get("V_V"):
+        return val["t_i_s"]
+    return min(val["t_i_s"], max(val["t_on_s"], abs(L_loop) * abs(val.get("I_pk_A", val["I_A"])) / abs(val["V_V"])))
+
+
 def cm(Le, I, f_sw, ti):
     """(worst V_n / V_lim, its frequency) over the harmonics in the CISPR band."""
     best, fbest = 0.0, None
@@ -75,15 +86,18 @@ def overshoot_bound(val, default, legacy=None):
     return CR.overshoot_limits(QT.Magnitude.bound(val["V_V"]), val.get("V_max_V"))[0]     # the bus's magnitude
 
 
-def overshoot_hazard(cell, objects, vals, volts, where=""):
+def overshoot_hazard(cell, objects, vals, volts, where="", bus_known=True):
     """The worst hazard (haslam.physics.criteria.overshoot_hazard) of a cell's overshoot over the corners of
     its intervals: vals[c] its parameters ({name: value}, V_V the bus, V_max_V the switch's rating when
-    known), volts[c] the ring above the bus. None when every corner stays within the derated line."""
+    known), volts[c] the ring above the bus. bus_known: False when the bus voltage is assumed (a warning at most). None when every corner stays within the derated line."""
     worst, key = None, None
     for val, v in zip(vals, volts):
         if "V_V" not in val:
             continue
-        h = CR.overshoot_hazard(cell, objects, val["V_V"], v, val.get("V_max_V"), where=where)
+        # no layout keeps the derated line there, and supply_hazard says so; a ring that takes a known bus past the rating itself still counts
+        if no_headroom(val) and (not bus_known or abs(val["V_V"]) >= val["V_max_V"] or abs(val["V_V"]) + v <= val["V_max_V"]):
+            continue
+        h = CR.overshoot_hazard(cell, objects, val["V_V"], v, val.get("V_max_V"), where=where, bus_known=bus_known)
         if h is None:
             continue
         k = ({"block": 2, "warn": 1}[h["severity"]], h["evidence"]["peak_V"] - h["evidence"]["V_abs"])
@@ -95,6 +109,42 @@ def overshoot_hazard(cell, objects, vals, volts, where=""):
             and v > CR.overshoot_limits(val["V_V"], val.get("V_max_V"))[0])
         worst["evidence"]["corners"] = len(vals)
     return worst
+
+
+def no_headroom(val):
+    """Whether a point's bus alone reaches the derated line of the part's own rating, so that no overshoot at all is allowed."""
+    return bool(val.get("V_max_V")) and abs(val.get("V_V", 0.0)) >= CR.OVERSHOOT_DERATE * val["V_max_V"]
+
+
+def supply_hazard(cell, objects, vals, bus_known=True, holds_to=None):
+    """The hazard (haslam.physics.criteria.bus_hazard) of the points at which the bus leaves no overshoot, at the highest of them; None
+    when there is none."""
+    over = [v for v in vals if no_headroom(v)]
+    if not over:
+        return None
+    top = max(over, key=lambda v: abs(v["V_V"]) / v["V_max_V"])
+    h = CR.bus_hazard(cell, objects, top["V_V"], top["V_max_V"], bus_known, holds_to)
+    h["evidence"].update(corners_over=len(over), corners=len(vals))
+    return h
+
+
+def bus_limit(Zf, Le, val, L_loop=None):
+    """The highest bus voltage (V) at which a cell's peak stays within its derated rating with this layout's ring, the other values of the point
+    kept; None without a rating. L_loop: ring_edge's (default Le). The estimated ring grows with the bus only where
+    the bus limits the turn-on's slope (ring_edge); the real one grows with it at every turn-on, so this voltage can be too high."""
+    if not val.get("V_max_V"):
+        return None
+    line, lo = CR.OVERSHOOT_DERATE * val["V_max_V"], 0.0
+    hi = line
+
+    def peak_at(V):
+        return V + peak(Zf, Le, val["I_A"], val.get("D", 0.5), ring_edge(dict(val, V_V=V), Le if L_loop is None else L_loop), val.get("I_pk_A"))[0]
+    if peak_at(1e-6) > line:
+        return 0.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if peak_at(mid) <= line else (lo, mid)
+    return lo
 
 
 def pair_u(kind, bound, Zf, Le, val, rx=None):

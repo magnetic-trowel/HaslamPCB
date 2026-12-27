@@ -25,6 +25,7 @@ from . import dc as DC
 from . import harm as HA
 from . import models as M
 from . import observe as O
+from . import params as PA
 from . import quantity as QT
 from . import sources as S
 
@@ -100,7 +101,6 @@ def ledger_for(bd, brief, srcs, intent=None):
     """The assumption ledger of the board's aggressors: {source name: {param: Param}}, Ledger."""
     from haslam.circuit.netlist import Netlist  # noqa: F401  (part text comes from the brief's parts)
     from .beliefs import Ledger
-    from . import params as PA
     L = Ledger()
     text = {p["ref"]: " ".join(str(p.get(k) or "") for k in ("value", "lib_id")) for p in brief["parts"].values()}
     uuid = {u: p["ref"] for u, p in brief["parts"].items()}
@@ -112,7 +112,7 @@ def ledger_for(bd, brief, srcs, intent=None):
             rect = next((uuid.get(u) for u, _ in st.get("loop") or []
                          if bd.part_kind.get(uuid.get(u), ("",))[0] == "diode"), None)
             P[s.name] = PA.cell(L, s, brief, bd, intent, text.get(ctrl, ""), text.get(rect, ""),
-                                vin_net=_vin_net(bd, brief, st))
+                                vin_net=_vin_net(bd, brief, st), fets=PA.external_fets(st, brief, bd))
         else:
             P[s.name] = PA.generic(L, s, s.kind, intent)
     return P, L
@@ -574,6 +574,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     # harms at the typical point and at the corners of each aggressor's intervals
     # each aggressor's adverse vertex in the direction its own pairs' harm measures (corners' score)
     by_src = {}
+    loop_L = {pr["s"].name: pr["Le"] for pr in pairs if pr["o"].kind == "overshoot"}
     for pr in pairs:
         by_src.setdefault(pr["s"].name, []).append(pr)
 
@@ -581,11 +582,26 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         prs = by_src.get(name) or []
         if not prs:
             return None
-        return lambda pt: sum(HA.phi(HA.pair_u(pr["o"].kind, pr["o"].bound, pr["Zf"], pr["Le"],
-                                               {k[1]: v for k, v in pt.items()},
-                                               O.rx_at(pr["o"], name, pt))[0]) for pr in prs)
+
+        def score(pt):
+            val = {k[1]: v for k, v in pt.items()}
+            if name in loop_L:
+                val["t_i_s"] = HA.ring_edge(val, loop_L[name])
+            return sum(HA.phi(HA.pair_u(pr["o"].kind, pr["o"].bound, pr["Zf"], pr["Le"], val, O.rx_at(pr["o"], name, pt))[0]) for pr in prs)
+        return score
     cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, score=src_score(s.name)) for s in srcs}
     _turnoff_currents(bd, brief, srcs, P, cps, bands)
+    bus_limits = []
+    for pr in pairs:
+        if pr["o"].kind == "overshoot":         # what bus this layout allows, at the typical point and at the worst of the others
+            at = [HA.bus_limit(pr["Zf"], pr["Le"], {k[1]: v for k, v in pt.items()}, loop_L.get(pr["s"].name)) for pt in cps[pr["s"].name]]
+            if at[0] is not None:
+                bus_limits.append(dict(source=pr["s"].name, V_typ=round(at[0], 3), V_worst=round(min(at), 3), V_abs=P[pr["s"].name]["V_max"].typ))
+    for name, Lp in loop_L.items():
+        for pt in cps[name]:
+            val = {k[1]: v for k, v in pt.items()}
+            if "t_on_s" in val:             # from here on t_i_s is the edge that rings this layout's loop
+                pt[next(k for k in pt if k[1] == "t_i_s")] = HA.ring_edge(val, Lp)
     ncp = n_points(n_corners)
     harms = []
     observations = []
@@ -620,7 +636,13 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         if o.kind == "overshoot":
             h = HA.overshoot_hazard(s.name, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r}) + [s.meta.get("sw") or s.a],
                                     [{k[1]: v for k, v in cps[s.name][c].items()} for c in range(ncp)], vals,
-                                    where=" (copper ring at the edge and fundamental bands)")
+                                    where=" (copper ring at the edge and fundamental bands)",
+                                    bus_known=PA.bus_known(P[s.name]))
+            if h:
+                hazards.append(h)
+            h = HA.supply_hazard(s.name, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r}),
+                                 [{k[1]: v for k, v in pt.items()} for pt in cps[s.name]], PA.bus_known(P[s.name]),
+                                 next((x["V_typ"] for x in bus_limits if x["source"] == s.name), None))
             if h:
                 hazards.append(h)
         harms.append(dict(observer=o.name, source=s.name, kind=o.kind, u=us[0], u_lo=min(us), u_hi=max(us),
@@ -818,6 +840,10 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if bad:
         notes.append(f"{len(bad)} observation(s) implausible, left for haslam.intent to report unpriced: "
                      f"{bad[0]['label']}: {bad[0]['implausible']}")
+    inside = [s.meta["cell"] for s in srcs if s.kind == "cell" and "t_ov" not in P[s.name]]
+    if inside:
+        notes.append(f"switching loss of {', '.join(inside)}: the current's commutation and the node's charge; the voltage's transition "
+                     f"at the gate's plateau is left out, since no gate charge of the switch is known")
     if any(n.startswith(DC_VOID) for n in notes):
         uncomputed.append("dc")
     for ob in observations:              # every value as finally reported (TCR, harmonics and caps applied) is typed
@@ -839,10 +865,10 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             row["external_port"] = True
     result = dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
-                ledger=ledger.rows(), questions=_questions(ledger, dcp),
+                ledger=ledger.rows(), questions=_questions(ledger, dcp, PA.assumed_bus_questions(P, brief, bd, harms, bus_limits)),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
-                bands={k: v for k, v in bands.items()}, rings=rings,
+                bands={k: v for k, v in bands.items()}, rings=rings, bus_limits=bus_limits,
                 open_cells=[dict(source=k, why=v) for k, v in sorted(open_cells.items())], cells=cell_rows, drc=drc_src,
                 scope=scope,
                 observers=[dict(name=o.name, kind=o.kind, bound=o.bound, basis=o.basis) for o in obs],
@@ -878,14 +904,18 @@ def own_input_pin(o, s, cell_parts):
     return not terminals or ref in terminals
 
 
-def _questions(ledger, dcp):
+def _questions(ledger, dcp, buses=None):
     """The ledger's priors (what the commander could supply); a connector export the DC plan assumed at 1 % of
     its rating carries the push-back's fields (haslam.excite.dc.export_questions: kind, field, assumed_A, ask), and so
-    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field)."""
+    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field). buses: haslam.excite.params.
+    assumed_bus_questions, listed first."""
     ex = DC.export_questions(dcp) if dcp else {}
     ex.update(DC.assumed_load_questions(dcp) if dcp else {})
+    ex.update(buses or {})
     return [dict(dict(subject=p.subject, name=p.name, lo=p.lo, hi=p.hi, unit=p.unit, basis=p.basis),
-                 **ex.get((p.subject, p.name), {})) for p in ledger.flagged()]
+                 **ex.get((p.subject, p.name), {}))
+            for p in sorted(ledger.flagged(), key=lambda p: (p.subject, p.name) not in (buses or {}))]
+
 
 # observer kinds whose pairs keep their pickup by pads (`transfer` with dv): haslam.intent.advise's circuit what-ifs
 WHATIF_KINDS = ("victim", "supply")

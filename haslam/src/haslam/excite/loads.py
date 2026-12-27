@@ -12,6 +12,8 @@ only its controller's 3 A capped it). Without a stated load the evaluator now as
 The ratings (each converted to the output current it allows, haslam.physics.converter, at the typical duty):
 1. the controller's I_out max: the part table (haslam.parts.board, the datasheet library), else the switcher table
    (haslam.circuit.part_limits.SWITCHER_TABLE), else the library's class prior (CLASS_A, an interval);
+   Not the class prior where the main switch is a transistor outside the controller: that one's rating (3) then bounds
+   the current, which the controller never carries;
 2. the inductor's current rating: an "<x> A" in its value, else estimated from its self-heating (inductor_rating);
 3. its external switches' I_D max and its rectifier's I_F max (part table), the rectifier carrying I_L (1 - D);
 4. the output connector's class rating (haslam.route.critical_rails.CONNECTOR_A, by name, else by drill), when the
@@ -160,6 +162,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     I_out (typ, lo, hi), source, basis, ask, field), or None (not a DC-DC topology, or the model is missing).
     nets.<vout>.I_A in the facts is the stage's I_out (source intent)."""
     from .beliefs import lookup
+    from .params import external_fets
     if top not in DCDC or bd is None:
         return None
     sub = ((brief.get("parts") or {}).get(st.get("controller")) or {}).get("subtype")
@@ -182,6 +185,8 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         conv = f" = {I_out:.3g} A out" if abs(I_out - I) > 0.005 * I else ""
         ratings.append((I_out, f"{label}{conv}", detail, span or (I_out, I_out)))
     unrated = None
+    fets = external_fets(st, brief, bd)
+    outside = "main" in fets
     tab = lookup(text)
     c = ref(st.get("controller")) or "controller"
     if "I_out_max_A" in tab:
@@ -201,7 +206,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         elif row and row[3]:
             add(row[3], CV.output_from_inductor(top, row[3], D), f"controller {c} switch limit {row[3]:g} A",
                 f"switch current limit in haslam.circuit.part_limits.SWITCHER_TABLE ({row[5]})")
-        elif st.get("controller"):
+        elif st.get("controller") and not outside:
             # a controller no table knows still carries the stage's current (an integrated switch): its rating is a
             # prior from the library's converters of its class and package, an interval (CLASS_A)
             lo_, v, hi_, n_, why = controller_prior(top, ptext(st.get("controller")))
@@ -221,8 +226,9 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         if u and u != st.get("controller"):
             t = lookup(ptext(u))
             if "I_d_max_A" in t:
-                v = t["I_d_max_A"][0]
-                add(v, CV.output_from_inductor(top, v, D), f"switch {ref(u)} {v:g} A", "datasheet I_D max")
+                refs = next((f[2] for f in fets.values() if f[0] == ref(u)), (ref(u),))
+                v = len(refs) * t["I_d_max_A"][0]
+                add(v, CV.output_from_inductor(top, v, D), f"switch {' and '.join(refs)} {v:g} A", "datasheet I_D max")
     u = sw.get("rectifier")
     if u and u != st.get("controller"):
         t = lookup(ptext(u))
@@ -268,7 +274,10 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
            + "."
            + (f" {unrated[0]}'s rating is not known: a class prior {unrated[1]:g} A ({unrated[2]:g}-{unrated[3]:g}; "
               f"{unrated[4]}), so the load is uncertain by that much; its datasheet's I_out max, or the load itself, "
-              f"settles it." if unrated and not stated else ""))
+              f"settles it." if unrated and not stated else "")
+           + (f" Current limit not modelled: an external switch's limit is {c}'s sense voltage over the shunt; the load is "
+              f"bounded by {rb}. The converter's output current ({field}), or its limit, settles it."
+              if outside and not stated and not any(x[1].startswith(f"controller {c} ") for x in ratings) else ""))
     return dict(cell=sid, rail=vout, role=role, role_basis=rbasis, connectors=conns, fraction=f, R=R, R_basis=rb,
                 ratings=[dict(A=round(a, 4), lo=round(sp[0], 4), hi=round(sp[1], 4), what=w, basis=b)
                          for a, w, b, sp in ratings], I_out=(typ, lo, hi), source=src, unrated_controller=bool(unrated),
