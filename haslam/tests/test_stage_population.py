@@ -37,6 +37,22 @@ def test_population_sees_final_escape_and_winding_evidence():
     assert P.shortlist(cell)[0]["file"] == "a"
 
 
+def test_wide_menu_order_matches_pairwise_counts():
+    rng=np.random.default_rng(98)
+    axes=("sheet_W","loop_mm","winding_density_A_mm2")
+    cell=dict(offers=[dict(file=str(i),metrics=dict(zip(axes,map(int,row)),
+                         trapped_ports=i%3,unlaunched_ports=i%4,interface_turns=i%5))
+                      for i,row in enumerate(rng.integers(0,15,(320,3)))])
+    entries=[x for x in cell["offers"] if x["metrics"]["interface_turns"]]
+    for focus in (None,*axes):
+        def reference(x):
+            m=x["metrics"]
+            ranks={k:sum(y["metrics"][k]<m[k] for y in entries) for k in axes}
+            access=() if focus else (m["trapped_ports"],m["unlaunched_ports"])
+            return (*access,ranks.get(focus,max(ranks.values())),sum(ranks.values()),x["file"])
+        assert P.shortlist(cell,focus)==sorted(entries,key=reference)
+
+
 def test_work_drc_preserves_signed_candidate(tmp_path,monkeypatch):
     from pathlib import Path
     from haslam.route import drc

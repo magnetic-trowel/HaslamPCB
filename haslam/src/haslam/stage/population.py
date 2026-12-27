@@ -33,8 +33,16 @@ def shortlist(cell,focus=None):
           if all(e["metrics"].get(k) is not None for e in legal)]
     ports = [k for k in ("trapped_ports", "unlaunched_ports")
              if all(e["metrics"].get(k) is not None for e in legal)]
+    # Only strictly smaller values count. Tied variants occupy slots
+    # together, so the next distinct value skips the full tie group.
+    positions={}
+    for k in axes:
+        ranks={}
+        for index,value in enumerate(sorted(e["metrics"][k] for e in legal)):
+            ranks.setdefault(value,index)
+        positions[k]=ranks
     def rank(e,k):
-        return sum(x["metrics"][k]<e["metrics"][k] for x in legal)
+        return positions[k][e["metrics"][k]]
     def key(e):
         ranks=[rank(e,k) for k in axes]
         access = () if focus in axes else tuple(e["metrics"][k] for k in ports)
