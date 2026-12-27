@@ -53,6 +53,9 @@ $P status          # every gate and the next stage
 $P build           # then board, preflight, size, layout (once per seed), physics, warnings, review, fab
 ```
 
+`$P run` does the same from the first unmet gate on, in one command; [run-a-design](run-a-design.md) also says how to compare and
+select finished layouts. A design with a switching converter: [power-converters](power-converters.md).
+
 `pipeline.py` records each gate in `haslam-work/<slug>/pipeline/status.json`, refuses a stage while an earlier gate is
 unmet or older than `design.py`/`parts.py`/`board.json`/`footprints/`, and writes fabrication files only for a board that passed
 every gate (`--provisional` runs a stage past an unmet gate to explore; its result never counts and `fab` refuses it). Script paths below are relative to `tools/research/llm-design/synth/scripts/`.
@@ -60,6 +63,7 @@ every gate (`--provisional` runs a stage past an unmet gate to explore; its resu
 | # | Stage | `pipeline.py` stage: what it runs | Gate |
 |---|---|---|---|
 | 1 | Requirements and parts | (you) read datasheets (tables and figures, not summaries); check stock and basic/extended status with the JLC parts API | every number has a page citation |
+| 1a | Optional converter search | [`power`](power-converters.md#add-a-converter-to-a-host-design) when the design directory contains `power.json` | selected module recipe and evidence |
 | 2 | Circuit as code | (you) `designs/<slug>/parts.py` (part cards), `design.py` (blocks, nets, operating facts and terms, board geometry in `d.board(...)`/`d.place.fixed(...)`, placement relations only where the guide above says; `haslamsynth api` lists every call), custom footprints; a hand `board.json` (outline, holes, fixed parts, pours, keepouts) still works and is merged | — |
 | 3 | Schematic and checks | `build`: `haslamsynth jlc` (LCSC numbers of generic passives and the stock of every carded LCSC code, `jlc.json`; for each extended resistor it prints the nearest basic E24 values and their error: switch where the calculation tolerates it, as every extended part adds a setup fee), then `haslamsynth build -v` → `designs/<slug>/out/`: `.kicad_sch`, `.kicad_pro`, `.kicad_dru`, `bom.csv`, `report.md`, `<slug>.haslam_intent.json` | exit 0: 0 unwaived errors (incl. `rules.pin_escape`, `rules.pad_gap`), ERC clean, netlist round trip identical; read every warning in `report.md` |
 | 4 | Unplaced board | `board`: `sch_to_board.py out out/board.json` (the build writes it from `d.board`; else the hand `board.json`) at the `size` stage's best outline, else `board.json`'s | board written |
