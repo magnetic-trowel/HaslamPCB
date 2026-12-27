@@ -184,6 +184,10 @@ def operating(topology, V_in, V_out, I_out, eta=ETA[1], L=None, f_sw=None, leg=N
             op.basis.append(f"DCM: the CCM ripple {dI:.3g} A exceeds 2 I_L, so the inductor current is a triangle from zero")
         dI = inductor_ripple(IL, dI)
         op.dI, op.I_pk, op.I_valley = dI, turnoff_current(IL, dI), max(IL - dI / 2, 0.0)
+        if topology in ("sepic", "cuk"):
+            # the switch turns off both inductors' currents, each at its own peak (TI SLYT309: I_Q1pk = I_L1pk + I_L2pk):
+            # L2 carries I_out, and with L the value of each inductor it has L1's volt-seconds and so its ripple
+            op.I_pk += turnoff_current(I_out, inductor_ripple(I_out, max(v_on, 0.0) * D / (L * f_sw)))
     return op
 
 

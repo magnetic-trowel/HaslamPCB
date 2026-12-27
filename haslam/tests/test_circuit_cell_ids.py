@@ -123,3 +123,9 @@ def test_two_buck_boosts_of_one_controller_keep_to_their_own_other_leg():
     for s in (legs[1], legs[3]):
         F._cell_current(s, {"I_out_A": 1.0, "eta": 1.0}, nets, {}, legs, rec, "test")
     assert [s["excite"]["I"] for s in (legs[1], legs[3])] == pytest.approx([2.0, 1.5])
+
+
+def test_a_channel_without_a_price_is_named_by_its_own_id(tmp_path, monkeypatch):
+    b = _board(tmp_path, monkeypatch)
+    b.footprints = [f for f in b.footprints if not (f.ref.startswith("C") and {p.net for p in f.pads} == {"VIN", "GND"})]
+    assert [r["cell"] for r in build(b)["summary"]["cells_not_priced"]] == [A, B]

@@ -352,6 +352,18 @@ def decap_budget(v_rail=3.3, n_ic_pins=32, n_power_pins=1, ripple=0.05, f_handov
                               f' x {n} power pins of the IC up to {f_handover_ghz * 1e3:.0f} MHz')
 
 
+def decap_band_budget(pin, c_next):
+    """Loop budget (nH, a Belief) of a capacitor with a smaller one on the same power pin: it holds the pin's target
+    impedance Z = 2 pi f_h L_pin (decap_budget's, `pin`) up to where the next smaller capacitance c_next (F, the sum of equal
+    ones) reaches it, f = 1 / (2 pi c_next Z), so L <= Z / (2 pi f) = Z^2 c_next; never below the pin's own budget. Terms
+    then holds it to the careful layout's loop (decap_careful) like every decap's."""
+    z = 2.0 * math.pi * 0.1 * pin.value                  # ohm, at decap_budget's f_h of 0.1 GHz (nH)
+    v = z * z * c_next * 1e9
+    if v <= pin.value:
+        return pin
+    return Belief(v, 'nH', f'holds {z * 1e3:.0f} mOhm up to where the pin\'s next smaller capacitance ({c_next * 1e9:g} nF) does', pin.cls)
+
+
 # ----------------------------------------------------------------------------- (c) victims
 # class -> (noise budget mV, source impedance ohm)
 VICTIM_CLASS = {

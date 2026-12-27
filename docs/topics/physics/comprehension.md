@@ -80,7 +80,9 @@ IC subtype, in order ([roles.py](../../../haslam/src/haslam/circuit/roles.py) `i
 ### 3.2 Commutation cells
 
 Topologies from [hot-loops](../rules/power/hot-loops.md): buck (C+ → high side → SW → low side or catch diode → PGND → C−), boost (closed on C_out), 4-switch buck-boost as two half-bridges, integrated and discrete bridges, regulator modules.
-- Buck vs boost: vote over input-pin side, high-side FET, catch diode, rectifier direction; part tables break ties.
+- Buck vs boost: vote over input-pin side, high-side FET, catch diode, rectifier direction, the side the feedback divider senses, and the topology the part's library record or table row states.
+- An inductor on a controller's switch pin that makes no priced cell is listed in `summary.cells_not_priced` and as hazard `cell_not_priced`, never dropped silently.
+- A pad without a pin name takes the library record's pin map (`roles._library_pins`).
 - Loop terminals exclude EN, MODE, PG pins tied to the rail and a PMIC's VSYS output on the input net.
 - Two-step members: `series_shunt` (shunt between input cap and switch), `bootstrap_r` (resistor between BST pin and its cap), `charge_pump_caps` (bridge-driver flying and storage caps), `snubbers` (RC from SW to ground or rail).
 
