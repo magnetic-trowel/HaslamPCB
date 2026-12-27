@@ -125,7 +125,7 @@ def _triangles(poly, pitch, adaptive=False):
 
 def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, loss_map=False):
     """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
-    if loss_map and not electrical_only:
+    if loss_map and not electrical_only and (loss_map not in _REVIEW_MAPS or hz):
         raise ValueError("loss_map requires electrical_only")
     ts = tuple(
         (t.layer, tuple(t.start), tuple(t.end), t.width, tuple(t.mid) if t.mid else None)
@@ -175,6 +175,8 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
         r["vectors"] = [(l,x.copy(),j.copy()) for l,x,j in r["vectors"]]
     if loss_map in _REVIEW_MAPS:
         r["density"] = [(l, x.copy(), j.copy(), w * ratio) for l, x, j, w in r["density"]]
+        if not electrical_only:
+            r["rise_map"] = {l: v.copy() for l, v in r["rise_map"].items()}
     if loss_map:
         r["pad_V"] = {k:v * ratio for k,v in r["pad_V"].items()}
         if loss_map != "ports" and loss_map not in _REVIEW_MAPS:
@@ -406,7 +408,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         field = np.linalg.norm(np.einsum("ni,nij->nj", V[ix], grad), axis=1)
         J = field / (mat.RHO_CU_OHM_MM * factor(hz, t))
         watts = area * t * field * J
-        if electrical_only:
+        if electrical_only or loss_map in _REVIEW_MAPS:
             if loss_map:
                 if loss_map=='closed':
                     tri=pts
@@ -428,15 +430,18 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     current = -np.einsum("ni,nij->nj", V[ix], grad) * (area*t/(mat.RHO_CU_OHM_MM*factor(hz,t)))[:,None]
                     vectors.append((l,pts,current))
             dissipated += float(watts.sum())
-            continue
+            if electrical_only:
+                continue
         np.add.at(heat, ix, (watts / 3)[:, None])
+        if loss_map in _REVIEW_MAPS:
+            continue
         density, k = _sustained_density(pts, area, J, density)
         if k is not None:
             where = (*pts[k], l)
     barrel_loss = []
     currents = []
     for (a, b, A, L, x, y, l), amp in zip(barrels, branch):
-        if electrical_only:
+        if electrical_only or loss_map in _REVIEW_MAPS:
             if loss_map:
                 if loss_map=='closed':
                     ends=np.array([origins[a],[x,y,depths[l]],[x,y,depths[l]+L],origins[b]])
@@ -449,6 +454,8 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     for side in pair:
                         samples.append((side, np.array([[x,y]]), np.array([abs(amp)**2*rho*L/(A*len(pair))])))
             dissipated += abs(amp)**2 * rho * L / A
+            if not electrical_only:
+                heat[[a, b]] += abs(amp)**2 * rho * L / (2 * A)
             continue
         j = abs(amp) / A
         currents.append((x, y, l, float(j * A)))
@@ -462,23 +469,32 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     else:
         load = min(sinks, key=lambda k: V[nodes[k]])
         drop = max(sources) - V[nodes[load]]
-    if electrical_only:
+    if electrical_only or loss_map in _REVIEW_MAPS:
         power = float((I @ V).real)
         if power <= 0 or not math.isclose(dissipated, power, rel_tol=1e-5):
             raise Unsupported("power balance")
-        return dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()),
+        review = dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()),
                     **({"pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if ports_only else {}),
                     **({'moments':np.vstack(moments)} if loss_map=='closed' else {}),
                     **({"vectors":vectors} if loss_map == "vectors" else {}),
                     **({"density": vectors, "via_dc": tuple(currents)} if loss_map in _REVIEW_MAPS else {}),
                     **({"barrel_loss": tuple(barrel_loss), "loss_map": samples, "pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if loss_map else {}))
-    if not math.isclose(float(heat.sum()), float((I @ V).real), rel_tol=1e-5) or density <= 0:
+        if electrical_only:
+            return review
+    if not math.isclose(float(heat.sum()), float((I @ V).real), rel_tol=1e-5) or (not loss_map and density <= 0):
         raise Unsupported("power balance")
     K = matrix(therm) + sparse.diags(film)
     temp = np.zeros(n)
     temp[active] = spsolve(K[active][:, active], heat[active])
     if not np.isfinite(temp).all():
         raise Unsupported("thermal solve")
+    if loss_map in _REVIEW_MAPS:
+        rejected = float(film @ temp)
+        if not math.isclose(rejected, power, rel_tol=1e-5):
+            raise Unsupported("thermal power balance")
+        review.update(rise=float(temp.max()), rejected=rejected,
+                      rise_map={l: temp[ix].mean(axis=1) for ix, _, _, _, _, l, _, _ in blocks})
+        return review
     hot = max((temp[ix].mean(axis=1).max(), l, j) for j, (ix, _, _, _, _, l, _, _) in enumerate(blocks))
     ix, _, _, _, pts, l, _, _ = blocks[hot[2]]
     return dict(

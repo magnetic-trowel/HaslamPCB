@@ -26,7 +26,7 @@ def reference(path, pitch):
     layers, z = _z_of(board)
     thick = dict(pc.sp.tcu)
     films = {l: film_g(1, thick[l], 10, l in (layers[0], layers[-1])) / 1000 for l in layers}
-    report = dict(read_s=perf_counter()-t, cases={})
+    report = dict(read_s=perf_counter()-t, cases={}, film_W_m2K={l: h*1e6 for l, h in films.items()})
     for net, lands in sorted(pads.items()):
         # Longest terminal pair by geometric separation. No optimizer or
         # standalone solver participates in choosing the test cases.
@@ -39,21 +39,21 @@ def reference(path, pitch):
         try:
             result = sheet.evaluate(net, board.tracks, board.vias, lands, pc.fills.get(net, {}),
                                     inj, thick, board.stackup.thickness, films, pitch=pitch, z=z)
-            row.update(drop_V=result['drop'], loss_W=result['power'], vias=result['barrel_currents'])
+            row.update(rise_K=result['rise'], drop_V=result['drop'], loss_W=result['power'], vias=result['barrel_currents'])
         except (ValueError, ArithmeticError) as exc:
             row.update(error=str(exc))
         row['s'] = perf_counter()-t
     return report
 
 
-def standalone(path, pitch, ref):
+def standalone(path, pitch, ref, thermal=False):
     from haslam.review.dc import Snapshot
     t = perf_counter()
     board = Snapshot(path)
     report = dict(read_s=perf_counter()-t, cases={}, connectivity=board.connectivity)
     for net, case in ref['cases'].items():
         t = perf_counter()
-        row = board.solve(net, case['injection'], pitch=pitch)
+        row = board.solve(net, case['injection'], pitch=pitch, film=ref['film_W_m2K'] if thermal else None)
         row.pop('field', None)
         row['s'] = perf_counter()-t
         report['cases'][net] = row
@@ -80,6 +80,9 @@ def summarize(reference_dir, review_dir):
             assert case["injection"] == row["injection_A"]
             for key in ("drop_V", "loss_W"):
                 errors[key+"_relative"].append(abs(row[key]/case[key]-1))
+            if "rise_K" in row:
+                errors["rise_relative"].append(abs(row["rise_K"]/case["rise_K"]-1))
+                errors["heat_balance_relative"].append(abs(row["rejected_W"]/row["loss_W"]-1))
             via = {tuple(item[:3]): abs(item[3]) for item in row["vias"]}
             native = {tuple(item[:3]): item[3] for item in case["vias"]}
             assert via.keys() == native.keys() and len(via) == len(row["vias"]) == len(case["vias"])
@@ -102,6 +105,7 @@ def main():
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--reference", type=Path)
     parser.add_argument("--pitch", type=float, default=.25)
+    parser.add_argument("--thermal", action="store_true", help="use reference film in standalone mode")
     args = parser.parse_intermixed_args()
     if args.mode != "reference" and not args.reference:
         parser.error("--reference is required")
@@ -124,7 +128,7 @@ def main():
         else:
             ref = json.loads((args.reference / name).read_text())
             assert ref["sha256"] == digest
-            report = standalone(path, args.pitch, ref)
+            report = standalone(path, args.pitch, ref, args.thermal)
         assert digest == sha256(path.read_bytes()).hexdigest()
         report.update(sha256=digest, pitch_mm=args.pitch)
         (args.destination / name).write_text(json.dumps(report, allow_nan=False))

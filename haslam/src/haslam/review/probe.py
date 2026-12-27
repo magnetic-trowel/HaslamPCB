@@ -51,8 +51,11 @@ def _screen(snapshot, track, width):
 def _change(base, after):
     if "error" in after or "error" in base:
         return dict(error=after.get("error") or base.get("error"))
-    return dict(delta_W=after["loss_W"]-base["loss_W"], delta_V=after["drop_V"]-base["drop_V"],
-                loss_W=after["loss_W"], drop_V=after["drop_V"], worst_sink=after["worst_sink"])
+    change = dict(delta_W=after["loss_W"]-base["loss_W"], delta_V=after["drop_V"]-base["drop_V"],
+                  loss_W=after["loss_W"], drop_V=after["drop_V"], worst_sink=after["worst_sink"])
+    if "rise_K" in base:
+        change.update(rise_K=after["rise_K"], delta_K=after["rise_K"]-base["rise_K"])
+    return change
 
 
 def _direction(base, trial):
@@ -74,7 +77,7 @@ def _direction(base, trial):
     return "lower_on_both_meshes"
 
 
-def widths(snapshot, net, loads, base, targets):
+def widths(snapshot, net, loads, base, targets, film=None):
     """For each tested width choose the largest eligible exclusive-loss contributor.
 
     All results are individual what-ifs against the same fixed geometry. No
@@ -107,14 +110,14 @@ def widths(snapshot, net, loads, base, targets):
                 continue
             trial.update(uuid=t.uuid, layer=t.layer, start_mm=t.start, end_mm=t.end, mid_mm=t.mid,
                          from_mm=t.width, exclusive_loss_W=loss, **screen)
-            solved = snapshot.solve(net, loads, pitch=base["pitch_mm"], _widen=(t, width))
+            solved = snapshot.solve(net, loads, pitch=base["pitch_mm"], film=film, _widen=(t, width))
             trial.update(_change(base, solved))
             if "refinement" in base and "error" not in trial:
-                fine = snapshot.solve(net, loads, pitch=base["pitch_mm"]/2, _widen=(t, width))
+                fine = snapshot.solve(net, loads, pitch=base["pitch_mm"]/2, film=film, _widen=(t, width))
                 trial["refined"] = _change(base["refinement"], fine)
                 if "error" not in trial["refined"]:
-                    trial["sign_reversal"] = [k for k in ("delta_W", "delta_V")
-                                              if trial[k]*trial["refined"][k] < 0]
+                    trial["sign_reversal"] = [k for k in ("delta_W", "delta_V", "delta_K")
+                                              if k in trial and trial[k]*trial["refined"][k] < 0]
             trial["loss_direction"] = _direction(base, trial)
             break
         else:

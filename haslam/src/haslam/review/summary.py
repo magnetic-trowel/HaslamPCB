@@ -45,7 +45,7 @@ def present(report, *, limit=5, evidence=None):
         for net in sorted(values.keys() | changes.keys(), key=lambda n: (-values.get(n, {}).get(measure, 0), n)):
             value = values.get(net, {})
             change = changes.get(net, {})
-            brief = {k: value[k] for k in ("error", measure, "drop_V", "worst_sink") if k in value}
+            brief = {k: value[k] for k in ("error", measure, "drop_V", "worst_sink", "rise_K") if k in value}
             if change:
                 brief["change"] = change
             if "refinement" in value:
@@ -98,7 +98,7 @@ def present(report, *, limit=5, evidence=None):
         if ("error" in r or "attribution_errors" in r or "error" in r.get("refinement", {}) or change.get("unresolved")
                 or change.get("sign_reversal")):
             return 1
-        if any(change.get(metric, 0) > 0 for metric in ("loss_W", "drop_V", "resistance_ohm")):
+        if any(change.get(metric, 0) > 0 for metric in ("loss_W", "drop_V", "rise_K", "resistance_ohm")):
             return 2
         return 3
 

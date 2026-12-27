@@ -2,13 +2,15 @@
 
 From the repository root in an environment with Python 3.11+, NumPy, SciPy and
 Shapely 2.1+, run the following commands. No editor, router or online access
-is required. The small standalone installer is planned for R2.
+is required. With the standalone wheel installed, replace `python -m haslam.review`
+with `haslam-review`.
 
 ```sh
 export PYTHONPATH=haslam/src
 python -m haslam.review board.kicad_pcb --two-pad > connectivity.json
 python -m haslam.review board.kicad_pcb --loads loads.json --field > current.json
 python -m haslam.review board.kicad_pcb --loads loads.json --tracks > loss.json
+python -m haslam.review board.kicad_pcb --loads loads.json --film film.json --refine > heat.json
 python -m haslam.review board.kicad_pcb --loads loads.json --probe-width-mm .5 --probe-width-mm .8 --refine > trials.json
 python -m haslam.review new.kicad_pcb --before old.kicad_pcb --loads loads.json --refine > delta.json
 python -m haslam.review --report delta.json --summary
@@ -202,3 +204,37 @@ also withheld down3 PGND for missing fill coverage and up4 JP1 pad 2 for a
 foreign copper contact. Analytical tests separately check resistivity and
 direction, a parallel 2:1 conductance split, multiple loads, via current
 continuity, power balance and changed or missing terminals.
+
+## Conditional copper self-heating
+
+Supply a JSON object mapping every copper layer name to its positive effective
+heat transfer coefficient in W/(m² K). Obtain these from a thermal model or
+measurements for this stack and environment. An inner layer needs an effective
+path through the board. Ambient convection alone cannot describe that path.
+Omit --film when these inputs are unknown. Nothing is assumed by default.
+
+The steady solve distributes sheet and barrel I²R heating, conducts along
+copper and through vias, and rejects heat locally to a fixed reference.
+Each net is isolated thermally. Resistivity stays fixed at 20 °C. This omits
+component heat, mutual heating, airflow prediction and substrate spreading
+beyond the supplied coefficients. Do not infer absolute board temperature.
+The nodal maximum rise_K can exceed the hottest triangle mean reported in
+layer_hotspots or --field. rejected_W checks energy balance. Width probes
+report delta_K and --before reports the change in peak rise_K. Compare both
+meshes and vary uncertain boundary conditions separately.
+
+### Paired validation of 0.1.4
+
+Run tools/research/physics/review_dc.py as for DC with a fresh reference
+and add --thermal to standalone. The reference exports its effective film
+for a matched comparison. The 16-board 0.125 mm replay compared 153 of 156
+unit-current paths. The remaining cases had unsupported fill, disconnection
+or a foreign contact. Median, 95th percentile and maximum relative deviations
+were 0.065%, 0.528% and 1.956% for peak rise and 0.020%, 0.261% and 0.713%
+for drop and loss. Maximum relative heat imbalance was 1.80e-8.
+Median read plus solve took 0.98 s per board versus 1.82 s with native
+refill, faster on 14 boards. Aggregate solve alone took 17.28 s versus
+12.62 s. The reviewer also extracts distributed fields and diagnostics.
+These timings exclude process startup. The two paths share a sheet kernel.
+An independent uniform-fin solution with finite pad cooling checks peak
+rise at 1 A and 2 A within 0.02%. Neither test validates real cooling.

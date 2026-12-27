@@ -39,6 +39,42 @@ def test_ohms_law_and_direction(tmp_path):
             assert abs(jy) < 1e-6
 
 
+def test_uniform_fin_and_isothermal_lands(tmp_path):
+    from math import cosh, sinh, sqrt
+    b = Snapshot(pcb(tmp_path, pad("A", 0)+pad("B", 11)+track(0, 11)))
+    film = {"F.Cu": 500., "B.Cu": 500.}
+    # Symmetric uniformly heated fin with a 1 mm² sink at either end.
+    ka, g, end = .390*.5*.035, .0005*.5, .0005
+    m = sqrt(g/ka)
+    peak = 1.72e-5/(.5*.035*g)*(1-end/(ka*m*sinh(5*m)+end*cosh(5*m)))
+    for i in (1., 2.):
+        loads = {"A.1": i, "B.1": -i}
+        r = b.solve("V", loads, field=True, tracks=True, film=film)
+        assert r["rise_K"] == pytest.approx(peak*i*i, rel=2e-4)
+        assert r["rejected_W"] == pytest.approx(b.solve("V", loads)["loss_W"])
+        field = r["field"]["F.Cu"]
+        assert len(field["rise_K"]) == len(field["xy_mm"])
+        assert max(field["rise_K"]) == r["layer_hotspots"]["F.Cu"]["centroid_rise_K"]
+    for bad in ({"F.Cu": 5}, dict(film, extra=5), {**film, "B.Cu": False}, {**film, "B.Cu": 0}):
+        with pytest.raises(ValueError):
+            b.solve("V", loads, film=bad)
+
+
+def test_thermal_comparison(tmp_path, capsys):
+    pads = pad("A", 0)+pad("B", 11)
+    new = pcb(tmp_path, pads+track(0, 11))
+    old = pcb(tmp_path, pads+track(0, 11, .3), "old")
+    loads = tmp_path/"loads.json"
+    loads.write_text('{"V":{"A.1":1,"B.1":-1}}')
+    film = tmp_path/"film.json"
+    film.write_text('{"F.Cu":500,"B.Cu":500}')
+    assert not main([str(new), "--before", str(old), "--film", str(film), "--loads", str(loads),
+                     "--refine", "--probe-width-mm", ".7"])
+    report = json.loads(capsys.readouterr().out)
+    assert report["change"]["results"]["V"]["refined"]["rise_K"] < 0
+    assert report["results"]["V"]["width_probe"]["trials"][0]["delta_K"] < 0
+
+
 def test_parallel_branches_and_multi_sink(tmp_path):
     # Same endpoint pads span both traces. Conductances are in a 2:1 ratio.
     p = pcb(tmp_path, pad("J1", 0)+pad("J2", 11)+track(0, 11, .4, -.25)+track(0, 11, .2, .25))

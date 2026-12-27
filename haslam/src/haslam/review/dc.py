@@ -145,11 +145,17 @@ class Snapshot:
         return dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
                     possible_shorts=list(shorts.values()))
 
-    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, _widen=None):
+    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, film=None, _widen=None):
         """Positive currents enter copper. No demand is inferred from trace width."""
         from haslam.physics import copper_sheet
         if not math.isfinite(pitch) or pitch <= 0:
             raise ValueError("pitch must be positive and finite")
+        films = dict.fromkeys(self.z, 0.)
+        if film is not None:
+            if (not isinstance(film, dict) or set(film) != set(self.z)
+                    or any(type(h) not in (float, int) or not math.isfinite(h) or h <= 0 for h in film.values())):
+                raise ValueError("supply a positive effective W/(m² K) coefficient for every copper layer")
+            films = {l: h * 1e-6 for l, h in film.items()}
         if not isinstance(injection, dict) or not all(type(a) in (float, int) and math.isfinite(a)
                                                        for a in injection.values()):
             raise ValueError("expected finite currents by pad")
@@ -183,8 +189,8 @@ class Snapshot:
             routes = [replace(t, width=width) if t is target else t for t in routes]
         try:
             r = copper_sheet.evaluate(net, routes, b.vias, pads, self.fills.get(net, {}),
-                                      injection, self.thickness, b.stackup.thickness, dict.fromkeys(self.z, 0.),
-                                      pitch=pitch, z=self.z, electrical_only=True,
+                                      injection, self.thickness, b.stackup.thickness, films,
+                                      pitch=pitch, z=self.z, electrical_only=film is None,
                                       loss_map="review_triangles" if tracks else "review")
         except (copper_sheet.Unsupported, copper_sheet.OpenCircuit) as exc:
             return dict(error=str(exc))
@@ -195,6 +201,10 @@ class Snapshot:
                    nodes=r["nodes"], fills=sorted(status), copper_source=b.stackup.cu_source,
                    pitch_mm=pitch)
         out["sheet_loss_W"] = {}
+        if film is not None:
+            out["rise_K"] = r["rise"]*amps**2
+            out["rejected_W"] = r["rejected"]*amps**2
+            out["layer_hotspots"] = {}
         peaks = []
         if field:
             out["field"] = {}
@@ -215,5 +225,11 @@ class Snapshot:
             if field:
                 out["field"][l] = dict(xy_mm=xy.tolist(), J_A_mm2=(j*amps).tolist(),
                                        loss_W=(watts*amps**2).tolist())
+            if film is not None:
+                rise = r["rise_map"][l]*amps**2
+                hot = int(rise.argmax())
+                out["layer_hotspots"][l] = dict(xy_mm=xy[hot].tolist(), centroid_rise_K=float(rise[hot]))
+                if field:
+                    out["field"][l]["rise_K"] = rise.tolist()
         out["mesh_peaks"] = peaks
         return out

@@ -10,7 +10,7 @@ from .summary import digest, present
 from . import __version__
 
 
-def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False, widths=()):
+def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False, widths=(), film=None):
     from haslam.materials import VIA_PLATING_MM
     from .dc import Snapshot
     board = path if isinstance(path, Snapshot) else Snapshot(path)
@@ -28,9 +28,10 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                dict(terminals=[a, b], resistance_ohm=r["drop_V"], fills=r["fills"]))
     for net, injection in loads.items():
         try:
-            row = rows[net] = board.solve(net, injection, pitch=pitch, field=field, tracks=tracks or bool(widths))
+            row = rows[net] = board.solve(net, injection, pitch=pitch, field=field, film=film,
+                                          tracks=tracks or bool(widths))
             if refine and "error" not in row:
-                fine = board.solve(net, injection, pitch=pitch/2)
+                fine = board.solve(net, injection, pitch=pitch/2, film=film)
                 if "error" in fine:
                     row["refinement"] = fine
                 else:
@@ -38,15 +39,20 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                              drop_V=fine["drop_V"], loss_W=fine["loss_W"],
                                              delta_V=fine["drop_V"]-row["drop_V"],
                                              delta_W=fine["loss_W"]-row["loss_W"])
+                    if film is not None:
+                        row["refinement"].update(rise_K=fine["rise_K"], delta_K=fine["rise_K"]-row["rise_K"])
             if widths and "error" not in row:
                 from .probe import widths as probe_widths
-                row["width_probe"] = probe_widths(board, net, injection, row, widths)
+                row["width_probe"] = probe_widths(board, net, injection, row, widths, film=film)
         except ValueError as exc:
             rows[net] = {"error": str(exc)}
     return dict(schema="haslam.review.dc/1", board_sha256=board.saved.board_sha256,
                 solver_version=__version__, loads_sha256=digest(loads),
                 coverage="saved board only, no zone refill, schematic check or DRC",
                 assumptions=dict(copper_C=20, via_plating_mm=VIA_PLATING_MM,
+                                 effective_film_W_m2K=film,
+                                 thermal=("per-net steady copper and via spreading, fixed resistivity, "
+                                          "no background, component or mutual heating" if film else "off"),
                                  pads="ideal equipotential lands and plated pad barrels",
                                  stackup=board.board.stackup.source,
                                  copper_mm=board.thickness, copper_source=board.board.stackup.cu_source),
@@ -66,6 +72,7 @@ def main(argv=None):
     views.add_argument("--evidence", help="expand one finding ID")
     parser.add_argument("--limit", type=int, default=5, help="summary rows, 0 for all")
     parser.add_argument("--loads", type=Path, help='JSON by net, e.g. {"VIN":{"J1.1":1,"U1.3":-1}}')
+    parser.add_argument("--film", type=Path, help="effective W/(m² K) by copper layer in JSON for per-net rise")
     parser.add_argument("--pitch", type=float, help="requested mesh pitch in mm (default 0.125)")
     parser.add_argument("--field", action="store_true", help="include every triangle's center, density vector and loss")
     parser.add_argument("--tracks", action="store_true", help="attribute loaded-net sheet loss to individual tracks")
@@ -86,7 +93,7 @@ def main(argv=None):
     if args.limit < 0:
         parser.error("--limit must be nonnegative")
     if args.report:
-        if args.board or args.before or args.loads or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None or args.probe_width_mm:
+        if args.board or args.before or args.loads or args.film or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None or args.probe_width_mm:
             parser.error("--report cannot be combined with board inputs or solver options")
         if not (args.summary or args.evidence):
             parser.error("choose --summary or --evidence for --report")
@@ -101,12 +108,16 @@ def main(argv=None):
         parser.error("expected a JSON object keyed by net")
     if args.probe_width_mm and (not loads or any(not math.isfinite(w) or w <= 0 for w in args.probe_width_mm)):
         parser.error("width probes require explicit loads and positive finite widths")
+    film = json.loads(args.film.read_text(encoding="utf-8")) if args.film else None
+    if args.film and (not loads or not isinstance(film, dict) or not film):
+        parser.error("--film requires loads and a JSON object keyed by copper layer")
     old_board = Snapshot(args.before) if args.before else None
     board = Snapshot(args.board, previous=old_board.saved if old_board else None)
     report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
-                     tracks=args.tracks, widths=args.probe_width_mm)
+                     tracks=args.tracks, widths=args.probe_width_mm, film=film)
     if args.before:
-        old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine)
+        old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine, film=film)
+        metrics = ("drop_V", "loss_W", "rise_K") if film else ("drop_V", "loss_W")
         delta = report["change"] = dict(before_sha256=old["board_sha256"], results={})
         a, b = set(old["connectivity"]["split_nets"]), set(report["connectivity"]["split_nets"])
         delta["split_nets"] = dict(added=sorted(b-a), removed=sorted(a-b))
@@ -132,13 +143,13 @@ def main(argv=None):
             if net in changed or "error" in row or "error" in prev:
                 change = dict(unresolved=True, before=prev.get("error"), after=row.get("error"))
             else:
-                change = {k: row[k]-prev[k] for k in ("drop_V", "loss_W")}
+                change = {k: row[k]-prev[k] for k in metrics}
                 if args.refine:
                     if any("error" in v["refinement"] for v in (row, prev)):
                         change["unresolved"] = True
                     else:
                         change["refined"] = {k: row["refinement"][k]-prev["refinement"][k]
-                                             for k in ("drop_V", "loss_W")}
+                                             for k in metrics}
                         change["sign_reversal"] = [k for k, v in change["refined"].items() if change[k]*v < 0]
                 if row["fills"] or prev["fills"]:
                     change["conditional"] = "verify pours with an editor refill"

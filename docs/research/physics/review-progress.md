@@ -142,3 +142,13 @@ r3wsuite, r3wbuild, r3wcheck, preport. Keep native tooling outside the wheel.
 Next address thermals and return continuity with explicit boundary conditions
 and coverage. Keep RF/intent screening and offset route alternatives in the
 probe backlog. Do not treat a DC trial as permission to change geometry.
+
+## R3.3 — Conditional thermal spreading
+
+Local wheel 0.1.4 (220850 bytes) passed the offline replay using the
+reference film for 16 saved boards. See review-dc.md for results and limits.
+All 169 targeted tests passed, including a closed-form fin, current scaling,
+thermal comparison and width trial. Helpers r3thermsuite, r3tbuild,
+thermalcheck. Reference data review1/heat-ref and review2/heat-out.
+Next address return continuity with explicit signal and reference intent,
+including uncertainty over saved pours and layer transitions.

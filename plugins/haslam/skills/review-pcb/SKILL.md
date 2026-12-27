@@ -39,6 +39,10 @@ Work on copies for edits. Keep board reports local.
    citing watts or volts. Use `--field` for a specific loaded path only when
    needed. Extract small regions locally instead of copying arrays into chat.
    A peak mesh value can reflect a sharp ideal contact. Check sensitivity.
+   If a thermal model supplies effective cooling coefficients in W/(m² K)
+   for every copper layer, pass their JSON map with `--film film.json`.
+   Keep it fixed across trials. Report rise as conditional per-net DC
+   self-heating. Never invent coefficients, sum peaks or infer compliance.
 4. To measure a widening experiment before editing, repeat the loaded run with
    `--probe-width-mm WIDTH --refine`. Repeat the width argument to compare
    alternatives. Use widths compatible with the board and omit nets whose
@@ -55,5 +59,5 @@ Work on copies for edits. Keep board reports local.
    user. Use only stated limits.
 6. Stop on unmet input needs, repeated layouts, exhausted budget or no clear
    gain. Report remaining uncertainty and the next useful verification.
-   This version reviews saved copper and DC only. It cannot refill pours,
+   This version reviews saved copper and DC self-heating. It cannot refill pours,
    verify switching behavior, certify thermal limits or replace native DRC.
