@@ -60,6 +60,7 @@ def test_an_input_diode_takes_from_the_rail_what_it_turns_into_heat(path):
 def test_a_rail_whose_voltage_the_facts_state_keeps_it():
     pl, inj, _, val, heat = _plan(_parts(D5), **{"+12V": dict(V_V=11.2)})
     assert pl.volts["+12V"] == 11.2 and heat["U1"] == pytest.approx((11.2 - 5) * .2)
+    assert pl.volts["VJ"] == pytest.approx(11.2 + val["heat:D5", "V_f_V"], abs=1e-6) and not pl.volt_params      # nothing to ask
     assert heat["D5"] == pytest.approx(val["heat:D5", "V_f_V"] * inj["J1.1"])
 
 
@@ -76,3 +77,124 @@ def test_a_rail_stated_above_its_diodes_source_is_not_lowered_to_it():
     pl, *_ = _plan([_two("J1", "DC jack", "+3V7", "GND", JACK), D("D5", "SS34-E3/57T", "+5V", "+3V7", lib=SMA), C("C2", "10uF", "+5V", "GND"),
                     _two("J2", "Out", "+5V", "GND", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")])
     assert pl.volts["+5V"] == 5.
+
+
+def _two_diodes(*order):
+    parts = [D("D5", "SS34-E3/57T", "VX", "VJ", lib=SMA), D("D6", "SS34-E3/57T", "+12V", "VX", lib=SMA)]
+    return _parts(*[parts[k] for k in order])
+
+
+@pytest.mark.parametrize("rail", ["VX", None])
+def test_two_diodes_in_series_each_take_their_drop(rail):
+    """Also where the net between them is a rail of its own."""
+    parts = _two_diodes(0, 1) + ([C("C3", "10uF", "VX", "GND")] if rail else [])
+    pl, inj, _, val, heat = _plan(parts)
+    a, b = val["heat:D5", "V_f_V"], val["heat:D6", "V_f_V"]
+    assert pl.volts["VX"] == pytest.approx(12 - a, abs=1e-6) and pl.volts["+12V"] == pytest.approx(12 - a - b, abs=1e-6)
+    assert heat["D5"] + heat["D6"] + heat["U1"] + 5 * .2 == pytest.approx(12 * inj["J1.1"], abs=1e-6)
+
+
+def test_the_order_of_the_parts_changes_nothing():
+    v = [_plan(p)[0].volts for p in (_two_diodes(0, 1), _two_diodes(1, 0), _two_diodes(0, 1)[::-1])]
+    assert v[0] == pytest.approx(v[1]) and v[0] == pytest.approx(v[2])
+
+
+@pytest.mark.parametrize("ref,value,lib", [("F1", "2A", "Fuse:Fuse_1206_3216Metric"), ("L1", "10uH", "Inductor_SMD:L_1210_3225Metric"),
+                                           ("R1", "0.05", "Resistor_SMD:R_1206_3216Metric")])
+def test_an_input_diode_before_a_second_named_rail(ref, value, lib):
+    """J1 -> D5 -> +12V -> a fuse, choke or shunt -> +12VA -> U1: each rail named the other as its source, and neither was fed."""
+    pl, inj, _, val, heat = _plan(_parts(D5, C("C3", "10uF", "+12V", "GND"), _two(ref, value, "+12V", "+12VA", lib), rail="+12VA"))
+    assert pl.feeds["+12V"]["ref"] == "D5" and inj["J1.1"] == pytest.approx(.2)
+    assert heat["D5"] == pytest.approx(val["heat:D5", "V_f_V"] * .2)
+    assert pl.volts["+12VA"] == pytest.approx(pl.volts["+12V"]) and pl.volts["+12V"] == pytest.approx(12 - val["heat:D5", "V_f_V"], abs=1e-6)
+
+
+def test_an_input_rail_diode_before_a_second_named_rail():
+    """As above, where the jack's side of the diode is a rail of its own."""
+    pl, inj, *_ = _plan(_parts(D("D5", "SS34-E3/57T", "+12V", "VIN", lib=SMA), C("C4", "10uF", "VIN", "GND"), C("C3", "10uF", "+12V", "GND"),
+                               FUSE("+12V", "+12VA"), rail="+12VA", jack="VIN"), VIN=dict(V_V=12.))
+    assert pl.feeds["+12V"]["ref"] == "D5" and pl.feeds["+12V"]["rin"] == "VIN" and inj["J1.1"] == pytest.approx(.2)
+
+
+def test_a_rail_that_a_regulator_holds_is_found():
+    """By its output pin, by its part number, or by the feedback divider that senses it."""
+    brief = dict(parts={"u": dict(ref="U9", subtype="regulator_switching")}, nets={"+5V": dict(volts=5.)},
+                 structures=[dict(kind="victim", **{"class": "feedback"}, divider=dict(sense_net="VBOOST"))])
+    pads = {"U9": [("1", "+5V", "power_out", "VOUT"), ("2", "VIN", "power_in", "VIN")]}
+    assert DC._regulated(pads, brief, {}) == {"+5V", "VBOOST"}
+    brief["parts"]["u"]["subtype"], pads["U9"] = "regulator_linear", [("1", "+5V", "", ""), ("2", "VIN", "", "")]
+    assert DC._regulated(pads, brief, dict(U9="LM7805 x")) == {"+5V", "VBOOST"}                # by its part number
+    brief["nets"]["+5V"]["volts_assumed"] = dict(source="prior")
+    assert DC._regulated(pads, brief, dict(U9="LM7805 x")) == {"VBOOST"}                       # an assumed 5 V may be its input
+
+
+def test_a_diode_from_a_switch_node_does_not_lower_its_rail():
+    pads = {"L1": [("1", "VIN", "", ""), ("2", "SW", "", "")], "U1": [("1", "SW", "", "LX"), ("2", "VIN", "power_in", "VIN")]}
+    parts = {"L1": dict(kind="inductor"), "U1": dict(kind="ic")}
+    assert DC._switched(pads, parts, {"GND"}) == {"SW"}                                       # (a supply pin behind a choke is no switch)
+
+
+def _low(**nets):
+    """A diode before a 3.3 V regulator, on an input whose voltage nothing says (the brief assumes 3.3 V), or which the facts state."""
+    parts = [_two("J1", "DC jack", "VIN", "GND", JACK), D("D5", "SS34-E3/57T", "VCC", "VIN", lib=SMA), C("C1", "10uF", "VCC", "GND"), C("C4", "10uF", "VIN", "GND"),
+             IC("U1", "AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2", [("3", "VI", "VCC", "power_in"), ("1", "GND", "GND", "power_in"), ("2", "VO", "+3V3", "power_out")]),
+             C("C2", "10uF", "+3V3", "GND"), _two("J2", "Out", "+3V3", "GND", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")]
+    intent = dict(parts=dict(J2=dict(I_A=.2)), nets=nets)
+    b = board(parts)
+    br = B.build(b, facts=intent)
+    bd = M.build(b, br)
+    srcs = S.add_all(bd, br)
+    P, _ = ledger_for(bd, br, srcs, intent)
+    return DC.plan(b, br, bd, P, srcs, intent), br
+
+
+def test_an_assumed_input_too_low_for_its_regulator_is_raised_and_asked_for():
+    pl, br = _low()
+    was = br["nets"]["VIN"]["volts"]
+    p, = pl.volt_params
+    assert br["nets"]["VIN"]["volts_assumed"] and pl.volts["VIN"] == p.typ > was and p.source == "prior" and p.subject == "dc:VIN"
+    assert pl.volts["VCC"] >= 3.3 - 1e-9 and pl.volts["VIN"] - pl.volts["VCC"] > .15
+    assert p not in pl.params                                                                # asked for, not sampled
+    row, = [a for a in br["assumptions"] if a["subject"] == "VIN" and a["what"].startswith("volts")]
+    assert row["what"] == "volts_dc" and row["value"] == pytest.approx(p.typ, abs=1e-4) and row["fact"] == "nets.VIN.V_V"
+    assert DC.export_questions(pl)["dc:VIN", "V_V"]["field"] == "nets.VIN.V_V"
+    assert any("assumed" in n and "raised" in n for n in pl.notes)
+
+
+def test_a_stated_input_too_low_for_its_regulator_stays_and_is_reported():
+    pl, br = _low(VIN=dict(V_V=3.3))
+    assert pl.volts["VIN"] == 3.3 and pl.volts["VCC"] < 3.2 and not pl.volt_params
+    assert any("out of regulation" in n for n in pl.notes)
+
+
+def test_a_rail_moved_by_an_assumed_drop_says_so_in_the_note_and_in_the_brief():
+    for value, guess in (("SS34-E3/57T", False), ("Schottky", True)):
+        parts = [_two("J1", "DC jack", "VIN", "GND", JACK), D("D5", value, "+12V", "VIN", lib=SMA), C("C4", "10uF", "VIN", "GND"), *_parts()[1:]]
+        pl, *_ = _plan(parts, VIN=dict(V_V=12.))
+        note, = [n for n in pl.notes if n.startswith("+12V: 11")]
+        assert ("ASSUMED: the drop of D5" in note) == guess
+
+
+def test_a_zener_from_the_jack_is_no_series_diode():
+    b = board([_two("J1", "DC jack", "VJ", "GND", JACK), D("D2", "ZMM16", "+12V", "VJ", lib="Diode_SMD:D_MiniMELF"), *_parts()[1:]])
+    br = B.build(b)
+    bd = M.build(b, br)
+    srcs = S.add_all(bd, br)
+    P, _ = ledger_for(bd, br, srcs, {})
+    assert "D2" not in {f["ref"] for f in DC.plan(b, br, bd, P, srcs, {}).feeds.values()}
+
+
+def test_a_rail_that_a_regulator_makes_keeps_its_voltage_beside_a_battery_diode():
+    """+3V3 from the LDO U1 and, through D7, from a battery: the brief may name either as the source."""
+    pl, _ = _low()
+    f = dict(kind="linear", ref="D7", rin="VBAT", out=["D7.1"], inp=["D7.2"], gnd=[])
+    pl.feeds["+3V3"], pl.volts["VBAT"], pl.volts["+3V3"] = f, 3.3, 3.3
+    pl.feeds["VBAT"] = dict(kind="external", ref="J1", out=["J1.1"], gnd=["J1.2"])
+    brief = dict(nets={"+3V3": dict(volts=3.3), "VBAT": dict(volts=3.3)}, structures=[], parts={"u": dict(ref="U1", subtype="regulator_linear")})
+    parts = {"D7": dict(kind="diode", subtype="schottky"), "U1": dict(kind="ic")}
+    DC._lower_rails(pl, parts, board([]), {}, brief, {}, {}, {})
+    assert pl.volts["+3V3"] == 3.3
+    brief["parts"] = {}                                                                        # nothing else makes it
+    pl.loads = [dict(ref="J2", rail="+3V3", sup=["J2.1"], gnd=["J2.2"], key=("k", "I"), prior=False, part_share=1.)]
+    DC._lower_rails(pl, parts, board([]), {}, brief, {}, {("k", "I"): .2}, {})
+    assert pl.volts["+3V3"] < 3.1

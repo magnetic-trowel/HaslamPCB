@@ -195,6 +195,7 @@ class Plan:
         self.feeds = {}         # rail -> dict(kind, ...)
         self.loads = []         # dict(ref, rail, sup, gnd, key, prior, part_share): each draws its own current (key)
         self.params = []        # Params of the DC band (load currents, efficiencies)
+        self.volt_params = []   # Params of assumed source voltages the plan had to raise (_lower_rails): asked for, never sampled
         self.notes = []
         self.series_limits = []   # conditional linear-regulator limits outside modelled DC paths
         self.dc_pads = set()
@@ -234,6 +235,10 @@ def export_questions(pl):
                  f"{a * 1e3:.3g} mA ({how}). What does it carry? "
                  f"State parts.{ref}.I_A in A (a value or [lo, hi]; I_sustained_A for the typical draw), "
                  f"or 0 if only signals or nothing draw from it."))
+    for p in pl.volt_params:
+        net = p.subject[len("dc:"):]
+        out[p.subject, p.name] = dict(kind="source_voltage", rail=net, assumed_V=p.typ, field=f"nets.{net}.V_V", priority="high",
+                                      ask=f"What is the voltage of {net}? It is {p.basis}.")
     return out
 
 
@@ -614,19 +619,17 @@ def plan(board, brief, bd, P, srcs, intent=None):
             hops.append((q, cur, far[0]))
             cur = far[0]
         drops = [h for h in hops if (parts.get(uuid_of.get(h[0])) or {}).get("kind") in ("diode", "transistor")]
-        if not drops or any(h[0] not in conducting for h in hops if h not in drops) or \
-                not (on(conn, cur) if conn else cur in rails):
+        if not drops or any(h[2] in _switched(pads, {p["ref"]: p for p in parts.values()}, grounds) for h in drops) or \
+                any(h[0] not in conducting for h in hops if h not in drops) or not (on(conn, cur) if conn else cur in rails):
             return False
-        rail = r
-        for q, near, far in drops:
-            pl.feeds[rail] = dict(kind="linear", ref=q, rin=far, out=on(q, near), inp=on(q, far), gnd=[])
-            if conn or (q, near, far) != drops[-1]:
+        for q, near, far in hops:
+            pl.feeds[near] = dict(kind="linear", ref=q, rin=far, out=on(q, near), inp=on(q, far), gnd=[])
+            if q not in {h[0] for h in drops}:
+                pl.feeds[near]["conducts"] = True               # the copper model carries the current through it
+            if conn or far != cur:
                 extra_v[far] = r
-                rail = far
-            else:
-                pl.feeds[rail]["rin"] = cur                     # another rail feeds it, through the parts between
         if conn:
-            pl.feeds[rail] = dict(kind="external", ref=conn, out=on(conn, cur), gnd=gnd_pads(conn))
+            pl.feeds[cur] = dict(kind="external", ref=conn, out=on(conn, cur), gnd=gnd_pads(conn))
         pl.notes.append(f"{r}: fed at {conn or cur} through {', '.join(h[0] for h in drops)}, whose drop lowers it")
         return True
 
@@ -1533,7 +1536,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
     pl.grounds = grounds
     pl.volts = {r: volts(r) for r in rails}
     pl.volts.update({n: volts(n) or pl.volts.get(r) for n, r in extra_v.items()})
-    _lower_rails(pl, {p["ref"]: p for p in parts.values()}, board, facts, nets, _typical(pl, srcs, P), intent)
+    _lower_rails(pl, {p["ref"]: p for p in parts.values()}, board, facts, brief, extra_v, _typical(pl, srcs, P), intent)
     _offboard(pl, bd, P, cells, {ref for ref in pads if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector"})
     from .series_supply import inspect
     pl.series_limits = inspect(pl, parts, facts, _typical(pl, srcs, P))
@@ -1541,39 +1544,172 @@ def plan(board, brief, bd, P, srcs, intent=None):
     return pl
 
 
-def _lower_rails(pl, parts, board, facts, nets, cv, intent):
-    """A rail behind a diode or a blocking FET lies below what feeds it by the part's drop at the current it carries: what the part takes, a regulator
-    after it does not. pl.volts of such a rail, and of those that parts of the copper model join to it, unless the facts state the rail's
-    voltage (V_V) or the board gives it less already."""
+def _regulated(pads, brief, texts):
+    """The rails a regulator holds whatever else feeds them: a feedback divider senses it, or a regulator's output pin, or one that makes the
+    rail's stated voltage by its part number, is on it."""
+    from haslam.circuit.roles import regulator_vout
+    out = {(s.get("divider") or {}).get("sense_net") for s in brief.get("structures") or [] if s.get("kind") == "victim" and s.get("class") == "feedback"}
+    for p in (brief.get("parts") or {}).values():
+        if p.get("subtype") not in REGULATORS + ("pmic",) or p.get("subtype") == "load_switch":
+            continue
+        made = (regulator_vout(texts.get(p["ref"], "").split(" ")[0]) or (None,))[0]
+        for _, net, pt, fn in pads.get(p["ref"], []):
+            d = (brief.get("nets") or {}).get(net) or {}
+            v = d.get("volts") if not d.get("volts_assumed") else None      # (an assumed voltage was drawn from what is on the rail)
+            if pt == "power_out" or OUT_PIN.match(fn) or made and v and abs(v - made) <= 0.05 * abs(made):
+                out.add(net)
+    return out - {None}
+
+
+def _switched(pads, parts, grounds):
+    """The nets a switch and an inductor meet on: what a diode takes from one is a converter's output or a clamp, not its source less the drop."""
+    coil, active = set(), set()
+    for ref, pp in pads.items():
+        kind = (parts.get(ref) or {}).get("kind")
+        for _, net, pt, fn in pp:
+            if kind == "inductor":
+                coil.add(net)
+            elif kind == "transistor" and (fn or " ")[0].upper() not in "GB" or kind in ("ic", "module") and pt != "power_in" and not SUPPLY_PIN.match(fn or ""):
+                active.add(net)
+    return coil & active - set(grounds)
+
+
+def _lower_rails(pl, parts, board, facts, brief, copies, cv, intent):
+    """The voltages of rails behind series parts. A diode or a blocking FET takes its drop at the current it carries from everything behind it (what the
+    part takes, a regulator after it does not), a fuse, a bead or a shunt passes the lowered voltage on (its own loss is in the copper model).
+    The board's voltages (V0) say where that holds: a rail stated above its source has another source; one that the facts state, that a regulator
+    holds, or that a diode takes from a switch node keeps its voltage.
+
+    Where a regulator's input would so fall below its output, one of the voltages is wrong. If the source's is assumed, it is that one: it is raised by the
+    drop, and asked for (pl.volt_params). If it is stated, the note says that the regulator is out of regulation. copies: {the unnamed net before a
+    part: the rail whose voltage it was given}. pl.volts is solved together with the currents, which a converter's input draws by its voltage."""
     from . import heat as H
-    drops = {r: f for r, f in pl.feeds.items() if f["kind"] == "linear" and (parts.get(f["ref"]) or {}).get("kind") in ("diode", "transistor")
-             and pl.volts.get(r) and pl.volts.get(f["rin"]) and _sign(pl, r) == _sign(pl, f["rin"])}
-    if not drops:
-        return
-    inj = injections(pl, cv)
-    given = lambda r: isinstance((facts.get(r) or {}).get("V_V"), (int, float))
+    nets = brief.setdefault("nets", {})
+    kind = lambda ref: (parts.get(ref) or {}).get("kind")
     text = {fp.ref: f"{fp.value} {fp.lib_id}" for fp in board.footprints}
     fields = {fp.ref: fp.fields for fp in board.footprints}
-    for r in sorted(drops, key=lambda r: len(_chain(pl, r))):       # from the input inwards
-        f = drops[r]
-        i = _sign(pl, r) * sum(inj.get(q, 0.0) for q in f["out"])
-        if i <= 0 or given(r):
+    V0 = dict(pl.volts)
+    link = {r: f for r, f in pl.feeds.items() if f["kind"] == "linear" and not f.get("flow_external") and kind(f["ref"]) in SERIES + ("connector", "net_tie")
+            and V0.get(r) and V0.get(f["rin"]) and _sign(pl, r) == _sign(pl, f["rin"])}
+    drops = {r for r, f in link.items() if kind(f["ref"]) in ("diode", "transistor")}
+    if not drops:
+        return
+    belief = lambda r: str(((nets.get(r) or {}).get("volts_belief") or {}).get("relative_to", ""))
+    own = lambda r: (nets.get(r) or {}).get("volts") is not None or isinstance((facts.get(r) or {}).get("V_V"), (int, float))
+    stated = {r for r in pl.feeds if isinstance((facts.get(r) or {}).get("V_V"), (int, float))}
+    held = stated | _regulated(pl.pads, brief, text)
+    sw = _switched(pl.pads, parts, pl.grounds)
+    net_at = {f"{ref}.{n}": net for ref, pp in pl.pads.items() for n, net, _, _ in pp}
+    fixed = {r for r in link if r in held or r in drops and net_at.get((link[r]["inp"] or [None])[0]) in sw}
+    copied = {r for r in link if r in copies and not own(r)}
+    copied_src = {r for r in copies if not own(r)}
+    follows = {r for r in link if r not in fixed and (r in copied or "inherited" in belief(r))}
+    depth = {r: len(_chain(pl, r)) for r in pl.feeds}
+    order = sorted(link, key=lambda r: (depth[r], r))
+    base = {r: abs(v) for r, v in V0.items() if v}
+    for r in order:
+        if r in follows:
+            base[r] = base[link[r]["rin"]]
+    vo = {}                                                     # rail: [(what it feeds must make from it, by which part, for which rail)]
+    for r2, f in pl.feeds.items():
+        buck = f["kind"] == "cell" and _top(f["cell"]) == "buck"
+        src = f["cell"]["vin"] if buck else f.get("rin")
+        if V0.get(r2) and (buck or f["kind"] == "linear" and r2 not in link) and _sign(pl, r2) == _sign(pl, src):
+            vo.setdefault(src, []).append((abs(V0[r2]), f["ref"], r2))
+
+    def fall(r, i):
+        """(volts, whether they rest on an assumption) that rail r's part drops at i amperes."""
+        f = link[r]
+        if r not in drops or i <= 0:
+            return 0.0, False
+        if kind(f["ref"]) == "diode":
+            p = H.forward_drop(f["ref"], intent, text, {f["ref"]: i}, parts[f["ref"]].get("subtype"), fields)
+            return p.typ, p.source == "prior"
+        return i * (f["ron"][0] if f.get("ron") else H.R_ON[1]), not f.get("ron") or f["ron"][3] == "prior"
+
+    def solve(falls, up):
+        v = {r: x + up.get(r, 0.0) for r, x in base.items()}
+        for r in order:
+            src = link[r]["rin"]
+            if r in fixed or r not in follows and base[r] > base[src] * (1 + EPS):
+                v[r] = abs(V0[r])
+            else:
+                got = v[src] - falls[r][0]
+                v[r] = got if got > 0 and r in follows else min(abs(V0[r]), got) if got > 0 else abs(V0[r])
+        return v
+
+    def root(r):
+        while r in link and r not in fixed and (r in follows or base[r] <= base[link[r]["rin"]] * (1 + EPS)):
+            r = link[r]["rin"]
+        return r
+    assumed = lambda r: r not in held and (not own(r) or bool((nets.get(r) or {}).get("volts_assumed")))
+    for _ in range(len(pl.feeds) + 8):                          # the drops go with the logarithm of the currents: a few rounds
+        inj = injections(pl, cv)
+        amps = {r: _sign(pl, r) * sum(inj.get(q, 0.0) for q in link[r]["out"]) for r in drops}
+        falls = {r: fall(r, amps.get(r, 0.0)) for r in link}
+        up = {}
+        for _ in range(len(link) + 1):
+            v = solve(falls, up)
+            short = {r: max(vo[r]) for r in order if r in vo and v[r] < max(vo[r])[0] * (1 - EPS) and v[r] < abs(V0[r]) * (1 - EPS)}
+            more = {}
+            for r in short:
+                if assumed(root(r)):
+                    more[root(r)] = max(more.get(root(r), 0.0), abs(V0[r]) - v[r])
+            for r in stated & drops:                            # the unnamed net before a rail of stated voltage lies above it by the drop
+                src = link[r]["rin"]
+                if src in copied_src and assumed(root(src)) and v[src] < (gap := abs(V0[r]) + falls[r][0]) * (1 - EPS):
+                    more[root(src)] = max(more.get(root(src), 0.0), gap - v[src])
+            if not more:
+                break
+            for q, d in more.items():
+                up[q] = up.get(q, 0.0) + d
+        was = pl.volts
+        pl.volts = {**V0, **{r: math.copysign(v[r], V0[r]) for r in {*link, *up}}}
+        if all(abs((pl.volts[r] or 0.0) - (was[r] or 0.0)) <= 1e-6 for r in pl.volts):
+            break
+    for q, d in sorted(up.items()):
+        iv = ((nets.get(q) or {}).get("volts_assumed") or (nets.get(copies.get(q)) or {}).get("volts_assumed") or {}).get("interval") or [base[q]] * 2
+        lo, hi = sorted(abs(x) for x in iv)
+        need = next((x for r, x in sorted(((r, max(vo[r])) for r in order if r in vo and root(r) == q), key=lambda t: -t[1][0])), None)
+        if need is None:                                        # no question: it follows from the stated voltage behind it
+            pl.notes.append(f"{q}: {v[q]:.4g} V, the stated voltage behind it and the {d:.3g} V that the parts between drop")
             continue
-        if parts[f["ref"]]["kind"] == "diode":
-            fall = H.forward_drop(f["ref"], intent, text, {f["ref"]: i}, parts[f["ref"]].get("subtype"), fields).typ
-        else:
-            fall = i * (f["ron"][0] if f.get("ron") else H.R_ON[1])
-        inherited = "inherited" in str(((nets.get(r) or {}).get("volts_belief") or {}).get("relative_to", ""))
-        v = _mag(pl, f["rin"]) - fall
-        if v <= 0 or not inherited and not v < _mag(pl, r) <= _mag(pl, f["rin"]):
-            continue                    # (a rail stated above its source is another source's: +5V from USB, or-ed with a battery)
-        was, new = pl.volts[r], _sign(pl, r) * v
-        same = [r]
-        for q in same:
-            same += [x for x, g in pl.feeds.items() if g.get("conducts") and g.get("rin") == q and x not in same and pl.volts.get(x) == was and not given(x)]
-        for q in same:
-            pl.volts[q] = new
-        pl.notes.append(f"{r}: {new:.4g} V behind {f['ref']}, which drops {fall:.3g} V at {i:.3g} A")
+        why = (f"assumed {base[q]:.4g} V, raised by the {d:.3g} V that the parts behind it drop: {need[1]} makes {need[0]:.4g} V ({need[2]}) from it; "
+               f"state nets.{q}.V_V")
+        pl.volt_params.append(Param(f"dc:{q}", "V_V", v[q], min(lo + d, v[q]), max(hi + d, v[q]), "V", "prior", why))
+        pl.notes.append(f"{q}: {v[q]:.4g} V, {why}")
+        _tell(brief, q, pl.volts[q], (min(lo + d, v[q]), max(hi + d, v[q])), "prior", why, True)
+    for r in order:
+        if not v[r] < abs(V0[r]) * (1 - EPS) and not (r in follows and abs(v[r] - abs(V0[r])) > EPS):
+            continue
+        path, q = [], r
+        while q in link and q not in fixed and q != root(r):
+            path.append(q)
+            q = link[q]["rin"]
+        path = [x for x in path if falls[x][0]]
+        if not path:
+            continue
+        guess = [link[x]["ref"] for x in path if falls[x][1]]
+        parts_ = ", ".join("%s, which drops %.3g V at %.3g A" % (link[x]["ref"], falls[x][0], amps[x]) for x in path)
+        why = (f"behind {parts_}"
+               + (f"; ASSUMED: the drop of {', '.join(guess)} is no recorded value" if guess else "")
+               + (f"; ASSUMED: the voltage of {q}" + (f", taken as {copies[q]}'s" if q in copied_src else "") if assumed(q) else ""))
+        pl.notes.append(f"{r}: {pl.volts[r]:.4g} V {why}")
+        _tell(brief, r, pl.volts[r], (v[r], abs(V0[r])), "derived", why, bool(guess) or assumed(q))
+        if r in short:
+            need = short[r]
+            pl.notes.append(f"{r}: {v[r]:.4g} V is below the {need[0]:.4g} V that {need[1]} makes from it for {need[2]}: out of regulation"
+                            f" (check {q}'s voltage and the drop)")
+
+
+def _tell(brief, net, volts, interval, source, basis, assumed):
+    """Put a voltage the DC plan found into the brief beside the board's (nets.<net>.volts_dc), and among its assumptions where it rests on one."""
+    d = brief["nets"].setdefault(net, {})
+    d["volts_dc"] = dict(volts=round(volts, 4), basis=basis, assumed=assumed)
+    rows = [a for a in brief.get("assumptions") or [] if not (a.get("subject") == net and a.get("what") in ("volts", "volts_dc"))] if assumed else None
+    if assumed:
+        brief["assumptions"] = rows + [dict(subject=net, what="volts_dc", value=round(volts, 4), unit="V", interval=[round(x, 4) for x in interval],
+                                            source=source, basis=basis, fact=f"nets.{net}.V_V", fixed_default=False)]
 
 
 def _typical(pl, srcs, P):

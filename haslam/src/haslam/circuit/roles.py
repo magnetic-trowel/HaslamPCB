@@ -2365,8 +2365,7 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
                     # through an unnamed middle net (fuse then diode, a fuse then a bead): follow up to 3 parts
                     path = _series_path(nl, roles, series, net)
                     if path and path[-1][2] == 'connector':
-                        src = {'kind': 'connector', 'ref': path[-1][0], 'note': 'input connector through series parts',
-                               'path': [x[0] for x in path[:-1]], 'path_via': [x[2] for x in path[:-1]]}
+                        src = _through(path)
                     elif path:
                         (ref, _, k), upn = path[0], path[-1][1]
                         src = {'kind': 'derived', 'ref': ref, 'upstream': upn, 'via': k, 'path': [x[0] for x in path],
@@ -2380,20 +2379,39 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
             if src is None:
                 src = {'kind': 'unknown'}
         nr.attrs['source'] = src
-    # two rails joined by a fuse or a bead each name the other upstream: the one with a connector pin (else the
-    # one whose name states its voltage) is where the supply enters
-    def root_key(n):
-        return (any(roles.parts[p.ref].kind in ('connector', 'battery') for p in nl.nets[n].pins), V.net_voltage(nl.nets[n].short) is not None)
+    # two rails joined by a fuse or a bead each name the other upstream: the one with a connector pin, else the one that
+    # another way in reaches (the input's diode: J1 -> D1 -> +12V -> F1 -> +12VA), else the one whose name states its voltage
+    # is where the supply enters
+    def ancestors(n):
+        out = []
+        while n in roles.rails and n not in out:
+            out.append(n)
+            n = (roles.rails[n].attrs.get('source') or {}).get('upstream')
+        return out
+
+    def way_in(n, other):
+        """The source of rail n if not the rail `other` beside it: another rail through a series part, or an input connector behind some; else None."""
+        up = [x for x in series.get(n, ()) if x[1] in known and x[1] != other and n not in ancestors(x[1])]
+        if up:
+            ref, upn, k = min(up, key=lambda x: (((roles.rails.get(x[1]) or roles.nets[x[1]]).attrs.get('volts') or {}).get('value') is None, x[0]))
+            return {'kind': 'derived', 'ref': ref, 'upstream': upn, 'via': k}
+        path = _series_path(nl, roles, {a: [x for x in b if x[1] not in roles.rails] for a, b in series.items()}, n)
+        return _through(path) if path and path[-1][2] == 'connector' else None
+
+    def root_key(n, other):
+        return (any(roles.parts[p.ref].kind in ('connector', 'battery') for p in nl.nets[n].pins), way_in(n, other) is not None,
+                V.net_voltage(nl.nets[n].short) is not None)
     for net, nr in sorted(roles.rails.items()):
         src = nr.attrs.get('source') or {}
         up = src.get('upstream')
         usrc = (roles.rails[up].attrs.get('source') or {}) if up in roles.rails else {}
         if src.get('kind') == 'derived' and usrc.get('kind') == 'derived' and usrc.get('upstream') == net:
-            root = up if root_key(up) > root_key(net) else net if root_key(net) > root_key(up) else min(net, up)
+            a, b = root_key(up, net), root_key(net, up)
+            root = up if a > b else net if b > a else min(net, up)
             con = sorted((p for p in nl.nets[root].pins if roles.parts[p.ref].kind in ('connector', 'battery')),
                          key=lambda p: (roles.parts[p.ref].subtype not in ('power', 'usb'), p.ref))
             roles.rails[root].attrs['source'] = ({'kind': 'connector', 'ref': con[0].ref, 'note': 'source or export, undecided'} if con
-                                                 else {'kind': 'unknown'})
+                                                 else way_in(root, net if root == up else up) or {'kind': 'unknown'})
     # voltage through series parts
     for _ in range(3):
         for net, nr in roles.rails.items():
@@ -2423,6 +2441,12 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
 
 DEVBOARD = rx(r'breakout|\bPico|XIAO|Arduino|DevKit|\bnano\b|_nano|nano_|WeMos|ProMicro|Pro_?Micro|RP2040.?Zero|SUPERMINI|nice_nano|'
               r'\bBlue_?Pill|\bBlack_?Pill|Feather|ItsyBitsy|QT_?Py|Teensy')
+
+
+def _through(path):
+    """The source of a rail that an input connector feeds through series parts (path: _series_path)."""
+    return {'kind': 'connector', 'ref': path[-1][0], 'note': 'input connector through series parts',
+            'path': [x[0] for x in path[:-1]], 'path_via': [x[2] for x in path[:-1]]}
 
 
 def _series_path(nl, roles, series, net, depth=3):
