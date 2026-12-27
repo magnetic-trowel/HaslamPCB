@@ -145,7 +145,7 @@ class Snapshot:
         return dict(terminal_groups=groups, split_nets=sorted(n for n, g in groups.items() if len(g)>1),
                     possible_shorts=list(shorts.values()))
 
-    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False):
+    def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, _widen=None):
         """Positive currents enter copper. No demand is inferred from trace width."""
         from haslam.physics import copper_sheet
         if not math.isfinite(pitch) or pitch <= 0:
@@ -172,8 +172,17 @@ class Snapshot:
         b = self.board
         pads = [(key if counts[key] == 1 else f"{key}#{i}", g, ll)
                 for i, (key, g, ll) in enumerate(self.pads[net])]
+        routes = b.tracks
+        if _widen is not None:
+            # Widening preserves all existing contacts. Caller screens newly
+            # occupied space. Original track boundaries cannot attribute this trial.
+            from dataclasses import replace
+            target, width = _widen
+            if tracks or target.net != net or target.locked or not width > target.width:
+                raise ValueError("invalid widening probe")
+            routes = [replace(t, width=width) if t is target else t for t in routes]
         try:
-            r = copper_sheet.evaluate(net, b.tracks, b.vias, pads, self.fills.get(net, {}),
+            r = copper_sheet.evaluate(net, routes, b.vias, pads, self.fills.get(net, {}),
                                       injection, self.thickness, b.stackup.thickness, dict.fromkeys(self.z, 0.),
                                       pitch=pitch, z=self.z, electrical_only=True,
                                       loss_map="review_triangles" if tracks else "review")

@@ -3,13 +3,14 @@
 """Inspect a saved board, optionally solving explicitly loaded nets."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 from .summary import digest, present
 from . import __version__
 
 
-def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False):
+def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False, widths=()):
     from haslam.materials import VIA_PLATING_MM
     from .dc import Snapshot
     board = path if isinstance(path, Snapshot) else Snapshot(path)
@@ -27,7 +28,7 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                dict(terminals=[a, b], resistance_ohm=r["drop_V"], fills=r["fills"]))
     for net, injection in loads.items():
         try:
-            row = rows[net] = board.solve(net, injection, pitch=pitch, field=field, tracks=tracks)
+            row = rows[net] = board.solve(net, injection, pitch=pitch, field=field, tracks=tracks or bool(widths))
             if refine and "error" not in row:
                 fine = board.solve(net, injection, pitch=pitch/2)
                 if "error" in fine:
@@ -37,6 +38,9 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                              drop_V=fine["drop_V"], loss_W=fine["loss_W"],
                                              delta_V=fine["drop_V"]-row["drop_V"],
                                              delta_W=fine["loss_W"]-row["loss_W"])
+            if widths and "error" not in row:
+                from .probe import widths as probe_widths
+                row["width_probe"] = probe_widths(board, net, injection, row, widths)
         except ValueError as exc:
             rows[net] = {"error": str(exc)}
     return dict(schema="haslam.review.dc/1", board_sha256=board.saved.board_sha256,
@@ -65,6 +69,8 @@ def main(argv=None):
     parser.add_argument("--pitch", type=float, help="requested mesh pitch in mm (default 0.125)")
     parser.add_argument("--field", action="store_true", help="include every triangle's center, density vector and loss")
     parser.add_argument("--tracks", action="store_true", help="attribute loaded-net sheet loss to individual tracks")
+    parser.add_argument("--probe-width-mm", type=float, action="append", default=[],
+                        help="try widening one unlocked track per loaded net in memory (repeatable)")
     parser.add_argument("--two-pad", action="store_true", help="also measure unloaded two-terminal nets in ohms")
     parser.add_argument("--refine", action="store_true", help="repeat loaded nets at half pitch and report sensitivity")
     parser.add_argument("--before", type=Path, help="compare using the same loads and mesh settings")
@@ -80,7 +86,7 @@ def main(argv=None):
     if args.limit < 0:
         parser.error("--limit must be nonnegative")
     if args.report:
-        if args.board or args.before or args.loads or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None:
+        if args.board or args.before or args.loads or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None or args.probe_width_mm:
             parser.error("--report cannot be combined with board inputs or solver options")
         if not (args.summary or args.evidence):
             parser.error("choose --summary or --evidence for --report")
@@ -93,10 +99,12 @@ def main(argv=None):
     loads = json.loads(args.loads.read_text(encoding="utf-8")) if args.loads else {}
     if not isinstance(loads, dict):
         parser.error("expected a JSON object keyed by net")
+    if args.probe_width_mm and (not loads or any(not math.isfinite(w) or w <= 0 for w in args.probe_width_mm)):
+        parser.error("width probes require explicit loads and positive finite widths")
     old_board = Snapshot(args.before) if args.before else None
     board = Snapshot(args.board, previous=old_board.saved if old_board else None)
     report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
-                     tracks=args.tracks)
+                     tracks=args.tracks, widths=args.probe_width_mm)
     if args.before:
         old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine)
         delta = report["change"] = dict(before_sha256=old["board_sha256"], results={})

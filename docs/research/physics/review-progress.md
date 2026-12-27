@@ -125,3 +125,20 @@ Next test a measured width probe on eligible unlocked tracks. Guard against
 unknown custom clearances, controlled impedance, intentional steps and
 stale pours. Keep effectiveness separate from feasibility and expose lost
 coverage. Continue with thermal and return-path checks in the R3 plan.
+
+## R3.2 — Measured track widening
+
+The local 0.1.3 wheel provides repeatable --probe-width-mm experiments.
+All 167 regressions passed. The installed wheel with subprocesses and network
+blocked reproduced all original trial measurements across 16 boards in 43.57 s,
+202296 KiB peak RSS. Of 612 width requests, 352 had no eligible stroke,
+242 reduced loss on both meshes with non-overlapping ranges, 12 overlapped
+and six were flagged for nonphysical increases. Independent native replay
+of the largest predicted reductions and four direction reversals is in
+review1/native-probes. See review-dc.md for details. The final verification
+script separates original and edited copies, retested on linear. Helpers
+r3wsuite, r3wbuild, r3wcheck, preport. Keep native tooling outside the wheel.
+
+Next address thermals and return continuity with explicit boundary conditions
+and coverage. Keep RF/intent screening and offset route alternatives in the
+probe backlog. Do not treat a DC trial as permission to change geometry.

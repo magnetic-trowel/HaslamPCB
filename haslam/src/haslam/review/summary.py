@@ -50,6 +50,20 @@ def present(report, *, limit=5, evidence=None):
                 brief["change"] = change
             if "refinement" in value:
                 brief["refinement"] = value["refinement"]
+            if "width_probe" in value:
+                trials = value["width_probe"].get("trials", [])
+                brief["width_trials"] = len(trials)
+                brief["solved_trials"] = sum("delta_W" in t for t in trials)
+                brief["probe_sensitivity"] = sum(bool(t.get("sign_reversal") or
+                                                      t.get("loss_direction", "").startswith("unresolved"))
+                                                 for t in trials)
+                if trials:
+                    # Show one measured experiment. Preserve the user order
+                    # and the complete trial list in the evidence.
+                    supported = [t for t in trials if t.get("loss_direction") == "lower_on_both_meshes"
+                                 and not t.get("sign_reversal")]
+                    solved = [t for t in trials if "delta_W" in t]
+                    brief["example_width_trial"] = (supported or solved or trials)[0]
             if value.get("vias"):
                 brief["highest_loss_via"] = max(value["vias"], key=lambda v: v[-1])
             if value.get("mesh_peaks"):
@@ -100,6 +114,14 @@ def present(report, *, limit=5, evidence=None):
     }.get(first.get("kind"), "Supply explicit pad currents or request two-pad resistance measurements.")
     if first and priority(first) == 1:
         action = "Resolve the missing measurement or mesh disagreement before ranking this change."
+    elif first.get("example_width_trial"):
+        trial = first["example_width_trial"]
+        if trial.get("loss_direction") == "lower_on_both_meshes" and not trial.get("sign_reversal"):
+            action = "Check the trial's pending constraints, then refill and verify the edit on a copy."
+        elif trial.get("unavailable"):
+            action = "Inspect the skipped reasons before trying another width or route."
+        else:
+            action = "Resolve numerical uncertainty before crediting this width change."
     return dict(schema="haslam.review.summary/1", **header, counts=dict(Counter(r["kind"] for r in rows)),
                 missing=sum("error" in r or "attribution_errors" in r or "error" in r.get("refinement", {})
                             or r.get("change", {}).get("unresolved", False) for r in rows),

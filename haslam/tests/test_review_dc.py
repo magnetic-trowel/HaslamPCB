@@ -203,3 +203,49 @@ def test_pour_does_not_double_track_loss(tmp_path):
     layer = row["attribution"]["F.Cu"]
     assert layer["tracks"][0]["exclusive_loss_W"] == 0
     assert layer["shared_or_pour_W"] == pytest.approx(row["loss_W"])
+
+
+def test_width_probe_matches_editor_change_and_preserves_input(tmp_path, capsys):
+    parts = pad("P1", 0)+pad("P2", 11)
+    p = pcb(tmp_path, parts+track(0, 11, .25))
+    before = p.read_bytes()
+    loads = tmp_path / "loads.json"
+    loads.write_text('{"V":{"P1.1":2,"P2.1":-2}}')
+    assert main([str(p), "--loads", str(loads), "--probe-width-mm", ".25",
+                 "--probe-width-mm", ".5", "--probe-width-mm", "1", "--refine"]) == 0
+    row = json.loads(capsys.readouterr().out)["results"]["V"]
+    skipped, mid, wide = row["width_probe"]["trials"]
+    assert skipped["skipped"] == {"not_wider": 1}
+    assert mid["loss_W"] == pytest.approx(row["loss_W"]/2)
+    assert wide["drop_V"] == pytest.approx(row["drop_V"]/4)
+    assert mid["loss_direction"] == "lower_on_both_meshes"
+    assert "missing board outline" in mid["pending"]
+    after = Snapshot(pcb(tmp_path, parts+track(0, 11, .5), "edited"))
+    assert after.solve("V", row["injection_A"])["loss_W"] == mid["loss_W"]
+    assert p.read_bytes() == before
+
+
+def test_probe_guards_foreign_copper_locks_and_keepouts(tmp_path):
+    from haslam.review.__main__ import inspect
+    parts = pad("A", 0)+pad("B", 11)
+    line = track(0, 11, .25)
+    for objects, reason in [
+        (line+track(2, 9, .25, .55, net="other"), "foreign_copper_or_clearance"),
+        (line.replace("(segment", "(segment (locked yes)"), "locked"),
+        (line+'''(zone (layer "F.Cu") (keepout (tracks not_allowed))
+          (polygon (pts (xy 2 .3)(xy 9 .3)(xy 9 1)(xy 2 1))))''', "keepout"),
+    ]:
+        path = pcb(tmp_path, parts+objects)
+        result = inspect(path, {"V": {"A.1": 1, "B.1": -1}}, widths=[1.])
+        trial, = result["results"]["V"]["width_probe"]["trials"]
+        assert trial["skipped"] == {reason: 1}
+        assert "delta_W" not in trial
+
+
+def test_width_direction_rejects_unphysical_gain_or_overlapping_ranges():
+    from haslam.review.probe import _direction
+    base = dict(loss_W=2., refinement=dict(loss_W=1.5))
+    trial = dict(delta_W=-.1, loss_W=1.9, refined=dict(loss_W=1.4, delta_W=-.1))
+    assert _direction(base, trial) == "unresolved_overlap"
+    trial["refined"].update(loss_W=1.51, delta_W=.01)
+    assert _direction(base, trial) == "unresolved_monotonicity"

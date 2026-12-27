@@ -9,6 +9,7 @@ export PYTHONPATH=haslam/src
 python -m haslam.review board.kicad_pcb --two-pad > connectivity.json
 python -m haslam.review board.kicad_pcb --loads loads.json --field > current.json
 python -m haslam.review board.kicad_pcb --loads loads.json --tracks > loss.json
+python -m haslam.review board.kicad_pcb --loads loads.json --probe-width-mm .5 --probe-width-mm .8 --refine > trials.json
 python -m haslam.review new.kicad_pcb --before old.kicad_pcb --loads loads.json --refine > delta.json
 python -m haslam.review --report delta.json --summary
 python -m haslam.review --report delta.json --summary --limit 0
@@ -62,6 +63,53 @@ exclusive loss while carrying substantial current through shared copper.
 This attribution measures where power is dissipated, not how much could be
 saved by changing a track. Verify the rerouted design with `--before`.
 Attribution applies to the requested mesh, even with `--refine`.
+
+## Width experiments
+
+For each loaded net and requested width the reviewer considers unlocked
+strokes in descending exclusive loss order. It tries the first eligible
+stroke, leaving its centerline fixed. The experiment solves the whole net
+again. Trial deltas are new minus baseline. Different widths can select
+different strokes. The summary shows one example. Full evidence retains
+every trial and counts of skipped candidates. Never sum these isolated gains.
+
+The geometry screen covers saved foreign copper, board and netclass clearances,
+nonplated holes, edge clearance where outlines are available, and track
+keepouts. Custom rules, pad-specific constraints and impedance require
+independent checks. The solver holds all other metal fixed. Use the editor to
+refill zones, verify DRC and compare actual performance before accepting an
+edit. The reviewer never edits the board or infers permission to change an
+impedance-controlled line.
+
+At fixed DC pad injections, adding conducting area without displacing copper
+cannot increase total resistive loss. Positive loss deltas are numerical
+warnings. This test does not apply to individual sink voltages. Refined
+experiments also flag overlapping sampled ranges and sign reversals. These
+are sensitivity checks, not certified bounds. Use `--refine` before choosing.
+
+### Paired width experiment on the 16-board set
+
+Four example target widths (0.3, 0.5, 0.8 and 1.2 mm) gave 260 measured
+experiments on 12 boards. No eligible change was found on the other four.
+242 had lower, non-overlapping loss ranges on the two meshes, 12 had
+overlapping ranges and 6 violated monotonicity. All used synthetic 1 A
+terminal pairs from the DC benchmark. These are geometry comparisons only.
+
+For independent replay use a fresh output directory and the full development
+environment with HASLAM_KICAD_PYTHON and HASLAM_KICAD_CLI set.
+
+```sh
+python tools/research/physics/review_width.py native reference edited-checks --widths .3 .5 .8 1.2
+```
+
+KiCad edited copies for each board's largest predicted reduction and the
+four mesh sign reversals. After native refill and full extraction, all 12
+selected reductions retained their direction. Median absolute relative error
+in predicted savings was 0.00071% and maximum 0.237%. The two integrations
+share a field kernel. No new DRC errors or opens were observed for the 12
+edits. Several original boards already had violations. The four near-zero
+reversals remain inconclusive. This sample does not establish routing yield
+or performance on arbitrary layouts.
 
 Inspect the returned warnings, error entries and coverage even on exit 0.
 Exit 1 signals an unresolved requested load. No pass/fail threshold is implied

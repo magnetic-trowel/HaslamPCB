@@ -39,14 +39,21 @@ Work on copies for edits. Keep board reports local.
    citing watts or volts. Use `--field` for a specific loaded path only when
    needed. Extract small regions locally instead of copying arrays into chat.
    A peak mesh value can reflect a sharp ideal contact. Check sensitivity.
-4. Propose the change with the clearest physical benefit and explain its
+4. To measure a widening experiment before editing, repeat the loaded run with
+   `--probe-width-mm WIDTH --refine`. Repeat the width argument to compare
+   alternatives. Use widths compatible with the board and omit nets whose
+   geometry must stay fixed. Trial strokes may differ by width. Read the
+   pending checks and refined deltas in the evidence. A lower DC loss is
+   not sufficient justification to change an RF line or a deliberate step.
+   Never add the savings from independent trials.
+5. Propose the change with the clearest physical benefit and explain its
    costs. If editing is in scope, make the edit in the original design tool.
    Run `haslam-review edited.kicad_pcb --before board.kicad_pcb --loads loads.json --refine`.
    Differences are new minus old. Inspect changed terminals, new contacts,
    missing results, refill warnings and sign reversals. A lost measurement
    cannot count as an improvement. Keep non-dominated alternatives for the
    user. Use only stated limits.
-5. Stop on unmet input needs, repeated layouts, exhausted budget or no clear
+6. Stop on unmet input needs, repeated layouts, exhausted budget or no clear
    gain. Report remaining uncertainty and the next useful verification.
    This version reviews saved copper and DC only. It cannot refill pours,
    verify switching behavior, certify thermal limits or replace native DRC.
