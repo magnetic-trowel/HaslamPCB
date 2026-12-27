@@ -341,6 +341,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Arrhenius: [physics/lens-th#1-principles](topics/physics/lens-th.md#1-principles); [ideas/physics-first/lens-th#f-irreversible-damage](ideas/physics-first/lens-th.md#f-irreversible-damage)
 - Arrhenius electrolytic: [physics/thermal-physics](topics/physics/thermal-physics.md)
 - articulation point: [physics/lens-ct#2-derivation-map](topics/physics/lens-ct.md#2-derivation-map)
+- artwork on copper: [placement/haslam-place](topics/placement/haslam-place.md)
 - AS_BUSY: [kicad/ipc-api-10-vs-11#behaviour-observed-by-mcp-servers-kicad-1005](topics/kicad/ipc-api-10-vs-11.md#behaviour-observed-by-mcp-servers-kicad-1005)
 - AS_TOKEN_MISMATCH: [kicad/ipc-api-10-vs-11#behaviour-observed-by-mcp-servers-kicad-1005](topics/kicad/ipc-api-10-vs-11.md#behaviour-observed-by-mcp-servers-kicad-1005); [kicad/kipy-and-swig-bindings#kipy-traps-found-by-mcp-servers](topics/kicad/kipy-and-swig-bindings.md#kipy-traps-found-by-mcp-servers)
 - AS_UNIMPLEMENTED: [kicad/ipc-api-10-vs-11#coverage-matrix](topics/kicad/ipc-api-10-vs-11.md#coverage-matrix)
@@ -599,7 +600,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - BoTorch: [solvers/bayesian-tuning#tools-and-evidence](topics/solvers/bayesian-tuning.md#tools-and-evidence)
 - bottleneck length: [routing/autorouter-skepticism](topics/routing/autorouter-skepticism.md)
 - bottom-up routing: [routing/autorouter-skepticism](topics/routing/autorouter-skepticism.md)
-- bound: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule)
+- bound: [architecture/brief-assumptions#how-a-missing-value-is-estimated](topics/architecture/brief-assumptions.md#how-a-missing-value-is-estimated)
 - boundaries: [architecture/intent-driven-objectives#locality-sections-and-boundaries](topics/architecture/intent-driven-objectives.md#locality-sections-and-boundaries)
 - boundary conditions: [physics/design-reasoning-architecture#the-partial-layout-as-boundary-conditions](topics/physics/design-reasoning-architecture.md#the-partial-layout-as-boundary-conditions)
 - boundary Schur complement: [architecture/physics-engine-design#results](topics/architecture/physics-engine-design.md#results)
@@ -1126,10 +1127,12 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - copper doctor: [architecture/system-design#product-surfaces](topics/architecture/system-design.md#product-surfaces)
 - copper graphics: [research/dead-ends-2612#2-last-mile-joins-net-carrying-copper-graphics-lmgfx](research/dead-ends-2612.md#2-last-mile-joins-net-carrying-copper-graphics-lmgfx) (2026-12)
 - copper Johnson noise: [ideas/physics-first/lens-th](ideas/physics-first/lens-th.md)
+- copper logos: [placement/haslam-place](topics/placement/haslam-place.md)
 - copper policy: [architecture/intent-driven-objectives-build#code-changes-in-order](topics/architecture/intent-driven-objectives-build.md#code-changes-in-order)
 - copper Q: [physics/power-copper](topics/physics/power-copper.md)
 - copper Q = h/δ: [physics/lens-th](topics/physics/lens-th.md)
 - copper TCR 3900 ppm: [rules/power/current-sense-kelvin](topics/rules/power/current-sense-kelvin.md)
+- copper text: [placement/haslam-place#where-the-rest-lives](topics/placement/haslam-place.md#where-the-rest-lives)
 - copper text glyphs: [research/placement/haslam-exact-legality](research/placement/haslam-exact-legality.md) (worked, 2026-10)
 - copper tier: [research/routing/power-net-track-width](research/routing/power-net-track-width.md)
 - copper under inductor: [rules/myths-and-contested#contested-rules-requiring-an-explicit-selector](topics/rules/myths-and-contested.md#contested-rules-requiring-an-explicit-selector)
@@ -3338,7 +3341,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - L4 EVM extraction oracle: [ideas/original/learning-and-data](ideas/original/learning-and-data.md)
 - L5 git-history repair pairs: [ideas/original/learning-and-data](ideas/original/learning-and-data.md)
 - L6 fab-query memory: [ideas/original/learning-and-data](ideas/original/learning-and-data.md)
-- L_c: [physics/place-terms#1-one-currency](topics/physics/place-terms.md#1-one-currency)
+- L_c: [physics/place-terms#3-decoupling-b](topics/physics/place-terms.md#3-decoupling-b)
 - L_eff: [physics/copper-shape-synthesis#one-operator-three-physics](topics/physics/copper-shape-synthesis.md#one-operator-three-physics)
 - L_est: [rules/checkers-power#constraint-schema-example](topics/rules/checkers-power.md#constraint-schema-example); [ideas/original/priority-agents-and-negotiation#n7-hot-loop-micro-placer-minimizing-estimated-nanohenries--new](ideas/original/priority-agents-and-negotiation.md#n7-hot-loop-micro-placer-minimizing-estimated-nanohenries--new)
 - L_G bound: [rules/power/gate-drive-bootstrap](topics/rules/power/gate-drive-bootstrap.md)
@@ -4064,6 +4067,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - net_tie_pad_groups: [rules/power/current-sense-kelvin#kelvin-sensing-rules](topics/rules/power/current-sense-kelvin.md#kelvin-sensing-rules)
 - netclass name: [kicad/transform-math-pitfalls#conventions-verified-against-pcbnew-1007](topics/kicad/transform-math-pitfalls.md#conventions-verified-against-pcbnew-1007)
 - netcond: [research/joint/pour-models#code](research/joint/pour-models.md#code) (did not work, 2026-10)
+- netless copper: [placement/haslam-place](topics/placement/haslam-place.md)
 - netlist: [llm/design-understanding-pipeline#pipeline](topics/llm/design-understanding-pipeline.md#pipeline); [code circuit/netlist.py](../haslam/src/haslam/circuit/netlist.py) A read-only netlist view of the board model (Contract 1), the only input comprehension uses
 - netlist parity gate: [synthesis/schematic-generation-landscape](topics/synthesis/schematic-generation-landscape.md)
 - netlist quotient: [physics/foundations-derivations](topics/physics/foundations-derivations.md); [physics/foundations](topics/physics/foundations.md)
@@ -4459,6 +4463,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - part table: [data/parts-library](topics/data/parts-library.md)
 - part variants: [data/parts-library](topics/data/parts-library.md)
 - part.stale_mention: [workflow/design-review-checklist#s-after-a-part-swap](topics/workflow/design-review-checklist.md#s-after-a-part-swap)
+- part_limits: [architecture/brief-assumptions#how-a-missing-value-is-estimated](topics/architecture/brief-assumptions.md#how-a-missing-value-is-estimated); [architecture/power-stage-synthesis#3-pst1-stage-ledger-operating-point-and-device-facts](topics/architecture/power-stage-synthesis.md#3-pst1-stage-ledger-operating-point-and-device-facts); [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code circuit/part_limits.py](../haslam/src/haslam/circuit/part_limits.py) What a converter IC can be connected to, from the parts library's records (haslam.parts): its input range, ...
 - partgen: [workflow/adding-parts#generators](topics/workflow/adding-parts.md#generators)
 - partial: [ideas/original/scorecard#methods-place--route](ideas/original/scorecard.md#methods-place--route); [kicad/mcp-tool-surface-spec#state-model](topics/kicad/mcp-tool-surface-spec.md#state-model); [research/README#status-legend](research/README.md#status-legend)
 - partial board: [research/joint/tree-search#idea-and-how-it-works](research/joint/tree-search.md#idea-and-how-it-works) (worked, 2026-10)
@@ -4998,7 +5003,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - --probe-jitter: [research/placement/haslam-routability-estimators#idea-and-how-it-works](research/placement/haslam-routability-estimators.md#idea-and-how-it-works) (did not work, 2026-12)
 - --probe-parallel: [research/placement/haslam-routability-estimators#idea-and-how-it-works](research/placement/haslam-routability-estimators.md#idea-and-how-it-works) (did not work, 2026-12)
 - probe-select: [research/placement/haslam-routability-estimators#idea-and-how-it-works](research/placement/haslam-routability-estimators.md#idea-and-how-it-works) (did not work, 2026-12); [placement/haslam-place#where-the-rest-lives](topics/placement/haslam-place.md#where-the-rest-lives)
-- problem: [research/joint/window-ends-2611#conclusion-the-windows-line-2026-11-23](research/joint/window-ends-2611.md#conclusion-the-windows-line-2026-11-23) (did not work, 2026-11); [placement/haslam-place#pipeline](topics/placement/haslam-place.md#pipeline); [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10); [code place/problem.py](../haslam/src/haslam/place/problem.py) The placement problem: what moves, what is fixed, and the shapes legality is judged on. prob = ...
+- Problem: [placement/haslam-place#pipeline](topics/placement/haslam-place.md#pipeline); [research/joint/window-ends-2611#conclusion-the-windows-line-2026-11-23](research/joint/window-ends-2611.md#conclusion-the-windows-line-2026-11-23) (did not work, 2026-11); [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10); [code place/problem.py](../haslam/src/haslam/place/problem.py) The placement problem: what moves, what is fixed, and the shapes legality is judged on. prob = ...
 - problem transformations: [research/ideas#problem-transformations](research/ideas.md#problem-transformations) (untested idea)
 - PROC: [licensing/reuse-matrix#components-used-at-head-2026-12-03](topics/licensing/reuse-matrix.md#components-used-at-head-2026-12-03); [code proc.py](../haslam/src/haslam/proc.py) Every external process haslam starts (KiCad, Freerouting, child haslam runs) goes through here
 - ProCAD 4.8% → 0.9%: [ux/explanations-and-alternatives](topics/ux/explanations-and-alternatives.md)
@@ -5275,7 +5280,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - rebase vs refresh: [research/routing/freerouting-rc10-vs-fork-2611](research/routing/freerouting-rc10-vs-fork-2611.md) (did not work, 2026-11)
 - receding image: [physics/lens-vp#3-derivations](topics/physics/lens-vp.md#3-derivations); [physics/lens-ls#10-what-each-conductor-is-doing-across-scales](topics/physics/lens-ls.md#10-what-each-conductor-is-doing-across-scales); [ideas/physics-first/lens-ls](ideas/physics-first/lens-ls.md)
 - receiver: [physics/victim-pickup#2-receiver-classes](topics/physics/victim-pickup.md#2-receiver-classes)
-- receivers: [physics/victim-pickup#1-the-criterion](topics/physics/victim-pickup.md#1-the-criterion); [code excite/receivers.py](../haslam/src/haslam/excite/receivers.py) What a victim pin responds to: the pickup criterion by the pin's physics ...
+- receivers: [physics/victim-pickup#1-the-criterion](topics/physics/victim-pickup.md#1-the-criterion); [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code excite/receivers.py](../haslam/src/haslam/excite/receivers.py) What a victim pin responds to: the pickup criterion by the pin's physics ...
 - Recentive v. Fox: [landscape/patents-watchlist#granted-and-pending-us-patents](topics/landscape/patents-watchlist.md#granted-and-pending-us-patents)
 - --recheck: [architecture/hazards#the-recheck-haslamsrchaslamboard_hazardspy](topics/architecture/hazards.md#the-recheck-haslamsrchaslamboard_hazardspy)
 - recipe: [llm/function-to-recipe-mapping#recipe--recognizer--constraints--checks](topics/llm/function-to-recipe-mapping.md#recipe--recognizer--constraints--checks)
@@ -6999,10 +7004,10 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - via_to_plane: [architecture/constraint-ir#ir-sketch](topics/architecture/constraint-ir.md#ir-sketch)
 - vias: [STATE#switches-power_copper](STATE.md#switches-power_copper); [placement/benchmarks-and-metrics#methods-and-results](topics/placement/benchmarks-and-metrics.md#methods-and-results); [code elastic/grounds/vias.py](../haslam/src/haslam/elastic/grounds/vias.py) Part-attached ground vias (SPEC `vias(=auto|all|plane)`): one mechanism, io.add_ground_slots
 - vibration mode: [physics/hv-and-manufacturing-physics](topics/physics/hv-and-manufacturing-physics.md)
-- victim: [physics/victim-pickup#1-the-criterion](topics/physics/victim-pickup.md#1-the-criterion)
+- victim: [physics/victim-pickup#5-the-placer-reads-the-same-receivers](topics/physics/victim-pickup.md#5-the-placer-reads-the-same-receivers)
 - victim pin class: [physics/victim-pickup](topics/physics/victim-pickup.md)
 - victim_rc: [research/math-audit-2612#confirmed-bugs-in-code](research/math-audit-2612.md#confirmed-bugs-in-code) (2026-12)
-- victims: [STATE#switches-taut](STATE.md#switches-taut)
+- victims: [STATE#switches-taut](STATE.md#switches-taut); [physics/victim-pickup#5-the-placer-reads-the-same-receivers](topics/physics/victim-pickup.md#5-the-placer-reads-the-same-receivers); [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code physics/victims.py](../haslam/src/haslam/physics/victims.py) What a victim pin responds to, for the placer's coupling term (docs/topics/physics/victim-pickup.md). The ...
 - vik-pmw3360: [research/placement/anchor-tight-parts#ab-loop-legal-ab-2026-11-10](research/placement/anchor-tight-parts.md#ab-loop-legal-ab-2026-11-10) (worked, 2026-11)
 - violation type keys: [kicad/drc-report-and-repair-loop](topics/kicad/drc-report-and-repair-loop.md)
 - vision: [ideas/inventory-llm-data-ux#datasheet-and-app-note-extraction](ideas/inventory-llm-data-ux.md#datasheet-and-app-note-extraction)

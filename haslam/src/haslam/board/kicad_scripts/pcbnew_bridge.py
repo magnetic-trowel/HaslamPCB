@@ -1068,17 +1068,23 @@ def text_shapes(path, out):
     KiCad's own shapes for DRC): footprint fields and texts with their footprint's uuid, and
     board texts (owner ''). Board frame, mm."""
     board = _load_plain(path)
-    want = {pcbnew.F_SilkS, pcbnew.B_SilkS, pcbnew.F_Cu, pcbnew.B_Cu}
+    want = {pcbnew.F_SilkS, pcbnew.B_SilkS, *board.GetEnabledLayers().CuStack()}
     max_error = board.GetDesignSettings().m_MaxError
+
+    def outlines(t):
+        # a knockout text on copper is the copper round its glyphs
+        if pcbnew.IsCopperLayer(t.GetLayer()) and t.IsKnockout():
+            return _item_poly(t, t.GetLayer(), max_error, inside=True)
+        ps = pcbnew.SHAPE_POLY_SET()
+        t.TransformTextToPolySet(ps, 0, max_error, pcbnew.ERROR_INSIDE)
+        ps.Simplify()
+        return _polyset(ps)
 
     def rec(t, owner):
         if not t.IsVisible() or t.GetLayer() not in want:
             return None
-        ps = pcbnew.SHAPE_POLY_SET()
-        t.TransformTextToPolySet(ps, 0, max_error, pcbnew.ERROR_INSIDE)
-        ps.Simplify()
         return dict(owner=owner, uuid=t.m_Uuid.AsString(), layer=board.GetStandardLayerName(t.GetLayer()),
-                    text=t.GetShownText(True), polys=_polyset(ps))
+                    text=t.GetShownText(True), polys=outlines(t))
     texts = []
     quarter = pcbnew.EDA_ANGLE(90.0, pcbnew.DEGREES_T)
     for fp in board.GetFootprints():
@@ -1093,10 +1099,7 @@ def text_shapes(path, out):
             for d in (90, 180, 270):
                 fp.Rotate(fp.GetPosition(), quarter)
                 for t, r in recs:
-                    ps = pcbnew.SHAPE_POLY_SET()
-                    t.TransformTextToPolySet(ps, 0, max_error, pcbnew.ERROR_INSIDE)
-                    ps.Simplify()
-                    r.setdefault("turns", {})[str(d)] = _polyset(ps)
+                    r.setdefault("turns", {})[str(d)] = outlines(t)
             fp.Rotate(fp.GetPosition(), quarter)
             texts += [r for _, r in recs]
     for d in board.GetDrawings():
