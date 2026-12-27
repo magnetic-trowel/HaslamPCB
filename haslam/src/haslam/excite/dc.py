@@ -638,6 +638,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # a 4-switch buck-boost with external FETs: its DC flow enters and leaves at its high-side FETs' drains
             c["ext"] = {k: ref_of.get(sw.get(k)) for k in ("in_high", "in_low", "out_high", "out_low", "shunt")}
         c["parts"].discard(None)
+        if not c["ctrl"] and not (c["high"] and (c["low"] or c["rect"])) and not c.get("ext") and c["cls"] != "boost":
+            # a lone transistor on an inductor (half of a class-D output): no part its freewheel current returns by
+            pl.notes.append(f"{c['id']}: neither a controller nor both switches of its leg found; not planned as a converter")
+            continue
         high, low = _fet_leg(c)
         if high or low:
             limit = "; near dropout its input current is held to the output's" if high and _top(c) == "buck" else ""
