@@ -99,9 +99,12 @@ def test_the_run_budget_keeps_the_stage_menus_folder(monkeypatch):
     # S.use writes directly to os.environ. Register restoration even when the
     # variable started absent, so the next route still runs power copper.
     monkeypatch.setenv(S.ENV, "{}")
-    sets = ["stage_modules=auto", "final_power_copper=0", "final_link_repair=0"]
+    sets = ["stage_modules=auto", "final_power_copper=0", "final_link_repair=0", "second_router="]
     S.use(sets)
     S.use(["stage_modules=/menu/modules/board"])
     a = types.SimpleNamespace(time=900, set=sets, input="in.kicad_pcb")
     assert cli._run_budget(a) == 900.0
+    a.set = [*sets[:-1], "second_router=trouting"]     # the second router gets the first route's share of --time again, on top
+    from haslam.joint.loop import DEFAULTS
+    assert cli._run_budget(a) == 900.0 * (1 + DEFAULTS["route_share"])
     assert S.merge("stages", {}, {})["stage_modules"] == "/menu/modules/board"
