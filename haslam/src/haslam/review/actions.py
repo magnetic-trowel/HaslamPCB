@@ -20,6 +20,7 @@ def compact(report, limit=5):
         row = {k:v for k,v in item.items() if k in {
             "id","kind","net","request","error","unavailable","warnings","drop_V","loss_W","rise_K",
             "mutual_nH","drive_area_mm2","drive_resistance_ohm","uncovered_mm","change","conditional",
+            "sense_V","positive","negative",
             "nets","layer","xy_mm","sign_reversal","transitions","attribution_errors",
             "reference","projected_mm","shared_ohm","shared_V","magnetic_V","experiment","delta_W",
             "delta_V","delta_K","loss_direction","worst_sink","highest_exclusive_loss_track",
@@ -40,7 +41,7 @@ def compact(report, limit=5):
         if "refinement" in item:
             row.setdefault("mesh", {}).update({k:v for k,v in item["refinement"].items()
                            if k in ("error","delta_W","delta_V","delta_K","same_node_counts","sign_reversal",
-                                    "same_mesh","denser","unrefined_legs")})
+                                    "same_mesh","denser","unrefined_legs","sense_V")})
         rows.append(row)
         if item["kind"]!="loaded":
             continue
@@ -140,6 +141,10 @@ def next_step(report):
                 failures.append(dict(section=section, key=key, mesh="fine", error=row["refinement"]["error"]))
     if failures:
         out.update(blocked_measurements=failures[:3], blocked_count=len(failures))
+    if probes := report.get("checks",{}).get("sense"):
+        out["sense"] = dict(list(probes.items())[:3])
+        if len(probes)>3:
+            out["sense_count"] = len(probes)
     inspection = report.get("inspect", {})
     placement = report.get("placement", {})
     pad_edges = (placement.get("baseline",{}).get("fixed_pad_edges")

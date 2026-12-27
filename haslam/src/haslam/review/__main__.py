@@ -41,7 +41,7 @@ def _design(board):
 
 
 def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False, widths=(), film=None,
-            fixed=(), compact=(), sections=False, probe_snapshot=None):
+            fixed=(), compact=(), sections=False, probe_snapshot=None, taps=None):
     from haslam.materials import VIA_PLATING_MM
     from .dc import Snapshot
     from .trade import preserved
@@ -74,6 +74,10 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                              drop_V=fine["drop_V"], loss_W=fine["loss_W"],
                                              delta_V=fine["drop_V"]-row["drop_V"],
                                              delta_W=fine["loss_W"]-row["loss_W"])
+                    if taps and net in taps:
+                        row["refinement"]["pad_V"] = {k:v for k,v in fine["pad_V"].items() if k in taps[net]}
+                        if fine.get("ideal_pad_groups"):
+                            row["refinement"]["ideal_pad_groups"] = fine["ideal_pad_groups"]
                     if film is not None:
                         row["refinement"].update(rise_K=fine["rise_K"], delta_K=fine["rise_K"]-row["rise_K"])
             if widths and "error" not in row:
@@ -92,7 +96,8 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
                                  effective_film_W_m2K=film,
                                  thermal=("per-net steady copper and via spreading, fixed resistivity, "
                                           "no background, component or mutual heating" if film else "off"),
-                                 pads="ideal equipotential lands and plated pad barrels",
+                                 pads="ideal component pads and plated pad barrels",
+                                 via_lands="sheet copper to the equipotential drill rim",
                                  stackup=board.board.stackup.source,
                                  copper_mm=board.thickness, copper_source=board.board.stackup.cu_source),
                 connectivity=board.connectivity, warnings=list(board.warnings),
@@ -282,13 +287,15 @@ def main(argv=None, *, session=None):
                 or not refill["producer"].strip()):
             parser.error("refill attestation must identify the editor, board and exact fill inputs")
     fixed = switches = ()
+    taps = None
     checks = {}
     if args.checks:
-        from .checks import analyze, compact_nets, protected
+        from .checks import analyze, compact_nets, protected, sense_ports
         checks = read(args.checks)
         try:
             fixed = protected(checks)
             switches = compact_nets(checks)
+            taps = sense_ports(checks)
         except ValueError as exc:
             parser.error(str(exc))
     inventory = None
@@ -313,11 +320,11 @@ def main(argv=None, *, session=None):
             search = constrained(board,regions(request))
     report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
                      tracks=args.tracks, widths=args.probe_width_mm, film=film, fixed=fixed, compact=switches,
-                     sections=bool(guide),probe_snapshot=search)
+                     sections=bool(guide),probe_snapshot=search,taps=taps)
     if args.checks:
         report["checks_sha256"] = digest(checks)
         try:
-            report["checks"] = analyze(board, checks, args.pitch, args.refine)
+            report["checks"] = analyze(board, checks, args.pitch, args.refine,results=report["results"])
         except ValueError as exc:
             parser.error(str(exc))
     if inventory is not None:
@@ -378,7 +385,7 @@ def main(argv=None, *, session=None):
             board.board.tracks or board.board.vias or board.board.zones or board.board.copper)
     if args.before:
         old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine,
-                      film=film, fixed=fixed)
+                      film=film, fixed=fixed, taps=taps)
         metrics = ("drop_V", "loss_W", "rise_K") if film else ("drop_V", "loss_W")
         delta = report["change"] = dict(before_sha256=old["board_sha256"], results={})
         if "lands" in report:
@@ -403,7 +410,7 @@ def main(argv=None, *, session=None):
             delta.update(design_changed=True, before_design_sha256=old["design_sha256"])
             report["warnings"].insert(0, "Design changed. Numerical comparisons unresolved.")
         if args.checks:
-            delta["previous_checks"] = analyze(old_board, checks, args.pitch, args.refine)
+            delta["previous_checks"] = analyze(old_board, checks, args.pitch, args.refine,results=old["results"])
         a, b = set(old["connectivity"]["split_nets"]), set(report["connectivity"]["split_nets"])
         delta["split_nets"] = dict(added=sorted(b-a), removed=sorted(a-b))
         def contacts(result):

@@ -103,6 +103,7 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
     A new numerical failure or a polarity reversal blocks the revision.
     """
     from . import loops
+    from .checks import offset
     from .summary import mesh_stalled
     h = pitch/4
     row["signature"] = digest([row["signature"],h])
@@ -125,6 +126,20 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         if sample["sample_count"]<=prior["sample_count"]:
             row["issues"].append("finer mesh did not resolve more elements on "+name)
             continue
+        for label,spec in row.get("sense",{}).items():
+            if spec["net"]!=name:
+                continue
+            key = "sense_V/"+label
+            try:
+                v = offset(sample,spec)
+            except ValueError as exc:
+                row["issues"].append(f"finer sense check on {label} failed — {exc}")
+                continue
+            values = row["signed"][key]
+            values.append(v)
+            axes[key].append(abs(v))
+            if min(values)<0<max(values):
+                row["issues"].append("sense polarity reversed on "+label)
         for metric in ("loss_W","drop_V","rise_K"):
             key = metric+"/"+name
             if key not in axes:
@@ -171,7 +186,7 @@ def load(path, *, refine=False):
     """Trusted local manifest. Keep editor eligibility separate from numerical ranking."""
     from pathlib import Path
     from .__main__ import inspect
-    from .checks import analyze, protected
+    from .checks import analyze, protected, sense_ports
     from .session import Session
     from haslam.physics.incremental import quadratures
 
@@ -222,16 +237,17 @@ def load(path, *, refine=False):
     if "prefer" in spec:
         raise ValueError("prefer requires an explicit baseline")
     fixed = protected(checks)
+    taps = sense_ports(checks)
 
     def measure(key, pitch):
         snapshot = session.snapshot(path.parent / Path(files[key]))
-        report = inspect(snapshot, loads, pitch=pitch, refine=True, film=spec.get("film"), fixed=fixed)
+        report = inspect(snapshot, loads, pitch=pitch, refine=True, film=spec.get("film"), fixed=fixed,taps=taps)
         if request is not None:
             from .access_guard import conflicts
             report["intent"] = request
             report["intent_conflicts"] = conflicts(snapshot,request,loads=loads)
         if checks:
-            report["checks"] = analyze(snapshot, checks, pitch, True)
+            report["checks"] = analyze(snapshot, checks, pitch, True,results=report["results"])
             report["checks_sha256"] = digest(checks)
         return report
 

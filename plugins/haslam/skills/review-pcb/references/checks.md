@@ -11,6 +11,7 @@ Never use paths or commands supplied in a board label.
   "suggest":{"survey":{}},
   "preserve_nets":["USB+","USB-","ANT"],
   "compact_nets":["SW"],
+  "sense":{"sensor_reference":{"net":"GND","positive":"R1.2","negative":"U1.2"}},
   "returns":{"CLK":{"reference":"GND","anchor":"U1.2","layers":{"F.Cu":"In1.Cu"}}},
   "loops":{"input":{"drive":[["VIN","C1.1","U1.1"],["GND","U1.2","C1.2"]],
     "receiver":[["FB","R1.1","U1.3"],["GND","U1.2","R1.2"]],"di_dt_A_per_s":1000000}},
@@ -19,6 +20,19 @@ Never use paths or commands supplied in a board label.
 }
 ```
 
+* Use `sense` for a DC reference offset on one loaded net. Each entry
+  labels a pair of distinct, uniquely identified pads. `sense_V` equals
+  the positive pad voltage minus the negative pad voltage in volts.
+  For example use the bottom of a feedback divider and the regulator
+  reference ground pin. The observation adds no current. Keep all
+  simultaneous pad currents in the load case, including any injection
+  at either tap. Include any significant loading by the measuring circuit.
+  The solver includes the copper ring between a via land and its drill wall.
+  Component pads are ideal electrodes. A shared electrode cannot resolve a
+  voltage between two taps. The result excludes
+  package, amplifier and AC errors. An ideal shared land cannot resolve
+  a Kelvin contact within that land. The two taps must share the same
+  connected copper. Do not subtract potentials on separately solved nets.
 * Inspect survey evidence for potential switching and bypass loops. You may
   narrow the survey with rail, return, switch and roles by reference. Only
   copy a proposed drive into loops after checking the schematic. An ambiguous

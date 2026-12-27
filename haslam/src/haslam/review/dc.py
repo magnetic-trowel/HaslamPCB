@@ -14,6 +14,32 @@ from haslam.route.arcs import track_coords
 from .fills import read_saved_copper
 
 
+def _via_sheets(net, board, fills, layers):
+    """Model via lands as sheet copper up to an equipotential barrel wall.
+
+    Add whole discs to the sheet union. The field kernel subtracts the
+    drill-width electrodes and keeps each barrel's original cross-section.
+    This transformation only affects the solve, never the board or a DRC
+    obstacle. It prevents one via ring shorting multiple ideal pad nodes.
+    """
+    from dataclasses import replace
+    barrels = []
+    copper = {layer:list(shapes) for layer,shapes in fills.items()}
+    for via in board.vias:
+        if via.net!=net:
+            continue
+        if not 0 < via.drill < via.size or not math.isfinite(via.size):
+            raise ValueError("invalid via drill or land diameter")
+        span = tuple(layers) if via.type in ("through",None,"") else tuple(via.layers)
+        if not span or not set(span)<=set(layers):
+            raise ValueError("unsupported via span")
+        disc = sh.Point(via.x,via.y).buffer(via.size/2)
+        for layer in span:
+            copper.setdefault(layer,[]).append(disc)
+        barrels.append(replace(via,size=via.drill))
+    return barrels,copper
+
+
 def _finite_joins(shapes, pairs):
     """Require a conducting cross section at the sheet clip precision.
 
@@ -270,12 +296,17 @@ class Snapshot:
         # distribution so a new operating amplitude reuses the same fields.
         distribution = {pad: current/amps for pad, current in injection.items()}
         try:
-            r = copper_sheet.evaluate(net, routes, b.vias, pads, self.fills.get(net, {}),
+            barrels,sheets = _via_sheets(net,b,self.fills.get(net,{}),self.thickness)
+            r = copper_sheet.evaluate(net, routes, barrels, pads, sheets,
                                       distribution, self.thickness, b.stackup.thickness, films,
                                       pitch=pitch, z=self.z, electrical_only=film is None,
                                       loss_map="closed" if _closed else ("review_triangles" if tracks else "review"))
-        except (copper_sheet.Unsupported, copper_sheet.OpenCircuit) as exc:
+        except (copper_sheet.Unsupported, copper_sheet.OpenCircuit, ValueError) as exc:
             return dict(error=str(exc))
+        for group in r["ideal_pad_groups"]:
+            drive = [injection.get(p,0.) for p in group]
+            if min(drive)<0<max(drive):
+                return dict(error="opposing currents share one ideal electrode", terminals=list(group))
         if _closed:
             # Internal normalized unit-current moments including pad and barrel links.
             r.update(_mesh((l,xy) for l,xy,_ in r["loss_map"]))
@@ -286,6 +317,8 @@ class Snapshot:
                    vias=[(x, y, l, a*amps, w*amps**2) for x, y, l, a, w in r["via_dc"]],
                    nodes=r["nodes"], fills=sorted(status), copper_source=b.stackup.cu_source,
                    pitch_mm=pitch, **_mesh((l,xy) for l,xy,_,_ in r["density"]))
+        if r["ideal_pad_groups"]:
+            out["ideal_pad_groups"] = [list(group) for group in r["ideal_pad_groups"]]
         out["sheet_loss_W"] = {}
         if film is not None:
             out["rise_K"] = r["rise"]*amps**2
@@ -303,10 +336,9 @@ class Snapshot:
                     contacts = []
                     if sections:
                         contacts = [g for _,g,layers in pads if l in layers]
-                        contacts.extend(sh.Point(v.x,v.y).buffer(v.size/2) for v in b.vias
-                                        if v.net==net and l in v.layers)
+                        contacts.extend(sh.Point(v.x,v.y).buffer(v.drill/2) for v in barrels if l in v.layers)
                     out["attribution"][l] = attribute(self._strokes.get((net, l), []),
-                                                       self.fills.get(net, {}).get(l, []), xy, watts*amps**2,
+                                                       sheets.get(l, []), xy, watts*amps**2,
                                                        density=j*amps if sections else None,
                                                        thickness=self.thickness[l],contacts=contacts)
                 except (ValueError, sh.errors.GEOSException) as exc:

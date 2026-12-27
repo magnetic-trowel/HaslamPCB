@@ -34,6 +34,9 @@ Use [checks.json](references/checks.md) to declare `compact_nets` for fast
 switching nodes and `preserve_nets` for RF, impedance, Kelvin, deliberate
 necks or other fixed copper. Include known loops and reference paths.
 For example, `{"compact_nets":["SW"],"preserve_nets":["FB","USB_P","USB_N"]}`.
+For a sensor, feedback divider or Kelvin connection, name the two
+same-net reference pads in `sense`. Less total loss can move their
+voltages farther apart. Check the signed offset under the actual loads.
 Replace all examples with supported facts. If currents are unknown, use
 `--two-pad --summary` for connectivity and resistance. Never guess watts.
 
@@ -45,11 +48,13 @@ haslam-review --report run.json --next
 ```
 
 Handle exit 1 as incomplete evidence. Inspect its JSON. Resolve contact,
-split, fill or measurement issues first. A thin path can waste little
-power yet dominate drop. Check actual branch current, resistance,
-shared copper and the return. Verify assumed stackup and copper thickness.
-Check `contact_limits`. A point alone cannot connect a rail. Even with
-a bridging track, modeled pads and via lands can act as ideal shortcuts.
+split, fill or measurement issues before using a proposed edit or staging
+a copy. Check actual branch current, resistance, shared copper and the
+return. At 10 mA, saving 20 mΩ saves just 2 µW but shifts a reference by
+200 µV if all that current crosses the segment. Verify assumed stackup
+and copper thickness. Check `contact_limits`. A point alone cannot connect
+a rail. The solver models spreading through via lands to a conducting
+drill rim. Component pads remain ideal contacts.
 The highest-loss stroke may stay at its existing width (`direct_resize_mm`
 is null). A `refill` warning on it means the trial needs space from a
 pour. Recheck the affected net's loss, drop and continuity.
@@ -73,6 +78,9 @@ its costs and a contrasting option when available. Use `--summary --limit 0`
 on that report for every measured layout or `--actions` for the rationale.
 Inspect `check_facing` for switching copper over a new or more exposed
 victim. Equal overlap totals can hide a shift from a shield to a sensor.
+On switchers, compare the lower-DC-loss option with the compact option.
+Wider switching copper can raise switching loss. Verify the relevant
+waveforms and parasitics before making an efficiency claim.
 Keep `withheld` choices available, with savings marked unresolved.
 For effects outside the screen, include `check_next` in deeper checks.
 Check all required operating states before choosing. A return can cover

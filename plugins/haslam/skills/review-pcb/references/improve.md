@@ -45,6 +45,13 @@ A missing sample means unknown. Never assume the whole net current flows
 through each branch. For a centered widening experiment read the measured
 whole-net change with existing fills held fixed. Never add isolated savings.
 Check via sharing, pad entry, protected planes and return continuity.
+If a sense point shares a return, specify the two reference pads using
+the [sense check](checks.md). The comparison ranks the magnitude of
+`sense_V/NAME` and records the signed samples. You can prefer that axis.
+The decision card shows the signed change in microvolts between layouts.
+A sign change between meshes leaves the comparison unresolved. An offset
+that changes sign between layouts calls for reviewing polarity, even if
+the magnitudes look similar.
 
 ## Project an idea
 
@@ -183,6 +190,8 @@ estimate can hide new exposure of a feedback net. Each
 the named pair across adjacent faces. In those two keys, `~1` encodes a
 slash and `~0` a tilde. Zero projected overlap does not rule out fringing
 or magnetic coupling. Check victim impedance, reference and return paths.
+Tiny face differences can come from curve tessellation and rounding.
+Inspect the changed region at native precision before acting on a close call.
 Rerun older comparisons to get per-victim results.
 
 The table includes the original,

@@ -70,13 +70,19 @@ def _facing_axes(records):
     """
     pairs = sorted({(n,v) for r in records.values() for n,faces in r.get("facing",{}).items()
                     for v in faces})
-    if not pairs:
+    derived = ("facing_mm2/","facing_pF/")
+    if not pairs and not any(any(k.startswith(derived) for k in (*r["samples"],*r["missing"]))
+                             for r in records.values()):
         return records
     def escape(name):
         return name.replace("~","~0").replace("/","~1")
     result = {}
     for name,row in records.items():
-        samples, missing = dict(row["samples"]), set(row["missing"])
+        # A second comparison may have fewer victims, new missing
+        # dielectric data, or different combinations of measured faces.
+        # Do not carry derived zeros or stale measurements across groups.
+        samples = {k:v for k,v in row["samples"].items() if not k.startswith(derived)}
+        missing = {k for k in row["missing"] if not k.startswith(derived)}
         for net,victim in pairs:
             suffix = "/"+escape(net)+"/"+escape(victim)
             measured = row.get("facing",{}).get(net)
@@ -172,6 +178,18 @@ def record(report):
     if not issues:
         axes["probe_W"] = [math.fsum(axes["loss_W/"+n][j] for n in nets) for j in (0,1)]
         axes["max_drop_V"] = [max(axes["drop_V/"+n][j] for n in nets) for j in (0,1)]
+    taps = {}
+    for name,row in report.get("checks",{}).get("sense",{}).items():
+        if "error" in row:
+            continue
+        sample = _pair(row,"sense_V")
+        if sample is None:
+            issues.append("unresolved sense measurement or polarity on "+name)
+            continue
+        key = "sense_V/"+name
+        axes[key] = sample
+        signed[key] = [row["sense_V"],row["refinement"]["sense_V"]]
+        taps[name] = {k:row[k] for k in ("net","positive","negative")}
     links = {}
     for k,row in report.get("checks",{}).get("loops",{}).items():
         fine = row.get("refinement",{})
@@ -221,6 +239,8 @@ def record(report):
                   lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
     if links:
         result["unverified_links"] = links
+    if taps:
+        result["sense"] = taps
     if limits:=contact_limits(report):
         result["contact_limits"] = limits
     if report["exposure"]:
@@ -239,15 +259,16 @@ def record(report):
 def measure(snapshot, loads, checks, pitch, film=None, *, request=None):
     from .__main__ import inspect
     from .assist import intent, lands
-    from .checks import analyze
+    from .checks import analyze, sense_ports
     policy = intent(snapshot,loads,checks)
-    report = inspect(snapshot,loads,pitch=pitch,refine=True,film=film,fixed=policy["preserve_nets"])
+    report = inspect(snapshot,loads,pitch=pitch,refine=True,film=film,fixed=policy["preserve_nets"],
+                     taps=sense_ports(checks))
     if request is not None:
         from .access_guard import conflicts
         report["intent"] = request
         report["intent_conflicts"] = conflicts(snapshot,request,loads=loads)
     if checks:
-        report["checks"] = analyze(snapshot, checks, pitch, True)
+        report["checks"] = analyze(snapshot, checks, pitch, True,results=report["results"])
     report["checks_sha256"] = digest(checks)
     report["exposure"] = exposure(snapshot,policy["compact_nets"])
     report["lands"] = lands(snapshot)
@@ -581,6 +602,15 @@ def decision(result, limit=0):
                 row["higher_count"] = len(higher)
         show(row,"overlap",[m for m in common if changes[m]=="overlap"])
         show(row,"sign_changes",_changed_signs(base,record))
+        if record.get("sense"):
+            offsets = []
+            for tap, pair in record["sense"].items():
+                m = "sense_V/"+tap
+                offsets.append(dict(name=tap,**pair,
+                                    before_uV=fine(base["signed"][m][-1]*1e6),
+                                    after_uV=fine(record["signed"][m][-1]*1e6),
+                                    magnitude=changes[m]))
+            show(row,"sense",offsets)
         show(row,"check_returns",sorted(record.get("return_concerns",{})))
         show(row,"check_facing",sorted(_faces(base,record),key=lambda f:f["change"]!="new"))
         show(row,"conditional_nets",record.get("conditional_nets",[]))
@@ -605,6 +635,8 @@ def decision(result, limit=0):
                                reason="Sample ranges overlap. A gain on the preferred axis is unresolved.")
     out["scope"] = ("Fine DC probes. Changes vs input use all grids or saved geometry. "
                     "Plate and land screens cannot establish EMI or assembly yield.")
+    if base.get("facing"):
+        out["scope"] += " Raw overlap changes include curve approximation and rounding."
     out["step"] = ("Keep the input and check the remaining trade-offs." if key==parent else
                    "Check other rails, returns, switching, heat, native refill, rules and assembly before accepting.")
     return out

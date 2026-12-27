@@ -482,6 +482,15 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                     **({"vectors":vectors} if loss_map == "vectors" else {}),
                     **({"density": vectors, "via_dc": tuple(currents)} if loss_map in _REVIEW_MAPS else {}),
                     **({"barrel_loss": tuple(barrel_loss), "loss_map": samples, "pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if loss_map else {}))
+        if loss_map in _REVIEW_MAPS or loss_map == "closed":
+            # Report actual contracted terminals, including transitive
+            # contacts across layers. Voltage equality cannot distinguish
+            # an ideal short from genuine equipotential observations.
+            groups = {}
+            for k, _, _ in ps:
+                if active[nodes[k]]:
+                    groups.setdefault(nodes[k], []).append(k)
+            review["ideal_pad_groups"] = tuple(tuple(g) for g in groups.values() if len(g)>1)
         if electrical_only:
             return review
     if not math.isclose(float(heat.sum()), float((I @ V).real), rel_tol=1e-5) or (not loss_map and density <= 0):

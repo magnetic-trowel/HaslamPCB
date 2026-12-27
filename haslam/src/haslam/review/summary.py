@@ -166,7 +166,7 @@ def present(report, *, limit=5, evidence=None):
     for kind, checks in report.get("checks", {}).items():
         prior = delta.get("previous_checks", {}).get(kind, {})
         for key, row in checks.items():
-            axes = ("uncovered_mm", "projected_mm", "drive_area_mm2", "drive_resistance_ohm",
+            axes = ("uncovered_mm", "projected_mm", "drive_area_mm2", "drive_resistance_ohm", "sense_V",
                     "mutual_nH", "shared_ohm", "magnetic_V", "shared_V", "delta_W", "delta_V", "delta_K")
             brief = {k: row[k] for k in (*axes, "error", "reference", "unavailable", "loss_direction",
                                          "sign_reversal", "unverified_links") if k in row}
@@ -184,6 +184,10 @@ def present(report, *, limit=5, evidence=None):
                                                           "same_mesh", "denser", "unrefined_legs") if k in fine}
             if kind == "loops" and "model" in row:
                 brief["model"] = row["model"]
+            if kind == "sense":
+                brief.update({k:row[k] for k in ("net","positive","negative")})
+                if "refinement" in row:
+                    brief["refinement"]["sense_V"] = row["refinement"]["sense_V"]
             old = prior.get(key)
             if old is not None and kind != "edits" and delta.get("design_changed"):
                 brief["change"] = dict(unresolved=True, design_changed=True)
@@ -194,7 +198,7 @@ def present(report, *, limit=5, evidence=None):
                     brief["change"] = dict(unresolved=True, reason="verify links between components")
                 elif "error" in old or "error" in row or any((k in old) != (k in row) for k in axes):
                     brief["change"]["unresolved"] = True
-                elif kind == "loops" and ("refinement" in old or "refinement" in row):
+                elif kind in ("loops","sense") and ("refinement" in old or "refinement" in row):
                     compare_refinements(brief["change"], old, row)
                 elif kind == "returns":
                     from .returns import concerns
@@ -260,6 +264,7 @@ def present(report, *, limit=5, evidence=None):
         "preserve_nets": "Preserve the identified geometry while evaluating other paths.",
         "returns": "Inspect reference gaps and transitions against the intended return and refilled copper.",
         "loops": "Compare loop geometry and signed coupling at both pitches under identical excitation.",
+        "sense": "Check the voltage between the named taps at both pitches under the same loads.",
         "edits": "Check trial constraints and verify the realized geometry on a copy.",
         "contact": "Inspect the contact and check for an intentional net tie or jumper.",
         "split": "Check the listed terminal groups against the intended connection and refilled copper.",

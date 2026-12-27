@@ -284,6 +284,13 @@ def test_swapping_victims_cannot_be_hidden_by_equal_area(tmp_path):
     unknown=rank(records,"old")
     assert key in unknown["missing"] and key not in unknown["axes"]
     assert "old" in unknown["frontier"]
+    # Changing the opposing dielectric evidence after an earlier comparison
+    # must not leave its old numeric axis in the group or on the card.
+    replay=rank(result["records"],"old")
+    assert key not in replay["axes"] and key not in replay["records"]["new"]["samples"]
+    assert key in replay["missing"]
+    reduced=rank({"old":replay["records"]["old"]},"old")
+    assert key not in reduced["axes"] and key not in reduced["missing"]
 
 
 def test_offer_a_measured_trade_without_changing_frontier(tmp_path):

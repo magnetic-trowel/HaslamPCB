@@ -79,11 +79,74 @@ def probe_restrictions(snapshot, fixed=(), compact=()):
     return reasons
 
 
-def analyze(snapshot, requests, pitch, refine):
+def sense_ports(requests):
+    """Only retain the requested fine-grid terminal voltages."""
+    if "sense" not in requests:
+        return {}
+    specs = requests["sense"]
+    if not isinstance(specs, dict) or not specs:
+        raise ValueError("sense requires named measurements")
+    ports = {}
+    for key, spec in specs.items():
+        if (not isinstance(spec, dict) or set(spec)!={"net","positive","negative"}
+                or not all(isinstance(s,str) and s.strip() for s in (key,*spec.values()))
+                or spec["positive"]==spec["negative"]):
+            raise ValueError("each named sense measurement needs a net and distinct positive and negative pads")
+        ports.setdefault(spec["net"],set()).update((spec["positive"],spec["negative"]))
+    return ports
+
+
+def offset(row, spec):
+    """Measure a common reference on one connected net, preserving existing currents."""
+    if "error" in row:
+        raise ValueError(f"unavailable loaded net {spec['net']} — {row['error']}")
+    if any({spec["positive"],spec["negative"]}.issubset(group) for group in row.get("ideal_pad_groups",())):
+        raise ValueError("sense pads share one ideal electrode on "+spec["net"])
+    drops = row.get("pad_V",{})
+    for tap in (spec["positive"],spec["negative"]):
+        if tap not in drops:
+            raise ValueError(f"unknown, ambiguous or disconnected sense pad {tap} on {spec['net']}")
+    voltage = drops[spec["positive"]] - drops[spec["negative"]]
+    if not math.isfinite(voltage):
+        raise ValueError("non-finite sense voltage")
+    return voltage
+
+
+def _sense(snapshot, specs, results, refine):
+    from collections import Counter
+    counts = Counter((net,key) for net,pads in snapshot.pads.items() for key,_,_ in pads)
+    rows = {}
+    for name, spec in specs.items():
+        net = spec["net"]
+        row = rows[name] = dict(spec)
+        try:
+            if not results or net not in results:
+                raise ValueError("provide the simultaneous currents on "+net)
+            taps = {spec["positive"],spec["negative"]}
+            if any(counts[net,t]!=1 for t in taps):
+                raise ValueError("unknown or ambiguous sense pad on "+net)
+            if not any(taps.issubset(g) for g in snapshot.connectivity["terminal_groups"][net]):
+                raise ValueError("sense pads lack a finite path on "+net)
+            result = results[net]
+            voltage = offset(result,spec)
+            row.update(sense_V=voltage,pitch_mm=result["pitch_mm"])
+            if refine:
+                fine = result.get("refinement",{})
+                v = offset(fine,spec)
+                row["refinement"] = dict(sense_V=v,pitch_mm=fine["pitch_mm"],same_mesh=fine["same_mesh"],
+                                         denser=fine["denser"],sign_reversal=min(v,voltage)<0<max(v,voltage))
+        except ValueError as exc:
+            row["error"] = str(exc)
+    return rows
+
+
+def analyze(snapshot, requests, pitch, refine, *, results=None):
     if not isinstance(requests, dict) or not requests or requests.keys() - {
-            "returns", "loops", "edits", "parts", "preserve_nets", "compact_nets", "suggest"}:
-        raise ValueError("checks expects returns, loops, edits, parts, suggest, compact_nets or preserve_nets")
+            "returns", "loops", "sense", "edits", "parts", "preserve_nets", "compact_nets", "suggest"}:
+        raise ValueError("checks expects returns, loops, sense, edits, parts, suggest, compact_nets or preserve_nets")
     result = {}
+    if sense_ports(requests):
+        result["sense"] = _sense(snapshot, requests["sense"], results, refine)
     if "suggest" in requests:
         from . import suggest
         result["suggest"] = suggest.analyze(snapshot, requests["suggest"])

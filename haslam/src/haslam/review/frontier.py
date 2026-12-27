@@ -62,6 +62,7 @@ def intent_issues(report):
 def compare(reports, axes):
     allowed = {"results": {"drop_V", "loss_W", "rise_K"},
                "returns": {"uncovered_mm"},
+               "sense": {"sense_V"},
                "loops": {"drive_area_mm2", "drive_resistance_ohm", "mutual_nH",
                          "shared_ohm", "magnetic_V", "shared_V"}}
     if not isinstance(axes, list) or not axes or any(
