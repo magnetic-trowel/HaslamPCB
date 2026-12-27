@@ -66,6 +66,8 @@ def smoke(root, cli):
                  "--refine", "--edit", idea, "--assist")
     saved = save("run.json", report)
     card = run("--report", saved, "--next")
+    assert card["largest_exclusive_stroke"]["direct_resize_mm"] == .4
+    assert card["build"]["copper_source"] == "assumed"
     key = card["trial"]["id"]
     trials = run("--report", saved, "--variant", "all")["trials"]
     assert any(t["kind"] != "projected" for t in trials)
@@ -101,6 +103,22 @@ def smoke(root, cli):
     request = save("settle.json", {"fixed": ["J1"], "requested": {"U1": [12, 3, 0]}, "limit": 1})
     proposal = run(draft, "--settle", request, "--actions")["placement"]
     assert proposal["alternatives"][0]["place"] == {"U1": [12, 3, 0]}
+    next_pose = run(draft, "--settle", request, "--next")
+    assert next_pose["placement_id"] == proposal["alternatives"][0]["id"] and next_pose["split_nets"] == 2
+    orientation = save("orientation.json", {"orientation": {"U1": {
+        "side": "F", "angle_deg": 0, "confidence": "declared", "source": "fixture"}}})
+    blocked = save("rotated.json", {"fixed": ["J1"], "requested": {"U1": [11, 4, 90]}, "limit": 1})
+    stream = StringIO()
+    with redirect_stdout(stream):
+        assert cli([str(board), "--intent", str(orientation), "--settle", str(blocked), "--next"]) == 1
+    result = json.loads(stream.getvalue())
+    assert "trial" not in result and result["witness"]["kind"] == "orientation"
+    feed = ["VIN", "J1.1", "U1.1"]
+    loop = save("reversed.json", {"loops": {"drive": {"drive": [feed, ["GND", "J1.2", "U1.2"]]}}})
+    stream = StringIO()
+    with redirect_stdout(stream):
+        assert cli([str(board), "--checks", str(loop), "--next"]) == 1
+    assert "leg direction" in json.loads(stream.getvalue())["blocked_measurements"][0]["error"]
     assert all(p.read_bytes() == data for p, data in original.items())
 
 

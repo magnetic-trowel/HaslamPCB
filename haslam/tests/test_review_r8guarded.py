@@ -14,7 +14,7 @@ from test_review_r8distribute import PAIR, PATH, polygons, replay
 
 
 LEGS = [["V", "A.1", "B.1"], ["G", "D.1", "C.1"]]
-LOOPS = {"drive loop": {"drive": LEGS}}
+LOOPS = {"drive loop": {"drive": LEGS, "external_links":[["B.1","D.1"],["C.1","A.1"]]}}
 RETURN = pad("C", 0, 4, net="G") + pad("D", 10, 4, net="G") + track(0, 10, .2, 4, net="G")
 
 
@@ -22,6 +22,8 @@ def test_signed_projection_and_return_path(tmp_path):
     parts = PATH+RETURN
     snap = Snapshot(pcb(tmp_path, parts))
     result = propose(snap, PAIR, loops=LOOPS, trials=[])
+    pending = propose(snap, PAIR, loops={"external":{"drive":LEGS}}, trials=[])
+    assert not pending["trials"] and "external_links" in pending["projections"]["external"]["error"]
     json.dumps(result, allow_nan=False)
     area = result["projections"]["drive loop"]["signed_xy_mm2"]
     assert area == pytest.approx(40.)

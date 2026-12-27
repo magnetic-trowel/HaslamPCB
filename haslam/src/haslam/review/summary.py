@@ -61,6 +61,7 @@ def needs_review(finding):
     """Keep the first action and the sorted evidence consistent about uncertainty."""
     change = finding.get("change", {})
     return bool("error" in finding or "attribution_errors" in finding or finding.get("unavailable")
+                or finding.get("unverified_links")
                 or change.get("unresolved") or change.get("sign_reversal")
                 or uncertain_refinement(finding.get("refinement", {}))
                 or finding.get("sign_reversal") or finding.get("loss_direction", "").startswith("unresolved"))
@@ -148,7 +149,7 @@ def present(report, *, limit=5, evidence=None):
             axes = ("uncovered_mm", "projected_mm", "drive_area_mm2", "drive_resistance_ohm",
                     "mutual_nH", "shared_ohm", "magnetic_V", "shared_V", "delta_W", "delta_V", "delta_K")
             brief = {k: row[k] for k in (*axes, "error", "reference", "unavailable", "loss_direction",
-                                         "sign_reversal") if k in row}
+                                         "sign_reversal", "unverified_links") if k in row}
             if kind == "edits" and isinstance(row.get("request"), dict):
                 brief["experiment"] = row["request"].get("kind")
             if row.get("warnings"):
@@ -169,7 +170,9 @@ def present(report, *, limit=5, evidence=None):
             elif old is not None and kind != "edits":
                 brief["change"] = {k: row[k]-old[k] for k in axes
                                    if isinstance(row.get(k), (int,float)) and isinstance(old.get(k), (int,float))}
-                if "error" in old or "error" in row or any((k in old) != (k in row) for k in axes):
+                if old.get("unverified_links") or row.get("unverified_links"):
+                    brief["change"] = dict(unresolved=True, reason="verify links between components")
+                elif "error" in old or "error" in row or any((k in old) != (k in row) for k in axes):
                     brief["change"]["unresolved"] = True
                 elif kind == "loops" and ("refinement" in old or "refinement" in row):
                     compare_refinements(brief["change"], old, row)
@@ -243,7 +246,9 @@ def present(report, *, limit=5, evidence=None):
         "loaded": "Compare a width or return-path edit under the same loads and inspect both drop and loss.",
         "unloaded": "Supply simultaneous pad currents including the return before interpreting power loss.",
     }.get(first.get("kind"), "Supply explicit pad currents or request two-pad resistance measurements.")
-    if first and priority(first) == 1:
+    if first.get("unverified_links"):
+        action = "Verify loop order and links between components before using these estimates."
+    elif first and priority(first) == 1:
         action = "Resolve the missing measurement or mesh disagreement before ranking this change."
     elif first.get("example_width_trial"):
         trial = first["example_width_trial"]

@@ -66,7 +66,8 @@ def test_third_grid_keeps_capped_rail_and_checks_remainder(tmp_path,capsys,monke
     p = pcb(tmp_path,branch("P",0)+branch("G",3)+branch("S",6),"one")
     spec=tmp_path/"confirm.json"
     loads={n:{n+"a.1":1,n+"b.1":-1} for n in ("P","G")}
-    checks=dict(loops=dict(test=dict(drive=rect("P","G"),receiver=rect("S","G"),current_A=-2)))
+    checks=dict(loops=dict(test=dict(drive=rect("P","G"),receiver=rect("S","G"),current_A=-2,
+        external_links=[["Pb.1","Gb.1"],["Ga.1","Pa.1"],["Sb.1","Gb.1"],["Ga.1","Sa.1"]])))
     spec.write_text(json.dumps(dict(boards={"a":p.name,"b":p.name},baseline="a",
                                      pitch_mm=.5,loads=loads,checks=checks)))
     old=portfolio.load(spec)
@@ -123,6 +124,17 @@ def test_finer_failure_and_wrong_mesh_must_block(tmp_path,monkeypatch):
     spec.write_text(json.dumps(dict(boards={"a":path.name,"b":path.name},axes=[["results","V","loss_W"]],loads=LOAD)))
     with pytest.raises(ValueError,match="requires a baseline"):
         portfolio.load(spec,refine=True)
+
+
+def test_common_loop_failure_cannot_hide_behind_a_dc_gain(tmp_path):
+    from haslam.review.trade import decision
+    a,b=(measure(Snapshot(line(tmp_path,key,w)),LOAD,{},.5) for key,w in (("a",.2),("b",.4)))
+    for fine,problem in ((dict(error="moment budget"),"moment budget"),
+                         (dict(pitch_mm=.25,shared_ohm=-.002),"polarity")):
+        for item in (a,b):
+            item["checks"]=dict(loops={"sense":dict(pitch_mm=.5,shared_ohm=.001,refinement=fine)})
+        view=decision(rank(dict(a=record(a),b=record(b)),"a"))
+        assert view["recommended"] is None and problem in view["blocked"]["reasons"][0]
 
 
 def test_uncertain_design_and_changed_brief_kept_apart(tmp_path):
@@ -244,6 +256,36 @@ def test_opposing_plate_preserves_switch_area_trade(tmp_path):
     assert rank(r,"a",prefer="plate_pF/V")["recommended"]=="a"
 
 
+def test_swapping_victims_cannot_be_hidden_by_equal_area(tmp_path):
+    from haslam.review.trade import compact,decision
+    def case(name,width,y):
+        board=pad("A",0,10)+pad("B",11,10)+track(0,11,width,10)
+        for net,j in (("SHIELD",1),("FB/~S",5)):
+            board+=(pad(net+"a",0,j,"B.Cu",net)+pad(net+"b",11,j,"B.Cu",net)
+                    +track(0,11,.5,j,"B.Cu",net))
+        board+=pad("X",0,y,net="SW")+pad("Y",11,y,net="SW")+track(0,11,.5,y,net="SW")
+        s=Snapshot(pcb(tmp_path,board,name))
+        return record(measure(s,LOAD,{"compact_nets":["SW"],"preserve_nets":["FB/~S","SHIELD"]},.5))
+    records={"old":case("a",.2,1),"new":case("b",.4,5)}
+    result=rank(records,"old")
+    assert result["recommended"]=="new" and set(result["frontier"])=={"new","old"}
+    assert result["compared_to_parent"]["plate_pF/SW"]["direction"]=="same"
+    key="facing_pF/SW/FB~1~0S"
+    assert key not in records["new"]["samples"]
+    assert result["compared_to_parent"][key]["before"]==[0.]
+    assert result["compared_to_parent"][key]["after"][0]>0
+    assert rank(records,"old",prefer=key)["recommended"]=="old"
+    warning=[dict(source="SW",opposite="FB/~S",change="new")]
+    assert compact(result)["check_facing"]==table(result)["rows"]["new"]["check_facing"]==warning
+    assert decision(result)["primary"]["check_facing"]==warning
+    for display in (compact,decision,table):
+        assert display(result)["build"]["copper_source"]=="assumed"
+    records["new"]["facing"]["SW"]["FB/~S"]["pF"]=None
+    unknown=rank(records,"old")
+    assert key in unknown["missing"] and key not in unknown["axes"]
+    assert "old" in unknown["frontier"]
+
+
 def test_offer_a_measured_trade_without_changing_frontier(tmp_path):
     from haslam.review.trade import compact,decision
     records={}
@@ -271,6 +313,18 @@ def test_offer_a_measured_trade_without_changing_frontier(tmp_path):
     area=decision(rank(records,"base",prefer="area_mm2/SW"))
     assert area["prefer"]=="area_mm2/SW" and area["primary"]["preferred"]["after"]==7
     assert json.dumps(result)==before
+    # Keep the alternate in the portfolio when it relieves a penalty but
+    # has uncertain savings. Expose the exact reason it wasn't offered.
+    from copy import deepcopy
+    overlaps=deepcopy(records)
+    for m in ("loss_W/V","probe_W"):
+        overlaps["middle"]["samples"][m][0]=max(records["base"]["samples"][m])
+    brief=decision(rank(overlaps,"base"))
+    assert "alternative" not in brief and "withheld" not in small
+    held=brief["withheld"]
+    assert held["choice"]=="middle" and held["axis"]=="probe_W"
+    assert held["after_range"][1]==held["before_range"][1]
+    assert "overlap" in held["reason"]
     # Prefer the distinct choice over a second near-identical one if both
     # improve loss but one still adds a flag that the other avoids.
     extra=record(measure(Snapshot(line(tmp_path,"extra",.5)),LOAD,{},.25))

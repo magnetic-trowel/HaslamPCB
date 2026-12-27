@@ -290,10 +290,13 @@ def propose(snapshot, loads, *, pitch=.5, fixed=(), compact=(), targets=None, li
                 grouped[p["net"], p["layer"]].append(sh.Polygon(p["ring"]))
     base = {k: sh.union_all(v) for k, v in grouped.items()}
     bridges, drives = [], {}
+    from .loops import external_links
     for name, request in (loops or {}).items():
         try:
             if not isinstance(request, dict) or "drive" not in request:
                 raise ValueError("missing drive")
+            if external_links(snapshot,request).get("drive"):
+                raise ValueError("verify drive leg order or declare external_links before using its projection")
             area, segments = _project(snapshot, request["drive"], pitch)
             drives[name] = area, request["drive"], segments
             bridges.extend(_bridges(area, segments))

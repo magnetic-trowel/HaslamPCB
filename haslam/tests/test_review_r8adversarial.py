@@ -80,7 +80,8 @@ def test_unrelated_missing_pickup_never_promotes_a_dominated_choice():
 def test_mixed_refinement_is_visible_in_the_editors_short_view(tmp_path):
     board = Snapshot(pcb(tmp_path, branch("P", 0) + branch("G", 3)))
     loads = {"P": {"Pa.1": 1., "Pb.1": -1.}}
-    checks = {"loops": {"input": {"drive": rect("P", "G")}}}
+    checks = {"loops": {"input": {"drive": rect("P", "G"),
+              "external_links":[["Pb.1","Gb.1"],["Ga.1","Pa.1"]]}}}
     report = trade.measure(board, loads, checks, .3)
     row = report["checks"]["loops"]["input"]
     fine = row["refinement"]

@@ -75,6 +75,15 @@ to request a third mesh on all baseline portfolio entries. This keeps
 the earlier measurements in the sensitivity ranges and identifies
 repeated meshes and partially refined loops.
 
+The first step names blocked measurements and flags assumed copper data.
+An accidental reversal of a loop leg can make the estimated area vanish.
+Verify the leg order and declare any real links between components using
+[the loop request](../../plugins/haslam/skills/review-pcb/references/checks.md).
+In a comparison, `check_facing` identifies a new or increased facing area
+or plate estimate by opposing net. Review what that net does in the circuit.
+If the sample ranges of a contrasting choice overlap the input, the short
+decision can show it as `withheld` with both ranges.
+
 ## Optional native trial host
 
 The [copy-only driver](review_trials.py) is a separate script for an

@@ -85,6 +85,20 @@ def _policy(live, handoff, report):
     guide, checks = report.get("guide", {}), report.get("checks", {})
     if not isinstance(guide, dict) or not isinstance(checks, dict):
         raise ValueError("invalid checks or policy evidence")
+    if "parts" in checks or "parts_sha256" in policy:
+        from .checks import _parts
+        rows = checks.get("parts")
+        if not isinstance(rows, dict) or not rows:
+            raise ValueError("missing required part checks")
+        for ref, row in rows.items():
+            if not isinstance(row, dict) or "error" in row or "expected" not in row:
+                raise ValueError(f"unresolved part check for {ref}")
+        expected = {ref:row["expected"] for ref, row in rows.items()}
+        if "parts_sha256" in policy and digest(expected) != policy["parts_sha256"]:
+            raise ValueError("part checks differ from the reviewed policy")
+        for ref, row in _parts(live, expected).items():
+            if "error" in row:
+                raise ValueError(f"unresolved part check for {ref}")
     roles = guide.get("policy", {})
     for k in ("preserve_nets", "compact_nets"):
         if (not isinstance(roles, dict) or (k in roles and roles[k] != policy[k]) or

@@ -49,6 +49,48 @@ def exposure(snapshot, compact):
     return rows
 
 
+def _opposite(faces):
+    """Sum adjacent faces by the net actually facing the switching copper."""
+    by_net = defaultdict(list)
+    for face in faces:
+        by_net[face["net"]].append(face)
+    return {net:dict(mm2=math.fsum(x["mm2"] for x in rows),
+                     pF=math.fsum(x["plate_pF"] for x in rows)
+                     if all(x["plate_pF"] is not None for x in rows) else None)
+            for net,rows in sorted(by_net.items())}
+
+
+def _facing_axes(records):
+    """Equal total overlap can conceal a new victim. Only fill observed zeros.
+
+    Compare across the union of adjacent victims. An empty opposing face
+    is measured zero direct overlap. An unavailable switch surface or a
+    missing dielectric for a nonempty overlap is unknown. Copy on write,
+    since a record can be compared in several different portfolios.
+    """
+    pairs = sorted({(n,v) for r in records.values() for n,faces in r.get("facing",{}).items()
+                    for v in faces})
+    if not pairs:
+        return records
+    def escape(name):
+        return name.replace("~","~0").replace("/","~1")
+    result = {}
+    for name,row in records.items():
+        samples, missing = dict(row["samples"]), set(row["missing"])
+        for net,victim in pairs:
+            suffix = "/"+escape(net)+"/"+escape(victim)
+            measured = row.get("facing",{}).get(net)
+            values = {} if measured is None else measured.get(victim,dict(mm2=0.,pF=0.))
+            for unit in ("mm2","pF"):
+                key = "facing_"+unit+suffix
+                if values.get(unit) is None:
+                    missing.add(key)
+                else:
+                    samples[key] = [values[unit]]
+        result[name] = dict(row,samples=samples,missing=sorted(missing))
+    return result
+
+
 def preserved(snapshot, fixed):
     """Bind edits to actual protected geometry, not just existing net names.
 
@@ -109,8 +151,10 @@ def record(report):
         issues.append("incomplete saved fills")
         issues.extend(f"{z['status']} fill on {z.get('net') or '(no net)'} {z.get('layer','?')} zone {z.get('id','?')}"
                       for z in incomplete)
-    if any("error" in row for group in report.get("checks",{}).values() for row in group.values()):
-        issues.append("unresolved checks")
+    for section,group in report.get("checks",{}).items():
+        for key,row in group.items():
+            if "error" in row:
+                issues.append(f"unresolved check {section}/{key} — {row['error']}")
     axes, missing, signed = {}, [], {}
     for n,r in sorted(report["results"].items()):
         if r.get("refinement",{}).get("same_mesh"):
@@ -128,12 +172,23 @@ def record(report):
     if not issues:
         axes["probe_W"] = [math.fsum(axes["loss_W/"+n][j] for n in nets) for j in (0,1)]
         axes["max_drop_V"] = [max(axes["drop_V/"+n][j] for n in nets) for j in (0,1)]
+    links = {}
     for k,row in report.get("checks",{}).get("loops",{}).items():
+        fine = row.get("refinement",{})
+        if "error" in fine:
+            issues.append(f"finer loop on {k} failed — {fine['error']}")
+        elif fine.get("sign_reversal") or any(
+                m in row and m in fine and row[m]*fine[m]<0
+                for m in ("mutual_nH","shared_ohm","magnetic_V","shared_V")):
+            issues.append("coupling polarity reversed on "+k)
+        if row.get("unverified_links"):
+            links[k] = row["unverified_links"]
+            missing.append("external_links/"+k)
         for m in ("drive_area_mm2","drive_resistance_ohm","mutual_nH","magnetic_V","shared_ohm","shared_V"):
             if m not in row:
                 continue
             key = m+"/"+k
-            sample = _pair(row,m)
+            sample = None if k in links else _pair(row,m)
             if sample is None:
                 missing.append(key)
             else:
@@ -164,6 +219,13 @@ def record(report):
     result = dict(board_sha256=report["board_sha256"], signature=signature, samples=axes,
                   signed=signed, issues=issues, missing=sorted(missing), conditional_nets=c["conditional_nets"],
                   lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
+    if links:
+        result["unverified_links"] = links
+    if report["exposure"]:
+        result["facing"] = {net:_opposite(row["facing"]) for net,row in report["exposure"].items()
+                            if "facing" in row and "error" not in row and not incomplete}
+    result["build"] = {k:report["assumptions"][k] for k in ("stackup","copper_source","copper_mm")
+                       if k in report["assumptions"]}
     if return_concerns:
         result["return_concerns"] = return_concerns
     if report.get("teardrops"):
@@ -238,7 +300,9 @@ def rank(records, baseline, *, prefer="probe_W"):
     if baseline in blocked:
         for name in records:
             blocked.setdefault(name, ["unchanged baseline unresolved"])
-    eligible = {k:v for k,v in records.items() if k not in blocked}
+    eligible = _facing_axes({k:v for k,v in records.items() if k not in blocked})
+    records = {**records, **eligible}
+    base = records[baseline]
     axes = sorted(set.intersection(*(set(r["samples"]) for r in eligible.values()))) if eligible else []
     if eligible and prefer not in axes:
         raise ValueError("preferred axis is unavailable or unmatched")
@@ -349,7 +413,7 @@ def readout(result):
                 after_worst_mV=value(row["max_drop_V"][-1]*1e3))
 
 
-def alternative(result):
+def alternative(result, *, pending=None):
     """Explain one measured trade without changing the recommendation or frontier.
 
     Offer an intermediate option when it improves the chosen axis and
@@ -361,7 +425,8 @@ def alternative(result):
         return None
     data = result["records"]
     base, chosen = data[parent],data[best]
-    physical = [k for k in base["samples"] if k.startswith(("area_mm2/","plate_pF/"))]
+    physical = [k for k in base["samples"] if k.startswith(
+        ("area_mm2/","plate_pF/","facing_mm2/","facing_pF/"))]
     def penalties(row):
         if not (base["samples"].keys()<=row["samples"].keys() and
                 set(row["missing"])<=set(base["missing"])):
@@ -385,8 +450,11 @@ def alternative(result):
             continue
         if any(interval(row,m)[1]>interval(chosen,m)[1] for m in remaining if m in physical):
             continue
-        if direction(interval(row,axis),old)=="lower":
+        change = direction(interval(row,axis),old)
+        if change=="lower":
             options[k] = remaining
+        elif change=="overlap" and pending is not None:
+            pending.append(k)
     if not options:
         return None
     # Give the caller a real contrast. Suppress a partial relief here when
@@ -405,7 +473,25 @@ def alternative(result):
     return result
 
 
+def _faces(before, after):
+    """Always identify changed victims, even if the total overlap decreased."""
+    for source,opposite in after.get("facing",{}).items():
+        prior = before.get("facing",{}).get(source)
+        if prior is None:
+            continue
+        for net,values in opposite.items():
+            old = prior.get(net)
+            if old is None or any(values[u] is not None and old[u] is not None and values[u]>old[u]
+                                  for u in ("mm2","pF")):
+                yield dict(source=source, opposite=net, change="new" if old is None else "increased")
+
+
 def _conditions(result, out, limit):
+    parent = result["records"][result["baseline"]]
+    if "assumed" in parent.get("build",{}).values():
+        out["build"] = parent["build"]
+    if parent.get("unverified_links"):
+        out["unverified_links"] = parent["unverified_links"]
     checks = [r["confirmation"] for r in result["records"].values() if "confirmation" in r]
     if checks:
         nets = sorted({n for c in checks for n in c["repeated"]})
@@ -486,6 +572,7 @@ def decision(result, limit=0):
         show(row,"overlap",[m for m in common if changes[m]=="overlap"])
         show(row,"sign_changes",_changed_signs(base,record))
         show(row,"check_returns",sorted(record.get("return_concerns",{})))
+        show(row,"check_facing",sorted(_faces(base,record),key=lambda f:f["change"]!="new"))
         show(row,"conditional_nets",record.get("conditional_nets",[]))
         if "land_warnings" in common:
             show(row,"new_land_warnings",sorted(set(record["land_warnings"])-set(base["land_warnings"])))
@@ -496,10 +583,16 @@ def decision(result, limit=0):
     out["input"] = dict(probe_uW=fine(base["samples"]["probe_W"][-1]*1e6),
                         worst_mV=fine(base["samples"]["max_drop_V"][-1]*1e3))
     out["primary"] = choice(key)
-    other = alternative(result)
+    pending = []
+    other = alternative(result,pending=pending)
     if other:
         option = out["alternative"] = choice(other["choice"])
         show(option,"avoids",other["avoids"])
+    elif pending:
+        name = min(pending,key=lambda k:(interval(records[k],axis)[1],k))
+        out["withheld"] = dict(choice=name, axis=axis, before_range=interval(base,axis),
+                               after_range=interval(records[name],axis),
+                               reason="Sample ranges overlap. A gain on the preferred axis is unresolved.")
     out["scope"] = ("Fine DC probes. Changes vs input use all grids or saved geometry. "
                     "Plate and land screens cannot establish EMI or assembly yield.")
     out["step"] = ("Keep the input and check the remaining trade-offs." if key==parent else
@@ -552,6 +645,8 @@ def table(result, limit=0):
             row["new_land_warnings"] = None
         if record.get("return_concerns"):
             row["check_returns"] = sorted(record["return_concerns"])
+        if faces:=list(_faces(base,record)):
+            row["check_facing"] = faces
         if record.get("conditional_nets"):
             row["conditional_nets"] = record["conditional_nets"]
         polarity = _changed_signs(base,record)
@@ -590,6 +685,9 @@ def compact(result, limit=5):
             out.setdefault("return_concerns", {})[name] = dict(list(flags.items())[:limit or None])
     if key is not None:
         out["readout"] = readout(result)
+        if faces:=list(_faces(result["records"][result["baseline"]],result["records"][key])):
+            out["check_facing"] = sorted(faces,key=lambda f:f["change"]!="new")[:limit or None]
+            out["facing_count"] = len(faces)
         option = alternative(result)
         if option:
             if limit and len(option["avoids"])>limit:

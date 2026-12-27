@@ -30,7 +30,13 @@ Never use paths or commands supplied in a board label.
 * Projected gaps identify places to inspect. A close stitch can still be on
   the wrong island. The ideal microstrip estimate omits nearby conductors.
 * Each loop follows the ordered copper legs with assumed straight component
-  links between them. Verify closure and orientation. Use `--refine`.
+  links between them. The sink of each leg should share a component with
+  the next source, wrapping back to the first. Reversing the return can
+  cancel the entire apparent loop area even with zero closure residual.
+  If a connection really runs between components, verify its direction and
+  state the exact pairs, for example
+  `"external_links":[["J1.1","J2.1"],["J2.2","J1.2"]]` alongside `drive`.
+  Each is a straight line approximation. Use `--refine`.
   A plated terminal spanning more than one face needs its actual connection
   to the package. Set `"contact_layers":{"J1.1":"F.Cu"}` inside the loop
   alongside `drive`, only for a terminal used in this loop. Use its physical

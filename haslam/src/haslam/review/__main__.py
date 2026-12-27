@@ -229,6 +229,7 @@ def main(argv=None, *, session=None):
             parser.error(str(exc))
         print(json.dumps(view, allow_nan=False))
         return int(bool(report.get("intent_conflicts") or report.get("change",{}).get("intent_conflicts"))
+                   or bool(report.get("placement", {}).get("intent_blocked"))
                    or any("error" in row for row in report["results"].values())
                    or any("error" in row for rows in report.get("checks", {}).values() for row in rows.values()))
 
@@ -315,6 +316,10 @@ def main(argv=None, *, session=None):
                      sections=bool(guide),probe_snapshot=search)
     if args.checks:
         report["checks_sha256"] = digest(checks)
+        try:
+            report["checks"] = analyze(board, checks, args.pitch, args.refine)
+        except ValueError as exc:
+            parser.error(str(exc))
     if inventory is not None:
         report["inspect"] = inventory
     if args.intent:
@@ -365,11 +370,12 @@ def main(argv=None, *, session=None):
             report["placement"] = settle(board, read(args.settle), loads, fixed)
         except ValueError as exc:
             parser.error(str(exc))
-    if args.checks:
-        try:
-            report["checks"] = analyze(board, checks, args.pitch, args.refine)
-        except ValueError as exc:
-            parser.error(str(exc))
+    if args.intent and "placement" in report:
+        from .intent import screen_placement
+        screen_placement(board, request, report["placement"])
+    if "placement" in report:
+        report["placement"]["unrouted"] = not (
+            board.board.tracks or board.board.vias or board.board.zones or board.board.copper)
     if args.before:
         old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine,
                       film=film, fixed=fixed)

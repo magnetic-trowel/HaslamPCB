@@ -203,6 +203,10 @@ class TrialHost(unittest.TestCase):
         self.assertEqual(evidence["after_refill"]["input"]["generated_with_fill"], 1)
         self.assertEqual(evidence["after_refill"]["trial-01"]["generated_zones"], 0)
         self.assertIn("equal counts", evidence["action"])
+        short = host.brief(result,short=True)
+        self.assertEqual(evidence,short["teardrops"])
+        self.assertNotIn("teardrops",short["decision"])
+        self.assertIn("teardrops",result["next"])
         self.assertEqual(result["rows"]["input"]["native"]["teardrops"]["generated_nets"], ["V"])
         self.assertIsNotNone(result["selected"])
 

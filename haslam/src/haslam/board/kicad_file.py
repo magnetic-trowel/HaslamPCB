@@ -972,6 +972,10 @@ def read_rules(pcb_path, tree=None):
         for f, key in _RULE_FIELDS.items():
             if rr.get(key) is not None:
                 setattr(r, f, float(rr[key]))
+                # Non-serialized provenance. An editor reviewing a partial
+                # upload must distinguish an explicit minimum from a default.
+                if f=="edge_clearance" and not isinstance(rr[key],bool):
+                    r._edge_clearance_source = "board.design_settings.rules."+key
         r.mask_to_copper = float(rr.get("solder_mask_to_copper_clearance") or 0.0)
         r.severities = {str(k): str(v) for k, v in (ds.get("rule_severities") or {}).items()
                         if v in ("error", "warning", "ignore")}
@@ -1032,6 +1036,8 @@ def _legacy_rules(r, tree):
         v = value(st, key)
         if v is not None:
             setattr(r, f, _f(v, getattr(r, f)))
+            if f=="edge_clearance" and _f(v,None) is not None:
+                r._edge_clearance_source = "setup."+key
     ncs = kids(tree, "net_class")
     if not ncs:
         return

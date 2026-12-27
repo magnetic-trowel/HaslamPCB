@@ -313,8 +313,11 @@ def brief(result, *, short=False):
         info = row.get("protected_changes")
         return (dict(protected_changes=dict(info,layers=info["layers"][:2],layer_count=len(info["layers"])))
                 if info else {})
+    view = result.get("next" if short else "decision")
+    if short and view and result.get("teardrops",{}).get("after_refill"):
+        view = {k:v for k,v in view.items() if k!="teardrops"}
     return dict(selected=result["selected"], pending=result["pending"],
-                decision=result.get("next" if short else "decision"),
+                decision=view,
                 **({} if short else {"table":result.get("table")}),
                 **({"teardrops":result["teardrops"]} if "teardrops" in result else {}),
                 trials={k:dict(kind=v["kind"], status=v["status"], **({"reason":v["reason"]} if "reason" in v else {}),

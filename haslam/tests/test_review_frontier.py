@@ -12,7 +12,8 @@ from test_review_dc import pad, pcb, track
 def test_frontier_against_analytic_loops(tmp_path, capsys):
     axes = [["results", "V", "loss_W"], ["loops", "input", "drive_area_mm2"]]
     checks = tmp_path/"checks.json"
-    checks.write_text(json.dumps({"loops":{"input":{"drive":[["V","A.1","B.1"],["G","D.1","C.1"]]}}}))
+    checks.write_text(json.dumps({"loops":{"input":{"drive":[["V","A.1","B.1"],["G","D.1","C.1"]],
+        "external_links":[["B.1","D.1"],["C.1","A.1"]]}}}))
     loads = tmp_path/"loads.json"
     loads.write_text('{"V":{"A.1":1,"B.1":-1}}')
     reports = {}

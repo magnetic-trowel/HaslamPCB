@@ -8,6 +8,53 @@ import numpy as np
 from haslam.physics.loop_kernel import compress, mutual
 
 
+def external_links(snapshot, request):
+    """Identify closures a component cannot supply. Never silently reverse a leg.
+
+    Zero residual only demonstrates closure of the *assumed* path. For
+    example, a reversed return can create two crossing external links and
+    cancel the entire magnetic moment. Use actual footprint membership so
+    periods in references or pad names cannot change the interpretation.
+    """
+    declared = request.get("external_links", [])
+    if not isinstance(declared, list) or any(
+            not isinstance(p,list) or len(p)!=2 or not all(isinstance(t,str) and t for t in p)
+            for p in declared):
+        raise ValueError("external_links needs ordered [sink, next source] pairs")
+    known = set(map(tuple,declared))
+    if len(known)!=len(declared):
+        raise ValueError("duplicate external link")
+    owners = {(p.net, f"{f.ref}.{p.number}"):i for i,f in enumerate(snapshot.board.footprints)
+              for p in f.pads}
+    found, pending = set(), {}
+    for path in ("drive","receiver"):
+        if path not in request:
+            continue
+        legs = request[path]
+        if not isinstance(legs,list) or not legs or any(
+                not isinstance(leg,list) or len(leg)!=3 or not all(isinstance(s,str) and s for s in leg)
+                for leg in legs):
+            raise ValueError("expected ordered [net, source pad, sink pad] legs")
+        for n,a,b in legs:
+            if (n,a) not in owners or (n,b) not in owners:
+                raise ValueError(f"missing terminal on {n} from {a} to {b}")
+        for i,(n,a,b) in enumerate(legs):
+            right,c,_ = legs[(i+1)%len(legs)]
+            if owners[n,b]==owners[right,c]:
+                continue
+            found.add((b,c))
+            if (b,c) in known:
+                continue
+            left,_,d = legs[i-1]
+            if len(legs)>1 and owners[left,d]==owners[n,b] and owners[n,a]==owners[right,c]:
+                raise ValueError(f"{path} assumes {d} to {a} and {b} to {c} between components. "
+                                 f"Check leg direction on {n} and adjacent nets, or specify external_links.")
+            pending.setdefault(path,[]).append([b,c])
+    if known-found:
+        raise ValueError("external_links names an unused or reversed connection")
+    return pending
+
+
 def _link(a, b, pitch):
     # Idealized component path. Subdivide before Neumann quadrature.
     n = max(1, math.ceil(math.dist(a, b)/pitch))
@@ -120,7 +167,7 @@ def _one(snapshot, request, pitch):
     try:
         if not isinstance(request, dict) or "drive" not in request:
             raise ValueError("expected drive and optional receiver")
-        if set(request)-{"drive", "receiver", "di_dt_A_per_s", "current_A", "contact_layers"}:
+        if set(request)-{"drive", "receiver", "di_dt_A_per_s", "current_A", "contact_layers", "external_links"}:
             raise ValueError("unrecognized loop input")
         for k in ("di_dt_A_per_s", "current_A"):
             if k in request:
@@ -128,7 +175,14 @@ def _one(snapshot, request, pitch):
                     raise ValueError("specify receiver to predict coupling")
                 if type(request[k]) not in (float, int) or not math.isfinite(request[k]):
                     raise ValueError(f"expected finite {k}")
-        return _evaluate(snapshot, request, pitch)
+        pending = external_links(snapshot,request)
+        row = _evaluate(snapshot, request, pitch)
+        if pending:
+            row["unverified_links"] = pending
+            row["warnings"] = ["Check leg direction and external_links between components before using this loop."]
+        if request.get("external_links"):
+            row["external_links"] = request["external_links"]
+        return row
     except (TypeError, ValueError, ArithmeticError) as exc:
         return dict(error=str(exc))
 

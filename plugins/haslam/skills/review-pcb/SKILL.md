@@ -47,7 +47,11 @@ haslam-review --report run.json --next
 Handle exit 1 as incomplete evidence. Inspect its JSON. Resolve contact,
 split, fill or measurement issues first. A thin path can waste little
 power yet dominate drop. Check actual branch current, resistance,
-shared copper and the return. Use `--report run.json --variant all` for a
+shared copper and the return. Verify assumed stackup and copper thickness.
+The highest-loss stroke may stay at its existing width (`direct_resize_mm`
+is null). A `refill` warning on it means the trial needs space from a
+pour. Recheck the affected net's loss, drop and continuity.
+Use `--report run.json --variant all` for a
 small table of alternatives, `--actions` for diagnostics or `--evidence ID`
 for a finding. Keep field arrays out of chat.
 
@@ -65,6 +69,9 @@ worst drop, individual rails, return coverage, loop and coupling changes.
 Start with `--report comparison.json --next` for one measured choice,
 its costs and a contrasting option when available. Use `--summary --limit 0`
 on that report for every measured layout or `--actions` for the rationale.
+Inspect `check_facing` for switching copper over a new or more exposed
+victim. Equal overlap totals can hide a shift from a shield to a sensor.
+Keep `withheld` choices available, with savings marked unresolved.
 Check all required operating states before choosing. A return can cover
 the whole path without a connection to the intended reference.
 If the choice is close, run `haslam-review --portfolio portfolio.json --refine --next`

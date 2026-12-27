@@ -4,10 +4,13 @@ from .summary import needs_review, present
 from .frontier import compare
 
 
-def _teardrops(report, out):
+def _manufacturing(report, out):
     if evidence := report.get("teardrops"):
         out["teardrops"] = {key: evidence[key] for key in
                             ("enabled_items", "generated_zones", "generated_with_fill", "action")}
+    assumptions = report.get("assumptions",{})
+    if "assumed" in (assumptions.get("stackup"),assumptions.get("copper_source")):
+        out["build"] = {k:assumptions[k] for k in ("stackup","copper_source","copper_mm") if k in assumptions}
 
 
 def compact(report, limit=5):
@@ -20,7 +23,7 @@ def compact(report, limit=5):
             "nets","layer","xy_mm","sign_reversal","transitions","attribution_errors",
             "reference","projected_mm","shared_ohm","shared_V","magnetic_V","experiment","delta_W",
             "delta_V","delta_K","loss_direction","worst_sink","highest_exclusive_loss_track",
-            "highest_loss_via","shared_or_pour_W","hypotheses","resistance_ohm"}}
+            "highest_loss_via","shared_or_pour_W","hypotheses","resistance_ohm","unverified_links"}}
         kind = item["kind"]
         if kind in ("returns", "loops", "edits"):
             value = report["checks"][kind][item["request"]]
@@ -60,7 +63,7 @@ def compact(report, limit=5):
                trials=take(trials), trial_count=len(trials), fill_status=summary["fill_status"],
                coverage="Screen only. Confirm intent, reroute, refill and verify. Retrieve omitted evidence by ID.")
     out["next_experiment"] = summary["next_experiment"]
-    _teardrops(report, out)
+    _manufacturing(report, out)
     changes = report.get("change",{}).get("protected_changes")
     if changes:
         out["protected_changes"] = dict(changes,layers=take(changes["layers"]),layer_count=len(changes["layers"]))
@@ -117,12 +120,28 @@ def next_step(report):
     c = report["connectivity"]
     out = dict(schema="haslam.review.next/1", board_sha256=report["board_sha256"],
                step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
-    _teardrops(report, out)
+    _manufacturing(report, out)
     if s["warning_count"]:
         out.update(warnings=s["warnings"], warning_count=s["warning_count"])
     if s["fill_status"]:
         out["fills"] = s["fill_status"]
+    # Fill and connectivity failures take precedence, but tell the editor
+    # which measurements they need to recover before asking for a rerun.
+    failures = []
+    for section, rows in {"results": report.get("results", {}), **report.get("checks", {})}.items():
+        for key, row in rows.items():
+            if "error" in row:
+                failures.append(dict(section=section, key=key, error=row["error"]))
+            elif "error" in row.get("refinement", {}):
+                failures.append(dict(section=section, key=key, mesh="fine", error=row["refinement"]["error"]))
+    if failures:
+        out.update(blocked_measurements=failures[:3], blocked_count=len(failures))
     inspection = report.get("inspect", {})
+    placement = report.get("placement", {})
+    pad_edges = (placement.get("baseline",{}).get("fixed_pad_edges")
+                 or inspection.get("overview",{}).get("pad_edges",{}))
+    if pad_edges.get("outside") or pad_edges.get("below_minimum"):
+        out["pad_edges"] = pad_edges
     scenarios = inspection.get("scenarios", {})
     matches = inspection.get("matching_scenarios", [])
     if scenarios:
@@ -151,13 +170,32 @@ def next_step(report):
                     witness=conflicts[0],conflicts=len(conflicts))
     if report.get("change",{}).get("design_changed"):
         return dict(out, step="Check the changed design before comparing physical results.")
+    if placement and not placement.get("alternatives"):
+        out["step"] = placement.get("reason") or "Resolve placement constraints."
+        if placement.get("conflicts"):
+            out["witness"] = placement["conflicts"][0]
+        return out
+    if "pad_edges" in out and pad_edges["witness"]["fixed"]:
+        return dict(out, step="Review fixed pad clearance against native outline rules before routing. "
+                    "Moving other parts cannot change this clearance.")
+    # Split nets on a bare pre-route placement are expected. A request
+    # for a placement is distinct from permission to edit an open route.
+    if (placement.get("unrouted") and c["split_nets"] and not c["possible_shorts"]
+            and not c["refill_required"] and not failures and not report.get("results")
+            and not report.get("intent_conflicts") and not s["fill_status"]):
+        return dict(out,step="Route the placement on a copy. Resolve all split nets and repeat the checks.",
+                    placement_id=placement["alternatives"][0]["id"],
+                    alternatives=len(placement["alternatives"])-1, split_nets=len(c["split_nets"]))
     if c["split_nets"] or c["possible_shorts"] or c["refill_required"]:
         return dict(out, witness=s["findings"][0], counts=s["counts"])
     if any(k!="saved_unverified" for k in s["fill_status"]):
         return dict(out, step="Resolve absent or unsupported zone fills in the editor and repeat.")
     problems = [r for r in s["findings"] if needs_review(r)]
     if problems:
-        return dict(out, step="Resolve missing inputs or numerical uncertainty before comparing changes.",
+        step = ("Verify loop order and links between components before using these estimates."
+                if problems[0].get("unverified_links") else
+                "Resolve missing inputs or numerical uncertainty before comparing changes.")
+        return dict(out, step=step,
                     witness=problems[0], problems=len(problems))
     if scenarios and not matches:
         return dict(out, step="Pass one complete scenario's loads object via --loads with --intent. Check each state separately.")
@@ -222,6 +260,25 @@ def next_step(report):
         out["example_adjustment"]=a["adjustments"][0]
     if "projection" in report["assist"] and a["try_first"]["kind"]!="projected":
         out["proposal"]="Requested edit did not survive projection. This is a different trial."
+    if paths:
+        # A high loss is evidence, not an instruction to widen this stroke.
+        # Pours can carry some of its current without resizing it. A paired
+        # trial may also release plane area that the single-width test held.
+        stroke = out["largest_exclusive_stroke"]
+        net,uid = stroke["net"],stroke["uuid"]
+        stroke["policy"] = g["nets"][net]["policy"]
+        if uid:
+            edit = report["assist"]["variants"][0]["edit"]
+            width = edit.get("tracks",{}).get(uid)
+            stroke["direct_resize_mm"] = width
+            if width is not None:
+                match = next((t for t in g["nets"][net]["tracks"] if t["uuid"]==uid),None)
+                test = match["trial"] if match else {}
+                block = test.get("blocker") or {}
+                bound = test.get("centered_limit_mm")
+                if block.get("kind")=="fill" and bound is not None and width>bound:
+                    stroke["refill"] = dict(net=block["net"], fixed_fill_limit_mm=bound,
+                        action="This width needs the fill to move. Recheck continuity and loss after refill.")
     out.update(trial=a["try_first"],alternatives=a["alternative_count"],
                step="Confirm roles and locks. Try this ID on a copy. Refill, run native checks and compare loss, drop, returns, coupling and assembly.")
     return out

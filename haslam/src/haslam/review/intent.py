@@ -10,6 +10,7 @@ from shapely.geometry import mapping
 
 from haslam.board.transform import courtyard, pad_angle, place_geom
 from haslam.place.legalize import pad_shape, hole_shape
+from . import pad_edges
 from .neutral import _fields, _num, _ring
 from .summary import digest
 
@@ -119,6 +120,15 @@ def _inventory(board, outline, conflicts, unknown):
     return parts, bodies, approaches
 
 
+def _pad_obstacles(f, pose, copper):
+    for p in f.pads:
+        for layer in p.layers:
+            if layer in copper:
+                shape = hole_shape(p) if p.kind == "np_thru_hole" else pad_shape(p, layer)
+                if shape is not None:
+                    yield (layer, "pads", f.uuid, f"{f.ref}.{p.number}", place_geom(shape, *pose, f.side))
+
+
 def _obstacles(snapshot, bodies, kinds):
     board = snapshot.board
     refs = {f.uuid:f.ref for f in board.footprints}
@@ -127,13 +137,7 @@ def _obstacles(snapshot, bodies, kinds):
             yield side+".Cu", "footprints", uuid, refs[uuid], g
     if "pads" in kinds:
         for f in board.footprints:
-            for p in f.pads:
-                for layer in p.layers:
-                    if layer in snapshot.z:
-                        shape = hole_shape(p) if p.kind == "np_thru_hole" else pad_shape(p, layer)
-                        if shape is not None:
-                            yield (layer, "pads", f.uuid, f"{f.ref}.{p.number}",
-                                   place_geom(shape, f.x, f.y, f.rot, f.side))
+            yield from _pad_obstacles(f, (f.x, f.y, f.rot), snapshot.z)
     if "tracks" in kinds:
         for (_, layer), rows in snapshot._strokes.items():
             for t, g in rows:
@@ -148,6 +152,110 @@ def _obstacles(snapshot, bodies, kinds):
                 for g in polys:
                     yield layer, "copperpour", "", net, g
 
+
+_KINDS = {"footprints", "pads", "tracks", "vias", "copperpour"}
+
+
+def _access_area(spec, parts):
+    owner = parts[spec["ref"]].uuid
+    forbid = _KINDS if spec["kind"] in ("fingers", "antenna") else {"footprints"}
+    return (sh.Polygon(spec["ring"]), spec["side"]+".Cu", forbid, owner,
+            {k:v for k,v in spec.items() if k != "ring"})
+
+
+def _area_hits(areas, tree, obstacles):
+    for layer, kind, owner, key, g in obstacles:
+        for idx in tree.query(g, predicate="intersects"):
+            region, target, forbid, exempt, detail = areas[idx]
+            if layer != target or kind not in forbid or (owner and owner == exempt):
+                continue
+            hit = g.intersection(region)
+            if hit.area > 1e-5:
+                yield dict(detail, layer=layer, blocker=key, obstacle=kind,
+                           bounds_mm=hit.bounds, mm2=hit.area)
+
+
+def _wrong_orientation(side, angle, spec):
+    return side != spec["side"] or abs((angle-spec["angle_deg"]+180)%360-180) > 1e-5
+
+
+def screen_placement(snapshot, request, result):
+    """Check the actual proposed poses against declared board-space exclusions.
+
+    The current board already has its own preflight. Only moved bodies and
+    lands change here. Routing and refilled copper still need a new inspection.
+    """
+    from functools import lru_cache
+    from .placement import _front, _with_corrections
+
+    parts = {f.ref:f for f in snapshot.board.footprints}
+    orient = {n:s for n,s in request.get("orientation", {}).items() if s["confidence"] == "declared"}
+    areas = [_access_area(s, parts) for s in request.get("access", ()) if s["confidence"] == "declared"]
+    if not orient and not areas:
+        return
+    tree = sh.STRtree([r[0] for r in areas])
+    pads = any("pads" in row[2] for row in areas)
+
+    def obstacles(f, pose):
+        other = "B" if f.side == "F" else "F"
+        for side, which in ((f.side, "extent"), (other, "opposite")):
+            shapes = courtyard(f, *pose, which=which)
+            if shapes:
+                yield side+".Cu", "footprints", f.uuid, f.ref, sh.union_all(shapes)
+        if pads:
+            yield from _pad_obstacles(f, pose, snapshot.z)
+
+    @lru_cache(8192)
+    def conflicts(ref, pose):
+        f = parts[ref]
+        found = []
+        if ref in orient and _wrong_orientation(f.side, pose[2], orient[ref]):
+            found.append(dict(kind="orientation", ref=ref, actual=[f.side, pose[2]],
+                              expected=orient[ref], reason="declared orientation"))
+        if areas:
+            for hit in _area_hits(areas, tree, obstacles(f, pose)):
+                found.append(dict(hit, moved=ref, reason="declared " + hit["kind"] + " access"))
+        return found
+
+    candidates = {r["id"]:r for r in result["frontier"] + result["alternatives"]}
+    rejected = []
+    for row in candidates.values():
+        issues = [c for n,p in row["place"].items() for c in conflicts(n, tuple(p))]
+        if issues:
+            rejected.append(dict(id=row["id"], conflicts=issues))
+    if not rejected:
+        return
+
+    blocked = {row["id"] for row in rejected}
+    result["intent_rejections"] = rejected
+    for key in ("frontier", "alternatives"):
+        result[key] = [r for r in result[key] if r["id"] not in blocked]
+    if "frontier_axes" in result:
+        # A rejected joint placement may have dominated a surviving one.
+        options = result["alternatives"]
+        scores = {i:tuple(r["estimates"][k] for k in result["frontier_axes"])
+                  for i,r in enumerate(options)}
+        result["frontier"] = [options[i] for i,_ in _front(scores)]
+    elif "legal" in result:
+        # Only returned candidates were screened. A search count cannot
+        # certify poses that were never returned.
+        result["legal_before_intent"] = result["legal"]
+        result["legal"] = len(result["frontier"])
+        if not result["alternatives"] and result["frontier"]:
+            result["alternatives"] = result["frontier"][:1]
+    if not result["alternatives"]:
+        result.update(intent_blocked=True, reason="No proposed placement satisfies the declared intent.")
+        result["conflicts"] = rejected[0]["conflicts"] + result.get("conflicts", [])
+        projection = result.get("projection")
+        if projection is not None:
+            projection.update(status="rollback", place={}, conflicts=result["conflicts"], reason=result["reason"])
+            projection.pop("deviation_mm", None)
+            result["coverage"] = projection["coverage"]
+        result.setdefault("coverage", dict(checked=["declared orientation and planar access"]))
+    if result["request"].get("requested"):
+        _with_corrections(result, snapshot.board)
+
+
 def _preflight(snapshot, request, bodies, approaches, conflicts, unknown):
     board = snapshot.board
     counts = Counter(f.ref for f in board.footprints)
@@ -160,16 +268,15 @@ def _preflight(snapshot, request, bodies, approaches, conflicts, unknown):
         if ref not in parts or spec["side"] not in ("F", "B"):
             raise ValueError("unknown component or side")
         f = parts[ref]
-        angle = _num(spec["angle_deg"])
+        _num(spec["angle_deg"])
         if "haslam_pose_unknown" in f.attrs:
             unknown.append(dict(kind="orientation", ref=ref, expected=spec))
-        elif f.side != spec["side"] or abs((f.rot-angle+180)%360-180) > 1e-5:
+        elif _wrong_orientation(f.side, f.rot, spec):
             conflicts.append(dict(kind="orientation", ref=ref, actual=[f.side, f.rot],
                                   expected=spec, confidence=spec["confidence"]))
-    all_kinds = {"footprints", "pads", "tracks", "vias", "copperpour"}
     areas = []
     for i, ko in enumerate(board.keepouts):
-        forbid = {k for k in all_kinds if getattr(ko, k)}
+        forbid = {k for k in _KINDS if getattr(ko, k)}
         for layer in ko.layers:
             areas.append((ko.outline, layer, forbid, ko.footprint,
                           dict(kind="keepout", id=ko.uuid or i, owner=ko.footprint, confidence="declared")))
@@ -181,23 +288,11 @@ def _preflight(snapshot, request, bodies, approaches, conflicts, unknown):
         _ring(spec["ring"])
     specified = {s["ref"] for s in access if s["kind"] == "plug"}
     regions = access + [s for s in approaches if s["ref"] not in specified]
-    for spec in regions:
-        owner = parts[spec["ref"]].uuid
-        forbid = all_kinds if spec["kind"] in ("fingers", "antenna") else {"footprints"}
-        areas.append((sh.Polygon(spec["ring"]), spec["side"]+".Cu", forbid, owner,
-                      {k:v for k,v in spec.items() if k != "ring"}))
+    areas.extend(_access_area(spec, parts) for spec in regions)
     if areas:
         tree = sh.STRtree([a[0] for a in areas])
         kinds = set.union(*(a[2] for a in areas))
-        for layer, kind, owner, key, g in _obstacles(snapshot, bodies, kinds):
-            for idx in tree.query(g, predicate="intersects"):
-                region, target, forbid, exempt, detail = areas[idx]
-                if layer != target or kind not in forbid or (owner and owner == exempt):
-                    continue
-                hit = g.intersection(region)
-                if hit.area > 1e-5:
-                    conflicts.append(dict(detail, layer=layer, blocker=key, obstacle=kind,
-                                          bounds_mm=hit.bounds, mm2=hit.area))
+        conflicts.extend(_area_hits(areas, tree, _obstacles(snapshot, bodies, kinds)))
     return dict(conflicts=conflicts, unresolved=unknown, access=regions, orientation=orientation,
                 scope="Planar screen only. Verify body heights, insertion, contact finish, thermal performance "
                       "and rule applicability in the editor. Inferred conflicts are advisory.")
@@ -230,7 +325,9 @@ def inspect(snapshot, request=None, *, loads=None):
         unknown.append(dict(kind="missing_rules"))
     parts, bodies, approaches = _inventory(board, outline, conflicts, unknown)
     preflight = _preflight(snapshot, request, bodies, approaches, conflicts, unknown)
+    preflight["pad_edges"] = pad_edges.inspect(board)
     overview = dict(parts=len(parts), pads=sum(len(f.pads) for f in board.footprints),
+                    pad_edges=preflight["pad_edges"]["summary"],
                     nets=len(board.nets), locked=[f.ref for f in board.footprints if f.locked],
                     layers=board.stackup.copper, bounds_mm=None if outline.is_empty else outline.bounds,
                     keepouts=len(board.keepouts), no_pads=[f.ref for f in board.footprints if not f.pads])

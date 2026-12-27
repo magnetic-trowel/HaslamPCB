@@ -111,9 +111,12 @@ def intent(snapshot, loads, checks):
         hypotheses = infer_compact(snapshot, loads)
         compact = sorted(hypotheses)
     policy(snapshot, loads, fixed, compact)
-    return dict(preserve_nets=sorted(set(fixed)), compact_nets=sorted(set(compact)),
-                hypotheses=hypotheses, compact_declared="compact_nets" in checks,
-                checks_sha256=digest(checks))
+    result = dict(preserve_nets=sorted(set(fixed)), compact_nets=sorted(set(compact)),
+                  hypotheses=hypotheses, compact_declared="compact_nets" in checks,
+                  checks_sha256=digest(checks))
+    if "parts" in checks:
+        result["parts_sha256"] = digest(checks["parts"])
+    return result
 
 
 def _binding(report):
@@ -148,6 +151,14 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
                         "Confirm roles, permitted geometry, impedance and access.",
                         "Edit a separate copy, refill, check connectivity, protected geometry, masks and native DRC.",
                         "Compare actual copper, drop, loop, pickup, thermal relief and assembly with the parent."])
+    if "parts_sha256" in policy:
+        parts = report.get("checks", {}).get("parts", {})
+        failed = [ref for ref, row in parts.items() if "error" in row]
+        if failed or digest({ref:r.get("expected") for ref,r in parts.items()}) != policy["parts_sha256"]:
+            reason = "Resolve the requested part and pin checks" + (" for " + failed[0] if failed else "")
+            response["skipped"]["all"] = reason
+            response["warnings"].append(reason)
+            return response
     request_intent = access_guard.bound_intent(report)
     if request_intent is not None:
         issues = access_guard.declared(report["inspect"]["preflight"])

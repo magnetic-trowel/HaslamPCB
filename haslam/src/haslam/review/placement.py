@@ -11,6 +11,7 @@ from shapely.affinity import translate
 from haslam.board.geom import track_line
 from haslam.board.transform import courtyard, place_geom, rotate
 from haslam.place.legalize import hole_shape, pad_shape
+from .pad_edges import annotate_fixed
 from .summary import digest
 
 
@@ -350,7 +351,8 @@ def plan(snapshot, spec, protected=()):
     if isinstance(spec,dict) and "requested" in spec:
         if spec.keys()-{"requested","fixed","radius_mm","step_mm","clearance_mm"}:
             raise ValueError("projection accepts requested, fixed, radius_mm, step_mm and clearance_mm")
-        return project(snapshot,protected=protected,**spec)
+        report = project(snapshot,protected=protected,**spec)
+        return annotate_fixed(snapshot.board,report,spec.get("fixed",()),protected)
     roles = ("drive", "feed", "return", "sensitive")
     if not isinstance(spec,dict) or spec.keys()-{"move","angles",*roles,"step_mm","rounds","limit","clearance_mm","corridor_mm"}:
         raise ValueError("expected move, paths and optional angles, step_mm, clearance_mm, corridor_mm, rounds, limit")
@@ -646,7 +648,7 @@ def plan(snapshot, spec, protected=()):
         move={n:p for n,p in zip(names,state) if p!=origin[n]}
         return dict(id=digest([snapshot.saved.board_sha256,move])[:16],place=move,
                     estimates=dict(zip(axes,scores[state])))
-    return dict(schema="haslam.review.placement/1",board_sha256=snapshot.saved.board_sha256,
+    report = dict(schema="haslam.review.placement/1",board_sha256=snapshot.saved.board_sha256,
                 scope="Planar placement proxies only. Corridors screen straight same-face links against current "
                       "foreign copper and track keepouts. Rip up affected routes, reroute, refill, DRC and remeasure."
                       + (f" {len(unresolved)} legs omitted from corridors for lack of a shared outer layer."
@@ -659,3 +661,4 @@ def plan(snapshot, spec, protected=()):
                 alternatives=[dict(entry(s),focus=axis,corridors=list(corridors(s,points(s))))
                               for s,axis in chosen.items()],
                 frontier=[entry(s) for s,_ in front])
+    return annotate_fixed(b,report,(),protected)

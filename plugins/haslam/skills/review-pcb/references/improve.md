@@ -176,6 +176,15 @@ resolved increases (`higher_delta`, relative to the original) and
 overlapping ranges for the primary choice and at most one alternative.
 Metric names give the units. Check `unresolved`, `missing` and conditional
 evidence first. Use an explicit `--limit` to shorten long lists.
+Verify any assumed stackup or copper thickness in `build`. Look for
+`check_facing` even if total switch area decreased. The same total plate
+estimate can hide new exposure of a feedback net. Each
+`facing_mm2/source/opposite` and `facing_pF/source/opposite` entry covers
+the named pair across adjacent faces. In those two keys, `~1` encodes a
+slash and `~0` a tilde. Zero projected overlap does not rule out fringing
+or magnetic coupling. Check victim impedance, reference and return paths.
+Rerun older comparisons to get per-victim results.
+
 The table includes the original,
 recommended and other measured layouts. Look for a smaller gain that also
 avoids adding switch copper, aggravating a return or introducing a new
@@ -184,8 +193,10 @@ the native record for excluded copies. Use `--portfolio portfolio.json
 --actions --limit 0` for both views in one request.
 
 If a measured `alternative` appears, it improves the requested axis over
-the input while avoiding the named increase in switch area, plate estimate
-or new land warnings. Read `remaining_vs_input` for penalties it shares
+the input while avoiding the named increase in switch area, opposing-net
+exposure, plate estimate or new land warnings. A `withheld` choice would
+remove at least one such cost but its sampled ranges overlap the input.
+Read `remaining_vs_input` under `--actions` for penalties it shares
 with the provisional choice, including changes below displayed rounding.
 Among options that still improve the preferred measure, this view favors
 removing a strict superset of those flags. Use the table for partial gains.

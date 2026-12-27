@@ -58,3 +58,54 @@ def test_common_copper_and_failures(tmp_path):
                            "empty": dict(drive=[])})
     assert rows.pop("shared")["shared_V"] == pytest.approx(-2*1.72e-5*10/(.5*.035))
     assert all("error" in row for row in rows.values())
+
+
+def test_loop_direction_requires_physical_closure(tmp_path):
+    from haslam.review.actions import compact, next_step
+    from haslam.review.guarded import propose
+    from haslam.review.trade import measure, record, rank, decision
+    def plug(ref,x):
+        return f'''(footprint "X" (layer "F.Cu")(at {x} 0)(property "Reference" "{ref}")
+           (pad "1" smd rect (at 0 0)(size 1 1)(layers "F.Cu")(net "V"))
+           (pad "G.2" smd rect (at 0 4)(size 1 1)(layers "F.Cu")(net "G")))'''
+    board=Snapshot(pcb(tmp_path,plug("J1",0)+plug("U.1",11)+track(0,11)+track(0,11,y=4,net="G")))
+    feed=["V","J1.1","U.1.1"]
+    back=["G","U.1.G.2","J1.G.2"]
+    bad=dict(drive=[feed,["G",back[2],back[1]]])
+    loads={"V":{"J1.1":1,"U.1.1":-1}}
+    ok=analyze(board,dict(correct=dict(drive=[feed,back])),pitch=.5,refine=True)["correct"]
+    assert ok["drive_area_mm2"]==pytest.approx(44.) and "unverified_links" not in ok
+    checks={"loops":{"input":bad}}
+    report=measure(board,loads,checks,.5)
+    assert "leg direction" in compact(report)["findings"][0]["error"]
+    assert "leg direction" in next_step(report)["blocked_measurements"][0]["error"]
+    result=decision(rank({"input":record(report)},"input"))
+    assert result["recommended"] is None and "leg direction" in result["blocked"]["reasons"][0]
+    guarded=propose(board,loads,loops=checks["loops"],trials=[])
+    assert "leg direction" in guarded["projections"]["input"]["error"] and not guarded["trials"]
+    receiver=analyze(board,dict(r=dict(drive=[feed,back],receiver=bad["drive"])),pitch=.5)
+    assert "receiver" in receiver["r"]["error"]
+    # Dedicated external jumpers are possible. Require exact pin order, and
+    # illustrate why a vanishing residual alone could not validate this input.
+    crossed=[["U.1.1","J1.G.2"],["U.1.G.2","J1.1"]]
+    rows=analyze(board,{str(i):dict(bad,external_links=links) for i,links in enumerate((
+        crossed, crossed[:1], crossed+crossed, [p[::-1] for p in crossed], True))},pitch=.5)
+    assert rows["0"]["drive_area_mm2"]<1.e-7 and rows["0"]["external_links"]==crossed
+    assert all("error" in rows[str(i)] for i in range(1,5))
+
+
+def test_unverified_external_links_cannot_drive_a_ranking(tmp_path):
+    from haslam.review.actions import compact, next_step
+    from haslam.review.frontier import compare
+    from haslam.review.trade import measure, record, rank, decision
+    board=Snapshot(pcb(tmp_path,branch("P",0)+branch("G",4)))
+    checks=dict(loops={"x":dict(drive=rect("P","G"))})
+    report=measure(board,{"P":{"Pa.1":1,"Pb.1":-1}},checks,.5)
+    links=[["Pb.1","Gb.1"],["Ga.1","Pa.1"]]
+    assert compact(report)["findings"][0]["unverified_links"]["drive"]==links
+    assert next_step(report)["witness"]["unverified_links"]["drive"]==links
+    r=record(report)
+    assert "drive_area_mm2/x" not in r["samples"] and "external_links/x" in r["missing"]
+    assert decision(rank({"input":r},"input"))["unverified_links"]["x"]["drive"]==links
+    front=compare({"a":report,"b":report},[["loops","x","drive_area_mm2"]])
+    assert set(front["unresolved"])=={"a","b"}

@@ -14,6 +14,8 @@ def _ranges(report, axes):
             row = report["results"][key]
         else:
             row = report["checks"][section][key]
+        if section == "loops" and row.get("unverified_links"):
+            raise ValueError("verify external loop links")
         if section == "returns":
             from .returns import concerns
             if concerns(row).get("unverified"):
@@ -84,6 +86,16 @@ def compare(reports, axes):
             legacy.append(name)
         if not r.get("preserved_sha256"):
             unresolved[name] = "rerun review to fingerprint protected geometry and locks"
+            continue
+        zones = r.get("zone_layers")
+        if not isinstance(zones, list) or any(not isinstance(z, dict) for z in zones):
+            unresolved[name] = "rerun review to verify saved fill coverage"
+            continue
+        incomplete = [z for z in zones if z.get("status") != "saved_unverified"]
+        if incomplete:
+            z = incomplete[0]
+            unresolved[name] = (f"{z.get('status') or 'unknown'} fill on {z.get('net') or '(no net)'} "
+                                f"{z.get('layer', '?')} zone {z.get('id', '?')}")
             continue
         if any("error" in row or "error" in row.get("refinement", {})
                for row in r["results"].values()):

@@ -26,10 +26,19 @@ def test_small_current_keeps_resistance_and_units(tmp_path,capsys):
     assert "trial" not in command(capsys,[args[0],"--next"])
     r["zone_layers"]=[dict(status="missing", net="GND")]
     assert "trial" not in next_step(r)
+    blocked=dict(r,results={"GND":dict(error="missing fill")},checks={
+        "loops":{"bypass":dict(error="GND U1.2 to C1.2 missing fill")}},checks_sha256="demo")
+    step=next_step(blocked)
+    assert step["blocked_count"]==2
+    assert step["blocked_measurements"]==[
+        dict(section="results",key="GND",error="missing fill"),
+        dict(section="loops",key="bypass",error="GND U1.2 to C1.2 missing fill")]
     r["zone_layers"]=[]
     r["results"]["V"]["refinement"]["error"]="no finer solution"
     blocked=next_step(r)
     assert "trial" not in blocked and "problems" in blocked
+    assert blocked["blocked_measurements"]==[
+        dict(section="results",key="V",mesh="fine",error="no finer solution")]
 
 
 def test_connectivity_comes_first(tmp_path,capsys):
@@ -37,6 +46,24 @@ def test_connectivity_comes_first(tmp_path,capsys):
     step=command(capsys,[str(path),"--next"])
     assert step["witness"]["kind"]=="split"
     assert "trial" not in step
+
+
+def test_largest_stroke_is_distinct_from_the_first_edit(tmp_path,capsys):
+    from haslam.review.assist import _identity
+    run=command(capsys,fixture(tmp_path)+["--assist","--refine"])
+    rail=run["guide"]["nets"]["V"]
+    rail["tracks"][0]["trial"]=dict(unavailable="no centered expansion",centered_limit_mm=.2,
+                                    blocker={"kind":"fill","net":"GND"})
+    def first(edit):
+        row=dict(kind="paired",edit=edit)
+        row["id"]=_identity(run,run["assist"]["policy"],row)
+        run["assist"]["variants"]=[row]
+        return next_step(run)["largest_exclusive_stroke"]
+    unchanged=first({"tracks":{"elsewhere":.6}})
+    assert unchanged["direct_resize_mm"] is None and "refill" not in unchanged
+    grew=first({"tracks":{ID:.4}})
+    assert grew["direct_resize_mm"]==.4 and grew["refill"]["net"]=="GND"
+    assert grew["policy"]==rail["policy"] and grew["refill"]["fixed_fill_limit_mm"]==.2
 
 
 def test_next_step_obeys_edit_and_mesh_uncertainty(tmp_path, capsys):

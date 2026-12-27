@@ -95,6 +95,12 @@ with the same command.
 ```
 
 Examine displacement and conflict records before accepting the result.
+When `--next` reports `pad_edges`, check the named land against the
+board edge, slots and applicable native rules. Moving unrelated parts
+cannot resolve a fixed connector's clearance. The report identifies
+explicit project limits and uncertainty about custom or missing rules.
+On a bare placement, a `placement_id` and split count mean that the
+pose still needs routing and verification.
 The search is local. A placement that fails within this radius may work
 elsewhere. Geometry, congestion and loop area are planning aids. Recompute
 routed electrical quantities after editing. Never translate area into an

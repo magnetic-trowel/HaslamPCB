@@ -18,6 +18,7 @@ from haslam.board.geom import track_line
 from haslam.board.transform import place_geom
 from haslam.place.legalize import hole_shape, pad_shape
 from .intent import approach
+from .pad_edges import annotate_fixed
 from .placement import _extent, _front, _with_corrections, project
 from .probe import _clearance
 from .summary import digest
@@ -782,6 +783,7 @@ def propose(snapshot, requested, *, fixed=(), loads=None, drive=(), preserve_net
                                          "pad and drill spacing","keepouts","fixed connector access estimates"],
                                 pending=["native checks","unmoved pairs","nonrectangular route obstacles",
                                          "custom rules","layer changes","mating and height","routed measurements"]))
+    annotate_fixed(b,result,fixed,protected)
     if not b.outline or sh.union_all(b.outline).is_empty:
         result["reason"]="placement needs a closed board outline"
     elif conflicts:
@@ -797,7 +799,7 @@ def propose(snapshot, requested, *, fixed=(), loads=None, drive=(), preserve_net
         result["reason"]="missing component extent and land geometry"
         return _with_corrections(result,b)
     score = _Score(scene,pairs,owners)
-    result["baseline"]=score.score(target,True)
+    result["baseline"].update(score.score(target,True))
     result["drive_closed"]=score.closed
     result["conflicts"]=scene.check(snapshot,target)
     seed = target
