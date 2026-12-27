@@ -227,7 +227,7 @@ def _by_record(monkeypatch, value, pins, topologies=None, exposed=(), below=()):
     own, own_limits = roles._record_pins, S.limits
     monkeypatch.setattr(roles, '_record_pins', lambda t: ((value, pins, set(exposed), set(below)),) if value in t else own(t))
     if topologies:
-        monkeypatch.setattr(S, 'limits', lambda t: {'topologies': frozenset(topologies)} if value in t else own_limits(t))
+        monkeypatch.setattr(S, 'limits', lambda t, *own: {'topologies': frozenset(topologies)} if value in t else own_limits(t, *own))
 
 
 def _pads(ref, value, nets, lib='Package_DFN_QFN:QFN-24'):
