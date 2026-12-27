@@ -309,7 +309,11 @@ def test_parallel_vias(board, tmp_path, mode):
     flows = [b["amps"] for b in selected["barrel_currents"]]
     assert sum(flows) == pytest.approx(LIMITS["amps"])
     assert max(flows) > min(flows)
-    assert len(flows) == (4 if mode == "efficiency" else 2)
+    from haslam.route.critical_physics import vias_needed
+    if mode == "efficiency":                                       # as many as the current needs and the track holds
+        assert 4 <= len(flows) <= vias_needed(LIMITS["amps"], .3)
+    else:
+        assert len(flows) == 2
     dst = tmp_path / "array.kicad_pcb"
     groups = obj.write(dst)
     b = load(dst)
@@ -317,6 +321,60 @@ def test_parallel_vias(board, tmp_path, mode):
     assert len(set(pc.journal_keys(obj, ("widen",)).values())) == 1
     obj.write(dst, skip=set(groups.values()))
     assert dst.read_bytes() == p.read_bytes()
+
+
+def _row(obj, flows, spec=None):
+    """The largest row _arrays offers on the board's own tracks and the planner's fills of VIN."""
+    ts = [t for t in obj.board.tracks if t.net == "VIN"]
+    own = opt._own(obj, "VIN", ts, [])
+    rows = list(opt._arrays(obj, own, ts, [v for v in obj.board.vias if v.net == "VIN"], flows, spec or {}))
+    return own, rows[-1] if rows else []
+
+
+def _relaid(p, tracks, vias):
+    """The probe's VIN path replaced by tracks [(layer, width, a, b)] and vias [(x, y)]."""
+    from haslam.route import critical_write as W
+    s = p.read_text()
+    _, a, b = next(x for x in W._blocks(s, ("segment",)) if '(net "VIN")' in s[x[1]:x[2]])
+    p.write_text(s[:a] + "".join(W.track_sexpr("VIN", l, w, u, v, locked=False) for l, w, u, v in tracks)
+                 + "".join(W.via_sexpr("VIN", x, y, .6, .3, locked=False) for x, y in vias) + s[b:])
+    return p
+
+
+@pytest.mark.parametrize("ends", ["two", "three", "pour"])
+def test_vias_join_whatever_copper_meets_at_the_loaded_one(board, ends):
+    """Two track ends, a third track or a pour in place of a track: the shared copper decides, not the count of ends."""
+    from shapely.geometry import Point, box
+    tracks = [("F.Cu", 3., (108, 106), (119, 106)), ("B.Cu", 3., (119, 106), (130, 106))]
+    if ends == "three":
+        tracks.append(("F.Cu", 3., (119, 106), (119, 109)))
+    if ends == "pour":
+        tracks.pop()
+    obj = planner(_relaid(board(), tracks, [(119, 106)]), dict(nets={"VIN": LIMITS}))
+    if ends == "pour":
+        obj.fills["VIN"] = {"B.Cu": [box(117, 104, 130, 108)]}
+    own, row = _row(obj, {(119., 106.): 15.})
+    assert len(row) >= 8                       # 15 A: far more than the four a fixed limit gave
+    for v in row:
+        assert all(own[l].covers(Point(v.x, v.y).buffer(v.size / 2)) for l in ("F.Cu", "B.Cu"))
+    assert min(math.dist((u.x, u.y), (v.x, v.y)) for u in row for v in row if u is not v) >= .55
+
+
+def test_a_second_via_close_by_does_not_stop_the_net(board):
+    tracks = [("F.Cu", 3., (108, 106), (119, 106)), ("B.Cu", 3., (119, 106), (130, 106))]
+    obj = planner(_relaid(board(), tracks, [(119, 106), (118.44, 106)]), dict(nets={"VIN": LIMITS}))
+    assert _row(obj, {(119., 106.): 10., (118.44, 106.): 5.})[1]
+
+
+def test_a_via_within_its_share_or_without_current_asks_for_no_more(board):
+    obj = planner(opposite_side(board), dict(nets={"VIN": LIMITS}))
+    assert not _row(obj, {})[1]
+    assert not _row(obj, {(119., 106.): 5.}, dict(max_parallel_vias=1))[1]
+
+
+def test_doubling_offers_few_different_counts():
+    assert [len(r) for r in opt.doubling([list(range(9))], lambda s, chosen: True)] == [1, 2, 4, 8, 9]
+    assert [len(r) for r in opt.doubling([[1, 2], [1, 3]], lambda s, chosen: s not in chosen)] == [1, 3]
 
 
 @pytest.mark.parametrize("reason", ["locked", "blocked", "off"])

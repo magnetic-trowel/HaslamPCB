@@ -11,6 +11,7 @@ from . import arcs
 
 def links(pc, net, pads, tracks, spec, cfg, inj):
     """Grow one group per terminal. All supporting copper must exist in this candidate."""
+    from .copper_opt import barrels_for, doubling
     from .stage_fill import HeldFill
     sp = pc.sp
     held = HeldFill(sp, pc.fills)
@@ -29,7 +30,6 @@ def links(pc, net, pads, tracks, spec, cfg, inj):
     for g in copper.values():
         prepare(g)
     lands = [it for it in sp.pads if it.kind == "pad" and it.net == net and it.smd]
-    limit = spec.get("max_parallel_vias", 4)
     active = sorted((p for p in pads if inj.get(p[0])), key=lambda p: (-abs(inj[p[0]]), p[0]))[:8]
     for inside in (False, True):
         if not (allow if inside else stitch and fills):
@@ -47,6 +47,7 @@ def links(pc, net, pads, tracks, spec, cfg, inj):
             opposite = [g for l, g in copper.items() if l != layer and (inside or l in fills or layer in fills)]
             if not opposite:
                 continue
+            limit = barrels_for(abs(inj[token]) * spec["amps"], d, spec)
             x, y = pad.centroid.coords[0]
             x0, y0, x1, y1 = pad.bounds
             if inside:
@@ -94,13 +95,8 @@ def links(pc, net, pads, tracks, spec, cfg, inj):
                     break
             if row:
                 rows.append(row)
-        added = []
-        for i in range(max(map(len, rows), default=0)):
-            before = len(added)
-            for row in rows:
-                if i < len(row):
-                    v = row[i]
-                    if all(math.hypot(v.x-u.x, v.y-u.y) >= pitch-2e-6 for u in added):
-                        added.append(v)
-            if len(added) > before:
-                yield "via-in-pad" if inside else "plane stitch", list(added)
+        def legal(v, chosen):
+            return all(math.hypot(v.x-u.x, v.y-u.y) >= pitch-2e-6 for u in chosen)
+
+        for added in doubling(rows, legal):
+            yield "via-in-pad" if inside else "plane stitch", added

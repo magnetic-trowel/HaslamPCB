@@ -21,6 +21,9 @@ from haslam import materials
 from . import arcs
 
 
+LINK_VIAS = 4          # vias offered per junction when the current alone asks for fewer (more copper in parallel)
+
+
 def _positive(value, field, zero=False):
     if type(value) not in (float, int) or not math.isfinite(value) or value < 0 or (not zero and value == 0):
         raise ValueError(f"Invalid {field}: {value!r}")
@@ -385,71 +388,96 @@ def _direct(pc, ts, items, pads, spec, vias):
             return
 
 
-def _arrays(pc, pieces, vias, limit):
-    """Grow a transverse row through *existing* shared track copper. No via-in-pad or stub assumptions.
-    Test spacing on all layers, including spacing between prospective holes. Return incremental rows."""
-    if limit < 2 or not vias or len(vias) > 16 or any(v.locked for v in vias):
-        return
+def barrels_for(amps, drill, spec):
+    """Through vias to offer a current of `amps` between two layers, the existing one included: the policy's own
+    max_parallel_vias, else the count the current needs (critical_physics.vias_needed) and at least LINK_VIAS. An
+    offer, not a verdict: the sheet solve prices every row with the holes it cuts, and keeps the cheapest."""
+    from .critical_physics import vias_needed
+    return spec.get("max_parallel_vias") or max(LINK_VIAS, vias_needed(amps, drill))
+
+
+def doubling(rows, legal):
+    """Merge rows of sites round by round and yield the merged list after 1, 2, 4 ... rounds and after the last: a
+    few clearly different counts for a finite budget of solves. legal(site, chosen): may the site join the chosen?"""
+    added, sent = [], 0
+    longest = max(map(len, rows), default=0)
+    for i in range(longest):
+        for row in rows:
+            if i < len(row) and legal(row[i], added):
+                added.append(row[i])
+        if len(added) > sent and (i + 1 == longest or (i + 1) & i == 0):
+            sent = len(added)
+            yield list(added)
+
+
+def _arrays(pc, own, pieces, vias, flows, spec):
+    """Rows of through vias beside the *existing* ones, in the copper both ends of each already share.
+
+    own: {layer: the net's copper} of the candidate; flows: {(x, y): A} each via carries. A new via's whole land lies
+    in the same pieces of copper as the via it relieves, on at least two of the layers that via joins, so it needs no
+    stub, whatever meets there: two track ends, several, or one and a pour. No via-in-pad assumption.
+    Spacing is tested on all layers and between the prospective holes. A via that carries no more than one barrel's
+    share asks for none, so a second pass adds nothing to a row."""
     from .stage_fill import HeldFill
-    held = HeldFill(pc.sp, pc.fills)
-    net = vias[0].net
-    # Re-running the pass must not grow a second row on top of an existing cluster.
-    if any(math.hypot(u.x - v.x, u.y - v.y) <= max(u.size, v.size, pc.sp.same_net_via_pitch(net)) + .02
-           for i, u in enumerate(vias) for v in vias[:i]):
+    if any(v.locked for v in vias):
         return
+    held = HeldFill(pc.sp, pc.fills)
     ends = {}
     for p in pieces:
         if p.mid is None:
             for a, b in ((p.start, p.end), (p.end, p.start)):
-                ends.setdefault(a, []).append((p.layer, b, p.width))
-    rows = []
-    pitch = pc.sp.same_net_via_pitch(net)
-    for v in vias:
-        pos = (v.x, v.y)
-        legs = ends.get(pos, [])
-        if v.locked or v.type != "through" or len(legs) != 2 or legs[0][0] == legs[1][0]:
+                ends.setdefault(a, []).append(math.atan2(b[1] - a[1], b[0] - a[0]))
+    parts = {l: list(getattr(g, "geoms", [g])) for l, g in own.items()}
+    rows, steps = [], {}
+    for v in sorted(vias, key=lambda v: (-flows.get((v.x, v.y), 0.0), v.x, v.y)):
+        want = barrels_for(flows.get((v.x, v.y), 0.0), v.drill, spec) - 1
+        if v.type != "through" or want < 1 or flows.get((v.x, v.y), 0.0) <= 0:
             continue
-        # Each new annulus fits inside the end caps of both tracks. A transverse row
-        # spreads the current across the trace width instead of shadowing the first barrel.
-        room = (min(w for _, _, w in legs) - v.size) / 2
-        step = max(v.size, pitch, v.drill + (pc.sp.settings.get("hole_to_hole") or .25)) + .01
-        if room < step:
+        here = Point(v.x, v.y)
+        joined = [g for l in sorted(parts) for g in parts[l] if g.covers(here)]
+        if len(joined) < 2:
             continue
-        x, y = legs[0][1]
-        angle = math.atan2(y - v.y, x - v.x)
-        row = []
-        for i in range(1, limit):
-            distance = i * step
-            if distance > room:
-                break
-            for sign in (1, -1):
-                a = round(v.x + sign * distance * math.sin(angle), 6)
-                b = round(v.y - sign * distance * math.cos(angle), 6)
-                if pc.sp.via_violations(net, a, b, size=v.size, drill=v.drill, first=True):
-                    continue
-                if held.blocks(net, a, b, v.size):
-                    continue
-                if any(math.hypot(a - u.x, b - u.y) < step - 2e-6 for u in row):
-                    continue
-                row.append(replace(v, x=a, y=b, uuid=""))
-                if len(row) == limit - 1:
-                    break
-            if len(row) == limit - 1:
-                break
-        if row:
-            rows.append((row, step))
-    added = []
-    for i in range(max((len(r) for r, _ in rows), default=0)):
-        before = len(added)
-        for row, step in rows:
-            if i >= len(row):
-                continue
-            via = row[i]
-            if all(math.hypot(via.x - u.x, via.y - u.y) >= max(step, u.size + .01, pitch + u.drill - via.drill + .01) - 2e-6
-                   for u in added):
-                added.append(via)
-        if len(added) > before:
-            yield list(added)
+        step = max(v.size, pc.sp.same_net_via_pitch(v.net),
+                   v.drill + (pc.sp.settings.get("hole_to_hole") or .25)) + .01
+        # Close-packed rings around the via. Across a trace a row spreads the current instead of shadowing the
+        # first barrel, so the lattice is laid across each leg that ends here, and along the axes.
+        best = []
+        for lean in sorted({round(a + math.pi / 2, 9) % (math.pi / 3) for a in ends.get((v.x, v.y), [0.0])}):
+            row = []
+            ring = 0
+            while len(row) < want and ring * (ring + 1) * 3 < 4 * want:
+                ring += 1
+                sites = []
+                for side in range(6):
+                    a0, a1 = lean + side * math.pi / 3, lean + (side + 2) * math.pi / 3
+                    for k in range(ring):
+                        sites.append((step * (ring * math.cos(a0) + k * math.cos(a1)),
+                                      step * (ring * math.sin(a0) + k * math.sin(a1))))
+                legs = ends.get((v.x, v.y), [0.0])
+                sites.sort(key=lambda s: (round(min(abs(math.cos(math.atan2(s[1], s[0]) - a)) for a in legs), 6),
+                                          round(math.hypot(*s), 6), s))
+                for dx, dy in sites:
+                    x, y = round(v.x + dx, 6), round(v.y + dy, 6)
+                    land = Point(x, y).buffer(v.size / 2)
+                    if sum(g.covers(land) for g in joined) < 2:
+                        continue
+                    if pc.sp.via_violations(v.net, x, y, size=v.size, drill=v.drill, first=True):
+                        continue
+                    if held.blocks(v.net, x, y, v.size):
+                        continue
+                    row.append(replace(v, x=x, y=y, uuid=""))
+                    if len(row) == want:
+                        break
+            if len(row) > len(best):
+                best = row
+        if best:
+            rows.append(best)
+            steps.update((id(u), step) for u in best)
+
+    def legal(via, chosen):
+        return all(math.hypot(via.x - u.x, via.y - u.y) >= max(steps[id(via)], steps[id(u)]) - 2e-6 for u in chosen)
+
+    yield from doubling(rows, legal)
 
 
 def _net_pads(pc, net):
@@ -690,6 +718,9 @@ def _search(pc, net, s, cfg, items):
     limits.update(w for w in pc.o["ladder"] if 0.6 * need <= w < cap)
     choices = {}
     array_calls = 0
+    carried = {}
+    for b in base[2].get("barrel_currents") or []:
+        carried[b["x"], b["y"]] = max(carried.get((b["x"], b["y"]), 0.0), b["amps"])
     profiles = list(_profiles(pc, ts, items, pads, s)) if ts else []
     if vias and ts and not cfg.get("auto"):
         for path, direct in _direct(pc, ts, items, pads, s, vias):
@@ -737,7 +768,7 @@ def _search(pc, net, s, cfg, items):
             if vias and path == "straight" and pc.o["vias"] and not any(t.locked for t in ts):
                 rows = set()
                 array_calls += 1
-                for added in _arrays(pc, opt[1], vias, s.get("max_parallel_vias", 4)):
+                for added in _arrays(pc, own(opt[1]), opt[1], vias, carried, s):
                     added = priceable(opt[1], added)
                     if not added or len(added) in rows:
                         continue

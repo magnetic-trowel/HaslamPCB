@@ -146,12 +146,14 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     if len({p[0] for p in ps}) != len(ps):
         from collections import Counter
         repeated = {k for k, count in Counter(p[0] for p in ps).items() if count > 1}
-        if loss_map or any(inj.get(k) for k in repeated):
+        if loss_map:
             raise Unsupported("duplicate pad tokens")
-        # An unexcited repeated pad number (e.g. connector shell tabs) does
+        # A terminal the plan drives through several lands of one number (a fuse clip, a battery terminal, a
+        # transistor's tab and pins) is one piece of the part's metal, far thicker than the copper: its lands
+        # share one node (_mesh). An unexcited repeated number (e.g. connector shell tabs) does
         # not imply an ideal short between physically disjoint lands. Only
         # actual contact can merge them. Keep these internal IDs out of pad_V.
-        ps = tuple((("land", i, k) if k in repeated else k, g, ll)
+        ps = tuple((("land", i, k) if k in repeated and not inj.get(k) else k, g, ll)
                    for i, (k, g, ll) in enumerate(ps))
     flow = tuple(sorted((k, v) for k, v in inj.items() if v))
     if (
@@ -183,7 +185,9 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
     """One bounded, immutable-by-convention assembly per geometric net.
     Excitations and frequency change conductances, not the mesh topology.
     """
-    nodes = {k: i for i, (k, _, _) in enumerate(ps)}
+    nodes = {}
+    for k, _, _ in ps:
+        nodes.setdefault(k, len(nodes))       # the lands of one driven terminal share a node
     n = len(nodes)
     blocks, barrels, sinks = [], [], []
     merged = {}
@@ -300,7 +304,7 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
                 lookup[i] = root
             blocks = [(lookup[ix], *data) for ix, *data in blocks]
             sinks = [(merged.get(i, i), h) for i, h in sinks]
-            for k, _, _ in ps:
+            for k in {k for k, _, _ in ps}:
                 nodes[k] = merged.get(nodes[k], nodes[k])
     barrels = [(merged.get(a, a), merged.get(b, b), *tail) for a, b, *tail in barrels]
     if not blocks or n > 100000:

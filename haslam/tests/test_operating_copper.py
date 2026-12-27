@@ -107,3 +107,28 @@ def test_a_line_the_sheet_cannot_solve_leaves_the_net_unresolved(monkeypatch):
 
 def test_ambient_without_rise_defaults_to_ten():
     assert op.estimates(dict(ambient_c=50), 0.035) == op.estimates(dict(ambient_c=50, rise_c=10), 0.035)
+
+
+def test_repeated_pads_of_a_driven_terminal_are_one_node():
+    """A load that takes its current through two lands of one number solves as one land joining both; it left the
+    whole net unresolved. An idle repeated number still shorts nothing."""
+    from shapely.geometry import box
+    from haslam.physics import copper_sheet as sheet
+
+    fills = {"F.Cu": [box(0, 0, 20, 4)]}
+    source = ("J1.1", box(0, 1, 1, 3), ("F.Cu",))
+    lands = [box(18, 0, 19, 1), box(18, 3, 19, 4)]
+
+    def solve(pads, inj):
+        return sheet.evaluate("V", [], [], pads, fills, inj, {"F.Cu": .035}, 1.6, {"F.Cu": 1e-5})
+
+    flow = {"J1.1": 1., "F1.1": -1.}
+    split = solve([source] + [("F1.1", g, ("F.Cu",)) for g in lands], flow)
+    joined = solve([source, ("F1.1", lands[0].union(lands[1]), ("F.Cu",))], flow)
+    alone = solve([source, ("F1.1", lands[0], ("F.Cu",))], flow)
+    assert split["power"] == pytest.approx(joined["power"], rel=1e-9)
+    assert split["power"] < alone["power"]
+    idle = [("X1.1", box(4, 0, 5, 1), ("F.Cu",)), ("X1.1", box(12, 0, 13, 1), ("F.Cu",))]
+    whole = solve([source] + idle + [("F1.1", lands[0], ("F.Cu",))], flow)
+    bridged = solve([source, ("X1.1", idle[0][1].union(idle[1][1]), ("F.Cu",)), ("F1.1", lands[0], ("F.Cu",))], flow)
+    assert whole["power"] > bridged["power"]
