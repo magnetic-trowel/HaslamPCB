@@ -833,6 +833,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - cell_price: [STATE#switches-critical](STATE.md#switches-critical)
 - cell_via_array: [STATE#switches-critical](STATE.md#switches-critical)
 - cell_widest_fit: [STATE#switches-critical](STATE.md#switches-critical)
+- cellid: [physics/comprehension#1-interface](topics/physics/comprehension.md#1-interface); [workflow/intent-file-fields#a4-facts](topics/workflow/intent-file-fields.md#a4-facts); [code circuit/cellid.py](../haslam/src/haslam/circuit/cellid.py) The ids of a board's commutation cells: one id, one cell
 - cellquote: [STATE#environment-variables](STATE.md#environment-variables); [research/physics/quick-physics-design#4-prototype-strip-and-tile-peec-on-the-buck-fixture-c](research/physics/quick-physics-design.md#4-prototype-strip-and-tile-peec-on-the-buck-fixture-c) (2026-12); [architecture/power-stage-synthesis#5-pst3-stage-synthesis](topics/architecture/power-stage-synthesis.md#5-pst3-stage-synthesis); [code excite/cellquote.py](../haslam/src/haslam/excite/cellquote.py) A fast quote of each switching cell's hot loop: the evaluator's cell window (haslam.excite.hotloop) solved ...
 - cells: [physics/hot-loop-evaluation#2-open-cells](topics/physics/hot-loop-evaluation.md#2-open-cells); [architecture/power-stage-human-parity#fast-pad-to-pad-pose-score-pst12-legalizer](topics/architecture/power-stage-human-parity.md#fast-pad-to-pad-pose-score-pst12-legalizer); [code stage/cells.py](../haslam/src/haslam/stage/cells.py) Stage primitives (PST12, docs/topics/architecture/power-stage-human-parity.md): member poses from a few knobs
 - cells-first: [research/routing/haslam-hot-loops#recommended-plan-and-ab-hotloop-ab](research/routing/haslam-hot-loops.md#recommended-plan-and-ab-hotloop-ab) (2026-12)
@@ -2649,7 +2650,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - haslam.board.model: [architecture/month-plan#contract-1-the-board-model-haslamboardmodel](topics/architecture/month-plan.md#contract-1-the-board-model-haslamboardmodel)
 - haslam.brief/1: [research/placement/haslam-comprehension-brief](research/placement/haslam-comprehension-brief.md) (worked, 2026-10); [physics/comprehension#1-interface](topics/physics/comprehension.md#1-interface)
 - haslam.bus: [research/routing/bus-yardstick-2611#what-it-is](research/routing/bus-yardstick-2611.md#what-it-is) (2026-11)
-- haslam.circuit: [physics/comprehension#31-part-kinds-and-net-roles](topics/physics/comprehension.md#31-part-kinds-and-net-roles)
+- haslam.circuit: [physics/comprehension#1-interface](topics/physics/comprehension.md#1-interface)
 - haslam.circuit.brief: [research/placement/haslam-comprehension-brief#code](research/placement/haslam-comprehension-brief.md#code) (worked, 2026-10)
 - haslam.circuit.resolve: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule)
 - haslam.em: [architecture/physics-driven-build#3b-capacitive-prices-stage-e3](topics/architecture/physics-driven-build.md#3b-capacitive-prices-stage-e3); [research/physics/field-solver-routing-and-intent#what-worked](research/physics/field-solver-routing-and-intent.md#what-worked)
