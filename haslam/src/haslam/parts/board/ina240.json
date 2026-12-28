@@ -1,0 +1,27 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA240",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA240(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+   "revision": "SBOS662C, July 2016, revised December 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a9f6c81d224a1a2df49c2f0843a3aad4c5a4383ad562780e4e62ae9ca5f3d3be"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "typ": 400,
+   "cond": "typical -3 dB bandwidth, all gains",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

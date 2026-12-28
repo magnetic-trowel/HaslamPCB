@@ -49,7 +49,8 @@ class Receivers:
                 if net in self.rails:
                     supplies.setdefault(p.ref, {"g": None})[net] = net
         self.bd = SimpleNamespace(part_kind=self.kind, pin_fn=self.pin_fn, rails=self.rails, grounds=self.grounds,
-                                  ic_nodes=supplies)
+                                  ic_nodes=supplies, pads_of=self.on,
+                                  net_of={tok: net for net, toks in self.on.items() for tok in toks})
         self.cells = {}
         ref = lambda u: (parts.get(u) or {}).get("ref", u)
         for s in brief.get("structures") or []:

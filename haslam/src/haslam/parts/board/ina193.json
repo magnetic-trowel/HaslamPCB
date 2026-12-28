@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA193",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA19[3-8](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina193.pdf",
+   "revision": "SBOS307G, May 2004, revised January 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "305554c39c24188d951909f5a21db3a997ed06c9672c691c5a9c44cc60ff120e"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "min": 200,
+   "max": 500,
+   "cond": "typical: INA193 and INA196 500, INA194 and INA197 300, INA195 and INA198 200 kHz",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

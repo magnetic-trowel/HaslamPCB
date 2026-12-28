@@ -83,9 +83,13 @@ AXIAL = (20e-9, 0.3)
 REG_R = 0.05
 REG_L = 0.2e-6
 PKG_L = 1.0e-9                  # IC pin: bond wire plus lead
+R_MIN = 1e-4                    # ohm, the least a resistive part has: the solve needs one
 FUSE_R = 0.1                    # ohm, a fuse's or resettable PTC's cold resistance (class prior), rating unknown
+FUSE_R_RANGE = (0.01, 1.0)      # ohm, from a cartridge's tens of mOhm to a small polyfuse's 0.1-1 Ohm
 FUSE_V = 0.1                    # V, a fuse's drop at its rated current: its element melts at a set power per length, so its
                                 # resistance falls as 1 / rating (ATO blade, 5x20 and chip fuses of 1-30 A: 60-150 mV)
+FUSE_V_RANGE = (0.06, 0.15)     # V, the same fuses' range
+FERRITE_R = 0.05                # ohm, a ferrite bead's DC resistance (class prior)
 PKG_R = 5e-3
 DIE_C = {"logic": 1e-9, "memory": 5e-9, "mcu": 5e-9, "fpga": 50e-9, "opamp": 20e-12, "regulator_linear": 1e-9,
          "regulator_switching": 1e-9, "adc_dac": 1e-9, "reference": 50e-12, "motor_driver": 2e-9, "": 1e-9}
@@ -255,6 +259,7 @@ class Board:
     #                                                switches, its loop's parts, hot-side caps, inductor, snubbers)
     inductors: dict = field(default_factory=dict)  # ref -> its winding's DC resistance (inductor_dcr's dict: DCR, lo,
     #                                                hi, source, basis, L), the circuit's R of the part
+    stated_R: dict = field(default_factory=dict)   # ref -> (typ, lo, hi): the resistance the operating facts state (build)
     switch_returns: dict = field(default_factory=dict)  # (controller, SW net) -> (ground net, emitter node, pins)
 
 
@@ -294,8 +299,10 @@ def port_kind(kind, part, pads):
     return None
 
 
-def build(board, brief=None):
-    """Board from a loaded haslam.board model (and its brief, built if absent)."""
+def build(board, brief=None, intent=None):
+    """Board from a loaded haslam.board model (and its brief, built if absent). intent: the operating facts; a resistance they state
+    for a part in series (parts.<ref>.R_on_ohm) is its circuit element's, so every solve has it. An inductor's DCR_ohm comes with the
+    board's fields (haslam.intent.facts.name_parts)."""
     from haslam.circuit import brief as B
     from haslam.circuit.netlist import Netlist
     if brief is None:
@@ -310,6 +317,15 @@ def build(board, brief=None):
     ground = max(sorted(grounds), key=lambda g: len(nl.nets[g].pins) if g in nl.nets else 0) if grounds else "GND"
     c = Circuit(ground)
     bd = Board(c, ground, grounds, rails, {}, {}, {})
+    from haslam.intent.facts import facts_of
+    from .beliefs import intent_value
+    intent = facts_of(intent)
+    for ref in intent.get("parts") or {}:
+        iv = intent_value(intent, "parts", ref, "R_on_ohm")
+        if iv:
+            bd.stated_R[ref] = tuple(max(x, R_MIN) for x in iv)
+            if iv[0] < R_MIN:
+                bd.assumptions.append(f"{ref}: {iv[0]:g} ohm stated, {R_MIN * 1e3:g} mOhm taken (the circuit's least resistance)")
     cell_parts = {}
     for s in brief.get("structures") or []:
         if s.get("kind") == "commutation_cell":
@@ -525,6 +541,13 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
     tw = _two(pins)
     pkg = V.package(part.lib_id)
     esl = ESL_THT if pkg.through_hole else ESL.get(pkg.size or "", ESL_DEFAULT)
+    said = bd.stated_R.get(ref)
+
+    def series_R(cls=None, what=""):
+        """The element's par: its resistance (typ, lo, hi) where that is stated or a class value, and how it is known. The heat band samples
+        it (haslam.excite.heat.params); an edit of the element changes it with the element (haslam.excite.evaluate.apply_edit)."""
+        return dict(R=said, R_source="intent", R_basis="the intent file") if said else \
+            dict(R=cls, R_source="prior", R_basis=f"DC resistance of {what}, no record of it: state parts.{ref}.R_on_ohm") if cls else {}
 
     def tok(p):
         return f"{ref}.{p.number}"
@@ -578,24 +601,25 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             par=dict(C=C, C_nominal=C0, ESR=esr, ESL=esl, polarized=bool(pkg.polarized),
                      nominal_source=origin, bias_curve=curve_used))
     elif kind == "resistor" and len(tw) == 2:
-        R = V.resistance(part.value)
+        R = said[0] if said else V.resistance(part.value)
         if R is None:
             R = 1e3
             two = V.e_ohms(part.value)[1]
             bd.assumptions.append(f"{ref}: value '{part.value}' unread" + (f" ({two[0]:g} or {two[1]:g} ohm: the text does not say which)"
                                                                           if two else "") + "; 1 kOhm assumed")
         a, b = tw
-        c.z(ref, a.net, b.net, _rl(max(R, 1e-4), 0.5e-9), tok(a), tok(b), "R")
+        c.z(ref, a.net, b.net, _rl(max(R, R_MIN), 0.5e-9), tok(a), tok(b), "R", par=series_R())
     elif kind == "fuse" and len(tw) == 2:
         # a fuse or resettable PTC conducts: its cold resistance (class prior: tens of mOhm for a cartridge, 0.1-1 Ohm
         # for a small polyfuse); left out, it opened every rail fed through it
         a, b = tw
         amps = re.search(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(m?)A(?![a-zA-Z])", str(part.value or ""))
         amps = float(amps.group(1)) * (1e-3 if amps.group(2) else 1.0) if amps else 0.0
-        R = FUSE_V / amps if amps else FUSE_R
-        c.z(ref, a.net, b.net, _rl(R, 2e-9), tok(a), tok(b), "R")
-        bd.assumptions.append(f"{ref}: fuse at {R * 1e3:.3g} mOhm cold resistance (" + (
-            f"{FUSE_V * 1e3:g} mV at its {amps:g} A rating" if amps else "class prior") + ")")
+        cls = tuple(v / amps for v in (FUSE_V, *FUSE_V_RANGE)) if amps else (FUSE_R, *FUSE_R_RANGE)
+        how = f"{FUSE_V * 1e3:g} mV at its {amps:g} A rating" if amps else "class prior"
+        c.z(ref, a.net, b.net, _rl(said[0] if said else cls[0], 2e-9), tok(a), tok(b), "R", par=series_R(cls, f"a fuse ({how})"))
+        if not said:
+            bd.assumptions.append(f"{ref}: fuse at {cls[0] * 1e3:.3g} mOhm cold resistance ({how})")
     elif kind == "inductor" and len(tw) == 2:
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
         L, how = inductance_of(part.value, text)
@@ -615,13 +639,13 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             bd.assumptions.append(f"{ref}: {L * 1e6:.3g} uH from its {how}")
         a, b = tw
         side, sbasis = (getattr(bd, "_sides", None) or {}).get(ref) or body_side(part.lib_id)
-        said = (getattr(part, "fields", None) or {}).get("facts.parts.DCR_ohm")      # haslam.intent.facts.name_parts
-        if said is not None:
+        field = (getattr(part, "fields", None) or {}).get("facts.parts.DCR_ohm")     # haslam.intent.facts.name_parts
+        key = "R_on_ohm" if said else "DCR_ohm"
+        if not said and field is not None:
             from haslam.intent.facts import interval
-            R, lo, hi = interval(said, f"facts.parts.{ref}.DCR_ohm")
-            d = dict(DCR=R, lo=lo, hi=hi, source="intent", basis=f"parts.{ref}.DCR_ohm (the intent file)")
-        else:
-            d = inductor_dcr(L, text, side, sbasis)
+            said = tuple(max(x, R_MIN) for x in interval(field, f"facts.parts.{ref}.DCR_ohm"))
+        d = dict(DCR=said[0], lo=said[1], hi=said[2], source="intent", basis=f"parts.{ref}.{key} (the intent file)") if said else \
+            inductor_dcr(L, text, side, sbasis)
         bd.inductors[ref] = dict(d, L=L, nominal_source=how or "fallback")
         if d["source"]=="part_table":
             bd.assumptions.append(f"{ref}: winding {d['DCR']:.6g} ohm from {d['basis']}")
@@ -630,7 +654,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
                                   f"{d['basis']}")
         # an inductor is open at the edges of a switching cell: winding capacitance carries it. Its winding: the 50 mOhm
         # stand-in it replaced had no source and read 6x a 1.8 uH 7 mm part's datasheet DCR (and 1/3 of a 10 uH 4 mm one)
-        c.z(ref, a.net, b.net, _par(_rl(d["DCR"], L), _rlc(0, 0, 5e-12)), tok(a), tok(b), "L")
+        c.z(ref, a.net, b.net, _par(_rl(d["DCR"], L), _rlc(0, 0, 5e-12)), tok(a), tok(b), "L", par=series_R())
     elif kind == "ferrite" and len(tw) == 2:
         a, b = tw
         R100 = 600.0
@@ -645,7 +669,8 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
                 bd.assumptions.append(f"{ref}: impedance '{part.value}' unread ({two[0]:g} or {two[1]:g} ohm: the text does not say "
                                       f"which); {R100:g} ohm at 100 MHz assumed")
         Lb = R100 / (2 * 3.14159 * 50e6)
-        c.z(ref, a.net, b.net, _par(_rl(0.05, Lb), _rl(R100, 0)), tok(a), tok(b), "FB")
+        c.z(ref, a.net, b.net, _par(_rl(said[0] if said else FERRITE_R, Lb), _rl(R100, 0)), tok(a), tok(b), "FB",
+            par=series_R((FERRITE_R,) * 3, "a ferrite bead (one class value, its spread not known)"))
     elif kind == "diode" and len(tw) == 2:
         a, b = tw
         if in_cell:

@@ -114,7 +114,7 @@ TEXT_RULES = [
     ('common_mode_choke', None, 3.0, rx(r'common.?mode|\bCMC\b|\bACM\d|\bDLW\d|\bDLP\d|\bWE-CNSW|\bSRF\d{4}|\bACT45|\bCMM\d|\bMCZ\d')),
     ('transformer', None, 2.5, rx(r'transformer|\btrafo\b|\bpulse transformer|\bmagnetics\b|\bHX\d{4}|\bH1102|\bHR6\d{4}|\bTL016')),
     # diodes
-    ('diode', 'schottky', 3.0, rx(r'schottky|\bBAT\d{2}|\bBAS40|\bSS\d{2,3}\b|\bSK\d{2,3}(?!\d)|\bSM5819|\b1N58\d{2}|\bMBRS?\d|\bPMEG\d|'
+    ('diode', 'schottky', 3.0, rx(r'schottky|\bBAT\d{2}|\bBAS[47]0|\bBAS30\d\d|\bSS\d{2,3}\b|\bSK\d{2,3}(?!\d)|\bSM5819|\b1N58\d{2}|\bMBRS?\d|\bPMEG\d|'
                                    r'\bSBR\d|\bSTPS\d|\bRB\d{3}|\bCUS\d|\bBS5817|\bSSA\d{2}|\bSKL\d|\bVSS\d|\bNSR\d|\bCDBA|\bDSS\d|'
                                    r'\bB\d{3,4}(-13|W|LW)?\b|\bSBRT|\bPDS\d|\bSL\d{2}\b|\bXBS\d|\b1N5817|\b1N5819')),
     ('diode', 'tvs', 3.0, rx(r'\bTVS\b|transient|\bSMAJ|\bSMBJ|\bSMCJ|\bSMF\d|\bP6KE|\bP4SMA|\b1\.5KE|\bSMDJ|\bSZ\w*\d|\bSLVU|'
@@ -123,7 +123,7 @@ TEXT_RULES = [
     ('diode', 'esd_array', 3.0, rx(r'\bUSBLC\d|\bTPD\d+E|\bESD\d{3}|\bPRTR5V|\bRCLAMP|\bSRV05|\bIP42\d{2}|\bNUP\d|\bSP05\d|'
                                     r'\bTPD\d[A-Z]|\bCM1213|\bESDA6|\bSRDA|\bPGB\d|\bNUF\d|\bECMF|\bESD7|\bTPD2|\bTPD4|\bPESD2CAN|'
                                     r'\bLCDA|\bULC\d|\bSMF05|\bCDDFN|\bH5VU|\besd protection|ESD array')),
-    ('diode', 'zener', 2.5, rx(r'zener|\bBZX\d|\bBZT\d|\bMMSZ|\bBZV\d|\bMM3Z|\bDZ2|\b1N47[2-6]\d|\bTZM|\bBZB\d|\bMMBZ52|\bPDZ\d|\bUDZ')),
+    ('diode', 'zener', 2.5, rx(r'zener|\bBZX\d|\bBZT\d|\bMMSZ|\bZMM\d|\bBZV\d|\bMM3Z|\bDZ2|\b1N47[2-6]\d|\bTZM|\bBZB\d|\bMMBZ52|\bPDZ\d|\bUDZ')),
     ('diode', 'rectifier', 2.0, rx(r'\brectifier\b|\b1N400\d|\b1N540\d|\bS1[A-M]\b|\bUS1[A-M]|\bES[12][A-J]\b|\bMURS?\d|\bUF400\d|'
                                    r'\bRS1[A-M]|\bGS1[A-M]|\bSM4007|\bSOD4007|\bFR10\d|\bRL20\d|\bM7\b|\bUS2[A-M]|\bES1D|\bSF\d{2}\b')),
     ('diode', 'signal', 2.0, rx(r'switching diode|small signal|\b1N4148|\b1N914|\bBAV\d{2}|\bBAS\d{2,3}|\bBAW\d{2}|\b1SS\d|\bLL4148|'
@@ -269,7 +269,7 @@ IC_RULES = [  # specific families first: the first match the part's body allows 
                        r'\bMIC44\d{2}|\bTC44\d{2}|\bADUM4\d{3}|\bLTC70\d{2}|\bMAX1561|\bgate driver|\bEPC23104|\bLM5113|\bLMG1\d{3}')),
     ('audio_amp', rx(r'\bMAX9835\d|\bMAX9836\d|\bTPA\d{4}|\bPAM8\d{3}|\bTAS\d{4}|\bSSM2\d{3}|\bNS4168|\bLM386|\bTDA\d{4}|\bCS4\d{3}|\bPCM\d{4}|'
                      r'\bWM8\d{3}|\bTLV320|\bSGTL5000|\bES8\d{3}|\bAK4\d{3}|\bCS42\d{2}|\bmax98357')),
-    ('current_sense', rx(r'\bINA1[89]\d|\bINA2[0-9]\d|\bINA3\d{2}|\bINA4\d{2}|\bACS7\d{2}|\bMAX4(069|07[0-3]|08[01]|17[23]|37[2-8])|\bMAX9938|\bLMP86\d{2}|\bAD8418|'
+    ('current_sense', rx(r'\bINA1([36][89]|[89]\d)|\bINA2[0-9]\d|\bINA3\d{2}|\bINA4\d{2}|\bACS7\d{2}|\bMAX4(069|07[0-3]|08[01]|17[23]|37[2-8])|\bMAX9938|\bLMP86\d{2}|\bAD8418|'
                          r'\bZXCT\d|\bLT6106|\bINA2\d{2}A|\bcurrent sense')),
     ('load_switch', rx(r'\bTPS22\d{3}|\bMAX4020[0-3]|\bAP21[4-9]\d|\bAP226\d|\bTPS2[01]\d{2}|\bAP22[89]\d|\bAP25\d{2}|\bSLG5NT|\bRT9742|\bMAX17613|\bNCP4556\d|\bSY62\d{2}|\bMIC20\d{2}|'
                        r'\bLTC4412|\bTPS2115|\bLM6600|\bpower switch|\bload switch|\bideal diode|\bLM5050|\bLTC435\d|\bTPS2116|'
@@ -865,6 +865,9 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
         m = r.search(lib)
         if m:
             add(k, w, ev('lib_id', f"footprint '{lib}' ({m.group(0).strip(':_')})", w))
+    if 'fuse' in sc and re.fullmatch(r'\s*(\d+(\.\d+)?|\.\d+)\s*m?A(\b.*)?|.*fuse.*', part.value, re.I):
+        # a fuse on the footprint of another chip or diode package: its reference and its value (a current) say what it is
+        add('fuse', 1.5, ev('value', f"value '{part.value}' on a part named {part.refdes}", 1.5))
     text = f"{part.value} | {part.description} | " + ' '.join(
         str(part.fields[k]) for k in ('MPN', 'Manufacturer Part Number', 'Part Number', 'Comment', 'Val', 'LCSC Part Number')
         if part.fields.get(k))
@@ -2481,8 +2484,7 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
                     # through an unnamed middle net (fuse then diode, a fuse then a bead): follow up to 3 parts
                     path = _series_path(nl, roles, series, net)
                     if path and path[-1][2] == 'connector':
-                        src = {'kind': 'connector', 'ref': path[-1][0], 'note': 'input connector through series parts',
-                               'path': [x[0] for x in path[:-1]], 'path_via': [x[2] for x in path[:-1]]}
+                        src = _through(path)
                     elif path:
                         (ref, _, k), upn = path[0], path[-1][1]
                         src = {'kind': 'derived', 'ref': ref, 'upstream': upn, 'via': k, 'path': [x[0] for x in path],
@@ -2496,20 +2498,41 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
             if src is None:
                 src = {'kind': 'unknown'}
         nr.attrs['source'] = src
-    # two rails joined by a fuse or a bead each name the other upstream: the one with a connector pin (else the
-    # one whose name states its voltage) is where the supply enters
-    def root_key(n):
-        return (any(roles.parts[p.ref].kind in ('connector', 'battery') for p in nl.nets[n].pins), V.net_voltage(nl.nets[n].short) is not None)
+    # two rails joined by a fuse or a bead each name the other upstream: the one with a connector pin, else the one that
+    # another way in reaches (the input's diode: J1 -> D1 -> +12V -> F1 -> +12VA), else the one whose name states its voltage
+    # is where the supply enters. A USB socket comes before any
+    # other connector: a programming header takes the rail as often as it gives it
+    def ancestors(n):
+        out = []
+        while n in roles.rails and n not in out:
+            out.append(n)
+            n = (roles.rails[n].attrs.get('source') or {}).get('upstream')
+        return out
+
+    def way_in(n, other):
+        """The source of rail n if not the rail `other` beside it: another rail through a series part, or an input connector behind some; else None."""
+        up = [x for x in series.get(n, ()) if x[1] in known and x[1] != other and n not in ancestors(x[1])]
+        if up:
+            ref, upn, k = min(up, key=lambda x: (((roles.rails.get(x[1]) or roles.nets[x[1]]).attrs.get('volts') or {}).get('value') is None, x[0]))
+            return {'kind': 'derived', 'ref': ref, 'upstream': upn, 'via': k}
+        path = _series_path(nl, roles, {a: [x for x in b if x[1] not in roles.rails] for a, b in series.items()}, n)
+        return _through(path) if path and path[-1][2] == 'connector' else None
+
+    def root_key(n, other):
+        on = [roles.parts[p.ref] for p in nl.nets[n].pins if roles.parts[p.ref].kind in ('connector', 'battery')]
+        return (any(x.subtype == 'usb' for x in on), bool(on), way_in(n, other) is not None,
+                V.net_voltage(nl.nets[n].short) is not None)
     for net, nr in sorted(roles.rails.items()):
         src = nr.attrs.get('source') or {}
         up = src.get('upstream')
         usrc = (roles.rails[up].attrs.get('source') or {}) if up in roles.rails else {}
         if src.get('kind') == 'derived' and usrc.get('kind') == 'derived' and usrc.get('upstream') == net:
-            root = up if root_key(up) > root_key(net) else net if root_key(net) > root_key(up) else min(net, up)
+            a, b = root_key(up, net), root_key(net, up)
+            root = up if a > b else net if b > a else min(net, up)
             con = sorted((p for p in nl.nets[root].pins if roles.parts[p.ref].kind in ('connector', 'battery')),
                          key=lambda p: (roles.parts[p.ref].subtype not in ('power', 'usb'), p.ref))
             roles.rails[root].attrs['source'] = ({'kind': 'connector', 'ref': con[0].ref, 'note': 'source or export, undecided'} if con
-                                                 else {'kind': 'unknown'})
+                                                 else way_in(root, net if root == up else up) or {'kind': 'unknown'})
     # voltage through series parts
     for _ in range(3):
         for net, nr in roles.rails.items():
@@ -2539,6 +2562,12 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
 
 DEVBOARD = rx(r'breakout|\bPico|XIAO|Arduino|DevKit|\bnano\b|_nano|nano_|WeMos|ProMicro|Pro_?Micro|RP2040.?Zero|SUPERMINI|nice_nano|'
               r'\bBlue_?Pill|\bBlack_?Pill|Feather|ItsyBitsy|QT_?Py|Teensy')
+
+
+def _through(path):
+    """The source of a rail that an input connector feeds through series parts (path: _series_path)."""
+    return {'kind': 'connector', 'ref': path[-1][0], 'note': 'input connector through series parts',
+            'path': [x[0] for x in path[:-1]], 'path_via': [x[2] for x in path[:-1]]}
 
 
 def _series_path(nl, roles, series, net, depth=3):

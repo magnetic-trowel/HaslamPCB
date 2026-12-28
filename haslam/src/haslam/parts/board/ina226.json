@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA226",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "INA226(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+   "revision": "SBOS547C, June 2011, revised August 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "d47ac326aebaaa45c5502c2a1000c8441e37808e8d3a0c961f8349827e705dcb"
+  }
+ ],
+ "params": {
+  "conversion_time_us": {
+   "min": 140,
+   "typ": 1100,
+   "max": 8244,
+   "cond": "one conversion, typical times of the register settings: 140 us to 8.244 ms, 1.1 ms after power-up",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "sampling_kHz": {
+   "min": 350,
+   "typ": 500,
+   "max": 650,
+   "cond": "the converter's sampling rate, typical +/- 30 %",
+   "src": "ds",
+   "loc": "p. 14, Filtering and Input Considerations"
+  }
+ }
+}

@@ -17,10 +17,17 @@ when the record gives a typical value and a limit:
     r_on_ohm     switch_mohm (a converter with one switch), else switch_high_side_mohm, else switch_low_side_mohm; a boost
                  the other way round, its high side being the rectifier; a MOSFET: rds_on_mohm and rds_on_10V_mohm, as the
                  gate drive is not known here
+    f_bw_Hz      bandwidth_kHz of an amplifier; else what one conversion of a converter that averages its input passes, 0.443 /
+                 conversion_time_us; else an op-amp's gain_bandwidth_MHz, about what its closed loop passes at a gain of 1 (a
+                 gain of G: 1/G of it). Op-amp sheets give a typical value only: no spread
+    f_bw_ohm_Hz  of an amplifier whose bandwidth falls as the board's load resistor rises (bandwidth_load_kohm: the resistors
+                 its sheet gives bandwidth_kHz at): their product
+    f_sample_Hz  sampling_kHz of a converter that averages: an input near a harmonic of it does not average out
     v_sw_max_V   sw_abs_max_V                                         the largest allowed voltage
     c_sw_F       coss_pF
     q_g_C        qg_nC and qg_10V_nC of a MOSFET, as the gate drive is not known here
     cj_F         cj_pF of a diode and its cj_vs_vr curve from 1 V up
+    vf_V         a diode's forward drop (forward_V): [lowest, typical, highest] at the current asked for, else at the printed one
     I_out_max_A  iout_max_A                                           one number: typ, else max, else min
     I_sw_max_A   current_limit_A of a converter with its switch inside: a bound on the switch current, never an output current.
                                                                       One number: min, else typ, else max
@@ -31,15 +38,18 @@ when the record gives a typical value and a limit:
     L_H, C_F     inductance_uH, capacitance_uF                       exact passive part numbers only
     DCR_ohm      dcr_mohm with a stated typical value. DCR_max_ohm keeps a maximum separate
 
-lookup(text, best) answers for a board's text. A text that holds a full record's whole part number gets that record's facts. A
+lookup(text, best, amps) answers for a board's text. A text that holds a full record's whole part number gets that record's facts. A
 text that holds only the start of part numbers (`LMR51430`, made at 500 kHz and at 1.1 MHz) gets, for every fact, the range over
 all records of the family, and its source names them: the board does not say which one is fitted. A board record whose own part
-number is the text comes before the family; any other fills in what the full records do not state.
+number is the text comes before the family; any other fills in what the full records do not state. At a current, a diode's drop comes from
+the full records that hold a curve, whatever board record there is; a type number (SS14) can be any maker's part, not only the one
+that has a record (_of_type). The typical value over a family is the mean of its members' own.
 """
-from bisect import bisect_left
+from bisect import bisect_left,bisect_right
 from functools import lru_cache
-from math import sqrt
+from math import exp, expm1, isclose, log, log1p, sqrt
 from pathlib import Path
+from statistics import median
 import re
 import json
 
@@ -53,6 +63,7 @@ SPANS = (('f_sw_Hz',(CLOCKS,),1e3,SWITCHING),
          ('L_H',(('inductance_uH',),),1e-6,('inductor',)),
          ('C_F',(('capacitance_uF',),),1e-6,('capacitor',)),
          ('r_on_ohm',(('switch_mohm',),('switch_high_side_mohm',),('switch_low_side_mohm',),('rds_on_mohm','rds_on_10V_mohm')),1e-3,SWITCHING),
+         ('f_bw_Hz',(('bandwidth_kHz',),),1e3,('ic',)),('f_sample_Hz',(('sampling_kHz',),),1e3,('ic',)),
          ('c_sw_F',(('coss_pF',),),1e-12,SWITCHING),('q_g_C',(('qg_nC','qg_10V_nC'),),1e-9,('mosfet',)),
          ('cj_F',(('cj_pF',),),1e-12,('diode',)))
 RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_max_A','iout_max_A',('controller','charger'),('typ','max','min')),
@@ -61,7 +72,17 @@ RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_m
 CONSUMERS = ('mcu','module')
 FULL_CLASSES = ('controller','mosfet','diode')          # full records with facts the evaluator reads
 _SET = re.compile(r'\bR[A-Z]* ?=? ?[\d.]+ ?k[oOΩ]')    # a clock given at a stated setting resistor
+_IF = re.compile(r'\bI_?F *=? *([\d.]+) *(m?)A\b',re.I)    # the forward current a printed drop holds at
+_AT_C = re.compile(r'vf_vs_if(?:_(\d+)C)?$')               # the measured curves from 25 C up; a maker's model has another name
+VT_PER_K = 8.617333e-5                                  # V/K, k/q
+_LIMITS = re.compile(r'(forward curves?|typical VF|vf_V).*(maximum|limits?)\b',re.I)      # a record's note on how its curve stands to the printed limits
+_TYPE = re.compile(r'(\d?[A-Z]+)(\d+)')                 # a diode's type number in its plain part number: the letters of the series, a number
+_PLACES = ('Jiangsu','Shenzhen','Shanghai','Guangdong','Zhejiang','Suzhou','Wuxi','Jilin','Yangzhou','Hangzhou','Shandong','Changzhou')     # that many makers' names start with
 FAMILY_MIN = 5                                          # letters and digits of a text that may name a family by its start
+
+
+# an average over a time T passes 1/sqrt(2) of a sinusoid at this over T: sin(pi x) / (pi x) = 1/sqrt(2)
+AVERAGE_BW = 0.442946
 
 
 def _si(x,scale):
@@ -102,6 +123,12 @@ def _sources(record):
             out[name] = [key]
     if 'I_sw_max_A' in out and library.topology(record.get('summary','')).endswith('controller'):
         del out['I_sw_max_A']                           # its switches are other parts
+    if kind == 'ic' and 'f_bw_Hz' not in out:
+        out.update({'f_bw_Hz':[k] for k in ('conversion_time_us','gain_bandwidth_MHz') if k in params})
+    if 'bandwidth_load_kohm' in params:
+        out['f_bw_ohm_Hz'] = ['bandwidth_kHz','bandwidth_load_kohm']
+    if kind=='diode' and 'vf_V' in params:
+        out['vf_V'] = ['vf_V']
     if kind in CONSUMERS and params.get('supply_A',{}).get('typ'):
         out['I_supply_A'] = [k for k in ('supply_A','supply_max_A') if k in params]
     if kind == 'inductor':
@@ -113,13 +140,172 @@ def _sources(record):
     return out
 
 
-def facts(record):
-    """{name: number, [lo, hi] or [lo, typ, hi]} for the evaluator; {} when the record holds nothing it reads."""
+def _law(v0,i0,n,celsius=25):
+    """The drop of a junction through (i0 A, v0 V) at another current: V = n VT ln(1 + I/Is)."""
+    nvt = n*VT_PER_K*(273.15+celsius)
+    return lambda i: nvt*log1p(i/i0*expm1(v0/nvt))
+
+
+def _below(points,celsius):
+    """The law that carries a curve on below its first point. n fits its lowest factor of three in current and stays between 1 (diffusion in a
+    PN junction, emission over a Schottky barrier) and 2 (recombination in the depletion layer): no conduction of a junction lies outside, so a
+    steeper start is series resistance and a flatter one a reading error."""
+    (i0,v0),end = points[0],min(3*points[0][0],points[-1][0])
+    want = library.interpolate(dict(curves=dict(c=dict(points=points))),'c',end,logx=True)
+    lo,hi = 1.,2.
+    for _ in range(40):
+        n = (lo+hi)/2
+        lo,hi = (n,hi) if _law(v0,i0,n,celsius)(end)<want else (lo,n)
+    return _law(v0,i0,(lo+hi)/2,celsius)
+
+
+def _printed_A(record):
+    """The current the printed drop holds at (A), or None."""
+    at = _IF.search(record['params']['vf_V'].get('cond',''))
+    return float(at[1])*(1e-3 if at[2] else 1) if at else None
+
+
+def _slope(points,celsius):
+    """V per e-fold of current by which a curve goes on above its end: that of its last factor of three, at least kT/q. A lower estimate: the junction
+    adds the same for every e-fold, its series resistance ever more."""
+    i,v = points[-1]
+    start = max(points[0][0],i/3)
+    if start>=i:
+        return VT_PER_K*(273.15+celsius)
+    return max(VT_PER_K*(273.15+celsius),(v-library.interpolate(dict(curves=dict(c=dict(points=points))),'c',start,logx=True))/log(i/start))
+
+
+def _drop(record,name,i):
+    """The drop of a curve at i: logarithmic in the current between its points, _below its first one, on at its last _slope above its end. A typical
+    drop printed above the end of the typical curve is one more point."""
+    pts,celsius,at = record['curves'][name]['points'],int((_AT_C.match(name) or [0,0])[1] or 25),_printed_A(record)
+    if i<pts[0][0]:
+        return _below(pts,celsius)(i)
+    end,typ = pts[-1],record['params']['vf_V'].get('typ')
+    if i<=end[0]:
+        return library.interpolate(record,name,i,logx=True)
+    if name=='vf_vs_if' and at and typ and at>end[0] and typ>end[1]:
+        if i<=at:
+            return end[1]+(typ-end[1])*log(i/end[0])/log(at/end[0])
+        end = at,typ
+    return end[1]+_slope(pts,celsius)*log(i/end[0])
+
+
+def _curve(record):
+    """The name of the curve the typical drop is read from, or None."""
+    return next((k for k in ('vf_vs_if','vf_max_vs_if') if k in record.get('curves',{})),None)
+
+
+def _excess(record):
+    """(what the curve reads above the printed maximum at the printed current (V, 0 when it keeps it), that current)."""
+    curve,at,top = _curve(record),_printed_A(record),record['params']['vf_V'].get('max')
+    return (max(0.,_drop(record,curve,at)-top),at) if curve and at and top else (0.,at)
+
+
+def _reading(record,name,v):
+    """How far off a curve may be read (V), as its record states it: in mV, else in % of the value v; 0 where it does not."""
+    said = record['curves'][name].get('uncertainty','')
+    m = re.search(r'([\d.]+) (mV|%)',said)
+    return float(m[1])*(1e-3 if m[2]=='mV' else v/100) if m else 0.
+
+
+def _kept(v,i,excess,at,top):
+    """(lowest, highest) drop at i of a part that keeps its printed maximum `top` at the current `at`, where its curve reads v at i and
+    `excess` too much at `at`. A maker draws one curve for several voltage grades; the lower grade drops less by its junction (a lower barrier: a
+    larger I_s, the same voltage less at every current) or by its resistance (a thinner layer: in proportion to the current), and the record does not
+    say which. Above `at` it drops no less than the maximum there."""
+    vt = VT_PER_K*298.15
+    junction = vt*log1p(expm1(v/vt)*exp(-excess/vt))
+    resistance = v-excess*i/at if i<at else max(v-excess*i/at,min(top,junction))
+    return min(junction,resistance),max(junction,resistance)
+
+
+def forward_V(record,amps=None):
+    """A diode's forward drop [lowest, typical, highest], or one number, at a forward current (A; None: the one its printed drop holds at).
+
+    typical   the typical curve at 25 C, else the curve of the maximum, else the printed typical drop, else the printed maximum
+    lowest    the lowest of the curves from 25 C up: a warm junction drops less
+    highest   the curve of the maximum, else the typical curve raised by what the printed maximum lies above it at the printed current
+
+    The printed maximum is the maker's promise: a curve that reads more at its current is lowered to it (_kept), and the typical drop is the middle of
+    what that leaves open. Without a curve, below the printed current: the printed drops fall as the junction law with n = 1, the least any junction
+    falls and so an upper estimate, the lowest one with n = 2; above it they are held: too low."""
+    printed,curves,at,curve = record['params']['vf_V'],record.get('curves',{}),_printed_A(record),_curve(record)
+    i = amps or at
+    warm = [_drop(record,k,i) for k in curves if _AT_C.match(k) and int(_AT_C.match(k)[1] or 25)>=25] if i else []
+    typ = _drop(record,curve,i) if i and curve else None
+    top,(excess,_) = printed.get('max',typ),_excess(record)
+    if excess and typ is not None:
+        lo,hi = _kept(typ,i,excess,at,top)
+        warm = [_kept(v,i,excess,at,top)[0] for v in warm]
+        return x if (x := (lo+hi)/2)==min([lo,*warm])==hi else [min([lo,*warm]),x,hi]
+    if amps is None or typ is None:
+        typ = printed.get('typ',typ or printed.get('max',printed.get('min')))
+    top = printed.get('max',typ)
+    most = next((k for k in ('vf_max_vs_if','vf_max_vs_if_25C') if k in curves),None)
+    if amps and most:
+        top = _drop(record,most,amps)
+    elif amps and at and curve:
+        top += _drop(record,curve,amps)-_drop(record,curve,at)
+    elif amps and at and amps<at:
+        warm.append(_law(typ,at,2)(amps))
+        typ,top = _law(typ,at,1)(amps),_law(top,at,1)(amps)
+    lo,hi = min([typ,*warm]),max([typ,top,*warm])
+    return typ if lo==hi else [lo,typ,hi]
+
+
+def _outside(record,amps):
+    """What forward_V assumes where its record does not reach the current or contradicts itself, for the fact's source; '' where it assumes nothing."""
+    if not amps:
+        return ''
+    (excess,at),curve,said = _excess(record),_curve(record),''
+    if curve:
+        first,last = (record['curves'][curve]['points'][k][0] for k in (0,-1))
+        if excess>_reading(record,curve,excess+record['params']['vf_V'].get('max',0)):
+            top = record['params']['vf_V']['max']
+            said = f" ASSUMED: the curve reads {top+excess:.3g} V at {at:.3g} A, above the part's own maximum of {top:.3g} V; it is lowered to that, " + \
+                "the lowest value by the same voltage at every current (a lower barrier), the highest in proportion to the current (less resistance)."
+        if amps<first:
+            said += f" ASSUMED: the curve starts at {first:.3g} A; the drop at {amps:.3g} A follows the junction's exponential law from there."
+        elif amps/last-1<.01:
+            pass
+        elif at and at>last and 'typ' in record['params']['vf_V'] and amps<=at:
+            said += f" ASSUMED: the curve ends at {last:.3g} A; the drop at {amps:.3g} A is read between its end and the one printed at {at:.3g} A." * (amps<at)
+        else:
+            said += f" ASSUMED: the curve ends at {last:.3g} A; the drop at {amps:.3g} A goes on at its last slope, a lower estimate: the series resistance steepens it."
+        return said
+    if at and abs(amps/at-1)<.01:
+        return ''
+    if at and amps<at:
+        return f" ASSUMED: no curve; the drop at {amps:.3g} A follows the junction's exponential law from the one printed at {at:.3g} A, an upper estimate."
+    return f" ASSUMED: no curve; the drop printed at {f'{at:.3g} A' if at else 'an unstated current'} is taken at {amps:.3g} A" + \
+        (', which is too low.' if at else '.')
+
+
+def _remarks(record):
+    """What the record itself says of its forward curve against its printed limits, for the fact's source."""
+    return ''.join(f' The record says: {n}' for n in record.get('notes',[]) if _LIMITS.search(n))
+
+
+def facts(record,amps=None):
+    """{name: number, [lo, hi] or [lo, typ, hi]} for the evaluator; {} when the record holds nothing it reads. amps: the forward current of a
+    diode, for its drop."""
     params,out = record.get('params',{}),{}
     scale = {name:x for name,_,x,_ in SPANS}
     order = {name:o for name,_,_,o in RATINGS}
     for name,keys in _sources(record).items():
-        if name in scale:
+        if keys == ['conversion_time_us']:               # a converter that averages its input over the conversion
+            v = _span([params[keys[0]]])
+            v = [_si(AVERAGE_BW/x,1e6) for x in (reversed(v) if isinstance(v,list) else (v,))]
+            out[name] = v if len(v)>1 else v[0]
+        elif name == 'f_bw_ohm_Hz':                      # the widest at the smallest resistor, the narrowest at the largest
+            f,r = (params[k] for k in keys)
+            v = sorted({_si(f['max']*r['min'],1e6),_si(f['min']*r['max'],1e6)})
+            out[name] = v if len(v)>1 else v[0]
+        elif keys == ['gain_bandwidth_MHz']:             # an op-amp's closed loop at a gain of 1
+            v = _span([params[keys[0]]])
+            out[name] = [_si(x,1e6) for x in v] if isinstance(v,list) else _si(v,1e6)
+        elif name in scale:
             v = _span([params[k] for k in keys],name!='f_sw_Hz' or len(keys)==1)      # no clock mode is the typical one
             if name=='cj_F':
                 curve = [q[1] for q in (record.get('curves',{}).get('cj_vs_vr') or {}).get('points',[]) if q[0]>=1]
@@ -132,6 +318,8 @@ def facts(record):
             out[name] = [_si(x,1e-3) for x in v] if isinstance(v,list) else _si(v,1e-3)
         elif name in order:
             out[name] = next(params[keys[0]][n] for n in order[name] if params[keys[0]].get(n,0)>0)
+        elif name=='vf_V':
+            out[name] = forward_V(record,amps)
         else:
             typ,top = params['supply_A']['typ'],params.get('supply_max_A',{}).get('max')
             out[name] = [typ/3,typ,top if top and typ<=top<=10*typ else 3*typ]
@@ -148,8 +336,8 @@ def doubts(record,keys):
                     for a in record.get('ambiguities',[]) if set(a['keys'])&set(keys))
 
 
-def sources(record):
-    """{fact: one line naming the document, the place of the values, and what is ambiguous about them}."""
+def sources(record,amps=None):
+    """{fact: one line naming the document, the place of the values, and what is ambiguous or assumed about them}. amps: as for facts."""
     out = {}
     for name,keys in _sources(record).items():
         p = record['params'][keys[0]]
@@ -157,7 +345,7 @@ def sources(record):
         out[name] = (f"{record['manufacturer']} {record['mpn']} {s['kind']} {s['url']} (" +
                      '; '.join(f"{k} {record['params'][k]['loc']}" for k in keys)+')'+
                      ' AMBIGUOUS (setting): a part on the board sets the clock; this is the range it can be set to.'*(keys==['clock_range_kHz'])+
-                     ' '*bool(d := doubts(record,keys))+d)
+                     ' '*bool(d := doubts(record,keys))+d+(_outside(record,amps)+_remarks(record) if name=='vf_V' else ''))
     return out
 
 
@@ -170,9 +358,21 @@ def records(root=ROOT):
 
 @lru_cache(maxsize=4)
 def table(root=ROOT):
-    """The board records as ({match, mpn, data, source, sources}, ...). Read once per process: do not change it."""
-    return tuple(dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s)
+    """The board records as ({match, mpn, data, source, sources, record}, ...). Read once per process: do not change it."""
+    return tuple(dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s,record=r)
                  for r in records(root).values() if (d := facts(r)) for s in (sources(r),))
+
+
+@lru_cache(maxsize=2)
+def sense_bandwidth(monitor=False):
+    """(typ, lo, hi, n) of the input bandwidth (Hz) over the recorded current-sense amplifiers, or over the power monitors, which
+    average over a conversion: the median of their typical values, the least and the largest. For such a part that no record
+    names. An amplifier whose bandwidth the board's load resistor sets is no example of another's."""
+    from haslam.intent.facts import interval
+    key = 'conversion_time_us' if monitor else 'bandwidth_kHz'
+    v = [interval(facts(r)['f_bw_Hz'],r['mpn']) for r in records().values()
+         if r['class']=='ic' and key in r['params'] and 'bandwidth_load_kohm' not in r['params']]
+    return median(x[0] for x in v),min(x[1] for x in v),max(x[2] for x in v),len(v)
 
 
 def plain(name):
@@ -249,17 +449,123 @@ def capacitor(text):
 
 
 @lru_cache(maxsize=512)
-def _read(path):
+def _read(path,amps=None):
     r = _record(path)
-    return r['mpn'],facts(r),sources(r)
+    return r['mpn'],facts(r,amps),sources(r,amps)
+
+
+@lru_cache(maxsize=1)
+def _diodes():
+    """One dict per full diode record: kind (Schottky or PN; None for silicon carbide, which drops over a volt), A and V (its average current and
+    reverse voltage ratings, or None), maker (by), packages, path. The kind is what the first statement of the summary calls the part:
+    the rest compares it with others (an ultrafast rectifier 'above the Schottky voltage range')."""
+    out = []
+    for path in sorted((library.ROOT/'diode').glob('*.json')):
+        r = _record(path)
+        what,rated = re.split(r'[;.] ',r['summary'])[0],lambda k: (p := r['params'].get(k,{})).get('max',p.get('typ',p.get('min')))
+        kind = None if re.search(r'\bSiC\b|silicon carbide',f"{r['summary']} {r['family']}",re.I) else 'Schottky' if re.search('schottky|barrier',what,re.I) else 'PN'
+        names = re.split(r'[\s(),]+',r.get('package',{}).get('name',''))
+        out.append(dict(kind=kind,A=rated('if_avg_A'),V=rated('vrrm_V'),by=r['manufacturer'],name=plain(r['mpn']),
+                        packages={plain(n) for k,n in enumerate(names) if k==0 or re.search(r'\d',n)},path=path))
+    return out
+
+
+def stated(text):
+    """The {V, A, packages} that a text states of a diode ('60V 1A Schottky, SMA'): its first voltage and current, and its words (SOD-123-hand: also
+    SOD-123)."""
+    one = lambda unit: next((float(x)*(1e-3 if m else 1) for x,m in re.findall(rf'(?<![\w.])(\d+(?:\.\d+)?) ?(m?){unit}\b',text or '')),None)
+    words = re.split(r'[\s:_,;()/]+',text or '')
+    return dict(V=one('V'),A=one('A'),packages=frozenset(map(plain,words+[w.rsplit('-',1)[0] for w in words])))
+
+
+@lru_cache(maxsize=512)
+def kind_V(kind,amps=None,V=None,A=None,packages=frozenset()):
+    """(typical, lowest, highest forward drop, number of records, what they share) of a diode known by its kind only, Schottky or PN, at the current
+    it carries: over the records with the stated ratings and package (each kept to where any record has it), rated for that current (the largest
+    ones where none is). The typical one is the median of the different typical drops. The catalogue's ratings come in steps and the drop of the
+    part chosen does not: between two of them the values go over, in the logarithm of the current, from the records of the lower to those of the upper."""
+    rows,shared = [d for d in _diodes() if d['kind']==kind and d['A']],[]
+    for says,fits in ((f'{V:g} V' if V else '',lambda d: d['V']==V),(f'{A:g} A' if A else '',lambda d: d['A']==A),('the package',lambda d: d['packages']&packages)):
+        if says and (hit := [d for d in rows if fits(d)]):
+            rows,shared = hit,shared+[says]
+    steps = sorted({d['A'] for d in rows})
+    k = min(max(bisect_right(steps,amps or 0)-1,0),len(steps)-1)
+    def over(rating):
+        v = [x if isinstance(x,list) else [x]*3 for x in (forward_V(_record(d['path']),amps) for d in rows if d['A']>=rating)]
+        return median(sorted({x[1] for x in v})),min(x[0] for x in v),max(x[2] for x in v)
+    out = over(steps[k])
+    if amps and k+1<len(steps) and amps>steps[k]:
+        t = log(amps/steps[k])/log(steps[k+1]/steps[k])
+        out = tuple(a+t*(b-a) for a,b in zip(out,over(steps[k+1])))
+    return (*out,sum(d['A']>=steps[k] for d in rows),', '.join(shared))
+
+
+def _called(maker):
+    """The names a maker goes by, plain: what stands before the brackets, and each name in them ('MDD (Microdiode Semiconductor)', 'Jiangsu
+    Changjiang Electronics Technology (JCET / CJ)'). A place in front of a name is not the name."""
+    parts = [re.sub(r'^\W*(?:(?:'+'|'.join(_PLACES)+r')\b\W*)+','',p,flags=re.I) for p in re.split(r'[()/,]',maker or '')]
+    return [p.strip() for p in parts if plain(p)]
+
+
+def _by(maker,record_maker):
+    """Do two texts name one maker? Some name of the first starts with the first word of a name of the second; an abbreviation (CJ, MDD) must be a whole word."""
+    firsts = {plain(n.split()[0]) for n in _called(record_maker)}
+    return any(plain(n).startswith(f) if len(f)>3 else plain(re.split(r'[\W_]+',n)[0])==f for n in _called(maker) for f in firsts if f)
+
+
+def _of_type(word,paths,maker='',text=''):
+    """(paths, what they share, why they are several or '') of the records a diode's type number can mean, or None where the text names one maker's part: an
+    ordering code of a record (a second number after the type: SS34-E3/57T, or behind a comma: PMEG4030ER,115), or a board that names the maker of
+    the record. Any maker can sell a type number (SS14, 1N4007, LL4148), and the library knows only whose records it holds: the answer is over the
+    records of that type where they are from several makers, else over those of its kind and ratings."""
+    m = _TYPE.match(word)
+    if not m:
+        return None
+    code = next((c for t in re.split(r'[\s:;()]+',text or '') for t,_,c in [t.partition(',')] if plain(t)==word and re.fullmatch(r'\d{3}',c)),'')
+    mine = [d for d in _diodes() if d['path'] in paths]
+    if (code or re.search(r'\d',word[m.end():])) and any(d['name'].startswith(word+code) for d in mine) or maker and any(_by(maker,d['by']) for d in mine):
+        return None
+    same = [d for d in _diodes() if (t := _TYPE.match(d['name'])) and t[0]==m[0]]
+    if maker and (his := [d for d in same if _by(maker,d['by'])]):
+        return tuple(d['path'] for d in his),f'that type by {maker}, whom the board names',''
+    makers = []
+    for d in same:
+        if not any(_by(d['by'],k) for k in makers):
+            makers.append(d['by'])
+    board = (f'the ordering code {word},{code} is of none of them' if code else f'the board names {maker}, who is not among them' if maker else
+             'the board names no maker')
+    if len(makers)>1:
+        return tuple(d['path'] for d in same),'that type',f"{word} is a type number of which the library has records of {len(makers)} makers ({', '.join(makers)}), and {board}"
+    rated = {(d['kind'],d['V'],d['A']) for d in mine}
+    return (tuple(d['path'] for d in _diodes() if (d['kind'],d['V'],d['A']) in rated),
+            'its ratings ('+', '.join(f'{v:g} V {a:g} A' for _,v,a in sorted(rated,key=str) if v and a)+')',
+            f"{word} is a type number of which the library has records of one maker only ({makers[0]}); it does not know whether others sell it, and {board}")
+
+
+@lru_cache(maxsize=512)
+def _curved(path):
+    """Does the full record hold a diode's measured forward curve?"""
+    return bool({'vf_vs_if','vf_max_vs_if'}&set(_record(path).get('curves',{})))
 
 
 def _join(values):
-    """The range over several records' values of one fact; the typical value is kept when all agree on it."""
-    three = [(v[0],v[1] if len(v)==3 else sqrt(v[0]*v[-1]) if v[0]>0 else (v[0]+v[-1])/2,v[-1]) if isinstance(v,(list,tuple)) else (v,v,v) for v in values]
-    lo,hi = min(v[0] for v in three),max(v[2] for v in three)
-    typ = {v[1] for v in three}
-    return lo if lo==hi else [lo,typ.pop(),hi] if len(typ)==1 else [lo,hi]
+    """The range over several records' values of one fact. Its typical value is the geometric mean of the records' own typical values (a record
+    without one counts with the middle of its range): the middle of the joint range can lie outside all of them."""
+    middle = lambda x: sqrt(x[0]*x[-1]) if x[0]>0 else (x[0]+x[-1])/2
+    three = [(v[0],v[1] if len(v)==3 else middle(v),v[-1]) if isinstance(v,(list,tuple)) else (v,v,v) for v in values]
+    lo,hi,typ = min(v[0] for v in three),max(v[2] for v in three),sorted({v[1] for v in three})
+    if lo==hi:
+        return lo
+    if len(typ)==1:
+        return [lo,typ[0],hi]
+    mean = exp(sum(log(v[1]) for v in three)/len(three)) if typ[0]>0 else sum(v[1] for v in three)/len(three)
+    return [lo,hi] if isclose(mean,middle((lo,hi)),rel_tol=1e-9) else [lo,mean,hi]
+
+
+def _spread(have):
+    """'part value, ...' of several records' values, and the source of the first with what the others assume."""
+    show = lambda x: [round(v,4) for v in x] if isinstance(x,list) else x
+    return ', '.join(f'{m} {show(x)}' for m,x,_ in have)+'. '+have[0][2]+''.join(f' {m}: {s[s.index("ASSUMED"):]}' for m,_,s in have[1:] if 'ASSUMED' in s)
 
 
 @lru_cache(maxsize=1)
@@ -268,30 +574,41 @@ def supplements():
     return json.loads(ROOT.with_name("converter_supplements.json").read_text())
 
 
-def lookup(text,best,*,supplement=None):
-    """{fact: (value, source)} for a board's text; `best` is the entry of table() that names the text best, or None."""
+def lookup(text,best,amps=None,maker='',*,supplement=None):
+    """{fact: (value, source)} for a board's text; `best` is the entry of table() that names the text best, or None. amps: the forward current of
+    a diode, for its drop (a board record has the printed one only). maker: whom the board names as the part's maker."""
+    if amps and best and 'vf_V' in best['data']:
+        best = dict(best,data=facts(best['record'],amps),sources=sources(best['record'],amps))
     paths,exact,word = full(text)
     out = {}
     if exact:
-        _,data,src = _read(paths[0])
+        _,data,src = _read(paths[0],amps)
         out = {k:(v,src[k]) for k,v in data.items()}
     elif paths:
-        family = [_read(p) for p in paths]
+        family = [_read(p,amps) for p in paths]
         whole = best and plain(best['mpn'])==word       # the board record is of the very part the text names: it comes first
         if whole:
             out = {k:(v,best['sources'][k]) for k,v in best['data'].items()}
+            if amps and any(_curved(p) for p in paths):
+                out.pop('vf_V',None)                    # its one printed drop says nothing of another current; a full record's curve does
         # else it is one more member of the family, unless the text says more than its pattern does (LMR16006X)
         wide = best and re.fullmatch(best['match'].replace('(?i)','').rstrip('$'),word,re.I)
         rows = family+([('board record '+best['match'],best['data'],best['sources'])] if wide else [])
         for k in dict.fromkeys(k for _,d,_ in family for k in d):
-            have = [(m,d[k],s[k]) for m,d,s in rows if k in d]
             if k in out:
                 continue
+            have = [(m,d[k],s[k]) for m,d,s in (family if k=='vf_V' and amps and any(_curved(p) for p in paths) else rows) if k in d]
+            # one part counts once: its full record stands for its board record
+            if wide and any(plain(m)==plain(best['mpn']) for m,_,_ in have[:len(family)]):
+                have = [h for h in have if not h[0].startswith('board record ')]
             if all(x==have[0][1] for _,x,_ in have):
                 out[k] = (have[0][1],have[0][2]+f' The board text says only {word}.')
             else:
                 out[k] = (_join([x for _,x,_ in have]),'AMBIGUOUS (variant): the board text names a family, not one part; range over '+
-                          ', '.join(f'{m} {x}' for m,x,_ in have)+'. '+have[0][2])
+                          _spread(have))
+    if 'vf_V' in out and paths and paths[0].parent.name=='diode' and (of := _of_type(word,paths,maker,text)):
+        have = [(m,d['vf_V'],s['vf_V']) for m,d,s in (_read(p,amps) for p in sorted(of[0],key=lambda p:p not in paths)) if 'vf_V' in d]
+        out['vf_V'] = (_join([x for _,x,_ in have]),f'AMBIGUOUS (maker): {of[2]}; range over '*bool(of[2])+f"the record{'s'*(len(have)>1)} of {of[1]}: "+_spread(have))
     for k,v in (best['data'] if best else {}).items():
         out.setdefault(k,(v,best['sources'][k]))
     if supplement:

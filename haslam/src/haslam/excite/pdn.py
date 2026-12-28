@@ -308,7 +308,7 @@ def screen(board, brief=None, loops=None, bd=None, stage="placement", f_lo=F_LO,
     except Exception:  # noqa: BLE001 - a report-only screen: no facts is the prior's screen
         facts = {}
     if bd is None:
-        bd = M.build(board, brief)
+        bd = M.build(board, brief, facts)
     loads = rail_loads(bd, facts=facts)
     try:
         planes = plane_pairs(board, list(bd.rails), bd.grounds)
