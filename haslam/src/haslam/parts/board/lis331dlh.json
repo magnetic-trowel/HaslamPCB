@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS331DLH",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS331DLH",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d6eedab7ae99328b924209e27a2cd418.pdf?productCode=C2887983",
+   "revision": "July 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "ed8b228d0b34329e6b2e36ee08693b5e4c5a886013e2ea959561169731fab9b9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00025,
+   "cond": "Idd, normal mode: typ 250 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "IddLP, low-power mode: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00025,
+   "cond": "Idd, normal mode: typ 250 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Normal mode 250 uA, low-power mode 10 uA, power-down 1 uA; all typical.",
+   "used": "normal mode as nominal and maximum, low-power mode as the low end."
+  }
+ ]
+}

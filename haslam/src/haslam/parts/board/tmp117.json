@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP117",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP117(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp117.pdf",
+   "revision": "SNOSD82D, June 2018, revised September 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "78212e91e478035a91165397a8de8a90bfc776759dc445243c033537f0c4b789"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "V+, -55 to 150 C (from 1.7 V up to 70 C)",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.000135,
+   "cond": "IQ during active conversion, serial bus inactive: typ 135 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.6e-05,
+   "cond": "IQ, 1 Hz duty cycle, 8 averages, serial bus inactive, 25 C: typ 16 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00022,
+   "cond": "IQ during active conversion, serial bus inactive: max 220 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Averaged over a 1 Hz cycle it draws 3.5 uA without and 16 uA with 8 averages (default averaging).",
+   "used": "the current during a conversion; the 1 Hz average with 8 averages as the low end."
+  }
+ ]
+}

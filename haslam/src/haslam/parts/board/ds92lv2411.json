@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS92LV2411",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS92LV2411",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds92lv2411.pdf",
+   "revision": "SNLS302E, May 2010, revised February 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "835ff796edbb01a329e709cad654eb2d80f91bdf347f1efe4ed171a20f8ecdd8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.086,
+   "cond": "computed: 75 mA + 11 mA, IDDT1 + IDDIOT1 at 3.6 V, typ",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.1,
+   "cond": "computed: 85 mA + 15 mA, IDDT1 + IDDIOT1 at 3.6 V, maxima",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Serializer, checkerboard at 50 MHz into 100 ohm, large output swing: 1.8 V supply 75 mA typ, 85 mA max, VDDIO at 3.3 V 11 and 15 mA; small swing 65 mA typ.",
+   "used": "the sum of both supplies as nominal and maximum."
+  }
+ ]
+}

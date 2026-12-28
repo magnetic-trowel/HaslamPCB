@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP75B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP75B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp75b.pdf",
+   "revision": "SBOS706B, April 2014, revised August 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "8bfb709d30d170853ed97bacfc1fe1c6a765a9697f9d1fca547a80c1b09c438f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.5e-05,
+   "cond": "active quiescent current during conversion: typ 45 uA",
+   "src": "ds",
+   "loc": "p. 15, 7.4 device functional modes"
+  },
+  "supply_min_A": {
+   "typ": 1e-06,
+   "cond": "quiescent current during delay: typ 1 uA",
+   "src": "ds",
+   "loc": "p. 15, 7.4 device functional modes"
+  },
+  "supply_max_A": {
+   "typ": 4.5e-05,
+   "cond": "active quiescent current during conversion: typ 45 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 15, 7.4 device functional modes"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "45 uA during a conversion of 27 ms, 1 uA in the delay between conversions, both typical.",
+   "used": "converting as nominal and maximum (the busiest state), the delay as the low end."
+  }
+ ]
+}

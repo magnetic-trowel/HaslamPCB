@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FXL2T245",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "FXL2T245(?![0-9])",
+ "summary": "FXL2T245: 2-bit dual-supply level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fxl2t245-d.pdf",
+   "revision": "December, 2024 - Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "aee144298e99d96b5efd6cda6da4962c47142983185d14c74610a1e1246f5b7d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.1,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.1,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICCA, static, VI = VCCI or GND, IO = 0; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "max": 20.0,
+   "cond": "ICCB, static, VI = VCCI or GND, IO = 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "CIN of OE and T/R, 3.3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "CI/O, An, Bn, 3.3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "CPD, VCCA = VCCB = 3.3 V, 10 MHz",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "propagation_delay_ns": {
+   "max": 3.5,
+   "cond": "A to B, VCCA = VCCB = 3.0 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ }
+}

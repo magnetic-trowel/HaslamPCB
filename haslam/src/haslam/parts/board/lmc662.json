@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMC662",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LMC662",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmc662.pdf",
+   "revision": "SNOSC51D, March 1998, revised February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "1df41df863942d650ed0b3d82eb2b9744ae21f0e57796aba64770e68e339957b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00075,
+   "cond": "quiescent current per amplifier 375 uA typ x 2, VS = 15 V, VOUT = 7.5 V, C grade; AI grade 650 uA max",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0016,
+   "cond": "quiescent current per amplifier 800 uA max x 2, VS = 15 V, VOUT = 7.5 V, C grade; AI grade 650 uA max",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

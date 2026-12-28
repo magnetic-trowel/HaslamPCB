@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3238",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX3238(?!E)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/max3238.pdf",
+   "revision": "SLLS349J, June 1999, revised March 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "eac40e856c766465185df40043a0b2f8b3b3ff4365a643aac3273bcf36e71884"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0005,
+   "cond": "ICC, no load, auto-powerdown plus disabled: typ 0.5 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.02,
+   "cond": "computed: no-load maximum 2 mA + 5 drivers x 1.8 mA (5.4 V into 3 kohm) x 2 for the charge pump",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Five drivers and three receivers. Without load 0.5 mA typ, 2 mA max; each loaded driver output takes its current twice from the supply through the charge pump.",
+   "used": "no load as nominal, with all drivers into 3 kohm as the high end."
+  }
+ ]
+}

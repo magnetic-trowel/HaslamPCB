@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VS1053b",
+ "manufacturer": "VLSI Solution",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)VS1053",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.vlsi.fi/fileadmin/datasheets/vs1053.pdf",
+   "revision": "Version 1.33",
+   "retrieved": "2026-12-25",
+   "sha256": "80be5d897bd42f843292376ef2a33623564e5693a00704312ddf251b0fa208f2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.022,
+   "cond": "computed: 128 kbit/s Ogg Vorbis playback, full volume, 30 ohm load: AVDD 11 mA + CVDD 11 mA",
+   "src": "ds",
+   "loc": "p. 9, 4.4 Power Consumption",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.075,
+   "cond": "computed: full-scale sine test mode, 30 ohm load with GBUF: AVDD 60 mA max + CVDD 15 mA max",
+   "src": "ds",
+   "loc": "p. 9, 4.4 Power Consumption",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Three supplies: AVDD (2.6 V in the table), CVDD (1.8 V) and IOVDD (2.8 V); the table names no working current of IOVDD.",
+   "used": "the sum of AVDD and CVDD"
+  }
+ ]
+}

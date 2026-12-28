@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS10",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS10(?![0-9])",
+ "summary": "SN74LS10: triple 3-input NAND gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls10.pdf",
+   "revision": "SDLS035A - DECEMBER 1983 - REVISED APRIL 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "f7251f636257b76104a5e32a5beb9c56a527bcdb0f518df28da0d2db67354cd6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0018,
+   "max": 0.0033,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0033,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "max": 0.0012,
+   "cond": "ICCH, VCC = MAX, all outputs high",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "tPHL, input to output, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO7341C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO7341(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso7341c.pdf",
+   "revision": "SLLSEI6G, September 2014, revised January 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "f1481d71cb326872cbb16b8d78eb4cd1b613326535f6fbcf9ecb45d99ac64cd4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0049,
+   "cond": "computed: ICC1 2 mA + ICC2 2.9 mA, DC to 1 Mbps, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 11, supply current characteristics, 5 V supply",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.011,
+   "cond": "computed: ICC1 4.5 mA + ICC2 6.5 mA, 10 Mbps, 5 V, maxima",
+   "src": "ds",
+   "loc": "p. 11, supply current characteristics, 5 V supply",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, one on each side of the barrier; the values are the sum of both. Up to 1 Mbps 4.9 mA, 10 Mbps 8.1 mA, 25 Mbps 12.8 mA; outputs disabled 1.5 mA.",
+   "used": "up to 1 Mbps as nominal, 10 Mbps maxima as the high end."
+  }
+ ]
+}

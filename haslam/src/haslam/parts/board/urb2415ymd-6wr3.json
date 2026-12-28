@@ -1,0 +1,123 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "URB2415YMD-6WR3",
+ "manufacturer": "Mornsun",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)URB2415YMD-6WR3(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 6 W, 4:1 input, 1 x 1 inch",
+ "family": "Mornsun URA_YMD-6WR3 and URB_YMD-6WR3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mornsun-power.com/public/uploads/pdf/URB_YMD-6WR3.pdf",
+   "revision": "2026.09.18--B/7",
+   "retrieved": "2026-12-25",
+   "sha256": "999c7a3188f6d69bca1470335a73d5e4eef4d7b6223eb571a76d85027af6e8f4"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 15.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 2, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 0.4,
+   "cond": "rated output current: max 400 mA",
+   "src": "ds",
+   "loc": "p. 2, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "min": 84.0,
+   "typ": 86.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 2, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 220.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Selection Guide"
+  },
+  "ripple_mV": {
+   "typ": 60.0,
+   "max": 85.0,
+   "cond": "peak to peak, 20 MHz bandwidth, 5 to 100 % load",
+   "src": "ds",
+   "loc": "p. 3, Output Specifications"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "DC, input to output, 1 minute: min 1500 V",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 1000.0,
+   "cond": "input to output, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "clock_kHz": {
+   "typ": 300.0,
+   "cond": "pulse width modulation, full load",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 12000.0,
+   "cond": "no load, nominal input: typ 5 mA, max 12 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "input_full_load_A": {
+   "typ": 0.301,
+   "max": 0.312,
+   "cond": "full load, nominal input: typ 301 mA, max 312 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "vin_min_V": {
+   "min": 9.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 2, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 2, Selection Guide"
+  }
+ },
+ "package": {
+  "name": "DIP5 (1 x 1 inch) 25.4x25.4x11.7mm",
+  "body_mm": [
+   25.4,
+   25.4,
+   11.7
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "VOUT+",
+   "5": "VOUT-"
+  },
+  "src": "ds",
+  "loc": "p. 3, Mechanical Specifications (pins: p. 6)"
+ },
+ "notes": [
+  "Below half load the switching frequency falls."
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TDA8541",
+ "manufacturer": "NXP (Philips)",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TDA8541",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TDA8541.pdf",
+   "revision": "1998 Apr 01",
+   "retrieved": "2026-12-25",
+   "sha256": "ca9abdc469143b1efee68a377398862295e95645b8f4dc6beac21c95d20ca98c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "typ": 5,
+   "max": 18,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, DC CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "quiescent, VCC = 5 V, no load",
+   "src": "ds",
+   "loc": "p. 4, DC CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "typ": 0.386,
+   "cond": "1.2 W into 8 ohm, VCC = 5 V, dissipation 0.73 W (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 9, Fig.10",
+   "method": "digitized",
+   "uncertainty": "+-10 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 12 mA max.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1276/77/78/79",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "status": "board record",
+ "match": "SX127[6-9](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5933fd9dcf08a276e1e205aa68c32640.pdf",
+   "revision": "Rev. 5, August 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "51e8920b9d8fb768fafbab67cb04e068f087e268eaa0547b798db2a72e59ada4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "receive mode, bands 2 and 3: 12.0 mA",
+   "src": "ds",
+   "loc": "p. 14, Table 6"
+  },
+  "supply_min_A": {
+   "typ": 0.0016,
+   "cond": "standby mode, crystal oscillator on: 1.6 mA",
+   "src": "ds",
+   "loc": "p. 14, Table 6"
+  },
+  "supply_max_A": {
+   "typ": 0.12,
+   "cond": "transmit, +20 dBm on PA_BOOST: 120 mA",
+   "src": "ds",
+   "loc": "p. 14, Table 6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the state and the set power: 87 mA at +17 dBm, 29 mA at +13 dBm on the RFO pin.",
+   "used": "standby as the low end, receiving as nominal, sending at +20 dBm as the high end."
+  }
+ ]
+}

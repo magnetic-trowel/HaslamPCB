@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3914",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)LM3914",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3914.pdf",
+   "revision": "SNVS761B, January 2000, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "c2906116133d9d92d418a826cd6a991eaeacb732e454212127d37ea2081e48f5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0024,
+   "cond": "standby, all outputs off, V+ = 5 V, IL(REF) = 0.2 mA",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0042,
+   "cond": "standby, all outputs off, V+ = 5 V, IL(REF) = 0.2 mA, maximum",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At V+ = 20 V, IL(REF) = 1 mA: 6.1 mA typ, 9.2 mA max. The LED current flows into the outputs from the LED rail.",
+   "used": "the 5 V row, the chip alone"
+  }
+ ]
+}

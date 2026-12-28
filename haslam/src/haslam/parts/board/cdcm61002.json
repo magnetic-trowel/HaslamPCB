@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCM61002",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCM61002(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdcm61002.pdf",
+   "revision": "SCAS870F, February 2009, revised June 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "d924a384e614ef1080e4ae88bb34d334950eb69e2d9429b2396db4e370ffd388"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.126,
+   "cond": "ICC, LVPECL, 625 MHz: typ 126 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.11,
+   "cond": "ICC, LVDS, 625 MHz: typ 110 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.144,
+   "cond": "ICC, LVPECL, 625 MHz: max 144 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By output standard at the highest frequency: LVPECL 126 mA typ, 144 mA max, LVDS 110 mA typ, LVCMOS 120 mA typ. The CDCM61001 and 61004 have sheets of their own.",
+   "used": "LVPECL as nominal and maximum, LVDS as the low end."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA6130A2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TPA6130A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa6130a2.pdf",
+   "revision": "SLOS488F, November 2006, revised March 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "59c3361d39980bc5d193767f167d5ed87d7b047d1e3d6c5ad40e10ef2d2c2d8f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "SD = VDD, no load",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.221,
+   "cond": "2 x 138 mW into 16 ohm, VDD = 5 V, dissipation 0.83 W (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 13, Power Dissipation vs Output Power",
+   "method": "digitized",
+   "uncertainty": "+-10 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 6 mA max. The figure is for both channels together.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

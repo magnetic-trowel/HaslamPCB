@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ULN2803C",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "logic",
+ "status": "board record",
+ "match": "ULN2803C(?![0-9])",
+ "summary": "ULN2803C: eight Darlington low-side drivers with clamp diodes, 50 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uln2803c.pdf",
+   "revision": "SLRS076B - AUGUST 2022 - REVISED SEPTEMBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "12d7302794e2a590d744efe718bb47781720e8ce1999c038772f9af961181f00"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "absolute maximum peak collector current",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "sw_abs_max_V": {
+   "max": 50.0,
+   "cond": "absolute maximum collector-emitter voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "vce_sat_V": {
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "VCE(sat), II = 350 uA, IC = 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "CI, VI = 0 V, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.4,
+   "cond": "junction to ambient, package DW 75.4",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "notes": [
+  "The part has no supply pin: its loss is the saturation voltage times the load current."
+ ]
+}

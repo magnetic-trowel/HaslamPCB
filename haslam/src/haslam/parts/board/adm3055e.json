@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADM3055E",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "ADM305[57]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ee5041d41fa00a51f310183d9aa23208.pdf?productCode=C658105",
+   "revision": "Rev. B, 9/2019",
+   "retrieved": "2026-12-25",
+   "sha256": "3ffb222f111d106481e50a1f97f4a7241ea180ee1e436edf64f83b56d70840b1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.138,
+   "cond": "ICC, 70 percent dominant, 1 Mbps, 60 ohm: typ 138 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.027,
+   "max": 0.04,
+   "cond": "ICC, recessive, 60 ohm: typ 27 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.26,
+   "cond": "ICC, dominant, 60 ohm: max 260 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One supply feeds both sides through the built-in isolated converter, into 60 ohm: recessive 27 mA typ, 40 mA max, at 70 percent dominant 138 mA at 1 Mbps, 177 mA typ, 220 mA max at 12 Mbps, held dominant 180 mA typ, 260 mA max; the logic side takes 3.6 mA more.",
+   "used": "1 Mbps as nominal, held dominant (a fault, by the sheet) as the high end, recessive as the low end."
+  }
+ ]
+}

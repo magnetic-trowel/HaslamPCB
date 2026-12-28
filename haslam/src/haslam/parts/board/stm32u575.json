@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32U575xx",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32U575",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e7195529734bb1eeb9fbed1fce8e2383.pdf",
+   "revision": "DS13737 Rev 8",
+   "retrieved": "2026-12-25",
+   "sha256": "6e54872aba50deffd48d8a048cd7da3516d53a0317d1a664d2066e48fcd08b32"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0135,
+   "cond": "Run mode from Flash, instruction cache on, range 1, 160 MHz, LDO regulator, all peripherals disabled: typ 13.50 mA",
+   "src": "ds",
+   "loc": "p. 158, Table 37"
+  },
+  "supply_min_A": {
+   "typ": 0.00435,
+   "cond": "Sleep mode, Flash in power down, range 1, 160 MHz, LDO regulator, all peripherals disabled: typ 4.35 mA",
+   "src": "ds",
+   "loc": "p. 165, Table 44"
+  },
+  "supply_max_A": {
+   "max": 0.026,
+   "cond": "Run mode from Flash, instruction cache on, range 1, 160 MHz, LDO regulator, all peripherals disabled, 85 C: max 26.00 mA",
+   "src": "ds",
+   "loc": "p. 158, Table 37"
+  },
+  "rise_time_ns": {
+   "max": 2.5,
+   "cond": "output rise and fall time, fastest speed setting (11), 30 pF, VDDIO 2.7 to 3.6 V: max 2.5 ns",
+   "src": "ds",
+   "loc": "p. 230, I/O AC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature. With the on-chip SMPS regulator the typical run current is 10.50 mA. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ],
+ "notes": [
+  "The Q versions have a switching core regulator with an external inductor on VLXSMPS beside the LDO."
+ ]
+}

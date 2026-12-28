@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32H753xI",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32H753(?!-EV|I-EV)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1e6efb028b75da8f46a8315ee00e8c02.pdf",
+   "revision": "DS12117 Rev 7",
+   "retrieved": "2026-12-25",
+   "sha256": "61fe6bb884401fbd791bcabef428a86852adbb84ccbe8aad75ede591677a3125"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.22,
+   "cond": "revision V, run mode from Flash, cache on, LDO regulator, VOS0, 480 MHz, all peripherals enabled: typ 220 mA",
+   "src": "ds",
+   "loc": "p. 221, Table 129"
+  },
+  "supply_min_A": {
+   "typ": 0.11,
+   "cond": "revision V, run mode from Flash, cache on, LDO regulator, VOS0, 480 MHz, all peripherals disabled: typ 110 mA",
+   "src": "ds",
+   "loc": "p. 221, Table 129"
+  },
+  "supply_max_A": {
+   "max": 0.436,
+   "cond": "revision V, run mode from Flash, cache on, LDO regulator, VOS0, 480 MHz, all peripherals enabled, TJ = 85 C: max 436 mA",
+   "src": "ds",
+   "loc": "p. 221, Table 129"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The values are of silicon revision V; revision Y runs up to 400 MHz (160 mA typical, 400 mA maximum at 85 C). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ],
+ "notes": [
+  "The core supply is made inside by an LDO; its capacitors are on the VCAP pins."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN4550",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN4550(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan4550-q1.pdf",
+   "revision": "SLLSEZ5D, January 2018, revised June 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "f579a9aadad291b15f1fbdfb56d89e31d5da885e1acd0d167037ff55c6d48e18"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.5,
+   "max": 30,
+   "cond": "VSUP",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.08,
+   "cond": "ISUP, normal mode, dominant, 60 ohm bus load: max 80 mA",
+   "src": "ds",
+   "loc": "p. 7, supply characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Fed from VSUP (battery). Only maxima are printed: dominant with a typical bus load 80 mA, recessive 15 mA, standby 3.5 mA; a bus fault takes up to 180 mA. The 5 V output may add up to 70 mA. VIO takes at most 3 mA more with a 40 MHz crystal.",
+   "used": "the dominant maximum with a 60 ohm bus."
+  }
+ ]
+}

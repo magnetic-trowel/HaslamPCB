@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM92",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM92C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm92.pdf",
+   "revision": "SNIS110D",
+   "retrieved": "2026-12-25",
+   "sha256": "49e80f361a8df72d95b37f56d8ad99c524b2df3e0bdad88c0f2f9ad628d74e1d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00035,
+   "cond": "quiescent current, I2C inactive: typ 0.35 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00035,
+   "max": 0.000625,
+   "cond": "quiescent current, I2C active: typ 0.35 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Bus idle 0.35 mA typ, bus active 0.35 mA typ, 0.625 mA max; shut down 5 uA.",
+   "used": "converting with the bus idle as nominal, the bus active as the high end."
+  }
+ ]
+}

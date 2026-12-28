@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS31",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(SN65|SN55)?LVDS31(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds31.pdf",
+   "revision": "SLLS261N, July 1997, revised April 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "a2a6f06aefcce793eab17b65cbbb004a65a0558609d14de91da76b458e90fe61"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "ICC, four drivers enabled, RL = 100 ohm: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.009,
+   "cond": "ICC, enabled, no load: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC, four drivers enabled, RL = 100 ohm: max 35 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS125BR111",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS125BR111(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds125br111.pdf",
+   "revision": "SNLS430C",
+   "retrieved": "2026-12-25",
+   "sha256": "c37d61120a084d9fb731daefc6b2ed0d98453168459506efdbbb3d1a9832ae76"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.04,
+   "max": 0.06,
+   "cond": "IDD, current consumption, active: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "IDD, current consumption, active: max 60 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One lane each way 40 mA typ, 60 mA max; powered down 7 mA.",
+   "used": "the active state as nominal and maximum."
+  }
+ ]
+}

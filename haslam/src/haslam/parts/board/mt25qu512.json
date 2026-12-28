@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT25QU512A",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT25QU512A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ed5ed512a59ab63690c81d352ccdc1be.pdf?productCode=C2061934",
+   "revision": "Rev. F",
+   "retrieved": "2026-12-25",
+   "sha256": "a2fa50c1873f6b7c427c3ab631abbb3946197b8472eda0d156ca6b9b16dad78f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.028,
+   "cond": "ICC3, quad fast read, 166 MHz: max 28 mA",
+   "src": "ds",
+   "loc": "p. 90, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC4 to ICC6, program, write and erase: max 35 mA",
+   "src": "ds",
+   "loc": "p. 90, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "1.8 V part. Only maxima are printed: fast read at 166 MHz 20 mA with one, 25 mA with two and 28 mA with four data lines, 31 mA with double data rate, program and erase 35 mA; standby 20 uA typ.",
+   "used": "the quad read as nominal, program and erase as the high end."
+  }
+ ]
+}

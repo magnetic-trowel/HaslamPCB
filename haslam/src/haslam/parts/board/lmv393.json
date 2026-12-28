@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMV393",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LMV393(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmv331.pdf",
+   "revision": "SLCS136V, August 1999, revised May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "2809be1e136b9157602fbfb13e0fdb0bda0000654af7fd842c830d41ac217f7a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC, single supply",
+   "src": "ds",
+   "loc": "p. 4, 5.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "quiescent current of the two comparators together 50 uA typ, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, 5.7 Electrical Characteristics, VCC+ = 5V"
+  },
+  "supply_max_A": {
+   "max": 0.0002,
+   "cond": "quiescent current of the two comparators together 200 uA max, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, 5.7 Electrical Characteristics, VCC+ = 5V"
+  }
+ }
+}

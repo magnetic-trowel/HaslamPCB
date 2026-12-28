@@ -1,0 +1,38 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1248",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS1248",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1248.pdf",
+   "revision": "SBAS426H, August 2008, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "08b29c91036dd059affa7268776a188fc50572886312d029bde67b8c18508796"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000435,
+   "cond": "computed: AVDD = 5 V, 20 SPS, external reference 225 uA + DVDD = 3.3 V 210 uA",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Typical values only; more at higher data rates and with the internal reference.",
+   "used": "20 SPS with an external reference"
+  }
+ ]
+}

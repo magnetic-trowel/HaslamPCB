@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3A27518E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3A27518E?(?![0-9])",
+ "summary": "TS3A27518E: 6-channel SPDT switch for SDIO and quad SPI.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3a27518e.pdf",
+   "revision": "SCDS260F - MARCH 2009 - REVISED DECEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "d87c216911176dca84cc9cee5efb6f45b18021977f94a97c7fae989484a73392"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 0.04,
+   "max": 0.3,
+   "cond": "ICC, static, VCC = 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "CI of the digital inputs, 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 21.5,
+   "cond": "CNC(ON), CNO(ON), 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "switch_on_ohm": {
+   "typ": 4.4,
+   "max": 6.2,
+   "cond": "ron, VCC = 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV320DAC3101",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)TLV320DAC3101",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv320dac3101.pdf",
+   "revision": "SLAS666B, January 2010, revised October 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "f542a22e8a77f2859f73ca8ab080a71a61677c43de3da0c2bb0236e4a1acfb5a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "AVDD and HPVDD; DVDD 1.65 to 1.95 V, SPKVDD 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, "
+  },
+  "supply_A": {
+   "typ": 0.00736,
+   "cond": "computed: 24.28 mW / 3.3 V, stereo headphone playback at 48 kHz, PRB_P7, DOSR 128",
+   "src": "ds",
+   "loc": "p. 21, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The sheet prints the power of the headphone playback for all rails together, not the current of each rail; the speaker amplifier is not in it.",
+   "used": "printed power divided by 3.3 V, so that the power is right; speaker amplifier off"
+  }
+ ]
+}

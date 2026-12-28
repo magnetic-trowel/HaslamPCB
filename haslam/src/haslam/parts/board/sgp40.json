@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGP40",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SGP40(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://sensirion.com/media/documents/296373BB/6203C5DF/Sensirion_Gas_Sensors_Datasheet_SGP40.pdf",
+   "revision": "Version 1.2, February 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "884db88ab45ae4824474c919e2e6bf940122df19c610ee2493d0b23caac4effb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD, VDDH",
+   "src": "ds",
+   "loc": "p. 5, electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.0026,
+   "cond": "supply current under operation, 3.3 V: typ 2.6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "supply current under operation, 3.3 V: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With the hotplate on 2.6 mA typ at 3.3 V, 3.5 mA at 1.8 V. The heater runs all the time in normal use.",
+   "used": "measuring at 3.3 V."
+  }
+ ]
+}

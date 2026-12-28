@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9685",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCA9685(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf",
+   "revision": "Rev. 4, 16 April 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "237d47f339cac4c3a0d56a5f0b4d3c93df71e3eb43f36ac57ea4ff38e6b2e585"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 38, Table 14 Static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "IDD supply current, operating mode, no load (LED outputs unloaded), fSCL = 1 MHz, VDD = 2.3 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 38, Table 14 Static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "IDD supply current, operating mode, no load, maximum",
+   "src": "ds",
+   "loc": "p. 38, Table 14 Static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The currents exclude what the 16 LED/servo outputs source or sink; standby 2.2 uA typ (15.5 uA max).",
+   "used": "operating mode with no output load."
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADC08100",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADC08100",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/adc08100.pdf",
+   "revision": "SNAS060I, June 2000, revised May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "b8771ba4144fdf8ccf9516992d5ae66fc7ce0291f350a5993813aa74853c4960"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.049,
+   "cond": "analog plus output driver supply, fIN = 10 MHz, 100 Msps",
+   "src": "ds",
+   "loc": "p. 7, POWER SUPPLY CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.052,
+   "cond": "analog plus output driver supply, DC input, maximum",
+   "src": "ds",
+   "loc": "p. 7, POWER SUPPLY CHARACTERISTICS"
+  }
+ }
+}

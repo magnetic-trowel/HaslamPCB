@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HC4052",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HC4052(?![0-9])",
+ "summary": "CD74HC4052: dual 4-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc4052.pdf",
+   "revision": "SCHS122O - NOVEMBER 1997 - REVISED JANUARY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "5d73b82ed202dc654dad9e1fbaee90f5b56caa6b2eb2500b4a7e555120567863"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended supply voltage VCC",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage VCC to GND",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 12.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, VEE = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 70.0,
+   "max": 160.0,
+   "cond": "rON, IO = 1 mA, VIS = VCC or VEE, VCC = 4.5 V, VEE = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 74.0,
+   "cond": "CPD per package, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 13, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 4.0,
+   "cond": "tPHL, tPLH, switch in to out, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 13, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 77.3,
+   "max": 116.5,
+   "cond": "junction to ambient, by package: N 77.3, NS 99.3, PW 116.5",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SK9822",
+ "manufacturer": "Opsco",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "SK9822",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8821ce4357703e06e66385ae3ff57edd.pdf",
+   "revision": "SK9822-EC20-000, Rev. A/0",
+   "retrieved": "2026-12-24",
+   "sha256": "4136b81ad70d0227777cb3e8554de28b74af38e26f951761c5886bb1e6673fcc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.054,
+   "cond": "computed: 3 colours x 18 mA",
+   "src": "ds",
+   "loc": "p. 6, optoelectronic parameters",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.001,
+   "cond": "static power consumption: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 6, IC electrical parameters"
+  },
+  "supply_max_A": {
+   "max": 0.064,
+   "cond": "computed: 3 colours x 21 mA max + 1 mA",
+   "src": "ds",
+   "loc": "p. 6, IC electrical parameters",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One LED package. Pulse width and a 5-bit current setting reduce the current, so the mean is between dark and full white.",
+   "used": "dark as the low end, full white at the full setting as nominal and high end."
+  }
+ ]
+}

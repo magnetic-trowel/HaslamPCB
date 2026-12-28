@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADM3053",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "ADM3053(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a34d18cb7cf1c3f4199ea4b27c70b097.pdf?productCode=C117821",
+   "revision": "Rev. 0, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "e88cea14dc18f5cb909305bf1cece046b9ca184d75754ebfa5a6166efb429f54"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.195,
+   "max": 0.232,
+   "cond": "ICC, dominant, 60 ohm: typ 195 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.029,
+   "max": 0.036,
+   "cond": "ICC, recessive, 60 ohm: typ 29 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.232,
+   "cond": "ICC, dominant, 60 ohm: max 232 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One supply feeds both sides through the built-in isolated converter, into 60 ohm: recessive 29 mA typ, 36 mA max, dominant 195 mA typ, 232 mA max, at 1 Mbps 139 mA typ, 170 mA max; the logic supply takes 1.6 mA more.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

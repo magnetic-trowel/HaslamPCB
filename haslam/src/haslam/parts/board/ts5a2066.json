@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS5A2066",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS5A2066(?![0-9])",
+ "summary": "TS5A2066: dual SPST analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts5a2066.pdf",
+   "revision": "SCDS184F - JANUARY 2005 - REVISED AUGUST 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "4e25195610f52a6f0b0915ab0304a750f55d14ba12c9f4a4d1534f4ca56702fc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "ICC, VIN = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "input capacitance, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 7.5,
+   "max": 10.0,
+   "cond": "on-resistance, VCC = 4.5 V, ICOM = -32 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.5,
+   "cond": "switch off, NO, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 13.5,
+   "cond": "switch on, COM, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

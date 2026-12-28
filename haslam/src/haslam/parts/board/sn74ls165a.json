@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS165A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS165A?(?![0-9])",
+ "summary": "SN74LS165A: 8-bit parallel-load shift register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls165a.pdf",
+   "revision": "SDLS062D - OCTOBER 1976 - REVISED FEBRUARY 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "f587b11b56c60526e8c57e6e5a82663d6991e33e85b93d64aa55924a7e995adf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.018,
+   "max": 0.03,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 64.0,
+   "max": 73.0,
+   "cond": "junction to ambient, by package: D 73, N 67, NS 64",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

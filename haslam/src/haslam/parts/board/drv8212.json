@@ -1,0 +1,98 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8212",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8212(?!P)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8212.pdf",
+   "revision": "SLVSFY9B, June 2021, revised August 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "20ff22c1cc9d645e04f3c1c36a6fe209d72298055e4b12c0e84a26b65e418ada"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 11,
+   "cond": "VM recommended (abs max 12 V)",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00621,
+   "cond": "active, IN1 = 0 V, IN2 = 3.3 V: VM 6 mA + VCC 0.21 mA",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.022,
+   "cond": "same state, maximum: VM 11 mA + VCC 11 mA",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "iout_max_A": {
+   "max": 4,
+   "cond": "peak output current",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 140,
+   "cond": "IO = 0.2 A",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 140,
+   "cond": "IO = -0.2 A",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 12,
+   "cond": "VM supply pin absolute maximum; the output pins may go to VVM + VSD",
+   "src": "ds",
+   "loc": "p. 5, 7.1 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, 7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 138.5,
+   "cond": "DRL (SOT563), 6 pins; DSG (WSON), 8 pins: 77.9",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the supply pins too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, VM and the logic supply VCC. The 6-pin package has VM only: 6 mA typ, 11 max.",
+   "used": "the sum of both supplies in one state; the parts sit on two rails"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY2305",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "status": "board record",
+ "match": "CY2305(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/362f107a8a6a2c1bf03eecf1d720931c.pdf?productCode=C914887",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "b172cd0073b9f218640ae575fcbeedae1c33f7dc409164b055c91a161231a4f4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.032,
+   "cond": "IDD, open outputs, 66.67 MHz: max 32.0 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics, commercial"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed, with open outputs at 66.67 MHz: 32 mA (commercial), 35 mA (industrial); the output load comes on top.",
+   "used": "the commercial maximum."
+  }
+ ]
+}

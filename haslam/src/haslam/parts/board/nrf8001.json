@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF8001",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "nRF8001(?!-?DK)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b8718f97fd184b3d585dfa458f632fe6.pdf",
+   "revision": "1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "33c3533f08774cf721e14f797749ccda6e5bfdf6bafc42f6fb395f4145f47254"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0111,
+   "cond": "receiver active, DC/DC converter on: typ 11.1 mA",
+   "src": "ds",
+   "loc": "p. 37, Table 15, IRX_DC"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "host processing, radio off, DC/DC converter on: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 37, Table 15, IMCU_HOST_DC"
+  },
+  "supply_max_A": {
+   "typ": 0.0146,
+   "cond": "receiver active, DC/DC converter off: typ 14.6 mA",
+   "src": "ds",
+   "loc": "p. 36, Table 14, IRX"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints nominal peak currents, no maximum; the average over the connection interval is far lower. Transmitting at 0 dBm takes 9.7 mA with the converter and 12.7 mA without.",
+   "used": "Host processing as the low end, the receiver with the converter on as the nominal value, the receiver with the converter off as the high end."
+  }
+ ],
+ "notes": [
+  "The on-chip DC/DC converter needs external inductors."
+ ]
+}

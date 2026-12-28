@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS139A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS139A?(?![0-9])",
+ "summary": "SN74LS139A: dual 2-to-4 decoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls139a.pdf",
+   "revision": "SDLS013A, DECEMBER 1972 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "ebeab36a643a28418f5dc819db75b6d235ca981a3e92457b61432efe90454ea9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0068,
+   "max": 0.011,
+   "cond": "ICC, VCC = MAX, outputs enabled and open",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.011,
+   "cond": "ICC, VCC = MAX, outputs enabled and open",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 25.0,
+   "max": 38.0,
+   "cond": "tPHL, select to any output, 3 levels, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT232R",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT232R",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/DS_FT232R.pdf",
+   "revision": "Version 2.10 (FT_000053), SparkFun-hosted copy of the FTDI document",
+   "retrieved": "2026-12-24",
+   "sha256": "0f4e94f51a392d253b28ee92e71b4c2f7636c7e82780af69ce4d00035f4e730c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.0,
+   "max": 5.25,
+   "cond": "VCC1 operating supply voltage 4.0 to 5.25 V with the internal oscillator (3.3 to 5.25 V with an external crystal)",
+   "src": "ds",
+   "loc": "p. 18, DC Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "Icc1 operating supply current, normal operation (USB suspend Icc2 50 / 70 / 100 uA)",
+   "src": "ds",
+   "loc": "p. 18, DC Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.015,
+   "cond": "the typical value is that of the busiest state that the sheet prints: normal operation",
+   "src": "ds",
+   "loc": "p. 18, DC Characteristics"
+  }
+ },
+ "notes": [
+  "The data sheet states no maximum for Icc1; the evaluator then takes 3 times the typical value as the upper bound."
+ ]
+}

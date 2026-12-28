@@ -17,6 +17,25 @@
   }
  ],
  "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "(V+) - (V-)",
+   "src": "ds",
+   "loc": "p. 6, 5.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.000475,
+   "cond": "quiescent current 475 uA typ, IO = 0 A, VS = 2.7 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000595,
+   "cond": "quiescent current 595 uA max, IO = 0 A, VS = 2.7 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
   "gain_bandwidth_MHz": {
    "typ": 3,
    "cond": "typical gain-bandwidth product; no spread given here",

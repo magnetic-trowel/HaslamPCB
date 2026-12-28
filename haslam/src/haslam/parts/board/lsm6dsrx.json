@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DSRX",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DSRX",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a49ba815c8f3a89e2d5d33c03b10f53d.pdf?productCode=C2970339",
+   "revision": "DS13007 Rev 3, November 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "11f685646ff7174acd36d6cd80a9eb9faec7ada31476f5776ecb2cccf251e92e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0012,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 1.2 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.1e-05,
+   "cond": "accelerometer alone, low-power mode, 12.5 Hz: typ 11 uA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0012,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 1.2 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Gyroscope and accelerometer on: high performance 1.2 mA, normal mode at 208 Hz 0.7 mA; accelerometer alone 11 uA in low-power mode, 12.5 Hz; all typical.",
+   "used": "high performance with both on as nominal and maximum, the accelerometer alone as the low end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ST25DV04K",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "ST25DV(04|16|64)K(?!C)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/edf08f6dd669a8c69748455d814788bc.pdf?productCode=C2654815",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "ab48d75d35c11396b2a43b00831b10e6e0c792c0b8c77bf140ef6455c3f311a7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00022,
+   "cond": "ICC_E2, read, VCC = 3.3 V, 1 MHz: typ 220 uA",
+   "src": "ds",
+   "loc": "p. 140, I2C DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00011,
+   "cond": "ICC0, write, VCC = 3.3 V, 1 MHz: typ 110 uA",
+   "src": "ds",
+   "loc": "p. 140, I2C DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00033,
+   "cond": "ICC0, write, VCC = 3.3 V, 1 MHz: max 330 uA",
+   "src": "ds",
+   "loc": "p. 140, I2C DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "I2C side at 3.3 V and 1 MHz: reading 220 uA typ, 240 uA max; writing 110 uA typ, 330 uA max; the RF side is powered by the field.",
+   "used": "reading as nominal, the write maximum as the high end, writing typical as the low end."
+  }
+ ]
+}

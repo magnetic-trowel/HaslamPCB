@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9600",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9600(?![0-9])",
+ "summary": "PCA9600: dual bidirectional 1 MHz bus buffer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9600.pdf",
+   "revision": "Rev. 6.2 - 18 August 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "d53b7b9c1aeed32c898ceb6bbeb0b04aa574c3ed7a1242f8c97aed0324b5a096"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 15.0,
+   "cond": "VCC, operating",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "supply_A": {
+   "typ": 0.0052,
+   "cond": "ICC, VCC = 5 V, buses HIGH",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "supply_max_A": {
+   "max": 0.0073,
+   "cond": "ICC, VCC = 15 V, buses HIGH",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Each TX or TY output driven LOW adds 1.4 mA typ (3.0 mA max).",
+   "used": "buses HIGH, without that addition"
+  }
+ ],
+ "notes": [
+  "supply_max_A: buses HIGH; each Tx or Ty that is LOW adds 1.4 mA typ, 3.0 mA max."
+ ]
+}

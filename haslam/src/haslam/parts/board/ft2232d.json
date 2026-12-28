@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT2232D",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT2232D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2530fe497e3b488fbecf492a6e0dbcfe.pdf?productCode=C8938",
+   "revision": "Version 0.91",
+   "retrieved": "2026-12-25",
+   "sha256": "673e1ccd2b5d6b7784f0d7be070f489c5c2353b7ddcb0041cd5986fb7b95a8d2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "cond": "Icc1, normal operation: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 18, DC characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.03,
+   "cond": "Icc1, normal operation: typ 30 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 18, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "30 mA typ in operation, no maximum printed; what the 3.3 V output gives comes on top.",
+   "used": "normal operation, the only working state printed."
+  }
+ ]
+}

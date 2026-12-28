@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AUP1G07",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AUP1G07(?![0-9])",
+ "summary": "SN74AUP1G07: single buffer, open drain.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74aup1g07.pdf",
+   "revision": "SCES591J - JULY 2004 - REVISED JUNE 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "adbf835afb162e13161f454c8fa1f81c553923e0f628119fe2ecd2840be1d4b2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.8,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 20.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 0.5,
+   "cond": "ICC, static, VI = GND or VCC to 3.6 V, IO = 0, VCC = 0.8 to 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.44,
+   "cond": "VOL at VCC = 3 V, IOL = 4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 3.9,
+   "typ": 6.3,
+   "max": 9.7,
+   "cond": "tpd, A to Y, VCC = 3.3 V, CL = 30 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

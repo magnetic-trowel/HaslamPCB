@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4069UB",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4069(UB)?(?![0-9])",
+ "summary": "CD4069UB: hex inverter, unbuffered.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4069ub.pdf",
+   "revision": "SCHS054E - NOVEMBER 1998 - REVISED JANUARY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "08d11b70790641460f04a2b5a7ccd40274ff83aedaa8beb63f74262330eb4944"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 0.01,
+   "max": 0.25,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "CIN, any input",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "tPLH, tPHL, input to output, VDD = 10 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "tTHL, tTLH, VDD = 10 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ }
+}

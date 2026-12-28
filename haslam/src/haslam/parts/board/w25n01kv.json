@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25N01KV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25N01KV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9ef2c6845bb600334de4a512c74f1dab.pdf?productCode=C22472329",
+   "revision": "Revision H, October 16 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "73c024926817fc44320bb3da23a7a687bdae669fab0a7ab9a2031c667c7f4689"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "max": 0.035,
+   "cond": "ICC3, read: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 51, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC4, page program: max 35 mA",
+   "src": "ds",
+   "loc": "p. 51, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read, program and erase alike 25 mA typ, 35 mA max; standby 10 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

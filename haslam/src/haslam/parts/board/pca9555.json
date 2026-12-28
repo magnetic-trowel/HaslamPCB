@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9555",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCA9555(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9555.pdf",
+   "revision": "Rev. 10, 8 November 2017",
+   "retrieved": "2026-12-24",
+   "sha256": "9f4f9c0ce4c461d71e0a46858394f830c74daba72bb6616f368af78a39f44b1f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 18, Table 14 Static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000135,
+   "cond": "IDD supply current, operating mode, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 18, Table 14 Static characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0011,
+   "cond": "Istb, all I/O pins inputs held at VSS (each pin then draws its internal pull-up current), VDD = 5.5 V, no load: typ 1.1 mA",
+   "src": "ds",
+   "loc": "p. 18, Table 14 Static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the level of the I/O pins, as each has an internal pull-up: operating mode 135 uA typ (200 uA max) with fSCL = 100 kHz and no load; standby with all 16 pins as inputs at VSS 1.1 mA typ (1.5 mA max), at VDD 0.25 uA typ (1 uA max); all at VDD = 5.5 V.",
+   "used": "operating mode as the nominal value and the typical current with all inputs low as the high end; a board with some inputs low lies between. The output load current is not included."
+  }
+ ]
+}

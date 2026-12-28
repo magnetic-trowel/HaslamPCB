@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W65C21",
+ "manufacturer": "WDC",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "W65C21[NS]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.westerndesigncenter.com/wdc/documentation/w65c21.pdf",
+   "revision": "March 18, 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "dd5670efabe6513b5c323ca2d32f33600bc6b42f472371a72dc95befb6432297"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "max": 0.0005,
+   "cond": "IDD, power dissipation, VDD = 5.5 V: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 6, W65C21N DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "IDD, power dissipation, VDD = 5.5 V: max 500 uA",
+   "src": "ds",
+   "loc": "p. 6, W65C21N DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "100 uA typ, 500 uA max at 5.5 V; the sheet prints no clock frequency for it. The current of the port outputs into their loads is not in it.",
+   "used": "that current."
+  }
+ ]
+}

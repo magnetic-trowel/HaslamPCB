@@ -1,0 +1,96 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AHCT04",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AHCT04(?![0-9])",
+ "summary": "SN74AHCT04: hex inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ahct04.pdf",
+   "revision": "SCLS232R - OCTOBER 1995 - REVISED FEBRUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "0366b05c541d6f6727aca7da6a8feca324766f628dd7ea1968974ae69956e71a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 14.0,
+   "cond": "Cpd, no load, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 6, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 3.94,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 5.5,
+   "max": 7.7,
+   "cond": "tPLH, input to output, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 61.1,
+   "max": 147.7,
+   "cond": "junction to ambient, by package: D 124.5, DB 113.1, DGV 138.7, N 61.1, NS 120.9, PW 147.7, RGY 63.7, BQA 88.3",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

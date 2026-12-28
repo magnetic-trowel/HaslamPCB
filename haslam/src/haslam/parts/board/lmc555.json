@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMC555",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LMC555",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmc555.pdf",
+   "revision": "SNAS558O, January 2000, revised November 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "58df6f35561f768df4ef27d24c5b92836e192073ffa6be604733d9de6342262d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00018,
+   "cond": "supply current, VS = 5 V, all switches open, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "supply current, same condition, maximum",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "130 uA typ, 200 max at 1.5 V; 220 typ, 400 max at 12 V.",
+   "used": "the 5 V row"
+  }
+ ]
+}

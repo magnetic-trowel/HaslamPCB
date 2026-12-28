@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC2300",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC2300",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1fc888da5f267b563c2d9ee4b17559d2.pdf",
+   "revision": "Rev. 1.02 / 2019-NOV-06",
+   "retrieved": "2026-12-25",
+   "sha256": "629719526655429ba594da948ff5d4ddc427f6575fb129156e1df7d18098d65e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2,
+   "max": 11,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 60, 19.1 Operational Range"
+  },
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "IVS, operating, 8 V, default chopper, no load",
+   "src": "ds",
+   "loc": "p. 61, DC-Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "IVS, operating, 8 V, default chopper, no load, maximum",
+   "src": "ds",
+   "loc": "p. 61, DC-Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1,
+   "cond": "rms current per full bridge for continuous operation, design guideline, VS 2.2 V and more; 1.2 A duty cycle limited, 1.7 A sine peak",
+   "src": "ds",
+   "loc": "p. 60, 19.1 Operational Range"
+  },
+  "switch_high_side_mohm": {
+   "typ": 170,
+   "max": 250,
+   "cond": "100 mA, 25 C, VS 3.2 V and more",
+   "src": "ds",
+   "loc": "p. 61, DC- and Timing-Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170,
+   "max": 250,
+   "cond": "100 mA, 25 C, VS 3.2 V and more",
+   "src": "ds",
+   "loc": "p. 61, DC- and Timing-Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 11.2,
+   "cond": "supply voltage with inductive load, absolute maximum",
+   "src": "ds",
+   "loc": "p. 60, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, absolute maximum (operational 125 C)",
+   "src": "ds",
+   "loc": "p. 60, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40,
+   "cond": "dual signal and two internal power plane board",
+   "src": "ds",
+   "loc": "p. 63, Thermal characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VS pins too and is not in this number.",
+   "used": "supply current without motor load"
+  }
+ ]
+}

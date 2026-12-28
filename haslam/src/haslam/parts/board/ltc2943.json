@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC2943",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LTC2943(?!-1|[CI]DD-1)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/51e0133a103d371fd2f6c7c6da33af1e.pdf",
+   "revision": "2943fa",
+   "retrieved": "2026-12-25",
+   "sha256": "8e0aeb616aff7a3e64d8e865eacbcb12dad5ad49309383d623656df33991f468"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.6,
+   "max": 20,
+   "cond": "SENSE+",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 8e-05,
+   "cond": "gas gauge on, ADC asleep",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_max_A": {
+   "max": 0.00075,
+   "cond": "gas gauge on, ADC converting, maximum",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_min_A": {
+   "typ": 1.5e-05,
+   "cond": "shut down",
+   "src": "ds",
+   "loc": "p. 2, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "With the ADC converting: 650 uA typ.",
+   "used": "ADC asleep as nominal, ADC converting as the high end"
+  }
+ ]
+}

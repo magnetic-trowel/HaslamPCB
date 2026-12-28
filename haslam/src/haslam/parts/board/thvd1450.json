@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THVD1450",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "THVD145[012](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/thvd1410.pdf",
+   "revision": "SLLSEY3E, revised May 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "98bf3c1dcb3f5b273e54cf827d064dc1f14cd5ae6598a5164841a4feda776fd6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0024,
+   "cond": "ICC quiescent, driver and receiver enabled, no load: typ 2.4 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0007,
+   "cond": "ICC quiescent, driver disabled, receiver enabled, no load: typ 700 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.099,
+   "cond": "supply current sending at 50 Mbps into 54 ohm at VCC = 5 V, read from the graph (68 mA at rest)",
+   "src": "ds",
+   "loc": "p. 14, Figure 10, supply current vs signal rate",
+   "method": "digitized",
+   "uncertainty": "+/- 2 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table prints the supply current without a bus load; the bus current of a driver on a terminated line comes on top while it sends, as the graphs show for 5 V (about 15 mA less at 3.3 V).",
+   "used": "receiving as the low end, driver enabled without load as nominal, sending into 54 ohm at 5 V as the high end."
+  }
+ ]
+}

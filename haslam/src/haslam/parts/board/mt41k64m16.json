@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT41K64M16",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT41K64M16(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6e2ee0aa1d34ddf6fb11e9eb7ab5adab.pdf?productCode=C524855",
+   "revision": "Rev. L, 9/18",
+   "retrieved": "2026-12-25",
+   "sha256": "3d9271de43d619df4a5957b5a4dc69bf6416b77041985b0a900d0b9d15bac60d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.149,
+   "cond": "IDD4W write burst, x16, DDR3L-1866: max 149 mA",
+   "src": "ds",
+   "loc": "p. 44, IDD maximum limits, 1.35 V, die Rev. J"
+  },
+  "supply_max_A": {
+   "max": 0.219,
+   "cond": "IDD7 all banks interleaved read, x16, DDR3L-1866: max 219 mA",
+   "src": "ds",
+   "loc": "p. 44, IDD maximum limits, 1.35 V, die Rev. J"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. x16, DDR3L-1866: write burst 149 mA, read burst 135 mA, all banks interleaved 219 mA, one bank activate-read 63 mA, idle 17 mA, refresh burst 165 mA; slower grades draw less.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

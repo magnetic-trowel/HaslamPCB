@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "APDS-9960",
+ "manufacturer": "Broadcom",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "APDS-?9960(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e28ab4e073c94e4c9a130dadab2b2188.pdf?productCode=C93222",
+   "revision": "AV02-4191EN",
+   "retrieved": "2026-12-25",
+   "sha256": "e9b1e389bb4c8868c5c4f21892f7d2cd3036bfd6127c1563b52e40703edc33b9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "typ": 3,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0002,
+   "cond": "IDD, active ALS state: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 3, operating characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3.8e-05,
+   "cond": "IDD, wait state: typ 38 uA",
+   "src": "ds",
+   "loc": "p. 3, operating characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.10079,
+   "cond": "computed: IDD 790 uA, LDR pulse on, + LED drive current 100 mA, LDRIVE = 0, one common supply",
+   "src": "ds",
+   "loc": "p. 3 and p. 4, operating characteristics; p. 34, figure 14b",
+   "method": "computed"
+  },
+  "led_supply_A": {
+   "typ": 0.1,
+   "cond": "LEDA, LED drive current during its pulse, LDRIVE = 0, no boost: typ 100 mA",
+   "src": "ds",
+   "loc": "p. 4, proximity characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A",
+    "led_supply_A"
+   ],
+   "says": "Light sensing 200 uA typ; proximity or gesture sensing 790 uA while the LED driver pulses, without the LED current of 100 mA typ in pulses. The sheet shows two circuits: the LED on a supply of its own (figure 14a) and on the supply of the chip (figure 14b). With the LED current boosted, up to 300 mA, it asks for separate supplies.",
+   "used": "light sensing as nominal, the wait state as the low end; the high end counts the LED pulse without boost, as with one common supply. With separate supplies the chip takes 790 uA and the LED led_supply_A."
+  }
+ ]
+}

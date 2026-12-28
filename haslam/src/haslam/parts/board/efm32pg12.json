@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EFM32PG12B",
+ "manufacturer": "Silicon Labs",
+ "class": "mcu",
+ "status": "board record",
+ "match": "EFM32PG12",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/958501e8447da25723d56cd2dcdabe36.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "4247da5b3ab4c6d9f80242e99b3ba14f8987587b5700c152f05d8accea66dc87"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004712,
+   "cond": "active (EM0), CoreMark from Flash, 38 MHz, 3.3 V without the DC-DC converter, peripherals disabled; 124 uA/MHz x 38 MHz: typ 124 uA/MHz",
+   "src": "ds",
+   "loc": "p. 22, Table 4.5, IACTIVE"
+  },
+  "supply_min_A": {
+   "typ": 0.0019,
+   "cond": "sleep (EM1), 38 MHz, 3.3 V without the DC-DC converter, peripherals disabled; 50 uA/MHz x 38 MHz: typ 50 uA/MHz",
+   "src": "ds",
+   "loc": "p. 22, Table 4.5, IEM1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints a maximum only for a while loop (105 uA/MHz), below its typical CoreMark value, so none is recorded. The enabled peripherals add to it, and with the on-chip DC-DC converter the current from 3.3 V is lower.",
+   "used": "Sleep typical as the low end, CoreMark typical as the nominal value; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "The core supply can come from the on-chip DC-DC converter with an external inductor."
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THS4521",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)THS4521",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ths4521.pdf",
+   "revision": "SBOS458H, December 2008, revised June 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "fbd3cfec8a6f813d9c0efd03207dfc3f1b25e0c1b177aebeed96308945fe1b24"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics: VS+ - VS- = 3.3 V (continued)"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "quiescent current 1 mA typ, VS = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics: VS+ - VS- = 3.3 V (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.0012,
+   "cond": "quiescent current 1.2 mA max, VS = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics: VS+ - VS- = 3.3 V (continued)"
+  }
+ }
+}

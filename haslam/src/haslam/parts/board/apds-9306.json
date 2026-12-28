@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "APDS-9306-065",
+ "manufacturer": "Broadcom",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "APDS-?9306(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/83f391803fddc005efc169041b4eaed0.pdf?productCode=C2649498",
+   "revision": "AV02-4755EN",
+   "retrieved": "2026-12-25",
+   "sha256": "1696cbc111fba239bb49d88a34e791e8e4f9d323df3d869facc3e0bcfad30e5f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 8.5e-05,
+   "cond": "IDD, gain 18x, 50 ms: typ 85 uA",
+   "src": "ds",
+   "loc": "p. 3, operating characteristics"
+  },
+  "supply_max_A": {
+   "typ": 8.5e-05,
+   "cond": "IDD, gain 18x, 50 ms, the only operating state printed: typ 85 uA",
+   "src": "ds",
+   "loc": "p. 3, operating characteristics"
+  },
+  "supply_V": {
+   "min": 1.7,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only a typical value is printed; standby 2 uA.",
+   "used": "measuring, the busiest state."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CBTLV3257",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CBTLV3257(?![0-9])",
+ "summary": "SN74CBTLV3257: 4-channel 2:1 low-voltage bus multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cbtlv3257.pdf",
+   "revision": "SCDS040N - DECEMBER 1997 - REVISED JULY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "6348d79220d7658b1517c6a498b9db0ad6637167278a585a65c97437e05cee61"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VCC = 3.6 V, IO = 0, VI = VCC or GND",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "Ci, VI = 3 V or 0",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

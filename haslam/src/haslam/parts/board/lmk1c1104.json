@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK1C1104",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK1C110[234](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk1c1104.pdf",
+   "revision": "SNAS791D, December 2019, revised February 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "4403ce872cf979483288c8194b5036dd0369a55ed9b8a40614fc22c29467b0fd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.033,
+   "cond": "IDD, all outputs active, 100 MHz, 5 pF, 3.3 V: typ 33 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "IDD, all outputs active, 100 MHz, 5 pF, 3.3 V: max 40 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Four outputs at 100 MHz into 5 pF: 33 mA typ at 3.3 V, 14 mA at 1.8 V; outputs off 8 mA; without a clock 25 uA. The two- and three-output parts of the sheet draw less.",
+   "used": "3.3 V with all outputs running."
+  }
+ ]
+}

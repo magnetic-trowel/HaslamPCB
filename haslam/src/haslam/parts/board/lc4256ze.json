@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LC4256ZE",
+ "manufacturer": "Lattice Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "LC4256ZE",
+ "summary": "CPLD, 256 macrocells, 1.8 V core",
+ "family": "Lattice ispMACH 4000ZE",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://engineering.purdue.edu/~meyer/DDU270/Refs/Pld/DataSheet_4256ZE.pdf",
+   "revision": "DS1022_01.7",
+   "retrieved": "2026-12-25",
+   "sha256": "0bc90081661df3523546ef7818d4d131baf206dc25feea9c02d71994c554221c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0144,
+   "cond": "running at 50 MHz, typical: typ 14.4 mA",
+   "src": "ds",
+   "loc": "p. 31, Typical ICC vs. Frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, +-0.5"
+  },
+  "supply_min_A": {
+   "typ": 0.000341,
+   "cond": "running at 1 MHz, 16-bit counters, 1.8 V, 25 C, internal oscillator off, no output load: typ 341 uA",
+   "src": "ds",
+   "loc": "p. 20, supply current table, ispMACH 4256ZE"
+  },
+  "supply_max_A": {
+   "typ": 0.0575,
+   "cond": "running at 200 MHz, the end of the line for this part, typical: typ 57.5 mA",
+   "src": "ds",
+   "loc": "p. 31, Typical ICC vs. Frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, +-0.5"
+  },
+  "supply_static_A": {
+   "typ": 1.3e-05,
+   "cond": "standby, 1.8 V, 25 C: typ 13 uA",
+   "src": "ds",
+   "loc": "p. 20, supply current table, ispMACH 4256ZE"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current is proportional to the clock, which is not known from the board text; the table prints it at 1 MHz only.",
+   "used": "50 MHz of the typical figure as the nominal value, the printed 1 MHz as the low end, the fastest clock of the figure as the high end."
+  }
+ ]
+}

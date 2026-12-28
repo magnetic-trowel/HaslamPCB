@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90UB953-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90UB953(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub953-q1.pdf",
+   "revision": "SNLS552E, September 2017, revised April 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "0e8cadba263bbd5fb37a0e4781fc98c121f09ee6ffa72b9fd7ab7f28bf3bbfa7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.16,
+   "cond": "computed: IDDPLL 55 + IDDD 45 + IDDDRV 60 mA, typical",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.225,
+   "cond": "computed: IDDPLL 80 + IDDD 70 + IDDDRV 75 mA, maxima",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Three 1.8 V supplies; the values are their sum with a checkerboard pattern on four CSI lanes at 416 MHz.",
+   "used": "that pattern."
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC2130",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC2130",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6830a8cc841ad5031363d8aaf6f94540.pdf",
+   "revision": "Rev. 1.12 / 2020-JUN-03",
+   "retrieved": "2026-12-25",
+   "sha256": "4ca26d852fa9c345127fa8d59ddeb9df9940dffa94efd72dee39eeb6004bb201"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.5,
+   "max": 46,
+   "cond": "VS, internal 5 V regulator",
+   "src": "ds",
+   "loc": "p. 89, "
+  },
+  "supply_A": {
+   "typ": 0.019,
+   "cond": "total of VS, VSA and VCC, operating, 16 MHz, 23.4 kHz chopper, no load, 24 V (typical only)",
+   "src": "ds",
+   "loc": "p. 90, "
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "RMS motor current per coil, QFN36; 1.4 A for TQFP-48; 2.0 A sine peak",
+   "src": "ds",
+   "loc": "p. 89, "
+  },
+  "switch_low_side_mohm": {
+   "typ": 400,
+   "max": 500,
+   "cond": "100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 90, "
+  },
+  "switch_high_side_mohm": {
+   "typ": 500,
+   "max": 600,
+   "cond": "100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 90, "
+  },
+  "sw_abs_max_V": {
+   "max": 49,
+   "cond": "VS operating with inductive load, absolute maximum",
+   "src": "ds",
+   "loc": "p. 89, "
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, absolute maximum; 125 C recommended",
+   "src": "ds",
+   "loc": "p. 89, "
+  },
+  "theta_ja_K_W": {
+   "typ": 24,
+   "cond": "QFN36, four-layer board (2s2p); 21 for TQFP-EP48",
+   "src": "ds",
+   "loc": "p. 93, 28.3 Thermal Characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3,
+   "cond": "junction to heat slug",
+   "src": "ds",
+   "loc": "p. 93, 28.3 Thermal Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The motor current passes through the supply pins too and is not in this number.",
+   "used": "supply current without motor load"
+  }
+ ]
+}

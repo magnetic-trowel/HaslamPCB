@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9537",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA9537(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9537.pdf",
+   "revision": "SCPS279, February 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "405700a1701ac130ae14040948981e4612a6e625e46ca8164467ca7e0ea74798"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.1e-05,
+   "max": 2e-05,
+   "cond": "ICC, 400 kHz, 3.6 V: typ 11 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 9e-07,
+   "max": 2.2e-06,
+   "cond": "ICC, bus idle, 3.6 V: typ 0.9 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "ICC, 1 MHz, 5.5 V: max 100 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Bus at 400 kHz, 3.6 V, 11 uA typ, 20 uA max, bus idle 0.9 uA typ; at 1 MHz 100 uA max at 5.5 V. Loads on the pins are not in it.",
+   "used": "the bus at 400 kHz as nominal, idle as the low end, 1 MHz at 5.5 V as the high end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADCMP600",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)ADCMP60[01]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cf0422438341e507f4339e5990ba7db4.pdf",
+   "revision": "Rev. A",
+   "retrieved": "2026-12-25",
+   "sha256": "d3082153fa7777cd56ae273f5c1de4060d14c905935bc5345798a641066f7276"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 0.0035,
+   "cond": "VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "VCC = 5.5 V, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 2.5 V: 3 mA typ, 3.5 max.",
+   "used": "5.5 V"
+  }
+ ]
+}

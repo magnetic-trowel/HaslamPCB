@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BME680",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BME680(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme680-ds001.pdf",
+   "revision": "Document revision 1.9, February 2024 (BST-BME680-DS001-09)",
+   "retrieved": "2026-12-24",
+   "sha256": "8e42b591a9cabd84ae3377f2ea11e794120e4140dc4f0e4f29a30be3d1f6c9f6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "max": 3.6,
+   "cond": "VDD main supply voltage range",
+   "src": "ds",
+   "loc": "p. 3, Key features"
+  },
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "IDD supply current during heater operation, heater target 320 C, constant operation, VDD <= 1.8 V, 25 C: typ 12 mA (continuous mode average 12 mA)",
+   "src": "ds",
+   "loc": "p. 8, Table 2 Gas sensor parameter specification"
+  },
+  "supply_min_A": {
+   "typ": 9e-05,
+   "cond": "IDD,IAQ average supply current, ultra-low power mode, VDD <= 1.8 V, 25 C: typ 0.09 mA",
+   "src": "ds",
+   "loc": "p. 8, Table 2 Gas sensor parameter specification"
+  },
+  "supply_max_A": {
+   "max": 0.013,
+   "cond": "IDD supply current during heater operation, constant operation: max 13 mA (peak 17 mA typ, 18 mA max within the first ms of switching on the hotplate)",
+   "src": "ds",
+   "loc": "p. 8, Table 2 Gas sensor parameter specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The gas sensor heater sets the current: constant heater operation at 320 C draws 12 mA typ (9 to 13 mA), the first millisecond up to 17 mA typ (15 to 18 mA); the average is 0.09 mA in ultra-low power mode, 0.9 mA in low power mode (3 s cycle) and 12 mA in continuous mode; 3.7 uA at 1 Hz humidity, pressure and temperature without gas.",
+   "used": "range from the ultra-low power average (0.09 mA) to the heater-on maximum (13 mA), with the heater-on typical (12 mA) as the nominal value: the gas measurement mode is chosen by the firmware, and the low power mode (0.9 mA) lies inside the range. The sub-millisecond heater-on peak is not included."
+  }
+ ]
+}

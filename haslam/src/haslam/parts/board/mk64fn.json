@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MK64FN1M0/MK64FX512",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MK64F[NX]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/K64P144M120SF5.pdf",
+   "revision": "Rev. 7, 11/2016",
+   "retrieved": "2026-12-25",
+   "sha256": "1a21d68ba3be1104cc53600110e87dbf38566df959b81ef52bcc3db8504e7b77"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.04,
+   "cond": "run mode from Flash, 120 MHz, all peripheral clocks enabled, 3.0 V, 25 C: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 6, IDD_RUN"
+  },
+  "supply_min_A": {
+   "typ": 0.031,
+   "cond": "run mode from Flash, 120 MHz, all peripheral clocks disabled, 3.0 V: typ 31 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 6, IDD_RUN"
+  },
+  "supply_max_A": {
+   "max": 0.0515,
+   "cond": "run mode from Flash, 120 MHz, all peripheral clocks enabled, 3.0 V, 105 C: max 51.50 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 6, IDD_RUN"
+  },
+  "supply_V": {
+   "min": 1.71,
+   "max": 3.6,
+   "cond": "VDD supply voltage: min 1.71 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 7, voltage and current operating requirements"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripheral clocks disabled typical as the low end, enabled typical as the nominal value, the maximum at the hottest printed temperature with them enabled as the high end, all at the highest clock and 3.0 V."
+  }
+ ]
+}

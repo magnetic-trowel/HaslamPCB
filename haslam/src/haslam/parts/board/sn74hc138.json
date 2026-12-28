@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HC138",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74HC138\\w\\w?\\w?[RT]))74HC138(?!\\d)",
+ "summary": "SN74HC138: 3-to-8 decoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc138.pdf",
+   "revision": "SCLS107G - DECEMBER 1982 - REVISED OCTOBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "36a66e029d2e72d08e179a34ccca60a262615fad1fd6c083515dff8eb8f7d2f7"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or 0, IO = 0, VCC = 6 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "Ci, VCC = 2 to 6 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "typ": 4.3,
+   "cond": "VOH at VCC = 4.5 V, IOH = -4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.17,
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "tt at VCC = 4.5 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 18.0,
+   "max": 36.0,
+   "cond": "tpd, A, B or C to any Y, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 54.8,
+   "max": 141.6,
+   "cond": "junction to ambient, by package: D 87.3, DB 104.3, N 54.8, NS 91.1, PW 141.6",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

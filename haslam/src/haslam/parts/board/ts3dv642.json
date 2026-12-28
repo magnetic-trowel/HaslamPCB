@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3DV642",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3DV642(?![0-9])",
+ "summary": "TS3DV642: 12-channel 1:2 multiplexer for HDMI and DisplayPort.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3dv642.pdf",
+   "revision": "SCDS343F - MAY 2013 - REVISED AUGUST 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "31e45a0729bc2e7164293fa902dd6daaa9089d51490518f80513a7bcaaea45d8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.6,
+   "max": 4.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "cond": "ICC, VCC = 3.6 V, II/O = 0, normal operation",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "ICC, VCC = 3.6 V, II/O = 0, normal operation",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "typ": 5e-05,
+   "cond": "ICC, VCC = 3.6 V, II/O = 0, normal operation: the busiest state; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "cond": "input capacitance, digital, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 6.5,
+   "max": 9.5,
+   "cond": "on-resistance, port A, D0 to D3, VCC = 3 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 0.3,
+   "cond": "switch off, f = 1 GHz",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 0.5,
+   "cond": "switch on, f = 1 GHz",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP3008",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)MCP300[48]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/MCP3008.pdf",
+   "revision": "DS21295D, 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "e6c2231de727395ff42b094ed4ffd185db77b3958ac0b805f97330f4ad4b1122"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000425,
+   "cond": "operating current, VDD = VREF = 5 V, DOUT unloaded",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00055,
+   "cond": "operating current, same condition, maximum",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VDD = VREF = 2.7 V: 225 uA typ.",
+   "used": "the 5 V row"
+  }
+ ]
+}

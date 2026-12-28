@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN75DPHY440SS",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN[67]5DPHY440SS",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75dphy440ss.pdf",
+   "revision": "SLLSEO9D",
+   "retrieved": "2026-12-25",
+   "sha256": "103f26970556a97e390ce30099c3b9c5942887857c5355fd2cef43ab1f50948e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0833,
+   "cond": "computed: 4 data lanes + clock at 1 Gbps, 150 mW / 1.8 V, nominal",
+   "src": "ds",
+   "loc": "p. 6, section 5.5",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0078,
+   "cond": "computed: all lanes in LP11, 14 mW / 1.8 V, nominal",
+   "src": "ds",
+   "loc": "p. 6, section 5.5",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0833,
+   "cond": "computed: 4 data lanes + clock at 1 Gbps, 150 mW / 1.8 V, nominal, the busiest state printed",
+   "src": "ds",
+   "loc": "p. 6, section 5.5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints power at 1.8 V, typical: four data lanes and clock at 1 Gbps 150 mW, two lanes 115 mW, all lanes in LP11 14 mW. It works up to 1.5 Gbps, where no value is printed.",
+   "used": "four lanes at 1 Gbps as nominal and high end, all lanes in LP11 as the low end."
+  }
+ ]
+}

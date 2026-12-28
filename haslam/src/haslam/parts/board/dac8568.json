@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC8568",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC8568",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac8568.pdf",
+   "revision": "SBAS430F, January 2009, revised April 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "d1ab4f63d58b4e3b7871dfa0b83fe379b8ae7313d645758bc1bf06a2e37a4455"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "AVDD",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00125,
+   "cond": "normal mode, internal reference on, AVDD = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With the internal reference off: 0.95 mA typ, 1.4 mA max.",
+   "used": "internal reference on"
+  }
+ ]
+}

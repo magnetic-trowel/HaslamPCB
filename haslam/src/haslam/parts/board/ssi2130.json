@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSI2130",
+ "manufacturer": "Sound Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)SSI2130",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.soundsemiconductor.com/downloads/ssi2130datasheet.pdf",
+   "revision": "data sheet, copyright 2019 - 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "e74b8e21412ffa27c7d9522f100c9732ba65b8822272222966fb7a598010b977"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "V+; V- is -4.75 to -18 V",
+   "src": "ds",
+   "loc": "p. 2, SPECIFICATIONS"
+  },
+  "supply_A": {
+   "typ": 0.00665,
+   "cond": "V+ 3.75 mA + V- 2.90 mA (typical only)",
+   "src": "ds",
+   "loc": "p. 2, SPECIFICATIONS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "A positive and a negative rail; only typical values are printed.",
+   "used": "the sum of both supplies in one state; the parts sit on two rails"
+  }
+ ]
+}

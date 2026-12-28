@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB2046B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB2046(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb2046b.pdf",
+   "revision": "SLLS413L, February 2000, revised June 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "eaa20027fc3dde2d9b4550fb300f9b3e4361c06e8418eaba093c856065f4be9a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.04,
+   "cond": "ICC, normal operation: max 40 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only the maximum in normal operation is printed.",
+   "used": "that maximum."
+  }
+ ]
+}

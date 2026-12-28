@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADUM4160",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "(?i)ADUM4160",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fe599b376c589f450e5075a772a0a2d5.pdf",
+   "revision": "Rev. B, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "6d72c73d9e8c217398e7eb0126b69274aa5fe4d3ea23e32ddb56a3ce8899c1e9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.1,
+   "max": 5.5,
+   "cond": "VBUS1, VBUS2",
+   "src": "ds",
+   "loc": "p. 6, 推荐工作条件"
+  },
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "full speed, 12 Mbps, 50 pF: IDD1 6 mA + IDD2 6 mA",
+   "src": "ds",
+   "loc": "p. 3, 电气特性",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.016,
+   "cond": "same state, maximum: 8 mA + 8 mA",
+   "src": "ds",
+   "loc": "p. 3, 电气特性",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "typ": 45,
+   "cond": "thermocouple at the centre of the package bottom",
+   "src": "ds",
+   "loc": "p. 4, 封装特性"
+  },
+  "supply_min_A": {
+   "typ": 0.0034,
+   "cond": "idle: 1.7 mA per side",
+   "src": "ds",
+   "loc": "p. 3, 电气特性",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Each side has its own rail; the number is the sum of both. At 1.5 Mbps each side takes 5 mA typ, 7 max.",
+   "used": "both sides at 12 Mbps, the rate of a full speed bus; idle as the low end"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MFRC522",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "(MF)?RC522(?:0[12]HN|(?![0-9]))",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf",
+   "revision": "Rev. 3.9",
+   "retrieved": "2026-12-25",
+   "sha256": "5e2fdff12348a21b0203fed3fc49a252d589c39511324ad29396e1975fe01451"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0735,
+   "cond": "computed: IDDD 6.5 mA + IDDA 7 mA (receiver on) + IDD(TVDD) 60 mA, 3 V, typical",
+   "src": "ds",
+   "loc": "p. 3, quick reference data",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0135,
+   "cond": "computed: IDDD 6.5 mA + IDDA 7 mA, 3 V, typical, transmitter off",
+   "src": "ds",
+   "loc": "p. 3, quick reference data",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.119,
+   "cond": "computed: IDDD 9 mA + IDDA 10 mA + IDD(TVDD) 100 mA, 3 V, maxima",
+   "src": "ds",
+   "loc": "p. 3, quick reference data",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Three supplies at 3 V: digital 6.5 mA typ, analog 7 mA, transmitter 60 mA typ, 100 mA max with a tuned antenna. The sum is the current of all.",
+   "used": "the field on as nominal and maximum, the field off as the low end."
+  }
+ ]
+}

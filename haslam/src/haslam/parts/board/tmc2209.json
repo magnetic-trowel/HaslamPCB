@@ -1,0 +1,94 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC2209-LA",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC22(09|26)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1bc47021bea1eea7a1f2a7a8cd8f5b6d.pdf",
+   "revision": "Rev. 1.02 / 2019-MAY-14",
+   "retrieved": "2026-12-25",
+   "sha256": "f34eb4cbcbd4bc753deb1df13ba4ad914d443b73b5c83d554ad902bd968e2ac7"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.5,
+   "max": 29,
+   "cond": "VS with the internal 5 V regulator",
+   "src": "ds",
+   "loc": "p. 73, 20.1 Operational Range"
+  },
+  "supply_A": {
+   "typ": 0.0075,
+   "cond": "total supply current of VS, operating, VVS = 24 V, fCLK = 12 MHz, 35 kHz chopper, no load",
+   "src": "ds",
+   "loc": "p. 74, DC-Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.007,
+   "cond": "total supply current of VS, driver disabled, VVS = 24 V, fCLK = 12 MHz",
+   "src": "ds",
+   "loc": "p. 74, DC-Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "total supply current of VS, driver disabled, VVS = 24 V, fCLK = 12 MHz (the only maximum printed)",
+   "src": "ds",
+   "loc": "p. 74, DC-Characteristics"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "rms motor coil current per coil with duty cycle limit, e.g. 1 s; 1.4 A as the design guideline value; 2.8 A peak",
+   "src": "ds",
+   "loc": "p. 73, 20.1 Operational Range"
+  },
+  "switch_high_side_mohm": {
+   "typ": 170,
+   "max": 210,
+   "cond": "measured at 200 mA, 25 C, static state",
+   "src": "ds",
+   "loc": "p. 74, DC-Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170,
+   "max": 210,
+   "cond": "measured at 200 mA, 25 C, static state",
+   "src": "ds",
+   "loc": "p. 74, DC-Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 33,
+   "cond": "supply and bridge voltage, absolute maximum",
+   "src": "ds",
+   "loc": "p. 73, 19 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, absolute maximum (operational 125 C)",
+   "src": "ds",
+   "loc": "p. 73, 19 Absolute Maximum Ratings"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ],
+ "notes": [
+  "TMC2226 (HTSSOP) is the same chip in the same sheet.",
+  "The sheet read is an old edition; the maker may have a newer one. Rev. 1.02, 2019."
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS89C21",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS89C21(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds89c21.pdf",
+   "revision": "SNLS091C, June 1998, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "d8403e67f13726b701a4cede173bc67fc7258b42a4f4ae961bcb7dddd5aacb03"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "ICC, no load, DI = VCC or GND: typ 3.0 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "ICC, no load, DI = VCC or GND: max 6 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 3 mA typ, 6 mA max with logic levels at the rails, 3.8 and 12 mA at 2.4 V or 0.5 V; the driver load comes on top.",
+   "used": "no load, inputs at the rails."
+  }
+ ]
+}

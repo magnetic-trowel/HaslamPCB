@@ -1,0 +1,84 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VNH7070AS",
+ "manufacturer": "STMicroelectronics",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)VNH7070",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c2101c0224f3df0c7f319643ab2825f6.pdf",
+   "revision": "DocID028088 Rev 5, May 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "caf9f77e187425d4a4cfe91337449e8466dffc5a2e5212204fc09928a8e9692a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 28,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "supply_A": {
+   "typ": 0.0035,
+   "cond": "on: INA or INB = 5 V, PWM 0 or 5 V, outputs open",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "same state, maximum",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "iout_max_A": {
+   "max": 15,
+   "cond": "headline output current; the table on p. 7 says internally limited",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "switch_high_side_mohm": {
+   "typ": 42,
+   "cond": "3.5 A, 25 C; 85 max from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "switch_low_side_mohm": {
+   "typ": 30,
+   "cond": "3.5 A, 25 C; 60 max from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "sw_abs_max_V": {
+   "max": 38,
+   "cond": "VCC, absolute maximum",
+   "src": "ds",
+   "loc": "p. 7, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Page 1 gives VCCmax 41 V, the absolute maximum table on p. 7 gives 38 V.",
+   "used": "the table"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the supply pins too and is not in this number.",
+   "used": "supply current without motor load"
+  }
+ ]
+}

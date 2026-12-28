@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EPM3064A",
+ "manufacturer": "Altera (Intel)",
+ "class": "ic",
+ "status": "board record",
+ "match": "EPM3064A",
+ "summary": "CPLD, 64 macrocells, 3.3 V",
+ "family": "Altera MAX 3000A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://mil.ufl.edu/3701/docs/m3000a.pdf",
+   "revision": "June 2006, ver. 3.5",
+   "retrieved": "2026-12-25",
+   "sha256": "4221cb5a4b882b3f8425182d8e9fcf61f22286a1817b4022b697b3dd001e5aba"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.0192,
+   "max": 0.07033,
+   "cond": "supply current by the formula of the sheet and its typical constants, no output load. Low end: all macrocells at low power, no clock. High end: all at full power and in use, the fastest clock, the toggle share that the sheet calls typical (12.5 %); min = 0.30 x 64; max = 0.71 x 64 + 0.014 x 64 x 222.2 x 12.5%: min 19.2 mA, max 70.33 mA",
+   "src": "ds",
+   "loc": "p. 1, 39, 40, Table 26 and Figure 12",
+   "type": "range over designs",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The current depends on how many macrocells the design keeps in the fast Turbo mode, how many it uses, and its clock; the sheet gives a formula and no table.",
+   "used": "The two ends of the formula."
+  }
+ ]
+}

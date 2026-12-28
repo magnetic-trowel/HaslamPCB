@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATECC508A",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "ATECC508A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8fcbbfce11d94c829b2aae0d2836513f.pdf?productCode=C79914",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "409187c80790737531f8c160345e7e0b5b135460f92653c12dc0bae799144a35"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "ICC, I/O transfer or non-ECC command: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 8, DC parameters"
+  },
+  "supply_max_A": {
+   "max": 0.016,
+   "cond": "ICC, during ECC command execution: max 16 mA",
+   "src": "ds",
+   "loc": "p. 8, DC parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "3 mA typ, 6 mA max during transfers, 16 mA max during an ECC command, idle at most 0.8 mA.",
+   "used": "transfers as nominal, the ECC command as the high end."
+  }
+ ]
+}

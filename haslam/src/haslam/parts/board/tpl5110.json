@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPL5110",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TPL5110",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpl5110.pdf",
+   "revision": "SNAS650A, January 2015, revised September 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "1f1b280beedd244762edca079316e22ebd62f7f02cdbf0ce91ecee2820246f18"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VDD - GND",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Ratings"
+  },
+  "supply_A": {
+   "typ": 3.5e-08,
+   "cond": "timer running, VDD = 2.5 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0004,
+   "cond": "during the digital conversion of the external resistance after power-on, maximum",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Timer running: 50 nA max. Resistance conversion: 200 uA typ.",
+   "used": "the running current as nominal, the conversion as the high end"
+  }
+ ]
+}

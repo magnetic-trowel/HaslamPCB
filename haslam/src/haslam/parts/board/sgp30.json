@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGP30",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SGP30(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sensirion.com/media/documents/984E0DD5/61644B8B/Sensirion_Gas_Sensors_Datasheet_SGP30.pdf",
+   "revision": "Version 1.0, May 2020 (D1)",
+   "retrieved": "2026-12-24",
+   "sha256": "edf8a16d205ef1ba044a8ce951acb097b0ada4639b856c71819d167a3d0cf58a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.62,
+   "typ": 1.8,
+   "max": 1.98,
+   "cond": "VDD and VDDH 1.62 to 1.98 V",
+   "src": "ds",
+   "loc": "p. 5, Table 3 Electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.0488,
+   "cond": "supply current in measurement mode, 25 C, typical VDD: typ 48.8 mA (sleep mode 2 uA typ, 10 uA max)",
+   "src": "ds",
+   "loc": "p. 5, Table 3 Electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.05856,
+   "cond": "computed: 48.8 mA typical x 1.2, as note 6 says that a 20 % higher current is drawn during 5 ms on VDDH after entering the measurement mode; the sheet prints no maximum",
+   "src": "ds",
+   "loc": "p. 5, Table 3 Electrical specifications, note 6: 48.8 mA x 1.2",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives one current in measurement mode, 48.8 mA typ at 25 C and the typical VDD, and no maximum; note 6: a 20 % higher current is drawn during 5 ms on VDDH after entering the measurement mode. Sleep mode 2 uA typ, 10 uA max.",
+   "used": "48.8 mA as the nominal value and 20 % above it (58.6 mA, computed from the note) as the high end."
+  }
+ ],
+ "notes": [
+  "No maximum measurement-mode current is printed."
+ ]
+}

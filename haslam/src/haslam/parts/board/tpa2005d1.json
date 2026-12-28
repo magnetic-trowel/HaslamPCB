@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA2005D1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TPA2005D1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa2005d1.pdf",
+   "revision": "SLOS369G, July 2002, revised October 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "f5d959414918bfe749614efed55750bb482df91bdd924a1799fcc5f27eb2c63c"
+  }
+ ],
+ "params": {
+  "clock_kHz": {
+   "min": 200,
+   "typ": 250,
+   "max": 300,
+   "cond": "switching frequency, VDD = 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0028,
+   "cond": "no load, VDD = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Operating Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.3452,
+   "cond": "1.45 W into 8 ohm (THD+N 10 %, VDD = 5 V) / (efficiency 84 % x 5 V)",
+   "src": "ds",
+   "loc": "p. 5, Operating Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. The efficiency of 84 % is printed on the first page, at 400 mW into 8 ohm.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

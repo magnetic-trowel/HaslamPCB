@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD230",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SN65HVD230(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf",
+   "revision": "SLOS346O, March 2001, revised April 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "ff70d3f018b8d939fb3dfd8ffb4de17dd59ed405e5e8bf1af8dd5b6e0d34e862"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 6, Recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.04333,
+   "cond": "computed: ICC supply current, dominant, no load, typ 10 mA, plus the bus current VOD(D) typ 2 V (VI = 0 V, 60 ohm between CANH and CANL, Figure 18) / 60 ohm = 33.3 mA, which the driver draws from VCC; VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, 8.5 Electrical Characteristics: Driver, ICC 10 mA + VOD(D) 2 V / 60 ohm (Figure 18, p. 13)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "computed: ICC supply current, dominant, no load, max 17 mA, plus the bus current VOD(D) max 3 V / 60 ohm = 50 mA",
+   "src": "ds",
+   "loc": "p. 7, 8.5 Electrical Characteristics: Driver, ICC 17 mA + VOD(D) 3 V / 60 ohm",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.01,
+   "cond": "ICC supply current, recessive (VI = VCC), no load, VCC = 3.3 V, 25 C: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 7, 8.5 Electrical Characteristics: Driver"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The data sheet prints the supply current with no bus load only: 10 mA typ, 17 mA max, dominant or recessive. With the bus terminated by 60 ohm (two 120 ohm terminations), the dominant differential output voltage is 1.5 V min, 2 V typ, 3 V max (Figure 18), and the load current flows from VCC through the driver. Standby mode (V(Rs) = VCC) draws 370 uA typ (600 uA max).",
+   "used": "recessive no-load current as the low end, dominant current into the 60 ohm bus (computed from the sheet values) as the nominal value and its maximum as the high end; a bus with other termination draws a different current, and the time the node is dominant depends on the traffic."
+  }
+ ]
+}

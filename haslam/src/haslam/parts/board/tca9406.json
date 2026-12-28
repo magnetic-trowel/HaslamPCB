@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9406",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA9406(?![0-9])",
+ "summary": "TCA9406: 2-bit I2C and SMBus level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9406.pdf",
+   "revision": "SCPS221G - OCTOBER 2010 - REVISED NOVEMBER 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "fdb80d682fbacd5ef18cbafc57e4d9375a295daa38da33721af6e055f8a7da61"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 14.4,
+   "cond": "ICCA + ICCB, static",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "max": 3.5,
+   "cond": "CI of OE, 3.3 V",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 105.8,
+   "max": 199.1,
+   "cond": "junction to ambient, by package: DCT 182.6, DCU 199.1, YZP 105.8",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ }
+}

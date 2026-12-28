@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH9328",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH9328(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dc1d23e4555441cc5fcfcae0a07deaae.pdf?productCode=C82452",
+   "revision": "V1.6",
+   "retrieved": "2026-12-25",
+   "sha256": "afe1d515c815d37e49eed02317108a737829a666a371e9d4cbe487643238b8db"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "max": 0.03,
+   "cond": "ICC, static supply current, 5 V: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 4, section 6.2"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC, static supply current, 5 V: max 30 mA",
+   "src": "ds",
+   "loc": "p. 4, section 6.2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One figure is printed, 15 mA typ, 30 mA max at 5 V, without the pins to the USB bus; no other state is printed.",
+   "used": "the printed supply current."
+  }
+ ]
+}

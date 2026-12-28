@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NEO-6M",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "NEO-6M(?!-ANT)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.u-blox.com/sites/default/files/products/documents/NEO-6_DataSheet_(GPS.G6-HW-09005).pdf",
+   "revision": "GPS.G6-HW-09005-E",
+   "retrieved": "2026-12-25",
+   "sha256": "31b01f512296ff2a4a26dbdf496c1fe4554c757cb3bfc2b74b17981d6b8a3c34"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.039,
+   "cond": "Icc tracking, maximum performance mode, NEO-6P/V/M: typ 39 mA",
+   "src": "ds",
+   "loc": "p. 15, Table 11 (operating conditions)"
+  },
+  "supply_min_A": {
+   "typ": 0.011,
+   "cond": "Icc tracking, power save mode 1 Hz, NEO-6M: typ 11 mA",
+   "src": "ds",
+   "loc": "p. 15, Table 11 (operating conditions)"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "Iccp maximum supply current: 67 mA",
+   "src": "ds",
+   "loc": "p. 15, Table 11 (operating conditions)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The modules of the series differ by 1 mA (NEO-6G and 6Q track at 40 mA). Values at 3 V (1.8 V for the NEO-6G), typical.",
+   "used": "tracking at maximum performance as nominal, power save as the low end, the maximum supply current as the high end."
+  }
+ ]
+}

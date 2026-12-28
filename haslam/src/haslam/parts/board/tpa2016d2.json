@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA2016D2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TPA2016",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa2016d2.pdf",
+   "revision": "SLOS524E, June 2008, revised May 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "92c5012e616de8a1c4fa1fa3018d81445dfdaf129b7fe0996f513600ca23e411"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "AVDD, PVDDR, PVDDL",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "clock_kHz": {
+   "min": 275,
+   "typ": 300,
+   "max": 325,
+   "cond": "class D switching frequency",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "supply current without signal, VDD = 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.6222,
+   "cond": "computed: 2 channels x 1.4 W / (90 % efficiency x 5 V), 8 ohm, 1 % THD",
+   "src": "ds",
+   "loc": "p. 7, 7.8 Operating Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The table gives the current without signal (5.5 mA max at 5.5 V), 1.4 W per channel at 1 % THD into 8 ohm from 5 V and 90 % efficiency; into 4 ohm it can deliver 2.8 W at 10 % THD.",
+   "used": "no signal as nominal, both channels at 1.4 W as the high end"
+  }
+ ]
+}

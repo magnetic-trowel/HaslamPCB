@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT4222H",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT4222H",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/abbf5aa537642c395a50123c0e50c493.pdf?productCode=C910592",
+   "revision": "FT_001011, Version 1.5",
+   "retrieved": "2026-12-25",
+   "sha256": "d109323d99285cfe85c8fda24e8563bc33514ca1b676ccba5a6136a0039aa0cc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.068,
+   "max": 0.07,
+   "cond": "ICC1, normal operation, 60 MHz: typ 68 mA",
+   "src": "ds",
+   "loc": "p. 24, table 6.3"
+  },
+  "supply_min_A": {
+   "typ": 0.05,
+   "max": 0.052,
+   "cond": "ICC1, normal operation, 24 MHz: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 24, table 6.3"
+  },
+  "supply_max_A": {
+   "max": 0.08,
+   "cond": "ICC1, normal operation, 80 MHz: max 80 mA",
+   "src": "ds",
+   "loc": "p. 24, table 6.3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By its operating clock: 50 mA typ, 52 mA max at 24 MHz, 62 mA typ at 48 MHz, 68 mA typ, 70 mA max at 60 MHz, 78 mA typ, 80 mA max at 80 MHz; suspended 0.38 mA. The sheet gives 68 mA as the nominal current. The current of the USB transceiver is also printed on its own, 30 mA typ; the sheet does not say whether it is part of these.",
+   "used": "60 MHz as nominal, 24 MHz as the low end, 80 MHz as the high end."
+  }
+ ]
+}

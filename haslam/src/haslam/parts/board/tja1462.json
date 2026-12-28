@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1462A",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TJA1462(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1462.pdf",
+   "revision": "Rev. 3.0, 12 February 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "ba4d1abf85a6e8b269fff85efe1740850e1c6ba1b62c2413fc3aeed9a3ab4110"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.042,
+   "cond": "ICC, normal mode, dominant: typ 42 mA",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.007,
+   "cond": "ICC, normal mode, recessive: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, normal mode, dominant: max 70 mA",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant 42 mA typ, 70 mA max, recessive 7 mA typ; VIO takes less than 1 mA.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

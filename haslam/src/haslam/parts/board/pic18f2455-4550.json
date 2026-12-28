@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC18F2455/2550/4455/4550",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC18L?F[24](455|550)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/435a23e6639e43f9bd8f4e3d28358268.pdf",
+   "revision": "DS39632E",
+   "retrieved": "2026-12-25",
+   "sha256": "89dc5b86edd4804e9fd9ffb88e267774342118cedf6208e0ae1479ab18919ae6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "PRI_RUN, 48 MHz external clock, VDD = 5.0 V, 25 C: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 375, supply current table"
+  },
+  "supply_min_A": {
+   "typ": 0.01,
+   "cond": "PRI_IDLE, 48 MHz external clock, VDD = 5.0 V, 25 C: typ 10.0 mA",
+   "src": "ds",
+   "loc": "p. 376, supply current table"
+  },
+  "supply_max_A": {
+   "max": 0.05,
+   "cond": "PRI_RUN, 48 MHz external clock, VDD = 5.0 V, 25 C, maximum: max 50 mA",
+   "src": "ds",
+   "loc": "p. 375, supply current table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 4 MHz 2.6 mA typical, 6 mA maximum. The USB transceiver and its pull-up add to it. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The highest clock: typical as the nominal value, maximum as the high end; a 48 MHz idle mode as the low end."
+  }
+ ],
+ "notes": [
+  "An on-chip 3.3 V regulator feeds the USB transceiver; its capacitor is on VUSB."
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VL53L3CX",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VL53L3CX",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3b223d8eccd315ddcf27c41b860ac356.pdf?productCode=C1864163",
+   "revision": "DS13204 Rev 3",
+   "retrieved": "2026-12-25",
+   "sha256": "8b0b63e4bf69ae6b661ade9c1ad0e7d9c289379835d8568b9455d617f95e3ddb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.016,
+   "max": 0.018,
+   "cond": "active ranging average consumption, including VCSEL: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 17, table 12"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "peak current, including VCSEL: max 40 mA",
+   "src": "ds",
+   "loc": "p. 17, table 12"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "During ranging the average is 16 mA typ, 18 mA max with the default settings, emitter included; the peaks reach 40 mA; standby 6 uA.",
+   "used": "the average while ranging as nominal, the printed peak as the high end."
+  }
+ ]
+}

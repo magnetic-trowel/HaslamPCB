@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FST16211",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "FST16211(?![0-9])",
+ "summary": "FST16211: 24-bit bus switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fst16211-d.pdf",
+   "revision": "Revised July 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "beb975a3b805294256058da83a1b0c6cd6c758a7e84f39278daa02ccf83f07a2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 3.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "control pin, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 6.0,
+   "cond": "switch off, VCC, OE = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 4.0,
+   "max": 7.0,
+   "cond": "Ron, VCC = 4.5 V, VIN = 0 V, IIN = 64 mA",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

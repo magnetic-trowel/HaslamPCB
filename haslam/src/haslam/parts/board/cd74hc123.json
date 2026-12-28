@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HC123",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD|(?=74HC123\\w?\\w?[EMR]))74HC123(?!\\d)",
+ "summary": "CD74HC123: dual retriggerable monostable.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc123.pdf",
+   "revision": "SCHS142F High-Speed CMOS Logic Dual Retriggerable September 1997 - Revised October 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "4f0b10fbdaa4dc28775721ccf4d04bfcb1289ba59c36c126eacb5cd5890c873b"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage, HC types",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum output source or sink current, either sign",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ }
+}

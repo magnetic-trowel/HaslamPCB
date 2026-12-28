@@ -1,0 +1,92 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8835",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8835",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8835.pdf",
+   "revision": "SLVSB18H, March 2012, revised August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "e939c81cd004a29c9c93758586db687c80adcbc15e72e100d347b2f579c4901e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2,
+   "max": 7,
+   "cond": "VCC, logic; the motor supply VM is 0 to 11 V",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0011,
+   "cond": "computed: VM 650 uA + VCC 450 uA, 50 kHz PWM, no load, VM = 5 V, VCC = 3 V",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "computed: VM 2000 uA + VCC 2000 uA, 50 kHz PWM, no load, maxima",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "output current per bridge; power and thermal limits apply",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "sw_abs_max_V": {
+   "max": 12,
+   "cond": "motor supply VM, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.4,
+   "cond": "DSS (WSON), 12 pins",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.9,
+   "cond": "junction to case bottom (thermal pad)",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pins too and is not in this number.",
+   "used": "supply current without motor load"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The on-resistance is printed only for both switches together: 305 mohm typ, 355 max, high side plus low side, 5 V, 800 mA, 25 C (p. 6).",
+   "used": "no value per switch"
+  }
+ ]
+}

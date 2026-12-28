@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH182H2",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH182(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/896db85a982513c7bf8cdc315796a0a9.pdf?productCode=C41427683",
+   "revision": "V1.8, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "4e4fe5d0b87026df95f5cf4eb9975ca236741ca5c92570e207d9c6274c168dd8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.06,
+   "cond": "IDD, 100BASE-TX with packets, MII: typ 60.0 mA",
+   "src": "ds",
+   "loc": "p. 24, table 7-3, supply current"
+  },
+  "supply_min_A": {
+   "typ": 0.0258,
+   "cond": "IDD, 10BASE-TX without packets, MII: typ 25.8 mA",
+   "src": "ds",
+   "loc": "p. 24, table 7-3, supply current"
+  },
+  "supply_max_A": {
+   "typ": 0.0614,
+   "cond": "IDD, 100BASE-TX link without packets, RMII: typ 61.4 mA, the largest value",
+   "src": "ds",
+   "loc": "p. 24, table 7-3, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values at 3.3 V with the transformer: 100BASE-TX with packets 60.0 mA (MII) and 60.4 mA (RMII), link without packets 61.2 and 61.4 mA, 10BASE-TX 25.8 to 34.2 mA. No maximum is printed.",
+   "used": "100BASE-TX with packets as nominal, the largest value as the high end, 10BASE-TX without packets as the low end."
+  }
+ ]
+}

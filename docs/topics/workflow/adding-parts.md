@@ -71,9 +71,12 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_zener.py` | Zener diodes of onsemi and Diodes Incorporated from data-sheet tables and vector figures |
 | `partgen_charger.py` | linear lithium chargers from declared data-sheet rows, each number checked against its page |
 | `partgen_driver.py` | gate drivers from declared data-sheet rows |
+| `partgen_board.py`, `partgen_board_mcu.py` | board records (supply currents) of processors, modules and programmable logic from declared data-sheet rows, each number checked against its page; `--census` lists the corpus texts that each pattern matches |
 | `partgen_bridge.py` | bridge rectifiers of ten makers from declared data-sheet rows and vector figures |
 | `partgen_igbt.py` | IGBTs with their diode and half-bridge modules from declared data-sheet rows and vector figures |
 | `partgen_jfet.py` | junction FETs of both channel types from declared data-sheet rows and vector figures |
+| `partgen_module.py` | board records of complete DC-DC and AC-DC modules (`module_sheets.py`, `module_sheets_more.py`, `module_sheets_named.py`: a template of the selection table's row, the numbers come from the page and their min, typ or max heading is checked there) and of programmable logic (`fpga_sheets.py`, `cpld_sheets.py`) |
+| `partgen_logic.py` | board records of logic chips, level translators, I2C expanders and switches, Darlington arrays: rows declared in `partgen_logic_series.py`, each looked up under the column headings of its page (`coltable.py`); `--propose` drafts the rows of a new sheet |
 | `partgen_driver_makers.py` | gate drivers of Microchip, ST, Fortior, EG Micro and other makers from declared data-sheet rows |
 | `partgen_loadswitch.py` | load switches, USB power switches, eFuses, ideal diodes and power multiplexers from declared data-sheet rows |
 | `partgen_battery.py` | battery protectors for one lithium cell from declared data-sheet rows |

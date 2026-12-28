@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX30003",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX30003(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4f9cbeb46ff53eba821d39b812272761.pdf?productCode=C1519515",
+   "revision": "Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "74b36cbb6dafe04a8625e63215d2ed9849c7bb180936588645252d7c093b896d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "IAVDD + IDVDD, ECG channel, 1.8 V: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.000109,
+   "max": 0.00012,
+   "cond": "IAVDD + IDVDD, ECG channel, 2.0 V: typ 109 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "ECG channel on: 100 uA typ at 1.8 V, 109 uA typ, 120 uA max at 2.0 V; the interface supply takes 0.6 uA more; lead-on detection alone 0.73 uA.",
+   "used": "the ECG channel at 1.8 V as nominal, at 2.0 V as the high end."
+  }
+ ]
+}

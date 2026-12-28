@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADXL346",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADXL346(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/91d090b655c3a1f5c31b1791c2d0505c.pdf?productCode=C579459",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-25",
+   "sha256": "724d2702f279a9be18d5af89cf5fe7fe9021c9073baca0be9074962b44ab2807"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00014,
+   "cond": "measurement mode, output data rate at least 100 Hz: typ 140 uA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_min_A": {
+   "typ": 3e-05,
+   "cond": "measurement mode, output data rate below 10 Hz: typ 30 uA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.00014,
+   "cond": "measurement mode, output data rate at least 100 Hz: typ 140 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring at 100 Hz and more 140 uA, below 10 Hz 30 uA; standby 0.2 uA; all typical.",
+   "used": "100 Hz and more as nominal and maximum, below 10 Hz as the low end."
+  }
+ ]
+}

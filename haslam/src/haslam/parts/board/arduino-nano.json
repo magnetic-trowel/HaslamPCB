@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Arduino Nano (A000005)",
+ "manufacturer": "Arduino",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)Arduino[-_ ]?Nano([-_ ]v|$)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "web",
+   "url": "https://store.arduino.cc/products/arduino-nano",
+   "revision": "A000005",
+   "retrieved": "2026-12-25",
+   "sha256": "eea8b00f1c23e82aca6fd26f252a7e17112e909c9f2581c0b3dd6dc450fded42"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.019,
+   "cond": "whole module, processor at 16 MHz: typ 19 mA",
+   "src": "ds",
+   "loc": "p. 1, web page, technical specifications, Power Consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The page prints one value without its operating state; the loads on the pins and on the 5 V and 3.3 V outputs are not included. The Nano 33, Every, ESP32 and other later boards of the name have other processors.",
+   "used": "The printed value as the nominal value; neither a low nor a maximum current is given."
+  }
+ ],
+ "notes": [
+  "A voltage regulator on the module takes its input voltage, 7 to 12 V."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS61C256AL",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS61C256",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/645b71bc71e32ffc543d40ed762a3375.pdf?productCode=C1349797",
+   "revision": "Rev. C1, 01/17/2020",
+   "retrieved": "2026-12-25",
+   "sha256": "1ad146de4909d07bed490c7254dc540864655a710e1f84e5ad3ff4ef4a20c438"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "ICC2, dynamic operating current: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 3, power supply characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.045,
+   "cond": "ICC2, dynamic operating current, 10 ns: max 45 mA",
+   "src": "ds",
+   "loc": "p. 3, power supply characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the highest rate 25 mA typ, 45 mA max (10 ns), 40 mA max (12 ns, industrial); selected without cycling at most 25 mA.",
+   "used": "cycling at the highest rate."
+  }
+ ]
+}

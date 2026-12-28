@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25Q64FV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25Q64FV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0811dea07fa8049e3ec168f441e28668.pdf?productCode=C503207",
+   "revision": "Revision S",
+   "retrieved": "2026-12-25",
+   "sha256": "71105a055ed066ec4402363a3752bb12be21d300b77c1050daab5a8ecd2f25ed"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.02,
+   "cond": "ICC3, current read data, dual or quad output, 104 MHz: max 20 mA",
+   "src": "ds",
+   "loc": "p. 74, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC5 to ICC7, program and erase: max 25 mA",
+   "src": "ds",
+   "loc": "p. 74, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading: only maxima, 15 to 20 mA by clock; program and erase 20 mA typ, 25 mA max; standby 10 uA typ.",
+   "used": "reading at the highest clock as nominal, program and erase as the high end."
+  }
+ ]
+}

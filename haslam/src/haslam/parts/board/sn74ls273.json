@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS273",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS273(?![0-9])",
+ "summary": "SN74LS273: octal D flip-flop with clear.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls273.pdf",
+   "revision": "SDLS090 - OCTOBER 1976 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "905d3891cf93d7ba1327b30906bf21166e7132180c2293cbee7b72539dfc0bb6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.017,
+   "max": 0.027,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.027,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 18.0,
+   "max": 27.0,
+   "cond": "tPHL, clock to output, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, switching characteristics"
+  }
+ }
+}

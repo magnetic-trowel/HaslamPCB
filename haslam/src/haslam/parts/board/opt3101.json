@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPT3101",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)OPT3101(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opt3101.pdf",
+   "revision": "SBAS883A, February 2018, revised June 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "400647613046dfb36544f7f12cdf52b0b15cabb2a3f4ad5cb43347595f164ce8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0186,
+   "cond": "largest frame rate, internal LDO mode: AVDD3 17.9 mA + IOVDD 0.7 mA",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0186,
+   "cond": "largest frame rate, the busiest state: AVDD3 17.9 mA + IOVDD 0.7 mA",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The LED current of up to 173.6 mA is drawn in pulses and is not in this number.",
+   "used": "the chip's own current at the largest frame rate"
+  }
+ ]
+}

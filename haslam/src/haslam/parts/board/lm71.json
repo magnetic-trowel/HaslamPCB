@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM71",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM71C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm71.pdf",
+   "revision": "SNIS125E, March 2004, revised August 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "0398dc7f77cf67a41f1cc2e634fc25bf123ad24ee0dee16069e29921ebd2d1fb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "max": 0.00055,
+   "cond": "quiescent current, serial bus inactive: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00055,
+   "cond": "quiescent current, serial bus inactive: max 550 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring without pause, bus idle, 300 uA typ, 550 uA max. Bus traffic is not printed.",
+   "used": "measuring as nominal and maximum."
+  }
+ ]
+}

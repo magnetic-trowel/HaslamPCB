@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THS3217",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)THS3217",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ths3217.pdf",
+   "revision": "SBOS766B, February 2016, revised February 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "b4d05226c145eefa90650efe40ecb852faa26fb32a8bd78f36c648a6073c4198"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 7.9,
+   "cond": "+VCC; -VCC the same below ground",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.054,
+   "cond": "+-6 V supplies, both stages, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.057,
+   "cond": "+-6 V supplies, both stages, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  }
+ }
+}

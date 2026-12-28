@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NINA-B306",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "NINA-B3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.u-blox.com/sites/default/files/NINA-B3_DataSheet_UBX-17052099.pdf",
+   "revision": "UBX-17052099 R15",
+   "retrieved": "2026-12-25",
+   "sha256": "e036969a27a1cedc5ec945a129fcbb271c256037e4b1e812ecc1127672d57c4c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 29, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0048,
+   "cond": "radio receiving: typ 4.8 mA",
+   "src": "ds",
+   "loc": "p. 29, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.00093,
+   "cond": "average while advertising: typ 0.93 mA",
+   "src": "ds",
+   "loc": "p. 29, current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.02,
+   "cond": "peak current: 20 mA",
+   "src": "ds",
+   "loc": "p. 29, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Bluetooth module; values at 3.3 V. Average while advertising 0.93 mA, processor running 3.6 mA, receiving 4.8 mA, sending 4.9 mA at 0 dBm and 14.1 mA at +8 dBm; peak 20 mA.",
+   "used": "receiving as nominal, average advertising as the low end, the peak as the high end."
+  }
+ ]
+}

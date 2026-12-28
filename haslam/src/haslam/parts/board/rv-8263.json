@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RV-8263-C7/C8",
+ "manufacturer": "Micro Crystal",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "RV-?8263(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.microcrystal.com/fileadmin/Media/Products/RTC/Datasheet/RV-8263-C7.pdf",
+   "revision": "RV-8263 product sheet, 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "b895defa5d69e467e1077b21bc1c77d8e2fc822535273285643d8045585cf583"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.9e-07,
+   "cond": "time keeping, I2C bus inactive, VDD = 3 V: typ 190 nA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 2.4e-07,
+   "cond": "time keeping, I2C bus inactive, VDD = 3 V: max 240 nA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The value holds while the bus is silent; reading the clock takes more for that time, which this two-page sheet does not give.",
+   "used": "time keeping."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M93C46",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "M93C[4-8]6(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/616e09809eae4b21be81ef33ef7a160e.pdf?productCode=C7565",
+   "revision": "DocID4997 Rev 15",
+   "retrieved": "2026-12-25",
+   "sha256": "c02bfe1ec2b65e339d836cf69270f72ce5e45c0eb2f2c85da60015e320ba4885"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.002,
+   "cond": "ICC, VCC = 5 V, 2 MHz, Q open: max 2 mA",
+   "src": "ds",
+   "loc": "p. 22, DC characteristics, M93Cx6-W"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: 2 mA at 5 V, 1 mA at 2.5 V, both at 2 MHz; standby 2 to 3 uA.",
+   "used": "the 5 V maximum."
+  }
+ ]
+}

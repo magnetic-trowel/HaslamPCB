@@ -1,0 +1,79 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXU0304",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXU0304(?![0-9])",
+ "summary": "TXU0304: 4-bit level translator, three channels one way and one back.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txu0304.pdf",
+   "revision": "SCES935A - MAY 2021 - REVISED NOVEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "acdced0f699bb7873520626328c6e8e9aa8db412067e22ffe8a4bd33b6892aac"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.08,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.08,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 2.5,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA and VCCB = 1.1 to 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.75,
+   "cond": "Ci of the control input, 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 13.0,
+   "cond": "CpdB per channel, A to B, outputs enabled, VCCA = VCCB = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 16, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 3.7,
+   "cond": "VOH at VCC = 4.5 V, IOH = -12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.8,
+   "cond": "VOL at VCC = 4.5 V, IOL = 12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 87.2,
+   "max": 176.6,
+   "cond": "junction to ambient, by package: PW 135.8, BQA 87.2, RUT 171.9, DTR 176.6",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

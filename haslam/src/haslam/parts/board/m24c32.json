@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M24C32",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "M24C32(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9e0fe449dad843263370feffd947886e.pdf?productCode=C2971426",
+   "revision": "DocID4578 Rev 30",
+   "retrieved": "2026-12-25",
+   "sha256": "8f13660da584f59c5a292f1757ce933c72b8a22f63f0585f14ccb2ad29c687a1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VCC, M24C32-W (from 1.8 V for -R, 1.7 V for -F, 1.6 V for -X)",
+   "src": "ds",
+   "loc": "p. 24, operating conditions"
+  },
+  "supply_A": {
+   "max": 0.002,
+   "cond": "ICC supply current, read, 2.5 V < VCC < 5.5 V, 400 kHz: max 2 mA",
+   "src": "ds",
+   "loc": "p. 26, DC characteristics, M24C32-W"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ICC0 supply current, write, during tW, 2.5 V to 5.5 V: max 5 mA",
+   "src": "ds",
+   "loc": "p. 26, DC characteristics, M24C32-W"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 2 mA at 400 kHz, write 5 mA.",
+   "used": "reading at 400 kHz as the nominal state, writing as the busiest one."
+  }
+ ]
+}

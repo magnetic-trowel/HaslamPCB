@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VL6180X",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VL6180X?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/65c4b74a1605b18da778e11c116f8341.pdf?productCode=C2688732",
+   "revision": "DocID026171 Rev 7, March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "87e1b09668160d714276cdb093a41e7bf18120c81c25888a309e8fcfdc6a6724"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "ranging, 10 Hz, average: typ 1.7 mA",
+   "src": "ds",
+   "loc": "p. 35, table 13"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "cond": "light sensing, during integration: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 35, table 13"
+  },
+  "supply_max_A": {
+   "typ": 0.038,
+   "cond": "peak instantaneous demand while ranging, AVDD and AVDD_VCSEL from a common source: 38 mA",
+   "src": "ds",
+   "loc": "p. 36, table 15, note 1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Ranging ten times a second 1.7 mA on average, light sensing 300 uA, standby below 1 uA; while ranging 14 mA at AVDD and pulses of 24 mA in the emitter, 38 mA at the peak where one source feeds both; all typical.",
+   "used": "ranging as nominal, light sensing as the low end, the emitter pulse as the high end."
+  }
+ ]
+}

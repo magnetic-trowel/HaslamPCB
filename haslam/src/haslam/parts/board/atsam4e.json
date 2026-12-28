@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATSAM4E8/ATSAM4E16",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(AT)?SAM4E(8|16)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/112de769243ecc3670fcb98e8138c8df.pdf",
+   "revision": "Atmel-11157H-ATARM-SAM4E16-SAM4E8-Datasheet_31-Mar-16",
+   "retrieved": "2026-12-25",
+   "sha256": "3d74ff966b5d9bc87bc695d077a65492e7c4b9515105b9e3ff9ca5514576ef8d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0226,
+   "cond": "active, CoreMark from Flash with the cache on, 120 MHz, total current with the internal regulator: typ 22.6 mA",
+   "src": "ds",
+   "loc": "p. 1366, Table 46-14"
+  },
+  "supply_min_A": {
+   "typ": 0.0058,
+   "cond": "active, CoreMark from Flash with the cache on, 24 MHz, total current with the internal regulator: typ 5.8 mA",
+   "src": "ds",
+   "loc": "p. 1366, Table 46-14"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, with the peripheral clocks off: no maximum is recorded, and each running peripheral adds to them (their table gives uA/MHz). With the cache off it is 29.2 mA at 120 MHz. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "CoreMark from Flash at the highest clock as the nominal value; a 24 MHz clock as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "The core supply is made by an on-chip regulator (VDDOUT to VDDCORE)."
+ ]
+}

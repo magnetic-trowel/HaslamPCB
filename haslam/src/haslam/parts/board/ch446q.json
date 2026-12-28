@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH446Q",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)CH446Q",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a05765e9a87cf013b205953c90de6a99.pdf",
+   "revision": "1D (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "59cb50d051267fac8700091b3eb652dfaadce54fb5eca408743ddd9502ec8627"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 13.2,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_A": {
+   "typ": 1e-06,
+   "cond": "static, digital inputs at VDD or GND, 12 V",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 6, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Digital inputs at 3.4 V on a 12 V supply: 5 mA typ, 15 max; at 2.4 V on 5 V: 0.4 mA typ, 1.5 max.",
+   "used": "digital inputs at the rails"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "uPD720210",
+ "manufacturer": "Renesas",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "UPD720210",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3ba7e26ff7c58f1c6a8142a6f8a2cee9.pdf?productCode=C2982859",
+   "revision": "R19DS0070EJ0200 Rev.2.00",
+   "retrieved": "2026-12-25",
+   "sha256": "4142aaed32d66c0ebaa405133d40e33fce79564daeed24cbce5d6a1ae4a2df83"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.4159,
+   "cond": "computed: 403.1 + 1.8 + 11.0 mA, two devices at SuperSpeed, typical",
+   "src": "ds",
+   "loc": "p. 37, table 3-24",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0631,
+   "cond": "computed: 28.3 + 23.0 + 11.8 mA, one device at low speed, typical",
+   "src": "ds",
+   "loc": "p. 37, table 3-24",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.7827,
+   "cond": "computed: 658.4 + 103.5 + 20.8 mA, four SuperSpeed hubs with high-speed and SuperSpeed devices, typical",
+   "src": "ds",
+   "loc": "p. 37, table 3-24",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Three rails, 1.05 V, 3.3 V and 3.3 V analog; the values are the sum of all, typical, regulators of the chip not used: one device at low speed 63.1 mA, two at SuperSpeed 415.9 mA, four 645.8 mA, four hubs with high-speed and SuperSpeed devices 782.7 mA; suspended 15.2 mA.",
+   "used": "two SuperSpeed devices as nominal, four hubs with both kinds as the high end, one low-speed device as the low end."
+  }
+ ]
+}

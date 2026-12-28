@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPS22HB",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LPS22HB",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0bd2545c5d704d8082660cc8d62e8486.pdf?productCode=C94049",
+   "revision": "DocID027083 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "b64e342cb6f703926efaba1a6924fa3312a5b4d8ef811f54bc2d98b72e80d4fa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.2e-05,
+   "cond": "Idd, LC_EN = 0, 1 Hz: typ 12 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3e-06,
+   "cond": "Idd, LC_EN = 1, 1 Hz: typ 3 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "At one measurement per second 12 uA, in the low-current mode 3 uA; power-down 1 uA; all typical. The current grows with the output data rate.",
+   "used": "the normal mode as nominal, the low-current mode as the low end; no busier rate is printed."
+  }
+ ]
+}

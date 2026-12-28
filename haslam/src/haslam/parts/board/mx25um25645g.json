@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MX25UM25645G",
+ "manufacturer": "Macronix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MX25UM25645G",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/16fd9a408a047ac2892f8babc267594c.pdf?productCode=C20099946",
+   "revision": "Rev. 1.1, June 14 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "e3a545bdc96391d8ea18f7da02382a9b5e6f0ac91372c429967c0b7e3de8bc30"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "cond": "ICC1, read, 200 MHz, 8 lines, single rate: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 90, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.08,
+   "cond": "ICC1, read, 200 MHz, 8 lines, double rate: max 80 mA",
+   "src": "ds",
+   "loc": "p. 90, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Octal read at 200 MHz 30 mA typ, 50 mA max at single rate, 55 mA typ, 80 mA max at double rate, outputs unloaded; program and erase up to 40 mA; standby 20 uA.",
+   "used": "single-rate reading as nominal, the double-rate maximum as the high end."
+  }
+ ]
+}

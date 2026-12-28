@@ -1,0 +1,133 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEP 160-2415WIR",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TEP.?160-2415WIR(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 160 W, 4:1 input, half brick",
+ "family": "Traco TEP 160WIR",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tracopower.com/tep160wir-datasheet",
+   "revision": "October 8, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "1c060a2161c1c49bc8424c1f53721abc4a696f2a9b6b0bdca6465912865d1951"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 24.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "rated output current: max 6000 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 90.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 250.0,
+   "max": 275.0,
+   "cond": "pulse width modulation",
+   "src": "ds",
+   "loc": "p. 4, General Specifications"
+  },
+  "isolation_kV": {
+   "min": 3.0,
+   "cond": "AC, input to output, tested 60 s: min 3000 V",
+   "src": "ds",
+   "loc": "p. 5, General Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "max": 2500.0,
+   "cond": "input to output, 100 kHz",
+   "src": "ds",
+   "loc": "p. 5, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 75.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 4, General Specifications"
+  },
+  "case_max_C": {
+   "max": 115.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 4, General Specifications"
+  },
+  "theta_ca_K_W": {
+   "typ": 6.1,
+   "cond": "case to ambient",
+   "src": "ds",
+   "loc": "p. 5, General Specifications"
+  },
+  "vin_min_V": {
+   "min": 9.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "quiescent_uA": {
+   "typ": 25000.0,
+   "cond": "no load, nominal input: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "cout_max_uF": {
+   "max": 2500.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 3, Output Specifications"
+  },
+  "ripple_mV": {
+   "max": 200.0,
+   "cond": "peak to peak, 20 MHz bandwidth, 4.7 uF X7R at the output",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  }
+ },
+ "package": {
+  "name": "Half brick 61x57.9x12.7mm",
+  "body_mm": [
+   61.0,
+   57.9,
+   12.7
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "CASE",
+   "3": "CTRL",
+   "4": "VIN+",
+   "5": "VOUT-",
+   "6": "SENSE-",
+   "7": "TRIM",
+   "8": "SENSE",
+   "9": "VOUT+",
+   "10": "SYNC"
+  },
+  "src": "ds",
+  "loc": "p. 6, Outline Dimensions"
+ },
+ "notes": [
+  "Pin 10 (synchronisation) is fitted on demand only."
+ ]
+}

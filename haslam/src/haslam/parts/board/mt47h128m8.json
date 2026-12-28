@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT47H128M8",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT47H128M8(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7bd42b01d2f5008f267e6270adf3f1d8.pdf?productCode=C2839094",
+   "revision": "Rev. AB",
+   "retrieved": "2026-12-25",
+   "sha256": "2b4af49a4318e4a419743e4e27b0205bf96d8012f5eceadc36bdb3e9fbec782f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.125,
+   "cond": "IDD4W write burst, x8, -25E: max 125 mA",
+   "src": "ds",
+   "loc": "p. 30, table 10, die revision H"
+  },
+  "supply_max_A": {
+   "max": 0.21,
+   "cond": "IDD7 all banks interleaved read, x8, -25E: max 210 mA",
+   "src": "ds",
+   "loc": "p. 31, table 10, die revision H"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. -25E grade, die revision H: write burst 125 mA, read burst 120 mA, all banks interleaved 210 mA, one bank activate-read 75 mA, idle 28 mA, refresh burst 145 mA.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

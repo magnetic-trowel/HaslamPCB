@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny85",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATTINY85(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/813fd08d3ac87ce7fe6fe33d9574e082.pdf",
+   "revision": "2586Q-AVR-08/2013 (LCSC-hosted copy of the Atmel ATtiny25/45/85 data sheet)",
+   "retrieved": "2026-12-24",
+   "sha256": "23a0f03bf0176cfc076f352f2beed9d8ba9f24aacf7d13bdc793c3fe6cff48f7"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "2.7 to 5.5 V for ATtiny25/45/85 (1.8 to 5.5 V for the V versions)",
+   "src": "ds",
+   "loc": "p. 1, Features, operating voltage"
+  },
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "ICC power supply current, active 8 MHz, VCC = 5 V, external clock, power reduction enabled (PRR = 0xFF), no I/O drive, 25 C",
+   "src": "ds",
+   "loc": "p. 162, Table 21-1 DC Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 162, Table 21-1 DC Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock and VCC: active 1 MHz at 2 V 0.3 mA typ (0.55 mA max), 4 MHz at 3 V 1.5 mA (2.5 mA), 8 MHz at 5 V 5 mA (8 mA); idle 0.1 / 0.35 / 1.2 mA typ; power-down 2 uA max (WDT off) or 10 uA max (WDT on). The values are with the power reduction register set and no I/O load.",
+   "used": "the active 8 MHz, 5 V row; I/O pin load current and the 20 MHz grade are not included."
+  }
+ ]
+}

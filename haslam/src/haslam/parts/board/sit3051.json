@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIT3051E",
+ "manufacturer": "SIT",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SIT3051(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cedc82548dead3779e85cc7306efc30d.pdf?productCode=C496622",
+   "revision": "November 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "6d6af5f032b778e025ba7fe9770589d85333ecb7ff1d20d88825763713954332"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.035,
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: typ 35 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "3.3 V part: dominant into 60 ohm 35 mA typ, 70 mA max; recessive 6 mA max.",
+   "used": "dominant as nominal and maximum."
+  }
+ ]
+}

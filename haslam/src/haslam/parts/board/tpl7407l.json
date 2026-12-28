@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPL7407L",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)TPL7407",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpl7407l.pdf",
+   "revision": "SLRS066D, January 2014, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "8d610edc083388a90d99b0cc07ab5c7be18ea51e49502d6fdf9f119df03bd1ec"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "continuous drain current of one output",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "sw_abs_max_V": {
+   "max": 40,
+   "cond": "output voltage, recommended limit",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "switch_low_side_mohm": {
+   "typ": 2100,
+   "max": 3250,
+   "cond": "computed: 420 mV typ, 650 mV max at 200 mA, input at 1.5 V or more",
+   "src": "ds",
+   "loc": "p. 4, 6.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 91.9,
+   "cond": "D (SOIC); PW 115.2",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "supply_A": {
+   "typ": 1.5e-05,
+   "cond": "ICOM, static current into COM, VCOM = 8.5 to 40 V",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 2.5e-05,
+   "cond": "ICOM, static current into COM, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "notes": [
+  "Seven channel low-side driver; the load current flows from the load rail into the outputs, the chip itself takes 15 uA typ through COM."
+ ]
+}

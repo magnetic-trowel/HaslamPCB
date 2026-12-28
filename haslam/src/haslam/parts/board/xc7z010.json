@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC7Z010",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "X[CA]7Z010(?!\\d)",
+ "summary": "SoC: two Cortex-A9 and programmable logic, 1.0 V core, 1.8 V auxiliary",
+ "family": "AMD Zynq-7000",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5617bca66dd265ee6517cd50ab88a31d.pdf",
+   "revision": "DS187 (v1.21) December 1, 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "61e245380c01d2b9cc1350d529265d185e04c1c0379b0fdb3adcba76585c8dac"
+  },
+  {
+   "id": "ds2",
+   "kind": "other",
+   "url": "https://hwlab.fit.cvut.cz/_media/pripravky/fpga/zybo/zybo_rm.pdf",
+   "revision": "Revised February 27, 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "e040079dc598692cbb1dc6784fc6d8ef843bbfeaf81acebbadf1ff9017d04515"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.2,
+   "max": 2.1,
+   "cond": "core rail of the Digilent ZYBO (XC7Z010), typical range printed by the board maker for medium size and speed designs",
+   "src": "ds2",
+   "loc": "p. 5, Table 2",
+   "type": "range over designs"
+  },
+  "supply_vccpint_static_A": {
+   "typ": 0.122,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 122 mA",
+   "src": "ds",
+   "loc": "p. 5, Table 5, ICCPINTQ, PS VCCPINT, speed grades -2 and -1"
+  },
+  "supply_vccpaux_static_A": {
+   "typ": 0.013,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 5, Table 5, ICCPAUXQ, PS VCCPAUX, speed grades -2 and -1"
+  },
+  "supply_vcco_ddr_static_A": {
+   "typ": 0.004,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 6, Table 5, ICCDDRQ, PS VCCO_DDR, speed grades -2 and -1"
+  },
+  "supply_vccint_static_A": {
+   "typ": 0.034,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 34 mA",
+   "src": "ds",
+   "loc": "p. 6, Table 5, ICCINTQ, PL VCCINT, speed grades -2 and -1"
+  },
+  "supply_vccaux_static_A": {
+   "typ": 0.018,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 18 mA",
+   "src": "ds",
+   "loc": "p. 6, Table 5, ICCAUXQ, PL VCCAUX, speed grades -2 and -1"
+  },
+  "supply_vcco_static_A": {
+   "typ": 0.003,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 6, Table 5, ICCOQ, PL VCCO, speed grades -2 and -1"
+  },
+  "supply_vccbram_static_A": {
+   "typ": 0.003,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 7, Table 5, ICCBRAMQ, PL VCCBRAM, speed grades -2 and -1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "used": "The current of the rail that feeds the core alone; auxiliary and I/O rails are not included.",
+   "says": "The range is that of one board (Digilent ZYBO (XC7Z010)), not a limit of the part: its maker states that the current depends strongly on the configuration. The rail feeds the processor and the logic cores and the core of the Ethernet PHY."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9539",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA9539(?![0-9])",
+ "summary": "TCA9539: 16-bit I2C port expander without pull-ups, with reset.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9539.pdf",
+   "revision": "SCPS202C - OCTOBER 2009 - REVISED MAY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "fec29f61c247a467417a4c35ff616ee16379ac4ce95a6c1c8a6d6fe97ef010b9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 2.2e-05,
+   "cond": "ICC, operating mode, I/O = inputs, fSCL = 400 kHz, no load, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "ICC, operating mode, I/O = inputs, fSCL = 400 kHz, no load, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1.5e-06,
+   "max": 3.9e-06,
+   "cond": "ICC, standby, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 8.0,
+   "cond": "Ci of SCL",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 43.6,
+   "max": 108.8,
+   "cond": "junction to ambient, by package: PW 108.8, RTW 43.6, RGE 48.4",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "22 uA typ (40 uA max) at 5.5 V and 11 (30) uA at 3.6 V with a 400 kHz clock.",
+   "used": "5.5 V"
+  }
+ ]
+}

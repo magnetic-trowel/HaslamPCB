@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADuM3201",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ADUM320[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4730b6df02c04d6da7afc9b86ad9f479.pdf?productCode=C9824",
+   "revision": "Rev. 0",
+   "retrieved": "2026-12-25",
+   "sha256": "89280283b903bd6b15f747ae0e942a052767f8c0f0bf24a0faff8b7b72bae9c7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0024,
+   "cond": "computed: 1.1 mA + 1.3 mA, ADuM3201, 5 V, DC to 2 Mbps, IDD1 + IDD2, typical",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, 5 V",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0074,
+   "cond": "computed: 3.4 mA + 4.0 mA, ADuM3201, 5 V, 10 Mbps, IDD1 + IDD2, maxima",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, 5 V",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies; the values are the sum of both at 5 V. The current follows the data rate: up to 2 Mbps 2.4 mA in all, 10 Mbps 5.7 mA, 25 Mbps 11.7 mA; the ADuM3200 takes 2.3, 5.2 and 10.8 mA.",
+   "used": "up to 2 Mbps as nominal, the 10 Mbps maxima as the high end."
+  }
+ ]
+}

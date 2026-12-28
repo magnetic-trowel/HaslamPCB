@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LDC0851",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LDC0851(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ldc0851.pdf",
+   "revision": "SNOSCZ7B, December 2015, revised April 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "aea1f9936edc315e0f2009fd84abfc0d64b5363c3bb405aaeec241834ced22a3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00136,
+   "cond": "computed: static 0.70 mA + dynamic 0.66 mA, 15 MHz, 3.3 V, without the sensor",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.00736,
+   "cond": "computed: static 0.70 mA + dynamic 0.66 mA + maximum sensor current 6 mA, 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "0.70 mA static plus 0.66 mA dynamic at a sensor frequency of 15 MHz; the sensor takes up to 6 mA more at 3.3 V, set by the coil.",
+   "used": "static and dynamic current as nominal, with the largest sensor current as the high end."
+  }
+ ]
+}

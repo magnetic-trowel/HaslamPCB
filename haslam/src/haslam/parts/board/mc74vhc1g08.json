@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74VHC1G08",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74VHC1G08(?![0-9])",
+ "summary": "MC74VHC1G08: single 2-input AND gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74vhc1g08-d.pdf",
+   "revision": "August, 2023 - Rev. 33",
+   "retrieved": "2026-12-25",
+   "sha256": "496a9a6b4bd51a8d94d9661641a174a390f5b729939a49c67bf1673a0207e707"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 8.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_high_V": {
+   "min": 3.94,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "typ": 4.2,
+   "max": 7.9,
+   "cond": "tPLH, tPHL, input to output, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "min": 154.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC-88A 377, SC-74A 320, SOT-553 324, SOT-953 254, UDFN6 154",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

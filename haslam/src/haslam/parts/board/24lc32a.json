@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24LC32A",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24(AA|LC)32A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/779f5b966b4bb22f9fcc6357d9074880.pdf?productCode=C511262",
+   "revision": "DS21713M",
+   "retrieved": "2026-12-25",
+   "sha256": "a5371bfed480ce77624c0884dcebbf4dbdc4bdeb8997a2e28ab1380fb08b24bb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "ICC read, VCC = 5.5 V, 400 kHz: typ 0.05 mA",
+   "src": "ds",
+   "loc": "p. 2, table 1-1"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC write, VCC = 5.5 V, 400 kHz: max 3 mA",
+   "src": "ds",
+   "loc": "p. 2, table 1-1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows the bus activity: reading 50 uA typ, 400 uA max, writing 0.1 mA typ, 3 mA max at 5.5 V; idle 1 uA at most.",
+   "used": "reading as nominal, the maximum while writing as the high end."
+  }
+ ]
+}

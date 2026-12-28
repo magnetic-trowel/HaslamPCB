@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Teensy 4.1",
+ "manufacturer": "PJRC",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)Teensy[-_ ]?4[._]?1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "web",
+   "url": "https://www.pjrc.com/store/teensy41.html",
+   "revision": "Teensy® 4.1",
+   "retrieved": "2026-12-25",
+   "sha256": "061b4c2f1ff629ae1ca60da14f5d4dd67c072e40a57df6d38b44cd8f279a04c9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1,
+   "cond": "module with its processor running at 600 MHz: typ 100 mA",
+   "src": "ds",
+   "loc": "p. 1, web page, Power Consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The page prints one approximate value; what the board takes from the 3.3 V pin of the module (250 mA recommended at most), its I/O loads, USB devices and memory cards are not included. Its page gives the figure of the Teensy 4.0, which has the same processor.",
+   "used": "The value at 600 MHz as the nominal value; neither a low nor a maximum current is given."
+  }
+ ],
+ "notes": [
+  "The module makes its own 3.3 V from VIN; the core supply comes from the switching converter in the processor."
+ ]
+}

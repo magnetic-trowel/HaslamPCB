@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HC148",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74HC148(?![0-9])",
+ "summary": "SN74HC148: 8-to-3 priority encoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc148.pdf",
+   "revision": "SCLS109H - APRIL 2004 - REVISED MARCH 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "2f67c8d8d4c2b9c00e6d104bc2c519a45fb23957d6ea52c1ba45b2ede8011832"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or 0, IO = 0, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "Ci, VCC = 2 to 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 35.0,
+   "cond": "Cpd, no load",
+   "src": "ds",
+   "loc": "p. 6, operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPU-6500",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MPU-?6500(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/91441b0f73554e518244fc6f56b6d020.pdf?productCode=C50278",
+   "revision": "Revision 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "b3e09d85a99243f5b8b26e3420e15d555fd93cfe3b397f917c74fbbc0c42376d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0034,
+   "cond": "normal mode, 6-axis: typ 3.4 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.865e-05,
+   "cond": "accelerometer low power mode, 31.25 Hz: typ 18.65 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0034,
+   "cond": "normal mode, 6-axis: typ 3.4 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Gyroscope and accelerometer 3.4 mA, gyroscope 3.2 mA, accelerometer alone at 31.25 Hz 18.65 uA, standby 1.6 mA; all typical.",
+   "used": "both on as nominal and maximum, the accelerometer alone at low power as the low end."
+  }
+ ]
+}

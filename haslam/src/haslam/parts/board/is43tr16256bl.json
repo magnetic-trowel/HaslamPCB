@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS43TR16256BL",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS4[36]TR16256BL",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f5b4f4555d2c29556a4b4d2eff230676.pdf?productCode=C2940752",
+   "revision": "Rev. B, August 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "18dc609a2ef42735cfb11fd64a3ed5ee0758e9eea32e3a7faf4f0629972fe7bc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.215,
+   "cond": "IDD4W write burst, x16, 1.35 V, DDR3L-1600: max 215 mA",
+   "src": "ds",
+   "loc": "p. 53, IDD specifications"
+  },
+  "supply_max_A": {
+   "max": 0.228,
+   "cond": "IDD7 all banks interleaved read, x16, 1.35 V, DDR3L-1600: max 228 mA",
+   "src": "ds",
+   "loc": "p. 53, IDD specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. x16 at 1.35 V, DDR3L-1600: write burst 215 mA, all banks interleaved 228 mA, refresh burst 146 mA; DDR3L-1866: 232 and 254 mA.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

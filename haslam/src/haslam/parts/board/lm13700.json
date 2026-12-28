@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM13700",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM13700(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm13700.pdf",
+   "revision": "LM13700 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "8b2239a8b97659008b7373e29cf4401cacc76c377b50a6d0c90ed52ecfc7acee"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 9.5,
+   "max": 32,
+   "cond": "V+ single-supply configuration",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0026,
+   "cond": "supply current, IABC = 500 uA, both channels, VS = +/-15 V, 25 C: typ 2.6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The current follows the amplifier bias current IABC; the table prints it only at 500 uA, without a maximum.",
+   "used": "the value at 500 uA; the evaluator spreads it by a factor 3 both ways."
+  }
+ ]
+}

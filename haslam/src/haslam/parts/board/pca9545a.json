@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9545A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9545[ABC]?(?![0-9])",
+ "summary": "PCA9545A: 4-channel I2C switch with interrupt and reset; A, B and C types differ in address.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9545A_45B_45C.pdf",
+   "revision": "Rev. 10 - 27 September 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "d5461aa46add73b4028c5b332fafcc7528a169f0908ca95ed1328586017431cb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD, operating range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_A": {
+   "typ": 2.5e-05,
+   "cond": "IDD, operating, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "IDD, operating, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 32.0,
+   "max": 146.0,
+   "cond": "junction to ambient, by package: HVQFN20 32, SO20 90, TSSOP20 146",
+   "src": "ds",
+   "loc": "p. 14, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Texas Instruments also sells a part under this type number, with its own data sheet and figures.",
+   "used": "the sheet of NXP"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "10 uA typ (30 uA max) at VDD = 3.6 V and 25 (100) uA at 5.5 V.",
+   "used": "5.5 V; the current of the bus pull-ups is not included"
+  }
+ ]
+}

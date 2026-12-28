@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HDC1008",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HDC1008(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hdc1008.pdf",
+   "revision": "SNAS649B, October 2014, revised December 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "cc84582b06f50b1c81091e299e0f382412ec40b6ce5e6c0a85d47d03e9aa31a7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00018,
+   "cond": "IDD, RH measurement: typ 180 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.2e-06,
+   "cond": "IDD, average at 1 measurement/second, RH + temperature: typ 1.2 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0076,
+   "cond": "IHEAT, heater current, peak: typ 7.6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "180 uA typ, 220 uA max while measuring humidity, 155 uA temperature; 1.2 uA averaged at one measurement of both per second; the heater takes 7.6 mA when on.",
+   "used": "measuring humidity as nominal, the heater as the high end, the one-second average as the low end."
+  }
+ ]
+}

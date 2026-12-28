@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si7006-A20",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SI7006(?![0-9]|D[YNUC])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/69d798e548e34847baed96c622dceb21.pdf?productCode=C3664441",
+   "revision": "Rev. 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "bdd73cae16b606d68c9a6c264aa69ace1ffe6962dbd35fde5583ddf8f65f5a30"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00015,
+   "max": 0.00018,
+   "cond": "IDD, RH conversion in progress: typ 150 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 9e-05,
+   "max": 0.00012,
+   "cond": "IDD, temperature conversion in progress: typ 90 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.09435,
+   "cond": "computed: heater at its highest setting 94.2 mA + RH conversion 0.15 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Converting humidity 150 uA typ, 180 uA max, temperature 90 uA typ; peaks of 3.5 mA typ, 4 mA max during I2C transfers and power-up; the heater, if used, takes 3 to 94 mA.",
+   "used": "converting humidity as nominal, converting temperature as the low end, the heater at its highest setting as the high end."
+  }
+ ]
+}

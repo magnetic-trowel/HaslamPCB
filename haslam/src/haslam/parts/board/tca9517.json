@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9517",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA9517(?![0-9A])",
+ "summary": "TCA9517: level translating I2C repeater.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9517.pdf",
+   "revision": "SCPS242D - DECEMBER 2012 - REVISED JULY 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "3affd28ba6c0ba3abf3bc58481efcd6518738b2d3d3547e1267508747b1681cd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCCB, supply of the B side",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 0.9,
+   "max": 5.5,
+   "cond": "VCCA, supply of the A side",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0015,
+   "cond": "ICC, both channels high, VCC = 5.5 V; both low is the same",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ICC, both channels high or low or in contention, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "CI of EN",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 133.6,
+   "max": 187.6,
+   "cond": "junction to ambient, by package: DGK 187.6, D 133.6",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "QMC5883L",
+ "manufacturer": "QST",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "QMC5883L",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/33bf8bd834367a3fc1957f5a16992b38.pdf?productCode=C976032",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "d23dc08db886c923fcb8ad5fb4df4e51d17fbd926d4f8e590d6a2828c47b2a4b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00025,
+   "cond": "continuous mode, ODR = 50 Hz, high power mode: typ 250 uA",
+   "src": "ds",
+   "loc": "p. 3, table 2"
+  },
+  "supply_min_A": {
+   "typ": 7.5e-05,
+   "cond": "continuous mode, ODR = 10 Hz, low power mode: typ 75 uA",
+   "src": "ds",
+   "loc": "p. 3, table 2"
+  },
+  "supply_max_A": {
+   "typ": 0.0026,
+   "cond": "peak current in active state, during measurement: typ 2.6 mA",
+   "src": "ds",
+   "loc": "p. 3, table 2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By output rate, typical, low power and high power mode: 10 Hz 75 and 100 uA, 50 Hz 150 and 250 uA, 200 Hz 450 and 850 uA; the peak during a measurement is 2.6 mA; standby 3 uA.",
+   "used": "50 Hz in the high power mode as nominal, the peak during a measurement as the high end, 10 Hz in the low power mode as the low end."
+  }
+ ]
+}

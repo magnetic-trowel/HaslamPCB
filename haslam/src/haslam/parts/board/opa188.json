@@ -17,11 +17,34 @@
   }
  ],
  "params": {
+  "supply_A": {
+   "typ": 0.00045,
+   "cond": "quiescent current 450 uA typ, VS = 8 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics: High-Voltage Operation"
+  },
+  "supply_max_A": {
+   "max": 0.00051,
+   "cond": "quiescent current 510 uA max, VS = 8 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics: High-Voltage Operation"
+  },
   "gain_bandwidth_MHz": {
    "typ": 2,
    "cond": "typical gain-bandwidth product; no spread given here",
    "src": "ds",
    "loc": "p. 5, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VS = 4 to 8 V: 425 uA typ, 485 uA max (page 6).",
+   "used": "the 8 to 36 V table"
+  }
+ ]
 }

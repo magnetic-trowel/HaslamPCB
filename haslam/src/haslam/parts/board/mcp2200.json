@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP2200",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "MCP2200(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/43688cec525eae07874caef9cb8ea22e.pdf?productCode=C220000",
+   "revision": "DS20002228D",
+   "retrieved": "2026-12-25",
+   "sha256": "7715ea566328c5fee0a5b7dfdc945176d9f6b1f323289e52b0598a987c21d561"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "max": 0.015,
+   "cond": "IDD, VDD = 5.0 V, 12 MHz: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 27, section 3.1"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "IDD, VDD = 5.0 V, 12 MHz: max 15 mA",
+   "src": "ds",
+   "loc": "p. 27, section 3.1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Working 13 mA typ, 15 mA max at 5 V, 10 and 12 mA at 3 V; standby 9 uA.",
+   "used": "working at 5 V."
+  }
+ ]
+}

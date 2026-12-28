@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PT4115",
+ "manufacturer": "PowTech",
+ "class": "driver",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)PT4115(?!E(?!SOP))",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/710aeebb569349bc814ba1f6ba8cbef1.pdf",
+   "revision": "PT4115_DS Rev EN_2.9",
+   "retrieved": "2026-12-25",
+   "sha256": "24a8e87d81cf2d2df091fb4b753afc21f0726fa942b265a2a0457cb6504f3a55"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 6,
+   "max": 30,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3, RECOMMENDED OPERATING RANGE"
+  },
+  "supply_A": {
+   "typ": 9.5e-05,
+   "cond": "quiescent, output off, VDIM < 0.3 V, VIN = 12 V (typical only; no operating value printed)",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600,
+   "cond": "SW switch, VIN = 12 V",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "continuous SW current; the absolute maximum of the switch output current is 1.5 A",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "sw_abs_max_V": {
+   "max": 45,
+   "cond": "SW, drain of the internal switch, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "theta_ja_K_W": {
+   "typ": 45,
+   "cond": "SOT89-5; ESOP8: 40",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The only supply current printed is with the output off; switching adds the drive of the internal switch.",
+   "used": "the output-off value"
+  }
+ ]
+}

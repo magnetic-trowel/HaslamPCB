@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si5324",
+ "manufacturer": "Skyworks (Silicon Labs)",
+ "class": "ic",
+ "status": "board record",
+ "match": "SI5324(?![0-9]|D[YNUC])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/afd1fd704812c1399844a3ef7da6163b.pdf?productCode=C1520232",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "6941b8a8d8628f7a8c707540b4bb89af67f3ad0ca3b3fb82fdaf5c1a3f680bec"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.204,
+   "cond": "IDD, CMOS, 19.44 MHz, both outputs: typ 204 mA",
+   "src": "ds",
+   "loc": "p. 5, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.194,
+   "cond": "IDD, CMOS, 19.44 MHz, one output: typ 194 mA",
+   "src": "ds",
+   "loc": "p. 5, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.279,
+   "cond": "IDD, LVPECL, 622.08 MHz, both outputs: max 279 mA",
+   "src": "ds",
+   "loc": "p. 5, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "It follows the output format: CMOS at 19.44 MHz 204 mA typ with both outputs on, 194 mA with one; LVPECL at 622.08 MHz 251 mA typ, 279 mA max with both; outputs off 165 mA.",
+   "used": "both CMOS outputs as nominal, one as the low end, both LVPECL outputs as the high end."
+  }
+ ]
+}

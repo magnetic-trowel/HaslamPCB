@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPL7407LA",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "logic",
+ "status": "board record",
+ "match": "TPL7407LA(?![0-9])",
+ "summary": "TPL7407LA: seven NMOS low-side drivers with clamp diodes, 30 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpl7407la.pdf",
+   "revision": "SLRS073A - MAY 2017 - REVISED MAY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "51b4243c936b37667e203c37d6c9cdcd89cecf26f68c99f7733b879a676a411a"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "continuous drain current of one output, recommended limit; the absolute maximum is 600 mA",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "sw_abs_max_V": {
+   "max": 32.0,
+   "cond": "absolute maximum output voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "switch_low_side_mohm": {
+   "typ": 2150.0,
+   "max": 4500.0,
+   "cond": "computed: VOL 430 mV typ, 900 mV max at 200 mA, input at 1.5 V or more",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 1.7e-05,
+   "cond": "ICOM, static current into the COM pin, VCOM = 6.5 V to 30 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 3e-05,
+   "cond": "ICOM, static current into the COM pin, VCOM = 6.5 V to 30 V, maximum",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Ci, VI = 0, f = 100 kHz",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

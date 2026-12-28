@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMX2572",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMX2572(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2572.pdf",
+   "revision": "SNAS740B, October 2017, revised January 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "f09f978114a4863c2f3cfc2e85838ccb895aec6e76a6f25b2377fc4040aead20"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.075,
+   "cond": "ICC, direct VCO output, fPD = 20 MHz: typ 75 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.086,
+   "cond": "ICC, divided output, fPD = 100 MHz: typ 86 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Direct VCO output 75 to 79 mA, divided output 82 to 86 mA; typical values only.",
+   "used": "direct output at 20 MHz as nominal, divided output at 100 MHz as the high end."
+  }
+ ]
+}

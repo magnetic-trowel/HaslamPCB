@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RV-8803-C7",
+ "manufacturer": "Micro Crystal",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "RV-?8803(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.microcrystal.com/fileadmin/Media/Products/RTC/App.Manual/RV-8803-C7_App-Manual.pdf",
+   "revision": "Rev. 1.7, September 2026, application manual",
+   "retrieved": "2026-12-25",
+   "sha256": "2c0b6097b54e37c87cc25848f873e3d756d8d8f4fe57509f9ddf3fa9511a8a12"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2.4e-07,
+   "max": 6e-07,
+   "cond": "IVDD, timekeeping, I2C bus inactive, VDD = 3.0 V: typ 240 nA, max 600 nA",
+   "src": "ds",
+   "loc": "p. 55, operating parameters"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "IVDD:I2C, I2C burst read or write at 400 kHz, VDD = 3.0 V: max 40 uA",
+   "src": "ds",
+   "loc": "p. 55, operating parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Time keeping without bus traffic 240 nA typ, 600 nA max over temperature; 5 uA typ, 40 uA max while the bus reads or writes at 400 kHz.",
+   "used": "time keeping as nominal, bus traffic as the high end."
+  }
+ ]
+}

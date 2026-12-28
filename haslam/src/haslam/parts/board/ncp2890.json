@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP2890",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NC[PV]2890",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp2890-d.pdf",
+   "revision": "NCP2890/D, Rev. 10, November 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "4169055aac5759bc935ee9a79c281ffe4e05aa26151e606979e6a75db0552b6e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, MAXIMUM RATINGS"
+  },
+  "supply_A": {
+   "typ": 0.0019,
+   "cond": "Vp = 5.0 V, 8 ohm load, no signal",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "typ": 0.3175,
+   "cond": "1.0 W into 8 ohm, Vp = 5 V, efficiency 63 %",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "typ": 230,
+   "cond": "Micro8",
+   "src": "ds",
+   "loc": "p. 3, MAXIMUM RATINGS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 5.5 mA max.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM741",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM741(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm741.pdf",
+   "revision": "SNOSC25D, May 1998, revised October 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "6f3bf3cbce352c73a8f3e7506023ab1f5d12549834840e0227d6bb37de6c48db"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "supply current, 25 C (power consumption table at VS = +-15 V)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics, LM741"
+  },
+  "supply_max_A": {
+   "max": 0.0028,
+   "cond": "supply current maximum, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics, LM741"
+  }
+ }
+}

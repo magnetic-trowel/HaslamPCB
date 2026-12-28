@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8675",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8675",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/50c782e320375848f9d9402584f13ed9.pdf",
+   "revision": "Rev. E",
+   "retrieved": "2026-12-25",
+   "sha256": "2aaff714900693da8eaf5dd4656148287351a65f4c1c5218f04c31259630d02b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 10,
+   "max": 36,
+   "cond": "computed: total of +-5 to +-18 V",
+   "src": "ds",
+   "loc": "p. 1, ",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.0025,
+   "cond": "quiescent current 2.5 mA typ, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.0038,
+   "cond": "quiescent current 3.8 mA max, +-15 V, -40 to 125 C (2.9 mA max at 25 C)",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ }
+}

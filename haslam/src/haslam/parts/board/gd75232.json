@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD75232",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "GD[67]5232(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/gd75232.pdf",
+   "revision": "SLLS206L, revised August 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "3e57d0b9bc976176b084ae8a1abd5340b30d28bde378590cd55460bfccd18805"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.049,
+   "cond": "computed: IDD 19 mA at +12 V, inputs high + ICC 30 mA at 5 V, no load, maxima",
+   "src": "ds",
+   "loc": "p. 5, supply currents",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Three supplies, only maxima printed, without load: from +12 V 19 mA with all inputs high and 5.5 mA with all low, from -12 V 19 and 3.2 mA, from 5 V 30 mA (GD65232 38 mA). The value is the sum of +12 V and 5 V.",
+   "used": "inputs high."
+  }
+ ]
+}

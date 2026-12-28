@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM1754",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM175[345](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1754.pdf",
+   "revision": "SLES092E, April 2003, revised July 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "b3f3016b49095fb975b3933e8baa53148736e93714f005fc09ba9a1ca9e41835"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "ICC, fS = 44.1 kHz: 16 mA typ",
+   "src": "ds",
+   "loc": "p. 6, POWER SUPPLY REQUIREMENTS"
+  },
+  "supply_max_A": {
+   "typ": 0.03,
+   "cond": "ICC, fS = 192 kHz: 30 mA typ",
+   "src": "ds",
+   "loc": "p. 6, POWER SUPPLY REQUIREMENTS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current rises with the sampling rate: 16 mA typ (21 mA max) at 44.1 kHz, 25 mA typ at 96 kHz, 30 mA typ at 192 kHz.",
+   "used": "44.1 kHz as nominal, 192 kHz as the high end."
+  }
+ ]
+}

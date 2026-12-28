@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATF1504AS",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "status": "board record",
+ "match": "ATF1504(?!ASV|ASL|\\d)",
+ "summary": "CPLD, 64 macrocells, 5 V",
+ "family": "Atmel ATF15xx",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.components.ru/media/PDF/1128046.pdf",
+   "revision": "Atmel-0950P-CPLD-ATF1504AS(L)-Datasheet_032014",
+   "retrieved": "2026-12-25",
+   "sha256": "92bdf01fca5659952fc9ff86b41e0adc91e02291dfbf0145a673fe5f9f16d56c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.105,
+   "cond": "standard power grade, all macrocells at full power, inputs steady at 0 V or VCC, largest VCC, commercial grade: typ 105 mA",
+   "src": "ds",
+   "loc": "p. 11, DC characteristics, ICC1"
+  },
+  "supply_min_A": {
+   "typ": 0.085,
+   "cond": "standard power grade, reduced-power mode of the macrocells, inputs steady at 0 V or VCC, largest VCC, commercial grade: typ 85 mA",
+   "src": "ds",
+   "loc": "p. 11, DC characteristics, ICC3"
+  },
+  "supply_max_A": {
+   "typ": 0.172,
+   "cond": "running at 100 MHz, all macrocells at full power, 25 C: typ 172 mA",
+   "src": "ds",
+   "loc": "p. 22, figure of supply current over frequency, standard power",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, +-4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table prints the standing current without a clock and no maximum; the figures for 25 C show 95 mA without a clock and 172 mA at 100 MHz, and in the reduced-power mode 38 mA without a clock where the table prints 85 mA. Industrial parts are listed at 130 mA. The L grades stand by at 10 uA.",
+   "used": "The commercial grade of the table as the nominal value, its reduced-power mode as the low end; the pattern leaves the L and the 3.3 V V grades out."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP-WROOM-02",
+ "manufacturer": "Espressif Systems",
+ "class": "module",
+ "status": "board record",
+ "match": "ESP-WROOM-02(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d196a9e7d9a41e79d912b4a60b903f30.pdf",
+   "revision": "ESP-WROOM-02D/02U data sheet (Chinese)",
+   "retrieved": "2026-12-24",
+   "sha256": "f56196b1e513402c1f6f9ef7cfaacc5874b208410b29e75bc604ca9e87eb2db6"
+  },
+  {
+   "id": "ds2",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bb52afb9b0bdd84eff3377bbb6814e0f.pdf",
+   "revision": "ESP-12F (ESP8266MOD) data sheet Version V1 (LCSC-hosted copy of the Ai-Thinker document)",
+   "retrieved": "2026-12-24",
+   "sha256": "c6159c24ed91d4b8d62215c337df8eedc2045296b099f4f724f281cd62fc221e"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.015,
+   "cond": "modem-sleep: 15 mA",
+   "src": "ds",
+   "loc": "p. 13, power consumption table"
+  },
+  "supply_A": {
+   "typ": 0.08,
+   "cond": "average operating current 80 mA",
+   "src": "ds",
+   "loc": "p. 7, specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.5,
+   "cond": "continuous transmission: peak 500 mA, as the ESP-12F data sheet prints it for a module with the same ESP8266EX",
+   "src": "ds2",
+   "loc": "ESP-12F data sheet p. 6, feature table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The document covers the 02D and 02U versions of the module, which carry the same chip. The own sheet: Tx 802.11b, CCK 11 Mbps, +17 dBm: typ 170 mA (p. 13, power consumption table). The own sheet prints transmission as an average over the duty cycle; the peak within a packet is that of the ESP-12F sheet, whose module carries the same chip. The ESP-07S and ESP-12S sheets print 500 mA too, the ESP-01S sheet 300 mA.",
+   "used": "radio off as the low end, the stated average as nominal, the transmit peak as the high end."
+  }
+ ]
+}

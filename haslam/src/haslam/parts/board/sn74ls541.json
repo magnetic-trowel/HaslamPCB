@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS541",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS541(?![0-9])",
+ "summary": "SN74LS541: octal buffer, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls541.pdf",
+   "revision": "SDLS180 - AUGUST 1979 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "ef03599fd15230b8417292309a700ec34ee22b93ff5cfba2068d7d3c6feccd46"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.03,
+   "max": 0.052,
+   "cond": "ICC, VCC = MAX, outputs open, outputs low",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 0.018,
+   "max": 0.032,
+   "cond": "ICC, VCC = MAX, outputs open, outputs high",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_max_A": {
+   "typ": 0.032,
+   "max": 0.055,
+   "cond": "ICC, VCC = MAX, outputs disabled",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 10.0,
+   "max": 18.0,
+   "cond": "tPHL, input to output, VCC = 5 V, CL = 45 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

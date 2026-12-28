@@ -1,0 +1,70 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC2G66",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVC2G66(?![0-9])",
+ "summary": "SN74LVC2G66: dual analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g66.pdf",
+   "revision": "SCES325N - JULY 2001 - REVISED AUGUST 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "27bccaae2be20f940700dd8404252b0b6b4ca622b3d9e3cdd112f9e5e1cb775a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VC = VCC or GND, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 9.5,
+   "cond": "Cpd, f = 10 MHz, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, operating characteristics"
+  },
+  "propagation_delay_ns": {
+   "max": 0.8,
+   "cond": "tpd, A or B to B or A, VCC = 3.3 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 102.0,
+   "max": 204.4,
+   "cond": "junction to ambient, by package: DCT 186.1, DCU 204.4, YZP 102",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

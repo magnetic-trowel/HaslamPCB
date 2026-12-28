@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACS758",
+ "manufacturer": "Allegro",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)ACS758",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/acs758-datasheet.pdf",
+   "revision": "ACS758-DS, Rev. 20",
+   "retrieved": "2026-12-25",
+   "sha256": "2abf402a982a6deb66a76c7403f2f277ba8d1ccb0c6efb072b793561ef5129f3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 7, COMMON OPERATING CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "quiescent current 10 mA typ, VCC = 5 V, output open",
+   "src": "ds",
+   "loc": "p. 7, COMMON OPERATING CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.0135,
+   "cond": "quiescent current 13.5 mA max, VCC = 5 V, output open",
+   "src": "ds",
+   "loc": "p. 7, COMMON OPERATING CHARACTERISTICS"
+  }
+ }
+}

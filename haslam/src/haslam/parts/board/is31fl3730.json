@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS31FL3730",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "IS31FL3730",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4345cac2b41c3d1e0a491eb0f5748809.pdf?productCode=C2678857",
+   "revision": "Rev. A, 12/19/2011",
+   "retrieved": "2026-12-25",
+   "sha256": "7641252cf6901d19f56a4abaa43d024ff250e02315d74d9151e1d2581bb94637"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "ICC, no audio input, all LEDs off: typ 7.0 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "With all LEDs off and no audio 7.0 mA typ; no maximum is printed. The LED current is not in this number; state it as a load of its own.",
+   "used": "all LEDs off; no high end is stated."
+  }
+ ]
+}

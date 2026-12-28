@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WS2811",
+ "manufacturer": "Worldsemi",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)WS2811",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6d22d3665addacf1ad7c32678eb754ae.pdf",
+   "revision": "V2.2 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "18c5e95266753d5c48ae544b2d3c55d85e3ca8b174c99b482d7d423e3709607c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.5,
+   "max": 5.7,
+   "cond": "VDD, absolute maximum range of the sheet; its tables are taken at 4.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 2, WS2811"
+  },
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "quiescent current, 5 V, outputs off",
+   "src": "ds",
+   "loc": "p. 3, WS2811"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Each of the three outputs sinks 16 mA typ (14 to 18) from the LED rail at full code; not in this number.",
+   "used": "the chip alone"
+  }
+ ]
+}

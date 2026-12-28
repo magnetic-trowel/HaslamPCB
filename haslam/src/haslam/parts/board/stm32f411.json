@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F411xC/xE",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F411",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24b97d955e824640b038794c19723392.pdf",
+   "revision": "DocID026289 Rev 6, December 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "b9ea11576a10fd6f53db2da5983a0984865b3bc50622fcccee0403216277213f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0207,
+   "cond": "Run mode from Flash, 100 MHz, all peripherals enabled: typ 20.7 mA",
+   "src": "ds",
+   "loc": "p. 71, Table 23"
+  },
+  "supply_min_A": {
+   "typ": 0.0116,
+   "cond": "Run mode from Flash, 100 MHz, all peripherals disabled: typ 11.6 mA",
+   "src": "ds",
+   "loc": "p. 71, Table 23"
+  },
+  "supply_max_A": {
+   "max": 0.0225,
+   "cond": "Run mode from Flash, 100 MHz, all peripherals enabled, 85 C: max 22.5 mA",
+   "src": "ds",
+   "loc": "p. 71, Table 23"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. I/O pin load current and the analogue blocks are not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Low end, nominal and maximum as named in the conditions, all at the highest clock."
+  }
+ ]
+}

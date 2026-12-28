@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP5862",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "LP5862",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp5862.pdf",
+   "revision": "SNVSC53A, December 2021, revised June 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "074c7dd3ed1c9a9b50d91eda20c72a617972af4bf2b5d9a81174ef9b52366feb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0043,
+   "max": 0.006,
+   "cond": "ICC, active mode, 5 mA per channel: typ 4.3 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "ICC, active mode, 5 mA per channel: max 6 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Active with all channels at 5 mA 4.3 mA typ, 6 mA max, the logic supply 5 uA more; standing by 5.5 uA. The LED current is a load of its own, not in it.",
+   "used": "the active state as nominal and maximum."
+  }
+ ]
+}

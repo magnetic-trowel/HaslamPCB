@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM61",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM61[BC]I[MZ]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm61.pdf",
+   "revision": "SNIS121J, June 1999, revised November 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "dbb028ff8dfedc9275f49e849aa4bff0190d622eb8e4aae753cbe87e79c982d7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 8.2e-05,
+   "max": 0.000125,
+   "cond": "quiescent current, 25 C: typ 82 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000155,
+   "cond": "quiescent current, over the temperature range: max 155 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 82 uA typ, 125 uA max at 25 C, 155 uA max over temperature. The output load comes on top.",
+   "used": "the typical at 25 C, the maximum over temperature as the high end."
+  }
+ ]
+}

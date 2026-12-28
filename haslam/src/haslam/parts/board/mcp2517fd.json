@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP2517FD",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "MCP2517FD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2e8f88fec73dbcfdde331558aaff5ed9.pdf?productCode=C191563",
+   "revision": "DS20005688A",
+   "retrieved": "2026-12-25",
+   "sha256": "c8f354c4a92d5419c3cb723000437723e8208bd947b43e6de0e8d57fe5ab02fa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "max": 0.02,
+   "cond": "IDD, 40 MHz SYSCLK, 20 MHz SPI activity: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 76, DC specifications"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "IDD, 40 MHz SYSCLK, 20 MHz SPI activity: max 20 mA",
+   "src": "ds",
+   "loc": "p. 76, DC specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Controller with an SPI port, without transceiver: 15 mA typ, 20 mA max at a 40 MHz system clock and 20 MHz SPI; asleep 10 uA.",
+   "used": "running at 40 MHz."
+  }
+ ]
+}

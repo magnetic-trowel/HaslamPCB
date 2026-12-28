@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90LV049",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90LV049(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90lv049.pdf",
+   "revision": "SNLS159D, November 2002, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "6e8000ad7e1f995b260da5ba60748527a64edc70b5a3be8566d883577471bec3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.021,
+   "max": 0.035,
+   "cond": "IDD, EN = 3.3 V: typ 21 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "IDD, EN = 3.3 V: max 35 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two drivers into 100 ohm and two receivers, inputs static, 21 mA typ, 35 mA max; outputs disabled 15 mA typ. Receiver output load and switching come on top.",
+   "used": "that state as nominal and maximum."
+  }
+ ]
+}

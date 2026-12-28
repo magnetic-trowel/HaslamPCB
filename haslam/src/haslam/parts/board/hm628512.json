@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HM628512",
+ "manufacturer": "Hitachi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "HM628512",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Memory/HM628512.pdf",
+   "revision": "Rev. 5.0",
+   "retrieved": "2026-12-25",
+   "sha256": "28f8bc9d5da51d8833840550a965506a1e09627e7f90b65fa846532895ec2b41"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.06,
+   "max": 0.09,
+   "cond": "ICC1, shortest cycle, 70 ns part: typ 60 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.015,
+   "max": 0.03,
+   "cond": "ICC2, cycle time 1 us: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.1,
+   "cond": "ICC1, shortest cycle, 55 ns part: max 100 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "5 V: cycling at the shortest cycle 60 mA typ, 90 mA max (70 ns part), 70 mA typ, 100 mA max (55 ns part); one access per microsecond 15 mA typ, 30 mA max; deselected 2 uA typ for the low-power versions.",
+   "used": "the 70 ns part at the shortest cycle as nominal, one access per microsecond as the low end, the 55 ns part as the high end."
+  }
+ ]
+}

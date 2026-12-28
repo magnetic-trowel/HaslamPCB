@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TM4C123GH6PM",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?<!EK-)TM4C123G",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tm4c123gh6pm.pdf",
+   "revision": "June 12, 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "108350fb9d6cabfcb581d65e7cc7ab54fc197aa9a23cad17e13772c7dbd2930b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0451,
+   "cond": "run mode from Flash, 80 MHz, all peripherals on, VDD = 3.3 V, 25 C: typ 45.1 mA",
+   "src": "ds",
+   "loc": "p. 1399, Table 24-41, IDD_RUN"
+  },
+  "supply_min_A": {
+   "typ": 0.0247,
+   "cond": "run mode from Flash, 80 MHz, all peripherals off, VDD = 3.3 V, 25 C: typ 24.7 mA",
+   "src": "ds",
+   "loc": "p. 1399, Table 24-41, IDD_RUN"
+  },
+  "supply_max_A": {
+   "max": 0.0549,
+   "cond": "run mode from Flash, 80 MHz, all peripherals on, VDD = 3.3 V, 85 C: max 54.9 mA",
+   "src": "ds",
+   "loc": "p. 1399, Table 24-41, IDD_RUN"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals off as the low end, on as the nominal value, the 85 C maximum with them on as the high end, all at 80 MHz."
+  }
+ ],
+ "notes": [
+  "An on-chip regulator makes the 1.2 V core supply; its capacitors are on the VDDC pins."
+ ]
+}

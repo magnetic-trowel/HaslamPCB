@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICM-42607-P",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ICM-?42607(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/34616b9eee2273d094e953ad8e62f71b.pdf?productCode=C5129967",
+   "revision": "Revision 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "43208feb09c0bc8a70f146161cac033e01813ad60bc27314bd514fc18815904a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00055,
+   "cond": "6-axis, low-noise mode: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0002,
+   "cond": "3-axis accelerometer, low-noise mode: typ 0.20 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00055,
+   "cond": "6-axis, low-noise mode: typ 0.55 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Low-noise mode: both on 0.55 mA, accelerometer alone 0.2 mA; asleep 3.5 uA; all typical.",
+   "used": "both on in low-noise mode as nominal and maximum, the accelerometer alone as the low end."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FDC1004",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)FDC1004",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/fdc1004.pdf",
+   "revision": "SNOSCY5C, August 2014, revised October 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "79f6eb7e66c8064b465acf43a153b8ad9091dbd3fff46ab8787176a30529ae1e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, 5.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00075,
+   "cond": "conversion, VDD = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00095,
+   "cond": "conversion, VDD = 3.3 V, maximum",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics"
+  }
+ }
+}

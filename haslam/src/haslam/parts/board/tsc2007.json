@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSC2007",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)TSC2007",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tsc2007.pdf",
+   "revision": "SBAS405A, March 2007, revised March 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "72add7e558c6c78b590174350d8f0c744191b06179d1dab6674852d26005be2d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.0002262,
+   "cond": "VDD = 2.7 V, 12-bit, 400 kHz bus, 34.79 k samples/s, sensor off",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.000335,
+   "cond": "VDD = 2.7 V, 12-bit, 400 kHz bus, 34.79 k samples/s, sensor off, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current through the touch panel while a point is measured is not in these numbers.",
+   "used": "the chip alone"
+  }
+ ]
+}

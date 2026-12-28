@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90UB913A-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90UB913A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub913a-q1.pdf",
+   "revision": "SNLS443G, May 2013, revised November 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "0eaaf268e70cc7fd7af3ed8d8f5214693d34ff2e86c7e40a6bd1a784f3bd71ae"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.066,
+   "cond": "computed: 61 mA + 5 mA, VDD_n and VDDIO, 75 MHz, 12 bit, worst pattern",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.088,
+   "cond": "computed: 80 mA + 8 mA, VDD_n and VDDIO, 75 MHz, 12 bit, worst pattern, maxima",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, 1.8 V and the I/O supply; the values are their sum at the worst pattern, 75 MHz, 12 bit: 61 + 5 mA typ, 80 + 8 mA max with 3.6 V I/O; at 100 MHz, 10 bit, the 1.8 V supply takes 65 mA typ.",
+   "used": "75 MHz, 12 bit."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny804/806/807/1604/1606/1607",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny(80|160)[467]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6dd1eecc99fed68ed0eef9657b8b50d7.pdf",
+   "revision": "DS40002312A",
+   "retrieved": "2026-12-25",
+   "sha256": "f5c03e904027d54cd5aef7e2338565979f1deafd917c353d5560b5c32ac5ae9b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0078,
+   "cond": "active, 20 MHz, VDD = 5 V, peripherals disabled: typ 7.8 mA",
+   "src": "ds",
+   "loc": "p. 437, Table 31-4"
+  },
+  "supply_min_A": {
+   "typ": 0.0021,
+   "cond": "idle, 20 MHz, VDD = 5 V, peripherals disabled: typ 2.1 mA",
+   "src": "ds",
+   "loc": "p. 437, Table 31-4"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "operating supply voltage: min 1.8 V, max 5.5 V",
+   "src": "ds",
+   "loc": "p. 435, Table 31-2"
+  },
+  "rise_time_ns": {
+   "typ": 2.5,
+   "cond": "output rise time, VDD = 3.0 V, 20 pF: typ 2.5 ns",
+   "src": "ds",
+   "loc": "p. 442, I/O pin characteristics, tRISE"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical active currents only, with the peripherals disabled, no maximum. At 10 MHz: 4.3 mA at 5 V, 2.4 mA at 3 V. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at 20 MHz and 5 V as the nominal value, idle mode as the low end; no value of the sheet stands for the busiest state, so none is given. At 3 V and a lower clock the part draws less."
+  }
+ ]
+}

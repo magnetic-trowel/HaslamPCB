@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM809",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LM809",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm809.pdf",
+   "revision": "SNVS052E, September 1999, revised April 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "e95efdb789aa7ac6ec11e1e1dc82947dd880797f16d4a519639cca3b6e1b101d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "VCC, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 1.5e-05,
+   "cond": "VCC < 3.6 V, versions of 3.08 V and below, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_max_A": {
+   "max": 5e-05,
+   "cond": "VCC < 3.6 V, versions of 3.08 V and below, -40 to 85 C, maximum",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  }
+ }
+}

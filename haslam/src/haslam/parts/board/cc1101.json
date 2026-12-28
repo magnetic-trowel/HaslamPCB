@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1101",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC1101(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/908c0e816bb7416e91986500fa54e78e.pdf?productCode=C29953",
+   "revision": "SWRS061I",
+   "retrieved": "2026-12-25",
+   "sha256": "41dd22c5dcc55f94fd85442f003bf10d2636e0d95f9bb7c3f4cb34ca60a6b1cd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.6,
+   "cond": "operating supply voltage",
+   "src": "ds",
+   "loc": "p. 8, 4.2 operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0156,
+   "cond": "receive mode, 868/915 MHz, 38.4 kBaud, input at sensitivity limit: typ 15.6 mA",
+   "src": "ds",
+   "loc": "p. 10, Table 4"
+  },
+  "supply_min_A": {
+   "typ": 0.0017,
+   "cond": "idle state, voltage regulator and crystal oscillator running: typ 1.7 mA",
+   "src": "ds",
+   "loc": "p. 9, Table 4"
+  },
+  "supply_max_A": {
+   "typ": 0.0342,
+   "cond": "transmit mode, 868 MHz, +12 dBm output power: typ 34.2 mA",
+   "src": "ds",
+   "loc": "p. 10, Table 4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Values at 868/915 MHz and 3.0 V by state: idle 1.7 mA, synthesizer 8.4 mA, receiving 14.6 to 16.9 mA by rate and settings, sending 16.8 mA at 0 dBm and 34.2 mA at +12 dBm.",
+   "used": "receiving at 38.4 kBaud as nominal, idle as the low end, sending as the high end."
+  }
+ ]
+}

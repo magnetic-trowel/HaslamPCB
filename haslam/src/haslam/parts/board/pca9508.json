@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9508",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9508(?![0-9])",
+ "summary": "PCA9508: hot-swappable level translating I2C repeater.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9508.pdf",
+   "revision": "Rev. 01 - 28 April 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "edf621b9e63987dfc3737cbb36730fdf9820c59c18c8e754e8eebdc43c850554"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC(B), supply of port B",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  },
+  "supply_b_V": {
+   "min": 0.9,
+   "max": 5.5,
+   "cond": "VCC(A), supply of port A",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0015,
+   "cond": "ICCH, both channels HIGH; ICCL, both LOW, is the same",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICCH, both channels HIGH; ICCL, both LOW, is the same",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  }
+ }
+}

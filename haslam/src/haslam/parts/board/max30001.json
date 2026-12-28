@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX30001",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MAX30001",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/70b21f68c69f3ebfc06acdab5422bd70.pdf?productCode=C2650384",
+   "revision": "19-100133, Rev 2, 8/19",
+   "retrieved": "2026-12-25",
+   "sha256": "797fc6de478fcaa282f1f7ebce5b95f38335fdda2090c8552a23a2eb6ee92126"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000247,
+   "cond": "IAVDD + IDVDD, ECG with pace and BioZ, LN_BIOZ = 1, 1.8 V: typ 247 uA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 9.5e-05,
+   "cond": "IAVDD + IDVDD, ECG channel, 1.8 V: typ 95 uA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000285,
+   "cond": "IAVDD + IDVDD, ECG with pace and BioZ, LN_BIOZ = 1, 2.0 V: max 285 uA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 1.8 V, analog and digital supply together: ECG channel alone 95 uA typ, with pace detection 124 uA, bioimpedance channel alone 163 to 178 uA, everything on 247 uA typ; at 2.0 V everything on 256 uA typ, 285 uA max.",
+   "used": "everything on as nominal and maximum, the ECG channel alone as the low end."
+  }
+ ]
+}

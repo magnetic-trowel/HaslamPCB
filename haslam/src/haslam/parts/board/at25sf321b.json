@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT25SF321B",
+ "manufacturer": "Renesas (Adesto)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT25SF321B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/at25sf321b-datasheet",
+   "revision": "Rev. I",
+   "retrieved": "2026-12-25",
+   "sha256": "f2f1f101484fae0ba8add57f8bcfb38b9dad2fee65fd540e244898c12f63149f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0082,
+   "max": 0.012,
+   "cond": "ICC3, quad read at 85 and 108 MHz: typ 8.2 mA",
+   "src": "ds",
+   "loc": "p. 53, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.017,
+   "cond": "ICC4, program: max 17 mA",
+   "src": "ds",
+   "loc": "p. 53, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 8.2 mA typ, 12 mA max to 108 MHz; program 9 mA typ, 17 mA max, erase 7 mA typ, 11.5 mA max.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

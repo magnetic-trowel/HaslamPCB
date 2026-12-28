@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AVR64DD",
+ "manufacturer": "Microchip",
+ "class": "mcu",
+ "status": "board record",
+ "match": "AVR-?64DD(14|20|28|32)(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7c271931982c902221edd2f0e2f1350c.pdf",
+   "revision": "DS40002315B",
+   "retrieved": "2026-12-24",
+   "sha256": "f26179f298078f05e4e542095c1e2ec9aabd8d02677dc46848a2555dcd023b92"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0047,
+   "cond": "active, OSCHF = 24 MHz, VDD = 3.0 V: typ 4.7 mA",
+   "src": "ds",
+   "loc": "p. 569, Table 38-5"
+  },
+  "supply_min_A": {
+   "typ": 0.0023,
+   "cond": "idle, OSCHF = 24 MHz: typ 2.3 mA",
+   "src": "ds",
+   "loc": "p. 569, Table 38-5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The currents are for the core with the peripherals off and the pins unloaded; they grow with clock and supply voltage. ",
+   "used": "active at the highest tabulated clock as nominal, the slowest or idle state named as the low end; the evaluator bounds the high end at 3 times nominal."
+  }
+ ]
+}

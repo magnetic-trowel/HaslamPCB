@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP102",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP102(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf",
+   "revision": "SBOS397I, August 2007, revised June 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "c9da6620ef95f75ce94372f670a84d168e05922dd32cebfaa6517083f15ebfaf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.8e-06,
+   "cond": "average IQ, serial bus inactive, 4 conversions per second (default): typ 4.8 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 5.5e-05,
+   "cond": "active quiescent current during conversion: typ 55 uA",
+   "src": "ds",
+   "loc": "p. 15, continuous conversion mode"
+  },
+  "supply_V": {
+   "min": 1.4,
+   "max": 3.6,
+   "cond": "operating supply range",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Averages at the default rate of 4 conversions per second, bus idle; 10 uA with 400 kHz bus traffic, 55 uA during a conversion.",
+   "used": "the default average as nominal, a running conversion as the high end."
+  }
+ ]
+}

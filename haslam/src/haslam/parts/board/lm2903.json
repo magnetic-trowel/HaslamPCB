@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2903",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM2903(?!B|[0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2903.pdf",
+   "revision": "SLCS005AH, revised April 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "2f28cd8c18e853f4cb4131ed7d635eb4d5b7705862735df353f4d76fd5c353ab"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "ICC supply current of both comparators, VCC = 5 V, no load, 25 C: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 10, 5.10 Electrical Characteristics for LM2903"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "ICC supply current of both comparators, VCC = 5 V, no load, 25 C: max 1 mA",
+   "src": "ds",
+   "loc": "p. 10, 5.10 Electrical Characteristics for LM2903"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

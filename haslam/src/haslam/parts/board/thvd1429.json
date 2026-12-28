@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THVD1429",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "THVD14[12]9(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/thvd1429.pdf",
+   "revision": "SLLSF32C, November 2018, revised March 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "8bc8269fc9c02369863e19b932dbbd3c166e90e99fdc057092924f84062da915"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0024,
+   "max": 0.003,
+   "cond": "ICC, driver and receiver enabled, no load: typ 2.4 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0672,
+   "cond": "computed: 2.4 mA typ without a bus load (p. 7) plus the bus current of the driver, output voltage typ 3.5 V into 54 ohm = 64.8 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0007,
+   "max": 0.00096,
+   "cond": "ICC, receiver only, no load: typ 700 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Without a bus load, at 5 V, driver and receiver on 2.4 mA typ, 3 mA max, receiving 700 uA typ, 960 uA max. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage typ 3.5 V (p. 7), 64.8 mA.",
+   "used": "driver and receiver on without load as nominal, receiving as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

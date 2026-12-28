@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCAL6416A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCAL6416A(?![0-9])",
+ "summary": "PCAL6416A: 16-bit I2C port expander with separate bus supply.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCAL6416A.pdf",
+   "revision": "Rev. 7.1 - 30 August 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "abe25cb2f38fb3a3c77c6aa80fdaf50928007bda3794671753ee84f55fb5eff1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "VDD(P), port supply; the bus supply VDD(I2C-bus) has the same range",
+   "src": "ds",
+   "loc": "p. 27"
+  },
+  "supply_A": {
+   "typ": 1e-05,
+   "cond": "IDD(I2C-bus) + IDD(P), operating, fSCL = 400 kHz, VDD(P) = 3.6 to 5.5 V, inputs at the rails, no load",
+   "src": "ds",
+   "loc": "p. 29, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000125,
+   "cond": "IDD, fSCL = 400 kHz, a register read without pause, VDD = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 29, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1e-06,
+   "max": 3.2e-06,
+   "cond": "the same with fSCL = 0, VDD(P) = 2.3 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 29, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "max": 7.0,
+   "cond": "Ci of SCL and the inputs, VDD(P) = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 30, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "10 uA typ (25 uA max) at 3.6 to 5.5 V and a 400 kHz clock, 6.5 (15) uA at 2.3 to 3.6 V, 4 (9) uA at 1.65 to 2.3 V; 60 (125), 40 (75) and 20 (45) uA while a register is read without pause. With the pull-ups switched on and all port pins held low: 1.1 mA typ (1.5 mA max).",
+   "used": "the clocked bus as the nominal value, reading without pause as the high end; pull-up and output load currents are not included"
+  }
+ ]
+}

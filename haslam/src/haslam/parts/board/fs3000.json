@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FS3000",
+ "manufacturer": "Renesas",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "FS3000(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/fs3000-datasheet",
+   "revision": "Rev.1.01",
+   "retrieved": "2026-12-25",
+   "sha256": "43f32a4c30232bb030328a928cd8bb3eb90dee29b7ef4ea92ff0226e2b1a3dd3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "IVIN, current consumption: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.01,
+   "cond": "IVIN, current consumption: typ 10 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "10 mA typ in operation, no maximum printed.",
+   "used": "in operation, the only state printed."
+  }
+ ]
+}

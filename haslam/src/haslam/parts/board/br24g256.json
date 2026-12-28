@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BR24G256",
+ "manufacturer": "ROHM",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "BR24G256(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7844cc3e08192290c823fafb3bb68a56.pdf?productCode=C2061632",
+   "revision": "Rev.008",
+   "retrieved": "2026-12-25",
+   "sha256": "d751ba2e686cbd0dfce880192a8747aca163159d3494c195d4f73e9ba533acb7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0005,
+   "cond": "ICC2, read, 400 kHz: max 0.5 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "ICC1, write, 400 kHz: max 2.5 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: reading 0.5 mA, writing 2.5 mA; standby 2 uA.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83825I",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83825(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6cd2e6898e51753d6e5b0a94e190e607.pdf?productCode=C783599",
+   "revision": "ZHCSJ67A, December 2018, revised August 2019 (Chinese edition)",
+   "retrieved": "2026-12-24",
+   "sha256": "a20b97e63bad5d2fda55744713e31600b42c0b668deba58a743ad5a043688a51"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.046,
+   "cond": "computed: 100BASE-TX, AVDD3V3 41 mA + VDDIO (3.3 V, RMII slave) 5 mA, typical",
+   "src": "ds",
+   "loc": "p. 6, power consumption",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.064,
+   "cond": "computed: 100BASE-TX, AVDD3V3 50 mA + VDDIO (3.3 V, RMII master) 14 mA, maxima",
+   "src": "ds",
+   "loc": "p. 6, power consumption",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails, AVDD3V3 and VDDIO, here both at 3.3 V: the sum of both. 100BASE-TX with full traffic, RMII slave; as RMII master VDDIO takes 10 mA typ, 14 mA max.",
+   "used": "100BASE-TX as RMII slave as nominal, the maxima as RMII master as the high end."
+  }
+ ]
+}

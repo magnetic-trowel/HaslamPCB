@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FUSB302B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FUSB302(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/60f6685260ac492b984bf832eae35858.pdf?productCode=C132291",
+   "revision": "Rev. 1.4 (Fairchild)",
+   "retrieved": "2026-12-24",
+   "sha256": "34f95dbbe09be695b2b9dac4f3a74372f4a4c209f1d2d2dd8c209abc46a3380e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 14, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 4e-05,
+   "cond": "Ipd_stby, BMC PD standby, device attached, not sending or receiving: typ 40 uA",
+   "src": "ds",
+   "loc": "p. 17, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 2.5e-05,
+   "cond": "Itog, unattached toggle current: typ 25 uA",
+   "src": "ds",
+   "loc": "p. 17, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Waiting for a partner (toggling) it draws 25 uA typ, 40 uA max; attached and waiting for a message 40 uA typ. No current is printed for sending or receiving a message; the current of a cable supplied through VCONN (up to 560 mA) passes through the chip and is not its own. The sheet is of the FUSB302B; the older FUSB302 differs in details.",
+   "used": "attached standby as nominal, the toggling typical as the low end."
+  }
+ ]
+}

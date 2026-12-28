@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS31FL3733",
+ "manufacturer": "Lumissil",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)IS31FL3733(?!B)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.lumissil.com/assets/pdf/core/IS31FL3733_DS.pdf",
+   "revision": "Rev. G, 10/29/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "5d3570f784f8296a100d3bc174fedd5d86dc45463b2a62211738a7a2e59461b3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.002,
+   "cond": "quiescent supply current, all LEDs off, VCC = 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS"
+  },
+  "theta_ja_K_W": {
+   "typ": 37.5,
+   "cond": "QFN on a 4-layer standard test board; eTQFP 39.0",
+   "src": "ds",
+   "loc": "p. 6, ABSOLUTE MAXIMUM RATINGS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The LED current flows through VCC too and is not in this number.",
+   "used": "all LEDs off; state the LED current as a load of its own"
+  }
+ ]
+}

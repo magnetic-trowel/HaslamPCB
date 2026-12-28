@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DSO16IS",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DSO16IS",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ab388b3798a2df47dbe73d933153105c.pdf?productCode=C5267402",
+   "revision": "DS13892 Rev 2, June 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "30f343bb97cd697de5d1c18a3198a239f05e942a65668406f131660559c8673d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000595,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 595 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3.7e-05,
+   "cond": "LA_IddLP, accelerometer only, low-power mode, 52 Hz: typ 37 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.000595,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 595 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Both on in high performance 595 uA, low-power mode at 208 Hz 465 uA; accelerometer alone 180 uA in high-performance and 37 uA in low-power mode at 52 Hz; all typical.",
+   "used": "both on as nominal and maximum, the accelerometer alone in low-power mode as the low end."
+  }
+ ]
+}

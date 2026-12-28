@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9532",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "PCA9532(?![0-9])",
+ "summary": "PCA9532: 16-output I2C LED dimmer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9532.pdf",
+   "revision": "Rev. 4.1 - 22 August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "ae309e384bc204174ac8c17288c7e5c67a2fa087d214312d5dcd0938d22ddda9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 16, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00035,
+   "cond": "IDD, operating mode, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 16, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00055,
+   "cond": "IDD, operating mode, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 16, static characteristics"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP464",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP464(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp464.pdf",
+   "revision": "SBOS835C, May 2017, revised October 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "e3620d66953f7bfe0e80bfe510a721d6e2bdad69cc347e1440aca303de9bb67d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.3e-05,
+   "cond": "average, 1 sample per second, all channels: typ 43 uA",
+   "src": "ds",
+   "loc": "p. 1, features"
+  },
+  "supply_min_A": {
+   "typ": 1.5e-05,
+   "max": 2.1e-05,
+   "cond": "IQ, standby between conversions: typ 15 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0004,
+   "max": 0.0006,
+   "cond": "IQ, active conversion, remote sensors: typ 400 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Local conversion 240 uA typ, remote conversion 400 uA typ, 600 uA max, waiting 15 uA; the average follows the conversion rate, 43 uA at one sample of all channels a second (p. 1).",
+   "used": "the average at one sample a second as nominal, waiting as the low end, a remote conversion as the high end."
+  }
+ ]
+}

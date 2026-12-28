@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS1306",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS1306",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/57c4c660cf314f6fb34716f54a913f56.pdf?productCode=C43171",
+   "revision": "Rev 12",
+   "retrieved": "2026-12-25",
+   "sha256": "c4fe45dc25403390f83dab4c7230d88c7f75f62b52e67f42dc9b9b8e30ba82f0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 8.1e-05,
+   "cond": "ICC1T, timekeeping, VCC1 = 5 V: max 81 uA",
+   "src": "ds",
+   "loc": "p. 16, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00128,
+   "cond": "ICC1A, active, VCC1 = 5 V: max 1.28 mA",
+   "src": "ds",
+   "loc": "p. 16, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed for the main supply VCC1: keeping time 81 uA at 5 V and 25.3 uA at 2 V, interface active 1.28 mA at 5 V.",
+   "used": "time keeping at 5 V as nominal, the interface active as the high end."
+  }
+ ]
+}

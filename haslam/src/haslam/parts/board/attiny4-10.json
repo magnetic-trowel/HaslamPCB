@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny4/ATtiny5/ATtiny9/ATtiny10",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny(10|[459])(-|[TM ])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a1a9a953ab6d42f38866d55b3db5a033.pdf",
+   "revision": "Atmel-8127H",
+   "retrieved": "2026-12-25",
+   "sha256": "5a57fb72501944cc9c7ac638c1d47c9f7cd143b4820eec26c729f42bbc5a3c43"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0027,
+   "cond": "active, 8 MHz, VCC = 5 V: typ 2.7 mA",
+   "src": "ds",
+   "loc": "p. 160, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "cond": "idle, 8 MHz, VCC = 5 V: typ 0.6 mA",
+   "src": "ds",
+   "loc": "p. 160, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "active, 8 MHz, VCC = 5 V, maximum: max 4 mA",
+   "src": "ds",
+   "loc": "p. 160, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 4 MHz and 3 V: 0.8 mA typical. The part runs up to 12 MHz, where it draws more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the largest printed clock and 5 V: typical as the nominal value, maximum as the high end; idle mode typical as the low end."
+  }
+ ]
+}

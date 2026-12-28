@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83640",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83640(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83640.pdf",
+   "revision": "SNOSAY8F",
+   "retrieved": "2026-12-25",
+   "sha256": "b440c211a6419242dae35df9ccae43ab9286cc1894604b4441372d30a2c5f40b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.088,
+   "cond": "Idd100, 100BASE-TX full duplex, I/O at 3.3 V: typ 88 mA",
+   "src": "ds",
+   "loc": "p. 13, DC specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.105,
+   "cond": "Idd10, 10BASE-T full duplex, I/O at 3.3 V: typ 105 mA",
+   "src": "ds",
+   "loc": "p. 13, DC specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "100BASE-TX full duplex 88 mA, 10BASE-T 105 mA with 3.3 V I/O, power down 10 mA; one value each, in the typical column, outputs not loaded. The sheet does not say whether the current into the centre taps of the transformer is included.",
+   "used": "100BASE-TX as nominal, 10BASE-T as the high end."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83TC811RWRNDRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "(?i)DP83TC811",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83tc811r-q1.pdf",
+   "revision": "SNLS551B, November 2017, revised November 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "c4eb0592dfc87e0817ccc98126b9f23898d755c2b86bfd1cfb6cf0308313f960"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.97,
+   "typ": 3.3,
+   "max": 3.63,
+   "cond": "VDDA",
+   "src": "ds",
+   "loc": "p. 9, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.096,
+   "cond": "active, core 65 mA + I/O at 3.3 V, MII 31 mA: typ",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.033,
+   "cond": "standby, core 20 mA + I/O at 3.3 V, RGMII 13 mA: typ",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.147,
+   "cond": "active, core 110 mA + I/O at 3.3 V, MII 37 mA: max",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics",
+   "method": "computed"
+  }
+ }
+}

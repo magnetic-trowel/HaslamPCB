@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM94021",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM94021(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm94021.pdf",
+   "revision": "SNIS138E, February 2005, revised June 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "5ab56faf8fab03148b985b55f21f1d6da7a7cb0bb4d139a1a1845f93d4c2d1ae"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 9e-06,
+   "max": 1.3e-05,
+   "cond": "quiescent current, -50 to 150 C: typ 9 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.3e-05,
+   "cond": "quiescent current, -50 to 150 C: max 13 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 9 uA typ, 13 uA max over -50 to 150 C. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

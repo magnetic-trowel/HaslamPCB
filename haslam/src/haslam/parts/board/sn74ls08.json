@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS08",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS08(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls08.pdf",
+   "revision": "SDLS033, December 1983, revised March 1988",
+   "retrieved": "2026-12-24",
+   "sha256": "4d6ba76b6b3efe47aa993dff972ad922fc2740b4271cf554e02c86b2c1d7672c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions, SN74LS column"
+  },
+  "supply_A": {
+   "typ": 0.0044,
+   "cond": "ICCL, VCC = MAX, VI = 0 V (all four outputs low): typ 4.4 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics, SN74LS column"
+  },
+  "supply_min_A": {
+   "typ": 0.0024,
+   "cond": "ICCH, VCC = MAX, VI = 4.5 V (all four outputs high): typ 2.4 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics, SN74LS column"
+  },
+  "supply_max_A": {
+   "max": 0.0088,
+   "cond": "ICCL, VCC = MAX, VI = 0 V (all four outputs low): max 8.8 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics, SN74LS column"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the static supply current of the whole package only, no switching-current figure. ",
+   "used": "all outputs high (typical) as the low end, all outputs low as the nominal value and its maximum as the high end"
+  }
+ ]
+}

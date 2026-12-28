@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS3231M",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS3231M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a13630e1494a9129cb1340130e3d9e82.pdf?productCode=C107410",
+   "revision": "19-5312 Rev 7, 3/15",
+   "retrieved": "2026-12-25",
+   "sha256": "dcc1cd00b353b9f3cb6dc054a0ddf3eadea31c064f322b49b0ac4af08ef65fea"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.0003,
+   "cond": "ICCA active supply current, VCC = VCCMAX: max 300 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00065,
+   "cond": "ICCSCONV temperature conversion current, VCC = VCCMAX: max 650 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: active 200 uA at 3.63 V and 300 uA at the highest VCC, standby 130 and 200 uA, 575 and 650 uA during a temperature conversion.",
+   "used": "the active maximum as the nominal state, the temperature conversion as the busiest one."
+  }
+ ]
+}

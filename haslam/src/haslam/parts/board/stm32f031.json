@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F031x4/x6",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F031",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c37fe351dc9e690ee2869bde6fbe4589.pdf",
+   "revision": "DocID025743 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "36b17e3dce7952734960b6c7193718750c2bfdff65f6561a850a45c77d224431"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0184,
+   "cond": "Run mode from Flash, external clock with PLL, 48 MHz, VDD = 3.6 V, all peripherals enabled: typ 18.4 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 23"
+  },
+  "supply_min_A": {
+   "typ": 0.0114,
+   "cond": "Run mode from Flash, external clock with PLL, 48 MHz, VDD = 3.6 V, all peripherals disabled: typ 11.4 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 23"
+  },
+  "supply_max_A": {
+   "max": 0.0201,
+   "cond": "Run mode from Flash, external clock with PLL, 48 MHz, VDD = 3.6 V, all peripherals enabled, 85 C: max 20.1 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 23"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "max": 3.6,
+   "cond": "VDD operating voltage: min 2.0 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 41, general operating conditions"
+  },
+  "clock_max_kHz": {
+   "max": 48000.0,
+   "cond": "core and bus clock fHCLK: max 48 MHz",
+   "src": "ds",
+   "loc": "p. 41, general operating conditions"
+  },
+  "rise_time_ns": {
+   "max": 5.0,
+   "cond": "output rise and fall time, fastest speed setting (11), 30 pF, VDDIOx of 2.7 V or more: max 5 ns",
+   "src": "ds",
+   "loc": "p. 68, I/O AC characteristics, tr(IO)out"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ]
+}

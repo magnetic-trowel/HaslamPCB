@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP23017",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "MCP23[0S]17(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/04c9ac8e40f2f0d387d228bbb2902323.pdf",
+   "revision": "MCP23017/MCP23S17 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "63cb5f2bec44434cdeeada1790d0316c9dc06b33febb489ad87bb0e2d540496a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 4, electrical specifications, D001"
+  },
+  "supply_A": {
+   "max": 0.001,
+   "cond": "IDD supply current, SCL/SCK = 1 MHz: max 1 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical specifications, D004"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed (1 mA at a 1 MHz clock; standby 1 to 3 uA). The current of what the port pins drive is not in it.",
+   "used": "the 1 MHz maximum."
+  }
+ ]
+}

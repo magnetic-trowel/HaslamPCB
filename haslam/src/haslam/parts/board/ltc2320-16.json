@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC2320-16",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)LTC2320([CIH]UKG)?-16",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fb39903e2aee5a2338bd4937a20538d4.pdf",
+   "revision": "232016fb",
+   "retrieved": "2026-12-25",
+   "sha256": "841ad9554713dfcf697d35cba721298f4d65a6b572741aebadc1ef1aee3871ed"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VDD, 5 V operation; 3.13 to 3.47 V for 3.3 V operation",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_A": {
+   "typ": 0.031,
+   "cond": "VDD, converting at 1.5 MSPS; OVDD takes 4.4 mA more in CMOS mode",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_max_A": {
+   "max": 0.039,
+   "cond": "VDD, converting at 1.5 MSPS, maximum; OVDD takes 8 mA more in CMOS mode",
+   "src": "ds",
+   "loc": "p. 5, "
+  }
+ }
+}

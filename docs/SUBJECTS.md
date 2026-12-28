@@ -573,7 +573,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - board model: [research/placement/haslam-board-model#idea-and-how-it-works](research/placement/haslam-board-model.md#idea-and-how-it-works) (worked, 2026-10); [research/placement/README](research/placement/README.md)
 - board outline shrink: [workflow/intent-file-fields](topics/workflow/intent-file-fields.md)
 - board physics model BPM: [physics/physics-critics](topics/physics/physics-critics.md); [ideas/physics-first/critics](ideas/physics-first/critics.md)
-- board record: [data/parts-library#board-records](topics/data/parts-library.md#board-records); [workflow/adding-parts#which-record](topics/workflow/adding-parts.md#which-record)
+- board record: [data/parts-library#board-records](topics/data/parts-library.md#board-records); [workflow/adding-parts#generators](topics/workflow/adding-parts.md#generators)
 - board restore: [research/routing/freerouting-ripupmemory](research/routing/freerouting-ripupmemory.md) (did not work, 2026-11)
 - Board Setup Constraints: [rules/rule-pack-format](topics/rules/rule-pack-format.md)
 - board size: [workflow/board-size-layers-stackup](topics/workflow/board-size-layers-stackup.md)

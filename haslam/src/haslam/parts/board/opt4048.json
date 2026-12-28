@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPT4048",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "OPT4048(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opt4048.pdf",
+   "revision": "SBOSA84, December 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "bc4a9ef6b2205e38439dd59514eff819bb75e33126736c2cb93649d09b0d7ea4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.6,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 2.9e-05,
+   "cond": "IQACTIVE, full-scale lux: typ 29 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.4e-05,
+   "cond": "IQACTIVE, dark: typ 24 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 2.9e-05,
+   "cond": "IQACTIVE, full-scale lux: typ 29 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Converting 24 uA in the dark, 29 uA at full-scale light.",
+   "used": "full-scale light as nominal and high end, darkness as the low end."
+  }
+ ]
+}

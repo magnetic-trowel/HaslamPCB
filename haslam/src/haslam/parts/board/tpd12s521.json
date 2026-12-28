@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD12S521DBTR",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "(?i)TPD12S521(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/594ce464c4a54a9db8a2796299c3fa17.pdf",
+   "revision": "SLVS639F, October 2007, revised February 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "1642856cc875adc2f43b734aedb9f40f7e4176e8cf80e76882281c45b2c63456"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "typ": 5,
+   "max": 5.5,
+   "cond": "5V_SUPPLY",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.000111,
+   "cond": "ICC5 at 5 V 110 uA + ICC3 at 3.3 V 1 uA: typ",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.000135,
+   "cond": "ICC5 at 5 V 130 uA + ICC3 at 3.3 V 5 uA: max",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Up to 55 mA more flow through the switch of the part to the 5 V pin of the connector (p. 7).",
+   "used": "the part's own current"
+  }
+ ]
+}

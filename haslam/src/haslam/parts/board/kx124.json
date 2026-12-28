@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KX124",
+ "manufacturer": "Kionix (ROHM)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "KX124(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7304f714b410bb5022c28e476110596f.pdf?productCode=C5662527",
+   "revision": "Rev. 2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "ece4ed961bcb0edc689e13df98349ec8db58e5f46380fbbdff7f769f219d1d5b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000145,
+   "cond": "high resolution mode: typ 145 uA",
+   "src": "ds",
+   "loc": "p. 8, current profile"
+  },
+  "supply_min_A": {
+   "typ": 2.1e-05,
+   "cond": "low power mode, 100 Hz, 16x averaging: typ 21 uA",
+   "src": "ds",
+   "loc": "p. 8, current profile"
+  },
+  "supply_max_A": {
+   "typ": 0.000145,
+   "cond": "high resolution mode: typ 145 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 8, current profile"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High resolution 145 uA at any output data rate, low-power mode 1.8 uA at 0.781 Hz to 21 uA at 100 Hz; standby 0.9 uA; all typical.",
+   "used": "high resolution as nominal and maximum, low-power mode at 100 Hz as the low end."
+  }
+ ]
+}

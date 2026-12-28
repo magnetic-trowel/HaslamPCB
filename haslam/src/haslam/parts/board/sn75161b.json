@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN75161B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "SN7516[12]B?(?![0-9])",
+ "summary": "SN75161B: octal GPIB bus transceiver for the control lines.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75161b.pdf",
+   "revision": "SLLS005B - OCTOBER 1980 - REVISED MAY 1995",
+   "retrieved": "2026-12-25",
+   "sha256": "22ec5d5dc588ca89ef3616a76f1c0e9e844dcd4bceb3d244034f152174a08510"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "max": 0.11,
+   "cond": "ICC, no load, TE, DE and SC low",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 14.0,
+   "max": 20.0,
+   "cond": "tPLH, tPHL, terminal to bus, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ }
+}

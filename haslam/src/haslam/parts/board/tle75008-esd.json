@@ -1,0 +1,70 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE75008-ESD",
+ "manufacturer": "Infineon",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)TLE75008-?ESD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/19c00cc787c9e57320be004652f48132.pdf",
+   "revision": "Rev. 1.0, 2017-11-23",
+   "retrieved": "2026-12-25",
+   "sha256": "d2fc918f980a99b30163d3414f22debacaed4a0c44e7383184a80bfe1a629720"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VDD, logic supply; VS 7 to 18 V in normal operation",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "supply_A": {
+   "max": 0.0045,
+   "cond": "VS and VDD together, active, channels on, SPI idle, maximum only",
+   "src": "ds",
+   "loc": "p. 30, "
+  },
+  "switch_low_side_mohm": {
+   "typ": 1000,
+   "cond": "one channel, TJ = 25 C (1800 typ, 2200 max at 150 C)",
+   "src": "ds",
+   "loc": "p. 35, "
+  },
+  "iout_max_A": {
+   "typ": 0.33,
+   "cond": "nominal load current per channel, all channels active, ambient 85 C; 500 mA is the limit",
+   "src": "ds",
+   "loc": "p. 35, "
+  },
+  "sw_abs_max_V": {
+   "max": 42,
+   "cond": "voltage at a power transistor, absolute maximum",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "functional range",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "theta_jc_K_W": {
+   "typ": 3,
+   "max": 5,
+   "cond": "to the soldering point at the exposed pad",
+   "src": "ds",
+   "loc": "p. 12, "
+  },
+  "theta_ja_K_W": {
+   "typ": 28,
+   "cond": "2s2p board",
+   "src": "ds",
+   "loc": "p. 12, "
+  }
+ }
+}

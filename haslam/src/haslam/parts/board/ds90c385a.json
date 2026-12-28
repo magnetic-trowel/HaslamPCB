@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90C385A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90C385A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90c385a.pdf",
+   "revision": "SNLS167K, March 2004, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "ca93a4f04ddabb04cbfc1fca2a1f666c26dee2685040f2b3ba98af84acbece38"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.055,
+   "cond": "ICCTW, worst case pattern, 87.5 MHz: typ 55 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.065,
+   "cond": "ICCTW, worst case pattern, 87.5 MHz: max 65 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.031,
+   "cond": "ICCTW, worst case pattern, 25 MHz: typ 31 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Worst-case pattern into 100 ohm: 55 mA typ, 65 mA max at 87.5 MHz, 31 mA at 25 MHz.",
+   "used": "87.5 MHz; 25 MHz as the low end."
+  }
+ ]
+}

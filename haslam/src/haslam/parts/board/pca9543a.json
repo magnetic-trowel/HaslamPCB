@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9543A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCA9543A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pca9543a.pdf",
+   "revision": "SCPS169B, September 2007, revised March 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "669f202b834328fd36ea17fadf3b9a1b1b29d52122ffe8a14c1bee821e23edb3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 6e-06,
+   "max": 2e-05,
+   "cond": "ICC, 100 kHz, 3.6 V: typ 6 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-06,
+   "max": 1.3e-06,
+   "cond": "ICC, standby, inputs low, 3.6 V: typ 1 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 5e-05,
+   "cond": "ICC, 100 kHz, 5.5 V: max 50 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 V with the bus at 100 kHz 6 uA typ, 20 uA max, bus idle 1 uA typ, 1.3 uA max; at 5.5 V 17 uA typ, 50 uA max.",
+   "used": "the bus at 100 kHz and 3.6 V as nominal, idle as the low end, 5.5 V as the high end."
+  }
+ ]
+}

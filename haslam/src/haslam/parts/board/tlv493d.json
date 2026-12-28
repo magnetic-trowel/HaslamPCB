@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV493D",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TLV493D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-tlv493d-a1b6-datasheet-en.pdf",
+   "revision": "Rev. 1.1, 2019-04-09",
+   "retrieved": "2026-12-25",
+   "sha256": "1c7799f17f8ef8a76771a2892704963f59548d7dd17e1ce1ea09f527eea79bc5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 8e-05,
+   "cond": "IDD_op, low power mode: typ 80 uA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "IDD_op, ultra low power mode: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0037,
+   "cond": "IDD_op, peak during a conversion: typ 3.7 mA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The average follows the read mode: ultra low power 10 uA typ, low power 80 uA typ; 3.7 mA for about 270 us during a conversion, which is also what the master-controlled fast mode draws.",
+   "used": "low power mode as nominal, ultra low power as the low end, the conversion as the high end."
+  }
+ ]
+}

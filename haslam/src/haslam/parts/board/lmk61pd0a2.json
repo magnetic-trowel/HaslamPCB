@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK61PD0A2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK61PD0A2(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk61pd0a2.pdf",
+   "revision": "SNAS675A, October 2015, revised November 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "bbb35e365dab9d2bef305f4d92bd26b574477d7566d0aae968c83742d5089676"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.162,
+   "cond": "IDD, LVPECL: typ 162 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.152,
+   "max": 0.196,
+   "cond": "IDD, LVDS: typ 152 mA, max 196 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.208,
+   "cond": "IDD, LVPECL: max 208 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By the output type: LVPECL 162 mA, LVDS 152 mA, HCSL 155 mA typ; output off 136 mA.",
+   "used": "LVPECL as nominal and maximum, LVDS as the low end."
+  }
+ ]
+}

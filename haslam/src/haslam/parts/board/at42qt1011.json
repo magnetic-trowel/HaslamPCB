@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT42QT1011",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AT42QT1011",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/11a061c9f6434c87b06bf4e7923c5aa8.pdf?productCode=C112956",
+   "revision": "9542I, 05/2013",
+   "retrieved": "2026-12-25",
+   "sha256": "d700ae535b5f3cb5287f82c5fe41e2db29a57d54df7047ad2484c29594aedccd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003785,
+   "cond": "IDD, fast mode, 3.0 V: typ 378.5 uA",
+   "src": "ds",
+   "loc": "p. 16, DC specifications"
+  },
+  "supply_min_A": {
+   "typ": 3.4e-05,
+   "cond": "IDDI, low-power mode, 3.0 V: typ 34.0 uA",
+   "src": "ds",
+   "loc": "p. 16, DC specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.000729,
+   "cond": "IDD, fast mode, 5.0 V: typ 729.0 uA",
+   "src": "ds",
+   "loc": "p. 16, DC specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Touch sensor. Typical values at 3 V: fast mode 378.5 uA, low-power mode 34 uA; at 5 V fast mode 729 uA, low-power mode 73.5 uA. The load of the output is not in it.",
+   "used": "fast mode at 3 V as nominal, low-power mode as the low end, fast mode at 5 V as the high end."
+  }
+ ]
+}

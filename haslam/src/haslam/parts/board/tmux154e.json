@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUX154E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUX154E(?![0-9])",
+ "summary": "TMUX154E: dual SPDT switch for USB 2.0.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmux154e.pdf",
+   "revision": "SCDS379 - FEBRUARY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "a64c1d22d0f3665d5cf6fd4fab30d67a9107ee365629833ef3548ab547f5bdc3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 4.3,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, VCC = 4.3 V, II/O = 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.0,
+   "cond": "input capacitance, control, VCC = 0 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "on-resistance, VCC = 3 V, VI = 0.4 V, IO = -8 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "switch off, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 7.5,
+   "cond": "switch on, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 114.5,
+   "max": 203.1,
+   "cond": "junction to ambient, by package: DGS 203.1, RSW 114.5",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

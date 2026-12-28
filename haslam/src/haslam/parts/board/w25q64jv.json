@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25Q64JV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25Q64JV(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/728db9290550d5659600447681ce4750.pdf",
+   "revision": "W25Q64JV data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "2b1a0b90d88b9731145add0972c16346de0ee381892368744816c8220192b1f6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "ICC3 current read data, Dual/Quad 80 MHz: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 62, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC4 to ICC7 write status, program, erase: max 25 mA",
+   "src": "ds",
+   "loc": "p. 62, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the operation: standby 10 uA, program and erase typ 20 mA.",
+   "used": "reading as nominal, the largest printed maximum (program or erase) as the high end."
+  }
+ ]
+}

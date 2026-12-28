@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S27KL0642",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "S27KL0642(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7d39f69cffc48c7d188b217d5120071a.pdf?productCode=C5157921",
+   "revision": "Rev. *I, 2022-04-29",
+   "retrieved": "2026-12-25",
+   "sha256": "81354c431cc8889aa269e6d2ac5f3f4af39932660f722b3eee8350f5517948b3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "max": 0.03,
+   "cond": "ICC1, active read, 200 MHz, VCC = 3.6 V: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 34, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC1, active read, 200 MHz, VCC = 3.6 V: max 30 mA",
+   "src": "ds",
+   "loc": "p. 34, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Burst read and write alike at 200 MHz and 3.6 V: 15 mA typ, 30 mA max.",
+   "used": "the burst."
+  }
+ ]
+}

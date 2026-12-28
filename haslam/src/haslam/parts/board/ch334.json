@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH334P",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH334(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/77721fceaa29165ba79c58173b46c67f.pdf?productCode=C5373042",
+   "revision": "CH334/CH335 data sheet V2.91 (Chinese)",
+   "retrieved": "2026-12-24",
+   "sha256": "a5d941fc69a6fa731e135e64e5096ef291b45f43260a98abd9c014b38d427f1c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "V5 pin, internal regulator in use; 3.15 to 3.5 V with an external 3.3 V supply",
+   "src": "ds",
+   "loc": "p. 19, electrical parameters table"
+  },
+  "supply_A": {
+   "typ": 0.042,
+   "cond": "ICC, High-Speed host, one High-Speed device downstream: typ 42 mA",
+   "src": "ds",
+   "loc": "p. 19, electrical parameters table"
+  },
+  "supply_min_A": {
+   "typ": 0.021,
+   "cond": "ICC, High-Speed host, one Full-Speed device downstream: typ 21 mA",
+   "src": "ds",
+   "loc": "p. 19, electrical parameters table"
+  },
+  "supply_max_A": {
+   "typ": 0.085,
+   "cond": "ICC, High-Speed host, four High-Speed devices downstream: typ 85 mA (no maximum is printed)",
+   "src": "ds",
+   "loc": "p. 19, electrical parameters table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows the number and speed of the devices: 85 mA with four and 42 mA with one High-Speed device on a High-Speed host, 25 and 21 mA with Full-Speed devices, 0.3 mA without a device. Typical values only; what the ports deliver to USB devices does not pass through the chip.",
+   "used": "one High-Speed device as nominal, one Full-Speed device as the low end, four High-Speed devices as the high end."
+  }
+ ]
+}

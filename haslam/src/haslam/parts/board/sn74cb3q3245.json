@@ -1,0 +1,82 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CB3Q3245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CB3Q3245(?![0-9])",
+ "summary": "SN74CB3Q3245: octal bus switch, high bandwidth.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cb3q3245.pdf",
+   "revision": "SCDS124D - JULY 2003 - REVISED OCTOBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "2f7839763ea1768b54747ca486e915a53dc2efb23d033a7d9a078a386d180709"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "ICC, VCC = 3.6 V, switch on or off, typical at 3.3 V and 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "ICC, VCC = 3.6 V, switch on or off",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "max": 3.5,
+   "cond": "input capacitance, control inputs, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "on-resistance, VCC = 3 V, VI = 0, IO = 30 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 9.0,
+   "max": 11.0,
+   "cond": "switch on, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 3.5,
+   "max": 5.0,
+   "cond": "switch off, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 71.1,
+   "max": 115.29,
+   "cond": "junction to ambient, by package: DBQ 99.04, DGV 115.29, PW 100.43, RGY 71.1",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

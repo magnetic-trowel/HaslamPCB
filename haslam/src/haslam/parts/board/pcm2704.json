@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM2704C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM2704C?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm2704c.pdf",
+   "revision": "SBFS036B, May 2015, revised August 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "ffb432b5b6da346b57f7c2f3bd2b63072dc876a4117955fb9fcc59a22a3812f5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.023,
+   "cond": "supply current, line output, DAC operation: 23 mA typ",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics: PCM2704CDB, PCM2705CDB"
+  },
+  "supply_max_A": {
+   "max": 0.046,
+   "cond": "supply current, headphone output, DAC operation, RL = 32 ohm: 46 mA max",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics: PCM2704CDB, PCM2705CDB"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Line output 23 mA typ, 30 mA max; headphone output into 32 ohm 35 mA typ, 46 mA max; suspend mode 150 uA typ.",
+   "used": "line output as nominal, the maximum with a headphone as the high end."
+  }
+ ]
+}

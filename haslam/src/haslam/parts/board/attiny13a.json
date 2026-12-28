@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny13A",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny13A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/1727/0900766b8171fb86.pdf",
+   "revision": "8126F-Appendix B-AVR-05/12",
+   "retrieved": "2026-12-25",
+   "sha256": "70f5f10bfbc82f65c2390a39367d85ae39206218bb91ca0ace028aac4338465e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0036,
+   "cond": "active, 8 MHz, VCC = 5 V: typ 3.6 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.0007,
+   "cond": "idle, 8 MHz, VCC = 5 V: typ 0.7 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "active, 8 MHz, VCC = 5 V, up to 125 C: max 6 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The values are of the sheet's appendix for parts specified up to 125 C; it does not print those of the 85 C parts. The part runs up to 20 MHz, where it draws more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the largest printed clock and 5 V: typical as the nominal value, maximum as the high end; idle mode typical as the low end."
+  }
+ ]
+}

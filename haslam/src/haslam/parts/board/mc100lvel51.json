@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC100LVEL51",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "MC100LVEL51(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc100lvel51-d.pdf",
+   "revision": "Rev. 9, November 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "b85c1ba75e7166b333aee983521835c23aa73f84508abba513180137c0d24a7b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "max": 0.035,
+   "cond": "IEE, power supply current, 25 C: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.032,
+   "max": 0.037,
+   "cond": "IEE, power supply current, 85 C: typ 32 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Outputs open 30 mA typ, 35 mA max at 25 C, 37 mA max at 85 C. The current through the 50 ohm loads of the outputs comes on top.",
+   "used": "in operation at 25 C as nominal, at 85 C as the high end."
+  }
+ ]
+}

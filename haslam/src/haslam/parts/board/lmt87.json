@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMT87",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LMT87(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmt87.pdf",
+   "revision": "SNIS170E, January 2014, revised October 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "1565a02c15ee8333c71c443e2a0c4a37b4d7f01cd12351290bef2451db02c7a5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5.4e-06,
+   "max": 9e-06,
+   "cond": "quiescent current, -50 to 150 C: typ 5.4 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 9e-06,
+   "cond": "quiescent current, -50 to 150 C: max 9 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 5.4 uA typ, 9 uA max over -50 to 150 C. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

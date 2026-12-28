@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24LC256",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24LC256(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/60ae03015f2e910cdf45f49e805ec7a8.pdf",
+   "revision": "24AA256/24LC256/24FC256 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "54a14079d7ced81f7cf787a0f5cfe48c29879de5a784f3a296d6358956cd014a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0004,
+   "cond": "ICC read operating current, VCC = 5.5 V, SCL = 400 kHz: max 400 uA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, D8"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC write operating current, VCC = 5.5 V: max 3 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, D8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 400 uA, write 3 mA, standby 1 uA.",
+   "used": "read as the nominal state, write as the busiest one."
+  }
+ ]
+}

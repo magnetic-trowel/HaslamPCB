@@ -1,0 +1,131 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PSK-S20C-24",
+ "manufacturer": "CUI Inc",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)PSK-S20C-24(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated AC-DC module, 20 W",
+ "family": "CUI PSK-S20C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.belfuse.com/media/datasheets/products/power-supplies/PSK-S20C.pdf",
+   "revision": "06/30/2023",
+   "retrieved": "2026-12-25",
+   "sha256": "7b59d0601f3b8ce958ca91a665c9bbd14df31fe4b838fafb9d3a5f6bef6e5dad"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 24.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "iout_max_A": {
+   "max": 0.833,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "pout_max_W": {
+   "max": 20.0,
+   "cond": "rated output power",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "ripple_mV": {
+   "max": 120.0,
+   "cond": "peak to peak, full load, nominal input, 20 MHz bandwidth, 1 uF ceramic and 10 uF electrolytic capacitor at the output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 83.0,
+   "cond": "full load, 230 V AC",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vin_ac_min_V": {
+   "min": 85.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "vin_ac_max_V": {
+   "max": 264.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "inrush_A": {
+   "typ": 36.0,
+   "cond": "230 V AC",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "input_full_load_A": {
+   "max": 0.26,
+   "cond": "full load, 230 V AC: max 260 mA",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "no_load_W": {
+   "max": 0.5,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "clock_kHz": {
+   "typ": 100.0,
+   "cond": "switching frequency",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  },
+  "isolation_kV": {
+   "min": 4.0,
+   "cond": "AC, input to output, 1 minute: min 4000 V",
+   "src": "ds",
+   "loc": "p. 2, Safety and Compliance"
+  },
+  "ambient_max_C": {
+   "max": 70.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "cout_max_uF": {
+   "max": 800.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  }
+ },
+ "package": {
+  "name": "Module 53.8x28.8x23.5mm",
+  "body_mm": [
+   53.8,
+   28.8,
+   23.5
+  ],
+  "pins": {
+   "1": "N",
+   "2": "L",
+   "3": "VOUT-",
+   "4": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 5, Mechanical"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states the power without load, not a current."
+  }
+ ],
+ "notes": [
+  "The maker marks the part discontinued."
+ ]
+}

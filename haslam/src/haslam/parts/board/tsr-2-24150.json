@@ -1,0 +1,119 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSR 2-24150",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TSR.?2-24150(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "non-isolated step-down module, 2 A, pins of a 78xx",
+ "family": "Traco TSR 2",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tracopower.com/tsr2-datasheet",
+   "revision": "October 8, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "0d4cbb7b12af807ebd33c3b98a602b609fff6e394735dc24a13db7a7dbb5c283"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current: max 2000 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "case_max_C": {
+   "max": 105.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "vin_min_V": {
+   "min": 18.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vout_V": {
+   "typ": 15.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 96.0,
+   "cond": "full load, nominal input voltage",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "cond": "no load, nominal input: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "cout_max_uF": {
+   "max": 200.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "ripple_mV": {
+   "typ": 75.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "clock_kHz": {
+   "typ": 410.0,
+   "cond": "pulse width modulation",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  }
+ },
+ "package": {
+  "name": "SIP3 14x7.5x10.1mm",
+  "body_mm": [
+   14.0,
+   7.5,
+   10.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 4, Outline Dimensions"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "The text of page 1 names a standby current of 2 mA, the table on page 2 1 mA typical.",
+   "used": "The table."
+  }
+ ]
+}

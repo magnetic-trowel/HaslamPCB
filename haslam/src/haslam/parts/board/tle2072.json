@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE2072",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLE2072",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tle2072.pdf",
+   "revision": "SLOS181D, February 1997, revised January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "8c820876221859d4fafe70b9d0ad588e4320875448b6474a476bcf5c0ba6b862"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.25,
+   "max": 19,
+   "cond": "each side of a split supply",
+   "src": "ds",
+   "loc": "p. 8, 6.2 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0048,
+   "cond": "quiescent current per amplifier 2.4 mA typ x 2, VCC+- = +-15 V, VO = 0, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 22, 6.17 TLE2072C Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0056,
+   "cond": "quiescent current per amplifier 2.8 mA max x 2, VCC+- = +-15 V, VO = 0, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 22, 6.17 TLE2072C Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

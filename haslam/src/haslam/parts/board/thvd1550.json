@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THVD1550",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "THVD15(10|12|50|51|52)(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/thvd1550.pdf",
+   "revision": "SLLSEV1C",
+   "retrieved": "2026-12-25",
+   "sha256": "099394ec97bbd67394067f144cf2d6c3ed7eec86d6ee78fc232591976cf0b6a9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0007,
+   "max": 0.001,
+   "cond": "ICC quiescent, driver and receiver enabled, no load: typ 700 uA",
+   "src": "ds",
+   "loc": "p. 8, section 7.6"
+  },
+  "supply_min_A": {
+   "typ": 0.0004,
+   "max": 0.00063,
+   "cond": "ICC quiescent, driver disabled, receiver enabled, no load: typ 400 uA",
+   "src": "ds",
+   "loc": "p. 8, section 7.6"
+  },
+  "supply_max_A": {
+   "typ": 0.0507,
+   "cond": "computed: 0.7 mA plus the bus current of the driver, VOD 2.7 V typ into 54 ohm = 50 mA",
+   "src": "ds",
+   "loc": "p. 8, section 7.6",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without a bus load 700 uA typ, 1 mA max with driver and receiver on, 400 uA receiving; the current of a driver on a line terminated at both ends (54 ohm) comes on top while it sends, 2.7 V typ, 50 mA.",
+   "used": "receiving as the low end, driver enabled without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

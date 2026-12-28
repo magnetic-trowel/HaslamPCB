@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS1307",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS1307(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7abbb0fef83e64a551344c314346871f.pdf?productCode=C9868",
+   "revision": "Rev 3/15",
+   "retrieved": "2026-12-25",
+   "sha256": "c81233053aa1da1571258d117bf4ce7bcef8f6225e6895259add55809189516a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, recommended DC operating conditions"
+  },
+  "supply_A": {
+   "max": 0.0015,
+   "cond": "ICCA, active supply current, fSCL = 100 kHz: max 1.5 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: 1.5 mA with a 100 kHz bus, 200 uA in standby with VCC on.",
+   "used": "the active maximum."
+  }
+ ]
+}

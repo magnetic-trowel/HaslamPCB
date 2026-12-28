@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3087E",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX308[0-9]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/325f41b34a5048339aa25427b66f0da4.pdf?productCode=C407895",
+   "revision": "Rev 1, 5/06",
+   "retrieved": "2026-12-25",
+   "sha256": "90c2a02156880f6449193830d3b9ff277bc7f8397a815572c6041dc0cc438afb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000475,
+   "max": 0.001,
+   "cond": "ICC, no load, driver on, SRL = GND: typ 475 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00042,
+   "max": 0.0008,
+   "cond": "ICC, no load, driver off, SRL = GND: typ 420 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.028275,
+   "cond": "computed: 0.475 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 2) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 475 uA typ, 1 mA max with the driver on, 420 uA with it off; versions with the slow slew rate 430 and 375 uA. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 2), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver on without load as nominal, driver off as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

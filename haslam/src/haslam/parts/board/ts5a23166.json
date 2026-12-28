@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS5A23166",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS5A23166(?![0-9])",
+ "summary": "TS5A23166: dual SPST analog switch, 0.9 ohm.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts5a23166.pdf",
+   "revision": "SCDS196J - MAY 2005 - REVISED SEPTEMBER 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "53ddac0394aa736244722061c8c4119df76fbdc1698eb924cd976545385a89d1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.01,
+   "max": 0.1,
+   "cond": "I+, switch on or off, VI = V+ or GND, V+ = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "CI, digital input, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 0.75,
+   "max": 0.9,
+   "cond": "ron, V+ = 4.5 V, VNO = 2.5 V, ICOM = -100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 19.0,
+   "cond": "switch off, NO, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 35.5,
+   "cond": "switch on, COM, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 99.7,
+   "max": 212.2,
+   "cond": "junction to ambient, by package: DCU 212.2, YZP 99.9, YZT 99.7",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

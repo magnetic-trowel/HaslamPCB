@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC16F688",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC16F688",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/466770d113f546cbadb89f13560e3be4.pdf",
+   "revision": "DS41203B",
+   "retrieved": "2026-12-25",
+   "sha256": "7b9d15bd186edcdc7e9f52e19d05c24ce8f781560b159d143c49b07be85a91d9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0024,
+   "cond": "20 MHz crystal, VDD = 5.0 V: typ 2.4 mA",
+   "src": "ds",
+   "loc": "p. 140, supply current table, D018"
+  },
+  "supply_min_A": {
+   "typ": 0.0008,
+   "cond": "4 MHz from the internal oscillator, VDD = 5.0 V: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 140, supply current table, D016"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet is an early edition (DS41203B); later ones may print other values. Its maxima are still to be determined, so none is recorded. The enabled peripherals add their own currents, listed in the table of the power-down currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "20 MHz as the nominal value, 4 MHz as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

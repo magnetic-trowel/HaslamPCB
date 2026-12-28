@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY7C65215",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CY7C65215(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bf963b17ae3dc956729abaf334262f42.pdf?productCode=C22451897",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "cef59bc2e0051dcd52c59abe6805959354f022aeeb78a0f1a4af5de9a5c7e73f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "cond": "IDD1, USB 2.0 FS, UART at 1 Mbps: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 16, DC specifications"
+  },
+  "supply_max_A": {
+   "max": 0.018,
+   "cond": "IDD1, USB 2.0 FS, UART at 1 Mbps: max 18 mA",
+   "src": "ds",
+   "loc": "p. 16, DC specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed: full speed USB, UART at 1 Mbps on one channel.",
+   "used": "that state."
+  }
+ ]
+}

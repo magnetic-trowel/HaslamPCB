@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB2412",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB2412(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/212706e7466ff73e92b71e534cd0101d.pdf?productCode=C220647",
+   "revision": "Revision 1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "be57c5268c327c19e6ff6c76fcb8d6695aef5dafe4f0eb5c28b4d27c6c3cb851"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.06,
+   "max": 0.065,
+   "cond": "IHCH1, high-speed host, 1 downstream port: typ 60 mA",
+   "src": "ds",
+   "loc": "p. 18, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.045,
+   "max": 0.05,
+   "cond": "IFCC1, full-speed host, 1 downstream port: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 18, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.09,
+   "cond": "computed: high-speed host, 65 mA max with one downstream port + 25 mA for the second",
+   "src": "ds",
+   "loc": "p. 18, DC electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High speed with one port in use 60 mA typ, 65 mA max; full speed 45 and 50 mA; not configured 40 mA; suspended 475 uA. The second high-speed port adds 25 mA.",
+   "used": "high speed with one port as nominal, with both ports as the high end, full speed as the low end."
+  }
+ ]
+}

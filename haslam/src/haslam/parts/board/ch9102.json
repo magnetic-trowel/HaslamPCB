@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH9102F",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH9102(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f55392464765af6a493e3d4f966c474e.pdf?productCode=C2858418",
+   "revision": "V1.4",
+   "retrieved": "2026-12-25",
+   "sha256": "c337562ce55612f13a961f4e92a23a87814a928d40cfaf0a7c4d04214967c92b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "IVDD, working, VDD5 or V3 supply: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical parameters 6.2"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "IVDD, working, VDD5 or V3 supply: max 15 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical parameters 6.2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Working 3 mA typ, 15 mA max; suspended 0.09 mA typ. The I/O supply adds what its loads take, up to 10 mA.",
+   "used": "working."
+  }
+ ]
+}

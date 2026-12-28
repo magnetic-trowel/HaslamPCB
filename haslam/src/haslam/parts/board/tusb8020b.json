@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB8020B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB8020B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb8020b.pdf",
+   "revision": "SLLSEF6C, July 2014, revised June 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "1333853b6181ec994ec6061ee84134eac34ecca96c56a97e877c85b3a15bf05f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.392,
+   "cond": "computed: 50 mA + 342 mA, 3.0 host, one SS device, hub in U0, typical",
+   "src": "ds",
+   "loc": "p. 8, section 7.7",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.119,
+   "cond": "computed: 48 mA + 71 mA, 2.0 host, one HS device, typical",
+   "src": "ds",
+   "loc": "p. 8, section 7.7",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.506,
+   "cond": "computed: 50 mA + 456 mA, 3.0 host, two SS devices, hub in U0, typical",
+   "src": "ds",
+   "loc": "p. 8, section 7.7",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails, 3.3 V and 1.1 V; the values are their sum, typical: USB 3.0 host with two SuperSpeed devices in U0 506 mA, with one and one High-Speed device 457 mA, with one 392 mA; USB 2.0 host with one High-Speed device 119 mA, with two 140 mA; SMBus programming 304 mA. No maximum is printed.",
+   "used": "one SuperSpeed device as nominal, two as the high end, one High-Speed device on a USB 2.0 host as the low end."
+  }
+ ]
+}

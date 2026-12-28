@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS240",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS240(?![0-9])",
+ "summary": "SN74LS240: octal inverting buffer, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls240.pdf",
+   "revision": "SDLS144D - APRIL 1985 - REVISED OCTOBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "21b6835a4f6b31045c2f766692dcb50350f239beb1e605ae87e2ea790b60398f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.026,
+   "max": 0.044,
+   "cond": "ICC, VCC = MAX, outputs open, outputs low",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 0.017,
+   "max": 0.027,
+   "cond": "ICC, VCC = MAX, outputs open, outputs high",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "typ": 0.029,
+   "max": 0.05,
+   "cond": "ICC, VCC = MAX, outputs open, outputs disabled",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "tPHL, input to output, VCC = 5 V, CL = 45 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 50.6,
+   "max": 94.3,
+   "cond": "junction to ambient, by package: DB 94.3, DW 90.3, N 50.6, NS 76.6",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

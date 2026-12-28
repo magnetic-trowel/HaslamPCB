@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83848C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83848(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83848c.pdf",
+   "revision": "SNLS266E, May 2007, revised March 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "2add3ee55b221ba4768c1ae45982011fd19095984692cc135cd6517b38f9a07f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.081,
+   "cond": "Idd100, 100BASE-TX full duplex: typ 81 mA",
+   "src": "ds",
+   "loc": "p. 12, DC specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.092,
+   "cond": "Idd10, 10BASE-T full duplex: typ 92 mA",
+   "src": "ds",
+   "loc": "p. 12, DC specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "100BASE-TX full duplex 81 mA, 10BASE-T 92 mA, power down 14 mA; one value each, in the typical column. The current into the centre taps of the transformer is part of the supply current of the board; the sheet does not say whether it is included.",
+   "used": "100BASE-TX as nominal, 10BASE-T as the high end."
+  }
+ ]
+}

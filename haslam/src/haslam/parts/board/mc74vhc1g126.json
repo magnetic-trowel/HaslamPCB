@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74VHC1G126",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74VHC1G126(?![0-9])",
+ "summary": "MC74VHC1G126: single buffer with 3-state output, enable high.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74vhc1g126-d.pdf",
+   "revision": "January, 2026 - Rev. 27",
+   "retrieved": "2026-12-25",
+   "sha256": "4eaf38bbb84c1a5c458c88f5b83f73a051f09a05fc1fb7579fdd918a20fef3c2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 8.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "output_high_V": {
+   "min": 3.94,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 4.5,
+   "max": 7.5,
+   "cond": "tPLH, tPHL, A to Y, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 154.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC-88A 377, SC-74A 320, SOT-953 254, UDFN6 154",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

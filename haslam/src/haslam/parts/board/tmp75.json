@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP75",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP1?75(?![0-9BC])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp75.pdf",
+   "revision": "SBOS288M, January 2004, revised December 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "30ddeda575764440fc4354326dd4eb17459839ca37eaee3593a0e5fb5c0cbc06"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "average current, bus inactive: typ 50 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00041,
+   "cond": "serial bus active, SCL frequency = 3.4 MHz: typ 410 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Bus idle 50 uA typ, 85 uA max, with traffic at 400 kHz 100 uA, at 3.4 MHz 410 uA; shut down 0.1 uA. The TMP75B and TMP75C have sheets of their own.",
+   "used": "the idle bus as nominal, traffic at 3.4 MHz as the high end."
+  }
+ ]
+}

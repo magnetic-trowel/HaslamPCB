@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EFM8BB10",
+ "manufacturer": "Silicon Labs",
+ "class": "mcu",
+ "status": "board record",
+ "match": "EFM8BB1(?![1-9L])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/857d2f3a083e6964326450163109b2ef.pdf",
+   "revision": "Rev. 1.6",
+   "retrieved": "2026-12-25",
+   "sha256": "1da0fc0d823d42c434c8d88e04b43ecfe904f534f97e36ca855c18190e6cfb23"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00445,
+   "cond": "full speed from Flash, 24.5 MHz: typ 4.45 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 4.2, normal mode, I and A grades"
+  },
+  "supply_min_A": {
+   "typ": 0.00205,
+   "cond": "core halted, peripherals running, 24.5 MHz: typ 2.05 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 4.2, idle mode, I and A grades"
+  },
+  "supply_max_A": {
+   "max": 0.00525,
+   "cond": "full speed from Flash, 24.5 MHz, -40 to 125 C: max 5.25 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 4.2, normal mode, I and A grades"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The G grades (to 85 C) have the same typical values and a maximum of 4.85 mA. The converter, comparators and references add their own currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle mode typical as the low end, normal mode typical as the nominal value, its maximum as the high end, all at 24.5 MHz."
+  }
+ ]
+}

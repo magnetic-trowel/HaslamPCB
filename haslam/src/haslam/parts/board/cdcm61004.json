@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCM61004",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCM61004(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdcm61004.pdf",
+   "revision": "SCAS871H, February 2009, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "c6638756c414d47b511adc6fa2da386345ee8696f9f1b1dbefa7ad0205af07f6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.18,
+   "cond": "ICC, LVPECL, 25 MHz in, 625 MHz out: typ 180 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.15,
+   "cond": "ICC, LVDS, 25 MHz in, 625 MHz out: typ 150 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.215,
+   "cond": "ICC, LVPECL, 25 MHz in, 625 MHz out: max 215 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Clock generator with four outputs; the current depends on the output standard: LVPECL 180 mA typ, 215 mA max, LVDS 150 and 195 mA, LVCMOS 175 and 205 mA. CDCM61001 and CDCM61002 have sheets of their own.",
+   "used": "LVPECL, which takes the most, as nominal and maximum, LVDS as the low end."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BY25D80A",
+ "manufacturer": "Boya",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "BY25D80A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/377be0b2338622454427ff6428e1ead1.pdf?productCode=C394860",
+   "revision": "Rev 1.6, May 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "ea22c8c05765fabe40b786d9bd0cbaff9220bf2f1e5b2cc108b3fe594e11fc1d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "max": 0.018,
+   "cond": "ICC3, read at 108 MHz: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 32, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC6, sector erase: max 20 mA",
+   "src": "ds",
+   "loc": "p. 32, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read 13 mA typ, 18 mA max at 108 MHz with one, two or four data lines; program 15 mA, sector erase 20 mA; standby 13 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

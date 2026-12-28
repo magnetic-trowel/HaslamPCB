@@ -1,0 +1,47 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIMXRT1171/72/73/75/76",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MIMXRT117[12356]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/IMXRT1170CEC.pdf",
+   "revision": "Rev. 5, 01/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "f208c30074e829a42b57c7c148df1bcea57bc9fb8e8a921b7437ef781ba044ae"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1324,
+   "cond": "DCDC_IN at 3.3 V, set point 1: Cortex-M7 at 1 GHz, Cortex-M4 at 400 MHz, all peripherals enabled, TJ = 25 C: typ 132.4 mA",
+   "src": "ds",
+   "loc": "p. 31, Table 13"
+  },
+  "supply_max_A": {
+   "max": 1.0,
+   "cond": "DCDC_IN, greatest power of the chip at 125 C: max 1000 mA",
+   "src": "ds",
+   "loc": "p. 30, Table 12",
+   "type": "greatest power of the chip"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The maximum is a worst case the sheet itself calls of very limited practical use; 186.2 mA is typical of set point 1 at TJ = 95 C. The I/O rails and VDDA_1P8 (100 mA maximum) are not included.",
+   "used": "Set point 1 as the nominal value, the largest supply current as the high end."
+  }
+ ],
+ "notes": [
+  "The core supply VDD_SOC_IN (850 mA maximum) comes from the on-chip DC-DC converter with an external inductor or from outside."
+ ]
+}

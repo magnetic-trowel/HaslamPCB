@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DSC1001",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "DSC100[134]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8540f3548f3550b437eac133bd10d16e.pdf?productCode=C611375",
+   "revision": "DS20005529B",
+   "retrieved": "2026-12-25",
+   "sha256": "6cde4a9ee2c6621b6f207ad766464a1cbf07f9ebaf7476d696bdcb08118a5919"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0068,
+   "max": 0.008,
+   "cond": "supply current, no load, 27 MHz, 3.3 V: typ 6.8 mA",
+   "src": "ds",
+   "loc": "p. 5, table 1-1"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.0065,
+   "cond": "supply current, no load, 1 MHz, 3.3 V: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 5, table 1-1"
+  },
+  "supply_max_A": {
+   "typ": 0.0108,
+   "max": 0.0166,
+   "cond": "supply current, no load, 150 MHz, 3.3 V: max 16.6 mA",
+   "src": "ds",
+   "loc": "p. 5, table 1-1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without load, by the output frequency, at 3.3 V: 6.8 mA typ, 8 mA max at 27 MHz, 10.8 mA typ, 16.6 mA max at 150 MHz; standby 15 uA.",
+   "used": "27 MHz as nominal, the maximum at 150 MHz as the high end, 1 MHz as the low end."
+  }
+ ]
+}

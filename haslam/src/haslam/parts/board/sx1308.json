@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1308",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "status": "board record",
+ "match": "SX1308IML",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/abbf08c94689986ec68a45371114d9b2.pdf?productCode=C512383",
+   "revision": "V1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "d370e91b9fe43d45543085adb7fb2b8795eaa1ec44d537d7ce911ee554a1a596"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.555,
+   "cond": "computed: 550 mA + 5 mA, 1.8 V core + 3.3 V I/O, 8 active paths, typical",
+   "src": "ds",
+   "loc": "p. 8, table 5",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.81,
+   "cond": "computed: 800 mA + 10 mA, 1.8 V core + 3.3 V I/O, 8 active paths, maxima",
+   "src": "ds",
+   "loc": "p. 8, table 5",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.335,
+   "cond": "computed: 330 mA + 5 mA, 1.8 V core + 3.3 V I/O, 4 active paths, typical",
+   "src": "ds",
+   "loc": "p. 8, table 5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The 1.8 V core and the 3.3 V I/O supply together: eight active paths 555 mA typ, 810 mA max, four 335 mA typ, 610 mA max; idle 0.12 mA. A boost converter of another maker has the same number without the ending.",
+   "used": "eight active paths as nominal and maximum, four as the low end."
+  }
+ ]
+}

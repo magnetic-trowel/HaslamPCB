@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8426",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8426",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8426.pdf",
+   "revision": "SLOSE55C, May 2020, revised July 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "00ced9855d58d31a51ac0b484a7ee0c5d90a4055b2a91ffe73256f03ebef3214"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 33,
+   "cond": "VM",
+   "src": "ds",
+   "loc": "p. 7, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "VM operating, no motor load",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0065,
+   "cond": "VM operating, no motor load, maximum",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.1,
+   "cond": "rms motor current per winding",
+   "src": "ds",
+   "loc": "p. 7, Recommended Operating Conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 450,
+   "max": 550,
+   "cond": "1 A, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450,
+   "max": 550,
+   "cond": "1 A, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 35,
+   "cond": "VM supply pin, absolute maximum",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 6, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 33,
+   "cond": "PWP (HTSSOP), 28 pins; RGE (VQFN): 43.0",
+   "src": "ds",
+   "loc": "p. 7, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.9,
+   "cond": "junction to case bottom (thermal pad)",
+   "src": "ds",
+   "loc": "p. 7, Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VS pins too and is not in this number.",
+   "used": "supply current without motor load"
+  }
+ ]
+}

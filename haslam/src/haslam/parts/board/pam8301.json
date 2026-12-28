@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM8301",
+ "manufacturer": "Diodes Incorporated",
+ "class": "ic",
+ "status": "board record",
+ "match": "PAM8301(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.diodes.com/assets/Datasheets/PAM8301.pdf",
+   "revision": "DS36431 Rev. 2-3, September 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "3ccfebc25e9cbc8057eed246311275f3b916e33dab84641f753ff954c12dcdb5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD supply voltage range",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.3529,
+   "cond": "computed: input current at the output power for THD+N = 10 % (1.5 W, f = 1 kHz, RL = 8 ohm, VDD = 5 V) / (efficiency 85 % x VDD 5 V)",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics: 1.5 W / (0.85 x 5 V); efficiency at this power in Figure 3, p. 4",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.3529,
+   "cond": "same computed current: the largest output power the sheet rates into 8 ohm at 5 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics: 1.5 W / (0.85 x 5 V); efficiency at this power in Figure 3, p. 4",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "IQ quiescent current, no load, VDD = 5 V, gain 24 dB, RL = 8 ohm, 25 C: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current of a class D amplifier follows the output power. The sheet gives quiescent 4 mA typ (8 mA max), shutdown 1 uA max, output power 1.2 W (THD+N 1 %) or 1.5 W (THD+N 10 %) into 8 ohm at 5 V, and a peak efficiency of 85 % min, 88 % typ; Figure 3 shows about 85 % at 1.5 W into 8 ohm at 5 V.",
+   "used": "range from the quiescent current to the computed input current at 1.5 W output with 85 % efficiency; the playing level of the board is not known."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS5A9411",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS5A9411(?![0-9])",
+ "summary": "TS5A9411: SPDT analog switch, low charge injection.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts5a9411.pdf",
+   "revision": "SCDS241B - MAY 2008 - REVISED DECEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "e4e2db411f4238e34f6d2a296e6b9158020c6028b6cefc1a318a23267a735905"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.25,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.01,
+   "cond": "ICC, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.3,
+   "max": 9.0,
+   "cond": "rON, VCC = 4.5 V, ICOM = -10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 25.0,
+   "cond": "CI, digital input, VCC = 5 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "CNC(OFF), CNO(OFF), VCC = 5 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 8.5,
+   "cond": "CCOM(ON), VCC = 5 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 346.7,
+   "cond": "junction to ambient, package DCK 346.7",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

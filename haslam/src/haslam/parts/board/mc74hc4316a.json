@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HC4316A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)74HC4316A?(?![0-9])",
+ "summary": "MC74HC4316A: quad analog switch with separate analog and digital supplies.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc4316a-d.pdf",
+   "revision": "June, 2024 - Rev. 10",
+   "retrieved": "2026-12-25",
+   "sha256": "e061efd05252816018661c22d4b4f0823b410b632421f4123eace324890f46ca"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or GND, VEE = GND, VCC = 6 V, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "on/off control input, upper limit",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 15.0,
+   "cond": "CPD, per switch, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "max": 160.0,
+   "cond": "Ron, VCC = 4.5 V, VEE = 0 V, VIS = VCC to VEE, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "max": 6.0,
+   "cond": "tPLH, tPHL, analog input to analog output, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

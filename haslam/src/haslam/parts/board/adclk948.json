@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADCLK948BCPZ",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ADCLK948(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bdf84d8e4de9bf1c7b831fd76cd16396.pdf",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "b9a46e6213d06b1123ec992228f85a19bcc18d1db5cc96de0f0e1ce9ba947615"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.97,
+   "typ": 3.3,
+   "max": 3.63,
+   "cond": "VCC - VEE",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.288,
+   "cond": "IVCC, positive supply with the terminated LVPECL outputs, 3.3 V: typ 288 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.33,
+   "cond": "IVCC, positive supply with the terminated LVPECL outputs, 3.3 V: max 330 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The negative supply current, which leaves out the output terminations, is 96 mA typical and 120 mA at most.",
+   "used": "the current of the positive supply"
+  }
+ ]
+}

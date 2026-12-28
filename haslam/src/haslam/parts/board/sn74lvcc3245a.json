@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVCC3245A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVCC3245A(?![0-9])",
+ "summary": "SN74LVCC3245A: octal bus transceiver and level shifter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvcc3245a.pdf",
+   "revision": "SCAS585R - NOVEMBER 1996 - REVISED MAY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "7db28552f9c968692adc932e508b7c72ced88e5e61ca44ba61b8f6293fc81100"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "recommended supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 3.0,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 5.0,
+   "max": 15.0,
+   "cond": "ICCA, B to A, IO = 0, VCCA = 3.6 V; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "typ": 8.0,
+   "max": 18.0,
+   "cond": "ICCB, A to B, IO = 0, VCCA = 3.6 V, VCCB = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "input capacitance, control inputs",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "max": 7.1,
+   "cond": "tPHL, A to B, VCCA = 2.7 V to 3.6 V, VCCB = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 61.0,
+   "max": 100.6,
+   "cond": "junction to ambient, by package: DB 90.7, DBQ 61, PW 100.6",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

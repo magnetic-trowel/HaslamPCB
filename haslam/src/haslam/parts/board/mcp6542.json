@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP6542",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MCP6542",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/769b8853852648f69d6427be95cfaf28.pdf",
+   "revision": "DS21696F_CN (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "413f5bc5dd05e98c6c20ca54b950deea00b8c786df300daee771498526733a57"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 1.2e-06,
+   "cond": "quiescent current per comparator 0.6 uA typ x 2, IOUT = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 2, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 2e-06,
+   "cond": "quiescent current per comparator 1 uA max x 2, IOUT = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 2, ",
+   "method": "computed"
+  }
+ }
+}

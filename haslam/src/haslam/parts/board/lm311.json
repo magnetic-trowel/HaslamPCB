@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM311",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM311(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm311.pdf",
+   "revision": "LM111, LM211, LM311 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "906dd53d909814dccdafea4986c33019859e5cd513695646572921cd2b6dbd9e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0051,
+   "cond": "ICC+ supply current from VCC+, output low, no load, 25 C, VCC = +/-15 V: typ 5.1 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics, LM311"
+  },
+  "supply_min_A": {
+   "typ": 0.0041,
+   "cond": "ICC- supply current from VCC-, output high, no load, 25 C: typ 4.1 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics, LM311"
+  },
+  "supply_max_A": {
+   "max": 0.0075,
+   "cond": "ICC+, output low, no load, 25 C: max 7.5 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics, LM311"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table is for a +/-15 V supply and gives one current per supply pin and output state.",
+   "used": "output low (current of the positive pin) as nominal and high end, output high as the low end. The current of the load the output switches is not in it."
+  }
+ ]
+}

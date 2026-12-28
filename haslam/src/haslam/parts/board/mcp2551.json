@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP2551",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "MCP2551(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/devicedoc/21667e.pdf",
+   "revision": "DS21667E",
+   "retrieved": "2026-12-24",
+   "sha256": "5067e81816e7d3625f45229b107e17f2863e0e96828b10fdb035b9227d2c8cb3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 9, DC specifications heading"
+  },
+  "supply_min_A": {
+   "max": 0.01,
+   "cond": "IDD supply current, recessive, VTXD = +2 V, RS = 47 kohm: max 10 mA",
+   "src": "ds",
+   "loc": "p. 9, DC specifications, D2"
+  },
+  "supply_A": {
+   "max": 0.075,
+   "cond": "IDD supply current, dominant, VTXD = 0.8 V: max 75 mA",
+   "src": "ds",
+   "loc": "p. 9, DC specifications, D1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Only maxima are printed: dominant 75 mA, recessive 10 mA (RS = 47 kohm), standby 365 uA.",
+   "used": "the dominant maximum, and the recessive maximum for the low end."
+  }
+ ]
+}

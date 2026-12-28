@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NC7WZ126",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NC7WZ126(?![0-9])",
+ "summary": "NC7WZ126: dual buffer with 3-state output, active-high enable.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nc7wz126-d.pdf",
+   "revision": "August, 2024 - Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "08242eb870b734e87bc6e04de413f11e9b8599ec9d79d26603405c5a99ae137f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "CIN, input capacitance",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "min": 232.0,
+   "max": 250.0,
+   "cond": "junction to ambient, by package: US8 250, MicroPak 232",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

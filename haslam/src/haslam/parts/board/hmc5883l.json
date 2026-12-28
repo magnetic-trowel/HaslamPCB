@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HMC5883L",
+ "manufacturer": "Honeywell",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HMC5883L?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/HMC5883L_3-Axis_Digital_Compass_IC.pdf",
+   "revision": "Form 900405 Rev E",
+   "retrieved": "2026-12-25",
+   "sha256": "b89c0722a766a5f332bd5d0692843c70bc2f8c751a95706bee241a6f1373724f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "average current, 7.5 Hz, no averaging: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 2, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Measuring at 7.5 Hz without averaging 100 uA typ, idle 2 uA. The set and reset pulses come from the capacitor.",
+   "used": "measuring."
+  }
+ ]
+}

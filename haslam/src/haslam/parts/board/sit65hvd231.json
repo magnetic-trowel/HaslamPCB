@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIT65HVD231",
+ "manufacturer": "SITCORES",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SIT65HVD23[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/88e2a138d59a4b4c4e8d8b27559e66c7.pdf?productCode=C841402",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "612be97d1472692e585b8e5abf023fe2837148f1c69dbde12d0e7b15ac61d36b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.01,
+   "cond": "ICC, recessive: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 8, supply current"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 50 mA typ, 70 mA max; recessive 6 mA typ, 10 mA max; asleep 0.04 uA.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

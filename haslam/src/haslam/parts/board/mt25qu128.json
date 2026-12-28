@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT25QU128ABA",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT25QU128(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b9f87d6eee0b6b0cdad5fdd53a610e81.pdf?productCode=C1523871",
+   "revision": "Rev. J",
+   "retrieved": "2026-12-25",
+   "sha256": "c005d34408680e32214ffcac4290658f5e213a108671863bb3c0f232aa46ccc8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.028,
+   "cond": "ICC3, quad I/O read, 166 MHz: max 28 mA",
+   "src": "ds",
+   "loc": "p. 85, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC4, program: max 35 mA",
+   "src": "ds",
+   "loc": "p. 85, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: quad read at 166 MHz 28 mA, dual 25 mA, single 20 mA, 8 mA at 54 MHz; program, write and erase 35 mA; standby 12 uA typ.",
+   "used": "the quad read as nominal, programming as the high end."
+  }
+ ]
+}

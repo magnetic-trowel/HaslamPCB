@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD5542A",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AD5542A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b3b6e8f19541c3aefd6695835afac29a.pdf",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-25",
+   "sha256": "8ad00fec331dde5fbd88bccd41899c386a05fee5f4828d9ce3d6ef5166e5903c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.000125,
+   "cond": "VDD, inputs at the rails, whole temperature range; VLOGIC takes 15 uA more",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.00015,
+   "cond": "VDD, same condition, maximum; VLOGIC takes 24 uA more",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

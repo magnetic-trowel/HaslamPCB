@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9511A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA9511A(?![0-9])",
+ "summary": "TCA9511A: hot-swap I2C bus buffer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9511a.pdf",
+   "revision": "SCPS272C - OCTOBER 2019 - REVISED JANUARY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a113bc5d75a7fc8098f15add620ce97db6f034bf40d30337e6e034b86fa94882"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0025,
+   "max": 0.0045,
+   "cond": "ICC, VCC = 5.5 V, SDAIN = SCLIN = 0 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0045,
+   "cond": "ICC, VCC = 5.5 V, SDAIN = SCLIN = 0 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

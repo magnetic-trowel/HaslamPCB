@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB212",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TUSB212(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb212.pdf",
+   "revision": "SLLSEX5A, August 2017, revised September 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "ae01af6419482179c83c852479e101445de4b672339e1899711535a1d058d679"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.022,
+   "max": 0.03,
+   "cond": "IACTIVE_HS, 480 Mbps traffic: typ 22 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.014,
+   "max": 0.022,
+   "cond": "IIDLE_HS, no traffic: typ 14 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "IACTIVE_HS, 480 Mbps traffic: max 30 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High-speed channel 22 mA typ, 30 mA max with traffic, 14 mA typ, 22 mA max without.",
+   "used": "traffic as nominal and maximum, no traffic as the low end."
+  }
+ ]
+}

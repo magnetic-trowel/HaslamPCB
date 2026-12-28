@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS31FL3236A",
+ "manufacturer": "Lumissil",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)IS31FL3236",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf",
+   "revision": "Rev. I, 10/14/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "855f834a6dcb7c2f99375638197666de87a1af71e33a28e1a05a206ec86b5282"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "quiescent, REXT = 3.3 kohm (typical only)",
+   "src": "ds",
+   "loc": "p. 5, ELECTRICAL CHARACTERISTICS"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.65,
+   "cond": "QFN, 4-layer standard board; eTQFP 38.72",
+   "src": "ds",
+   "loc": "p. 5, ABSOLUTE MAXIMUM RATINGS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The LED current flows into the outputs, up to 38 mA each, and is not in this number.",
+   "used": "the chip alone"
+  }
+ ]
+}

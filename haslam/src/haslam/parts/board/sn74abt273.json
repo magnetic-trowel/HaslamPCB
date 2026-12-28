@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74ABT273",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74ABT273A?(?![0-9])",
+ "summary": "SN74ABT273: octal D flip-flop with clear, BiCMOS.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74abt273.pdf",
+   "revision": "SCBS185B - FEBRUARY 1991 - REVISED JANUARY 1997",
+   "retrieved": "2026-12-25",
+   "sha256": "60de3f9efa6292e1880d06200938c161511ab9ea32b93a04770cc7cb9ec3c39f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.024,
+   "max": 0.03,
+   "cond": "ICC, outputs low, VCC = 5.5 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_max_A": {
+   "typ": 0.024,
+   "max": 0.03,
+   "cond": "ICC, outputs low, VCC = 5.5 V, IO = 0, the busiest state of the sheet",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "Ci, VI = 2.5 V or 0.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 67.0,
+   "max": 128.0,
+   "cond": "junction to ambient, by package: DB 115, DW 97, N 67, PW 128",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

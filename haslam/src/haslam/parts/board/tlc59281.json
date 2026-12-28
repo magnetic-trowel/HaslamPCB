@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC59281",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)TLC59281",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc59281.pdf",
+   "revision": "SBVS139B, January 2010, revised January 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "751495b089e2062ec535b4d3f9eadeff5f81cad90130268f11a6909a18d81f9c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "RIREF = 3 kohm, outputs blanked",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "RIREF = 3 kohm, outputs blanked, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The LED current flows into the outputs from the LED rail; with the outputs on and a lower RIREF the chip takes more (p. 4).",
+   "used": "RIREF = 3 kohm, outputs blanked"
+  }
+ ]
+}

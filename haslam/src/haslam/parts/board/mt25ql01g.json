@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT25QL01G",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT25QL01G",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/54d5e1fdcde84d7356ad3df0348a640a.pdf?productCode=C2061920",
+   "revision": "Rev. F",
+   "retrieved": "2026-12-25",
+   "sha256": "1ffadc83e876f1fd4286e02aa5f9b8a4f679f2bed7fbbbcf52f90d7611f17c08"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.035,
+   "cond": "ICC3, fast read, 133 MHz: max 35 mA",
+   "src": "ds",
+   "loc": "p. 85, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.055,
+   "cond": "ICC3, fast read, 90 MHz DTR: max 55 mA",
+   "src": "ds",
+   "loc": "p. 85, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: fast read with one, two or four data lines 35 mA at 133 MHz, 55 mA with double data rate at 90 MHz, program and erase 35 mA; standby 45 uA typ.",
+   "used": "the fast read as nominal, the double data rate read as the high end."
+  }
+ ]
+}

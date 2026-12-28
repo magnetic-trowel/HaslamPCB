@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB2514B",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB2514B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6c3e145f139571f448f841382155d3f0.pdf",
+   "revision": "DS00001692C",
+   "retrieved": "2026-12-24",
+   "sha256": "3fca1a17701a3fd513c867f4deab71887b317302ff7cbbc22310c1ddaa6bdaa9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.145,
+   "cond": "computed: configured, Hi-Speed host, base 70 mA with one downstream port + 3 further ports x 25 mA, typ",
+   "src": "ds",
+   "loc": "p. 41, Table 6-4",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.045,
+   "cond": "unconfigured, Hi-Speed host: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 41, Table 6-2"
+  },
+  "supply_max_A": {
+   "max": 0.16,
+   "cond": "computed: configured, Hi-Speed host, base 85 mA (Bi part) + 3 further ports x 25 mA, max",
+   "src": "ds",
+   "loc": "p. 41, Table 6-4",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current of the hub grows with the number of downstream ports in use. What the ports deliver to USB devices is separate and does not pass through the chip.",
+   "used": "all supplies together: unconfigured as the low end, all downstream ports in use at Hi-Speed as nominal and maximum."
+  }
+ ]
+}

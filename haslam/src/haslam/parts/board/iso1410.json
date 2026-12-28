@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1410",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "(?i)ISO1410",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1410.pdf",
+   "revision": "SLLSF22I, April 2018, revised August 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "82abfbcca01cb38301afa22717bd25cf16a2a37b1e609bb66a75fde72b14b7eb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VCC2, bus side; the logic side takes 1.71 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.1162,
+   "cond": "driver on, 5 V, 500 kbps, 54 ohm: ICC1 3.2 mA (p. 11) + ICC2 113 mA",
+   "src": "ds",
+   "loc": "p. 12, 6.12 Supply Current Characteristics: Side 2 (ICC2)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.1651,
+   "cond": "same state, maximum: ICC1 5.1 mA (p. 11) + ICC2 160 mA",
+   "src": "ds",
+   "loc": "p. 12, 6.12 Supply Current Characteristics: Side 2 (ICC2)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Each side has its own rail and the bus side takes nearly all. Without a bus load ICC2 is 4.5 mA typ, 6.6 max at 5 V; with 54 ohm at 3.3 V 63 typ, 95 max.",
+   "used": "the sum of both sides at 5 V, 500 kbps with a 54 ohm load"
+  }
+ ]
+}

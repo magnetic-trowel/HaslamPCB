@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIT2551T",
+ "manufacturer": "SIT Microelectronics",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SIT2551T?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c959fc66efd6815316abe47998af0d3.pdf?productCode=C403912",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "35c221717e46be6af6f2b17b8b7ab5421df371ef0ad52c0d78be2bd9ca4bd34e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 6, supply current"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.01,
+   "cond": "ICC, recessive, no load: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 6, supply current"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 6, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state: dominant 50 mA typ, 70 mA max, recessive 6 mA typ, 10 mA max, standby 5 uA. Chinese-language sheet.",
+   "used": "recessive as the low end, dominant into 60 ohm as nominal and maximum."
+  }
+ ]
+}

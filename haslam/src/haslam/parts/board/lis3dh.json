@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS3DH",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS3DH(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fe5ca48c88184deb9f920ce8b9b86aeb.pdf",
+   "revision": "LIS3DH DocID17530 Rev 2, December 2016 (LCSC-hosted copy of the STMicroelectronics document)",
+   "retrieved": "2026-12-24",
+   "sha256": "852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2e-05,
+   "cond": "current consumption in normal mode (10-bit), ODR 100 Hz: typ 20 uA",
+   "src": "ds",
+   "loc": "p. 17, Table 12 Current consumption of operating modes"
+  },
+  "supply_min_A": {
+   "typ": 2e-06,
+   "cond": "current consumption, ODR 1 Hz, any mode: typ 2 uA",
+   "src": "ds",
+   "loc": "p. 17, Table 12 Current consumption of operating modes"
+  },
+  "supply_max_A": {
+   "typ": 0.000185,
+   "cond": "current consumption in normal or high-resolution mode, ODR 1344 Hz: typ 185 uA; the sheet prints typical values only",
+   "src": "ds",
+   "loc": "p. 17, Table 12 Current consumption of operating modes"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Table 12 gives typical currents by data rate: normal mode 2 uA (1 Hz), 11 uA (50 Hz), 20 uA (100 Hz), 73 uA (400 Hz), 185 uA (1344 Hz); low-power mode 2 uA (1 Hz) to 185 uA (5376 Hz); power-down 0.5 uA. No maximum is printed.",
+   "used": "100 Hz normal mode as the nominal value, 1 Hz as the low end and 1344 Hz normal mode as the high end; the data rate of the board is not known."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC100EP29DTG",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(?i)MC100?EP29(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc10ep29-d.pdf",
+   "revision": "February, 2026 - Rev. 12",
+   "retrieved": "2026-12-25",
+   "sha256": "5e591944948c59209e8e7bc681d0f2d0391b8780aa7d8cfc59e4b96fb588d40b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VCC - VEE",
+   "src": "ds",
+   "loc": "p. 1, specifications"
+  },
+  "supply_A": {
+   "typ": 0.048,
+   "cond": "IEE, 25 C: typ 48 mA",
+   "src": "ds",
+   "loc": "p. 6, dc characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "IEE, 85 C: max 60 mA",
+   "src": "ds",
+   "loc": "p. 6, dc characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "IEE leaves out the current of the output terminations.",
+   "used": "IEE"
+  }
+ ]
+}

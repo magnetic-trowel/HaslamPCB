@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVDA195",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65HVDA195(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvda195-q1.pdf",
+   "revision": "SLLS961C, July 2009, revised June 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "09783899cff3d4969946c1d518590372c163856e4066be0d9052c8bb4daef29d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00045,
+   "cond": "ISUP, normal mode, bus recessive: typ 450 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0075,
+   "cond": "ISUP, normal mode, bus dominant, bus load 500 ohm or more: max 7.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "LIN and MOST ECL interface. Normal mode: bus recessive 450 uA typ, bus dominant 1.2 mA typ, 7.5 mA max; asleep 13 uA.",
+   "used": "the recessive bus as nominal, the dominant bus as the high end."
+  }
+ ]
+}

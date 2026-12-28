@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74VHC1GT86",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74VHC1GT86(?![0-9])",
+ "summary": "MC74VHC1GT86: single 2-input XOR gate, TTL-level input.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74vhc1g86-d.pdf",
+   "revision": "August, 2026 - Rev. 26",
+   "retrieved": "2026-12-25",
+   "sha256": "f3f3aa48fed33d260710e5022485f3b1f6b00ba4c75a2984aa0750728031d52b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 8.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 4.2,
+   "max": 8.8,
+   "cond": "tPLH, tPHL, A or B to Y, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 320.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC-88A 377, SC-74A 320",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

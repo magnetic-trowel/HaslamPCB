@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TRF7970A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TRF7970(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/trf7970a.pdf",
+   "revision": "SLOS743M, August 2011, revised March 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "309eb9fe8b9c44150693f6309b261b0ffaf3c33ccc72f363ad1b526bc98e5433"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.07,
+   "cond": "ION2, TX at 100 mW, 5 V: typ 70 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0105,
+   "cond": "ION1, RX and AGC active, TX off: typ 10.5 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.15,
+   "cond": "ION3, TX at 200 mW, 5 V: max 150 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiver on without field 10.5 mA typ, sending at 100 mW 70 mA, at 200 mW 130 mA typ, 150 mA max; standby 1.9 mA.",
+   "used": "field on at half power as nominal, full power as the high end, receiver on without field as the low end."
+  }
+ ]
+}

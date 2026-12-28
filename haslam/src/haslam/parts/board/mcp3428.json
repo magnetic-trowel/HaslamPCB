@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP3428",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)MCP342[678]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8138155ea4153b899f19314f352840da.pdf",
+   "revision": "DS22226A",
+   "retrieved": "2026-12-25",
+   "sha256": "2225e15f20d6cc2dde03b775330a0e932f9d208ce0b139265ccd18f50453eb5e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_A": {
+   "typ": 0.000145,
+   "cond": "converting, VDD = 5 V",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_max_A": {
+   "max": 0.00018,
+   "cond": "converting, VDD = 5 V, maximum",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_min_A": {
+   "typ": 3e-07,
+   "cond": "standby, VDD = 5 V",
+   "src": "ds",
+   "loc": "p. 6, "
+  }
+ }
+}

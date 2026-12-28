@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HDC3020",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HDC302[012X](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hdc3020.pdf",
+   "revision": "SNAS778D, June 2021, revised July 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "733d31c0cfce545c4caa1e2a3b03ed3ca7191dbc165f171a0e2650b679328cc7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00011,
+   "cond": "IDD_ACTIVE, low power mode 0 (lowest noise): typ 110 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 5.4e-07,
+   "cond": "IDD_SLEEP, no active measurement, auto measurement mode, 25 C: typ 0.54 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.11152,
+   "cond": "computed: heater at full power, VDD = 3.3 V, 368 mW max / 3.3 V",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "While measuring 110 uA typ (170 max); between measurements 0.36 to 0.54 uA. The heater at full power takes 249 mW typ, 368 mW max at 3.3 V. The average follows from the measurement rate by an equation in the sheet.",
+   "used": "a running measurement as nominal, the heater at full power as the high end, waiting in the automatic mode as the low end."
+  }
+ ]
+}

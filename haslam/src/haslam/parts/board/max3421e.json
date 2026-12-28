@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3421E",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "MAX3421E?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1ae8a74d001f500ed7bdabbabfe9c4d5.pdf",
+   "revision": "Rev 4, July 2013",
+   "retrieved": "2026-12-24",
+   "sha256": "436111bce010e99d2e772828a89d042a40c8ab043a7daae5c898b4961878a003"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0087,
+   "cond": "ICC during idle, D+ high, D- low: typ 8.7 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.045,
+   "cond": "ICC, continuously transmitting at 12 Mbps, CL = 50 pF: max 45 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The VL pin draws 2.35 mA typ (10 mA max) more while SPI runs.",
+   "used": "bus idle as nominal, continuous transmission as the high end."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADUM3160",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "ADUM3160(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/90b94b324bdbd899e4eef96225f4febb.pdf?productCode=C284149",
+   "revision": "Rev. C, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "a874ef351672dd27e0a79ef24db5e25bc43d14f9f75a2219b38b8dfa0d2f0f06"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "computed: 6 mA + 6 mA, full speed, 50 pF, typical",
+   "src": "ds",
+   "loc": "p. 3, supply current table",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.016,
+   "cond": "computed: 8 mA + 8 mA, full speed, 50 pF, maxima",
+   "src": "ds",
+   "loc": "p. 3, supply current table",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.01,
+   "cond": "computed: 5 mA + 5 mA, low speed, 450 pF, typical",
+   "src": "ds",
+   "loc": "p. 3, supply current table",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Two supplies, one on each side of the barrier; the values are the sum of both. Full speed 6 mA typ, 8 mA max on each side, low speed 5 and 7 mA, idle 1.7 mA typ on the upstream side.",
+   "used": "full speed as nominal and maximum, low speed as the low end."
+  }
+ ]
+}

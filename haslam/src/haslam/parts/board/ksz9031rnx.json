@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KSZ9031RNX",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "KSZ9031(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/00002117F.pdf",
+   "revision": "DS00002117F",
+   "retrieved": "2026-12-24",
+   "sha256": "f7c402264e7b9b65e09f88242a0e8269e4c01e051cd515dbdbabb66dfff4f408"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.1062,
+   "cond": "computed: 100BASE-TX link up, no traffic: 1.2 V core 63.6 mA + 3.3 V digital I/O 13.9 mA + 3.3 V transceiver 28.7 mA",
+   "src": "ds",
+   "loc": "p. 54, Tables 6-1 (p. 53, 54) and 6-2 (p. 54), typ",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.2969,
+   "cond": "computed: 1000BASE-T link up, no traffic: 1.2 V core 210 mA + 3.3 V digital I/O 19.5 mA + 3.3 V transceiver 67.4 mA",
+   "src": "ds",
+   "loc": "p. 54, Tables 6-1 (p. 53, 54) and 6-2 (p. 54), typ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.3288,
+   "cond": "computed: 1000BASE-T full duplex, 100 % utilization: 1.2 V core 221 mA + 3.3 V digital I/O 41.5 mA + 3.3 V transceiver 66.3 mA",
+   "src": "ds",
+   "loc": "p. 54, Tables 6-1 (p. 53, 54) and 6-2 (p. 54), typ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Three rails; the sum is the current of all of them, which the evaluator splits by supply pads. Typical values only. With 2.5 V or 1.8 V I/O the I/O current is 31.5 or 23.6 mA, with a 2.5 V transceiver supply 57.9 mA.",
+   "used": "100BASE-TX without traffic as the low end, a 1000BASE-T link without traffic as nominal, 1000BASE-T at full load as the high end."
+  }
+ ]
+}

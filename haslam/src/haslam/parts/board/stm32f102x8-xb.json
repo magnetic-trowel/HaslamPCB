@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F102x8/xB",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F102[CR][8B]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/59bf91e69d93dd1c5b89108a7c53c2d1.pdf",
+   "revision": "DS5933 Rev 7",
+   "retrieved": "2026-12-25",
+   "sha256": "276652841a00ce34151f1898fcca4637cd5431b3a13af5c215555c6b3fa9c96a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0242,
+   "cond": "Run mode from Flash, external clock, 48 MHz, all peripherals enabled: typ 24.2 mA",
+   "src": "ds",
+   "loc": "p. 37, Table 16"
+  },
+  "supply_min_A": {
+   "typ": 0.0186,
+   "cond": "Run mode from Flash, external clock, 48 MHz, all peripherals disabled: typ 18.6 mA",
+   "src": "ds",
+   "loc": "p. 37, Table 16"
+  },
+  "supply_max_A": {
+   "max": 0.0361,
+   "cond": "Run mode from Flash, external clock, 48 MHz, all peripherals enabled, 85 C: max 36.1 mA",
+   "src": "ds",
+   "loc": "p. 32, Table 12"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ]
+}

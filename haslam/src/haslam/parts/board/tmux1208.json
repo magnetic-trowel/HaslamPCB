@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUX1208",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUX1208(?![0-9])",
+ "summary": "TMUX1208: 8-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1208.pdf",
+   "revision": "SCDS389C - AUGUST 2018 - REVISED DECEMBER 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "cb48bdb055671dc2f445d189cb3c605d73981f4373eb81c54da31341cfd84052"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.08,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.02,
+   "cond": "IDD, logic inputs = 0 V or 5.5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.0,
+   "cond": "input capacitance, logic, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "cond": "on-resistance, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 13.0,
+   "cond": "switch off, source, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 85.0,
+   "cond": "switch on, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 118.9,
+   "max": 134.6,
+   "cond": "junction to ambient, by package: PW 118.9, RSV 134.6",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

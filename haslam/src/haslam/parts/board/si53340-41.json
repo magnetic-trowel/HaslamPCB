@@ -1,0 +1,32 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si53340, Si53341",
+ "manufacturer": "Skyworks Solutions",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)SI5334[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.skyworksinc.com/-/media/SkyWorks/SL/documents/public/data-sheets/Si5334x-datasheet.pdf",
+   "revision": "Rev. 1.2, December 3, 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "833424a72f3fdea29262e6d2364f79c5d5d5c71011b4a8bb2674db6eab0f27dc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.14,
+   "cond": "IDD1, 3.3 V, outputs into the ac-coupled termination: typ 140 mA",
+   "src": "ds",
+   "loc": "p. 15, Table 3.3. DC Common Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.14,
+   "cond": "IDD1, the only figure, all outputs running: typ 140 mA",
+   "src": "ds",
+   "loc": "p. 15, Table 3.3. DC Common Characteristics"
+  }
+ }
+}

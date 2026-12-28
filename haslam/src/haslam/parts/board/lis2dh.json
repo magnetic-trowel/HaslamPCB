@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS2DH",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS2DH(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/25f9f7f7cec948439824a531d2b32387.pdf?productCode=C155670",
+   "revision": "Rev 1",
+   "retrieved": "2026-12-25",
+   "sha256": "f6f62e69a39b62ff42f79d80ad7134ea92ea6cbe665bae30c91f7b6041a56c67"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 2.5,
+   "max": 3.6,
+   "cond": "Vdd",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 1.1e-05,
+   "cond": "Idd, normal mode, 50 Hz ODR: typ 11 uA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2e-06,
+   "cond": "Idd, normal mode, 1 Hz ODR: typ 2 uA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "11 uA at 50 Hz and 2 uA at 1 Hz in normal mode, more at higher rates. The LIS2DH12 has a sheet of its own.",
+   "used": "50 Hz as nominal, 1 Hz as the low end."
+  }
+ ]
+}

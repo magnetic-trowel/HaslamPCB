@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC6578",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "DAC6578(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac7578.pdf",
+   "revision": "SBAS496B, March 2010, revised August 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "384236e44db678a780a49a838ad881d32bbc8c177e9d0b985093ceb4aca60f72"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "AVDD analog power supply",
+   "src": "ds",
+   "loc": "p. 4, POWER REQUIREMENTS"
+  },
+  "supply_A": {
+   "typ": 0.00086,
+   "cond": "IDD normal mode, AVDD = 2.7 to 3.6 V: 0.86 mA typ",
+   "src": "ds",
+   "loc": "p. 4, POWER REQUIREMENTS"
+  },
+  "supply_max_A": {
+   "max": 0.0014,
+   "cond": "IDD normal mode, AVDD = 3.6 to 5.5 V: 1.4 mA max",
+   "src": "ds",
+   "loc": "p. 4, POWER REQUIREMENTS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "1.02 mA typ, 1.4 mA max at 3.6 to 5.5 V; 0.86 mA typ, 1.3 mA max at 2.7 to 3.6 V.",
+   "used": "the typical value at 3 V, the maximum at 5 V."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS3231",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS3231(?![0-9M])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5101f986439e4595b0e0d04ae2a48583.pdf",
+   "revision": "Rev 7, March 2010",
+   "retrieved": "2026-12-24",
+   "sha256": "ec27766ea72ac63e94aff3d81536fcfd37067072a9ea40037017562dc9b5abfb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0003,
+   "cond": "ICCA active supply current, VCC = 5.5 V: max 300 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: active 200 uA at 3.63 V and 300 uA at 5.5 V, standby 110 and 170 uA. The DS3231M is a different chip with its own sheet.",
+   "used": "the active maximum at 5.5 V."
+  }
+ ]
+}

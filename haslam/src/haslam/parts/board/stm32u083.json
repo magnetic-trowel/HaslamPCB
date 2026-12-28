@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32U083xC",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32U083",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e12cc2a8d1185339e2edcfa0d6a294ce.pdf",
+   "revision": "DS14463 - Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "de2a1571cb4429bf1d148649b24b43658313e57aadf2bc9a23db070771259212"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00375,
+   "cond": "Run mode from Flash, cache on, external clock, range 1, 48 MHz, all peripherals disabled: typ 3.75 mA",
+   "src": "ds",
+   "loc": "p. 49, Table 26"
+  },
+  "supply_min_A": {
+   "typ": 0.00125,
+   "cond": "Sleep mode, Flash on, external clock, range 1, 48 MHz, all peripherals disabled: typ 1.25 mA",
+   "src": "ds",
+   "loc": "p. 56, Table 35"
+  },
+  "supply_max_A": {
+   "max": 0.0043,
+   "cond": "Run mode from Flash, cache on, external clock, range 1, 48 MHz, all peripherals disabled, 85 C: max 4.3 mA",
+   "src": "ds",
+   "loc": "p. 49, Table 26"
+  },
+  "clock_max_kHz": {
+   "max": 56000.0,
+   "cond": "core and bus clock fHCLK: max 56 MHz",
+   "src": "ds",
+   "loc": "p. 44, general operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The sheet is an early edition (Rev 2, March 2024) whose tables end at 48 MHz; the part runs up to 56 MHz. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ]
+}

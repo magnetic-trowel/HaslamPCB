@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCF8523",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "PCF8523(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCF8523.pdf",
+   "revision": "Rev. 7, April 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "409cb5ca8b0d04bcd4df3f2db463bcf35225b339bca2c5b0ee621636e7d42c3b"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 1.5e-07,
+   "cond": "IDD, I2C-bus inactive, clock-out disabled, VDD = 3.0 V, 25 C: typ 150 nA",
+   "src": "ds",
+   "loc": "p. 50, static characteristics"
+  },
+  "supply_A": {
+   "max": 0.0002,
+   "cond": "IDD, I2C-bus active, fSCL = 1000 kHz: max 200 uA",
+   "src": "ds",
+   "loc": "p. 50, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_min_A",
+    "supply_A"
+   ],
+   "says": "With the bus active only a maximum is printed; the typical 150 nA is time keeping with the bus quiet.",
+   "used": "bus-active maximum for the nominal state, quiet time keeping as the low end."
+  }
+ ]
+}

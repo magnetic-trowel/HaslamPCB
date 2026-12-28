@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPS22HH",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LPS22HH",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dfc1078b6410383bb07e110056ed0ddc.pdf?productCode=C2827824",
+   "revision": "DocID030890 Rev 2",
+   "retrieved": "2026-12-24",
+   "sha256": "4f8cf7896f3cd70dd8b9d04b7787fd4ed440f0c80769f88e30111eb9879ccf0a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 1.2e-05,
+   "cond": "Idd, low-noise mode, 1 Hz: typ 12 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 4e-06,
+   "cond": "Idd, low-current mode, 1 Hz: typ 4 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "At 1 Hz 4 uA in low-current mode and 12 uA in low-noise mode; the current rises with the output data rate up to 200 Hz.",
+   "used": "low-noise mode as nominal, low-current mode as the low end, both at 1 Hz."
+  }
+ ]
+}

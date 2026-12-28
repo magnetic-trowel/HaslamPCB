@@ -17,6 +17,18 @@
   }
  ],
  "params": {
+  "supply_A": {
+   "typ": 0.00045,
+   "cond": "quiescent current 450 uA typ, VS = 5 V, VCM = 2.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0006,
+   "cond": "quiescent current 600 uA max, VS = 5 V, VCM = 2.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
   "bandwidth_kHz": {
    "min": 400,
    "max": 650,
@@ -24,5 +36,16 @@
    "src": "ds",
    "loc": "p. 4, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With the common mode at -2 V the current is 950 uA typ, 1100 uA max.",
+   "used": "the VCM = 2.5 V row"
+  }
+ ]
 }

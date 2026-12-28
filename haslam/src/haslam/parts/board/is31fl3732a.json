@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS31FL3732A",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "IS31FL3732A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/96bb1b5d2fd88d47bbcba6828541b600.pdf?productCode=C2678761",
+   "revision": "Rev. C, 07/04/2017",
+   "retrieved": "2026-12-25",
+   "sha256": "28bf1782e129e41019bfaf023fc0c2eea4fcaccb3ad074a470c04ffb1f2a613b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00217,
+   "cond": "ICC, picture mode, all LEDs off, 3.6 V: typ 2.17 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "With all LEDs off 2.17 mA typ at 3.6 V; no maximum is printed. The LED current is not in this number; state it as a load of its own.",
+   "used": "all LEDs off; no high end is stated."
+  }
+ ]
+}

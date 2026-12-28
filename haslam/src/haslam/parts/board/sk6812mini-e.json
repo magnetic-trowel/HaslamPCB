@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SK6812MINI-E",
+ "manufacturer": "Opsco",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "SK6812[-_ ]?(MINI[-_ ]?)?E(?![B-Z])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0907a34a701b4aef568078003f6e9eae.pdf",
+   "revision": "SK6812MINI-E-012, Rev. B/1",
+   "retrieved": "2026-12-24",
+   "sha256": "d78c60d7a163c7fdb69db78a2fccf0faa8104532fdee0b0472736aaeac427cc7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.036,
+   "cond": "computed: 3 colours x 12 mA typ",
+   "src": "ds",
+   "loc": "p. 6, IC electrical parameters",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "cond": "static power consumption, outputs off: typ 0.6 mA",
+   "src": "ds",
+   "loc": "p. 6, IC electrical parameters"
+  },
+  "supply_max_A": {
+   "max": 0.0441,
+   "cond": "computed: 3 colours x 14.5 mA max + 0.6 mA",
+   "src": "ds",
+   "loc": "p. 6, IC electrical parameters",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One LED package. Brightness is set by pulse width, so the mean current is between dark and full white. This is the 12 mA version named in the sheet.",
+   "used": "dark as the low end, full white as nominal and high end."
+  }
+ ]
+}

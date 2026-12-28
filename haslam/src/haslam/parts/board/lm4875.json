@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM4875",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM4875(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4875.pdf",
+   "revision": "SNAS042C, January 2002, revised May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "fd7bce22337f1d4e8184ad86b05ac415416ef9dadfeb04df13ab1d9d09974a6e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "quiescent, no signal, no load, 5 V",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "typ": 0.275,
+   "cond": "0.75 W into 8 ohm (THD 1 %), VDD = 5 V, dissipation 0.625 W (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 5, Figure 9",
+   "method": "digitized",
+   "uncertainty": "+-4 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. The sheet gives 750 mW into 8 ohm (THD 1 %) and no signal 7 mA max.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

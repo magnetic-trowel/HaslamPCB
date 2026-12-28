@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65CML100",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65CML100(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65cml100.pdf",
+   "revision": "SLLS547, November 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "5f88c03dafeac4ca06a84ba05310712fcd66a8589ff4d099d2691ca9ee8847ec"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "ICC, device only: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "ICC, device only: max 12 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "9 mA typ, 12 mA max for the chip alone; the current of the 50 ohm loads at the output comes on top.",
+   "used": "the chip alone."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP112",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP112(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp112.pdf",
+   "revision": "SBOS473L, March 2009, revised July 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "6c8170ee079f3fbfa9dbfa6ab2baa2c15f750ce32afa05768d41b206c8846b56"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.8e-06,
+   "cond": "average IQ, serial bus inactive, 4 conversions per second (default): typ 4.8 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 5.5e-05,
+   "cond": "active quiescent current during conversion: typ 55 uA",
+   "src": "ds",
+   "loc": "p. 21, continuous conversion mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Averages at the default rate of 4 conversions per second, bus idle; 10 uA with 400 kHz bus traffic, 55 uA during a conversion.",
+   "used": "the default average as nominal, a running conversion as the high end."
+  }
+ ]
+}

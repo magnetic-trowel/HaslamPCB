@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC4370",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC4370",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/LPC4370.pdf",
+   "revision": "Rev. 2.4 — 13 January 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "a2fb283f07600ea34243209c46bbf7f9bc2146f9b59281b3f41b2b9b0d9ac828"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0815,
+   "cond": "active mode, while(1) from RAM, 204 MHz, PLL on, all peripherals disabled, Cortex-M0 in reset: typ 81.5 mA",
+   "src": "ds",
+   "loc": "p. 88, Table 10, IDD(REG)(3V3)"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "sleep mode, Cortex-M0 in reset: typ 5.0 mA",
+   "src": "ds",
+   "loc": "p. 88, Table 10, IDD(REG)(3V3)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, of a while(1) loop with the peripheral clocks off: enabled peripherals and real code add to them. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the highest clock as the nominal value, sleep mode as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "The current of the regulator pins VDD(REG)(3V3), which feed the core through the on-chip regulator; the pins VDD(3V3) supply the I/O rail and are not included."
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90UB934-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90UB934(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub934-q1.pdf",
+   "revision": "SNLS507C, September 2016, revised December 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "2c613563cb56bb7126e30266667b0006f075c99245c6329b99308a330543008d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.36,
+   "cond": "computed: VDD18 270 mA + VDDIO 90 mA at 1.89 V, 100 MHz, 12-bit HF mode, maxima",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.44,
+   "cond": "computed: VDD18 270 mA + VDDIO 170 mA at 3.6 V, 100 MHz, 12-bit HF mode, maxima",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, core at 1.8 V and I/O; only maxima are printed. Core 270 mA in the 12-bit high-frequency mode at 100 MHz, I/O 90 mA at 1.8 V and 170 mA at 3.3 V with the worst-case pattern and 8 pF loads.",
+   "used": "the sum with 1.8 V I/O as nominal, with 3.3 V I/O as the high end."
+  }
+ ]
+}

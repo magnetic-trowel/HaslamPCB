@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIT1021Q",
+ "manufacturer": "SIT",
+ "class": "ic",
+ "status": "board record",
+ "match": "SIT1021(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7bb2ecde94c0cc3179ef991b65c8f182.pdf?productCode=C7433978",
+   "revision": "V1.4, March 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "2c32f06f926d69a7c77b43d3d89df4e6c9ca3f2e4bdb9abaa790593484b3a0c5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00038,
+   "cond": "IBAT, normal mode, bus recessive: typ 380 uA",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0014,
+   "max": 0.003,
+   "cond": "IBAT, normal mode, bus dominant: max 3 mA",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Normal mode: bus recessive 380 uA typ, 600 uA max; bus dominant 1.4 mA typ, 3 mA max without the pull-up of the bus master; sleep 3 uA.",
+   "used": "the recessive bus as nominal, the dominant bus as the high end."
+  }
+ ]
+}

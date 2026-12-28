@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDT386",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN[67]5LVD[ST]386(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvdt386.pdf",
+   "revision": "SLLS394I, September 1999, revised December 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "6c5cbf83c73b9efdc5975d76796b5748658f68f06b7663c3e629ce3a85315fb5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "ICC, LVDx386 enabled, no load: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, LVDx386 enabled, no load: max 70 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Sixteen receivers, enabled without load; disabled at most 3 mA. The output load comes on top.",
+   "used": "enabled without load."
+  }
+ ]
+}

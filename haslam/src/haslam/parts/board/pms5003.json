@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PMS5003",
+ "manufacturer": "Plantower",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "PMS5003(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/product-files/3686/plantower-pms5003-manual_v2-3.pdf",
+   "revision": "V2.3, 2016-06-01",
+   "retrieved": "2026-12-25",
+   "sha256": "5d191d7c5b4990e7c350dfcc53e8e7961f4525d84cf8d8e42ac48e7e16153688"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.1,
+   "cond": "active current: at most 100 mA",
+   "src": "ds",
+   "loc": "p. 3, technical index"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed, with fan and laser running; standby at most 200 uA.",
+   "used": "that maximum."
+  }
+ ]
+}

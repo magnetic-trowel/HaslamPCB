@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FM24CL04B",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "FM24CL04B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ad76d8f060639e0ce34ac9e66b84996f.pdf?productCode=C914924",
+   "revision": "001-84455 Rev. *L",
+   "retrieved": "2026-12-25",
+   "sha256": "2cd0c6b6f3f5958beb0bb6741478eb1bdcba991c6278fd08eec820cde2238571"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.00017,
+   "cond": "IDD, SCL toggling at 400 kHz: max 170 uA",
+   "src": "ds",
+   "loc": "p. 9, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "IDD, SCL toggling at 1 MHz: max 300 uA",
+   "src": "ds",
+   "loc": "p. 9, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: 100 uA at 100 kHz, 170 uA at 400 kHz, 300 uA at 1 MHz; standby 3 uA typ.",
+   "used": "400 kHz as nominal, 1 MHz as the high end."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADuM1411",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ADUM141[0-2](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6b56336c8427d5ae7871fa61f9f4b278.pdf?productCode=C660417",
+   "revision": "Rev. J, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "0f3785a64b8f9f42e0eb6712243bdba6674df68a5cbbf9b50ab6a367f64761e7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "computed: 2.2 mA + 1.8 mA, ADuM1411, 5 V, DC to 2 Mbps, IDD1 + IDD2, typical",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, 5 V",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0129,
+   "cond": "computed: 7.6 mA + 5.3 mA, ADuM1411, 5 V, 10 Mbps, IDD1 + IDD2, maxima",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, 5 V",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies; the values are the sum of both at 5 V. The current follows the data rate: up to 2 Mbps 4 mA in all, 10 Mbps 9.2 mA; the ADuM1410 takes 3.6 and 11.6 mA, the ADuM1412 4 and 9.2 mA.",
+   "used": "up to 2 Mbps as nominal, the 10 Mbps maxima as the high end."
+  }
+ ]
+}

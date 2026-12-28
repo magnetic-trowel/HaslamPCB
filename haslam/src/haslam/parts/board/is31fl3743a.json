@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS31FL3743A",
+ "manufacturer": "Lumissil",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)IS31FL3743A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.lumissil.com/assets/pdf/core/IS31FL3743A_DS.pdf",
+   "revision": "Rev. C, 10/25/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "91a71c9901491174a392a23c4c615f8a9fd91d1b76a1fcc9c284eef749e6c5c3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.0018,
+   "cond": "quiescent supply current, all LEDs off, VCC = 3.6 V, 25 C (typical only)",
+   "src": "ds",
+   "loc": "p. 5, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The LED current flows through VCC too and is not in this number.",
+   "used": "all LEDs off; state the LED current as a load of its own"
+  }
+ ]
+}

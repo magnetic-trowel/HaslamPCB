@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB544",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB544(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb544.pdf",
+   "revision": "SLLSEZ0E, April 2017, revised April 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "a5deae825aee3ab879b40228817a630bfb687ee8213b89bf07cc308af1cbe0cc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.09,
+   "cond": "computed: 297 mW / 3.3 V, USB only, 5 Gbps, typical",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.175,
+   "cond": "computed: 578 mW / 3.3 V, USB and two DisplayPort lanes, typical",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed as power: USB only 297 mW, USB with two DisplayPort lanes 578 mW, four DisplayPort lanes 564 mW, no device 2.5 mW; typical values.",
+   "used": "USB only as nominal, USB with two DisplayPort lanes as the high end, each divided by 3.3 V."
+  }
+ ]
+}

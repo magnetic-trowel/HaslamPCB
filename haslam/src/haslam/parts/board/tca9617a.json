@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9617A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA9617A(?![0-9])",
+ "summary": "TCA9617A: I2C bus repeater with level shift.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9617a.pdf",
+   "revision": "SCPS244C - JUNE 2013 - REVISED JANUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "a81f4397c1896d47d0f1961c8a6f5356c5d76369953e24fe850ed30e9444c79f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCB; VCCA is 0.8 V to VCCB",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "max": 0.007,
+   "cond": "ICC of VCCB, both channels high",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "typ": 0.0057,
+   "max": 0.0081,
+   "cond": "ICC of VCCB, both channels low, VCCB = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 171.5,
+   "cond": "junction to ambient, package DGK 171.5",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

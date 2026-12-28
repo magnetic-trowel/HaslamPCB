@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV9152",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLV9152",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv9152.pdf",
+   "revision": "SBOS986E, October 2019, revised January 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "4af3a686edac694caa79ca7f5685e268d8f7426da719e362359caaa66f839c72"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00112,
+   "cond": "quiescent current per amplifier 560 uA typ x 2, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 12, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00137,
+   "cond": "quiescent current per amplifier 685 uA max x 2, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 12, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

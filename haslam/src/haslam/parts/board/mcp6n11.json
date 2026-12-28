@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP6N11",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MCP6N11",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4e5dd8a5c80a4b418e776d25a45dea1e.pdf",
+   "revision": "DS25073A",
+   "retrieved": "2026-12-25",
+   "sha256": "b08e0d74003c4ec2c7b77906b24dd4b03a4c69b46872238e495d61cf67416b8b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "quiescent current 800 uA typ, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_max_A": {
+   "max": 0.0011,
+   "cond": "quiescent current 1.1 mA max, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 5, "
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1231",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS1231",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1231.pdf",
+   "revision": "SBAS414D, July 2009, revised October 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "b9d5165a77d495c1394f78d417a2443395113909b7790df9b0a93610ceb37154"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.3,
+   "cond": "AVDD, DVDD",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.000995,
+   "cond": "computed: normal mode, 5 V, AVDD 900 uA + DVDD 95 uA (typical only)",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  }
+ }
+}

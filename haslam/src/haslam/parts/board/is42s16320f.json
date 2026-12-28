@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS42S16320F",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS4[25]S16320F(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/263f4748638457a6dececb347c992d4d.pdf?productCode=C1348750",
+   "revision": "Rev. B1",
+   "retrieved": "2026-12-25",
+   "sha256": "609905f14a488421b0a30425b21c9f7bef585363dbc4b88cb72c73a61d6d77e4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.18,
+   "cond": "Idd4, all banks active, burst of 4, -6: max 180 mA",
+   "src": "ds",
+   "loc": "p. 16, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: burst with all banks active 200, 180 and 150 mA in the -5, -6 and -7 grades, one bank cycling 140, 120 and 110 mA, refresh 160, 145 and 140 mA, idle with the clock running 25 mA. The output load is not in it.",
+   "used": "the burst maximum of the -6 grade, the largest of the ordinary states."
+  }
+ ]
+}

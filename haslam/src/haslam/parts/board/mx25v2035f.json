@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MX25V2035F",
+ "manufacturer": "Macronix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MX25V2035F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4f722901a15ae8400570fa7928c629e5.pdf?productCode=C2802933",
+   "revision": "Rev. 1.2, March 01, 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "8fc2755586471e0d972edabb76e13e13f505d12580b5557ec5c4311a8cf44838"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0065,
+   "max": 0.0095,
+   "cond": "ICC1, quad read at 104 MHz: typ 6.5 mA",
+   "src": "ds",
+   "loc": "p. 65, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC2, page program: max 10 mA",
+   "src": "ds",
+   "loc": "p. 65, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 6.5 mA typ, 9.5 mA max at 104 MHz, one data line 4.2 and 6.7 mA; program 5.8 mA typ, 10 mA max; standby 9 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

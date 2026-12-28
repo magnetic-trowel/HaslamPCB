@@ -1,0 +1,119 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RS3-4812S",
+ "manufacturer": "RECOM",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)RS3-4812S(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 3 W, SIP8",
+ "family": "RECOM RS3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://recom-power.com/pdf/Econoline/RS3.pdf",
+   "revision": "REV.: 4/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "83205b4cafe0245dd0cbac156ace27c1fce35878209e107115a1562c9ad81fa8"
+  }
+ ],
+ "params": {
+  "clock_kHz": {
+   "typ": 200.0,
+   "cond": "internal operating frequency, 20 to 100 % load",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "ripple_mV": {
+   "max": 50.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "isolation_kV": {
+   "min": 1.0,
+   "cond": "DC, input to output, tested 1 s; versions of 2 kV and 3 kV with suffix /H2, /H3",
+   "src": "ds",
+   "loc": "p. 3, Regulations and Protections"
+  },
+  "isolation_capacitance_pF": {
+   "max": 200.0,
+   "cond": "input to output; 30 pF with suffix /H2, /H3",
+   "src": "ds",
+   "loc": "p. 3, Regulations and Protections"
+  },
+  "ambient_max_C": {
+   "max": 71.0,
+   "cond": "operating ambient range from -40 C, full load",
+   "src": "ds",
+   "loc": "p. 4, Environmental"
+  },
+  "vin_nominal_V": {
+   "typ": 48.0,
+   "cond": "nominal input",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "vin_min_V": {
+   "min": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "vin_max_V": {
+   "max": 72.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 10000.0,
+   "cond": "no load, nominal input: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "vout_V": {
+   "typ": 12.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 0.25,
+   "cond": "rated output current: max 250 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 2200.0,
+   "cond": "largest capacitive load, start within 1 s",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 83.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  }
+ },
+ "package": {
+  "name": "SIP8 21.8x9.2x11.1mm",
+  "body_mm": [
+   21.8,
+   9.2,
+   11.1
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "CTRL",
+   "5": "NC",
+   "6": "VOUT+",
+   "7": "VOUT-",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 5, Dimension and Physical Characteristics"
+ }
+}

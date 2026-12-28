@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM95245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM95245(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm95245.pdf",
+   "revision": "SNIS148G, October 2007, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "50a6b315c1741db56715fe0efa4c082d7400d4acc125966bd60948ede0c33466"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00035,
+   "max": 0.00067,
+   "cond": "average quiescent current, 1 Hz conversion rate: typ 350 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00067,
+   "cond": "average quiescent current, 1 Hz conversion rate: max 670 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting once a second 350 uA typ, 670 uA max; standing by 300 uA.",
+   "used": "one conversion a second as nominal and maximum."
+  }
+ ]
+}

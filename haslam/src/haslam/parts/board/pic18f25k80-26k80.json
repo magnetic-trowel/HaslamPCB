@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC18F25K80/26K80/45K80/46K80/65K80/66K80",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC18L?F[246][56]K80",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8529a76ac0854f248c183b3cb3235156.pdf",
+   "revision": "DS39977C",
+   "retrieved": "2026-12-25",
+   "sha256": "8c623261d93e5ea70ad4ab0aa37479606f2e3d0d870f946ea7bf6583a1fde130"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "PRI_RUN, 64 MHz with PLL, VDD = 5 V, on-chip regulator on, 25 C: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 554, supply current table"
+  },
+  "supply_min_A": {
+   "typ": 0.0022,
+   "cond": "PRI_RUN, 16 MHz with PLL, VDD = 5 V, on-chip regulator on, 25 C: typ 2.2 mA",
+   "src": "ds",
+   "loc": "p. 554, supply current table"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "PRI_RUN, 64 MHz with PLL, VDD = 5 V, on-chip regulator on, 85 C: max 12 mA",
+   "src": "ds",
+   "loc": "p. 554, supply current table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet is a preliminary edition (2011). The LF types have no on-chip regulator and take at most 3.6 V: 7 mA typical, 11 mA maximum at 64 MHz. The enabled peripherals add their own currents, listed in the table of the power-down currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The highest clock: typical as the nominal value, maximum as the high end; a 16 MHz clock as the low end."
+  }
+ ],
+ "notes": [
+  "The core supply of the F types comes from an on-chip regulator; its capacitor is on VDDCORE/VCAP."
+ ]
+}

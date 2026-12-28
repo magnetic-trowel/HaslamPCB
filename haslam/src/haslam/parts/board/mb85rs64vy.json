@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MB85RS64VY",
+ "manufacturer": "Fujitsu",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MB85RS64VY",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/506081f0fdf2aaf151982c1403d2bbe3.pdf?productCode=C1020301",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "80f81b3c4377fed147758b5f1b87b61b0efcc42fa506a0caea39b16136b53554"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.003,
+   "cond": "IDD, SCK at 33 MHz: max 3 mA",
+   "src": "ds",
+   "loc": "p. 14, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: 3 mA at 33 MHz, 2.3 mA at 25 MHz; standby 60 uA; the output load is not in it.",
+   "used": "33 MHz as nominal and maximum."
+  }
+ ]
+}

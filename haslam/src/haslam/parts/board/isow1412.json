@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISOW1412",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ISOW1412(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/isow1412.pdf",
+   "revision": "SLLSF86D, May 2018, revised August 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "3e46deca77909a2aab205ffae1ea0df4630a888126ef6dd60caaa08d6e4fa4b4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.09,
+   "max": 0.122,
+   "cond": "IDD, isolated output at 3.3 V, 500 kbps, 54 ohm, VDD = 5 V: typ 90 mA, max 122 mA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics, supply current"
+  },
+  "supply_max_A": {
+   "typ": 0.111,
+   "max": 0.158,
+   "cond": "IDD, isolated output at 3.3 V, 500 kbps, 54 ohm, VDD = 3.3 V: typ 111 mA, max 158 mA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Isolated transceiver with its own power converter; the converter supply at 5 V, driver on at 500 kbps: 62 mA into 120 ohm, 90 mA into 54 ohm typ, 122 mA max; at 3.3 V 111 and 158 mA. The logic supply takes a few mA more. Current drawn from the isolated output comes on top.",
+   "used": "54 ohm at 5 V as nominal, at 3.3 V as the high end."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HCT540",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74HCT540(?![0-9])",
+ "summary": "SN74HCT540: octal inverting buffer, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hct540.pdf",
+   "revision": "SCLS008C - MARCH 1984 - REVISED MARCH 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "e525a0e95e7bfb12d7e2d20a0496d3e11ed8ad7d8cc03dbe756cb7db2e3f18bc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 35.0,
+   "cond": "Cpd, per buffer/driver no load",
+   "src": "ds",
+   "loc": "p. 3, operating characteristics"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 58.0,
+   "max": 69.0,
+   "cond": "junction to ambient, by package: DW 58, N 69",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

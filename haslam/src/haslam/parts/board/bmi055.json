@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMI055",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMI055(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/581634f34cf94ece9b9b36bc78692541.pdf?productCode=C189620",
+   "revision": "revision 1.2, July 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "64ced53ae5be693ba548cbae74c3ca472023c3547d54e6a30e7ff55ec46c0700"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "IDD, gyroscope, normal mode: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00013,
+   "cond": "IDD, accelerometer, normal mode: typ 130 uA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.005,
+   "cond": "IDD, gyroscope, normal mode: typ 5 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Gyroscope 5 mA in normal and 2.5 mA in fast power-up mode, accelerometer 130 uA in normal mode and 6.5 uA in the first low-power mode; all typical, the two currents add up.",
+   "used": "the gyroscope as nominal and maximum, the accelerometer alone as the low end."
+  }
+ ]
+}

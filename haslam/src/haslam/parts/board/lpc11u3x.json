@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC11U34/35/36/37",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC11U3[4-7]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/LPC11U3X.pdf",
+   "revision": "Rev. 2.5 — 12 September 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "8e033ba434e2cb3e08d3d06d9fdd51cd4b7b02af1c44484d977e3fbe62843853"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "active mode, while(1) from Flash, 50 MHz, VDD = 3.3 V: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 35, Table 5, IDD"
+  },
+  "supply_min_A": {
+   "typ": 0.001,
+   "cond": "sleep mode, 12 MHz, VDD = 3.3 V: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 35, Table 5, IDD"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD supply voltage, core and external rail: min 1.8 V, typ 3.3 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 35, Table 5"
+  },
+  "rise_time_ns": {
+   "min": 3.0,
+   "max": 5.0,
+   "cond": "output rise time: min 3.0 ns, max 5.0 ns",
+   "src": "ds",
+   "loc": "p. 50, I/O pins, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, of a while(1) loop with the peripheral clocks off: enabled peripherals and real code add to them. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the highest clock as the nominal value, sleep mode as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

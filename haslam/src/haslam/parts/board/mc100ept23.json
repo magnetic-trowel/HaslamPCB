@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC100EPT23",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "MC100EPT23(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc100ept23-d.pdf",
+   "revision": "Rev. 20, June 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "96b382df6bb38d2540545ce68beb8fbe43b55d9865c81053797f607d5f2e5e99"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.027,
+   "max": 0.04,
+   "cond": "ICCL, both outputs low: typ 27 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.02,
+   "max": 0.035,
+   "cond": "ICCH, both outputs high: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "ICCL, both outputs low: max 40 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Outputs low 27 mA typ, 40 mA max, outputs high 20 mA typ, 35 mA max; the output load is not in it.",
+   "used": "in operation at 25 C."
+  }
+ ]
+}

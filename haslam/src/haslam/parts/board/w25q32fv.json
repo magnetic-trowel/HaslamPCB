@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25Q32FV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25Q32FV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/01108dbc49934bc3aef24cc367e802f8.pdf?productCode=C29067",
+   "revision": "Revision J, June 03, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "96eb24acd6da2e8cf2171de2ac6a6f2eac6c0663789f97b2592e45901b9bb35f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.02,
+   "cond": "ICC3, read, 104 MHz: max 20 mA",
+   "src": "ds",
+   "loc": "p. 83, section 9.4"
+  },
+  "supply_max_A": {
+   "typ": 0.02,
+   "max": 0.025,
+   "cond": "ICC5 to ICC7, program and erase: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 83, section 9.4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 15 mA max at 50 MHz, 18 mA at 80 MHz, 20 mA at 104 MHz, no typical value printed; program and erase 20 mA typ, 25 mA max; standby 10 uA.",
+   "used": "the fastest read as nominal, program and erase as the high end."
+  }
+ ]
+}

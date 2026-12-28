@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC14066B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)14066B?(?![0-9U])",
+ "summary": "MC14066B: quad bilateral switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc14066b-d.pdf",
+   "revision": "August, 2025 - Rev. 11",
+   "retrieved": "2026-12-25",
+   "sha256": "35990324cb5e781ea470a0a38fa4ab20b912f6a52b879a12bb6ff36617add290"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "supply voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 0.005,
+   "max": 0.25,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "Cin, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ }
+}

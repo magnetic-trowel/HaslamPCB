@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8711",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8711",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8711.pdf",
+   "revision": "SLVSC40H, June 2013, revised May 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "d04e2538bc6e1bea359037ce1e8ab39a36e8100197319951d4f3d19884a60843"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.017,
+   "cond": "VM = 24 V",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "VM = 24 V, maximum",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "A gate driver for a stepper: the motor current flows through outside MOSFETs.",
+   "used": "the driver's own current"
+  }
+ ]
+}

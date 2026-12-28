@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSV912",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TSV912",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/953556c355b592230fd7c9117790bce1.pdf",
+   "revision": "DS4899 Rev 12, November 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "5c5d25d9eb593dbb1192ae94e69d679c4b0156b206b5b035fbface2b7e195a0f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 0.00156,
+   "cond": "quiescent current per channel 780 uA typ x 2, VCC = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 9, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0022,
+   "cond": "quiescent current per channel 1.1 mA max x 2, VCC = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 9, ",
+   "method": "computed"
+  }
+ }
+}

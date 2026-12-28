@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD78",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN65HVD78(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd72.pdf",
+   "revision": "SLLSE11H, revised March 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "90426f60b3a025ab48232672c7cdbede5ed118d56061eee13ec777f7af4a25f0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.00075,
+   "cond": "ICC quiescent, driver and receiver enabled, no load: typ 750 uA",
+   "src": "ds",
+   "loc": "p. 7, 7.5 Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "cond": "ICC quiescent, driver disabled, receiver enabled, no load: typ 600 uA",
+   "src": "ds",
+   "loc": "p. 7, 7.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.066,
+   "cond": "supply current sending at 50 Mbps into RL = 54 ohm, read from the graph: 66 mA",
+   "src": "ds",
+   "loc": "p. 10, Figure 8, supply current vs signal rate",
+   "method": "digitized",
+   "uncertainty": "+/- 2 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Quiescent values are typical without a bus load (maximum 950 uA). The sheet prints the supply current without a bus load only as a table; the bus current of a driver on a terminated line (54 ohm) comes on top while it sends.",
+   "used": "receiving as the low end, driver enabled without load as nominal, sending at the full signalling rate into 54 ohm as the high end."
+  }
+ ]
+}

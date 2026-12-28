@@ -56,7 +56,9 @@ def test_winding_priority_and_replacement():
 def test_device_specific_operating_points():
     assert lookup("TPS565201DDCR")["f_sw_Hz"][0] == 500000
     assert "f_sw_Hz" not in lookup("TPS613222A")
-    assert lookup("ATtiny804-SS")["I_supply_A"][0] == .0024
+    # the record: active at the fastest clock of its table, 20 MHz at 5 V, as for the other tinyAVR parts; 10 MHz at 3 V (2.4 mA) lies in its range
+    typ, lo, hi, _ = lookup("ATtiny804-SS")["I_supply_A"]
+    assert typ == .0078 and lo < .0024 < hi
     assert lookup("DRV8837DSGR")["r_path_ohm"][0] == .28
 
 

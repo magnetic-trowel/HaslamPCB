@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAL6416",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCAL6416(?![0-9])",
+ "summary": "TCAL6416: 16-bit I/O expander with level shift, I2C.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcal6416.pdf",
+   "revision": "SCPS276E - JUNE 2022 - REVISED SEPTEMBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "7db5fa2c6c656e3178806f57ecff742cf5bafc5e60d7785b6f063f130d6c0077"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.08,
+   "max": 3.6,
+   "cond": "recommended supply voltages VCCI, VCCP",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 7e-06,
+   "cond": "ICCI + ICCP, inputs, fSCL = 400 kHz, VCCP = 3.6 V",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "ICCI + ICCP, inputs, fSCL = 400 kHz, VCCP = 3.6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1.5e-06,
+   "max": 4e-06,
+   "cond": "ICCI + ICCP, standby, VCCP = 3.6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "max": 5.0,
+   "cond": "input capacitance, SCL",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 47.1,
+   "max": 101.4,
+   "cond": "junction to ambient, by package: DGS 86.3, PW 101.4, RTW 47.1",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

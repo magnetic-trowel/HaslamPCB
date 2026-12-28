@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAL6408",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCAL6408(?![0-9])",
+ "summary": "TCAL6408: 8-bit I/O expander with level shift, I2C.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcal6408.pdf",
+   "revision": "SCPS277C - NOVEMBER 2022 - REVISED JANUARY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "44125e1eb0b8d95037762af2ec8fde3ac77a2c602e22342d1854f798c5b80332"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.08,
+   "max": 3.6,
+   "cond": "recommended supply voltages VCCI, VCCP",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 7e-06,
+   "cond": "ICCI + ICCP, inputs, fSCL = 400 kHz, VCCP = 3.6 V",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "ICCI + ICCP, inputs, fSCL = 400 kHz, VCCP = 3.6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1.5e-06,
+   "max": 3e-06,
+   "cond": "ICCI + ICCP, standby, VCCP = 3.6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M12L2561616A",
+ "manufacturer": "ESMT",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "M12L2561616A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f2a5cb32c8bfdccf811c95243da78377.pdf?productCode=C492195",
+   "revision": "Revision 1.4, May 25 2012",
+   "retrieved": "2026-12-24",
+   "sha256": "0d10ce83708e554acb75f8b59d40111d96fbb92721c3f3f447a13d132765856c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.085,
+   "cond": "ICC4, page burst, 4 banks activated, fastest grade: max 85 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed, fastest grade first: burst 85 mA, one bank cycling 65 mA, refresh 80 mA, idle 15 mA. The output load is not in it.",
+   "used": "the burst maximum, the largest of the ordinary states."
+  }
+ ]
+}

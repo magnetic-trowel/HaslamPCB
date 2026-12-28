@@ -1,0 +1,93 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BTS50005-1LUA",
+ "manufacturer": "Infineon",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)BTS50005-?1LUA",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d7886f72a0e8c0ef7b14f162ca527533.pdf",
+   "revision": "Rev. 1.10",
+   "retrieved": "2026-12-25",
+   "sha256": "2a842fe6722daef68cab6d91426688e2efb9c17ebc2c317fed1b3efaecbdf579"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.8,
+   "max": 18,
+   "cond": "VS, normal operation; 3.1 to 28 V with deviations",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "supply_A": {
+   "typ": 0.002,
+   "cond": "GND pin current, switched on, diagnosis on, without the load current",
+   "src": "ds",
+   "loc": "p. 25, "
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 25, "
+  },
+  "supply_min_A": {
+   "typ": 1e-06,
+   "cond": "off, TJ 85 C or less",
+   "src": "ds",
+   "loc": "p. 25, "
+  },
+  "switch_high_side_mohm": {
+   "typ": 0.6,
+   "cond": "VS 5.8 V or more, TJ = 25 C (1.1 max at 150 C)",
+   "src": "ds",
+   "loc": "p. 26, "
+  },
+  "iout_max_A": {
+   "typ": 65,
+   "cond": "nominal load current, ambient 85 C, 2s2p board; 57 A min",
+   "src": "ds",
+   "loc": "p. 26, "
+  },
+  "sw_abs_max_V": {
+   "max": 35,
+   "cond": "VS, absolute maximum",
+   "src": "ds",
+   "loc": "p. 7, "
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 8, "
+  },
+  "theta_jc_K_W": {
+   "max": 0.4,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "theta_ja_K_W": {
+   "typ": 18,
+   "cond": "2s2p board, 32 on a one-layer board with 600 mm2",
+   "src": "ds",
+   "loc": "p. 10, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The load current flows through VS and is not in this number.",
+   "used": "the control part, switched on"
+  }
+ ]
+}

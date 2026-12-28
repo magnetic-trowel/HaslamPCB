@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8316",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "DRV8316C?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8316.pdf",
+   "revision": "SLVSF16B, revised April 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "39f1977bf713d0697b12967d818c2150bfb697a80fd34baf4a13e322cb50c6b0"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "IVMS standby mode current, buck regulator disabled: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.011,
+   "cond": "IVM operating mode current, fPWM = 25 kHz, buck regulator disabled: typ 11 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.027,
+   "cond": "IVM operating mode current, fPWM = 200 kHz, buck regulator enabled, over temperature: max 27 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers. The document in hand is that of the DRV8316, not of its C revision. What the buck regulator feeds is not included either.",
+   "used": "standby as the low end, 25 kHz as nominal, 200 kHz as the high end; state the motor current as a load of its own."
+  }
+ ]
+}

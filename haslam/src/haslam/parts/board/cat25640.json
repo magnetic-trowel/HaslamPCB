@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CAT25640",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "CAT25640(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/cat25640-d.pdf",
+   "revision": "Rev. 12, March 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "a237037a17fa025ddf5db85ff094f44f94d281a1e7dbf859c19845ae09406617"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.002,
+   "cond": "ICCR, read, 5.5 V, 10 MHz: max 2 mA",
+   "src": "ds",
+   "loc": "p. 2, DC operating characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICCW, write, 5.5 V: max 3 mA",
+   "src": "ds",
+   "loc": "p. 2, DC operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: reading 2 mA, writing 3 mA, at 5.5 V; standby microamperes.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

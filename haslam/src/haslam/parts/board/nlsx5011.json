@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NLSX5011",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NLSX5011(?![0-9])",
+ "summary": "NLSX5011: 1-bit auto-direction level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nlsx5011-d.pdf",
+   "revision": "May, 2024 - Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "52d0f9900a6df1df83d0684d21a3fd220d626041de482f2d6989adc97e6cb633"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.9,
+   "max": 4.5,
+   "cond": "recommended operating supply voltage VL",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 0.9,
+   "max": 4.5,
+   "cond": "recommended operating supply voltage VCC",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "IQVL, static, -40 to 85 C; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "max": 1.0,
+   "cond": "IQVCC, static, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

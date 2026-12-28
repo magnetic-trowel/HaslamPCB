@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MM74HC164",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MM74HC164(?![0-9])",
+ "summary": "MM74HC164: 8-bit serial-in parallel-out shift register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mm74hc164-d.pdf",
+   "revision": "August, 2024 - Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "61593445f6e2bdd33bf165b5d17310b076d8bdd86a4872b6ed12a0cb6c18479b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VCC = 6.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 150.0,
+   "cond": "CPD, per package, VCC = 5.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "max": 35.0,
+   "cond": "tPHL, tPLH, Clock to Output, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "transition_time_ns": {
+   "max": 15.0,
+   "cond": "tTHL, tTLH, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ }
+}

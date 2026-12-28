@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP3021",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)MCP3021",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7817c1e8250144ca9b2d2c5806e0112f.pdf",
+   "revision": "DS21805A_CN (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "492cced3b282531eb9e0758522fc798fa22cc7edc3fc790b2e437a58d9e21176"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.000175,
+   "cond": "converting, VDD = 5 V",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "converting, VDD = 5 V, maximum",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

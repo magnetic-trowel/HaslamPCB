@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATWINC1500-MR210, ATWINC1510-MR210",
+ "manufacturer": "Microchip",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)ATWINC15[01]0(?!B)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4942d139bd4c0c00aaa66a9e60d3a039.pdf",
+   "revision": "DS70005304E",
+   "retrieved": "2026-12-25",
+   "sha256": "529caa1f84c7520e7dc31af055d9b43e217bb9d5616a2dac135afd30939856f5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 4.2,
+   "cond": "VBATT",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.083,
+   "cond": "ON_Receive, IVBATT 61 mA + IVDDIO 22 mA, 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00039,
+   "cond": "ON_Doze, IVBATT 380 uA + IVDDIO below 10 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.291,
+   "cond": "ON_Transmit, 802.11g 6 Mbps, 17.5 dBm, IVBATT 269 mA + IVDDIO 22 mA: the largest typical value",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ }
+}

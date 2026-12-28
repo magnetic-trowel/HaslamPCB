@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADXL373",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADXL373(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/04c5f7e58d776d9d4f7c05a401c5f473.pdf?productCode=C3216386",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "2b651a64d96d78d420c1db89155cb0f52495b39873e4d7236bc53124573c9c83"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.9e-05,
+   "cond": "supply current, 2560 Hz, normal operation, 2.5 V: typ 19 uA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  },
+  "supply_min_A": {
+   "typ": 1.4e-06,
+   "cond": "supply current, instant-on mode: typ 1.4 uA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  },
+  "supply_max_A": {
+   "typ": 2.9e-05,
+   "cond": "supply current, 2560 Hz, low noise mode: typ 29 uA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring at 2560 Hz 19 uA, in the low noise mode 29 uA, instant-on mode 1.4 uA, all typical.",
+   "used": "normal operation as nominal, the low noise mode as the high end, instant-on mode as the low end."
+  }
+ ]
+}

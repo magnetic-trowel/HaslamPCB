@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC1G66",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74LVC1G66[DY]\\w\\w))74LVC1G66(?!\\d)",
+ "summary": "SN74LVC1G66: single analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf",
+   "revision": "SCES323R - JUNE 2001 - REVISED SEPTEMBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "af2414fb2e9462291fd7aae7a5315898210472aa518de4c8edff179c9daf9280"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 9.0,
+   "cond": "Cpd, f = 10 MHz, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 10, operating characteristics"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VC = VCC or GND, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "Cic of the control input, VCC = 5 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 6.0,
+   "cond": "Cio(off), switch off, VCC = 5 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "switch_on_ohm": {
+   "typ": 7.5,
+   "max": 15.0,
+   "cond": "ron, VI = VCC or GND, IS = 24 mA, VCC = 3 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 132.0,
+   "max": 355.0,
+   "cond": "junction to ambient, by package: DBV 262, DCK 313, DRL 142, DRY 355, DSF 348, YZP 132",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "notes": [
+  "supply_abs_max_V: 6.0 V holds for the DCK and DBV packages, the sheet prints 6.5 V for the others."
+ ]
+}

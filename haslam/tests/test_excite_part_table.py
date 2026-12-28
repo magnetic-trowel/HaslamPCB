@@ -89,6 +89,18 @@ def test_every_board_record_is_valid_and_reaches_the_evaluator():
     assert len(parts_table()) == len(recs) and sum(not e["data"] for e in parts_table()) == len(static)
 
 
+def test_a_record_without_facts_keeps_a_sister_from_answering(tmp_path):
+    """The part's own record states no fact the evaluator reads: nothing is the answer, not the numbers of the family's broader pattern."""
+    full = next(r for r in board.records().values() if r["class"] == "ic" and board.facts(r).get("I_supply_A"))
+    bare = {k: v for k, v in full.items() if k not in ("params", "library")}
+    for name, r in (("a", dict(full, mpn="XQ2003", match="XQ2003[A-Z]?")), ("b", dict(bare, mpn="XQ2003B", match="XQ2003B(?![0-9])[A-Z]?", params={}))):
+        (tmp_path / f"{name}.json").write_text(json.dumps(r))
+    parts = board.table(tmp_path)
+    found = lambda text: board.lookup(text, best_match(parts, lambda e: e["match"], text))
+    assert found("XQ2003A")["I_supply_A"][0] == board.facts(full)["I_supply_A"]
+    assert best_match(parts, lambda e: e["match"], "XQ2003BD")["mpn"] == "XQ2003B" and found("XQ2003BD") == {}
+
+
 def test_the_evaluator_uses_every_supply_state_a_record_gives():
     """facts() falls back on a third and three times the typical current; a record whose quietest or busiest state it
     passes over that way (a low end above the typical value, a high end below it) is wrong."""
@@ -98,6 +110,16 @@ def test_the_evaluator_uses_every_supply_state_a_record_gives():
             low, top = p.get("supply_min_A"), p.get("supply_max_A")
             assert low is None or got[0] == (low.get("typ") or pytest.approx(low["max"] * board.share(r)[0])), path.name
             assert top is None or got[2] == (top.get("max") or top["typ"]), path.name
+
+
+def test_programmable_logic_gets_the_published_range_and_no_nominal_value():
+    fpga = [r for r in board.records().values() if r["params"].get("supply_A", {}).get("type") == board.DESIGN_RANGE]
+    assert len(fpga) >= 10
+    for r in fpga:
+        p, got = r["params"], board.facts(r)["I_supply_A"]
+        assert got == [p["supply_min_A"]["typ"] if "supply_min_A" in p else p["supply_A"]["min"], p["supply_A"]["max"]]
+        assert "typ" not in p["supply_A"] and 0 < got[0] < got[1]
+        assert "RANGE: the current depends on the design" in board.sources(r)["I_supply_A"]
 
 
 def test_facts_of_a_record():
@@ -145,6 +167,29 @@ def test_facts_of_a_record():
     assert on("5 V synchronous step-up (boost) converter") == 0.047 and on("5 V synchronous step-down converter") == 0.068
 
 
+def test_a_sheet_with_only_a_maximum_gives_a_marked_range():
+    ds = dict(cond="", src="ds", loc="p. 1")
+    r = {"class": "ic", "mpn": "X", "manufacturer": "M", "sources": [dict(id="ds", kind="datasheet", url="https://x.example/a.pdf")],
+         "params": {"supply_A": dict(ds, max=0.001)}}
+    lo, typ, hi = board.facts(r)["I_supply_A"]
+    assert hi == 0.001 and typ == pytest.approx(board.TYP_OF_MAX[board.OTHER][0] * 0.001) and lo == typ / 3
+    assert "ASSUMED (typical)" in board.sources(r)["I_supply_A"]
+    for m in (0.003, 0.080):                                 # a busier state with its own maximum
+        r["params"]["supply_max_A"] = dict(ds, max=m)
+        assert board.facts(r)["I_supply_A"] == [lo, typ, m]
+    r["params"]["supply_max_A"] = dict(ds, max=0.003)
+    r["params"]["supply_A"]["typ"] = 0.0005                  # a printed typical value is never replaced
+    assert board.facts(r)["I_supply_A"] == [0.0005 / 3, 0.0005, 0.003]
+    assert "ASSUMED" not in board.sources(r)["I_supply_A"]
+    # a quiet state printed as a maximum alone: its assumed typical value is the low end, by the share of the part's function
+    r["function"], r["params"]["supply_A"] = "can", dict(ds, typ=0.05)
+    r["params"]["supply_min_A"], r["params"]["supply_max_A"] = dict(ds, max=0.01), dict(ds, max=0.07)
+    share, n, _, _ = board.TYP_OF_MAX["can"]
+    assert board.facts(r)["I_supply_A"] == [pytest.approx(share * 0.01), 0.05, 0.07]
+    said = board.sources(r)["I_supply_A"]
+    assert "ASSUMED (quiet state)" in said and f"{share} of it, the median for can ({n} sheets" in said and "ASSUMED (typical)" not in said
+
+
 def test_a_typical_current_of_the_busiest_state_is_not_multiplied():
     ds = dict(cond="", src="ds", loc="p. 1")
     assert board.facts({"class": "ic", "params": {"supply_A": dict(ds, typ=0.003), "supply_max_A": dict(ds, typ=0.003)}}) == \
@@ -161,9 +206,32 @@ def test_the_greatest_power_of_a_chip_is_no_running_current():
     assert "ASSUMED" not in board.sources(r)["I_supply_A"] and "no nominal value is assumed" in board.sources(r)["I_supply_A"]
 
 
+def test_the_assumed_shares_are_the_records_own_medians():
+    # python -m haslam.parts shares prints the table to copy when this fails
+    assert board.moved_shares(board.records().values()) == {}
+    assert all(n >= board.PAIRS_MIN and lo <= x <= hi for x, n, lo, hi in board.TYP_OF_MAX.values())
+
+
 def _printed(share, n, **more):
     ds = dict(src="ds", loc="p. 1")
     return [{"class": "ic", "mpn": "X", "params": {"supply_A": dict(ds, typ=share, max=1.0, cond="run")}, **more}] * n
+
+
+def test_a_group_with_its_own_share_is_not_in_that_of_the_others():
+    can, rest = _printed(0.4, board.PAIRS_MIN, function="can"), _printed(0.9, 3, function="rtc")
+    assert board.typ_of_max(can + rest) == {board.OTHER: (0.9, 3, 0.9, 0.9), "can": (0.4, board.PAIRS_MIN, 0.4, 0.4)}
+    assert board.typ_of_max(can[1:] + rest)[board.OTHER][1] == board.PAIRS_MIN + 2
+    avr, other = dict(_printed(0.6, 1)[0], mpn="ATmega328P"), dict(_printed(0.6, 1)[0], mpn="ATxmega32A4U")
+    assert [board.share({**r, "class": "mcu"})[1] for r in (avr, other)] == ["classic AVR", "mcu"]
+
+
+def test_only_a_moved_median_breaks_the_shares():
+    x, n, lo, hi = board.TYP_OF_MAX["can"]
+    parts = lambda v: [r for g, (y, *_) in board.TYP_OF_MAX.items() if g not in ("can", board.OTHER, "mcu", "classic AVR")
+                       for r in _printed(y, 2, function=g)] + _printed(v, 2, function="can") + \
+        _printed(board.TYP_OF_MAX[board.OTHER][0], 2) + _printed(board.TYP_OF_MAX["mcu"][0], 2, **{"class": "mcu"}) + \
+        _printed(board.TYP_OF_MAX["classic AVR"][0], 2, **{"class": "mcu", "mpn": "ATtiny85"})
+    assert board.moved_shares(parts(x + 0.04)) == {} and board.moved_shares(parts(x + 0.2)) == {"can": (x, round(x + 0.2, 2))}
 
 
 def test_only_a_pair_of_one_operating_state_counts():
@@ -184,11 +252,23 @@ def test_only_a_pair_of_one_operating_state_counts():
 
 @pytest.mark.parametrize("value, lib, same_as", [
     # the value names another part than the footprint: known, or unknown to the records (no fact at all)
-    
-    ("BMP580", "Package_LGA:BMP388", None), ("SK6803Mini-E", "prettylib:Tonyu-SK6812MINI-E", None),
+    ("BMP580", "Package_LGA:BMP388", None), ("BMX160", "digikey-footprints:LGA-14L_2.5x3mm__LSM6DS3", "BMX160"),
+    ("RV-8803", "RV-3028", "RV-8803"), ("SK6812", "keyboard_parts:LED_RGB_SK6812Mini-E", "SK6812"),
+    ("SK6803Mini-E", "prettylib:Tonyu-SK6812MINI-E", None), ("LSM6DS3TR", "LCSC_parts:LSM6DSOTR_LGA-14", "LSM6DS3"),
+    ("WS2812B", "LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm", "WS2812B"),
+    # the footprint library's nickname names the library's subject
     ("NCP115AMX330TCG", "RP2040_minimal:OnSemi_XDFN4-1EP_1.0x1.0mm_EP", None), ("RED", "SparkFun_IMU_Breakout_ICM-20948:LED-0603", None),
-    ("LM2596-5.0", "LM2596", "LM2596"), ("~", "Module:Raspberry_Pi_Pico", "Raspberry_Pi_Pico"), ("MCU", "x:RP2040-QFN-56", "RP2040"),
-    ("C2040123", "x:RP2040-QFN-56", "RP2040"), ("SOT95P251X112-3N", "x:NDS331N", "NDS331N"), ("Raspberry-Pi-Pico-W", "", None)])
+    # the footprint spells out the part that the value names, or the value extends the footprint's name
+    ("ESP32", "Espressif:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1"), ("SK6812MINI", "libs2:YS-SK6812MINI-E_REVERSE", "SK6812MINI-E"),
+    ("SK6812", "keyboard_parts:LED_RGB_SK6812Mini-E", "SK6812MINI-E"), ("SK6812", "LED_SMD:LED_SK6812_PLCC4_5.0x5.0mm_P3.2mm", "SK6812"),
+    ("SK6812-E", "irex_LED_SMD:LED_SK6812-E_3.2x2.8mm", "SK6812MINI-E"),
+    ("WS2812B", "XL-1010RGBC-WS2812B", "XL-1010RGBC-2812B"), ("LM2596-5.0", "LM2596", "LM2596"),
+    # a value that names no part leaves it to the footprint: a description, a quantity, a size, an order code, a land pattern
+    ("~", "Module:Raspberry_Pi_Pico", "Raspberry_Pi_Pico"), ("MCU", "x:RP2040-QFN-56", "RP2040"), ("C2040123", "x:RP2040-QFN-56", "RP2040"),
+    ("SOT95P251X112-3N", "x:NDS331N", "NDS331N"),
+    # spellings
+    ("SK6812_MINI_E", "", "SK6812MINI-E"), ("WS2812_2020", "", "WS2812B-2020"), ("SN74LS32N", "", "74LS32"), ("AVR-64DA32", "", "AVR64DA32"),
+    ("ESP-12", "", "ESP-12E"), ("Raspberry-Pi-Pico-W", "", None)])
 def test_the_value_names_the_part_before_the_footprint_does(value, lib, same_as):
     got = {k: v[:3] for k, v in lookup(f"{value} {lib}", value=value).items()}
     assert got == ({k: v[:3] for k, v in lookup(same_as).items()} if same_as else {})
@@ -210,19 +290,32 @@ def test_a_full_part_number_gets_its_own_record_and_a_family_its_range():
 
 
 @pytest.mark.parametrize("text,peak", [
-    
-    ("ESP32", .379), ("ESP32-D0WD-V3", .379), ("ESP32_DEVKIT_V1", .379), ("ESP32-WROOM-32D", .379), ("ESP32-CAM", .379), ("ESP32-WROOM-32E", .379)])
+    ("ESP32", .379), ("ESP32-D0WD-V3", .379), ("ESP32_DEVKIT_V1", .379), ("ESP32-WROOM-32D", .379), ("ESP32-CAM", .379), ("ESP32-WROOM-32E", .379),
+    ("ESP32-PICO-D4", .37), ("ESP32-S2", .31), ("ESP32-S2-MINI-1-N4R2", .302), ("ESP32-S2-WROOM", .34), ("ESP32-S3R8", .34),
+    ("ESP32-S3-WROOM-1-N16R8", .355), ("ESP32-S3-WROOM-2", .355), ("ESP32-C3FH4", .335), ("ESP32 C3 super mini", .335), ("XIAO ESP32C3", .335),
+    ("ESP32-C3-MINI-1", .35), ("ESP32-C3-WROOM-02-H4", .345), ("ESP32-C5-WROOM-1", .403), ("ESP32-C6", .354), ("ESP32-C6-MINI-1", .382),
+    ("ESP32-H2-MINI-1", .123), ("ESP32P4", .15)])
 def test_every_esp32_variant_gets_its_own_sheet(text, peak):
     assert lookup(text)["I_supply_A"][2] == peak
 
 
 @pytest.mark.parametrize("text,record", [
-    
-    ("LM2576S-ADJ", "lm2576tv-5g"), ("ProMicro", "promicro"), ("PROMICROLOCK", None), ("ProMicro Lily58:ProMicro", "promicro"),
-    ("ESP32-S3-MINI-1 RF_Module:ESP32-S2-MINI-1", "esp32-s3-mini-1-n4r2"), ("Raspberry_Pi_Pico_W", None)])
+    ("NRF24L01+PA+LNA", "nrf24l01-pa-lna"), ("nRF24L01_PA_LNA_ceramic", "nrf24l01-pa-lna"), ("NRF24L01_Breakout", "nrf24l01p"),
+    ("LM2576HVS-5", "lm2576hv"), ("LM2576S-ADJ", "lm2576tv-5g"), ("ProMicro", "promicro"), ("ProMicro_RP2040", "rp2040"), ("PROMICROLOCK", None),
+    ("ProMicro Lily58:ProMicro", "promicro"), ("ESP32-S3-MINI-1 RF_Module:ESP32-S2-MINI-1", "esp32-s3-mini-1-n4r2"),
+    ("ESP32-H2-MINI-1 RF_Module:ESP32-C3-MINI-1", "esp32-h2-mini-1"),
+    ("RP2040-Zero", "rp2040"), ("Raspberry Pi Pico", "raspberrypi-pico"), ("Raspberry_Pi_Pico_W", None), ("AP62301_TSOT", "ap62301wu-7")])
 def test_a_text_finds_the_record_of_its_own_part(text, record):
     hit = best_match([dict(r, name=p.stem) for p, r in board.records().items()], lambda r: r["match"], text)
     assert (hit and hit["name"]) == record
+
+
+def test_the_largest_input_voltage_is_the_one_for_operation():
+    for path, r in board.records().items():
+        top, limit = r["params"].get("vin_max_V"), r["params"].get("vin_abs_max_V")
+        if top:
+            assert "absolute" not in top["loc"].lower() and "limiting" not in top["loc"].lower(), path.name
+            assert limit is None or limit["max"] >= top["max"], path.name
 
 
 def test_corrected_records():
@@ -305,6 +398,17 @@ def test_a_printed_maximum_of_the_supply_current_is_the_high_end():
     assert not lost
 
 
+def test_no_board_record_hides_another():
+    """Of two board records that match one part number the longer match answers alone, so each part needs its facts in one record."""
+    entries = [(json.loads(p.read_text()), p.name) for p in sorted((library.ROOT.parent / "board").glob("*.json"))]
+    assert len(entries) > 400
+    for r, name in entries:
+        own = match_of(r["match"], r["mpn"])
+        for q, other in entries:
+            if q is not r and own and (m := match_of(q["match"], r["mpn"])):
+                assert len(m.group(0)) < len(own.group(0)), f"{other} hides {name}"
+
+
 # classes the evaluator does not read, whose facts share a key with one it does
 UNREAD = library.WOUND+('bridge','igbt','jfet','sense_resistor','fuse','resettable_fuse','ntc','inrush_limiter',
                         'led','crystal','resonator','photodiode','phototransistor')
@@ -336,6 +440,36 @@ FAMILY_NAMES = {
     "lm92": "LM92CIM", "lm99": "LM99CIMM/NOPB", "m24c04": "M24C04-W", "opt101": "OPT101P", "pn7160": "PN7160A1HN",
     "sx1308": "SX1308IMLTRT", "tle9250": "TLE9250SJ", "tmp302": "TMP302ADRLR", "tmp303": "TMP303ADRLR",
     "w65c21": "W65C21N6TPLG-14"}
+
+
+def test_every_board_record_is_found_by_the_parts_it_names():
+    entries = [dict(json.loads(p.read_text()), name=p.stem) for p in sorted((library.ROOT.parent / "board").glob("*.json"))]
+    lost = set()
+    for r in entries:
+        for mpn in filter(None, re.split(r"\s*[,;]\s*|\s+/\s+|\s+and\s+", re.sub(r"\([^)]*\)", "", r["mpn"]).strip())):
+            if best_match(entries, lambda e: e["match"], mpn, mpn) is not r:
+                lost.add(r["name"])
+    assert lost - set(FAMILY_NAMES) == set()
+    found = {n: best_match(entries, lambda e: e["match"], code, code) for n, code in FAMILY_NAMES.items()}
+    assert {n: e and e["name"] for n, e in found.items()} == {n: n for n in FAMILY_NAMES}
+
+
+@pytest.mark.parametrize("record, own, others", [
+    ("am26ls31", "AM26LS31CDR AM26LS31CN AM26LS31CNSR AM26LS31CDBR", "AM26LS31MFKB AM26LS32ACDR"),
+    ("m27c512", "M27C512 27C512 M27C512-10F1 M27C512-90B1", "W27C512-45Z AT27C512R-70PU TMS27C512-10JL AM27C512"),
+    ("lm35", "LM35 LM35AH LM35CAZ/NOPB LM35CZ LM35DH LM35DMX/NOPB LM35DP LM35DT LM35DZ/NOPB", "LM358 LM3578 LM350"),
+    ("lm45", "LM45 LM45B LM45C LM45BIM3 LM45CIM3X/NOPB", "LM4562 LM35"),
+    ("bq40z50-r2", "BQ40Z50-R2 BQ40Z50RSMR-R2 BQ40Z50RSMT-R2 BQ40Z50RSMR-R2G4", "BQ40Z50 BQ40Z50RSMR BQ40Z50RSMR-R1 BQ40Z50RSMR-R3"),
+    ("bq28z610", "BQ28Z610 BQ28Z610DRZR BQ28Z610DRZT BQ28Z610DRZRG4", "BQ28Z610-R1 BQ28Z610DRZR-R1 BQ28Z610DRZT-R1"),
+    ("tps25751", "TPS25751 TPS25751DREFR TPS25751SRSMR", "TPS25751A TPS25751ADREFR TPS25750DRJKR"),
+    ("hmc349", "HMC349ALP4CE HMC349ALP4CETR", "HMC349AMS8G HMC349MS8G"),
+    ("tps65983b", "TPS65983B TPS65983BAZBHR", "TPS65983 TPS65983AZBHR TPS65983ABZBHR"),
+    ("asek", "ASEK-32.768kHz ASEK-32.768KHZ-L-R-T", "")])
+def test_order_codes_find_their_record(record, own, others):
+    entries = [dict(json.loads(p.read_text()), name=p.stem) for p in sorted((library.ROOT.parent / "board").glob("*.json"))]
+    found = lambda mpn: (best_match(entries, lambda e: e["match"], mpn, mpn) or {}).get("name")
+    assert {m: found(m) for m in own.split()} == dict.fromkeys(own.split(), record)
+    assert record not in {found(m) for m in others.split()}
 
 
 def test_the_lookup_table_is_up_to_date():

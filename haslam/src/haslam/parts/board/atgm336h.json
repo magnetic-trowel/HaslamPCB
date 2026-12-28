@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATGM336H-5NR32",
+ "manufacturer": "Zhongkewei",
+ "class": "module",
+ "status": "board record",
+ "match": "ATGM336H(?!-?6N)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/324902c13fc382bfbb75e6be81d91add.pdf?productCode=C5117921",
+   "revision": "Chinese user manual as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "cb6c55118d210b6ef75f36475823ca9a896e89407a685d53811aa485f3991437"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.026,
+   "cond": "typical consumption, GPS and BDS, 3.3 V: below 26 mA",
+   "src": "ds",
+   "loc": "p. 10, technical data"
+  },
+  "supply_max_A": {
+   "max": 0.1,
+   "cond": "Ipeak, VCC peak current without antenna: 100 mA",
+   "src": "ds",
+   "loc": "p. 9, recommended operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Continuous operation is printed as less than 26 mA at 3.3 V; the VCC peak without the antenna is 100 mA (p. 9). The manual is that of the 5NR32 variant.",
+   "used": "26 mA as the maximum of the nominal state, the peak as the high end."
+  }
+ ]
+}

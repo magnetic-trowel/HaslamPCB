@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4051B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD405[123]B?(?![0-9AU])",
+ "summary": "CD4051B: 8-channel analog multiplexer; the CD4052B (dual 4-channel) and CD4053B (triple 2-channel) share the sheet.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4051b.pdf",
+   "revision": "SCHS047O - AUGUST 1998 - REVISED MAY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "f8e437523a059347d0a9ab4ee729b2334303681f334aeb896067d6e0af78e52d"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 60.0,
+   "cond": "IDD, VDD = 10 V, VEE = VSS = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "switch_on_ohm": {
+   "typ": 470.0,
+   "max": 1050.0,
+   "cond": "rON, VDD = 5 V, VEE = VSS = 0 V, 0 <= VIS <= VDD, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN of an address or inhibit input",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 64.0,
+   "max": 116.5,
+   "cond": "junction to ambient, by package: E 67, M 73, NS 64, PW 116.5",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "switch_on_ohm"
+   ],
+   "says": "The resistance falls with the supply: 470 ohm typ (1050 max) at 5 V, 180 (400) ohm at 10 V, 125 (240) ohm at 15 V.",
+   "used": "5 V, the supply nearest to a logic board's"
+  }
+ ]
+}

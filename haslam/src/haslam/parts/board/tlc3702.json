@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC3702",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLC3702",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc3702.pdf",
+   "revision": "SLCS013E, November 1986, revised March 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "ce7622601dffd3733742ba3d73aa71ac3217f1f3c8219c6d7e99ab3d2c3e8491"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 16,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 1.8e-05,
+   "cond": "both comparators, VDD = 5 V, outputs low, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "both comparators, VDD = 5 V, outputs low, no load, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ }
+}

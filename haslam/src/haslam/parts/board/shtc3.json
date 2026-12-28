@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SHTC3",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SHTC3(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://sensirion.com/media/documents/643F9C8E/63A5A436/Datasheet_SHTC3.pdf",
+   "revision": "Version 4, December 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "dbe979c975fe520663606b5c278d2b9130f4e402e6d9d943ca06c4e4f38e63d9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.62,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 3, 2.1 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00043,
+   "cond": "IDD average current while the sensor is measuring, normal mode, 25 C, 3.3 V",
+   "src": "ds",
+   "loc": "p. 3, 2.1 Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 4.9e-06,
+   "cond": "IDD average current in continuous operation with one measurement per second, normal mode, 25 C, 3.3 V: typ 4.9 uA",
+   "src": "ds",
+   "loc": "p. 3, 2.1 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0009,
+   "cond": "IDD while measuring, normal mode, maximum",
+   "src": "ds",
+   "loc": "p. 3, 2.1 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Normal mode: 430 uA typ (900 uA max) while measuring, 4.9 uA typ averaged over one measurement per second; low power mode: 270 uA typ (570 uA max) while measuring, 0.5 uA typ averaged at one measurement per second; idle state 45 uA typ (70 uA max); sleep mode 0.3 uA typ (0.6 uA max).",
+   "used": "normal mode: the current while measuring as the nominal value and the maximum while measuring as the high end; the one-measurement-per-second average as the low end. The duty of the measurements on the board is not known."
+  }
+ ]
+}

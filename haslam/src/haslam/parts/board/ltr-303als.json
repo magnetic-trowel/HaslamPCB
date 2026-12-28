@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTR-303ALS",
+ "manufacturer": "Lite-On",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LTR-?303(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e082d25eee9d8954f5ed8e86defb8a71.pdf",
+   "revision": "DS86-2013-0004",
+   "retrieved": "2026-12-24",
+   "sha256": "2a0be52b43ebc424b1573df41060e4ce700491eed69d3662a6ceffe892dd01ff"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "max": 3.6,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.00022,
+   "cond": "active supply current, integration time 100 ms, measurement rate 200 ms: 220 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.00022,
+   "cond": "the typical value is that of the busiest state that the sheet prints: active",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The value stands in the typical column; no maximum is printed.",
+   "used": "that value, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC2274",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TLC2274(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc2272.pdf",
+   "revision": "SLOS190H, February 1997, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "6cfafb8e0a5c9eaf1af3bb3718e32207e00ae4786de0343941daa1ed584bb91e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0044,
+   "cond": "IDD of the four amplifiers, VDD = 5 V, VO = 2.5 V, no load, 25 C: 4.4 mA typ",
+   "src": "ds",
+   "loc": "p. 10, TLC2274 and TLC2274A Electrical Characteristics VDD = 5 V"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "IDD of the four amplifiers, same condition: 6 mA max",
+   "src": "ds",
+   "loc": "p. 10, TLC2274 and TLC2274A Electrical Characteristics VDD = 5 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VDD = +-5 V: 4.8 mA typ, 6 mA max (page 11).",
+   "used": "VDD = 5 V."
+  }
+ ]
+}

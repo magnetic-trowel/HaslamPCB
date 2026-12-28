@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MM74HC04",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MM74HC04(?![0-9])",
+ "summary": "MM74HC04: hex inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mm74hc04-d.pdf",
+   "revision": "October, 2026 - Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "d49452f5dbb9f68487f31ffd529a1c0e2fe87071c4a09331ca20af03c5423ad0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VCC = 6.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "CPD, per gate",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "propagation_delay_ns": {
+   "typ": 11.0,
+   "max": 19.0,
+   "cond": "tPHL, tPLH, input to output, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ }
+}

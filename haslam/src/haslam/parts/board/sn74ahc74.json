@@ -1,0 +1,70 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AHC74",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AHC74(?![0-9])",
+ "summary": "SN74AHC74: dual D flip-flop with preset and clear.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ahc74.pdf",
+   "revision": "SCLS255N - DECEMBER 1995 - REVISED FEBRUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "1b89c2db50b81164abcb6a6e3fe2fc7a1ac0c841c0e1f5319d41533c5385eb73"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 32.0,
+   "cond": "Cpd, no load, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 8, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 3.94,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

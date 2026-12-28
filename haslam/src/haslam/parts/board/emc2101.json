@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EMC2101",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "EMC2101(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b7817b569455a76b903880391e53f892.pdf?productCode=C626968",
+   "revision": "DS20006703A",
+   "retrieved": "2026-12-25",
+   "sha256": "1e5b0fc888d463b62f67f8d6e0c39cc9d48f7cf54ac4288af9a141cdddb1e3fb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0006,
+   "max": 0.001,
+   "cond": "IDD, 16 conversions a second: typ 0.6 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0002,
+   "cond": "IDD, one conversion in 16 seconds, PWM driver: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "IDD, 16 conversions a second: max 1 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "600 uA typ, 1 mA max at 16 conversions a second, 200 uA at one conversion in 16 seconds.",
+   "used": "16 conversions a second as nominal, one in 16 seconds as the low end."
+  }
+ ]
+}

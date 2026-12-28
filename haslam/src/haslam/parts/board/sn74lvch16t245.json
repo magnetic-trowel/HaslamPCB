@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVCH16T245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVCH16T245(?![0-9])",
+ "summary": "SN74LVCH16T245: 16-bit bus transceiver and level shifter, bus hold.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvch16t245.pdf",
+   "revision": "SCES635B - JULY 2005 - REVISED APRIL 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "faaa5018b8a37d6725ec8dfb2d5b5a03f8ea16767eae391744035753781e62a1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 30.0,
+   "cond": "ICCA + ICCB, VI = VCCI or GND, IO = 0",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 5.0,
+   "cond": "input capacitance, control inputs, 3.3 V",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  }
+ }
+}

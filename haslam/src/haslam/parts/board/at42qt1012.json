@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT42QT1012",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AT42QT1012",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cef2fd0ee8bf424ab6ce16022fe10f14.pdf?productCode=C147879",
+   "revision": "DS40001948A",
+   "retrieved": "2026-12-25",
+   "sha256": "e8e52cd96c24fadc02401dc009d7da687bdb1bde345fb468ef23f8cc2d7c811a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5.9e-05,
+   "cond": "IDD, 3.0 V: typ 59 uA",
+   "src": "ds",
+   "loc": "p. 25, table 5-3, DC specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.000124,
+   "cond": "IDD, 5.0 V: typ 124 uA",
+   "src": "ds",
+   "loc": "p. 25, table 5-3, DC specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Touch sensor. Typical values by supply voltage: 32 uA at 1.8 V, 59 uA at 3 V, 88 uA at 4 V, 124 uA at 5 V. The load of the output is not in it.",
+   "used": "3 V as nominal, 5 V as the high end."
+  }
+ ]
+}

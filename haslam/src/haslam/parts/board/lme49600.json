@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LME49600",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LME49600",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lme49600.pdf",
+   "revision": "SNAS422E, January 2008, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "1bb9b77c9aa93388778724c2dcb9c731653200133b8b1b660d678568d74330c2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0073,
+   "cond": "VS = +-15 V, no load, BW pin open",
+   "src": "ds",
+   "loc": "p. 4, SYSTEM ELECTRICAL CHARACTERISTICS FOR LME49600"
+  },
+  "supply_max_A": {
+   "max": 0.018,
+   "cond": "VS = +-15 V, no load, BW pin at VEE, maximum",
+   "src": "ds",
+   "loc": "p. 4, SYSTEM ELECTRICAL CHARACTERISTICS FOR LME49600"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "BW pin at VEE: 13.2 mA typ; open: 10.5 mA max. The load current comes on top.",
+   "used": "BW pin open as nominal, BW pin at VEE as the high end"
+  }
+ ]
+}

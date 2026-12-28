@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB3410",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB3410(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb3410.pdf",
+   "revision": "SLLS519J, March 2002, revised July 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "1ee2c8831308d541c91d3b3d32babef48b30f727953e6938663a906af547c0fa"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "ICC, operating, serial data at 921.6 k: 15 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "One operating value is printed, without saying whether it is typical or a maximum; figures give the spread over voltage.",
+   "used": "that value."
+  }
+ ]
+}

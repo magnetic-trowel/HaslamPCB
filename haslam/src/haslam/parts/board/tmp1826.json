@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP1826",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP182[67](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp1826.pdf",
+   "revision": "SBOSA45D, February 2022, revised January 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "2738904e9c8abe9135e78a489509a5e0df89c051aaca741059bc4f81a7cd9647"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 9.4e-05,
+   "cond": "IDD_ACTIVE, temperature conversion: typ 94 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.6e-06,
+   "cond": "IDD_SB, standby, continuous conversion mode: typ 1.6 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00023,
+   "cond": "IDD_PROG, EEPROM programming: max 230 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Converting 94 uA typ, 154 uA max; waiting 1.6 uA typ; programming the EEPROM 178 uA typ, 230 uA max.",
+   "used": "a conversion as nominal, standby between conversions as the low end, EEPROM programming as the high end."
+  }
+ ]
+}

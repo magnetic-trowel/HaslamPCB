@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4041UB",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4041UB?(?![0-9AB])",
+ "summary": "CD4041UB: quad true/complement buffer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4041ub.pdf",
+   "revision": "SCHS039C - Revised September 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "b2a329de44e92fc2c26b98644ddb9616562735895d3657d6689717da1d237089"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.02,
+   "max": 1.0,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 15.0,
+   "max": 22.5,
+   "cond": "CIN, any input",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 60.0,
+   "max": 120.0,
+   "cond": "tPHL, tPLH, input to output, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 40.0,
+   "max": 80.0,
+   "cond": "tTHL, tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

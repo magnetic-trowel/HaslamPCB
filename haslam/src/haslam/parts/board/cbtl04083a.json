@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBTL04083A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CBTL04083[AB](?![0-9])",
+ "summary": "CBTL04083A: four differential channel 2:1 multiplexer for high-speed lanes.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/CBTL04083A_CBTL04083B.pdf",
+   "revision": "Rev. 4.1 - 27 July 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "168c172a8b38bd607d341fe2dcc1f5efec5969b0eb79801fdd7063a4308578ab"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 8, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0027,
+   "cond": "IDD, operating mode",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "IDD, operating mode",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  }
+ }
+}

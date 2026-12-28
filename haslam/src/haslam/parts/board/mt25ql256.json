@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT25QL256ABA",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT25QL256(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5cce9febd22b6da059f1f6792c18bcee.pdf?productCode=C2653526",
+   "revision": "Rev. K 07/18",
+   "retrieved": "2026-12-25",
+   "sha256": "0b9055e932953f3f7323a1fdfb4f564926a97ae108432c3632559f6f3e0b1296"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.022,
+   "cond": "ICC3, quad read, 133 MHz: max 22 mA",
+   "src": "ds",
+   "loc": "p. 87, DC current characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC4 to ICC6, program, write, erase: max 35 mA",
+   "src": "ds",
+   "loc": "p. 87, DC current characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: quad read 22 mA, dual 20 mA, one data line 16 mA at 133 MHz, 31 mA with double data rate at 90 MHz; program and erase 35 mA; standby 30 uA typ.",
+   "used": "the quad read as nominal, program and erase as the high end."
+  }
+ ]
+}

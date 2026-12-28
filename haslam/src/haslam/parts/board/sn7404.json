@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN7404",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "SN7404(?![0-9])",
+ "summary": "SN7404: hex inverter, TTL.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn7404.pdf",
+   "revision": "SDLS029C - DECEMBER 1983 - REVISED JANUARY 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "2bb2aab44ff4f4f885726f6fe2e45c54ad8e4a3270d81103a6b9af34116e9c23"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.018,
+   "cond": "ICC, VCC = MAX, all outputs low, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.033,
+   "cond": "ICC, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.012,
+   "cond": "ICC, VCC = MAX, all outputs high",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 12.0,
+   "max": 22.0,
+   "cond": "tPLH, A to Y, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 76.0,
+   "max": 96.0,
+   "cond": "junction to ambient, by package: D 86, DB 96, N 80, NS 76",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMH6629",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LMH6629",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmh6629.pdf",
+   "revision": "SNOSB18I, April 2010, revised December 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "5c37f7b1b67bdd90eeef7b37839a5d8d898a41882d5efd5f7331ecf6e4ade2ff"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "V+ to V-",
+   "src": "ds",
+   "loc": "p. 4, Operating"
+  },
+  "supply_A": {
+   "typ": 0.0155,
+   "cond": "quiescent current 15.5 mA typ, VS = 5 V, no load, enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 7, POWER REQUIREMENTS"
+  },
+  "supply_max_A": {
+   "max": 0.0167,
+   "cond": "quiescent current 16.7 mA max, VS = 5 V, no load, enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 7, POWER REQUIREMENTS"
+  }
+ }
+}

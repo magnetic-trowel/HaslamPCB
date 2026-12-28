@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3USB30E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3USB30E(?![0-9])",
+ "summary": "TS3USB30E: USB 2.0 high-speed 2:1 switch with ESD protection.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3usb30e.pdf",
+   "revision": "SCDS255H - DECEMBER 2008 - REVISED NOVEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "9cafa9d8adbb23baa62703dca846b82636e321aac2b5cea64dfde4e7848af090"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 4.3,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VCC = 4.3 V, switch on or off",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "supply_A": {
+   "max": 1e-06,
+   "cond": "ICC, VCC = 4.3 V, II/O = 0 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.0,
+   "cond": "Cin of the control inputs",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "Cio(off), VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "switch_on_ohm": {
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "RON, VCC = 3 V, VI = 0.4 V, IO = -8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 117.6,
+   "max": 203.1,
+   "cond": "junction to ambient, by package: DGS 203.1, RSW 117.6",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

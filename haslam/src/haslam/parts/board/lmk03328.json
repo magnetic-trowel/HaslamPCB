@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK03328",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK03328(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk03328.pdf",
+   "revision": "SNAS668E, August 2015, revised September 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "a05d94495da76b43cddb25e12ec1b6e955e8fe04a9d5c975ca940d49a349d4ac"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.78,
+   "cond": "computed: IN 61 + PLL1 144 + PLL2 110 + DIG 41 + OUT0-3 92 + 92 + OUT4-7 4 x 60 mA, typical",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics - power supply",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.952,
+   "cond": "computed: IN 78 + PLL1 168 + PLL2 130 + DIG 60 + OUT0-3 108 + 108 + OUT4-7 4 x 75 mA, maxima",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics - power supply",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Ten supply pins; the values are the sum of all of them at 3.3 V for the one setup printed: both PLLs on, eight LVPECL outputs. Fewer outputs or one PLL take less.",
+   "used": "that setup."
+  }
+ ]
+}

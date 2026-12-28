@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV7329",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "NCV7329(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv7329-d.pdf",
+   "revision": "Rev. 1, May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "dd6f896e88057f07fe2c324e8b09a8f47f6c18292010a03f5ec9a80197ead651"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0039,
+   "cond": "IBB, normal mode, LIN dominant: typ 3.9 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0065,
+   "cond": "IBB, normal mode, LIN dominant: max 6.5 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00055,
+   "cond": "IBB, normal mode, LIN recessive: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "LIN dominant 3.9 mA typ, 6.5 mA max, recessive 0.55 mA; sleep 6 uA.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

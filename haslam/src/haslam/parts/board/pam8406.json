@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM8406",
+ "manufacturer": "Diodes Incorporated",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)PAM8406",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b7219efed20844feb4f136c9406415f1.pdf",
+   "revision": "DS43342 Rev. 2 - 2, May 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "45fdb7cfce8744ac8a44a805830c7151d1dfb20c5bdc77ec27e4c0615d3ea2a7"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "quiescent, both channels, VDD = 5 V, no load, lower of the two printed rows (typical only)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 2.5,
+   "cond": "computed: 2 x 5 W into 2 ohm (THD+N 10 %, 5 V) / (efficiency 80 % x 5 V)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "max": 110,
+   "cond": "SOP-16",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "junction temperature range",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints two rows of quiescent current without naming the mode, 10 and 25 mA; the lower is taken as class D. Into 4 ohm: 2 x 3.14 W at 87 %, 1.44 A.",
+   "used": "class D; idle as nominal, the lowest specified load as the high end"
+  }
+ ]
+}

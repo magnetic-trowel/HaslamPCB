@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP55231",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "LP55231",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp55231.pdf",
+   "revision": "SNOSCR5D, March 2013, revised December 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "e25f39a43c55f08faf13c454b74ae9fad19af883916371f590a6cf67f8230d04"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "normal mode supply current: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "max": 1.5e-05,
+   "cond": "power save mode, external 32 kHz clock: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Drivers on, charge pump in 1x mode 0.8 mA typ, 0.95 mA max; power-save between patterns 10 uA typ. In 1.5x mode the pump takes more. The LED current is a load of its own, not in it.",
+   "used": "normal mode as nominal, power-save as the low end; no high end is stated because the pump in 1.5x mode takes more."
+  }
+ ]
+}

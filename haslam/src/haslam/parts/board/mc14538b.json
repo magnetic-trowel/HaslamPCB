@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC14538B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)14538B?(?![0-9U])",
+ "summary": "MC14538B: dual precision monostable.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc14538b-d.pdf",
+   "revision": "March, 2022 - Rev. 12",
+   "retrieved": "2026-12-25",
+   "sha256": "93368263421339107290511ff4db89bf7255a0460a204a9b89a0fd9fb00f39fb"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 0.005,
+   "max": 5.0,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "Cin, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "tPHL, tPLH, A or B to Q or Q, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, switching characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, switching characteristics"
+  }
+ }
+}

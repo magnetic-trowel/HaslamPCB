@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC14017B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)14017B?(?![0-9U])",
+ "summary": "MC14017B: decade counter with 10 decoded outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc14017b-d.pdf",
+   "revision": "August, 2025 - Rev. 10",
+   "retrieved": "2026-12-25",
+   "sha256": "2ab6e0ace179e3ce136e876cda5ea4aaf9cd58d241e01064d6a423680fedf10e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "supply voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 0.005,
+   "max": 5.0,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "Cin, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "tPLH, tPHL, clock to a decoded output, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTHL, tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, switching characteristics"
+  }
+ },
+ "notes": [
+  "Supply current at VDD = 5 V with 50 pF on all outputs: 0.27 uA for each kHz of the input, plus IDD (page 3)."
+ ]
+}

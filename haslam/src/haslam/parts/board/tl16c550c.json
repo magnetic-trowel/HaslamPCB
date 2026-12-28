@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL16C550C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TL16C550C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl16c550c.pdf",
+   "revision": "SLLS177I, March 1994, revised March 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "3ef2d68733a8599cc2d0d7300b69c3530bc714de3ebb0fcfda03df60a4c7694e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "ICC, VCC = 5.25 V, 4 MHz, 50 kbit/s, no load: 10 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics, 5 V"
+  },
+  "supply_max_A": {
+   "typ": 0.01,
+   "cond": "ICC, VCC = 5.25 V, the only state printed: 10 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics, 5 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One value is printed for each supply voltage: 8 mA at 3.3 V, 10 mA at 5 V, outputs unloaded, 4 MHz clock, 50 kbit/s.",
+   "used": "the 5 V value."
+  }
+ ]
+}

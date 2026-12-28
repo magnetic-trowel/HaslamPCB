@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83867",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83867(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83867is.pdf",
+   "revision": "SNLS504G, revised June 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "64b71a7c18ab4ac14dea02be13155f89ab43aabe955f33fd1e9027d13f40f90c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.269,
+   "cond": "computed: 2 supplies, 1000BASE-T, IDD25 137 mA + IDD10 108 mA + IDDIO (1.8 V) 24 mA, all typ",
+   "src": "ds",
+   "loc": "p. 10, 6.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.269,
+   "cond": "1000BASE-T operation is the busiest state that the sheet prints; computed as supply_A",
+   "src": "ds",
+   "loc": "p. 10, 6.5 Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Three rails. The sum is the current of all rails together, which the evaluator splits by supply pads. Only typical values at full operation are printed.",
+   "used": "the sum in 1000BASE-T operation as nominal and as the high end."
+  }
+ ]
+}

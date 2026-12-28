@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA6418E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA6418E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca6418e.pdf",
+   "revision": "SCPS243, September 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "865ac66398df7e03cc2f07dcce794be90046f9b13f18f9302604ead530711d98"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 2.5e-05,
+   "cond": "ICC, 400 kHz: max 25 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "max": 1.3e-05,
+   "cond": "ICC, 0 kHz: max 13 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 3.5e-05,
+   "cond": "ICC, 1 MHz: max 35 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: bus at 400 kHz 25 uA, at 1 MHz 35 uA, idle 13 uA. Loads on the pins are not in it.",
+   "used": "the bus at 400 kHz as nominal, idle as the low end, 1 MHz as the high end."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA6205A1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TPA6205A1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa6205a1.pdf",
+   "revision": "SLOS490C, July 2006, revised November 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "7936ad821a1c0e822413e569926724d5c543320ee99bf2c39c8ac332ff2daf7f"
+  }
+ ],
+ "params": {
+  "supply_max_A": {
+   "typ": 0.3559,
+   "cond": "2 VP/(pi RL) at 1.25 W into 8 ohm (THD+N 1 %, VDD = 5 V)",
+   "src": "ds",
+   "loc": "p. 5, Operating Characteristics",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "no load, VDD = 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_max_A",
+    "supply_A"
+   ],
+   "says": "The supply current follows the output power. The supply current of the class AB bridge is IDD(avg) = 2 VP/(pi RL) with VP = sqrt(2 PO RL), the equation of page 13.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

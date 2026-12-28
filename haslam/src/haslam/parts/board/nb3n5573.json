@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NB3N5573",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "NB3N5573(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nb3n5573-d.pdf",
+   "revision": "Rev. 13, April 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "f7cec9af3c49d08895c4fae8df7a52e1170e68bbd2d5e0352afaa688b2f5d6db"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.12,
+   "max": 0.135,
+   "cond": "IDD, power supply current: typ 120 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.135,
+   "cond": "IDD, power supply current: max 135 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Both HCSL outputs on 120 mA typ, 135 mA max, outputs disabled 65 mA.",
+   "used": "outputs on, disabled as the low end."
+  }
+ ]
+}

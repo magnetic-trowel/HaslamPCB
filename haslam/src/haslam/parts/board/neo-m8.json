@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NEO-M8N",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "NEO-M8[NMQJ]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.u-blox.com/sites/default/files/NEO-M8-FW3_DataSheet_UBX-15031086.pdf",
+   "revision": "UBX-15031086",
+   "retrieved": "2026-12-25",
+   "sha256": "5dc7a6c044873a04e2dcc08a7f54e9e7374c5c69dcce694054ac4730c81a04a5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "cond": "Icc tracking, continuous mode, GPS and GLONASS, NEO-M8N: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 19, Table 11"
+  },
+  "supply_min_A": {
+   "typ": 0.013,
+   "cond": "Icc tracking, power save mode 1 Hz, NEO-M8N: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 19, Table 11"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "Iccp maximum supply current: 67 mA",
+   "src": "ds",
+   "loc": "p. 19, Table 11"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Four modules in one sheet: NEO-M8N (TCXO, flash) draws the most, NEO-M8M the least (acquisition 24, tracking 21 mA). All values at 3 V, typical.",
+   "used": "NEO-M8N: tracking as nominal, power save as the low end, the maximum supply current as the high end."
+  }
+ ]
+}

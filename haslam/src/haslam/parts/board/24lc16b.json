@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24LC16B",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24LC16(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f14a4bc5f58165f2499cc943be4322ab.pdf?productCode=C2061286",
+   "revision": "DS20001703P",
+   "retrieved": "2026-12-25",
+   "sha256": "00300b5fbb8585855801d3eae1bd9a60b65acd63dba7a57bd56ff08ee30431d2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.001,
+   "cond": "ICC read operating current, VCC = 5.5 V, SCL = 400 kHz: max 1 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, D9"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC write operating current, VCC = 5.5 V, SCL = 400 kHz: max 3 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, D8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 1 mA, write 3 mA, standby 1 uA (3 uA for the 24FC16 at 125 C).",
+   "used": "read as the nominal state, write as the busiest one."
+  }
+ ]
+}

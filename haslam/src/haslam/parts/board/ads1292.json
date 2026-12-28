@@ -1,0 +1,38 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1292",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS1292",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1292.pdf",
+   "revision": "SBAS502C, December 2011, revised April 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "f15a7d1fabcff9ad0ed66bc00a7da0822c813a5a61c32d186a22846f3cdeead2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00028,
+   "cond": "computed: both channels, AVDD - AVSS = 3 V 205 uA + DVDD = 3.3 V 75 uA, RLD amplifier off",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "AVDD at 5 V: 250 uA; DVDD at 1.8 V: 32 uA. Typical values only.",
+   "used": "3 V analog, 3.3 V digital"
+  }
+ ]
+}

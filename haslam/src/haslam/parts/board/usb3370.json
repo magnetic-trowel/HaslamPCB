@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB3370B",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB3370(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6581e7a87ccdecd00734a9b9086efbd5.pdf?productCode=C622623",
+   "revision": "DS00001915C",
+   "retrieved": "2026-12-25",
+   "sha256": "df0f7f83b17ead20c6ec843f6d16449899bfe1aea33ffe5cee1bde950bb6a5ca"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.041,
+   "cond": "computed: 35 mA + 6 mA, high speed transfer, typical",
+   "src": "ds",
+   "loc": "p. 10, operating current",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.051,
+   "cond": "computed: 37 mA + 14 mA, high speed transfer, maxima",
+   "src": "ds",
+   "loc": "p. 10, operating current",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0081,
+   "cond": "computed: 8 mA + 0.1 mA, serial mode, typical",
+   "src": "ds",
+   "loc": "p. 10, operating current",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Battery and I/O supply; the values are the sum of both. High speed 41 mA typ, 51 mA max, full speed 33.5 mA, idle in synchronous mode 30 mA, serial mode 8.1 mA, suspended 32 uA.",
+   "used": "high speed transfer as nominal and maximum, serial mode as the low end."
+  }
+ ]
+}

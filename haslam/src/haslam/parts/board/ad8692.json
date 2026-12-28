@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8692",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8692",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c7d9701d4b6241e09b471e6de7b1a2b1.pdf",
+   "revision": "Rev. F",
+   "retrieved": "2026-12-25",
+   "sha256": "89ab77a95e3d90e522dce23983a96feb7efbb4a2d25d1e06c7fe86e4c88f0c54"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 6,
+   "cond": "single supply",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "supply_A": {
+   "typ": 0.0019,
+   "cond": "quiescent current per amplifier 950 uA typ x 2, VS = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0021,
+   "cond": "quiescent current per amplifier 1.05 mA max x 2, VS = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

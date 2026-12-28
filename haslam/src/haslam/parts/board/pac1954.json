@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAC1954",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)PAC195[1-4](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/26b0b33c2adce006c47086c7cd71ce3d.pdf",
+   "revision": "DS20006539D",
+   "retrieved": "2026-12-25",
+   "sha256": "88c4e5857c09b2efdaa0a670a97b17021c02552033bf7a329bc3f9c320ec3094"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_A": {
+   "typ": 0.000395,
+   "cond": "VDD, 1024 samples per second, four channels",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_max_A": {
+   "max": 0.000535,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_min_A": {
+   "typ": 5e-06,
+   "cond": "sleep",
+   "src": "ds",
+   "loc": "p. 6, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The PAC1951, 1952 and 1953 have fewer channels; the sheet prints the current with four channels only.",
+   "used": "the four-channel row for all of them"
+  }
+ ]
+}

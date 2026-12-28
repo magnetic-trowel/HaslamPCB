@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM5141",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM5141(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm5142.pdf",
+   "revision": "SLAS759B, August 2012, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0dc24b57001b11ce2259c189107e91e558e2c5a7b2fdec5284f53f7db2413cd8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.036,
+   "cond": "computed: 48 kHz, 1 kHz sine at -1 dBFS, all supplies 3.3 V: DVDD 12 mA typ + AVDD and CPVDD 24 mA typ",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.023,
+   "cond": "computed: 48 kHz, zero data: DVDD 12 mA typ + AVDD and CPVDD 11 mA typ",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.047,
+   "cond": "computed: 48 kHz, 1 kHz sine at -1 dBFS: DVDD 15 mA max + AVDD and CPVDD 32 mA max",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet lists DVDD and AVDD with CPVDD separately.",
+   "used": "the sum with every pin on one 3.3 V rail: zero data as the low end, a full-scale sine as nominal and high end."
+  }
+ ]
+}

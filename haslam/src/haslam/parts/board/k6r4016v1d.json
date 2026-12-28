@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "K6R4016V1D",
+ "manufacturer": "Samsung",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "K6R4016V1D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://xdevs.com/doc/_Datasheets/RAM.SRAM/K6R4016V1D.pdf",
+   "revision": "Rev. 4.0, Mar. 15, 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "783b3e82314f9f47ab19e52679807769c16ae5239f39d40f6364ea2cb01c6bde"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.065,
+   "cond": "ICC, shortest cycle, 10 ns, commercial: max 65 mA",
+   "src": "ds",
+   "loc": "p. 5, DC and operating characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.09,
+   "cond": "ICC, shortest cycle, 8 ns, industrial: max 90 mA",
+   "src": "ds",
+   "loc": "p. 5, DC and operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: cycling at the shortest cycle 65 mA (10 ns) and 80 mA (8 ns), 75 and 90 mA for the industrial range; selected without cycling is not printed, deselected 5 mA.",
+   "used": "the 10 ns part as nominal, the 8 ns industrial part as the high end."
+  }
+ ]
+}

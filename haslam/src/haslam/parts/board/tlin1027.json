@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLIN1027-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TLIN1027(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlin1027-q1.pdf",
+   "revision": "SLLSF58B, revised May 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "c949aba6513dcb38e51b8679ee1913a885269900ae2472e08e4a15eeb4bcb2ff"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.005,
+   "cond": "ISUP, normal mode, bus dominant: max 5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "max": 0.00065,
+   "cond": "ISUP, normal mode, bus recessive: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Bus dominant 5 mA max, recessive 300 uA typ, 650 uA max; standby 10 uA, asleep 8 uA typ.",
+   "used": "the dominant maximum as nominal, recessive as the low end."
+  }
+ ]
+}

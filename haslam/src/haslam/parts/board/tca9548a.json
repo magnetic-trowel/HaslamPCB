@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9548A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA9548A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+   "revision": "SCPS207H, May 2012, revised September 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "2137822fd7128945ea44e83f4e100a932b30964d763715eeffe217ee6080a2dc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "VCC = 1.65 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 2e-05,
+   "cond": "ICC operating mode, fSCL = 400 kHz, VI = VCC or GND, IO = 0, VCC = 3.6 V",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 3.5e-05,
+   "cond": "ICC operating mode, fSCL = 400 kHz, VCC = 3.6 V, maximum",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on VCC and the I2C clock: 400 kHz 50 uA typ (80 max) at 5.5 V, 20 (35) at 3.6 V, 11 (20) at 2.7 V; 100 kHz 9 uA typ (30 max) at 5.5 V; standby 0.2 uA typ (2 max).",
+   "used": "VCC = 3.6 V, 400 kHz; no load current of the switched channels is included."
+  }
+ ]
+}

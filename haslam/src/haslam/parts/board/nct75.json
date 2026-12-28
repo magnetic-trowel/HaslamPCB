@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCT75",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "NCT75(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nct75-d.pdf",
+   "revision": "Rev. 8, January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "fc0627f0fb5ab308aec1d7b8e00ea7ff24e34edbd11793905b1fd9128098fe0e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00044,
+   "cond": "average current over one conversion cycle: typ 0.44 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0008,
+   "cond": "peak current while converting: max 0.8 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "On average over a conversion cycle 0.44 mA typ, 0.575 mA max, at most 0.8 mA while converting; shut down 3 uA.",
+   "used": "the average as nominal, the peak while converting as the high end."
+  }
+ ]
+}

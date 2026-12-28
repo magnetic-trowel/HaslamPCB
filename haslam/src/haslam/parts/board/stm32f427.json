@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F427xx/STM32F429xx",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F42[79](?!I-)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/04048fced4844b75bea9eec7a66e5bf4.pdf",
+   "revision": "DocID024030 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "9eccb942b0df757c906979b15deb36ac24a52f1f9f425e220da25ccc68266451"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.098,
+   "cond": "Run mode from Flash, ART accelerator on, 180 MHz, all peripherals enabled: typ 98 mA",
+   "src": "ds",
+   "loc": "p. 100, run mode, table 24 of the Chinese edition"
+  },
+  "supply_min_A": {
+   "typ": 0.044,
+   "cond": "Run mode from Flash, ART accelerator on, 180 MHz, all peripherals disabled: typ 44 mA",
+   "src": "ds",
+   "loc": "p. 100, run mode, table 24 of the Chinese edition"
+  },
+  "supply_max_A": {
+   "max": 0.123,
+   "cond": "Run mode from Flash, ART accelerator on, 180 MHz, all peripherals enabled, 85 C: max 123 mA",
+   "src": "ds",
+   "loc": "p. 100, run mode, table 24 of the Chinese edition"
+  },
+  "supply_V": {
+   "min": 1.7,
+   "max": 3.6,
+   "cond": "VDD operating voltage: min 1.7 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 94, general operating conditions"
+  },
+  "rise_time_ns": {
+   "max": 4.0,
+   "cond": "output rise and fall time, fastest speed setting (11), 30 pF, VDD 2.7 V or more: max 4 ns",
+   "src": "ds",
+   "loc": "p. 135, I/O AC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature; typical 89 mA at 168 MHz. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ],
+ "notes": [
+  "The internal regulator of the core supply has its capacitors on the VCAP_1 and VCAP_2 pins."
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADM3101E",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "ADM3101E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cedce09b104274c8a316abc62559fd60.pdf?productCode=C514336",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "ebc7db60d7efcc7a0170ad1483506944b3b47d2920bb127c082e5a8874d0cc38"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "VCC supply current, RL = 3 kohm: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.007,
+   "cond": "VCC supply current, RL = 3 kohm: max 7 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.0015,
+   "cond": "VCC supply current, no load: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "One driver and one receiver. Without load 1.5 mA typ, 2.6 mA max; the driver into 3 kohm 5 mA typ, 7 mA max.",
+   "used": "the driver loaded; no load as the low end."
+  }
+ ]
+}

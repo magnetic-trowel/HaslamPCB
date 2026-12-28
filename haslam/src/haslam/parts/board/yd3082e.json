@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "YD3082E",
+ "manufacturer": "Gatemode",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "YD3082(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/529aa6c7d9a513a73e846842d3a63826.pdf?productCode=C269866",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "3e495c65364195a499e2515d3698a031dd07af8bd8a7374d8509696868ea4cd6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00014,
+   "max": 0.0006,
+   "cond": "ICC, no load, driver on: typ 140 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00011,
+   "max": 0.0006,
+   "cond": "ICC, no load, driver off: typ 110 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.02794,
+   "cond": "computed: 0.14 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 3) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Only the current without load is printed, 140 uA with the driver on and 110 uA with it off, 600 uA max. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 3), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver on without load as nominal, driver off as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

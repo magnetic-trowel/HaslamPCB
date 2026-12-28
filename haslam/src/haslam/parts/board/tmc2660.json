@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC2660",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC2660(?!C)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/269affed1043b402574de5d995037a17.pdf",
+   "revision": "Rev. 1.05, 2016-07-14",
+   "retrieved": "2026-12-25",
+   "sha256": "40d4bd012ca990c3219e9db28aeb5d76eb97d94396b1cb3c3b562d31e696104a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 9,
+   "max": 29,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 46, "
+  },
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "VS = 24 V, operating, 16 MHz clock, 40 kHz chopper, no load (typical only)",
+   "src": "ds",
+   "loc": "p. 46, "
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "rms per coil, running above 4 full steps/s, ambient 50 C or less, 20 cm2 board",
+   "src": "ds",
+   "loc": "p. 45, "
+  },
+  "switch_high_side_mohm": {
+   "typ": 93,
+   "max": 110,
+   "cond": "TJ = 25 C (160 at 150 C)",
+   "src": "ds",
+   "loc": "p. 47, "
+  },
+  "switch_low_side_mohm": {
+   "typ": 63,
+   "max": 76,
+   "cond": "TJ = 25 C (110 at 150 C)",
+   "src": "ds",
+   "loc": "p. 47, "
+  },
+  "sw_abs_max_V": {
+   "max": 30,
+   "cond": "VS, absolute maximum",
+   "src": "ds",
+   "loc": "p. 45, "
+  },
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 46, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The current of the motor is not in this number.",
+   "used": "the driver alone, chopping"
+  }
+ ]
+}

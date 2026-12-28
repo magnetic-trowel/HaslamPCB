@@ -1,0 +1,125 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMLM 10105",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TMLM.?10105(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated AC-DC module",
+ "family": "Traco TMLM",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tracopower.com/tmlm-datasheet",
+   "revision": "TMLM Series",
+   "retrieved": "2026-12-25",
+   "sha256": "97872edd7582b957f006fcfa7c2e414be98c08a0d51808ba3130fce55eb40d0e"
+  }
+ ],
+ "params": {
+  "pout_max_W": {
+   "max": 10.0,
+   "cond": "rated output power",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current: max 2000 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 79.0,
+   "cond": "full load, nominal input; the sheet does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_ac_min_V": {
+   "min": 90.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "vin_ac_max_V": {
+   "max": 264.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "clock_kHz": {
+   "typ": 132.0,
+   "cond": "tolerance 8 kHz; the sheet does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "isolation_kV": {
+   "min": 3.0,
+   "cond": "AC, input to output, 60 s: min 3000 V",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 60.0,
+   "cond": "operating ambient range from -25 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "inrush_A": {
+   "max": 20.0,
+   "cond": "230 V AC, shorter than 2 ms",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "input_full_load_A": {
+   "typ": 0.15,
+   "cond": "full load, 230 V AC: typ 150 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "ripple_mV": {
+   "max": 130.0,
+   "cond": "20 MHz bandwidth, 0.1 uF and 47 uF at the output",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "cout_max_uF": {
+   "max": 40000.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 3, Max. capacitive load"
+  }
+ },
+ "package": {
+  "name": "Module 52.4x27.2x23.5mm",
+  "body_mm": [
+   52.4,
+   27.2,
+   23.5
+  ],
+  "pins": {
+   "L": "L",
+   "N": "N",
+   "+VOUT": "VOUT+",
+   "-VOUT": "VOUT-"
+  },
+  "src": "ds",
+  "loc": "p. 4, Outline Dimensions"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states the power without load, not a current."
+  }
+ ],
+ "notes": [
+  "The series 05 and 10 are marked end of life; their drawing names the pins without numbers."
+ ]
+}

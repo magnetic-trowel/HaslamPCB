@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "F35SQB002G",
+ "manufacturer": "FORESEE",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "F35SQB002G",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7b72317570c87ce44ba218a7dfe0311a.pdf?productCode=C49297080",
+   "revision": "Rev 0.5",
+   "retrieved": "2026-12-25",
+   "sha256": "5a658761332a4fed59984658e8b02d9c0e5dfc11e5d9f9e268b39fa2a0f6f74b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "max": 0.025,
+   "cond": "ICC2, page read: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 45, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC3, program: max 25 mA",
+   "src": "ds",
+   "loc": "p. 45, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Page read 10 mA typ, 25 mA max; program and erase 15 mA typ, 25 mA max; standby 10 uA.",
+   "used": "page read as nominal, programming as the high end."
+  }
+ ]
+}

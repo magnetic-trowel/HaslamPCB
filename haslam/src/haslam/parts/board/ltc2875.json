@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC2875",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "LTC2875(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cee71b30dd7e41fd8700100c03d3fb11.pdf?productCode=C117076",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "e4bd51a4c9f60a2fe8bdef5ac5aa7670e7ff84baff6f91d22d9b0e5d5c8c9412"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.042,
+   "max": 0.06,
+   "cond": "ICC(D), dominant, RL = 60 ohm: typ 42 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0018,
+   "max": 0.003,
+   "cond": "ICC(R), recessive: typ 1.8 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "ICC(D), dominant, RL = 60 ohm: max 60 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state: dominant 42 mA typ, 60 mA max, recessive 1.8 mA typ, 3 mA max.",
+   "used": "recessive as the low end, dominant into 60 ohm as nominal and maximum."
+  }
+ ]
+}

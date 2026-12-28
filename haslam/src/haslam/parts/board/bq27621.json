@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ27621-G1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ27621(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq27621-g1.pdf",
+   "revision": "SLUSBB3E, December 2013, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "330d0f85221e67055bee43f31757c40455d5135d61b3965ae54956618dae01ea"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.45,
+   "max": 4.5,
+   "cond": "BAT pin regulator input",
+   "src": "ds",
+   "loc": "p. 5, dc characteristics"
+  },
+  "supply_A": {
+   "typ": 2.7e-05,
+   "cond": "ICC, NORMAL mode, load above the sleep current: typ 27 uA",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  },
+  "supply_min_A": {
+   "typ": 2.1e-05,
+   "cond": "ISLP, SLEEP mode: typ 21 uA",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  }
+ }
+}

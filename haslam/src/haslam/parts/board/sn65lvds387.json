@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS387",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN[67]5LVDS387(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds391.pdf",
+   "revision": "SLLS362G, September 1999, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0f1613a3d18c924dc693f9b72d434487506e5b158cff2c2c4370c18dc594406b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.085,
+   "cond": "ICC, SN65LVDS387, enabled, RL = 100 ohm: typ 85 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.095,
+   "cond": "ICC, SN65LVDS387, enabled, RL = 100 ohm: max 95 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Sixteen drivers into 100 ohm each: 85 mA typ, 95 mA max; disabled 0.5 mA typ.",
+   "used": "all drivers enabled and loaded."
+  }
+ ]
+}

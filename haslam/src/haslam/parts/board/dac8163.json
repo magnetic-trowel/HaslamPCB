@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC8163",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "DAC8163(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac8562.pdf",
+   "revision": "SLAS719E, August 2010, revised June 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "3fbba20baac4cf7e3b38e5f73196a8f4e9d936280de5881cbc9e8b5df33b1549"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "AVDD to GND",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00073,
+   "cond": "IDD, AVDD = 2.7 to 3.6 V, normal mode, internal reference on: 0.73 mA typ",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)"
+  },
+  "supply_min_A": {
+   "typ": 0.0002,
+   "cond": "IDD, AVDD = 2.7 to 3.6 V, normal mode, internal reference off: 0.2 mA typ",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.0016,
+   "cond": "IDD, AVDD = 3.6 to 5.5 V, normal mode, internal reference on: 1.6 mA max",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 to 5.5 V: 0.25 mA typ with the reference off (0.5 max), 0.9 mA typ with it on (1.6 max). It is off after power-up.",
+   "used": "reference off as the low end, on as nominal and high end."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS3935",
+ "manufacturer": "ams OSRAM",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AS3935(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/learn_tutorials/9/2/1/AS3935_Datasheet_EN_v2.pdf",
+   "revision": "v1-04, 2016-Jan-13",
+   "retrieved": "2026-12-25",
+   "sha256": "6da663bbd57ca1a7126ee5cc9ad9493b79be54ed8e06911f7757cb9b87a15d0f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 6e-05,
+   "cond": "ILSMROFF, listening mode, VREG off: typ 60 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00035,
+   "cond": "ISVM, signal verification mode: typ 350 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Listening 60 uA typ, 80 uA max with its regulator off, 70 uA with it on; 350 uA while it verifies a signal, for a second or so.",
+   "used": "listening as nominal, signal verification as the high end."
+  }
+ ]
+}

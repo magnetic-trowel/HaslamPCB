@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS25WP128F",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS25WP128F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d2f66cfa2806ede2b967a30857d290aa.pdf?productCode=C1351165",
+   "revision": "Rev. A6",
+   "retrieved": "2026-12-25",
+   "sha256": "8eee02b03531933fdef97fcbea72dcfe326aa48fc49d3d0f91291cc06b9c4e97"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0125,
+   "max": 0.0135,
+   "cond": "ICC1, quad read at 133 MHz: typ 12.5 mA",
+   "src": "ds",
+   "loc": "p. 164, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC2, program: max 30 mA",
+   "src": "ds",
+   "loc": "p. 164, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 12.5 mA typ, 13.5 mA max at 133 MHz, 14 mA typ at 166 MHz; program and erase 30 mA max; standby 8 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74AUP1G74",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74AUP1G74(?!\\d|[DY][BCPRSZ]\\w)",
+ "summary": "74AUP1G74: single D flip-flop with preset and clear.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c0ac039a55311dfa563259277a473fe0.pdf?productCode=C458192",
+   "revision": "Rev. 14 - 14 July 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "d795fa73723d382dcc568c4f28fd6aeaa5eb96895c82f46f4880fffec73c18d2",
+   "note": "copy of the maker's sheet kept by LCSC under C458192"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, limiting values"
+  },
+  "output_max_mA": {
+   "max": 20.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 5, limiting values"
+  },
+  "quiescent_uA": {
+   "max": 0.5,
+   "cond": "ICC, static, VI = GND or VCC, IO = 0 A",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "input_capacitance_pF": {
+   "typ": 0.6,
+   "cond": "Ci, VCC = 0 V to 3.6 V, VI = GND or VCC",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "output_high_V": {
+   "min": 2.6,
+   "cond": "VOH at VCC = 3 V, IOH = -4 mA",
+   "src": "ds",
+   "loc": "p. 6, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.44,
+   "cond": "VOL at VCC = 3 V, IOL = 4 mA",
+   "src": "ds",
+   "loc": "p. 6, static characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 3.0,
+   "typ": 4.3,
+   "max": 5.8,
+   "cond": "tpd, CP to Q, VCC = 3.3 V, CL = 30 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 12"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

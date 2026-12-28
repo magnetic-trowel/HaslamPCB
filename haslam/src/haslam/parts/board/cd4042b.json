@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4042B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4042B?(?![0-9AU])",
+ "summary": "CD4042B: quad clocked D latch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4042b.pdf",
+   "revision": "SCHS040D - Revised October 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "843720fb3dbc85303a807cda6ef1832d048ce7c2c10db6d21c5b626e12067662"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.02,
+   "max": 1.0,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 7.5,
+   "max": 15.0,
+   "cond": "CIN, every input but the polarity input",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 110.0,
+   "max": 220.0,
+   "cond": "tPHL, tPLH, data to Q, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTHL, tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

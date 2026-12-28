@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK04828",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK0482[168](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk04828.pdf",
+   "revision": "SNAS605AS, March 2013, revised May 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "d8103cecc9ce9c26a58dd50926ae8cb983cbfc70938c716eebca3ef27c41757f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.565,
+   "cond": "ICC_CLKS, 14 HSDS 8 mA clocks, both PLLs locked: typ 565 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.665,
+   "cond": "ICC_CLKS, 14 HSDS 8 mA clocks, both PLLs locked: max 665 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With 14 HSDS 8 mA clocks and both PLLs 565 mA typ, 665 mA max; fewer outputs draw less.",
+   "used": "all 14 clocks on."
+  }
+ ]
+}

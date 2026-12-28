@@ -1,0 +1,85 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HCU04",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74HCU04(?![0-9])",
+ "summary": "SN74HCU04: hex unbuffered inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hcu04.pdf",
+   "revision": "SCLS079E - MARCH 1984 - REVISED MARCH 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "6f1ab84657046db87d7d4b8e4656d52e9d4053fe12f6ac1ebcadf168ae245dd1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "Cpd, per inverter, no load",
+   "src": "ds",
+   "loc": "p. 3, operating characteristics"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or 0, IO = 0, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "Ci, VCC = 2 to 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 8.0,
+   "max": 16.0,
+   "cond": "tpd, A to Y, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 76.0,
+   "max": 113.0,
+   "cond": "junction to ambient, by package: D 86, DB 96, N 80, NS 76, PW 113",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

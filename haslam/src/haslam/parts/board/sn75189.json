@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN75189",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN75189(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75189.pdf",
+   "revision": "SLLS095D, September 1973, revised October 1998",
+   "retrieved": "2026-12-25",
+   "sha256": "994cc9c389a2d8380f2cc1220c1fd523ca8701fe00bbe48656d0179c5773924a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "ICC, VI = 5 V, outputs open: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.026,
+   "cond": "ICC, VI = 5 V, outputs open: max 26 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Four receivers with open outputs.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

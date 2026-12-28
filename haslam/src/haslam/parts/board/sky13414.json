@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SKY13414-485LF",
+ "manufacturer": "Skyworks Solutions",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)SKY13414(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/226e6f816916d79fc5debb0453d8c748.pdf",
+   "revision": "201689J",
+   "retrieved": "2026-12-25",
+   "sha256": "b6b914faf052d5cc60770b3f12247d4e0f4814744bf1012ce5cacd2760390c3f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "typ": 3,
+   "max": 4.8,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, electrical specifications"
+  },
+  "supply_A": {
+   "typ": 4e-05,
+   "cond": "IDD, VDD 3 V: typ 40 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 5e-05,
+   "cond": "IDD, same state: max 50 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical specifications"
+  }
+ }
+}

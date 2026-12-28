@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATF1508AS",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "status": "board record",
+ "match": "ATF1508(?!ASV|ASL|\\d)",
+ "summary": "CPLD, 128 macrocells, 5 V",
+ "family": "Atmel ATF15xx",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.datasheets.com/doc/16506775-atmel-atf1508as-15jc84-ds.pdf",
+   "revision": "0784O-PLD-09/02",
+   "retrieved": "2026-12-25",
+   "sha256": "d9c1fb40d1a05124d5008b556fd67f7dea3c3571ee2c1f8714d78cefb8d3f20c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.16,
+   "cond": "standard power grade, all macrocells at full power, inputs steady at 0 V or VCC, largest VCC, commercial grade: typ 160 mA",
+   "src": "ds",
+   "loc": "p. 14, DC characteristics, ICC1"
+  },
+  "supply_min_A": {
+   "typ": 0.065,
+   "cond": "standard power grade, reduced-power mode of the macrocells, inputs steady at 0 V or VCC, largest VCC, commercial grade: typ 65 mA",
+   "src": "ds",
+   "loc": "p. 14, DC characteristics, ICC3"
+  },
+  "supply_max_A": {
+   "typ": 0.265,
+   "cond": "running at 100 MHz, all macrocells at full power, 25 C; the axis of the figure says uA, its values agree with the table in mA: typ 265 mA",
+   "src": "ds",
+   "loc": "p. 16, figure of supply current over frequency, standard power",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, +-4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table prints the standing current without a clock and no maximum; the figures for 25 C show 165 mA without a clock and 265 mA at 100 MHz. Industrial parts are listed at 180 mA. The L grades stand by at 10 uA.",
+   "used": "The commercial grade of the table as the nominal value, its reduced-power mode as the low end; the pattern leaves the L and the 3.3 V V grades out."
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RS6-0505S",
+ "manufacturer": "RECOM",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)RS6-0505S(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 6 W, SIP8",
+ "family": "RECOM RS6",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://recom-power.com/pdf/Econoline/RS6.pdf",
+   "revision": "REV.: 10/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "1e6516758e2450912c53d8fbc458856096a338e65b92b57b321325aea788b8ef"
+  }
+ ],
+ "params": {
+  "vin_min_V": {
+   "min": 4.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 9.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "rated output current: max 1200 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 86.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 3300.0,
+   "cond": "largest capacitive load, lowest input",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "clock_kHz": {
+   "min": 200.0,
+   "cond": "0 to 100 % load, least value; the sheet states no upper end",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "ripple_mV": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "peak to peak, 20 MHz bandwidth, 1 uF at the output",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "isolation_kV": {
+   "min": 2.0,
+   "cond": "DC, input to output, tested 1 s",
+   "src": "ds",
+   "loc": "p. 5, Regulations and Protections"
+  },
+  "isolation_capacitance_pF": {
+   "max": 110.0,
+   "cond": "input to output",
+   "src": "ds",
+   "loc": "p. 5, Regulations and Protections"
+  },
+  "ambient_max_C": {
+   "max": 75.0,
+   "cond": "operating ambient range from -40 C, full load",
+   "src": "ds",
+   "loc": "p. 5, Environmental"
+  },
+  "case_max_C": {
+   "max": 105.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 5, Environmental"
+  },
+  "quiescent_uA": {
+   "max": 105000.0,
+   "cond": "no load, nominal input: max 105 mA",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  }
+ },
+ "package": {
+  "name": "SIP8 21.8x9.2x11.1mm",
+  "body_mm": [
+   21.8,
+   9.2,
+   11.1
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "CTRL",
+   "5": "TRIM",
+   "6": "VOUT+",
+   "7": "VOUT-",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 7, Dimension and Physical Characteristics"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "used": "The printed limit as if it were the clock.",
+   "says": "The sheet prints the switching frequency only as a minimum; the clock of the part lies at or above it and is not known."
+  }
+ ],
+ "notes": [
+  "The sheet labels the line of the 12 V input in its table of quiescent currents 2VDC."
+ ]
+}

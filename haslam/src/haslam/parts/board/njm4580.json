@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NJM4580",
+ "manufacturer": "New Japan Radio",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NJM4580",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/817a4edd06ee49e592a70e8be3ef4f28.pdf",
+   "revision": "Ver. 2012-09-14",
+   "retrieved": "2026-12-25",
+   "sha256": "b9212ab7f4acc05d026052d77792ee0a6e4b99348f7c8f54c7808dc1f5c30da3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 36,
+   "cond": "computed: total of +-2 to +-18 V",
+   "src": "ds",
+   "loc": "p. 2, ",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "both amplifiers, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.009,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

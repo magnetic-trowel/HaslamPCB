@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TAS5805M",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TAS5805M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tas5805m.pdf",
+   "revision": "SLASEH5D, May 2018, revised November 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "001ebd5f50705442e8ded576bc29f956c198bc5393def293cfb0670db1b9bdc7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0505,
+   "cond": "playing, no load: DVDD 18 mA (3.3 V) + PVDD 32.5 mA (13.5 V, 768 kHz BD modulation)",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 3.063,
+   "cond": "PVDD: 2 x 27.5 W into 8 ohm (THD+N 10 %, 21 V) / (efficiency 86 % x 21 V) = 3.045 A, + DVDD 18 mA; efficiency read from figure 6-34 (p. 17), 24 V curve",
+   "src": "ds",
+   "loc": "p. 9, 6.5 Electrical Characteristics (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. The efficiency stands in curves only: 86 % at 24 V, 89 % at 18 V. The number is the sum over both rails.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

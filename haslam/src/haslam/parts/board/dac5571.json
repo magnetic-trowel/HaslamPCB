@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC5571",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "DAC5571(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac5571.pdf",
+   "revision": "SLAS405A, December 2003, revised August 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "c39f19573078d7b88a282673d65a89193f3fb4620b8579a6d8574c5da7c3fd6e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, POWER REQUIREMENTS"
+  },
+  "supply_A": {
+   "typ": 0.000125,
+   "cond": "IDD normal operation, DAC active, no load current, VDD = 2.7 to 3.6 V: 125 uA typ",
+   "src": "ds",
+   "loc": "p. 3, POWER REQUIREMENTS"
+  },
+  "supply_max_A": {
+   "max": 0.0002,
+   "cond": "IDD normal operation, DAC active, no load current, VDD = 3.6 to 5.5 V: 200 uA max",
+   "src": "ds",
+   "loc": "p. 3, POWER REQUIREMENTS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "155 uA typ, 200 uA max at 3.6 to 5.5 V; 125 uA typ, 160 uA max at 2.7 to 3.6 V.",
+   "used": "the typical value at 3 V, the maximum at 5 V."
+  }
+ ]
+}

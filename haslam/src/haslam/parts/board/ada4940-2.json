@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADA4940-2",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)ADA4940-?2",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b820eaffb4bf614414fc9333d95c1b37.pdf",
+   "revision": "Rev. B (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "2045220fbf3aa3ccef25f83570bfc32ba9be74337fb5e2747d57f5b2f16ccc7c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 7,
+   "cond": "total supply, LFCSP; SOIC 6 V max",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 0.0025,
+   "cond": "quiescent current per amplifier 1.25 mA typ x 2, 5 V, enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 4, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00276,
+   "cond": "quiescent current per amplifier 1.38 mA max x 2, 5 V, enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 4, ",
+   "method": "computed"
+  }
+ }
+}

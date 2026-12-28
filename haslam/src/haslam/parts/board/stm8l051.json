@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM8L051F3",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM8L051",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9679b9152cb8457fb68d6dd575094711.pdf",
+   "revision": "DocID023465 Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "49eab539fe1f16e1c2bc35916268eaae57b902a648673e7395ae4db98b3c8c17"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0038,
+   "cond": "Run mode from Flash, internal 16 MHz oscillator, fCPU = 16 MHz, all peripherals disabled: typ 3.8 mA",
+   "src": "ds",
+   "loc": "p. 51, Table 17"
+  },
+  "supply_min_A": {
+   "typ": 0.00079,
+   "cond": "wait mode, internal 16 MHz oscillator, fCPU = 16 MHz, all peripherals disabled: typ 0.79 mA",
+   "src": "ds",
+   "loc": "p. 53, Table 18"
+  },
+  "supply_max_A": {
+   "max": 0.00475,
+   "cond": "Run mode from Flash, internal 16 MHz oscillator, fCPU = 16 MHz, all peripherals disabled, 85 C: max 4.75 mA",
+   "src": "ds",
+   "loc": "p. 51, Table 17"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current is about 195 uA per MHz plus 440 uA. After reset the core runs at a lower clock and draws less. The sheet prints it with the peripherals disabled only. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Internal oscillator at 16 MHz: run mode typical as the nominal value, its 85 C maximum as the high end, wait mode typical as the low end."
+  }
+ ]
+}

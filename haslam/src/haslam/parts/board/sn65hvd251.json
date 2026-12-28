@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD251",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SN[56]5HVD251(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd251.pdf",
+   "revision": "SLLS545G, November 2002, revised October 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "fbeca5e73a04dfd65ba13bb9dcb5a9af46a61130bfc74b6fbb5731693df1ae29"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.065,
+   "cond": "ICC, dominant, D at 0 V, 60 ohm load, Rs at 0 V: max 65 mA",
+   "src": "ds",
+   "loc": "p. 5, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: dominant into 60 ohm 65 mA, recessive 14 mA.",
+   "used": "the dominant maximum."
+  }
+ ]
+}

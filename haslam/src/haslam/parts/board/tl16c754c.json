@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL16C754C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TL16CP?754C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl16c754c.pdf",
+   "revision": "SLLS644H, December 2007, revised January 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "261f4abb074e0d18c07af0d96f6a8c59714de65312ca1e3e88f65547be575c92"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.012,
+   "cond": "ICC, 3.6 V, 32 MHz clock, 2 Mbit/s: max 12 mA",
+   "src": "ds",
+   "loc": "p. 20, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.028,
+   "cond": "ICC, 5.5 V: max 28 mA",
+   "src": "ds",
+   "loc": "p. 20, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed, outputs open: 12 mA at 3.6 V, 28 mA at 5.5 V.",
+   "used": "the 3.3 V maximum as nominal, 5 V as the high end."
+  }
+ ]
+}

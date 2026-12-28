@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB3340/USB334x",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB334[0-9]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7f66892697d5bbe1177392f96fb9802a.pdf",
+   "revision": "DS00002646A",
+   "retrieved": "2026-12-24",
+   "sha256": "921cee4590bca7eb18155126e4470d309283953487ac0174d5889ededf27150b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.041,
+   "cond": "computed: active Hi-Speed transfer, IVBAT typ 35 mA + IVIO typ 6 mA",
+   "src": "ds",
+   "loc": "p. 15, operating current, second table",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.024,
+   "cond": "computed: synchronous mode, USB idle, IVBAT typ 22 mA + IVIO typ 2 mA",
+   "src": "ds",
+   "loc": "p. 15, operating current, second table",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.051,
+   "cond": "computed: active Hi-Speed transfer, IVBAT max 37 mA + IVIO max 14 mA",
+   "src": "ds",
+   "loc": "p. 15, operating current, second table",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The first table of the page gives the same states with different supplies (IVBAT 40 mA typ, 52 mA max).",
+   "used": "the sum of battery and I/O supply: bus idle as the low end, active Hi-Speed transfer as nominal and maximum."
+  }
+ ]
+}

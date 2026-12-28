@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCI6214",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCI6214",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdci6214.pdf",
+   "revision": "SNAS734F, July 2017, revised January 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "e861ba69fbd75e39422dbc636c4b82c72a9a23be801059d7a90938410ad409bd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.083,
+   "cond": "IDD, four 156.25 MHz LVDS outputs, crystal and doubler: typ 83 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.083,
+   "cond": "IDD, four 156.25 MHz LVDS outputs, crystal and doubler: typ 83 mA, the busiest state printed",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Four LVDS outputs at 156.25 MHz with crystal and doubler 83 mA typ; powered down 3 mA. No maximum is printed.",
+   "used": "that state; the busiest state printed, so also the high end."
+  }
+ ]
+}

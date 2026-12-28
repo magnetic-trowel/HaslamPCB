@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMX055",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMX055(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e73f6194cfcd93ce2573f73afd03b6ff.pdf",
+   "revision": "Revision 1.1",
+   "retrieved": "2026-12-24",
+   "sha256": "347ecf413defd896abbc5193e4aaf6a7d2ca01146b7a6e1ff62697c52b960c45"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00563,
+   "cond": "computed: gyroscope normal mode 5 mA + accelerometer normal mode 130 uA + magnetometer regular preset 0.5 mA, all typ",
+   "src": "ds",
+   "loc": "p. 17, magnetometer table; accelerometer p. 11, gyroscope p. 14",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00013,
+   "cond": "accelerometer alone in normal mode: typ 130 uA",
+   "src": "ds",
+   "loc": "p. 11, accelerometer table"
+  },
+  "supply_max_A": {
+   "typ": 0.01003,
+   "cond": "computed: gyroscope 5 mA + accelerometer 130 uA + magnetometer high accuracy preset 4.9 mA, all typ",
+   "src": "ds",
+   "loc": "p. 17, magnetometer table; accelerometer p. 11, gyroscope p. 14",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Three dies with a supply current each; typical values only.",
+   "used": "all three running as nominal and high end, the accelerometer alone as the low end."
+  }
+ ]
+}

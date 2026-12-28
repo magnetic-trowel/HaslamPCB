@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS2012",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TS2012(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.electrokit.com/upload/product/41012/41012128/TS2012.pdf",
+   "revision": "DocID14236 Rev 2, July 2013",
+   "retrieved": "2026-12-24",
+   "sha256": "25e065497e9c559b1d5b277adf2bb63e70f99db65d7f0ac4b0469796e84e17d1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VCC supply voltage 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, Operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.2809,
+   "cond": "computed: input current of one channel at Po = 1.25 W into 8 ohm + 15 uH (efficiency per channel 89 %, VCC = 5 V): 1.25 W / (0.89 x 5 V)",
+   "src": "ds",
+   "loc": "p. 7, Table 5 (VCC = +5 V): 1.25 W / (0.89 x 5 V)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 1.0864,
+   "cond": "computed: input current of both channels at Po = 2.2 W each into 4 ohm + 15 uH (efficiency per channel 81 %, VCC = 5 V): 2 x 2.2 W / (0.81 x 5 V)",
+   "src": "ds",
+   "loc": "p. 7, Table 5 (VCC = +5 V): 2 x 2.2 W / (0.81 x 5 V)",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "ICC supply current, no input signal, no load, both channels: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 7, Table 5 (VCC = +5 V)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current of a class D amplifier follows the output power. The sheet gives, at VCC = 5 V, ICC 5 mA typ (8 mA max) with no signal and both channels on, and the efficiency per channel 89 % at 1.25 W into 8 ohm and 81 % at 2.2 W into 4 ohm; the output power 1.35 W (1 % THD+N) or 1.65 W (10 %) into 8 ohm and 2.2 W or 2.8 W into 4 ohm per channel. At 3.6 V (1.15 W, 80 %) and 2.5 V (0.53 W, 80 %) the efficiency is given for one point each.",
+   "used": "range from the quiescent current to both channels playing at 2.2 W into 4 ohm, with one channel at 1.25 W into 8 ohm as the nominal value; the load and the playing level of the board are not known."
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP235",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP235(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp235.pdf",
+   "revision": "SBOS857E, September 2017, revised May 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "e2b6826a5304704aec7c18b429f406209f7d5a6fa86f4fd8f9221914f6577c17"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 9e-06,
+   "cond": "IDD, TMP235, VDD = 2.3 V, 25 C: typ 9 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.45e-05,
+   "cond": "IDD, TMP235, -40 to 125 C: max 14.5 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ }
+}

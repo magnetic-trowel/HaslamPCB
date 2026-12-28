@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83826E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83826(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83826e.pdf",
+   "revision": "SNLS647I, December 2019, revised August 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "4e440fb8bd1cd44ee9ab0773944bef4f0605884f25c4ab96ea55d0ed859fd9c3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDDA3V3 analog supply voltage",
+   "src": "ds",
+   "loc": "p. 10, 7.3 recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.053,
+   "cond": "computed: 100BASE-TX, MII, VDDA3V3 45 mA + VDDIO (3.3 V) 8 mA, typical",
+   "src": "ds",
+   "loc": "p. 12, power consumption",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "computed: 100BASE-TX, MII, VDDA3V3 53 mA + VDDIO (3.3 V) 14 mA, maxima",
+   "src": "ds",
+   "loc": "p. 12, power consumption",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails, VDDA3V3 and VDDIO, here both at 3.3 V: the sum of both. 100BASE-TX with 50 % traffic over 150 m of cable, MII; 10BASE-Te takes about 10 mA less.",
+   "used": "100BASE-TX."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM63",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM63[CD]IM",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm63.pdf",
+   "revision": "SNAS190E, September 2002, revised May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "a6afb412ac4b600d882cb76a932b6173e6be8c5c6e2d5dbdd0ee39a4cfbcd960"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0011,
+   "max": 0.002,
+   "cond": "supply current, SMBus inactive, 16 Hz conversion rate: typ 1.1 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "supply current, SMBus inactive, 16 Hz conversion rate: max 2.0 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting 16 times a second 1.1 mA typ, 2.0 mA max, hardly more with bus traffic; standing by 300 uA. The fan has its own supply.",
+   "used": "converting as nominal and maximum."
+  }
+ ]
+}

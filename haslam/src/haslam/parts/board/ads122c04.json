@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS122C04",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS122[CU]04(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads122c04.pdf",
+   "revision": "SBAS751B, October 2017, revised October 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "2380301f98deb11efb06810f265a79ea1c75ca1df488833cd74d32364d5030b3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000425,
+   "cond": "computed: IAVDD normal mode, gain 1 to 16, 360 uA typ + IDVDD normal mode 65 uA typ, AVDD = DVDD = 3.3 V, I2C not active",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics (continued)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00061,
+   "cond": "computed: IAVDD normal mode, gain 1 to 16, 510 uA max + IDVDD normal mode 100 uA max",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies. Turbo mode with gain 1 to 16 takes 580 + 100 uA typ, normal mode with gain 64 or 128 takes 550 uA typ on AVDD.",
+   "used": "the sum of both supplies in normal mode, gain 1 to 16."
+  }
+ ]
+}

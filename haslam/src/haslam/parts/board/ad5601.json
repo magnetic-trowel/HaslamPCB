@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD5601",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AD56[012]1(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7f8687ff0b5b1e3e5c4c082a1e691676.pdf",
+   "revision": "Rev. H",
+   "retrieved": "2026-12-25",
+   "sha256": "1f8185bd626f1e1157eaa6a4aa5573063dacb0a4324b36f5d0a7f4d138eb69dd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 7.5e-05,
+   "cond": "normal mode, without load, VDD 4.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ }
+}

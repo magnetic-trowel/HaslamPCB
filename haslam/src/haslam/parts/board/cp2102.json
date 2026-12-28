@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CP2102",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CP2102(?!N)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/995f8cf35f204a56bfc0167d47351f08.pdf?productCode=C6568",
+   "revision": "Rev. 1.7",
+   "retrieved": "2026-12-25",
+   "sha256": "23956ca9f7b66d286c6b3d9101f75345f24e259ac60eaee51ef4e807acc0a175"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD (self-powered; 4.0 to 5.25 V into REGIN when bus powered)",
+   "src": "ds",
+   "loc": "p. 6, global DC electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "supply current, normal operation, regulator enabled, CP2102: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 6, global DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.026,
+   "cond": "supply current, normal operation, regulator enabled, CP2102: max 26 mA",
+   "src": "ds",
+   "loc": "p. 6, global DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Normal operation 20 mA typ, 26 mA max with the internal regulator in use; suspended 80 uA typ. The USB pull-up current (200 uA typ) comes on top. The CP2102N is a different chip with a record of its own.",
+   "used": "normal operation."
+  }
+ ]
+}

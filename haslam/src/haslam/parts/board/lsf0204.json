@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSF0204",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "LSF0204D?(?![0-9])",
+ "summary": "LSF0204: 4-bit pass-gate level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lsf0204.pdf",
+   "revision": "SLVSCP5H - JULY 2014 - REVISED APRIL 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "06c40a136b3d0513f3e8812295a66eadaaa0da68ccc777d8406736895ad33c6b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.0,
+   "max": 5.5,
+   "cond": "recommended reference voltage Vref_A, Vref_B and EN",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 0.2,
+   "cond": "ICCA + ICCB, current through GND, Vref_B = 3.3 V, Vref_A = 1.8 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "CI of Vref_A, Vref_B and EN",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "Cio(off), VEN = 0 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 10.5,
+   "max": 13.0,
+   "cond": "Cio(on), VEN = Vref_A",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 83.2,
+   "max": 195.8,
+   "cond": "junction to ambient, by package: RGY 83.2, RUT 195.8, PW 157.9, YZP 83.7",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

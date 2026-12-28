@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MX25R8035F",
+ "manufacturer": "Macronix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MX25R8035F(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/99498b155655425d93a0b5a826687226.pdf?productCode=C152606",
+   "revision": "Rev. 1.6, October 27, 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "341850a7a17a8d7504b2d8cb2b92bf25680f113e6fcae2bf94d7b708a033f8ea"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0028,
+   "max": 0.0045,
+   "cond": "ICC1, quad I/O read at 16 MHz, ultra low power mode: typ 2.8 mA",
+   "src": "ds",
+   "loc": "p. 73, table 16"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC2, page program, high performance mode: max 10 mA",
+   "src": "ds",
+   "loc": "p. 74, table 16"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two power modes. Ultra low power, the state after power-up: quad read 2.8 mA typ at 16 MHz, program 3.5 mA typ, 6 mA max, standby 5 uA. High performance: quad read 6.5 mA typ, 9.5 mA max at 104 MHz, program 5.8 mA typ, 10 mA max.",
+   "used": "the quad read in the ultra low power mode as nominal, the program maximum of the high performance mode as the high end."
+  }
+ ]
+}

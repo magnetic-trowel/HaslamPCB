@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM555",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "LM555(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm555.pdf",
+   "revision": "SNAS548D, February 2000, revised January 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "27757515dfe44cac9a08a46b6158da2c20eba355c2bfcf7cac3fa4610d41baaf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 16,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "supply current, low state, VCC = 5 V, RL = infinity (10 mA typ, 15 mA max at VCC = 15 V); 1 mA less typically with the output high",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "supply current maximum, low state, VCC = 5 V, RL = infinity",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ }
+}

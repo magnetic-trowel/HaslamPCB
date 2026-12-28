@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MLX90640",
+ "manufacturer": "Melexis",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MLX90640(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://media.melexis.com/-/media/files/documents/datasheets/mlx90640-datasheet-melexis.pdf",
+   "revision": "Revision 13, October 21, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "c0105a3bcc3a6762c5bef4c95c2482956577202ff9484fc9fa86ffde2586c2fd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 9, general electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "IDD: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 9, general electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "IDD: max 25 mA",
+   "src": "ds",
+   "loc": "p. 9, general electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

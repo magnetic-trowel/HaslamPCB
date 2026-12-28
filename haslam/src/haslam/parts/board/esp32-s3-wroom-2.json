@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-S3-WROOM-2",
+ "manufacturer": "Espressif Systems",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)ESP32[-_ ]?S3[-_ ]?WROOM[-_ ]?2(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://documentation.espressif.com/esp32-s3-wroom-2_datasheet_en.pdf",
+   "revision": "Version 1.7",
+   "retrieved": "2026-12-24",
+   "sha256": "ff9fc6dcfa9be2bb9f31944d6aa40bf0b6185fce69c4bb4e108ff56d54434185"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 27, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.095,
+   "cond": "Wi-Fi RX, 802.11n HT20, 2.4 GHz, 100 % duty cycle, peak as tabulated",
+   "src": "ds",
+   "loc": "p. 28, Table 6-4"
+  },
+  "supply_max_A": {
+   "typ": 0.355,
+   "cond": "Wi-Fi TX, 802.11b 1 Mbps, 100 % duty cycle, peak as tabulated",
+   "src": "ds",
+   "loc": "p. 28, Table 6-4"
+  },
+  "supply_min_A": {
+   "typ": 0.0329,
+   "cond": "modem-sleep at 240 MHz, both cores idle",
+   "src": "ds",
+   "loc": "p. 29, Table 6-5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "All currents are typical peaks at 3.3 V and 25 C; the sheet prints no maximum.",
+   "used": "CPU idle with the radio off as the low end, receiving as nominal, transmitting as the high end."
+  }
+ ]
+}

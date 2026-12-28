@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS245(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls245.pdf",
+   "revision": "SN54LS245, SN74LS245 data sheet SDLS146B, revised September 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "4303dec02451c832ff5e17495e1a2cea2a3a988868c6b9490349e39ec463eebc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "SN74LS245 supply voltage 4.75 to 5.25 V",
+   "src": "ds",
+   "loc": "p. 4, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.062,
+   "cond": "ICC total, outputs low, VCC = MAX, outputs open: typ 62 mA",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.048,
+   "cond": "ICC total, outputs high: typ 48 mA",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.095,
+   "cond": "ICC total, outputs at high Z: max 95 mA",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "ICC at VCC = MAX with the outputs open depends on the output state: all high 48 mA typ (70 mA max); all low 62 mA typ (90 mA max); high Z 64 mA typ (95 mA max). The sheet gives no switching-current figure.",
+   "used": "outputs high as the low end, outputs low as the nominal value and the high-Z maximum as the high end."
+  }
+ ]
+}

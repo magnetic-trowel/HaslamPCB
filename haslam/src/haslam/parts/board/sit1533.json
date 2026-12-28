@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SiT1533",
+ "manufacturer": "SiTime",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)SIT1533(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sitime.com/datasheet/SiT1533",
+   "revision": "Rev 1.4",
+   "retrieved": "2026-12-25",
+   "sha256": "105769cf6c4430bc0b1cef4d66623da79ef03812e5f9169e5cec3f8e23081a71"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 3.63,
+   "cond": "Vdd, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 1, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 9e-07,
+   "cond": "Idd, core, 1.8 V, 25 C, no load; the output stage adds 0.065 uA per volt of swing: typ 0.90 uA",
+   "src": "ds",
+   "loc": "p. 1, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.4e-06,
+   "cond": "Idd, core, -40 to 85 C, 3.63 V, no load: max 1.4 uA",
+   "src": "ds",
+   "loc": "p. 1, electrical characteristics"
+  }
+ }
+}

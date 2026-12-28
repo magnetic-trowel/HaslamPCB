@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VL53L4CD",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VL53L4CD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2a54ed8b78f1bb9552aabb518f8ce764.pdf?productCode=C3178291",
+   "revision": "DS13812 Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "54c6c5bc6b6a326f0dcab70a842d7650e0b56fa871ca6c822ee329e6e9dd6304"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.022,
+   "max": 0.024,
+   "cond": "active ranging average consumption, including VCSEL: typ 22 mA",
+   "src": "ds",
+   "loc": "p. 17, table 12"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "peak current, including VCSEL: max 40 mA",
+   "src": "ds",
+   "loc": "p. 17, table 12"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "During ranging the average is 22 mA typ, 24 mA max with the default settings, emitter included; the peaks reach 40 mA; standby 6 uA.",
+   "used": "the average while ranging as nominal, the printed peak as the high end."
+  }
+ ]
+}

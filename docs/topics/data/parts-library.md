@@ -244,11 +244,26 @@ What the sheet does not print is in `gaps`: `partgen_module.py` refuses a module
 
 The share is the median typical over maximum of the records whose sheet prints both for one operating state, within the part's group: its `function`, else its class, with the classic AVR processors (ATtiny, ATmega, AT90) apart from the others, because their sheets print maxima much further above the typical value. A group of fewer than 10 such parts belongs to the other parts, whose share is over just those groups. `board.same_state` compares the whole of the two conditions: temperature and the word maximum aside, what one says must not differ from what the other says (another clock, supply voltage, memory or set of peripherals is another state).
 
-`python -m haslam.parts shares` computes the table from the records, for `board.TYP_OF_MAX`. A test fails only when a median has moved by more than 0.05 and by more than half the quartile range of its group (`board.moved_shares`), so records can be added without touching the table. No group has 10 such parts yet, so one share holds for all, on 2026-12-27:
+`python -m haslam.parts shares` computes the table from the records, for `board.TYP_OF_MAX`. A test fails only when a median has moved by more than 0.05 and by more than half the quartile range of its group (`board.moved_shares`), so records can be added without touching the table. On 2026-12-25:
 
 | Group | Median | Parts | Quartiles |
 |---|---|---|---|
-| other parts | 0.71 | 9 | 0.60 to 0.86 |
+| other parts | 0.70 | 245 | 0.53 to 0.79 |
+| amplifier | 0.72 | 171 | 0.60 to 0.80 |
+| can | 0.69 | 51 | 0.64 to 0.71 |
+| classic AVR | 0.61 | 34 | 0.47 to 0.67 |
+| converter | 0.67 | 71 | 0.55 to 0.75 |
+| `driver` (class) | 0.60 | 10 | 0.50 to 0.68 |
+| led | 0.65 | 30 | 0.54 to 0.71 |
+| logic | 0.58 | 115 | 0.53 to 0.63 |
+| `mcu` (class) | 0.82 | 150 | 0.73 to 0.88 |
+| memory | 0.60 | 99 | 0.50 to 0.71 |
+| motor driver | 0.63 | 38 | 0.50 to 0.75 |
+| port expander | 0.59 | 35 | 0.52 to 0.68 |
+| rs485 | 0.58 | 46 | 0.50 to 0.63 |
+| rtc | 0.57 | 15 | 0.40 to 0.68 |
+| sensor | 0.70 | 160 | 0.55 to 0.78 |
+| usb or ethernet | 0.77 | 38 | 0.50 to 0.89 |
 
 No share applies to a maximum that is the greatest power of the whole chip, printed for the design of the supply and not for running code (the i.MX RT sheets; where one prints both, the i.MX RT1170, running code takes 0.13 of it). Such a `supply_A` has the `type` `greatest power of the chip`: the evaluator then gets the quiet state and that maximum as a range without a stated nominal value, and nothing where no quiet state is printed.
 

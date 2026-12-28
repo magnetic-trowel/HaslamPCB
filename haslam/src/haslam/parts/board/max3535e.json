@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3535E",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX3535E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7bedab87204057dc38ca64e8bf223334.pdf?productCode=C2671564",
+   "revision": "19-3270, Rev 0, 4/04",
+   "retrieved": "2026-12-25",
+   "sha256": "5629d6592b537f5faf559f149119b61865b7b050ec37b47ed52f89534676fe4c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0159,
+   "cond": "computed: logic side 5.9 mA + bus side without load 10 mA (p. 3), fDATA = 0, typical",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.085,
+   "cond": "VCC1 supply current with full load on the driver, CTX01-14659 transformer: typ 85 mA",
+   "src": "ds",
+   "loc": "p. 21, transformer selection"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Isolated; it feeds its bus side itself through a transformer. Logic side 5.9 mA typ, 13 mA max without the transformer; bus side 10 mA typ without load, 56 mA typ with 27 ohm at the outputs. At full load the whole takes 51 to 85 mA typ from 3.3 V, by the transformer.",
+   "used": "logic side plus bus side without load as nominal, the full load with the least favourable printed transformer as the high end. The turns ratio is taken as 1:1 for the sum."
+  }
+ ]
+}

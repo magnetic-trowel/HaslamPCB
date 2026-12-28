@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DSV16X",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DSV16X",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7d66556bb254f99e058243c7371e051d.pdf?productCode=C5267406",
+   "revision": "DS13510 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "ec53c0e5952fc0c9587ed32b56d066016c2954bc6e9d18355b13a1c4cda17894"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00065,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 0.65 mA",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00065,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 0.65 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0001,
+   "cond": "LA_IddNM, accelerometer only, normal mode: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Both on 0.65 mA, accelerometer alone 190 uA in high-performance and 100 uA in normal mode, all typical.",
+   "used": "both on as nominal and maximum, the accelerometer alone in normal mode as the low end."
+  }
+ ]
+}

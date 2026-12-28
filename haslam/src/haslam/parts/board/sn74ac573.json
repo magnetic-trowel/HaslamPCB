@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AC573",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AC573(?![0-9])",
+ "summary": "SN74AC573: octal D latch, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ac573.pdf",
+   "revision": "SCAS542H - OCTOBER 1995 - REVISED FEBRUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "69469f0d1bf0bc306a9035a8ee2bf6ab4d57c5cd6cf17165cac170a7d4aa9d3d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 25.0,
+   "cond": "Cpd, CL = 50 pF, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 6, operating characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 2.5,
+   "max": 10.0,
+   "cond": "tPLH, D to Q, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 60.0,
+   "max": 126.2,
+   "cond": "junction to ambient, by package: DW 101.2, DB 70, N 69, NS 60, PW 126.2, RKS 68",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

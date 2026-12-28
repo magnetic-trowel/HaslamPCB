@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8701",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8701",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8701.pdf",
+   "revision": "SLVSCX5B, March 2015, revised July 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "8f211bc6b6a0ae77fb7956a0a809644aa502a7095ab228425cc63fe4e5ffba3c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.9,
+   "max": 45,
+   "cond": "VM",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "VM = 24 V, awake",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0095,
+   "cond": "VM = 24 V, awake, maximum",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 47,
+   "cond": "power supply voltage VM, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.8,
+   "cond": "RGE (VQFN), 24 pins",
+   "src": "ds",
+   "loc": "p. 6, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.7,
+   "cond": "junction to case bottom (thermal pad)",
+   "src": "ds",
+   "loc": "p. 6, Thermal Information"
+  }
+ },
+ "notes": [
+  "The bridges are external MOSFETs: on-resistance and motor current belong to them."
+ ]
+}

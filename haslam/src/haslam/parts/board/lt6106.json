@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT6106",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LT6106",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/45c74bc9b9bf0bab220bc753cf189a48.pdf",
+   "revision": "6106fb",
+   "retrieved": "2026-12-25",
+   "sha256": "227822da883faf9f542f0da04b2474b5764782bedf4b40aaa6989b7e4a958242"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 36,
+   "cond": "V+",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 6.5e-05,
+   "cond": "V+ = 12 V, no output current, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.00012,
+   "cond": "V+ = 12 V, no output current, whole temperature range, maximum",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The output current, up to 1 mA, comes from the sensed rail and is not in this number.",
+   "used": "no output current"
+  }
+ ]
+}

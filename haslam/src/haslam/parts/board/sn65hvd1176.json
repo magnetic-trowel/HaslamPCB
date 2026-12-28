@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD1176",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN[67]5HVD1176(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd1176.pdf",
+   "revision": "SLLS563I, July 2003, revised January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "4913099cb92e6c18e456ff841219f89535b355c49e34da40fea39e80cce5acfe"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "max": 0.006,
+   "cond": "ICC, driver and receiver enabled, no load: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  },
+  "supply_max_A": {
+   "typ": 0.0577,
+   "cond": "computed: 4 mA typ without a bus load plus the bus current of the driver, output voltage typ 2.9 V into 54 ohm (p. 6) = 53.7 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Driver and receiver on without load 4 mA typ, 6 mA max; receiver only 3.6 mA. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage typ 2.9 V (p. 6), 53.7 mA.",
+   "used": "driver and receiver on without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

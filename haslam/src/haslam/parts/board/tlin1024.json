@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLIN1024-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TLIN1024(?![A0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlin1024-q1.pdf",
+   "revision": "SLLSF04D, April 2018, revised June 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "0499a0bebfffaa443c9a5bc22c82017bd432a14acd79f7857d27c26794adb4a9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "max": 0.015,
+   "cond": "ISUP, normal mode, bus dominant: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.001,
+   "max": 0.002,
+   "cond": "ISUP, normal mode, bus recessive: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ISUP, normal mode, bus dominant: max 15 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Four transceivers. Normal mode, bus dominant 3 mA typ, 15 mA max, recessive 1 mA typ, 2 mA max; standby and sleep take a few tens of uA. The 5 V or 3.3 V logic side has no supply pin.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

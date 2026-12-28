@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-PICO-V3",
+ "manufacturer": "Espressif Systems",
+ "class": "module",
+ "status": "board record",
+ "match": "ESP32[-_]PICO[-_](V3|MINI)(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f479af3755d2ba6d7d135a408e102c16.pdf",
+   "revision": "ESP32-PICO-V3 data sheet v1.3 (Chinese)",
+   "retrieved": "2026-12-24",
+   "sha256": "ab846162659d9bcbf471deec63bb5ad5390bb0fb6c39867b7c347a7d0ea76efa"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD33 supply voltage",
+   "src": "ds",
+   "loc": "p. 15, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.11,
+   "cond": "Wi-Fi RX 802.11b/g/n 20 MHz, average, CPU idle and peripherals disabled",
+   "src": "ds",
+   "loc": "p. 16, power consumption by RF mode"
+  },
+  "supply_min_A": {
+   "typ": 0.027,
+   "cond": "modem-sleep, CPU working at 160 MHz, lower of 27 to 44 mA",
+   "src": "ds",
+   "loc": "p. 17, power consumption by power mode"
+  },
+  "supply_max_A": {
+   "typ": 0.368,
+   "cond": "Wi-Fi TX 802.11b 1 Mbps @19.5 dBm, peak (average 233 mA)",
+   "src": "ds",
+   "loc": "p. 16, power consumption by RF mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "No maximum is printed. The ESP32-PICO-MINI-02 sheet prints the same peaks.",
+   "used": "radio off as the low end, receiving as nominal, the transmit peak as the high end."
+  }
+ ]
+}

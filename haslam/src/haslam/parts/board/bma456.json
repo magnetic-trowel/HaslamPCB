@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMA456",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMA456(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma456-ds000.pdf",
+   "revision": "BST-BMA456-DS000-09",
+   "retrieved": "2026-12-25",
+   "sha256": "300c360943af1284861a3bcfad86fa55b1f8e8b227fcf47aba21b0d77d1ab8ea"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.62,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8, electrical specification"
+  },
+  "supply_A": {
+   "typ": 0.00015,
+   "cond": "IDD total, performance mode, 25 C: typ 150 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical specification"
+  },
+  "supply_min_A": {
+   "typ": 1.4e-05,
+   "cond": "IDD total, low-power mode, 50 Hz: typ 14 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical specification"
+  },
+  "supply_max_A": {
+   "typ": 0.00015,
+   "cond": "IDD total, performance mode, 25 C: typ 150 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 8, electrical specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Performance mode 150 uA, low-power mode 14 uA at 50 Hz, suspend 3.5 uA. Typical values only.",
+   "used": "performance mode, the busiest state; low-power mode as the low end."
+  }
+ ]
+}

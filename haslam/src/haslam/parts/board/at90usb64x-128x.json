@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT90USB646/647/1286/1287",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "AT90USB(64|128)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.pjrc.com/teensy/at90usb1286.pdf",
+   "revision": "7593K-AVR-11/09",
+   "retrieved": "2026-12-25",
+   "sha256": "87ceb8597e3b06ef7faa916492bef58650dfc977cb42ab90b959d76f0d3e22d4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.019,
+   "cond": "active, 16 MHz, VCC = 5 V: typ 19 mA",
+   "src": "ds",
+   "loc": "p. 399, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "active, 8 MHz, VCC = 3 V: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 399, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "active, 16 MHz, VCC = 5 V, -40 to 85 C: max 30 mA",
+   "src": "ds",
+   "loc": "p. 399, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": " The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active at 16 MHz and 5 V: typical as the nominal value, maximum as the high end; active at 8 MHz and 3 V as the low end."
+  }
+ ],
+ "notes": [
+  "An on-chip 3.3 V regulator feeds the USB pads; its capacitor is on UCAP."
+ ]
+}

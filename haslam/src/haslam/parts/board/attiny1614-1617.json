@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny1614/ATtiny1617",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny161[47]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2d6a7b3dd88f0d0867b936fae046eeb8.pdf",
+   "revision": "DS40002204A",
+   "retrieved": "2026-12-25",
+   "sha256": "382df42b05acd53e1a34d0430c99116c6fee4f5a2a709aa085a2919b0d012bc2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0102,
+   "cond": "active, 20 MHz, VDD = 5 V, peripherals disabled: typ 10.2 mA",
+   "src": "ds",
+   "loc": "p. 508, Table 36-4"
+  },
+  "supply_min_A": {
+   "typ": 0.0043,
+   "cond": "idle, 20 MHz, VDD = 5 V, peripherals disabled: typ 4.3 mA",
+   "src": "ds",
+   "loc": "p. 508, Table 36-4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical active currents only, with the peripherals disabled, no maximum. At 10 MHz and 5 V: 5.5 mA. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at 20 MHz and 5 V as the nominal value, idle mode as the low end; no value of the sheet stands for the busiest state, so none is given. At 3 V and a lower clock the part draws less."
+  }
+ ]
+}

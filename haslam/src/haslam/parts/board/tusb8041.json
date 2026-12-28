@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB8041",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB8041(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb8041.pdf",
+   "revision": "SLLSEE4E, June 2014, revised June 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "b715bce72e988310d18dbc8eb041a05b5f15e4a0b690843a873abdc373a1ad87"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.557,
+   "cond": "computed: 3.0 host, two SS devices and hub in U0, VDD33 49 mA + VDD11 508 mA, typical",
+   "src": "ds",
+   "loc": "p. 11, power supply currents",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.108,
+   "cond": "computed: 2.0 host, one HS device, VDD33 45 mA + VDD11 63 mA, typical",
+   "src": "ds",
+   "loc": "p. 11, power supply currents",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.827,
+   "cond": "computed: 3.0 host, four SS devices and hub in U0, VDD33 49 mA + VDD11 778 mA, typical",
+   "src": "ds",
+   "loc": "p. 11, power supply currents",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails (3.3 V and 1.1 V); the sum is the current of both rails together. Typical values by the number and speed of the devices.",
+   "used": "one High-Speed device on a USB 2.0 host as the low end, two SuperSpeed devices as nominal, four SuperSpeed devices as the high end."
+  }
+ ]
+}

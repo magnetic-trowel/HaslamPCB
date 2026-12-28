@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DSV16BX",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DSV16BX",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/019f6886f30e423a79a0a244bed1ac59.pdf?productCode=C5267394",
+   "revision": "DS13771 Rev 3, March 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "b68ff3a7d830e1a72a4a4fcf74ff0526a2e7df223069bbe147aa421a0a2e86c6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0006,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 0.6 mA",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00019,
+   "cond": "LA_IddHP, accelerometer only, high-performance mode: typ 190 uA",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00095,
+   "cond": "IddHPT, both and time-multiplexed output: typ 0.95 mA",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Both on in high performance 0.6 mA, with the time-multiplexed output 0.95 mA; accelerometer alone 190 uA in high-performance and 20 uA in low-power mode at 60 Hz; all typical.",
+   "used": "both on as nominal, with the time-multiplexed output as the high end, the accelerometer alone as the low end."
+  }
+ ]
+}

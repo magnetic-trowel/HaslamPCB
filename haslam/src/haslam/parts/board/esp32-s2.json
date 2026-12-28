@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-S2",
+ "manufacturer": "Espressif Systems",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ESP32[-_ ]?S2(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://documentation.espressif.com/esp32-s2_datasheet_en.pdf",
+   "revision": "Version 1.9",
+   "retrieved": "2026-12-24",
+   "sha256": "7c0c54f11e79cc77b09ae070221f056e2c21a3746a8f3a23a0371c4efcf8e02d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 48, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.063,
+   "cond": "Wi-Fi RX, 802.11n HT20, 2.4 GHz, 100 % duty cycle, peak as tabulated",
+   "src": "ds",
+   "loc": "p. 51, Table 5-7"
+  },
+  "supply_max_A": {
+   "typ": 0.31,
+   "cond": "Wi-Fi TX, 802.11b 1 Mbps, peak as tabulated",
+   "src": "ds",
+   "loc": "p. 51, Table 5-7"
+  },
+  "supply_min_A": {
+   "typ": 0.02,
+   "cond": "modem-sleep, CPU idle at 240 MHz, peripheral clocks disabled",
+   "src": "ds",
+   "loc": "p. 51, Table 5-8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "All currents are typical peaks at 3.3 V and 25 C; the sheet prints no maximum.",
+   "used": "CPU idle with the radio off as the low end, receiving as nominal, transmitting as the high end."
+  }
+ ]
+}

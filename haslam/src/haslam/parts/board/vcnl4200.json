@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VCNL4200",
+ "manufacturer": "Vishay",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VCNL4200",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/487add2e075d9b6fb7081fc00cc77fff.pdf?productCode=C510773",
+   "revision": "Rev. 1.4",
+   "retrieved": "2026-12-25",
+   "sha256": "4a4866e0856383083fe22afeb8fb14332a9a878779022ba13272e19fee8aad2e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00035,
+   "cond": "IDD, supply current, excluded LED driving: typ 350 uA",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00035,
+   "cond": "IDD, supply current, excluded LED driving: typ 350 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "350 uA typ without the infrared LED, whose pulses come from its own supply; shut down 0.2 uA.",
+   "used": "the one operating state that is printed, without the LED."
+  }
+ ]
+}

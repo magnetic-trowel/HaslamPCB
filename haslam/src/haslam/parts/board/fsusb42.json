@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FSUSB42",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "FSUSB42(?![0-9])",
+ "summary": "FSUSB42: USB 2.0 high-speed 2:1 switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fsusb42-d.pdf",
+   "revision": "May, 2022 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "059cff5b5e3fcf5be1476f4cd8bd12fd5bb69e0c5504987a7968c16369293ee5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "max": 4.4,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 5.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VCC = 4.3 V",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_A": {
+   "max": 1e-06,
+   "cond": "ICC, quiescent, VCNTRL = 0 or VCC, IOUT = 0, VCC = 4.3 V",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.5,
+   "cond": "CIN of the control pins, VCC = 0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 3.7,
+   "cond": "CON of D+/D-, VCC = 3.3 V, 240 MHz",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "COFF of D1n, D2n, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_on_ohm": {
+   "typ": 3.9,
+   "max": 6.5,
+   "cond": "RON, VCC = 3.0 V",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ }
+}

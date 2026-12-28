@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LF353",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LF353(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lf353.pdf",
+   "revision": "SLOS012C, March 1987, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "3557b36038b2fdc984a96c7e2747991cfd03e1eb4c922d2906e39cebe1438c40"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0036,
+   "cond": "quiescent current of the two amplifiers together 3.6 mA typ, VCC+- = +-15 V, TA = 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0065,
+   "cond": "quiescent current of the two amplifiers together 6.5 mA max, VCC+- = +-15 V, TA = 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ }
+}

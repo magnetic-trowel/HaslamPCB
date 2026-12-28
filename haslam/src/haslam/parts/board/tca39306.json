@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA39306",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA39306(?![0-9])",
+ "summary": "TCA39306: dual bidirectional I2C and I3C voltage-level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca39306.pdf",
+   "revision": "SCPS274B - JUNE 2021 - REVISED MARCH 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "8436bef9d24f8548cd4c4136ae324d597a6c653dd28ceff0e12e3cec0842f2c4"
+  }
+ ],
+ "params": {
+  "supply_b_V": {
+   "min": 0.0,
+   "max": 5.5,
+   "cond": "recommended reference voltage VREF2",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum reference voltage VREF1, VREF2",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 11.0,
+   "cond": "CI(EN)",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 4.7,
+   "max": 7.0,
+   "cond": "RON, VI = 0 V, IO = 64 mA, EN = 3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "CIO(off), SCLn, SDAn, EN = 0 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 10.5,
+   "max": 12.5,
+   "cond": "CIO(on), SCLn, SDAn, EN = 3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 273.0,
+   "max": 289.5,
+   "cond": "junction to ambient, by package: DCU 275.5, DDF 273.0, DTM 289.5",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

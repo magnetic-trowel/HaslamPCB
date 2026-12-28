@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FM25W256",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "FM25W256(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6076d2a283ab4fe0900a3827a7f89f5c.pdf?productCode=C23520",
+   "revision": "Rev. *E, August 11 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "e0456be117be9ad18b8c3f4b3f13f6fb25abae3d374aa3581d817e90dd0c7dc7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.002,
+   "cond": "IDD, SCK toggling at 20 MHz: max 2 mA",
+   "src": "ds",
+   "loc": "p. 11, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: 2 mA at 20 MHz, 0.25 mA at 1 MHz; the current grows with the clock; the output load is not in it.",
+   "used": "20 MHz as nominal and maximum."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP1075",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP1075(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp1075.pdf",
+   "revision": "SBOS854F, March 2018, revised June 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "6b36b73404577a1fb3f91124ce582fe4e6aca6901db35f17f171d766c53c0cc6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1e-05,
+   "cond": "average IQ, serial bus inactive, default conversion rate (R1 = R0 = 0): typ 10 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 8.5e-05,
+   "cond": "IQ during the 5.5 ms active conversion: max 85 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Averages at the default conversion rate, bus idle; 52 uA typ (85 max) during a conversion. The TMP1075N is a different chip in the same sheet: 4.8 uA typ, 7.5 max, supply 1.62 to 3.6 V.",
+   "used": "the TMP1075 default average; the current during a conversion as the high end."
+  }
+ ]
+}

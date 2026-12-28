@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HC4066",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD74HC4066(?![0-9])",
+ "summary": "CD74HC4066: quad analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc4066.pdf",
+   "revision": "SCHS208E - FEBRUARY 1998 - REVISED JULY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "337c5381f31a9b36e7cdfdc3c4199aa9534bcf80c9ff89a41dbd2744de72ace1"
+  }
+ ],
+ "params": {
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, -55 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_on_ohm": {
+   "typ": 25.0,
+   "max": 80.0,
+   "cond": "RON, IO = 1 mA, VCC = 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 25.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 108.4,
+   "max": 133.9,
+   "cond": "junction to ambient, by package: D 108.4, PW 133.9",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

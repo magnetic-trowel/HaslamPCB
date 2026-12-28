@@ -1,0 +1,91 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74LVC1G125",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74LVC1G125(?!\\d|[DY][BCPRSZ]\\w)",
+ "summary": "74LVC1G125: single buffer, 3-state, enable low.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2fa3b7d45c32fc7f0f95a47dee942253.pdf?productCode=C12519",
+   "revision": "Rev. 17 - 11 July 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "593f608f01488d3f8a206b08e10026ee33536dfd8356593abc04eed68c46dcdc",
+   "note": "copy of the maker's sheet kept by LCSC under C12519"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 4.0,
+   "cond": "ICC, static, VI = 5.5 V or GND, VCC = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 25.0,
+   "cond": "Cpd, output enabled",
+   "src": "ds",
+   "loc": "p. 7, dynamic characteristics"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 0.5,
+   "typ": 2.1,
+   "max": 4.5,
+   "cond": "tpd, input to output, VCC = 3.3 V, CL = 50 pF, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC5615",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)TLC5615(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc5615.pdf",
+   "revision": "SLAS142E, October 1996, revised June 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "34feb44f936ea67cd6a374ae24da47dddc2657a5fa1ab11d8d6cb47aef313c76"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00023,
+   "cond": "IDD, 5.5 V, no load, reference 2.048 V: typ 230 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00035,
+   "cond": "IDD, 5.5 V, no load, reference 2.048 V: max 350 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ }
+}

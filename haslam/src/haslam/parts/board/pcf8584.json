@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCF8584",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCF8584(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCF8584.pdf",
+   "revision": "Product specification, 1997 Oct 21",
+   "retrieved": "2026-12-25",
+   "sha256": "481c7ea1eacd8d92fc23be4c92f8feb600dee057e51316747783a37e106db365"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 23, DC characteristics"
+  },
+  "supply_A": {
+   "max": 0.0015,
+   "cond": "IDD, operating: max 1.5 mA",
+   "src": "ds",
+   "loc": "p. 23, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed for operation.",
+   "used": "that maximum."
+  }
+ ]
+}

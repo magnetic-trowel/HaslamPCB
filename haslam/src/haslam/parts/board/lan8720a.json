@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LAN8720A",
+ "manufacturer": "Microchip (SMSC)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "LAN8720A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c1e31e60066942ea86081a2000722af0.pdf",
+   "revision": "Revision 1.4, 23 August 2012 (LCSC-hosted copy of the SMSC document)",
+   "retrieved": "2026-12-24",
+   "sha256": "886cf468ebeb777448bf2e74a694cb621f6af1d9ca6a700e732e5e1d6ab03188"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "VDD1A, VDD2A 3.0 to 3.6 V; VDDIO from 1.62 V; VDDCR 1.14 to 1.26 V (from the internal regulator)",
+   "src": "ds",
+   "loc": "p. 64, 5.2 Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.086,
+   "cond": "computed: device total current 45 mA typ, 100BASE-TX with traffic, REF_CLK In mode, plus the magnetics current 41 mA typ in 100BASE-TX mode when the magnetics centre taps are on the same 3.3 V rail",
+   "src": "ds",
+   "loc": "p. 64, Table 5.1 (45 mA) and note on the magnetics current (41 mA, p. 65): 45 + 41",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.122,
+   "cond": "computed: device total current 22 mA typ, 10BASE-T with traffic, plus the magnetics current 100 mA typ in 10BASE-T mode when the magnetics centre taps are on the same 3.3 V rail",
+   "src": "ds",
+   "loc": "p. 64, Table 5.1 (22 mA) and note on the magnetics current (100 mA, p. 65): 22 + 100",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0062,
+   "cond": "total current, energy detect power down, typ 6.2 mA (no link, device only)",
+   "src": "ds",
+   "loc": "p. 64, Table 5.1 Device Only Current Consumption (REF_CLK In mode), energy detect power down"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Table 5.1 (REF_CLK In mode) gives the device only: 100BASE-TX with traffic 45 mA typ (49 max), 10BASE-T 22 mA typ (24 max), energy detect power down 6.2 mA typ (7.4 max), general power down 2.3 mA typ. It excludes the magnetics: the Ethernet component current is typically 41 mA in 100BASE-TX mode and 100 mA in 10BASE-T mode, independent of the 2.5 V or 3.3 V supply rail of the transformer. REF_CLK Out mode has its own table (5.2: 50 mA typ in 100BASE-TX).",
+   "used": "device plus magnetics on the 3.3 V rail: 100BASE-TX 86 mA as the nominal value, 10BASE-T 122 mA as the high end, the device only in energy detect power down (6.2 mA) as the low end. A board that feeds the magnetics from a 2.5 V rail moves the magnetics current there; the 1.2 V core current is taken from the 3.3 V supply through the internal regulator."
+  }
+ ]
+}

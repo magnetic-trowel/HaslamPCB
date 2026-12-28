@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSL2561",
+ "manufacturer": "ams OSRAM (TAOS)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TSL256[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/TSL2561.pdf",
+   "revision": "TAOS059N, March 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "619e949c78132c5b11c61700adea33f854f818c806979d99624ec61d3914e7dc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00024,
+   "cond": "IDD, active: typ 0.24 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0006,
+   "cond": "IDD, active: max 0.6 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 0.24 mA typ, 0.6 mA max; powered down 3.2 uA.",
+   "used": "measuring."
+  }
+ ]
+}

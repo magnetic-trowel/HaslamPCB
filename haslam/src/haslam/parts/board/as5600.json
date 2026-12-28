@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS5600",
+ "manufacturer": "ams",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AS5600L?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fab02cf30a2c48b5aeeebf03db9fe675.pdf",
+   "revision": "AS5600 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "65b66abb023ddd28afba20e3424f273c0b871049f31e97610df106f20f20734d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VDD5V, 5.0 V mode",
+   "src": "ds",
+   "loc": "p. 5, operating conditions"
+  },
+  "supply_A": {
+   "max": 0.0065,
+   "cond": "IDD supply current in NOM, PM = 00, always on: max 6.5 mA",
+   "src": "ds",
+   "loc": "p. 5, operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: always on 6.5 mA, low-power polling 3.4, 1.8 and 1.5 mA.",
+   "used": "always on, the state after power-up."
+  }
+ ]
+}

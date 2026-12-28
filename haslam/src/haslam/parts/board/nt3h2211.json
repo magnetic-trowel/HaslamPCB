@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NT3H2211",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "NT3H2[12]11(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/NT3H2111_2211.pdf",
+   "revision": "Rev. 3.6, 21 July 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "44a7cbee1220999138538341392aacde5a87aed7a284974328e8297b132a20c8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.67,
+   "max": 3.6,
+   "cond": "VCC, supplied from VCC only",
+   "src": "ds",
+   "loc": "p. 68, characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000195,
+   "cond": "IDD, VCC = 3.3 V, I2C bus idle: typ 195 uA",
+   "src": "ds",
+   "loc": "p. 68, characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00024,
+   "cond": "IDD, VCC = 3.3 V, I2C at 400 kHz: max 240 uA",
+   "src": "ds",
+   "loc": "p. 68, characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With the bus idle 195 uA typ; with 400 kHz traffic at most 240 uA. The chip can also be powered from the reader field.",
+   "used": "bus idle as nominal, bus active as the high end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP4728",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "MCP4728(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/00b95c11d5694188a4537fc45e334135.pdf",
+   "revision": "DS22187E",
+   "retrieved": "2026-12-24",
+   "sha256": "7e6515c45a02ffe4ad7506f3347cce7714cdd56659ff2fb22b858fc0472f381e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD operating voltage",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "IDD, all 4 channels in normal mode, VDD = 5.5 V: typ 800 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0014,
+   "cond": "IDD, all 4 channels in normal mode, VDD = 5.5 V: max 1400 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current of a load on the outputs is not included.",
+   "used": "as printed."
+  }
+ ]
+}

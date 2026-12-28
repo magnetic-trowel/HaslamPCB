@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMX2571",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMX2571",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2571.pdf",
+   "revision": "SNAS654A, March 2015, revised July 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "5017cb0a00a709ab50c2952cc874f03455ff66fee140f18ba605bc8e93eb86a1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.044,
+   "cond": "ICC, synthesizer mode, configuration B, 480 MHz: typ 44 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.009,
+   "cond": "IPLL, external VCO, configuration E: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.051,
+   "cond": "ICC, synthesizer mode, configuration D, 480 MHz: typ 51 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Synthesizer mode at 480 MHz 39 to 51 mA typ by configuration, with an external VCO 9 to 21 mA; powered down 0.9 mA. No maximum is printed.",
+   "used": "synthesizer mode, configuration B, as nominal, the smallest external VCO configuration as the low end; configuration D as the high end."
+  }
+ ]
+}

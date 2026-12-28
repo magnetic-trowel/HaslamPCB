@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1211",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ISO1211",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1211.pdf",
+   "revision": "SLLSEY7G, June 2017, revised February 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "41e0bc7308dd4e0cc8c7f30efb6a2cd87bcc865d9195095ff849be6036cb2328"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0006,
+   "cond": "ICC1, logic side, EN = VCC1",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "ICC1, logic side, EN = VCC1, maximum",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The field side takes its supply from the sensed input.",
+   "used": "the logic side"
+  }
+ ]
+}

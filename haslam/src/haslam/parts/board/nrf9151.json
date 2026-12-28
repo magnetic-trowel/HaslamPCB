@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF9151",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "module",
+ "status": "board record",
+ "match": "nRF9151(?!-?DK)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/59c42fc12d458c6bd4d04d156fb4f9a5.pdf",
+   "revision": "v1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "f5f97fc65a13caf355c81884f6311607ff6817e24d5c8f8b103e0857b76233d5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.125,
+   "cond": "average with Cat-M1 at 23 dBm, one resource block, the band of the largest value (B20): typ 125 mA",
+   "src": "ds",
+   "loc": "p. 65, Cat-M1 radio resource control mode, IRMC_23DBM"
+  },
+  "supply_min_A": {
+   "typ": 0.0027,
+   "cond": "core running CoreMark at 64 MHz from Flash, modem off: typ 2.7 mA",
+   "src": "ds",
+   "loc": "p. 62, CPU current, ICPU0_FLASH"
+  },
+  "supply_max_A": {
+   "typ": 0.2427,
+   "cond": "computed, the sum of average with Cat-NB1 at 23 dBm, transmitting 80 % of the time, the band of the largest value (B20): typ 240 mA + core running CoreMark at 64 MHz from Flash: typ 2.7 mA",
+   "src": "ds",
+   "loc": "p. 65, Cat-NB1 radio resource control mode, IRMC_23DBM; p. 62, CPU current, ICPU0_FLASH",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The modem values are typical averages over the radio frame; the bursts of one transmission are higher, and the sheet prints none for LTE. They hold the application core idle.",
+   "used": "Core running with the modem off as the low end, Cat-M1 at full power as the nominal value, Cat-NB1 at full power and 80 % transmission together with the running core as the high end."
+  }
+ ]
+}

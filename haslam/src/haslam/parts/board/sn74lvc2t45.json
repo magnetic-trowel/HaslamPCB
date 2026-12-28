@@ -1,0 +1,80 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC2T45",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74LVC2T45[DY]\\w\\w))74LVC2T45(?!\\d)",
+ "summary": "SN74LVC2T45: dual level translating transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf",
+   "revision": "SCES516N - DECEMBER 2003 - REVISED JUNE 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "f0dc4a7a46a5b2020117e8bec614aec33f4f15784a82ab73dc3fa5f91d5c86bc"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_high_V": {
+   "min": 2.4,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA and VCCB = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "Ci of DIR, VI = VCCA or GND, VCCA = VCCB = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.7,
+   "max": 8.3,
+   "cond": "tPLH, A to B, VCCA = 1.8 V, VCCB = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 105.8,
+   "max": 246.4,
+   "cond": "junction to ambient, by package: DCU 246.4, DCT 195.3, YZP 105.8",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

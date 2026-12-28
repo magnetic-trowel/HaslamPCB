@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74VHC244",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC)?74VHC244(?![0-9F])",
+ "summary": "MC74VHC244: octal buffer with 3-state outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74vhc244-d.pdf",
+   "revision": "October, 2024 - Rev. 11",
+   "retrieved": "2026-12-25",
+   "sha256": "f42c2eaad62f6841f30d0c667c70594f0304f4514cd978e6383830224ea35788"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 19.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 5.4,
+   "max": 7.5,
+   "cond": "tPLH, tPHL, A to Y, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 96.0,
+   "max": 150.0,
+   "cond": "junction to ambient, by package: SOIC-20W 96, TSSOP-20 150",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of onsemi"
+  }
+ ]
+}

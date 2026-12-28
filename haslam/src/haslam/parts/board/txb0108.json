@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXB0108",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXB0108(?![0-9])",
+ "summary": "TXB0108: 8-bit push-pull level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txb0108.pdf",
+   "revision": "SCES643L - NOVEMBER 2006 - REVISED FEBRUARY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA = 1.4 to 3.6 V, VCCB = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

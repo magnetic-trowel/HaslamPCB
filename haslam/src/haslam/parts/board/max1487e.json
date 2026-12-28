@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX1487E",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX1487E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5707fd6889bc4c229bf1488a3d05bbee.pdf?productCode=C116539",
+   "revision": "19-0410, Rev 4, 10/03",
+   "retrieved": "2026-12-25",
+   "sha256": "273f114f0ec895b5b1f15a9fcfc12580e4dc120d71e7e516c66c38c75851eba1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "max": 0.0005,
+   "cond": "supply current, no load, driver on: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 3, power requirements"
+  },
+  "supply_max_A": {
+   "typ": 0.0281,
+   "cond": "computed: 0.3 mA plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 2) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 3, power requirements",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00023,
+   "max": 0.0004,
+   "cond": "supply current, no load, driver off, receiver on: typ 230 uA",
+   "src": "ds",
+   "loc": "p. 3, power requirements"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Driver on without load 300 uA typ, receiver only 230 uA typ. The bus current of a driver on a line terminated at both ends (54 ohm) comes on top while it sends: output voltage at least 1.5 V (p. 2), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver on without load as nominal, receiving as the low end, sending into a line terminated at both ends as the high end."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSPM0G3518/MSPM0G3519",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MSPM0G351[89]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/mspm0g3518.pdf",
+   "revision": "SLASFA2C",
+   "retrieved": "2026-12-25",
+   "sha256": "a6ce501f275f0727b1ef32d33d5f9d6d09cb47c93aa898fd60241370d5cbe996"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0098,
+   "cond": "run mode, CoreMark from Flash, 80 MHz, all peripherals disabled, VDD = 3.3 V, 25 C: typ 9.8 mA",
+   "src": "ds",
+   "loc": "p. 57, section 7.5.1, IDDRUN"
+  },
+  "supply_min_A": {
+   "typ": 0.003009,
+   "cond": "sleep mode, 80 MHz, all peripherals disabled, VDD = 3.3 V, 25 C: typ 3009 uA",
+   "src": "ds",
+   "loc": "p. 57, section 7.5.1, IDDSLEEP"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "CoreMark has typical values only. A while(1) loop from Flash, a lighter load, has maxima too: 71 uA/MHz at 25 C and 80 uA/MHz at 85 C, 6.4 mA at 80 MHz. All with the peripherals disabled; each enabled one adds to it. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode as the low end, CoreMark from Flash as the nominal value; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

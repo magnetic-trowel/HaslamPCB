@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM8S001J3",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM8S001",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a6362be4b4424d3d9017874dcee5710b.pdf",
+   "revision": "DocID030584 Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "64ae6cc93f3e51bc72365777555d9b12a19085d523db55dd28f6678a21f727c4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0037,
+   "cond": "Run mode from Flash, internal 16 MHz oscillator, fCPU = 16 MHz, VDD = 5 V, all peripherals disabled: typ 3.7 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 19"
+  },
+  "supply_min_A": {
+   "typ": 0.00084,
+   "cond": "Run mode from Flash, fCPU = 2 MHz (the clock after reset), VDD = 5 V, all peripherals disabled: typ 0.84 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 19"
+  },
+  "supply_max_A": {
+   "max": 0.00475,
+   "cond": "Run mode from Flash, external 16 MHz clock, fCPU = 16 MHz, VDD = 5 V, all peripherals disabled: max 4.75 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 19"
+  },
+  "supply_V": {
+   "min": 2.95,
+   "max": 5.5,
+   "cond": "VDD operating voltage: min 2.95 V, max 5.5 V",
+   "src": "ds",
+   "loc": "p. 42, general operating conditions"
+  },
+  "clock_max_kHz": {
+   "max": 16000.0,
+   "cond": "internal CPU clock fCPU: max 16 MHz",
+   "src": "ds",
+   "loc": "p. 42, general operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints it with the peripherals disabled only. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Internal oscillator at 16 MHz as the nominal value, the 2 MHz clock after reset as the low end, the largest maximum as the high end."
+  }
+ ],
+ "notes": [
+  "An internal regulator makes the core supply; its capacitor is on the VCAP pin."
+ ]
+}

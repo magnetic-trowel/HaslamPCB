@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8397",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8397",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/479a1bef1e9b0344b4032753a11c716e.pdf",
+   "revision": "2011 edition (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "af315b4d31e5d4145e1b4c267728f38a7e95303636240292a5cbd4ececd322d0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 24,
+   "cond": "single supply; dual +-1.5 to +-12.6 V in the tables",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "supply_A": {
+   "typ": 0.018,
+   "cond": "quiescent current per amplifier 9 mA typ x 2, +-5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.024,
+   "cond": "quiescent current per amplifier 12 mA max x 2, +-5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At +-12 V: 11 mA typ, 15 max per amplifier. The current of the load, up to 310 mA peak, is not in these numbers.",
+   "used": "+-5 V, quiescent"
+  }
+ ]
+}

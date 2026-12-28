@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AHCT138",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AHCT138(?![0-9])",
+ "summary": "SN74AHCT138: 3-to-8 decoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ahct138.pdf",
+   "revision": "SCLS266O - DECEMBER 1995 - REVISED JULY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "b13ce1b1fc9a8ede299772a6fcd00021d659c50134f1d9f8b2d5918af5ba0303"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 14.0,
+   "cond": "Cpd, no load, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 7, operating characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 8.1,
+   "max": 11.4,
+   "cond": "tPLH, A, B or C to any Y, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 39.0,
+   "max": 135.9,
+   "cond": "junction to ambient, by package: DGV 120, D 93.8, DB 82, N 67, NS 64, PW 135.9, RGY 39",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "The sheet prints a recommended supply of 1.5 to 5.5 V for this TTL-input part; the sheets of the other AHCT types print 4.5 to 5.5 V.",
+   "used": "as printed; treat it as a 5 V part"
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ],
+ "notes": [
+  "supply_V: the sheet prints 1.5 to 5.5 V; the AHCT family is otherwise specified for 4.5 to 5.5 V."
+ ]
+}

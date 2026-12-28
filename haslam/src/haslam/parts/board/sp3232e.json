@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SP3232E",
+ "manufacturer": "MaxLinear (Exar)",
+ "class": "ic",
+ "status": "board record",
+ "match": "SP32(32|22)E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7926e2155f4694c0ed5e2b72d2f8c464.pdf?productCode=C9378",
+   "revision": "REV 1.0.3",
+   "retrieved": "2026-12-25",
+   "sha256": "657cf6a156b351dec5c7cb18002c08dfb2817336a24bdb5009bfceb35fbd9ae7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "max": 0.001,
+   "cond": "supply current, no load, 3.3 V: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0082,
+   "cond": "computed: no-load maximum 1.0 mA + 2 drivers x 1.8 mA x 2 for the charge pump",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 0.3 mA typ, 1 mA max; each driver into the 3 kohm of a receiver adds about 1.8 mA at the bus and twice that at the supply.",
+   "used": "no load."
+  }
+ ]
+}

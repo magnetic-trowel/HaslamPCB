@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P3T1755",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "P3T1755(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/P3T1755.pdf",
+   "revision": "Rev. 1.3, 28 August 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "8d34149ee4a4d8d982c0c25e65f62806ba0edd5874cd0af4cd6d64db4738ada7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.1e-06,
+   "cond": "IQ, I2C inactive, 25 C, 1.8 V: typ 4.1 uA",
+   "src": "ds",
+   "loc": "p. 31, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 8e-05,
+   "cond": "IQ, I2C bus active, SCL frequency = 3.4 MHz, 1.8 V: typ 80 uA",
+   "src": "ds",
+   "loc": "p. 31, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 1.4,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 30, recommended operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At the fastest conversion rate 4.1 uA typ, 6.3 uA max at 25 C with the bus idle, 19.2 uA max over temperature; bus traffic at 3.4 MHz 80 uA.",
+   "used": "the idle bus as nominal, traffic at 3.4 MHz as the high end."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCAL9722",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCAL9722(?![0-9])",
+ "summary": "PCAL9722: 22-bit SPI port expander with separate bus supply.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCAL9722.pdf",
+   "revision": "Rev. 1.2 - 3 July 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "66fcb9a6900fdd221a3eeaa893d59b8b7ffc5cc9892910986666c670038009ed"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "VDD(P), port supply",
+   "src": "ds",
+   "loc": "p. 35"
+  },
+  "supply_b_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "VDD(SPI), bus supply",
+   "src": "ds",
+   "loc": "p. 35"
+  },
+  "supply_A": {
+   "typ": 0.0005,
+   "cond": "IDD(SPI) + IDD(P), VDD(P) = 3.6 to 5.5 V, fSCLK = 5 MHz, I/O = inputs, no load",
+   "src": "ds",
+   "loc": "p. 38, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0042,
+   "cond": "IDD(SPI) + IDD(P), fSCLK = 5 MHz, a register read without pause, 100 pF at SDOUT, VDD(P) = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 38, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "500 uA typ (750 uA max) at 3.6 to 5.5 V and 5 MHz without reading, 2500 (4200) uA with a register read without pause.",
+   "used": "the clocked bus as the nominal value, reading without pause as the high end; pull-up and output load currents are not included"
+  }
+ ]
+}

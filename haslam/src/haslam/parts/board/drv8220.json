@@ -1,0 +1,87 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8220",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8220",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8220.pdf",
+   "revision": "SLVSFU5B, February 2020, revised August 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "d3b7079b688e14984a376477fcc3e1cda0ff1cf708385fdf190b2940f9f921ae"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 18,
+   "cond": "VM recommended (abs max 20 V)",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0015,
+   "cond": "VM active mode current, IN1 = 0 V, IN2 = 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "VM active mode current, IN1 = 0 V, IN2 = 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.76,
+   "cond": "peak output current",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 500,
+   "cond": "IO = 0.2 A",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500,
+   "cond": "IO = -0.2 A",
+   "src": "ds",
+   "loc": "p. 6, 7.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "VM supply pin absolute maximum; the output pins may go to VVM + VSD",
+   "src": "ds",
+   "loc": "p. 5, 7.1 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, 7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 152.4,
+   "cond": "DRL (SOT563), 6 pins; DSG (WSON), 8 pins: 94.7",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ]
+}

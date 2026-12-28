@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PY32F030",
+ "manufacturer": "Puya Semiconductor",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PY32F030",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b50f46ebe50d9b5ffc8bba3570f14d78.pdf",
+   "revision": "PY32F030 Datasheet Rev1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "38262b8a2c8320567f7f80594d4e9558cd0721edacbe360e37839284c0d04a4f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0026,
+   "cond": "while (1) from Flash, internal oscillator with PLL, 48 MHz, peripheral clocks on: typ 2.6 mA",
+   "src": "ds",
+   "loc": "p. 40, run mode, table 6-7 of the Chinese edition"
+  },
+  "supply_min_A": {
+   "typ": 0.0017,
+   "cond": "while (1) from Flash, internal oscillator with PLL, 48 MHz, peripheral clocks off: typ 1.7 mA",
+   "src": "ds",
+   "loc": "p. 40, run mode, table 6-7 of the Chinese edition"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, of a while(1) loop. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripheral clocks off as the low end, on as the nominal value, at 48 MHz; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

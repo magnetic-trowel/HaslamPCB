@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY7C65642",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CY7C65642(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/276addcf22c29df016afc9cc9e312d27.pdf?productCode=C2759934",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "8af20f5ce80e620888dd8c8a2a3e2596d51429ba8304c3ebb5d0414ea16d920a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0619,
+   "cond": "ICC, 2 active ports, high speed host and devices: typ 61.9 mA",
+   "src": "ds",
+   "loc": "p. 17, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0442,
+   "cond": "ICC, no active port, high speed host: typ 44.2 mA",
+   "src": "ds",
+   "loc": "p. 17, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.1054,
+   "cond": "ICC, 4 active ports, full speed host and devices, internal regulator: max 105.4 mA",
+   "src": "ds",
+   "loc": "p. 17, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By the number and speed of the active ports: none 44.2 mA (high speed host), two high-speed devices 61.9 mA, four full-speed devices on a full speed host 88.7 mA typ, 105.4 mA max with the internal regulator.",
+   "used": "two high-speed devices as nominal, no device as the low end, four full-speed devices as the high end."
+  }
+ ]
+}

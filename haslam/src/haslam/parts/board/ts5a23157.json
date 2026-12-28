@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS5A23157",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS5A23157(?![0-9])",
+ "summary": "TS5A23157: dual SPDT analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts5a23157.pdf",
+   "revision": "SCDS165F - MAY 2004 - REVISED JANUARY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "1c66d77a96bd7cc83f6b6e39216e231185b65848e69db05039bef4bf1ca5245e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "I+, VIN = V+ or GND, V+ = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.8,
+   "cond": "CIN, digital input, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "max": 10.0,
+   "cond": "ron, V+ = 4.5 V, ICOM = -30 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.5,
+   "cond": "CNC(OFF), CNO(OFF), V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 17.5,
+   "cond": "CCOM(ON), V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 210.5,
+   "max": 215.4,
+   "cond": "junction to ambient, by package: DGS 210.5, RSE 215.4",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

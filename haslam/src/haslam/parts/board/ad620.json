@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD620",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD620",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/93dadc7397259a0d2d8aaafb9632d47c.pdf",
+   "revision": "Rev. H",
+   "retrieved": "2026-12-25",
+   "sha256": "83d076a7bf5e92d33826059070fe03b8cf282b84916049fc9513257cac70f2ba"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 18,
+   "cond": "each side of a split supply",
+   "src": "ds",
+   "loc": "p. 4, POWER SUPPLY"
+  },
+  "supply_A": {
+   "typ": 0.0009,
+   "cond": "VS = +-2.3 to +-18 V",
+   "src": "ds",
+   "loc": "p. 4, POWER SUPPLY"
+  },
+  "supply_max_A": {
+   "max": 0.0013,
+   "cond": "VS = +-2.3 to +-18 V, maximum",
+   "src": "ds",
+   "loc": "p. 4, POWER SUPPLY"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS123",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS123(?![0-9])",
+ "summary": "SN74LS123: dual retriggerable monostable.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls123.pdf",
+   "revision": "SDLS043 - DECEMBER 1983 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "b654227023bc470ef0772750cc3597f0cdb0130ac6441e8f30384fcf8090b7ed"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.02,
+   "cond": "ICC, VCC = MAX, quiescent or triggered, outputs open",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC, VCC = MAX, quiescent or triggered, outputs open",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 23.0,
+   "max": 33.0,
+   "cond": "tPLH, A to Q, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

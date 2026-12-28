@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP9804",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MCP9804(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d26657eea7c64fc5be5a4c2c0cbdf573.pdf?productCode=C148018",
+   "revision": "DS22203C",
+   "retrieved": "2026-12-25",
+   "sha256": "152197953832158105d74ad40939c8c9619dfb50bf96f5cfd94f31b7523089f0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0002,
+   "max": 0.0004,
+   "cond": "IDD, operating: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0004,
+   "cond": "IDD, operating: max 400 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 200 uA typ, 400 uA max; shut down 0.1 uA.",
+   "used": "measuring."
+  }
+ ]
+}

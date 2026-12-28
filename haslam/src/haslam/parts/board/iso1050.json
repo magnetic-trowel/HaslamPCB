@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1050",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "ISO1050(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1050.pdf",
+   "revision": "SLLS983L, revised October 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "e91f89be4f979392a4be5f167a60175e32b826da99df9970e5ef93065cf82e3a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0543,
+   "cond": "computed: ICC1 (5 V) typ 2.3 mA + ICC2 bus dominant, RL = 60 ohm, typ 52 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0103,
+   "cond": "computed: ICC1 (5 V) typ 2.3 mA + ICC2 bus recessive typ 8 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0766,
+   "cond": "computed: ICC1 max 3.6 mA + ICC2 bus dominant max 73 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies (logic side 1, bus side 2).",
+   "used": "the sum of both sides: recessive as the low end, dominant into 60 ohm as nominal and maximum."
+  }
+ ]
+}

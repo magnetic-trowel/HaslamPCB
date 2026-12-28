@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGM324",
+ "manufacturer": "SG Micro",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)SGM324(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ab375440024649408aeef7aba63becc2.pdf",
+   "revision": "Rev. E",
+   "retrieved": "2026-12-25",
+   "sha256": "fba663a08e67e2de09bb57b690732e24769255277d5e3c9b2111436e983f96a6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.1,
+   "max": 5.5,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "supply_A": {
+   "typ": 0.00024,
+   "cond": "quiescent current per amplifier 60 uA typ x 4, 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.000344,
+   "cond": "quiescent current per amplifier 86 uA max x 4, 5 V, -40 to 85 C (80 uA at 25 C)",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  }
+ }
+}

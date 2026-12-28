@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4050B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4050B?(?![0-9AU])",
+ "summary": "CD4050B: hex buffer, high-to-low level shifter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4050b.pdf",
+   "revision": "SCHS046L - AUGUST 1998 - REVISED FEBRUARY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "0d1ae0a435e619f3f6272b4464b1288346ca4a5b6b81d8ecd6d4794651b81016"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 0.02,
+   "max": 1.0,
+   "cond": "IDD, VIN = 0 or 5 V, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN of the CD4050B",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 70.0,
+   "max": 140.0,
+   "cond": "tPLH, input to output of the CD4050B, VIN = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ }
+}

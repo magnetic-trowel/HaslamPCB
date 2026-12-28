@@ -1,0 +1,128 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HLK-2M03",
+ "manufacturer": "Hi-Link",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)HLK-2M03(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated AC-DC module, 2 W",
+ "family": "Hi-Link HLK-2M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/922cd4bd5c49e5fc094a14d7eab7986f.pdf?productCode=C209909",
+   "revision": "V2.2",
+   "retrieved": "2026-12-25",
+   "sha256": "9121b0b69b0c1e076f42fcbf9bccc4c116676d11df3083ce95d7fad3ab03e142"
+  }
+ ],
+ "params": {
+  "vin_ac_min_V": {
+   "min": 90.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 4, Input features"
+  },
+  "vin_ac_max_V": {
+   "max": 245.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 4, Input features"
+  },
+  "no_load_W": {
+   "max": 0.1,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3, Product features"
+  },
+  "isolation_kV": {
+   "min": 2.5,
+   "cond": "AC, input to output: min 2500 V",
+   "src": "ds",
+   "loc": "p. 13, Safety"
+  },
+  "ambient_max_C": {
+   "max": 60.0,
+   "cond": "working temperature from -25 C",
+   "src": "ds",
+   "loc": "p. 4, Environmental conditions"
+  },
+  "inrush_A": {
+   "max": 10.0,
+   "cond": "room temperature",
+   "src": "ds",
+   "loc": "p. 4, Input features"
+  },
+  "input_full_load_A": {
+   "max": 0.2,
+   "cond": "largest input current",
+   "src": "ds",
+   "loc": "p. 4, Input features"
+  },
+  "efficiency_full_load_pct": {
+   "min": 70.0,
+   "cond": "full load, 220 V AC",
+   "src": "ds",
+   "loc": "p. 4, Input features"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 3, Product Model"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "rated output current: max 600 mA",
+   "src": "ds",
+   "loc": "p. 3, Product Model"
+  },
+  "ripple_mV": {
+   "max": 50.0,
+   "cond": "peak to peak, 20 MHz bandwidth, full load, 10 uF and 0.1 uF capacitors at the output",
+   "src": "ds",
+   "loc": "p. 5, Output features"
+  }
+ },
+ "package": {
+  "name": "Module 30x16x19mm",
+  "body_mm": [
+   30.0,
+   16.0,
+   19.0
+  ],
+  "pins": {
+   "1": "AC",
+   "2": "AC",
+   "3": "VOUT-",
+   "4": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 3, Product Model (pins: p. 15)"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states the power without load, not a current."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "The sheet states no switching frequency."
+  },
+  {
+   "key": "cout_max_uF",
+   "reason": "The sheet states no largest capacitive load."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "isolation_kV"
+   ],
+   "says": "The feature list on page 3 says 3000 V AC between input and output, the safety section 2500 V AC.",
+   "used": "The safety section, the lower one."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS104",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDS10[45](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds104.pdf",
+   "revision": "SLLS396G",
+   "retrieved": "2026-12-25",
+   "sha256": "4f692df78fe69a729977727dd6232bb9f1418d726061f70b1bceb9824ebc0478"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.023,
+   "max": 0.035,
+   "cond": "ICC, enabled, RL = 100 ohm: typ 23 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC, enabled, RL = 100 ohm: max 35 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "All four outputs on into 100 ohm 23 mA typ, 35 mA max; outputs disabled 3 mA (SN65LVDS104) or 0.7 mA (SN65LVDS105).",
+   "used": "the outputs on as nominal and maximum."
+  }
+ ]
+}

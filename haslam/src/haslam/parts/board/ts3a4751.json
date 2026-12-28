@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3A4751",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3A4751(?![0-9])",
+ "summary": "TS3A4751: quad SPST analog switch, 0.9 ohm.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3a4751.pdf",
+   "revision": "SCDS227F - JULY 2006 - REVISED MARCH 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "8101fde7a5569b1c90c937396dd55a9aed3c7a800d152d1750255d739e1840ed"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "max": 0.075,
+   "cond": "ICC, static, VCC = 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 23.0,
+   "cond": "CNO(OFF), 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 43.0,
+   "cond": "CCOM(ON), 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_on_ohm": {
+   "typ": 0.7,
+   "max": 0.9,
+   "cond": "Ron, VCC = 2.7 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 68.5,
+   "max": 196.4,
+   "cond": "junction to ambient, by package: PW 132.3, RGY 68.5, RUC 196.4",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

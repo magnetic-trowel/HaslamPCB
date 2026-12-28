@@ -1,0 +1,133 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IE2405S",
+ "manufacturer": "XP Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)IE2405S(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated unregulated DC-DC module, 1 W, SIP4",
+ "family": "XP Power IE",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.xppower.com/portals/0/pdfs/SF_IE.pdf",
+   "revision": "03 June 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "cb1fa792320379b09639d600fbb6be2f712c0e36889c0fb68d50c881131bfd6d"
+  }
+ ],
+ "params": {
+  "quiescent_uA": {
+   "typ": 10000.0,
+   "cond": "no load; the sheet does not say whether typical or maximum: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 2, Models & ratings"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 2, Models & ratings"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "rated output current: max 200 mA",
+   "src": "ds",
+   "loc": "p. 2, Models & ratings"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 75.0,
+   "cond": "full load; the sheet does not state the input voltage; the sheet does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 2, Models & ratings"
+  },
+  "ripple_mV": {
+   "max": 100.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  },
+  "cout_max_uF": {
+   "max": 220.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  },
+  "clock_kHz": {
+   "min": 40.0,
+   "max": 150.0,
+   "cond": "variable",
+   "src": "ds",
+   "loc": "p. 3, General"
+  },
+  "isolation_kV": {
+   "min": 1.0,
+   "cond": "DC, input to output: min 1000 V",
+   "src": "ds",
+   "loc": "p. 3, General"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 60.0,
+   "cond": "input to output",
+   "src": "ds",
+   "loc": "p. 3, General"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "case_max_C": {
+   "max": 100.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "vin_nominal_V": {
+   "typ": 24.0,
+   "cond": "nominal input",
+   "src": "ds",
+   "loc": "p. 2, selection table"
+  },
+  "vin_tolerance_pct": {
+   "max": 10.0,
+   "cond": "input voltage range about the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "vin_min_V": {
+   "min": 21.6,
+   "cond": "24.0 V nominal less 10 %",
+   "src": "ds",
+   "loc": "p. 2, selection table"
+  },
+  "vin_max_V": {
+   "max": 26.4,
+   "cond": "24.0 V nominal plus 10 %",
+   "src": "ds",
+   "loc": "p. 2, selection table"
+  }
+ },
+ "package": {
+  "name": "SIP4 11.68x6x9.65mm",
+  "body_mm": [
+   11.68,
+   6.0,
+   9.65
+  ],
+  "pins": {
+   "-Vin": "VIN-",
+   "+Vin": "VIN+",
+   "-Vout": "VOUT-",
+   "+Vout": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 3, Mechanical details"
+ },
+ "notes": [
+  "The output is not regulated: it follows the input voltage and falls with the load.",
+  "The body height is without the 0.5 mm feet; the drawing names the pins and gives them no numbers."
+ ]
+}

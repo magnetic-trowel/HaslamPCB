@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2520",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2520(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2520.pdf",
+   "revision": "SWRS068, December 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "a4b543243d382b6a1532a717f97a38ce8f4d572ea2c07990a0a9bd63e5be5ee5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.8,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 11, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0223,
+   "cond": "receive current, waiting for sync: typ 22.3 mA",
+   "src": "ds",
+   "loc": "p. 11, 5.4 current consumptions"
+  },
+  "supply_min_A": {
+   "typ": 0.0016,
+   "cond": "active mode, crystal oscillator on: typ 1.6 mA",
+   "src": "ds",
+   "loc": "p. 11, 5.4 current consumptions"
+  },
+  "supply_max_A": {
+   "max": 0.0372,
+   "cond": "transmit current, +5 dBm: max 37.2 mA",
+   "src": "ds",
+   "loc": "p. 11, 5.4 current consumptions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Waiting for a frame 22.3 mA typ, sending 25.8 mA at 0 dBm and 33.6 mA at +5 dBm; idle with the crystal on 1.6 mA.",
+   "used": "receiving as nominal, idle as the low end, the maximum at +5 dBm as the high end."
+  }
+ ]
+}

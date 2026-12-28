@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADM56[01]",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "ADM56[01]JR",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/44bb805f41c825f4f01f6e45e096e719.pdf?productCode=C658278",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "d709143b4a2aa81bbff67efe90bfa75c569d73a2660575c3388e4ffaa76daac3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0035,
+   "cond": "VCC supply current, no load: typ 3.5 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.017,
+   "cond": "computed: no-load maximum 5 mA + 4 drivers x 1.5 mA (4.5 V into 3 kohm) x 2 for the charge pump",
+   "src": "ds",
+   "loc": "p. 3, specifications",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Four drivers and five receivers. Without load 3.5 mA typ, 5 mA max; each loaded driver output takes its current twice from the supply through the charge pump.",
+   "used": "no load as nominal, all drivers into 3 kohm as the high end."
+  }
+ ]
+}

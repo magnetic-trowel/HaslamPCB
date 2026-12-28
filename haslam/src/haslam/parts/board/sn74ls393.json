@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS393",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS393(?![0-9])",
+ "summary": "SN74LS393: dual 4-bit binary counter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls393.pdf",
+   "revision": "SDLS107 - OCTOBER 1976 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "019daa23bfe5a385e07f1e19efe0f32af45ac8114e381a2f4bc7a2f0dfad53fc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "max": 0.026,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.026,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ }
+}

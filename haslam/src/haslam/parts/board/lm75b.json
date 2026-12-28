@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM75B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM75B(?![D0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm75b.pdf",
+   "revision": "SNIS153D, July 2009, revised October 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "c7c30af8f5b29a41c765a82c9cf0f5457ccbf06007b7d283473db04dbe4fdfbd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "+VS supply voltage range",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.00025,
+   "cond": "quiescent current, I2C inactive: typ 0.25 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "quiescent current, LM75B, I2C inactive, -55 to 125 C: max 0.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ }
+}

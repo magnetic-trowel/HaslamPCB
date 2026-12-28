@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT25DF512C",
+ "manufacturer": "Renesas (Adesto)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT25DF512C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/at25df512c-datasheet",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "a557d753d59709b771bae29b5e6e4247d968332466b9baf7676e653bd6e23966"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "max": 0.01,
+   "cond": "ICC2, read at 85 MHz, 2.3 V and up: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 35, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.018,
+   "cond": "ICC4, erase: max 18 mA",
+   "src": "ds",
+   "loc": "p. 35, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read 6 mA typ, 10 mA max to 85 MHz, 5 mA typ from the low supply range; program 12 mA typ, 16 mA max, erase 12 mA typ, 18 mA max.",
+   "used": "the fastest read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

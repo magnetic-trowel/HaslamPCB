@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC1G14",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVC1G14(?![0-9])",
+ "summary": "SN74LVC1G14: single Schmitt-trigger inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf",
+   "revision": "SCES218AA - APRIL 1999 - REVISED OCTOBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "01c2e6b74ae75ef1de405b912a37988927ed14129d4d3183e5aa582e30ab20da"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = 5.5 V or GND, IO = 0, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.5,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "tpd, A to Y, VCC = 3.3 V, CL = 30 or 50 pF, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 146.2,
+   "max": 522.9,
+   "cond": "junction to ambient, by package: DBV 357.1, DCK 371.0, DRL 296.2, DRY 369.6, DPW 522.9, YZV 168.2, YZP 146.2",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

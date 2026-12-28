@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAG3110",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MAG3110(?![02-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/MAG3110.pdf",
+   "revision": "Rev. 9.2, 02/2013",
+   "retrieved": "2026-12-25",
+   "sha256": "858acea87a2c80f33b1c932a3f74188ab4185ad481021ade2324d85d87ece138"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.95,
+   "typ": 2.4,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7, Table 6"
+  },
+  "supply_A": {
+   "typ": 0.0001375,
+   "cond": "Idd, active, ODR 10 Hz, OS = 00: typ 137.5 uA",
+   "src": "ds",
+   "loc": "p. 7, Table 6"
+  },
+  "supply_min_A": {
+   "typ": 8.6e-06,
+   "cond": "Idd, active, ODR 0.63 Hz, OS = 00: typ 8.6 uA",
+   "src": "ds",
+   "loc": "p. 7, Table 6"
+  },
+  "supply_max_A": {
+   "typ": 0.0009,
+   "cond": "Idd, active, ODR 80 Hz, OS = 00: typ 900 uA",
+   "src": "ds",
+   "loc": "p. 7, Table 6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows the output data rate, 8.6 uA at 0.63 Hz to 900 uA at 80 Hz.",
+   "used": "10 Hz as nominal, 0.63 Hz as the low end, 80 Hz as the high end."
+  }
+ ]
+}

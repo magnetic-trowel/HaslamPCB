@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65176B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN65176B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65176b.pdf",
+   "revision": "SLLS101I, July 1985, revised August 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "941eb2ec6bc5ff64a9d6376339ea4a3853b00de6d5197a800158b3b5be17f2fb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.042,
+   "max": 0.07,
+   "cond": "ICC, no load, outputs enabled: typ 42 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0883,
+   "cond": "computed: 42 mA typ without a bus load plus the bus current of the driver, output voltage typ 2.5 V into 54 ohm (p. 5) = 46.3 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 42 mA typ, 70 mA max with the outputs on, 26 mA with the outputs off. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage typ 2.5 V (p. 5), 46.3 mA.",
+   "used": "outputs on without load as nominal, outputs off as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

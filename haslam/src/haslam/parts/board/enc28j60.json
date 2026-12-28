@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ENC28J60",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "ENC28J60(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1896169916bfa62850f0b3b78a11984d.pdf?productCode=C411626",
+   "revision": "DS39662E",
+   "retrieved": "2026-12-25",
+   "sha256": "30b9ee75d916908fc4fdb42e2542a1b2ecb726c1ef810358668b319ca45edb27"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 80, DC characteristics"
+  },
+  "supply_A": {
+   "typ": 0.16,
+   "cond": "IDD, transmitting Ethernet packets, 3.30 V, LEDs open: typ 160 mA",
+   "src": "ds",
+   "loc": "p. 80, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.12,
+   "cond": "IDD, active, not transmitting: typ 120 mA",
+   "src": "ds",
+   "loc": "p. 80, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.18,
+   "cond": "IDD, transmitting Ethernet packets: max 180 mA",
+   "src": "ds",
+   "loc": "p. 80, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Transmitting 160 mA typ, 180 mA max; linked but not transmitting 120 mA; LEDs come on top. Asleep 1.2 mA. Whether the current into the centre tap of the transformer (3.3 V) is included is not stated.",
+   "used": "transmitting as nominal and maximum, not transmitting as the low end."
+  }
+ ]
+}

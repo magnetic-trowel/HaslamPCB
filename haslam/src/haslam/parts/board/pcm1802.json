@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM1802",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM1802(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1802.pdf",
+   "revision": "SLES023D, December 2001, revised December 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "45005ce2345014c7884c685f521852f671eb55bf4020c9b901eaca6bf4b027e5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0323,
+   "cond": "computed: fS = 44.1 kHz: ICC 24 mA typ (5 V) + IDD 8.3 mA typ (3.3 V)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics (continued)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.041,
+   "cond": "computed: ICC 24 mA typ + IDD 17 mA typ at fS = 96 kHz",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies. The maxima at 44.1 kHz are 30 and 10 mA; at 96 kHz IDD is 17 mA typ.",
+   "used": "the sum of both supplies: 44.1 kHz as nominal, 96 kHz as the high end."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WS2813B",
+ "manufacturer": "Worldsemi",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)WS2813B?(?![0-9AC-Z])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/67fb2082c2b2a54a58d5864af244d7b8.pdf",
+   "revision": "WS2813B-B, V1.0, 2025-07-29 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "cf04ba02e85f56e5db156e936a73231f122a669db7129fab9011f2a0d01af3e6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.7,
+   "max": 5.3,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 0.048,
+   "cond": "computed: 3 colours x 16 mA, all three on, 5 V",
+   "src": "ds",
+   "loc": "p. 3, ",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "max": 0.0006,
+   "cond": "quiescent current below 0.6 mA, outputs off",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "typ": 0.048,
+   "cond": "computed: the same state, 3 colours x 16 mA: nothing takes more",
+   "src": "ds",
+   "loc": "p. 3, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One LED package. Brightness is set by pulse width, so the mean current is between dark and full white. Typical values only.",
+   "used": "full white as nominal and as the busiest state"
+  }
+ ]
+}

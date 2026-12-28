@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9538",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA9538(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9538.pdf",
+   "revision": "SCPS199D, August 2014, revised October 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "9da312b0879ae280ac4dfae3cc4b08f52f3ea80a048e1ed609b892550987b7ce"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.5e-05,
+   "cond": "ICC, 400 kHz, 3.6 V: typ 15 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.1e-06,
+   "max": 1.8e-06,
+   "cond": "ICC, bus idle, 3.6 V: typ 1.1 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 3.4e-05,
+   "cond": "ICC, 400 kHz, 300 ns edges, 5.5 V: typ 34 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Bus at 400 kHz 15 uA typ at 3.6 V, 34 uA typ at 5.5 V with slow edges, bus idle 1.1 uA typ at 3.6 V. Loads on the pins are not in it.",
+   "used": "the bus at 400 kHz and 3.6 V as nominal, idle as the low end, 5.5 V as the high end."
+  }
+ ]
+}

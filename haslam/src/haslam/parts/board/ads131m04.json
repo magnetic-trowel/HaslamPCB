@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS131M04",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS131M04(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+   "revision": "SBAS890D, March 2019, revised May 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "cc5bfca62f8b1b0dbd956d786943616cd28414ccce6c15cc9e503e669cb89d71"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "AVDD and DVDD, normal operating modes",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0039,
+   "cond": "computed: high-resolution mode: AVDD 3.5 mA typ + DVDD 0.4 mA typ",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0011,
+   "cond": "computed: very-low-power mode: AVDD 1.0 mA typ + DVDD 0.1 mA typ",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0045,
+   "cond": "computed: high-resolution mode: AVDD 4.0 mA max + DVDD 0.5 mA max",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, analog and digital.",
+   "used": "the sum of both supplies."
+  }
+ ]
+}

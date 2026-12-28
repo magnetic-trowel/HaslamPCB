@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE9250",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TLE9250(LE|SJ)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eda6b6c7c297d52994c4d8d8ba77d26b.pdf?productCode=C2671742",
+   "revision": "Rev. 1.11",
+   "retrieved": "2026-12-25",
+   "sha256": "7ed2a7b9541e2fbd328448c77a48d9bfaea0eb2a33a9ef3ae2eca83f776f70bf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.038,
+   "max": 0.048,
+   "cond": "ICC_D, normal mode, dominant: typ 38 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "max": 0.004,
+   "cond": "ICC_R, normal mode, recessive: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.048,
+   "cond": "ICC_D, normal mode, dominant: max 48 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state: dominant 38 mA typ, 48 mA max, recessive 2 mA typ, 4 mA max; power-save 5 uA.",
+   "used": "recessive as the low end, dominant as nominal and maximum."
+  }
+ ]
+}

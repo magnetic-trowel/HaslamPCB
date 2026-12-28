@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HM6264A",
+ "manufacturer": "Hitachi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "HM6264A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Memory/HM6264.pdf",
+   "revision": "data sheet of the HM6264A Series, no revision printed",
+   "retrieved": "2026-12-25",
+   "sha256": "34c933b61834fb85d2ef6f4d9c97a3da3f8af989cbbe97cd78449c9f42a1698b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "max": 0.055,
+   "cond": "ICC1, average operating current, shortest cycle, 100 ns part: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 4, DC and operating characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.003,
+   "max": 0.005,
+   "cond": "ICC2, average operating current, cycle time 1 us: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 4, DC and operating characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.055,
+   "cond": "ICC1, average operating current, shortest cycle, 100 ns part: max 55 mA",
+   "src": "ds",
+   "loc": "p. 4, DC and operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "5 V: cycling at the shortest cycle 30 mA typ, 55 mA max (100 ns part), 45 mA max (120 and 155 ns parts); one access per microsecond 3 mA typ, 5 mA max; deselected 2 uA typ for the low-power versions.",
+   "used": "reading or writing at the shortest cycle as nominal and maximum, one access per microsecond as the low end."
+  }
+ ]
+}

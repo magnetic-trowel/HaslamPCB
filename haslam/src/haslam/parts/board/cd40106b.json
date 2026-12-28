@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD40106B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?40106B?(?![0-9AU])",
+ "summary": "CD40106B: hex Schmitt-trigger inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd40106b.pdf",
+   "revision": "SCHS097F - NOVEMBER 1998 - REVISED MARCH 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "353407f22e66d14bd0d5c2aefc798601b4a917e802bab7c31340ee550bf167c1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 0.02,
+   "max": 2.0,
+   "cond": "IDDmax, VIN = 0 or 10 V, VDD = 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN, any input",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 70.0,
+   "max": 140.0,
+   "cond": "tPHL, tPLH, input to output, VDD = 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 51.3,
+   "max": 114.1,
+   "cond": "junction to ambient, by package: D 86.1, N 51.3, NS 83.5, PW 114.1",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

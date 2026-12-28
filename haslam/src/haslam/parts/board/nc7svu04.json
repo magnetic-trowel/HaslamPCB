@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NC7SVU04",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NC7SVU04(?![0-9])",
+ "summary": "NC7SVU04: single unbuffered inverter, 0.9 V to 3.6 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nc7svu04-d.pdf",
+   "revision": "Rev. 2, May 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "58c981c9d960f4508c2b3b3fd253f7b0b95fc0b6c12947269ea832273c0cec33"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.9,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 0.9,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 0.9 to 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "CIN, VCC = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 10.0,
+   "cond": "CPD, VCC = 0.9 to 3.6 V, f = 10 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 2.7 to 3.6 V, IOL = 24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

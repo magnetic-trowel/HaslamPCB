@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DA14531MOD",
+ "manufacturer": "Renesas (Dialog)",
+ "class": "module",
+ "status": "board record",
+ "match": "DA14531-?MOD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e6c5d27a96011624c8c8d14baf17b9b5.pdf",
+   "revision": "Revision 2.3",
+   "retrieved": "2026-12-25",
+   "sha256": "ee234f389dcc9fbf3793f161fc47a6ce53faef7defeb063d5853fc6e08677b7b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0023,
+   "cond": "whole module, continuous receive, Flash asleep, converter on, VBAT = 3 V: typ 2.3 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 4, IBAT_RF_RX"
+  },
+  "supply_min_A": {
+   "typ": 0.0004,
+   "cond": "whole module, core running CoreMark from RAM at 16 MHz, radio off, VBAT = 3 V: typ 0.4 mA",
+   "src": "ds",
+   "loc": "p. 10, Table 4, IBAT_ACTIVE"
+  },
+  "supply_max_A": {
+   "typ": 0.0043,
+   "cond": "whole module, continuous transmit at 2.5 dBm, Flash asleep, converter on, VBAT = 3 V: typ 4.3 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 4, IBAT_RF_TX_+3dBm"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet is a preliminary edition; it prints typical values only. It does not say whether the core runs in the radio states; running it would add up to 0.4 mA (4.7 mA transmitting).",
+   "used": "Core running with the radio off as the low end, the receiver as the nominal value, the transmitter at 2.5 dBm as the high end."
+  }
+ ]
+}

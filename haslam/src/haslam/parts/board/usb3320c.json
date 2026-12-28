@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB3320C",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB3320(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c7caa429e3c24416baf7b4dc6d615d0d.pdf?productCode=C132156",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "3f0404ef4097969756ad0abfc800c8731c3602e7acf274c0223c88a939cfc0db"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0464,
+   "cond": "computed: 3.3 V 11.1 mA + 1.8 V 29.4 mA + I/O 5.9 mA, high speed transfer",
+   "src": "ds",
+   "loc": "p. 10, operating current, table 4-1",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00809,
+   "cond": "computed: 3.3 V 5.6 mA + 1.8 V 2.4 mA + I/O 86 uA, serial mode",
+   "src": "ds",
+   "loc": "p. 10, operating current, table 4-1",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0464,
+   "cond": "computed: 3.3 V 11.1 mA + 1.8 V 29.4 mA + I/O 5.9 mA, high speed transfer, the busiest state",
+   "src": "ds",
+   "loc": "p. 10, operating current, table 4-1",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Three supplies (3.3 V, 1.8 V, I/O); the values are the sum of all. High speed transfer 46.4 mA, full speed 33.8 mA, synchronous mode without transfer 39.6 mA, serial mode 8.1 mA. No maximum is printed.",
+   "used": "high speed transfer as nominal and maximum (the busiest state), serial mode as the low end."
+  }
+ ]
+}

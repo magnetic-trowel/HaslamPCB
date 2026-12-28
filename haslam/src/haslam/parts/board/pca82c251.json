@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA82C251",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "PCA82C251(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA82C251.pdf",
+   "revision": "Rev. 04, 25 August 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "77d10c1140df74e08117f21ecfae675389c7614c7be228a6f0cfd42631c88e39"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.085,
+   "cond": "I3, dominant, VCC = 5.5 V: max 85 mA",
+   "src": "ds",
+   "loc": "p. 5, characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: dominant 78 mA at 5.1 V, 80 mA at 5.25 V, 85 mA at 5.5 V.",
+   "used": "the dominant maximum at 5.5 V."
+  }
+ ]
+}

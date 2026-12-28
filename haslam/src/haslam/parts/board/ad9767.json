@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD9767",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "AD9767(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ridl.cfd.rit.edu/products/manuals/altera/THDB_ADA_CD_V1.3/Datasheet/AD9767.pdf",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-24",
+   "sha256": "dafcf78941295be42e4e4f43fb1842af2c444010d2f51e58c41f4f4443f67d58"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.076,
+   "cond": "computed: IAVDD typ 71 mA + IDVDD typ 5 mA",
+   "src": "ds",
+   "loc": "p. 3, DC specifications",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.09,
+   "cond": "computed: IAVDD max 75 mA + IDVDD 15 mA at the higher clock of note 5",
+   "src": "ds",
+   "loc": "p. 3, DC specifications",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Analog and digital supply pins; the digital current follows the clock (notes 4 and 5 of the table).",
+   "used": "the sum of both."
+  }
+ ]
+}

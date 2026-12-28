@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMCS1108",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TMCS1108",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmcs1108.pdf",
+   "revision": "SBOSA36A, January 2021, revised July 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "cefe0879df2e6b939c54aca98c5c8ac1427d75de7be99a6d3d6de8cf88d2a130"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VS; A4 versions from 4.5 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "TA = 25 C",
+   "src": "ds",
+   "loc": "p. 8, 7.6 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0055,
+   "cond": "TA = 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 8, 7.6 Electrical Characteristics"
+  }
+ }
+}

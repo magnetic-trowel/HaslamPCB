@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1040",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TJA1040(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1040.pdf",
+   "revision": "Product specification, 2003 Oct 14",
+   "retrieved": "2026-12-25",
+   "sha256": "1295e9e9a3441edb0232cece12cb9709841479dde404a3a27b45dc7338799570"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "ICC, normal mode, dominant: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 6, characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, normal mode, dominant: max 70 mA",
+   "src": "ds",
+   "loc": "p. 6, characteristics"
+  },
+  "supply_min_A": {
+   "min": 0.0025,
+   "typ": 0.005,
+   "max": 0.01,
+   "cond": "ICC, normal mode, recessive: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 6, characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Dominant 50 mA typ, 70 mA max; recessive 5 mA typ, 10 mA max; standby 10 uA.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

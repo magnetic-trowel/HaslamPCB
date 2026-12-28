@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M27C512",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "(?i)M?27C512(?!R)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Memory/M27C512.pdf",
+   "revision": "June 1996",
+   "retrieved": "2026-12-25",
+   "sha256": "87a71aba370ad171e5c9179e7eaac496fcacb1980e709fd7538d34630c6a15f4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.03,
+   "cond": "ICC, active, E = G = VIL, no output current, 5 MHz: max 30 mA",
+   "src": "ds",
+   "loc": "p. 5, Read Mode DC Characteristics"
+  },
+  "supply_min_A": {
+   "max": 0.001,
+   "cond": "ICC1, standby with TTL levels: max 1 mA",
+   "src": "ds",
+   "loc": "p. 5, Read Mode DC Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "A board that writes only 27C512 may carry the EPROM of another maker; their active currents differ.",
+   "used": "the M27C512 of STMicroelectronics"
+  }
+ ]
+}

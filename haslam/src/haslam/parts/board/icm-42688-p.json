@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICM-42688-P",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ICM-?42688(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d5f9e170444ac167b391a8574fc574ca.pdf",
+   "revision": "ICM-42688-P Datasheet DS-000347 Revision 1.2, 2020-04-19 (LCSC-hosted copy of the TDK document)",
+   "retrieved": "2026-12-24",
+   "sha256": "4d7c04e3e86f37defe27c20a82b9fcd9d4ddbd3b9d68a525c2d49595d52cf97a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "VDD and VDDIO 1.71 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 13, Table 3 D.C. Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00028,
+   "cond": "supply current, Low-Noise Mode, 3-axis accelerometer only: typ 0.28 mA",
+   "src": "ds",
+   "loc": "p. 13, Table 3 D.C. Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00088,
+   "cond": "supply current, Low-Noise Mode, 6-axis gyroscope + accelerometer, VDD = VDDIO = 1.8 V, 25 C: typ 0.88 mA",
+   "src": "ds",
+   "loc": "p. 13, Table 3 D.C. Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00088,
+   "cond": "the typical value is that of the busiest state that the sheet prints: both sensors in low-noise mode",
+   "src": "ds",
+   "loc": "p. 13, Table 3 D.C. Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table gives typical values only: Low-Noise Mode 0.88 mA (gyroscope + accelerometer), 0.73 mA (gyroscope), 0.28 mA (accelerometer); full-chip sleep 7.5 uA. No maximum is printed.",
+   "used": "6-axis Low-Noise Mode as the nominal value and accelerometer only as the low end, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

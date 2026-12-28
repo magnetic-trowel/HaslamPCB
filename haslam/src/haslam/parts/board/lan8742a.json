@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LAN8742A",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "LAN8742A?I?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a4fdebb675d660de887bd7bb2e711d40.pdf",
+   "revision": "DS00001989A",
+   "retrieved": "2026-12-24",
+   "sha256": "fe2d0b115d7cfa9c49cb3559cd351940fd38a29e943f05c07a5aa8f0d4642a4d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.092,
+   "cond": "100BASE-TX with traffic, device and magnetics: typ 92 mA",
+   "src": "ds",
+   "loc": "p. 104, 5.4.1.2, regulator enabled"
+  },
+  "supply_min_A": {
+   "typ": 0.0069,
+   "cond": "energy detect power down, device and magnetics: typ 6.9 mA",
+   "src": "ds",
+   "loc": "p. 104, 5.4.1.2, regulator enabled"
+  },
+  "supply_max_A": {
+   "typ": 0.129,
+   "cond": "10BASE-T with traffic, device and magnetics: typ 129 mA",
+   "src": "ds",
+   "loc": "p. 104, 5.4.1.2, regulator enabled"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table gives the device alone (50 mA in 100BASE-TX, 24 mA in 10BASE-T) and with the magnetics, whose centre taps draw from the same 3.3 V. Typical values only.",
+   "used": "device with magnetics: 100BASE-TX as nominal, 10BASE-T as the high end, no link as the low end."
+  }
+ ]
+}

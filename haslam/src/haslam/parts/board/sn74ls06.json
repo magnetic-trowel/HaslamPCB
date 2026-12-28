@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS06",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS06(?![0-9])",
+ "summary": "SN74LS06: hex inverter, open collector, 30 V outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls06.pdf",
+   "revision": "SDLS020F - MAY 1990 - REVISED JULY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "7e9da0a8fc85d0337f6cfb7b4cbead94afcfa570692120901b998055b565f32c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.06,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "max": 0.018,
+   "cond": "ICCH, VCC = MAX, all outputs high",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 50.2,
+   "max": 97.4,
+   "cond": "junction to ambient, by package: D 85.8, DB 97.4, N 50.2, NS 82.8",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

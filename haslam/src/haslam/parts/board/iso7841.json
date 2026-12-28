@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO7841",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO784[0-2](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso7841.pdf",
+   "revision": "revised November 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "bb80158404aae7b7d5031449918b18aa69fe0f875311cdc692e0a5dd1b860d8e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0062,
+   "cond": "computed: ICC1 3.3 mA + ICC2 2.9 mA, 5 V, 1 Mbps on all channels, typical",
+   "src": "ds",
+   "loc": "p. 8, supply current, 5 V",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0036,
+   "cond": "computed: ICC1 1.5 mA + ICC2 2.1 mA, 5 V, DC signal, inputs at the quieter level, typical",
+   "src": "ds",
+   "loc": "p. 8, supply current, 5 V",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0112,
+   "cond": "computed: ICC1 5.5 mA + ICC2 5.7 mA, 5 V, 10 Mbps on all channels, maxima",
+   "src": "ds",
+   "loc": "p. 8, supply current, 5 V",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies; the values are the sum of both at 5 V, DW package; the current follows the data rate: 6.2 mA at 1 Mbps, 8.3 mA at 10 Mbps, 28.2 mA at 100 Mbps, static inputs 3.6 or 8.4 mA; typical. The DWW package takes a few tenths more.",
+   "used": "all channels at 1 Mbps as nominal, the 10 Mbps maxima as the high end, static inputs as the low end."
+  }
+ ]
+}

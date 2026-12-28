@@ -1,0 +1,34 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS4432U+",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)DS4432(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/171110d38c7c49ce9a203e93c5baf56b.pdf",
+   "revision": "Rev 0; 12/08",
+   "retrieved": "2026-12-25",
+   "sha256": "afca87e42259d9e87a4c8611113e98e535ebf441b7821cafa886cefc30dfa837"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_A": {
+   "max": 0.0002,
+   "cond": "ICC, 5.5 V, outputs at zero: max 150 uA; two resistors of 40 kohm at 0.997 V add 25 uA each (p. 3 note 3)",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics",
+   "method": "computed"
+  }
+ }
+}

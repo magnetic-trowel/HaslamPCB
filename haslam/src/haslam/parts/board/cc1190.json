@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1190",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC1190(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc1190.pdf",
+   "revision": "SWRS089A, November 2009, revised February 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "8d91e977bcf68e3c2d869a1f1bffc9c7c5f1867fe35d796e9464c5e22d1f29ed"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2,
+   "max": 3.7,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "receive current, high-gain mode: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.302,
+   "cond": "transmit current, PIN = 5 dBm, POUT = 26.5 dBm: typ 302 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Radio front end: receiving 3 mA, sending 26.5 dBm 302 mA, 56 mA without an input signal, all in high-gain mode at 3 V. Typical values.",
+   "used": "receiving as nominal, sending as the high end."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC33274ADR2G",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MC33274(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc33272a-d.pdf",
+   "revision": "July, 2025 - Rev. 15",
+   "retrieved": "2026-12-25",
+   "sha256": "77f2b61eb317f451bf6aaa24eb744174e5a9e4f71435f306b7f5b11ea309852f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 36,
+   "cond": "single or split supply",
+   "src": "ds",
+   "loc": "p. 1, characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0086,
+   "cond": "4 amplifiers x 2.15 mA, +-15 V, 25 C: typ",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "4 amplifiers x 3.0 mA, +-15 V, -40 to 85 C: max",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics",
+   "method": "computed"
+  }
+ }
+}

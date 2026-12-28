@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL29035",
+ "manufacturer": "Renesas (Intersil)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ISL29035(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl29035-datasheet",
+   "revision": "Rev 3.00, December 12, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "a48977a0b439ce7ffade7ac502145f59035a2c3f6403d7cb4179740d6642de8a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5.7e-05,
+   "max": 8.5e-05,
+   "cond": "IDD: typ 57 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 8.5e-05,
+   "cond": "IDD: max 85 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 57 uA typ, 85 uA max; powered down 0.24 uA.",
+   "used": "measuring."
+  }
+ ]
+}

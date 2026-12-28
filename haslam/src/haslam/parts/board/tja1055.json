@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1055",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TJA1055(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf",
+   "revision": "Rev. 5, 6 December 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "3db040c577f81a29cc0fa6b8d03646720ecbf48cd061947d4bcb8485af921d54"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.013,
+   "cond": "ICC, normal mode, dominant, no load: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "cond": "ICC, normal mode, recessive: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.021,
+   "cond": "ICC, normal mode, dominant, no load: max 21 mA",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Fault-tolerant CAN; values without a bus load. The termination current of the bus lines comes on top.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

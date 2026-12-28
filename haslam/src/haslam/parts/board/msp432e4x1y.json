@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSP432E401Y/MSP432E411Y",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MSP432E4[01]1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/msp432e401y.pdf",
+   "revision": "SLASEN5",
+   "retrieved": "2026-12-25",
+   "sha256": "c218a213203ae74263d78729e539f6c4681b978abb20d3763a90d53e4e1cb793"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.076,
+   "cond": "run mode from Flash, 120 MHz, all peripherals on but the Ethernet MAC and PHY, VDD = 3.3 V, 25 C: typ 76.0 mA",
+   "src": "ds",
+   "loc": "p. 38, supply current table, IDD_RUN"
+  },
+  "supply_min_A": {
+   "typ": 0.0391,
+   "cond": "run mode from Flash, 120 MHz, all peripherals off, VDD = 3.3 V, 25 C: typ 39.1 mA",
+   "src": "ds",
+   "loc": "p. 38, supply current table, IDD_RUN"
+  },
+  "supply_max_A": {
+   "max": 0.1299,
+   "cond": "run mode from Flash, 120 MHz, all peripherals on with the Ethernet MAC and PHY, VDD = 3.3 V, 85 C: max 129.9 mA",
+   "src": "ds",
+   "loc": "p. 38, supply current table, IDD_RUN"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals off as the low end, all but Ethernet on as the nominal value, the 85 C maximum with Ethernet as the high end, all at 120 MHz."
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC7A100T",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "X[CA]7A100T",
+ "summary": "FPGA, 1.0 V core, 1.8 V auxiliary",
+ "family": "AMD Artix-7",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/0/f/b/6/2/Artix_7_Data_Sheet.pdf",
+   "revision": "DS181 (v1.27) February 10, 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "97d266e1ae6be41c35d4c04b61d9aac34c631b6a18db91175496d84618270c24"
+  },
+  {
+   "id": "ds2",
+   "kind": "other",
+   "url": "https://eng.auburn.edu/~nelson/courses/elec4200/FPGA/nexys4ddr_rm.pdf",
+   "revision": "Revised September 11, 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "45fb00781e7eaf04f0e6f7c7e50cc2c3ada0d31aced5d614a4d123014ae6289c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.2,
+   "max": 1.3,
+   "cond": "core rail of the Digilent Nexys4 DDR (XC7A100T), typical range printed by the board maker for medium size and speed designs",
+   "src": "ds2",
+   "loc": "p. 4, Table 1",
+   "type": "range over designs"
+  },
+  "supply_vccint_static_A": {
+   "typ": 0.155,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 155 mA",
+   "src": "ds",
+   "loc": "p. 5, Table 5, ICCINTQ, speed grades -2 and -1"
+  },
+  "supply_vcco_static_A": {
+   "typ": 0.004,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 5, Table 5, ICCOQ, speed grades -2 and -1"
+  },
+  "supply_vccaux_static_A": {
+   "typ": 0.036,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 36 mA",
+   "src": "ds",
+   "loc": "p. 6, Table 5, ICCAUXQ, speed grades -2 and -1"
+  },
+  "supply_vccbram_static_A": {
+   "typ": 0.004,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 85 C junction, nominal voltage: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 7, Table 5, ICCBRAMQ, speed grades -2 and -1"
+  },
+  "supply_vccint_start_A": {
+   "min": 0.17,
+   "cond": "the supply must deliver this above the quiescent current at power-on: min 170 mA",
+   "src": "ds",
+   "loc": "p. 8, Table 6, ICCINTMIN"
+  },
+  "supply_vccaux_start_A": {
+   "min": 0.04,
+   "cond": "the supply must deliver this above the quiescent current at power-on: min 40 mA",
+   "src": "ds",
+   "loc": "p. 8, Table 6, ICCAUXMIN"
+  },
+  "supply_vccbram_start_A": {
+   "min": 0.06,
+   "cond": "the supply must deliver this above the quiescent current at power-on: min 60 mA",
+   "src": "ds",
+   "loc": "p. 8, Table 6, ICCBRAMMIN"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "used": "The current of the rail that feeds the core alone; auxiliary and I/O rails are not included.",
+   "says": "The range is that of one board (Digilent Nexys4 DDR (XC7A100T)), not a limit of the part: its maker states that the current depends strongly on the configuration."
+  }
+ ]
+}

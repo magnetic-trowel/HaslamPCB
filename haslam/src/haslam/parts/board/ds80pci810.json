@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS80PCI810",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DS80PCI810",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds80pci810.pdf",
+   "revision": "SNLS493A, October 2014, revised January 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "bf5fca69388516f7c3d036151da77167de610834783735576cf83d7d3d202ef8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.22,
+   "max": 0.28,
+   "cond": "IDD, 3.3 V mode: typ 220 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.28,
+   "cond": "IDD, 3.3 V mode: max 280 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "All eight channels at equalization level 4 and output level 6, 220 mA typ, 280 mA max; powered down 14 mA. Higher levels are not printed.",
+   "used": "that state as nominal and maximum."
+  }
+ ]
+}

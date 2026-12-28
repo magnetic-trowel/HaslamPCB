@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny412",
+ "manufacturer": "Microchip",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATTINY(2|4)1[24](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9cd3a7aa906d335e0e9e215226a82b43.pdf",
+   "revision": "DS40002229A (automotive ATtiny212/214/412/414)",
+   "retrieved": "2026-12-24",
+   "sha256": "7cd19d54679f6f5aab381b0f13393ec2abe17ae73523a42f25128c619a2d1fa6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0072,
+   "cond": "active, 16 MHz, VDD = 5 V: typ 7.2 mA",
+   "src": "ds",
+   "loc": "p. 491, Table 36-4"
+  },
+  "supply_min_A": {
+   "typ": 0.0022,
+   "cond": "idle, 16 MHz, VDD = 5 V: typ 2.2 mA",
+   "src": "ds",
+   "loc": "p. 491, Table 36-4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The currents are for the core with the peripherals off and the pins unloaded; they grow with clock and supply voltage. The sheet is that of the automotive version, which runs at 16 MHz at most; the general one runs at 20 MHz.",
+   "used": "active at the highest tabulated clock as nominal, the slowest or idle state named as the low end; the evaluator bounds the high end at 3 times nominal."
+  }
+ ]
+}

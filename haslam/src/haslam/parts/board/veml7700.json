@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VEML7700",
+ "manufacturer": "Vishay",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VEML7700(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/19a714636228b80d030a705de3dddcf1.pdf?productCode=C1850416",
+   "revision": "Rev. 1.5",
+   "retrieved": "2026-12-24",
+   "sha256": "339185951a308b3056f9dc74f4881b8cc58e86d1e8929f9ab7dc95a2fbf7132c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics"
+  },
+  "supply_A": {
+   "typ": 4.5e-05,
+   "cond": "IDD supply current while converting: 45 uA",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2e-06,
+   "cond": "IDD, power-save mode 4: 2 uA",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics"
+  },
+  "supply_max_A": {
+   "typ": 4.5e-05,
+   "cond": "IDD supply current while converting: 45 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "45 uA while converting; the power-save modes 1 to 4 take 8 to 2 uA. The 45 stands in the first number column of the table (no maximum is printed).",
+   "used": "the converting state as nominal and high end, power-save mode as the low end."
+  }
+ ]
+}

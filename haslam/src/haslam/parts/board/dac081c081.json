@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC081C081",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC081C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac081c081.pdf",
+   "revision": "SNAS449F, February 2008, revised May 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "58c92fd6e815efd381f08c75d5d7a3342b6e6b1b7d3bd5824a8453223181adaf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VA",
+   "src": "ds",
+   "loc": "p. 8, POWER REQUIREMENTS"
+  },
+  "supply_A": {
+   "typ": 0.000192,
+   "cond": "VA = 4.5 to 5.5 V, bus at 400 kHz, output unloaded",
+   "src": "ds",
+   "loc": "p. 8, POWER REQUIREMENTS"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "VA = 4.5 to 5.5 V, bus at 400 kHz, output unloaded, maximum",
+   "src": "ds",
+   "loc": "p. 8, POWER REQUIREMENTS"
+  }
+ }
+}

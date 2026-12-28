@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADC0832-N",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADC0832(?!S)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/adc0831-n.pdf",
+   "revision": "SNAS531B, August 1999, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "5304f87643a1c709fab86392d8282ca10ffd405dfe7db938e14c9776dcda75a5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0023,
+   "cond": "ICC, supply current with the reference ladder: typ 2.3 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0065,
+   "cond": "ICC, supply current with the reference ladder: max 6.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ }
+}

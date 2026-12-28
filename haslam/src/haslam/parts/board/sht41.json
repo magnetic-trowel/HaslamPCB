@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SHT41",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SHT41(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://sensirion.com/resource/datasheet/sht4x",
+   "revision": "Version 7.3, June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "8db4a43f17149b76811cfb504caaeca4ef844ddc710cb9b45905c51c7ddfe3c2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00032,
+   "max": 0.0005,
+   "cond": "IDD, measuring, no heater: typ 320 uA",
+   "src": "ds",
+   "loc": "p. 9, table 4, electrical specifications"
+  },
+  "supply_min_A": {
+   "typ": 4e-07,
+   "cond": "average, low repeatability, one measurement per second: typ 0.4 uA",
+   "src": "ds",
+   "loc": "p. 9, table 4, electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.06,
+   "max": 0.1,
+   "cond": "IDD, heater on, nominal 200 mW: max 100 mA",
+   "src": "ds",
+   "loc": "p. 9, table 4, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 320 uA typ, 500 uA max; one reading a second on average 0.4 to 2.2 uA by precision, idle 0.08 uA. The heater, on for at most 1 s at a time, draws 60 mA typ, 100 mA max in its highest setting.",
+   "used": "measuring as nominal, one low-precision reading a second as the low end, the heater as the high end."
+  }
+ ]
+}

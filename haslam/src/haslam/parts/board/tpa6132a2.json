@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA6132A2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TPA6132",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa6132a2.pdf",
+   "revision": "SLOS597B, December 2008, revised July 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "7470496d8339e58c0afe629735f7cb9836d16cce2d8a26e05886b27b156bf215"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Condtions"
+  },
+  "supply_A": {
+   "typ": 0.0021,
+   "cond": "supply current, VDD = 3.6 V, no load, enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.08,
+   "cond": "2 x 25 mW into 16 ohm, VDD = 3.6 V",
+   "src": "ds",
+   "loc": "p. 8, Figure 17. Supply Current vs Total Output Power",
+   "method": "digitized",
+   "uncertainty": "+-4 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 3.1 mA max at 3.6 V.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

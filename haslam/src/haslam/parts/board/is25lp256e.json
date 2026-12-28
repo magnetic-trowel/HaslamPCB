@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS25LP256E",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS25LP256E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/977b40261042932859e0c77a6f7c3003.pdf?productCode=C5119923",
+   "revision": "Rev. A9",
+   "retrieved": "2026-12-25",
+   "sha256": "a4c2c14bb85cf497b861d6cd8be7600ae7e0b4e6b0a6188c1490705442fc2671"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "max": 0.016,
+   "cond": "ICC1, quad read at 133 MHz: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 177, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC2, program: max 30 mA",
+   "src": "ds",
+   "loc": "p. 177, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 13 mA typ, 16 mA max at 133 MHz, 15 mA typ, 18 mA max at 166 MHz; program and erase 30 mA max; standby 10 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

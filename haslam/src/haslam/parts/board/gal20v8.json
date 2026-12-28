@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GAL20V8",
+ "manufacturer": "Lattice Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "GAL20V8(?!\\d)",
+ "summary": "PLD, 8 outputs, 24 pins, 5 V",
+ "family": "Lattice GAL",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://rose-hulman.edu/class/ee/doering/From_Novell/Ec333/data%20sheets/GAL20v8.pdf",
+   "revision": "GAL20V8B",
+   "retrieved": "2026-12-25",
+   "sha256": "90a1f498dbed9ee9437e6c973112aa61f15110a7ef694c898dce7b698cf26fba"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.075,
+   "cond": "grades L-15 and L-25, operating, 15 MHz toggle, outputs open: typ 75 mA",
+   "src": "ds",
+   "loc": "p. 12, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.045,
+   "cond": "quarter-power grades Q-15 and Q-25, operating, 15 MHz toggle, outputs open: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 12, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.115,
+   "cond": "grades L-7 and L-10, operating, 15 MHz toggle, outputs open: max 115 mA",
+   "src": "ds",
+   "loc": "p. 12, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the speed and power grade, which board texts seldom carry; industrial L grades are listed up to 130 mA.",
+   "used": "The slow L grades as the nominal value, the quarter-power grades as the low end, the maximum of the fastest grades as the high end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN1051-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN1051(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1051-q1.pdf",
+   "revision": "TCAN1051-Q1 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "a921308ee47a8543223a4c1ce777f2cd1e254525140f3c1149357cf041166d37"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.04,
+   "cond": "ICC normal mode, dominant, RL = 60 ohm: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0015,
+   "cond": "ICC normal mode, recessive: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC normal mode, dominant, RL = 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state.",
+   "used": "recessive as the low end, dominant into 60 ohm as nominal and maximum."
+  }
+ ]
+}

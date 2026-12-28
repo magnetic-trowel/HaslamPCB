@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS66WV51216EBLL",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS6[67]WV51216EBLL",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/96bd715481f8a85e7db65e7fa5ff5cda.pdf?productCode=C1348810",
+   "revision": "Rev. B, October 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "aa7fedc465f46c068863db3f58f1801fb27b8722f2be6b38a74b05d87166cf60"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "ICC, f = fmax, industrial grade: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 6, power supply characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.028,
+   "cond": "ICC, f = fmax, industrial grade: max 28 mA",
+   "src": "ds",
+   "loc": "p. 6, power supply characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At full speed 15 mA typ, 28 mA max (35 mA automotive grade); at 1 MHz 8 mA max; standby 120 uA max. The 1.8 V EALL version draws 25 mA max.",
+   "used": "full speed."
+  }
+ ]
+}

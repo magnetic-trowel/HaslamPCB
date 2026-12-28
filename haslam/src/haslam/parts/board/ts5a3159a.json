@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS5A3159A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS5A3159A(?![0-9])",
+ "summary": "TS5A3159A: SPDT analog switch, 1 ohm, power-off protected.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts5a3159a.pdf",
+   "revision": "SCDS200F - JUNE 2005 - REVISED JANUARY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "79be598907dfe7ba85c0bcd091caea54385da12e10f4c1b5c8178177ad274d54"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 0.01,
+   "max": 0.05,
+   "cond": "I+, static, V+ = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "CI of the digital input, 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 18.0,
+   "cond": "CNC(OFF), CNO(OFF), 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 55.0,
+   "cond": "CNC(ON), CNO(ON), 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_on_ohm": {
+   "typ": 0.7,
+   "max": 0.9,
+   "cond": "ron, V+ = 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 123.0,
+   "max": 259.0,
+   "cond": "junction to ambient, by package: DBV 165, DCK 259, YZP 123",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

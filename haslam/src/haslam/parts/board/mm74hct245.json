@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MM74HCT245",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MM74HCT245(?![0-9])",
+ "summary": "MM74HCT245: octal bus transceiver with TTL inputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mm74hct245-d.pdf",
+   "revision": "September, 2024 - Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "28a3ca6237fe0c1db8bbf0ac44de5bc2ef3d98c0f57020ab82d1cc04fb53f778"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 100.0,
+   "cond": "CPD, outputs enabled (7 pF disabled)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "propagation_delay_ns": {
+   "typ": 17.0,
+   "max": 23.0,
+   "cond": "tPHL, tPLH, data to output, CL = 50 pF, VCC = 5 V +/- 10%, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "transition_time_ns": {
+   "typ": 8.0,
+   "max": 12.0,
+   "cond": "tTHL, tTLH, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ }
+}

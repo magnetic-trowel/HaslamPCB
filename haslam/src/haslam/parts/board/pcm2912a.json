@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM2912A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)PCM2912",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm2912a.pdf",
+   "revision": "SLES230A, September 2008, revised August 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "61d048c255190975933032c6ff712c6b780d8390cbc40821a54fd29b62adbf32"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.35,
+   "max": 5.25,
+   "cond": "VBUS",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.085,
+   "cond": "VBUS supply current, ADC and DAC operation, RL = 32 ohm",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.1,
+   "cond": "same state, maximum",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  }
+ }
+}

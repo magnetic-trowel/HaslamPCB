@@ -1,0 +1,82 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC1G3157",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVC1G3157(?![0-9])",
+ "summary": "SN74LVC1G3157: single-pole double-throw analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf",
+   "revision": "SCES424O - JANUARY 2003 - REVISED JUNE 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "054575a791ba8da81e6d1c7b6c685203adade306cb8d27679cd7aba8f6fce3be"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage, packages DBV and DCK; YZP, DSF, DTB, DRY, DRL: 6.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, S = VCC or GND, VCC = 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.7,
+   "cond": "CI of the control input S, VCC = 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.2,
+   "cond": "Cio(off) of Bn, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 17.3,
+   "cond": "Cio(on), switch on, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "propagation_delay_ns": {
+   "max": 0.8,
+   "cond": "tpd, A or Bn to Bn or A through the closed switch, VCC = 3.3 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 9, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 129.4,
+   "max": 324.5,
+   "cond": "junction to ambient, by package: DBV 258.2, DCK 286.4, DRL 244.1, DRY 284.2, DTB 324.5, YZP 129.4",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

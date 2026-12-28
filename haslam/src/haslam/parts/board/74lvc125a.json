@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74LVC125A",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74LVC125A?(?!\\d|\\w\\w?\\w?[RT])",
+ "summary": "74LVC125A: quad buffer, 3-state, enable low.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/afac30e71dba4b76082cd4ce6ef1d804.pdf?productCode=C6057",
+   "revision": "Rev. 11 - 12 February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "6c06513c299d865b6a770d405af24d7e20ab9d6e3c86eef01fdca5f4129e6e4a",
+   "note": "copy of the maker's sheet kept by LCSC under C6057"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "ICC, static, VCC = 3.6 V, VI = VCC or GND, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci, VCC = 0 V to 3.6 V, VI = GND to VCC",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "output_high_V": {
+   "min": 2.2,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

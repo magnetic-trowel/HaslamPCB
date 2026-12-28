@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32WLE5x8/xB/xC",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "status": "board record",
+ "match": "STM32WLE5",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ce2ba27bd69ddf6a0f2b1547e1944e99.pdf",
+   "revision": "DS13105 Rev 10",
+   "retrieved": "2026-12-25",
+   "sha256": "ece69527a16e1abebe0cd1c530bbb1290cca3ab7c4fcd8f3caec104cd152d340"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00555,
+   "cond": "processor in Run mode from Flash, CoreMark, 48 MHz, LDO, radio off, all peripherals disabled: typ 5.55 mA",
+   "src": "ds",
+   "loc": "p. 79, Table 36"
+  },
+  "supply_min_A": {
+   "typ": 0.0017,
+   "cond": "Sleep mode, Flash on, 48 MHz, LDO, radio off, all peripherals disabled: typ 1.70 mA",
+   "src": "ds",
+   "loc": "p. 85, Table 40"
+  },
+  "supply_max_A": {
+   "typ": 0.12555,
+   "cond": "computed, the sum of radio transmitting at +22 dBm with the high-power amplifier, 868 to 915 MHz, VDDRF = 3.3 V: typ 120 mA + processor in Run mode from Flash, CoreMark, 48 MHz, LDO, all peripherals disabled: typ 5.55 mA",
+   "src": "ds",
+   "loc": "p. 70, Table 28; p. 79, Table 36",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The radio current adds to that of the processor: 4.82 mA receiving LoRa (SMPS converter used, 8.90 mA with the LDO) and, transmitting, 23.5 mA at +14 dBm with the low-power amplifier or 120 mA at +22 dBm with the high-power one. With the SMPS converter the processor takes 3.40 mA in the same Run mode. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode as the low end, Run mode with the radio off as the nominal value, transmission at +22 dBm together with the Run mode as the high end."
+  }
+ ],
+ "notes": [
+  "The on-chip SMPS converter needs an external inductor."
+ ]
+}

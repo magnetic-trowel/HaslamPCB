@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WS2815B",
+ "manufacturer": "Worldsemi",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)WS2815B?(?![0-9AC-Z])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5c99f0bdb44e2621a1db9420710a5d3e.pdf",
+   "revision": "WS2815B-V1, V2.1, 2022-12-01",
+   "retrieved": "2026-12-25",
+   "sha256": "13eb53d9277a69ad020431722413d01a1a4f592354640b79e74fb2480bb0b72d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 9.5,
+   "max": 13.5,
+   "cond": "VDD, printed as the range of the power supply voltage",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "working current 12 mA, 12 V",
+   "src": "ds",
+   "loc": "p. 3, LED Characteristics"
+  },
+  "supply_min_A": {
+   "max": 0.002,
+   "cond": "quiescent current below 2 mA, outputs off",
+   "src": "ds",
+   "loc": "p. 3, LED Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "computed: power consumption 0.18 W (upper end of the printed 0.1 to 0.18 W) / 12 V",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The working current of 12 mA is printed beside each colour. The power of 0.1 to 0.18 W on page 2 is 8 to 15 mA at 12 V, so the three colours together do not take 3 x 12 mA.",
+   "used": "one working current as nominal, the printed power as the high end"
+  }
+ ]
+}

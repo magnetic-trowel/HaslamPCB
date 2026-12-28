@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AHC595",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AHC595(?![0-9])",
+ "summary": "SN74AHC595: 8-bit shift register with output register, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ahc595.pdf",
+   "revision": "SCLS373N - MAY 1996 - REVISED JULY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "904e094e185a49649f01bc5cb22f2e1bb0240839ba4804e9f92f6cda11e2371b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 40.0,
+   "cond": "ICC, static, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 25.2,
+   "cond": "Cpd, no load, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 11, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 3.8,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.44,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 5.6,
+   "max": 9.4,
+   "cond": "tPLH, RCLK to QA-QH, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 10, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 47.8,
+   "max": 135.9,
+   "cond": "junction to ambient, by package: BQB 91.8, D 93.8, DB 97.8, N 47.8, PW 135.9",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

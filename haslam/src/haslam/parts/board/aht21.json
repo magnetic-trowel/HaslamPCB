@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AHT21",
+ "manufacturer": "Aosong",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AHT21(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ee939f43291c3c4bd7232b712e385510.pdf?productCode=C2827328",
+   "revision": "V1.2, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "666b2f72af3a169ce2d55d358c16fcc7186eaf9bbae6312a7ea40dd79cdbe789"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00032,
+   "cond": "IDD, measuring, 3.3 V: typ 320 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics, table 2"
+  },
+  "supply_max_A": {
+   "typ": 0.00032,
+   "cond": "IDD, measuring, 3.3 V: typ 320 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics, table 2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "320 uA while measuring, 250 nA asleep; no maximum is printed.",
+   "used": "measuring as nominal and maximum (the busiest state)."
+  }
+ ]
+}

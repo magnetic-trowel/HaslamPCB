@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HX711",
+ "manufacturer": "Avia Semiconductor",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HX711(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/19a1151aaf9f4738f2b7e47b47658d99.pdf",
+   "revision": "V2.0",
+   "retrieved": "2026-12-24",
+   "sha256": "84834c42ac6b384490dd615dff7a2df240476bd1c9dcebf4fa72741fa7d2d00c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.6,
+   "max": 5.5,
+   "cond": "AVDD, VSUP power supply voltage",
+   "src": "ds",
+   "loc": "p. 3, Table 2"
+  },
+  "supply_A": {
+   "typ": 0.0015,
+   "cond": "computed: analog supply current normal typ 1400 uA (regulator included) + digital supply current normal typ 100 uA",
+   "src": "ds",
+   "loc": "p. 3, Table 2",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0015,
+   "cond": "the typical value is that of the busiest state that the sheet prints: normal operation of both supplies",
+   "src": "ds",
+   "loc": "p. 3, Table 2",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current of the load cell bridge, which the chip's regulator feeds, is not included: a 350 ohm bridge at 4.3 V draws 12 mA.",
+   "used": "the chip's own current, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

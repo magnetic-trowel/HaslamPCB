@@ -1,0 +1,82 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9803",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA980[03](?![0-9])",
+ "summary": "TCA9803: I2C level-shifting repeater with internal current source, 400 kHz.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9803.pdf",
+   "revision": "SCPS267B - MARCH 2017 - REVISED FEBRUARY 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "5fbc80c79629c1a61248883735fb7302069de7fbb34cd19a4cb4bdf8c3a57708"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.8,
+   "max": 3.6,
+   "cond": "recommended supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.0,
+   "cond": "absolute maximum supply voltage VCCA, VCCB",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0067,
+   "max": 0.0079,
+   "cond": "ICCB, both channels low, VCCB = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0079,
+   "cond": "ICCB, both channels low, VCCB = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 5.2e-05,
+   "max": 9e-05,
+   "cond": "ICCB, both channels high, VCCB = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "output_low_V": {
+   "typ": 0.22,
+   "max": 0.26,
+   "cond": "VOL of SDAB, SCLB, VIA = 0 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_capacitance_a_pF": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "CIO, SDAA and SCLA, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "io_capacitance_b_pF": {
+   "typ": 8.0,
+   "cond": "CIO, SDAB and SCLB, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

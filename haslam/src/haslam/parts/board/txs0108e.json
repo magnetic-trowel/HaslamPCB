@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXS0108E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXS0108E?(?![0-9])",
+ "summary": "TXS0108E: 8-bit open-drain level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txs0108e.pdf",
+   "revision": "SCES642L - DECEMBER 2007 - REVISED NOVEMBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "509ad35bc8fe170756e16fde0b5dac2fd2fbffaa590a9fc228afcb20d8867b24"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.4,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA = 1.5 to 3.6 V, VCCB = 2.3 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ }
+}

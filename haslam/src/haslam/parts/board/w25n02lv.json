@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25N02LV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25N02LV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/45218ea2f1f4dcfd0bd3b4fc8614cbe8.pdf?productCode=C53253261",
+   "revision": "Revision A",
+   "retrieved": "2026-12-25",
+   "sha256": "eb413a7701b90414ce44df0a82c131dbcef9ee08ba812908c4e5bb9e61e5e794"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "max": 0.035,
+   "cond": "ICC3, quad read with buffer, 133 MHz: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 67, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC3, dual read, continuous, 133 MHz: max 70 mA",
+   "src": "ds",
+   "loc": "p. 67, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read at 133 MHz: quad with buffer 25 mA typ, 35 mA max, dual with buffer 20 mA, dual continuous 50 mA typ, 70 mA max; program and erase 20 mA typ, 25 mA max; standby 10 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

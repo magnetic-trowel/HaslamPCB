@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXS0206A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXS0206A(?![0-9])",
+ "summary": "TXS0206A: level translator for SD, SDIO and MMC cards.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txs0206a.pdf",
+   "revision": "SCES833B - NOVEMBER 2011 - REVISED APRIL 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "397ac4dde215af298d3ac3701ef94cf3f9a0e9c3a33dab42f8c78ea684963afa"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.1,
+   "max": 3.6,
+   "cond": "recommended supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.1,
+   "max": 3.6,
+   "cond": "recommended supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage VCCA, VCCB",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 7.0,
+   "cond": "ICCA, static, VI = VCCI, IO = 0; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "max": 11.0,
+   "cond": "ICCB, static, VI = VCCI, IO = 0",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "max": 4.5,
+   "cond": "Ci, control inputs",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_capacitance_a_pF": {
+   "typ": 5.5,
+   "max": 6.5,
+   "cond": "Cio, A port",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_capacitance_b_pF": {
+   "typ": 7.0,
+   "max": 9.5,
+   "cond": "Cio, B port",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.1,
+   "cond": "junction to ambient, package YFP 71.1",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

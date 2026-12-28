@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3241E",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX32(41|46)E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/243f2c15068148c4ba877283815d6a57.pdf?productCode=C33379",
+   "revision": "19-1298 Rev 12, 12/10",
+   "retrieved": "2026-12-25",
+   "sha256": "20eaa43b0891f3bcdffd17672da9bee0504c583d0b7a4236ee99f009abf5a1d7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "supply current, SHDN = VCC, no load: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0118,
+   "cond": "computed: 1 mA max without load + 3 drivers x 5.4 V / 3 kohm x 2 (charge pump)",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without a load 0.3 mA typ, 1 mA max. Each of the three drivers into a 3 kohm receiver takes 1.8 mA at 5.4 V, twice from the supply because the charge pumps make both rails.",
+   "used": "no load as nominal, three drivers loaded as the high end."
+  }
+ ]
+}

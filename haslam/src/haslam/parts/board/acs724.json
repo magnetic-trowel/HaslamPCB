@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACS724",
+ "manufacturer": "Allegro",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)ACS724",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/acs724-datasheet.pdf",
+   "revision": "ACS724-DS, Rev. 25",
+   "retrieved": "2026-12-25",
+   "sha256": "87148fef983738a5921596c131b2b9fb66a5373d0bf084eafb69b17ed47ec4c9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, COMMON ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "quiescent current 10 mA typ, VCC = 5 V, output open",
+   "src": "ds",
+   "loc": "p. 5, COMMON ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.014,
+   "cond": "quiescent current 14 mA max, VCC = 5 V, output open",
+   "src": "ds",
+   "loc": "p. 5, COMMON ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

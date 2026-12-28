@@ -1,0 +1,34 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8331",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8331",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7b898fb99ce8c088c68ee7dc7ca1933c.pdf",
+   "revision": "Rev. G (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "59fd153ca71b5bca0d4f839083124848dd772df014eafe286c949f9011ffab85"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VPSL, VPSV, VPOS",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "quiescent, 5 V, no signal (minimum 20 mA, no maximum printed)",
+   "src": "ds",
+   "loc": "p. 6, "
+  }
+ }
+}

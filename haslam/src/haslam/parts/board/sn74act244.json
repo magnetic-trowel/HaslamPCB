@@ -1,0 +1,85 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74ACT244",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74ACT244(?![0-9])",
+ "summary": "SN74ACT244: octal buffer with 3-state outputs, TTL-level inputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74act244.pdf",
+   "revision": "SCAS517G - JUNE 1995 - REVISED MARCH 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "31a028f00bf877d5692e325c8d96ff99d6b2691fdf0aab77f490a054907b0287"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "Ci, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 45.0,
+   "cond": "Cpd per buffer, CL = 50 pF, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 7, operating characteristics"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "min": 2.0,
+   "typ": 7.0,
+   "max": 9.0,
+   "cond": "tPHL, A to Y, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 48.1,
+   "max": 126.2,
+   "cond": "junction to ambient, by package: DB 117.2, DGS 123.5, DW 101.2, N 48.1, NS 106.2, PW 126.2, RKS 67.7",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA",
+    "propagation_delay_ns"
+   ],
+   "says": "Several makers sell a 74ACT244 with their own limits.",
+   "used": "the Texas Instruments part"
+  }
+ ]
+}

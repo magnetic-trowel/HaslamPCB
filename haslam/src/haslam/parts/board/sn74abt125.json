@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74ABT125",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74ABT125(?![0-9])",
+ "summary": "SN74ABT125: quad buffer, 3-state, enable low, BiCMOS.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74abt125.pdf",
+   "revision": "SCBS182I - FEBRUARY 1997 - REVISED NOVEMBER 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "fca4af97ad1615c212001421a59bcb6bcfd672087aeb28127744add532c51fe8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "supply_A": {
+   "typ": 0.024,
+   "max": 0.03,
+   "cond": "ICC, outputs low, VCC = 5.5 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_max_A": {
+   "typ": 0.024,
+   "max": 0.03,
+   "cond": "ICC, outputs low, VCC = 5.5 V, IO = 0, the busiest state of the sheet",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1e-06,
+   "max": 0.00025,
+   "cond": "ICC, outputs high, VCC = 5.5 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "Ci, VI = 2.5 V or 0.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "typ": 3.2,
+   "max": 4.6,
+   "cond": "tPLH, A to Y, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 47.0,
+   "max": 113.0,
+   "cond": "junction to ambient, by package: D 86, DB 96, N 80, NS 76, PW 113, RGY 47",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3078E",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX307[0-9]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/838602baec584fa084297119368c8200.pdf?productCode=C40031",
+   "revision": "19-2668 Rev 2, 4/09",
+   "retrieved": "2026-12-25",
+   "sha256": "5d48d1dc59cfd3f767740d08cc786c27e7b79fbf0e2cf6ccf4e6e5d868fcb29d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0008,
+   "max": 0.0015,
+   "cond": "ICC, no load, DE = VCC: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0286,
+   "cond": "computed: 0.8 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 2) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The same 0.8 mA typ, 1.5 mA max is printed with the driver on, with it off and for all ten parts of the sheet. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 2), 27.8 mA, so the high end is a lower bound.",
+   "used": "no load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

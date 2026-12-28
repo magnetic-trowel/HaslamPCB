@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADL5536",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)ADL5536",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0818011b3c7be6efe232c3fcb4180a2b.pdf",
+   "revision": "Rev. B, October 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "0b815afed5073d67689f394e541bf248d542ff2b642ddd1c11bf28980a5a3c20"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 0.105,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.122,
+   "cond": "maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "theta_jc_K_W": {
+   "typ": 5,
+   "cond": "junction to paddle",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "theta_ja_K_W": {
+   "typ": 30.7,
+   "cond": "junction to air, paddle soldered",
+   "src": "ds",
+   "loc": "p. 6, "
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9554A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA9554A(?![0-9])",
+ "summary": "TCA9554A: 8-bit I2C port expander with pull-ups, second address range.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9554a.pdf",
+   "revision": "SCPS196E - DECEMBER 2010 - REVISED FEBRUARY 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "6cfb70444ee3df5774dc5948d432d901de37eb66359c063cdf4cc72455411619"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 3.4e-05,
+   "cond": "ICC, operating mode, I/O = inputs, fSCL = 400 kHz, no load, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0007,
+   "cond": "ICC, standby, all inputs at GND, VCC = 5.5 V: the pull-ups conduct",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1.9e-06,
+   "max": 3.5e-06,
+   "cond": "ICC, standby, inputs at VCC, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 8.0,
+   "cond": "Ci of SCL",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 84.7,
+   "max": 122.0,
+   "cond": "junction to ambient, by package: PW 122, DBQ 121.7, DB 113.2, DW 84.7",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The ports have pull-ups: 34 uA typ with the bus running, 0.45 mA typ (0.7 mA max) with all inputs held low.",
+   "used": "34 uA as the usual value, 0.7 mA as the limit"
+  }
+ ]
+}

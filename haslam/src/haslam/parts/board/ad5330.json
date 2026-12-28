@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD5330",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AD5330",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/900f25ca8d2edca6f85cbf2b5804bd70.pdf",
+   "revision": "Rev. A",
+   "retrieved": "2026-12-25",
+   "sha256": "3cf624ce9f8b3fe82786581621f37fbc3ccbb5f569051c5f8f68458679694c69"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 0.00014,
+   "cond": "DAC active, no load, unbuffered reference, VDD 4.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HC164",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74HC164(?![0-9])",
+ "summary": "SN74HC164: 8-bit serial-in parallel-out shift register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc164.pdf",
+   "revision": "SCLS115G - DECEMBER 1982 - REVISED SEPTEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "09212e5d0fc061aac881c0f8579e0fce0b71526f9616b7a3b1098c6329844960"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or 0, IO = 0, VCC = 6 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "typ": 4.3,
+   "cond": "VOH at VCC = 4.5 V, IOH = -4 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.17,
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "tt at VCC = 4.5 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 10, switching characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 23.0,
+   "max": 35.0,
+   "cond": "tpd, CLK to any Q, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

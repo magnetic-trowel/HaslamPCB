@@ -5,7 +5,7 @@
  "class": "ic",
  "function": "amplifier",
  "status": "board record",
- "match": "LM2904(?![0-9])",
+ "match": "LM2904(?!B|[0-9])",
  "sources": [
   {
    "id": "ds",
@@ -17,6 +17,20 @@
   }
  ],
  "params": {
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "computed: 2 x quiescent current per amplifier, VS = 5 V, IO = 0: typ 0.35 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics: LM2904, LM2904V",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0012,
+   "cond": "computed: 2 x quiescent current per amplifier, VS = 5 V, IO = 0: max 0.6 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics: LM2904, LM2904V",
+   "method": "computed"
+  },
   "gain_bandwidth_MHz": {
    "min": 0.7,
    "max": 1.2,
@@ -24,5 +38,16 @@
    "src": "ds",
    "loc": "p. 6 and 10, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
 }

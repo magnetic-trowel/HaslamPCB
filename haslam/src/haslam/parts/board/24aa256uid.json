@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24AA256UID",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24AA256UID",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ff70d6cdc0f9a8207f76d545a8e12c66.pdf?productCode=C1349800",
+   "revision": "DS20005215D",
+   "retrieved": "2026-12-25",
+   "sha256": "08e38a501c16ceb859b3c16f6ef6c21780e15b525c5dfa15146db2ada208bccd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0004,
+   "cond": "D8, read, 5.5 V, 400 kHz: max 400 uA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "D8, write, 5.5 V: max 3 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: reading 400 uA, writing 3 mA, at 5.5 V; standby 1 uA.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

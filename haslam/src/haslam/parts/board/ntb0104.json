@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTB0104",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NTB0104(?![0-9])",
+ "summary": "NTB0104: 4-bit push-pull level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/NTB0104.pdf",
+   "revision": "Rev. 4.1 - 17 October 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "51d07749cf0c3fe209ccf3f10ba84a78fdabcb2c57d9a53eaca83939235ed5e2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "VCC(A), supply of port A",
+   "src": "ds",
+   "loc": "p. 9, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "VCC(B), supply of port B",
+   "src": "ds",
+   "loc": "p. 9, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC(A) + ICC(B), static, VCC(A) = 1.4 to 3.6 V, VCC(B) = 1.65 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 12, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.8,
+   "cond": "CI of the OE input",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "io_capacitance_a_pF": {
+   "typ": 4.0,
+   "cond": "CI/O of port A",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "io_capacitance_b_pF": {
+   "typ": 7.5,
+   "cond": "CI/O of port B",
+   "src": "ds",
+   "loc": "p. 10"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LAN8710A",
+ "manufacturer": "Microchip (SMSC)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "LAN8710A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/850130e8995b456bbb91974c580313aa.pdf?productCode=C46185",
+   "revision": "Revision 1.4 (08-23-12)",
+   "retrieved": "2026-12-25",
+   "sha256": "e11607e6bd14ba9a7778ea90d9f1db58fe5af4f71e61483bc818aaa5a8e57329"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.048,
+   "cond": "total device current, 100BASE-TX with traffic: typ 48 mA",
+   "src": "ds",
+   "loc": "p. 67, Table 5.1"
+  },
+  "supply_min_A": {
+   "typ": 0.0212,
+   "cond": "total device current, 10BASE-T with traffic: typ 21.2 mA",
+   "src": "ds",
+   "loc": "p. 67, Table 5.1"
+  },
+  "supply_max_A": {
+   "max": 0.054,
+   "cond": "total device current, 100BASE-TX with traffic: max 54 mA",
+   "src": "ds",
+   "loc": "p. 67, Table 5.1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The chip alone: 100BASE-TX with traffic 48 mA typ, 54 mA max; 10BASE-T 21.2 mA; energy-detect power-down 5.9 mA. The transformer takes its transmit current from the same 3.3 V through the centre taps on top of this; the sheet gives no number for it.",
+   "used": "100BASE-TX with traffic, the chip alone; 10BASE-T as the low end."
+  }
+ ]
+}

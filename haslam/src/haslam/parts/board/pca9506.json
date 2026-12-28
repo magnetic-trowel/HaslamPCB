@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9506",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCA9506(?![0-9])",
+ "summary": "PCA9506: 40-bit I2C port expander without pull-ups.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9505_9506.pdf",
+   "revision": "Rev. 5 - 30 September 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "b55d0f200ec75c2711fe6b103892255ac797b101de7a859abf99a65c6dff10cf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 19, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000225,
+   "cond": "IDD of the PCA9506, operating, VDD = 5.5 V, no load, fSCL = 400 kHz",
+   "src": "ds",
+   "loc": "p. 19, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "IDD of the PCA9506, operating, VDD = 5.5 V, no load, fSCL = 400 kHz",
+   "src": "ds",
+   "loc": "p. 19, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.5e-07,
+   "max": 1.2e-05,
+   "cond": "IstbH, all I/O as inputs at VDD = 3.3 V, fSCL = 0",
+   "src": "ds",
+   "loc": "p. 19, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives 56 uA typ (95 uA max) at 2.3 V, 98 (150) uA at 3.3 V and 225 (300) uA at 5.5 V. The PCA9505 on the same sheet has internal pull-ups and draws milliamperes.",
+   "used": "the PCA9506 at 5.5 V"
+  }
+ ]
+}

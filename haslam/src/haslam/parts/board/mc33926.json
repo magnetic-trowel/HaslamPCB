@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC33926",
+ "manufacturer": "NXP",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)MC33926",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/MC33926.pdf",
+   "revision": "Rev. 16, 19 February 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "b0e828e5dbbd9adadd486fae1fa91ce0c8a67ba96aa0e11ff32906d2d1514a4e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5,
+   "max": 28,
+   "cond": "VPWR, steady state (40 V for < 500 ms)",
+   "src": "ds",
+   "loc": "p. 6, 8.3 Static electrical characteristics"
+  },
+  "supply_A": {
+   "max": 0.02,
+   "cond": "standby supply current, part enabled, IOUT = 0 A (maximum only)",
+   "src": "ds",
+   "loc": "p. 6, 8.3 Static electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 5,
+   "cond": "continuous output current",
+   "src": "ds",
+   "loc": "p. 5, 8.1 Maximum ratings"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120,
+   "cond": "output on-resistance, ILOAD = 3.0 A, VPWR = 8 V, TJ = 25 C; 225 max at 150 C",
+   "src": "ds",
+   "loc": "p. 7, Power outputs OUT1, OUT2"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120,
+   "cond": "output on-resistance, ILOAD = 3.0 A, VPWR = 8 V, TJ = 25 C; 225 max at 150 C",
+   "src": "ds",
+   "loc": "p. 7, Power outputs OUT1, OUT2"
+  },
+  "sw_abs_max_V": {
+   "max": 28,
+   "cond": "power supply voltage, steady state (transient overvoltage 40 V)",
+   "src": "ds",
+   "loc": "p. 5, 8.1 Maximum ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operation junction temperature",
+   "src": "ds",
+   "loc": "p. 6, 8.2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 28,
+   "cond": "PNB (PQFN), four-layer board 2s2p; 80 on one layer; AES (QFN) 31.9",
+   "src": "ds",
+   "loc": "p. 6, 8.2 Thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 1,
+   "cond": "junction to case bottom, PNB; AES 0.53",
+   "src": "ds",
+   "loc": "p. 6, 8.2 Thermal characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The motor current passes through the supply pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ]
+}

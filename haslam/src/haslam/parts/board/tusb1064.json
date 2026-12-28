@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB1064",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB1064(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1064.pdf",
+   "revision": "SLLSF48C, March 2018, revised September 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "f3cf7f1ce452f9cab83aeba51b80ce1e6738d3ffdde8bc75b5f7e2215cc36d46"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1,
+   "cond": "computed: 330 mW / 3.3 V, USB only, 10 Gbps, typical",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.2,
+   "cond": "computed: 660 mW / 3.3 V, four DisplayPort lanes, typical",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed as power: USB only 330 mW, USB with two DisplayPort lanes and four DisplayPort lanes 660 mW each, no device 2.5 mW; typical values.",
+   "used": "USB only as nominal, four DisplayPort lanes as the high end, each divided by 3.3 V."
+  }
+ ]
+}

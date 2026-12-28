@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC3100MOD",
+ "manufacturer": "Texas Instruments",
+ "class": "module",
+ "status": "board record",
+ "match": "CC3100MOD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc3100mod.pdf",
+   "revision": "SWRS161B, November 2014, revised September 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "05c6315776d8f1de737349435e72858886fe318fa1c3a92b4b548d3ff6be139c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.053,
+   "cond": "RX, VBAT = 3.6 V: typ 53 mA",
+   "src": "ds",
+   "loc": "p. 13, power consumption summary"
+  },
+  "supply_min_A": {
+   "typ": 0.000715,
+   "cond": "idle connected, DTIM = 1: typ 0.715 mA",
+   "src": "ds",
+   "loc": "p. 13, power consumption summary"
+  },
+  "supply_max_A": {
+   "typ": 0.45,
+   "cond": "peak calibration current, a burst of 24 ms, VBAT = 3.3 V: typ 450 mA",
+   "src": "ds",
+   "loc": "p. 13, power consumption summary"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 53 mA, transmitting at full power 223 mA (54 OFDM) to 272 mA (1 DSSS); idle connected below 1 mA; calibration peaks at 450 mA at 3.3 V for 24 ms.",
+   "used": "receiving as nominal, the peak of the calibration as the high end, idle connected as the low end."
+  }
+ ]
+}

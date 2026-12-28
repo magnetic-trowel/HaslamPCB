@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK01020",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK01020",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk01000.pdf",
+   "revision": "SNAS437G, February 2008, revised October 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "8f668476c4ca16960008a032e9a123706a5c37d733918f288a0e27e027215bea"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.338,
+   "cond": "ICC, all outputs enabled, no divide or delay: typ 338 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.3904,
+   "cond": "entire device, all outputs enabled, no delay, divide value 2: 390.4 mA",
+   "src": "ds",
+   "loc": "p. 15, current consumption calculations"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "All outputs on, no divider or delay, 338 mA typ, the emitter resistors of the LVPECL outputs included; with every divider at 2, 390.4 mA. A divider above 2 takes 8.5 mA and a delay up to 9.9 mA per output (p. 15). No maximum is printed.",
+   "used": "no divider as nominal, all dividers at 2 as the high end, the largest value printed for the whole chip."
+  }
+ ]
+}

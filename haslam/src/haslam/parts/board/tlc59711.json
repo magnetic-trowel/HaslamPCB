@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC59711",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)TLC59711",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc59711.pdf",
+   "revision": "SBVS181A, October 2011, revised July 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "a8a99ce069a6f95e86a9c98e87b8568df01b73c11df1e867588fa7799f21d4ef"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 17,
+   "cond": "VCC with the internal regulator (3 to 5.5 V with VREG tied to VCC)",
+   "src": "ds",
+   "loc": "p. 4, RECOMMENDED OPERATING CONDITIONS"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "ICC2: all outputs full on, RIREF = 1.6 kohm (30 mA)",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "cond": "ICC: no data clock, outputs off",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.032,
+   "cond": "ICC3: all outputs full on, RIREF = 0.82 kohm (60 mA), maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The LED current flows into the outputs from the LED rail and is not in these numbers.",
+   "used": "ICC of the chip alone"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP-WROOM-32",
+ "manufacturer": "Espressif Systems",
+ "class": "module",
+ "status": "board record",
+ "match": "ESP?-WROOM-32(32D)?(?![0-9E]|UE)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7112bee8e31c46675b363a6236b09c35.pdf",
+   "revision": "ESP32-WROOM-32 data sheet (Chinese)",
+   "retrieved": "2026-12-24",
+   "sha256": "85feba3439aa1986657bdc42a5974a0d413e041b7e13341cf0f05276f8e83e65"
+  },
+  {
+   "id": "ds2",
+   "kind": "datasheet",
+   "url": "https://espressif.com/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
+   "revision": "Version 2.1",
+   "retrieved": "2026-11-17",
+   "sha256": "4c7a345d1c1bfec34c38665639e39a7f43b79a35a12f6adcc2c7c0f83850f8b8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.08,
+   "cond": "average operating current 80 mA",
+   "src": "ds",
+   "loc": "p. 7, Table 1, module specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.379,
+   "cond": "Wi-Fi transmission, 802.11b 1 Mbps, peak: 379 mA, as the ESP32-WROOM-32E data sheet prints it for a module with the same chip",
+   "src": "ds2",
+   "loc": "ESP32-WROOM-32E data sheet p. 29, Table 16: Current Consumption Depending on RF Modes"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "ESP-WROOM-32 is the first name of the ESP32-WROOM-32. The sheet gives this average, asks for a supply of at least 500 mA and refers to the chip data sheet for the current by mode, which prints 240 mA at a 50 % duty cycle. The peak within a packet is that of the ESP32-WROOM-32E sheet, whose module carries the same chip.",
+   "used": "the average as nominal, the transmit peak as the high end."
+  }
+ ]
+}

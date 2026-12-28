@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC34H84IZAY",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC34H84(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac34h84.pdf",
+   "revision": "SLAS751D, March 2011, revised September 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "f41c5071e4a382fe7b1e9eefb9c7100e782183577bd6cbd36d46a9054467eb42"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.14,
+   "typ": 3.3,
+   "max": 3.46,
+   "cond": "AVDD, IOVDD and PLLAVDD; the clock, DAC and digital rails take 1.14 to 1.26 V",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.985,
+   "cond": "mode 2, 1.25 GSPS, 2x interpolation, sum over rails: 125 + 740 + 45 + 75 mA, typ",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.56,
+   "cond": "mode 3, 625 MSPS, sum over rails: 120 + 370 + 25 + 45 mA, typ",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 1.165,
+   "cond": "mode 1, 1.25 GSPS with the PLL, sum over rails: 165 + 820 + 60 + 120 mA, max",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "125 to 165 mA of the sum flow from 3.3 V, the rest from 1.2 V; the power is 1440 mW in mode 2 and at most 1750 mW in mode 1.",
+   "used": "the sum of the rails"
+  }
+ ]
+}

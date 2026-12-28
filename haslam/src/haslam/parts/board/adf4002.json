@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADF4002",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "ADF4002(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/49f87be2d832d761e6c09da33695de2a.pdf?productCode=C654569",
+   "revision": "Rev. D",
+   "retrieved": "2026-12-25",
+   "sha256": "fc5279ef463a7fa23a4d88ab8d898d6cee3c5d5b0f2c471d116fa607a3a7bc63"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.005,
+   "max": 0.006,
+   "cond": "IDD (AIDD + DIDD): typ 5.0 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "IDD (AIDD + DIDD): max 6.0 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Analog and digital supply together 5 mA typ, 6 mA max at 3 V; the charge pump supply takes 0.4 mA more, power-down 1 uA.",
+   "used": "in operation."
+  }
+ ]
+}

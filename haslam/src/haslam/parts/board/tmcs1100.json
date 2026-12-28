@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMCS1100",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)TMCS1100",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmcs1100.pdf",
+   "revision": "SBOS820C, September 2019, revised June 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "1307ee6d6bbb7acf042112a09db777c48a726130cf7ed334e6284535d4a1db42"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VS, A1 to A3 versions; A4 from 4.5 V",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "-40 to 125 C, maximum",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current in the isolated copper path is a load of its own.",
+   "used": "the VS supply alone"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM8302A",
+ "manufacturer": "Diodes",
+ "class": "ic",
+ "status": "board record",
+ "match": "PAM8302A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f2301bec36461d1ce751d45a4a680a5d.pdf",
+   "revision": "DS41333 Rev. 6-2",
+   "retrieved": "2026-12-24",
+   "sha256": "fb2ab762c31b5fd45f352b116a5e528fa434e9f46aebbee2582e362fc64ef516"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "VDD supply voltage range",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.3409,
+   "cond": "computed: 1.5 W into 8 ohm (THD+N 10 %, VDD = 5 V) / (peak efficiency 88 % x 5 V)",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "IQ quiescent current, no load: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.5682,
+   "cond": "computed: 2.5 W into 4 ohm (THD+N 10 %, VDD = 5 V) / (peak efficiency 88 % x 5 V)",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current of a class D amplifier follows the output power. The efficiency used is the printed peak value (85 % min, 88 % typ); into 4 ohm the real one is lower.",
+   "used": "no signal as the low end, the rated power into 8 ohm as nominal and into 4 ohm as the high end, all at 5 V."
+  }
+ ]
+}

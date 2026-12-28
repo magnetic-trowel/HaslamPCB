@@ -1,0 +1,147 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RPM5.0-3.0",
+ "manufacturer": "RECOM",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)RPM5\\.0-3\\.0(-CT)?(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "non-isolated step-down module, surface mount",
+ "family": "RECOM RPM-3.0",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://recom-power.com/pdf/Innoline/RPM-3.0.pdf",
+   "revision": "REV.: 8/2021",
+   "retrieved": "2026-12-25",
+   "sha256": "546d4e64e46be09ddfebd3410c56cc7e16e63c02f8e124b0bdb14a03a3ed5e4f"
+  }
+ ],
+ "params": {
+  "vin_min_V": {
+   "min": 3.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 17.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "min": 90.0,
+   "max": 97.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 800.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "cond": "no load, 12 V input",
+   "src": "ds",
+   "loc": "p. 1, Basic Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 1250.0,
+   "cond": "internal operating frequency: typ 1.25 MHz",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "ripple_mV": {
+   "typ": 60.0,
+   "cond": "peak to peak, 20 MHz bandwidth, ferrite bead of 80 ohm at 100 MHz",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "ambient_max_C": {
+   "max": 100.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 6, Environmental"
+  },
+  "case_max_C": {
+   "max": 110.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 6, Environmental"
+  },
+  "theta_ca_K_W": {
+   "typ": 8.0,
+   "cond": "case to ambient, air at 0.1 m/s, module horizontal, on the board of the sheet; the sheet does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 6, Environmental"
+  },
+  "input_full_load_A": {
+   "typ": 1.4,
+   "cond": "full load, 12 V input",
+   "src": "ds",
+   "loc": "p. 1, Basic Characteristics"
+  }
+ },
+ "package": {
+  "name": "LGA 12.19x12.19x3.75mm",
+  "body_mm": [
+   12.19,
+   12.19,
+   3.75
+  ],
+  "pins": {
+   "A1": "VIN",
+   "A2": "VIN",
+   "A5": "VOUT",
+   "B5": "VOUT",
+   "C1": "CTRL",
+   "C5": "SENSE",
+   "D1": "PGOOD",
+   "E1": "SEQ",
+   "E2": "NC",
+   "E5": "TRIM",
+   "A3": "GND",
+   "A4": "GND",
+   "B1": "GND",
+   "B2": "GND",
+   "B3": "GND",
+   "B4": "GND",
+   "C2": "GND",
+   "C3": "GND",
+   "C4": "GND",
+   "D2": "GND",
+   "D3": "GND",
+   "D4": "GND",
+   "D5": "GND",
+   "E3": "GND",
+   "E4": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 7, Dimension and Physical Characteristics"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  }
+ ],
+ "notes": [
+  "Below about the output voltage plus the drop the module passes the input through at 100 % duty cycle."
+ ]
+}

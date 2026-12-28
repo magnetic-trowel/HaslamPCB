@@ -17,11 +17,41 @@
   }
  ],
  "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "single supply",
+   "src": "ds",
+   "loc": "p. 6, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0019,
+   "cond": "quiescent current 1.9 mA typ, VS = 5.5 V, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 9, 6.7 Electrical Characteristics: VS = ±1.25 V to ±2.75 V (VS = 2.5 to 5.5 V) (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.0026,
+   "cond": "quiescent current 2.6 mA max, VS = 5.5 V, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 9, 6.7 Electrical Characteristics: VS = ±1.25 V to ±2.75 V (VS = 2.5 to 5.5 V) (continued)"
+  },
   "gain_bandwidth_MHz": {
    "typ": 10,
    "cond": "typical gain-bandwidth product; no spread given here",
    "src": "ds",
    "loc": "p. 9, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VS = 2.5 V: 1.7 mA typ, 2.4 mA max.",
+   "used": "the 5.5 V row"
+  }
+ ]
 }

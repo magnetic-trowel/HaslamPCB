@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9555",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA9555(?![0-9])",
+ "summary": "TCA9555: 16-bit I2C port expander with pull-ups.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9555.pdf",
+   "revision": "SCPS200E - JULY 2009 - REVISED APRIL 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "9706a3ccbf0bc915387949ab82bc0020a1a5bfdd67d8f51c4605a8d4b16bb231"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 2.2e-05,
+   "max": 4e-05,
+   "cond": "ICC, operating mode, I/O = inputs, fSCL = 400 kHz, no load, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0011,
+   "max": 0.0015,
+   "cond": "ICC, standby, all 16 I/O as inputs held at GND (each draws its pull-up current), VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 8.0,
+   "cond": "CI of SCL",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 43.6,
+   "max": 108.8,
+   "cond": "junction to ambient, by package: PW 108.8, DB 92.9, RTW 43.6, RGE 48.4",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Each I/O has an internal pull-up: 22 uA typ (40 uA max) in operation with inputs at VCC, 1.1 mA typ (1.5 mA max) with all inputs at GND, both at 5.5 V.",
+   "used": "the operating mode as the nominal value and all inputs low as the high end"
+  }
+ ]
+}

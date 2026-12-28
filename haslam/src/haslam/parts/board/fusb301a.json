@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FUSB301A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FUSB301A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4d3f52e5d4e3ac7866d4ec82fb06cae9.pdf?productCode=C132289",
+   "revision": "Rev. 1.10, March 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "a5c59a77aee210abb11741a75a85841d5fea341f2f5349339ea21d8479610ed9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-06,
+   "max": 2e-05,
+   "cond": "Istby, nothing attached, toggling: typ 5 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 2e-05,
+   "cond": "Istby, nothing attached, toggling: max 20 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Nothing attached: sink 3.5 uA typ, 7 uA max, toggling 5 uA typ, 20 uA max; disabled 0.35 uA. As a source the pull-up currents of 80 to 330 uA into the cable come on top.",
+   "used": "toggling with nothing attached."
+  }
+ ]
+}

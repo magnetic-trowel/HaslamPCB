@@ -1,0 +1,104 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC5240",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC5240",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c5c1918865ae4c8882964310ac94ce4d.pdf",
+   "revision": "19-101625; Rev 0; 12/22",
+   "retrieved": "2026-12-25",
+   "sha256": "2c95c05ca890412505b88acdeabdeab5fd9ecc286cd4946b532f17a924ed67c9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "supply_A": {
+   "typ": 0.0035,
+   "cond": "VS quiescent, awake, driver disabled",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "VS quiescent, awake, driver disabled, maximum",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "iout_max_A": {
+   "max": 2.1,
+   "cond": "RMS current per bridge at room temperature on a four-layer board; 3 A sine peak",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "switch_low_side_mohm": {
+   "typ": 110,
+   "max": 200,
+   "cond": "full-scale bits = 10",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "switch_high_side_mohm": {
+   "typ": 120,
+   "max": 220,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "sw_abs_max_V": {
+   "max": 41,
+   "cond": "VS to GND, absolute maximum",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "tj_limit_C": {
+   "max": 165,
+   "cond": "junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "theta_ja_K_W": {
+   "typ": 29,
+   "cond": "TQFN32, four-layer board; 25 for TSSOP38",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "theta_jc_K_W": {
+   "typ": 1.7,
+   "cond": "TQFN32; 1 for TSSOP38",
+   "src": "ds",
+   "loc": "p. 10, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With full-scale bits 01 and 00 the low side is 0.15 and 0.28 ohm typ.",
+   "used": "the largest current range"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the supply pins too and is not in this number.",
+   "used": "supply current without motor load"
+  }
+ ]
+}

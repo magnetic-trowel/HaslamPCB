@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX7219",
+ "manufacturer": "Maxim (Analog Devices)",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)MAX72(19|21)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/MAX7219.pdf",
+   "revision": "19-4452, Rev 4, 7/03",
+   "retrieved": "2026-12-25",
+   "sha256": "21b1655275dae6dd11596f4359dd789a7e328934fde793a597b6176e0fae9745"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 5.5,
+   "cond": "V+",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.33,
+   "cond": "all segments and decimal point on, ISEG = -40 mA; includes the LED current",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "typ": 0.33,
+   "cond": "the same row, every segment lit (typical)",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_min_A": {
+   "max": 0.008,
+   "cond": "RSET open, maximum: the chip without LED current",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The segment current flows through V+ and is set by RSET; the 330 mA row is every segment lit at 40 mA.",
+   "used": "all segments lit at 40 mA as nominal, the RSET-open row as the low end"
+  }
+ ]
+}

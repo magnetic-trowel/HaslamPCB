@@ -17,6 +17,34 @@
   }
  ],
  "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 36,
+   "cond": "VS = (V+) - (V-) of LM358B/BA 3 to 36 V (non-B LM358: 3 to 30 V)",
+   "src": "ds",
+   "loc": "p. 5, 5.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "LM358/LM358A: quiescent current per amplifier 350 uA typ x 2 amplifiers, VS = 5 V, VO = 2.5 V, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 10, 5.7 Electrical Characteristics: LM358, LM358A",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "cond": "LM358B/BA: quiescent current per amplifier 300 uA typ x 2 amplifiers, VS = 5 V, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 7, 5.5 Electrical Characteristics: LM358B and LM358BA",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0012,
+   "cond": "LM358/LM358A: quiescent current per amplifier 600 uA max x 2 amplifiers, VS = 5 V, TA = 0 to 70 C (LM358B/BA: 460 uA max, 920 uA for two)",
+   "src": "ds",
+   "loc": "p. 10, 5.7 Electrical Characteristics: LM358, LM358A",
+   "method": "computed"
+  },
   "gain_bandwidth_MHz": {
    "min": 0.7,
    "max": 1.2,
@@ -24,5 +52,17 @@
    "src": "ds",
    "loc": "p. 6 and 10, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The data sheet covers LM358/LM358A and LM358B/BA in separate tables, per amplifier at VS = 5 V: LM358 and LM358A 350 uA typ, 600 uA max (0 to 70 C); LM358B and LM358BA 300 uA typ, 460 uA max. At the supply maximum: LM358/A 500 uA typ, 1000 uA max at 30 V; LM358B/BA 800 uA max at 36 V.",
+   "used": "the range over both versions for the two amplifiers of the package: typical 0.7 mA (LM358/A) and 0.6 mA (LM358B/BA) as the low end, 1.2 mA (LM358/A maximum) as the high end; the board text does not say which version is fitted."
+  }
+ ]
 }

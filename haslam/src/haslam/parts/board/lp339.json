@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP339",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LP339(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp339.pdf",
+   "revision": "SLCS004B, October 1987, revised September 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "a47bb2339baf6f231d679b2f28cf3057402aaf848980f88b4ef61a5fb4a40820"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 30,
+   "cond": "VCC, single supply",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 6e-05,
+   "cond": "quiescent current of the four comparators together 60 uA typ, VCC = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, VCC = 5 V, TA = 25°C (unless otherwise noted)"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "quiescent current of the four comparators together 100 uA max, VCC = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, VCC = 5 V, TA = 25°C (unless otherwise noted)"
+  }
+ }
+}

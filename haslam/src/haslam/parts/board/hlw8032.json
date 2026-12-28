@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HLW8032",
+ "manufacturer": "Hiliwei",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HLW8032(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8588721193391bd85ca21d038b586b0b.pdf?productCode=C128023",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "26e4e7f9966fdc433d8f43e7d26f3673b5dca0213aad59a5fd774af63366dcea"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "IA + ID, current consumption: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.004,
+   "cond": "IA + ID, current consumption: typ 4 mA, the only state",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One value is printed, 4 mA typ for the analog and digital supply together.",
+   "used": "that value for nominal and maximum."
+  }
+ ]
+}

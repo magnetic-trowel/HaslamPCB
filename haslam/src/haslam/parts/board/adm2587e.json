@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADM2587E",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ADM2587(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bec5dee0eec748f6934e25377027451b.pdf?productCode=C12081",
+   "revision": "Rev. C, 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "d320b0d0ac559cedc15a2b516fc6ed604e97ef2f40e77c957983e45a758d2b53"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.098,
+   "cond": "ICC, 500 kbps, VCC = 5 V, 54 ohm between Y and Z: typ 98 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.072,
+   "cond": "ICC, 500 kbps, VCC = 5 V, 100 ohm between Y and Z: typ 72 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.125,
+   "cond": "ICC, 500 kbps, VCC = 3.3 V, 54 ohm between Y and Z: typ 125 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One supply feeds both sides through the built-in isolated converter. Typical at 500 kbps: 98 mA at 5 V and 125 mA at 3.3 V into 54 ohm, 72 mA and 90 mA into 100 ohm; 120 mA max is printed for 120 ohm.",
+   "used": "5 V into 54 ohm as nominal, 100 ohm as the low end, 3.3 V into 54 ohm as the high end."
+  }
+ ]
+}

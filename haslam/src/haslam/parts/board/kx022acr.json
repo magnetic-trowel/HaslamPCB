@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KX022ACR",
+ "manufacturer": "Kionix (ROHM)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "KX022ACR",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c4fc6f6043cc4fcde5de0e2965a37cd9.pdf?productCode=C29919165",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "05e93b944cb8f226618699c733d6c45f8c3228b15c4ef66e66901c0ae911fd9b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00022,
+   "cond": "Idd_HR, high resolution mode, 400 Hz: typ 220 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "Idd_LP, low power mode, 50 Hz: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00022,
+   "cond": "Idd_HR, high resolution mode, 400 Hz: typ 220 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High resolution at 400 Hz 220 uA, low-power mode at 50 Hz 10 uA; standby 0.9 uA; all typical.",
+   "used": "high resolution as nominal and maximum, low-power mode as the low end."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCAL6524",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCAL6524(?![0-9])",
+ "summary": "PCAL6524: 24-bit I2C port expander with separate bus supply.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCAL6524.pdf",
+   "revision": "Rev. 2.2 - 11 December 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "2e21a050690068f8760a08adcf145fa45bdfba3ebf34c372528ed882bf9acf32"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "VDD(P), port supply",
+   "src": "ds",
+   "loc": "p. 39"
+  },
+  "supply_b_V": {
+   "min": 0.8,
+   "max": 3.6,
+   "cond": "VDD(I2C-bus), bus supply",
+   "src": "ds",
+   "loc": "p. 39"
+  },
+  "supply_A": {
+   "typ": 2.7e-05,
+   "cond": "IDD(I2C-bus) + IDD(P), clocked, VDD(P) = 3.6 to 5.5 V, fSCL = 400 kHz, inputs at the rails, no load",
+   "src": "ds",
+   "loc": "p. 42, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000625,
+   "cond": "IDD(I2C-bus) + IDD(P), fSCL = 1 MHz, a register read without pause, VDD(P) = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 42, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 2e-06,
+   "max": 5e-06,
+   "cond": "the same with fSCL = 0, VDD(P) = 2.3 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 42, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "cond": "Ci, VDD(P) = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 42, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "27 uA typ (45 uA max) at 3.6 to 5.5 V and 400 kHz, 150 (250) uA with a register read without pause, 450 (625) uA the same at 1 MHz. With the pull-ups switched on and all port pins held low: 1.7 mA typ (2.5 mA max).",
+   "used": "the clocked bus as the nominal value, reading without pause as the high end; pull-up and output load currents are not included"
+  }
+ ]
+}

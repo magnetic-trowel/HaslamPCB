@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS2DW12",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS2DW12(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/faa0f1ff935ff2be849a090ec963fd19.pdf?productCode=C189624",
+   "revision": "DocID029682 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "87da41966ff6bfe17a47db2c1940173d490aa4dfb7af2cce1a5dd5c0260c8735"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.62,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "Vdd",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 9e-05,
+   "cond": "IddHR, high-performance mode, 12.5 to 1600 Hz: typ 90 uA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3.8e-07,
+   "cond": "IddLP, low-power mode, ODR 1.6 Hz: typ 0.38 uA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 9e-05,
+   "cond": "IddHR, high-performance mode, the busiest state: typ 90 uA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High-performance mode 90 uA at all rates, low-power mode 0.38 to 5 uA. Typical values only.",
+   "used": "high-performance mode, the busiest state; low-power mode at 1.6 Hz as the low end."
+  }
+ ]
+}

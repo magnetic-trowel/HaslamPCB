@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3808",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TPS3808",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+   "revision": "SBVS050N, May 2004, revised August 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "b25476cfb25be6ec75733b5a468123cc01a57996e4d75981cef11523876b0c83"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "max": 6.5,
+   "cond": "VDD, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 2.4e-06,
+   "cond": "VDD = 3.3 V, RESET not asserted; MR, RESET, CT open",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 5e-06,
+   "cond": "VDD = 3.3 V, RESET not asserted; MR, RESET, CT open, maximum",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VDD = 6.5 V: 2.7 uA typ, 6 uA max.",
+   "used": "the 3.3 V row"
+  }
+ ]
+}

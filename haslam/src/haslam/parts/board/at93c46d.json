@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT93C46D",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT93C46[DE]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9830f3ba381ad577d70153b0b015eaa0.pdf?productCode=C177151",
+   "revision": "DS20006224B",
+   "retrieved": "2026-12-25",
+   "sha256": "a734ef01b660cadbd7ebc0b054d1dc4a5839842f2eca832bc9ec78c8fb50fa4c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0005,
+   "max": 0.002,
+   "cond": "ICC1, VCC = 5.0 V, read at 1 MHz: typ 0.5 mA",
+   "src": "ds",
+   "loc": "p. 8, table 4-2"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "ICC1, VCC = 5.0 V, read at 1 MHz: max 2.0 mA",
+   "src": "ds",
+   "loc": "p. 8, table 4-2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading and writing 0.5 mA typ, 2 mA max at 1 MHz and 5 V; idle 10 uA.",
+   "used": "reading as nominal and maximum."
+  }
+ ]
+}

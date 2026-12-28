@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV333",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLV333(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv333.pdf",
+   "revision": "SBOS751, December 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "975e83d827601180d752b19c3dd9981438d6abf18f3cc26ab8573843b76d1998"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 1.7e-05,
+   "cond": "quiescent current 17 uA typ, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 2.8e-05,
+   "cond": "quiescent current 28 uA max, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  }
+ }
+}

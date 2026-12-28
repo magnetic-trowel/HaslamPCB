@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD1040A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SN65HVD1040A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9a906dc51add888cd1990485709fd842.pdf?productCode=C273638",
+   "revision": "SLLS889C, revised August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "c3f20cbaa09dc99b838b3806ebea49cdcc250b92744de5c3e2690897c14aa593"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.01,
+   "cond": "ICC, recessive: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 50 mA typ, 70 mA max, recessive 6 mA typ, 10 mA max.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

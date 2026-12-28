@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT25SF081B",
+ "manufacturer": "Renesas",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT25SF081B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9e255ec00488b1d92c2043f4ca870b26.pdf?productCode=C1870746",
+   "revision": "DS-AT25SF081B-189B, 05-2020",
+   "retrieved": "2026-12-25",
+   "sha256": "7edfd87e0ace72206df49060238febddd0745efea8c9caa4b7c54e3c7d65316f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0076,
+   "max": 0.0112,
+   "cond": "ICC3, quad read at 85 and 108 MHz: typ 7.6 mA",
+   "src": "ds",
+   "loc": "p. 49, section 13.3"
+  },
+  "supply_max_A": {
+   "max": 0.0185,
+   "cond": "ICC4, program: max 18.5 mA",
+   "src": "ds",
+   "loc": "p. 49, section 13.3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 7.6 mA typ, 11.2 mA max to 108 MHz, plain read 3.3 mA typ at 20 MHz; program 11 mA typ, 18.5 mA max, erase 7 mA typ, 12 mA max; standby 13.3 uA.",
+   "used": "the quad read as nominal, the program maximum as the high end."
+  }
+ ]
+}

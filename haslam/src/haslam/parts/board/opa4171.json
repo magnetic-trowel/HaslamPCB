@@ -17,6 +17,27 @@
   }
  ],
  "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "(V+) - (V-)",
+   "src": "ds",
+   "loc": "p. 6, 5.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0019,
+   "cond": "quiescent current per amplifier 475 uA typ x 4, IO = 0 A, VS = 2.7 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00238,
+   "cond": "quiescent current per amplifier 595 uA max x 4, IO = 0 A, VS = 2.7 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  },
   "gain_bandwidth_MHz": {
    "typ": 3,
    "cond": "typical gain-bandwidth product; no spread given here",

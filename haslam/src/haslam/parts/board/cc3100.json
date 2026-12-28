@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC3100",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC3100",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc3100.pdf",
+   "revision": "SWAS031D, June 2013, revised February 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "afff32c3799552e86868e75557d7cb6aec65c221430b45542631e44c785f6911"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.053,
+   "cond": "RX, 54 OFDM: typ 53 mA",
+   "src": "ds",
+   "loc": "p. 11, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.00069,
+   "cond": "idle connected, DTIM = 1: typ 0.690 mA",
+   "src": "ds",
+   "loc": "p. 11, current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.45,
+   "cond": "peak calibration current, VBAT = 3.3 V: typ 450 mA",
+   "src": "ds",
+   "loc": "p. 11, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 V: receiving 53 mA, sending 223 to 272 mA at full power, idle but connected 0.69 mA; calibration, at start and after temperature changes, peaks at 450 mA at 3.3 V for up to 24 ms. No maximum is printed. More at lower supply voltages.",
+   "used": "receiving as nominal, idle but connected as the low end, the calibration peak at 3.3 V as the high end."
+  }
+ ]
+}

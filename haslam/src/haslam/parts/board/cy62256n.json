@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY62256N",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "CY62256(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b4c15d7f334f20a54ac04514192007dc.pdf?productCode=C2759940",
+   "revision": "001-06511 Rev. *J",
+   "retrieved": "2026-12-25",
+   "sha256": "bc5a22aa0ed5b7b3a2c5e7785da4ddf373a0ea659e2224bb06a8d0393ac49939"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "ICC, VCC operating supply current, f = fMAX: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.05,
+   "cond": "ICC, VCC operating supply current, f = fMAX: max 50 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the highest rate 25 mA typ, 50 mA max; deselected 0.1 uA typ.",
+   "used": "cycling at the highest rate."
+  }
+ ]
+}

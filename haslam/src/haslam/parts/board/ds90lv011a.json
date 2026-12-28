@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90LV011A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90LV011A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90lv011a.pdf",
+   "revision": "SNLS140C, May 2002, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "20709a66c2f7c95ded792a5f842deba85ff7cb6d4a90119796af5e94d397646d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "IDD, RL = 100 ohm, VIN = VDD or GND: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "IDD, no load: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "IDD, RL = 100 ohm, VIN = VDD or GND: max 10 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Driving the 100 ohm termination 7 mA typ, 10 mA max; without load 5 mA typ. The load current of the pair is included.",
+   "used": "driving 100 ohm as nominal and maximum, no load as the low end."
+  }
+ ]
+}

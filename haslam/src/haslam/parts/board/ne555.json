@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NE555",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NE555(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+   "revision": "SLFS022K, September 1973, revised March 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "888b3cd9613bbd6335a1d436c68cfead52bcf6337b31f5ae9f517d3e8ccab54c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "supply current, output low, no load, VCC = 5 V (NA555, NE555, SA555); 9 mA typ, 13 mA max at 15 V output high",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "supply current, output low, no load, VCC = 5 V, maximum (NA555, NE555, SA555)",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics (continued)"
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NL17SZ17",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NL17SZ17(?![0-9])",
+ "summary": "NL17SZ17: single buffer, Schmitt-trigger input.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nl17sz17-d.pdf",
+   "revision": "January, 2026 - Rev. 23",
+   "retrieved": "2026-12-25",
+   "sha256": "2b25a26c66ecfeb587778f0f18e35c7bb9a25a38670c5446ca7bf35763d9a96d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "CIN, input capacitance",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 9.0,
+   "cond": "CPD, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "typ": 2.5,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "typ": 0.38,
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "min": 254.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC-88A 377, SC-74A 320, SOT-553 324, SOT-953 254",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

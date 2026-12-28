@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MLX90614",
+ "manufacturer": "Melexis",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MLX90614(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/81c5c8848dbb789f42234019cd3cd3d6.pdf?productCode=C3663353",
+   "revision": "Revision 13, 13 September 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "ff2ea63282a631d6f7431b38862bf1920a734db2fc69312ae1473bb802c62118"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0013,
+   "cond": "IDD, no load: typ 1.3 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical specifications, MLX90614Axx"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "IDDpr, EEPROM write: max 2.5 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical specifications, MLX90614Axx"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 1.3 mA typ, 2 mA max; writing its EEPROM 1.5 mA typ, 2.5 mA max.",
+   "used": "measuring as nominal, the EEPROM write as the high end."
+  }
+ ]
+}

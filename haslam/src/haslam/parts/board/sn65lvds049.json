@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS049",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDS049(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds049.pdf",
+   "revision": "SLLS575A, August 2003, revised July 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "b71392d50ab5c43449d26d0bca566fec7ac26fbd17b57a1e8991624b7403dacf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.017,
+   "cond": "ICC, enabled, 100 ohm loads: typ 17 mA",
+   "src": "ds",
+   "loc": "p. 5, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC, enabled, 100 ohm loads: max 35 mA",
+   "src": "ds",
+   "loc": "p. 5, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Enabled with both drivers into 100 ohm 17 mA typ, 35 mA max; disabled 1 mA typ.",
+   "used": "enabled and loaded."
+  }
+ ]
+}

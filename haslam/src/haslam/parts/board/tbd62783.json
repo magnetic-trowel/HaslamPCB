@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TBD62783A",
+ "manufacturer": "Toshiba",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)TBD62783",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e30a54f476ab5fe3a6cb7a951d56e9b6.pdf",
+   "revision": "2016-05-11",
+   "retrieved": "2026-12-25",
+   "sha256": "cfb2950861e216c0a97f2bab7cb3cb06b70ea1db96749ebf0d8771aaeb44a80a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2,
+   "max": 50,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "one output; the package limits several outputs together (table on p. 4)",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "sw_abs_max_V": {
+   "max": 50,
+   "cond": "power supply voltage VCC",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "switch_high_side_mohm": {
+   "typ": 1600,
+   "max": 3250,
+   "cond": "350 mA, input at 5 V, VCC = 5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_A": {
+   "max": 0.012,
+   "cond": "computed: 1.5 mA max per channel x 8, inputs on, VCC = 50 V, outputs open",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "Eight channel DMOS high-side array; the load current flows from VCC through the outputs."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT41K128M16",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT41K128M16(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.zeuthen.desy.de/~sulanke/Projects/ICECUBE/mDOM/mainboard/datasheets/DDR3_SDRAM_128Mx16_MT41K128M16.pdf",
+   "revision": "2Gb DDR3L data sheet Rev. N, July 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "4c3549c6caae68cfabd26cdad9bd767b5eb6d6d4d158f66f7d276626f1315b0b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.138,
+   "cond": "IDD4W write burst, x16, DDR3L-1600: max 138 mA",
+   "src": "ds",
+   "loc": "p. 50, Table 40, Die Rev. K"
+  },
+  "supply_max_A": {
+   "max": 0.195,
+   "cond": "IDD7 all banks interleaved read, x16, DDR3L-1600: max 195 mA",
+   "src": "ds",
+   "loc": "p. 50, Table 40, Die Rev. K"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. x16, DDR3L-1600: write burst 138 mA, read burst 128 mA, all banks interleaved 195 mA, one bank activate-read 65 mA, idle 21 mA, refresh burst 180 mA.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

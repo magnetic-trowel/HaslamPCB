@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CB3T3245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CB3T3245(?![0-9])",
+ "summary": "SN74CB3T3245: octal bus switch, 5 V tolerant level shifter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cb3t3245.pdf",
+   "revision": "SCDS136E - OCTOBER 2003 - REVISED MAY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "df2ececd115b75c096d9776a9d143901eecc8fa28da4337e8b069d78d8cac2de"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 40.0,
+   "cond": "ICC, VCC = 3.6 V, II/O = 0, switch on or off",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Cin, control inputs, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "ron, VCC = 3 V, VI = 0, IO = 32 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Cio(OFF), VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 13.0,
+   "cond": "Cio(ON), VCC = 3.3 V, VI/O = GND",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 58.0,
+   "max": 127.0,
+   "cond": "junction to ambient, by package: DGS 127, DBQ 102.4, DGV 123.7, DW 58, PW 112.5",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

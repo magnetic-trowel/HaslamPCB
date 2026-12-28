@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9515A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9515A?(?![0-9])",
+ "summary": "PCA9515A: I2C repeater.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9515A.pdf",
+   "revision": "Rev. 5 - 23 March 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "a7de4e40e46e1253440ab5727eee00d1ef172f37a6b62041ba505b9a79772cdc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "VCC supply voltage; a second table covers 2.3 to 2.7 V",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ICCL, both channels LOW",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "ICCL, both channels LOW",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0008,
+   "max": 0.005,
+   "cond": "ICCH, both channels HIGH",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_max_A",
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Texas Instruments also sells a part under this type number, with its own data sheet and figures.",
+   "used": "the sheet of NXP"
+  }
+ ]
+}

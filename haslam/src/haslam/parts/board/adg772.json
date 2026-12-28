@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADG772",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ADG772",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9e2ce25ad38246a88f1b6fefafb98943.pdf",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-25",
+   "sha256": "7965d3433d4fb007e4b07b0505197eea789f4578f035c34d854b79751d445d0c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 6e-09,
+   "cond": "static, inputs at 0 or 3.6 V, VDD = 3.6 V",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 1e-06,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ }
+}

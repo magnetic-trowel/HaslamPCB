@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVDA541",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SN65HVDA54[012](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvda541-q1.pdf",
+   "revision": "SLLS804D, March 2009, revised August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "9bd88dcc1a05e5fe0e4c7da8fa938dadc1efa9ea53874fae59d3218c4993a98d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "ICC, normal mode, dominant, 60 ohm: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0055,
+   "cond": "ICC, normal mode, recessive, no load: typ 5.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, normal mode, dominant, 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 50 mA typ, 70 mA max; recessive 5.5 mA typ; the I/O supply adds at most 0.3 mA.",
+   "used": "a dominant bit as nominal and high end, recessive as the low end."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si4438",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "status": "board record",
+ "match": "SI4438(?![0-9]|D[YNUC])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0fe4ba16b40288d1648b21485f03f5e7.pdf?productCode=C476201",
+   "revision": "Rev 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "341e03e736615be5aaec8b559aafc65f8a65a2994a91206c9e6b17280d6b902a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0137,
+   "cond": "IRXH, receiving: typ 13.7 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0076,
+   "cond": "ITune_RX, RX tune: typ 7.6 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.075,
+   "cond": "ITX_+20, +20 dBm, 490 MHz: typ 75 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 13.7 mA, transmitting at +20 dBm 75 mA at 490 MHz, tuning 7.6 mA; all typical.",
+   "used": "receiving as nominal, transmission at +20 dBm as the high end, tuning as the low end."
+  }
+ ]
+}

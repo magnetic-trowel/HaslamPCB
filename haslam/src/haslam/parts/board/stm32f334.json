@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F334x4/x6/x8",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F334",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c52a31f8578a49f495bb1703e6a5d641.pdf",
+   "revision": "DocID025409 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "d1d9456eecc89f948537ce2711e295611f9caeb76444e9f9400cdcb39ebfa5ce"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0706,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals enabled: typ 70.6 mA",
+   "src": "ds",
+   "loc": "p. 59, Table 30"
+  },
+  "supply_min_A": {
+   "typ": 0.0252,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals disabled: typ 25.2 mA",
+   "src": "ds",
+   "loc": "p. 59, Table 30"
+  },
+  "supply_max_A": {
+   "max": 0.0791,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals enabled, 85 C: max 79.1 mA",
+   "src": "ds",
+   "loc": "p. 55, Table 25"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ]
+}

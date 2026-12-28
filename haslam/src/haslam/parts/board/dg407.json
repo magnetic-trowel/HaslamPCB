@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DG407",
+ "manufacturer": "Vishay",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "DG407[BD]?(?![0-9E])",
+ "summary": "DG407: dual 8-channel analog multiplexer, 44 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/aa13cd61972250a8d43215589e0fd880.pdf?productCode=C426318",
+   "revision": "S13-2518-Rev. K, 09-Dec-13",
+   "retrieved": "2026-12-25",
+   "sha256": "9a2273221b76d9a0665f69cf05167afc49fbaf2280220c0a3d018520575671fc",
+   "note": "copy of the maker's sheet kept by LCSC under C426318"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 44.0,
+   "cond": "absolute maximum V+ to V-",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 500.0,
+   "cond": "I+, enabled (VEN = 2.4 V), V+ = 15 V, V- = -15 V, room temperature",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "Cin, logic input, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "RDS(on), V+ = 15 V, V- = -15 V, room temperature",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 70.0,
+   "cond": "CD(on), f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Vishay"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP-01S",
+ "manufacturer": "Shenzhen Ai-Thinker Technology",
+ "class": "module",
+ "status": "board record",
+ "match": "ESP-01S?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d2966a73d1e95869493cb148af7002bc.pdf",
+   "revision": "ESP-01S data sheet V1.2",
+   "retrieved": "2026-12-24",
+   "sha256": "e749b14f0e78828a5f7fa007b7dc4a90ad56d703148ffed64bd5a8bc67fd77c0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "power supply voltage",
+   "src": "ds",
+   "loc": "p. 2, specification"
+  },
+  "supply_A": {
+   "typ": 0.071,
+   "cond": "continuous transmission: average 71 mA",
+   "src": "ds",
+   "loc": "p. 2, specification"
+  },
+  "supply_min_A": {
+   "typ": 0.02,
+   "cond": "modem sleep: 20 mA",
+   "src": "ds",
+   "loc": "p. 2, specification"
+  },
+  "supply_max_A": {
+   "typ": 0.3,
+   "cond": "continuous transmission: peak 300 mA",
+   "src": "ds",
+   "loc": "p. 2, specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Average and peak of one state, both without the modulation. The ESP-01 is the older version of the same module.",
+   "used": "modem sleep as the low end, average transmission as nominal, the stated peak as the high end."
+  }
+ ]
+}

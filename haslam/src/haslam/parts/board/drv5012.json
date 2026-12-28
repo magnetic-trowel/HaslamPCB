@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV5012",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DRV5012(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv5012.pdf",
+   "revision": "SLVSDD5, August 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "c4b18f5b535897da7473025d5060e1a3ed3c4a8e1411c24d7ceb393b75ce5217"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000153,
+   "max": 0.00037,
+   "cond": "average current, SEL high, 3 V: typ 153 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.6e-06,
+   "max": 3.3e-06,
+   "cond": "average current, SEL low, 3 V: typ 1.6 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0027,
+   "cond": "peak current: max 2.7 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "It samples: at 20 Hz (SEL low) on average 1.6 uA typ, 3.3 uA max, at 2.5 kHz (SEL high) 153 uA typ, 370 uA max, at 3 V; 2 mA typ, 2.7 mA max while a sample is taken.",
+   "used": "the fast rate as nominal, the slow rate as the low end, the peak as the high end."
+  }
+ ]
+}

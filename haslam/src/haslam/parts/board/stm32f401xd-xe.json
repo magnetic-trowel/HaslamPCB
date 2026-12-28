@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F401xD/STM32F401xE",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F401[CRV][DE]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4324a99ddd2f0c92d609433e5455d302.pdf",
+   "revision": "DocID025644 Rev 3",
+   "retrieved": "2026-12-25",
+   "sha256": "7daad2163948dcbed2e6a3b9adced04a029517b6f82fe0084f9062eb1c229ffa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0234,
+   "cond": "Run mode from Flash, ART accelerator on, 84 MHz, VDD = 3.3 V, all peripherals enabled: typ 23.4 mA",
+   "src": "ds",
+   "loc": "p. 67, Table 23"
+  },
+  "supply_min_A": {
+   "typ": 0.0125,
+   "cond": "Run mode from Flash, ART accelerator on, 84 MHz, VDD = 3.3 V, all peripherals disabled: typ 12.5 mA",
+   "src": "ds",
+   "loc": "p. 67, Table 23"
+  },
+  "supply_max_A": {
+   "max": 0.0258,
+   "cond": "Run mode from Flash, ART accelerator on, 84 MHz, VDD = 3.3 V, all peripherals enabled, 85 C: max 25.8 mA",
+   "src": "ds",
+   "loc": "p. 67, Table 23"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature; the analogue part of the running ADC adds 1.6 mA. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ],
+ "notes": [
+  "The internal regulator of the core supply has its capacitor on the VCAP_1 pin."
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ST25DV64KC",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "ST25DV(04|16|64)KC",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f6eb1ac8e81117d086268694c54d4067.pdf?productCode=C3304275",
+   "revision": "DS13519 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "aaa637577efb1a5dd7183d0c36026ddcce0c8d128784368e9b71fd4052863fab"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00022,
+   "max": 0.00024,
+   "cond": "ICC_E2, read, VCC = 3.3 V, 1 MHz: typ 220 uA",
+   "src": "ds",
+   "loc": "p. 143, table 249"
+  },
+  "supply_max_A": {
+   "typ": 0.00051,
+   "max": 0.00055,
+   "cond": "ICC_E2, read, VCC = 5.5 V, 1 MHz: max 550 uA",
+   "src": "ds",
+   "loc": "p. 143, table 249"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Wired interface at 1 MHz and 3.3 V: reading 220 uA typ, 240 uA max, writing 110 uA typ, to the mailbox 280 uA typ, 300 uA max; at 5.5 V reading 510 uA typ, 550 uA max.",
+   "used": "reading at 3.3 V as nominal, reading at 5.5 V as the high end."
+  }
+ ]
+}

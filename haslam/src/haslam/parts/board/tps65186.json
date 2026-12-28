@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65186",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TPS65186(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65186.pdf",
+   "revision": "SLVSB04A, July 2011, revised August 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "ad97de5f2d5e85bcac1e904805fa2a5a1549f7607b6de0b9c18b695b96cad240"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.7,
+   "max": 6,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0055,
+   "cond": "IQ into VIN, switching, no load: typ 5.5 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00013,
+   "cond": "ISTD into VIN, standby mode: typ 130 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The power of the display rails comes from VIN too and is not in these numbers.",
+   "used": "the converter's own current without load"
+  }
+ ]
+}

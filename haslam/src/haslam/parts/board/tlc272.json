@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC272",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TLC272(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc272.pdf",
+   "revision": "SLOS091F, October 1987, revised January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "cc5782fb5929ba95c8e1df90ed60cd5dd9f0741557c4caf60c99aa78271ce151"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 16,
+   "cond": "VDD, C suffix (4 V min for the I suffix)",
+   "src": "ds",
+   "loc": "p. 4, 4.2 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00112,
+   "cond": "IDD of the two amplifiers, VDD = 5 V, VO = VIC = 2.5 V, no load, 25 C: 1.12 mA typ",
+   "src": "ds",
+   "loc": "p. 5, 4.3 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0032,
+   "cond": "IDD of the two amplifiers, same condition: 3.2 mA max",
+   "src": "ds",
+   "loc": "p. 5, 4.3 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VDD = 10 V, 25 C: 1.12 mA typ, 4 mA max (page 6); at 5 V over temperature up to 4.4 mA max at -40 C.",
+   "used": "VDD = 5 V at 25 C."
+  }
+ ]
+}

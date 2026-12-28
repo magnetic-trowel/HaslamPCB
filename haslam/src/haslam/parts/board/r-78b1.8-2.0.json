@@ -1,0 +1,115 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "R-78B1.8-2.0",
+ "manufacturer": "RECOM",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)R-?78B1\\.8(\\.0)?-2\\.0L?(?![A-Z\\d])",
+ "summary": "non-isolated step-down module, 2 A, 32 V input, pins of a 78xx",
+ "family": "RECOM R-78B-2.0",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://recom-power.com/pdf/Innoline/R-78B-2.0.pdf",
+   "revision": "REV.: 5/2021",
+   "retrieved": "2026-12-25",
+   "sha256": "bfa7fa820e598386b09b0d4ca0dab41644abc4e0df0a97846e8198ca6710ec9f"
+  }
+ ],
+ "params": {
+  "vin_min_V": {
+   "min": 4.75,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 32.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vout_V": {
+   "typ": 1.8,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current: max 2000 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_vin_min_pct": {
+   "typ": 91.0,
+   "cond": "full load, lowest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_vin_max_pct": {
+   "typ": 80.0,
+   "cond": "full load, highest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 3300.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "cond": "no load, 24 V input: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 460.0,
+   "cond": "internal operating frequency, 24 V input",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "ambient_max_C": {
+   "max": 70.0,
+   "cond": "operating ambient range from -40 C, without derating",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "case_max_C": {
+   "max": 105.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "ripple_mV": {
+   "typ": 50.0,
+   "cond": "peak to peak, 20 MHz bandwidth, full load",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  }
+ },
+ "package": {
+  "name": "SIP3 11.5x8.5x17.5mm",
+  "body_mm": [
+   11.5,
+   8.5,
+   17.5
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 5, Dimension Drawing"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  }
+ ]
+}

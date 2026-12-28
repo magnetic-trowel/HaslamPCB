@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH330N",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH330N",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2fba92ffa60736be4f64dc1f2948ae8a.pdf?productCode=C108996",
+   "revision": "version 1B",
+   "retrieved": "2026-12-25",
+   "sha256": "dea6c1034e33c64c125bd911bc81a1d203f16138cee65e8754cf1f3c55740f6d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.007,
+   "max": 0.015,
+   "cond": "ICC, operating, VCC = 5 V: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ICC, operating, VCC = 5 V: max 15 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Working from 5 V 7 mA typ, 15 mA max, from 3.3 V 5 mA typ, 12 mA max. Chinese-language sheet.",
+   "used": "working from 5 V."
+  }
+ ]
+}

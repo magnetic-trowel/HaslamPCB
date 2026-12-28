@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC6SLX16",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "X[CA]6SLX16(?!\\d)",
+ "summary": "FPGA, 1.2 V core, 2.5 or 3.3 V auxiliary",
+ "family": "AMD Spartan-6",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a6cb86dacbae4396a0c3a11f3fd0874d.pdf",
+   "revision": "DS162 (v1.1) August 26, 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "58851e71486879b8ff3180bff01674fcb68374ddc8382f75298854d00ce0ee80"
+  },
+  {
+   "id": "ds2",
+   "kind": "other",
+   "url": "https://www.cs.unc.edu/~montek/teaching/Comp541-Fall14/Lab/Nexys3.pdf",
+   "revision": "Revision: April 10, 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "f92773b75f7f01a3ed80aa772eee0ae1e69bb11f51e4a2314611381667a083d9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.2,
+   "max": 1.0,
+   "cond": "core rail of the Digilent Nexys3 (XC6SLX16), typical range printed by the board maker for medium size and speed designs",
+   "src": "ds2",
+   "loc": "p. 8, power supply table",
+   "type": "range over designs"
+  },
+  "supply_vccint_static_A": {
+   "typ": 0.006,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 25 C junction, nominal voltage: typ 6.0 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 4, ICCINTQ, speed grade -2"
+  },
+  "supply_vcco_static_A": {
+   "typ": 0.002,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 25 C junction, nominal voltage: typ 2.0 mA",
+   "src": "ds",
+   "loc": "p. 4, Table 4, ICCOQ, speed grade -2"
+  },
+  "supply_vccaux_static_A": {
+   "typ": 0.003,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 25 C junction, nominal voltage: typ 3.0 mA",
+   "src": "ds",
+   "loc": "p. 4, Table 4, ICCAUXQ, speed grade -2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "used": "The current of the rail that feeds the core alone; auxiliary and I/O rails are not included.",
+   "says": "The range is that of one board (Digilent Nexys3 (XC6SLX16)), not a limit of the part: its maker states that the current depends strongly on the configuration."
+  }
+ ]
+}

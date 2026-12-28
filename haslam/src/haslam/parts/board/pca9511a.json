@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9511A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9511A?(?![0-9])",
+ "summary": "PCA9511A: hot-swappable I2C bus buffer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9511A.pdf",
+   "revision": "Rev. 5.0 - 1 July 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "da0cc772237ad014001e367a25061bf8ead305f8cb7159aa861762789e27cd6c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "supply_A": {
+   "typ": 0.0035,
+   "cond": "ICC, VCC = 5.5 V, VSDAIN = VSCLIN = 0 V",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "ICC, VCC = 5.5 V, VSDAIN = VSCLIN = 0 V",
+   "src": "ds",
+   "loc": "p. 13"
+  }
+ }
+}

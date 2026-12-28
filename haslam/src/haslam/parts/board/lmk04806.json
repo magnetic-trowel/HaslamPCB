@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK04806",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK04806(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk04806.pdf",
+   "revision": "SNAS489K, March 2011, revised December 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "6746c180de60df80e70b17873a2b770e907801eea52bc166f466ae62b44f25f3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.505,
+   "cond": "ICC_CLKS, all clocks enabled: typ 505 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.59,
+   "cond": "ICC_CLKS, all clocks enabled: max 590 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, all clocks enabled into LVDS loads: 505 mA typ, 590 mA max; the sheet has a table to compute other settings.",
+   "used": "all clocks enabled."
+  }
+ ]
+}

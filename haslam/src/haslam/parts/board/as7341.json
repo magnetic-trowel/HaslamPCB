@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS7341",
+ "manufacturer": "ams",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AS7341",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/0/8/e/2/3/AS7341_DS000504_3-00.pdf",
+   "revision": "DS000504, v3-00, 2020-Jun-25",
+   "retrieved": "2026-12-25",
+   "sha256": "009dda25dce213f8582de2bb1677b1a31f5f52d76d1fa0062bf825da6078ecbc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00021,
+   "max": 0.0003,
+   "cond": "IDD, active mode: typ 210 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3.5e-05,
+   "max": 6e-05,
+   "cond": "IDD, idle mode: typ 35 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "IDD, active mode: max 300 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 210 uA typ, 300 uA max, idle between measurements 35 uA typ, 60 uA max, asleep 0.7 uA, at 1.8 V. The current of an LED at pin LDR is not in it.",
+   "used": "measuring as nominal and maximum, idle as the low end."
+  }
+ ]
+}

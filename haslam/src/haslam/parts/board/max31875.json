@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX31875",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MAX31875(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e27d66d328607c6a45abc2d054129f3a.pdf?productCode=C3663366",
+   "revision": "Rev 8, 5/21",
+   "retrieved": "2026-12-25",
+   "sha256": "2e5743028c51da98926c18742a0c36a283b5a01f915c3828f9a6db553e7514e8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 9.8e-06,
+   "max": 2.4e-05,
+   "cond": "average supply current, 4 conversions/s, 10 bit: typ 9.8 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.1e-06,
+   "cond": "average supply current, 0.25 conversions/s, 10 bit: typ 1.1 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00015,
+   "cond": "active temperature conversions: max 150 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Averages with the bus idle: 1.1 uA at one conversion every 4 s, 9.8 uA typ, 24 uA max at 4 a second; while converting 80 uA typ, 150 uA max; standby 0.5 uA. Bus traffic is not printed.",
+   "used": "4 conversions a second as nominal, the maximum while converting as the high end, one conversion every 4 s as the low end."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLK110",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TLK110(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlk110.pdf",
+   "revision": "SLLS901D",
+   "retrieved": "2026-12-25",
+   "sha256": "be1691e49f3353b7f92c5346f2e368acc26147f27770e7df1de4f071eabe8b88"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0833,
+   "cond": "computed: single supply, PHY and centre tap 275 mW / 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 1, features",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0833,
+   "cond": "computed: single supply, PHY and centre tap 275 mW / 3.3 V, typical, the busiest state",
+   "src": "ds",
+   "loc": "p. 1, features",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints power, typical, in 100BASE-TX from a single 3.3 V supply: 275 mW with the current into the centre taps of the transformer, below 205 mW for the chip alone. No maximum and no busier state is printed.",
+   "used": "chip and transformer from a single 3.3 V supply, as nominal and high end."
+  }
+ ]
+}

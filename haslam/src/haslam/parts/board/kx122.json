@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KX122",
+ "manufacturer": "Kionix",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "KX122(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/368707c729d922790f266d11a309310f.pdf?productCode=C672272",
+   "revision": "Rev. 6.0, 15-Jan-2018",
+   "retrieved": "2026-12-25",
+   "sha256": "667354435f7464cdeba71be19259c507e33422e0d35ae7fc7250eda104c40fa5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000145,
+   "cond": "current consumption, high resolution mode: typ 145 uA",
+   "src": "ds",
+   "loc": "p. 7, table 2, electrical specifications"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "current consumption, low power mode: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 7, table 2, electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.000145,
+   "cond": "current consumption, high resolution mode, the busiest state: typ 145 uA",
+   "src": "ds",
+   "loc": "p. 7, table 2, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High resolution 145 uA, low power 10 uA (it follows the output rate, 1.8 uA at 0.8 Hz to 43 uA at 200 Hz, 145 uA from 400 Hz); standby 0.9 uA; typical values, no maximum is printed.",
+   "used": "high resolution as nominal and maximum (no state is printed above it), low power as the low end."
+  }
+ ]
+}

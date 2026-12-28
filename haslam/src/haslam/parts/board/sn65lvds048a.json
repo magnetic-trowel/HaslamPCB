@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS048A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDS048A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds048a.pdf",
+   "revision": "SLLS451B, September 2000, revised September 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "7708d93a62e389236f66cf4c2e94e3212deeafb05f224ef84268d1f53a0edd91"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "max": 0.015,
+   "cond": "ICC, receivers enabled, inputs open: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ICC, receivers enabled, inputs open: max 15 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Static supply current of the four receivers with open inputs 8 mA typ, 15 mA max, disabled 0.6 mA typ; switching adds to it.",
+   "used": "the enabled receivers."
+  }
+ ]
+}

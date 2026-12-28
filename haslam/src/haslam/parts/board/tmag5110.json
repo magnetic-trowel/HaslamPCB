@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMAG5110",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMAG511[01x](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmag5110.pdf",
+   "revision": "SBAS933D, December 2020, revised June 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "fd95df6bfa23aa7afb7befe0e500a8cd07db08acf55fbe09833af24a2e7ccc67"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "ICC, versions xx2: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.006,
+   "max": 0.0085,
+   "cond": "ICC, versions xx4: typ 6 mA, max 8.5 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "6 mA typ for all versions, 8 mA max for xx2, 8.5 mA for xx4.",
+   "used": "the xx2 version as nominal, the maximum of xx4 as the high end."
+  }
+ ]
+}

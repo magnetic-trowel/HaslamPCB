@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS1813",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS1813(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4a52013968a1f257a5f7a2c9796a063.pdf?productCode=C2066946",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "b781e46612995de85d405a07719b39de84d3fd4f27c9f54a60c906189643e5d7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 3e-05,
+   "max": 4e-05,
+   "cond": "ICC, operating current, VCC < 5.5 V: typ 30 uA",
+   "src": "ds",
+   "loc": "p. 4, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "ICC, operating current, VCC < 5.5 V: max 40 uA",
+   "src": "ds",
+   "loc": "p. 4, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "30 uA typ, 40 uA max below 5.5 V.",
+   "used": "that current."
+  }
+ ]
+}

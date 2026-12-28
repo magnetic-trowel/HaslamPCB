@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC18F2xK22/PIC18F4xK22",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC18L?F[24][3-6]K22",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dfd685c6270946ced74a25050fe3f9ca.pdf",
+   "revision": "DS40001412G",
+   "retrieved": "2026-12-25",
+   "sha256": "dbf68925f53cc096b66f008b9c428b25c02a653f0c71469c3c5935a108a0ede5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0075,
+   "cond": "running from the external clock, 64 MHz, VDD = 3.0 V: typ 7.5 mA",
+   "src": "ds",
+   "loc": "p. 424, section 27.4, D081"
+  },
+  "supply_min_A": {
+   "typ": 0.0025,
+   "cond": "idle mode from the internal oscillator, 64 MHz, VDD = 3.0 V: typ 2.5 mA",
+   "src": "ds",
+   "loc": "p. 423, section 27.3, D068"
+  },
+  "supply_max_A": {
+   "max": 0.0115,
+   "cond": "running from the external clock, 64 MHz, VDD = 5.0 V, up to 125 C: max 11.5 mA",
+   "src": "ds",
+   "loc": "p. 424, section 27.4, D082"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The enabled peripherals add their own currents, listed in the table of the power-down currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle mode as the low end, running at 64 MHz and 3 V as the nominal value, the maximum at 5 V as the high end."
+  }
+ ]
+}

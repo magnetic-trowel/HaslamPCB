@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP2558FD",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "MCP255[78]FD(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1629071e67024481b9675a8a4777a139.pdf?productCode=C124015",
+   "revision": "DS20005533A",
+   "retrieved": "2026-12-25",
+   "sha256": "cf1d404e4b3aaf8ab2c4b467d8677e7fb4788d614ac55e038c3ede17ccb8951f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.055,
+   "max": 0.07,
+   "cond": "IDD dominant, VTXD = 0 V, RL = 60 ohm: typ 55 mA",
+   "src": "ds",
+   "loc": "p. 11, table 2-1"
+  },
+  "supply_min_A": {
+   "typ": 0.0025,
+   "max": 0.005,
+   "cond": "IDD recessive, VTXD = VDD: typ 2.5 mA",
+   "src": "ds",
+   "loc": "p. 11, table 2-1"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "IDD dominant, VTXD = 0 V, RL = 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 11, table 2-1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By the bus state: recessive 2.5 mA, dominant 55 mA typ, 70 mA max, silent 1 mA; with a shorted bus up to 140 mA. The current of the VIO pin, 0.4 mA at most, is not in it.",
+   "used": "dominant into 60 ohm as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

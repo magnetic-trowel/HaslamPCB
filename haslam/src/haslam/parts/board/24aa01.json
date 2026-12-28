@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24AA01",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24AA01(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7773512ddb904a308923362da8d9c307.pdf?productCode=C148037",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "f7e8afb5d3ef6e745366a1d2278f5970303a930cf7aadeb33f3bf4e41c0dc4fa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "ICC read: typ 0.05 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC write, 5.5 V, 400 kHz: max 3 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 5.5 V and 400 kHz: reading 0.05 mA typ, 1 mA max, writing 0.1 mA typ, 3 mA max.",
+   "used": "reading as nominal, the write maximum as the high end."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATSAME70/ATSAMS70",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(AT)?SAM[ES]70",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ae8bad555c24b2ade4f4f9b466599a10.pdf",
+   "revision": "DS60001527G",
+   "retrieved": "2026-12-25",
+   "sha256": "94ed9d6997caca1c58e17243c693bb278a0aea03eaa025d74b6bbbc057d2783c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.09,
+   "cond": "active, CoreMark from Flash with the cache on, core at 300 MHz and bus at 150 MHz, 3.3 V with the internal regulator, total current AMP2: typ 90 mA",
+   "src": "ds",
+   "loc": "p. 1835, Table 58-17"
+  },
+  "supply_min_A": {
+   "typ": 0.01,
+   "cond": "active, CoreMark from Flash with the cache on, 24 MHz, 3.3 V with the internal regulator, total current AMP2: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 1835, Table 58-17"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, with the peripheral clocks off: no maximum is recorded, and each running peripheral adds to them (their table gives uA/MHz). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "CoreMark from Flash at the highest clock as the nominal value; a 24 MHz clock as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "The core supply is made by an on-chip regulator (VDDOUT to VDDCORE)."
+ ]
+}

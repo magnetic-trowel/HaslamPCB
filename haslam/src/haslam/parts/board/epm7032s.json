@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EPM7032S",
+ "manufacturer": "Altera (Intel)",
+ "class": "ic",
+ "status": "board record",
+ "match": "EPM7032S",
+ "summary": "CPLD, 32 macrocells, 5 V",
+ "family": "Altera MAX 7000S",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://mil.ufl.edu/4712/docs/m7000.pdf",
+   "revision": "June 2003, ver. 6.6",
+   "retrieved": "2026-12-25",
+   "sha256": "ddd80975fce54760754906411cd8c08772277366f1438d3ef55a388f0a7db4a8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.0128,
+   "max": 0.05782,
+   "cond": "supply current by the formula of the sheet and its typical constants, no output load. Low end: all macrocells at low power, no clock. High end: all at full power and in use, the fastest clock, the toggle share that the sheet calls typical (12.5 %); min = 0.40 x 32; max = 0.93 x 32 + 0.040 x 32 x 175.4 x 0.125: min 12.8 mA, max 57.82 mA",
+   "src": "ds",
+   "loc": "p. 2, 53, 54, Tables 2 and 39",
+   "type": "range over designs",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The current depends on how many macrocells the design keeps in the fast Turbo mode, how many it uses, and its clock; the sheet gives a formula and no table.",
+   "used": "The two ends of the formula."
+  }
+ ]
+}

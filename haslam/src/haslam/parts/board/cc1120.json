@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1120",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC112[05X](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc1120.pdf",
+   "revision": "SWRS112H, June 2011, revised July 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "ce08aa4a3ba28ce23098ef7dcd1dc2574e44b8818504f233f5c18d600eb03a4f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.022,
+   "cond": "RX peak current, high-performance mode: typ 22 mA",
+   "src": "ds",
+   "loc": "p. 8, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.0013,
+   "cond": "IDLE mode: typ 1.3 mA",
+   "src": "ds",
+   "loc": "p. 8, current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.054,
+   "cond": "TX current at +15 dBm, 169 MHz: typ 54 mA",
+   "src": "ds",
+   "loc": "p. 8, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 22 mA (high performance); sending at +15 dBm 54 mA in the 169 MHz band and 50 mA in the 434 MHz band, 45 mA at +14 dBm in the 868 to 920 MHz bands; idle 1.3 mA; typical values only.",
+   "used": "receiving as nominal, idle as the low end, sending at +15 dBm in the 169 MHz band as the high end."
+  }
+ ]
+}

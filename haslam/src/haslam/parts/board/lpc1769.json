@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC1769",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC1769",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/LPC1769_68_67_66_65_64_63.pdf",
+   "revision": "Rev. 9.10 — 8 September 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "dc8a0fffe9859bd5a4af4a2dd865bb11bc594a932f06722fba5baf579f16e54f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.067,
+   "cond": "active mode, while(1) from Flash, 120 MHz, PLL on, all peripherals disabled: typ 67 mA",
+   "src": "ds",
+   "loc": "p. 47, Table 8, IDD(REG)(3V3)"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "cond": "sleep mode, 12 MHz: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 47, Table 8, IDD(REG)(3V3)"
+  },
+  "supply_V": {
+   "min": 2.4,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD(REG)(3V3) regulator supply voltage: min 2.4 V, typ 3.3 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 47, Table 8"
+  },
+  "rise_time_ns": {
+   "min": 3.0,
+   "max": 5.0,
+   "cond": "output rise time: min 3.0 ns, max 5.0 ns",
+   "src": "ds",
+   "loc": "p. 57, I/O pins, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, of a while(1) loop with the peripheral clocks off: enabled peripherals and real code add to them. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the highest clock as the nominal value, sleep mode as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "The current of the regulator pins VDD(REG)(3V3), which feed the core through the on-chip regulator; the pins VDD(3V3) supply the I/O rail and are not included."
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMP384",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMP384(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/656b285b1c5f7194f413f15949c97c75.pdf?productCode=C5577555",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "b117ed4c92c595d5ffc221d1673e8af01d73d71cb4e7af05f7c67bfef8dc9479"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0007,
+   "max": 0.0008,
+   "cond": "Ipeak, during pressure measurement: typ 700 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "max": 0.0004,
+   "cond": "IDDT, temperature measurement: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0008,
+   "cond": "Ipeak, during pressure measurement: max 800 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "While measuring pressure 700 uA typ, 800 uA max, temperature 300 uA typ, 400 uA max; 3.4 uA on average at one measurement per second; sleep 2 uA.",
+   "used": "measuring pressure as nominal and maximum, measuring temperature as the low end."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP23009",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "MCP23[0S]09(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/07e3f34b630a29982c8142f2dea08409.pdf?productCode=C219143",
+   "revision": "DS20002121C",
+   "retrieved": "2026-12-25",
+   "sha256": "70744ea2313e65a619795012c22037769c47ea21526fdb3f174de857cbd8baba"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.001,
+   "cond": "IDD, SCL/SCK = 1 MHz: max 1 mA",
+   "src": "ds",
+   "loc": "p. 30, DC characteristics, D004"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: 1 mA with the bus clocked at 1 MHz, 1 uA standing by to 85 C, 6 uA to 125 C. The current the port pins sink does not come from the supply of the chip.",
+   "used": "the 1 MHz maximum."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32U385xE/xG",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32U385",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a926e4e86f516f0529a0320a03253e25.pdf",
+   "revision": "DS14830 - Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "690e60f971e7c854890a607bdd1364e8bd984c2814003e38a508822fda47a8be"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00485,
+   "cond": "Run mode from Flash, CoreMark, instruction cache on, LDO regulator, range 1, 96 MHz external clock, all peripherals disabled: typ 4.85 mA",
+   "src": "ds",
+   "loc": "p. 97, Table 31"
+  },
+  "supply_min_A": {
+   "typ": 0.0015,
+   "cond": "Sleep mode, Flash off, LDO regulator, range 1, 96 MHz, all peripherals disabled: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 101, Table 38"
+  },
+  "supply_max_A": {
+   "max": 0.011,
+   "cond": "Run mode from Flash, CoreMark, instruction cache on, LDO regulator, range 1, 96 MHz external clock, all peripherals disabled, 85 C: max 11 mA",
+   "src": "ds",
+   "loc": "p. 97, Table 31"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The sheet is an early edition (Rev 2); later ones may print other values. With the on-chip SMPS regulator (order codes with Q) the typical value at VDD = 3.0 V is 1.85 mA. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ]
+}

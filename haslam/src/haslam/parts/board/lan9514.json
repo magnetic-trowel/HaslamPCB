@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LAN9514",
+ "manufacturer": "Microchip (SMSC)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "LAN951[34](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/723615aa27dc1fb2e754554bfc7eded2.pdf?productCode=C625111",
+   "revision": "DS00002306A",
+   "retrieved": "2026-12-25",
+   "sha256": "0cba1bc6249079d920750d8072e01f67996a67ec8cdaf605db975b9790ee341f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.33,
+   "cond": "computed: chip 288 mA + transformer 42 mA, 100BASE-TX full duplex, USB high speed, typical",
+   "src": "ds",
+   "loc": "p. 40, table 4-4 and note",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.284,
+   "cond": "computed: chip 180 mA + transformer 104 mA, 10BASE-T full duplex, USB full speed, typical",
+   "src": "ds",
+   "loc": "p. 40, table 4-4 and note",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.347,
+   "cond": "computed: chip 243 mA + transformer 104 mA, 10BASE-T full duplex, USB high speed, typical",
+   "src": "ds",
+   "loc": "p. 40, table 4-4 and note",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "3.3 V supply with full traffic on the Ethernet port and all USB ports, typical: chip 288 mA at 100BASE-TX, 243 mA at 10BASE-T, 180 mA at 10BASE-T with full-speed USB; the transformer takes 42 mA at 100BASE-TX and 104 mA at 10BASE-T more from the same rail. Suspended 4.2 to 74 mA.",
+   "used": "chip and transformer: 100BASE-TX with high-speed USB as nominal, 10BASE-T with high-speed USB as the high end, with full-speed USB as the low end."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65DSI84",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65DSI84(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65dsi84.pdf",
+   "revision": "SLLSEC2H, September 2012, revised October 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "705105754a11ee308a67e1831dab22f4a1e986d550a5202bb53812f20e510b06"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.106,
+   "cond": "ICC, device active current: typ 106 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.15,
+   "cond": "ICC, device active current: max 150 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Active 106 mA typ, 150 mA max; with all lanes in the ultra-low-power state 7.7 mA.",
+   "used": "active."
+  }
+ ]
+}

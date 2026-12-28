@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TAC5112",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)TAC5112",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tac5112.pdf",
+   "revision": "SLASF24A, December 2023, revised January 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "54b43ca9dea36e363f05c2992992dde6099fa4c5ef59266f032b4fceee4f0eab"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "AVDD, 3.3 V operation",
+   "src": "ds",
+   "loc": "p. 7, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.01524,
+   "cond": "computed: AVDD 15.2 mA + IOVDD 0.04 mA: DAC to headphone, two channels, 48 kHz, PLL off",
+   "src": "ds",
+   "loc": "p. 15, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0279,
+   "cond": "computed: AVDD 27.6 mA + IOVDD 0.3 mA: two ADC and two headphone DAC channels, 48 kHz, microphone bias and PLL on (typical, the busiest state printed)",
+   "src": "ds",
+   "loc": "p. 15, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "ADC only, two channels, 48 kHz: 5.7 + 0.3 mA. No maximum is printed; the power into the headphones is not in these numbers.",
+   "used": "playback as nominal, record and playback as the high end"
+  }
+ ]
+}

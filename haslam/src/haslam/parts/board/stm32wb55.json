@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32WB55xx",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "status": "board record",
+ "match": "STM32WB55[CRV]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/de82d9166270ba0668287f3afd7596db.pdf",
+   "revision": "DS11929 Rev 11",
+   "retrieved": "2026-12-25",
+   "sha256": "7eddf71700b00f75ce670de9066a718e5d9f72e5c81bc85c041c9de9f34e5cb5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00815,
+   "cond": "Run mode of the CPU1 from Flash, ART on, range 1, SMPS bypassed, 64 MHz, all peripherals disabled: typ 8.15 mA",
+   "src": "ds",
+   "loc": "p. 100, Table 37"
+  },
+  "supply_min_A": {
+   "typ": 0.00265,
+   "cond": "Sleep mode, Flash on, range 1, SMPS bypassed, 64 MHz, all peripherals disabled: typ 2.65 mA",
+   "src": "ds",
+   "loc": "p. 104, Table 41"
+  },
+  "supply_max_A": {
+   "typ": 0.02085,
+   "cond": "computed, the sum of radio transmitting at its maximum power, SMPS bypassed: typ 12.7 mA + Run mode of the CPU1 from Flash, ART on, range 1, SMPS bypassed, 64 MHz: typ 8.15 mA",
+   "src": "ds",
+   "loc": "p. 93, radio power consumption, VDD = 3.3 V; p. 100, Table 37",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 1.71,
+   "max": 3.6,
+   "cond": "VDD operating voltage: min 1.71 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 87, general operating conditions"
+  },
+  "clock_max_kHz": {
+   "max": 64000.0,
+   "cond": "core and bus clock fHCLK: max 64 MHz",
+   "src": "ds",
+   "loc": "p. 87, general operating conditions"
+  },
+  "rise_time_ns": {
+   "max": 3.3,
+   "cond": "output rise and fall time, fastest speed setting (11), 30 pF, VDD 2.7 to 3.6 V: max 3.3 ns",
+   "src": "ds",
+   "loc": "p. 137, I/O AC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The on-chip SMPS lowers the current: 5.00 mA typical in run mode at 64 MHz and 7.8 mA transmitting at the maximum power (VFBSMPS = 1.7 V). The table of the radio currents says that they include the radio subsystem and its digital processing; it does not say that the application processor runs, so its current is added. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "SMPS bypassed: sleep mode as the low end, run mode as the nominal value, the transmitter and the run mode together as the high end."
+  }
+ ],
+ "notes": [
+  "An on-chip switching regulator (SMPS) with an external inductor on VLXSMPS can feed VFBSMPS."
+ ]
+}

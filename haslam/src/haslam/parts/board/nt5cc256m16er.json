@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NT5CC256M16ER",
+ "manufacturer": "Nanya",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "NT5C[BC]256M16E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6d9bfe1a93a46ecc3cfa569146c997f7.pdf?productCode=C2841153",
+   "revision": "Version 1.5",
+   "retrieved": "2026-12-25",
+   "sha256": "e9ce03cdca74eb1b1e44dd03122fadda5d97159696970f189007e1e6a3958b89"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.14,
+   "cond": "IDD4W write burst, x16, 2133 grade: max 140 mA",
+   "src": "ds",
+   "loc": "p. 123, IDD specifications"
+  },
+  "supply_max_A": {
+   "max": 0.165,
+   "cond": "IDD7 all banks interleaved read, x16, 2133 grade: max 165 mA",
+   "src": "ds",
+   "loc": "p. 123, IDD specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. x16, DDR3(L)-2133: write burst 140 mA, read burst 130 mA, all banks interleaved 165 mA, one bank activate-read 47 mA, idle 25 mA, refresh burst 156 mA.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

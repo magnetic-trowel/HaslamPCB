@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD11",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN[67]5HVD1[012](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd11.pdf",
+   "revision": "SLLS505P, February 2002, revised February 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "89e1879336986accf649e99ec4db64687a2e83e4cfe56adc00c2003289637980"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "ICC, driver enabled, no load, VCC = 3.3 V: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics: driver"
+  },
+  "supply_max_A": {
+   "typ": 0.0368,
+   "cond": "computed: 9 mA typ plus the bus current of the driver, VOD at least 1.5 V into 54 ohm = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics: driver",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the current without a bus load; the current of a driver on a line terminated at both ends (54 ohm) comes on top while it sends. SN65HVD10, 11 and 12 differ in speed and share the table. The loaded output voltage is printed as a minimum of 1.5 V only, so the high end is a lower bound.",
+   "used": "driver and receiver enabled without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

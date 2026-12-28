@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VEML6040",
+ "manufacturer": "Vishay",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VEML6040(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/49e9dd376e37e4709adbaf477ea761f1.pdf?productCode=C78465",
+   "revision": "Rev. 1.6",
+   "retrieved": "2026-12-24",
+   "sha256": "df643d353a42f779c1c1397fb76e937ab910be983d6d24b47c9ffd26bee2406f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0002,
+   "cond": "IDD supply operation current: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0002,
+   "cond": "IDD supply operation current, the only operating state printed: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics"
+  },
+  "supply_V": {
+   "min": 2.5,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only a typical value is printed.",
+   "used": "the operating current, the busiest state."
+  }
+ ]
+}

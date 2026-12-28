@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC7760IPWPR, DAC8760IPWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC[78]760(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac7760.pdf",
+   "revision": "SBAS528D, June 2013, revised December 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "8118e387cabe18653c2d20eb5c7929ee86562a0bfba7f22414ed280163849fb2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 10,
+   "max": 36,
+   "cond": "AVDD; with AVSS at most 36 V across both",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_A": {
+   "max": 0.004,
+   "cond": "single supply, AVSS at ground: AIDD 3 mA with the current output on + DIDD 1 mA: max; the output current is not in it",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0082,
+   "cond": "both supplies, both outputs on, voltage output unloaded: AIDD 4.6 mA + AISS 2.6 mA + DIDD 1 mA: max",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ }
+}

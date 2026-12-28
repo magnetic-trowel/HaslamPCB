@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IIS2MDC",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "IIS2MDC",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/164ae2d6318cb4c81180db30d62f138b.pdf?productCode=C2655002",
+   "revision": "DocID030986 Rev 1",
+   "retrieved": "2026-12-25",
+   "sha256": "0e09a086ae01b5b069c99a77326952c8b1f0c6b97fd476fef3cbc37ceba09c4f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00113,
+   "cond": "Idd_HR, high-resolution mode, 100 Hz: typ 1130 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.5e-05,
+   "cond": "Idd_LP, low-power mode, 10 Hz: typ 25 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00113,
+   "cond": "Idd_HR, high-resolution mode, 100 Hz: typ 1130 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High resolution at 100 Hz 1130 uA, low-power mode at 10 Hz 25 uA; power-down 1.5 uA; all typical.",
+   "used": "high resolution at 100 Hz as nominal and maximum, low-power mode at 10 Hz as the low end."
+  }
+ ]
+}

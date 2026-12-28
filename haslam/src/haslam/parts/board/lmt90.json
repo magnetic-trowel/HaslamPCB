@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMT90",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LMT90(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmt90.pdf",
+   "revision": "SNIS177C, March 2013, revised May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "e03ef4e6923225f6634a226d3ba8ee9ca9b523a5d51d9748c05ef2974b260968"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5.2e-05,
+   "max": 9e-05,
+   "cond": "IDD, new chip: typ 52 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 9.5e-05,
+   "max": 0.00018,
+   "cond": "IDD, legacy chip: typ 95 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet covers an older and a newer chip: 95 uA typ, 180 uA max and 52 uA typ, 90 uA max over temperature. The output load comes on top.",
+   "used": "the newer chip as nominal, the older one as the high end."
+  }
+ ]
+}

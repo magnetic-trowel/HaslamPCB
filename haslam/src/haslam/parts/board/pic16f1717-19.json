@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC16F1717/1718/1719",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC16L?F171[789]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c5bcf1d381e16fe420ae7b73d3925e22.pdf",
+   "revision": "DS40001740B",
+   "retrieved": "2026-12-25",
+   "sha256": "0c4ffc5e209f4b5ad62fa4e4e0122a3061df4918b746111008e81bebe00eae58"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0022,
+   "cond": "32 MHz from the internal oscillator, VDD = 5.0 V: typ 2.2 mA",
+   "src": "ds",
+   "loc": "p. 403, supply current table, D020"
+  },
+  "supply_min_A": {
+   "typ": 0.0014,
+   "cond": "16 MHz from the internal oscillator, VDD = 5.0 V: typ 1.4 mA",
+   "src": "ds",
+   "loc": "p. 403, supply current table, D019"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only. The enabled peripherals add their own currents, listed in the table of the power-down currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "32 MHz as the nominal value, 16 MHz as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

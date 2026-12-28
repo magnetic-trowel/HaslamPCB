@@ -1,0 +1,121 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TBA 1-0511",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TBA.?1-0511(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated unregulated DC-DC module, 1 W, SIP4",
+ "family": "Traco TBA 1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tracopower.com/tba1-datasheet",
+   "revision": "October 8, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "b30bb2b96f25c875625bc22a1db40d6e7be725caa9486398ffd71333d7aab442"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "rated output current: max 200 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 77.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "ripple_mV": {
+   "typ": 65.0,
+   "max": 200.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "clock_kHz": {
+   "min": 50.0,
+   "max": 200.0,
+   "cond": "pulse width modulation",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "DC, input to output, tested 60 s: min 1500 V",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 30.0,
+   "cond": "input to output, 100 kHz",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 95.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "case_max_C": {
+   "max": 105.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "vin_min_V": {
+   "min": 4.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "cout_max_uF": {
+   "max": 2200.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  }
+ },
+ "package": {
+  "name": "SIP4 11.68x6x9.65mm",
+  "body_mm": [
+   11.68,
+   6.0,
+   9.65
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "VOUT-",
+   "4": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 4, Outline Dimensions"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states no input current without load."
+  }
+ ],
+ "notes": [
+  "The output is not regulated: it follows the input voltage and falls with the load."
+ ]
+}
