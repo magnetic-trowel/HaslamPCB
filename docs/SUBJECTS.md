@@ -597,6 +597,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Bob Smith: [rules/interfaces/ethernet#ethernet-rules-table](topics/rules/interfaces/ethernet.md#ethernet-rules-table)
 - Bode-Fano: [physics/foundations-derivations](topics/physics/foundations-derivations.md)
 - body: [physics/physics-ir#entity-schema](topics/physics/physics-ir.md#entity-schema); [physics/vocabulary#atoms](topics/physics/vocabulary.md#atoms)
+- body size as value: [research/physics/component-priors](research/physics/component-priors.md) (undecided, 2026-11)
 - body_overlap: [architecture/hazards#which-report-emits-what](topics/architecture/hazards.md#which-report-emits-what)
 - body_relaxed: [architecture/hazards#which-report-emits-what](topics/architecture/hazards.md#which-report-emits-what)
 - Bogatin 20 rules: [workflow/what-good-looks-like](topics/workflow/what-good-looks-like.md)
@@ -953,6 +954,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - class width: [research/routing/power-net-track-width#w2-router-mechanism-measured-per-restart-stage-frictionmd-59-60](research/routing/power-net-track-width.md#w2-router-mechanism-measured-per-restart-stage-frictionmd-59-60); [research/physics-coverage-2612#routing-default-path-routebridgepy](research/physics-coverage-2612.md#routing-default-path-routebridgepy) (2026-12)
 - class-D: [rules/power/class-d-audio#class-d-checks-to-emit](topics/rules/power/class-d-audio.md#class-d-checks-to-emit); [ideas/inventory-rules-power#circuit-classes](ideas/inventory-rules-power.md#circuit-classes)
 - class_class matrix: [routing/freerouting-constraint-bridge](topics/routing/freerouting-constraint-bridge.md)
+- CLASS_VALUES: [research/physics/component-priors#part-numbers-in-value-fields](research/physics/component-priors.md#part-numbers-in-value-fields) (undecided, 2026-11)
 - claude-eda: [verification/critic-stack#scoring-and-thresholds](topics/verification/critic-stack.md#scoring-and-thresholds); [verification/checklist-sources#source-checklists-and-keys](topics/verification/checklist-sources.md#source-checklists-and-keys)
 - clean: [verification/harness#pipeline-stages](topics/verification/harness.md#pipeline-stages)
 - clean and beautiful: [physics/design-reasoning-architecture#clean-and-beautiful-as-physical-coherence](topics/physics/design-reasoning-architecture.md#clean-and-beautiful-as-physical-coherence)
@@ -4421,6 +4423,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - order: [placement/llm-relations-input#r4-compiler-relation--placer-hook](topics/placement/llm-relations-input.md#r4-compiler-relation--placer-hook); [placement/analog-constraint-placement#methods-and-results](topics/placement/analog-constraint-placement.md#methods-and-results); [routing/llm-routing-evidence#three-layer-architecture-and-relation-vocabulary](topics/routing/llm-routing-evidence.md#three-layer-architecture-and-relation-vocabulary)
 - order of operations: [rules/placement-methodology#order-of-operations](topics/rules/placement-methodology.md#order-of-operations)
 - order(tiers): [routing/net-ordering#ordering-in-haslam](topics/routing/net-ordering.md#ordering-in-haslam)
+- order_number: [research/physics/component-priors#part-numbers-in-value-fields](research/physics/component-priors.md#part-numbers-in-value-fields) (undecided, 2026-11)
 - ordered escape: [routing/escape-routing#exact-models](topics/routing/escape-routing.md#exact-models)
 - OrderGuard: [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10)
 - ordering: [research/physics/cell-window-memory#6-where-the-memory-went-and-the-lean-preconditioner-2026-12](research/physics/cell-window-memory.md#6-where-the-memory-went-and-the-lean-preconditioner-2026-12); [code em/ordering.py](../haslam/src/haslam/em/ordering.py) A fill-reducing ordering of a sparse system on the raster from its cells' positions, and an LU factor in it. ...
@@ -4585,6 +4588,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - part library: [data/parts-library](topics/data/parts-library.md)
 - part list: [research/physics/converter-parts-index](research/physics/converter-parts-index.md); [data/parts-index](topics/data/parts-index.md)
 - part lookup: [data/parts-library#part-lookup](topics/data/parts-library.md#part-lookup)
+- part number in a value field: [research/physics/component-priors](research/physics/component-priors.md) (undecided, 2026-11)
 - part rating: [research/routing/power-net-track-width](research/routing/power-net-track-width.md)
 - part record: [research/physics/converter-parts-library](research/physics/converter-parts-library.md); [data/parts-library](topics/data/parts-library.md)
 - part selection: [synthesis/part-selection-and-verification](topics/synthesis/part-selection-and-verification.md)
@@ -7141,7 +7145,8 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - value grammar: [physics/physics-ir#value-grammar-extends-i2](topics/physics/physics-ir.md#value-grammar-extends-i2)
 - value of information: [physics/solver-ladder](topics/physics/solver-ladder.md); [physics/validation-program](topics/physics/validation-program.md); [ideas/physics-first/simulation](ideas/physics-first/simulation.md)
 - value ordering: [research/placement/passive-priors-2611#method](research/placement/passive-priors-2611.md#method) (2026-11)
-- values: [research/math-audit-2612#confirmed-bugs-in-code](research/math-audit-2612.md#confirmed-bugs-in-code) (2026-12); [research/physics/pdn-screener#human-boards-sprint-quality-suite-80-boards](research/physics/pdn-screener.md#human-boards-sprint-quality-suite-80-boards) (2026-11); [code circuit/values.py](../haslam/src/haslam/circuit/values.py) Parse the free-text facts a board file carries: component values, packages, net names
+- value_unstated: [research/physics/component-priors#part-numbers-in-value-fields](research/physics/component-priors.md#part-numbers-in-value-fields) (undecided, 2026-11)
+- values: [research/math-audit-2612#confirmed-bugs-in-code](research/math-audit-2612.md#confirmed-bugs-in-code) (2026-12); [research/physics/component-priors#part-numbers-in-value-fields](research/physics/component-priors.md#part-numbers-in-value-fields) (undecided, 2026-11); [research/physics/pdn-screener#human-boards-sprint-quality-suite-80-boards](research/physics/pdn-screener.md#human-boards-sprint-quality-suite-80-boards) (2026-11); [code circuit/values.py](../haslam/src/haslam/circuit/values.py) Parse the free-text facts a board file carries: component values, packages, net names
 - var encoding: [solvers/benchmarks](topics/solvers/benchmarks.md)
 - variants: [kicad/built-in-automation-features#variants-100](topics/kicad/built-in-automation-features.md#variants-100)
 - Vasconcelos N = 731: [ux/explanations-and-alternatives](topics/ux/explanations-and-alternatives.md)
@@ -7411,6 +7416,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Wrong until Proven Right: [workflow/layout-reuse#expert-practice](topics/workflow/layout-reuse.md#expert-practice)
 - Wu TCAD'15: [data/layout-retrieval-and-reuse](topics/data/layout-retrieval-and-reuse.md)
 - Wulff shape: [research/joint/pour-models#minimal-partition-and-wulff-pours](research/joint/pour-models.md#minimal-partition-and-wulff-pours) (did not work, 2026-10); [ideas/original/layer-collapse#analogous-problems-original-hypotheses-see-the-corrections-above](ideas/original/layer-collapse.md#analogous-problems-original-hypotheses-see-the-corrections-above)
+- Würth order number: [research/physics/component-priors](research/physics/component-priors.md) (undecided, 2026-11)
 
 ## X
 

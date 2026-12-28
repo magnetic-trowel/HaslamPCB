@@ -5,8 +5,8 @@
 **Status:** decided in the 2026-11 audit; A/Bs of both method switches run 2026-11-22: `HASLAM_SHARED_OVERSHOOT` kept off, `HASLAM_CRYSTAL_CL` undecided (kept off).
 **First published:** 2026-11-03, commit [d433880](https://github.com/magnetic-trowel/HaslamPCB/commit/d433880f42bf6db608a1454c75fa3299c69bc347) on branch `decide-2611`.
 
-Scope: the component priors and shared criteria haslam's checkers and evaluators use (switch-node overshoot, cable common mode, MLCC DC bias and ESR, polarized-capacitor ESL/ESR, crystal load capacitance and ground scheme), with the measurements behind them. Not here: the rules themselves -> [hot-loops](../../topics/rules/power/hot-loops.md), [crystals-clocks](../../topics/rules/crystals-clocks.md), [decoupling-pdn](../../topics/rules/decoupling-pdn.md).
-Keys: overshoot criterion, 0.85 × V_abs, V_abs block hazard, cable common mode, Ott short-cable law, 2.6 µA, MLCC DC bias, `mlcc_bias_factor`, ESR vs C, tantalum ESL, crystal C_L, `HASLAM_CRYSTAL_CL`, `crystal_ground_no_plane`, `haslam.physics.criteria`, `haslam.excite.models`, `priors.crystal_budget`
+Scope: the component priors and shared criteria haslam's checkers and evaluators use (switch-node overshoot, cable common mode, MLCC DC bias and ESR, polarized-capacitor ESL/ESR, part numbers in value fields, crystal load capacitance and ground scheme), with the measurements behind them. Not here: the rules themselves -> [hot-loops](../../topics/rules/power/hot-loops.md), [crystals-clocks](../../topics/rules/crystals-clocks.md), [decoupling-pdn](../../topics/rules/decoupling-pdn.md).
+Keys: overshoot criterion, 0.85 × V_abs, V_abs block hazard, cable common mode, Ott short-cable law, 2.6 µA, MLCC DC bias, `mlcc_bias_factor`, ESR vs C, tantalum ESL, part number in a value field, `order_number`, `CLASS_VALUES`, `value_unstated`, Würth order number, body size as value, crystal C_L, `HASLAM_CRYSTAL_CL`, `crystal_ground_no_plane`, `haslam.physics.criteria`, `haslam.excite.models`, `priors.crystal_budget`
 
 **Results**
 - **One overshoot criterion everywhere:** the switch-node peak V_in + overshoot ≤ 0.85 × V_abs; above V_abs itself the place report carries a **block hazard** and the evaluators a warning. The rule docs' "0.2 × V_DS,max" has no primary source and is dropped.
@@ -79,6 +79,43 @@ Before: 4 nH and 0.3 Ω for every polarized part, radial cans included (the pola
 | THT disc / film | 7 nH | — | Bogatin et al. ("a small 0.1 uF disc … as low as 7 nH"); Murata ~10 nH at 10 mm lead; WIMA ~0.8–1 nH/mm |
 
 "A 47 µF electrolytic ~30 nH" (Bogatin) is an upper bound ("as much as"). ESR from tan δ at 120 Hz overstates the 100 kHz value by orders of magnitude and is not used. General-purpose series run above these low-impedance ESRs.
+
+## Part numbers in value fields
+
+A value field of digits only is a value or a part number. Würth's order numbers are digits (`742792625`, a bead), as are body sizes (`0402`, `7343`). Read by the convention of the kind (inductor µH, capacitor pF), `742792625` is 743 H and `865080142007` 0.87 F.
+
+Rule (`haslam.circuit.values.order_number`): a component value is a preferred number, so a whole number is no value when
+1. it has more than three significant digits (resistor: and is no 4-digit marking code such as `4992`),
+2. it has four digits or more and starts with 0, or
+3. it is above 1 GΩ, 1 mF (as pF), 1 H (as µH) or 300 MHz. Rules 2 and 3 alone judge a crystal, whose frequency has any digits.
+
+Groups of digits (`744 777 004`, `744-777-004`) count as one number from 8 digits on; so does a number of that length beside a maker or a package when the field states no value.
+
+Fields of digits only on 14,597 corpus boards (`tools/research/parts/value_fields.py`):
+
+| Parts named | Fields | More than 3 significant digits | What those are |
+|---|---|---|---|
+| R | 37,006 | 0 | (541 are the body size `0402`, `0603` or `0805`) |
+| C | 1,078 | 19 | 8 Würth numbers of 12 digits, 11 body sizes |
+| L | 171 | 108 | 107 Würth numbers of 8 to 14 digits, 1 body size |
+| FB | 131 | 13 | order numbers of 9 to 11 digits |
+| Y | 10 | 10 | 7 are 32768; 3 are order numbers of 9 and 12 digits |
+
+Kind: an L, FB or FL reference on a resistor's or a capacitor's land pattern is an inductor or a bead when the field has six digits in a row (spaces, dots and hyphens between digits not counted) and reads as neither ohms nor farads (`742792662`, `MFB-201209-0011PW`, `MH2029-300Y`; `roles.classify_part`).
+
+What such a part gets, in this order: the value another field states (`Val`: `470n/3.4A`); the parts library's record of the number; the median of the values boards fit in that body, with the 5 % to 95 % range in the question (`haslam.circuit.values.CLASS_VALUES`, `attrs['value_unstated']`). An assumed inductor's winding resistance has the range of K and of L in it: `ln` ranges added as squares.
+
+| Values written with a unit | 5 % | median | 95 % |
+|---|---|---|---|
+| C 0402 / 0603 | 8 / 15 pF | 100 nF | 10 µF |
+| C 0805 / 1206 / 1210 | 22 pF / 100 pF / 100 nF | 1 / 4.7 / 22 µF | 22 / 100 / 100 µF |
+| C polarized / leaded | 1 µF / 22 pF | 47 µF / 100 nF | 1 mF / 47 µF |
+| L 0402 / 0603 / 0805 | 2 / 2.7 / 9.9 nH | 10 nH / 72 nH / 2.2 µH | 180 nH / 10 µH / 34 µH |
+| L larger | 0.47 µH | 4.7 µH | 100 µH |
+| Bead at 100 MHz | 16 Ω | 220 Ω | 600 Ω |
+| R | 27 Ω | 8.2 kΩ | 560 kΩ |
+
+Other extreme readings in the corpus are the text's own: supercapacitors (0.1 to 400 F), `1000mF` and `100mF` on small capacitors (m written for µ), `400mH` on an RFID coil. The parser does not change them.
 
 ## Crystal load capacitance
 

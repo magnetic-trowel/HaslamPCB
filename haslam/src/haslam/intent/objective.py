@@ -576,6 +576,9 @@ def _questions(ev, intent, obs, rows):
                        ask=rest[0]["ask"] if len(rest) == 1 else
                        f"What are the inductances of {', '.join(q['subject'] for q in rest)}? Their value fields state none "
                        f"({rest[0]['basis']}); state them in the parts' value fields."))
+    # parts whose value field holds a part number or a body size (haslam.excite.models.unstated_questions): one per text
+    for q in [q for q in ev.get("questions", []) if q.get("kind") == "unstated_value"]:
+        qs.append(dict(id=f"Q-value-{q['subject'].split(',')[0]}", kind=q["kind"], ask=q["ask"], field=q["field"], schema={"type": "string"}))
     # buses of external switches at an assumed voltage (haslam.excite.params.assumed_bus_questions): before every load, one per rail, and
     # before the cables when the bus moves the total more than the cables' whole share of it (at the typical point)
     from haslam.excite.harm import phi
@@ -611,7 +614,7 @@ def _questions(ev, intent, obs, rows):
                        ask=f"{len(ex) - EXPORT_QUESTIONS} more connector exports are assumed at 1 % of their rating "
                            f"(the evaluation's questions, kind export_current); state parts.<ref>.I_A for any that "
                            f"carry more."))
-    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load", "unstated_inductance", "assumed_bus")][:8]:
+    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load", "unstated_inductance", "unstated_value", "assumed_bus")][:8]:
         if q.get("kind") == "series_current":
             qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", kind=q["kind"], field=q["field"],
                            ask=q["ask"], basis=q["basis"], band_A=[q["lo"], q["hi"]],

@@ -430,6 +430,11 @@ def assumptions(brief):
         if why:
             out.append(_row(dict(subject=p['ref'], what='L', value=L_DEFAULT, unit='H', interval=[L_DEFAULT, L_DEFAULT],
                                  source='prior', basis=f"{why}; state its inductance", fact=f"value field of {p['ref']}")))
+    # parts whose value field holds a part number or a body size (haslam.circuit.roles._number_for_value): one row per text
+    from haslam.excite.models import unstated_questions
+    for q in unstated_questions({p['ref']: a for p in (brief.get('parts') or {}).values() if (a := (p.get('attrs') or {}).get('value_unstated'))}):
+        out.append(_row(dict(subject=q['subject'], what=q['name'], value=q['value'], unit=q['unit'], interval=[q['lo'], q['hi']], source='prior',
+                             basis=f"{q['basis']}; state it", fact=', '.join(q['field']))))
     rank = {'prior': 0, 'derived': 1, 'part_table': 2}
     out.sort(key=lambda r: (rank.get(r['source'], 3), r['what'] not in ('I', 'volts'), r['subject']))
     return out
