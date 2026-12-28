@@ -8,11 +8,13 @@ from .frontier import _dominates, intent_issues
 from .summary import contact_limits, digest, uncertain_refinement
 
 
-def exposure(snapshot, compact):
+def exposure(snapshot, compact, *, opposite=None):
     """Adjacent faces only. Keep area and estimated capacitance separate."""
     import shapely as sh
     if not compact:
         return {}
+    from .fills import drill_mask
+    clip = drill_mask(snapshot)
     stack = snapshot.board.stackup
     metal = defaultdict(list)
     for layer,items in snapshot._shapes.items():
@@ -24,7 +26,7 @@ def exposure(snapshot, compact):
         for i,layer in enumerate(stack.copper):
             if (net,layer) not in metal:
                 continue
-            face = sh.union_all(metal[net,layer])
+            face = clip(layer,sh.union_all(metal[net,layer]))
             area[layer] = face.area
             for j in (i-1,i+1):
                 if not 0<=j<len(stack.copper):
@@ -32,10 +34,10 @@ def exposure(snapshot, compact):
                 k = min(i,j)
                 h,er = stack.gaps[k],stack.er[k]
                 for (n,l),shapes in metal.items():
-                    if n==net or l!=stack.copper[j]:
+                    if n==net or l!=stack.copper[j] or (opposite is not None and n not in opposite):
                         continue
                     near = [g for g in shapes if g.intersects(face)]
-                    overlap = face.intersection(sh.union_all(near)).area if near else 0
+                    overlap = face.intersection(clip(l,sh.union_all(near))).area if near else 0
                     if overlap:
                         cap = (.0088541878128*overlap*er/h if h and h>0 and er and er>=1 else None)
                         facing.append(dict(layer=layer, opposite=l, net=n, mm2=overlap, plate_pF=cap))
@@ -239,8 +241,13 @@ def record(report):
                   lands_checked=lands["checked"], land_warnings=[r["ref"] for r in lands["warnings"]])
     if links:
         result["unverified_links"] = links
+    from .neighbors import unpaired
+    if drives := unpaired(report):
+        result["drive_without_receiver"] = drives
     if taps:
         result["sense"] = taps
+    if report.get("neighbors") and not incomplete:
+        result["neighbors"] = report["neighbors"]
     if limits:=contact_limits(report):
         result["contact_limits"] = limits
     if report["exposure"]:
@@ -257,6 +264,7 @@ def record(report):
 
 
 def measure(snapshot, loads, checks, pitch, film=None, *, request=None):
+    from .neighbors import watch
     from .__main__ import inspect
     from .assist import intent, lands
     from .checks import analyze, sense_ports
@@ -271,6 +279,7 @@ def measure(snapshot, loads, checks, pitch, film=None, *, request=None):
         report["checks"] = analyze(snapshot, checks, pitch, True,results=report["results"])
     report["checks_sha256"] = digest(checks)
     report["exposure"] = exposure(snapshot,policy["compact_nets"])
+    report["neighbors"] = watch(snapshot,loads,report,policy["compact_nets"])
     report["lands"] = lands(snapshot)
     return report
 
@@ -373,13 +382,16 @@ def rank(records, baseline, *, prefer="probe_W"):
 def copper_identity(snapshot):
     """Suppress repeated copper in the follow-up queue, without merging observations."""
     import shapely as sh
+    from .fills import drill_mask
+    clip = drill_mask(snapshot)
     layers = defaultdict(list)
     for layer, items in snapshot._shapes.items():
         for net, geom, _ in items:
             layers[net,layer].append(geom)
-    def shape(parts):
-        return sh.union_all(sorted(parts,key=lambda g:g.wkb)).normalize().simplify(0).normalize().wkb_hex
-    copper = [(net,layer,shape(parts)) for (net,layer),parts in sorted(layers.items())]
+    def shape(layer,parts):
+        face = sh.union_all(sorted(parts,key=lambda g:g.wkb))
+        return clip(layer,face).normalize().simplify(0).normalize().wkb_hex
+    copper = [(net,layer,shape(layer,parts)) for (net,layer),parts in sorted(layers.items())]
     board = snapshot.board
     poses = sorted((p.ref,p.x,p.y,p.rot,p.side) for p in board.footprints)
     vias = sorted((v.net,v.x,v.y,v.size,v.drill,v.layers,v.type) for v in board.vias)
@@ -523,6 +535,8 @@ def _conditions(result, out, limit):
         out["build"] = parent["build"]
     if parent.get("unverified_links"):
         out["unverified_links"] = parent["unverified_links"]
+    if parent.get("drive_without_receiver"):
+        out["drive_without_receiver"] = parent["drive_without_receiver"]
     limits = {k:r["contact_limits"] for k,r in result["records"].items() if r.get("contact_limits")}
     if limits:
         if len(limits)==len(result["records"]) and all(x==limits[result["baseline"]] for x in limits.values()):
@@ -610,6 +624,12 @@ def decision(result, limit=0):
                 row["higher_count"] = len(higher)
         show(row,"overlap",[m for m in common if changes[m]=="overlap"])
         show(row,"sign_changes",_changed_signs(base,record))
+        # A bypass loop can carry large pulsed current even if the
+        # simultaneous DC loads put little current through its copper.
+        show(row,"drive_mohm",[
+            dict(loop=m.split("/",1)[1],before=fine(1e3*base["samples"][m][-1]),
+                 after=fine(1e3*samples[m][-1]),direction=changes[m])
+            for m in common if m.startswith("drive_resistance_ohm/")])
         if record.get("sense"):
             offsets = []
             for tap, pair in record["sense"].items():
@@ -624,6 +644,8 @@ def decision(result, limit=0):
             show(row,"sense",offsets)
         show(row,"check_returns",sorted(record.get("return_concerns",{})))
         show(row,"check_facing",sorted(_faces(base,record),key=lambda f:f["change"]!="new"))
+        from .neighbors import annotate
+        annotate(row,base.get("neighbors"),record.get("neighbors"),limit or 3)
         show(row,"conditional_nets",record.get("conditional_nets",[]))
         if "land_warnings" in common:
             show(row,"new_land_warnings",sorted(set(record["land_warnings"])-set(base["land_warnings"])))
@@ -689,6 +711,10 @@ def table(result, limit=0):
             by_net = {k[len(prefix):]:rounded(v[-1]) for k,v in values.items() if k.startswith(prefix)}
             if by_net:
                 row[label] = by_net
+        drives = {k.split("/",1)[1]:rounded(1e3*v[-1]) for k,v in values.items()
+                  if k.startswith("drive_resistance_ohm/")}
+        if drives:
+            row["drive_mohm"] = drives
         if "land_warnings" in values and "land_warnings" in base["samples"]:
             warnings = set(record["land_warnings"])
             row["new_land_warnings"] = sorted(warnings-set(base["land_warnings"]))
@@ -700,6 +726,8 @@ def table(result, limit=0):
             row["check_returns"] = sorted(record["return_concerns"])
         if faces:=list(_faces(base,record)):
             row["check_facing"] = faces
+        from .neighbors import annotate
+        annotate(row,base.get("neighbors"),record.get("neighbors"),limit)
         if record.get("conditional_nets"):
             row["conditional_nets"] = record["conditional_nets"]
         polarity = _changed_signs(base,record)
@@ -738,6 +766,9 @@ def compact(result, limit=5):
             out.setdefault("return_concerns", {})[name] = dict(list(flags.items())[:limit or None])
     if key is not None:
         out["readout"] = readout(result)
+        from .neighbors import annotate
+        annotate(out,result["records"][result["baseline"]].get("neighbors"),
+                 result["records"][key].get("neighbors"),limit)
         if faces:=list(_faces(result["records"][result["baseline"]],result["records"][key])):
             out["check_facing"] = sorted(faces,key=lambda f:f["change"]!="new")[:limit or None]
             out["facing_count"] = len(faces)

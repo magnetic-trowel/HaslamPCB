@@ -89,6 +89,10 @@ Verify the leg order and declare any real links between components using
 [the loop request](../../plugins/haslam/skills/review-pcb/references/checks.md).
 In a comparison, `check_facing` identifies a new or increased facing area
 or plate estimate by opposing net. Review what that net does in the circuit.
+`check_neighbors` also shows which signal pads gained or lost overlap with
+a driven supply or return. Version 0.5.11 subtracts drill bores from the
+union of the saved copper for surface and reference projections. Check
+the receiver and return path even if those projections hardly changed.
 If the sample ranges of a contrasting choice overlap the input, the short
 decision can show it as `withheld` with both ranges.
 
@@ -105,7 +109,9 @@ python -I tools/review/review_trials.py board.kicad_pcb --report run.json --load
 ```
 
 Omit `--kicad-cli` to stage only. Supply `--variant ID` once per selected
-edit to override the default two trials. Use a new output directory.
+edit to override the default two trials. Use `--count 3` for a third trial
+including an intermediate switch pour when offered. `--count 4` and
+`--count 5` prioritize remaining switch controls. Use a new output directory.
 If you already have a different copper layout for the **same placement**,
 append `--candidate alternative/board.kicad_pcb` to compare it alongside
 the proposals. Keep identical matching project and custom rule files with

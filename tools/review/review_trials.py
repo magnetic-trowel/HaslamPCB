@@ -72,8 +72,9 @@ def assembly(snapshot, protected):
 
 
 class GeometryChange(ValueError):
-    def __init__(self, changes, teardrops=None):
-        super().__init__("design, placement or protected geometry changed during native refill")
+    def __init__(self, changes, teardrops=None, *, supplied=False):
+        super().__init__("candidate changed design, placement or protected geometry" if supplied else
+                         "design, placement or protected geometry changed during native refill")
         self.changes = changes
         self.teardrops = teardrops
 
@@ -136,6 +137,18 @@ def select(report, ids, count):
     if count>1 and other and other["id"] in by_id:
         alternate = by_id[other["id"]]
         options = [options[0], alternate, *(r for r in options[1:] if r!=alternate)]
+    middle = card["trial"].get("limited_compact_additions")
+    if count>2 and middle and middle["id"] in by_id:
+        # Keep the two default trials. At higher budgets measure the
+        # preselected intermediate before any additional alternatives.
+        item = by_id[middle["id"]]
+        if item not in options[:2]:
+            options = [*options[:2],item,*(r for r in options[2:] if r!=item)]
+    if count>3:
+        # Compare the same feed and return edits with the switch pour
+        # held back, then the remaining path, before unrelated trials.
+        n = 3 if middle and middle["id"] in by_id else 2
+        options = options[:n]+sorted(options[n:],key=lambda item:not item["kind"].startswith("switch-"))
     return options[:count]
 
 
@@ -237,7 +250,7 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
                 if other.saved.board_sha256!=info["input_sha256"] or _files(candidate)!=raw:
                     raise ValueError("candidate changed while reading")
                 if assembly(other,protected)!=old:
-                    raise ValueError("candidate changed design, placement or protected geometry")
+                    raise GeometryChange(access_guard.protected_changes(source,other,protected), supplied=True)
                 access_guard.require(other,intent,loads=loads)
                 _write(child,raw)
                 candidate_files = raw
@@ -367,7 +380,7 @@ def main():
     group = p.add_mutually_exclusive_group()
     group.add_argument("--variant", action="append", help="ID from the saved report, repeat for multiple edits")
     group.add_argument("--count", type=int, default=2,
-                       help="up to N proposals, including an option without switch additions when offered")
+                       help="up to N proposals, 2 includes a compact option, 3 adds intermediate copper and 4–5 try other switch controls when offered")
     p.add_argument("--prefer", default="probe_W")
     p.add_argument("--next", action="store_true", help="one choice and one trade with native results")
     p.add_argument("--kicad-cli", type=Path, help="absolute path to trusted kicad-cli 10, otherwise stage only")

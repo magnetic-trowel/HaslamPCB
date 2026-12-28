@@ -15,6 +15,29 @@ from haslam.board.sexpr import first, kids, value
 from . import rule_inputs
 
 
+def drill_mask(snapshot):
+    """Clip the finished face, since a stroke or fill can cover a drilled land.
+
+    Non-plated drills run through the board. Snapshot indexes plated shapes
+    on the layers the hole traverses, including slotted pads and blind vias.
+    Keep the spatial index local to this observation of the board.
+    """
+    import shapely as sh
+    trees = {}
+
+    def clip(layer, face):
+        if layer not in trees:
+            drills = list(getattr(snapshot, "_holes", ()))
+            drills.extend(g for _, g in getattr(snapshot, "_plated", {}).get(layer, ()))
+            trees[layer] = sh.STRtree(drills) if drills else None
+        tree = trees[layer]
+        if tree is None or face.is_empty:
+            return face
+        hits = tree.query(face, predicate="intersects")
+        return face.difference(sh.union_all(tree.geometries.take(hits))) if len(hits) else face
+    return clip
+
+
 @dataclass(frozen=True)
 class ZoneLayer:
     zone: str

@@ -297,6 +297,9 @@ def present(report, *, limit=5, evidence=None):
         action = "Check the preflight witnesses before editing or routing."
     if header.get("design_changed"):
         action = "Confirm the changed design before comparing measurements."
+    if "neighbors" in delta:
+        from .neighbors import direct
+        direct(delta,header,limit)
     return dict(schema="haslam.review.summary/1", **header, counts=dict(Counter(r["kind"] for r in rows)),
                 missing=sum("error" in r or "attribution_errors" in r or "error" in r.get("refinement", {})
                             or r.get("change", {}).get("unresolved", False) for r in rows),

@@ -97,13 +97,12 @@ def _screen(board, signal, reference, layers, anchor):
         return dict(error="no copper on reference net")
     if root is not None and any(k != root for _, _, k in islands):
         warnings.append("excluded reference copper disconnected from anchor component")
+    from .fills import drill_mask
+    clip = drill_mask(board)
     planes = {}
     for layer in set(layers.values()):
         copper = sh.union_all([g for l, g, k in islands if layer == l and (root is None or k == root)])
-        # A fill may include solid metal where the connected land will be drilled.
-        holes = [sh.Point(v.x, v.y).buffer(v.drill/2) for v in board.board.vias
-                 if v.net == reference and layer in v.layers and v.drill > 0]
-        planes[layer] = copper.difference(sh.union_all(holes)) if holes else copper
+        planes[layer] = clip(layer,copper)
     gaps = []
     length = 0.
     for t in strokes:

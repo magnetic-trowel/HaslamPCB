@@ -68,6 +68,8 @@ def compact(report, limit=5):
     if "contact_limits" in summary:
         out["contact_limits"] = summary["contact_limits"]
     changes = report.get("change",{}).get("protected_changes")
+    from .neighbors import direct
+    direct(report.get("change"),out,limit)
     if changes:
         out["protected_changes"] = dict(changes,layers=take(changes["layers"]),layer_count=len(changes["layers"]))
     if report.get("intent_conflicts"):
@@ -179,6 +181,8 @@ def next_step(report):
                     witness=conflicts[0],conflicts=len(conflicts))
     if report.get("change",{}).get("design_changed"):
         return dict(out, step="Check the changed design before comparing physical results.")
+    from .neighbors import direct
+    direct(report.get("change"),out,3)
     if placement and not placement.get("alternatives"):
         out["step"] = placement.get("reason") or "Resolve placement constraints."
         if placement.get("conflicts"):
@@ -252,6 +256,9 @@ def next_step(report):
     policy=g.get("policy",{})
     if policy:
         out["roles"]={k:policy[k] for k in ("compact_declared","compact_nets","preserve_nets")}
+        from .neighbors import unpaired
+        if drives := unpaired(report):
+            out["roles"]["drive_without_receiver"] = drives
     if "assist" not in report:
         out["step"]="Inspect the costly path and its return. Request --assist to generate trial edits."
         return out

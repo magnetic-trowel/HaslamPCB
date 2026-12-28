@@ -82,6 +82,10 @@ its costs and a contrasting option when available. Use `--summary --limit 0`
 on that report for every measured layout or `--actions` for the rationale.
 Inspect `check_facing` for switching copper over a new or more exposed
 victim. Equal overlap totals can hide a shift from a shield to a sensor.
+Use `check_neighbors` to see where supply or reference overlap changed.
+Confirm the signal's role from its pads. Inspect `drive_mohm` for pulsed
+paths that DC loads barely exercise. A drive alone cannot predict pickup.
+Compare the actual coupled loops and shared return.
 On switchers, compare the lower-DC-loss option with the compact option.
 Wider switching copper can raise switching loss. Verify the relevant
 waveforms and parasitics before making an efficiency claim.

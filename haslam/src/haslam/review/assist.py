@@ -231,6 +231,19 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
                 continue
             add(trial["kind"], dict(geometry=trial["geometry"]),
                 **{k:v for k,v in trial.items() if k not in ("geometry","kind")})
+        # Keep the old menu intact. Sample the switch-area trade on the
+        # actual first proposal, with the same feed and return geometry.
+        if options["compact"] and response["variants"]:
+            from . import switch_area
+            import shapely as sh
+            first = response["variants"][0]
+            if first.get("estimated_compact_added_mm2"):
+                try:
+                    for trial in switch_area.alternatives(snapshot,report,loads,first,options["compact"],pitch):
+                        add(trial["kind"],trial["edit"],
+                            **{k:v for k,v in trial.items() if k not in ("kind","edit")})
+                except (ValueError,OverflowError,sh.errors.GEOSException) as exc:
+                    response["skipped"]["switch_area"] = str(exc)
     return response
 
 
@@ -305,6 +318,18 @@ def preview(report, limit=5):
                          and not row.get("exposed_planes")),None)
         if fallback:
             rows[0]["without_compact_additions"] = {k:fallback[k] for k in ("id","kind")}
+        high = rows[0].get("estimated_compact_added_mm2",{})
+        def between(row):
+            areas = row.get("estimated_compact_added_mm2",{})
+            return (row["kind"] in ("switch-follow","switch-bridge") and
+                    "estimated_total_uW" in row and high.keys()==areas.keys() and
+                    all(v is not None and high[k] is not None and v<=high[k] for k,v in areas.items()) and
+                    0<sum(areas.values())<sum(high.values()))
+        middle = min((r for r in rows if between(r)), default=None,
+                     key=lambda r:r["estimated_total_uW"])
+        if middle:
+            rows[0]["limited_compact_additions"] = {k:middle[k] for k in (
+                "id","kind","estimated_total_uW","estimated_compact_added_mm2")}
         rows[0]["verify"] = "Compare switch area, return and coupling after refill."
     if rows and "estimated_delta_W" in data["variants"][0]:
         first = data["variants"][0]

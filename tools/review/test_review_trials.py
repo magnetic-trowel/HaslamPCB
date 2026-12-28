@@ -167,6 +167,8 @@ class TrialHost(unittest.TestCase):
                                       "joint", candidate=path, out=self.out/str(i))
                 self.assertEqual(calls, ["input","trial-01"])
                 self.assertEqual(result["rows"]["candidate"]["status"], "failed")
+                if old=="(width 0.3)":
+                    self.assertEqual(host.brief(result)["trials"]["candidate"]["protected_changes"]["layers"][0]["net"],"G")
                 self.assertEqual(set(result["boards"]), {"input","trial-01"})
                 self.assertIn(result["selected"], result["boards"])
 
@@ -520,6 +522,15 @@ class TrialHost(unittest.TestCase):
             self.assertEqual(selected(), ["first", "safer"])
             self.assertEqual(selected(count=1), ["first"])
             self.assertCountEqual(selected(count=3), ["first", "second", "safer"])
+            rows.append(dict(id="middle",kind="switch-follow"))
+            card["trial"]["limited_compact_additions"]=rows[-1]
+            self.assertEqual(selected(), ["first","safer"])
+            self.assertEqual(selected(count=3), ["first","safer","middle"])
+            self.assertEqual(selected(count=4), ["first","safer","middle","second"])
+            rows.extend([dict(id="held",kind="switch-held"),dict(id="bridge",kind="switch-bridge")])
+            self.assertEqual(selected(count=4), ["first","safer","middle","held"])
+            self.assertEqual(selected(count=5), ["first","safer","middle","held","bridge"])
+            self.assertEqual(selected(count=6), ["first","safer","middle","held","bridge","second"])
             self.assertEqual(selected(["second", "first"]), ["second", "first"])
 
 

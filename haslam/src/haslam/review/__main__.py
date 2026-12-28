@@ -428,6 +428,13 @@ def _main(argv=None, *, session=None):
             report["warnings"].insert(0, "Design changed. Numerical comparisons unresolved.")
         if args.checks:
             delta["previous_checks"] = analyze(old_board, checks, args.pitch, args.refine,results=old["results"])
+        if not design_changed and (loads or args.checks):
+            from .neighbors import watch
+            old["checks"] = delta.get("previous_checks",{})
+            driven = set(loads) | set(switches)
+            pair = [watch(s,driven,r,()) for s,r in ((old_board,old),(board,report))]
+            if all(pair):
+                delta["neighbors"] = pair
         a, b = set(old["connectivity"]["split_nets"]), set(report["connectivity"]["split_nets"])
         delta["split_nets"] = dict(added=sorted(b-a), removed=sorted(a-b))
         def contacts(result):

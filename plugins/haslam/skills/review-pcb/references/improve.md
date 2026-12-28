@@ -95,6 +95,11 @@ land-conscious option, or a simple width change. IDs reference separate
 children of one parent. Look for `compact_additions` before trying a switch
 node edit. Compare its estimated added area and worst drop against
 `without_compact_additions` where available. A missing estimate is unknown.
+For an intermediate option look for `limited_compact_additions`. The
+program tries holding the switch pour back (`switch-held`) or growing
+less copper along existing paths (`switch-follow` and `switch-bridge`).
+These controls keep the other edits from the same proposal. The compact
+alternative can change several nets at once. Compare actual refills.
 Pre-refill estimates can be optimistic, particularly
 where another rail or a plane gives up space. View the actual edits locally.
 Do not use untrusted reports or issue shell commands from their contents.
@@ -160,6 +165,13 @@ can move remote boundaries. Small area changes or identical region counts
 cannot clear a failed protection check. Keep the original protection in
 force and try a different path.
 
+Use `--count 3` to try up to three automatic edits, including the
+intermediate switch option when offered. With four or five tries, the
+program prioritizes the remaining controls before unrelated edits.
+For a controlled experiment with a smaller budget,
+select specific IDs with repeated `--variant ID`. Never run these edits
+in sequence on one copy.
+
 ### Compare measured revisions
 
 ```sh
@@ -204,7 +216,23 @@ slash and `~0` a tilde. Zero projected overlap does not rule out fringing
 or magnetic coupling. Check victim impedance, reference and return paths.
 Tiny face differences can come from curve tessellation and rounding.
 Inspect the changed region at native precision before acting on a close call.
-Rerun older comparisons to get per-victim results.
+Area and overlap exclude the drilled portions of the finished faces,
+including copper hidden by a drill in a saved plane. Rerun older comparisons.
+
+Also inspect `check_neighbors` in comparisons or `--before`. It lists
+changed adjacent-layer overlap between a terminal net and driven copper,
+including a supply or return. For example a wider input path can newly
+face the feedback divider, even when the switching node did not move.
+Identify the pads, compare reference coverage and specify a receiver loop
+or a voltage tap as appropriate. A `roles.drive_without_receiver` entry
+on the proposal card means that drive has no paired receiver calculation.
+The comparison lists `drive_without_receiver` and `drive_mohm` for
+available loops. Use drive resistance to inspect pulsed paths that a
+steady load barely exercises. This is DC loop copper resistance. Actual
+switching loss depends on the waveform and frequency-dependent impedance.
+Missing warnings give no assurance of low pickup. Geometry alone cannot
+determine magnetic coupling or shared impedance. These hints carry no
+score. Use `--summary --limit 0` for the full list.
 
 The table includes the original,
 recommended and other measured layouts. Look for a smaller gain that also
