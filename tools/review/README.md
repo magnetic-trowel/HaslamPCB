@@ -47,6 +47,11 @@ When a leading trial would cover a fragile thermal connection, the
 planner can spend a slot on a separate layout around those reliefs.
 Keep the original until refill and verification.
 
+With 0.6.6, add `"pair_access":true` to a placement request to inspect
+which pads, vias, traces and keepouts obstruct the direct line between
+current terminals. [Read the limits of this geometry check](../../plugins/haslam/skills/review-pcb/references/layout.md#explore-placement)
+before acting on a suggested pose.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)

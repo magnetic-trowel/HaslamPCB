@@ -451,13 +451,20 @@ def expand(report, key):
 
 def settle(snapshot, spec, loads, preserve_nets):
     from .settle import propose
-    if not isinstance(spec, dict) or spec.keys()-{"requested", "fixed", "drive", "limit"}:
-        raise ValueError("settle accepts requested, fixed, drive and limit")
+    if (not isinstance(spec, dict) or spec.keys()-{"requested", "fixed", "drive", "limit", "pair_access"}
+            or type(spec.get("pair_access", False)) is not bool):
+        raise ValueError("settle accepts requested, fixed, drive, limit and optional boolean pair_access")
     fixed = spec.get("fixed", [])
     refs = {f.ref for f in snapshot.board.footprints}
     if not isinstance(fixed, list) or not all(isinstance(x, str) and x in refs for x in fixed):
         raise ValueError("fixed must list known references")
     if any(n not in snapshot.board.nets for n in preserve_nets):
         raise ValueError("unknown preserved net")
-    return propose(snapshot, spec.get("requested", {}), fixed=fixed, drive=spec.get("drive", []),
-                   limit=spec.get("limit", 3), loads=loads, preserve_nets=preserve_nets)
+    drive = spec.get("drive", [])
+    result = propose(snapshot, spec.get("requested", {}), fixed=fixed, drive=drive,
+                     limit=spec.get("limit", 3), loads=loads, preserve_nets=preserve_nets)
+    if spec.get("pair_access"):
+        from .pair_access import assess
+        result["saved_pair_access"] = assess(snapshot, loads=loads, drive=drive,
+                                             fixed=fixed, preserve_nets=preserve_nets)
+    return result

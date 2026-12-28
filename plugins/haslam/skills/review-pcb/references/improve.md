@@ -59,6 +59,11 @@ A sign change between meshes leaves the comparison unresolved. An offset
 that changes sign between layouts calls for reviewing polarity, even if
 the magnitudes look similar.
 
+For a bottleneck near a via or a capacitor, use the
+[saved terminal access check](layout.md#explore-placement) before
+deciding whether to change placement or try a wider route. Recheck
+every replacement with the same loads, drive and observation points.
+
 ## Project an idea
 
 Use the LLM for a different topology, grouping or exception when a uniform

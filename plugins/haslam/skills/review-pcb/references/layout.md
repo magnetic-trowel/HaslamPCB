@@ -61,6 +61,20 @@ haslam-review board.kicad_pcb --settle settle.json --loads loads.json --checks c
  "drive":[["VIN","C1.1","U1.3"],["GND","U1.2","C1.2"]],"limit":3}
 ```
 
+When a bypass leg or a heavy branch takes a long detour, add
+`"pair_access":true` to this JSON. In 0.6.6, `saved_pair_access` shows
+what crosses a shortest pad-to-pad line at the **current** poses. The
+zero-based `leg` identifies a drive pair. `dc_A` is shown only when a
+branch allocation follows from a single source or sink. The first five
+pairs interleave both lists. Check `omitted` and `unresolved`.
+
+Use `linked` for saved connectivity including vias. A `sheet` value
+of true means there is also a path on that face. Null means contact
+uncertainty. A clear line has no width, rule margin or guarantee of
+lower loss. A crossed fill may be carrying the return current. Check
+the `hold` lists, locks, fixed interfaces and access before trying a
+pose. Reconnect, refill and compare loss and pickup on the copies.
+
 The command proposes absolute poses. Check `correction` for omitted parts,
 changed angles and the largest displacement from your request. A rollback
 shows `retained_correction`. Both placement modes require a new access and

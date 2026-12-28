@@ -116,6 +116,8 @@ def compact(report, limit=5):
                               alternatives=take(p["alternatives"]))
         if "projection" in p:
             out["placement"]["projection"]=p["projection"]
+        if "saved_pair_access" in p:
+            out["placement"]["saved_pair_access"]=p["saved_pair_access"]
         if "conflicts" in p:
             out["placement"].update(conflicts=take(p["conflicts"]),reason=p.get("reason"),
                                     conflicts_count=len(p["conflicts"]),coverage=p["coverage"])
