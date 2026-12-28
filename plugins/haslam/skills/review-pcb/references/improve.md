@@ -174,6 +174,12 @@ Check unresolved fills, masks, thermal reliefs and native warnings.
 With 0.6.2, read `thermal_relief.unverified` on the original too. Zero or
 one observed zone path can merit inspection even with no change in net
 connectivity. It is an observation when the effective rule is unknown.
+With 0.6.4, inspect `explicit_tracks` on those pads. A trace can cross
+the gap even where the saved pour has no visible spoke. The same copper
+can appear in both observations, so never add their counts.
+`touches_pour_beyond_gap` includes islands. Check continuity to the
+intended terminal. Neither the crossing nor its width establishes
+solderability or a manufacturer's minimum.
 For an edge pad, allow room inside the board for both copper clearance
 and the spoke width. Keep the real drill, anchor and assembly constraints.
 Confirm the effective spoke rule after refill. Never relax a design rule

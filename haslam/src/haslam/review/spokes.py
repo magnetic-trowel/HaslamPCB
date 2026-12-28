@@ -16,7 +16,7 @@ import shapely as sh
 from ..board import sexpr as sx
 from ..board.transform import place_geom
 from ..place.legalize import pad_shape
-from . import rule_inputs
+from . import rule_inputs, trace_paths
 from .fills import _areas, _fill_inputs, legacy_names
 
 _GRID = 1e-6  # KiCad's integer nanometre grid, expressed in mm
@@ -186,7 +186,7 @@ def measure(path, snapshot, *, steps=32):
             active[row.net,row.layer].append(row)
             for p in row.polygons:
                 islands[row.net,row.layer].append((p,row.zone))
-        trees,peers = {},{}
+        trees,peers,tracks = {},{},{}
         zone_by_id = {z.uuid:z for z in b.zones}
         for fp in b.footprints:
             for pad in fp.pads:
@@ -233,6 +233,7 @@ def measure(path, snapshot, *, steps=32):
                         if len(linked)<len(part):
                             visible = _crossings(land,gap,part,other,steps=steps)
                             obs["including_islands"] = visible["count"]
+                        obs = trace_paths.supplement(obs,snapshot,k,pin,land,gap,peers[k],tracks,steps=steps)
                         rows.append(dict(zone=row.zone,pad=pad.uuid,pin=pin,
                                          net=pad.net,layer=layer,xy_mm=[round(pad.x,6),round(pad.y,6)],
                                          gap_mm=gap,declared_width_mm=width,**obs))
@@ -267,7 +268,7 @@ def changes(after, before=None, *, limit=5):
         no_parallel = minimum is None and x["count"] in (0,1)
         if below or lost or no_parallel:
             detail = {k:x[k] for k in ("pin","net","layer","xy_mm","count","widths_mm","overlay",
-                                       "including_islands") if k in x}
+                                       "including_islands","explicit_tracks") if k in x}
             if no_parallel and not lost:
                 # No numerical minimum follows from absence of a project
                 # override. Report the lack of redundancy on the first
@@ -285,7 +286,8 @@ def changes(after, before=None, *, limit=5):
                 minimum_spokes=minimum,rule_source=after["rule_source"],
                 states=dict(states),other_reductions=other_losses,skipped=after["skipped"],
                 scope="Saved zone paths across the specified gap. Widths measure opposing sidewalls. "
-                      "Overlay indicates another same-net pour joined to the land. Verify reliefs "
+                      "Explicit tracks can share the same copper. Never add counts. "
+                      "Overlay indicates a joined pour. Verify reliefs "
                       "after native refill. Connectivity and solderability require separate checks.")
 
 

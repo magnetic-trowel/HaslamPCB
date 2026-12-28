@@ -35,6 +35,11 @@ Keep unaffected edits, recheck the complete sketch and confirm the
 actual connections after refill. The [R9 comparison](../../docs/research/physics/review-r9.md)
 reports separate results for each tested version.
 
+Version 0.6.4 shows explicit tracks crossing a thermal gap alongside
+the saved pour paths. A track may share copper with the only remaining
+spoke. Inspect `explicit_tracks` without adding the counts. A track
+touching a poured island provides no proof of a complete return.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)
