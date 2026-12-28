@@ -1,0 +1,72 @@
+{
+ "slug": "electrolytic-stencil-marking-supply",
+ "title": "Timed low-voltage supply for salt-pad metal marking",
+ "domain": "src-small-business",
+ "summary": "Reversible 3-18 V, 8 A bench supply for electrochemical stencil marking, ending each shot on coulombs and surviving routine output shorts.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://penntoolco.com/etch-o-matic-electric-metal-marking-system",
+   "what": "Opened: stencil markers sold at 10 V 2 A and 15 V 10 A, AC for black marks, DC adapter for deep etch"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electrochemical_machining",
+   "what": "Opened: workpiece is the anode, removal rate follows current"
+  },
+  {
+   "url": "https://www.directindustry.com/prod/pryor-marking-technology/product-33451-1814357.html",
+   "what": "Search result only: a station that runs AC and DC in one cycle with controllable time"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-current",
+  "gate-drive",
+  "harsh-environment",
+  "thermal",
+  "mixed-signal"
+ ],
+ "distinct_because": "Output shorts in either polarity are routine, stored output energy marks the product, and the control variable is charge rather than voltage or time.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "24 V in; 3-18 V bipolar out; 5 V or 3.3 V logic",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Current limit acting within microseconds in both polarities, including during reversal",
+  "Small energy stored on the output side of the current limit",
+  "Reversal with no shoot-through and a defined path for lead inductance current",
+  "Bidirectional or rectified current sensing giving 3 % charge over 1-100 C, with offset controlled at low current",
+  "Hardware path from pedal release and fault to output off",
+  "Heat from 8 A at 50 % duty handled without airflow",
+  "Output floating from earth and case; pedal cable protected and filtered",
+  "Wet connectors separated from logic and display, coating-friendly layout"
+ ],
+ "traps": [
+  "Large output capacitor discharging into the short",
+  "Net coulomb counting that reads zero in darken mode",
+  "Relying on a slow average current limit",
+  "Current-sense amplifier upset by output switching common mode"
+ ],
+ "length_band": "short",
+ "idea_id": "src-small-business-20",
+ "left_open": [
+  "buck plus bridge or bridge used directly as the converter",
+  "processor and display",
+  "control type for voltage and dose",
+  "current sensor type and location",
+  "current limit setting for small marks",
+  "indication of end of shot",
+  "board size and mounting inside the box",
+  "heat path into the box wall"
+ ],
+ "arithmetic": [
+  "18 V x 8 A = 144 W; at 92 % 157 W in, 6.5 A from 24 V, inside a 10 A supply",
+  "100 C at 8 A = 12.5 s; 80 C in a 10 s shot",
+  "Iron, 2 electrons: 0.289 mg/C = 0.037 mm3/C; 100 mm2 x 25 um = 2.5 mm3 = about 68 C at full current efficiency",
+  "50 Hz half cycle 10 ms, about 0.08 C at 8 A, under the 3 % step for shots above about 3 C",
+  "About 10-14 W loss at full output, half duty = 5-7 W average; 0.11 m2 of box at roughly 8 W/m2K = under 10 K rise"
+ ],
+ "notes": "Output cut from 24 V to 18 V: a buck from 24 V cannot reach 24 V, and commercial markers use 10-15 V. Mains isolation is in the bought supply, so the board itself is not isolated. The 50 Hz darkening rate is a design estimate. For the smallest doses the shot can end inside a half cycle."
+}

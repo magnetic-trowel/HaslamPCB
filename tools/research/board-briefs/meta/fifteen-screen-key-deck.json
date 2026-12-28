@@ -1,0 +1,73 @@
+{
+ "slug": "fifteen-screen-key-deck",
+ "title": "Key deck with a real little screen behind each of 15 keys",
+ "domain": "input-devices",
+ "idea_id": "input-devices-19",
+ "length_band": "terse",
+ "summary": "USB high-speed 5 x 3 key deck streaming video to fifteen separate 128 x 128 SPI displays with matched flicker-free backlights.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Optimus_Maximus_keyboard",
+   "what": "earlier per-key display keyboard: 48 x 48 pixels, 10 frames/s, 20.2 mm keys"
+  },
+  {
+   "url": "https://www.buydisplay.com/download/manual/ER-TFT0.85-1_Datasheet.pdf",
+   "what": "0.85 inch GC9107 panel: 17.58 x 20.82 x 1.4 mm, 12 pins, 2.5-3.3 V, 8-10 mA logic, single LED 3.0 V 15-20 mA, solder-type tail"
+  },
+  {
+   "url": "https://www.buydisplay.com/download/ic/GC9107.pdf",
+   "what": "controller timing: 10 ns minimum serial write clock cycle"
+  }
+ ],
+ "challenges": [
+  "display-interface",
+  "usb-hs",
+  "flex-interface",
+  "matrix-routing",
+  "mechanical-constraint",
+  "fine-pitch"
+ ],
+ "distinct_because": "Fifteen independent serial displays must be fed 118 Mbit/s in step from one USB port, with their tails and switches in the narrow gaps between panels.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "USB 5 V; about 3 V panel and logic rail; LED drive from 5 V",
+ "max_current_A": 0.8,
+ "named_parts": [
+  "ER-TFT0.85-1 0.85 inch 128 x 128 panel (GC9107)"
+ ],
+ "good_design_must": [
+  "Real 480 Mbit/s USB device (integrated or external PHY) with 90 ohm differential routing and low-capacitance ESD",
+  "Several parallel display buses, or one wide shifted bus, whose total usable rate exceeds 118 Mbit/s plus command overhead",
+  "Per-panel chip select with clock fan-out buffered or terminated for the 120 mm span; shared D/C and reset handled per bus",
+  "Constant-current or individually ballasted, matched backlights dimmed by DC or by PWM far above camera shutter rates (tens of kHz)",
+  "CC pins sensed for 500 mA / 1.5 A / 3 A and backlight limited to suit; inrush limited",
+  "Panel supply and logic levels inside 2.5-3.3 V",
+  "Tail attachment matches the actual panel tail (solder-down or connector) and lies clear of cap legs and switches"
+ ],
+ "traps": [
+  "Full-speed USB MCU: 12 Mbit/s",
+  "One SPI bus at an unrealistic clock across 15 loads",
+  "Double-buffering 15 frames (983 KB) in an MCU without the RAM",
+  "Powering all LEDs before enumeration"
+ ],
+ "left_open": [
+  "processor and USB PHY",
+  "bus arrangement",
+  "LED driver",
+  "key scan method and switch type",
+  "tail connector or solder pads",
+  "ESD parts",
+  "board outline, mounting and firmware-loading method",
+  "what happens to brightness on a weak port"
+ ],
+ "arithmetic": [
+  "15 x 128 x 128 x 16 x 30 = 118 Mbit/s = 14.7 MB/s, within high-speed bulk (about 35-40 MB/s practical)",
+  "Five panels per bus on three buses: 39.3 Mbit/s each before overhead, about 50 MHz clock; controller allows 100 MHz",
+  "LEDs 15 x 20 = 300 mA; panels 15 x 8-10 = 120-150 mA; MCU and PHY 100-200 mA; total 0.52-0.65 A at rails",
+  "One 16-bit frame of all panels = 491,520 bytes",
+  "24 mm pitch leaves 6.4 mm between panels one way and 3.2 mm the other",
+  "JLC: GC9107 panel listed but not stocked, fit by hand; CH32V307 (built-in HS PHY) and USB3300 PHY in stock"
+ ]
+}

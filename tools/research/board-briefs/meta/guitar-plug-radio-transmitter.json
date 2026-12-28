@@ -1,0 +1,80 @@
+{
+ "slug": "guitar-plug-radio-transmitter",
+ "title": "Wireless guitar plug that feels like a cable",
+ "domain": "wireless-short",
+ "summary": "Plug-in 2.4 GHz digital guitar transmitter with 1 Mohm input, low latency and no audible packet-rate whine.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eenewseurope.com/en/low-latency-wireless-guitar-jack-claims-superiority-to-a-wired-link/",
+   "what": "Opened: commercial jack transmitter with 2.3 ms latency, 15 h from two AAA cells, triple-channel repeats, players notice delay above about 3 ms, cable capacitance loading, RF upsetting nearby active guitar electronics"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Pickup_(music_technology)",
+   "what": "Opened: measured pickup levels 16 mV rms for a string and 850 mV peak for a chord, megohm load, inductive source resonating with cable capacitance"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1863.pdf",
+   "what": "Opened: 110 dB audio ADC with a 10-sample low-latency filter option, but 18 mA AVDD and 80 mW active, too much for this cell"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlv320adc5120.pdf",
+   "what": "Opened: 108 dB dynamic range without enhancer, 9.5 mW per channel at 48 kHz, 11-12 mA for two channels, 10 kohm input: shows 100 dB is feasible inside the battery budget"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlv320adc3101.pdf",
+   "what": "Opened: low-power audio ADC, 10 mW mono at 48 kHz, 17/fs or 11/fs group delay, 92 dB SNR and 35 kohm input, so it needs a buffer and misses 100 dB"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "audio-analog",
+  "rf-2g4",
+  "emi-sensitive",
+  "battery-charging",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The radio burst rate itself falls in the audio band, so a megohm audio input must reject rectified RF and supply droop from a transmitter a centimetre away.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell, 5 V USB; about 3.3 V analog, 1.8-3.3 V digital",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "nRF52840"
+ ],
+ "good_design_must": [
+  "JFET or CMOS buffer input with 1 Mohm load, RF filtering ahead of the first semiconductor junction and ESD protection with negligible leakage",
+  "Input range of at least 2 V peak without clipping, given a single-cell supply",
+  "Separate low-noise analog supply so radio burst current does not modulate the preamp or ADC reference",
+  "Audio converter with about 100 dB dynamic range and a low-latency filter, clocked by a proper low-jitter audio clock with a defined relation to the radio",
+  "Antenna at the end away from the plug with its required clearance from cell and metal, matched to 50 ohm",
+  "Average current within about 22 mA and true sleep under 10 uA including ADC, regulators and battery sensing",
+  "Plug mechanically anchored to case or board, USB-C with both CC resistors, charger current suited to a 200 mAh cell and cell protection"
+ ],
+ "traps": [
+  "Bipolar or unfiltered op-amp input rectifying 2.4 GHz bursts into a 1 kHz tone",
+  "Radio and preamp sharing one regulator so burst droop is audible",
+  "Antenna beside the plug sleeve or covered by the cell",
+  "Choosing an ADC for low power that misses the dynamic range, or attenuating the 4 V peak-to-peak input with a megohm divider whose own noise costs the 100 dB"
+ ],
+ "length_band": "short",
+ "idea_id": "wireless-short-13",
+ "left_open": [
+  "bare SoC or module",
+  "antenna type",
+  "converter part and preamp gain structure",
+  "how the cable capacitance is selected",
+  "regulator types",
+  "plug mounting, possibly hand soldered after assembly"
+ ],
+ "arithmetic": [
+  "48 kHz x 24 bit = 1.152 Mbit/s; 1 ms packet is 144 bytes, about 154 with overhead, 0.62 ms on air at 2 Mbit/s, so one copy per ms fits and two do not",
+  "Delay: converter 10-17 samples 0.2-0.35 ms, 1 ms packet fill, 0.7 ms air, leaves about 1.9 ms of 4 ms for one repeat, receiver buffering and DAC",
+  "8 h from 200 mAh allows 25 mA, about 22 mA with 10 % reserve; estimate radio and CPU 10-12 mA average, converter 6-7 mA for one channel (TLV320ADC5120 is 11-12 mA for two), preamp and regulators 2 mA = about 21 mA or less",
+  "2 V peak = 1.41 V rms full scale; 100 dB lower is 14 uV rms, well above the 1.8 uV of a 10 kohm source in 20 kHz",
+  "10 uA sleep from 200 mAh is over 2 years, so self-discharge dominates",
+  "Stock check: nRF52840-QIAA about 33,000 and TLV320ADC5120 about 170 at JLCPCB",
+  "2 V peak is 4 V peak to peak, more than a 3.3 V single-supply stage can pass: it needs attenuation or a higher rail. Halving with 1 Mohm of divider adds about 9 uV rms (250 kohm source, 20 kHz) against 0.7 V rms full scale, about 98 dB, so the divider position matters"
+ ]
+}

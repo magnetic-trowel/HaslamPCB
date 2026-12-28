@@ -1,0 +1,75 @@
+{
+ "slug": "antenna-contest-ratio-meter",
+ "title": "Two-channel ratio meter for an antenna measuring contest",
+ "domain": "rf-test",
+ "summary": "Battery handheld that measures the dB ratio of two 1 kHz modulated square-law detector outputs over a 40 dB RF range.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.qsl.net/w1ghz/small_proj/hna.zip",
+   "what": "Archive with a paper on antenna ratiometry: HP-416 at 1 kHz with crystal detectors, drift, range switching, +/-20 dB need, peak hold and tone pointing"
+  },
+  {
+   "url": "http://www.w1ghz.org/antbook/chap9.pdf",
+   "what": "Range practice; detectors must stay in square law, poor sensitivity and matched-pair problem"
+  },
+  {
+   "url": "https://www.qsl.net/w1ghz/small_proj/small_proj.htm",
+   "what": "Project index with homebrew ratiometer and tone meter"
+  },
+  {
+   "url": "https://www.manualslib.com/manual/3312590/Hp-415e.html?page=3",
+   "what": "Search result only: tuned 1 kHz SWR meter, 15-130 Hz bandwidth, 0.15 uV full scale sensitivity"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "long-cable",
+  "ground-partition",
+  "battery-charging",
+  "display-interface"
+ ],
+ "distinct_because": "Two channels at the same frequency differ by 80 dB in voltage, so crosstalk rather than noise bandwidth sets the ratio error, and there is no sync from the source.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.0-4.2 V cell; 3.3 V and quiet analog rails",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Low-noise AC-coupled preamp per channel suited to 1-10 kohm source, both noise voltage and current considered",
+  "Channel isolation of at least 110 dB at 1 kHz, including supply and reference paths",
+  "Lock or track to modulation recovered from the strong reference channel, or equivalent tracking filter",
+  "Speaker tone frequencies kept away from the modulation and its harmonics, with separate supply decoupling",
+  "Input scheme that tolerates shields joined at the mast",
+  "dB computed as 10 log of the voltage ratio (square law), not 20 log",
+  "Modulation frequency recommended clear of both 50 and 60 Hz harmonics",
+  "Over-range and lost-modulation detection per channel"
+ ],
+ "traps": [
+  "One multiplexed ADC or shared bias reference between channels",
+  "Speaker or display current at the audio rate entering the inputs",
+  "DC-coupled gain saturating on detector drift",
+  "Using 20 log and halving the scale the wrong way"
+ ],
+ "length_band": "medium",
+ "idea_id": "rf-test-22",
+ "left_open": [
+  "analog log-ratio or digital lock-in",
+  "modulation frequency",
+  "ground and shield scheme",
+  "display and cell size",
+  "gain switching or enough converter range"
+ ],
+ "arithmetic": [
+  "40 dB RF = 10^4 voltage ratio: 5 mVpp to 0.5 uVpp",
+  "0.5 uVpp square wave has 0.225 uVrms fundamental",
+  "10 kohm thermal 12.8 nV/rtHz with 7 nV/rtHz amplifier total = 14.6 nV/rtHz; 2 s average (0.25 Hz) = 7.3 nV, 3.2 % = 0.14 dB",
+  "0.3 dB = 7 % of 0.5 uV = 36 nV against 5 mV = 103 dB if leakage took the whole allowance; at 110 dB leakage is 16 nV = 3.2 % = 0.14 dB, leaving room for 0.14 dB of noise",
+  "Test weaker by 30 dB: 5 uVpp, 2.25 uVrms; 0.5 s average noise 14.6 nV = 0.03 dB",
+  "60 Hz harmonics 960 and 1020, 50 Hz harmonics 950 and 1000: 980 +/-10 Hz clears both by at least 10 Hz",
+  "10 m coax about 1 nF with 10 kohm = 16 kHz pole, 0.2 % loss at 1 kHz",
+  "60 mA average x 10 h = 600 mAh, easily one cell"
+ ]
+}

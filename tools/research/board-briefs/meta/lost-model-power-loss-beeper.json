@@ -1,0 +1,66 @@
+{
+ "slug": "lost-model-power-loss-beeper",
+ "title": "Crash beeper that keeps chirping after the main pack is gone",
+ "domain": "drones-aero",
+ "idea_id": "drones-aero-20",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Servo-lead-powered beeper that charges a 40 mAh cell and drives a piezo for 48 h once the servo rail vanishes.",
+ "sources": [
+  {
+   "url": "https://ardupilot.org/plane/docs/common-powering-the-pixhawk.html",
+   "what": "Opened: digital servos cause spikes above 5.7 V on the servo rail; rails may supply servos up to 10.5 V"
+  },
+  {
+   "url": "https://www.digikey.com/en/products/detail/murata-electronics/PKLCS1212E4001-R1/1219314",
+   "what": "Search result: 12 mm 4 kHz SMD piezo, 84 dB at 1.5 V and 10 cm; other distributors in the same search give 75 dB minimum at +/-1.5 V, +/-12.5 V maximum, 19.5 nF, 1 to 1.8 g"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "power-boost",
+  "battery-charging",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "The trigger is loss of a very dirty supply, and loud piezo drive has to be made from a 40 mAh cell inside a 5 g, single-sided 30 x 15 mm board.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "4-8.4 V servo rail with sags and spikes; 3.0-4.2 V cell; roughly 15-25 Vpp piezo drive",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Average current in chirp mode at or below about 0.58 mA including boost losses",
+  "Silenced drain of a few microamps, with charger back-leakage and rail divider counted",
+  "Voltage boosted and/or bridge drive for the piezo, fully off between chirps, with amplitude held as the cell falls to about 3 V",
+  "Survives spikes well above 8.4 V and a reversed plug; plus is the centre pin, so reversal puts the board's ground wire on the receiver's signal pin and current into that pin must stay harmless",
+  "Rail-loss detection with seconds of filtering, valid for 5 V and 8.4 V systems",
+  "Undervoltage and overcurrent protection for the bare cell, with charge current near 0.5C or lower (20 mA)",
+  "All parts on the top side, cell area smooth underneath",
+  "Drive frequency matched to the sounder's resonance"
+ ],
+ "traps": [
+  "Boost converter left enabled or leaking the cell through its diode all winter",
+  "Charger rated for only 6 V input",
+  "Low-voltage sag mistaken for a crash",
+  "Standard charger with a minimum current far above 1C for a 40 mAh cell",
+  "Treating a reversed servo plug as simple swapped polarity: only ground and signal change places"
+ ],
+ "left_open": [
+  "microcontroller or discrete timer",
+  "boost topology or coil-driven piezo",
+  "chirp pattern",
+  "how silence is latched",
+  "charging cut-off when cold",
+  "choice of sounder"
+ ],
+ "arithmetic": [
+  "28 mAh / 48 h = 0.58 mA average",
+  "100 ms per 10 s = 1 % duty; piezo 19.5 nF x 25 V^2 x 4 kHz = 49 mW, about 13 mA at 3.7 V, about 25 mA with losses = 0.25 mA average",
+  "+/-1.5 V to +/-12.5 V adds 18.4 dB: 75 min/84 typ dB at 10 cm becomes 93/102, minus 20 dB = 73/82 dB at 1 m, so 75 dB is reachable with typical parts, and with margin on a louder sounder",
+  "75 dB at 1 m less 29.5 dB = 45 dB at 30 m",
+  "Six months 4380 h x 3 uA = 13 mAh, inside 28 mAh",
+  "Estimated mass: cell 1.2 g, sounder 1-1.8 g, 0.8 mm board 0.7 g, parts 0.4 g = 3.3-4.1 g"
+ ]
+}

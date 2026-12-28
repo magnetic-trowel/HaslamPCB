@@ -1,0 +1,74 @@
+{
+ "slug": "pink-noise-xlr-stick",
+ "title": "Pink noise stick with an XLR plug",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-17",
+ "length_band": "terse",
+ "summary": "Two-AA handheld analogue pink-noise source with a balanced XLR output from microphone to line level.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pink_noise",
+   "what": "Opened: equal energy per octave, power density falling 10 dB per decade"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "Opened: 48 V fed through 6.81 kohm in each signal line"
+  },
+  {
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/2n3903-d.pdf",
+   "what": "Opened: emitter-base breakdown of a common small transistor is guaranteed only as a 6 V minimum, so the working voltage varies"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AA_battery",
+   "what": "Opened: alkaline AA capacity 1,700-2,850 mAh"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "audio-analog",
+  "power-boost",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "The wanted signal is itself noise from a breakdown junction, so converter spurs, sample spread and filter tolerance decide the result, not a low noise floor.",
+ "size_class": "S",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "1.8-3.2 V from two AA; roughly 9-15 V analogue rail; survives 48 V phantom",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Boost rail high enough for the worst-case junction breakdown plus bias headroom, well filtered before the noise source",
+  "Converter frequency well above audio with no pulse-skipping tones inside 20 Hz-20 kHz",
+  "Pinking network with enough sections and tight parts to stay within 1 dB over three decades, including the low-cut droop at 20 Hz",
+  "Trim or automatic level setting for the junction's sample spread",
+  "Output stage delivers +4 dBu with 12 dB crest without clipping, balanced impedances on both legs",
+  "Phantom protection: blocking capacitors rated above 48 V and clamps for the plug-in surge, powered or not",
+  "Output muted or ramped at switch-on, switch-off and low-battery cutoff",
+  "Average battery draw of about 250 mW or less"
+ ],
+ "traps": [
+  "A 20 Hz high-pass that already loses 3 dB at 20 Hz",
+  "Light-load burst mode of the boost putting tones in the audio band",
+  "Running the junction from a rail that only suits a typical sample",
+  "Blocking capacitors that dump phantom charge into the output amplifier"
+ ],
+ "left_open": [
+  "noise device",
+  "rail arrangement",
+  "op amps and output driver",
+  "attenuator arrangement",
+  "low-battery cutoff method",
+  "board length",
+  "XLR mounted on the board or wired"
+ ],
+ "arithmetic": [
+  "Two AA at about 2.1 Ah (100 mA drain, to about 0.9 V per cell) and 2.4 V average = 5 Wh; / 20 h = 250 mW; about 190 mW after a 75 % converter, or 16 mA at 12 V",
+  "+4 dBu = 1.23 V rms; 12 dB crest = 4.9 V peak differential, 2.45 V per leg",
+  "-50 to +4 dBu = 54 dB of range",
+  "Second-order 10 Hz high-pass loses 0.26 dB at 20 Hz; first-order loses 0.97 dB",
+  "48 V / 6.81 kohm = 7 mA per leg into a short; the capacitor surge matters more",
+  "Tens of millivolts from the junction is the usual figure; not confirmed from a page opened here"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "stage-lead-tester-crackle-memory",
+ "title": "Stage lead tester that catches the crackle",
+ "domain": "easy-analog-no-mcu",
+ "summary": "Battery-powered no-firmware tester with a 4 x 4 wiring grid for XLR, 6.35 mm and RCA leads plus a latch for breaks of 1 ms or longer.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/XLR_connector",
+   "what": "pin 1 shield, pin 2 hot, pin 3 cold; disagreement over tying the shell to pin 1"
+  },
+  {
+   "url": "https://www.neutrik.com/en/product/nc3faav1",
+   "what": "a common PCB XLR receptacle that ties pin 1 to the shell internally, insertion force up to 20 N, over 1000 cycles"
+  },
+  {
+   "url": "https://www.neutrik.com/en/product/nc3faav2",
+   "what": "sister part with a separate shell contact and no link to pin 1"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "48 V fed through 6.81 kohm per signal conductor"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phone_connector_(audio)",
+   "what": "TS and TRS plug contact arrangement"
+  }
+ ],
+ "challenges": [
+  "dense-connector-pinout",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "through-hole",
+  "matrix-routing"
+ ],
+ "distinct_because": "Two views of the same lead conflict: a scanned grid avoids sneak paths, while 1 ms dropout capture needs every conductor watched continuously, on two dying AA cells.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "2.0-3.2 V cells; boosted rail if needed",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "One near-end line driven at a time, or an equivalent scheme, so shorts cannot light false crossings",
+  "Dropout monitoring that is continuous or samples every conductor well inside 1 ms",
+  "Monitor source impedance low enough to pull an open conductor with 5 nF across it past the threshold well within 1 ms",
+  "XLR sockets of the kind with a separate shell contact not joined to pin 1",
+  "LED drive that holds up at 2.0 V",
+  "Series resistance and clamps on every line for 48 V phantom, without dumping current into a 3 V rail that cannot absorb it",
+  "Hard auto-off with leakage below 5 µA including the lines to the sockets",
+  "Sockets fixed to the lid, with the board relieved of insertion force"
+ ],
+ "traps": [
+  "Common XLR receptacles that bond pin 1 to the shell make every lead show a shell link",
+  "Scan slow enough for the eye misses millisecond breaks",
+  "High-value pull resistors with 5 nF hide breaks",
+  "Phantom clamped into the battery rail raises it above the logic's rating"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-analog-no-mcu-20",
+ "left_open": [
+  "scan rate and logic family",
+  "how 1 ms monitoring coexists with the grid",
+  "boost converter or direct cell drive",
+  "LED colour and size",
+  "connector models",
+  "whether to show which conductor broke"
+ ],
+ "arithmetic": [
+  "4 x 4 = 16 lights",
+  "50 m at about 100 pF/m (typical cable, estimate) = 5 nF; with 100 kohm the time constant is 0.5 ms, with 10 kohm 50 µs",
+  "Phantom fault: 48 V / 6.81 kohm = 7 mA per conductor, 14 mA for two",
+  "2000 mAh / 20 mA = 100 h of use; 20 mA at 2.5 V = 50 mW, ample for one driven row of LEDs",
+  "5 µA x 8760 h = 44 mAh a year when off",
+  "Lines to watch: 4 conductors"
+ ]
+}

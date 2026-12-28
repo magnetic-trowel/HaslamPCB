@@ -1,0 +1,64 @@
+{
+ "slug": "inline-reluctor-pickup-adapter",
+ "title": "Inline crank and cam pickup adapter, two channels, no processor",
+ "domain": "automotive",
+ "summary": "Two-channel adaptive zero-crossing conditioner turning VR crank/cam pickups into 5 V edges, sealed inline in the harness.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.megamanual.com/ms2/pickups.htm",
+   "what": "VR levels 0.6 V idle to about 50 V, 20 mV AC minimum cranking, coil 400-1450 ohm, only the steep crossing is usable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm1815.pdf",
+   "what": "Adaptive arming at 80 % of peak with true zero-crossing trigger; minimum input 150 mVp-p, so it does not meet the 40 mV peak cranking case directly"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "emi-sensitive",
+  "automotive-transient",
+  "surge-esd",
+  "long-cable",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Signal amplitude spans over 1000:1 while the zero crossing itself is the timing reference, so hysteresis must track amplitude without moving the edge.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 2,
+ "voltages": "6-16 V in, transients and 24 V jump start; 5 V",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "Truly differential inputs, neither coil lead grounded",
+  "Amplitude-tracking arming threshold with switching at zero crossing, arming below 40 mV peak",
+  "Input series resistance and clamp rated for continuous 50 V peak current and dissipation",
+  "Input filter delay small against 6 us (0.25 degree at 7000 rpm)",
+  "Low-dropout or otherwise 5 V-valid supply at 6 V battery, after the reverse-protection drop",
+  "Outputs protected against battery short, with defined idle state for open pickup",
+  "Falling edge corresponds to the steep crossing with polarity marked on silkscreen"
+ ],
+ "traps": [
+  "Choosing LM1815, whose 150 mVp-p minimum misses the 80 mVp-p cranking signal, or running it at default timing",
+  "Peak detector that decays between single cam teeth 0.6 s apart and then passes noise",
+  "RC input filter that shifts timing at redline",
+  "5 V regulator falling out at 6 V cranking minus the reverse diode"
+ ],
+ "length_band": "medium",
+ "idea_id": "automotive-09",
+ "left_open": [
+  "dedicated VR interface IC or discrete comparators",
+  "transient clamp scheme and level",
+  "regulator",
+  "strain relief method"
+ ],
+ "arithmetic": [
+  "60 tooth positions x 7000/60 rev/s = 7000 /s; at 200 rpm 200 /s",
+  "7000 rpm = 42000 deg/s, 1 deg = 23.8 us, 0.25 deg = 6 us",
+  "Cam at 100 rpm = 0.6 s per revolution",
+  "Cranking tooth pitch 6 deg, 0.5 deg = 30 electrical deg, so offset may be up to sin30 = 50 % of a sinusoidal 40 mV peak (20 mV)",
+  "0.25 deg = 15 electrical deg at 7 kHz: single-pole tau must stay below about 6 us",
+  "50 V / 40 mV = 1250:1 amplitude range",
+  "Amplitude is proportional to speed, so one pickup spans 35:1 from 200 to 7000 rpm (40 mV becomes 1.4 V; 50 V at the top is 1.4 V at cranking); the 1250:1 range is across all pickups and gaps"
+ ]
+}

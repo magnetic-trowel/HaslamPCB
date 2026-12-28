@@ -1,0 +1,84 @@
+{
+ "slug": "static-ram-30-pin-simm-4mb",
+ "title": "4 MB 30-pin SIMM built from modern static RAM",
+ "domain": "retro-computing",
+ "idea_id": "retro-computing-19",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "Drop-in 4M x 8 fast-page 30-pin SIMM that emulates 70 ns DRAM using 3.3 V asynchronous SRAM and strobe-timed logic.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/SIMM",
+   "what": "30-pin pinout, 5 V supply, two ground pins, shared data pins, fast page mode"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Dynamic_random-access_memory",
+   "what": "60 ns grade timings: tRAC 60, tAA 30, tCAC 15 ns, used to set the slower 70 ns targets"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/08f9655534561369b795f2ca91f62f3d.pdf",
+   "what": "IS61WV204816BLL: 10 ns access, 6 ns OE access, 6 ns data setup, 100 mA, VIH limit VDD + 0.3 V"
+  },
+  {
+   "url": "https://api.github.com/repos/kr239/Macintosh-IIx-RAM-SIMM/readme",
+   "what": "Mac II/IIx hold WE low during CAS-before-RAS refresh, which breaks normal 4 MB SIMMs"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/garrettsworkshop/RAMSIMM-30/release/Documentation/RAMSIMM30SelectionGuide.pdf",
+   "what": "88.9 mm x 20.6 mm module size, under 8 mm thick, 70 ns grade"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/garrettsworkshop/RAMSIMM-30/release/Documentation/SIMMInstallationGuide.pdf",
+   "what": "new SIMMs slightly thinner than legacy ones and fit loosely in aged sockets"
+  },
+  {
+   "url": "https://tinkerdifferent.com/threads/what-is-the-thickness-of-ram-simms-30-pins.741/post-4569",
+   "what": "originals measured 1.11-1.24 mm; 1.6 mm far too thick; 1.2 mm available at JLCPCB"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "level-shifting",
+  "fast-pulse",
+  "mechanical-constraint",
+  "double-sided",
+  "fine-pitch"
+ ],
+ "distinct_because": "Clockless DRAM protocol emulation timed only from two ringing strobes, with 5 V translation both ways inside a 20 ns access.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Provide 22 multiplexed address bits: 11 row bits latched at RAS falling, 11 column bits flowing through before CAS falls",
+  "Show a timing budget meeting 20 ns from CAS and 35 ns from column address, including both translations",
+  "Block SRAM writes and data drive during CAS-before-RAS refresh with write enable low or high",
+  "Hold early-write data and column address long enough for the SRAM write",
+  "Use 5 V tolerant inputs on every bus-facing pin and TTL-valid outputs",
+  "Condition RAS and CAS against ringing without spending the access budget",
+  "1.2 mm board with card-edge plating and correct 88.9 mm outline, notch and holes",
+  "Decouple the regulator and SRAM for eight outputs switching at once"
+ ],
+ "traps": [
+  "Treating CAS-before-RAS as a normal cycle",
+  "Latching the column address and only then starting the SRAM access",
+  "Driving 5 V signals into the SRAM",
+  "Relying on RC delays with wide tolerance for write timing"
+ ],
+ "left_open": [
+  "programmable or discrete logic",
+  "one 32 Mbit or two 16 Mbit SRAMs",
+  "regulator",
+  "strobe conditioning",
+  "output series damping"
+ ],
+ "arithmetic": [
+  "11 row + 11 column = 22 bits = 4 M locations; 2M x 16 SRAM = 4 MB using byte lanes",
+  "From CAS with address already flowing: about 4 ns in + 5 ns logic + 6 ns OE + 4 ns out = 19 ns of 20 ns, too thin at worst case; leaving the SRAM outputs enabled during reads and gating only the bus driver from CAS removes the 6 ns",
+  "From column address: 4 + 4 latch + 10 SRAM + 4 out = 22 ns of 35 ns",
+  "0.1 A x (5 - 3.3) V = 0.17 W in a linear regulator; eight modules draw about 0.8 A from 5 V",
+  "IS61WV204816BLL-10TLI showed 173 in stock at JLCPCB, enough for 24 modules but thin; TSOP-48 body about 12 x 20 mm fits lengthwise"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "player-piano-88-solenoid-driver",
+ "title": "88-key solenoid driver for restored player pianos",
+ "domain": "motor-stepper-dc",
+ "summary": "90-channel 24 V solenoid driver with per-key strike and hold levels, USB and DIN MIDI, and independent protection against stuck coils.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/06/17/leaky-player-piano-gets-midi-upgrade-in-youtube-restomod/",
+   "what": "88 MOSFETs on shift registers, PWM for volume, staggered chords, advice to twist coil pairs"
+  },
+  {
+   "url": "https://piano.alnwlsn.com",
+   "what": "working conversion: 22 simultaneous note limit, one solenoid detached, sticky keys, sustain pedal not handled"
+  },
+  {
+   "url": "https://patents.google.com/patent/US5756910",
+   "what": "strike then low-power hold; watchdog that turns solenoids off without a refresh every 40-50 ms"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "high-current",
+  "matrix-routing",
+  "dense-connector-pinout",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Ninety independently modulated inductive channels, a 21 A shared return and single-fault protection against a shorted driver on one board.",
+ "size_class": "XL",
+ "est_parts": 480,
+ "est_layers": 4,
+ "voltages": "24 V in; 5 V, 3.3 V logic",
+ "max_current_A": 21,
+ "named_parts": [],
+ "good_design_must": [
+  "90 low-side (or equivalent) channels with recirculation path for each coil",
+  "A generation scheme that can really deliver 90 independent duties above about 18 kHz; a single shift chain cannot",
+  "Coil supply disconnect, whole-board or per group, independent of the channel transistors",
+  "Hardware watchdog plus gate pull-downs so outputs are off during reset and programming",
+  "Per-channel or per-group current or voltage sensing that identifies open, short and stuck outputs",
+  "Return copper sized for 21 A and arranged so chord current does not cross logic or USB reference; USB isolated or otherwise proven against the ground shift",
+  "Reverse-polarity and hot-plug protection rated for 25 A, with bulk capacitance rated for ripple",
+  "Opto-isolated DIN MIDI input; keyed harness connectors in key order"
+ ],
+ "traps": [
+  "Watchdog only turns gates off, which does nothing for a shorted transistor",
+  "Bit-banged PWM for 88 outputs over one serial chain: far too slow above the audible range",
+  "All hold PWM edges synchronous, adding ripple and noise",
+  "Bulk capacitors expected to carry a 60 ms chord instead of the supply"
+ ],
+ "length_band": "long",
+ "idea_id": "motor-stepper-dc-02",
+ "left_open": [
+  "MCU",
+  "PWM generation",
+  "grouping of protection",
+  "fault sensing",
+  "USB isolation",
+  "connector family",
+  "copper weight"
+ ],
+ "arithmetic": [
+  "24 V / 16 ohm = 1.5 A, 36 W; 0.3 A hold = 1.44 W",
+  "24 V / 8 ohm = 3 A pedal; 0.6 A hold = 2.9 W",
+  "12 x 1.5 + 3 = 21 A; with recirculation 22 held keys draw about 0.06 A each from the supply, 1.3 A: 22-23 A worst, inside 25 A",
+  "21 A x 60 ms = 1.3 C, so 2 V droop would need 0.63 F: the supply must carry strikes",
+  "90 bits x 20 kHz x 64 levels = 115 Mbit/s on one chain; split into 8-bit chains 10 Mbit/s",
+  "Three MIDI bytes at 31250 baud = 0.96 ms",
+  "One-second stuck coil deposits 36 J, a few tens of kelvin at most in a typical coil body",
+  "Coil figures are engineering estimates, not from a cited datasheet",
+  "Strikes last 20-60 ms, so a 22-note chord under a 12-key limit delays the last 10 notes by one strike time, not a few ms; the 5 ms latency applies to notes that find a free slot"
+ ]
+}

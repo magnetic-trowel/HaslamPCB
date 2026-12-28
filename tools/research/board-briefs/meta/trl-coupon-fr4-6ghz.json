@@ -1,0 +1,66 @@
+{
+ "slug": "trl-coupon-fr4-6ghz",
+ "title": "VNA calibration coupon for parts on our standard 4-layer board",
+ "domain": "rf-test",
+ "idea_id": "rf-test-20",
+ "length_band": "terse",
+ "summary": "Passive TRL calibration and verification coupon with SMA launches for measuring chip parts on 4-layer FR-4 to 6 GHz.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hforsten.com/trl-measurements-with-homemade-vna-and-open-source-software.html",
+   "what": "opened: TRL microstrip coupon on 4 layers, about 57 ohm measured, 4.2 and 5.8 GHz resonances in the 18 mm line; author suspects planes joined only near the SMAs"
+  },
+  {
+   "url": "https://hforsten.com/rf-power-detector-and-scalar-network-analyzer.html",
+   "what": "opened: 0.34 mm line against 1.5 mm SMA pad and the need for a plane cutout"
+  },
+  {
+   "url": "https://jlcpcb.com/impedance",
+   "what": "opened: 4-layer stackup, 0.21 mm 7628 prepreg, dielectric constant 4.4"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "mechanical-constraint",
+  "odd-outline"
+ ],
+ "distinct_because": "The copper is the whole product: identical launches, line-length selection and board edges at different distances decide whether the calibration is solvable.",
+ "size_class": "S",
+ "est_parts": 22,
+ "est_layers": 4,
+ "voltages": "none (passive, VNA level)",
+ "max_current_A": 0,
+ "named_parts": [],
+ "good_design_must": [
+  "Identical launch geometry on every port, with the reference plane at the same distance from every connector",
+  "Line impedance computed for the actual JLCPCB stackup and ordered as controlled impedance",
+  "Ground relief under the SMA signal pad tuned to the stackup",
+  "Ground layers stitched along the full length of every line, spaced well below a quarter wavelength at 6 GHz",
+  "At least two delay lines, whose 20-160 degree windows overlap and cover 0.3-6 GHz",
+  "Series site with reference planes at the pads, and load resistors with low parasitics placed at the same plane as the reflect",
+  "A stepped line with calculable response, dimensions recorded",
+  "Silkscreen naming each standard with length difference or delay"
+ ],
+ "traps": [
+  "One delay line only, which passes 180 degrees in band",
+  "Stitching grounds only near connectors, giving resonances in the long line",
+  "Using a different launch or taper on the load or reflect",
+  "Meandering or bending the long line so its impedance or launch differs from the thru"
+ ],
+ "left_open": [
+  "microstrip or grounded coplanar",
+  "number and lengths of delay lines",
+  "open or short as the reflect",
+  "stepped outline, slots, or another way to reach the edges",
+  "form of the mismatch standard"
+ ],
+ "arithmetic": [
+  "Effective permittivity about 3.3: 165 mm/ns",
+  "35 mm extra line: 23 degrees at 0.3 GHz, 153 at 2 GHz; 12 mm: 20 degrees at 0.76 GHz, 157 at 6 GHz; so two lines cover 0.3-6 GHz with overlap",
+  "20 degrees at 100 MHz would need 92 mm extra, which does not fit 100 mm with a thru and launches: hence the load below 300 MHz",
+  "6 GHz wavelength on board about 27.5 mm",
+  "Up to 14 SMAs (thru 2, reflect 2, load 2, two lines 4, series 2, mismatch 2): 7 rows at 14 mm = 98 mm, tight; stepped or four-sided use of edges helps",
+  "57 ohm against 50 is 23.7 dB return loss"
+ ]
+}

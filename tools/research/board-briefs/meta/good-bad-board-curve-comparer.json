@@ -1,0 +1,63 @@
+{
+ "slug": "good-bad-board-curve-comparer",
+ "title": "Curve comparer for finding dead parts on unpowered laptop boards",
+ "domain": "src-reddit",
+ "summary": "USB-powered two-probe V-I signature tester that alternates between a good and a suspect board and streams curves to a PC.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/esp32-based-v-i-curve-tester-for-board-repair-front-end-works-adc-noise-is-the/",
+   "what": "Build log: 100 Hz, +/-7.4 V, 970R/9.91k/100k, loop and waviness on the 100k range, suggested causes and rails that cannot sink clamp current"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "high-impedance",
+  "surge-esd",
+  "mixed-signal",
+  "usb-fs"
+ ],
+ "distinct_because": "Probe-node capacitance must stay in the tens of picofarads while surviving a charged 20 V bulk capacitor and carrying a channel switch rated for continuous alternation.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5 V USB; about +/-12 V; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Current measured directly across the source resistor with adequate common-mode range and rejection",
+  "Low-capacitance, low-leakage clamping at each probe node, energy limited by series resistance",
+  "Clamp current given a path to sink on both bipolar rails",
+  "Total board capacitance at the probe node of a few tens of pF, including the off state of the channel switch",
+  "Channel switching without a wear limit, or with a justified life",
+  "External ADC with near-simultaneous voltage and current sampling",
+  "Reconstruction filtering of the generated sine",
+  "Overvoltage survivable with USB unplugged"
+ ],
+ "traps": [
+  "Large TVS directly on the probe node",
+  "Solid-state switch off-capacitance or leakage as big as the 100k signal",
+  "DC-DC rails pumped up by clamp current",
+  "Sense amplifier inputs exceeding rails when the probe touches 20 V"
+ ],
+ "length_band": "short",
+ "idea_id": "src-reddit-01",
+ "left_open": [
+  "current sense topology",
+  "channel and range switch technology",
+  "ADC and MCU",
+  "bipolar supply",
+  "screen left grounded or driven",
+  "no USB isolation requested; ground clip is common with the PC"
+ ],
+ "arithmetic": [
+  "7 V/100 kohm = 70 uA; 1 % = 0.7 uA",
+  "1 nF at 100 Hz = 1.59 Mohm, 7 V gives 4.4 uA = 6.3 % loop",
+  "0.7 uA at 7 V and 100 Hz = 10 Mohm = 159 pF total; 1 m coax about 100 pF leaves about 60 pF for the board",
+  "7 mA peak on 1k range, under 0.2 W from +/-12 V",
+  "20 V rail against -7 V drive on 1k range = 27 mA, 0.73 W peak in the source resistor",
+  "4 flips/s x 8 h = 115,000 operations a day, too many for a mechanical relay",
+  "100 Hz x 200 points x 4 bytes = 80 kB/s, fits full-speed USB"
+ ]
+}

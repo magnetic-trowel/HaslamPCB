@@ -1,0 +1,71 @@
+{
+ "slug": "solar-virtual-fence-collar",
+ "title": "Solar collar that keeps cattle behind a line on a map",
+ "domain": "agriculture",
+ "summary": "Solar GNSS and LTE-M cattle collar with a sounder and a 3 kV pulse stage whose energy, rate and count are capped in hardware.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.npws.ie/sites/default/files/publications/pdf/IWM140.pdf",
+   "what": "Commercial collar figures: 0.2 J and 3 kV per pulse, 82 dB at 1 m, 2.3 W solar peak, 0.5 mA to 1.5 A, LTE-M, -25 to 65 C, 1446 g carried"
+  },
+  {
+   "url": "https://www.halterhq.com/animal-welfare-charter/system-overview",
+   "what": "Another maker's maximum pulse of 0.45 J; pulse only after the primary cues are ignored"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Virtual_fencing",
+   "what": "Cue sequence, product types and welfare concerns including device-failure modes"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "rf-cellular",
+  "high-voltage",
+  "energy-harvesting",
+  "safety-interlock",
+  "creepage"
+ ],
+ "distinct_because": "A kilovolt pulse stage with non-software energy and rate limits shares a palm-sized board with GNSS and cellular receivers on a 15 mW budget.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "1.5 W solar panel; 3.0-4.2 V Li-ion cell; low-voltage logic rails; about 3 kV pulse",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "LTE-M (no 2G)",
+  "18650 cell"
+ ],
+ "good_design_must": [
+  "Pulse energy bounded by what the storage element can hold at its hardware-limited voltage, below 0.25 J at worst tolerance",
+  "Minimum 10 s spacing and limit of three in any ten minutes enforced by logic independent of the main firmware, surviving a processor reset",
+  "Pulse enable requires independent evidence that the sounder is running, such as sensed drive current or sound, and is inhibited in hardware by USB power",
+  "Single-fault behaviour considered: shorted switch, stuck pin and brown-out all give no pulse",
+  "kV output has creepage, slots or potting clearance suited to 3 kV and is separated from logic, antennas and board edge",
+  "Discharge loop closes through the studs and transformer secondary only; logic supply and resets are protected from the coupled transient",
+  "GNSS and cellular antennas face up with adequate ground and clearance from battery, studs and each other",
+  "Charging blocked below 0 C, and the 15 mW average shown in a budget with modem peaks supplied at low cell temperature"
+ ],
+ "traps": [
+  "Making the rate limit or lockout a firmware timer that a reset clears",
+  "Pulse return current sharing the logic ground, so every pulse resets the processor",
+  "Sizing the storage capacitor by nominal rather than worst-case voltage, exceeding the cap",
+  "Placing antennas where the animal's neck detunes them"
+ ],
+ "length_band": "short",
+ "idea_id": "agriculture-24",
+ "left_open": [
+  "processor and radio modules",
+  "antenna types",
+  "pulse topology and transformer",
+  "how the hardware limits are built",
+  "charger and rails"
+ ],
+ "arithmetic": [
+  "Reserve: 15 mW x 504 h = 7.6 Wh; an 18650 of 3.4 Ah x 3.6 V = 12.2 Wh, 70 % usable when cold = 8.6 Wh, about 24 days",
+  "Solar: 1.5 W x 0.5 equivalent full-sun hour x 0.7 = 0.53 Wh/day against 0.36 Wh/day used",
+  "GNSS far from line: 90 mW x 8 s / 300 s = 2.4 mW; LTE-M: about 8 J per report / 1800 s = 4.4 mW; remainder for accelerometer, BLE, MCU, sounder and near-line fixes (estimates)",
+  "Pulse: 0.2 J at 50 % conversion = 0.4 J from the cell, 0.4 W if charged over 1 s; at most 3 in 10 min, negligible for the battery",
+  "JLCPCB lookup: LTE-M modules (SIM7080G, nRF9160) and a GNSS module (MAX-M10S) had stock, BG95-M3 did not; no modem is named; the pulse transformer may need consignment or hand assembly"
+ ]
+}

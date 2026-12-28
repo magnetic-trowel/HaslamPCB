@@ -1,0 +1,71 @@
+{
+ "slug": "speaking-electronics-bench-braille",
+ "title": "A talking electronics bench for blind students",
+ "domain": "mcu-devboards",
+ "summary": "Battery-powered tactile electronics bench whose binding posts, braille and keys form the board's front and whose built-in meter speaks the voltage, resistance, continuity or current.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/08/29/breakout-boards-for-the-blind/",
+   "what": "Opened: solder-bump braille breakout boards for a blind student, breadboard problems, reader question on resistor colour codes"
+  },
+  {
+   "url": "https://hackaday.com/2017/10/31/making-braille-signs-out-of-pcbs/",
+   "what": "Opened: solder braille on PCBs, 0.6 mm dot height guideline, difficulty getting even height"
+  },
+  {
+   "url": "https://www.access-board.gov/ada/guides/chapter-7-signs/",
+   "what": "Opened: sign braille geometry, dot spacing 0.090-0.100 in, height 0.025-0.037 in, diameter 0.059-0.063 in"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "surge-esd",
+  "class-d",
+  "precision-adc",
+  "double-sided",
+  "battery-charging"
+ ],
+ "distinct_because": "The PCB face is the tactile user interface, so all circuitry hides behind it, while a twelve-post selector must serve both 10 ohm and 1 Mohm next to an audio amplifier on one cell.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "USB-C 5 V; 3.0-4.2 V cell; 3.3 V; posts to +/-12 V, survive 24 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Any two posts selectable with either polarity and floating circuits",
+  "Low resistance measured with separate sense paths or equivalent, so selector and protection resistance cancel",
+  "Leakage of selector and protection low enough for 2 % at 1 Mohm",
+  "24 V across any pair in any mode survived without fuse replacement, current shunt included",
+  "Detects external voltage before a resistance measurement",
+  "Speech, motor and measurement separated in time or by supply filtering",
+  "Measurement blocked or isolated while USB is connected",
+  "Front face free of components other than posts, keys, braille and volume control, with ESD protection at every post"
+ ],
+ "traps": [
+  "Printed paste domes come out about 0.1 mm high instead of 0.6 mm",
+  "Two-wire resistance reading through analog switches of tens of ohms",
+  "Selector switches that cannot pass or block negative voltages",
+  "Protection diodes whose leakage loads the 1 Mohm range"
+ ],
+ "length_band": "medium",
+ "idea_id": "mcu-devboards-07",
+ "left_open": [
+  "processor",
+  "post selector technology",
+  "speech storage and playback",
+  "braille dot construction",
+  "charger and audio parts",
+  "how the USB earth problem is solved"
+ ],
+ "arithmetic": [
+  "Paste dome: 1.5 mm pad x 0.12 mm stencil at 50 % metal = 0.106 mm3, giving a cap about 0.12 mm high; a 0.6 mm dome on that pad needs about 0.64 mm3, six times more",
+  "2 % of 10 ohm = 0.2 ohm, smaller than selector resistance",
+  "Clips: 200 x 0.7 s x 16 kHz x 2 bytes = 4.5 MB per language, 9 MB for two uncompressed, about 2.2 MB as 4-bit ADPCM",
+  "Battery: 2500 mAh x 3.7 V = 9.25 Wh; 10 h allows about 0.8 W average after losses against an estimated 0.6 W",
+  "Shunt path: 0.25 V / 0.5 A = 0.5 ohm total including protection",
+  "Correction to the idea: current uses its own pair of posts instead of any two; binding posts are hand-fitted",
+  "1 Mohm at 1 uA test current: 2 % is 20 nA total leakage from selector, protection and board surface"
+ ]
+}

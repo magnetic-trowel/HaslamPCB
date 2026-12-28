@@ -1,0 +1,73 @@
+{
+ "slug": "tem-loop-transmitter-10a",
+ "title": "Loop current transmitter for shallow TEM soundings, 10 A off in 5 µs",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-05",
+ "length_band": "medium",
+ "summary": "Battery-powered bipolar 10 A loop transmitter with a 5 µs linear turn-off, damped tail, microamp off-state current and isolated sync and current monitor.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Transient_electromagnetics",
+   "what": "read: method, fast cut-off requirement, depth and power classes"
+  },
+  {
+   "url": "https://pubs.usgs.gov/publication/70015267",
+   "what": "search result: transmitter turn-off ramp distorts mostly the near-surface layers"
+  },
+  {
+   "url": "https://www.mdpi.com/1424-8220/21/19/6624/htm",
+   "what": "search result: smaller loop shortens the ramp; actual ramp is measured with an oscilloscope"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "gate-drive",
+  "inductive-load",
+  "fast-pulse",
+  "high-voltage",
+  "isolation-signal"
+ ],
+ "distinct_because": "Bipolar repetitive pulses where the quality after turn-off (damping, microamp leakage, repeatable straight ramp) matters as much as the 300 V clamp itself.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "11-14.6 V in; loop terminals to about ±300-400 V in turn-off; gate and logic rails",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Bridge and clamp devices rated with margin above the 300-400 V turn-off voltage, including layout inductance",
+  "Defined clamp giving near-constant voltage in both polarities",
+  "Damping matched to loop L and stray C, adjustable or valid for both loops",
+  "Regulated pulse current from 11 V upward with ripple stopped or filtered in the off time",
+  "Off-state leakage path below 10 µA, including gate-drive and sense bias currents",
+  "Isolated current monitor with several MHz bandwidth and high common-mode transient immunity",
+  "Isolated sync derived from the actual turn-off command",
+  "Reverse battery, open-loop and shorted-loop protection"
+ ],
+ "traps": [
+  "Relying on MOSFET avalanche as the clamp, with voltage drifting with temperature",
+  "Current monitor corrupted by the terminal voltage step",
+  "High-side bootstrap or gate-drive current leaking through the loop in the off time",
+  "Regulator output capacitance dumping current into a shorted loop"
+ ],
+ "left_open": [
+  "regulator topology",
+  "clamp type and voltage",
+  "dissipate or recover the energy",
+  "damping network",
+  "controller",
+  "current sensor technology",
+  "loop and battery connectors"
+ ],
+ "arithmetic": [
+  "L = (2 mu0 a/pi)(ln(a/r)-0.774), a=20 m, r=0.89 mm: 148 µH; a=10 m: 68 µH",
+  "R = 80 m x 0.0172/2.5 = 0.55 ohm; 10 A needs 5.5-6.5 V, inside 11 V",
+  "Turn-off: 150 µH x 10 A / 5 µs = 300 V; energy 0.5 x 150 µH x 100 = 7.5 mJ; x 60/s = 0.45 W",
+  "Rise from 11 V with 0.6 ohm: about 0.2 ms, so 2 ms settling is easy",
+  "Ring at 150 µH, 1 nF: 411 kHz; critical parallel R about 190 ohm; L/R 0.8 µs, so 10 A to 1 mA takes 9.2 tau = 7 µs",
+  "Unregulated 11-14.6 V / 0.65 ohm = 17-22 A",
+  "Loop power 10² x 0.6 = 60 W at 50 % duty = 30 W mean; 45 W from battery = 3.8 A; 3 h = 11 Ah (a linear regulator would take 5 A, 15 Ah), inside 24 Ah",
+  "A 190 ohm damper carries 1.6 A at 300 V, so the clamp releases near 1.6 A and the rest decays exponentially: 1.6 A to 1 mA is 7.4 tau = 5.8 µs, inside the 10 µs allowed"
+ ]
+}

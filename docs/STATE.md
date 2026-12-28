@@ -306,6 +306,7 @@ Set one with `--set NAMESPACE.KEY=VALUE`. Listed: settings whose default is a tr
 | `recycle` | `True` | when every window is exhausted and time is left, sample them all … |
 | `patience_cycles` | `2` | stop after this many full cycles over the windows in a row accept … |
 | `starts` | `2` | independent starts of the whole run, the best finished board … |
+| `second_router` | `'trouting'` | a kept board that still has open connections is routed once more … |
 | `final_power_copper` | `True` | the kept board's power copper (haslam.route.power_copper through … |
 | `final_link_repair` | `True` | then the module links whose copper fell furthest short of their … |
 
@@ -340,6 +341,7 @@ Default shown where the code states one; a variable read in several files is lis
 | [route/critical_recheck.py](../haslam/src/haslam/route/critical_recheck.py) | `HASLAM_ZONE_FILL_TIMEOUT` = `900` |
 | [route/drc.py](../haslam/src/haslam/route/drc.py) | `HASLAM_KICAD_CLI` |
 | [route/escape.py](../haslam/src/haslam/route/escape.py) | `HASLAM_ESCAPE_CACHE` |
+| [route/external.py](../haslam/src/haslam/route/external.py) | `HASLAM_EXTERNAL_ROUTERS` |
 | [route/fr_entry.py](../haslam/src/haslam/route/fr_entry.py) | `HASLAM_FR_PIN_ENTRIES`, `HASLAM_OPERATING` |
 | [route/freerouting.py](../haslam/src/haslam/route/freerouting.py) | `HASLAM_BRIDGE_FREEROUTING`, `HASLAM_FREEROUTING`, `HASLAM_FR_LOCKDIR` = `/tmp/haslam-fr-slots`, `HASLAM_FR_RAW_DIR`, `HASLAM_FR_RECORD`, `HASLAM_FR_SLOTS`, `HASLAM_FR_WORK_BUDGET`, `HASLAM_FR_XMX` = `6g` |
 | [route/stepcache.py](../haslam/src/haslam/route/stepcache.py) | `HASLAM_CHARGE_FILE`, `HASLAM_STEP_CACHE`, `HASLAM_STEP_CACHE_MAX_GB` |

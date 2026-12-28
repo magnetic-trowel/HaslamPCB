@@ -1,0 +1,65 @@
+{
+ "slug": "dual-source-entropy-usb-stick",
+ "domain": "security-safety",
+ "title": "USB entropy stick, two inspectable noise sources",
+ "summary": "USB stick with an avalanche source and a modular entropy multiplier, separately streamed and checkable with an economy scope.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://betrusted.io/avalanche-noise.html",
+   "what": "10-30 V bias, microamp operation, junction noise table, amplitude about 50% lower at 80 C and 50% higher at 0 C, EM attack paths on both source types"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/waywardgeek/infnoise/master/README.md",
+   "what": "gain 1.82 gives 0.864 bit per bit; 300 kbit/s raw measured at 259 kbit/s entropy; argument against amplifying tiny noise"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "power-boost",
+  "usb-fs",
+  "emi-sensitive",
+  "mixed-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Interference is a security failure rather than a noise figure: a boost converter and USB sit within 22 mm of a microamp noise node, and the residue must be demonstrably small.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "5 V USB; 10-30 V bias; low-voltage analog and logic rails",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Bias supply above the junction breakdown plus current-source headroom, well filtered",
+  "High-impedance low-microamp bias, buffered before gain and test point",
+  "Bias current can be disabled with the converter still running",
+  "Multiplier with non-overlapping clock phases, low-leakage hold capacitors and settled op-amps at about 300 kbit/s",
+  "Independent supplies or filtering so one source does not imprint on the other",
+  "Streams kept separate and raw over USB",
+  "Shielding or a shield footprint for the noise node that can be opened for inspection",
+  "Junction with breakdown well above the Zener region"
+ ],
+ "traps": [
+  "Boost ripple amplified as if it were noise",
+  "Test point tied straight to the high-impedance junction",
+  "XORing both sources on board so a dead one is unseen",
+  "Noise verified only at room temperature"
+ ],
+ "length_band": "terse",
+ "idea_id": "security-safety-16",
+ "left_open": [
+  "noise junction and bias voltage",
+  "converter type and frequency",
+  "MCU and USB clocking",
+  "avalanche sampling rate and resolution",
+  "shield style",
+  "USB suspend behaviour",
+  "board length and case"
+ ],
+ "arithmetic": [
+  "log2(1.82) = 0.864; 200 / 0.864 = 231 kbit/s raw minimum; 300 kbit/s raw gives 259 kbit/s",
+  "300 kbit/s multiplier plus an example 100 kS/s x 8 bit avalanche stream = 1.1 Mbit/s, well inside full-speed USB bulk",
+  "30 V x 10 uA = 0.3 mW, so the bias is negligible in the 100 mA budget",
+  "200 mV / 30 = 6.7 mV, still visible on a cheap scope at 2-5 mV per division"
+ ]
+}

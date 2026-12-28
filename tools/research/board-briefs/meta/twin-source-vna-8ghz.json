@@ -1,0 +1,77 @@
+{
+ "slug": "twin-source-vna-8ghz",
+ "title": "Two-port vector network analyser with a source behind each port, 10 MHz to 8 GHz",
+ "domain": "rf-test",
+ "summary": "Four-receiver two-port network analyser to 8 GHz with one synthesiser per port, a separate LO synthesiser, coherent digitising and USB.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hforsten.com/designing-a-low-cost-high-performance-10-mhz-15-ghz-vector-network-analyzer.html",
+   "what": "source-per-port architecture, bridge loss 3-5 dB and 20 dB directivity, about 10 W, connector-gap leakage of -70 dB, drift, dynamic range achieved"
+  },
+  {
+   "url": "https://hforsten.com/improved-homemade-vna.html",
+   "what": "port leakage as the main error; 40 dB isolation from a single switch at 6 GHz"
+  },
+  {
+   "url": "https://github.com/jankae/VNA",
+   "what": "crowded source near port 1 mixer hurt isolation; 6 W and 70 C chips until the shield became a heatsink"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2594.pdf",
+   "what": "340 mA at 3.3 V, 5-10 dBm at 8 GHz, -20 dBc second harmonic"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "mixed-signal",
+  "high-speed-adc",
+  "clock-jitter",
+  "thermal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Isolation of 75-90 dB between two always-present sources and a shared LO on one board, with the case walls as part of the circuit.",
+ "size_class": "XL",
+ "est_parts": 420,
+ "est_layers": 6,
+ "voltages": "12 V in; 5 V, 3.3 V low-noise rails, FPGA core rails",
+ "max_current_A": 2,
+ "named_parts": [
+  "LMX2594"
+ ],
+ "good_design_must": [
+  "Four simultaneous receivers, an incident and reflected pair for each port",
+  "LO distribution with enough reverse isolation between the port 1 and port 2 mixers",
+  "Idle source muted or powered down while its port remains well matched",
+  "Continuous exposed ground landings with dense grounding under every case wall, including around the SMA launches",
+  "Separate filtered low-noise supplies for each synthesiser and receiver section",
+  "Converter frequencies chosen or synchronised so harmonics miss the IF",
+  "Thermal path from synthesisers, mixers and FPGA to the case",
+  "ADC, synthesiser and processing clocks derived from one reference"
+ ],
+ "traps": [
+  "Shared supply or control lines carrying source energy past the walls",
+  "Splitting the LO passively with no isolation between ports",
+  "Gap between case and edge connectors acting as an antenna",
+  "Mixer chosen for 8 GHz that does not work at 10 MHz"
+ ],
+ "left_open": [
+  "mixers and whether bands are split",
+  "bridge realisation",
+  "LO distribution",
+  "IF frequency and ADC",
+  "FPGA or microcontroller",
+  "USB speed and interface",
+  "supply tree"
+ ],
+ "arithmetic": [
+  "Synthesisers 3 x 0.34 A x 3.3 V = 3.4 W; mixers about 2.2 W; FPGA, ADC and clocks about 2-3 W; converter loss 1-2 W: about 10 W against 24 W available",
+  "Port power at 8 GHz: about +5 dBm source, minus 5-7 dB bridge and a few dB routing and pad = about -5 dBm, meets -10 dBm",
+  "ADC at -143 dBFS/Hz (published build) gives -133 dBFS in 10 Hz; with 20 dB headroom loss still above 100 dB",
+  "201 points x 2 directions x 1 ms = 0.4 s of acquisition at 1 kHz, leaving about 1.5 ms per point to tune and settle",
+  "Dynamic range exceeds the isolation goal by 10 dB at both frequencies so leakage can be measured",
+  "JLCPCB showed 408 LMX2594RHAR in stock; the wideband dual mixer used in the published build (ADL5802) showed zero, so no mixer is named"
+ ],
+ "length_band": "medium",
+ "idea_id": "rf-test-01"
+}

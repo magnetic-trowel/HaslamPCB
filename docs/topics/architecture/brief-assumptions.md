@@ -44,12 +44,14 @@ questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, 
 | value | order (first that applies) |
 |---|---|
 | a converter's bus volts | the interval left by the part's own input or output range (`circuit.part_limits.limits`: the library's record, else the switcher table), what the board bounds the bus to, and the stated volts on the cell's other side (a buck's input is above its output); without a part range, `V_IN_RANGE` 3.3-48 V capped at the switch rating / `RATING_MARGIN`. Typical: `V_IN_TYP` 12 V where it lies inside, else the geometric mean |
+| a controller's input net behind a 0-ohm resistor from its bus | the bus's volts, also where the net's name says another voltage ("5V_VIN" of a 5 V buck), unless the bus is assumed and the name's lies in its range. Stated for either net, it is stated for both; two different statements both stand and are reported (`brief["facts"]["unmatched"]`). A resistor whose value says it is left off ("0R DNP", "0R NM") ties nothing |
 | a power path's end | the other end's volts (a pass element does not change the voltage) |
 | any other rail | the interval the board bounds it to (lowest capacitor rating on it, an unknown battery pack, `roles._rail_voltage`; the converters on it, `resolve._converter_bounds`), else the span of the board's stated rails, else `VOLTS_FLOOR`-`VOLTS_SELV` 0.8-60 V; typical = geometric mean |
 | a cell's I | `I_SHARE` 0.6 (0.15-1) x its weakest known rating: the inductor's own text (`circuit.values.current_rating`: A or mA, never read from a URL or file name), the controller's `I_out_max_A` in the part table, else its row in `circuit.part_limits.SWITCHER_TABLE` (each checked against its data sheet), else the controller's class prior by package (`excite.loads.CLASS_A`, datasheet library) |
 | a cell's f_sw | part table, switcher table, else `F_SW_PRIOR` by kind: motor driver 20 kHz (1-100k), discrete half bridge 100 kHz (20-500k), integrated converter 1 MHz (0.3-3M) |
 | a cell's t_sw | part table `t_i_s`, else the brief's class default for its switch kind (a gate driver with external FETs is a discrete bridge) within the evaluator's class range `excite.params.T_I` |
 | a power path's I | its pass elements' ratings and dissipation (`structures._path_current`) |
+| an inductor whose value field states none: "0nH", "0u" or "0H", or a 0 on a converter's switch pin (`roles._unfilled_inductors`) | a value coded in its part number, else the evaluator's 10 uH stand-in (`excite.models.L_DEFAULT`). `fact` is the part's value field, no facts key; the evaluation asks for it in `questions` (`unstated_inductance`). Elsewhere "0", "0R" or "0E" in an inductor's or a bead's position is a 0-ohm link, a resistor to every stage |
 
 ## Open questions
 

@@ -1,0 +1,73 @@
+{
+ "slug": "six-zone-walk-through-metal-detector",
+ "title": "Electronics for a six-zone walk-through metal detector",
+ "domain": "security-safety",
+ "summary": "Main board for a pulse-induction arch: 6 A, 400 V-flyback transmit driver and six microvolt receive channels with synchronisation between arches.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ojp.gov/pdffiles1/nij/193510.pdf",
+   "what": "Opened. NIJ Standard 0601.02 for walk-through detectors: test speeds 0.2 to 2 m/s, opening of at least 71 cm, discrimination, moving-door and stationary-metal interference, field exposure and medical device requirements"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Metal_detector",
+   "what": "Opened. Pulse induction principle and history of the walk-through arch"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "high-voltage",
+  "inductive-load",
+  "microvolt",
+  "low-noise-analog",
+  "high-current"
+ ],
+ "distinct_because": "A 400 V inductive kick and six microvolt receivers share one board and one 30 us window, with field strength limited in hardware and arches synchronised by cable.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 4,
+ "voltages": "21-29 V in; about 400 V flyback; analog rails, 5 V, 3.3 V",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Transmit switch and clamp rated with margin above 400 V, dissipating or recovering 2.2 W continuously without its warm-up shifting the receive baseline",
+  "Transmit and each receive coil damped for the stated inductance plus cable, with a way to trim the damping",
+  "Receiver inputs that limit 10-20 V and are back to microvolt level by 30 us, low noise with a 1.3 mH, 4 ohm source",
+  "Several sample windows per zone per pulse on all six channels, aligned to switch-off",
+  "Hardware peak-current and maximum on-time limit plus watchdog that stop the coil current independently of firmware, with latched fault, and a second means of interruption if the main switch fails short",
+  "Pulse energy stored locally so the 6 A pulses do not modulate the 24 V input or analog rails",
+  "Differential sync link with defined fail-over to free running, tolerant of ground offsets between arches",
+  "High-voltage coil connector shrouded, different from the receive ones, with creepage for 400 V and placed at the opposite end from the receivers"
+ ],
+ "traps": [
+  "Clamp diodes or amplifiers with microsecond-scale or thermal recovery tails that mimic metal",
+  "Lamp PWM or switching regulators unsynchronised with the sampling windows",
+  "Pulse rate that aliases mains harmonics into the walking-speed band",
+  "Current limit implemented only in firmware"
+ ],
+ "length_band": "long",
+ "idea_id": "security-safety-21",
+ "left_open": [
+  "driver topology and energy recovery",
+  "ADC per channel or multiplexed",
+  "MCU",
+  "pulse polarity and exact rate",
+  "sync physical layer",
+  "isolation of sync link",
+  "supply topology",
+  "connector families"
+ ],
+ "arithmetic": [
+  "Energy 0.5 x 300 uH x 36 A2 = 5.4 mJ; x 400 Hz = 2.16 W",
+  "Fall time 300 uH x 6 A / 400 V = 4.5 us",
+  "Ramp to 6 A from 24 V through 0.8 ohm: 84 us, 3.4 % duty; average input about 2.5 W",
+  "Field estimate with 8 turns: 48 A-turns gives about 28 uT at 0.38 m and 10.6 uT at 0.76 m",
+  "Kick on a 30-turn 0.3 x 0.6 m receiver: about 12.7 V in 4.5 us",
+  "Knife modelled as a 2 cm conductive sphere at 30 % with 100 us decay: about 37 uV; order of magnitude only",
+  "Receiver 1.3 mH critically damped from 15 V to 1 uV: 16 us with 500 pF, 22 us with 1 nF, 27 us with 1.5 nF (5 m cable plus winding); added to the 4.5 us fall this is just about 30 us, so capacitance and damping matter, and a repeatable residue can be subtracted",
+  "At 2 m/s and a 0.5 m sensitive depth: 0.25 s, 100 pulses",
+  "Power: lamps 12 x 0.1 A x 24 V = 29 W, sounder 4.8 W, transmit 2.5 W, rest about 6 W: 42 W under the 60 W brick",
+  "Six stacked 0.3 m coils cover 1.8 m"
+ ],
+ "notes": "The arch is a safety screening product; the standard is cited for walking speeds and interference only, with no claim of compliance in the brief. Heavy through-hole parts and terminals may be hand soldered."
+}

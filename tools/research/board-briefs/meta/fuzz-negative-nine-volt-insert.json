@@ -1,0 +1,63 @@
+{
+ "slug": "fuzz-negative-nine-volt-insert",
+ "title": "Negative nine volts inside a germanium fuzz",
+ "domain": "easy-power-split-isolated",
+ "summary": "Tiny in-pedal inverter giving a quiet -9 V at 20 mA from a shared centre-negative 9 V pedalboard feed for a positive-ground germanium fuzz.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://ti.com/lit/pdf/sszt970",
+   "what": "read: inverting charge pumps need no inductor but are unregulated; a following LDO fixes level and noise"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lt1054.pdf",
+   "what": "read: inverter with 15 V recommended and 16 V absolute maximum supply, 0.35 V typ / 0.55 V max loss at 10 mA, 10 ohm typ output resistance, 25 kHz typ oscillator (15-35 kHz)"
+  },
+  {
+   "url": "https://fuzzcentral.ssguitar.com/fuzzface.php",
+   "what": "read: original Fuzz Face used PNP germanium transistors such as NKT275 and AC128"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "emi-source",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 0.2 W inverter judged by what a very high-gain audio circuit makes audible, including beats with other pedals' clocks, rather than by efficiency.",
+ "size_class": "S",
+ "est_parts": 18,
+ "est_layers": 2,
+ "voltages": "9 V centre-negative in (survives reversed 9 V and 18 V); -9 V out",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Switching frequency well above 20 kHz over tolerance, not an inverter left at a nominal 25 kHz that can fall to 15 kHz",
+  "Output filtered or regulated to below 100 uV in 20 Hz-20 kHz at 20 mA",
+  "Input filtered so clock-rate ripple current does not return to the daisy chain",
+  "Survives 18 V continuously, by disconnecting or by adequate ratings on every part including capacitors, and never passes about -18 V on to the fuzz",
+  "Reverse protection with low enough drop to keep the output at or beyond -8.2 V at 20 mA",
+  "Total output resistance low enough for under 0.1 V change with LED current",
+  "Output capacitor polarity correct for a negative rail"
+ ],
+ "traps": [
+  "Common inverter chips have 10-16 V absolute limits and die on an 18 V adapter",
+  "Oscillator in or near the audio band, or beating with another pedal's",
+  "Series diode plus pump loss plus RC filter takes the output below -8.2 V"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-split-isolated-04",
+ "left_open": [
+  "charge pump or inductive inverter",
+  "switching frequency",
+  "regulated or filtered output",
+  "whether the board works or shuts off on 18 V",
+  "connector is wire pads only, footprint free"
+ ],
+ "arithmetic": [
+  "9 V x 20 mA = 0.18 W out; losses well under 0.1 W, no heat issue",
+  "9.0 V less 0.05 V MOSFET protection less about 0.45 V pump loss at 20 mA = 8.5 V, inside -8.2 to -9.2 V",
+  "With a 0.3 V Schottky as well it is about 8.2 V, on the limit",
+  "LED 5 mA step x 10 ohm = 50 mV, inside 0.1 V; an added 10 ohm RC filter doubles it to 100 mV"
+ ]
+}

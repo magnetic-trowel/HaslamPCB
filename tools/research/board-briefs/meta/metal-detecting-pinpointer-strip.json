@@ -1,0 +1,66 @@
+{
+ "slug": "metal-detecting-pinpointer-strip",
+ "title": "Pinpointing probe electronics for a 25 mm tube",
+ "domain": "src-niche-hobbies",
+ "summary": "Narrow single-AAA pinpointer board resolving 50 to 100 ppm inductance change in a ferrite-rod coil beside a motor, buzzer, converter and battery.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Metal_detector",
+   "what": "eddy-current sensing and 3 to 100 kHz range"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ldc1101.pdf",
+   "what": "one feasible sensing route: 24-bit inductance reading, 1.9 mA, 1.4 uA shutdown, 500 kHz to 10 MHz sensor range"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "odd-outline",
+  "battery-ultra-low-power",
+  "low-noise-analog",
+  "mechanical-constraint",
+  "power-boost"
+ ],
+ "distinct_because": "The board, battery and haptics are themselves targets for a 50 to 100 ppm inductive sensor in the same narrow tube.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "0.9-1.6 V AAA in; about 3 V rail",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Put the coil connection at the tip end, with metal parts and copper loops kept away from it",
+  "Resolve about 10 ppm in tens of milliseconds and track slow drift without cancelling a held target",
+  "Time or filter motor, buzzer and converter activity so it cannot retrigger detection",
+  "Start and run from 0.9 V with motor load",
+  "Draw under 10 uA off including converter leakage, with button wake",
+  "Fit an 18 mm strip with component height inside the 21 mm bore",
+  "Clamp the motor's inductive kick"
+ ],
+ "traps": [
+  "Large copper area or a closed loop beside the coil, lowering Q and drifting with temperature",
+  "Fast automatic drift tracking that nulls out a coin while the probe is held still",
+  "Motor current sagging the cell and shifting the oscillator, latching the alert on"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-niche-hobbies-12",
+ "left_open": [
+  "coil inductance and frequency",
+  "sensing method",
+  "whether the motor is on the board or leaded",
+  "how sensing and alerts share time",
+  "waterproof button type",
+  "programming access",
+  "strip length",
+  "reverse cell protection, not requested"
+ ],
+ "arithmetic": [
+  "Dipole estimate for 8 mm rod, 40 mm long, effective permeability 25: 10 mm disc gives about 1.2e-4 at 25 mm but only 2e-5 at 40 mm, so the idea's 10 mm at 40 mm was relaxed; a 24 mm disc at 40 mm gives about 3e-4",
+  "Independent check with pole model, 8 x 40 mm rod, effective permeability 25, conducting-disc polarisability 8a^3/3: about 5e-5 for the small coin at 25 mm and 9e-5 for the large one at 40 mm, so the brief says 50 to 100 ppm",
+  "18 mm chord in 21 mm bore leaves 10.8 mm total height at the board edges, sqrt(21^2 - 18^2)",
+  "AAA about 1.2 Wh x 85 % = 1.0 Wh; over 15 h = 68 mW average; sensing and processor about 25 mW, motor 240 mW at 10 % = 24 mW, leaving about 19 mW for the buzzer",
+  "10 uA x 8760 h = 88 mAh, under 10 % of an AAA",
+  "Hand to soil 20 K at about 50 ppm/K = 1000 ppm, ten to twenty times the coin signal"
+ ]
+}

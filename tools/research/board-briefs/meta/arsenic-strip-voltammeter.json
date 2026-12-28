@@ -1,0 +1,80 @@
+{
+ "slug": "arsenic-strip-voltammeter",
+ "title": "Handheld arsenic meter for tube wells",
+ "domain": "src-developing-world",
+ "summary": "Battery potentiostat for stripping voltammetry of arsenic on gold strips, with milliamp plating and nanoamp stripping in one test.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.who.int/news-room/fact-sheets/detail/arsenic",
+   "what": "10 µg/L provisional guideline and exposure"
+  },
+  {
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0262124",
+   "what": "Groundwater study with an open potentiostat: -1.6 V plating for 60/240 s, -0.7 to +0.4 V sweep at 0.22 V/s in 5 mV steps, 1.2 V/s on microwire, bubbles, detection limits 20 and 7 µg/L on printed strips"
+  },
+  {
+   "url": "https://github.com/IORodeo/potentiostat",
+   "what": "1 to 1000 µA ranges, 16-bit current, 12-bit voltage"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Anodic_stripping_voltammetry",
+   "what": "Plating, rest and stripping sequence"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "high-impedance",
+  "precision-adc",
+  "mixed-signal",
+  "battery-charging",
+  "surge-esd"
+ ],
+ "distinct_because": "The current range must change from 2 mA to nanoamps mid-measurement without disturbing the cell potential or losing loop control.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "Single Li-ion cell, 5 V USB; bipolar or offset analogue supply giving 3.5 V cell compliance; 3.3 V logic",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Compliance of 3.5 V between counter and working electrodes at 2 mA after amplifier headroom",
+  "Reference input below 100 pA including protection and board leakage, guarded",
+  "Glitch-free range change that keeps the control loop closed",
+  "Loop stability for 1-20 µF electrodes with series resistance from about 100 ohm",
+  "Settable current sampling instant late in each step",
+  "About 1 nA rms noise with the background, up to roughly 10 µA, on scale",
+  "Motor supply regulated and unable to modulate the plating potential",
+  "Strip presence and open-reference detection"
+ ],
+ "traps": [
+  "Running the cell from a 3.3 V single supply that cannot reach the plating potential",
+  "Leaky protection diodes on the reference pin",
+  "Analogue switch charge injection or break-before-make opening the feedback path",
+  "Sampling averaged over the charging spike"
+ ],
+ "length_band": "short",
+ "idea_id": "src-developing-world-07",
+ "left_open": [
+  "analogue supply scheme",
+  "amplifiers, ADC and DAC",
+  "range count and switching",
+  "processor and memory",
+  "display",
+  "battery size",
+  "electrode potential accuracy",
+  "strip lead-in and board length"
+ ],
+ "arithmetic": [
+  "Compliance: 1.6 V + about 1.2-1.5 V at counter + 2 mA x 200 ohm = 0.4 V, about 3.5 V",
+  "Sweep 1.1 V / 5 mV = 220 steps; 1.2 V/s gives 240 steps/s, 4.2 ms each",
+  "Charging: 5 mV into 200 ohm = 25 µA spike; tau 0.4 ms at 2 µF and 4 ms at 20 µF, so slow sweeps are needed for the largest electrodes",
+  "Transport-limited upper bound (3 mm disc, 10 µg/L, 30 µm layer): 9 nA, 1.1 µC in 120 s, about 2 µA peak at 0.22 V/s; poor strips assumed far below",
+  "1 nA in a 10 µA range = 1 part in 10 000, within a 16-bit or better converter",
+  "Battery: 40 tests x 6 min = 4 h x about 150 mA = 600 mAh plus 8 h x 40 mA = 320 mAh; about 1 Ah",
+  "Corrected from the idea: +/-1.5 V compliance is too little, and the motor is off during stripping",
+  "Electronics target is 5 µg/L; published cheap-strip limit is 7 µg/L with 240 s, so strips may be the limit",
+  "Background from capacitance alone, C x dV/dt: 20 µF x 0.2 V/s = 4 µA; 20 µF x 1.2 V/s = 24 µA with the step not settled (tau about one step), so the brief limits fast sweeps to low-capacitance strips; 2 µF x 1.2 V/s = 2.4 µA",
+  "Amplifier voltage noise: 10 nV/rtHz across about 200 ohm in about 400 Hz is roughly 1 nA rms, so the noise target is tight but reachable at 20 µF"
+ ]
+}

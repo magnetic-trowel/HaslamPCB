@@ -1,0 +1,76 @@
+{
+ "slug": "uno-r4-guitar-effects-shield",
+ "title": "Guitar effects shield for the UNO R4",
+ "domain": "easy-arduino-analog",
+ "summary": "Analogue front and back end that turns an UNO R4's internal ADC and DAC into a mono guitar effects unit with fail-safe bypass.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf",
+   "what": "5 V logic, about 4.7 V on USB after a Schottky, 14-bit ADC, 12-bit DAC on A0"
+  },
+  {
+   "url": "https://www.renesas.com/en/document/dst/ra4m1-group-datasheet",
+   "what": "DAC: 30 us maximum conversion time, 30 kohm minimum load, 50 pF, output 0.35 V to AVCC0 - 0.47 V"
+  },
+  {
+   "url": "https://nootropicdesign.com/?p=741",
+   "what": "existing audio shield uses external converters and a tall capacitor that obstructs a stacked shield"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/arduino/fsp/master/ra/fsp/src/r_dac/r_dac.c",
+   "what": "the DAC driver selects AVCC0/AVSS0 as the DAC reference"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "high-impedance",
+  "mixed-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Signal chain is shaped by the limits of the R4's own slow, unbuffered DAC and a noisy 4.7 V rail rather than by an audio codec.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "4.7-5 V from the Arduino 5 V pin",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Arduino UNO R4 Minima / WiFi"
+ ],
+ "good_design_must": [
+  "Input about 1 Mohm with low-current-noise amplifier, clamps and RF filtering",
+  "Bias reference filtered from the 5 V rail",
+  "Anti-alias filter about 40 dB down at 26 kHz and near flat to 6 kHz",
+  "DAC on A0 buffered with a load above 30 kohm and under 50 pF",
+  "Signal scaled inside the DAC range of 0.35 V to AVCC - 0.47 V",
+  "ADC input on a pin other than A0, limited to the rails",
+  "Bypass passes the dry signal with no power, and controls avoid DC steps",
+  "Uno R3 header pattern with stacking headers and tall parts outside the stacked area",
+  "Supply ripple on the DAC output dealt with (for example subtracting a matching fraction of the 5 V pin, or quieting that pin), since the DAC reference is the 5 V rail"
+ ],
+ "traps": [
+  "Running the DAC at 40 kS/s, beyond its 30 us maximum settling time",
+  "Bias divider straight from 5 V, so USB noise enters at the most sensitive node",
+  "Tall jacks under the stacked shield",
+  "Buffered bypass that goes silent when unpowered",
+  "Filtering only the shield's own analogue rail while 5 V ripple comes straight out of the DAC"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-arduino-analog-05",
+ "left_open": [
+  "op-amps",
+  "filter order and type",
+  "relay or mechanical bypass",
+  "analogue input pin",
+  "rail filtering or regulation",
+  "jack mounting"
+ ],
+ "arithmetic": [
+  "1/30 us = 33.3 kS/s maximum; 32 kS/s = 31.25 us; idea's 40 kS/s (25 us) exceeds the limit",
+  "32 - 6 = 26 kHz folds to 6 kHz",
+  "DAC swing at 4.7 V: 4.23 - 0.35 = 3.88 Vpp = 1.37 V RMS, enough for 1 V RMS",
+  "65 dB below 1 V RMS = 0.56 mV RMS; ideal 12-bit is 74 dB",
+  "Fourth-order 8 kHz low-pass at 26 kHz: about 41 dB",
+  "DAC reference is AVCC: at mid-scale half the 5 V ripple appears on A0, so 10 mV RMS ripple gives 5 mV, 46 dB below 1 V RMS against a 65 dB goal"
+ ]
+}

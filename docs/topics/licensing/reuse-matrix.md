@@ -106,6 +106,7 @@ Licences verified from LICENSE files by the licensing survey, 2026-10-20 [P].
 | kicad-cli; SWIG `pcbnew` | PROC | `haslam/src/haslam/route/drc.py`, `haslam/src/haslam/board/pcbnew_io.py`, `bench/src/haslambench/tools.py` |
 | Freerouting: fork magnetic-trowel/freerouting (pin `bench/freerouting.ref`) for haslam's bridge, upstream release for the `freerouting` adapter | PROC, built outside the repository; one unmerged patch in `tools/research/routing/freerouting-patches/` | `haslam/src/haslam/route/freerouting.py`, `tools/research/routing/install_freerouting_fork.sh` |
 | TraceMaker | PROC, opt-in | [TraceMaker](#tracemaker) |
+| Trouting (MIT, pinned `e795e70a`) | PROC in a sandbox, only where installed; installed outside the repository, not distributed | `haslam/src/haslam/route/external.py`, `tools/research/routing/external/install_trouting.sh` |
 | ngspice | PROC | `haslam/src/haslam/sim/ngspice.py` |
 | FastHenry | PROC, reference oracle in research scripts only | `tools/research/physics/ref_fasthenry.py` |
 | PCBWorld evaluation chain, PCBWorld-Engine (KiCad 9.0.8) | PROC, report-only scoring | `tools/research/pcbworld/` |

@@ -1,0 +1,66 @@
+{
+ "slug": "bidirectional-bench-breaker-60v-30a",
+ "title": "Inline electronic breaker for the battery and motor-drive benches",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-17",
+ "length_band": "long",
+ "audience": "professional",
+ "summary": "Inline 60 V, 30 A bidirectional electronic breaker with knob-set hardware trip in 2 us, inductive energy absorption and an isolated USB event recorder.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/an/slva862a/slva862a.pdf",
+   "what": "Opened: fuse response of ms to seconds and imprecise, PTC limited to several ms; case for active protection"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "gate-drive",
+  "fast-pulse",
+  "inductive-load",
+  "isolation-signal",
+  "thermal"
+ ],
+ "distinct_because": "Microsecond trip in both current directions over a 60:1 range, with lead energy absorbed on either side and a trip path independent of the processor.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "0-60 V DC power path; 5 V USB; isolated gate and analog rails",
+ "max_current_A": 200,
+ "named_parts": [],
+ "good_design_must": [
+  "Back-to-back MOSFETs that block 60 V in both directions, about 100 V rated or higher",
+  "Bidirectional clamping on both sides rated for the lead energy plus source contribution (about 50 mJ at 200 A and 68 mJ at 104 A per trip with a 100 V clamp) and not conducting at 60 V",
+  "Kelvin sensing of a sub-milliohm shunt with comparators for both polarities and bandwidth in the MHz range",
+  "Knob thresholds, delay, fixed ceiling, latch, E-stop and power-loss turn-off all in hardware",
+  "Gate drive from an isolated USB-derived supply that works at 0 V bus, with strong fast turn-off and safe turn-on into a short",
+  "Isolation with high common-mode transient immunity for USB data",
+  "Total path resistance under 4 mohm hot, transistors sharing current",
+  "Fast ADC ring buffer with pre-trigger, scaled to at least +/-200 A"
+ ],
+ "traps": [
+  "Clamping only one side, so load-lead inductance drags the output below ground and avalanches the switch",
+  "Gate supply derived from the bus, which collapses in the short",
+  "Trip decision made by firmware or ADC",
+  "Sizing for the trip level alone, ignoring the 24-120 A of overshoot during the delay"
+ ],
+ "left_open": [
+  "MOSFET count and type",
+  "shunt or other sensor, one or two ranges",
+  "TVS, active clamp or freewheel path",
+  "isolation boundary",
+  "microcontroller",
+  "copper weight and layers",
+  "live readout"
+ ],
+ "arithmetic": [
+  "60 V / 5 uH = 12 A/us, 2 us adds 24 A: 54 A, 7.3 mJ",
+  "60 V / 1 uH = 60 A/us, 2 us adds 120 A: 150 A, 11.3 mJ; clamping at 100 V with the 60 V source still pushing multiplies by 100/(100-60) = 2.5, about 28 mJ per trip",
+  "With the delay engaged the 80 A ceiling plus 120 A of overshoot at 1 uH gives 200 A, 20 mJ in the leads, about 50 mJ at a 100 V clamp; this sets peak current and matches the 200 A recording range",
+  "1000 uF x 60 V = 60 mC = 60 A for 1 ms, below the ceiling and inside the 5 ms delay",
+  "120 mV / 30 A = 4 mohm total, 3.6 W",
+  "0.5 A across 0.5 mohm = 0.25 mV; 100 mA tolerance = 50 uV",
+  "1 ms x 2 MS/s x 3 channels x 2 bytes = 12 kB; +/-200 A over 4096 codes = 0.1 A per code",
+  "Same ceiling at 5 uH: 80 + 24 = 104 A, 27 mJ in the leads, about 68 mJ at a 100 V clamp; this is the worst case for clamp energy",
+  "Bare 1000 uF on 60 V through 5 uH would peak near 850 A (Z = 0.07 ohm), so the 60 A inrush needs the drive's own limiter"
+ ]
+}

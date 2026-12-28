@@ -1,0 +1,79 @@
+{
+ "slug": "inline-pon-burst-power-meter",
+ "title": "Board for an in-line fibre meter that reads upstream bursts",
+ "domain": "src-field-engineers",
+ "summary": "Handheld three-channel photodiode board that measures steady downstream and true in-burst upstream power on a live passive optical network.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.exfo.com/en/products/field-network-testing/power-meters/ppm-350d/key-specifications",
+   "what": "opened: commercial pass-through PON meter ranges, 0.5 dB uncertainty, 8 h battery"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/GPON",
+   "what": "opened: 1490 nm downstream and 1310 nm upstream"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Passive_optical_network",
+   "what": "opened: 1550 nm overlay, time-slotted upstream, 40 ns burst receiver recovery"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7414234",
+   "what": "search result: 125 us maximum GPON burst and slow log amplifier response at low input"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/log200.pdf",
+   "what": "opened: step response against photocurrent for a current logarithmic amplifier, showing the speeds are attainable"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "fast-pulse",
+  "mixed-signal",
+  "battery-charging"
+ ],
+ "distinct_because": "One channel must settle within a microsecond burst after a long dark interval while a neighbour resolves tens of nanoamps of steady light.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; USB-C 5 V charge; quiet analog rail(s); 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Upstream receiver settles to within 0.5 dB well inside 1 us from dark, at 3 uA as well as 200 uA",
+  "Mean optical power formed before any logarithmic compression, so data modulation does not bias the result",
+  "Burst detection, qualification of width and sampling gated inside the burst",
+  "Downstream path holds 0.5 dB at 35 nA including dark current, leakage and bias current at 45 C",
+  "Quiet supplies and separation so display, converter and the 400 uA channel do not reach the 35 nA input",
+  "Protected single-cell charging and an 8 h load budget",
+  "Per-channel calibration and temperature compensation storage"
+ ],
+ "traps": [
+  "Slow averaging ADC on the burst channel",
+  "Logarithmic amplifier chosen on range alone, ignoring slow recovery at low current",
+  "Reading the log of a 1.2 Gb/s waveform instead of the log of its mean",
+  "Long photodiode inputs running past the switching converter"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-field-engineers-23",
+ "left_open": [
+  "log, switched-gain or linear receiver",
+  "photodiode bias and package capacitance (the leads fit common pigtailed parts, a few pF; not stated)",
+  "burst detector and sampling rate",
+  "display type",
+  "microcontroller",
+  "what the meter does while charging",
+  "rail generation"
+ ],
+ "arithmetic": [
+  "5 % tap = 13 dB; about 1 dB filter loss; responsivity taken as 0.9 A/W",
+  "Downstream -30 to 0 dBm in fibre: -44 to -14 dBm at the diode, 40 nW to 40 uW, 36 nA to 36 uA",
+  "Upstream -10 to +7 dBm in fibre: -24 to -7 dBm, 4 to 200 uW, 3.6 to 180 uA",
+  "Video -10 to +10 dBm: 4 to 400 uW, 3.6 to 360 uA",
+  "1 nA dark current on 35 nA is 0.12 dB",
+  "0.5 dB = 12 % in power",
+  "2000 mAh x 0.85 / 8 h = 210 mA average allowed",
+  "Own estimate: an idle terminal burst of about 40 bytes at 1.244 Gb/s lasts about 0.26 us, hence the instruction to ignore short bursts"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "gym-video-delay-box-60s",
+ "title": "Video delay box between a gym camera and a TV",
+ "domain": "gap-memory-compute",
+ "idea_id": "gap-memory-compute-07",
+ "length_band": "short",
+ "summary": "Standalone HDMI-in, HDMI-out box that delays 720p60 or 1080p30 video by 2 to 60 s using several gigabytes of DRAM behind an FPGA.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://coachingvb.com/incorporating-delayed-video-into-training/",
+   "what": "Coach describes delayed video with tablet, Apple TV and projector; gym networks blocked device-to-device links and Bluetooth had many connection problems"
+  },
+  {
+   "url": "https://www.kingston.com/datasheets/KVR16LS11_8.pdf",
+   "what": "8 GB x64 DDR3L-1600 SO-DIMM, two ranks of x8 chips, 30 mm high, 1.35/1.5 V: one way to reach the capacity"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/HDMI",
+   "what": "Connector pinout, 5 V supply pin, hot-plug detect and DDC lines"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "ddr",
+  "fpga-bga",
+  "surge-esd",
+  "clock-jitter",
+  "thermal"
+ ],
+ "distinct_because": "Capacity, not bandwidth, sizes the memory: minutes-scale video storage with two unrelated video clocks and constantly hot-plugged cables.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "12 V in; about 5, 3.3, 1.8, 1.35, 1.0 V",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Provide at least 7.5 GB of usable store uncompressed, or document visually clean compression with less",
+  "Present its own EDID limited to the storable formats rather than passing the TV EDID through",
+  "Separate input pixel clock from a clean locally generated output clock, with frame repeat/drop at frame boundaries",
+  "Route HDMI pairs as 100 ohm differential with low-capacitance ESD protection at both connectors",
+  "Length-match and terminate the DDR interface for the chosen rate, including VTT and VREF",
+  "Supply current-limited 5 V to the HDMI output and handle hot-plug detect and DDC level shifting on both sides",
+  "Provide a heat path for FPGA and memory in a closed fanless box"
+ ],
+ "traps": [
+  "Assuming 4 GB is enough for 60 s",
+  "Passing the TV EDID to the camera so it sends 1080p60",
+  "Clocking the output from the recovered camera clock, so the TV loses lock on unplug",
+  "Back-powering the box through HDMI 5 V or DDC pins"
+ ],
+ "left_open": [
+  "memory form and width",
+  "compression or none",
+  "FPGA family",
+  "HDMI receiver/transmitter chips or FPGA I/O",
+  "enclosure size",
+  "display type",
+  "what is shown while the delay setting changes"
+ ],
+ "arithmetic": [
+  "720p60 x 2 bytes = 110.6 MB/s; 60 s = 6.64 GB",
+  "1080p30 x 2 bytes = 124.4 MB/s; 60 s = 7.46 GB, fits 8 GiB = 8.59 GB",
+  "1080p60 = 249 MB/s; 8 GiB holds only 34.5 s, so it is excluded",
+  "720p60 and 1080p30 share a 74.25 MHz pixel clock, 742.5 Mb/s per TMDS lane",
+  "Write plus read about 250 MB/s against 12.8 GB/s peak for x64 DDR3-1600",
+  "Clock difference of 100 ppm at 60 Hz = one frame slip per about 167 s",
+  "Power estimate (not measured): FPGA 4 W, DRAM 3 W, video 1.5 W, losses 2 W = about 10.5 W of 24 W available"
+ ],
+ "notes": "JLC lookup: Artix-7 100T in 484/676-ball packages, DDR3L 4 Gb and 8 Gb chips, ADV7611 (about 120), TFP401A and ADV7513 in stock; the one SO-DIMM socket found had zero stock and would need sourcing. No HDCP is needed."
+}

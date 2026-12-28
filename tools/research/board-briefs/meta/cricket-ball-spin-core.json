@@ -1,0 +1,81 @@
+{
+ "slug": "cricket-ball-spin-core",
+ "title": "Balanced sensor core for a cricket training ball",
+ "domain": "gap-tiny-dense",
+ "idea_id": "gap-tiny-dense-12",
+ "length_band": "terse",
+ "summary": "22 mm round potted Bluetooth motion recorder at the centre of a cricket ball, measuring spin to 50 rev/s and impacts, charged wirelessly through the ball.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.elektormagazine.com/labs/smart-golf-ball-ble-based-motion-tracking-using-nrf-technology/",
+   "what": "Opened: 22 mm board, 3 mm sensor offset made the ball hook, potting, inductive charging, send after impact"
+  },
+  {
+   "url": "https://hackaday.io/project/205760-smart-golf-ball-with-ble-motion-tracking",
+   "what": "Opened: second account, 4-layer board and balance concern"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/lsm6dsv16x.pdf",
+   "what": "Opened: a current gyro tops out at 4000 degrees per second"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/h3lis331dl.pdf",
+   "what": "Opened: 100/200/400 g ranges, 1 kHz rate, 10000 g survivability"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "odd-outline",
+  "sensor-placement",
+  "antenna-pcb",
+  "battery-charging",
+  "harsh-environment"
+ ],
+ "distinct_because": "Mass balance, centripetal error and spin beyond gyro range constrain sensor choice and placement together on a tiny round potted board.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "single lithium cell 3.0-4.2 V; 1.8-3 V logic; wireless charging input",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Spin sensing that covers 50 rev/s, for example magnetometer rotation counting or centripetal sensing, not a saturated 4000 degree-per-second gyro alone",
+  "High-g accelerometer at the spin centre, or its offset known and corrected",
+  "A mass and centre-of-gravity budget covering cell, coil, board and epoxy, with a way to trim it",
+  "Shock rating of each fragile part (sensor, crystal, cell) compared with 5,000 g for 1 ms and the shortfall stated",
+  "Alignment mark tying the sensor axes to the ball seam",
+  "Antenna clear of cell and coil metal, with matching provision to retune after potting",
+  "Nonvolatile storage for 100 events of about 36 kB",
+  "Low-power wake on motion and a sleep budget near 9 uA including cell leakage",
+  "Charge control and cell protection that work with no contacts, including from a flat cell",
+  "Test pads for programming before potting, and a recoverable radio update"
+ ],
+ "traps": [
+  "Accepting a 4000 degree-per-second gyro because it is the usual part",
+  "Letting coil ferrite or cell steel corrupt a magnetic spin measurement",
+  "Tuning the antenna in air",
+  "A cell held only by its solder tabs"
+ ],
+ "left_open": [
+  "radio chip",
+  "spin measurement method",
+  "accelerometer",
+  "cell type and size",
+  "charging frequency and coil",
+  "battery and coil stacking",
+  "one or two component sides"
+ ],
+ "arithmetic": [
+  "50 rev/s x 360 = 18000 deg/s; common gyro maximum 4000 deg/s = 11 rev/s",
+  "(2 pi 50)^2 x 1 mm = 98.7 m/s2 = 10.1 g",
+  "2 s x 1 kHz x 9 axes x 2 bytes = 36 kB; 100 deliveries = 3.6 MB, so external flash",
+  "40 mAh cell, 80 % usable over 4 h: 8 mA average allowed",
+  "20 mAh over 2160 h: 9.3 uA average including self-discharge",
+  "Ball radius about 36 mm less 15 mm core = 21 mm of cork and leather, about 25 mm to the coil inside the epoxy; coupling only about 0.05 for thin coils of 30 and 10 mm radius on axis; 40 mAh in 8 h needs only about 6 mA with losses, so a resonant link is enough",
+  "Bounce: about 8 m/s vertical velocity change over 1-2 ms is roughly 400-800 g average (estimate), so a 200 g part would clip on most fast deliveries",
+  "30 mm sphere at about 1.2-1.5 g/cm3 is 17-21 g of a 160 g ball",
+  "Stopping a 35 m/s delivery and returning it in about 1 ms is thousands of g (estimate)"
+ ],
+ "notes": "Idea changed from a generic ball to a cricket ball, whose size and spin make a hard, consistent case. The golf article does not address gyro saturation. The 4-hour cell size is an assumption. ADXL372 had zero stock, so no sensor is named; high-g parts had thin JLCPCB stock and may need consigning. Ball dimensions and spin rates are general knowledge."
+}

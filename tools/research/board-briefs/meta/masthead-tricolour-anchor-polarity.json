@@ -1,0 +1,83 @@
+{
+ "slug": "masthead-tricolour-anchor-polarity",
+ "title": "Radio-quiet tricolour and anchor light for a sailboat masthead",
+ "domain": "marine-rv",
+ "idea_id": "marine-rv-11",
+ "length_band": "short",
+ "summary": "60 mm round LED navigation-light board with polarity-selected tricolour and anchor modes that must not desensitise a VHF/AIS antenna 30 cm away.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/33/84.14",
+   "what": "2 nmi needs 4.3 cd (K = 0.8)"
+  },
+  {
+   "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-01-01/title-33?part=84",
+   "what": "Cut-off 1-3 degrees forward, 5 degrees elsewhere; sailing vessels 50 % intensity at +/-25 degrees"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/33/83.25",
+   "what": "Combined lantern at the masthead allowed for sailing vessels under 20 m"
+  },
+  {
+   "url": "https://panbo.com/uscg-warns-about-led-lights-interfering-with-vhf-ais-wants-test-results/",
+   "what": "Coast Guard warning on LED lights degrading VHF/AIS; owner complaints of masthead tricolours within 12 inches of the antenna"
+  },
+  {
+   "url": "https://open-boat-projects.org/en/diy-ais-klasse-b-empfaenger-sende/",
+   "what": "AIS channel frequencies (from the idea notes)"
+  }
+ ],
+ "challenges": [
+  "emi-source",
+  "led-high-power",
+  "thermal",
+  "odd-outline",
+  "sensor-placement",
+  "automotive-transient"
+ ],
+ "distinct_because": "The LED emitters must be placed for legal sector cut-off on a disc whose driver has to be nearly silent at 156-163 MHz, while supply reversal is a normal operating mode.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "9-32 V, either polarity",
+ "max_current_A": 0.35,
+ "named_parts": [],
+ "good_design_must": [
+  "Protection that is bidirectional, since reversed supply is a valid mode",
+  "Tricolour and anchor strings mutually exclusive in hardware",
+  "Current regulation per string giving constant light from 9 to 32 V",
+  "Each sector built so one open or shorted LED leaves the sector lit",
+  "Emitters radiating towards the horizon (side-emitting or with an optic), arranged symmetrically and small relative to the fin distance",
+  "Common-mode and differential filtering at the cable entry effective at 160 MHz if a switcher is used, or a worked worst-case dissipation if linear",
+  "Thermal path from driver and LEDs to the aluminium base, checked at 32 V and 50 °C",
+  "Red, green and white emitters each stay inside their own sector, with a clear radial strip at the three boundaries for the customer's dividers, and an LED position drawing is delivered"
+ ],
+ "traps": [
+  "A unidirectional TVS or series diode that defeats or shorts one mode",
+  "Upward-firing LEDs with almost no light at the horizon",
+  "A filter designed for conducted low-frequency EMI that is useless at 160 MHz",
+  "A linear string sized for 12 V that overheats at 32 V",
+  "Emitters set back from the rim, so the board itself blocks the light 25 degrees below horizontal"
+ ],
+ "left_open": [
+  "Linear or switching driver, or LED string regrouping",
+  "LED type and count",
+  "FR-4 or aluminium board",
+  "Whether white stern LEDs also serve the anchor mode",
+  "Transient protection scheme",
+  "emitter positions and the width of the divider strips"
+ ],
+ "arithmetic": [
+  "112.5 + 112.5 + 135 = 360 degrees",
+  "I = 3.43e6 x 2e-7 x D^2 x K^-D = 0.686 x 4 / 0.64 = 4.3 cd at 2 nmi",
+  "Side-emitting LEDs of 2 cd spaced 22.5 degrees sum to about 10 cd mid-sector and 5 cd at the sector edge, so the intensity is reachable",
+  "Example linear case: 6 V string at 100 mA from 32 V burns 2.6 W for 0.6 W of LED; hot but arguable",
+  "3 W / 12 V = 0.25 A; 0.33 A at 9 V; 40 m loop of 1 mm2 copper (0.7 ohm) drops about 0.2 V",
+  "Sharp 1-3 degree cut-off (33 CFR 84) is now the customer's optical work with dividers and masks; on a 60 mm board it conflicted with 25 degrees of depression",
+  "Dome (100 mm across, 25 mm high) and 12 mm pedestal are assumed customer dimensions",
+  "Why it conflicted: an emitter offset s from the divider is hidden at 3 degrees only if the divider runs 19 s past it; rim emitters leave 20 mm to the dome, so 1 mm offset including emitter width",
+  "25 degrees down: an emitter 1 mm high must sit within 2 mm of the board rim; the ray falls 9.3 mm over the 20 mm to the dome, inside the 12 mm pedestal height",
+  "Anchor flux: 4.3 cd over 360 degrees and +/-25 degrees is about 20 lm; with threefold optical loss and 1.5x ageing about 100 lm, near 1 W of white LED, so 3 W at 12 V is ample. A 6 V string at 170 mA run linearly from 32 V takes 5.4 W, all into the pedestal"
+ ]
+}

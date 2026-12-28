@@ -1,0 +1,70 @@
+{
+ "slug": "hive-frame-wire-embedder",
+ "title": "One-button wire embedder for beehive frames",
+ "domain": "src-niche-hobbies",
+ "summary": "Bench unit that puts a set heat per metre into stainless frame wire of any length and either gauge from a 24 V brick.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.latiendadelapicultor.com/en/bee-equipment/transformador-electrico.html",
+   "what": "opened: 24 V, 100 VA embedding transformer; stainless needs 24 V; pulses of 0.5 to 2 s"
+  },
+  {
+   "url": "https://honestbeeltd.com/products/professional-adjustable-timer-electric-wire-embedder",
+   "what": "opened: timed embedder with a pedal, 12-24 V DC input, user-set heating time"
+  },
+  {
+   "url": "https://beekeepclub.com/?p=14176",
+   "what": "search result: 24 V suits up to about 240 cm of 0.5 mm stainless wire"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hive_frame",
+   "what": "opened: frames are wired so foundation can be fixed in them"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "through-hole",
+  "safety-interlock"
+ ],
+ "distinct_because": "The controlled quantity is joules per metre of an unknown length and gauge of wire, with almost no voltage headroom at the long end and a deliberate short at the other.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 2,
+ "voltages": "24 V in; up to about 21 V on the clips",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Heat per metre held constant over length, e.g. regulated current with a set time, not fixed voltage or fixed total energy",
+  "Handles both gauges correctly by a user-visible setting, scale or measurement, since heat per metre at a given current differs by about 1.55",
+  "Total drop in switch, sense and wiring small enough to hold current into 12 ohms cold, about 13 hot, from a 24 V brick",
+  "Short detected at low energy before full current is applied; 1.65 ohm accepted as wire",
+  "Open circuit mid-shot ends the shot and needs a new press",
+  "Current limited in hardware or fast enough that touching clips draws no spark",
+  "One shot per press, and safe off at power-up"
+ ],
+ "traps": [
+  "Constant total energy, which overheats short wires fivefold",
+  "Fixed 24 V timer: 0.45 m draws many amps and cuts the sheet",
+  "Buck with 3 V dropout that cannot drive the longest wire",
+  "Large output capacitor that dumps into shorted clips"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-niche-hobbies-20",
+ "left_open": [
+  "how gauge is taken into account (scale, switch or measurement; the brief allows asking the user)",
+  "current source topology",
+  "analogue or microcontroller timing",
+  "jack and clip lead connectors",
+  "short threshold",
+  "board size"
+ ],
+ "arithmetic": [
+  "Stainless 0.72 uohm m: 0.4 mm = 5.73 ohm/m, 0.5 mm = 3.67 ohm/m",
+  "Range: 0.45 m of 0.5 mm = 1.65 ohm; 2.1 m of 0.4 mm = 12.0 ohm; 2.4 m of 0.5 mm = 8.8 ohm",
+  "100 J/m in 7 s = 14.3 W/m: 1.58 A in 0.4 mm (19.0 V cold, about 20-21 V hot, 30 W) and 1.97 A in 0.5 mm (17.4 V cold, 34 W); a 24 V brick 5 % low is 22.8 V, leaving about 2 V for switch, sense and leads",
+  "Plausibility: 24 V on 2.4 m of 0.5 mm = 65 W, 27 W/m; a 2 s pulse gives 55 J/m, inside 30-100 J/m",
+  "24 V straight across 0.45 m of 0.5 mm would be 14.5 A, 350 W",
+  "Stainless resistance rises about 0.1 %/K, so 60 K in contact with wax adds about 6 % at constant current, within 10 % if other errors are small; with no wax, 100 J/m would heat 0.4 mm wire (0.5 J/K per m) by up to 200 K"
+ ]
+}

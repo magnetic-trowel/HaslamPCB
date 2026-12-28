@@ -1,0 +1,76 @@
+{
+ "slug": "swarm-robot-infrared-ring",
+ "title": "Infrared talk-and-listen ring for palm-sized swarm robots",
+ "domain": "src-stackexchange",
+ "summary": "Ring-shaped omnidirectional infrared transceiver for small swarm robots with 100 ns pulses, sectored reception, 50 cm range and 2 us recovery after transmitting.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/635177/feasibility-of-high-speed-omnidirectional-communication-through-infrared-light",
+   "what": "from the idea notes (page refused access on recheck): 500 mA drive, about 200 nA at 50 cm, comparator unable to slice at 40 cm"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81128/vbpw34s.pdf",
+   "what": "7.5 mm2 photodiode: 55 uA typical at 1 mW/cm2, +/-65 degrees, used to check the link"
+  },
+  {
+   "url": "https://www.vishay.com/docs/83398/vsmy2850.pdf",
+   "what": "infrared emitter: 55 mW at 100 mA, 10 ns rise time"
+  },
+  {
+   "url": "https://ar5iv.labs.arxiv.org/html/1109.3617",
+   "what": "directional infrared communication and sensing in microrobot swarms, limited radius as a benefit"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "fast-pulse",
+  "low-noise-analog",
+  "emi-source",
+  "odd-outline"
+ ],
+ "distinct_because": "Half-amp nanosecond emitter pulses and wideband 200 nA receivers share a narrow ring, and the receiver must recover microseconds after its own flash.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "3.3-4.2 V cell; 3.3 V logic; quiet analog rail",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Link budget covering the weakest bearing between emitters, not only on axis",
+  "Transimpedance stages whose noise at the chosen bandwidth leaves at least about 14 dB at the worst-case signal",
+  "Photodiodes reverse biased and sized per sector for capacitance, with ambient DC current handled without saturation",
+  "100:1 current range from 50 cm to 5 cm read without long overload recovery, by log, clamp, gain steps or peak capture",
+  "Local charge storage for emitter pulses, with cell current smoothed",
+  "Emitter drive that is time limited in hardware",
+  "Emitter current loops and receiver inputs separated on the ring, with blanking or fast clamp recovery under 2 us",
+  "Threshold and timing capture feasible with MCU comparators, timers and ADC"
+ ],
+ "traps": [
+  "Summing all photodiodes into one amplifier, adding all their capacitance and losing bearing",
+  "Specifying more bandwidth than 100 ns pulses need and integrating extra noise",
+  "Emitter return current shared with the receiver reference around the ring",
+  "AC coupling that shifts baseline after the robot's own burst"
+ ],
+ "length_band": "short",
+ "idea_id": "src-stackexchange-02",
+ "left_open": [
+  "emitter and sector count",
+  "modulation and coding",
+  "wavelength and optical filter",
+  "amplifier sharing",
+  "MCU",
+  "connector type",
+  "how strength is measured"
+ ],
+ "arithmetic": [
+  "Emitter 55 mW at 100 mA, about 250 mW at 0.5 A; over a 0.5 m sphere (3.14 m2) = 8 uW/cm2",
+  "7.5 mm2 diode at 55 uA per mW/cm2 gives 0.44 uA; 200 nA matches about 3.4 mm2",
+  "Input noise estimate with 25 kohm, 2 nV/rtHz and 20 pF: 0.8 pA/rtHz thermal plus 2.9 pA/rtHz en-C at 20 MHz, about 17 nA rms; roughly 5 nA at 7 MHz",
+  "200 nA over 17 nA rms = 21 dB before filter and bearing losses",
+  "5 cm to 50 cm inverse square = 100:1, so about 20 uA close up",
+  "100 kbit/s with one pulse per 2 bits (4-PPM) is 50 k pulses/s; eight emitters at 0.5 A x 100 ns x 50 kHz = 20 mA average, room for overhead",
+  "Ring width (70-36)/2 = 17 mm",
+  "Drain on local storage per pulse: 4 A x 100 ns = 0.4 uC"
+ ]
+}

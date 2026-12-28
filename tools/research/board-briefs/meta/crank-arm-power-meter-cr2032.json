@@ -1,0 +1,70 @@
+{
+ "slug": "crank-arm-power-meter-cr2032",
+ "title": "Left crank arm power meter on one coin cell",
+ "domain": "bike-micromob",
+ "summary": "Coin-cell strain-gauge crank arm power meter with inertial cadence and BLE output in a 45 x 30 x 6 mm potted pocket.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Cycling_power_meter",
+   "what": "Power from strain-gauge torque times angular velocity; small box on the rear of the left crank arm"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+   "what": "Representative 24-bit ADC: 0.09 uVrms at 20 SPS and 0.55 uVrms at 600 SPS at gain 128, single-cycle settling, 120 uA duty-cycle mode, offset drift 0.08 uV/C typ"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/swra349",
+   "what": "CR2032 under 15 and 30 mA pulses; a parallel capacitor recovers a large share of capacity with weak cells"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "battery-ultra-low-power",
+  "rf-2g4",
+  "antenna-pcb",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A microvolt bridge measurement must be made in short powered bursts from a sagging coin cell that also feeds the radio, in a pocket backed by aluminium.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "2.0-3.0 V CR2032; bridge excitation about 2-3 V, possibly regulated",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "Switch the bridge excitation and convert ratiometrically, with the ADC reference taken from the excitation at the bridge",
+  "Settle fully after switch-on before converting, with input filter time constants matched to the on-time",
+  "Keep radio transmit bursts and conversions apart in time and buffer the cell with enough low-leakage capacitance",
+  "Choose an antenna that works with aluminium behind it and keep it at the plastic outward face, clear of the cell",
+  "Budget average current below about 0.6 mA including gyro or accelerometer, and wake on motion from a microamp state",
+  "Place the arm temperature sensor with a good thermal path to the metal",
+  "Prevent reversed-cell damage without a diode drop that wastes cell life"
+ ],
+ "traps": [
+  "Leaving a 350 ohm bridge powered through slow filter settling",
+  "Low-power gyro left always on eats most of the budget",
+  "A chip antenna tuned in free air, then mounted on aluminium",
+  "High-ESR or leaky bulk capacitor dominating sleep current"
+ ],
+ "length_band": "short",
+ "idea_id": "bike-micromob-03",
+ "left_open": [
+  "gauge resistance",
+  "radio SoC and ADC",
+  "gyro versus accelerometer cadence",
+  "excitation voltage and duty",
+  "antenna type",
+  "board outline"
+ ],
+ "arithmetic": [
+  "220 mAh / 300 h = 0.73 mA; with 20% margin 0.59 mA",
+  "3 V / 350 ohm = 8.6 mA, 11.7 times the budget; 1 kohm = 3 mA",
+  "50 samples/s x 2 ms on = 10% duty: 0.86 mA at 350 ohm, 0.30 mA at 1 kohm",
+  "200 W at 90 rpm = 21.2 N m total, 10.6 N m left leg average, 62 N at 0.17 m; moment 0.1 m from pedal 6.2 N m; section 28 x 14 mm Z = 1829 mm3, 3.4 MPa, 48 ue; full bridge GF 2 = 0.1 mV/V",
+  "0.1 mV/V x 3 V = 0.3 mV; 1.5% = 4.4 uV, against sub-uV ADC noise, so drift dominates",
+  "Sprint 1500 N x 0.1 m = 150 N m, 1170 ue, about 2.3 mV/V",
+  "Area 45 x 30 = 1350 mm2 less about 400 mm2 for a 20 mm cell leaves about 950 mm2"
+ ]
+}

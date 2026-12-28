@@ -1,0 +1,77 @@
+{
+ "slug": "vaccine-box-freeze-tag",
+ "title": "Freeze-alarm tag for vaccine carriers",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-16",
+ "length_band": "terse",
+ "summary": "Matchbook-sized irreversible freeze indicator and temperature logger that runs three years on a CR2032.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://extranet.who.int/prequal/sites/default/files/document_files/PQS_E006_IN03.1.pdf",
+   "what": "-0.5 C for 60 +/-5 min trigger, +/-0.5 C at 0 C, -20 to +43 C, 3 year non-replaceable battery, no user reset"
+  },
+  {
+   "url": "https://extranet.who.int/prequal/immunization-devices/e006-007",
+   "what": "existing electronic tag with tick/cross LCD, shows the need and the interaction"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vaccine_vial_monitor",
+   "what": "liquid vaccines do not survive freezing; ice-pack cause"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/msp430fr4133.pdf",
+   "what": "about 1 uA with segment LCD and RTC running is achievable"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "sensor-placement",
+  "thermal-isolation",
+  "high-impedance",
+  "display-interface",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Half-degree accuracy at a few microamps in a condensing, matchbook-size body where cell, glass and fingers are thermally coupled to the sensor.",
+ "size_class": "S",
+ "est_parts": 22,
+ "est_layers": 2,
+ "voltages": "2.0-3.2 V coin cell; 3.3 V only at the read-out fixture",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "CR2032"
+ ],
+ "good_design_must": [
+  "Segment display driven directly with an AC waveform from a controller drawing about 1 uA",
+  "Sensor thermally separated from cell, glass and grip area while coupled to the case wall facing the vials",
+  "Sensor circuit powered only during a reading and tolerant of megohm surface leakage",
+  "Bulk capacitance so cold-cell resistance does not brown out the controller during memory writes or conversions",
+  "Read-out pads that are unpowered and protected in normal use, cannot back-feed the cell, and let the 3.3 V fixture power the log when the cell is dead",
+  "Non-volatile log and latched alarm state that survive brown-out"
+ ],
+ "traps": [
+  "Thermistor of hundreds of kilohms with exposed joints",
+  "Power-cycling the tag clears the alarm",
+  "Fixture supply charging the lithium cell",
+  "Budgeting on full 220 mAh at room temperature"
+ ],
+ "left_open": [
+  "controller",
+  "sensor type",
+  "memory type",
+  "how the board is sealed or coated",
+  "sampling interval for the alarm",
+  "display glass source",
+  "cell attachment",
+  "how the tag is started after manufacture",
+  "how the fixture feeds a tag with a dead cell"
+ ],
+ "arithmetic": [
+  "3 years = 26,280 h; 3 uA uses 79 mAh of about 220 mAh, leaving 2.8x for cold, ageing and self-discharge",
+  "8.4 uA would empty a nominal cell in exactly 3 years",
+  "60 days at 10 min = 8640 samples, 13 kB at 12 bits",
+  "NTC of about 330 kohm at 0 C moves about 5 %/C, so 0.5 C is 2.5 %, matched by a 13 Mohm shunt; a 33 kohm one tolerates about 1.3 Mohm",
+  "Thickness: 3.2 mm cell in a board cut-out plus two 1 mm case walls = 5.2 mm of 6 mm; stacked on a 0.8 mm board it is 6.0 mm with no slack"
+ ],
+ "notes": "Bare segment glass is normally fitted by hand or as a customer-supplied part, not JLCPCB stock."
+}

@@ -58,6 +58,13 @@ def test_a_stated_efficiency_splits_by_on_time():
 def test_an_integrated_switch_stays_at_the_controller():
     heat = H.part_heat(BD, _plan(_cell(high=None), False), CV, {}, {})
     assert heat["U1"] > 0 and "Q1" not in heat
+
+
+def test_a_floating_output_needs_no_volts_to_ground():
+    pl = _plan(_cell(high=None), False)
+    known = H.part_heat(BD, pl, CV, {}, {})
+    del pl.volts["OUT"]
+    assert H.part_heat(BD, pl, CV, {}, {}) == known
     assert H.switch_parts(_cell(high="U1", rect=None, low="U1"), 0.5) == [("U1", 1.0, True)]
 
 
@@ -95,7 +102,8 @@ def test_heat_evidence_distinguishes_idle_efficiency_and_prior_cap():
     assert idle["allocated_W"] == {"U1": pytest.approx(.0165)}
     assert stated["allocated_W"]["Q1"] + stated["rectifier_W"] == pytest.approx(.9)
     assert capped["scale"] < 1
-    assert capped["allocated_W"]["Q1"] + capped["rectifier_W"] == pytest.approx(capped["cap_W"])
+    assert capped["allocated_W"]["Q1"] == pytest.approx(capped["cap_W"])                       # what is assumed is held to the cap,
+    assert capped["rectifier_W"] == capped["raw_rectifier_W"] > 0                              # the diode's V_f I is not
 
 
 def test_sustained_load_corner_applies_rail_share_and_keeps_other_parameters():

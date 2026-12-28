@@ -1,0 +1,81 @@
+{
+ "slug": "wheelchair-battery-pair-equaliser",
+ "title": "Equaliser for the two batteries in a power wheelchair",
+ "domain": "src-accessibility-care",
+ "summary": "Firmware-free three-lead converter that moves up to 5 A between two series 12 V lead batteries and idles below 100 uA.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://watts247.com/product/eq-24-2-24v-battery-balancer-balances-2-x-12v-batteries-in-series/",
+   "what": "Commercial 2 x 12 V balancer: 0-5 A, acts above 20 mV, quiescent under 3 mA, 70 x 70 x 27 mm"
+  },
+  {
+   "url": "https://supexpower.com/product/24v-battery-equalizer/",
+   "what": "Similar unit: 5 A maximum, 20 mV threshold, under 3 mA, reverse polarity protection"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Battery_balancing",
+   "what": "Active balancing by inductor shuttling and why series mismatch limits a pack"
+  },
+  {
+   "url": "https://discountscooters.co.uk/products/battery-balancer-equalizer",
+   "what": "Search result in the idea notes, not opened: scooter equaliser, 5 A, drift grows per cycle"
+  },
+  {
+   "url": "https://forum.solar-electric.com/discussion/comment/297225",
+   "what": "Search result in the idea notes, not opened: a unit that equalised on discharge but not on charge"
+  },
+  {
+   "url": "https://forum.allaboutcircuits.com/threads/mystery-setup-to-explain-previous-user-plugged-batteries-in-a-weird-way-how-to-explain-it.210302/",
+   "what": "Search result in the idea notes, not opened: 80-100 A breaker in the link between batteries"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "high-current",
+  "battery-ultra-low-power",
+  "gate-drive",
+  "surge-esd",
+  "thermal"
+ ],
+ "distinct_because": "Control variable is a 15 mV difference between two batteries measured through leads that drop more than that, in an analog-only bidirectional converter that must also survive a missing or wrong midpoint.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "21-30 V pair with 40 V spikes; midpoint 10.5-15 V",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Inductor, midpoint lead, fuse and copper sized for about 10 A, twice the current delivered to one battery",
+  "Difference sensing that excludes lead and fuse drop: separate sense leads, or sampling with the converter paused",
+  "Divider and amplifier errors held to a few millivolts at the midpoint, with matched parts and low drift",
+  "Wake-up by a micropower comparator with the converter and its drivers unpowered in idle, total under 100 uA and no net midpoint current",
+  "Regulated bidirectional current with a hard limit, stable around zero without hunting",
+  "Each half able to block reversed voltage when the link breaker opens, and fault detection for an implausible midpoint",
+  "Fuse in every lead at the battery end or a requirement for it, including sense leads, with a shorted switch cleared safely",
+  "Cut-off at 10.5 V per battery with hysteresis, and spikes to 40 V plus ringing within device ratings"
+ ],
+ "traps": [
+  "Sizing the inductor and midpoint for 5 A because that is the headline figure",
+  "Sensing at the board terminals, so the loop tapers off or oscillates on its own lead drop",
+  "Relying on MOSFET body diodes when polarity is wrong, which conduct hundreds of amps",
+  "Supplying the control circuit from one battery only, creating the imbalance it should cure"
+ ],
+ "length_band": "short",
+ "idea_id": "src-accessibility-care-07",
+ "left_open": [
+  "sensing method",
+  "switching frequency and current control",
+  "reverse and open-link protection scheme",
+  "idle wake-up thresholds",
+  "that the midpoint carries twice the transfer current is left for the designer to notice"
+ ],
+ "arithmetic": [
+  "5 A x 12.5 V = 62 W moved; 4 W loss is 94 % efficiency",
+  "At 50 % duty the inductor average equals the sum of both battery currents: 5 A + about 5 A = 10 A in the midpoint lead",
+  "Lead drop, 2.5 mm2 at 6.9 mohm/m: 0.5 m midpoint 3.5 mohm x 10 A = 35 mV, outer lead 17 mV, 10 A-class fuses about 7 mohm each add 70 and 35 mV; about 150 mV total versus 100 mV at full current and 15 mV at the end",
+  "15 mV difference is a 7.5 mV midpoint error on 12.5 V, 0.06 %, so ordinary 1 % dividers are far too coarse",
+  "3 mA x 8760 h = 26 Ah, half of 50 Ah; 100 uA is 0.88 Ah a year",
+  "Conduction loss: 10 A squared x 20 mohm (switch, inductor, copper) = 2 W, leaving 2 W for switching and gates"
+ ]
+}

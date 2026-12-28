@@ -1,0 +1,63 @@
+{
+ "slug": "bread-locker-vending-card-bridge",
+ "title": "Card payment link for a night bread locker",
+ "domain": "src-small-business",
+ "summary": "Bus-powered MDB cashless peripheral that bridges a vending machine to a card terminal over isolated RS-232 and USB.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://namanow.org/wp-content/uploads/Multi-Drop-Bus-and-Internal-Communication-Protocol.pdf",
+   "what": "sections 3, 4 and 7.6: 9600 baud with mode bit, 5 ms response, supply 20 V rms to 45 V peak with optional filtering, loop currents, connector parts, 300 mA idle limit for cashless devices"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "isolation-signal",
+  "power-isolated",
+  "usb-fs",
+  "industrial-24v"
+ ],
+ "distinct_because": "The supply can fall to zero every half cycle, and one side of the data isolation barrier has to be powered across it for RS-232 while USB may bring its own ground and 5 V.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "20 V rms rectified to 45 V peak in; isolated 5 V and 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [
+  "MDB Mini-Fit Jr 6-way connector"
+ ],
+ "good_design_must": [
+  "Blocking rectifier and storage that ride through rectified valleys, with inrush limited",
+  "Input and converter rated well above 45 V with transient clamping",
+  "Optocoupled loop receiver under 15 mA at 4 V active, and transmitter saturating below 1 V at 15 mA with under 30 uA leakage when off or unpowered",
+  "Isolated power and data to the RS-232 and USB side, with clear spacing across the barrier",
+  "USB VBUS prevented from back-feeding or fighting the internal isolated rail",
+  "Hardware UART able to handle nine data bits, and optocouplers fast enough for 9600 baud",
+  "Watchdog and brownout supervision with a defined restart",
+  "ESD protection on USB and RS-232"
+ ],
+ "traps": [
+  "Assuming the bus is smooth 34 V DC",
+  "40 V converter on a 45 V bus",
+  "USB shield or ground bridging the isolation barrier",
+  "Reply transistor turned on during reset, jamming all peripherals"
+ ],
+ "left_open": [
+  "which side the MCU sits on",
+  "MCU",
+  "isolated supply topology",
+  "whether MDB common and supply return are also separated",
+  "isolation rating",
+  "board size and mounting",
+  "programming port",
+  "behaviour when both terminal ports are connected"
+ ],
+ "arithmetic": [
+  "20 V rms rectified = 28.3 V peak; below 10 V for 2 x asin(10/28.3)/(2 pi x 50) = 2.3 ms in every 10 ms",
+  "Load estimate 1.5 W; with 75 % conversion 2 W; 0.1 A average at 20 V, within 300 mA",
+  "2 W x about 8 ms worst-case hold-up from a 28 V peak to 12 V: C = 2 x 0.016 / (784 - 144) = 50 uF minimum before tolerance and ageing",
+  "11 bits at 9600 baud = 1.15 ms per byte; 5 ms response needs prompt firmware but no speed"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-small-business-14"
+}

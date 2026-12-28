@@ -1,0 +1,81 @@
+{
+ "slug": "dead-micro-cpu-socket-probe",
+ "title": "A plug-in stand-in for the 6502, Z80 and 6809",
+ "domain": "fpga-boards",
+ "idea_id": "fpga-boards-11",
+ "length_band": "medium",
+ "summary": "FPGA in-circuit CPU replacement for 6502/65C02/Z80/6809/6809E sockets, with per-pin 5 V translation and selectable supply and ground pins, for diagnosing dead 8-bit computers.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/hoglet67/AtomBusMon/wiki",
+   "what": "Existing emulator for the same five CPUs on an XC3S250E module; diagnostics list; supply and ground pins set by links on the module"
+  },
+  {
+   "url": "https://github.com/mntmn/amiga2000-gfxcard",
+   "what": "Auto-direction TXS0108 translators failed on a 5 V bus; changed to 74LVC8T245 with direction inputs and more bypassing"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Motorola_6809",
+   "what": "6809 has an internal clock generator with external crystal at four times the bus clock; 6809E needs an external clock"
+  },
+  {
+   "url": "https://www.westerndesigncenter.com/wdc/documentation/w65c02s.pdf",
+   "what": "65C02 pin 1 is the vector pull output, not ground"
+  },
+  {
+   "url": "http://www.z80.info/zip/z80cpu_um.pdf",
+   "what": "Z80 pinout: +5 V on 11, GND on 29"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "level-shifting",
+  "fpga-bga",
+  "surge-esd",
+  "through-hole",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The same socket pin must be a 5 V signal, a supply pin or the main ground return depending on the CPU chosen, into a machine assumed to be faulty.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "5 V USB in; 5 V bus side; 3.3 V and FPGA core rails",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "6502/65C02, Z80, 6809/6809E socket pinouts"
+ ],
+ "good_design_must": [
+  "Pins 1, 7, 8, 11, 21 and 29 each support every role needed across the supported CPUs; for a WDC 65C02 pin 1 is not hard-grounded, and a socket that itself grounds pin 1 (wired for an NMOS 6502) is not driven against",
+  "Low-impedance ground path (links, plug-in personality or low on-resistance FETs) at 1, 21 and 29, not a logic driver output",
+  "Outputs stay disabled through power-up, configuration and until the supply and ground pins have been checked against the selected CPU",
+  "Explicit direction control for each independently switching pin or bus group; data bus turnaround handled",
+  "Series resistance and clamping limit contention current indefinitely and edge rate on strobes",
+  "Translators with power-off high impedance; no back-feed either way between USB and target",
+  "Clock provision for the crystal-type 6809 as well as sensing of supplied clocks",
+  "DIP-40 pin pattern with 15.24 mm row spacing on the underside, body within 30 x 100 mm",
+  "Target 5 V is measured, not used as the probe supply"
+ ],
+ "traps": [
+  "Treating the ground pin as another translator output",
+  "Clamping bus pins to an unpowered rail so the target powers the probe",
+  "Mirrored DIP pinout because the pins leave the underside",
+  "Auto-direction translators against stuck or loaded lines"
+ ],
+ "left_open": [
+  "personality mechanism (switches, links, plug-in card)",
+  "FPGA and whether an extra MCU helps",
+  "translator grouping",
+  "overvoltage protection scheme",
+  "USB interface",
+  "which end overhangs the socket"
+ ],
+ "arithmetic": [
+  "40 pins x (data + direction) up to 80 FPGA I/O plus USB, flash and sensing: a part with 100 or more I/O, fewer if directions are grouped",
+  "XC3S250E on the existing module: about 5,500 logic cells and 216 kbit (27 KB) block RAM (general knowledge)",
+  "6809 at 2 MHz bus needs 8 MHz crystal, 1 MHz needs 4 MHz",
+  "JLCPCB check: ECP5 25F in BGA-256 had 728 in stock; SN74LVC8T245 and LVC1T45 types in stock",
+  "40 pins at 2.54 mm = 50.8 mm of socket, leaving about 49 mm of the 100 mm for FPGA and USB",
+  "Contention: 5 V across 100 ohm = 50 mA for one pin; 12 V against a 5.5 V clamp gives about 65 mA"
+ ]
+}

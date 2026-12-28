@@ -1,0 +1,80 @@
+{
+ "slug": "cartridge-archiver-sense-first",
+ "title": "Standalone cartridge archiver with five slots",
+ "domain": "retro-gaming",
+ "idea_id": "retro-gaming-12",
+ "length_band": "medium",
+ "summary": "Five-slot, six-family cartridge reader that checks each cartridge at low current, picks 3.3 V or 5 V in hardware-safe fashion and copies ROMs and saves to SD.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/sanni/cartreader/master/README.md",
+   "what": "Demand and supported systems; standalone use with SD card and power bank"
+  },
+  {
+   "url": "https://problemkaputt.de/gbatek.htm",
+   "what": "System voltage switched between 3.3 V for GBA and 5 V for CGB cartridges"
+  },
+  {
+   "url": "https://www.nesdev.org/wiki/Cartridge_connector",
+   "what": "72 contacts at 2.50 mm, separate CPU and PPU buses"
+  },
+  {
+   "url": "https://snes.nesdev.org/wiki/Cartridge_connector",
+   "what": "62-contact pinout with 5 V on both rows"
+  },
+  {
+   "url": "https://n64brew.dev/wiki/Game_Pak",
+   "what": "50 contacts, 3.3 V supply, multiplexed 16-bit AD bus, 12 V contacts"
+  }
+ ],
+ "challenges": [
+  "level-shifting",
+  "retro-5v-bus",
+  "dense-connector-pinout",
+  "matrix-routing",
+  "safety-interlock",
+  "hot-swap"
+ ],
+ "distinct_because": "One shared bus serves five incompatible slots at two voltages, and unknown, possibly shorted cartridges must be identified before power is applied.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "4.6-5.25 V in; regulated 5 V, 3.3 V, switched slot rails",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "NES, SNES, Mega Drive, N64 and Game Boy cartridge edges"
+ ],
+ "good_design_must": [
+  "Buck-boost or boost-and-regulate path that holds 5 V cartridges in 4.75-5.25 V from a 4.6 V input",
+  "Low-current pre-check source separate from the main slot switch, 10 mA maximum in total",
+  "Voltage choice for the Game Boy slot gated by a physical cartridge-type sense, not firmware alone",
+  "Per-slot power switches with fast current limit and discharge, default off at reset",
+  "Bidirectional translators with outputs disabled whenever a slot is off, no back-feed through clamp diodes",
+  "Write strobes and SRAM chip selects held inactive in hardware as a slot supply falls",
+  "Bus wide and fast enough for a 16-bit word every 3.5 us from the N64 slot including SD writing",
+  "Enough steady load, or a wake pulse, to keep a power bank on"
+ ],
+ "traps": [
+  "Reading Game Boy cartridge type only after 5 V has been applied",
+  "Slow serial port expanders on the N64 bus",
+  "Placing slots by contact width and finding the shells collide",
+  "NES connector drawn at 2.54 mm: 35 gaps x 0.04 mm gives 1.4 mm error",
+  "Wiring the N64 12 V contacts to a logic rail"
+ ],
+ "left_open": [
+  "controller",
+  "bus sharing topology",
+  "sensing method for insertion, orientation and shorts",
+  "power-bank keep-alive method",
+  "slot order and outline",
+  "slot connector sources"
+ ],
+ "arithmetic": [
+  "72 + 62 + 64 + 50 + 32 = 280 contacts",
+  "64 MB / 120 s = 559 kB/s (MiB), 280 k words/s, 3.58 us per 16-bit word",
+  "5 V x 0.5 A / 0.9 = 2.8 W + about 1.5 W controller, SD, display = 4.3 W; at 4.6 V = 0.93 A, under 1.5 A",
+  "Idea estimated XL; about 230 parts is L",
+  "Slot connectors are not JLCPCB stock parts and are fitted by the customer"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "bench-pv-curve-emulator-300w",
+ "title": "A solar panel for the bench: 60 V, 5 A curve emulator",
+ "domain": "solar-power",
+ "idea_id": "solar-power-22",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "300 W programmable photovoltaic I-V source with a fast linear output stage and a tracking pre-regulator.",
+ "sources": [
+  {
+   "url": "https://cronfa.swansea.ac.uk/Record/cronfa39346/Download/0039346-09042018114213.pdf",
+   "what": "Opened: reviews PV simulators; a buck-based one reached about 200 Hz, analog ones over 1 kHz but with large heatsinks; high bandwidth needed for fast trackers"
+  },
+  {
+   "url": "https://www.epj-pv.org/articles/epjpv/pdf/2026/01/pv20250034.pdf",
+   "what": "Search result only (403 on fetch): commercial array simulators can oscillate with inverters and give impossible tracking efficiencies"
+  },
+  {
+   "url": "https://github.com/fl4p/fugu-mppt-doc",
+   "what": "README opened: advises a power supply in place of a panel for first tests"
+  },
+  {
+   "url": "https://github.com/fl4p/fugu-mppt-firmware/issues/2",
+   "what": "Opened: MPPT builders on switch-node ringing disturbing ADC readings and hot input capacitors"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "thermal",
+  "mixed-signal",
+  "low-noise-analog",
+  "high-current",
+  "isolation-signal"
+ ],
+ "distinct_because": "The output must have the impedance of a photodiode string to 20 kHz, so speed, linear-stage safe area and pre-regulator tracking are one coupled problem.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "70-76 V in; 0-60 V output; auxiliary 24 V, 12 V, 5 V, 3.3 V",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Output stage, linear or otherwise, that follows the curve to 20 kHz with under 0.5 uF total output capacitance including protection parts",
+  "Any pass devices rated for DC safe area at full input voltage and shared current, not just RDS(on)",
+  "Dissipation kept low over the whole curve and in a sustained short (for example a pre-regulator tracking output plus headroom), small stored energy, and a fast current limit independent of firmware",
+  "Blocking or fused protection against backfeed and reverse connection, powered or not",
+  "Galvanic USB isolation with data and any crossing power",
+  "Kelvin current sensing and converters able to close a 20 kHz loop with 0.2 % DC accuracy",
+  "Hardware output disable and watchdog",
+  "Hot devices along the heatsink edge with temperature sensing"
+ ],
+ "traps": [
+  "Large output capacitor added to gain stability",
+  "Trench MOSFETs in linear mode outside their DC safe operating area",
+  "Pre-regulator bulk capacitor emptying into the pass devices on a short",
+  "Backfed 60 V charging internal rails through body diodes"
+ ],
+ "left_open": [
+  "linear output stage behind a tracking pre-regulator, or another arrangement that meets speed and heat",
+  "analog, digital or mixed curve generation",
+  "pass device type and number",
+  "pre-regulator topology and headroom",
+  "processor and converters",
+  "fuse and blocking arrangement",
+  "board outline"
+ ],
+ "arithmetic": [
+  "60 V x 5 A = 300 W; headroom 5 V x 5 A = 25 W; converter loss about 4 % = 12 W; total 337 W, plus 12 W fan and about 10 W auxiliary = 359 W = 5.1 A at 70 V, inside 6 A",
+  "60 V plus 5 V headroom = 65 V from a 70 V minimum: 93 % maximum duty, demanding but possible; dropout must be checked",
+  "0.5 uF is 16 ohm at 20 kHz, comparable with the 10-12 ohm slope of a 55 V, 5 A panel near its knee",
+  "short at 55 V and 5 A = 300 W peak in the pass stage; 200 uF at 60 V holds 0.36 J",
+  "1000 points/s x two 16-bit values = 4 kB/s, trivial for full-speed USB",
+  "20 mV ripple against 60 V is below the 0.2 % (120 mV) accuracy"
+ ]
+}

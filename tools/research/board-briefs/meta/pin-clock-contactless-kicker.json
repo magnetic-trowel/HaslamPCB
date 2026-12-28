@@ -1,0 +1,69 @@
+{
+ "slug": "pin-clock-contactless-kicker",
+ "title": "Contactless coil driver for Smiths and Jaeger dashboard clocks",
+ "domain": "automotive",
+ "summary": "Half-moon board inside a classic car clock that optically senses the balance wheel and pulses its coil from a permanently connected 12 V supply of either polarity.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.clocks4classics.com/clock-repair-kits",
+   "what": "contacts operate 5 times a second and burn out; coil has thousands of turns of 0.07 mm wire"
+  },
+  {
+   "url": "https://assets.zyrosite.com/dWxyBOOb1Gt5VzkK/kit-fitting-instructions-v18-YrDqo4pEnLSj6REq.pdf",
+   "what": "fitting manual: board shape in photos, live pillar and brass spacer, striped sticker, socketed coil wires, self-start, dual polarity"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snva717/snva717.pdf",
+   "what": "load dump of 40-60 V; tail-light electronics specified for +100/-300 V transients"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "sensor-placement",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "automotive-transient",
+  "inductive-load"
+ ],
+ "distinct_because": "Optical position, live clamp and brass clearances fix a half-moon outline while sensor, coil and protection share a 2 mA average budget.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "9-16 V in, either polarity, 40-60 V surges; low-voltage logic rail",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Outline follows the 44 mm arc, clears the 14 mm centre and places the hole and sensor at the stated radii",
+  "Underside has a deliberate bare contact area to the baseplate for the supply return, with every other conductor insulated and no protruding leads",
+  "Works with either supply polarity and survives surges and fast spikes of both signs",
+  "Emitter pulsed and sampled synchronously, not lit continuously",
+  "Coil de-energised by hardware independent of firmware, and also after a single shorted switch",
+  "Coil turn-off energy clamped, with sensor sampling blanked around the kick",
+  "Regulator and protection quiescent current a small part of the 2 mA budget",
+  "Self-start routine that works without existing wheel motion"
+ ],
+ "traps": [
+  "Continuous infrared emitter using several milliamps",
+  "Tying the logic ground straight to the baseplate when the car may be positive earth",
+  "Coil left on after a brown-out or firmware crash",
+  "Tall parts or solder joints fouling the wheel or baseplate"
+ ],
+ "left_open": [
+  "microcontroller",
+  "sensor part",
+  "surge and polarity protection method",
+  "kick timing algorithm",
+  "surge duration and source impedance to design for",
+  "whether kicks occur on one or both swing directions"
+ ],
+ "arithmetic": [
+  "Wire 0.07 mm: 1.72e-8/3.85e-9 = 4.5 ohm/m; assumed 3000 turns at 30 mm per turn = 90 m = about 400 ohm, 30 mA at 12 V (estimate, no published resistance found)",
+  "30 mA x 5 kicks/s x 5 ms = 0.75 mA average, 10 ms = 1.5 mA; a 200 ohm coil at 60 mA x 5 ms = 1.5 mA, so under 2 mA is reachable but kick length still matters",
+  "Emitter 10 mA x 20 us x 1 kHz = 0.2 mA; continuous 5-10 mA breaks the 2 mA budget",
+  "2 mA x 730 h = 1.5 Ah a month, tolerable for a car battery over a few months",
+  "Envelope dimensions (44 mm, 14 mm, 17 mm, 12 mm, 4 mm, 2.5 mm) are assumptions scaled by eye from the manual photographs, not published drawings"
+ ],
+ "length_band": "short",
+ "idea_id": "automotive-02"
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "fuel-cell-boat-boost-1kw",
+ "title": "1 kW fuel-cell boost for a student boat",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-08",
+ "length_band": "terse",
+ "audience": "education",
+ "summary": "Current-controlled low-ripple 1 kW boost from a 27-48 V fuel-cell stack to a 50-58 V battery bus with reverse blocking and CAN setpoint.",
+ "sources": [
+  {
+   "url": "https://cris.unibo.it/bitstream/11585/980714/1/postprint.pdf",
+   "what": "Opened: current ripple degrades PEM membranes, stack air supply is slower than the electrical load, interleaving cancels ripple only at certain duty ratios"
+  },
+  {
+   "url": "https://www.horizoneducational.com/h-1000-pem-fuel-cell-1kw/p1355",
+   "what": "Opened: 1 kW stack with 48 cells characterised at 28.8 V, with separate 13 V supply for its controller"
+  },
+  {
+   "url": "https://ballard.com/wp-content/uploads/2024/08/Ballard_FCgen_1020ACS_specs.pdf",
+   "what": "Opened: air-cooled PEM stack runs at 660 mV per cell at rated current"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "power-boost",
+  "high-current",
+  "rs485-can",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Input current quality and one-way power flow into a live battery matter more than output regulation, over a duty range that crosses the ripple-cancellation points.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "27-48 V in; 50-58 V bus; local gate and logic rails",
+ "max_current_A": 40,
+ "named_parts": [],
+ "good_design_must": [
+  "Input ripple under 1 A pk-pk verified over the whole duty range 0.04-0.53, not only at a cancellation point",
+  "Per-phase current sensing and active current sharing",
+  "Setpoint ramp limited to 5 A/s up, immediate stop down",
+  "Hardware shutdown for undervoltage and kill loop, independent of firmware",
+  "A blocking or disconnecting element that survives one shorted transistor, with a fuse rated for battery fault current",
+  "Output overvoltage protection that acts when the battery contactor opens at 19 A",
+  "Controlled connection of the output capacitors to the live 58 V bus",
+  "About 50 W carried into the plate, with transistors and inductors thermally coupled and electrically insulated"
+ ],
+ "traps": [
+  "Relying on synchronous control alone to stop reverse current",
+  "Choosing two phases for zero ripple at half duty and forgetting the rest of the sweep",
+  "Output capacitors slammed onto the battery with no precharge",
+  "Transistors rated with no margin over a 58 V bus plus ringing and load dump"
+ ],
+ "left_open": [
+  "number of phases and switching frequency",
+  "synchronous or diode rectification",
+  "controller: digital or analogue",
+  "where housekeeping power comes from",
+  "CAN isolation and connector types",
+  "board size, copper weight, telemetry"
+ ],
+ "arithmetic": [
+  "27 V x 37 A = 999 W in; at 95 % output is 949 W, 16-19 A into 58-50 V, 50 W lost",
+  "Duty max 1 - 27/58 = 0.53; min 1 - 48/50 = 0.04",
+  "1 A pk-pk of 37 A is 2.7 %",
+  "0 to 37 A at 5 A/s takes 7.4 s",
+  "48 cells: 27 V is 0.56 V per cell, 45 V is 0.94 V per cell"
+ ]
+}

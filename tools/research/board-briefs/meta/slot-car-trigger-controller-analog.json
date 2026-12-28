@@ -1,0 +1,71 @@
+{
+ "slug": "slot-car-trigger-controller-analog",
+ "title": "Trigger controller for club slot cars, no processor",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-05",
+ "length_band": "short",
+ "summary": "Firmware-free pistol-grip motor controller for slot cars with contactless trigger, adjustable drive, coast and dynamic brake over a three-wire lane connection.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Slot_car",
+   "what": "opened: 12-20 V supplies, lead-acid tracks, brake/coast/dial-out functions, white/red/black lane terminals and positive or negative wiring"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/1464/7210/files/MT_II_User_Guide.pdf",
+   "what": "opened: commercial electronic controller: wiper needs cleaning, about 6 A running and 12 A stall, 12 A fuse, full-power bypass relay, wire colours"
+  },
+  {
+   "url": "https://slotcarcorner.com/pages/circuit-protection",
+   "what": "opened: fusing of positive and brake sides of the driver station"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "gate-drive",
+  "high-current",
+  "inductive-load",
+  "mechanical-constraint",
+  "thermal"
+ ],
+ "distinct_because": "A hand-held high-side drive and dynamic brake with only three lane wires, no firmware, and full tolerance of swapped clips on a battery-fed track.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "12-20 V track supply; local low-voltage analogue rail and gate supply",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Contactless trigger position sensing located at the trigger pivot edge, with the three knobs reachable from the opposite long edge",
+  "High-side switch with about 65 mohm or less total path resistance, fully on at full trigger (true 100 % duty)",
+  "Drive/brake interlock with dead time in hardware, no overlap in any knob position or during power-up",
+  "Chop rate above hearing and fast enough for low-inductance armatures",
+  "Protection for all six clip orders, including battery across the brake device and conduction through body diodes",
+  "Drive defaults off when the red connection is lost",
+  "User-replaceable fuse and transient suppression rated above 20 V supply and for cable and motor energy",
+  "Adjustable braking that dissipates mainly in the motor, or a resistor rated for it",
+  "Coast fade adjustable from zero to about 0.5 s, with brake held off until the drive is off"
+ ],
+ "traps": [
+  "Linear pass control that dumps tens of watts in the grip at part throttle",
+  "Bootstrap high-side drive that cannot hold 100 % duty",
+  "Reverse protection on the supply wire only, leaving the brake transistor across the battery when clips are swapped",
+  "Clamp voltage below a 20 V track or above the transistor rating"
+ ],
+ "left_open": [
+  "trigger sensor technology",
+  "PWM generation",
+  "brake modulation or resistor",
+  "gate drive approach",
+  "fuse type",
+  "miswire protection scheme"
+ ],
+ "arithmetic": [
+  "Linear control at half of 13.8 V and 3 A would burn 6.9 x 3 = 21 W in the hand",
+  "0.2 V at 3 A = 67 mohm for the path; 0.6 W at full trigger",
+  "1.5 m of 1 mm2 cable has about 26 mohm per conductor, about 50 mohm for white plus black, so the 0.2 V limit is stated for the board alone",
+  "12 A for 1 s through 67 mohm = 9.6 W for 1 s, 9.6 J, acceptable as an occasional pulse",
+  "A 0.1 kg car at 8 m/s holds 3.2 J, small per stop and mostly dissipated in the armature",
+  "Slot armature of about 1 ohm and tens of uH has a time constant near 50-100 us, so chopping should be well above 10 kHz"
+ ]
+}

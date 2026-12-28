@@ -1,0 +1,84 @@
+{
+ "slug": "droplet-array-controller-120",
+ "title": "120-channel droplet controller with position feedback",
+ "domain": "src-dense-monsters",
+ "summary": "USB bench controller that applies regulated 60-120 V RMS AC to any of 120 microfluidic electrodes and measures each energised electrode to 0.5 pF.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://github.com/sci-bots/dropbot-v3",
+   "what": "open digital microfluidics instrument used by labs"
+  },
+  {
+   "url": "https://github.com/sci-bots/dropbot-v3/wiki/UserGuide",
+   "what": "RMS voltage and frequency as actuation parameters, 80-90 V suggested starting level, feedback-sensing and short tests"
+  },
+  {
+   "url": "https://github.com/sci-bots/dropbot-v3/wiki",
+   "what": "40-channel high-voltage switching boards in the existing instrument"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Digital_microfluidics",
+   "what": "electrode sequencing and electrowetting principle"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005845A.pdf",
+   "what": "HV507: 64 push-pull outputs, 60-300 V supply, 0-70 C, 1 mA class outputs"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "dense-connector-pinout",
+  "mixed-signal",
+  "high-impedance",
+  "safety-interlock",
+  "creepage"
+ ],
+ "distinct_because": "A sub-picofarad measurement is made through the same 120-way high-voltage switch matrix that is driving the load, with pattern-dependent coupling.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "12 V in; up to about 120-170 V internal; 5 V, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "length_band": "short",
+ "idea_id": "src-dense-monsters-01",
+ "good_design_must": [
+  "At least 120 switched outputs that actively hold idle electrodes at top-plate potential",
+  "AC drive with no DC offset, for example push-pull drivers with an antiphase top plate or a true AC source with analogue switches",
+  "Amplitude feedback measured at the load side and adequate HV supply current for 16 wet electrodes plus stray",
+  "Synchronous capacitance measurement with a way to attribute charge to individual electrodes",
+  "Lid and presence loop that remove HV and discharge it without firmware",
+  "Shielding and channel ordering that keep the sense node away from switching outputs",
+  "Creepage and clearance suited to the peak voltage around pads, contacts and vias where liquid may spill",
+  "Bridged-pad detection with survivable output current"
+ ],
+ "traps": [
+  "Assuming the total top-plate current identifies which electrode has the droplet",
+  "Using a high-value bleed that cannot discharge the rail in 100 ms",
+  "Protecting the sense input with parts whose leakage or capacitance varies with voltage",
+  "Choosing thinly stocked 64-channel drivers without a second plan"
+ ],
+ "left_open": [
+  "switch family",
+  "sine or square drive",
+  "high-side or top-plate sensing",
+  "time or frequency multiplexing of the measurement",
+  "MCU",
+  "spring contact type",
+  "whether USB is isolated",
+  "which driver channel serves which pad"
+ ],
+ "arithmetic": [
+  "Covered electrode: 2 x 2 mm on about 5 um dielectric of er 3 = 5.3 pF/mm2 x 4 mm2 = 21 pF, near 25 pF",
+  "Dry: 8.85e-12 x 4e-6 / 150e-6 = 0.24 pF",
+  "0.5 pF at 100 V RMS: 0.31 uA at 1 kHz, 3.1 uA at 10 kHz",
+  "Load: 16 x 25 pF = 0.4 nF plus roughly 1.8 nF stray = 2.2 nF, 14 mA RMS at 10 kHz and 100 V, above touch-safe levels",
+  "Square drive between 0 and 100 V in antiphase: 2 x 2.2 nF x 200 V x 10 kHz = 8.8 mA from the 100 V rail, 0.9 W",
+  "200 ms / 16 = 12.5 ms per electrode, 12 cycles even at 1 kHz",
+  "3 percent in voltage = 6 percent in force",
+  "12 V: 1 A heater + about 0.3 A for HV and logic, inside 2 A",
+  "JLCPCB listed 95 HV507PG-G on the day checked; 50 units would need 100 at two per board, so the stock condition bites",
+  "Contact block: 20 positions x 2.54 mm = 51 mm on a 75 mm edge, 3 rows = 7.6 mm; 340 V peak-to-peak is possible with a bipolar 120 V RMS sine, 170 V peak to top plate"
+ ]
+}

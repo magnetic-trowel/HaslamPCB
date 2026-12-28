@@ -1,0 +1,74 @@
+{
+ "slug": "low-z-injector-peak-hold-box",
+ "title": "Eight-channel peak-and-hold box for low-impedance injectors",
+ "domain": "automotive",
+ "idea_id": "automotive-07",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Interposer that turns eight open-collector ECU outputs into 4 A peak, 1 A hold drive for low-impedance fuel injectors with fast turn-off and a fault lamp.",
+ "sources": [
+  {
+   "url": "https://www.megamanual.com/v22manual/minj.htm",
+   "what": "Opened: resistor packs add about 1.0 ms to opening time, 80-85 % duty limit, separate flyback board with its own heatsink, problems with very low impedance injectors"
+  },
+  {
+   "url": "https://wiki.speeduino.com/en/wiring/injector_wiring",
+   "what": "Opened: open ECU drives only high-impedance injectors and needs series resistors for low-impedance ones"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm1949.pdf",
+   "what": "Opened: 4:1 peak to hold, typical 2 mH injector, clamp energy, supply too low to reach peak, RFI warning for switching hold"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "high-current",
+  "thermal",
+  "gate-drive",
+  "automotive-transient",
+  "emi-source"
+ ],
+ "distinct_because": "Each coil needs two different decay modes, slow during chopped hold and fast at turn-off, and the turn-off energy peaks at light load rather than full load.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "6-16 V in, 24 V jump, load dump; about 60 V coil clamp; low-voltage logic rail",
+ "max_current_A": 32,
+ "named_parts": [],
+ "good_design_must": [
+  "Switched (not linear) 1 A hold with slow freewheel, and a separate high-voltage decay path at turn-off",
+  "Turn-off clamp about 50-70 V with switch ratings above it plus supply transients",
+  "Clamp sized for short pulses ending at 4 A, not only for hold-current turn-off",
+  "Peak phase ends on current or on a time limit so 6 V cranking works",
+  "Input pull-ups that load the ECU outputs lightly, with all channels off on open input, reset or undervoltage",
+  "Kelvin current sensing per channel with blanking or filtering against 60 V edges",
+  "Load dump and reverse-battery handling that covers the output switches too, since the injector feed bypasses the box, without breaking the freewheel path or the 32 A ground return",
+  "Clamp over-temperature or slow-decay detection wired to the lamp, plus open and short detection per channel"
+ ],
+ "traps": [
+  "Linear hold as in the classic controller chip, about 80 W total",
+  "Freewheel diode left in circuit at turn-off, giving milliseconds of extra fuel",
+  "Single shared clamp with no monitoring",
+  "Waiting for a 4 A peak that a cranking battery cannot deliver",
+  "Protecting only the box supply pin: a reversed battery conducts through the switch body diodes and injectors, and a load dump above the clamp voltage pushes current through every injector into the clamp"
+ ],
+ "left_open": [
+  "MCU, logic or dedicated drivers",
+  "burn or recycle the clamp energy",
+  "chopping frequency and edge rate",
+  "connector family",
+  "board size"
+ ],
+ "arithmetic": [
+  "14 V / 2.4 ohm = 5.8 A; 6 V / 2.4 ohm = 2.5 A, below 4 A",
+  "Rise to 4 A at 14 V: (2 mH/2.4) x ln(1/(1-9.6/14)) = 0.97 ms",
+  "10,000 rpm four-stroke: 83.3 Hz, 12 ms period, 85 % = 10.2 ms",
+  "Linear hold: (14-2.4) V x 1 A x 0.85 x 8 = 79 W",
+  "Switched hold with diode freewheel: 0.7 V x 0.83 x 0.85 x 8 = 4 W",
+  "Hold turn-off 1 mJ x 60/46 battery contribution x 83 Hz x 8 = 0.9 W",
+  "Turn-off from 4 A: 16 mJ x 1.3 = 21 mJ; 50 Hz x 8 = 8.3 W",
+  "Decay from 1 A with 46 V net: 2 mH/46 V = 43 us; from 4 A 174 us (42 and 158 us with 2.4 ohm included)",
+  "Unsuppressed dump of 87 V against a 60 V clamp: 27 V / 2.4 ohm = 11 A per channel if nothing else limits it",
+  "Worst clamp load: two firings per cycle at 10,000 rpm, 167 Hz x 8 x 21 mJ = 28 W if every pulse ends near 4 A; the 8.3 W figure is for 50 Hz"
+ ]
+}

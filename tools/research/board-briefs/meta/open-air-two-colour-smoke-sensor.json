@@ -1,0 +1,70 @@
+{
+ "slug": "open-air-two-colour-smoke-sensor",
+ "title": "Smoke sensor that ignores sawdust",
+ "domain": "src-vendor-refdesign",
+ "summary": "Ten-year battery chamberless smoke sensor using pulsed blue and infrared scatter at two angles, for dusty workshops.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUF52",
+   "what": "Two-wavelength, two-angle modulated sensing usable without a chamber; 5-100 nA at 100 mA LED drive, 15 uA ambient headroom, 5.8 uA average, interference seen from 44 kHz fluorescent light, 5 mm leaded optics"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/slvaex3",
+   "what": "SNR at 1 nA photodiode current: 13 to 42.5 for 50-200 us pulses, with trade against LED energy"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nine-volt_battery",
+   "what": "Lithium PP3 typically 0.8-1.2 Ah, three cells in series; used in smoke detectors"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "picoamp",
+  "low-noise-analog",
+  "battery-ultra-low-power",
+  "sensor-placement",
+  "mixed-signal"
+ ],
+ "distinct_because": "With no chamber, nanoamp scatter is measured against microamps of flickering room light on an 8 uA lifetime budget.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 4,
+ "voltages": "about 5.4-10 V battery; USB 5 V; low-voltage analogue and logic rails",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Average current below 8 uA from the battery, including regulator quiescent, battery sensing and sleeping sounder driver",
+  "LED pulse energy budgeted together with sleep current, and supplied from local storage, not straight from the battery",
+  "Amplifier does not saturate with several uA of ambient current and settles inside the pulse",
+  "Modulation or sampling that rejects 100/120 Hz and tens-of-kHz lamp flicker",
+  "Optics alone on the lower face, with an opaque light barrier between emitters and photodiode, including through the laminate and slots or holes",
+  "LED current loop and photodiode input separated and shielded from each other",
+  "USB power never back-feeds the battery and the USB circuits draw nothing when unplugged",
+  "Baseline measurement or self-test to tell dirty lenses from smoke"
+ ],
+ "traps": [
+  "Copying single long 100 mA pulses, whose charge alone uses the whole current budget",
+  "Exposed laminate carrying infrared light from LED to photodiode",
+  "Regulator or battery divider whose leakage exceeds the sensing current",
+  "A sounder that browns out the supply on an old, cold battery"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-vendor-refdesign-10",
+ "left_open": [
+  "processor",
+  "pulse scheme and count",
+  "one or two photodiodes",
+  "log size and clock",
+  "sounder drive voltage",
+  "battery connection",
+  "low-battery warning"
+ ],
+ "arithmetic": [
+  "8 uA x 87 600 h = 701 mAh, 58 % of 1.2 Ah, leaving reserve for self-discharge, cold, tests and alarms",
+  "16 pulses x 50 us x 100 mA every 10 s = 8 uA average from the LED supply, the entire budget unless a step-down recovers some; far shorter or fewer pulses are needed",
+  "Reference design reaches 5.8 uA (4.5 uA of it standby) with 16 short pulses per 10 s at 115 kHz modulation, about 4 us each: 16 x 4.3 us x 100 mA / 10 s = 0.7 uA",
+  "Ambient 5 uA against 5 nA signal = 1000:1",
+  "Alkaline 9 V (about 550 mAh) lacks margin after ten years of self-discharge, so lithium is specified"
+ ]
+}

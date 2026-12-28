@@ -1,0 +1,74 @@
+{
+ "slug": "smart-window-pane-driver",
+ "title": "Stand-alone driver for one electrochromic window",
+ "domain": "wildcards",
+ "summary": "Per-window bipolar low-voltage driver with cable-drop compensation, charge counting and independent overvoltage protection.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/US9412290B2/en",
+   "what": "Effective voltage normally below about 3 V, drive about 2-10 V, hold about 1-2 V, 70-250 µA/cm² safe current, about 40 min for 60 inch glass, probing by dropping voltage"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electrochromism",
+   "what": "Ion insertion, persistence, reversal by polarity"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/View,_Inc.",
+   "what": "Centrally controlled low-voltage glass and the vendor's 2024 restructuring"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "rs485-can",
+  "long-cable",
+  "power-buck",
+  "safety-interlock",
+  "industrial-24v"
+ ],
+ "distinct_because": "A bipolar source drives an irreplaceable electrochemical load with a hard voltage limit across an unsensed cable.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "18-30 V in; bipolar output to 3.5 V at load plus up to 1.5 V cable drop; 5 V and 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Both output polarities with controlled ramps, no step at reversal",
+  "Hardware voltage limit independent of firmware and of the main regulator switch, able to disconnect 24 V, acting before the glass passes 4 V even when lead current and drop are small",
+  "Output disconnect that defaults open when unpowered or reset",
+  "Bidirectional current sensing with offset low enough for 2 % charge over half an hour",
+  "Lead resistance found by a method that does not mistake the glass's own series resistance for cable (for example a commissioning measurement with the far end shorted), with bounded compensation",
+  "Wall switch works without the bus",
+  "Surge and miswire protection on supply, bus and pane terminals",
+  "Thermal design for 1.5 A output"
+ ],
+ "traps": [
+  "Shorted buck switch putting 24 V on the pane",
+  "Current-sense offset integrating into a false charge total",
+  "Unbounded cable compensation overdriving the glass",
+  "H-bridge PWM applied to the pane unfiltered",
+  "Fixed output limit set for peak cable drop, which lets the glass exceed 4 V once the current tails off"
+ ],
+ "length_band": "terse",
+ "idea_id": "wildcards-09",
+ "left_open": [
+  "output topology",
+  "processor",
+  "how lead resistance is found",
+  "backup protection method",
+  "RS-485 isolation and termination",
+  "board size",
+  "RS-485 baud rate and register map"
+ ],
+ "arithmetic": [
+  "1.5 m² = 15 000 cm²; 1.5 A = 100 µA/cm², inside the published 70-250 range",
+  "300 C over 1800 s = 0.17 A average, 20 mC/cm²",
+  "20 m of 0.75 mm² pair: 40 m x 0.023 ohm/m = 0.93 ohm; at the stated 1 ohm and 1.5 A the drop is 1.5 V, so the board needs about 5 V output",
+  "2 % of 300 C = 6 C over 1800 s = 3.3 mA allowable average error",
+  "Peak load 5 V x 1.5 A = 7.5 W, about 0.49 A from 18 V at 85 %",
+  "Pane voltages are the customer's logged figures, chosen to agree with the patent ranges; they are not vendor data",
+  "Limit window: 3.5 V + 0.15 V error leaves 0.35 V for the backup limit to act below 4 V",
+  "Copper drifts 0.4 %/K: 20 K on a 1.5 V drop is 0.12 V, inside the 150 mV allowed at peak; 50 mV applies at hold"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "leaf-fluorescence-clip-meter",
+ "domain": "agriculture",
+ "idea_id": "agriculture-10",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Battery handheld PAM chlorophyll fluorometer: microsecond probe pulses, a 0.8 s saturating flash and a photodiode front end that works in full sun.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Chlorophyll_fluorescence",
+   "what": "PAM method, microsecond pulses, F0/Fm, use in ambient light including full sun"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3430841/fullTextXML",
+   "what": "modern PAM instrument: 1 us measuring pulses, 10 Hz to 100 kHz pulse rate, 10 x 10 mm lit area, amplifier gated around flash edges"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "led-high-power",
+  "fast-pulse",
+  "mixed-signal",
+  "sensor-placement"
+ ],
+ "distinct_because": "Synchronous recovery of microsecond photocurrent pulses on a 200 times larger DC photocurrent while an ampere-class LED flash starts beside the detector.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; LED boost if needed; 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Remove or cancel at least 100-200 uA of DC photocurrent without saturating while keeping 1-3 us pulses",
+  "Sample before and during each probe pulse and subtract, with an ADC trigger tied to the LED timing",
+  "Independent regulated current sinks for probe and flash LEDs with supply decoupled so a probe pulse does not modulate the flash",
+  "Flash current regulated through cell sag and LED heating, with a firmware-independent maximum on-time",
+  "Recover within 10 ms of the flash edge",
+  "Rated heat path for a few watts during 0.8 s and LED placement that does not heat the photodiode",
+  "Li-ion charging from USB-C with CC resistors, and ESD protection"
+ ],
+ "traps": [
+  "Plain AC coupling that shifts baseline when the flash or sun changes",
+  "Probe and flash LED sharing a drooping rail, producing a synchronous error",
+  "Transimpedance gain sized for the pulse only, saturated by sun",
+  "No limit if firmware hangs with the flash on"
+ ],
+ "left_open": [
+  "pulse amplitude and width",
+  "LED wavelength",
+  "background cancellation scheme",
+  "MCU and display",
+  "clock for time stamps",
+  "USB class for download"
+ ],
+ "arithmetic": [
+  "6000 umol/m2/s x 1 cm2 = 0.6 umol/s = 0.16 W optical at 450 nm; at 50 % LED efficiency and 15-20 % coupling about 2 W electrical, 0.6-0.7 A near 3 V, so 1 A is ample (the idea's 5-10 A was too high)",
+  "Probe dose: 1000 umol/m2/s x 3 us x 50 Hz = 0.15 umol/m2/s",
+  "Probe signal: 0.1 umol/s x 0.5 % emitted x 1 % collected = about 0.8 uW, 0.4 uA at 0.5 A/W",
+  "Sun: about 20 mW far-red reflected per cm2 x 1 % = 200 uW, 100 uA",
+  "Shot noise of 100 uA in 500 kHz = 4-5 nA, about 1 % of one 0.4 uA pulse; 1000 pulses in 100 ms average it well below 0.1 %",
+  "0.01 in 0.80 means F0/Fm (0.2) to 5 %, so each level to about 3 %",
+  "300 flashes x about 3-4 J = about 1 kJ, 0.3 Wh; an 18650 holds about 10 Wh"
+ ],
+ "title": "Leaf-clip fluorometer for stress screening in the field"
+}

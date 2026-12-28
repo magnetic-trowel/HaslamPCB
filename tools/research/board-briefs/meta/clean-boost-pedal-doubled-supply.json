@@ -1,0 +1,73 @@
+{
+ "slug": "clean-boost-pedal-doubled-supply",
+ "title": "Clean boost pedal that doesn't run out of room at 9 volts",
+ "domain": "easy-analog-no-mcu",
+ "summary": "One-knob 0-20 dB clean guitar boost in a 1590B box that doubles its 9 V supply internally for 7 V peak output, with silent switching.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pickup_(music_technology)",
+   "what": "measured pickup output: 200 mV peak single string, 850 mV peak chord (retrieved through the Guitar_pickup address)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lt1054.pdf",
+   "what": "charge pump: 25 kHz nominal (15-35 kHz), 15 V maximum input, 100 mA class"
+  },
+  {
+   "url": "https://www.hammfg.com/files/parts/pdf/1590B.pdf",
+   "what": "inside dimensions 107.05 x 55.45 x 27 mm"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Coaxial_power_connector",
+   "what": "5.5/2.1 mm plug common on effect pedals"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa1642.pdf",
+   "what": "low-noise JFET-input audio op-amp retrieved as evidence the noise target is reachable"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "high-impedance",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A switched-capacitor doubler sits beside a 1 megohm, 20 dB input inside a small metal box, and its clock must neither be heard nor beat with other pedals.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "9 V in; about 17 V internal",
+ "max_current_A": 0.025,
+ "named_parts": [
+  "Hammond 1590B"
+ ],
+ "good_design_must": [
+  "Swing 7 V peak into 10 k with the real doubled rail after diode and switch losses",
+  "Doubler clock well above the audio band over tolerance, with filtering of its output and its input current",
+  "1 M input impedance when on; when off, the pedal itself adds no heavier load (with true bypass the next pedal's input is outside its control)",
+  "Survive 18 V and reversed 9 V input, including at the doubler and its output parts",
+  "No DC step at the input, output or gain control when switched",
+  "Low-noise amplifier with low current noise and resistor values suited to the 3 uV target",
+  "Total current under 25 mA, counting that load current on the doubled rail is drawn twice",
+  "Parts and board height fit under the footswitch and jacks in 27 mm"
+ ],
+ "traps": [
+  "Running a doubler IC at its default clock of a few kHz to 15 kHz, which is audible",
+  "An 18 V adapter doubles to 36 V and destroys the amplifier",
+  "A bias reservoir or coupling capacitor left floating in bypass gives a thump"
+ ],
+ "left_open": [
+  "amplifier",
+  "doubler type and clock",
+  "relay, JFET or mechanical bypass",
+  "behaviour with power lost",
+  "board shape"
+ ],
+ "arithmetic": [
+  "0.7 V peak x 10 = 7 V peak, 14 V p-p; 9 V x 2 less about 1-1.5 V loss = 16.5-17 V",
+  "10 k source noise 12.8 nV/rtHz x sqrt(20 kHz) = 1.8 uV; with a 6 nV/rtHz amplifier 2.0 uV, plus gain network, under 3 uV",
+  "7 V peak into 10 k = 0.7 mA peak; about 5 mA on the 17 V rail = 10 mA from 9 V, plus 3 mA light and doubler and switching overhead, under 25 mA"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-analog-no-mcu-18"
+}

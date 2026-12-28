@@ -1,0 +1,74 @@
+{
+ "slug": "four-band-time-station-doppler-receiver",
+ "title": "Four-channel Doppler receiver for shortwave time stations",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-11",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "Unattended GPS-disciplined receiver logging Doppler shift of 2.5, 5, 10 and 15 MHz time stations simultaneously with 1 mHz accuracy.",
+ "sources": [
+  {
+   "url": "https://hamsci.org/grape",
+   "what": "Opened: volunteer Doppler receivers, millihertz accuracy, about +/-1 Hz variation, station accuracy better than 1 in 10^13, latest unit has 3 channels and no more are planned"
+  },
+  {
+   "url": "https://tangerinesdr.com/",
+   "what": "Opened: related modular science SDR project inactive since 2023"
+  },
+  {
+   "url": "https://www.nist.gov/time-distribution/radio-station-wwv",
+   "what": "Opened: 10 kW on 5, 10 and 15 MHz, 2.5 kW on 2.5 MHz"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "rf-gnss",
+  "clock-jitter",
+  "thermal-isolation",
+  "precision-adc",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The receiver's own precise reference and digital clocks can imitate the signal, so frequency planning dominates the design.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "12 V in; oscillator 5 or 12 V; 5 V, 3.3 V and quiet analogue rails",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Written frequency plan with no fundamental, division, harmonic or strong mix product within 5 Hz of the four receive frequencies, including Ethernet, USB, SD, MCU and converters",
+  "Conversion clocks and ADC sampling both derived from the disciplined oscillator",
+  "Steering resolution and noise well below 1 in 10^10 (about 18 bits or more over a 1e-5 range, or numerical correction)",
+  "Slow loop that filters GPS pulse jitter over hundreds of seconds and holds over",
+  "Band filtering ahead of gain, and enough linearity for -10 dBm broadcasters that the filters cannot remove",
+  "Per-channel fixed settable gain and at least 75 dB instantaneous range plus margin",
+  "Oven oscillator stable to about 1e-9 over a 10 degree swing, kept from regulators and air flow, supply sized for warm-up",
+  "Surge protection on the HF input and current-limited GPS antenna bias"
+ ],
+ "traps": [
+  "Distributing a 10 MHz reference around the board",
+  "Clocks that divide to 2.5 or 5 MHz, such as 25 MHz Ethernet",
+  "Measuring temperature stability on an open bench",
+  "Automatic gain control that hides fading"
+ ],
+ "left_open": [
+  "Direct sampling or low-IF conversion",
+  "Oscillator frequency",
+  "GPS module and steering method",
+  "Processor and Ethernet solution",
+  "Filter topology and gain steps",
+  "Antenna connector types and box size",
+  "Mechanical shielding",
+  "Whether the oscillator is steered or only measured"
+ ],
+ "arithmetic": [
+  "1 mHz / 10 MHz = 1e-10; 10 mHz / 10 MHz = 1e-9 for one hour of holdover",
+  "Holdover: 1e-9 across a 10 degree hour needs about 1e-10 per degree, which good ovenised parts reach but cheap ones do not",
+  "GPS pulse jitter 20 ns over 1000 s = 2e-11, enough margin",
+  "1 uV in 50 ohm = 2e-14 W = -107 dBm",
+  "Noise at 15 dB noise figure = -159 dBm/Hz, so a -140 dBm tone is measurable",
+  "Range -115 to -40 dBm = 75 dB",
+  "4 channels x 10 S/s x 8 bytes = 320 B/s = 28 MB/day, 194 MB/week",
+  "12 V x 1.5 A = 18 W against roughly 5 W oven warm-up and 3 W electronics"
+ ]
+}

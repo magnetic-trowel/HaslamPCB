@@ -1,0 +1,67 @@
+{
+ "slug": "two-pack-servo-bus-giant-scale",
+ "title": "Two-battery servo supply for a 3 m research airframe",
+ "domain": "drones-aero",
+ "summary": "Processor-free dual 2S battery combiner for a servo bus with low-loss reverse blocking, regeneration clamp, fail-on switch and latched weak-pack warning.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://ardupilot.org/plane/docs/common-powering-the-pixhawk.html",
+   "what": "digital servo moved quickly spikes the servo rail; supplies must not be wired in parallel, diode-OR advised; servo rail usable to 10.5 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/gpn/LM74700-Q1",
+   "what": "example ideal-diode controller: 3.2 V minimum supply, 20 mV regulated drop, 0.45 us typical and 0.75 us maximum reverse turn-off, 80 uA quiescent; shows the drop and pack-short response are reachable"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "high-current",
+  "surge-esd",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Reverse blocking for redundancy also traps regenerated servo energy, so the clamp, the OR-ing and the switch must all work without firmware and with no single part able to drop the bus.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "two 6.0-8.4 V packs in; unregulated bus out, held below 10 V",
+ "max_current_A": 30,
+ "named_parts": [],
+ "good_design_must": [
+  "Each path independently carries 10 A continuous and 30 A for 1 s, with total path resistance of about 10 mohm or less including connectors",
+  "Reverse current blocked within roughly a microsecond when a pack shorts, with no cross-charging between unequal packs",
+  "Gate drive works with a 6 V pack that sags further at 30 A",
+  "Clamp stays off at 8.4 V plus tolerance and holds 5 A below 10 V",
+  "Clamp and bus capacitors arranged or fused so one shorted part does not collapse the bus",
+  "Switch default is on when open, shorted or detached, and its circuits are separate per pack so one fault cannot turn both off",
+  "Low-pack comparators with hysteresis, per-pack latch and selectable threshold",
+  "Off state blocks forward current too (not just reverse), with total draw including controllers and sensing below 100 uA per pack"
+ ],
+ "traps": [
+  "Ordinary TVS chosen as the clamp: it cannot be off at 8.4 V and below 10 V at 5 A",
+  "Single ceramic capacitor or clamp FET across the bus, a single point of failure",
+  "Shared enable, reference or charge pump that takes down both paths",
+  "Switch whose short or open turns power off",
+  "Latch or sense dividers that drain the packs when off",
+  "Reverse-blocking FET alone used as the switch: its body diode still feeds the bus when off"
+ ],
+ "arithmetic": [
+  "100 mV at 10 A = 10 mohm; loss 1.0 W; at 30 A 300 mV and 9 W for 1 s",
+  "0.4 V Schottky at 10 A would burn 4 W, hence active rectification",
+  "Regeneration: 10 V x 5 A x 20 ms = 1 J, 50 W peak; absorbing it in capacitance from 8.4 to 10 V would need 5 A x 20 ms / 1.6 V = 62 mF, so an active clamp is needed",
+  "Clamp window: 8.4 to 10 V = 19 %",
+  "Failed ideal diode falling back to body diode: about 0.8 V x 10 A = 8 W, tolerable only because the other pack takes the load"
+ ],
+ "length_band": "short",
+ "idea_id": "drones-aero-11",
+ "left_open": [
+  "ideal-diode controller or discrete comparator",
+  "clamp topology and dissipation",
+  "whether the clamp is duplicated or fused",
+  "switch type and its two circuits",
+  "low-pack thresholds",
+  "connectors",
+  "how the switch signals off, given that open and short must both mean on (for example a resistor-coded or changeover contact)"
+ ]
+}

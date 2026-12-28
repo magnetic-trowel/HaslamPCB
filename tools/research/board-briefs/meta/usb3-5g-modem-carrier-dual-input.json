@@ -1,0 +1,79 @@
+{
+ "slug": "usb3-5g-modem-carrier-dual-input",
+ "title": "Carrier for a 5G modem that doesn't fall over when everyone logs on",
+ "domain": "gap-serdes-video",
+ "summary": "USB-C 5 Gbit/s to M.2 3052 5G modem carrier with prioritised DC/USB inputs, 5 A burst rail and dual SIM.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://forums.quectel.com/t/rm500q-ae-module-keeps-resetting-under-heavy-load/13639",
+   "what": "resets under load blamed on supply; hardware guide quoted asking for at least 5 A; 0.9 A USB 3 port limit"
+  },
+  {
+   "url": "https://forums.quectel.com/t/rm520n-gl-auto-reboot-when-connects-to-5g/38316",
+   "what": "same module reboots on 5G; cured with a different cable and port"
+  },
+  {
+   "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf",
+   "what": "RM520N hardware design: 3.135-4.4 V, 3 A continuous and 4 A peak supply, <100 mV ripple, average current tables, dual SIM, heatsinking"
+  },
+  {
+   "url": "https://www.usb.org/sites/default/files/327216.pdf",
+   "what": "USB 3 broadband noise raises the receiver noise floor near connectors and cables; shielding results"
+  }
+ ],
+ "challenges": [
+  "usb-ss",
+  "power-buck",
+  "high-current",
+  "rf-cellular",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "The burst load exceeds what the data port can legally supply, so source detection, input limiting and energy storage matter as much as the converter, beside a SuperSpeed link that desensitises the radio.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "5 V USB-C, 9-24 V DC in; 3.7 V modem rail, 3.3/1.8 V auxiliary",
+ "max_current_A": 5,
+ "named_parts": [
+  "Quectel RM520N-GL"
+ ],
+ "good_design_must": [
+  "Modem rail stays within 3.135-4.4 V at the socket through an idle-to-5 A step, including converter response and socket drop",
+  "Read the USB-C source advertisement and enable the modem only at 3 A or with DC present",
+  "Limit input current from USB and store burst energy downstream of the limit",
+  "Reverse-blocking between DC and USB in both directions, with changeover fast enough to avoid a modem reset",
+  "Handle USB-C orientation for the SuperSpeed pairs with a mux/redriver or equivalent, at controlled 90 ohm differential impedance",
+  "Low-capacitance ESD parts on SuperSpeed lines and SIM contacts",
+  "Inrush within USB limits despite large storage capacitance",
+  "DC input tolerates hot-plug ringing from a 20-24 V source and reversed polarity",
+  "Thermal path from modem kept clear and supply heat placed away from it",
+  "Hold FULL_CARD_POWER_OFF# low until the modem rail is up and the source is judged strong enough, at levels the module accepts"
+ ],
+ "traps": [
+  "Sizing the regulator for 5 A but letting it pull over 20 W from a 4.5 W or 15 W port",
+  "Wiring one SuperSpeed lane only, so the plug works one way up",
+  "Bulk capacitance placed directly on VBUS, tripping the host port",
+  "Using a hot-plugged 24 V input with parts rated 28 V or less"
+ ],
+ "length_band": "long",
+ "idea_id": "gap-serdes-video-15",
+ "left_open": [
+  "converter topology, since the 5 V and 9-24 V inputs differ",
+  "input combining scheme",
+  "storage type and place",
+  "logic or small MCU for power decisions",
+  "SuperSpeed mux with or without redriver",
+  "DC jack size"
+ ],
+ "arithmetic": [
+  "Peak 3.7 V x 5 A = 18.5 W, about 20.6 W at 90 % efficiency; at 9 V that is 2.3 A",
+  "USB 3 port 5 V x 0.9 A = 4.5 W; table maximum 1.512 A x 3.7 V = 5.6 W, about 6.2 W in: exceeds the port",
+  "3 A USB-C = 15 W, about 13.5 W out = 3.6 A; 2 A average needs 8.2 W in: fits",
+  "Burst shortfall: 18.5 - 13.5 = 5 W for 5 ms = 25 mJ; at a 5 V store allowed to fall to 4.5 V about 10.5 mF, less with a higher-voltage store, or 5 A - 3.6 A = 1.4 A x 5 ms / 0.4 V = 17.5 mF on the output",
+  "RM520N guide V1.1 says 3 A continuous / 4 A peak; the 5 A figure is from the RM50xQ guide, so 5 A gives margin",
+  "M.2 Key B sockets were listed with zero JLCPCB stock when checked; may need consignment or hand fitting",
+  "Worst cable drop: about 4.25 V x 3 A = 12.8 W in, 11.5 W out = 3.1 A, still above the 2 A average; burst shortfall rises to about 7 W, 35 mJ in 5 ms"
+ ]
+}

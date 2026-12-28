@@ -1,0 +1,70 @@
+{
+ "slug": "coriolis-tube-transmitter-replacement",
+ "title": "Replacement electronics for a second-hand Coriolis flow sensor",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-03",
+ "length_band": "medium",
+ "summary": "24 V Coriolis transmitter that drives salvaged twin tubes at resonance, resolves nanosecond pickoff lag and gives isolated pulse and 4-20 mA outputs.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Mass_flow_meter",
+   "what": "Opened: mass flow proportional to time lag, temperature-dependent stiffness, density from frequency"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/1571/4565/files/Coriolis_Mass_Flow_Meter_Connection_Validation.pdf",
+   "what": "Opened: real sensor wiring; pickoffs 60-75 ohm, drive coil 6-30 ohm, three-wire temperature sensor 75-175 ohm"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "isolation-signal",
+  "industrial-24v",
+  "inductive-load",
+  "clock-jitter"
+ ],
+ "distinct_because": "A self-resonant coil drive shares cable and board with two low-frequency channels that must stay matched to 5 ns, about 3.5 microradians.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "20-28 V in; drive rail(s), quiet analog rail, 3.3 V, isolated loop supply, USB 5 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Sample both pickoffs simultaneously from one clock through matched networks, ideally with a way to swap or common-feed channels for zero checks",
+  "Keep drive current return out of the pickoff and ADC references",
+  "Closed-loop phase and amplitude control with broadband or stepped start-up for unknown resonance",
+  "Hardware ceiling on tube amplitude (pickoff level) independent of firmware, adjustable for other sensors; a drive current limit alone is not enough",
+  "Ratiometric three-wire PT100 measurement",
+  "Isolated pulse and sourced 4-20 mA outputs with an isolated supply that still has compliance at 20 V input",
+  "USB isolated from the sensor-side reference",
+  "24 V input protected against reversal, solenoid transients and inverter noise"
+ ],
+ "traps": [
+  "Low-corner anti-alias filters with ordinary tolerance parts whose mismatch drifts by more than 5 ns",
+  "Multiplexed ADC sampling the two pickoffs at different instants",
+  "PWM drive ripple aliasing into 110 Hz pickoffs",
+  "USB shield/ground bypassing the output isolation",
+  "Relying on a 150 mA current clamp to protect the tubes, which lets lightly damped tubes swing far beyond normal"
+ ],
+ "left_open": [
+  "ADC type and rate",
+  "analog versus digital resonance loop",
+  "linear versus switched coil drive",
+  "isolation partition and supply",
+  "processor",
+  "display (none requested)"
+ ],
+ "arithmetic": [
+  "60 us at 1000 kg/h: at 100 kg/h lag is 6 us, 0.2 % = 12 ns; 5 ns zero = 0.083 kg/h, inside that",
+  "5 ns at 110 Hz = 3.46 urad; times 200 mV peak = 0.69 uV quadrature error",
+  "RC of 1 us mismatched by 1 % is 10 ns, already over budget",
+  "20 nV/rtHz on 200 mV over about 1 s gives about 0.1 urad, 0.15 ns: noise is not the limit, matching is",
+  "Frequency 130 to 110 Hz for 1 g/cm3: about 16 mHz per 0.001 g/cm3, easily resolved",
+  "150 mA is 7.5 times the normal 20 mA, so with normal damping it would build about 7.5 times normal swing (1.5 V at the pickoffs): the safety limit must act on amplitude",
+  "Drive 0.15 A * 32 ohm worst = 4.8 V plus back EMF; loop 20 mA * 500 ohm = 10 V plus overhead, under 20 V input",
+  "Tube stiffness falls about 0.04 %/C, so frequency about 0.02 %/C = 24 mHz/C at 120 Hz, or 0.0015 g/cm3 per C: the PT100 must track to about 0.5 C after calibration"
+ ],
+ "notes": "Resonant frequency, pickoff amplitude, drive current and lag per flow are engineering estimates, not taken from a source; coil resistances are sourced. Biodiesel use removed because methanol areas need explosion protection."
+}

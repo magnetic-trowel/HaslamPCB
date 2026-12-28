@@ -1,0 +1,72 @@
+{
+ "slug": "to3-quiet-5v-switcher",
+ "title": "Cool-running stand-in for a TO-3 5 V regulator",
+ "domain": "dcdc-converters",
+ "summary": "Drop-in 3 A synchronous buck on a TO-3 flange outline replacing an LM323K in vintage computers, with millivolt output ripple.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm323-n.pdf",
+   "what": "3 A rating, 7.5 V minimum and 20 V absolute maximum input, 40 uVrms noise, case ground, pin sketch without a stated view side, TO-3 dimensions (30.15 mm holes, 10.9 mm pins, 8.94 mm can height)"
+  },
+  {
+   "url": "https://hackaday.com/tag/switch-mode-power-supply/",
+   "what": "A published drop-in TO-3 switcher used in a floppy drive; input and output EMI filters and low-inductance layout were the key to its ripple"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/TO-3",
+   "what": "Flange diagonals 40.13 x 27.17 mm, mounting-hole spacing, pin spacing"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "odd-outline",
+  "emi-sensitive",
+  "mechanical-constraint",
+  "retro-5v-bus",
+  "thermal"
+ ],
+ "distinct_because": "Input filter, converter, second-stage output filter and overvoltage protection share a 40 x 30 mm two-bolt diamond whose only ground return is the bolts.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 4,
+ "voltages": "8-18 V rectified in (20 V tolerance sensible); 5 V out",
+ "max_current_A": 4,
+ "named_parts": [
+  "LM323K (part being replaced)"
+ ],
+ "good_design_must": [
+  "Holes at 30.15 mm and pins at 10.9 mm spacing, offset as in the NDS drawing, pin diameter about 1 mm, with input/output handedness verified against the package view",
+  "Ground copper contacts both bolt heads and the spacers over an area fit for 4 A; no live copper or parts under bolt heads or spacers",
+  "Stays in regulation at 8 V in, 4 A out, including filter and protection drops",
+  "Enough loop gain at 100 Hz to keep several volts of input ripple inside the 5 mV output figure (about 60 dB)",
+  "Second-stage output filter that is damped and stable with unknown external capacitance",
+  "Input filter damped against an unknown source impedance, with local capacitance rated for the converter ripple current",
+  "Independent protection for a shorted high-side switch (for example overvoltage crowbar with a fuse)",
+  "Bottom-side parts fit the 3 mm spacer gap and top parts 12 mm; heat reaches the bolts and heatsink"
+ ],
+ "traps": [
+  "Treating the LM323 connection diagram as a top view without checking and swapping input and output",
+  "Relying on the machine's old electrolytics for input decoupling",
+  "High-current switching loop returning through a bolt hole, so spikes appear between the 5 V pin and chassis",
+  "Light-load pulse skipping putting audio-band ripple in the video"
+ ],
+ "length_band": "terse",
+ "idea_id": "dcdc-converters-11",
+ "left_open": [
+  "switching frequency",
+  "one- or two-sided assembly",
+  "overvoltage protection method",
+  "how the pins are fitted",
+  "light-load mode",
+  "reverse input protection",
+  "measurement bandwidth for the ripple figure"
+ ],
+ "arithmetic": [
+  "5 V x 3 A = 15 W; at 90 % loss is 1.67 W, under the 2 W limit; the linear part at 10 V burns 15 W",
+  "Input current at 8 V: 20 W / 0.9 / 8 V = 2.8 A at 4 A out",
+  "Idea asked 4 A continuous; reduced to 3 A continuous with 4 A for a second",
+  "100 Hz ripple of up to about 5 V in against 5 mV out needs 1000:1, 60 dB of line rejection",
+  "Flange about 40 x 30 mm, both sides usable with the 3 mm spacers, for about 35 parts"
+ ]
+}

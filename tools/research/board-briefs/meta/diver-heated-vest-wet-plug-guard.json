@@ -1,0 +1,79 @@
+{
+ "slug": "diver-heated-vest-wet-plug-guard",
+ "title": "Wet-plug power guard for a diver's heated vest",
+ "domain": "src-niche-hobbies",
+ "summary": "Potted high-side guard that energises a diver heated-vest lead only when a real low-ohm heater is detected at electrolysis-safe voltage.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://undercurrent.org/UCnow/dive_magazine/2015/HeatedVest201503.html",
+   "what": "read: wet connectors joined and parted during a dive; blanking plug supplied to stop discharge through the water; three heat settings"
+  },
+  {
+   "url": "https://varuste.net/tiedostot/1/liitetiedostot/Heating_System_Manual_ENG.pdf",
+   "what": "read: 55 W vest and 110 W heated undersuit on an external battery canister"
+  },
+  {
+   "url": "https://www.diverightinscuba.com/heat-controller.html",
+   "what": "read: existing canister heat controller for 12 V garments, 11.1 V Li-ion packs common"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electrolysis_of_water",
+   "what": "read: 1.23 V water electrolysis threshold"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Conductivity_(electrolytic)",
+   "what": "read: seawater about 5 S/m"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "high-current",
+  "safety-interlock",
+  "thermal",
+  "harsh-environment",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The load must be recognised as a one-ohm heater rather than conductive seawater before any corrosive voltage appears, on microamps of standby.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "9-12.6 V pack; under 0.8 V probe",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Brief pulsed low-ohm probe with open-circuit voltage clamped below 0.8 V, including under single-fault leakage of the main switch as far as practical",
+  "Threshold between 2.7 ohm and about 10 ohm, allowing for lead and contact resistance",
+  "Hardware overcurrent trip under 10 us with switch rated for the energy of the pack and lead inductance",
+  "Clamp or freewheel path for lead inductance at turn-off",
+  "Two independently controlled series switches or an equivalent second disconnect, with a stuck-switch check",
+  "Current monitoring that detects loss of load during on-time, plus re-probing in off periods",
+  "Total switch, sense and copper resistance at or below 10 mohm including hot rise",
+  "Magnet sensing and probe duty inside the 100 uA average"
+ ],
+ "traps": [
+  "Leakage or a voltage-divider bias of the off switch putting volts on wet pins",
+  "Continuous microamp probing that cannot resolve one ohm",
+  "Auto-retry into a shorted lead",
+  "Back-to-back FETs sharing one gate treated as redundancy"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-niche-hobbies-22",
+ "left_open": [
+  "magnet sensor type",
+  "heat level ratios and modulation frequency",
+  "MCU or discrete logic",
+  "trip threshold above 10 A",
+  "status indication (none requested)",
+  "wire attachment",
+  "pack fuse or reverse protection"
+ ],
+ "arithmetic": [
+  "144/55 = 2.6 ohm; 144/110 = 1.31 ohm; 12.6/1.31 = 9.6 A and 121 W at full charge; 6.9 A and 62 W at 9 V",
+  "Seawater at about 3 S/m cold (0.33 ohm m), 3 mm pins 10 mm long at 8 mm centres: about 17 ohm bulk, less with larger pins, so ten ohms or so",
+  "1 W at 10 A = 10 mohm total",
+  "100 uA x 1440 h = 144 mAh, about 1 % of a 10-20 Ah pack",
+  "10 mA probe pulse: 13-27 mV on a vest, 100 mV on 10 ohm; 1 ms per second averages 10 uA",
+  "1 uH lead at 12 V rises 12 A/us, so the pack-limited current is reached within a 10 us trip; the switch must stand it"
+ ]
+}

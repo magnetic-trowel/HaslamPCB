@@ -1,0 +1,71 @@
+{
+ "slug": "three-tone-beach-metal-detector",
+ "title": "Three-frequency metal detector electronics for wet sand and iron-rich fields",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-11",
+ "length_band": "long",
+ "summary": "Rod-mounted induction-balance metal detector electronics transmitting 5, 15 and 40 kHz together and resolving microvolt receive signals by phase for 10 hours on two cells.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Metal_detector",
+   "what": "Opened: 3-100 kHz operating range, discrimination by phase, effect of ground mineralisation"
+  },
+  {
+   "url": "https://patents.google.com/patent/US4942360A/en",
+   "what": "Opened: detection with several simultaneous frequencies (1, 4, 16 kHz in trials); ground response mostly reactive, about 100 times the resistive part"
+  },
+  {
+   "url": "https://seriousdetecting.com/pages/metal-detector-technologies",
+   "what": "Search result only: vendor claims for simultaneous multi-frequency on wet salt sand"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "emi-sensitive",
+  "mixed-signal",
+  "inductive-load",
+  "battery-charging"
+ ],
+ "distinct_because": "The wanted microvolts share their exact frequencies with a half-ampere transmit current on the same board, so only phase coherence and isolation of paths, not filtering or blanking, can separate them.",
+ "size_class": "L",
+ "est_parts": 220,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V pack, 5 V USB; boosted coil drive rail, analogue rails, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Efficient (switching or resonant) coil driver with enough voltage headroom at 6.0 V battery for all three tones together",
+  "Drive level regulated or corrected against battery droop",
+  "Coil current sensed and sampled simultaneously with the receive signal by matched channels on one clock",
+  "Sampling rate and anti-alias filter pass 40 kHz with stable phase",
+  "Receive input noise near 2 nV/rtHz with a 1.5 mH, 15 ohm source",
+  "Converter, class-D and clock frequencies synchronised or placed so no product falls on the tones",
+  "Transmit and headphone return currents kept out of the receive reference",
+  "2S charger from 5 V with protection and balancing; coil open and short detection"
+ ],
+ "traps": [
+  "Linear coil driver that burns the whole battery budget",
+  "Phase taken from the commanded drive instead of measured current",
+  "Tones at exact integer ratios so harmonic distortion lands on another channel",
+  "Coupling between transmit and receive pairs at the shared coil connector"
+ ],
+ "left_open": [
+  "driver topology and rail voltage",
+  "ADC type and rate",
+  "gain plan",
+  "charger",
+  "processor",
+  "exact frequencies"
+ ],
+ "arithmetic": [
+  "2 pi f L I at 300 uH: 4.7 V at 5 kHz 0.5 A, 2.8 V at 15 kHz 0.1 A, 3.0 V at 40 kHz 0.04 A; worst peak sum 10.6 V, above the pack, so boost or resonance is needed",
+  "Copper loss about 0.35 A RMS squared x 1.5 ohm = 0.19 W",
+  "Pack 7.2 V x 3.4 Ah = 24.5 Wh; 1.8 W x 10 h = 18 Wh = 74 %",
+  "0.1 degree at 40 kHz = 6.9 ns; 10 mV x sin(0.1 deg) = 17.5 uV",
+  "2 nV/rtHz amplifier plus 0.5 nV/rtHz coil over 10 Hz = 6.5 nV, under 20 nV",
+  "35 mV RMS / 20 nV = 125 dB in 10 Hz; a 110 dB audio-class 192 kS/s converter gains about 33 dB from 20 kHz to 10 Hz",
+  "1.5 mH with about 1 nF of cable resonates near 130 kHz, above 40 kHz"
+ ]
+}

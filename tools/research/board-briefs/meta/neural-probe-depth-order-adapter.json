@@ -1,0 +1,78 @@
+{
+ "slug": "neural-probe-depth-order-adapter",
+ "title": "Featherweight adapter from a 32-channel flex probe to an Omnetics headstage",
+ "domain": "backplanes-interconnect",
+ "summary": "Passive 1.5 g interposer that remaps a 32-site flex probe into depth order for an Omnetics headstage, with bench access to each electrode.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://intantech.com/RHD_headstages.html",
+   "what": "Opened: 32-channel headstage uses Omnetics A79025, 36 pins with 4 guide posts, 24 x 15 mm, 0.94 g; reference link R0"
+  },
+  {
+   "url": "https://intantech.com/image-src/RHD2132_amp_board_electrode_connector_600.jpg",
+   "what": "Opened: pin-to-channel map of the 36-pin connector, used for the table"
+  },
+  {
+   "url": "https://intantech.com/files/Intan_RHD2000_series_datasheet.pdf",
+   "what": "Opened: 2.4 uV rms noise, 12 pF input, -68 dB chip crosstalk, electroplating through electrode inputs"
+  },
+  {
+   "url": "https://www.tdt.com/files/manuals/hardware/ProbeAdapters.pdf",
+   "what": "Downloaded: probe-to-headstage adapters are a normal bought item"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "high-impedance",
+  "flex-interface",
+  "dense-connector-pinout",
+  "fine-pitch",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Purely passive: the whole problem is a full 32-channel permutation at megohm impedance with under 1 pF pairwise coupling and a gram-scale mass budget.",
+ "size_class": "S",
+ "est_parts": 8,
+ "est_layers": 4,
+ "voltages": "none; microvolt signals, a few volts at most when plating",
+ "max_current_A": 0.001,
+ "named_parts": [
+  "Omnetics A79025 (mating half needed)",
+  "Intan 32-channel headstage",
+  "36-way 0.5 mm FFC connector (generic)"
+ ],
+ "good_design_must": [
+  "Map site k (0 deepest) to in-k: flex contact 3+k/2 for even k, 34-(k-1)/2 for odd k",
+  "Account for the mirrored view of the mating Omnetics half and for the bottom-contact flex",
+  "Keep any pair under 1 pF: short parallel runs, crossings at right angles or shielded by a reference layer",
+  "Reach all 32 channels, REF and GND from the bench feature while the amplifier connector stays free",
+  "Visible, hand-solderable REF-GND link",
+  "Stay within 24 x 18 mm and about 1.5 g with thin laminate",
+  "Mechanical anchoring for the Omnetics half and grip features for acrylic away from contacts",
+  "Both REF and both GND contacts connected on each side"
+ ],
+ "traps": [
+  "Mirrored connector pinout",
+  "Bench-tab stubs adding coupling, or cut copper ends shorting after snapping",
+  "Heavily overlapping ground plane adding needless shunt capacitance, or no shield at all between crossing layers",
+  "Board edge or acrylic blocking the ZIF latch"
+ ],
+ "length_band": "medium",
+ "idea_id": "backplanes-interconnect-21",
+ "left_open": [
+  "bench access form",
+  "layer count and thickness",
+  "one-sided or two-sided connector placement",
+  "shielding scheme and what it is tied to",
+  "outline within the envelope"
+ ],
+ "arithmetic": [
+  "1 pF at 1 kHz = 159 Mohm; 1 Mohm / 159 Mohm = 0.63 %",
+  "Amplifier 12 pF at 1 kHz = 13 Mohm",
+  "Contacts: 32 sites + 2 REF + 2 GND = 36",
+  "Mass: 24 x 18 x 0.8 mm FR4 at 1.85 g/cm3 = 0.64 g, leaving about 0.86 g for two connectors and solder (connector masses estimated, not read)",
+  "36 contacts at 0.5 mm span 17.5 mm, connector body about 23 mm (estimate), inside 24 mm",
+  "Headstage R0 ties REF to GND as shipped; brief says it is removed so the adapter link decides"
+ ],
+ "notes": "Flex tail pin order is an invented but consistent customer interface. The 18-pin option in the idea was dropped as it cannot carry 32 channels. JLCPCB lists A79024/A79025 with zero stock, so the brief has the customer fit it; a 36-way 0.5 mm bottom-contact ZIF (FH12-36S-0.5SH(55)) had 745 in stock."
+}

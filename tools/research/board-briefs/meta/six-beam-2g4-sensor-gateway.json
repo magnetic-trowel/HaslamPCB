@@ -1,0 +1,73 @@
+{
+ "slug": "six-beam-2g4-sensor-gateway",
+ "title": "Six-beam 2.4 GHz gateway for warehouse shelf sensors",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-15",
+ "length_band": "medium",
+ "summary": "USB-powered 802.15.4 gateway whose round board is the ground plane of a diode-switched seven-monopole array giving six beams and an all-round mode.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://par.nsf.gov/servlets/purl/10043844",
+   "what": "Seven-monopole switched parasitic array at 2.45 GHz: quarter-wave rods and spacing, half-wave ground radius with skirt, open element directs and shorted ones reflect, 60 degree steps, 8 dB gain claimed"
+  },
+  {
+   "url": "https://par.nsf.gov/servlets/purl/10229145",
+   "what": "FR-4 Alford-loop antenna with PIN diodes and on-board MOSFET bias, 220 nH chokes; four directional plus two bidirectional beams (not six), 3.6-4 dBi, patterns simulated"
+  },
+  {
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bar64-06-ds-en.pdf",
+   "what": "BAR64 PIN family: 0.21 pF at 0 V, about 2.4 ohm at 10 mA, 1.55 us carrier lifetime"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "antenna-pcb",
+  "odd-outline",
+  "emi-sensitive",
+  "usb-fs",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board itself is the antenna's ground plane, and switching diodes with their DC bias must live inside the radiating structure without becoming part of it.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V or lower rails; diode bias",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "nRF52840"
+ ],
+ "good_design_must": [
+  "Six identical diode feet with rotational symmetry: low-inductance RF short to ground when on, same bias network at each",
+  "Bias fed through an RF-blocking choke or resistor at the element, with lines on the shielded side of the ground plane",
+  "Continuous circular ground on the element side; radio, regulator and USB on the opposite side",
+  "About 10 mA per on diode (up to 60 mA in total) within the USB budget, and active removal of stored charge or a demonstrated settle time under 20 us",
+  "50 ohm feed with matching footprint and a selectable coax test port on the driven element",
+  "Diode control lines on GPIO that can be driven by radio events (PPI/GPIOTE)",
+  "USB connector and cable exit chosen and common-mode filtered so the cable is not a radiator",
+  "Element mounting holes or sockets that fix height and verticality, correct ring radius near a quarter wave"
+ ],
+ "traps": [
+  "Bias traces on the element side resonating as extra parasitics",
+  "Ignoring off capacitance: 0.21 pF is about -j310 ohm at 2.45 GHz",
+  "Using a module with its own PCB antenna",
+  "Asymmetric layout or a USB cable crossing the ring, so beams differ"
+ ],
+ "arithmetic": [
+  "Wavelength at 2.44 GHz 123 mm; quarter 30.7 mm, so ring diameter about 61 mm and element height fits 45 mm; 130 mm board is about one wavelength across",
+  "0.21 pF at 2.45 GHz = 309 ohm reactance",
+  "Five on diodes x 10 mA = 50 mA plus radio about 15-20 mA at +8 dBm and regulator < 100 mA, under 150 mA",
+  "+8 dBm + up to 8 dBi = 16 dBm EIRP, under 20 dBm; but spread over about 2 MHz that is about 13 dBm/MHz, above the 10 dBm/MHz EU density limit, so firmware would back transmit power off there (reception, the point of the board, is unaffected)",
+  "Settling 20 us vs 1.55 us lifetime: about 13 time constants; 802.15.4 turnaround is 192 us",
+  "3 dB over all-round is modest against 8 dB claimed in the source"
+ ],
+ "left_open": [
+  "Element construction",
+  "Diode type and bias scheme",
+  "Matching network",
+  "Radio as chip or module",
+  "Whether a ground skirt is used",
+  "USB cable exit",
+  "Regulatory region and transmit power setting"
+ ]
+}

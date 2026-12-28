@@ -1,0 +1,72 @@
+{
+ "slug": "logger-peripheral-full-disconnect",
+ "title": "Full-disconnect module for a field logger's card and sensors",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-23",
+ "length_band": "terse",
+ "summary": "Castellated module that cuts supply and signals to an SD card and a sensor cluster with under 100 nA added sleep current.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://thecavepearlproject.org/",
+   "what": "Author comment: a power switch board drew 0.25 mA, more than the sleeping logger"
+  },
+  {
+   "url": "https://thecavepearlproject.org/how-to-build-an-arduino-data-logger/",
+   "what": "Two lithium AA supply, MOSFET cut of SD card power, sleep below 20 uA for the three-module build"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps22916.pdf",
+   "what": "Feasibility: load switch 10 nA typ shutdown, 60 mohm, 150 ohm discharge, reverse blocking"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1511.pdf",
+   "what": "Feasibility: powered-off signal leakage 10 nA max at 25 C per pin, but 37 uA supply current when powered"
+  },
+  {
+   "url": "https://www.swissbit.com/media/pages/support/application-notes/sd-memory-card-design-in/bb4ec98db1-1775746198/an2111en_sd_memory_card_design-in.pdf",
+   "what": "Search result: card supply should drop below 0.1 V on power-down; 2.7 V minimum operating"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "castellated-module",
+  "level-shifting"
+ ],
+ "distinct_because": "The whole problem is nanoamp-level isolation of signals as well as supply, with a slow ramp and true discharge, not power conversion.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 2,
+ "voltages": "3.0-3.6 V in; two switched rails at battery voltage",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Isolate all eight signal lines as well as both supplies",
+  "Signal switches must not draw their own microamps while asleep, e.g. powered from the switched rail with powered-off protection",
+  "Pull-offs on both enables so the groups stay off with floating inputs, and no current in them when the enable is low",
+  "Controlled rise keeping inrush at or below 100 mA into 47 uF",
+  "Active discharge of both rails below 0.1 V in 100 ms",
+  "Total drop below about 50 mV at 200 mA"
+ ],
+ "traps": [
+  "Using a signal switch whose standby current is several microamps",
+  "Switching only the high side and letting SPI or I2C pull-ups feed the load",
+  "Placing I2C pull-ups on the always-on side of the disabled bus",
+  "Load switch without reverse blocking or discharge"
+ ],
+ "left_open": [
+  "Switch parts",
+  "Where I2C pull-ups sit",
+  "Edge pad order",
+  "Rise time within the dip limit",
+  "Temperature range not stated",
+  "Accuracy and bandwidth of the two possibly analogue lines (slow sensor voltages assumed)"
+ ],
+ "arithmetic": [
+  "100 mV / 1 ohm = 100 mA allowed inrush; 47 uF x 3.6 V / 0.1 A = 1.7 ms minimum linear ramp",
+  "Worst write: 3.0 V - 0.2 A x 1 ohm = 2.80 V, 100 mV above the card minimum, so switch and wiring drop must be tens of mV; 60 mohm costs 12 mV",
+  "Discharge 47 uF through 150 ohm: tau 7 ms, 3.6 V to 0.1 V in 3.6 tau = 25 ms",
+  "Leakage: two load switches 20 nA typ plus eight lines well under 1 nA typ each: under 100 nA; datasheet maxima are higher",
+  "TMUX1511 sheet: powered-off leakage 0.01 nA typ, 10 nA max per pin at 25 C; TPS22916 shutdown 10 nA typ, 100 nA max over temperature"
+ ]
+}

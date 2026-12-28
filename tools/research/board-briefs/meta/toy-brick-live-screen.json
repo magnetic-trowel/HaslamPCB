@@ -1,0 +1,80 @@
+{
+ "slug": "toy-brick-live-screen",
+ "title": "Tiny working monitor cast inside a 2 x 2 sloped toy brick",
+ "domain": "gap-tiny-dense",
+ "summary": "Break-apart rigid panel whose pieces solder at angles into a 13 mm cavity to make a resin-cast 2 x 2 slope brick with an OLED, run from a reversible 9 V train supply.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2022/12/20/more-detail-on-that-fantastic-lego-oled-brick",
+   "what": "four small PCBs, printed soldering jigs, two-part mould, powered baseplate, touch sensors in studs"
+  },
+  {
+   "url": "https://www.cnx-software.com/2022/12/23/lego-brick-with-raspberry-pi-rp2040-runs-doom/",
+   "what": "0.42 inch 72 x 40 SSD1306 display and RP2040"
+  },
+  {
+   "url": "https://www.buydisplay.com/download/manual/ER-OLED0.42-1_Datasheet.pdf",
+   "what": "panel outline 12.0 x 11.0 x 1.25 mm, solder-type FPC"
+  },
+  {
+   "url": "https://www.eurobricks.com/forum/forums/topic/9538-what-is-the-output-from-a-real-lego-9v-powerpack",
+   "what": "search result: the train regulator output is at most 9 V DC and reversible"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "odd-outline",
+  "double-sided",
+  "display-interface",
+  "power-buck",
+  "thermal"
+ ],
+ "distinct_because": "The boards are the structure: one panel must split into pieces that form a 3D assembly with electrical edge joints in a 7 mm high cavity, and dissipation is bounded by resin.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "6-9 V DC either polarity, 12 V survival; 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "0.42 inch 72 x 40 SSD1306 OLED panel"
+ ],
+ "good_design_must": [
+  "Provide one fabrication outline with break-away pieces and mating edge pads usable at the intended angles",
+  "Show that the assembled pieces, tallest parts and OLED glass fit inside the cavity, clear of the studs (the two under the slope may be shaved off, the two behind may not)",
+  "Use a small switching converter after polarity-independent rectification, with total input at or below 0.2 W",
+  "Clamp or withstand supply spikes above 12 V and hold up through millisecond dropouts",
+  "Provide OLED charge-pump and reference parts and a solderable tail footprint with the correct pin order",
+  "Provide programming pads reachable after assembly but before casting",
+  "Provide touch electrodes at the two studs away from switching nodes and display lines",
+  "Guarantee clean reset or brownout recovery"
+ ],
+ "traps": [
+  "Using a linear regulator, which roughly doubles heat in the resin",
+  "Copper or components at the break-away tabs, causing shorts or cracked capacitors when snapped",
+  "Ignoring board thickness at angled joints so the assembled box is too large",
+  "Forgetting the 1.8 mm stud intrusion below, or the room the folded display tail needs"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-tiny-dense-13",
+ "left_open": [
+  "number and shape of pieces",
+  "joint style",
+  "microcontroller",
+  "converter",
+  "rectifier type",
+  "panel arrangement",
+  "which way up the display sits and where its tail folds"
+ ],
+ "arithmetic": [
+  "Estimated 40 mA at 3.3 V = 132 mW; buck at 85 % plus bridge loss gives about 175 mW, under 0.2 W",
+  "Linear case at 9 V in: 9 V x 40 mA = 360 mW, about twice as much",
+  "Exposed surface about 735 mm2 at 10 W/m2K = 7.4 mW/K: 24 K rise with a buck, 49 K with a linear regulator",
+  "Slope face: about 8 mm run and 8 mm rise = 11.4 mm by 15.8 mm wide, so the 11.0 x 12.0 mm glass just fits the face, but not under 1 mm of resin (inner slope only about 9.6 mm long)",
+  "Glass 0.3 mm below the surface, upper edge at 9.3 mm: lower edge at 1.5 mm, level with the stud tops, and full 1.25 mm thickness would hit the front studs by about 0.5 mm; hence the thin resin over the glass and the option to shave the front stud pair. Datasheet drawing: the 3 mm of glass at the tail end has no cap, so it is thinner there",
+  "Height: 9.6 - 1.8 stud - 1 resin = 6.8 mm",
+  "6 V in minus about 1 V bridge leaves 5 V, enough for a 3.3 V buck",
+  "72 x 40 / 8 = 360 bytes per frame; 20 frames/s = 58 kbit/s, trivial on I2C or SPI",
+  "Twenty bricks at 0.2 W = 4 W = 0.44 A at 9 V"
+ ]
+}

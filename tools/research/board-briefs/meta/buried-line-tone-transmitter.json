@@ -1,0 +1,71 @@
+{
+ "slug": "buried-line-tone-transmitter",
+ "title": "Tone transmitter for tracing buried pipes and cables",
+ "domain": "src-field-engineers",
+ "summary": "Battery-powered 10 W, four-frequency cable-locating transmitter with automatic line tuning, true line-current readout and survival of accidental mains contact.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://altitude-safety.cdn.cloud-infra.co.uk/media/2025/02/28192112/Loc3-10TxSIS-Technical-Specifications-Eng-V1.1.pdf",
+   "what": "commercial 10 W unit: battery life, temperature range, output fuse; 50 V rms and 1 A rms maximum and frequencies as reported by search"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.213",
+   "what": "US limits for cable locating gear: 10 W peak at 9 to <45 kHz, 1 W peak at 45-490 kHz"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Utility_location",
+   "what": "active locating method, tracer wires for plastic pipe"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "surge-esd",
+  "emi-source",
+  "inductive-load",
+  "isolation-signal",
+  "harsh-environment"
+ ],
+ "distinct_because": "One output must drive unknown reactive loads at 512 Hz to 65 kHz with 50 dB harmonic purity and also tolerate indefinite connection to 250 V mains only three octaves below its lowest tone.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "15-21 V battery; output to 50 V rms; withstands 250 V AC; 5 V, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Keep the output disconnected until line voltage is measured, using contacts or switches rated for 250 V AC peak plus surge",
+  "Open the output fast enough on a mid-job live event that the output stage and tuning parts survive, with a high-breaking-capacity fuse behind",
+  "Maintain mains-grade creepage between the line side and battery, buttons, display",
+  "Provide switched or adjustable reactance rated for resonant voltage and current so the amplifier need not supply the reactive VA",
+  "Measure line current on the line side, synchronously at the tone frequency, over 46 dB with 5 % accuracy",
+  "Enforce 50 V, 1 A and the 1 W limit at 65 kHz",
+  "Keep even harmonics low through symmetrical drive plus filtering that works at all four tones",
+  "Reach about 75 % or better battery-to-line efficiency and shed the loss in a sealed case"
+ ],
+ "traps": [
+  "Relying on a series capacitor to block mains: one big enough for 1 A at 512 Hz passes amps at 50/60 Hz",
+  "Tones derived with unequal half-cycles, whose 4th harmonic of 8.192 kHz lands exactly on 32.768 kHz",
+  "Measuring amplifier current, which includes tuning current, instead of line current",
+  "Transformer that suits 65 kHz but saturates at 512 Hz"
+ ],
+ "length_band": "short",
+ "idea_id": "src-field-engineers-15",
+ "left_open": [
+  "amplifier topology and transformer",
+  "tuning network and algorithm",
+  "live-line sensing and disconnect device",
+  "processor and display type",
+  "output filter arrangement",
+  "power step sizes"
+ ],
+ "arithmetic": [
+  "10 W: 1 A into 10 ohm, 50 V into 250 ohm; idea's 316 V into 10 kohm dropped as unsafe and beyond commercial practice",
+  "200 uH at 32.768 kHz = 41 ohm; |Z| with 10 ohm = 42 ohm, so 1 A needs 42 V rms: 42 VA for 10 W untuned, still under 50 V",
+  "At 65.536 kHz: 82 ohm; 0.316 A for 1 W needs 26 V",
+  "10 W / 0.75 + 1 W = 14.3 W; 18 V x 5 Ah = 90 Wh gives 6.3 h, above the 5 h asked",
+  "8192 x 4 = 32768, x 8 = 65536; 512 x 16 = 8192",
+  "62 uF is 5 ohm at 512 Hz but 51 ohm at 50 Hz: about 4.9 A from 250 V",
+  "Custom magnetics are not JLC-assembled parts"
+ ]
+}

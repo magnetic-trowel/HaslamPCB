@@ -1,0 +1,74 @@
+{
+ "slug": "om345-hybrid-replacement-75-ohm",
+ "title": "Drop-in replacement for the OM345 wideband amplifier hybrid",
+ "domain": "src-eevblog",
+ "idea_id": "src-eevblog-01",
+ "length_band": "medium",
+ "summary": "Single-in-line 75 ohm, 12 dB, 40-860 MHz discrete amplifier that replaces the OM345 hybrid at the original 12 mA.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/repair/marconi-2955-service-monitor-repair-om345/",
+   "what": "opened: failures, two replacement routes, counter trouble above 50 % AM, 12 mA against 22 mA"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/repair/om345-module-swapout-in-my-marconi-2022c-signal-generator/",
+   "what": "opened: measured compression (+3.6 dBm original, +4.0 discrete clone, -2.3 Darlington at 12 mA, 240 MHz), isolation 4.4 dB worse, clone on about 8 x 13 mm"
+  },
+  {
+   "url": "https://ea4eoz.blogspot.com/2017/09/repairing-om345-hybrid-module.html",
+   "what": "opened: OM345 40-860 MHz, 75 ohm, about 12 dB, NF 5.5 dB, pin voltages, open bias resistor failure"
+  },
+  {
+   "url": "https://www.sm0vpo.com/_pdf/amplifiers/OM2045.pdf",
+   "what": "opened: data sheet of the near-equivalent OM2045: pinning, 2.54 mm pitch, 14 x 8 x 3 mm outline, 11.5 mA, VSWR 2.0/1.4, reverse isolation 22/19 dB"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "mechanical-constraint",
+  "through-hole",
+  "emi-sensitive",
+  "low-noise-analog"
+ ],
+ "distinct_because": "A flat, linear, unconditionally stable 1 GHz stage must fit a thumbnail and reach ground only through two thin single-in-line pins.",
+ "size_class": "S",
+ "est_parts": 16,
+ "est_layers": 2,
+ "voltages": "10.8-13.2 V in",
+ "max_current_A": 0.013,
+ "named_parts": [
+  "OM345 (the part being replaced)"
+ ],
+ "good_design_must": [
+  "Pins 1 input, 2 and 3 common, 4 supply, 5 output at 2.54 mm pitch",
+  "Outline within about 14 x 10 x 4 mm including parts on both faces",
+  "Transistor biased near 12 mA with several volts across it, inside its VCE rating at 13.2 V supply",
+  "DC feedback that holds the operating point over beta spread and 0-60 C",
+  "RF feedback set for 12 dB and 75 ohm match, with parasitics simulated to several GHz",
+  "Stability shown with common-pin inductance included, K above 1 or all passive loads checked",
+  "DC blocking consistent with keeping bias off the host",
+  "Local supply decoupling effective from 40 MHz to beyond 1 GHz"
+ ],
+ "traps": [
+  "Darlington gain block starved to 12 mA",
+  "4-5 V transistor on a 12 V supply without limiting its collector voltage",
+  "Common pin inductance left out of the stability check",
+  "Blocking capacitors whose size or resonance spoils the band"
+ ],
+ "left_open": [
+  "transistor type",
+  "bias and feedback network",
+  "single or double sided",
+  "board thickness and pin style",
+  "whether DC blocks are on board (originals show about 0.8 V on the input pin and half supply on the output, so the host normally has them)"
+ ],
+ "arithmetic": [
+  "12 V x 12 mA = 144 mW total, about 70-80 mW in the transistor at 6-6.5 V",
+  "12 mA peak into 75 ohm = 5.4 mW = +7.3 dBm ideal; +3 to +4 dBm at compression is consistent with measured modules",
+  "-2.3 dBm against +3.6 dBm = 5.9 dB earlier compression",
+  "4 x 2.54 = 10.16 mm pin span, fits 14 mm",
+  "JLCPCB lists BFR92P (15 V, 5 GHz) 7590 in stock, BFR93A 1052, BFU550A 3830; pieces are below the single-board size, so they need a panel, and pins are fitted by hand",
+  "Reviewer's small-signal model (one 9 GHz fT BJT at 11.5 mA, shunt and series feedback, resistive loading): gain +/-1 dB, isolation 22/19 dB and both matches are met together with 1.5 nH in the common path, but not with 2.5 nH in the optimiser run made"
+ ]
+}

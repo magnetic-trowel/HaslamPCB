@@ -1,0 +1,75 @@
+{
+ "slug": "opentherm-gateway-relay-bypass",
+ "title": "OpenTherm gateway with fail-to-thermostat bypass",
+ "domain": "industrial-comms",
+ "idea_id": "industrial-comms-10",
+ "length_band": "terse",
+ "summary": "Wi-Fi gateway that terminates and regenerates both sides of an OpenTherm link, with a relay that restores the direct connection on any failure.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://ihormelnyk.com/Content/Pages/opentherm_library/Opentherm%20Protocol%20v2-2.pdf",
+   "what": "Protocol v2.2: line voltages, currents, 42 V limit, 50 us edges, 50 m, 1 kbit/s, 5 mA feed, shorted boiler wires simulate maximum demand, boiler isolates from mains"
+  },
+  {
+   "url": "https://otgw.tclcode.com/",
+   "what": "Need for a gateway that modifies rather than monitors messages"
+  },
+  {
+   "url": "https://otgw.tclcode.com/schematic.html",
+   "what": "Existing gateway: isolated boiler side, roughly 20-35 V supply for the thermostat side"
+  },
+  {
+   "url": "https://ihormelnyk.com/opentherm_adapter",
+   "what": "Two-optocoupler adapter covering the boiler side only"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "safety-interlock",
+  "level-shifting",
+  "rf-2g4",
+  "power-boost"
+ ],
+ "distinct_because": "It must emulate both ends of a voltage-one-way, current-the-other loop and pass them through a break-before-make bypass that also forms part of the isolation barrier.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V in; 3.3 V; about 24 V for the thermostat loop; boiler loop up to 42 V open circuit",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "ESP32-family module"
+ ],
+ "good_design_must": [
+  "De-energised relay contacts connect thermostat directly to boiler",
+  "Both conductors of both ports switch, break before make, with drivers disabled until contacts have settled",
+  "Independent hardware watchdog or retriggerable drive releases the relay when toggling stops, within 1 s",
+  "Boiler-side interface powered from the boiler loop or an isolated supply, with isolated data both ways",
+  "Thermostat-side supply holds 23 mA at 18 V plus headroom and stays below 42 V unloaded",
+  "Voltage threshold near 11 V and current threshold near 13 mA, with bridge drops accounted for",
+  "Relay coil-to-contact and open-contact spacing meets the 1 kV barrier, as do the copper gaps",
+  "Module antenna at a board edge clear of copper and wiring",
+  "One shorted driver part on the boiler side cannot hold the boiler wires shorted: series voltage drop or supervision that forces bypass"
+ ],
+ "traps": [
+  "Relay held on by a static GPIO that stays high when firmware hangs",
+  "Single-pole changeover leaves one conductor common and bridges the isolation in bypass",
+  "Supply too low for 18 V plus current source and polarity bridge",
+  "Slow optocouplers distort the 500 us half-bits or miss the 50 us edges"
+ ],
+ "left_open": [
+  "surge protection level on 50 m wiring",
+  "boost topology",
+  "board size and enclosure",
+  "one relay or two",
+  "which ESP32 variant",
+  "whether bypass can still be monitored"
+ ],
+ "arithmetic": [
+  "Thermostat loop 24 V x 23 mA = 0.55 W, about 0.13 A at 5 V with 85 % conversion",
+  "Wi-Fi peak 0.35 A at 3.3 V is about 0.27 A at 5 V; relay about 0.08 A; total about 0.5 A, within 1 A",
+  "Manchester at 1 kbit/s: 500 us half-bits, 50 us edge is 10 %",
+  "50 m pair up to 2 x 5 ohm: 23 mA x 10 ohm = 0.23 V drop",
+  "Protocol v2.2 section 3.5: line low with no valid frame for 5 to 15 s is read as heat demand, so a bypass within 1 s clears a driver fault or a silent gateway in time"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "universal-hood-fan-drive-230v",
+ "domain": "motor-bldc",
+ "idea_id": "motor-bldc-06",
+ "length_band": "long",
+ "summary": "Universal 230 V, 250 W sensorless brushless fan drive for repairing cooker hoods and extractors, with isolated 0-10 V and Modbus control.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-00472",
+   "what": "Opened: 250 W hood drive, ripple compensation with 30 % less bus capacitance, 200 W without heatsink at 65 C, EN 55014 tests"
+  },
+  {
+   "url": "https://www.ti.com/lit/ug/tiduar7a/tiduar7a.pdf",
+   "what": "Opened: conventional sizing 214 uF or more, 150 uF used; 20 kHz switching; bus ripple causes torque ripple and noise"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-010250",
+   "what": "Opened: 1 kW sensorless FOC with 1-3 shunts, cooker hood listed as an application"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "mains-isolation",
+  "motor-drive",
+  "creepage",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "A reduced bus capacitor makes 100 Hz ripple an audible control problem on a mains-live inverter that also has to give touch-safe control terminals in greasy 65 C air.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 2,
+ "voltages": "195-265 V AC in; 275-375 V DC bus; about 15 V, 3.3 V hot side; isolated 5 V and 10 V",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced isolation of 0-10 V, RS-485 and 10 V supply, with creepage for pollution degree 3 or a justified lower degree",
+  "Hardware overcurrent trip that turns the inverter off without firmware",
+  "Fast filtered bus-voltage measurement for ripple feed-forward, referenced to the shunt ground",
+  "Two-line EMI filter with total Y capacitance under about 44 nF and surge clamp plus fuse",
+  "Inrush limiting that works for four units together",
+  "Bus discharge below 60 V within 60 s, reconciled with the 1 W idle limit, and a live-bus indicator",
+  "Electrolytics rated for ripple current and 20,000 h, kept away from bridge, inverter and inrush part",
+  "Bus sensing or clamp behaviour that tolerates regeneration without exceeding capacitor and switch ratings"
+ ],
+ "traps": [
+  "Functional instead of reinforced isolation on the 0-10 V input",
+  "Bleeder that alone uses the idle budget",
+  "Y capacitors sized for emissions that break the leakage limit",
+  "Six-step commutation with no ripple compensation, giving audible hum"
+ ],
+ "left_open": [
+  "module or discrete switches",
+  "shunt count",
+  "MCU and its side of the barrier",
+  "auxiliary supply topology",
+  "switching frequency",
+  "isolation parts",
+  "exact bus capacitance",
+  "priority between 0-10 V and Modbus speed commands"
+ ],
+ "arithmetic": [
+  "230 V x 1.414 = 325 V; 265 V gives 375 V",
+  "250 W into the motor at 180 V rms line to line, power factor 0.9: 0.89 A rms; 180 V rms needs a bus of about 255 V",
+  "Bus valley at 270 W, 230 V mains: 100 uF 250 V, 120 uF 262 V, 150 uF 274 V, 214 uF 288 V, so about 120-150 uF holds full voltage; at 210 V and 150 uF, 241 V; at 195 V, 216 V; at 210 V the valley is below the 255 V needed, so full power there is an average, with overmodulation or field weakening in the valleys (the 5 % torque limit applies at 230 V only)",
+  "4 pole pairs x 3000 rpm = 200 Hz; 5 pole pairs = 250 Hz",
+  "Leakage: 3.5 mA/(2 pi 50 x 253 V) = 44 nF",
+  "Discharge 375 to 60 V in 60 s at 150 uF needs about 218 kohm, 0.48 W at 325 V; auxiliary load helps",
+  "20,000 h: 10,000 h 105 C capacitor at 80 C gives about 56,000 h by the 10 C rule",
+  "Harmonics: a 250 W fan falls in IEC 61000-3-2 class A with absolute limits, so PFC is not needed (from general knowledge, not opened)"
+ ],
+ "title": "230 V sensorless fan drive, replacement for cooker-hood and workshop extractor boards"
+}

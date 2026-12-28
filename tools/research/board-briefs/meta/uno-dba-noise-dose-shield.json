@@ -1,0 +1,80 @@
+{
+ "slug": "uno-dba-noise-dose-shield",
+ "title": "Workshop noise-dose shield for the Arduino Uno",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-07",
+ "length_band": "medium",
+ "summary": "Uno shield that turns sound into a slow voltage proportional to A-weighted true-RMS level from 75 to 105 dBA for noise-dose logging.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/A-weighting",
+   "what": "Opened: A-weighting curve and its use for noise exposure"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/arduino/reference-en/master/Language/Functions/Analog%20IO/analogReference.adoc",
+   "what": "Opened: default 5 V reference, and the warning that an external AREF voltage with the wrong setting shorts the internal reference"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Opened: Uno R3 power and AREF pins"
+  },
+  {
+   "url": "https://www.sameskydevices.com/product/resource/cma-4544pf-w.pdf",
+   "what": "Opened: electret capsule, -44 dB sensitivity, 60 dBA signal to noise"
+  },
+  {
+   "url": "https://www.hse.gov.uk/noise/regulations.htm",
+   "what": "Opened: 85 dB(A) daily average as the level requiring hearing protection"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "mixed-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A-weighting and true RMS are done in analog on a noisy 5 V rail, with low-frequency rumble threatening the first stage before the filter can remove it.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V from the Uno",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Microphone and first stage that take 105 dBA with a crest factor of 4 without clipping, plus margin for rumble",
+  "A-weighting built from the standard poles (about 20.6 Hz twice, 107.7, 737.9 Hz and 12.2 kHz twice) with 0 dB at 1 kHz",
+  "True-RMS detection, not average or peak, with about one second averaging",
+  "Output scaled so 105 dBA stays below a sagging 4.75 V rail, and offset small against the 75 dBA output",
+  "Filtered or separately regulated supply and quiet mid-rail for the analog chain",
+  "Clipping detected before the weighting filter as well as after it",
+  "SPI (D10-D13 and ICSP) and I2C pins left free, stacking headers, clearance over the USB socket",
+  "Calibration trimmer reachable with a shield stacked"
+ ],
+ "traps": [
+  "Average- or peak-responding detector that is right only on a sine",
+  "All the gain ahead of the weighting filter, so rumble clips",
+  "Detector or output offset that swamps the reading at 75 dBA",
+  "A detector that needs more supply than the Uno rail has after a 5 % sag"
+ ],
+ "left_open": [
+  "microphone type",
+  "RMS method, single chip or discrete",
+  "exact output scale",
+  "where the gain sits",
+  "mid-rail and supply filtering",
+  "analog and digital pins used",
+  "microphone lead and connector"
+ ],
+ "arithmetic": [
+  "30 dB range = 31.6:1; with 105 dBA at 4.0 V, 75 dBA is 126 mV or 26 ADC counts, so one count is 0.33 dB and 2 counts of error 0.6 dB",
+  "A 5 % sag of the 5 V reference shifts a linear reading by only 0.4 dB",
+  "94 dB = 1 Pa rms; 105 dB = 3.55 Pa rms; x4 = 14.2 Pa peak, the peak of a 114 dB SPL sine",
+  "-44 dBV/Pa = 6.3 mV/Pa; 75 dBA = 0.112 Pa gives 0.71 mV; 105 dBA gives 22 mV rms, 90 mV peak",
+  "60 dBA signal to noise gives 34 dBA self-noise, 41 dB below 75 dBA, negligible",
+  "Calibrator at 94 dB reads 1.13 V on a 4.0 V = 105 dBA scale",
+  "Buildable check: LTC1966 true-RMS converter, 2.7-5.5 V, MSOP-8, is in JLCPCB stock; its input limits and offset were not checked because the datasheet could not be fetched"
+ ]
+}

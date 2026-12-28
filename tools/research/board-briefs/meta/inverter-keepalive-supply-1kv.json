@@ -1,0 +1,77 @@
+{
+ "slug": "inverter-keepalive-supply-1kv",
+ "title": "Keep-alive supply from an 800 V traction bus",
+ "domain": "ev-charging",
+ "summary": "Isolated 15 V supply fed only from an 800 V traction bus, 20 W from 40 V to 1000 V and 60 W above 200 V, surviving 1.2 kV.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-01505",
+   "what": "40 V to 1 kV, 15 V 4 A flyback for traction inverters; purpose and transient rating"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tidudt5",
+   "what": "Design guide: full power only from 100 V input, 2 A at 40 V for the PSR variant, 1.7 kV SiC switch, active start-up, about 85-86 % peak, 113 °C winding at 60 W, 5.7 kV transformer hipot"
+  },
+  {
+   "url": "https://www.ti.com/tool/PMP41009",
+   "what": "350-1000 V to 14 V 4 A flyback overview"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tidt266",
+   "what": "Test report: 84.6 % at 1000 V and 56 W (10.2 W loss), 69 % at 7 W, 100 x 55 x 40 mm"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-voltage",
+  "creepage",
+  "emi-source",
+  "thermal",
+  "automotive-transient"
+ ],
+ "distinct_because": "A 25:1 DC input range with self-start from the high-voltage bus, so both duty extremes, start-up dissipation and 1 kV reinforced creepage must be solved together.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "40-1000 V DC in, 1.2 kV for 100 ms; isolated 15 V out",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Main switch rated for 1.2 kV plus reflected voltage and leakage spike (1.7 kV class), with a clamp whose loss is budgeted",
+  "Start-up path rated for the full bus, dissipating little at 1000 V and switched off once running, yet able to start at 60 V within 0.5 s",
+  "Primary current rating and saturation margin for 20 W at 40 V and separately for 60 W at 200 V, with overload power bounded across the input range",
+  "Reinforced creepage and clearance for 1000 V working at pollution degree 2 across the transformer, feedback part and Y capacitor, using slots or material group, not coating alone",
+  "Series-connected or suitably rated input capacitors and divider resistors, each within its own voltage rating with balancing",
+  "Feedback path tolerant of 50 V/ns common-mode steps, and stable from 40 to 1000 V",
+  "About 13 W at 60 W out conducted to the coolant plate through insulation rated for the bus voltage",
+  "1000 V DC rated fuse with kiloamp breaking capacity",
+  "Transformer winding specification supplied: turns, inductance, saturation current, insulation, leakage limit"
+ ],
+ "traps": [
+  "Taking 60 W at 40 V as the design point and oversizing everything, when only 20 W is needed there",
+  "Using a controller or start-up device with a 700 V pin directly on the bus",
+  "Counting single 0805/1206 resistors as good for 1 kV",
+  "Clamping the MOSFET tab to the chassis plate with a pad that is not part of the reinforced insulation"
+ ],
+ "length_band": "medium",
+ "idea_id": "ev-charging-09",
+ "left_open": [
+  "topology",
+  "switch and drive arrangement",
+  "feedback method",
+  "switching frequency",
+  "start-up circuit",
+  "heat path details"
+ ],
+ "arithmetic": [
+  "Range 1000/40 = 25:1",
+  "20 W at 40 V and 80 %: 25 W in, 0.63 A average; 60 W at 200 V and 83 %: 72 W in, 0.36 A average, so the 40 V point still sets peak current",
+  "CCM flyback, 150 V reflected: duty 150/190 = 79 % at 40 V, 13 % at 1000 V; at 100 kHz on-time 7.9 us versus 1.3 us, and far less at light load in DCM",
+  "Switch stress: 1200 + 150 V reflected + about 150 V spike = 1500 V, inside 1.7 kV",
+  "82 % at 60 W: 73.2 W in, 13.2 W lost; PMP41009 measured 10.2 W at 55.6 W",
+  "60 W / 15 V = 4 A; 20 W = 1.33 A",
+  "Idea note corrected: the TI design does not deliver 60 W at 40 V, so the load is split into 20 W always and 60 W above 200 V",
+  "Creepage at 1000 V rms, PD2: basic 5 mm (group I) to 10 mm (group III), reinforced 10 to 20 mm; fits an 80 mm wide board"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "pv-junction-box-active-bypass",
+ "title": "Active bypass board for refurbished solar modules",
+ "domain": "solar-power",
+ "idea_id": "solar-power-09",
+ "length_band": "terse",
+ "summary": "Retrofit board with three self-powered 15 A MOSFET bypasses and per-section fault lights for a potted solar junction box.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://arbor.bfh.ch/bitstreams/7a535d3a-7bde-46bc-ba30-99f3a76fd795/download",
+   "what": "3-5 W per Schottky, box over 100 C, thermal runaway when shade clears, surge failures, failures unnoticed"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sm74611.pdf",
+   "what": "Integrated smart bypass: 28 V operating, 15 A, 1.39 W typical at 15 A and 125 C junction"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm74610-q1.pdf",
+   "what": "Two-terminal self-powered controller: 98 % duty at 25 C, above 90 % at 125 C, 45 V limit, 2 us turn-off"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "thermal",
+  "surge-esd",
+  "harsh-environment",
+  "mechanical-constraint",
+  "creepage"
+ ],
+ "distinct_because": "Two-terminal ideal diodes must harvest their gate drive from their own forward drop inside a potted box with no heatsink and 500 A surges.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "three stacked sections, 0-18 V each, floating up to 1000 V from earth",
+ "max_current_A": 15,
+ "named_parts": [],
+ "good_design_must": [
+  "Self-power each bypass from its own two terminals, working with all three sections shaded",
+  "Count body-diode refresh intervals and hot Rds(on) in the 1.5 W budget",
+  "Clamp reverse surges below both MOSFET and controller ratings",
+  "Carry 15 A from ribbon pads to cable pads with low copper loss and spread heat across the board",
+  "Turn off fast and without false retriggering when shade clears",
+  "Give each section a light that reveals a shorted bypass in full sun and an open one when shaded under string current, and that reads healthy for a good bypass in both checks",
+  "Use parts rated for at least 125 C junction with margin"
+ ],
+ "traps": [
+  "Supplying gate drive from a neighbouring section that may also be shaded",
+  "Sizing the MOSFET at 25 C Rds(on)",
+  "TVS standoff chosen near 18 V but clamping above the controller limit at 500 A",
+  "Indicator that misses an open MOSFET because the body diode or surge clamp still carries the current at about 0.7-1 V, or that has no supply once its own section is shorted"
+ ],
+ "left_open": [
+  "integrated smart diode versus controller plus MOSFET",
+  "surge clamp type",
+  "copper weight",
+  "indicator colours and circuit",
+  "how ribbons are strain relieved"
+ ],
+ "arithmetic": [
+  "Schottky 0.4 V x 15 A = 6 W, three = 18 W",
+  "24 cells x 0.75 V cold = 18 V per section, 54 V per module",
+  "1 mohm MOSFET about 1.7 mohm hot: 0.38 W; 10 % body-diode duty at 0.6 V: 0.9 W; total about 1.3 W against 1.5 W",
+  "500 A at 40 V clamp over 8/20 us: 20 kW peak, about 0.4 J",
+  "three at 1.5 W = 4.5 W; 40 K rise to 125 C needs under 9 K/W from the hottest area to the box interior, so potting and full board copper matter"
+ ]
+}

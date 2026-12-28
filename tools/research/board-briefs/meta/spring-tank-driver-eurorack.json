@@ -1,0 +1,81 @@
+{
+ "slug": "spring-tank-driver-eurorack",
+ "title": "Eurorack spring reverb module that works with any tank",
+ "domain": "synth-modular",
+ "summary": "10 HP analog module with current drive for 8 to 600 ohm spring tanks, millivolt recovery amplifier and voltage-controlled drive, tone and feedback.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://valvewizard.co.uk/reverbdriver.html",
+   "what": "Opened: 28 mA for 8 ohm tank at 1 kHz, impedance proportional to frequency, little output above 3-5 kHz, current drive flattens response"
+  },
+  {
+   "url": "https://tapeop.com/interviews/119/build-your-own-spring-reverb",
+   "what": "Opened: tank impedance against supply rails, constant-current drive"
+  },
+  {
+   "url": "https://sound-au.com/articles/reverb.htm",
+   "what": "Search result, direct fetch refused: 28 mA rms and 80 mA peak, 0.81 ohm DC for an 8 ohm coil"
+  },
+  {
+   "url": "https://sound-au.com/project203.htm",
+   "what": "Search result, direct fetch refused: 12 to 16 mV recovered at 90 mA drive"
+  },
+  {
+   "url": "https://www.amplifiedparts.com/tech_corner/spring_reverb_tanks_explained_and_compared",
+   "what": "Search result: tank input and output impedance table, 2.25 kohm output coils"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "inductive-load",
+  "ground-partition",
+  "long-cable",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Current drive into an unknown, possibly grounded inductive load shares a narrow module with a millivolt recovery input inside a deliberate feedback loop.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "+/-12 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Eurorack format and +/-12 V ribbon",
+  "RCA sockets"
+ ],
+ "good_design_must": [
+  "Current-controlled drive that works when the coil return is grounded, or a scheme shown to work both ways",
+  "Selectable transconductance covering 28 mA and 3 mA nominal with 80 mA peak capability",
+  "Coil DC below 1 mA by AC coupling or servo",
+  "Low-noise recovery stage with roughly 50-60 dB gain, band-limited, matched to a 2 kohm inductive source",
+  "Drive return current kept out of the recovery input reference, input and output RCAs apart",
+  "Clamp for the open-circuit or unplugged coil and stability with an inductive load plus cable",
+  "Soft limiting in the feedback path and a true zero at minimum",
+  "Three voltage-controlled elements with CV scaling and input protection; clip indication from output voltage headroom"
+ ],
+ "traps": [
+  "Sensing coil current in the return lead, which is shorted by a grounded tank",
+  "Treating a few millivolts of offset as harmless with a 0.8 ohm coil",
+  "Driver and preamp sharing one ground lead to the ribbon"
+ ],
+ "length_band": "short",
+ "idea_id": "synth-modular-07",
+ "left_open": [
+  "driver topology",
+  "voltage-controlled element",
+  "tone filter type",
+  "RCA position",
+  "number of range steps",
+  "recovery noise figure"
+ ],
+ "arithmetic": [
+  "600 ohm at 3 kHz is about 1.8 kohm; x 3.1 mA rms = 5.6 V rms = 7.9 V peak, inside +/-12 V; at 5 kHz it would be 13 V peak and clip, hence the 3 kHz limit",
+  "8 ohm at 3 kHz: 24 ohm x 80 mA = 1.9 V peak",
+  "80 mA peak sine, class B: 80/pi = 25 mA average per rail, leaving about 75 mA",
+  "10 Vpp = 3.5 V rms from 3-12 mV = 49 to 61 dB",
+  "1 mA through 0.8 ohm = 0.8 mV of driver offset",
+  "2 kohm at 5 kHz bandwidth: 5.8 nV/rtHz x 71 = 0.41 uV rms source noise; at 60 dB gain 0.4 mV, inaudible against 10 Vpp"
+ ],
+ "notes": "Idea said size S; three voltage controls and dual audio paths make it M. Jacks and pots are hand soldered."
+}

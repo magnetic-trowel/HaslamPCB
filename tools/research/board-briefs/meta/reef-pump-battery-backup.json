@@ -1,0 +1,67 @@
+{
+ "slug": "reef-pump-battery-backup",
+ "title": "Battery backup for a reef tank pump",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-16",
+ "length_band": "terse",
+ "summary": "In-line 24 V, 100 W pump backup with an 8-cell LiFePO4 pack, no-reboot changeover, power-limited charging and a 0-10 V speed reduction on battery.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.bulkreefsupply.com/content/post/md-ecotech-marine-vortech-battery-backup-what-you-need-to-know",
+   "what": "4-10 hours without flow starts killing a tank; existing 12 V lead-acid backup works only with its maker's pumps"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Reef_aquarium",
+   "what": "role of return pumps and water movement"
+  },
+  {
+   "url": "https://topshelfaquatics.com/products/varios-4-controllable-dc-pump-1050-gph-reef-octopus",
+   "what": "search result only: a 24 V return pump line with a 0-10 V input"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "battery-charging",
+  "redundancy",
+  "hot-swap",
+  "harsh-environment"
+ ],
+ "distinct_because": "Battery voltage straddles the supply, so it needs step-up charging from a power-limited brick and a regulated output that catches a 100 W load without a reboot.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "24 V in; 20-29.2 V battery; 24 V out; 0-10 V control",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Output kept between 21 and 26 V through mains loss at 100 W, with the battery path sized for full power at 20 V",
+  "Input reverse blocking so the brick lead is dead when running on battery",
+  "Charger that can reach about 29 V from 24 V, with CC/CV for LiFePO4 and charge power cut back by total input current",
+  "Mains path that works with no battery, a flat battery or a charger fault",
+  "Low-battery cut-off with hysteresis and very small drain afterwards",
+  "0-10 V output that ramps down after changeover and is protected on its cable",
+  "Fused battery input tolerant of hot-plug and reverse connection",
+  "Connectors and layout suited to salt mist and coating"
+ ],
+ "traps": [
+  "Diode-ORing the pack straight to the output, giving the controller 29 V",
+  "Sizing the battery converter for 30 W although the pump still draws 100 W at changeover",
+  "Charging at a fixed current that overloads the 120 W brick with the pump at full speed"
+ ],
+ "arithmetic": [
+  "12 Ah x 25.6 V = 307 Wh; x 0.9 usable x 0.92 conversion = 254 Wh; / 30 W = 8.5 h",
+  "Brick 24 V x 5 A = 120 W; minus 100 W pump leaves up to 20 W, about 16-17 W into the pack: about 19 h for a full refill",
+  "24 V brick at +5% = 25.2 V, so a plain mains pass-through fits under 26 V",
+  "100 W at 20 V and 92% = 5.4 A battery current",
+  "30 W from 100 W is about 67% speed by the cube law"
+ ],
+ "left_open": [
+  "changeover method and hold-up",
+  "controller or analogue logic",
+  "battery and pump connectors",
+  "buzzer loudness",
+  "low-battery threshold",
+  "coating, enclosure and board size"
+ ]
+}

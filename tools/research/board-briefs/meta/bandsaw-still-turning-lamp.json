@@ -1,0 +1,67 @@
+{
+ "slug": "bandsaw-still-turning-lamp",
+ "title": "\"Still turning\" lamp for a bandsaw",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-11",
+ "length_band": "terse",
+ "summary": "Logic-only standstill indicator for a coasting bandsaw wheel, using a magnet sensor on a 2 m lead with distinct stopped, turning and lead-fault lamps.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.hse.gov.uk/pubns/wis31.pdf",
+   "what": "bandsaw safety sheet: automatic braking and a run-down time under ten seconds, showing that coasting blades are a recognised hazard"
+  },
+  {
+   "url": "https://www.hse.gov.uk/pubns/wis38.pdf",
+   "what": "retrofitting brakes to older woodworking machines"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv5023.pdf",
+   "what": "example Hall switch: 2.5-38 V supply, open-drain output, 3.5 to 14.5 mT typical operate points"
+  }
+ ],
+ "challenges": [
+  "emi-sensitive",
+  "long-cable",
+  "sensor-placement",
+  "safety-interlock"
+ ],
+ "distinct_because": "The safe indication is the one shown when nothing is happening, so silence from the sensor must be told apart from a broken sensor lead, without firmware.",
+ "size_class": "S",
+ "est_parts": 42,
+ "est_layers": 2,
+ "voltages": "12 V adapter in; optional low-voltage logic rail",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Edge-triggered retriggerable timeout, so a magnet parked at the sensor times out to stopped",
+  "Timeout stays between 6 and 10 s over tolerance, leakage and temperature",
+  "Lead monitoring recognises an open or short on any conductor in either sensor state, and amber overrides green",
+  "Input filter passes the 1.3 ms pulse at 900 rpm but rejects motor switching spikes",
+  "Power-up forces red for one full timeout",
+  "Green can never be lit together with red or in a fault",
+  "Sensor lead protected against surge and ESD, and adapter input against reversal"
+ ],
+ "traps": [
+  "Level-triggered timer that shows red forever, or stopped at once, when the magnet parks at the sensor",
+  "A plain open-collector sensor whose cut lead looks exactly like no magnet",
+  "Timing capacitor leakage or tolerance taking the timeout below 6 s",
+  "Noise resetting the timer or flash oscillator so that red goes out early"
+ ],
+ "arithmetic": [
+  "900 rpm = 15 rev/s, 66.7 ms per turn; 2 % = 1.33 ms pulse",
+  "10 rpm = 6 s per turn; 2 % = 120 ms pulse",
+  "Timeout window 6-10 s: 7.7 s nominal with about +/-22 % to spare",
+  "A 14 inch wheel at 900 rpm gives about 3300 ft/min blade speed, typical for a small wood bandsaw",
+  "A 10 mm magnet at about 80 mm radius covers 10/503 = 2 % of a turn",
+  "Lamp budget: 100-200 mA at 12 V, 1.2-2.4 W while flashing"
+ ],
+ "left_open": [
+  "sensor type and whether it is two-wire or three-wire",
+  "one or several magnets",
+  "timer circuit",
+  "lamp on the board or on a lead",
+  "flash rate",
+  "a lost magnet cannot be told from a stopped wheel without knowing the motor state; a good answer says so and suggests checking for red at each start"
+ ]
+}

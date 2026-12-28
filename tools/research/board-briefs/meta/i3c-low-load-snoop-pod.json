@@ -1,0 +1,79 @@
+{
+ "title": "Snoop pod for I3C and I2C buses, 1.0 to 3.3 V",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-06",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Thumb-sized dual-threshold active tap that adds about 3 pF to an I3C bus and drives four logic signals down a 1 m cable.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlv3601.pdf",
+   "what": "Opened: 1 pF input capacitance, 2.5 ns delay, 4.9 mA typ / 7 mA max per comparator, inputs limited to VCC + 0.3 V"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/torvalds/linux/master/include/linux/i3c/master.h",
+   "what": "Opened: 12.5 MHz typical SCL, 200 ns minimum open-drain low, 1 us bus-available time"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/I3C_(bus)",
+   "what": "Opened: open-drain and push-pull phases, in-band interrupt raised by pulling SDA low"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tca39306.pdf",
+   "what": "Opened: pass-FET translator has 10.5 pF typical channel on-capacitance and I3C cautions, so it is no low-load tap"
+  },
+  {
+   "url": "https://e2e.ti.com/support/interface-group/interface/f/interface-forum/1642246/tca39306-tca39306-question-about-using-tca39306-for-i3c-1-2v---3-3v-level-shifting",
+   "what": "From idea notes (search result, not opened): user trouble with 1.2 V to 3.3 V I3C translation"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "level-shifting",
+  "surge-esd",
+  "mechanical-constraint",
+  "long-cable",
+  "mixed-signal"
+ ],
+ "distinct_because": "Two ratiometric thresholds per line must be sensed within a 3 pF budget and without clamping the bus when either side is unpowered.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 4,
+ "voltages": "4.5-5.5 V supply; 3.3 V logic; 1.0-3.3 V target reference",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Input capacitance per line at or below 3 pF nominal and 4 pF worst case, counting two comparator inputs, ESD part and pads",
+  "Thresholds track the target rail at about 30 and 70 %, buffered so the rail sees under 10 uA",
+  "Inputs do not conduct into an unpowered pod nor source current into an unpowered target",
+  "Common-mode range covers 0.3 V to 2.31 V thresholds and a 3.3 V input swing",
+  "SCL and SDA paths matched within 2 ns",
+  "Outputs source-matched to the cable with adequate signal returns, no far-end termination",
+  "ESD parts of sub-picofarad capacitance",
+  "Thresholds stay clean while four outputs switch"
+ ],
+ "traps": [
+  "Two-comparator inputs plus an ordinary ESD diode exceed 3 pF",
+  "Comparator input diodes clamp the live bus when the pod has no power",
+  "Threshold fixed for 3.3 V logic",
+  "Unterminated 1 m cable giving double clocks"
+ ],
+ "left_open": [
+  "input device and thresholds circuit",
+  "cable and connector types",
+  "how the pod is held on the target",
+  "ESD part",
+  "exact size"
+ ],
+ "arithmetic": [
+  "12.5 MHz = 80 ns period, 40 ns half period",
+  "1.0 V rail: thresholds 0.30 and 0.70 V",
+  "Open-drain 30 to 70 % rise = 0.85 RC = 42 ns for 1 kohm and 50 pF, against a few ns push-pull: distinguishable at 200 MS/s",
+  "Four comparators at 7 mA max = 28 mA; four outputs at 100 pF, 3.3 V, 12.5 MHz about 4 mA each = 17 mA; total about 45 mA below 100 mA",
+  "Two 1 pF inputs + about 0.3 pF ESD + pads = about 3 pF",
+  "The 3 ns SDA setup figure is engineer's knowledge of the I3C specification, not opened",
+  "Idea's hardware interrupt flag dropped: an in-band interrupt start looks like any START electrically, so decoding is left to the analyser",
+  "TLV3601 absolute maximum input is VCC + 0.3 V, so with the pod off it would clamp a live bus: a comparator wired straight to the bus fails, and the isolating element must also fit the 3-4 pF budget"
+ ],
+ "slug": "i3c-low-load-snoop-pod"
+}

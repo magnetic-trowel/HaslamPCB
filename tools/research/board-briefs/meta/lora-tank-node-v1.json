@@ -1,0 +1,89 @@
+{
+ "slug": "lora-tank-node-v1",
+ "title": "Solar LoRa node for a submerged tank level probe",
+ "domain": "families",
+ "summary": "Hourly LoRaWAN tank level node run from a 1 W panel and supercapacitors, powering a 30 m two-wire 4-20 mA probe",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://wiki.dfrobot.com/Throw-in_Type_Liquid_Level_Transmitter_SKU_KIT0139",
+   "what": "typical submersible probe: 0-5 m, 4-20 mA, 12-36 V supply, 0.5 % overall accuracy, -20 to 70 C"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32wle5c8.pdf",
+   "what": "STM32WLE5: 868-915 MHz at 14 dBm draws about 26 mA from the low-power PA; 22 dBm needs the separate high-power PA output at 120 mA"
+  },
+  {
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/regional-limitations-of-rf-use/",
+   "what": "EU868 1 % duty cycle and 14 dBm ERP; US902-928 400 ms dwell and 30 dBm EIRP limits"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "power-boost",
+  "rf-subghz",
+  "long-cable",
+  "surge-esd",
+  "energy-harvesting"
+ ],
+ "distinct_because": "Harvests into supercapacitors with a cold start from empty, then lifts a sagging store to feed an exposed 30 m current loop measured to 0.1 %",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 4,
+ "voltages": "panel 6 V nominal, 8 V open circuit; supercap store, e.g. 2.5-5 V; about 3 V logic; roughly 15-24 V switched loop supply",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "STM32WLE5"
+ ],
+ "good_design_must": [
+  "Loop supply gives at least 12 V at the probe terminals at 20 mA after sense, protection and cable drops, and can still source above 20 mA so over-range is seen",
+  "Loop supply is fully disconnected when off: a plain boost would pass the store voltage through its inductor and diode to the probe and cable",
+  "Store sized for five days after losing a third of its capacitance, over the voltage window the converters really use, and including the capacitors' own leakage",
+  "Current limit on the loop so a dead short is survived and reported; readings below 4 mA and above 20 mA are distinguishable",
+  "Sense element and reference drift together stay within about 16 uA equivalent from -20 to 50 C, including leakage of the surge clamps",
+  "Surge/ESD parts at the probe terminals with a defined, short discharge path back to loop negative (there is no earth rod to use) that avoids the MCU and radio areas",
+  "Charger limits supercap voltage per cell (balancing if in series), blocks reverse current at night, and starts cleanly from 0 V with a few milliamps without oscillating at the undervoltage threshold",
+  "50 ohm controlled feed from the radio to the antenna connector at the top edge, away from the loop converter, with a matching network option"
+ ],
+ "traps": [
+  "Boost converter pass-through or feedback divider quietly drains the store through the connected probe in sleep",
+  "Restart latch-up at dawn: the MCU wakes at a marginal voltage, starts the loop and collapses the store every time",
+  "Low-leakage claims broken by a TVS chosen for clamping alone, at 50 C and damp",
+  "Loop switcher running during the receive windows and masking the downlink"
+ ],
+ "length_band": "long",
+ "idea_id": "lora-tank-node-v1",
+ "left_open": [
+  "loop voltage and converter topology",
+  "current sensing method and ADC (internal or external)",
+  "module or bare STM32WLE5",
+  "supercap size, voltage, number in series and whether on or off the board",
+  "charger type, and whether maximum power tracking is worth it",
+  "connector types, layer count"
+ ],
+ "arithmetic": [
+  "Loop worst case taken as 24 V x 20 mA = 0.48 W; at 80 % that is 0.6 W, or 240 mA from a store down at 2.5 V",
+  "Energy per day: 24 loop reads of 0.90 J = 21.6 J, transmissions 1.0 J, receive windows 0.2 J, sleep 15 uA x 3.3 V = 4.3 J; total 27 J",
+  "Five dark days = 136 J, about 160 J with conversion loss, plus supercap leakage: 50 uA settled at 4.5 V adds 97 J, total about 257 J; 50 F from 5 V to 2.5 V stores 469 J new and 313 J after losing a third; 25 F gives 156 J aged, too little. Leakage of 0.25 mA for the whole five days would add 486 J, so low-leakage parts or a larger store are needed if the settled leakage is that high",
+  "1 W panel with half a sun-hour in midwinter = 1800 J/day before losses, against 27 J/day used; the reserve refills in one such day",
+  "Two 2.7 V 100 F cells in series, each roughly 22 x 45 mm, fit on the board or in the space below",
+  "5 mm of 5 m = 0.1 % = 16 uA of the 16 mA span",
+  "30 m cable, 60 m of 0.34 mm2 copper = 3.1 ohm, under 0.1 V at 22 mA",
+  "Duty cycle 0.371 s per 3600 s = 0.01 %, against 1 % in the EU sub-band"
+ ],
+ "family": "lora-tank-node",
+ "changed": "power source: 1 W solar panel plus supercapacitors instead of a primary D cell; follows from it: title, panel cable on the bottom edge, capacitor space instead of cell holder, reserve wording in the leakage worry, supercap leakage stated apart from the 15 uA",
+ "expected_effect": [
+  "harvesting charger with over-voltage limit, night-time reverse blocking and cold-start behaviour appears",
+  "supercaps (with balancing if in series) take board area or a connector",
+  "MCU rail and loop converter must work over the wide falling supercap voltage; likely buck-boost for logic",
+  "panel terminals with their own surge protection on the bottom edge",
+  "passivation buffering and reverse-cell protection disappear"
+ ],
+ "should_not_change": [
+  "radio, feed and antenna connector at the top edge",
+  "loop measurement, fault detection and probe surge protection",
+  "programming header, serial, button, LED",
+  "110 x 70 mm outline"
+ ]
+}

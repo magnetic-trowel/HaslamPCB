@@ -1,0 +1,78 @@
+{
+ "slug": "load-cell-transmitter-v4",
+ "title": "Weight transmitter for an additive hopper",
+ "domain": "families",
+ "idea_id": "load-cell-transmitter",
+ "audience": "industrial",
+ "family": "load-cell-transmitter",
+ "length_band": "medium",
+ "summary": "Single 350 ohm load-cell transmitter: 24-bit class ratiometric measurement to RS-485 Modbus, from a noisy shared 24 V supply.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1232.pdf",
+   "what": "Bridge ADC: 17 nV rms / 110 nV p-p at 10 SPS and gain 128, 247 nV p-p at 80 SPS, 10 nV/C offset drift, 2.5 ppm/C gain drift, settling 401 ms or 51 ms"
+  },
+  {
+   "url": "https://res.cloudinary.com/flintec/image/upload/v1772190127/strapiDev/pc4_datasheet_en_b6c5dea5e0.pdf",
+   "what": "10 kg C3 single-point cell: 2 mV/V, creep 0.0166 % in 30 min, zero 0.014 %/10 C, six-wire cable with sense pair (this model is 1100 ohm; the brief assumes the common 350 ohm type)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/thvd1400.pdf",
+   "what": "RS-485 transceiver: receiver on takes 0.7-1 mA, shutdown below 1 uA"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "mixed-signal",
+  "rs485-can",
+  "industrial-24v"
+ ],
+ "distinct_because": "Microvolt bridge readings must ignore a shared 24 V pump supply and the board's own RS-485 bursts.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "18-30 V in; about 5 V excitation and analogue; 3.3 V logic",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Conversion is ratiometric: reference taken from the bridge excitation",
+  "Total input-referred noise under 1 uV p-p at 5 readings/s, with bridge excitation and ADC supply filtered from the 24 V converter",
+  "RS-485 driver and supply return currents do not flow through the bridge or ADC ground path",
+  "24 V input takes 18-30 V, reversal and pump transients; RS-485 terminals have transient protection",
+  "Open and shorted cell wires are detectable, and a shorted excitation pair does no damage",
+  "Cell connector at one short end, power and RS-485 at the other, inside 100 x 60 mm and 20 mm high",
+  "Calibration kept in non-volatile memory; selectable or fitted RS-485 termination"
+ ],
+ "traps": [
+  "Exciting the bridge from one regulator and referencing the ADC to another",
+  "Switching converter or RS-485 return current sharing copper with the bridge return",
+  "Signal terminal beside excitation with damp contamination between them"
+ ],
+ "left_open": [
+  "Excitation voltage",
+  "ADC, MCU and supply topology",
+  "RS-485 isolation (not asked for; one PLC, 30 m)",
+  "Termination and bias method",
+  "Fault detection method"
+ ],
+ "changed": "Pluggable push-in spring terminals instead of pluggable screw terminals, same 3.5 mm pitch (control)",
+ "expected_effect": [
+  "at most the terminal block footprints and BOM lines change; if the chosen header series takes either plug, only the plug part numbers do"
+ ],
+ "should_not_change": [
+  "schematic other than connector part",
+  "placement apart from small shifts at the two short ends",
+  "outline, layer count, analogue front end, supply, RS-485 port"
+ ],
+ "arithmetic": [
+  "5 V / 350 ohm = 14.3 mA, 71 mW; 2 mV/V x 5 V = 10 mV at 10 kg, so 1 uV/g; 8 kg gross = 8 mV",
+  "1 g p-p = 1 uV p-p; ADC about 0.11 uV p-p at 10 SPS, so 9x margin; 8 kg / 1 g = 8,000 steps",
+  "Bridge Johnson noise 2.4 nV/rtHz, about 4 nV rms in 2.5 Hz: negligible here",
+  "Zero: 1 g per 5 C = 200 nV/C; ADC typical 10 nV/C",
+  "Span: 0.05 % over the 30 C range = 17 ppm/C; ADC gain 2.5 ppm/C; 2 m of 0.14 mm2 is 0.5 ohm loop, 0.14 % x 0.39 %/C = 5.6 ppm/C",
+  "Leakage S to E of 2.5 V x 175 ohm / R = 1 uV at 437 Mohm",
+  "Cell creep 0.0166 % of 10 kg = 1.7 g in 30 min: matches 'a gram or two'",
+  "Modbus: 8 + 9 byte exchange x 11 bits at 19,200 = 10 ms, x5/s = 5 % of the line"
+ ]
+}

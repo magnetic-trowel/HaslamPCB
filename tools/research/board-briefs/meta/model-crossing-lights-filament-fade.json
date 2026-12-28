@@ -1,0 +1,67 @@
+{
+ "slug": "model-crossing-lights-filament-fade",
+ "title": "Level-crossing lights that fade like real lamps",
+ "domain": "easy-analog-no-mcu",
+ "summary": "Leaded, unprogrammed board that detects model trains optically and alternates crossing LEDs with a filament-like fade until the train has cleared.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Level_crossing_signals",
+   "what": "retrieved: background on level-crossing warning signals"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/HO_scale",
+   "what": "read: 1:87 scale on 16.5 mm gauge, which limits the detector size between rails"
+  },
+  {
+   "url": "https://www.vishay.com/docs/83760/tcrt5000.pdf",
+   "what": "read: typical reflective sensor, 10.2 x 5.8 x 7 mm, 950 nm, daylight filter, peak operating distance only 2.5 mm"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "sensor-placement",
+  "mixed-signal",
+  "through-hole",
+  "long-cable"
+ ],
+ "distinct_because": "Combines ambient-proof reflective detection of dark targets with a shaped alternating LED current and a hold covering the blind gap between detectors, all without a programmed part.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "12-16 V AC or DC in (about 23 V peak, more when unloaded); one low-voltage internal rail",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Input rectified and smoothed, rated for at least 25 V plus point-motor spikes, and works at 12 V DC after the rectifier drop",
+  "Detection rejects steady and mains-flicker light, for example by modulated infrared and AC-coupled or synchronous detection",
+  "Per-detector sensitivity adjustment with hysteresis",
+  "Either detector triggers and re-triggers the hold; adjustable up to about 10 s, with 5 s or more comfortably inside the range",
+  "LED current shaped smoothly in antiphase, roughly 10 mA peak, not a square wave",
+  "Both lamps are dark when idle",
+  "Leaded parts, labelled terminals and accessible test points"
+ ],
+ "traps": [
+  "Assuming the sensor works at its 2.5 mm data-sheet distance when wagon floors are further away",
+  "DC-coupled detection that sunlight saturates",
+  "16 V AC treated as 16 V peak",
+  "Hold time shorter than the 4.5 s when a short engine touches neither detector"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-analog-no-mcu-22",
+ "left_open": [
+  "detector type and modulation",
+  "fade waveform circuit",
+  "hold time range",
+  "internal rail",
+  "board size",
+  "response to a failed detector"
+ ],
+ "arithmetic": [
+  "Detectors 60 cm apart, engine 15 cm: 45 cm uncovered at 10 cm/s = 4.5 s, so hold must reach at least 5 s",
+  "16 V AC peak = 22.6 V before the rectifier",
+  "12 V DC less two diode drops is about 10.6 V",
+  "45 cycles a minute is 1.33 s per cycle, 0.67 s per lamp",
+  "Two LEDs lit at a time at 10 mA plus two infrared emitters at about 20 mA average: under 0.1 A"
+ ]
+}

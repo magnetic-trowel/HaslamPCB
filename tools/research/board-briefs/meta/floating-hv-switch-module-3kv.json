@@ -1,0 +1,65 @@
+{
+ "slug": "floating-hv-switch-module-3kv",
+ "title": "Floating 3 kV switch module, stackable",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-01",
+ "summary": "Fibre-commanded 3 kV solid-state switch floating to +/-10 kV with coil-coupled gate power, for push-pull and series stacks.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11405904/fullTextXML",
+   "what": "Opened: published 3 kV module for ion mobility: under 25 ns edges, 7 kV offset, Qi coils across the board, 140 x 60 mm, about 110-170 mA at 12 V, up to 200 ns optocoupler delay, heating limit about 20 kHz above 1 kV, contamination warning near the coils"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "gate-drive",
+  "isolation-signal",
+  "power-isolated",
+  "creepage",
+  "fast-pulse"
+ ],
+ "distinct_because": "Gate power must cross a 10 kV gap, most likely by air-coupled coils, while coupling capacitance stays under 5 pF at 100 V/ns, which pulls coil size and spacing in opposite directions.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "12 V in; floating gate rails near +20/-4 V; 3 kV switched; +/-10 kV offset",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "At least 32 mm surface path from low-voltage to floating copper (clean, dry), or slots, coating or potting with the assumption stated",
+  "Power link (air-coupled coils preferred by the customer, not required) with total barrier capacitance under 5 pF that still delivers the gate power; if coils, spaced or shaped for it and driven to suit weak coupling",
+  "Regulate or clamp the floating gate rails against link tolerance, with undervoltage holding the switch off",
+  "Fibre receiver and gate driver with fast, repeatable delay: under 100 ns total and 10 ns spread after at most a one-off trim",
+  "Per-module voltage clamp for series stacks, plus static sharing where needed",
+  "Switching devices with real voltage margin over 3 kV, such as one 3.3 kV SiC part with clamp or two series 1.7 kV parts with sharing",
+  "HV terminals, pad edges and inner copper kept clear of board edges and of the adjacent module at 30 mm pitch",
+  "Compact gate loop and strong off-state hold so drain dV/dt cannot turn the switch on"
+ ],
+ "traps": [
+  "Two large flat coils on opposite faces of a 1.6 mm board, giving tens of picofarads",
+  "Slow optocoupler with 200 ns unmatched delay",
+  "No drain-source clamp, so one late module takes the whole stack voltage",
+  "Fibre receiver placed beside the 12 V connector, so its floating-side copper sits across the insulation gap",
+  "Copper planes or mounting screws that bridge the insulation gap"
+ ],
+ "length_band": "short",
+ "left_open": [
+  "power link type; coil geometry and frequency",
+  "single or series switching devices",
+  "insulation method: slots, coating, potting",
+  "clamp and sharing method",
+  "board thickness and layers",
+  "fibre receiver position"
+ ],
+ "arithmetic": [
+  "10-90 % of 3 kV = 2400 V in 25 ns = 96 V/ns, so 1 pF carries 0.096 A; 5 pF about 0.5 A; 30 pF about 2.9 A",
+  "30 pF load at 96 V/ns = 2.9 A plus device capacitance, within pulsed rating of a 3.3 kV, 4-5 A SiC part",
+  "Coil about 40 mm diameter, 12.6 cm2, 1.6 mm FR-4: 8.85e-12 x 4.4 x 1.26e-3 / 1.6e-3 = 31 pF",
+  "Energy 0.5 x 40 pF x (3 kV)^2 = 0.18 mJ: 0.18 W at 1 kHz, 1.8 W during 10 kHz bursts",
+  "12 kV / 100 nA = 120 Gohm; the published module measured above 2 Tohm",
+  "Published single module draws 110-170 mA x 12 V = 1.3-2.0 W, so 2.5 W is reasonable",
+  "At 96 V/ns a 10 ns mismatch moves about 1 kV, hence a clamp per module"
+ ],
+ "grading_notes": "Highest-voltage FETs (G2R1000MT33J, IXTT02N450HV) showed no JLCPCB stock; 1.7 kV SiC parts and an AFBR-2624Z fibre receiver were in stock. The brief states requirements only. The part-to-part delay spread of the fibre receiver was not confirmed from its datasheet, so the brief allows a trim. The 32 mm creepage figure is recalled from IEC 60664-1 pollution degree 1 at 10 kV, not looked up."
+}

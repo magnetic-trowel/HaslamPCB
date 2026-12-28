@@ -1,0 +1,70 @@
+{
+ "slug": "robot-charge-pad-guard-36a",
+ "title": "Charge-pad guard for a mobile robot, 33.6 V at 36 A",
+ "domain": "src-eevblog",
+ "idea_id": "src-eevblog-19",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Solid-state one-way switch between exposed robot charge contacts and an 8S18P pack: 36 A continuous, dead pads when undocked, and microsecond opening into a reverse short from the pack.",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/renewable-energy/33-6v-36a-dc-battery-charge-line-cutoff-high-current-dc-relay-vs-contactor/",
+   "what": "Opened: pack, current, chargers, exposed probes, dead-pack start, over 1 kA fault estimate, fuse advice, no reverse comparator in the suggested controller"
+  },
+  {
+   "url": "https://www.meanwell.com/Upload/PDF/NPB-1700/NPB-1700-SPEC.PDF",
+   "what": "Opened: 21-42 V, 50 A max, below 1 mA typical leakage from battery, short circuit shuts the charger down until re-powered, auto-ranging mode (off by default) waits for a battery"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "hot-swap",
+  "thermal",
+  "surge-esd",
+  "safety-interlock",
+  "battery-charging"
+ ],
+ "distinct_because": "The fault current comes backwards out of the load, so the board must tell a departed charger from a full battery and break a fast reverse short, powered from the pads when the pack is at 0 V.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 4,
+ "voltages": "0-33.6 V pack, 21-34 V pads, 12 V inhibit input",
+ "max_current_A": 45,
+ "named_parts": [
+  "Mean Well NPB-1700-24 chargers (existing equipment)"
+ ],
+ "good_design_must": [
+  "Blocks both directions when off, with body diodes opposed",
+  "Reverse-current trip at a small fraction of the 36 A forward current, opening in a few microseconds with strong gate pull-down",
+  "Clamping on the battery side as well as the pad side, sized for cable energy at the trip current",
+  "Charger detection that loads the pads enough to beat leakage and ignores pack voltage passed through the switch",
+  "Turn-off at near-zero current followed by a pad check, so pads go dead with a full pack",
+  "Control supply available from the pads alone with the pack at 0 V, and under 100 uA from the pack when idle",
+  "Total path resistance below about 4.6 mohm hot, including copper, lugs and any shunt, with heat taken to the wall",
+  "Controlled turn-on with MOSFET safe operating area checked against charger output capacitors dumping into a low pack"
+ ],
+ "traps": [
+  "Ideal-diode controller that stays on at zero current and leaves the pads live",
+  "Sensing only forward overcurrent",
+  "Slow turn-on that puts parallel MOSFETs in linear mode with tens of volts across them",
+  "TVS chosen for voltage only, with no pulse energy check"
+ ],
+ "left_open": [
+  "MOSFET count and arrangement",
+  "current sensing by shunt or by switch drop",
+  "charger detection method",
+  "latch or retry after a fault",
+  "controller ICs or discrete",
+  "heat path",
+  "how much thermal margin to build in for 45 A",
+  "board size and lug size"
+ ],
+ "arithmetic": [
+  "36 A squared x 1 mohm = 1.3 W; 6 W budget = 4.6 mohm; at 45 A the same path loses 9.4 W",
+  "33.6 V / 1-2 uH = 34-17 A/us; 5 us reaction adds up to 170 A; 2 uH at 200 A stores 40 mJ",
+  "Pack resistance about 30 mohm gives 1.1 kA prospective",
+  "18P of about 3 Ah = 54 Ah; 24 V to full at 36 A is about 1.5 h",
+  "Two chargers at 50 A maximum each cover 36 or 45 A"
+ ],
+ "notes": "Chargers must be in fixed-curve mode; auto-ranging would deadlock against dead pads, hence the sentence saying they output voltage without a battery."
+}

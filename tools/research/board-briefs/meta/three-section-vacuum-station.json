@@ -1,0 +1,66 @@
+{
+ "slug": "three-section-vacuum-station",
+ "title": "Vacuum station controller that won't let me wreck the turbo pump",
+ "domain": "workshop-tools",
+ "summary": "Rack-mounted controller for a home vacuum-tube station: six log gauges, eight valves, two contactors, RS-485 turbo and hardware permission logic.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/07/30/vacuum-chamber-gets-automation/",
+   "what": "three-section tube-making station, need for staged preparation, protection of the high-vacuum pump, rack mounting and emergency stop"
+  },
+  {
+   "url": "https://www.lesker.com/newweb/gauges/pdf/manuals/pkr251.pdf",
+   "what": "wide-range gauge: 1.8-8.6 V over 5e-9 to 1000 mbar, 15-30 V at 2 W, error below 0.5 V or above 9.5 V, 10 kohm minimum load"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "safety-interlock",
+  "inductive-load",
+  "precision-adc",
+  "rs485-can",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Analog pressure readings feed hardware permission logic, where a dead sensor mimics the safest reading and coil currents corrupt a logarithmic scale.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "24 V in; 0-10 V inputs; 5 V, 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Implement the four rules in logic independent of the processor, with permission ANDed into the valve drivers",
+  "Compare gauges in hardware against adjustable limits with hysteresis, and treat under-range and over-range as no permission",
+  "Read gauges differentially with input impedance well above 10 kohm and enough common-mode range for separately grounded instruments",
+  "Keep total gauge error under 10 mV while all valves switch",
+  "Use protected high-side drivers with coil diagnostics and defined flyback handling",
+  "Latch off after power loss or emergency stop until manual reset",
+  "Feed back actual driver state and the refusing rule to the processor",
+  "Protect each 24 V gauge feed so that one shorted cable does not take down the others",
+  "Allow for valve closing time when changing over between port valves, with a hardware dead time or equivalent, since a spring-closed valve is still open when its coil is released"
+ ],
+ "traps": [
+  "Reading 0 V from an unplugged gauge as excellent vacuum",
+  "Checking a requested valve state instead of the actual driver output in the interlock",
+  "Single-ended gauge inputs sharing return current with valve coils",
+  "Permission that chatters when pressure sits at the limit"
+ ],
+ "length_band": "short",
+ "idea_id": "workshop-tools-10",
+ "left_open": [
+  "logic family or small programmable logic",
+  "processor and ADC",
+  "valve driver type",
+  "how limits are set",
+  "terminal style and board size",
+  "handling of the remaining valves",
+  "RS-485 isolation",
+  "which gauge and valve sits on which channel"
+ ],
+ "arithmetic": [
+  "Gauge slope: (8.6-1.8) V over log10(1000/5e-9) = 11.3 decades = 0.60 V per decade",
+  "50 mV: 10^(0.05/0.6) = 1.21, a 21 % error; 10 mV gives 3.9 %",
+  "Supply: valves 8 x 0.4 = 3.2 A, contactors 0.6 A, gauges 12 W / 24 V = 0.5 A, lamps 0.3 A, logic 0.2 A = 4.8 A of 6 A"
+ ]
+}

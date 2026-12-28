@@ -1,0 +1,70 @@
+{
+ "slug": "travelling-wave-line-fault-recorder",
+ "title": "Travelling-wave fault recorder, one per line end",
+ "domain": "gap-converters-dsp",
+ "summary": "Three-phase 20 MS/s recorder that captures fault wavefronts from clamp sensors and stamps them to 100 ns of UTC for two-ended fault location.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://ntrs.nasa.gov/citations/19940026147",
+   "what": "Opened with its PDF: utility two-ended locator, 300 m tower-span goal, 35 to 350 kHz detector, 300 ns time tags, waves from routine switching also detected"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/ZED-F9T-10B_DataSheet_UBX-20033635.pdf",
+   "what": "Opened: a timing GNSS module reaches 5 ns 1-sigma in fixed position mode"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "rf-gnss",
+  "clock-jitter",
+  "surge-esd",
+  "mixed-signal",
+  "ethernet"
+ ],
+ "distinct_because": "The product is the relation between a sample and UTC: in-band 1 MHz interference, tiny fronts on residual fault current and an hour of holdover on one board.",
+ "size_class": "L",
+ "est_parts": 270,
+ "est_layers": 6,
+ "voltages": "18-32 V in; analog 5 V or bipolar, 3.3 V, lower logic rails; 88-150 V DC isolated status input",
+ "max_current_A": 0.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Three matched 50 ohm inputs with protection that survives common-mode bursts without losing 2 MHz bandwidth or adding large skew",
+  "Simultaneous 12-bit or better ADCs at 20 MS/s or more clocked from the disciplined or measured oscillator",
+  "Timing pulse captured in hardware against the sample clock, never by interrupt",
+  "Memory sized and fast enough for eight gapless 12 ms records, with non-volatile storage and energy or write strategy for power loss",
+  "Oven-controlled or equivalent oscillator, thermally separated from supply and logic, on a quiet rail, with frequency learned while locked",
+  "Timing-type GNSS receiver in stock, 50 ohm antenna feed with protected, current-limited bias",
+  "Front detection that rejects 50 Hz residue and handles 1 MHz bursts, for example re-triggering limits and slope or burst discrimination",
+  "Isolated trip input with creepage for 150 V DC and burst immunity"
+ ],
+ "traps": [
+  "Stamping when software sees the trigger",
+  "Ordinary TCXO that misses 1 us in an hour",
+  "Common-mode choke or clamp capacitance that differs by channel",
+  "Neglecting antenna cable delay",
+  "Placing the oscillator next to the converter"
+ ],
+ "arithmetic": [
+  "Distance error is v x dt/2: 100 ns gives 15 m, 1 us gives 150 m, both ends at 1 us worst case 300 m; still about one span",
+  "Holdover 1 us in 3600 s = 0.28 ppb average frequency error",
+  "30 m of coax at about 5 ns/m = 150 ns",
+  "50 Hz residue: 100 A rms x 10 mV/A x 50/2000 = 25 mV rms, 35 mV peak",
+  "2 mV to 500 mV corresponds to 0.2 to 50 A steps on the secondary; 12 bits over +/-0.55 V is 0.27 mV per step",
+  "20 MS/s x 3 x 2 bytes = 120 MB/s; 12 ms = 1.44 MB per record, 11.5 MB for eight; 1 s per record on a 12 Mbit/s effective link",
+  "12 W at 18 V = 0.67 A"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-converters-dsp-17",
+ "left_open": [
+  "logic device",
+  "ADC",
+  "oscillator and disciplining loop",
+  "memory types",
+  "surge protection",
+  "trigger algorithm",
+  "GNSS module"
+ ],
+ "notes": "Clamp transfer figures are customer-side assumptions chosen to be self-consistent. Cellular dropped in favour of the station router. Clamps rather than series inputs remove the open-CT hazard. Timing modules ZED-F9T and LEA-M8T showed 0 to 1 in stock at JLCPCB, so the requirement is stated; the module may need consigning. The oscillator may also need consigning. ECP5 LFE5U-25F 256-ball and AD9238 were in stock. The 2.5 kV 1 MHz burst figure is the usual relay immunity level, from general knowledge."
+}

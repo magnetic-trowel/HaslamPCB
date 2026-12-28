@@ -1,0 +1,89 @@
+{
+ "slug": "eight-voice-analog-polysynth-board",
+ "title": "Eight analog voices on one board, tuned by itself and fixable by me",
+ "domain": "synth-modular",
+ "idea_id": "synth-modular-03",
+ "length_band": "long",
+ "summary": "Single board with eight matched two-oscillator analog voices, eighty control voltages over SPI, trimmer-free autotune and per-voice fault containment.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.djerickson.com/polysynth",
+   "what": "Homebuilt polysynth log: tuning error budget, many SPI loads noisy and slow, trimmer trouble"
+  },
+  {
+   "url": "https://atosynth.blogspot.com/2022/01/voice-controller-v12b-testing-including.html",
+   "what": "One DAC refreshing 16 sample-and-holds every 80 us, small settling dips"
+  },
+  {
+   "url": "https://www.soundsemiconductor.com/downloads/ssi2130datasheet.pdf",
+   "what": "Oscillator: 200 ppm/C typical scale drift, 1000:1 calibrated range, +5 V and down to -18 V supplies, 3.75/2.9 mA"
+  },
+  {
+   "url": "https://www.soundsemiconductor.com/downloads/ssi2140datasheet.pdf",
+   "what": "Filter: +/-4 to +/-16 V, 4.8 mA typical, tempco resistor"
+  },
+  {
+   "url": "https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf",
+   "what": "Quad VCA: -33 mV/dB, -60 dB typical control feedthrough"
+  },
+  {
+   "url": "https://lookmumnocomputer.discourse.group/t/cooling-case-fans-to-keep-vcos-in-tune/3866",
+   "what": "Complaint of oscillators drifting as a case warms by a few degrees F"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "mixed-signal",
+  "thermal",
+  "ground-partition",
+  "precision-adc",
+  "redundancy"
+ ],
+ "distinct_because": "Eightfold replicated precision analog with a cents-level thermal budget, multiplexed control voltages inside the audio band and per-voice fault isolation.",
+ "size_class": "XL",
+ "est_parts": 1100,
+ "est_layers": 4,
+ "voltages": "+12 V, -12 V, +5 V in; 3.3 V logic, 2.5 V reference",
+ "max_current_A": 1,
+ "named_parts": [
+  "SSI2130",
+  "SSI2140",
+  "SSI2164"
+ ],
+ "good_design_must": [
+  "Pitch control resolution of about 0.2 cent or better (16 bits over 8 octaves); lower resolution allowed on other controls",
+  "Hold droop and refresh ripple on pitch far below 0.8 mV per cent at 1 V/oct, with smoothing suited to the 2 kHz update rate",
+  "Zero-crossing or counter path from each oscillator and self-oscillating filter to a precise timebase, fast enough for all points in 20 s",
+  "Shared stable reference and low-tempco parts in the pitch path; oscillator pairs thermally close, regulators and hot parts away from them",
+  "Per-voice supply limiting or switching with fault reporting, and signals into a dead voice that do not back-power it",
+  "Output mute that defaults to muted, driven by a watchdog on SPI traffic and by rail supervision",
+  "Buffered, partitioned SPI with no bus activity running through the analog voices",
+  "Eight identical voice layouts, single-sided, with labelled test points"
+ ],
+ "traps": [
+  "12-bit pitch DAC over 8 octaves: 2.3 cents per step",
+  "Sample-hold refresh whine at the mix output",
+  "VCA control ripple passed through as audible tone",
+  "One shared rail fault silencing the instrument"
+ ],
+ "left_open": [
+  "DAC count and hold scheme",
+  "on-board processor or logic",
+  "reference",
+  "fault isolation method",
+  "filter compensation",
+  "control scaling",
+  "tuning algorithm"
+ ],
+ "arithmetic": [
+  "Drift 200 ppm/C x 4800 cents = 0.96 cent/C at four octaves from the reference",
+  "80 controls x 2 kHz x 24 bits = 3.84 Mbit/s",
+  "9600 cents / 65536 = 0.15 cent per step; / 4096 = 2.3 cents",
+  "1 V/oct: 1 cent = 0.83 mV; 1 nA on 1 nF for 80 us = 0.08 mV",
+  "20 s / (16 oscillators x 8 points + 8 filters x 4 points = 160) = 125 ms each; one 32 Hz period is 31 ms",
+  "Per voice about 7.5 + 4.8 + 3 mA for the named chips plus 40 mA op-amps and hold buffers = 55 mA; x8 = 0.44 A per 12 V rail; 24 V x 0.5 A = 12 W plus 5 V loads",
+  "The three SSI parts are listed but show zero stock at JLCPCB (Dec 2026): consigned by the customer, as the brief says; oscillator positive supply is 5 V, not 12 V",
+  "Ten controls per voice: 2 pitch, 2 pulse width, 2 oscillator levels, cutoff, resonance, left, right; waveform switches are extra slow bits"
+ ]
+}

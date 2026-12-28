@@ -1,0 +1,75 @@
+{
+ "slug": "rocket-swept-langmuir-probe",
+ "title": "Swept Langmuir probe electronics for a student sounding rocket",
+ "domain": "space-highalt",
+ "idea_id": "space-highalt-11",
+ "length_band": "terse",
+ "summary": "Isolated, guarded swept-bias current measurement from nanoamps to 100 uA for a sounding rocket Langmuir probe, with floating potential between sweeps.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Langmuir_probe",
+   "what": "Swept I-V curve, ion and electron branches, floating potential"
+  },
+  {
+   "url": "https://digitalcommons.usu.edu/all_datasets/2",
+   "what": "Search result: a flown sweeping probe swept -1 to 3 V in 1024 steps"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2610.02482",
+   "what": "Search result: student rocket with swept and reference Langmuir probes"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "mixed-signal",
+  "precision-adc",
+  "isolation-signal",
+  "ground-partition"
+ ],
+ "distinct_because": "The nanoamp input node is itself swept over 11 V, so guard, supplies and data conversion must follow or reject that motion while currents span about five decades in one sweep.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "22-34 V in; isolated analogue rails spanning beyond -3 to +8 V; 3.3 V digital",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Guard driven at probe potential around the input node, connector inner shield and board area",
+  "Skin-referenced analogue side isolated from both 28 V return and RS-422",
+  "Two simultaneous gain paths or equivalent so range change leaves no gap, with fast overload recovery",
+  "Amplifier supplies with headroom beyond -3 and +8 V",
+  "Probe voltage and current sampled at the same time",
+  "Release switch and voltmeter input total leakage below 100 pA",
+  "Guard driver stable into about 100 pF or more of cable",
+  "Storage of at least one full flight, retained without power"
+ ],
+ "traps": [
+  "Grounded shield around the input, giving tens of nA of ramp current",
+  "Auto-ranging switch glitches in the middle of the retardation region",
+  "Isolated converter common-mode current flowing into the skin reference",
+  "An op-amp with 5 V supplies that cannot reach the sweep"
+ ],
+ "left_open": [
+  "Processor",
+  "ADC and amplifier architecture",
+  "Isolated converter",
+  "Triax connector",
+  "Board size",
+  "Calibration method",
+  "RS-422 framing",
+  "Whether bus and telemetry are also isolated from each other",
+  "When recording starts and how much pad time is stored"
+ ],
+ "arithmetic": [
+  "11 V / 20 ms = 550 V/s; 1 pF gives 0.55 nA, 100 pF gives 55 nA",
+  "11 V / 20 mV = 550 steps, 36 us each, 27.5 kS/s",
+  "25 cycles/s x 1100 samples x 3 channels x 16 bit = 1.32 Mbit/s; 2 Mbit/s with 8N1 carries 1.6 Mbit/s",
+  "360 s x 1.32 Mbit/s = 59 MB of flight storage at that rate",
+  "3 W at 22 V = 0.14 A",
+  "0.5 nA in 100 uA is 1 in 200 000: more than one 16-bit range spans, so two gains or a wide converter",
+  "Sphere of 25 mm radius has 2.8 pF to space: 1.5 nA at 550 V/s, above the 0.5 nA limit, so the customer subtracts it",
+  "Johnson current of a 50 kohm range resistor in 10 kHz: 57 pA rms, under 0.5 nA"
+ ]
+}

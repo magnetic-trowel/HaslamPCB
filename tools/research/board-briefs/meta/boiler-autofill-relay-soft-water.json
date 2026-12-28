@@ -1,0 +1,76 @@
+{
+ "domain": "appliances-kitchen",
+ "idea_id": "appliances-kitchen-05",
+ "length_band": "medium",
+ "summary": "Mains-powered, microcontroller-free steam-boiler autofill relay with AC conductance probe that works on RO water and latches off on overtime.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/magnusnordlander/lelit-bianca-protocol",
+   "what": "Opened: service boiler level read as an analog signal, about 128 normal and about 600 when level drops; relays for boiler"
+  },
+  {
+   "url": "https://hackaday.com/2023/01/11/dead-washer-lives-again-with-attiny/",
+   "what": "Opened: comments on $450 or unavailable appliance control boards, repairs with simple relays"
+  },
+  {
+   "url": "https://support.clivecoffee.com/en/lelit-bianca-testing-the-water-sensor",
+   "what": "Search result only: espresso machine water sensor test; search summary says very pure RO/DI water fails to conduct through the sensor"
+  },
+  {
+   "url": "https://www.home-barista.com/water/pinch-salt-solved-water-supply-issue-t46552.html",
+   "what": "Search result only: user adds salt so the water sensor works"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "low-noise-analog",
+  "mains-isolation",
+  "inductive-load",
+  "safety-interlock",
+  "harsh-environment"
+ ],
+ "distinct_because": "A conductance threshold up to 300 kohm must be detected through an earthed electrode beside mains switching, with timing and latched fault logic, all without firmware.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "207-253 V AC in; low-voltage analog/logic and relay coil rails",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Probe excitation AC-coupled with zero mean current through the water, amplitude at most about 1-2 V",
+  "Detection is synchronous or otherwise rejects 50 Hz pickup and the electrode galvanic offset",
+  "Excitation frequency chosen so capacitance of 1.5 m wire does not swamp a 300 kohm threshold",
+  "Reinforced isolation and creepage from mains to the probe/logic side, which is tied to protective earth through the boiler",
+  "Guarding, spacing or coating strategy so board leakage at the probe node stays far above 500 kohm",
+  "Relays rated for motor inrush and inductive solenoid, with suppression on valve contact and contact spacing between circuits",
+  "Heater permit relay energised when healthy so it opens on fault or power loss",
+  "Fill timer latches until power cycle, with defined power-up reset"
+ ],
+ "traps": [
+  "DC-biased or single-rail probe drive that electrolyses the rod",
+  "Threshold of a few tens of kohm copied from hard-water designs, which overfills on RO water",
+  "High excitation frequency making a dry long wire look wet",
+  "Letting an enclosed mains supply and relay coils overheat at 70 C ambient"
+ ],
+ "left_open": [
+  "excitation frequency and detector type",
+  "timer implementation",
+  "mains supply type",
+  "PE connection of the board",
+  "exact slosh delay values",
+  "terminal types and mains fusing",
+  "whether the lamps sit on the board or on leads",
+  "how a broken probe wire is handled beyond the fill limit (it reads as dry)"
+ ],
+ "arithmetic": [
+  "20 uS/cm = 50 kohm cm. Rod 4 mm dia wetted 10 mm: R = rho/(2 pi L)(ln(4L/a)-1) = 50k/6.28 x 2.0 = 16 kohm; tip contact only, rho/(4a) = 62 kohm. The lead's \"hundreds of kilohms\" was too high for a clean rod",
+  "Hard water at 1000 uS/cm: 50 times lower, 0.3-1.2 kohm",
+  "Wire capacitance 1.5 m x 100 pF/m = 150 pF: 1.06 Mohm at 1 kHz, 106 kohm at 10 kHz",
+  "Solenoid 15 VA / 230 V = 65 mA",
+  "Supply: 3 relays x about 0.4 W + LEDs and analog about 0.3 W = about 1.5-2 W"
+ ],
+ "notes": "24 V AC supply variant dropped to keep one clean mains design. Detection band 150 k wet vs 500 k dry gives a 3:1 margin. Resistances are calculated, not measured.",
+ "slug": "boiler-autofill-relay-soft-water",
+ "title": "Boiler autofill relay that can see very soft water"
+}

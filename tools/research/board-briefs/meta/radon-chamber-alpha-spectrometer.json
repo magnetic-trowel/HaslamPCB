@@ -1,0 +1,79 @@
+{
+ "slug": "radon-chamber-alpha-spectrometer",
+ "title": "Radon monitor base: 2 kV collection chamber with alpha energy sorting",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-06",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Chamber-floor board that collects charged radon progeny onto a bare silicon photodiode with a 2 kV field and sorts each alpha pulse by energy.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Radon",
+   "what": "Opened: progeny are charged and stick to surfaces, decay chain, units"
+  },
+  {
+   "url": "https://www.hamamatsu.com/jp/en/product/optical-sensors/photodiodes/si-photodiodes/S3590-09.html",
+   "what": "Opened: 10x10 mm unsealed Si PIN, 40 pF and 6 nA max at 70 V, 100 V max reverse"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Decay_chain",
+   "what": "Opened: decay energies 6.115 MeV Po-218, 7.833 MeV Po-214, 5.407 MeV Po-210 (alpha energies slightly lower)"
+  },
+  {
+   "url": "https://www.durridge.com/products/rad7-radon-detector/",
+   "what": "From the idea notes; refused with 403 when opened, no figure relied on"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "photodiode",
+  "low-noise-analog",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The kilovolt electrode surrounds the detector by design, so ripple, corona and vibration of the wall inject charge directly into the preamplifier input.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "USB 5 V in; 3.3 V; tens of volts detector bias; 1.5-2.2 kV collection",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "Hamamatsu S3590-09 or similar"
+ ],
+ "good_design_must": [
+  "Chamber wall positive and detector near ground so positive progeny drift to the diode",
+  "Multi-stage filtering and high series resistance on the kV output, with ripple at the wall in the millivolt range",
+  "Series resistance limits accessible fault current and stored charge; defined bleed reaches 50 V in 10 s",
+  "Creepage and guarding for 2.2 kV at 85 % RH, slots or coating where needed",
+  "Charge preamplifier with under about 17,600 electrons rms total noise at 40 pF plus strays",
+  "Preamplifier shielded from the HV generator and USB converter noise",
+  "Light-tight detector mounting, including vias and board edge",
+  "Pulse shape or coincidence check that flags corona and microphonic events"
+ ],
+ "traps": [
+  "Low-frequency ripple of the HV multiplier inside the shaper band",
+  "HV feedback divider whose resistance or leakage loads the microamp supply",
+  "Light leaking through bare FR-4 to the photodiode",
+  "Humid leakage tracks across the chamber rim to the detector"
+ ],
+ "left_open": [
+  "HV topology",
+  "shaping time and digitiser",
+  "MCU",
+  "shield can versus board layers",
+  "wall contact",
+  "detector bias value",
+  "storage type",
+  "how the chamber is clamped to the board"
+ ],
+ "arithmetic": [
+  "6.00 MeV / 3.62 eV = 1.66 M pairs = 0.266 pC; 7.69 MeV = 0.340 pC",
+  "0.2 pF x 100 mV = 20 fC = 125,000 e = 452 keV",
+  "150 keV FWHM = 64 keV rms = 17,600 e rms",
+  "1 L at 148 Bq/m3 = 0.148 decay/s = 8.9/min; about 25 % overall detection (collection x half-space geometry, estimate) gives 2.2/min ideal, hence one or two",
+  "60-120 counts/h per line gives 9-13 % counting error in an hour",
+  "110 mm bore: 95 cm2 x 105 mm = 1.0 L",
+  "One year of hourly records: 8760 x 256 B = 2.2 MB"
+ ]
+}

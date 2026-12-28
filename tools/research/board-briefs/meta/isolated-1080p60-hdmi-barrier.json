@@ -1,0 +1,74 @@
+{
+ "slug": "isolated-1080p60-hdmi-barrier",
+ "title": "Isolated HDMI link, 1080p60, source to monitor",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-01",
+ "length_band": "short",
+ "summary": "Inline reinforced-isolation HDMI barrier for 1080p60 with DDC and hot-plug crossing the gap and isolated power for the monitor side.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.analog.com/en/resources/reference-designs/circuits-from-the-lab/cn0571.html",
+   "what": "Search result from the idea notes, page did not answer when opened: isolated 1080p60 HDMI reference circuit exists"
+  },
+  {
+   "url": "https://www.analog.com/en/resources/technical-articles/galvanic-isolation-design.html",
+   "what": "Search result from the idea notes, page did not answer: need for isolated HDMI and the signals that cross"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmds141.pdf",
+   "what": "Read: 2.25 Gbit/s TMDS buffer with 8 dB equaliser for 5 m cable, integrated DDC repeater that carries EDID and HDCP"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmds181.pdf",
+   "what": "Read: supply current of a TMDS redriver, of which input termination takes 85-110 mA"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "lvds",
+  "isolation-signal",
+  "power-isolated",
+  "creepage",
+  "emi-source"
+ ],
+ "distinct_because": "Four DC-coupled gigabit-class pairs cross a reinforced gap with level translation both ways while the isolated supply excites the cables on either side.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5 V USB-C in; isolated 5 V; 3.3 V, 2.5 V or 1.8 V each side",
+ "max_current_A": 0.9,
+ "named_parts": [],
+ "good_design_must": [
+  "Isolator channels rated above 1.485 Gbit/s with low added jitter; 1.1 Gbit/s parts are not enough",
+  "TMDS-to-LVDS and LVDS-to-TMDS translation with correct common mode and 3.3 V terminations",
+  "A TMDS driver or redriver at the output and terminated, preferably equalised, input",
+  "100 ohm differential pairs with small skew, layer reference interrupted only at the isolator",
+  "8 mm creepage and clearance on all layers, including inner copper and below the transformer",
+  "Isolated converter with low interwinding capacitance and common-mode filtering; total barrier capacitance below about 630 pF",
+  "Any barrier capacitor is a safety-rated type",
+  "Bidirectional DDC isolator with 5 V tolerant sides; HPD defaults low when either side is unpowered",
+  "Output 5 V current limited; back-feed from the monitor blocked"
+ ],
+ "traps": [
+  "Choosing a common 1.1 Gbit/s LVDS isolator",
+  "Running the board from the 55 mA HDMI 5 V pin",
+  "Non-safety capacitor or copper overlap across the gap",
+  "Assuming TMDS is AC-coupled on a DC-coupled HDMI sink"
+ ],
+ "left_open": [
+  "isolator part",
+  "translation method",
+  "use of a redriver on input",
+  "converter topology",
+  "barrier capacitance budget between converter and stitching",
+  "box size"
+ ],
+ "arithmetic": [
+  "148.5 MHz x 10 = 1.485 Gbit/s per lane",
+  "Monitor side: redriver about 130 mA x 3.3 V = 0.43 W, isolator and DDC estimated 0.3-0.5 W, 5 V x 55 mA = 0.28 W; about 1.2 W, 1.5 W with margin",
+  "Input: 1.5 W / 0.75 = 2.0 W plus 0.6-1.0 W PC side = about 3 W; 5 V x 0.9 A = 4.5 W available",
+  "50 uA / (2 pi x 50 Hz x 250 V) = 637 pF maximum barrier capacitance",
+  "JLCPCB check: ADN4624BRNZ (2.5 Gbit/s quad, per idea notes) shows 34 in stock; ADN4654 is 1.1 Gbit/s, dual, unsuitable. Brief states the requirement only"
+ ]
+}

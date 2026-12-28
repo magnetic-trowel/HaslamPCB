@@ -1,0 +1,76 @@
+{
+ "slug": "stick-slip-piezo-stepper-driver",
+ "title": "Three-axis sawtooth driver for stick-slip piezo stages",
+ "domain": "motor-stepper-dc",
+ "summary": "Three-axis 0-100 V sawtooth driver for 150 nF piezo stacks: millivolt-smooth ramp, 3 us snap in either direction, silent idle state.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9133644/",
+   "what": "Open-source stick-slip XYZ stage driven by an audio amplifier limited to 35 V, 5 A; travel about 3.7 um at 150 V; step size rises with 30-100 V drive; upward steps smaller"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2409.14725",
+   "what": "Microcontroller-driven stick-slip positioner for low-temperature spectroscopy; the drop must happen in microseconds"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Inchworm_motor",
+   "what": "Piezo fine positioning in STM work"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "fast-pulse",
+  "low-noise-analog",
+  "power-boost",
+  "safety-interlock",
+  "isolation-signal"
+ ],
+ "distinct_because": "One output must alternate between a 15 mA millivolt-smooth ramp and a multi-ampere microsecond edge of either polarity into a capacitor on a cable, then go completely silent.",
+ "size_class": "L",
+ "est_parts": 160,
+ "est_layers": 4,
+ "voltages": "24 V in; about 105-110 V rail; 12 V, 5 V, 3.3 V; isolated USB side",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Local high-voltage reservoir that supplies about 15 uC per rising snap with small droop, fast-edge current kept out of the ramp reference",
+  "Edge current limited or damped so cable and 150 nF do not ring beyond 110 V or below -10 V",
+  "Ramp from an integrator or a filtered DAC so steps stay below 5 mV even at 1 kHz and 100 V, where a bare staircase would need 20 000 steps per millisecond",
+  "Off axes clamped to ground through a low impedance, not left floating",
+  "Dissipation of CV2 plus linear-stage loss assigned to parts with cooling for ten minutes without a fan",
+  "Discharge of outputs and reservoir below 30 V in 1 s on disable, power loss or disconnect, independent of firmware",
+  "USB data isolated with the boost converter able to stop fully in idle",
+  "Per-axis short-circuit trip surviving a shorted cable during a fast edge",
+  "Lamp driven from the high-voltage rail itself, and a load-present check before energising"
+ ],
+ "traps": [
+  "Fast edge available only on the falling side, so the stage walks one way",
+  "A fast half bridge fighting the linear ramp stage through its body diodes",
+  "Leaving parked piezos open, so coupling moves them",
+  "USB shield or ground bypassing the isolation"
+ ],
+ "length_band": "long",
+ "idea_id": "motor-stepper-dc-14",
+ "left_open": [
+  "ramp generation",
+  "shared or separate edge stage",
+  "axis multiplexing",
+  "boost topology",
+  "connector type",
+  "microcontroller",
+  "isolation point",
+  "which axis the step and direction inputs act on (selected over USB, or extra lines)",
+  "how the 24 V adapter is kept from grounding the stage a second time"
+ ],
+ "arithmetic": [
+  "150 nF x 80 V / 3 us = 4 A average over the 10-90 % edge, higher peak; ideal 100 V in 2 us = 7.5 A",
+  "Ramp 150 nF x 100 V / 1 ms = 15 mA",
+  "CV2 = 1.5 mJ, 1.5 W at 1 kHz; 24 V x 1 A leaves ample margin",
+  "9 um / 100 V = 90 nm/V; 5 mV = 0.45 nm; 100 V / 65536 = 1.5 mV",
+  "2 m coax at about 0.25 uH/m = 0.5 uH with 150 nF: 580 kHz, 1.8 ohm; an ohm-scale series resistance damps it and still allows 3 us (2.2RC gives 9 ohm)",
+  "1 Mohm bleed at stage: tau 0.15 s, 0.1 mA at 100 V",
+  "5 mV steps over 100 V in 1 ms = 20 MS/s if unfiltered",
+  "Hold noise 2 mV rms on 100 V = 20 ppm; 10 nV/rtHz amplifier noise at gain 25 over 10 kHz is about 25 uV, so reference and converter ripple dominate"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "x-band-eight-element-receive-array",
+ "title": "Eight-element 10.5 GHz receive array for a beam-steering lab",
+ "domain": "src-vendor-refdesign",
+ "idea_id": "src-vendor-refdesign-03",
+ "length_band": "medium",
+ "summary": "Receive-only 10.4-10.65 GHz eight-element printed array with per-element phase and gain, two 2.2 GHz IF outputs and USB beam tables for teaching.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://wiki.analog.com/_media/resources/eval/user-guides/circuits-from-the-lab/cn0566/phaser_lab_instructions_june14_2022_no_title.pdf",
+   "what": "Lab manual: 14 mm spacing, 10-10.7 GHz, 2.2 GHz IF to a two-channel SDR, 5 V 3 A USB-C, motion module spread 10.1-10.7 GHz, 3 degree squint over 500 MHz"
+  },
+  {
+   "url": "https://wiki.analog.com/resources/eval/user-guides/circuits-from-the-lab/cn0566",
+   "what": "Teaching purpose and lab topics: steering, tapering, grating lobes, squint, monopulse"
+  },
+  {
+   "url": "https://jlcpcb.com/partdetail/C3156314",
+   "what": "ADAR1000 listing (stock 0) and its datasheet: 8-16 GHz, four channels, 2.8 degree phase and 0.5 dB gain steps, 8 dB noise figure, 260 mA at 3.3 V receiving, also needs -5 V"
+  },
+  {
+   "url": "https://jlcpcb.com/partdetail/C688669",
+   "what": "LTC5548 mixer listing (stock 3) and datasheet: 2-14 GHz RF, LO 1-12 GHz with 0 dBm drive, LO leakage about -25 dBm, 120 mA"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2594.pdf",
+   "what": "A 15 GHz synthesiser with internal VCO, about 340 mA; in stock at JLCPCB"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "RF laminates (Rogers, PTFE) offered as 2-layer only"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/FR-4",
+   "what": "Permittivity spread 3.9-4.7 and loss tangent about 0.02"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "antenna-pcb",
+  "thermal",
+  "emi-sensitive",
+  "fine-pitch",
+  "clock-jitter"
+ ],
+ "distinct_because": "The antenna, equal-phase feeds, beamformers and heat path are one 14 mm pitch structure, and the affordable laminates force a real trade between loss, tolerance and layer count.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "5 V USB-C in; 3.3 V RF and digital rails, 1.8 V, possibly -5 V for the beamformers",
+ "max_current_A": 1.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Eight elements at 14 mm pitch with controlled-impedance feeds matched in electrical length, or known offsets shown to be calibratable",
+  "Laminate choice argued from loss, permittivity spread and layer count; patch bandwidth or retuning margin covers the spread",
+  "Common LO split symmetrically to both mixers with enough drive and isolation between channels",
+  "LO frequency chosen inside the ranges of both mixer and synthesiser, with the image and LO leakage filtered from the IF",
+  "IF path filtered and shielded against 2.4 GHz Wi-Fi",
+  "Beamformer pads connected thermally to rear copper or a heatsink without slots in the antenna ground under the patches",
+  "Low-noise supplies for synthesiser and beamformers, with correct sequencing of any negative rail",
+  "Shared load signal so both beamformers change beams at once, brought to the trigger output",
+  "USB-C sink reads the source's advertised current and does not start the RF section on a port that cannot supply it"
+ ],
+ "traps": [
+  "Designing a thin single-layer patch and expecting 10.1-10.7 GHz",
+  "High-side LO of 12.6-12.9 GHz beyond a mixer specified to 12 GHz LO",
+  "Unequal feeds hidden by calibration at one frequency, giving extra squint across the band",
+  "Beamformer via farm breaking the ground directly behind a patch"
+ ],
+ "left_open": [
+  "laminate and layer count",
+  "element type, polarisation and use of dummy end elements",
+  "beamformer, mixer and synthesiser parts",
+  "high- or low-side LO",
+  "gain distribution and whether element LNAs are needed",
+  "filters",
+  "microcontroller",
+  "heatsinking",
+  "board outline"
+ ],
+ "arithmetic": [
+  "Wavelength 28.0 mm at 10.7 GHz, so 14 mm = 0.50 wavelength: no grating lobe to any steering angle; aperture 112 mm; beamwidth about 102/8 = 12.8 degrees",
+  "Far field 2 x 0.112^2 / 0.0285 = 0.88 m, so 2-4 m is in the far field",
+  "Path loss at 3 m, 10.5 GHz = 62.4 dB; module EIRP assumed about +15 dBm, element gain +5 dBi: -42 dBm, about -45 dBm with feed loss; noise in 1 MHz with 12 dB noise figure is -102 dBm, so over 55 dB SNR per element",
+  "Guided wavelength 28.6/1.7 to 28.6/1.82 = 16-17 mm: 21-23 degrees per mm on FR-4 or Rogers 4350-class board, about 17 on PTFE",
+  "FR-4 permittivity +/-5 % shifts resonance about -/+2.5 % = 260 MHz; a 0.76 mm Rogers patch has about 2.5 % bandwidth = 260 MHz, matching the 250 MHz must-have band",
+  "FR-4 line loss at loss tangent 0.02 about 0.34 dB/cm plus copper: 5 cm costs about 2 dB, affordable given the signal",
+  "Heat: two beamformers 2 x 0.26 A x 3.3 V = 1.7 W, two mixers 0.8 W, synthesiser 1.1 W = 3.6 W; with MCU and LDO losses 5-7 W from 5 V, under 15 W available",
+  "121 beams from -60 to +60 degrees at 1 degree; at 100 beams/s a sweep takes 1.2 s",
+  "Sidelobes: errors near 3 degrees and 0.3 dB rms over eight elements give an error floor around -34 dB, so a taper designed for about -30 dB still meets -25 dB"
+ ]
+}

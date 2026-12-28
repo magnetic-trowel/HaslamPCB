@@ -1,0 +1,68 @@
+{
+ "slug": "pico-pedalboard-five-switch-midi",
+ "title": "USB pedalboard for five footswitches and two expression pedals",
+ "domain": "easy-small-hosts",
+ "idea_id": "easy-small-hosts-14",
+ "length_band": "medium",
+ "summary": "Long narrow carrier for a socketed Raspberry Pi Pico with five lit footswitches and two abuse-proof expression-pedal inputs, powered by USB.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "what": "Opened: 21 x 51 mm, 3V3 output under 300 mA, ADC_VREF filtered from 3.3 V, about 30 mV offset, USB data only on connector and test pads"
+  },
+  {
+   "url": "https://www.boss.info/us/products/ev-30/",
+   "what": "Opened: expression pedal with a polarity switch because equipment wiring differs; TRS output"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phone_connector_(audio)",
+   "what": "Opened: contacts can be shorted briefly during insertion; a two-conductor plug grounds the ring of a three-conductor socket"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "surge-esd",
+  "mixed-signal",
+  "sensor-placement"
+ ],
+ "distinct_because": "A 360 mm board located by seven panel-clamped parts, with pedal inputs that must tolerate shorted supplies and either contact wiring without disturbing the host.",
+ "size_class": "S",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V from Pico",
+ "max_current_A": 0.25,
+ "named_parts": [
+  "Raspberry Pi Pico"
+ ],
+ "good_design_must": [
+  "Each pedal supply individually current limited so a short to ground does not dip 3.3 V or the other pedal",
+  "ADC inputs and supply contacts protected against +/-10 V and static, with clamp current kept out of the 3.3 V rail",
+  "Slider and supply contacts swappable per jack without a combination that shorts the supply",
+  "Pedal excitation and ADC reference track each other, so rail movement cancels",
+  "Defined reading with no plug present",
+  "LED rings driven from 5 V through transistors or a driver with per-ring dimming, not directly from 3.3 V GPIO at 5 V",
+  "Footswitches at 75 mm pitch, jacks on the rear edge, with a stated assembly order or slack that keeps load off joints",
+  "Clear space for the micro-USB plug and access to BOOTSEL"
+ ],
+ "traps": [
+  "Pedal ring tied straight to 3V3",
+  "Series resistance for protection so large that pot loading or ADC input current shifts the reading",
+  "Clamp diodes that pump the 3.3 V rail when a synth output is connected",
+  "Assuming Pico USB data is available on its header pins"
+ ],
+ "left_open": [
+  "how polarity is swapped",
+  "protection method and values",
+  "hardware or firmware debounce",
+  "LED drive",
+  "footswitch wiring by flying lead or direct solder",
+  "board support in the box"
+ ],
+ "arithmetic": [
+  "5 rings x 15 mA = 75 mA; Pico below about 100 mA; two pedals 2 x 3.3 V/10k = 0.7 mA; total under 200 mA, limit 250 mA",
+  "4 gaps x 75 mm = 300 mm between end switches, fits 360 mm",
+  "3.3 V / 128 = 26 mV per step; Pico 12-bit ADC step 0.8 mV, about 30 mV offset is roughly one step at the heel",
+  "50k pot source resistance at mid travel 12.5k"
+ ]
+}

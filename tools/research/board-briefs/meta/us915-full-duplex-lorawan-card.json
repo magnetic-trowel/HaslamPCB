@@ -1,0 +1,83 @@
+{
+ "slug": "us915-full-duplex-lorawan-card",
+ "title": "Full-duplex US915 LoRaWAN concentrator card",
+ "domain": "iot-longrange",
+ "summary": "SX1302/SX1257 concentrator card for a Raspberry Pi that receives eight uplink channels while transmitting +27 dBm through an external cavity duplexer.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://blog.semtech.com/lora-corecell-reference-design-for-full-duplex-gateway-applications",
+   "what": "architecture, duplexer specs (2.5 dB, 80 dB cavity), +27 dBm, -140.8 dBm at SF12, PSD table, stated limitations (placeholder BOM, high current)"
+  },
+  {
+   "url": "https://github.com/Lora-net/sx1302_hal/tree/master-fdd-us915",
+   "what": "US915 full-duplex HAL branch: SX1257 configs for cavity and ceramic duplexers, AD5338R PA gain DAC, temperature sensor, Pi reset GPIOs"
+  },
+  {
+   "url": "https://www.farnell.com/datasheets/2818191.pdf",
+   "what": "SX1257 datasheet: output noise floor -128 dBc/Hz typ at 10 MHz, RX noise figure 7 dB, supply currents, max output +8 dBm"
+  },
+  {
+   "url": "https://www.semtech.com/design-support/faq/faq-gateway",
+   "what": "separate 3.3 V rails advised for baseband and for radios, front end and TCXO"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "clock-jitter",
+  "emi-sensitive",
+  "thermal",
+  "fine-pitch",
+  "mixed-signal"
+ ],
+ "distinct_because": "Simultaneous transmit and receive makes the card's own TX leakage and broadband noise the sensitivity limit, unlike half-duplex gateway cards.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "10.5-14 V in; PA rail about 5 V; separate 3.3 V and 1.2 V baseband rails, quiet 3.3 V radio rail",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "SX1302",
+  "SX1257",
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "Bandpass filtering for 923-928 MHz in the transmit chain before (and if needed after) the PA to strip 902-915 MHz noise",
+  "External LNA with low noise figure and 902-915 MHz filtering in the receive chain so +29.5 dBm less 80 dB does not compress it",
+  "TX and RX chains physically separated with individual shield cans and clearly more than 80 dB connector to connector, so the board path does not add to the duplexer's",
+  "Low-phase-noise 32 MHz TCXO on its own quiet supply, buffered or matched distribution to both radios and baseband",
+  "Separate regulation for PA, radios/clock and baseband",
+  "PA thermal path to the mounting plate sized for continuous transmission at 65 C",
+  "Harmonic low-pass filter after the PA",
+  "AD5338R DAC and STTS751-class sensor on I2C as the HAL expects, plus reset and power-enable lines",
+  "Isolation or gating so Pi and card do not back-power each other",
+  "Test connectors or link options and matching footprints in both chains"
+ ],
+ "traps": [
+  "Relying on the duplexer to remove transmitter noise that needs filtering on the card",
+  "Copying a half-duplex front end with a TX/RX switch",
+  "Using SX1250 radios because they are easier to buy, which the full-duplex HAL does not support",
+  "Shared buck ripple or load step pulling the 32 MHz clock"
+ ],
+ "length_band": "long",
+ "left_open": [
+  "PA and LNA choice",
+  "filter types and split along each chain",
+  "clock source and distribution",
+  "shield arrangement",
+  "supply tree",
+  "layer count"
+ ],
+ "arithmetic": [
+  "+27 dBm + 2.5 dB = +29.5 dBm (0.9 W) at the TX connector; at 25-35 % efficiency with post-PA loss about 3-4.5 W input",
+  "TX leakage at RX port through duplexer: 29.5 - 80 = -50.5 dBm",
+  "TX noise: 29.5 - 128 = -98.5 dBm/Hz; less 80 dB = -178.5 dBm/Hz against receiver floor -174 + 4 = -170: 8 dB below, costing about 0.6 dB before any other leak",
+  "0.6 dB of a 1 dB budget: extra TX filtering is needed for margin",
+  "Channel spacing: 923.3 - 914.9 = 8.4 MHz",
+  "27 dBm in 500 kHz = 27 - 22.2 = +4.8 dBm/3 kHz average, matching the published SF12 value; limit +8",
+  "Floor in 125 kHz: -174 + 51 = -123 dBm",
+  "Under 10 W at 10.5 V is under 1 A; 12 V start-up peak allowed 1.2 A",
+  "SX1302 and SX1257 show zero stock at JLCPCB: consigned, as the text says"
+ ],
+ "idea_id": "iot-longrange-03"
+}

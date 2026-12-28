@@ -1,0 +1,63 @@
+{
+ "slug": "phantom-powered-cough-button",
+ "title": "Cough button for a phantom-powered mic",
+ "domain": "easy-analog-no-mcu",
+ "size_class": "S",
+ "length_band": "terse",
+ "idea_id": "easy-analog-no-mcu-10",
+ "est_layers": 2,
+ "summary": "Passive-powered inline microphone mute that shunts the signal without a click while 48 V phantom continues, with a phantom-fed tally LED.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "48 V fed through 6.81 kohm per leg, need for closely matched resistors, DC blocking capacitors and clamp diodes"
+  },
+  {
+   "url": "https://www.ranecommercial.com/legacy/note110.html",
+   "what": "AES48 practice: cable shield tied to the metal chassis at the point of entry"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "microvolt",
+  "low-noise-analog",
+  "surge-esd"
+ ],
+ "distinct_because": "A microvolt-level click limit on lines sitting at tens of volts, with an indicator whose own supply current can cause the click.",
+ "est_parts": 30,
+ "voltages": "48 V phantom through 6.81 kohm per leg; about 28 V at the lines with a 5 mA mic and 1 mA box",
+ "max_current_A": 0.014,
+ "named_parts": [
+  "3-pin XLR connectors"
+ ],
+ "good_design_must": [
+  "Differential shunt that is DC-blocked, with the blocking capacitors kept charged to their working voltage in both states and settled within 10 s of phantom arriving",
+  "Shunt path including capacitor and switch under about 1.4 ohms at 300 Hz",
+  "Mute element ramped rather than stepped, with charge injection balanced between legs",
+  "Tally supply drawn equally from both legs through matched resistors, with total current constant or slowly ramped between states",
+  "High-value, matched taps so mic loading stays under 0.5 dB",
+  "Clamping for hot-plug surges from charged capacitors, with no leakage or distortion at signal level",
+  "Enclosure bonded to pin 1 at the connectors, button and LED wiring kept from coupling into the lines"
+ ],
+ "traps": [
+  "Mechanical switch directly across pins 2 and 3 turning DC imbalance into a thump",
+  "Uncharged mute capacitor connected on the first press",
+  "LED switched on from phantom, stepping the current through mismatched feed resistors",
+  "Polarised capacitors that see reverse voltage when the leg imbalance changes sign"
+ ],
+ "left_open": [
+  "mute topology",
+  "switching element",
+  "LED drive method",
+  "button and connector mounting",
+  "box size",
+  "behaviour with a dynamic mic or no phantom"
+ ],
+ "arithmetic": [
+  "Two 6.81 kohm legs in parallel are 3.4 kohm: 6 mA drops 20.4 V, leaving 27.6 V",
+  "Shunt for 40 dB on 150 ohms with a 1.5 kohm desk input (136 ohms): about 1.36 ohms; capacitor alone at 300 Hz about 390 uF",
+  "A 1 mA step shared by both legs is 0.5 mA x 6.81 kohm = 3.4 V common mode; with 0.1 % mismatch about 3.4 mV differential, 17 times the 200 uV limit, so LED current has to be constant or ramped",
+  "200 uV with 50 dB gain is 63 mV at line level"
+ ]
+}

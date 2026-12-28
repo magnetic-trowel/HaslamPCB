@@ -1,0 +1,70 @@
+{
+ "slug": "toothbrush-handle-transplant-board",
+ "title": "Replacement board for a sonic toothbrush handle",
+ "domain": "gap-tiny-dense",
+ "summary": "Sliver replacement board that drives a toothbrush coil on resonance using its back-EMF, charges and protects a bare Li-ion cell from the original 80 kHz stand, and survives damp.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.righto.com/2016/09/sonicare-toothbrush-teardown.html",
+   "what": "H-bridge with alternating 4 V pulses, 31,000 strokes per minute, 80 kHz and about 12 V charging coil, Li-ion cell, water ingress failures, original pressure sensor"
+  },
+  {
+   "url": "https://www.ifixit.com/Guide/Philips+Sonicare+2+Series+Circuit+Board+Replacement/100810",
+   "what": "replacing the board by desoldering motor and housing connections is a real repair"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "battery-charging",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "double-sided",
+  "harsh-environment"
+ ],
+ "distinct_because": "Sensorless resonance tracking through the same two wires that are driven, on a 12 mm sliver between two coils, with a 25 V AC charging source heating a sealed tube.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "up to 25 V peak 80 kHz AC in; 3.0-4.2 V cell; logic rail",
+ "max_current_A": 1.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Recover the back-EMF separately from the drive, for example by sampling in undriven gaps long enough for coil current to decay, with an input that survives the drive swing",
+  "Rate rectifier and charger input for 25 V plus margin",
+  "Terminate charge fully and restart only on a lower threshold; keep dissipation low by low charge current, a switcher or control of the received power",
+  "Protect the bare cell independently of firmware against overcharge, over-discharge and short",
+  "Measure cell temperature and block charging outside 0 to 45 C",
+  "Reach under 10 uA total including protection, dividers and leakage at the button",
+  "Respect 12 x 75 mm and the 2.5 / 1.2 mm height limits",
+  "Keep exposed button and programming nodes low enough in impedance or guarded against damp films",
+  "Put the button and the four LEDs where the frame needs them, on the 2.5 mm side"
+ ],
+ "traps": [
+  "Linear charging from 12 V at high current cooks the cell",
+  "Reading back-EMF before the flyback current has decayed",
+  "A permanently connected divider or rectifier leakage draining the cell",
+  "Trickle charging a lithium cell forever on the stand"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-tiny-dense-11",
+ "left_open": [
+  "MCU",
+  "bridge and sensing method",
+  "charger topology and current",
+  "layer count",
+  "protection scheme",
+  "how resonance is tracked"
+ ],
+ "arithmetic": [
+  "31,000 strokes/min / 2 / 60 = 258 Hz; half period 1.94 ms",
+  "Coil time constant 1 mH / 2.5 ohm = 0.4 ms, so with a roughly 0.8 ms pulse over 1 ms remains for decay and sensing",
+  "Stall current 4.2 V / 2.5 ohm = 1.7 A peak",
+  "300 mA x 56 min (two weeks at 4 min/day) = 280 mAh of 700 mAh",
+  "10 uA for 3 months = 22 mAh",
+  "Linear at 80 mA from 12 V: (12-4) x 0.08 = 0.64 W lost against 0.32 W stored; 80 mA fills 750 mAh in about 10 to 12 h",
+  "Coil resistance, inductance, current, back-EMF, 25 V allowance and frame sizes are plausible customer measurements, not from the teardown",
+  "0.8 ms pulse at 4 V peaks near 1.4 A; decay against the 4 V supply takes about 0.25 ms, but about 2 ms to 10 mA if only freewheeled, longer than the gap",
+  "Stand gives about 1 W: 12 V x 80 mA, matching an overnight linear charge; button, LED and 1 W figures are plausible customer measurements"
+ ]
+}

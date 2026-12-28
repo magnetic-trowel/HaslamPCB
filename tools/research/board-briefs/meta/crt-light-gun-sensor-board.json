@@ -1,0 +1,67 @@
+{
+ "slug": "crt-light-gun-sensor-board",
+ "title": "New sensor board for NES light guns",
+ "domain": "retro-gaming",
+ "idea_id": "retro-gaming-14",
+ "length_band": "terse",
+ "summary": "Analogue photodiode board that detects 15.7 kHz CRT scan-line flashes from across a room and replaces an obsolete light-gun chip.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.nesdev.org/wiki/Zapper",
+   "what": "15 kHz filter, 26/24/19 scan-line durations, bit is 0 when light is detected, 10 uF trigger capacitor with 10 k in console"
+  },
+  {
+   "url": "https://www.nesdev.org/wiki/Controller_port_pinout",
+   "what": "5 V at the port; line level is inverted when read, which fixes the light line as high on detection"
+  },
+  {
+   "url": "https://hackaday.io/project/203034-how-the-nes-zapper-really-works/details",
+   "what": "measured response 13.5-20 kHz, output high on a hit, pull-ups needed on both lines, undocumented Sharp IR3T07A"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "emi-sensitive",
+  "low-noise-analog",
+  "high-impedance",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The interferer (TV deflection field and supply ripple) sits exactly at the wanted frequency, so filtering cannot remove it and the high-impedance node must not pick it up.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "5 V from console",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Output device on in the dark and off (line high) on detection",
+  "DC or low-frequency photocurrent cancellation, or AC coupling, so about 10 uA of ambient does not saturate the first stage",
+  "Transimpedance stage bandwidth well above 15.7 kHz, noise well below tens of nA",
+  "Band-pass around 15.7 kHz with modest Q, so build-up takes only a few lines",
+  "Detector release within about 1 ms",
+  "Hysteresis at the comparator",
+  "Filtered supply for the front end with rejection at 15.7 kHz",
+  "Shielding provision and small high-impedance node; low-noise-coupling placement of output and lead at the far end"
+ ],
+ "traps": [
+  "Inverted output polarity (many descriptions call the signal active low)",
+  "Very high Q that delays detection by tens of lines",
+  "Infrared-only photodiode, which sees little CRT phosphor light",
+  "Trigger capacitor discharge current sharing the front-end ground"
+ ],
+ "left_open": [
+  "photodiode part and spectral response",
+  "op-amp, filter topology and detector",
+  "shield can or not",
+  "sensitivity adjustment",
+  "mounting inside the gun"
+ ],
+ "arithmetic": [
+  "Scan line 63.6 us; 20 lines = 1.3 ms, against about 26 lines measured on an original gun with a white target; 15 lines = 0.95 ms, inside the roughly 20-line vertical blanking",
+  "Q of 4 at 15.7 kHz: time constant Q/(pi f) = 81 us, 1.3 lines",
+  "Signal estimate: 100 cd/m2 mean, 16 mm lens, 20 mrad field gives 6 ulm mean, about 7 nA mean at 300 lm/W and 0.35 A/W; concentrated in 40 of 262 lines = about 46 nA during the burst",
+  "Console pull-up 10 k: 0.5 mA to sink; that is inside the 10 mA budget"
+ ],
+ "notes": "Corrected the idea: the light line is high on detection, not low. The 25 x 40 x 10 mm envelope and 10 mA limit are plausible customer figures, not from a source."
+}

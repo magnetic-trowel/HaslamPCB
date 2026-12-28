@@ -1,0 +1,81 @@
+{
+ "slug": "alternator-field-regulator-can",
+ "title": "External alternator regulator that respects alternator temperature",
+ "domain": "marine-rv",
+ "idea_id": "marine-rv-02",
+ "length_band": "medium",
+ "summary": "Temperature-limited 12/24/48 V alternator field regulator with remote battery and shunt sensing, CAN and fail-off field drive.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "http://arduinoalternatorregulator.blogspot.com/",
+   "what": "regulation often within 10 mV against 100 mV for many products, sensor-fault behaviour, load-dump handling, CAN coordination"
+  },
+  {
+   "url": "https://marinehowto.com/automotive-alternators-vs-deep-cycle-batteries/",
+   "what": "80 A alternator on a 400 Ah bank passed 225 F in 13 minutes; derating to stay under 230 F"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0658/7343/files/Alt_Regs_b4607be4-8554-4f32-9705-6bdf89dfa891.pdf",
+   "what": "commercial regulators rated 8, 12 and 25 A positive field current"
+  },
+  {
+   "url": "https://balmar.net/faq",
+   "what": "positive-side versus negative-side field control and what a grounded field wire does in each"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "precision-adc",
+  "automotive-transient",
+  "thermal",
+  "rs485-can",
+  "safety-interlock"
+ ],
+ "distinct_because": "Millivolt remote sensing across a shifting ground must coexist with 10 A inductive chopping, and any single fault has to end with the field off.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "12, 24 or 48 V nominal in, about 8-60 V, transients to 100 V; 5 V, 3.3 V",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Second independent means of removing field current when the main switch fails short",
+  "Freewheel path rated for continuous 10 A at low duty with its heat taken to the case",
+  "Differential battery sensing that rejects at least 0.5 V of ground offset and field ripple; error under 10 mV at 14.4 V",
+  "Shunt measurement works with common mode at battery negative and at bus voltage up to 60 V plus transients",
+  "Everything on the bus survives 100 V for 0.5 s, and reverse polarity costs at most a fuse",
+  "Charging-permitted loop and a watchdog remove the field in hardware; open loop means off",
+  "Open sense wire and open or shorted thermistor are detected",
+  "USB cannot carry engine ground current through the laptop",
+  "Off-state draw below 1 mA at the bus"
+ ],
+ "traps": [
+  "Relying on one MOSFET with no way to interrupt it if it fails short",
+  "Measuring battery voltage against engine ground",
+  "Clamping a half-second load dump with a TVS that conducts for the whole event",
+  "Freewheel diode dissipation ignored at 80 °C ambient",
+  "High-side driver that cannot hold 100 % duty"
+ ],
+ "left_open": [
+  "processor",
+  "switching frequency",
+  "second disconnect type",
+  "shunt amplifier or ADC topology",
+  "isolation of CAN and USB",
+  "connector family",
+  "thermistor type and value",
+  "CAN bit rate and protocol",
+  "transient level on 24 V boats (between the two stated)",
+  "behaviour during a cranking dip, provided the field fails off"
+ ],
+ "arithmetic": [
+  "10 mV of 14.4 V is 0.07 %, or 40 mV at 57.6 V",
+  "50 mV / 500 A = 0.1 mV per A; 1 % of full scale = 0.5 mV = 5 A",
+  "Freewheel at 10 A and 0.6 V is up to 6 W at low duty with a diode; a synchronous switch at 5 mΩ is 0.5 W",
+  "Field power: 10 A x 14.4 V = 144 W, 4 A x 57.6 V = 230 W",
+  "225 F = 107 °C; 230 F = 110 °C",
+  "12-pole machine: 6 cycles/rev, 500-15000 rpm gives 50-1500 Hz"
+ ],
+ "notes": "Field currents per system voltage, ground offset and transient levels are engineering assumptions stated as customer requirements; the 12 V field figure is consistent with commercial ratings."
+}

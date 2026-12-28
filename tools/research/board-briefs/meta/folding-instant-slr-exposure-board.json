@@ -1,0 +1,84 @@
+{
+ "slug": "folding-instant-slr-exposure-board",
+ "title": "Exposure control board, folding 1970s instant SLR (SX-70 type)",
+ "domain": "wildcards",
+ "idea_id": "wildcards-10",
+ "length_band": "terse",
+ "summary": "Drop-in exposure, shutter-solenoid and sequencing board for a folding SX-70 type camera, run from the film-pack battery.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Polaroid_SX-70",
+   "what": "opened: 6 V zinc chloride pack battery, 1/175 s to over 10 s, ISO 640 film two stops faster than SX-70 film, ten sheets per original pack"
+  },
+  {
+   "url": "https://www.righto.com/2022/02/a-look-inside-chips-that-powered.html",
+   "what": "opened: exposure sequence, photodiode integrator, solenoid pull-in/hold, separate motor control module"
+  },
+  {
+   "url": "https://opensx70.com/posts/2018/01/keep-out",
+   "what": "opened: motor and shutter load dips reset the MCU, light-seal keep-out area, 0.6 mm board thickness"
+  },
+  {
+   "url": "https://opensx70.com/posts/2019/10/s4",
+   "what": "opened: shutter closed when solenoid powered, power-saving hold"
+  },
+  {
+   "url": "https://opensx70.com/tutorials/openSX70-for-dummies-2/",
+   "what": "opened: position switches to ground, two solenoids, flash socket"
+  },
+  {
+   "url": "https://github.com/openSX70/openSX70-PCB",
+   "what": "opened a board file only to measure envelope (96 x 28 mm) and lens opening (29 x 17 mm); circuit not copied; opened board file and port list: outline cut-outs, lens opening position, sensor on the opposite face, S8/S9 at 6 V, S1/S3/S5 to ground, motor output starts the motor through the camera's own switch"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "inductive-load",
+  "odd-outline",
+  "flex-interface",
+  "mechanical-constraint",
+  "mixed-signal"
+ ],
+ "distinct_because": "Metered light integration over a 1750:1 time range on a thin lens-shaped board, sharing one sagging 6 V cell with solenoids and a motor.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "6 V nominal, dips to 4 V; 2.5-3.3 V logic",
+ "max_current_A": 2,
+ "named_parts": [
+  "SX-70 type camera interfaces"
+ ],
+ "good_design_must": [
+  "Logic and shutter state ride through 4 V dips without reset",
+  "Both solenoid drivers rated for 2 A with flyback path; shutter driver has pull-in then adjustable reduced hold and a fast repeatable release",
+  "Photodiode front end covering bright 1/175 s to dim 10 s exposures with leakage control at the input",
+  "Light integration unaffected by the battery recovering after the mirror motor stops",
+  "Outline with corner cut-outs and lens opening, 0.6 mm board, photodiode on the front face, low parts on the rear",
+  "6 V pack contacts level-shifted or divided to logic; ground contacts filtered with enough wetting current for old switches",
+  "Motor line is a logic output that is off during reset"
+ ],
+ "traps": [
+  "Regulator dropout during motor start resets the MCU and the shutter falls open",
+  "Metering referenced to a rail that still moves with the battery during exposure",
+  "Connecting the 6 V film-pack contacts straight to logic inputs",
+  "Assuming this board carries the motor current"
+ ],
+ "left_open": [
+  "MCU or analog implementation",
+  "film-speed selection method",
+  "integrator versus sampled metering",
+  "hold-current method",
+  "programming access",
+  "wiring pad order at the right-hand end"
+ ],
+ "arithmetic": [
+  "Early cameras have a four-wire shutter solenoid with its own hold contact; the brief describes the later two-wire type",
+  "10 s / (1/175 s) = 1750:1, about 10.8 stops",
+  "ISO 640/160 = 4x = 2 stops",
+  "1/3 stop at 1/175 s is about 1.2-1.5 ms, so solenoid delay must be compensated",
+  "Dip to 4 V leaves 0.7 V headroom for a 3.3 V rail, more for 2.5 V",
+  "Measured outline 95.9 x 27.9 mm; opening x 30.3-58.8, y 6.0-23.3 mm; cut-outs 4.8 x 8.6, 4.6 x 5.7, 6.3 x 5.7, 13.7 x 5.7 mm",
+  "4 V dip, 2 mm height and the 2 A solenoid allowance are assumptions"
+ ]
+}

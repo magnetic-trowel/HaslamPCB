@@ -1,0 +1,76 @@
+{
+ "slug": "overnight-pipe-hiss-listener",
+ "title": "Overnight listener for pressurised leaks behind drywall",
+ "domain": "home-automation",
+ "idea_id": "home-automation-02",
+ "length_band": "medium",
+ "summary": "USB-powered wall-hung box that averages 8-40 kHz microphone spectra overnight and signals a persistent leak hiss by lamp and relay.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2022/06/24/a-water-leak-detector-that-listens-carefully/",
+   "what": "stand-off detection of pressurised-leak hiss and its limits (no drips)"
+  },
+  {
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5726/AQUAPING.pdf",
+   "what": "manual of an existing detector: 7-11.5 kHz band, 63 dB gain, persistence window for a 20 minute shower, trains on a leak-free background, noisy supplies upset the high-gain stage"
+  },
+  {
+   "url": "https://www.crowdsupply.com/microphonon/aquaping/updates/detecting-leaks-behind-walls",
+   "what": "search result only: walls greatly reduce range, sensor needs to be within centimetres of the wall"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/imp23absu.pdf",
+   "what": "microphone: -38 dBV/Pa, 64 dB(A) SNR, bandwidth to 80 kHz, 60 dB supply rejection at 1 kHz"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "emi-sensitive",
+  "mixed-signal",
+  "sensor-placement"
+ ],
+ "distinct_because": "The board's own supply is both an electrical and an acoustic source in the detection band, and an absolute floor matters because the leak is already present at switch-on.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V digital; quiet analog rail",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "ST IMP23ABSU (or similar)"
+ ],
+ "good_design_must": [
+  "Preamplifier input noise well below the microphone's roughly 56 nV/rtHz",
+  "No regulator, clock or PWM line between 8 and 40 kHz, including light-load burst modes and processor wake rates; linear or fast fixed-frequency supply",
+  "Capacitors with ripple across them kept from exciting the board near the microphone, or low-piezo types used",
+  "Anti-alias filter and ADC rate of about 100 kS/s or higher for a 40 kHz band",
+  "Bottom-port or wall-facing microphone with board hole, gasket area and clearance, lamp and button on the opposite side",
+  "Supply rejection chain good for 100 mV of charger hash at microvolt inputs",
+  "Relay coil with flyback path and its effect on the measurement handled; contact terminal protected for 10 m of wire",
+  "Non-volatile log of 720 or more records written so a power cut loses at most the last one"
+ ],
+ "traps": [
+  "Training on the first minutes, so an existing leak becomes the baseline",
+  "Buck in pulse-skipping mode chirping in band",
+  "Relay or lamp current shifting the noise floor and latching the alarm",
+  "Port placed on the wrong face, or solder and coating entering it",
+  "No sink termination on the USB-C CC pins, so a C-to-C phone charger never powers the box"
+ ],
+ "left_open": [
+  "microcontroller",
+  "supply topology",
+  "gain split and filter order",
+  "detection threshold and averaging",
+  "relay type",
+  "lamp drive",
+  "whether the alarm contact opens or closes, and its state with power off"
+ ],
+ "arithmetic": [
+  "Microphone: 12.6 mV/Pa; 64 dB(A) SNR means 30 dBA self noise = 0.63 mPa = 8.0 uV, about 56 nV/rtHz over 20 kHz",
+  "60 dB gain turns 8 uV into 8 mV rms, tens of LSB on a 12-bit 3.3 V ADC (0.8 mV LSB)",
+  "12 h x 60 = 720 records; 16 bytes each = 11.5 kB",
+  "Lamp 20-50 mA, relay 30-40 mA, MCU and analog under 50 mA: under 150 mA of the 200 mA allowed",
+  "The idea's band above 20 kHz was widened down to 8 kHz because walls attenuate the top end and the existing product works at 7-11.5 kHz"
+ ]
+}

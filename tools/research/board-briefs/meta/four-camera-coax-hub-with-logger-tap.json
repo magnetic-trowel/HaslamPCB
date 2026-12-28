@@ -1,0 +1,78 @@
+{
+ "slug": "four-camera-coax-hub-with-logger-tap",
+ "title": "Four-camera coax hub with a second output for the data logger",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-08",
+ "length_band": "medium",
+ "summary": "Quad FPD-Link III coax camera hub with fault-isolated power over each coax and the aggregated video replicated on two four-lane CSI-2 connectors.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub960-q1.pdf",
+   "what": "Read: 4.16 Gbit/s inputs, 50 Mbit/s back channel, port replication, CSI-2 rates, power 0.8 W typ / 1.0 W max with both outputs, external FrameSync with 600 ns back-channel frame, CSI-2 efficiency equations"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snla272a/snla272a.pdf",
+   "what": "Read: power-over-coax filter must hold from 20 MHz to 2 GHz, return loss -25 dB at 20 MHz and -12 dB at 2 GHz, saturation and ripple warnings, supply above 10 V suggested"
+  },
+  {
+   "url": "https://www.ti.com/product/DS90UB960-Q1",
+   "what": "From the idea list: product summary"
+  }
+ ],
+ "challenges": [
+  "mipi",
+  "long-cable",
+  "hot-swap",
+  "automotive-transient",
+  "fine-pitch",
+  "power-buck"
+ ],
+ "distinct_because": "Four individually protected power-over-coax bias tees next to 4 Gbit/s receivers, with a replicated CSI-2 port that must be harmless when its host is off or absent.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "18-32 V in, 45 V spikes; about 12 V camera feed; 3.3 V, 1.8 V, 1.1 V",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "DS90UB960-Q1",
+  "DS90UB953 (in cameras)",
+  "FAKRA code Z",
+  "22-pin 0.5 mm camera FFC"
+ ],
+ "good_design_must": [
+  "Per-port PoC filter with impedance maintained from about 20 MHz to 2 GHz at 0.35 A or so, using staged inductors/beads with adequate saturation rating",
+  "Per-port current limit or switch with fault flag and current reading; one short does not droop the common camera rail",
+  "50 ohm single-ended coax inputs with the unused differential leg terminated as the data sheet requires, correct AC coupling and low-capacitance ESD",
+  "100 ohm differential CSI-2 pairs, length matched, correct 22-pin pinout for both hosts",
+  "Logger connector supplies and I2C not back-fed or able to hold the control bus",
+  "Input protection for reverse polarity and 45 V spikes, buck rated accordingly",
+  "Quiet 1.8 V and 1.1 V rails with the sequencing the deserializer asks for, and a 25 MHz reference meeting its jitter limits",
+  "Sync input protected to 24 V and level-shifted to the deserializer I/O voltage",
+  "Heat path from the deserializer pad and converters to a fanless box at 60 C outside"
+ ],
+ "traps": [
+  "Sizing PoC inductors on zero-bias impedance",
+  "A shared camera rail with one fuse, so a short browns out all ports",
+  "Paralleling the logger I2C with the robot computer I2C",
+  "Assuming four full-rate 4.16 Gbit/s payloads fit one output"
+ ],
+ "arithmetic": [
+  "1928 x 1208 x 12 x 30 = 838 Mbit/s per camera, 3.35 Gbit/s for four active; fits 4 lanes x 1.2 Gbit/s = 4.8 or 1.6 = 6.4 Gbit/s; 60 fps would need 6.7 and not fit",
+  "Four full 4.16 Gbit/s links carry about 4 x 3.33 = 13.3 Gbit/s payload, over twice one output port, so the camera format was fixed at 30 fps",
+  "Cameras 4 x 2 W = 8 W, 12 W if all peak; at 12 V 0.17 A each, 0.25 A peak; at 9 V 0.33 A",
+  "12 W + 1 W deserializer at 85 % = 15.3 W, 0.85 A from 18 V",
+  "8 m of thin coax, about 0.4 ohm/m loop assumed = 3.2 ohm; 0.25 A drops 0.8 V, so a 12 V feed reaches 11 V",
+  "Frame sync sampled every 600 ns back-channel frame, well inside 10 us",
+  "Two CSI-2 ports x (4 data + 1 clock) = 10 pairs"
+ ],
+ "left_open": [
+  "camera feed voltage",
+  "one or several converters",
+  "current monitor and switch choice",
+  "logger I2C handling",
+  "layer count 4 or 6",
+  "sync input isolation or clamp"
+ ],
+ "notes": "DS90UB960WRTDRQ1 showed 195 in stock at JLCPCB. FAKRA connectors may need consigning or hand soldering. CSI-2 port replication and per-port isolation separate this from the GMSL quad deserializer already in the corpus."
+}

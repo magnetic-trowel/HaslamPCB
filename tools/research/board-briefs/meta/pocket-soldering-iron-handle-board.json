@@ -1,0 +1,83 @@
+{
+ "slug": "pocket-soldering-iron-handle-board",
+ "title": "Controller board for a pocket soldering iron, all inside the handle",
+ "domain": "gap-tiny-dense",
+ "summary": "Complete in-handle soldering iron controller: USB-PD or 12-25 V barrel input, 4 A heater switching, in-gap thermocouple sensing, OLED and motion sleep.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://pine64.org/documentation/Pinecil/Further_information/Specifications/",
+   "what": "Opened. Handle 12.8 x 16.2 mm outside and 103 mm long, 0.69 inch 96x16 OLED, DC5525 jack, USB-C 20 V 3 A, 88 W at 24 V, only one power port at a time"
+  },
+  {
+   "url": "https://pine64.org/documentation/Pinecil/_full/",
+   "what": "Opened. Tip resistance 6.2 and 8 ohm with power table: 64 W at 20 V into 6.2 ohm, 72 W at 24 V into 8 ohm"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/Ralim/IronOS/dev/source/Core/BSP/Pinecilv2/ThermoModel.cpp",
+   "what": "Opened. Table of tip thermocouple voltage against temperature: 266 uV at 10 C, 7609 uV at 320 C"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/Ralim/IronOS/dev/Documentation/Hardware.md",
+   "what": "Opened. Comparison of handle irons, input ranges and tip retention"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "high-current",
+  "microvolt",
+  "thermal",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "A microvolt thermocouple shares its two contacts with a 4 A chopped heater, on an 11 mm wide board that is itself the cold junction and lies in a thermal gradient.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 4,
+ "voltages": "5-20 V USB-PD or 12-25 V barrel; 3.3 V logic; OLED supply",
+ "max_current_A": 4.1,
+ "named_parts": [
+  "0.69 inch 96x16 OLED",
+  "common 6.2/8 ohm pen-iron cartridges",
+  "USB-C",
+  "5.5 x 2.5 mm barrel jack"
+ ],
+ "good_design_must": [
+  "Board and tallest parts fit 11 x 14 x 100 mm with inlets at the rear and tip contacts at the front",
+  "Thermocouple input clamped to survive full supply and recovering to tens of microvolts within a short off-gap",
+  "Amplifier offset and drift small against 135 uV (5 C)",
+  "Cold-junction sensor thermally coupled to the tip contacts, away from the heater switch and regulators",
+  "Bidirectional blocking between USB-C and barrel in all orders of connection",
+  "A way to live within a 3 A contract: lower voltage choice, programmable supply or limited peak current",
+  "Heater enable that times out in hardware without firmware",
+  "Input parts rated for hot-plugging a 25 V pack, with ESD protection on USB"
+ ],
+ "traps": [
+  "Assuming PWM lowers the peak current seen by the charger when the load is resistive",
+  "Reading board temperature at the microcontroller instead of at the contacts",
+  "Body diode of a single input switch back-feeding the charger from the battery",
+  "Input ceramic ringing when a battery is hot-plugged"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-tiny-dense-10",
+ "left_open": [
+  "microcontroller",
+  "PD controller or integrated PHY",
+  "high-side or low-side heater switch",
+  "amplifier and blanking scheme",
+  "input OR-ing scheme",
+  "tip ground / static discharge path",
+  "logic regulator type",
+  "accelerometer part",
+  "layer count"
+ ],
+ "arithmetic": [
+  "20 V / 6.2 ohm = 3.23 A, 64.5 W; 20 V / 8 ohm = 2.5 A, 50 W",
+  "25 V / 6.2 ohm = 4.03 A, 101 W",
+  "60 W charger: 3 A at 20 V, less than 3.23 A; 15 V / 6.2 ohm = 2.42 A, 36 W stays inside",
+  "7609 uV - 266 uV over 310 C = 23.7 uV/C average, 27 uV/C near 300 C (7059 to 7332 uV over 10 C); 5 C = about 135 uV",
+  "65 W charger: 3.25 A at 20 V only just covers 3.23 A, before the board's own load. 15 s x 64.5 W = 968 J at full duty, about 820 J at 85 % duty; a whole 8.2 g steel cartridge to 320 C would need about 1.1 kJ, but only the front part gets hot, so 15 s is feasible with some margin for sensing gaps and PD start-up. An 8 ohm tip gets only 50 W, so the time is stated for 6.2 ohm",
+  "Outside 12.8 x 16.2 mm less two 1 mm walls = 10.8 x 14.2 mm"
+ ],
+ "notes": "The pitch asked for 100 W from USB-C; standard tips draw only 64 W at 20 V, so 100 W applies to the 25 V inlet. 28 V extended-range PD is left out. Tip contacts, OLED and barrel jack are likely hand fitted."
+}

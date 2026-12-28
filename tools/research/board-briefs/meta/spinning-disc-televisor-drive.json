@@ -1,0 +1,75 @@
+{
+ "slug": "spinning-disc-televisor-drive",
+ "title": "Drive electronics for a 30-line spinning-disc television",
+ "domain": "wildcards",
+ "idea_id": "wildcards-19",
+ "length_band": "long",
+ "summary": "Turns an audio-borne 30-line picture signal into linear LED light and phase-locks a 750 rpm disc motor to its sync.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.cool386.com/televisor/televisor.html",
+   "what": "a builder's account: 375 Hz line sync at black level, 30 % sync variant, disc size, sensor holes, phase-locked DC motor, response down to 12.5 Hz"
+  },
+  {
+   "url": "https://www.earlytelevision.org/Yanczer/motor_drive.html",
+   "what": "why the motor must match phase as well as speed; manual control fails every few seconds"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Narrow-bandwidth_television",
+   "what": "30 lines, 12.5 frame/s, 3:7 vertical, about 70x30 elements"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Mechanical_television",
+   "what": "LEDs have replaced neon lamps in amateur sets"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "motor-drive",
+  "led-high-power",
+  "emi-sensitive",
+  "ground-partition",
+  "mixed-signal"
+ ],
+ "distinct_because": "A DC-restored linear video light modulator shares supply and board with a brushed motor whose noise is frame-synchronous and so appears as standing bars.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "24 V in; about 12 V motor drive; 19 V LED string; low-voltage analogue and logic rails",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Black level clamped per line or equivalent, working with sync both below and at black",
+  "Linear, current-sensed LED drive with bandwidth above 15 kHz, true off and dissipation of about 2 W handled",
+  "Sync separation unaffected by the contrast setting and the invert switch",
+  "Phase loop compensated for the disc inertia, with speed hold through missing sync and anti-windup at spin-up",
+  "Motor current limiting for start and jam within the adapter rating",
+  "No regenerative pumping of the 24 V rail, by coasting or by clamping",
+  "Hardware lamp blanking when disc pulses are absent",
+  "Motor and lamp return currents kept out of the audio input reference, and tolerance of an earthed source"
+ ],
+ "traps": [
+  "AC-coupled video with no restoration",
+  "PWM dimming or motor PWM beating with the line rate",
+  "Using line lock alone and having no way to frame the picture",
+  "Fast loop bandwidth that saturates against a half-kilogram disc"
+ ],
+ "left_open": [
+  "analogue or microcontroller loop",
+  "motor drive topology",
+  "LED current stage type",
+  "ground-loop solution for the audio input",
+  "sync detection method for black-level sync",
+  "heatsinking"
+ ],
+ "arithmetic": [
+  "30 lines x 12.5 = 375 lines/s; 750 rpm; 70 x 375 / 2 = 13.1 kHz",
+  "Element = 2.667 ms / 70 = 38 us = 0.17 degree at 4500 deg/s",
+  "Disc 0.5 m x 1 mm aluminium: 0.53 kg, J = 0.0166 kg m2, 51 J at 78.5 rad/s; 20 s spin-up needs 0.065 N m",
+  "LED stage drop at peak (24 - 19) x 0.35 = 1.75 W",
+  "Adapter: 24 V x 0.35 A = 8.4 W lamp + 12 V x 1 A = 12 W motor + about 2 W = 22 W of 48 W; 4 A jam at 12 V would be 48 W, so it must be limited",
+  "32 lines x 12.5 = 400 lines/s"
+ ],
+ "notes": "Neon option from the idea dropped to keep one coherent supply and avoid a 200 V rail."
+}

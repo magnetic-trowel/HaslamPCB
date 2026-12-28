@@ -1,0 +1,71 @@
+{
+ "slug": "laser-lock-box-20ns",
+ "domain": "physics-lab",
+ "idea_id": "physics-lab-04",
+ "length_band": "short",
+ "audience": "lab",
+ "summary": "Analog two-output PI-lead servo for Pound-Drever-Hall locks with under 20 ns delay, integrator hold and an MCU that goes silent once locked.",
+ "sources": [
+  {
+   "url": "https://github.com/sinara-hw/UF_Servo",
+   "what": "open project aiming at under 10 ns, 50 MHz analog PID, showing the target is realistic"
+  },
+  {
+   "url": "https://vescent.com/us/d2-125-laser-servo.html",
+   "what": "commercial analog servo: +/-500 mV input, under 5 nV/rtHz, >10 MHz, corner ranges, integrator blanking, relock, +/-15 V supply"
+  },
+  {
+   "url": "https://github.com/JQIamo/PI_wt_hold_for_laser_intensity_lock",
+   "what": "lab PI controller built specifically for integrator hold"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "emi-sensitive",
+  "mixed-signal",
+  "ground-partition",
+  "isolation-signal",
+  "thermal"
+ ],
+ "distinct_because": "Total propagation delay is the budget, and the hold and corner switches must sit on the integrator nodes without adding charge, leakage or delay.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "+/-15 V in; about +/-5 V fast analog; 3.3 V digital",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Fast path with few wideband stages; summed amplifier, switch and trace delay shown below 20 ns",
+  "50 ohm terminated error input and fast output able to drive +/-1 V into 50 ohm (20 mA)",
+  "Low-bias-current amplifier and low-leakage, low-charge switch on held integrators, with droop calculated",
+  "Hold driven directly from the TTL input, not through firmware",
+  "MCU clock stopped or asleep while locked and woken by a comparator on transmission",
+  "USB isolated or otherwise kept from tying PC ground to the servo",
+  "Slow integrator with +/-10 V range and anti-windup or reset",
+  "Heat from +/-15 V to the fast amplifier rails handled in a closed box"
+ ],
+ "traps": [
+  "Bipolar-input fast op-amp as held integrator: 1 uA into 1 nF is 1000 V/s",
+  "Relays or slow analog switches in the proportional path",
+  "Polling ADC or PWM left running during lock",
+  "Long mux traces on summing nodes"
+ ],
+ "left_open": [
+  "exact corner values and switch technology",
+  "MCU",
+  "sweep DAC",
+  "isolation method",
+  "internal rails",
+  "board size and box",
+  "wake method of the transmission monitor",
+  "phase-lead frequencies"
+ ],
+ "arithmetic": [
+  "360 x 3 MHz x 20 ns = 21.6 degrees; at 10 MHz it would be 72 degrees",
+  "A 200 MHz closed-loop stage adds about 0.8 ns; five stages plus 10 cm of trace (0.7 ns) stay well under 20 ns",
+  "10 mV in 20 ms on 1 nF allows 500 pA; 5 pC of injected charge on 1 nF is 5 mV",
+  "1 V into 50 ohm = 20 mA; 10 V into 1 kohm = 10 mA",
+  "About 8 fast amplifiers x 28 mA = 225 mA of the 400 mA rail"
+ ],
+ "title": "Low-delay analog servo for locking a diode laser to a cavity"
+}

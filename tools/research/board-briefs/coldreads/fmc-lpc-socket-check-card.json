@@ -1,0 +1,23 @@
+{
+ "slug": "fmc-lpc-socket-check-card",
+ "sound": 3,
+ "clear": 4,
+ "open": 4,
+ "interest": 4,
+ "difficulty": 4,
+ "rank": 5,
+ "blocking_questions": [
+  "LVDS user clocks exceed a 1.2 V bank supply, yet nothing may pull a bank signal above it: which wins?"
+ ],
+ "fixed": [
+  "opening rewritten to start from the problem",
+  "user clocks required only with the bank supply at 1.8 V or more, removing the conflict with the no-pull-above-bank rule; meta requirement, trap and arithmetic added",
+  "load power corrected to 'up to 11 W' (9.9 W at the 1.2 V setting)"
+ ],
+ "left": [
+  "transceiver lane rate is not stated",
+  "paralleled ground contacts cannot be tested one by one",
+  "on carriers set to 1.2 or 1.5 V the user clock contacts need some other in-range test signal, which the text leaves to the designer"
+ ],
+ "keep": true
+}

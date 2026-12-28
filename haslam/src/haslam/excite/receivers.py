@@ -31,12 +31,20 @@ Receivers, by the pin's function (its name and its IC's class, haslam.circuit.ro
   behind leading-edge blanking. The pin's own converter's edges fall inside the blanking time, modelled as the
   pole f_rx = 1 / (2 pi t_blank); another aggressor's edges arrive at any time and meet only the comparator's
   own response, the pole at its propagation delay. B the comparator's margin, a fraction of its threshold.
+- reverse: an ideal-diode controller's sense pin at the end of the transistor it drives (ANODE, CATHODE): it regulates the
+  drop over the transistor and compares it with a reverse threshold; past that it turns the gate off, and the load current
+  goes through the body diode until the drop is forward again. B the way from the regulated drop to the threshold, the pole
+  f_rx = 1 / (2 pi t_off) at its reverse response time: both from the part's record (haslam.parts.board.record), else the
+  span over the controllers whose data sheets state them (REVERSE_*), assumed.
 - amplifier: a current-sense amplifier's or an op-amp's input, an ADC or MCU analog pin, a reference of a
-  converter IC (ADC, DAC, audio): the bandwidth the facts state, else none (a sampling ADC sees the spike);
+  converter IC (ADC, DAC, audio): the bandwidth the facts state, else the part's record (haslam.parts.board: f_bw_Hz),
+  else, for a current-sense amplifier or a power monitor, the range over the recorded ones; else none (a sampling ADC sees the spike);
   B the old class budget (1 mV).
+- input, supply: a controller's input pin (haslam.excite.observe.PinRoom), a supply pin whose margin the facts state: the
+  peak against B, no pole.
 - direct: crystal and RF pins keep their bounds (an oscillator or a receiver sees the copper's noise in its band).
 
-A ground or supply pin is not a receiver (it is the IC's reference, observed by the supply observers), nor is
+Any other ground or supply pin is not a receiver (it is the IC's reference, observed by the supply observers), nor is
 an output (PG, FLT, STAT, IMON drive the net; the pin that reads them is the receiver). Every receiver's
 parameters are ledger parameters (subject: the observer), from the facts (`parts.<ref>.pins.<fn>`), else a
 stated prior, and are sampled at the corners like the aggressors' own.
@@ -80,12 +88,18 @@ CS_THRESHOLD = (0.15, 0.05, 0.3)
 CS_MARGIN_FRAC = (0.1, 0.05, 0.2)
 T_BLANK = (100e-9, 50e-9, 170e-9)
 T_PD = (50e-9, 20e-9, 100e-9)
+# an ideal-diode controller's way from the regulated forward drop to the reverse threshold (V), and the time from the crossing
+# to its gate being off (s): LM74700-Q1 20 + 11 mV (15-46), 0.45 us; LM74800-Q1 10.5 + 4.5 mV (8.1-19.8), 0.5 us (max 0.875);
+# LM74720-Q1 16.4 + 5.65 mV (10.3-34.7), 0.47 us; LM5050-1 22 + 28 mV (20.4-78), 25 ns with no gate charge; LM5051 12 + 45 mV,
+# 34 ns with none (its spread crosses zero: typical only). The medians of the typical values, the least and the largest
+REVERSE_MARGIN = (31e-3, 8.1e-3, 78e-3)
+REVERSE_DELAY = (0.45e-6, 25e-9, 0.875e-6)
 ANALOG_BUDGET = 1e-3              # the old class budget: 1 mV at an analog, sense, ADC or reference input
-# Not priors (no source in the library): a linear regulator's or linear charger's loop bandwidth and a
-# current-sense amplifier's or op-amp's bandwidth. Those pins get no filter unless the facts state one
-# (parts.<ref>.pins.<fn>.f_c_Hz / f_bw_Hz).
+# Not priors: a linear regulator's or linear charger's loop bandwidth (no source in the library), and the bandwidth of an
+# op-amp without a record (the class holds comparators and RF amplifiers too, five decades). Those pins get no filter unless
+# the facts state one (parts.<ref>.pins.<fn>.f_c_Hz / f_bw_Hz).
 
-KINDS = ("logic", "enable", "monitor", "loop", "comparator", "amplifier", "direct")
+KINDS = ("logic", "enable", "monitor", "loop", "comparator", "reverse", "amplifier", "direct", "input", "supply")
 
 # --------------------------------------------------------------------------------------------- pin functions
 _FN_CLEAN = re.compile(r"[~{}!#*]")
@@ -110,6 +124,7 @@ LOOP_FN = re.compile(r"^(V?FB\d?\w*|FBK|ADJ|VSENSE|VOS|COMP\w*|ITH|VC|EAOUT|SS\w
                      r"IREF|RSET|RISET|R?ILIM\w*|IIN_?LIM|ILIM_?HIZ|VREF\w*|REF\w*|BYP\w*|NR\w*|NR/SS)$")
 CS_FN = re.compile(r"^(CS\d?[+-PN]?|CSP|CSN|ISNS\w*|ISEN\w*|ISENSE\w*|I?SENSE[+-PN]?|SENSE\w*|SNS\w*|SRP|SRN|"
                    r"IS[+-]|RS[+-]|IPK|ILIM_?SNS|CSA|CSB|SN[PN]|SP|SN)$")
+DIODE_FN = re.compile(r"^(ANODE|[CK]ATHODE|[ACK])$")       # an ideal diode's ends, on a part of the load-switch class
 POWER_SUBS = ("regulator_linear", "regulator_switching", "regulator_module", "pmic", "charger", "charge_pump",
               "load_switch", "gate_driver", "motor_driver", "led_driver")
 SWITCHER_SUBS = ("regulator_switching", "regulator_module", "pmic", "gate_driver", "motor_driver", "led_driver")
@@ -140,6 +155,8 @@ def pin_kind(fn, sub, cls, on_ground=False):
                 "sense": ("loop" if sub == "charger" else "comparator") if sub in POWER_SUBS else "amplifier",
                 "reference": "loop" if sub in POWER_SUBS else "amplifier"}.get(cls, "amplifier")
     power = sub in POWER_SUBS
+    if sub == "load_switch" and DIODE_FN.match(fn):
+        return "reverse"
     for x in [fn] + names:
         if OUTPUT_FN.match(x) and not LOOP_FN.match(x):
             return None
@@ -169,9 +186,14 @@ class Receiver:
     f_own: Param | None = None     # Hz: the blanking pole for that source
     basis: str = ""
     params: list = field(default_factory=list)
+    room: object = None            # a controller's input pins: their room at a corner's bus voltage (haslam.excite.observe.PinRoom)
+    f_sample: tuple | None = None  # (typ, lo, hi) Hz: the rate a power monitor samples at before it averages
 
     def at(self, s_name=None, pt=None):
         """(B, f_rx or None) for aggressor s_name at corner point pt ({(subject, name): value}; None: typical)."""
+        if self.room is not None:
+            return self.room.at(s_name, pt), None
+
         def v(p):
             if p is None:
                 return None
@@ -342,13 +364,55 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
             ps += [tb, fo]
         return Receiver(kind, fn, ref, b, f, own=own, f_own=fo, params=ps,
                         basis=f"{label}: current-sense comparator; its own converter's edges are blanked")
+    if kind == "reverse":
+        margin, delay, src, doc = _reverse(brief, ref)
+        ask = "" if src == "part_table" else f"no record states {ref}'s: assumed, "
+        b = (_fact(L, S, "rx_budget_V", facts, "margin_V", "V", margin, "") if "margin_V" in facts else
+             L.add(Param(S, "rx_budget_V", *margin, "V", src, f"{ask}from the regulated drop to the reverse threshold: {doc}")))
+        t = (_fact(L, S, "rx_t_pd_s", facts, "t_pd_s", "s", delay, "") if "t_pd_s" in facts else
+             L.add(Param(S, "rx_t_pd_s", *delay, "s", src, f"{ask}from the reverse threshold to the gate being off: {doc}")))
+        f = L.add(Param(S, "rx_f_Hz", *(1 / (2 * math.pi * x) for x in (t.typ, t.hi, t.lo)), "Hz", "physics",
+                        "the reverse comparator's response time as a pole"))
+        return Receiver(kind, fn, ref, b, f, params=[b, t, f],
+                        basis=f"{label}: an ideal diode's reverse comparator; past it the gate turns off and the body diode conducts")
     # amplifier
     b = L.add(Param(S, "rx_budget_V", ANALOG_BUDGET, ANALOG_BUDGET, ANALOG_BUDGET, "V", "prior",
                     "1 mV at an analog, sense, ADC or reference input"))
-    f = _rx_pole(L, S, facts)
-    return Receiver(kind, fn, ref, b, f, basis=f"{label}: analog input" + (" behind its amplifier's bandwidth" if f
-                                                                          else "; a sampling input sees the spike"),
-                    params=[p for p in (b, f) if p])
+    f, f_s = _rx_pole(L, S, facts), None
+    if f is None:
+        f, f_s = _amplifier_pole(L, S, bd, brief, ref, fn, sub, cls)
+    return Receiver(kind, fn, ref, b, f, basis=f"{label}: analog input" + (
+                        " behind its amplifier's bandwidth" if f else
+                        f"; no bandwidth known (parts.{ref}.pins.{fn or tok}.f_bw_Hz): it sees the spike" if sub in ("opamp", "current_sense") else
+                        "; a sampling input sees the spike"),
+                    params=[p for p in (b, f) if p], f_sample=f_s)
+
+
+def _part_text(brief, ref):
+    part = next((p for p in (brief.get("parts") or {}).values() if p.get("ref") == ref), {})
+    return " ".join(str(part.get(k) or "") for k in ("value", "lib_id"))
+
+
+def _reverse_facts(rec):
+    """((typ, lo, hi) V, (typ, lo, hi) s) of an ideal-diode controller's record: its regulated forward drop plus its reverse
+    threshold (the threshold alone where it regulates none), and its reverse response time; None without either."""
+    def ends(key, scale):
+        p = (rec.get("params") or {}).get(key) or {}
+        typ = p.get("typ") or p.get("max") or p.get("min")
+        return typ and tuple(scale * (p.get(k) or typ) for k in ("typ", "min", "max"))
+    drop, back, t = ends("forward_regulation_mV", 1e-3), ends("reverse_threshold_mV", 1e-3), ends("reverse_response_us", 1e-6)
+    return (tuple(a + b for a, b in zip(drop, back)) if drop else back, t) if back and t else None
+
+
+def _reverse(brief, ref):
+    """(margin, response time, source class, document) of ideal-diode controller ref, each (typ, lo, hi): its record's, else
+    REVERSE_MARGIN and REVERSE_DELAY."""
+    from haslam.parts.board import record
+    rec = record(_part_text(brief, ref), ("load_switch",), same=_reverse_facts)
+    got = rec and _reverse_facts(rec)
+    if got:
+        return *got, "part_table", f"{rec.get('manufacturer', '')} {rec['mpn']} data sheet".strip()
+    return REVERSE_MARGIN, REVERSE_DELAY, "prior", "the span over five ideal-diode controllers' data sheets"
 
 
 def _rx_pole(L, S, facts):
@@ -360,6 +424,72 @@ def _rx_pole(L, S, facts):
         return L.add(Param(S, "rx_f_Hz", 1 / (2 * math.pi * t.typ), 1 / (2 * math.pi * t.hi), 1 / (2 * math.pi * t.lo),
                            "Hz", "physics", "the stated deglitch as a pole"))
     return None
+
+
+# Parts of the current_sense class that are no current-sense amplifier: a comparator (INA300), instrumentation amplifiers
+# and Hall sensors
+NO_SENSE_AMP = re.compile(r"\b(INA(300|3(17|2[1267]|3[0-378]|5[01])|21(26|28|41)|217|23(21|22|31|32))(?!\d)|ACS7\d+)", re.I)
+# A power monitor's bus: an analog amplifier has none
+BUS_FN = re.compile(r"^(SDA\w*|SCL\w*|SCLK|SCK|SDI|SDO|MOSI|MISO|SMB\w*)$")
+
+
+def _load_ohm(bd, brief, ref):
+    """The resistors (ohm, side by side) from part ref's output pin to ground, or None. Its output: the pin named OUT, or its only
+    unnamed pin (KiCad's symbols of the shunt monitors leave it so)."""
+    net_of, pads_of = getattr(bd, "net_of", {}), getattr(bd, "pads_of", {})
+    ohms = {p.get("ref"): (p.get("attrs") or {}).get("ohms") for p in (brief.get("parts") or {}).values() if p.get("kind") == "resistor"}
+    fns = {t: clean_fn(fn) for t, fn in bd.pin_fn.items() if t.rsplit(".", 1)[0] == ref and net_of.get(t)}
+    bare = [t for t, fn in fns.items() if not fn]
+    out = {net_of[t] for t in ([t for t, fn in fns.items() if re.match(r"V?OUT$", fn)] or (bare if len(bare) == 1 else []))} - set(bd.grounds)
+    at = {t.rsplit(".", 1)[0] for net in out for t in pads_of.get(net, ())}
+    to_ground = {t.rsplit(".", 1)[0] for net in bd.grounds for t in pads_of.get(net, ())}
+    g = [1.0 / ohms[r] for r in at & to_ground if ohms.get(r)]
+    return 1.0 / sum(g) if g else None
+
+
+def _amplifier_pole(L, S, bd, brief, ref, fn, sub, cls):
+    """(Param, its sampling rate (typ, lo, hi) or None): the bandwidth of an op-amp's or a current-sense amplifier's input as
+    its pole: the part's record, else, for a current-sense amplifier, the range over the recorded ones, assumed (a power
+    monitor's, where its pins show a bus). What it amplifies is what its bandwidth lets through: of a spike far above it, its
+    area. (None, None) for any other part, and for a pin that is no measuring input."""
+    from haslam.circuit.roles import OPAMP_IN_PIN
+    from haslam.circuit.structures import SENSE_IN_PIN
+    if sub not in ("opamp", "current_sense") or sub == "current_sense" and not (
+            SENSE_IN_PIN.match(fn) or OPAMP_IN_PIN.match(fn) if fn else cls == "sense"):
+        return None, None
+    from .beliefs import lookup
+    text = _part_text(brief, ref)
+    rec = lookup(text)
+    hit, per_ohm = rec.get("f_bw_Hz"), rec.get("f_bw_ohm_Hz")
+    if per_ohm:
+        # its bandwidth goes as 1 / R of the resistor at its output: the sheet's figures hold at the sheet's resistors
+        R = _load_ohm(bd, brief, ref)
+        if R:
+            return L.add(Param(S, "rx_f_Hz", *(float(f"{f / R:.6g}") for f in per_ohm[:3]), "Hz", "part_table",
+                               f"at the board's {R:g} ohm load resistor, by its bandwidth times resistance: {per_ohm[3]}")), None
+        return L.add(Param(S, "rx_f_Hz", *hit[:3], "Hz", "prior", f"{ref}'s load resistor sets its bandwidth and is not found on the "
+                           f"board: assumed as with those of its data sheet; state parts.{ref}.pins.<pin>.f_bw_Hz ({hit[3]})")), None
+    if hit:
+        f_s = rec.get("f_sample_Hz")
+        return L.add(Param(S, "rx_f_Hz", *hit[:3], "Hz", "part_table", hit[3])), f_s and f_s[:3]
+    if sub == "opamp" or NO_SENSE_AMP.search(text):
+        return None, None
+    from haslam.parts.board import sense_bandwidth
+    monitor = any(BUS_FN.match(clean_fn(f)) for t, f in bd.pin_fn.items() if t.rsplit(".", 1)[0] == ref)
+    typ, lo, hi, n = sense_bandwidth(monitor)
+    return L.add(Param(S, "rx_f_Hz", typ, lo, hi, "Hz", "prior", f"{ref}'s bandwidth, parts.{ref}.pins.<pin>.f_bw_Hz: assumed from "
+                       f"the {n} recorded {'power monitors' if monitor else 'current-sense amplifiers'}")), None
+
+
+def sampled(rx, sources):
+    """What to add to rx's basis: the sources [(name, f_sw Param)] whose switching frequency may lie at a harmonic of the rate its
+    monitor samples at, within both spreads. There the samples meet the ripple at one phase, and it does not average out."""
+    if rx.f_sample is None:
+        return ""
+    typ, lo, hi = rx.f_sample
+    at = [name for name, f in sources if f is not None and math.floor(f.hi / lo) >= max(1, math.ceil(f.lo / hi))]
+    return (f"; it samples at {typ / 1e3:g} kHz ({lo / 1e3:g} to {hi / 1e3:g}): {', '.join(at)} may switch at a harmonic of that, "
+            "and what it induces then does not average out as this bandwidth assumes") if at else ""
 
 
 def filtered_peak(V, f, f_rx, N):

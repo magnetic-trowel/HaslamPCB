@@ -1,0 +1,78 @@
+{
+ "slug": "four-garden-valves-four-aa",
+ "title": "Nano board for four latching garden valves on AA cells",
+ "domain": "easy-arduino-io",
+ "summary": "Arduino Nano carrier that pulses four 3 ohm latching irrigation valves from a slowly charged reservoir on four AA cells, and closes the open valve by itself if the cells vanish.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://forum.arduino.cc/t/latching-solenoid-arduino/524314",
+   "what": "two-wire latching valve: 6-18 V, 20-100 ms, 3 ohm; small batteries cannot supply the pulse; worry about valve left open when batteries are removed"
+  },
+  {
+   "url": "https://www.gammon.com.au/power",
+   "what": "measured: an Uno still draws 34.5 mA with the processor asleep, because of regulator, USB chip and power LED"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AA_battery",
+   "what": "alkaline AA capacity 1800-2850 mAh at light drain"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf",
+   "what": "Nano power pins, 5 V logic, on-board regulator and USB"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "inductive-load",
+  "battery-ultra-low-power",
+  "harsh-environment"
+ ],
+ "distinct_because": "The host board itself is the biggest battery drain and must be power-cut, while a small hardware path keeps the energy and the decision needed to close an open valve.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "4-6.4 V cells; 5 V; about 12 V reservoir",
+ "max_current_A": 4,
+ "named_parts": [
+  "Arduino Nano (5 V, ATmega328P)"
+ ],
+ "good_design_must": [
+  "Nano supply switched off between events, with a microamp wake timer or RTC on the carrier",
+  "Regulated 5 V for the Nano over the whole cell range, about 4 to 6.4 V",
+  "Reservoir sized from coil, cable, bridge and capacitor resistance so 6 V remains at the coil after 30 ms",
+  "Boost with input current limited below 100 mA, off when no valve is open",
+  "Autonomous close: hardware remembers which valve is open and pulses it shut on cell loss, from stored energy",
+  "Opening blocked unless reservoir voltage is sufficient for the open pulse and the close that follows",
+  "Bridge inputs pulled to a safe state through reset, bootloader and power-down",
+  "Bridges or shared-common half bridges handle coil kickback into the reservoir without exceeding its rating",
+  "No back-powering of the unpowered Nano through its I/O pins, and USB power does not feed the cells"
+ ],
+ "traps": [
+  "Relying on ATmega sleep while the Nano's LED, regulator and USB chip draw milliamps",
+  "Large electrolytic's leakage ignored in the 50 µA budget",
+  "Close reserve measured by firmware that is dead when needed",
+  "Sizing the capacitor from charge alone and forgetting series resistance"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-arduino-io-03",
+ "left_open": [
+  "reservoir voltage and technology",
+  "bridge arrangement and common wire",
+  "wake timer or RTC",
+  "how the open valve is remembered",
+  "low-battery threshold and display",
+  "outline"
+ ],
+ "arithmetic": [
+  "12 V start, 4 ohm total (coil 3, cable about 0.5, bridge and ESR 0.5): 3 A, 9 V at the coil, decays to 6 V in 0.41 RC; 30 ms needs about 18 mF for one pulse, two 10 mF parts",
+  "Close directly after open needs a recharge or about double the storage; the design must choose",
+  "18 mF at 12 V = 1.3 J; recharge in 30 s at 80% = 54 mW, 14 mA at 4 V, below 100 mA",
+  "Six months: 4380 h x 50 µA = 220 mAh of 1800-2850 mAh",
+  "16 pulses a day x 1.3 J / 0.8 = 26 J a day, 4.8 kJ a season = 0.27 Ah at 5 V",
+  "8 h a day with a valve open at an assumed 0.3 mA: 2.4 mAh a day, 440 mAh a season",
+  "Nano on for 16 x 5 s a day at 40 mA cell current: 0.9 mAh a day, 160 mAh a season",
+  "Total about 1.1 Ah, inside the lowest alkaline figure",
+  "Nano always on at 10 mA or more: 1800 mAh lasts about a week"
+ ]
+}

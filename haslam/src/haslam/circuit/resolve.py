@@ -255,6 +255,19 @@ def resolve(brief, nl=None, roles=None):
         if bus in nets and nets[bus].get('volts') is None:
             v, lo, hi, basis = _cell_v_prior(s, nets, structs, text)
             _assume_net(bus, nets[bus], v, lo, hi, 'prior', f"bus of {s['id']}: {basis}")
+    # 1b. a controller's input net behind a 0-ohm resistor from its cell's bus is that bus: a voltage read from the net's name
+    #     ("5V_VIN" of a 5 V buck's block) yields to the bus's where the two cannot both be
+    for s in structs:
+        n, bus = s.get('bus_tied'), _cell_bus(s)
+        d, e = nets.get(n), nets.get(bus) or {}
+        if d is None or not e.get('volts') or d.get('volts') == e['volts'] or f"nets.{n}.volts" in stated:
+            continue
+        v, iv = float(e['volts']), (e.get('volts_assumed') or {}).get('interval')
+        out = (nets.get(s.get('vout')) or {}).get('volts') or 0.0
+        if d.get('volts') and iv and max(iv[0], abs(out) * 1.001) <= abs(d['volts']) <= iv[1]:
+            continue                    # the bus is assumed and the name's voltage lies in its range: neither refutes the other
+        lo, hi = iv or (e.get('volts_belief') or {}).get('interval') or (v, v)
+        _assume_net(n, d, v, lo, hi, 'derived', f"0-ohm resistor to {bus} ({v:g} V), the bus of {s['id']}")
     # 2. power paths do not change voltage: an unknown end takes the other's
     for s in structs:
         if s.get('kind') != 'power_path':
@@ -274,7 +287,10 @@ def resolve(brief, nl=None, roles=None):
         lo, hi, why = _rail_bounds(d, known)
         lo, hi, more = _within(lo, hi, _converter_bounds(n, structs, nets, text))
         why += ''.join(f"; {w}" for w in more)
-        _assume_net(n, d, gmean(lo, hi), lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
+        v = gmean(lo, hi)
+        if (d.get('volts_belief') or {}).get('below_ground'):
+            v, lo, hi = -v, -hi, -lo
+        _assume_net(n, d, v, lo, hi, 'prior', f"rail of unknown voltage, {why}; typical the geometric mean")
 
     # 4. structures' own values
     for s in structs:
@@ -407,6 +423,12 @@ def assumptions(brief):
             out.append(_row(dict(subject=s['id'], what=f, value=s['excite'][f], unit=UNIT.get(f, ''), interval=a['interval'],
                                  source=a['source'], basis=a['basis'],
                                  fact=a['fact'] + (' (seconds)' if f == 't_sw_ns' else ''))))
+    from haslam.excite.models import L_DEFAULT
+    for p in (brief.get('parts') or {}).values():
+        why = (p.get('attrs') or {}).get('L_unstated')
+        if why:
+            out.append(_row(dict(subject=p['ref'], what='L', value=L_DEFAULT, unit='H', interval=[L_DEFAULT, L_DEFAULT],
+                                 source='prior', basis=f"{why}; state its inductance", fact=f"value field of {p['ref']}")))
     rank = {'prior': 0, 'derived': 1, 'part_table': 2}
     out.sort(key=lambda r: (rank.get(r['source'], 3), r['what'] not in ('I', 'volts'), r['subject']))
     return out

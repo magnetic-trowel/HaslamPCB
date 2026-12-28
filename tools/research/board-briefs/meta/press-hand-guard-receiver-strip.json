@@ -1,0 +1,80 @@
+{
+ "slug": "press-hand-guard-receiver-strip",
+ "title": "Receiver bar for a home-built light curtain",
+ "domain": "security-safety",
+ "idea_id": "security-safety-19",
+ "length_band": "short",
+ "summary": "Joinable 320 mm strip of 16 pulsed infrared receivers with redundant, self-testing 24 V outputs that drop within 15 ms; a learning prototype, not a certified guard.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Light_curtain",
+   "what": "beam sequencing and pulsing, type 2/3/4 fault tolerance and aperture angles"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/29/1910.217",
+   "what": "63 in/s hand speed constant and the control reliability rule: a failure must not prevent stopping and must prevent the next stroke"
+  },
+  {
+   "url": "https://www.sick.com/media/docs/1/41/841/operating_instructions_detec4_safety_light_curtain_en_im0079841.pdf",
+   "what": "commercial curtain output data: test pulses 130-300 us, 2 mA leakage, 2.2 uF load capacity"
+  },
+  {
+   "url": "https://forum.digikey.com/t/ossd-safety-signals-what-the-waveform-tells-a-safety-relay/57545",
+   "what": "measured output test pulses, staggered between the two channels"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "safety-interlock",
+  "redundancy",
+  "industrial-24v",
+  "odd-outline",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Sub-microamp pulsed photodiode signals along a 1.28 m chain of identical strips must reach two cross-checking channels inside a 15 ms budget.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "19-29 V in; 5 V analog; 3.3 V logic",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Receiver pitch held at 20 mm across the joint, so end receivers sit 10 mm from each board edge",
+  "Scan of 64 beams plus confirmation and output turn-off within 15 ms worst case",
+  "Synchronous or band-limited detection that rejects DC daylight and lamp flicker without saturating",
+  "Two independent processing channels that each see the beam results and each can remove both outputs",
+  "Test of every receiver path, with a stuck-clear receiver detected each scan (dark sampling between beams)",
+  "Expected strip count set redundantly so a missing length is a fault",
+  "Series or otherwise redundant output switches with readback and staggered off-pulses under 0.3 ms",
+  "Cable shorts between outputs or to 24 V detected",
+  "Prototype warning on the silkscreen"
+ ],
+ "traps": [
+  "One shared amplifier, multiplexer, clock or supply defeats both channels at once",
+  "Chain length detected automatically, so a lost strip silently shrinks the guard",
+  "Output freewheel clamp so slow that the contactor holds in beyond the intended time",
+  "Long photodiode runs picking up welder and logic noise"
+ ],
+ "left_open": [
+  "amplifier per receiver or grouped",
+  "processor types",
+  "how strips communicate",
+  "joint connector and order",
+  "optics",
+  "timing link to the sender",
+  "output test scheme",
+  "whether the outputs also read back the contactors",
+  "how the installed number of strips is set"
+ ],
+ "arithmetic": [
+  "16 x 20 mm = 320 mm; 4 lengths = 64 beams, 1.28 m",
+  "64 x 80 us = 5.1 ms scan; blocked just after sampling plus one confirming scan = 10.2 ms, leaving 4.8 ms for decision and turn-off",
+  "Lensed emitter 500 mW/sr at 3 m = 56 mW/m2; x 7.5 mm2 = 0.42 uW; x 0.6 A/W = 0.25 uA",
+  "Filtered daylight of the order of 25 uA = 100 x signal",
+  "63 in/s x 15 ms = 0.95 in = 24 mm of guard distance",
+  "Resolution = pitch 20 mm + lens aperture 5-10 mm = 25-30 mm, so hand not finger detection (idea's finger guarding corrected)",
+  "2 x 0.5 A outputs plus about 0.3 A electronics = 1.3 A",
+  "Shot noise of 25 uA daylight in 100 kHz = 0.9 nA rms, about 280 times below a 0.25 uA beam"
+ ]
+}

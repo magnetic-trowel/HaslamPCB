@@ -1,0 +1,66 @@
+{
+ "slug": "usb-high-speed-isolator-with-pd-output",
+ "title": "USB 2.0 high-speed isolator with a powered device port",
+ "domain": "usb-pd-power",
+ "idea_id": "usb-pd-power-12",
+ "length_band": "medium",
+ "summary": "480 Mbps USB isolator with a 22.5 W isolated PD device port and a hard limit on total barrier capacitance.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/isousb211.pdf",
+   "what": "isolated high-speed repeater: 1.2 pF barrier, over 8.15 mm creepage, 100 kV/us typical CMTI, about 110 mA maximum per side, bus states when one side is unpowered"
+  },
+  {
+   "url": "https://www.tracopower.com/sites/default/files/products/datasheets/thm30wi_datasheet.pdf",
+   "what": "catalogue 30 W converter with 20 pF barrier capacitance, 8 mm creepage, 90 percent efficiency, 9-36 V input"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "usb-hs",
+  "isolation-signal",
+  "power-isolated",
+  "creepage",
+  "emi-source"
+ ],
+ "distinct_because": "A 25 W converter and a 480 Mbps link share one gap with a total capacitance cap that forbids the usual bridging capacitor, and two PD contracts must agree across it.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "5-20 V PD in; about 24 V isolated; 5/9 V out; 5 V, 3.3 V, 1.8 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Summed barrier capacitance of converter, repeater, control isolators and board copper shown to be 50 pF or less",
+  "At least 8 mm creepage and clearance everywhere, inner layers and hardware included",
+  "90 ohm pairs with matched USB-C orientation joins and low-capacitance ESD parts on both sides",
+  "PC VBUS sensed only, with no connection presented when it is absent and no back-feed",
+  "Device VBUS off until attach, current limited and discharged on detach",
+  "Charger contract of 15 or 20 V requested for the roughly 29 W input; source capabilities reduced when the contract is below about 30 W",
+  "Common-mode noise handled by low-capacitance transformer, chokes, slower edges or shielding instead of a large bridging capacitor",
+  "Thermal path for about 6 W"
+ ],
+ "traps": [
+  "Large Y capacitor across the barrier",
+  "Copper overlap on inner layers adding capacitance and cutting creepage",
+  "Repeater fed from the PC VBUS",
+  "Advertising full device power from a weak charger"
+ ],
+ "left_open": [
+  "converter module or discrete",
+  "PD controllers",
+  "cross-barrier signalling",
+  "isolated bus voltage",
+  "enclosure cooling"
+ ],
+ "arithmetic": [
+  "9 V x 2.5 A = 22.5 W; / 0.94 = 23.9 W; + repeater 0.11 A x 5 V / 0.85 = 0.65 W gives 24.6 W through the barrier",
+  "24.6 / 0.89 = 27.6 W; + side A about 0.8 W = 28.4 W in; 1.9 A at 15 V or 1.4 A at 20 V",
+  "Loss 28.4 - 22.5 = 5.9 W",
+  "100 pF x 20 V / 10 ns = 200 mA; 50 pF gives 100 mA",
+  "Catalogue converter 20 pF + repeater 1.2 pF + control isolators about 3 pF leaves about 25 pF for the board",
+  "Reduced from the idea's 30 W so a 30 W catalogue converter keeps 18 percent margin",
+  "ISOUSB211 and ADUM4166 both listed with zero stock at JLCPCB when checked"
+ ]
+}

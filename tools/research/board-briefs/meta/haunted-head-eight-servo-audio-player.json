@@ -1,0 +1,66 @@
+{
+ "slug": "haunted-head-eight-servo-audio-player",
+ "title": "Show player for an animatronic head",
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-08",
+ "length_band": "terse",
+ "summary": "Stand-alone SD-card show board that plays a voice through a 3 W speaker in step with eight hobby servos, with knobs for recording the moves, from one 12 V brick.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.pololu.com/product/1352",
+   "what": "USB servo controller storing about 3000 positions in script memory, under 200 ns pulse jitter, aimed partly at animatronics"
+  },
+  {
+   "url": "https://learn.adafruit.com/animating-animatronics?view=all",
+   "what": "guide to animating animatronics, the kind of workflow this board replaces"
+  }
+ ],
+ "challenges": [
+  "audio-digital",
+  "class-d",
+  "power-buck",
+  "motor-drive",
+  "ground-partition",
+  "thermal"
+ ],
+ "distinct_because": "Bursty 3-5 A servo current and a quiet loudspeaker share one brick and one small board, with record and playback locked to an audio clock.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "12 V in; 6 V servo, 5 V, 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "6 V servo supply good for 3.2 A continuous and 4.4 A with two servos stalled, plus starting peaks, with bulk capacitance at the servo headers",
+  "Amplifier and logic supplied so a servo rail sag does not reach them; not taken from the 6 V servo rail",
+  "Servo return current kept out of the amplifier and ADC reference path",
+  "Digital audio to the amplifier or equivalent, with mute between shows and at power-up",
+  "Servo pulses from hardware timers, motion index derived from the audio sample clock",
+  "Eight ADC channels for the knobs, filtered and ratiometric",
+  "Servo signal level valid for 5-6 V hobby servos; trigger input protected for 3 m of wire",
+  "Servo pulses held off until the processor is running, so the head does not jerk at power-up"
+ ],
+ "traps": [
+  "Sizing the buck for 3.2 A only, so a jam resets the board",
+  "SD card write stalls glitching the audio while recording",
+  "Analogue audio sharing return with servo headers",
+  "All eight servos starting together at power-up, pulling the 6 V rail down"
+ ],
+ "left_open": [
+  "processor",
+  "buck and amplifier parts",
+  "knobs on the board or on a plug-in panel",
+  "stall handling (per-servo or common limit)",
+  "volume control",
+  "board size"
+ ],
+ "arithmetic": [
+  "Moving: 8 x 0.4 A = 3.2 A at 6 V = 19.2 W; /0.9 = 21.3 W; audio 3 W /0.85 = 3.5 W; logic 1 W; total about 26 W or 2.2 A at 12 V",
+  "Two stalled, six moving: 2 x 1 + 6 x 0.4 = 4.4 A x 6 V = 26.4 W; /0.9 = 29.3 W; with audio and logic about 34 W or 2.8 A against 5 A",
+  "Buck loss at 3.2 A about 2.1 W, the main heat source in the head",
+  "Motion data 8 x 2 bytes x 50 = 800 B/s; mono 16-bit 44.1 kHz audio 88 kB/s; five minutes is 26.5 MB",
+  "40 ms over 300 s is 133 ppm, so two free-running clocks are marginal; one clock solves it",
+  "Servo currents are design allowances, not from a specific servo"
+ ]
+}

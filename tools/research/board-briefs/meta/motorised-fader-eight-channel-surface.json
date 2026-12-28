@@ -1,0 +1,75 @@
+{
+ "slug": "motorised-fader-eight-channel-surface",
+ "title": "Eight-channel motorised fader surface for a home mixing desk",
+ "domain": "audio-digital",
+ "idea_id": "audio-digital-17",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "USB MIDI control surface carrying eight 100 mm motorised faders with touch release, displays, encoders and buttons from a 12 V 3 A supply.",
+ "sources": [
+  {
+   "url": "https://www.bourns.com/docs/Product-Datasheets/PSM.pdf",
+   "what": "PSM motor fader: 10 V rated, 6-11 V operating, 800 mA max starting current, 20 mm per 0.1 s, touch track, 35 mm depth below the panel; PC pins leave the side of the body, so a fader cannot stand on a board parallel to the panel; a connector version exists"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf",
+   "what": "class of suitable driver: 10.8 V maximum, current regulation, 50 kHz current-control PWM"
+  },
+  {
+   "url": "https://tech.alpsalpine.com/e/products/detail/RSA0N11M9A0J/",
+   "what": "competing fader is not recommended for new designs, same 10 V / 800 mA motor"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Motorized_potentiometer",
+   "what": "lead from the idea notes, use of motor faders in consoles; not reopened"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "mixed-signal",
+  "sensor-placement",
+  "mechanical-constraint",
+  "emi-source",
+  "surge-esd"
+ ],
+ "distinct_because": "Capacitive touch, millivolt wiper readings and a reversing brushed motor meet inside each of eight fader bodies, under one shared current limit.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "12 V in; motor rail 11 V or less; 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "Bourns PSM-series 100 mm motorised fader"
+ ],
+ "good_design_must": [
+  "Keep motor voltage at or below 11 V, by a regulated rail or a guaranteed duty limit, and respect the driver's own supply rating",
+  "Bound summed motor current so that motors plus logic stay below 3 A",
+  "Read wipers ratiometrically against the same reference that feeds the pots, with filtering at the ADC",
+  "Give each touch line ESD protection of low enough capacitance for the touch method",
+  "Drive motors above the audible band and default the drivers to off on reset or watchdog",
+  "Protect the 12 V input against reversed polarity",
+  "Take USB VBUS only for detection or logic, never motors, with no back-feed to the host",
+  "Place displays, encoders and buttons on the 30 mm channel pitch, with the fader connectors on the edge facing the faders and USB and power on the rear edge"
+ ],
+ "traps": [
+  "Feeding 12 V straight to a 10 V motor or to a 10.8 V driver",
+  "Sharing the wiper reference return with motor current",
+  "Sizing the supply for one moving fader",
+  "Regenerated energy on reversal lifting the motor rail through a reverse-blocking input"
+ ],
+ "left_open": [
+  "MCU and touch controller",
+  "motor rail approach",
+  "current sharing scheme",
+  "button and encoder scanning",
+  "ADC resolution",
+  "fader connectors and cable pin order"
+ ],
+ "arithmetic": [
+  "8 x 0.8 A = 6.4 A if all start together, against a 3 A brick",
+  "100 mm at 20 mm per 0.1 s = 0.5 s at 10 V, so 1 s leaves room for limited current",
+  "0.1 mm of 100 mm at 3.3 V = 3.3 mV",
+  "8 displays x 30 mA = 0.24 A at 3.3 V, about 0.08 A from 12 V",
+  "8 x 30 mm = 240 mm of fader width, within normal fabrication size; faders are off the board on cables"
+ ]
+}

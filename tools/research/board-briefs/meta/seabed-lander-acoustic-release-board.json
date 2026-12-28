@@ -1,0 +1,75 @@
+{
+ "slug": "seabed-lander-acoustic-release-board",
+ "title": "Acoustic release electronics for a seabed lander",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-12",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "Year-long sub-milliwatt acoustic command receiver with 300 Vpp reply pinger, interlocked motor or corrosion-link release and an independent timed backup.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Acoustic_release",
+   "what": "Opened: phases of use, motor, fusible and electrolytic mechanisms (erosion takes minutes), unique codes, multipath, battery life up to several years"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Underwater_acoustics",
+   "what": "Opened: propagation, absorption and ambient noise background used for the link estimate"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Benthic_lander",
+   "what": "Opened: lander deployments last from a few days to several years"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "low-noise-analog",
+  "high-voltage",
+  "safety-interlock",
+  "inductive-load",
+  "redundancy"
+ ],
+ "distinct_because": "One transducer carries 20 uV commands and 300 V pings on a 1 mW budget, with a release output that must neither fire falsely nor fail to fire.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "8-13 V main pack, separate 12 V backup pack; about 300 Vpp transmit; low-voltage logic",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Receiver under 1 mW from the pack including regulator loss, with staged wake-up to a decoder",
+  "Input noise low enough for 20 uV rms commands in about 6 kHz bandwidth",
+  "Transmit-receive protection that survives 300 Vpp and unpowered shock voltage and recovers within 50 ms",
+  "Ping energy from a reservoir recharged at limited current inside the 5 s interval",
+  "Release drive with at least two independent series elements or conditions, off by default through reset and brown-out",
+  "Motor current limiting so a 5 A stall does not collapse the pack, plus end-switch confirmation and retry",
+  "Backup timer on its own supply, clock and driver, with paths joined so that one failure cannot disable or falsely fire both",
+  "High-voltage spacing suited to salt-laden air within a 65 mm width"
+ ],
+ "traps": [
+  "Clamp or switch leakage and capacitance that loads or adds noise to the microvolt input",
+  "Quiescent current of converters and dividers overlooked in the 1 mW budget",
+  "Motor stall or ping recharge dipping the rail and resetting the processor mid-release",
+  "Common driver, regulator or ground connection that makes the backup dependent on the main electronics"
+ ],
+ "left_open": [
+  "analog or digital detection",
+  "command modulation",
+  "processor",
+  "transmitter topology and transformer",
+  "reservoir type",
+  "how main and backup release paths combine",
+  "backup timer clock",
+  "arming indicator and hook-test method",
+  "orientation or other diagnostics"
+ ],
+ "arithmetic": [
+  "1 mW x 9600 h = 9.6 Wh of about 84 Wh; two years 17.5 Wh",
+  "20 W x 500 ohm: 100 V rms = 283 Vpp",
+  "10 W acoustic at 50 % efficiency gives about 181 dB re 1 uPa at 1 m; similar deck unit minus 70 dB spreading at 3 km and about 3 dB absorption = 108 dB = 0.25 Pa; at about -188 dB re 1 V/uPa that is about 100 uV",
+  "20 uV rms over 6 kHz with 10:1 margin allows about 26 nV/rtHz input noise",
+  "Ping 20 W x 10 ms = 0.2 J; at 70 % efficiency 0.29 J; 13 mF between 12 and 10 V; recharge over 4 s needs under 0.1 W",
+  "0.3 ms x 1500 m/s / 2 = 0.23 m of range",
+  "Motor 12 V x 1.2 A x 15 s = 216 J = 0.06 Wh; link 12 V x 0.5 A x 600 s = 1 Wh from the pack if dropped linearly (0.5 Wh at the 6 V the wire needs); 6 V leaves 2 V of headroom at the 8 V pack minimum",
+  "Backup: 0.5 A x 600 s = 83 mAh; 20 uA timer x 9600 h = 192 mAh; both inside 1.5 Ah"
+ ]
+}

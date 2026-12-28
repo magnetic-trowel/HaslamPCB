@@ -1,0 +1,70 @@
+{
+ "slug": "water-main-leak-correlator-pod",
+ "title": "Leak correlator pod for buried water mains",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-11",
+ "length_band": "short",
+ "summary": "Battery pod, used in pairs, that records microvolt piezo pipe noise time-aligned to 100 us with its partner and exchanges records over 915 MHz to locate a leak.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Leak_noise_correlator",
+   "what": "opened: two-sensor cross-correlation principle, need for pipe material and spacing"
+  },
+  {
+   "url": "https://repositorio.unesp.br/bitstream/handle/11449/172146/2-s2.0-84944909404.pdf",
+   "what": "opened: buried plastic pipe noise mostly below 200 Hz, usable 20-80 Hz on the test rig, wave speed about 410 m/s, importance of sensor phase"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "low-noise-analog",
+  "high-impedance",
+  "clock-jitter",
+  "battery-charging",
+  "harsh-environment"
+ ],
+ "distinct_because": "Two separate battery devices must sample as one instrument for a minute, with a microvolt high-impedance input beside a 100 mW transmitter, and any shared interference looks like a real result.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "5 V USB-C; 3.0-4.2 V Li-ion; 3.3 V and quiet analog rail",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "18650 cell"
+ ],
+ "good_design_must": [
+  "Charge or very-high-impedance piezo preamp with defined bias, guarding and input clamp of low leakage",
+  "Low-frequency corner matched or well below 10 Hz so pod-to-pod phase agrees",
+  "Sample clock derived from a temperature-compensated reference with radio timestamp capture before and after recording",
+  "Local storage for a full record so the radio stays silent while sampling",
+  "915 MHz path with matching, harmonic filtering and ESD protection at the antenna connector, plus separate BLE antenna with keepout",
+  "Charger with temperature qualification and battery protection",
+  "Quiet analog supply not modulated by storage or processor activity"
+ ],
+ "traps": [
+  "Two uncompensated crystals: 40 ppm mismatch is 2.4 ms over 60 s",
+  "High-pass corners set by loose-tolerance capacitors inside the band",
+  "Sleep/wake or flash writes locked to the shared schedule on both pods",
+  "Placing the BLE antenna against the cell, the magnet base or the sensor end"
+ ],
+ "left_open": [
+  "time-alignment method",
+  "charge or voltage preamp",
+  "ADC resolution and rate",
+  "radio modulation and FCC operating mode",
+  "storage",
+  "processor and whether BLE is integrated",
+  "board length"
+ ],
+ "arithmetic": [
+  "100 us x 1200 m/s / 2 = 6 cm; 100 us over 60 s = 1.7 ppm relative",
+  "4 kS/s x 16 bit x 60 s = 3.84 Mbit = 480 kB; in 180 s needs 21 kbit/s net; plus 60 s recording = 4 min, leaving 1 min to pair, align and correlate",
+  "1.5 nF at 20 Hz = 5.3 Mohm",
+  "100 Mohm bias: 12.9 fA/rtHz into 1.5 nF gives 0.31 uV rms above 20 Hz; 5 nV/rtHz amplifier over 1.5 kHz adds 0.19 uV; total about 0.36 uV, under 1 uV",
+  "10 h x about 60 mA = 600 mAh; 2500 mAh cell at -20 C still gives over 1200 mAh",
+  "Two-ray loss at 300 m, antennas 0.5 m and 0.1 m high: about 125 dB, so about -105 dBm received at 20 dBm; a low-rate or spread modulation is needed, which is why the cycle is five minutes",
+  "1 Hz high-pass with 20% spread between pods gives about 85 us delay difference at 20 Hz: just inside 100 us"
+ ],
+ "notes": "Iron wave speed of 1200 m/s and piezo signal levels are engineering estimates; the plastic value was read in the source. 902-928 MHz chosen for a US co-op; no radio chip named."
+}

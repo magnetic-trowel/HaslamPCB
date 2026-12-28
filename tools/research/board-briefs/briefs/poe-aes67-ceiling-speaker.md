@@ -1,0 +1,15 @@
+# Ceiling loudspeaker endpoint that plays AES67 audio from a PoE port
+
+The foyer, corridors and dressing rooms of our 200-seat theatre need paging and low-level programme sound, and every ceiling position already has Ethernet. The object is a board that sits behind a single 8 ohm, 90 dB/W ceiling driver, takes one RJ45 for both power and audio, and behaves as one element of a distributed source: neighbouring speakers must radiate the same sample at the same moment.
+
+The audio is an AES67 multicast stream, 48 kHz, 24 bit, with packet times from 125 µs to 4 ms; the board selects one channel. Our switches are PTP aware. I need the playout clock to stay within 1 µs of the grandmaster, using timestamps taken in hardware. The clock must follow by smooth fine trimming. Dropping or repeating a sample is audible as a click, and stepping the frequency is audible on a sustained piano note. An open AES67 component already exists for the ESP32-P4 and I would like to start from it, so please use that chip, with whatever Ethernet PHY and memory it requires.
+
+**Power.** The switches are plain 802.3af, so 12.95 W at the device is the ceiling, arriving at anything from 37 to 57 V. The speaker should sustain 5 W of sine into 8 ohms indefinitely, and deliver 15 W RMS for bursts of 100 ms, starting from quiet programme. The amplifier alone draws more than the port can supply during such a burst, so energy has to be stored locally and then recovered. When the store is running down I want the level reduced gracefully. What must never happen is the switch port tripping, or the processor browning out mid-announcement. Remember that the port also limits how the board may charge itself at plug-in.
+
+**Sound quality.** THD+N below 0.1 % at 1 kHz and 5 W. Residual noise at the speaker terminals below 150 µV A-weighted, because dressing rooms are quiet. Turning on, turning off, losing the stream or losing the clock must all be silent, and an amplifier fault must not leave DC on the driver.
+
+**Surroundings.** The board lives in a closed steel back can in a ceiling void, 0 to 45 °C, no airflow, for ten years. It has to fit 110 x 80 mm and stand no more than 30 mm tall, with the RJ45 on one short edge and the speaker terminal on the other. The speaker frame is screwed to an earthed ceiling grid, so the audio side has to be isolated from the cable pairs as 802.3 intends.
+
+Two things worry me. An isolated converter, a class-D stage and a 100 Mbit PHY will share a small board with the oscillator chain that sets the converter clock, and clock contamination shows up as sidebands rather than obvious noise. Also, the stage uses UHF radio microphones between 470 and 694 MHz, some of them a few metres below these speakers, with the network cable and 30 cm of speaker wire available as antennas.
+
+A USB connector for service, a status LED on a short lead to the grille and a recovery button are enough for a user interface. There is no microphone, and no wireless link is wanted. The converter topology, rail voltages, storage method, and whether the amplifier takes digital or analogue input are open.
