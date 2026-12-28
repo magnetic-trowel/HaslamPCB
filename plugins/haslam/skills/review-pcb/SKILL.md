@@ -76,15 +76,18 @@ Already have another route for the same placement? Include that board
 with the optional host's `--candidate` and compare it in the same run.
 Keep the last clean board. Refill and verify native rules, zero opens,
 mechanics, protected copper and assembly. Without those checks, label the
-result a proposal.
+result a proposal. `conditional_nets` depend on zone fills. Once a native
+refill is verified for these exact files, that label alone requires no
+repeat. An explicit `refill_required` still blocks a decision.
 
 Compare refilled layouts with identical loads and checks. Inspect loss,
 worst drop, individual rails, return coverage, loop and coupling changes.
 Start with `--report comparison.json --next` for one measured choice,
-its costs and a contrasting option when available. Use `--summary --limit 0`
-on that report for every measured layout or `--actions` for the rationale.
-When budgets allow more than two switch options, compare `drive_area_mm2`
-and `drive_mohm` there. Equal switch surfaces can hide very different loops.
+its costs and a contrasting option when available. That option can skip
+the runner-up on loss. After adding a candidate or a third trial, read
+`--summary --limit 0` on the same report to compare every measured layout.
+Use `--actions` for the rationale. Compare `drive_area_mm2` and `drive_mohm`.
+Equal switch surfaces can hide very different loops.
 Inspect `check_facing` for switching copper over a new or more exposed
 victim. Equal overlap totals can hide a shift from a shield to a sensor.
 Use `check_neighbors` to see where supply or reference overlap changed.

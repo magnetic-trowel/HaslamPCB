@@ -206,7 +206,13 @@ that path. No new solves are needed. Start with `--next`. It lists all
 resolved increases (`higher_delta`, relative to the original) and
 overlapping ranges for the primary choice and at most one alternative.
 Metric names give the units. Check `unresolved`, `missing` and conditional
-evidence first. Use an explicit `--limit` to shorten long lists.
+evidence first. A `conditional_nets` entry means the result depends on
+saved zone copper. The offline reader cannot establish how that copper
+was filled. Use the host's matching native record to confirm the exact
+file was refilled. An unchanged conditional label alone is expected.
+An explicit `refill_required`, missing zone layer or later geometry edit
+requires attention before relying on the measurement.
+Use an explicit `--limit` to shorten long lists.
 Verify any assumed stackup or copper thickness in `build`. Look for
 `check_facing` even if total switch area decreased. The same total plate
 estimate can hide new exposure of a feedback net. Each

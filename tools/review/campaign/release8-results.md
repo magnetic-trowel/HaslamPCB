@@ -186,12 +186,20 @@ comparison used a subset.
 ### Portable checks
 
 A clean Python 3.12 environment installed the 390,682-byte 0.5.12 wheel
-with NumPy, SciPy and Shapely from a local cache. The 452,467-byte kit
+with NumPy, SciPy and Shapely from a local cache. The 452,738-byte kit
 contains the wheel, skill, examples, source comparison and optional host.
 The numerical dependencies and KiCad are separate. Smoke, eight source
 and 22 host tests passed with an empty executable search path. The broader
 suite passed 528 tests with one optional KiCad-source vocabulary check
 skipped. The campaign suite passed 153 tests and 20 subtests.
+
+| 0.5.12 file | SHA-256 |
+|---|---|
+| Haslam-Review-0.5.12.zip | `f00635308a43f0367cc08444406d7075d350795ee9339826a634281d139cc7b1` |
+| haslam_review-0.5.12-py3-none-any.whl | `0edf6f419eef96c6843afb62593e3878ddba56a11b4ef1622a258442b7a46587` |
+
+The final archive differs from the reader trial only in two Markdown
+guides and their checksums. The wheel and host are byte-identical.
 
 Each of these archives has an index, hashed files, per-case loads, check
 definitions, compact decisions and measured boards. Counts include the
@@ -210,3 +218,37 @@ These are 84 portable decisions. Two local portfolios were checked in
 place and excluded from public examples. Proposal identifiers are bound
 to their originating request. Use IDs from the current run when staging
 edits. See [reproduction steps](R8.md) for the evidence chain.
+
+### Blind operation of the finished kit
+
+Two first-time agents used the installed client and optional host on
+clean copies without seeing grades or the implementation. These were
+repeatability and usability checks on familiar inputs. They are separate
+from the 483 response sessions. Each used a fresh 0.5 mm refined request.
+
+* On `buck5-569` the supplied route beat the best automatic layout by
+  0.488 mW on the released solver. The reader flagged C3 pad imbalance
+  and the larger bypass loop relative to the input. The reference uses
+  the other via contact assumption and found a 0.458 mW difference.
+* On `down1-569` the host preferred the full edit for DC. The agent
+  favored the intermediate bridge for a compact switch node. It retained
+  95.5% of the DC saving with 21.3% of the added switch copper. It also
+  produced the largest bypass loop in this three-trial run, 89.54 mm²,
+  and a new L1 soldering warning. The larger five-trial study adds the
+  follow alternative discussed in the [switch analysis](switch_corners8-results.md).
+
+The agents needed the whole table to see these trade-offs. The skill now
+directs the reader there after adding a third candidate and explains why
+a saved-fill caveat can remain after native verification.
+
+The inputs stayed byte-identical. The five generated edits matched their
+prior edit payloads after independent verification of version-specific IDs.
+All eight copies, including the two parents and the supplied route, matched
+the archived routed objects, filled edges, normalized text, locks, rules
+and native outcomes. Both runs had zero opens and errors. Each TPS5430
+copy retained 26 warnings and each LM2596 copy 54. Five ignored checks
+and a missing API schema notice remained in the native environment.
+There were no changes in 114 directions. Three of 248 sample values
+differed by at most 1.29 × 10⁻¹⁴ V or 7.95 × 10⁻¹⁵ W. Native driver
+times were about 11.4 and 9.9 s, excluding the assist and model turns.
+These two cases are for illustration. Use the larger panel for timing.

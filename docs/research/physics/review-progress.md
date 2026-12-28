@@ -4,6 +4,22 @@ Start with [R8](review-r8.md) for the current offline workflow, the
 matched editing and placement studies, and independent field checks.
 See [R7](review-r7.md) for the original routed starting set.
 
+## Keep review work focused
+
+At major milestones and roughly every 45 minutes of active development,
+step back and ask what a first-time agent can do better with the kit.
+
+* Can it get a feasible, measurable improvement from the same board with
+  less time, fewer tokens and minimal installation?
+* Which comparison against unaided work and human layouts supports that?
+  Account for rejected edits, worse rails and unmeasured effects.
+* Which missing input or failure most often prevents a useful decision?
+  Give independent checks to parallel workers where that helps. Defer
+  side investigations that cannot change a recommendation.
+
+Keep exact edits and measurement in the program. Give the model one useful
+next step, what it costs, missing evidence and access to the alternatives.
+
 ## R1.1 — Saved copper
 
 Active checkout is main-delivery on review/standalone-physics, based on
