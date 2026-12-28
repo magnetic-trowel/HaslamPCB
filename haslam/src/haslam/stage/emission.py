@@ -44,11 +44,13 @@ import re
 
 import numpy as np
 
+from haslam.excite.params import T_I
+
 EPS0 = 8.8541878128e-12
 C0 = 299792458.0
 CONN_RING = 2.0              # mm around a connector's courtyard that counts as its cable attachment
 MAX_CELLS = 250_000          # raster cells per layer before the pitch is coarsened
-T_SW_PRIOR = {True: (1e-9, 10e-9), False: (5e-9, 30e-9)}      # s, integrated / discrete switches (haslam.excite.params)
+T_SW_PRIOR = {True: T_I["integrated"], False: T_I["discrete"]}      # s, integrated / discrete switches
 V_PRIOR = (12.0, 3.3, 48.0)  # V, typ lo hi: the bus prior of haslam.excite.params
 CONN_LIB = re.compile(r"connector|terminalblock|terminal_block|usb|jack|header|barrel|socket|plug", re.I)
 CONN_REF = re.compile(r"^(J|CN|X|P|USB)\d", re.I)

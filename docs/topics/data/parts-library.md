@@ -131,6 +131,7 @@ Classes: those of the full records and `driver` (any chip that drives motors or 
 | `cj_F` | `cj_pF` of a diode and its `cj_vs_vr` from 1 V | same |
 | `vf_V` | `vf_V` of a diode and its `vf_vs_if` curves from 25 °C up, at the forward current it carries in the circuit (`board.forward_V`) | [lowest warm curve, typical at 25 °C, the typical raised by what the printed maximum lies above it at its own current]; below the curve the junction law V = n V_T ln(1 + I/I_s) with n of its lowest part, held between 1 and 2; above it its last slope, a lower estimate, through a typical drop printed there. A curve above the part's own printed maximum is lowered to it (a lower barrier or less resistance: the range between the two). All three say ASSUMED and are asked for |
 | `v_sw_max_V` | `sw_abs_max_V` | the upper limit |
+| `v_ds_max_V` | `vds_max_V` of a MOSFET | max, else typ, else min |
 | `I_out_max_A`, `I_d_max_A`, `I_f_max_A` | `iout_max_A`, `id_A`, `if_avg_A` | typ, else max, else min |
 | `I_sw_max_A` | `current_limit_A` of a converter with its switch inside; only where no output current is rated | min, else typ, else max. It bounds the inductor current; the output current follows by the topology's duty |
 | `I_supply_A` | `supply_A`, `supply_max_A` | [typ/3, typ, max]; 3 typ where max is absent or above 10 typ |

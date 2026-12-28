@@ -30,6 +30,7 @@ when the record gives a typical value and a limit:
     I_out_max_A  iout_max_A                                           one number: typ, else max, else min
     I_sw_max_A   current_limit_A of a converter with its switch inside: a bound on the switch current, never an output current.
                                                                       One number: min, else typ, else max
+    v_ds_max_V   vds_max_V of a MOSFET                                one number: max, else typ, else min
     I_d_max_A    id_A                                                 one number: typ, else max, else min
     I_f_max_A    if_avg_A                                             the same
     I_supply_A   supply_A, supply_max_A                               [typ/3, typ, max]; max is 3 typ where the sheet gives
@@ -66,6 +67,7 @@ SPANS = (('f_sw_Hz',(CLOCKS,),1e3,SWITCHING),
          ('c_sw_F',(('coss_pF',),),1e-12,SWITCHING),('cj_F',(('cj_pF',),),1e-12,('diode',)))
 RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_max_A','iout_max_A',('controller','charger'),('typ','max','min')),
            ('I_sw_max_A','current_limit_A',('controller',),('min','typ','max')),
+           ('v_ds_max_V','vds_max_V',('mosfet',),('max','typ','min')),
            ('I_d_max_A','id_A',('mosfet',),('typ','max','min')),('I_f_max_A','if_avg_A',('diode',),('typ','max','min')))
 CONSUMERS = ('mcu','module')
 FULL_CLASSES = ('controller','mosfet','diode')          # full records with facts the evaluator reads
