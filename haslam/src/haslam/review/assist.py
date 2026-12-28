@@ -333,6 +333,8 @@ def _estimate(report, item):
     drop = item.get("estimated_drop_V",{})
     nets = set(item.get("nets",())) | set(item.get("exposed_planes",()))
     info = {}
+    if "bank_through_Hz" in item:
+        info["bank_through_Hz"] = item["bank_through_Hz"]
     for term in ("pulse","charge","layout"):
         if "estimated_"+term+"_W" in item:
             info["estimated_"+term+"_uW"] = float(f"{item['estimated_'+term+'_W']*1e6:.6g}")

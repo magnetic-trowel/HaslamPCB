@@ -20,7 +20,8 @@ MODEL = ("Specified centered trapezoid in the ordered loop. Passive reduction of
          "complex one-sided slab impedance with DC barrels. Includes induced currents in other "
          "declared mean-probe sheets. Nominal drive at ideal electrodes. Partial harmonics. "
          "straight_links uses a separate source field with straight contact links and radial pad flux. "
-         "No package impedance, component current sharing, semiconductor loss or EMI sign-off. "
+         "Sharing only in separate bank results with explicit impedances. No other package "
+         "impedance, semiconductor loss or EMI sign-off. "
          "Hard-edge board charging assumes other conductors fixed. Only the operating case "
          "can be combined with matching mean probes.")
 FIELDS = ("frequency_Hz", "swing_V", "rise_s", "fall_s", "duty", "current_A")
@@ -42,7 +43,7 @@ def validate(spec, compact, loops):
     for net, row in spec["nodes"].items():
         if net not in compact:
             raise ValueError(f"identify switching node {net} in compact_nets")
-        if not isinstance(row,dict) or set(row)-{"observations","alternate_drives","explore_width","explore_path","explore_vias"} != {
+        if not isinstance(row,dict) or set(row)-{"observations","alternate_drives","bank","explore_width","explore_path","explore_vias"} != {
                 "drive","corners","source","assumptions"}:
             raise ValueError("each switch net needs drive, corners, source and assumptions")
         for key in ("explore_width","explore_path","explore_vias"):
@@ -88,6 +89,9 @@ def validate(spec, compact, loops):
                 raise ValueError("duty and edge times must fit both plateaus within one cycle")
         if spec["operating"] not in names:
             raise ValueError("all nodes need the operating corner")
+        if "bank" in row:
+            from . import bank
+            bank.validate(row)
 
 
 @lru_cache(maxsize=96)
@@ -206,9 +210,15 @@ def _sample(leg_set, node, spec, cap, thickness, *, other=None):
                 node_pF=cap["pF"], **{k:picked[k] for k in ("pulse_W", "charge_W", "switching_W")})
 
 
-def analyze(snapshot, spec, compact, loops, refine, *, preserve=()):
+def _add_bank(sample, snapshot, node, loop, other, passive, *, refine=False):
+    if "bank" in node:
+        from . import bank
+        sample["bank"] = bank.analyze(snapshot,node,loop,other,passive or {},refine=refine)
+
+
+def analyze(snapshot, spec, compact, loops, refine, *, preserve=(), passive=None):
     """Price the same physical case on both meshes. Do not sum unrelated edges."""
-    from .electric import capacitance
+    from .electric import sweep
     from .summary import uncertain_refinement
     import shapely as sh
     validate(spec, compact, loops)
@@ -218,8 +228,10 @@ def analyze(snapshot, spec, compact, loops, refine, *, preserve=()):
         try:
             if loop.get("error") or loop.get("unverified_links"):
                 raise ValueError("resolve the ordered loop and all inter-component links")
-            c0 = capacitance(snapshot, net, fine=False, observations=node.get("observations"))
+            electric = sweep(snapshot,net,refine=refine,observations=node.get("observations"))
+            c0 = next(electric)
             row = _sample(loop, node, spec, c0, snapshot.thickness,other=loops)
+            _add_bank(row,snapshot,node,loop,loops,passive)
             rows[net] = dict(row, operating=spec["operating"], hard_edges=spec["hard_edges"],
                              request=node, model=MODEL)
             if "coupling" in c0:
@@ -234,12 +246,17 @@ def analyze(snapshot, spec, compact, loops, refine, *, preserve=()):
             if uncertain_refinement(fine):
                 rows[net]["refinement"] = dict(error="unresolved loop refinement for "+node["drive"])
                 continue
-            c1 = capacitance(snapshot, net, fine=True, observations=node.get("observations"))
+            c1 = next(electric)
             extra = {k:loops[k].get("refinement",{}) for k in node.get("alternate_drives",())}
             if any(uncertain_refinement(v) for v in extra.values()):
                 rows[net]["refinement"] = dict(error="unresolved alternate loop refinement")
                 continue
             sample = _sample(fine, node, spec, c1, snapshot.thickness,other=extra)
+            _add_bank(sample,snapshot,node,fine,extra,passive,refine=True)
+            if "bank" in sample:
+                a,b = row["bank"]["mesh"],sample["bank"]["mesh"]
+                if a["patch_mm"]<=b["patch_mm"] or a["patches"]>=b["patches"]:
+                    sample["same_mesh"] = True
             if c0["panels"] >= c1["panels"] or c0["pitch_mm"] <= c1["pitch_mm"]:
                 sample["same_mesh"] = True
             rows[net]["refinement"] = sample
@@ -265,6 +282,10 @@ def _axes(net, sample):
             yield "coupled_tracking_pF/"+_key(net,name), measure["tracking_pF"]
     for m in ("pulse_W", "charge_W", "switching_W"):
         yield m+"/"+net, sample[m]
+    if "bank" in sample:
+        active = sample["bank"]["corners"][sample["operating"]]
+        yield "bank_copper_band_W/"+net,active["copper_W"]
+        yield "bank_ESR_band_W/"+net,active["ESR_W"]
     for name, v in sample["corners"].items():
         if name==sample["operating"]:
             for label,power in v.get("alternate_pulse_W",{}).items():
@@ -299,6 +320,9 @@ def record(report, axes, issues):
                 axes.setdefault(k, []).append(v)
     if len(nodes) == 1 and not issues and "probe_W" in axes:
         net = next(iter(nodes))
+        if "bank_copper_band_W/"+net in axes:
+            axes["bank_layout_band_W"] = list(map(math.fsum,zip(
+                axes["probe_W"],axes["charge_W/"+net],axes["bank_copper_band_W/"+net],strict=True)))
         axes["layout_W"] = [math.fsum([a, b]) for a, b in zip(
             axes["probe_W"], axes["switching_W/"+net], strict=True)]
         if "linked_pulse_W/"+net in axes:
@@ -319,14 +343,22 @@ def extend(snapshot, report, row, checks, readings):
         loop = readings[node["drive"]]
         cap = original["refinement"]["capacitance"]
         sample = _sample(loop, node, checks["switching"], cap, snapshot.thickness,other=readings)
+        _add_bank(sample, snapshot, node, loop, readings,
+                  {n:r["injection_A"] for n,r in report["results"].items() if r.get("injection_A")},
+                  refine=True)
         if net in row.get("switching_evidence",{}):
             row["switching_evidence"][net].update(_layout_case(sample,original["operating"]))
         for k, v in _axes(net, sample):
-            if k.startswith(("pulse_W/","alternate_pulse_W/", "linked_pulse_W/", "switching_W/", "corner_switching_W/")):
+            if k.startswith(("pulse_W/","alternate_pulse_W/", "linked_pulse_W/", "switching_W/", "corner_switching_W/",
+                             "bank_copper_band_W/", "bank_ESR_band_W/")):
                 axes[k].append(v)
     if "layout_W" in axes:
         axes["layout_W"].append(math.fsum([axes["probe_W"][-1], axes["switching_W/"+next(iter(nodes))][-1]]))
         _other_layout(axes,next(iter(nodes)))
+    if "bank_layout_band_W" in axes:
+        net = next(iter(nodes))
+        axes["bank_layout_band_W"].append(math.fsum(axes[k][-1] for k in (
+            "probe_W","charge_W/"+net,"bank_copper_band_W/"+net)))
     if "linked_layout_W" in axes:
         net = next(iter(nodes))
         axes["linked_layout_W"].append(math.fsum(axes[k][-1] for k in (
@@ -348,9 +380,16 @@ def _leg(case):
 def _layout_case(reading,operating):
     """Keep switching-only sensitivities distinct from a whole operating case."""
     op = reading["corners"][operating]
-    return dict(operating=operating, pulse_leg_uW=_leg(op),**_closure(op),
-                corner_switching_uW={name:float(f"{item['switching_W']*1.e6:.5g}")
-                                     for name,item in reading["corners"].items()})
+    out = dict(operating=operating, pulse_leg_uW=_leg(op),**_closure(op),
+               corner_switching_uW={name:float(f"{item['switching_W']*1.e6:.5g}")
+                                    for name,item in reading["corners"].items()})
+    if "bank" in reading:
+        shared = reading["bank"]["corners"][operating]
+        out["bank"] = dict(through_Hz=shared["through_Hz"],mesh=reading["bank"]["mesh"],
+                           omitted_variance_fraction=shared["omitted_variance_fraction"],
+                           copper_uW=shared["copper_W"]*1e6,ESR_uW=shared["ESR_W"]*1e6,
+                           branches=shared["branches"])
+    return out
 
 
 def _transitions(report, case, fine):
@@ -470,9 +509,10 @@ def alternatives(result):
     primary = records[key]
     out = {}
     prefixes = ("node_pF/","coupled_pF/","coupled_tracking_pF/","tracking_pF/","alternate_layout_W/",
+                "bank_ESR_band_W/","bank_copper_band_W/",
                 "area_mm2/","pulse_W/","magnetic_V/","mutual_nH/","drive_area_mm2/")
     for metric in result["axes"]:
-        if metric not in ("land_warnings","max_drop_V","linked_layout_W") and not metric.startswith(prefixes):
+        if metric not in ("land_warnings","max_drop_V","linked_layout_W","bank_layout_band_W") and not metric.startswith(prefixes):
             continue
         def price(name):
             obs = records[name]
@@ -487,7 +527,46 @@ def alternatives(result):
     return out
 
 
-def measured(result):
+def focus(result, *, limit=0):
+    """Small display projection. Keep every saved result and the primary decision.
+
+    Compare the matching single-node subtotal and every declared clamped
+    victim separately. Identical point values can tie. Touching mesh ranges
+    and even identical nonzero uncertainty intervals do not imply equality.
+    """
+    from .trade import interval
+    cost = result["prefer"]
+    if cost not in ("layout_W","linked_layout_W","bank_layout_band_W") and not cost.startswith("alternate_layout_W/"):
+        cost = "layout_W"
+    if cost not in result["axes"]:
+        return dict(unavailable="No matched single-switch layout subtotal")
+    active = {k:r for k,r in result["records"].items() if k not in result["unresolved"]}
+    other = sorted({axis for r in active.values() for axis in r["samples"]
+                    if axis.startswith("coupled_pF/")})
+    axes = [cost,*other]
+    if (set(axes)-set(result["axes"]) or any(k.startswith("coupled_pF/") for k in result.get("missing",()))
+            or any(set(axes)-r["samples"].keys() for r in active.values())):
+        return dict(unavailable="Unmatched exposure or loss. Inspect individual records.")
+    if cost=="bank_layout_band_W":
+        # ESR is an additional cost. It is not part of board copper.
+        esr = sorted(k for k in result["axes"] if k.startswith("bank_ESR_band_W/"))
+        if len(esr)!=1:
+            return dict(unavailable="Missing bank ESR")
+        axes.extend(esr)
+    ranges = {k:[interval(r,m) for m in axes] for k,r in active.items()}
+
+    def separated(x,y):
+        return (all(a[1]<b[0] or a[0]==a[1]==b[0]==b[1] for a,b in zip(x,y,strict=True))
+                and any(a[1]<b[0] for a,b in zip(x,y,strict=True)))
+
+    options = [k for k,r in ranges.items() if not any(separated(p,r) for p in ranges.values())]
+    options.sort(key=lambda k:(ranges[k][0][1],k))
+    return dict(axes=axes,choices=options[:limit or None],count=len(options),measured=len(active),
+                scope="Loss and fixed-potential victim screen only. Open the full table for "
+                      "other trade-offs, unresolved cases and model changes.")
+
+
+def measured(result, *, limit=0):
     """Like-for-like mesh deltas on the selected *saved* boards only."""
     from .trade import direction,interval
     rows = result["records"]
@@ -496,7 +575,8 @@ def measured(result):
     axes = selected["samples"]
     deltas = {}
     for k in result["axes"]:
-        if k not in ("layout_W","probe_W","linked_layout_W") and not k.startswith(("pulse_W/","charge_W/","alternate_layout_W/")):
+        if k not in ("layout_W","probe_W","linked_layout_W","bank_layout_band_W") and not k.startswith(
+                ("pulse_W/","charge_W/","alternate_layout_W/","bank_copper_band_W/","bank_ESR_band_W/")):
             continue
         sequences = base["samples"][k],axes[k]
         paired = [float(f"{(a-b)*1.e6:.5g}") for a,b in zip(*sequences)]
@@ -506,7 +586,7 @@ def measured(result):
                 choice=result["recommended"], board_sha256=selected["board_sha256"],
                 location_scope="Reload this saved board and re-index tracks before editing. "
                     "Witnesses and UUIDs refer to this copy only.",
-                paired=deltas,alternatives=alternatives(result),
+                paired=deltas,alternatives=alternatives(result),focus=focus(result,limit=limit),
                 interpretation="Positive savings vs input, coarse to fine. Ranges describe mesh sensitivity only. "
                     "Alternative cost relative to primary. Corner switching excludes mean DC. "
                     "Check input impedance and physical current sharing.")
@@ -532,6 +612,22 @@ def brief(report):
                       costliest_pulse_leg=_leg(sample),
                       sensitivity_uW={k:uw(v["switching_W"]) for k,v in value["corners"].items()})
         fields["mesh"] = "second" if value is fine else "first"
+        if "discarded_mesh" in value["capacitance"]:
+            fields["discarded_electric_mesh"] = value["capacitance"]["discarded_mesh"]
+        if "bank" in value:
+            shared = value["bank"]["corners"][name]
+            heavy = max(shared["branches"].values(),key=lambda r:r["ac_rms_A"])
+            peak = max(shared["branches"].values(),key=lambda r:r["peak_transfer"])
+            fields["bank"] = dict(copper_uW=uw(shared["copper_W"]),ESR_uW=uw(shared["ESR_W"]),
+                through_Hz=shared["through_Hz"],omitted_variance=shared["omitted_variance_fraction"],
+                branch_rms_A={r["part"]:r["ac_rms_A"] for r in shared["branches"].values()},
+                peak_transfer=dict(part=peak["part"],harmonic=peak["peak_harmonic"],
+                                   A_per_A=peak["peak_transfer"]),
+                check_path=heavy["part"],
+                scope="Shared bank, covered band only. Replaces the imposed pulse in that band. "
+                      "Check each impedance and any other conducting paths.")
+            if value is fine:
+                fields["bank"]["first_mesh_copper_uW"] = uw(row["bank"]["corners"][name]["copper_W"])
         fields.update(_closure(sample))
         if value is fine and "contact_sensitivity" in fields:
             coarse = {(leg["net"],v["terminal"],v["other"]):v
@@ -565,6 +661,10 @@ def brief(report):
         else:
             fields["try"] = ("Shorten switch copper and reduce facing metal before narrowing a loaded path. "
                              "Recheck the return, loss and pickup.")
+        if "bank" in fields:
+            branch = fields["bank"]["check_path"]
+            fields["try"] = ("Inspect both pads of "+branch+" and the shared return. Compare bank_layout_band_W "
+                             "after refill. Check bias, bandwidth and impedance before trusting the split.")
         out[net] = fields
     return out
 
@@ -583,6 +683,11 @@ def next_costs(report, out):
         layout=base+node["switching_W"]).items()}
     out["costs_uW"] = dict(before=costs,pitch_mm=out["pitch_mm"])
     trial = out.get("trial",{})
+    if "bank_through_Hz" in trial:
+        band = node["bank"]["corners"][node["operating"]]
+        costs.update(pulse=float(f"{1e6*band['copper_W']:.6g}"),
+                     layout=float(f"{1e6*(base+band['copper_W']+node['charge_W']):.6g}"))
+        out["costs_uW"]["bank_through_Hz"] = band["through_Hz"]
     columns = {"mean_dc":"total","pulse":"pulse","charge":"charge","layout":"layout"}
     priced = {key:trial["estimated_"+ref+"_uW"] for key,ref in columns.items()
               if "estimated_"+ref+"_uW" in trial}
@@ -591,6 +696,8 @@ def next_costs(report, out):
             k:float(f"{costs[k]-v:.5g}") for k,v in priced.items()})
     out["costs_uW"]["scope"] = ("total_uW is mean DC. Layout adds pulse and fixed-neighbor board charge. "
                                  "Proposals use resistance and area ratios before refill. Remeasure saved copies.")
+    if "bank_through_Hz" in trial:
+        out["costs_uW"]["scope"] += " Both pulse values cover only the shared bank band. Capacitor ESR is separate."
     drive = report["checks"]["loops"][node["request"]["drive"]]
     out["coupling_coverage"] = dict(magnetic_receiver="receiver" in drive,
                                      return_checks=list(report["checks"].get("returns",{})))

@@ -7,6 +7,7 @@ import math
 import shapely as sh
 
 from . import distribute as D
+from . import bank
 from . import reinforce as R
 from .fills import _areas
 from .probe import _clearance
@@ -21,12 +22,8 @@ def _drive(snapshot, observations, editable, pitch):
         net = leg["net"]
         if net not in editable:
             continue
-        rms = observations["rms_ac_A"]
-        amps = {leg["source"]:rms, leg["sink"]:-rms}
-        row = snapshot.solve(net, amps, pitch=pitch, sections=True)
-        if "error" in row:
-            raise ValueError(row["error"])
-        pulses[net] = row
+        head,*rest = bank.transport(snapshot,leg,observations,pitch,sections=True)
+        pulses[net] = dict(head,additional_states=rest) if rest else head
     return pulses
 
 
@@ -41,14 +38,18 @@ def _pulse_costs(snapshot, powers, pulses, rails):
     costs = defaultdict(float)
     for leg in powers["legs"]:
         net = leg["net"]
-        row = pulses.get(net)
-        if (net not in rails or not row or not row.get("attribution") or not row.get("loss_W")
-                or any("error" in part for part in row["attribution"].values())):
+        if net not in rails or net not in pulses:
             continue
-        scale = leg["ac_W"] / row["loss_W"]
-        for value,t in _ranked(snapshot,row,net):
-            if t.uuid and not t.mid and not t.locked and value>0:
-                costs[t.uuid] += value*scale
+        rows = bank.states(pulses[net])
+        total = math.fsum(row["loss_W"] for row in rows)
+        if not total:
+            continue
+        for row in rows:
+            if not row.get("attribution") or any("error" in part for part in row["attribution"].values()):
+                continue
+            for value,t in _ranked(snapshot,row,net):
+                if t.uuid and not t.mid and not t.locked and value>0:
+                    costs[t.uuid] += value*(leg["ac_W"]/total)
     return dict(costs)
 
 
@@ -59,7 +60,7 @@ def _corridors(snapshot, report, loads, pulses, order, compact, pitch):
         by_layer = defaultdict(list)
         states = [report["results"][net]]
         if net in pulses:
-            states.append(pulses[net])
+            states.extend(bank.states(pulses[net]))
         for state in states:
             profile = D._profile(snapshot, net, loads[net], pitch, state)
             if "error" in profile:
@@ -121,7 +122,7 @@ def _transfers(snapshot,report,wants,pulses,order,rails):
             continue
         states = [report["results"][n]]
         if n in pulses:
-            states.append(pulses[n])
+            states.extend(bank.states(pulses[n]))
         for state in states:
             for l,p,q,share in R._contacts(snapshot,n,state):
                 if l in layers and (n,l) in wants:
@@ -367,13 +368,15 @@ def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, gr
         name = leg["net"]
         factor = 1.
         if name in pulses and name in delta:
-            row = pulses[name]
-            r = view.solve(name,row["injection_A"],pitch=pitch)
-            if "error" in r:
-                raise ValueError(r["error"])
-            factor = r["loss_W"]/row["loss_W"]
-            if states is not None:
-                states[name].append((r,leg["ac_W"]/row["loss_W"]))
+            rows = bank.states(pulses[name])
+            old = math.fsum(r["loss_W"] for r in rows)
+            changed = [view.solve(name,row["injection_A"],pitch=pitch) for row in rows]
+            for r in changed:
+                if "error" in r:
+                    raise ValueError(r["error"])
+                if states is not None:
+                    states[name].append((r,leg["ac_W"]/old))
+            factor = math.fsum(r["loss_W"] for r in changed)/old
         pulse += leg["ac_W"]*factor
     extra = growth if trial["kind"]=="branch-flare" else growth + R._compact_added(snapshot,view,net)
     original = math.fsum(sh.union_all([g for n,g,_ in items if n==net]).area
@@ -385,6 +388,9 @@ def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, gr
                  estimated_charge_W=charge, estimated_layout_W=dc+pulse+charge,
                  model="Trial screen using sheet resistance ratios per pulse leg and node area ratio. "
                        "Rerun projected AC and capacitance after actual refill.")
+    if "through_Hz" in powers:
+        trial["bank_through_Hz"] = powers["through_Hz"]
+        trial["model"] += " Uses shared capacitor RMS modes in-band. Recompute sharing after each edit."
     for p in trial["edit"].get("geometry",{}).get("pours", []):
         p["board_clearance"] = True
     return trial
@@ -454,7 +460,7 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=No
     net, obs = next(iter(switched.items()))
     if "error" in obs or any("error" in v for v in report["results"].values()):
         raise ValueError("resolve switching and load probes before proposing edits")
-    powers = obs["corners"][obs["operating"]]
+    powers = bank.pricing(obs)
     compact = set(policy["compact_nets"])
     editable = set(policy["editable_nets"])
     if not editable:

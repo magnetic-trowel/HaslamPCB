@@ -60,7 +60,7 @@ that changes sign between layouts calls for reviewing polarity, even if
 the magnitudes look similar.
 
 For a bottleneck near a via or a capacitor, use the
-[saved terminal access check](layout.md#explore-placement) before
+[saved terminal access check](layout.md) before
 deciding whether to change placement or try a wider route. Recheck
 every replacement with the same loads, drive and observation points.
 

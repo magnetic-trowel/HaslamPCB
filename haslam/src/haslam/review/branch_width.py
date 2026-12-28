@@ -111,7 +111,8 @@ def _priced(snapshot,report,net,space,duplicate):
     from .edits import resolved_weight
     nominal = report["results"][net]
     node = report["checks"]["switching"][net]
-    corner = node["corners"][node["operating"]]
+    from .bank import pricing
+    corner = pricing(node)
     charges = corner.get("charge_W")
     if not charges or charges<=0:
         return
@@ -123,7 +124,13 @@ def _priced(snapshot,report,net,space,duplicate):
     for leg in corner["legs"]:
         if leg["net"]==net:
             rms = corner["rms_ac_A"]
-            cases.append(({leg["source"]:rms,leg["sink"]:-rms},leg["ac_W"]))
+            if "drive_patterns_A" in leg:
+                from .bank import transport
+                parts = transport(snapshot,leg,corner,nominal["pitch_mm"])
+                energy = sum(p["loss_W"] for p in parts)
+                cases.extend((p["injection_A"],leg["ac_W"]*p["loss_W"]/energy) for p in parts)
+            else:
+                cases.append(({leg["source"]:rms,leg["sink"]:-rms},leg["ac_W"]))
     paid = defaultdict(float)
     for drive,ac in cases:
         row = snapshot.solve(net,drive,pitch=nominal["pitch_mm"],sections=True)

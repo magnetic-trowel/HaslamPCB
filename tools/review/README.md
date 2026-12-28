@@ -52,6 +52,14 @@ which pads, vias, traces and keepouts obstruct the direct line between
 current terminals. [Read the limits of this geometry check](../../plugins/haslam/skills/review-pcb/references/layout.md#explore-placement)
 before acting on a suggested pose.
 
+In 0.6.7, the [optional bypass bank](../../plugins/haslam/skills/review-pcb/references/switching.md#solve-a-parallel-bank)
+uses complex branch impedances and the actual shared copper to estimate AC
+current, PCB loss and component ESR heating. It keeps the imposed current
+case for comparison. `switching.focus` offers a short list on loss and
+clamped coupling without pruning the full comparison. On an unphysical
+coarse coupling sign, `--refine` now requires two finer positive estimates
+and retains the failed mesh for inspection.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)

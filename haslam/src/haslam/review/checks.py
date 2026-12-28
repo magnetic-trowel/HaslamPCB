@@ -188,7 +188,8 @@ def analyze(snapshot, requests, pitch, refine, *, results=None):
     if "switching" in requests:
         from . import switching
         result["switching"] = switching.analyze(snapshot, requests["switching"], compact,
-                                                result.get("loops", {}), refine,preserve=fixed)
+                                                result.get("loops", {}), refine,preserve=fixed,
+                                                passive=idle if "loops" in requests else {})
     if "edits" in requests:
         from . import edits
         probes = edits.analyze(snapshot, requests["edits"], fixed=fixed, compact=compact)

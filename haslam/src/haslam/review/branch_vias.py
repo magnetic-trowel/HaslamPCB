@@ -56,11 +56,12 @@ def sites(snapshot,report,net):
     nominal = report["results"][net]
     cases = [nominal["injection_A"]]
     node = report["checks"]["switching"][net]
-    current = node["corners"][node["operating"]]
+    from .bank import pricing
+    current = pricing(node)
     for leg in current["legs"]:
         if leg["net"]==net:
             rms = current["rms_ac_A"]
-            cases.append({leg["source"]:rms,leg["sink"]:-rms})
+            cases.extend(leg.get("drive_patterns_A") or [{leg["source"]:rms,leg["sink"]:-rms}])
     rows = defaultdict(list)
     for amps in cases:
         result = snapshot.solve(net,amps,pitch=nominal["pitch_mm"])

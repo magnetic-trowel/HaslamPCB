@@ -123,8 +123,10 @@ def reserve_first(snapshot,report,rails,powers,pulses):
     for leg in powers["legs"]:
         name = leg["net"]
         if name in states and name in pulses:
-            row = pulses[name]
-            states[name].append((row,leg["ac_W"]/row["loss_W"]))
+            from .bank import states as pulse_states
+            rows = pulse_states(pulses[name])
+            scale = leg["ac_W"]/math.fsum(row["loss_W"] for row in rows)
+            states[name].extend((row,scale) for row in rows)
     empty = dict(kind="pulse-first",nets=[],edit={})
     allocation = None
     for view,trial in extend(snapshot,empty,rails,states):

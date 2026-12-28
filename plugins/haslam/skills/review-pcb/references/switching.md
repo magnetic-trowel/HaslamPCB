@@ -100,6 +100,56 @@ and voltage edges. Never sum scenarios or average their losses to infer
 shared current. If the ranking depends on the chosen capacitor, report
 that dependence and request impedance data or a circuit solution.
 
+### Solve a parallel bank
+
+When reliable models are available, keep the named loops above. They
+must traverse the same rails in the same order, changing **both** pins
+of one populated two-terminal component. Verify contact layers, polarities
+and assembly options. Replace the one-bypass assumption in the waveform.
+Add a `bank` property to the node in `switching.nodes`. The following
+illustration uses one series RLC and one table. The sparse table demonstrates
+units only. Use measured or qualified data spaced closely across resonances.
+
+```json
+{
+  "source":"Illustration only, replace with data and revision",
+  "assumptions":["Effective values under bias at the operating temperature",
+                 "No board mounting impedance in these component models"],
+  "max_Hz":10000000,
+  "branches":{
+    "bypass":{"C_F":1e-7,"ESR_ohm":0.03,"ESL_H":8e-10},
+    "other":{"Z_ohm":[[500000,0.08,-0.03],[2000000,0.07,0],[10000000,0.09,0.15]]}
+  }
+}
+```
+
+- Include exactly the main drive and all alternate drive names. Each
+  `Z_ohm` row is [frequency in Hz, real Ω, imaginary Ω] with positive
+  imaginary inductive. Supply increasing frequencies spanning all carriers
+  through `max_Hz`. Interpolation uses log frequency and linear real and
+  imaginary parts. Magnitude alone is insufficient. Keep the declared
+  model conditions valid for every corner or run separate cases.
+- The solver shares the specified total step between ports at each
+  harmonic. It includes geometry, shared returns, lateral redistribution
+  and mutual impedance. Look at `branch_rms_A`, `check_path` and
+  `peak_transfer` under `bank`. A branch can carry more than the total at
+  a resonant harmonic. Check the excitation there, model sensitivity,
+  ripple rating and heating. Inspect all branches, including the return.
+  Width and via suggestions use the RMS current patterns from this model.
+- Compare the finite-band subtotal `bank_layout_band_W` for a single node.
+  Set `prefer` to that name in a portfolio, or use
+  `review_trials.py --prefer bank_layout_band_W` with the optional host.
+  It includes mean DC, bank copper through `through_Hz` and hard-edge PCB
+  charging. Component ESR heating is a separate axis. The default
+  `layout_W`, contact sensitivities and pickup still describe the imposed
+  loop. Never add the imposed and shared estimates.
+- The model stops at the last covered harmonic, at most 4096. Omitted
+  current variance is **not a loss bound**. Investigate truncation and
+  any peak near the band edge before selecting. The solve assumes ideal
+  electrodes and DC barrels. It leaves out other terminations and chip
+  paths. With unknown impedances, use the separate drives and state what
+  remains uncertain.
+
 ## Decide what to try
 
 ```sh
@@ -159,6 +209,15 @@ haslam-review --report run.json --variant all
   numerical sensitivity. Overlap leaves direction unresolved. Read
   `switching.alternatives` for the cost of protecting another axis and
   `--summary --limit 0` for all choices. Keep unresolved options.
+- In a comparison, `switching.focus` gives the smaller set of alternatives
+  worth comparing on the layout subtotal and each fixed-potential victim.
+  With the bank subtotal it includes component ESR. Touching mesh ranges
+  survive. Other goals such as magnetic pickup, area and thermal limits can
+  favor a different layout. The recommendation and full table stay intact.
+- A `discarded_electric_mesh` records a failed coarse coupling estimate.
+  With `--refine` the reviewer requires two consecutive positive estimates
+  at increasing panel densities before using that result. Check their
+  spread. An unresolved or missing victim is never evidence of isolation.
 - The 0.6.1 nominal AC solve uses current imposed at ideal pad contacts.
   `linked_layout_W` replaces its pulse term with a separate source field
   including direct pin-to-pin paths and idealized pad spreading.
@@ -184,8 +243,8 @@ the mean-removed variance and estimates lateral redistribution and skin
 effect over 4,096 harmonics. Check `unmodeled_variance_fraction` for
 fast edges. The approximation uses one-sided slab impedance, DC barrels,
 ideal component contacts and a reduced lateral field solve. It models
-induced currents on other declared mean rails. It does not infer how
-parallel capacitors or package impedances divide the current.
+induced currents on other declared mean rails. Only the optional bank
+calculation divides current between explicitly modeled capacitor ports.
 
 Charging uses ½ C ΔV² times the number of hard edges and frequency.
 The planar panel calculation approximates the dielectric as a uniform

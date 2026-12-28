@@ -306,8 +306,9 @@ def interval(record, axis):
         parts = ["probe_W",pulse,*(k for k in axes if k.startswith("charge_W/"))]
         if len(parts)==3 and all(k in axes for k in parts):
             return [math.fsum(interval(record,k)[j] for k in parts) for j in (0,1)]
-    if axis=="linked_layout_W":
-        parts = ["probe_W",*(k for k in axes if k.startswith(("charge_W/","linked_pulse_W/")))]
+    if axis in ("linked_layout_W","bank_layout_band_W"):
+        pulse = "linked_pulse_W/" if axis=="linked_layout_W" else "bank_copper_band_W/"
+        parts = ["probe_W",*(k for k in axes if k.startswith(("charge_W/",pulse)))]
         if len(parts)==3 and all(k in axes for k in parts):
             return [math.fsum(interval(record,k)[j] for k in parts) for j in (0,1)]
     if axis=="layout_W" or axis.startswith("switching_W/"):
@@ -462,6 +463,9 @@ def _layout(samples):
         return {}
     linked = (dict(linked_layout_uW=micro(samples["linked_layout_W"][-1]))
               if "linked_layout_W" in samples else {})
+    if "bank_layout_band_W" in samples:
+        linked["bank_layout_band_uW"] = micro(samples["bank_layout_band_W"][-1])
+        linked["bank_ESR_band_uW"] = micro(next(v[-1] for k,v in samples.items() if k.startswith("bank_ESR_band_W/")))
     return dict(layout_uW=micro(samples["layout_W"][-1]),**linked,
                 pulse_uW=micro(next(x[-1] for m,x in samples.items() if m.startswith("pulse_W/"))),
                 charge_uW=micro(next(x[-1] for m,x in samples.items() if m.startswith("charge_W/"))))
@@ -717,7 +721,7 @@ def decision(result, limit=0):
                     "Plate and land screens cannot establish EMI or assembly yield.")
     if "layout_W" in base["samples"]:
         from .switching import measured
-        out["switching"] = measured(result)
+        out["switching"] = measured(result,limit=limit)
         out["scope"] += (" saved_uW is mean DC. Layout adds pulse and hard-edge board charging. "
                          "Clamped currents are displacement, not receiver voltage. "
                          "Device losses and package impedance are excluded. Verify edges and pickup.")

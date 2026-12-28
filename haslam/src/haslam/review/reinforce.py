@@ -253,7 +253,8 @@ def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks,
         row = report["results"][net]
         states = [row]
         if pulsed and net in pulsed:
-            states.append(pulsed[net])
+            from .bank import states as pulse_states
+            states.extend(pulse_states(pulsed[net]))
             states.sort(key=lambda state:-state["loss_W"])
         parallel = next((v for state in states if (v:=_access(view,net,state,blocked))),None)
         if parallel:

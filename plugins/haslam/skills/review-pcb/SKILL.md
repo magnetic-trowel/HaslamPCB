@@ -47,8 +47,9 @@ For a switched power stage, follow the [switching guide](references/switching.md
 Identify the on-minus-off loop, hard edges, current step, sensitive nets
 and any bootstrap followers. Supply **mean** loads with the waveform.
 Confirm pin roles and current sharing. With parallel capacitors, compare
-plausible drives before relying on a loss ranking. A short pad span
-alone cannot establish the current split.
+plausible drives before relying on a loss ranking. With supported
+impedances, use the shared bank model described in the switching guide.
+A short pad span alone cannot establish the current split.
 Keep unverified excitations out of loss totals. Explicitly authorize
 switch-branch widening or replacement only where appropriate.
 

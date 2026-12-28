@@ -53,7 +53,21 @@ def _faces(snapshot, net, victims=(), followers=()):
     return faces, float(depth[-1]), float(er)
 
 
-def _panels(high, z, shape, target, origin, span, pitch, limit):
+def _clip(leaf, shape):
+    """Linear-time rectangle clipping with a topology fallback per tile."""
+    if len(leaf)<3:
+        return sh.intersection(leaf,shape)
+    cropped = np.asarray([sh.clip_by_rect(shape,*bounds) for bounds in sh.bounds(leaf)],object)
+    # clip_by_rect can drop touches and can return invalid polygons.
+    # Recheck those tiles with full overlay. The caller also checks the
+    # mass and first moment of the complete face, including slots.
+    uncertain = ~sh.is_valid(cropped) | sh.is_empty(cropped)
+    if uncertain.any():
+        cropped[uncertain] = sh.intersection(leaf[uncertain],shape)
+    return cropped
+
+
+def _panels(high, z, shape, target, origin, span, pitch, limit, *, _exact=False):
     """Split near the active conductor. Do not turn the whole PCB into a fine raster."""
     size = pitch * 2**max(0, math.ceil(math.log2(span/pitch)))
     centres = np.array([origin])
@@ -73,7 +87,7 @@ def _panels(high, z, shape, target, origin, span, pitch, limit):
                     return None
                 out.append(np.column_stack((xy, np.full(len(xy),z),
                                             np.full(len(xy),size**2),np.full(len(xy),high))))
-            parts = sh.get_parts(sh.intersection(leaf[~full],shape))
+            parts = sh.get_parts((sh.intersection if _exact else _clip)(leaf[~full],shape))
             # A polygon can meet another tile only at a point. Keep only
             # positive-area material, never a full crossing cell.
             areas = sh.area(parts)
@@ -86,10 +100,17 @@ def _panels(high, z, shape, target, origin, span, pitch, limit):
         size *= .5
         centres = (centres[split, None] + size*np.array(
             [[-.5,-.5], [-.5,.5], [.5,-.5], [.5,.5]]))[..., :].reshape(-1, 2)
-    return np.vstack(out) if out else np.empty((0, 5))
+    answer = np.vstack(out) if out else np.empty((0, 5))
+    if not _exact and shape.area:
+        areas = answer[:,3]
+        discrepancy = (answer[:,:2]-np.asarray(shape.centroid.coords[0])).T @ areas
+        if (not math.isclose(float(areas.sum()),shape.area,rel_tol=1e-10)
+                or np.max(abs(discrepancy))>1.e-10*span*shape.area):
+            return _panels(high,z,shape,target,origin,span,pitch,limit,_exact=True)
+    return answer
 
 
-def _mesh(faces, fine):
+def _mesh(faces, fine, *, recovery=False):
     metal = [g for high,_,g in faces if high>0]
     if not metal:
         raise ValueError("switch node has no supported surface")
@@ -100,9 +121,9 @@ def _mesh(faces, fine):
     span = 2*max(abs(x-centre[i%2]) for _,_,g in faces for i,x in enumerate(g.bounds))
     # Bound dense work. Publish the realized pitch and fail closed when
     # panel counts no longer increase on the requested refinement.
-    limit = 1040 if fine else 440
+    limit = 1800 if recovery else 1040 if fine else 440
     h = max(math.sqrt(target.area)/6, max(x1-x0,y1-y0)/32.)
-    pitch = h/2 if fine else h
+    pitch = h/3 if recovery else h/2 if fine else h
     for _,_,shape in faces:
         sh.prepare(shape)
     for _ in range(12):
@@ -163,6 +184,21 @@ def _images(za, zb, depth, er):
     return order, sorted(images.items())
 
 
+def _spline(knots, a, b, t, scale):
+    """Evaluate both image sums on the same uniform log-distance grid."""
+    from scipy.interpolate import CubicSpline
+    c = CubicSpline(knots, np.column_stack((a,b))).c
+    # The knot interval is exactly 1/96. The two polynomial pieces
+    # coincide at a boundary, including a rounded tie.
+    i = np.minimum((96*t).astype(np.intp),len(knots)-2)
+    u = t-knots[i]
+    values = np.zeros_like(t)
+    for row in c:
+        values *= u
+        values += row[i,0]+scale*row[i,1]
+    return values
+
+
 def _field(r2, var, images):
     """Tabulate smooth distant images in log-distance, per layer pair.
 
@@ -176,7 +212,6 @@ def _field(r2, var, images):
         for z,w in images[1:]:
             field += w*_kernel(r2, np.full_like(r2,z), var)
         return field
-    from scipy.interpolate import CubicSpline
     start = images[1][0]**2
     t = np.log1p(r2/start)
     knots = np.arange(2+math.ceil(96.*float(t.max())))/96.
@@ -190,7 +225,7 @@ def _field(r2, var, images):
         g = w/np.sqrt(x+z2)
         a += g
         b += g*(.5*x-z2)/(x+z2)**2
-    tail = CubicSpline(knots,a)(t)+var*CubicSpline(knots,b)(t)
+    tail = _spline(knots,a,b,t,var)
     if len(wide):
         # The far expansion can diverge for a wide panel close to an
         # image. Replace the entire tail on those pairs to avoid subtracting
@@ -245,12 +280,17 @@ def _solve(panels, depth, er):
     return float(pf[0]),residual,order
 
 
-def capacitance(snapshot, net, *, fine, observations=None):
-    request = observations or {}
-    victims = request.get("victims",[])
-    followers = request.get("followers",[])
-    faces, depth, er = _faces(snapshot,net,victims,followers)
-    p,h = _mesh(faces,fine)
+class UnresolvedCoupling(ValueError):
+    """Only a failed sign on an otherwise valid panel solve is retryable."""
+    def __init__(self, name, values, count, pitch):
+        super().__init__("unresolved electric coupling to "+name)
+        self.attempt = dict(panels=count,pitch_mm=pitch,victim=name,
+                            signed_pF=[float(v) if np.isfinite(v) else None for v in values])
+
+
+def _evaluate(geometry, victims, followers, *, fine, recovery=False):
+    faces, depth, er = geometry
+    p,h = _mesh(faces,fine,recovery=recovery)
     pf,q,residual,order = _maxwell(p,depth,er)
     code = p[:,4]
     result = dict(pF=float(pf[0]),pitch_mm=h,panels=len(p),active_panels=int((code==1).sum()),
@@ -270,9 +310,43 @@ def capacitance(snapshot, net, *, fine, observations=None):
             # A resolved wrong sign is a discretization failure, never a win.
             values = -np.sum(q[match],axis=0)
             if not np.all(np.isfinite(values) & (values>0)):
-                raise ValueError("unresolved electric coupling to "+name)
+                raise UnresolvedCoupling(name,values,len(p),h)
             coupled[name] = dict(pF=float(values[0]))
             if followers:
                 coupled[name]["tracking_pF"] = float(values[1])
         result["coupling"] = coupled
     return result
+
+
+def capacitance(snapshot, net, *, fine, observations=None):
+    request = observations or {}
+    victims, followers = request.get("victims",[]),request.get("followers",[])
+    return _evaluate(_faces(snapshot,net,victims,followers),victims,followers,fine=fine)
+
+
+def sweep(snapshot, net, *, refine, observations=None):
+    """One prepared geometry. Require two consecutive positive, denser
+    samples if the initial mesh failed. No clamping or sign inversion.
+    """
+    request = observations or {}
+    victims, followers = request.get("victims",[]),request.get("followers",[])
+    geometry = _faces(snapshot,net,victims,followers)
+    try:
+        first = _evaluate(geometry,victims,followers,fine=False)
+    except UnresolvedCoupling as exc:
+        if not refine:
+            raise
+        first = _evaluate(geometry,victims,followers,fine=True)
+        second = _evaluate(geometry,victims,followers,fine=True,recovery=True)
+        samples = (exc.attempt,first,second)
+        if any(a["panels"]>=b["panels"] or a["pitch_mm"]<=b["pitch_mm"]
+               for a,b in zip(samples,samples[1:])):
+            raise ValueError("unresolved electric refinement after a sign failure") from exc
+        for sample in (first,second):
+            sample["discarded_mesh"] = exc.attempt
+        yield first
+        yield second
+    else:
+        yield first
+        if refine:
+            yield _evaluate(geometry,victims,followers,fine=True)

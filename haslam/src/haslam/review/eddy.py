@@ -140,7 +140,7 @@ def _leg(source, assembly, offset):
     return s[:,live], used, np.vstack(xyz), np.vstack(vectors), np.concatenate(columns), current, total
 
 
-def _aggregate(xyz, flow, cols, n, m, pitch, limit):
+def _deposit(xyz, flow, cols, n, m, pitch, limit):
     """Bilinear source and test weights. Zero net moment is preserved exactly.
 
     A piecewise-constant magnetic potential can drive non-physical vortices
@@ -189,14 +189,38 @@ def _aggregate(xyz, flow, cols, n, m, pitch, limit):
         v = w[len(xyz):,None]*m[:,3:]
         for d in range(3):
             currents[:,d] += np.bincount(index[len(xyz):],weights=v[:,d],minlength=len(keys))
-    # Positive inverse multiquadric kernel. Scale the support with the
-    # local grid spacing, not the size of a distant pour. Units are nH.
-    kernel = cdist(centers,centers,metric="sqeuclidean")
     radius2 = (_RADIUS*h)**2*np.sqrt(np.prod(1+((xy-origin)/(2*radii))**2,axis=1))
-    kernel += .5*(radius2[:,None]+radius2[None,:])
+    return centers,radius2,b,currents,h
+
+
+def _magnetic(centers,radius2,rows):
+    """Positive inverse multiquadric kernel in nH. Scale the support with
+    the local grid spacing, including in the remote parts of a pour.
+    """
+    kernel = cdist(centers[rows],centers,metric="sqeuclidean")
+    kernel += .5*(radius2[rows,None]+radius2[None,:])
     np.sqrt(kernel,out=kernel)
     np.divide(.1,kernel,out=kernel)
-    return kernel, b, currents, h
+    return kernel
+
+
+def _aggregate(xyz, flow, cols, n, m, pitch, limit):
+    centers,radius2,b,currents,h = _deposit(xyz,flow,cols,n,m,pitch,limit)
+    return _magnetic(centers,radius2,slice(None)),b,currents,h
+
+
+def _projected_energy(centers,radius2,j):
+    """Galerkin energy for three Cartesian moment components per basis
+    vector. A block of rows at a time avoids storing the fine N×N field.
+    """
+    n,_,dim = j.shape
+    waves = j.reshape(n,3*dim)
+    energy = np.zeros((dim,dim))
+    for start in range(0,n,128):
+        rows = slice(start,start+128)
+        phi = _magnetic(centers,radius2,rows) @ waves
+        energy += j[rows].reshape(-1,dim).T @ phi.reshape(-1,dim)
+    return .5*(energy+energy.T)
 
 def _barrels(assemblies, bounds, alive, dc, modes):
     """Map only physical barrel rows of the energy basis back to amperes."""
@@ -217,13 +241,8 @@ def _barrels(assemblies, bounds, alive, dc, modes):
     return rows
 
 
-def _reduce(s, alive, b, kernel, sources, dc, local, order):
-    """Block Krylov projection. The drive fields share one conductor operator.
-
-    Each column is a separate unit-step experiment. All start with the
-    same least-loss sheet current. Project both source fluxes into the
-    current-conserving subspace before generating successive moments.
-    """
+def _circulations(s, alive, b, kernel, initial, local, order):
+    """Loss-orthonormal eddy modes for independent current drives on one geometry."""
     # The gauge-fixed sheet normal matrix is symmetric positive definite.
     # Minimum degree on this sparsity pattern limits fill. Keep numerical
     # pivoting and the independent current-conservation check below.
@@ -241,15 +260,9 @@ def _reduce(s, alive, b, kernel, sources, dc, local, order):
     def project(u):
         return (u - s @ factor.solve(st @ u))*alive
 
-    fields = [induction(x) for x in sources]
-    stored = float(np.dot(local*dc,dc))
-    bases = [float(np.vdot(x,f))+stored for x,f in zip(sources,fields,strict=True)]
-    if not all(math.isfinite(v) and v>0 for v in bases):
-        raise ValueError("non-positive drive energy")
-    initial = [bt @ f.ravel()+local*dc for f in fields]
     # Grow a contiguous column basis so both orthogonalization passes
     # can use dense matrix-vector kernels without copying a strided slice.
-    q = np.empty((len(dc),order*len(sources)),order="F")
+    q = np.empty((len(local),order*len(initial)),order="F")
     residual = 0.
     flux, currents = [], []
     block = initial
@@ -282,6 +295,24 @@ def _reduce(s, alive, b, kernel, sources, dc, local, order):
     if not residual < 1.e-5:
         raise ValueError("unresolved circulation conservation")
     basis = q[:,:len(flux)]
+    return residual, basis, currents, flux
+
+
+def _reduce(s, alive, b, kernel, sources, dc, local, order):
+    """Block Krylov projection. The drive fields share one conductor operator.
+
+    Each column is a separate unit-step experiment. All start with the
+    same least-loss sheet current. Project both source fluxes into the
+    current-conserving subspace before generating successive moments.
+    """
+    bt = b.T.tocsr()
+    fields = [kernel @ x for x in sources]
+    stored = float(np.dot(local*dc,dc))
+    bases = [float(np.vdot(x,f))+stored for x,f in zip(sources,fields,strict=True)]
+    if not all(math.isfinite(v) and v>0 for v in bases):
+        raise ValueError("non-positive drive energy")
+    initial = [bt @ f.ravel()+local*dc for f in fields]
+    residual,basis,currents,flux = _circulations(s, alive, b, kernel, initial, local, order)
     if not flux:
         return bases, residual, basis, None, None, None
     g = np.einsum("ijk,ljk->il",currents,flux)
