@@ -17,6 +17,12 @@ when the record gives a typical value and a limit:
     r_on_ohm     switch_mohm (a converter with one switch), else switch_high_side_mohm, else switch_low_side_mohm; a boost
                  the other way round, its high side being the rectifier; a MOSFET: rds_on_mohm and rds_on_10V_mohm, as the
                  gate drive is not known here
+    f_bw_Hz      bandwidth_kHz of an amplifier; else what one conversion of a converter that averages its input passes, 0.443 /
+                 conversion_time_us; else an op-amp's gain_bandwidth_MHz, about what its closed loop passes at a gain of 1 (a
+                 gain of G: 1/G of it). Op-amp sheets give a typical value only: no spread
+    f_bw_ohm_Hz  of an amplifier whose bandwidth falls as the board's load resistor rises (bandwidth_load_kohm: the resistors
+                 its sheet gives bandwidth_kHz at): their product
+    f_sample_Hz  sampling_kHz of a converter that averages: an input near a harmonic of it does not average out
     v_sw_max_V   sw_abs_max_V                                         the largest allowed voltage
     c_sw_F       coss_pF
     cj_F         cj_pF of a diode and its cj_vs_vr curve from 1 V up
@@ -38,6 +44,7 @@ number is the text comes before the family; any other fills in what the full rec
 from bisect import bisect_left
 from functools import lru_cache
 from math import sqrt
+from statistics import median
 from pathlib import Path
 import re
 import json
@@ -52,6 +59,7 @@ SPANS = (('f_sw_Hz',(CLOCKS,),1e3,SWITCHING),
          ('L_H',(('inductance_uH',),),1e-6,('inductor',)),
          ('C_F',(('capacitance_uF',),),1e-6,('capacitor',)),
          ('r_on_ohm',(('switch_mohm',),('switch_high_side_mohm',),('switch_low_side_mohm',),('rds_on_mohm','rds_on_10V_mohm')),1e-3,SWITCHING),
+         ('f_bw_Hz',(('bandwidth_kHz',),),1e3,('ic',)),('f_sample_Hz',(('sampling_kHz',),),1e3,('ic',)),
          ('c_sw_F',(('coss_pF',),),1e-12,SWITCHING),('cj_F',(('cj_pF',),),1e-12,('diode',)))
 RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_max_A','iout_max_A',('controller','charger'),('typ','max','min')),
            ('I_sw_max_A','current_limit_A',('controller',),('min','typ','max')),
@@ -60,6 +68,10 @@ CONSUMERS = ('mcu','module')
 FULL_CLASSES = ('controller','mosfet','diode')          # full records with facts the evaluator reads
 _SET = re.compile(r'\bR[A-Z]* ?=? ?[\d.]+ ?k[oOΩ]')    # a clock given at a stated setting resistor
 FAMILY_MIN = 5                                          # letters and digits of a text that may name a family by its start
+
+
+# an average over a time T passes 1/sqrt(2) of a sinusoid at this over T: sin(pi x) / (pi x) = 1/sqrt(2)
+AVERAGE_BW = 0.442946
 
 
 def _si(x,scale):
@@ -100,6 +112,10 @@ def _sources(record):
             out[name] = [key]
     if 'I_sw_max_A' in out and library.topology(record.get('summary','')).endswith('controller'):
         del out['I_sw_max_A']                           # its switches are other parts
+    if kind == 'ic' and 'f_bw_Hz' not in out:
+        out.update({'f_bw_Hz':[k] for k in ('conversion_time_us','gain_bandwidth_MHz') if k in params})
+    if 'bandwidth_load_kohm' in params:
+        out['f_bw_ohm_Hz'] = ['bandwidth_kHz','bandwidth_load_kohm']
     if kind in CONSUMERS and params.get('supply_A',{}).get('typ'):
         out['I_supply_A'] = [k for k in ('supply_A','supply_max_A') if k in params]
     if kind == 'inductor':
@@ -117,7 +133,18 @@ def facts(record):
     scale = {name:x for name,_,x,_ in SPANS}
     order = {name:o for name,_,_,o in RATINGS}
     for name,keys in _sources(record).items():
-        if name in scale:
+        if keys == ['conversion_time_us']:               # a converter that averages its input over the conversion
+            v = _span([params[keys[0]]])
+            v = [_si(AVERAGE_BW/x,1e6) for x in (reversed(v) if isinstance(v,list) else (v,))]
+            out[name] = v if len(v)>1 else v[0]
+        elif name == 'f_bw_ohm_Hz':                      # the widest at the smallest resistor, the narrowest at the largest
+            f,r = (params[k] for k in keys)
+            v = sorted({_si(f['max']*r['min'],1e6),_si(f['min']*r['max'],1e6)})
+            out[name] = v if len(v)>1 else v[0]
+        elif keys == ['gain_bandwidth_MHz']:             # an op-amp's closed loop at a gain of 1
+            v = _span([params[keys[0]]])
+            out[name] = [_si(x,1e6) for x in v] if isinstance(v,list) else _si(v,1e6)
+        elif name in scale:
             v = _span([params[k] for k in keys],name!='f_sw_Hz' or len(keys)==1)      # no clock mode is the typical one
             if name=='cj_F':
                 curve = [q[1] for q in (record.get('curves',{}).get('cj_vs_vr') or {}).get('points',[]) if q[0]>=1]
@@ -171,6 +198,18 @@ def table(root=ROOT):
     """The board records as ({match, mpn, data, source, sources}, ...). Read once per process: do not change it."""
     return tuple(dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s)
                  for r in records(root).values() if (d := facts(r)) for s in (sources(r),))
+
+
+@lru_cache(maxsize=2)
+def sense_bandwidth(monitor=False):
+    """(typ, lo, hi, n) of the input bandwidth (Hz) over the recorded current-sense amplifiers, or over the power monitors, which
+    average over a conversion: the median of their typical values, the least and the largest. For such a part that no record
+    names. An amplifier whose bandwidth the board's load resistor sets is no example of another's."""
+    from haslam.intent.facts import interval
+    key = 'conversion_time_us' if monitor else 'bandwidth_kHz'
+    v = [interval(facts(r)['f_bw_Hz'],r['mpn']) for r in records().values()
+         if r['class']=='ic' and key in r['params'] and 'bandwidth_load_kohm' not in r['params']]
+    return median(x[0] for x in v),min(x[1] for x in v),max(x[2] for x in v),len(v)
 
 
 def plain(name):

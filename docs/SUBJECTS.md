@@ -561,7 +561,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - BMS: [rules/power/chargers-bms#charger-and-bms-checks-to-emit](topics/rules/power/chargers-bms.md#charger-and-bms-checks-to-emit); [ideas/inventory-rules-power#circuit-classes](ideas/inventory-rules-power.md#circuit-classes)
 - BMS-01: [rules/power/chargers-bms#chargerbms-rule-ids](topics/rules/power/chargers-bms.md#chargerbms-rule-ids)
 - BO: [solvers/bayesian-tuning#tools-and-evidence](topics/solvers/bayesian-tuning.md#tools-and-evidence)
-- board: [code parts/board.py](../haslam/src/haslam/parts/board.py) What the board physics (haslam.excite) learns about a part from the text on a board
+- board: [physics/victim-pickup#3-priors-and-their-sources](topics/physics/victim-pickup.md#3-priors-and-their-sources); [code parts/board.py](../haslam/src/haslam/parts/board.py) What the board physics (haslam.excite) learns about a part from the text on a board
 - board corpus: [research/data/README](research/data/README.md)
 - board intent file: [workflow/brief-to-board#f-the-board-intent-file](topics/workflow/brief-to-board.md#f-the-board-intent-file)
 - board labels: [research/placement/haslam-exact-legality#kicad-loop-order-silk-labels](research/placement/haslam-exact-legality.md#kicad-loop-order-silk-labels) (worked, 2026-10)
