@@ -240,13 +240,15 @@ def _capacitance(v: str) -> float | None:
     return None
 
 
-_NOT_FITTED = re.compile(r'(?<![A-Za-z0-9])(?:DN[PFIM]|N[MFCP]|NO[ _-]?(?:POP|FIT|LOAD|STUFF|MOUNT)|'
+_NOT_FITTED = re.compile(r'^\s*NA\s*[(/]|(?<![A-Za-z0-9])(?:DN[PFIM]|N[MFCP]|NO[ _-]?(?:POP|FIT|LOAD|STUFF|MOUNT)|'
                          r'(?:DO )?NOT[ _-](?:FIT|PLACE|POPULATE|MOUNT|INSTALL|STUFF)\w*)(?![A-Za-z0-9])', re.I)
 
 
 def not_fitted(text: str | None) -> bool:
-    """True when a value field says the part is left off the board: '0R DNP', '10k/DNP', '0R NM', 'NC'. KiCad's own
-    attribute is Part.dnp (haslam.circuit.netlist)."""
+    """True when a resistor's value field says that it is left off the board: '0R DNP', '10k/DNP', '0R NM', 'NC', 'NA(0R/R0402)' (one maker's
+    word on 84 corpus boards, on connectors and ICs as well: not assembled). Resistors only: on a
+    capacitor NF is a unit ('100 NF'), and a jumper's NC says how it is closed. KiCad's own attribute is Part.dnp
+    (haslam.circuit.netlist)."""
     return bool(_NOT_FITTED.search(text or ''))
 
 

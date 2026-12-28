@@ -140,7 +140,7 @@ def test_a_controllers_input_behind_a_0_ohm_resistor_is_its_bus():
     # an assumed bus does not refute a name's voltage that lies in its range
     assert B.build(_controller("VIN_RAW", "9V_VIN"))["nets"]["9V_VIN"]["volts"] == 9.0
     # a resistor that is left off the board ties nothing
-    for value in ("0R DNP", "0R/DNP", "0R NM", "0 (not fitted)"):
+    for value in ("0R DNP", "0R/DNP", "0R NM", "0 (not fitted)", "NA(0R/R0402)"):
         assert B.build(_controller("+24V", "5V_VIN", link=value))["nets"]["5V_VIN"]["volts"] == 5.0, value
 
 
@@ -159,8 +159,8 @@ def test_volts_stated_on_either_side_of_a_0_ohm_resistor_hold_for_both():
     assert _bus_and_input(**{"5V_VIN": 24.0, "+24V": 24.0})[3] == []
 
 
-def _room(V, va, below=None, enable=None):
-    return O.input_room(V, dict(abs=va, below=below, enable=enable), 0.05 * V)
+def _room(V, va, below=None):
+    return O.input_room(V, dict(abs=va, below=below), 0.05)
 
 
 def test_an_input_pins_room_ends_below_ground_too():
@@ -168,7 +168,6 @@ def test_an_input_pins_room_ends_below_ground_too():
     assert _room(5.0, 100.0) == (pytest.approx(5.3), "below")                       # the usual -0.3 V, assumed
     assert _room(5.0, 100.0, below=0.5) == (pytest.approx(5.5), "below")            # the record's
     assert _room(12.0, 16.0) == (pytest.approx(1.6), "above")
-    assert _room(5.0, 100.0, enable="EN") == (pytest.approx(5 - 1.5 + 0.04), "enable")
     assert _room(42.0, 45.0)[0] == pytest.approx(2.1)                               # above the derated line: the plain 5 %
 
 
@@ -183,19 +182,38 @@ def test_a_negative_swing_past_the_pins_rating_is_priced():
     assert d["volts"] == pytest.approx(40.0) and u == pytest.approx(40 / 5.3)
 
 
-def test_the_room_spans_the_bus_and_is_sampled():
-    """A bus of unknown voltage: the room over its interval, a parameter of every aggressor's corners."""
-    b = _controller("VIN_RAW", "VIN_RAW", value="LM5146RGYR")
+def _rated(b, net):
     br = B.build(b)
-    lo, hi = br["nets"]["VIN_RAW"]["volts_assumed"]["interval"]
     bd = M.build(b, br)
     srcs = S.add_all(bd, br)
     P, led = ledger_for(bd, br, srcs, None)
-    o = next(o for o in O.rate_victims(O.observers(bd, br, srcs), P, led, bd, br, srcs) if o.name == "supply:U2:VIN_RAW")
-    p = led.get(o.name, "rx_budget_V")
-    assert p.lo == pytest.approx(min(_room(v, 100.0, 0.3)[0] for v in (lo, hi))) and p.lo < p.typ < p.hi
-    assert all(P[s.name][("rx", o.name, "rx_budget_V")] is p for s in srcs)
-    assert O.rx_at(o, srcs[0].name, {(o.name, "rx_budget_V"): p.lo}) == (p.lo, None)
+    o = next(o for o in O.rate_victims(O.observers(bd, br, srcs), P, led, bd, br, srcs) if o.name == f"supply:U2:{net}")
+    return br, o, P, led.get(o.name, "rx_budget_V"), srcs
+
+
+def test_the_room_follows_the_bus_voltage_of_the_corner():
+    """A bus of unknown voltage: a corner's noise and its room are at one voltage. An aggressor on another bus gets a sample of it."""
+    br, o, P, p, srcs = _rated(_controller("VIN_RAW", "VIN_RAW", value="LM5146RGYR"), "VIN_RAW")
+    lo, hi = br["nets"]["VIN_RAW"]["volts_assumed"]["interval"]
+    assert p.lo == pytest.approx(min(_room(v, 100.0, 0.3)[0] for v in (lo, hi)))
+    assert p.hi == pytest.approx((0.85 * 100 + 0.3) / 2)                            # where the ways up and down are equal
+    cell = next(s for s in srcs if s.kind == "cell")
+    v = P[cell.name]["V"]
+    assert not any(k[0] == "rx" and k[1] == o.name for k in P[cell.name] if isinstance(k, tuple))
+    for volts in (lo, 20.0, hi):
+        assert O.rx_at(o, cell.name, {(v.subject, v.name): volts}) == (pytest.approx(_room(volts, 100.0, 0.3)[0]), None)
+    for s in srcs:
+        if s.kind != "cell":
+            q = P[s.name][("rx", o.name, "rx_bus_V")]
+            assert (q.lo, q.hi) == (lo, hi) and O.rx_at(o, s.name, {(q.subject, q.name): lo})[0] == pytest.approx(_room(lo, 100.0, 0.3)[0])
+
+
+def test_the_range_of_an_assumed_rating_covers_its_steps():
+    """The next standard rating rises in steps with the bus, so the ends of the bus's range miss the least and the largest room."""
+    br, _, _, p, _ = _rated(_controller("VIN_RAW", "VIN_RAW"), "VIN_RAW")
+    lo, hi = br["nets"]["VIN_RAW"]["volts_assumed"]["interval"]
+    fine = [_room(lo + (hi - lo) * k / 20000, None)[0] for k in range(20001)]
+    assert p.lo == pytest.approx(min(fine), rel=2e-3) and p.hi == pytest.approx(max(fine), rel=2e-3)
 
 
 def test_a_controllers_input_pin_is_held_to_its_rating_not_to_a_logic_margin():
@@ -204,7 +222,7 @@ def test_a_controllers_input_pin_is_held_to_its_rating_not_to_a_logic_margin():
     _, o, led = _supply(b, "+24V")
     assert o.bound == pytest.approx(0.85 * 30 - 24)                 # assumed: the standard rating from 1.25 x 24 V, and asked
     assert [p.source for p in led.params.values() if p.subject == o.name] == ["prior"]
-    assert "parts.U2.pins.VIN.margin_V" in led.get(o.name, "rx_budget_V").basis
+    assert "parts.U2.pins.VIN.margin_V (the peak deviation the pin stands in both directions" in led.get(o.name, "rx_budget_V").basis
     _, o, _ = _supply(b, "+24V", {"parts": {"U2": {"pins": {"VIN": {"margin_V": 14.0}}}}})
     assert (o.bound, o.src_class) == (14.0, "intent")
 
@@ -234,6 +252,33 @@ def test_a_stated_margin_always_holds():
     assert o.bound == pytest.approx(1.2) and "parts.U2.pins.VCC.margin_V" in o.basis
     p = said(VIN=[1.0, 2.0, 3.0], VCC=9.0).meta["rx"].budget
     assert (p.lo, p.typ, p.hi) == (1.0, 2.0, 3.0)
+
+
+def test_each_input_and_enable_pin_has_a_limit_of_its_own():
+    """LM5146 (100 V, -0.3 V) on a 5 V bus with EN, or a second input pin, on the net."""
+    def said(more, **m):
+        b = _controller("+5V", "+5V", value="LM5146RGYR", more=more)
+        return _supply(b, "+5V", {"parts": {"U2": {"pins": {k: {"margin_V": v} for k, v in m.items()}}}} if m else None)[1].bound
+    en, two = (("EN", "+5V"),), (("AVIN", "+5V"),)
+    assert said(en) == said(en, VIN=26.0) == pytest.approx(5 - 1.5 + 0.04)          # the enable pin's threshold holds
+    assert said(en, EN=50.0) == pytest.approx(5.3)                                  # the input pin's rating below ground holds
+    assert said(en, EN=50.0, VIN=26.0) == 26.0 and said(en, VIN=2.0) == 2.0
+    assert said(two) == said(two, AVIN=26.0) == said(two, VIN=26.0) == pytest.approx(5.3)
+    assert said(two, AVIN=26.0, VIN=30.0) == 26.0
+
+
+def test_a_stated_margin_past_the_way_down_is_kept_and_said():
+    b = _controller("+5V", "+5V", value="LM5146RGYR")
+    br = B.build(b)
+    bd = M.build(b, br)
+    srcs = S.add_all(bd, br)
+    for margin, notes in ((26.0, 1), (5.0, 0)):
+        facts, bd.assumptions = {"parts": {"U2": {"pins": {"VIN": {"margin_V": margin}}}}}, []
+        P, led = ledger_for(bd, br, srcs, facts)
+        o = next(o for o in O.rate_victims(O.observers(bd, br, srcs), P, led, bd, br, srcs, facts) if o.name == "supply:U2:+5V")
+        said = [a for a in bd.assumptions if "margin_V" in a]
+        assert o.bound == margin and len(said) == notes
+        assert not said or "both directions" in said[0] and "5.3 V" in said[0]
 
 
 def test_a_converters_rectified_output_is_a_rail_by_the_circuit():

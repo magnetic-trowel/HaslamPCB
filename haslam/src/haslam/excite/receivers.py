@@ -40,7 +40,7 @@ Receivers, by the pin's function (its name and its IC's class, haslam.circuit.ro
   converter IC (ADC, DAC, audio): the bandwidth the facts state, else the part's record (haslam.parts.board: f_bw_Hz),
   else, for a current-sense amplifier or a power monitor, the range over the recorded ones; else none (a sampling ADC sees the spike);
   B the old class budget (1 mV).
-- input, supply: a controller's input pin (haslam.excite.observe.input_budget), a supply pin whose margin the facts state: the
+- input, supply: a controller's input pin (haslam.excite.observe.PinRoom), a supply pin whose margin the facts state: the
   peak against B, no pole.
 - direct: crystal and RF pins keep their bounds (an oscillator or a receiver sees the copper's noise in its band).
 
@@ -186,10 +186,14 @@ class Receiver:
     f_own: Param | None = None     # Hz: the blanking pole for that source
     basis: str = ""
     params: list = field(default_factory=list)
+    room: object = None            # a controller's input pins: their room at a corner's bus voltage (haslam.excite.observe.PinRoom)
     f_sample: tuple | None = None  # (typ, lo, hi) Hz: the rate a power monitor samples at before it averages
 
     def at(self, s_name=None, pt=None):
         """(B, f_rx or None) for aggressor s_name at corner point pt ({(subject, name): value}; None: typical)."""
+        if self.room is not None:
+            return self.room.at(s_name, pt), None
+
         def v(p):
             if p is None:
                 return None

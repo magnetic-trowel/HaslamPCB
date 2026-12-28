@@ -87,16 +87,16 @@ Before, the term held the raw nanosecond peak to a DC budget: a feedback pin of 
 
 ## 6. A controller's input pin
 
-A supply pin is held to 5 % of its rail, a logic noise margin. The input pin of a converter controller whose switches are parts of their own feeds only the controller's regulator; the logic runs on that regulator's output (VCC, with its own capacitor), which keeps the 5 %. The input pin is held to what it stands (`haslam.excite.observe.controller_inputs`, `input_room`):
+A supply pin is held to 5 % of its rail, a logic noise margin. The input pin of a converter controller whose switches are parts of their own feeds only the controller's regulator; the logic runs on that regulator's output (VCC, with its own capacitor), which keeps the 5 %. The input pin is held to what it stands (`haslam.excite.observe.controller_inputs`, `PinRoom`):
 
 - upwards, to 0.85 x its absolute maximum, as a switch is;
 - downwards, to its rating below ground. On a 5 V bus a 100 V part has 80 V upwards but only 5.3 V downwards;
-- with an enable pin on the same net, down to that pin's threshold.
+- an enable pin on the same net has a limit of its own: a dip to its threshold.
 
 The supply observer holds the size of a peak, not its sign, and both edges of an aggressor occur: the smallest of these is the limit for both directions. It is never less than the 5 %.
 
-The ratings are the part's record's. Without one, the absolute maximum is the next standard one from 1.25 x the bus. The rating below ground is then -0.3 V: 155 of the 160 converter and charger records that state one say so, the others -0.2 to -0.5 V. Both are marked assumed and asked (`parts.<ref>.pins.<pin>.margin_V`). The limit is a ledger parameter (`rx_budget_V`) over the interval of the bus's volts, sampled at the corners.
+The ratings are the part's record's. Without one, the absolute maximum is the next standard one from 1.25 x the bus. The rating below ground is then -0.3 V: 155 of the 160 converter and charger records that state one say so, the others -0.2 to -0.5 V. Both are marked assumed and asked (`parts.<ref>.pins.<pin>.margin_V`). At a corner the limit is taken at that corner's bus voltage, the one the noise is priced at. The ledger row (`rx_budget_V`) gives its range over the bus's interval. An assumed rating steps up with the bus, so the range covers those steps too.
 
-The limit is per pin. Any other pin of the controller on that net keeps the net at 5 %: its logic or driver supply (VCC, VM), a drain or current sense (VDRAIN, CSP), a strap. So does a controller whose only other supply pin is fed from the input through a resistor. A stated `margin_V` always replaces its own pin's limit, wider or tighter, on any supply pin; the other pins on the net keep theirs, and the least holds.
+The limit is per pin. Any other pin of the controller on that net keeps the net at 5 %: its logic or driver supply (VCC, VM), a drain or current sense (VDRAIN, CSP), a strap. So does a controller whose only other supply pin is fed from the input through a resistor. A stated `margin_V` is the peak deviation the pin stands in both directions, up and down: on a 12 V bus a 45 V pin stands 26 V up but only 12.3 V down. It always replaces its own pin's limit, wider or tighter, on any supply pin; the other pins on the net keep theirs, and the least holds. One that exceeds the way down is kept, and a note says so.
 
 Not judged: a dip under the part's undervoltage lockout that lasts long enough to trip it. Some records give the threshold, mostly at VCC behind its capacitor (LM5122, LM5146); none says how long a dip must last, and a threshold alone would price a nanosecond dip as a reset. Nor is a high-side current that the controller senses from this pin. An input pin named VDD (TPS40305) keeps the 5 %, as does a controller that the brief takes for its own low-side switch.
