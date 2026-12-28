@@ -451,6 +451,8 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, rec
                 add(ref, x*x*ohms)
                 remaining -= x*x*ohms
             add(ld["ref"], remaining, loss=False)
+        elif "own_share" in ld:                          # a motor driver: its own current, all of it where the motor's gave way
+            add(ld["ref"], min(x, cv.get(ld["key"], x) * ld["own_share"]) * volts(ld), loss=False)
         elif not ld.get("pass_through") and not ld.get("off_board") and pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
             add(ld["ref"], x * volts(ld), loss=False)
     # One switch conducts on each physical output. A paired winding
@@ -467,7 +469,8 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, rec
             c = f["cell"]
             v = cv.get(c["src"]) or {}
             # the cell's ledger corner (haslam.excite.params); a corner without V_V reads the fed rail's brief volts
-            IL, D, V = v.get("I_A", 1.0), min(max(v.get("D", 0.5), 0.02), 0.98), v.get("V_V", DC.rail_mag(dcp, r))
+            IL, D, V = v.get("I_A", 1.0), min(max(v.get("D", 0.5), 0.02), 0.98), v.get("V_V")
+            V = DC.rail_mag(dcp, r) if V is None else V      # a floating output has no volts of its own to ground
             if "I_q_A" in v:
                 # its rail has no load (heat.evaluate): the converter idles; its controller draws its quiescent
                 # current from the input and turns all of it into heat (it delivers nothing)

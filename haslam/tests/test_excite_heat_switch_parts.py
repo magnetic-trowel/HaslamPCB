@@ -58,6 +58,13 @@ def test_a_stated_efficiency_splits_by_on_time():
 def test_an_integrated_switch_stays_at_the_controller():
     heat = H.part_heat(BD, _plan(_cell(high=None), False), CV, {}, {})
     assert heat["U1"] > 0 and "Q1" not in heat
+
+
+def test_a_floating_output_needs_no_volts_to_ground():
+    pl = _plan(_cell(high=None), False)
+    known = H.part_heat(BD, pl, CV, {}, {})
+    del pl.volts["OUT"]
+    assert H.part_heat(BD, pl, CV, {}, {}) == known
     assert H.switch_parts(_cell(high="U1", rect=None, low="U1"), 0.5) == [("U1", 1.0, True)]
 
 

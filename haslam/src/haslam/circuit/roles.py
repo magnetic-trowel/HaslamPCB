@@ -353,6 +353,20 @@ ANALOG_PIN = rx(r'^(A?IN\d*[+-]?|[+-]IN\w*|IN[+-]\w*|INP\w*|INN\w*|AIN\w*|ADC\w*
                  r'VP|VN|VIN[+-]|V[+-]IN|SENSEP|SENSEN|-|\+|-IN\w*|\+IN\w*|IN[AB][+-]|[+-]IN[AB])$')
 OPAMP_IN_PIN = rx(r'^([+-]|IN[+-]|[+-]IN|[+-]IN[A-D]?|IN[A-D]?[+-]|IN[A-D]?_?[PN]|[+-]IN_?[A-D]|V[+-]IN|INP|INN|NON-?INV\w*|INV\w*|IN_?[PN]\d?)$')
 
+# the names that say what a pin is: a record's name that is none of these leaves the pin to the rules for unnamed pins (unnamed)
+READ_PINS = (PWR_PIN, GND_PIN, SW_PIN, OUT_PIN, IN_PIN, FB_PIN, SUPPLY_PIN, BOOT_PIN, CP_PIN, EN_PIN)
+# the pins that set or tell what a converter does, by the words of their names (SS/TR, RT/CLK, COMP1): none carries its power, so a
+# record that calls a pin so has said what it is
+CONTROL_WORD = rx(r'^N?(P(WR)?_?G(OO)?D?\d?|PG_\w+|PWRGD|POK|MODE|M|SYNCH?(IN|OUT)?\d?|SYNC_?OUT|SS\d?|C?SS|SST|TR|TRK|TRACK|DELAY|DLY|RT\d?|RON|TON|TOFF|CT|CF|RC|RTCT|ROSC|R?FMIN|'
+                  r'OSC|CLK|CLKOUT|FSW|FREQ|FS|FSET|FSEL|RF|FPWM|PWM|PFM|SKIP|PS|PSM|HYS|DEMB|RAMP|SLOPE|I?COMP\w?|COMP\d|VC|ITH|EAO|EAI|EANI|INV|REF|V_?REF\w*|BGREF|BG|'
+                  r'R?ILIM\w*|I?LIM(IT)?|OCSET|TRIP|RCL|CLS|CL|IPK|V?I?SET\d?|RSET|IADJ|IREF|ICHG|IMON|IS|ISENSE?|ISNS[+-]?|CS[PNG]?\d?|CSS|ZCD|UV|OV|UVLO|OVP|OVLO|LINEUV|LINE|RES|'
+                  r'RESET|RST|FAULT|FLT|STAT\d?|LBI|LBO|DIM|SD|DIS|SLEEP|VSEL\d?|SEL\d?|CFG\d?|ADDR?|SDA|SCL|TS|TTC|TMR|LV|TEST|NC|DNC|N\.C\.|UNSPECIFIED|CTRL|CTL|CONTROL|VCONTROL|'
+                  r'PROG|TEMP|THERM|NTC|DITH|TSET|DTC?|RTD|RSLOPE|RFREQ|VERR|IBAT|'
+                  r'(UG|LG|G|H|L|HI|LO)DRV|DRV[HL]\d?)$')
+# the pin of a converter's internal supply, by the names that records give it (REGN of a BQ24xxx, VREG5 of a TPS51xxx, BP of a TinySwitch): it has a
+# capacitor and may feed other parts, but is not the output that the converter delivers to
+INTERNAL_SUPPLY = rx(r'^(REGN|VREG[35]|V?BIAS|BP[SP]?\d*|BYP|V7V)$')
+
 GND_NET = rx(r'(^|[^A-Z])(A|D|P|S|C|E)?GND|^VSS|^0V$|^GND|GND$|GROUND')
 GND_ANY = rx(r'GND|VSS|EARTH|CHASSIS|GROUND')
 NEG_PWR_NET = rx(r'(^|[^A-Z])(BAT\w?|BATT\w*|PACK|CELL|PWR|POWER|DC|MAINS|CHG|SUPPLY|LOAD|B|P)\s*_?\s*(-|NEG|MINUS)$|^-$')
@@ -1079,8 +1093,7 @@ def inverting_rectifier(nl: Netlist, roles: Roles, swn, ind_ref=None):
             continue
         part = nl.parts[p.ref]
         o = nl.other_net(part, swn)
-        fn = (p.fn or '').upper()
-        k = fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-') or (not fn and p.number == '1' and len(part.active_pins()) == 2)
+        k = terminal(p) == 'K' or (not p.fn and p.number == '1' and len(part.active_pins()) == 2)
         nv_ = V.net_voltage(o) if o else None
         if k and o and o not in g and (nv_[0] < 0 if nv_ else bool(roles.caps_to.get(o))):
             return p.ref, o
@@ -1140,10 +1153,16 @@ def _record_pin(text) -> str:
     return head if re.fullmatch(r'[A-Z0-9/+_.-]{1,12}', head) else ''
 
 
+_EXPOSED = rx(r'exposed|thermal|\bpad(dle)?\b|\btab\b')
+_BELOW = rx(r'^(VNEG|V?OUT-|V?OUTN)$')
+# the summary of a part that can only invert (a charge-pump inverter, an inverting power module), not of one that also steps up or doubles
+_INVERTS = rx(r'(?<!or )(?<!and )(?<!/)(charge-pump inverter(?! or)|\binverting (buck-boost(?! output)|converter|power module))')
+
+
 @lru_cache(maxsize=512)
 def _record_pins(text: str):
-    """[(part number, {pad number: function})] of the converters the parts library's full records name for a board's
-    part text (haslam.parts.board.full: the part itself, else its family), () when none."""
+    """[(part number, {pad number: function}, the exposed pads, which a board may number otherwise or leave out, the pads whose output is below
+    ground)] of the converters the parts library's full records name for a board's part text (haslam.parts.board.full: the part itself, else its family), () when none."""
     from haslam.parts import board as PB
     from haslam.parts import library as PL
     out = []
@@ -1151,36 +1170,91 @@ def _record_pins(text: str):
         r = PL.load(path)
         pins = ((r.get('package') or {}).get('pins') or {}) if r.get('class') in ('controller', 'charger') else {}
         if pins:
-            out.append((r['mpn'], {str(k).upper(): _record_pin(v) for k, v in pins.items()}))
+            names = {str(k).upper(): _record_pin(v) for k, v in pins.items()}
+            out.append((r['mpn'], names, {str(k).upper() for k, v in pins.items() if {str(k).upper(), _record_pin(v)} & {'EP', 'TAB'} or _EXPOSED.search(str(v))},
+                        {k for k, f in names.items() if _BELOW.match(f) or OUT_PIN.match(f) and not f.endswith('+') and _INVERTS.search(r.get('summary') or '')
+                         or f == 'CPOUT' and _INVERTS.search(r.get('summary') or '')}))
     return tuple(out)
+
+
+def by_record(p) -> bool:
+    """Whether a pin has its name from its part's record (_library_pins), not from the board."""
+    return bool(p.__dict__.get('by_record'))
+
+
+def pin_read(fn) -> bool:
+    """Whether a pin's name is one that says here what the pin is."""
+    return any(rx_.match(fn) for rx_ in READ_PINS)
+
+
+def control_pin(fn) -> bool:
+    """Whether a pin's name is one of a converter's control pins (COMP, SS/TR, RT/CLK)."""
+    first = re.split(r'[/_]', fn)[0]
+    return CONTROL_WORD.match(first) is not None or first != fn and EN_PIN.match(first) is not None
+
+
+def internal_supply(fn) -> bool:
+    """Whether a pin's name is that of a converter's internal supply (REGN, VREG5, BP/M)."""
+    return INTERNAL_SUPPLY.match(fn.split('/')[0]) is not None
+
+
+def unnamed(p) -> bool:
+    """Whether the rules for a pin without a name hold for a pin: it has none, or one that came from a part's record (_library_pins)
+    and that no rule here reads (SNS, L, SYS) and that is no control pin's (SS, COMP). A record's names add to what the circuit tells of a pin and take none of it away;
+    a name that the board itself gives has always been the last word."""
+    return not p.fn or by_record(p) and not pin_read(p.fn) and not control_pin(p.fn)
+
+
+def _agreed(maps: list) -> dict:
+    """{pad: function} on which the pin maps of several records agree: the names say the same (VOUT and OUT, not SW1 and SW2).
+    A record that states no name for a pad leaves it to the others, as long as no two of the maps contradict each other."""
+    says = lambda f: (tuple(bool(rx_.match(f)) for rx_ in READ_PINS), re.sub(r'\D', '', f)) if pin_read(f) else f
+    names = {k: [m.get(k, '') for m in maps] for k in dict.fromkeys(k for m in maps for k in m)}
+    clash = any(len({says(f) for f in fs if f}) > 1 for fs in names.values())
+    return {k: next(filter(None, fs), '') for k, fs in names.items() if len({says(f) for f in fs if f or clash}) == 1}
 
 
 def _library_pins(nl: Netlist):
     """A converter whose pads carry no pin names (an Eagle, Altium or KiCad 5 import) takes them from the parts
-    library's record of its part number: its package's pin map. Only when the records of the package's pin count
-    agree on every pad (a family is made in several packages, of several orders), and the board's nets do not
-    contradict the map: no input, switch, bootstrap or output pin on a net named ground. The names read as if the
-    board's library had them; the board's own pin names always stand."""
+    library's record of its part number: its package's pin map. A pad takes the name on which the records of the
+    package's pin count agree (_agreed: a family is made in several packages, of several orders), and none when the board's nets
+    contradict the map: no input, switch, bootstrap or output pin on a net named ground. A name the rules
+    here do not read leaves the pin to the rules for unnamed pins (unnamed); the board's own pin names always stand."""
     for part in nl.parts.values():
         act = part.active_pins()
         if len(act) < 3 or len(act) > 64 or any(p.fn and p.fn != p.number for p in act):
             continue
         have = {p.number.upper() for p in part.pins if p.number}
-        maps = []
-        for _mpn, m in _record_pins(part_number_text(part)):
-            sig = {k for k, f in m.items() if f != 'EP'}
-            if sig - {'TAB'} <= have and len(have - set(m)) <= 1:        # the board may draw one more pad: the tab or exposed pad
-                maps.append(m)
-        if not maps or any(m != maps[0] for m in maps[1:]):
-            continue
-        m = maps[0]
+        maps, low = [], set()
+        for _mpn, m, pad, below in _record_pins(part_number_text(part)):
+            if set(m) - pad <= have and len(have - set(m)) <= 1:        # the board may draw one more pad: the tab or exposed pad
+                maps.append({k: f for k, f in m.items() if k in have})
+                low |= below
+        m = _agreed(maps)
         gnd = {n for n in part.nets if n in nl.nets and GROUND_NAME.match(nl.nets[n].short.lstrip('/'))}
         if any(p.net in gnd and re.match(r'^(P?VIN|IN|SW|LX|PH|BST|BOOT|BS|VOUT)', m.get(p.number.upper()) or '') for p in act):
             continue
         for p in part.pins:
             f = m.get((p.number or '').upper())
             if f:
-                p.__dict__['fn'] = f
+                p.__dict__.update(fn=f, by_record=True, below=(p.number or '').upper() in low)
+        # an MC34063's or TL497's switch collector on its current-sense pin is at the supply, behind the sense resistor: its emitter switches
+        sense = {p.net for p in part.pins if by_record(p) and re.match(r'^IPK', p.fn)}
+        for p in part.pins:
+            if by_record(p) and p.fn == 'SWC' and p.net in sense:
+                p.__dict__['fn'] = ''
+
+
+def _switching_outputs(nl: Netlist, roles: Roles):
+    """An output that a record names OUT and that holds an inductor but no capacitor to ground is the part's switch (LM2574, L7980, BQ24103): the
+    pin reads SW from here on. Not a module's, whose inductor is inside, nor one that shares its net with another active part, whose
+    transistors are the switch then (L6599)."""
+    for part in nl.parts.values():
+        for p in part.pins:
+            if by_record(p) and OUT_PIN.match(p.fn) and no_supply(roles, p) and roles.parts[part.ref].subtype != 'regulator_module':
+                on = {roles.parts[q.ref].kind for q in nl.pins(p.net) if q.ref != p.ref}
+                if 'inductor' in on and on <= {'inductor', 'diode', 'capacitor', 'resistor', 'test_point'}:
+                    p.__dict__['fn'] = 'SW'
 
 
 def infer_roles(nl: Netlist, inverting: bool = False) -> Roles:
@@ -1205,6 +1279,7 @@ def infer_roles(nl: Netlist, inverting: bool = False) -> Roles:
         _demote_inverter_outputs(nl, roles)
     _caps_index(nl, roles)
     roles.__dict__.pop('_sem', None)      # pin semantics may now read grounds and capacitors (unnamed pins)
+    _switching_outputs(nl, roles)
     _switch_nodes(nl, roles, inverting)
     _rails(nl, roles)
     _connector_types(nl, roles)
@@ -1504,8 +1579,7 @@ def _demote_inverter_outputs(nl: Netlist, roles: Roles):
             for q in nl.nets[n].pins:
                 if roles.parts[q.ref].kind != 'diode' or q.ref == ref:
                     continue
-                fn = (q.fn or '').upper()
-                cath = fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-') or (not fn and q.number == '1')
+                cath = terminal(q) == 'K' or (not q.fn and q.number == '1')
                 if cath and nl.other_net(nl.parts[q.ref], n) == g2:
                     out.add(g2)
     if not out:
@@ -1553,7 +1627,7 @@ def _on_switch_pin(nl: Netlist, roles: Roles, net: str, far: str, ref: str) -> s
         return f"switch pin {sw.label}"
     if ics and len({p.ref for p in ics}) == 1 and roles.parts[ics[0].ref].subtype in SWITCHER_SUBS and (far in g or capped(far)) \
             and all(p in ics or roles.parts[p.ref].kind == 'capacitor' for p in pins) \
-            and not any(p.fn or p.ptype not in ('', 'passive') for p in ics):
+            and not any(not unnamed(p) or p.ptype not in ('', 'passive') for p in ics):
         return f"unnamed pin {ics[0].label} of the switching regulator"
     qs = {p.ref for p in pins if roles.parts[p.ref].kind == 'transistor' and (p.fn or '').upper() not in ('G', 'B', 'GATE', 'BASE')}
     ds = {p.ref for p in pins if roles.parts[p.ref].kind == 'diode'
@@ -1616,13 +1690,18 @@ CLASS_D = rx(r'\bMAX9835\d|\bMAX9836\d|\bMAX9837\d|\bmax98357|\bTPA2\d{3}|\bTPA3
              r'\bSSM2[35]\d{2}|\bNS4168|\bNS4150|\bNS4160|\bTDA8932|\bTDA7491|\bIS31AP|\bclass.?D\b')
 
 
+def terminal(p) -> str | None:
+    """'A' or 'K' where a diode's pin says its terminal: by its name, or, without one, by its pad's number (A and C, A and K)."""
+    word = (p.fn or p.number or '').upper()
+    return 'A' if word in ('A', 'ANODE', 'A1', 'A2', '+') else 'K' if word in ('K', 'C', 'CATHODE', 'K1', 'K2', '-') else None
+
+
 def diode_side(part: Part, net: str, *, allow_number=True) -> str | None:
     """Return declared polarity, optionally falling back to KiCad's pad convention."""
     for p in part.pins_on(net):
-        if p.fn in ('A', 'ANODE', 'A1', 'A2', '+'):
-            return 'A'
-        if p.fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-'):
-            return 'K'
+        side = terminal(p)
+        if side:
+            return side
         if allow_number and len(part.active_pins()) == 2 and p.number in ('1', '2'):
             return 'K' if p.number == '1' else 'A'
     return None
@@ -1687,7 +1766,9 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
         # a bootstrap capacitor (to a net that is not ground) rides on every switch node: it does not make the IC's
         # pin less alone with the inductor (unnamed pins: obd-solar FRICTION #45, pad-number-only imports)
         boot = [p for p in alone if roles.parts[p.ref].kind == 'capacitor' and nl.other_net(nl.parts[p.ref], net) not in g]
-        alone = [p for p in alone if p not in boot] if len(alone) - len(boot) == 1 else alone
+        rest = [p for p in alone if p not in boot]
+        # (several pads of one pin, OUT and OUT of a BQ24103, are one pin)
+        alone = rest[:1] if len({(p.ref, p.fn) for p in rest}) == 1 and (len(rest) == 1 or by_record(rest[0])) else alone
         if (len(alone) == 1 and roles.parts[alone[0].ref].kind in ('ic', 'module') and not caps and len(roles.caps_to.get(other, ())) >= 2
                 and roles.sem(alone[0]) != 'supply'
                 and (roles.sem(alone[0]) == 'supply_out' or re.search(r'REG|LX|SW|VOUT|DCDC|SMPS|BUCK', alone[0].fn))):
@@ -1719,10 +1800,10 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
                             and {q.ref for q in nl.pins(end)} == {p.ref, ic_}):
                         boot.append(p)
             mine = [p for p in alone if p.ref == ic_]
-            if mine and len(mine) + len(boot) == len(alone) and not any(p.fn or p.ptype not in ('', 'passive')
+            if mine and len(mine) + len(boot) == len(alone) and not any(not unnamed(p) or p.ptype not in ('', 'passive')
                                                                         for p in mine):
                 alone = mine[:1]
-        if (alone and len(alone) == 1 and roles.parts[alone[0].ref].subtype in SWITCHER_SUBS and not alone[0].fn
+        if (alone and len(alone) == 1 and roles.parts[alone[0].ref].subtype in SWITCHER_SUBS and unnamed(alone[0])
                 and alone[0].ptype in ('', 'passive') and not caps and (len(roles.caps_to.get(other, ())) >= 1 or swname)
                 and not roles.sem(alone[0])):
             # (a far end with no capacitor of its own, its output behind a load switch, when the node's name says
@@ -1781,8 +1862,7 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
             pr_ = roles.parts[p.ref]
             if pr_.kind == 'diode' and pr_.subtype not in ('tvs', 'esd_array', 'zener'):
                 o = nl.other_net(nl.parts[p.ref], net)
-                side = next((('A' if q.fn in ('A', 'ANODE', 'A1', 'A2', '+') else 'K' if q.fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-')
-                              else ('K' if q.number == '1' else 'A') if len(nl.parts[p.ref].active_pins()) == 2 else None)
+                side = next((terminal(q) or (('K' if q.number == '1' else 'A') if len(nl.parts[p.ref].active_pins()) == 2 else None)
                              for q in nl.parts[p.ref].pins_on(net)), None)
                 if side != 'K' and o is not None and o not in g and o != other:
                     return False
@@ -1866,13 +1946,13 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
             pkg = all(re.search(r'TO-?220|TO-?252|TO-?263|D2?PAK|PowerPAK|PowerDI|LFPAK|DFN.?5x6|PG-?HSOF|TDSON|SuperSO|SO-?8|SOIC-8|'
                                 r'DirectFET|PQFN|VSONP|HSOF|Q5A|DQJ|SON5x6|TOLL', nl.parts[q].lib_id, re.I) for q in hi[:1] + lo[:1])
             # a driver drives a gate: an IC pin on one of the transistors' other nets that is not a ground or supply
-            # pin (a switching regulator's ground pin on a level shifter's source is no gate drive)
+            # pin, nor an enable a record names, which is an input (a switching regulator's ground or EN pin on a level shifter's source is no gate drive)
             drv = False
             for q in hi[:1] + lo[:1]:
                 for gn in nl.parts[q].nets - {net} - g:
                     for p in nl.pins(gn):
                         if roles.parts[p.ref].kind == 'ic' and roles.parts[p.ref].subtype in ('gate_driver', 'motor_driver', 'regulator_switching') \
-                                and roles.sem(p) not in ('ground', 'supply', 'supply_out'):
+                                and roles.sem(p) not in ('ground', 'supply', 'supply_out') and not (by_record(p) and EN_PIN.match(p.fn)):
                             drv = True
             power = ind or shunt or drv or pkg or (con and pkg)
             if not power:
@@ -1977,6 +2057,34 @@ LOGIC_TYPES = ('input', 'output', 'bidirectional', 'tri_state', 'open_collector'
 SUPPLY_OUT_SUBS = ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic', 'charger', 'charge_pump', 'load_switch')
 
 
+def no_supply(roles, p) -> bool:
+    """Whether a pin that a record calls an output is a switch or a drive, not a supply: a supply's output has a capacitor to ground,
+    and a net without one that holds an inductor or a rectifier is a switch node (the OUT of an LM2574 or L6599), one with a gate or base on
+    it, directly or behind one resistor, a drive (the OUT of a UC3845). A module and a load switch have no switch node:
+    their output feeds the diode or the inductor (an OR-ing diode, the next converter). A pad that nothing else is on supplies nothing."""
+    nl = roles.nl
+    if not by_record(p) or not p.net or p.net in roles.grounds or roles.caps_to.get(p.net):
+        return False
+    if all(q.ref == p.ref for q in nl.pins(p.net)):
+        return True
+    if roles.parts[p.ref].subtype not in ('regulator_module', 'load_switch') and any(
+            roles.parts[q.ref].kind == 'inductor' or roles.parts[q.ref].kind == 'diode' and roles.parts[q.ref].subtype not in ('tvs', 'esd_array', 'zener', 'led')
+            for q in nl.pins(p.net)):
+        return True
+    nets = {p.net} | {o for q in nl.pins(p.net) if roles.parts[q.ref].kind == 'resistor' and (o := nl.other_net(nl.parts[q.ref], p.net)) and o not in roles.grounds}
+    return any(roles.parts[q.ref].kind == 'transistor' and (q.fn or '').upper() in ('G', 'B', 'GATE', 'BASE') for n in nets for q in nl.pins(n))
+
+
+def own_supply(roles, p) -> bool:
+    """Whether a supply pin that a record names (VCC of an LM5116) is one the part makes for itself: the part has an input pin on another
+    net, and on this one are only its capacitors, resistors and bootstrap diode. Its volts are the part's, no rail's of the board."""
+    if not by_record(p) or not p.net or p.net in roles.grounds or re.match(r'^(P?V_?IN|A?VIN)', p.fn):
+        return False
+    nl = roles.nl
+    return any(re.match(r'^P?VIN\d?$', q.fn) and q.net and q.net != p.net for q in nl.parts[p.ref].active_pins()) and \
+        all(q.ref == p.ref or roles.parts[q.ref].kind in ('capacitor', 'resistor', 'diode', 'test_point') for q in nl.pins(p.net))
+
+
 def pin_sem(roles, p) -> str | None:
     """What a pin is, by its name first, its electrical type second, its name's weaker forms last:
     'ground', 'supply', 'supply_out', 'analog', 'signal' or None. Library types are often wrong, so a
@@ -1995,12 +2103,12 @@ def pin_sem(roles, p) -> str | None:
     if p.ptype == 'power_out' and kind in ('ic', 'module') and sub in SUPPLY_OUT_SUBS and not re.match(r'^(P?VIN\w*|AVIN|VI|IN\d?)$', fn):
         return 'supply_out'      # a PMIC's or charger's VSYS / VBAT typed power_out is its output, whatever the name says
     if SUPPLY_PIN.match(fn):
-        return 'supply'
+        return 'signal' if own_supply(roles, p) and _unannotated_pin_sem(p.net) != 'supply' else 'supply'
     if re.match(r'^\+?\d+V\d*$|^\+?\d+(\.\d+)?V$', fn, re.I):
         # '3V3', '5V', '+1.8V': a module's or IC's supply pin by its voltage; an output only when typed so
         return 'supply_out' if p.ptype == 'power_out' else 'supply'
-    if kind in ('ic', 'module') and (INT_OUT_PIN.search(fn) or (OUT_PIN.match(fn) and sub in SUPPLY_OUT_SUBS)):
-        return 'supply_out'
+    if kind in ('ic', 'module') and (INT_OUT_PIN.search(fn) or OUT_PIN.match(fn) and (sub in SUPPLY_OUT_SUBS or by_record(p))):
+        return 'signal' if no_supply(roles, p) else 'supply_out'
     if SIGNAL_PIN.match(fn):
         return 'signal'
     if p.ptype == 'power_in':
@@ -2013,7 +2121,7 @@ def pin_sem(roles, p) -> str | None:
         return 'supply'
     if GND_PIN.match(fn):
         return 'ground'
-    if not fn and not p.ptype and kind in ('ic', 'module', 'oscillator') and p.net:
+    if unnamed(p) and not p.ptype and kind in ('ic', 'module', 'oscillator') and p.net:
         return _unannotated_pin_sem(p.net) or _unannotated_pin_topology(roles, p.net, sub)
     return None
 
@@ -2108,9 +2216,11 @@ def _rails(nl: Netlist, roles: Roles):
         p_in = [p for p in pins if p.ptype == 'power_in' and roles.sem(p) == 'supply' and
                 roles.parts[p.ref].kind in ('ic', 'module', 'oscillator', 'led', 'crystal')]
         n_in_parts = len({p.ref for p in p_in})
-        reg_out = [p for p in pins if OUT_PIN.match(p.fn) and roles.parts[p.ref].subtype in ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic', 'charger', 'charge_pump')]
+        reg_out = [p for p in pins if OUT_PIN.match(p.fn) and not no_supply(roles, p) and (by_record(p) or roles.parts[p.ref].subtype in ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic', 'charger', 'charge_pump'))]
+        # (an EN that only a record names, tied to +2V5: the net's name still says a supply where the net also pulls other signals up)
+        pulls = len({o for p in pins if roles.parts[p.ref].kind == 'resistor' and (o := nl.other_net(nl.parts[p.ref], net)) and o not in g}) >= 2
         name_pin_in = [p for p in pins if roles.parts[p.ref].kind in ('ic', 'module', 'oscillator') and p.ptype != 'power_in'
-                       and roles.sem(p) == 'supply']
+                       and (roles.sem(p) == 'supply' or pulls and by_record(p) and _unannotated_pin_sem(net) == 'supply')]
         caps = roles.caps_to.get(net, [])
         int_out = [p for p in pins if roles.parts[p.ref].kind in ('ic', 'module') and INT_OUT_PIN.search(p.fn) and not p_out]
         if int_out and caps:
@@ -2124,11 +2234,16 @@ def _rails(nl: Netlist, roles: Roles):
             evs.append(ev('pintype', f"power_in pins on {n_in_parts} part(s) ({p_in[0].label})", MODERATE + min(1.0, 0.3 * (n_in_parts - 1))))
         elif name_pin_in:
             evs.append(ev('pinfunction', f"supply-named pins ({name_pin_in[0].label})", MODERATE))
+        # a converter module has its input capacitor inside: the pin its record names VIN is on a supply without one on the board (behind a filter inductor)
+        module_in = [p for p in pins if by_record(p) and roles.parts[p.ref].subtype == 'regulator_module' and IN_PIN.match(p.fn) and
+                     any(q.ref != p.ref for q in pins)]
+        if module_in and not caps:
+            evs.append(ev('pinfunction', f"input pin {module_in[0].label} of a converter module, whose capacitor is inside", STRONG))
         if caps:
             evs.append(ev('topology', f"{len(caps)} capacitor(s) to ground", min(2.4, 0.6 * len(caps))))
         # names absent (pad-number pins on a numbered net): a decoupled net carrying a regulator's pin is its input or
         # its output, a rail either way; a decoupled net on a connector is a power entry (name-audit gate 3)
-        reg_pin = [p for p in pins if roles.parts[p.ref].subtype in POWER_SUBS and not p.fn and not p.ptype]
+        reg_pin = [p for p in pins if roles.parts[p.ref].subtype in POWER_SUBS and unnamed(p) and not p.ptype]
         if len(caps) >= 2 and reg_pin and not (p_out or reg_out or p_in or name_pin_in):
             evs.append(ev('topology', f"decoupled pin {reg_pin[0].label} of {roles.parts[reg_pin[0].ref].subtype} "
                                       f"{reg_pin[0].ref} (its input or output)", MODERATE))
@@ -2204,7 +2319,7 @@ def _rails(nl: Netlist, roles: Roles):
         con_fed = bool(conns) and bool(p_in or name_pin_in) and not (p_out or reg_out) and not CTRL_NET.search(s)
         if con_fed:
             evs.append(ev('topology', f"supply pin {(p_in or name_pin_in)[0].label} fed from connector {conns[0].ref}", MODERATE))
-        if len(pins) <= 2 and not fed_rail and not (p_out or reg_out) and not ((powered_pins(pins) or name or con_sup) and caps) \
+        if len(pins) <= 2 and not fed_rail and not (p_out or reg_out or module_in) and not ((powered_pins(pins) or name or con_sup) and caps) \
                 and not (feed and (name or weak)) and not con_fed:
             evs.append(ev('count', f"only {len(pins)} pin(s)", -1.5))
         if SENSE_NAME.search(s) and not (p_out or reg_out or ind_out):
@@ -2297,6 +2412,31 @@ def _rails_behind(nl: Netlist, roles: Roles):
                 grew = True
 
 
+def _below_ground(nl, roles, before):
+    """The rails that a record calls an inverter's output are below ground: a name that states no sign (5V0_N) states the size, an unregulated
+    charge pump (no feedback pin) gives its input's volts, and of the others the board's bounds are those of the size."""
+    for net, nr in roles.rails.items():
+        p = next((p for p in nl.nets[net].pins if p.__dict__.get('below')), None)
+        vb = nr.attrs.get('volts') or {}
+        v, iv = vb.get('value'), vb.get('interval')
+        if p is None or nl.nets[net].short.lstrip('/').startswith('+') or vb.get('below_ground') or (v or 0) < 0:
+            continue
+        pins = nl.parts[p.ref].active_pins()
+        pump = any(CP_PIN.match(q.fn) or re.match(r'^CAP[+-]$', q.fn) for q in pins) and not any(FB_PIN.match(q.fn) for q in pins)
+        up = next((u for q in pins if IN_PIN.match(q.fn) and q.net != net and (u := (roles.rails[q.net].attrs.get('volts') if q.net in roles.rails else None) or {})
+                   and (u.get('value') or 0) > 0), None) if pump and v is None else None
+        if up:
+            v, iv, why = up['value'], up.get('interval'), f"{p.label} inverts its input"
+        else:
+            why = f"{vb.get('relative_to') or 'unknown'}; {p.label} is an inverter's output"
+        before.setdefault(net, nr.attrs.get('volts'))
+        if v is None:           # the size's bounds, and the sign (haslam.circuit.resolve gives such a rail its volts)
+            nr.attrs['volts'] = dict(belief(None, 'V', why, *(iv or (None, None)), lineage=list(vb.get('lineage') or [])), below_ground=True)
+        else:
+            lo, hi = iv or (v, v)
+            nr.attrs['volts'] = belief(-v, 'V', why, -hi, -lo, lineage=list(vb.get('lineage') or []))
+
+
 def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
     """Where each rail comes from: a regulator or converter output, a connector or battery, a series part
     from another rail (derived), an IC's own supply output (internal: core LDO, VCAP), or unknown.
@@ -2387,7 +2527,7 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
         return n in ind_out or n in made or any(
             roles.parts[p.ref].kind in (('connector', 'battery', 'module') if weak else ('battery',)) or roles.sem(p) == 'supply_out' or
             (roles.parts[p.ref].kind == 'connector' and roles.parts[p.ref].subtype in ('power', 'usb')) or
-            (weak and (roles.parts[p.ref].subtype or '').startswith('regulator') and not p.fn and
+            (weak and (roles.parts[p.ref].subtype or '').startswith('regulator') and unnamed(p) and
              all(p.ref != m[0] for m in made.values())) for p in nl.nets[n].pins)
     unknown_way = defaultdict(list)     # rail -> [(diode, the rail on its other side)]
     for ref, a, b in unsided:
@@ -2411,7 +2551,7 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
         src = None
         reg = [p for p in pins if roles.parts[p.ref].subtype in ('regulator_linear', 'regulator_switching', 'regulator_module', 'pmic',
                                                                     'charger', 'charge_pump', 'load_switch')
-               and (OUT_PIN.match(p.fn) or roles.sem(p) == 'supply_out')]
+               and (OUT_PIN.match(p.fn) and not no_supply(roles, p) or roles.sem(p) == 'supply_out')]
         # a charger's battery pin is its output (MCP73831 VBAT, BQ24075 BAT, TP4056 BAT)
         reg += [p for p in pins if roles.parts[p.ref].subtype == 'charger' and re.match(r'^(V?BAT\w*|BATT?\+?)$', p.fn) and p not in reg]
         # a rail joined by a shunt, fuse or bead to the output inductor of a converter takes its current through that part:
@@ -2540,6 +2680,7 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
                                                  else way_in(root, net if root == up else up) or {'kind': 'unknown'})
     # voltage through series parts
     for _ in range(3):
+        _below_ground(nl, roles, inherited)
         for net, nr in roles.rails.items():
             vb = nr.attrs.get('volts')
             if vb and vb.get('value') is not None:
@@ -2557,6 +2698,17 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
                     inherited[net] = vb
                     nr.attrs['volts'] = belief(round(v, 3), 'V', f"inherited from '{nl.nets[up].short}' through {src['ref']} ({src['via']})",
                                                lo, hi, lineage=[ub.get('relative_to', '')])
+    # a converter's own output whose volts nothing states has those of the rail behind its shunt, bead or fuse
+    for net, nr in sorted(roles.rails.items()):
+        if (nr.attrs.get('source') or {}).get('kind') in ('regulator', 'internal') and (nr.attrs.get('volts') or {}).get('value') is None and \
+                any(by_record(p) and not p.__dict__.get('below') for p in nl.nets[net].pins):
+            for ref, on, k in sorted(series.get(net, ())):
+                v = (roles.rails[on].attrs.get('volts') or {}) if k != 'diode' and on in roles.rails else {}
+                if v.get('value') is not None:
+                    inherited[net] = nr.attrs.get('volts')
+                    nr.attrs['volts'] = belief(v['value'], 'V', f"the volts of '{nl.nets[on].short}' behind {ref} ({k})",
+                                               *(v.get('interval') or (v['value'], v['value'])), lineage=[v.get('relative_to', '')])
+                    break
     # a fuse, bead or closed jumper holds both its rails at one voltage whichever way the current runs: a rail whose
     # source turned out to be on the other side of it keeps the voltage it had from there
     for net, v in same_node.items():
@@ -3117,7 +3269,7 @@ def _signal_roles(nl: Netlist, roles: Roles):
             # without a name or type: an unannotated KiCad 5 or imported board), silence is missing data, not evidence
             # against, and the name decides at the old prior (0.5): Vref, AUDIO_IN, STACK-CURRENT on such boards
             icp = [p for p in pins if roles.parts[p.ref].kind in ('ic', 'module')]
-            mute = all(not p.fn and not p.ptype for p in icp)
+            mute = all(unnamed(p) and not p.ptype for p in icp)
             named = any(e.kind == 'name' and e.weight > 0 for e in evs)
             if named and mute:
                 evs.append(ev('pinfunction', 'no named or typed IC pin on the net: the name is the only layer', 0.0))
