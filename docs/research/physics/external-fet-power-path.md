@@ -83,7 +83,10 @@ Not settled: three seeds per arm on one board show the width gain, not whether c
 - **Near dropout** a buck's input current is held to its output current. The balance check of #354 refused two corpus boards whose rail voltages gave a duty above one.
 - **A lone transistor on an inductor**, half of a class-D output, is not planned as a converter; its freewheel current had no pad to return by, and the check refused the board's plan.
 
-Corpus, plan only (1499 boards, 32 with an external-FET cell), main 8ecb35f0 against this branch at da22e4ba0 (before the per-pad widths, the amplifier rule and the last rule): 124 boards changed (rails on 97, width need on 86); boards without a plan 5 → 3, none new.
+- **Vias for the current** (`route/copper_opt.py` `_arrays`, `barrels_for`, `_bearers`). On two of three layouts of the reference charger the 15 A rail changed layer through one 0.3 mm via. Rows of parallel vias were tried only where exactly two track ends met, at most four, not at all on a net with two vias close together, and no site was allowed through another net's plane when that net could not be solved. Now the sites come from the copper that both layers share around a loaded via, the count from its current (`critical_physics.vias_needed`), and the sheet solve prices each row with the holes it cuts. A rejected via takes along only the widened tracks its land needs.
+- **Repeated pad numbers** (`physics/copper_sheet.py`). The lands of one driven terminal (a fuse clip, a battery terminal, a transistor's tab) share a node; they left the net unsolved, so the heaviest nets got no copper search.
+
+Corpus, plan only (1500 boards, 32 with an external-FET cell), main 8ecb35f0 against this branch at 1acc5c09: 123 boards changed (rails on 96, planned currents on 98, width need on 87); boards without a plan 5 → 1, none new.
 
 ### Loop inductance: two solvers, one value
 
