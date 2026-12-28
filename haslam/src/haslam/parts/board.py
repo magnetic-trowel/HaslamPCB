@@ -22,6 +22,8 @@ when the record gives a typical value and a limit:
                  gain of G: 1/G of it). Op-amp sheets give a typical value only: no spread
     f_bw_ohm_Hz  of an amplifier whose bandwidth falls as the board's load resistor rises (bandwidth_load_kohm: the resistors
                  its sheet gives bandwidth_kHz at): their product
+    f_osc_Hz     power_oscillator_MHz of an isolator with a DC/DC converter inside
+    V_cs_V       reference_V of a converter that regulates its sense voltage (the condition of the value names the sense pins)
     f_sample_Hz  sampling_kHz of a converter that averages: an input near a harmonic of it does not average out
     v_sw_max_V   sw_abs_max_V                                         the largest allowed voltage
     c_sw_F       coss_pF
@@ -77,6 +79,7 @@ SPANS = (('f_sw_Hz',(CLOCKS,),1e3,SWITCHING),
          ('C_F',(('capacitance_uF',),),1e-6,('capacitor',)),
          ('r_on_ohm',(('switch_mohm',),('switch_high_side_mohm',),('switch_low_side_mohm',),('rds_on_mohm','rds_on_10V_mohm')),1e-3,SWITCHING),
          ('f_bw_Hz',(('bandwidth_kHz',),),1e3,('ic',)),('f_sample_Hz',(('sampling_kHz',),),1e3,('ic',)),
+         ('f_osc_Hz',(('power_oscillator_MHz',),),1e6,('ic',)),('V_cs_V',(('reference_V',),),1,('controller',)),
          ('c_sw_F',(('coss_pF',),),1e-12,SWITCHING),('q_g_C',(('qg_nC','qg_10V_nC'),),1e-9,('mosfet',)),
          ('cj_F',(('cj_pF',),),1e-12,('diode',)))
 RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_max_A','iout_max_A',('controller','charger'),('typ','max','min')),
@@ -98,6 +101,7 @@ PAIRS_MIN = 10                  # a group of fewer parts belongs to them
 CHIP_MAX = 'greatest power of the chip'                 # `type` of a maximum for the supply design, not of running code
 _CLASSIC_AVR = re.compile(r'AT(tiny|mega|90)',re.I)     # their sheets print maxima far above the typical value, unlike XMEGA and AVR Dx
 FULL_CLASSES = ('controller','mosfet','diode','supervisor')          # full records with facts the evaluator reads
+_SENSED = re.compile(r'\b(sense|CSN?|V?CSN|ISP)\b(?!.*(highest|DAC))',re.I)          # the condition of a reference that is a sense threshold; a peak set by a register is none
 _SET = re.compile(r'\bR[A-Z]* ?=? ?[\d.]+ ?k[oOΩ]')    # a clock given at a stated setting resistor
 # A number that several makers sell under the first maker's prefix: such a name alone does not say whose part is fitted, so the records of the others
 # answer for it only together with one of the first maker
@@ -146,6 +150,8 @@ def _sources(record):
     for name,groups,_,kinds in SPANS:
         if name=='f_sw_Hz' and 'clock_range_kHz' not in params and _settable(record):
             continue                                    # known for the data sheet's test circuit only: no clock of a board
+        if name=='V_cs_V' and not _SENSED.search(params.get('reference_V',{}).get('cond','')):
+            continue                                    # the reference of a feedback pin
         if name=='r_on_ohm' and re.search(r'^\w* ?boost$',library.topology(record.get('summary',''))):
             groups = (groups[0],groups[2],groups[1],*groups[3:])      # a boost switches its low side; its high side is the rectifier
         if kind in kinds:

@@ -3001,7 +3001,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - ideas 16 19 32: [research/joint/jc-extensions](research/joint/jc-extensions.md) (did not work, 2026-10)
 - ideas 2 3 17 18 20 22 23 26: [research/joint/forces-and-fields](research/joint/forces-and-fields.md) (did not work, 2026-10)
 - ideas 7 8: [research/joint/tree-search](research/joint/tree-search.md) (worked, 2026-10)
-- identity: [data/generic-parts#estimation-method-of-generic-parts](topics/data/generic-parts.md#estimation-method-of-generic-parts); [code parts/identity.py](../haslam/src/haslam/parts/identity.py) Which part it is where the operating facts state a part number (parts.<ref>.mpn). Three things are told ...
+- identity: [data/generic-parts#estimation-method-of-generic-parts](topics/data/generic-parts.md#estimation-method-of-generic-parts); [physics/comprehension#31-part-kinds-and-net-roles](topics/physics/comprehension.md#31-part-kinds-and-net-roles); [code parts/identity.py](../haslam/src/haslam/parts/identity.py) Which part it is where the operating facts state a part number (parts.<ref>.mpn). Three things are told ...
 - idle cell: [research/physics/heat-noload-rail#2-results](research/physics/heat-noload-rail.md#2-results) (2026-11)
 - IDS.md: [INDEX#how-to-look-things-up](INDEX.md#how-to-look-things-up)
 - IEC 60028: [research/dead-ends-2611d#11-copper-resistivity-from-its-conductivity-iec-60028-and-one-eps0](research/dead-ends-2611d.md#11-copper-resistivity-from-its-conductivity-iec-60028-and-one-eps0) (2026-11)

@@ -857,6 +857,7 @@ def generic(L, s, kind, intent=None):
     6379503); only core_I_A or core: false change the class prior."""
     sid = s.name
     ref = s.meta.get("ref") if kind == "core" else None
+    why = f" ({s.meta['why']})" if s.meta.get("why") else ""
     I0 = float(s.meta.get("I") or 0.01)
     t0 = 1.0 / (math.pi * float(s.meta.get("f_e") or 1e8))
     f0 = float(s.meta.get("f_rep") or 25e6)
@@ -865,12 +866,13 @@ def generic(L, s, kind, intent=None):
         Param(sid, "t_i_s", t0, t0 / 2, t0 * 3, "s", "prior", f"{kind} edge, class value /2 .. x3")
     f_iv = intent_value(intent, "parts", ref, "core_f_Hz") if ref else None
     f = Param(sid, "f_sw_Hz", *f_iv, "Hz", "intent", f"parts.{ref}.core_f_Hz (the intent file)") if f_iv else \
+        Param(sid, "f_sw_Hz", *s.meta["f_doc"][:3], "Hz", "part_table", s.meta["f_doc"][3]) if s.meta.get("f_doc") else \
         Param(sid, "f_sw_Hz", f0, f0 / 2, f0 * 2, "Hz", "prior", f"{kind} repetition, class value")
     i_iv = intent_value(intent, "parts", ref, "core_I_A") if ref else None
     if i_iv:
         i = Param(sid, "I_A", *i_iv, "A", "intent", f"parts.{ref}.core_I_A (the intent file)")
     else:
-        i = Param(sid, "I_A", I0, I0 / 3, I0 * 3, "A", "prior", f"{kind} current, class value x/3"
+        i = Param(sid, "I_A", I0, I0 / 3, I0 * 3, "A", "prior", f"{kind} current{why}, class value x/3"
                   + (f"; state parts.{ref}.core_I_A, or core: false for a part with no clocked core" if ref else ""))
     return {"I": L.add(i), "t_i": L.add(t), "f_sw": L.add(f)}
 

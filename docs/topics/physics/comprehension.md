@@ -60,9 +60,10 @@ Part kinds from lib ids (`R_Shunt_*_Kelvin`, `Crystal`), part-number families (U
 
 IC subtype, in order ([roles.py](../../../haslam/src/haslam/circuit/roles.py) `ic_subtype`):
 
-1. A datasheet-library identity (`circuit/part_kinds.json`, built by `tools/research/physics/build_part_kinds.py`) outranks part-number patterns; a pattern that disagrees counts −1.5 against it.
-2. A pattern match the part's body rules out is dropped (weight 0, kept as evidence): fewer pins than the subtype's smallest package (FPGA 16, MCU 6; pins from pads or the footprint name), or a regulator's pin set (power_in, power_out, ground, enable, feedback) on a subtype that needs signal pins.
-3. Otherwise the first pattern in table order. Part-number prefixes are shared across vendors (`XC6206`: Torex LDO; `XC6SLX9`: Xilinx FPGA; `Si4435DY`: Vishay MOSFET; `Si4463`: Silicon Labs radio), so patterns carry the family letters or suffix that separates them.
+1. The class of the part's record in the parts library (`haslam.parts.identity.kind_of`: controller → `regulator_switching`, regulator → `regulator_linear`, load switch, charger, …) outranks both below; a pattern may refine it (`regulator_module`, `pmic`, `charge_pump`). The function word of a board record (logic, memory, sensor) counts only where no pattern matches.
+2. A datasheet-library identity (`circuit/part_kinds.json`, built by `tools/research/physics/build_part_kinds.py`) outranks part-number patterns; a pattern that disagrees counts −1.5 against it.
+3. A pattern match the part's body rules out is dropped (weight 0, kept as evidence): fewer pins than the subtype's smallest package (FPGA 16, MCU 6; pins from pads or the footprint name), or a regulator's pin set (power_in, power_out, ground, enable, feedback) on a subtype that needs signal pins.
+4. Otherwise the first pattern in table order. Part-number prefixes are shared across vendors (`XC6206`: Torex LDO; `XC6SLX9`: Xilinx FPGA; `Si4435DY`: Vishay MOSFET; `Si4463`: Silicon Labs radio), so patterns carry the family letters or suffix that separates them.
 
 | Role | For | Against |
 |---|---|---|
