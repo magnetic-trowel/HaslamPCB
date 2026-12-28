@@ -1450,6 +1450,21 @@ class HaslamStages:
         new.info["power_copper"] = summary
         return new
 
+    def heavy_first(self, lay, it, nets, seed, time_s, protect):
+        """haslam.route.heavy_first on the routed board of `lay`: the burnt `nets` laid first and the light wiring around
+        them. Returns (new Layout, report), or (None, report) when no net could be laid. The caller judges it."""
+        from haslam.route import heavy_first as HF
+        d = self.wd / f"it{it:02d}" / "heavy"
+        out = self._path(it, "heavy")
+        rep = HF.relay(self.input, lay.board, out, nets, time_s=time_s, workdir=d, seed=seed,
+                       fixed=set(lay.crit) | self._stage_locks | self._input_locks(), protect=protect, log=self.log)
+        if not rep["laid"]:
+            return None, rep
+        new = Layout(board=str(out), poses=dict(lay.poses), crit=set(lay.crit), owners=dict(lay.owners),
+                     guards=dict(lay.guards), status=dict(lay.status), stage=dict(lay.stage), info=dict(lay.info))
+        new.info["heavy_first"] = rep
+        return new, rep
+
     def link_repair_need(self):
         """The kept board's link repair's own budget (s): haslam.route.link_repair.need."""
         from haslam.route import link_repair as LR

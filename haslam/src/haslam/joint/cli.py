@@ -439,7 +439,9 @@ def _loop_keys():
 def _run_budget(a):
     """The run's budget for its wall limits (haslam.budget.start_run): --time, plus the kept board's power-copper
     pass's own need when it runs (loop final_power_copper; stages.power_copper_need), and that of its power-alone
-    retry, the second router's (second_router) and the link repair's (final_link_repair), which come after the loop's --time and are not taken from it."""
+    retry, the second router's (second_router), the
+    two tries of heavy copper first (final_heavy_first, run only on a board with burnt tracks) and the link repair's
+    (final_link_repair), which come after the loop's --time and are not taken from it."""
     from haslam import settings as S
     from .loop import DEFAULTS
     t = float(a.time)
@@ -463,6 +465,8 @@ def _run_budget(a):
     try:
         if o.get("second_router"):      # the first route's budget again (loop.py)
             t += float(o["route_share"]) * float(a.time)
+        if o.get("final_heavy_first"):  # the first route's budget and the power copper for each of two tries (loop.py)
+            t += 2 * (float(o["route_share"]) * float(a.time) + (power_copper_need(a.input) if on else 0.0))
         if on:      # the copper parts as one candidate, and the power part alone when that one is not kept (loop.py)
             t += power_copper_need(a.input) + power_copper_need(a.input, ["power"])
         if links:

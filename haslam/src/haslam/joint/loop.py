@@ -84,6 +84,10 @@ DEFAULTS = dict(
                            # plan, stranded pours bridged, ground vias, stitching), DRC-gated and judged like a
                            # window (never worse on legality, completion or DRC), in a budget of its own
                            # (stages.power_copper_need), after the loop's. 0: off (test switch)
+    final_heavy_first=True,  # then, while the kept board still has tracks that burn at their planned current: those nets
+                           # laid first, wide, and the light wiring routed around them (haslam.route.heavy_first), with
+                           # power copper on top; judged like a window. In the first route's budget again, for each of
+                           # its two tries. 0: off (test switch)
     final_link_repair=True,  # then the module links whose copper fell furthest short of their placement, laid again
                            # one at a time (haslam.route.link_repair), judged the same way, in a budget of its own
                            # (stages.link_repair_need). 0: off (test switch)
@@ -521,6 +525,7 @@ class JointLoop:
                 if keep:
                     best, best_card, best_fb, best_it = cand, card, fb, it
                     self._save(st, best, output, rep)
+        thin, thin_it = best, best_it      # the kept board before its power copper: what heavy copper first starts from
         # ---- power copper on the kept board: after completion, never before it (widening before or while routing
         # cost 27-43 % more open connections: docs/research/dead-ends-2611d.md §16-18), in its own budget (a stage
         # need, not what the loop left), DRC-gated inside and judged here like any other candidate: a board that is
@@ -580,6 +585,42 @@ class JointLoop:
                 rows.append(row)
                 self.log(f"power copper alone on the kept board ({budget:.0f}s budget): "
                          f"{'kept' if keep else 'reverted'} ({why}, {dt:.0f}s)")
+                if keep:
+                    best, best_card, best_fb, best_it = cand, card, fb, it
+                    self._save(st, best, output, rep)
+        # ---- heavy copper first: only for what power copper could not widen, since most narrow tracks need no more
+        if o.get("final_heavy_first") and hasattr(st, "heavy_first") and best_card.burnt \
+                and best_card.checked.get("drc", True):
+            for protect in (True, False):
+                if not best_card.burnt:
+                    break
+                it += 1
+                t = clock_now()
+                nets = sorted({b["net"] for b in best_card.burnt})
+                info = None
+                try:
+                    cand, info = st.heavy_first(thin, it, nets, derive_seed(seed, it), route_s, protect)
+                    if cand is None:
+                        card = fb = None
+                        keep, why = False, info.get("why") or "nothing laid"
+                    else:
+                        if o.get("final_power_copper") and hasattr(st, "power_copper"):
+                            cand = st.power_copper(cand, it, time_s=float(st.power_copper_need())) or cand
+                        card, fb = st.evaluate(cand, it)
+                        keep, why = accept(best_card, card, eff_tiebreak=bool(o["eff_tiebreak"]))
+                except Exception as e:  # noqa: BLE001 - the incumbent stands
+                    cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
+                dt = clock_now() - t
+                name = f"heavy copper first ({'protected' if protect else 'free'})"
+                row = dict(iter=it, finish=name, accepted=keep, why=why, seconds=round(dt, 1),
+                           budget_s=round(route_s, 1), started_from=thin_it, heavy_first=info)
+                if card is not None:
+                    row = self._row(it, card, finish=name, accepted=keep, why=why, seconds=round(dt, 1),
+                                    budget_s=round(route_s, 1), started_from=thin_it, heavy_first=info)
+                rows.append(row)
+                self.log(f"{name}, {', '.join(nets)}: {getattr(card, 'unconnected', '?')} unconnected, "
+                         f"{len(card.burnt) if card is not None else '?'} burnt, {getattr(card, 'errors', '?')} errors "
+                         f"-> {'kept' if keep else 'reverted'} ({why}, {dt:.0f}s)")
                 if keep:
                     best, best_card, best_fb, best_it = cand, card, fb, it
                     self._save(st, best, output, rep)

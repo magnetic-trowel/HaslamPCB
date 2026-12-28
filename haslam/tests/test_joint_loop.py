@@ -601,6 +601,54 @@ def test_link_repair_runs_after_the_power_copper_in_its_own_budget_and_is_judged
     assert not [c for c in st3.calls if c[0] == "link_repair"]
 
 
+class HeavyStages(PowerStages):
+    """PowerStages whose kept board has a track that burns; `after`: {protect: nets left burnt, nets left open}."""
+
+    def __init__(self, after, **kw):
+        super().__init__(broken=(), **kw)
+        self.after, self.starts = after, []
+
+    def evaluate(self, lay, it):
+        card, fb = super().evaluate(lay, it)
+        card.burnt = [dict(net=n) for n in getattr(lay, "burnt", ("VSW", "VOUT"))]
+        return card, fb
+
+    def heavy_first(self, lay, it, nets, seed, time_s, protect):
+        self.calls.append(("heavy_first", it, nets, protect))
+        self.starts.append(lay.tag)
+        if self.after is None:
+            return None, dict(laid={}, why="no burnt net could be laid")
+        new = copy.deepcopy(lay)
+        burnt, new.broken = self.after[protect]
+        new.burnt, new.tag = burnt, f"heavy {protect}"
+        return new, dict(laid={n: [1, 0] for n in nets})
+
+
+def _heavy(st):
+    return [c[2:] for c in st.calls if c[0] == "heavy_first"]
+
+
+def test_burnt_tracks_are_laid_again_first_and_the_better_board_stays():
+    # protected closes both and leaves one light net open: better, and nothing burns any more, so no second try
+    st = HeavyStages({True: ((), {"R3"})}, outcome="none")
+    rep = _run(st, max_iters=0, finish=False)
+    assert _heavy(st) == [(["VOUT", "VSW"], True)]
+    assert st.starts == ["placed"]                  # from the board before its power copper
+    row = next(r for r in rep["iterations"] if "heavy" in str(r.get("finish")))
+    assert row["accepted"] and st.final.tag == "heavy True"
+    # protected opens as many as it saves: not kept, and the free try gets its turn
+    st2 = HeavyStages({True: ((), {"R1", "R2"}), False: (("VSW",), set())}, outcome="none")
+    _run(st2, max_iters=0, finish=False)
+    assert [p for _n, p in _heavy(st2)] == [True, False] and st2.final.tag == "heavy False"
+    # nothing laid: the board stays
+    st3 = HeavyStages(None, outcome="none")
+    _run(st3, max_iters=0, finish=False)
+    assert len(_heavy(st3)) == 2 and st3.final.tag == "placed"
+    st4 = HeavyStages(None, outcome="none")
+    _run(st4, max_iters=0, finish=False, final_heavy_first=False)
+    assert not _heavy(st4)
+
+
 class TwoRouters(LinkStages):
     """LinkStages with a second router that leaves `after` open (None: it raises); `why`: why it cannot run."""
 

@@ -219,28 +219,36 @@ def connections(board, inj, fills=None, ambient_c=None):
     return dict(burnt=burnt, unresolved=unresolved)
 
 
-def check(path, intent=None, board_path=None):
-    """connections() of a board file under the DC plan of its circuit and its intent file (`intent`, else the one beside
-    `board_path`, the design a routed copy was made from, else beside `path`). No plan (no rail with a source and
-    a load, or one the evaluator cannot balance): dict(burnt=[], unresolved={}, unchecked=why)."""
-    from haslam.board.kicad_file import load
-    from haslam.excite.beliefs import board_facts
+def plan(board, path, intent=None):
+    """(planned terminal currents {"REF.NUM": A}, warmest stated ambient or None, None), or ({}, None, why there is no
+    plan) of a loaded board, under the DC plan of its circuit and its intent file (`intent`, else the one beside
+    `path`)."""
+    from haslam.excite.beliefs import board_facts, intent_value
     from haslam.physics.net_current import checked_plan
-    board = load(path)
     try:
-        facts = board_facts(intent, str(board_path or path))
+        facts = board_facts(intent, str(path))
         inj = checked_plan(board, facts)
     except (ValueError, KeyError, TypeError) as e:
-        return dict(burnt=[], unresolved={}, unchecked=f"no DC plan ({type(e).__name__}: {e})")
+        return {}, None, f"no DC plan ({type(e).__name__}: {e})"
     if not inj:
-        return dict(burnt=[], unresolved={}, unchecked="no DC plan: no rail with a source and a load")
+        return {}, None, "no DC plan: no rail with a source and a load"
+    ambient = intent_value(facts, "requirements", "thermal", "T_amb_C")
+    return inj, ambient[2] if ambient else None, None
+
+
+def check(path, intent=None, board_path=None):
+    """connections() of a board file under its plan(); `board_path`: the design a routed copy was made from, whose
+    intent file is read. Without a plan: dict(burnt=[], unresolved={}, unchecked=why)."""
+    from haslam.board.kicad_file import load
+    board = load(path)
+    inj, ambient, why = plan(board, board_path or path, intent)
+    if why:
+        return dict(burnt=[], unresolved={}, unchecked=why)
 
     def fills():
         from haslam.route.critical_recheck import fills_of
         return fills_of(path)
-    from haslam.excite.beliefs import intent_value
-    ambient = intent_value(facts, "requirements", "thermal", "T_amb_C")
-    return connections(board, inj, fills, ambient[2] if ambient else None)
+    return connections(board, inj, fills, ambient)
 
 
 def main(argv=None):

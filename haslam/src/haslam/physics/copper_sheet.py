@@ -298,8 +298,12 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
             if np.any(labels[ix] >= 0):
                 raise Unsupported("overlapping contacts")
             labels[ix] = i
-            sinks.append((i, (h.at(_local_width(sh.union_all([metal, g]), sh.get_coordinates(g.centroid), h.top))[0]
-                              if hasattr(h, "at") else h) * g.area))
+            if hasattr(h, "at"):
+                at = sh.get_coordinates(g.centroid)
+                near = sh.union_all([sh.intersection(part, _around(at, h.top)) for part in (metal, g)])
+                sinks.append((i, h.at(_local_width(near, at, h.top))[0] * g.area))
+            else:
+                sinks.append((i, h * g.area))
         free = labels < 0
         labels[free] = n + np.arange(free.sum())
         n += free.sum()
@@ -341,9 +345,30 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
     return nodes, n, blocks, barrels, sinks, layers, depths
 
 
+def _around(points, reach):
+    """The box of `points` with `reach` on every side: copper farther away cannot hold a disc of diameter `reach` that
+    covers one of them."""
+    lo, hi = points.min(axis=0) - 1.001 * reach, points.max(axis=0) + 1.001 * reach
+    return sh.box(*lo, *hi)
+
+
 def _local_width(metal, points, top):
     """Width of the copper at each point: the diameter of the largest disc in the copper that covers it, in steps of
-    sqrt(2) down from `top` (the middle of its step, so within 19 %)."""
+    sqrt(2) down from `top` (the middle of its step, so within 19 %). In tiles: the inner offset of a plane with
+    thousands of holes takes minutes in one piece, and a point's width depends only on the copper within `top`."""
+    out = np.empty(len(points))
+    tile = np.floor(points / (4 * top)).astype(int)
+    for x in np.unique(tile[:, 0]):
+        column = np.flatnonzero(tile[:, 0] == x)
+        strip = sh.intersection(metal, _around(points[column], top))
+        for y in np.unique(tile[column, 1]):
+            mine = column[tile[column, 1] == y]
+            out[mine] = _disc_width(sh.intersection(strip, _around(points[mine], top)), points[mine], top)
+    return out
+
+
+def _disc_width(metal, points, top):
+    """_local_width of one tile."""
     out, left, w, mid = np.full(len(points), top), np.arange(len(points)), top, 1.0
     at = sh.points(points)
     while len(left):
