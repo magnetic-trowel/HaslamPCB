@@ -123,6 +123,13 @@ def test_legacy_profile_reproduces_the_evaluators_sum():
     st = OB.evaluate(THIN, {"defaults": "legacy/u"}, BRIEF)
     tot = [sum(HA.phi(o["u"][c]) for o in THIN["observations"]) for c in range(5)]
     assert st["tiers"]["cost"] == pytest.approx(HA.robust(tot)[0], abs=0.01)
+    # a switch node within the switch's rating (u <= 1) adds nothing, beyond it only the excess
+    for u, more in ((0.9, 0.0), (1.0, 0.0), (1.5, 0.5 + 4 * 0.5 ** 2)):
+        ev = dict(THIN, observations=THIN["observations"] + [dict(_ob("overshoot.peak", "V", [5.0] * 5, kind="overshoot"), u=[u] * 5, u_scale="rating")])
+        assert OB.evaluate(ev, {"defaults": "legacy/u"}, BRIEF)["tiers"]["cost"] == pytest.approx(HA.robust(tot)[0] + more, abs=0.01)
+        # an evaluation from before that scale (no u_scale) keeps its price: u is then the ring over the headroom to 0.85 of the rating
+        del ev["observations"][-1]["u_scale"]
+        assert OB.evaluate(ev, {"defaults": "legacy/u"}, BRIEF)["tiers"]["cost"] == pytest.approx(HA.robust(tot)[0] + HA.phi(u), abs=0.01)
 
 
 @pytest.mark.parametrize("term, says", [

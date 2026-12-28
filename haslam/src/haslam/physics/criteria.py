@@ -1,16 +1,16 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Pass/fail criteria shared by the placer (haslam.physics), the router's prices (haslam.em.spectral) and the
-evaluators (haslam.excite.evaluate, haslam.excite.wideband, haslam.intent): one number per criterion, so a
-layout the placer calls within budget is one the evaluator calls within budget.
+evaluators (haslam.excite.evaluate, haslam.excite.wideband, haslam.intent), so that a layout the placer calls
+within budget is one the evaluator calls within budget.
 
 Switch-node overshoot (docs/topics/rules/power/hot-loops.md, place-terms.md section 1):
     the switch node's peak, V_bus + overshoot, stays at or below OVERSHOOT_DERATE (0.85) of the
-    switch's absolute maximum V_abs. V_abs is the part's stated rating (the SW pin's transient rating
+    switch's absolute maximum V_abs where a loop is designed (placer, router, stage search). The evaluators charge
+    nothing up to V_abs itself and only the excess above it (haslam.excite.harm.price). V_abs is the part's stated rating (the SW pin's transient rating
     where its datasheet gives one) when known, else the prior: the smallest standard rating at least
-    RATING_MARGIN (1.25) times the bus voltage. Above the derated line the switch runs without its
-    reliability margin (a warning); above V_abs itself it is outside its rating and fails in use (a
-    block hazard, `overshoot_hazard`).
+    RATING_MARGIN (1.25) times the bus voltage. An estimated peak above a known V_abs itself is a warning
+    (`ring_hazard`), whatever the estimate; a known bus at V_abs, without any ring, is a block (`bus_hazard`).
 
 Cable common mode (docs/topics/physics/fields-emi-budget.md section 1, step 5'):
     a cable of length l carrying common-mode current I radiates at distance r, over a ground plane,
@@ -67,34 +67,42 @@ def overshoot_basis(v_bus, v_abs=None, derate=OVERSHOOT_DERATE):
     return f"peak <= {derate:g} x V_abs ({va:g} V, {src}) on a {v_bus:g} V bus"
 
 
-def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHOOT_DERATE, where=""):
-    """A hazard (docs: the shared schema of haslam reports) when the switch node's peak V_bus + overshoot
-    passes the derated line (warn) or the absolute maximum itself (block when the rating is the part's,
-    warn when it is the prior's: the part may be rated higher). None when within the derated line. The bus is a
-    magnitude (overshoot_limits); the peak keeps the bus's sign: the ring runs past the bus, away from ground."""
-    ok, at_abs, va, known = overshoot_limits(v_bus, v_abs, derate)
-    if overshoot <= ok:
+def ring_hazard(cell, objects, v_bus, rings, v_abs, estimate, where="", bus_known=True, settle="", corners=None):
+    """A warning when the switch node's estimated peak passes the switch's known rating v_abs, else None. Never a block: no ring of a real board
+    with a known loop has confirmed an estimate yet. v_bus, rings: (at typical values, at the top of the ranges) in V, magnitudes. A rating
+    that is not known gives no finding. bus_known False: v_bus is the lowest voltage the assumed range allows, so what is found holds
+    whatever the bus is. estimate: how the ring was estimated, settle: the fact or measurement that would decide."""
+    if not v_abs or v_abs <= 0:
         return None
-    peak = math.copysign(abs(v_bus) + overshoot, v_bus)       # the ring runs past the bus, away from ground
-    ev = dict(V_bus=round(v_bus, 3), overshoot_V=round(overshoot, 3), peak_V=round(peak, 3), V_abs=va,
-              V_abs_source="part" if known else "prior", derated_peak_V=round(derate * va, 3),
-              limit_source="hot-loops.md: peak <= 0.85 x V_abs; above V_abs the switch is outside its rating")
-    if overshoot > at_abs:
-        sev = "block" if known else "warn"
-        msg = (f"{cell}: the switch node rings to {peak:.3g} V{where}, above the switch's absolute maximum "
-               f"{va:g} V" + ("" if known else " (a prior: no rating known)") + ": the part would fail in use")
-        code = "overshoot_over_abs_max"
-    else:
-        sev = "warn"
-        msg = (f"{cell}: the switch node rings to {peak:.3g} V{where}, above {derate:g} x its {va:g} V rating "
-               f"({derate * va:.3g} V): no reliability margin left")
-        code = "overshoot_over_derating"
-    fix = ("shrink the hot loop (input capacitor beside the switch and its ground, on the same layer, "
-           "return on the adjacent plane), or slow the edge / add a snubber")
-    if not known:
-        fix += "; state the switch's rating (the intent's facts parts.<controller>.v_sw_max_V or cells.<id>.v_sw_max_V, or a record in haslam/src/haslam/parts/board)"
-    return dict(code=code, severity=sev, category="electrical", message=msg, objects=list(objects),
-                evidence=ev, fix=fix)
+    peaks = [abs(v) + r for v, r in zip(v_bus, rings)]
+    share = [p / v_abs for p in peaks]
+    if max(share) <= 1:
+        return None
+    at = f"{v_bus[0]:.3g} V bus" if bus_known else f"{v_bus[0]:.3g} V bus, the lowest of the assumed range"
+    sgn = math.copysign(1.0, v_bus[0])             # the ring runs past the bus, away from ground
+    msg = (f"{cell}: on a {at}, the switch node is estimated to peak at {sgn * peaks[0]:.3g} V{where}, {share[0]:.2f} x its switch's {v_abs:g} V rating, "
+           f"and at {sgn * peaks[1]:.3g} V, {share[1]:.2f} x, at the top of the ranges. The rating is known, the loop is this layout's, the bus is "
+           f"{'known' if bus_known else 'assumed'}. Estimate: {estimate}." + (f" To settle it: {settle}." if settle else ""))
+    ev = dict(V_bus=round(v_bus[0], 3), V_bus_source="known" if bus_known else "assumed", overshoot_V=round(rings[0], 3), peak_V=round(sgn * peaks[0], 3),
+              top_V=round(sgn * peaks[1], 3), V_abs=v_abs, V_abs_source="part", share_typ=round(share[0], 3), share_top=round(share[1], 3), estimate=estimate,
+              settle=settle or None, **(corners or {}))
+    return dict(code="overshoot_over_abs_max", severity="warn", category="electrical", message=msg, objects=list(objects), evidence=ev,
+                fix="shrink the hot loop (input capacitor beside the switch and its ground, on the same layer, return on the adjacent plane), "
+                    "slow the edge or add a snubber")
+
+
+def bus_hazard(cell, objects, v_bus, v_abs, holds_to=None):
+    """A block when a known bus alone, before any ring, reaches the switch's known rating: the supply cannot be used with this part, whatever
+    the layout. None below it. holds_to: the highest bus voltage at which this layout's estimated peak stays within the rating."""
+    if abs(v_bus) < v_abs:
+        return None
+    msg = f"{cell}: a {abs(v_bus):.3g} V bus reaches the {v_abs:g} V rating of its switch: this supply cannot be used with this part"
+    if holds_to is not None:
+        msg += f". With this layout the estimated peak stays within the rating up to a bus of {holds_to:.3g} V"
+    return dict(code="bus_over_rating", severity="block", category="electrical", message=msg, objects=list(objects),
+                evidence=dict(V_bus=round(v_bus, 3), V_bus_source="known", V_abs=v_abs,
+                              **({} if holds_to is None else dict(layout_holds_to_V=round(holds_to, 3)))),
+                fix="choose a part with a higher rating, or a lower supply")
 
 
 # ----------------------------------------------------------------------------- cable common mode

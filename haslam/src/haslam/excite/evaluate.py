@@ -25,6 +25,7 @@ from . import dc as DC
 from . import harm as HA
 from . import models as M
 from . import observe as O
+from . import params as PA
 from . import quantity as QT
 from . import sources as S
 
@@ -100,7 +101,6 @@ def ledger_for(bd, brief, srcs, intent=None):
     """The assumption ledger of the board's aggressors: {source name: {param: Param}}, Ledger."""
     from haslam.circuit.netlist import Netlist  # noqa: F401  (part text comes from the brief's parts)
     from .beliefs import Ledger
-    from . import params as PA
     L = Ledger()
     text = {p["ref"]: " ".join(str(p.get(k) or "") for k in ("value", "lib_id")) for p in brief["parts"].values()}
     uuid = {u: p["ref"] for u, p in brief["parts"].items()}
@@ -112,7 +112,7 @@ def ledger_for(bd, brief, srcs, intent=None):
             rect = next((uuid.get(u) for u, _ in st.get("loop") or []
                          if bd.part_kind.get(uuid.get(u), ("",))[0] == "diode"), None)
             P[s.name] = PA.cell(L, s, brief, bd, intent, text.get(ctrl, ""), text.get(rect, ""),
-                                vin_net=_vin_net(bd, brief, st))
+                                vin_net=_vin_net(bd, brief, st), fets=PA.external_fets(st, brief, bd))
         else:
             P[s.name] = PA.generic(L, s, s.kind, intent)
     return P, L
@@ -291,7 +291,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     obs = O.observers(bd, brief, srcs)
     bd.controller_evidence = controller_evidence or {}
     P, ledger = ledger_for(bd, brief, srcs, intent)
-    O.rate_overshoot(obs, P)
+    O.rate_overshoot(obs, P, records=True)
     obs = O.rate_victims(obs, P, ledger, bd, brief, srcs, intent)
     if stitch_sites and transfer_probe is None:
         raise ValueError("stitch gradients require a transfer probe")
@@ -577,18 +577,43 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     # harms at the typical point and at the corners of each aggressor's intervals
     # each aggressor's adverse vertex in the direction its own pairs' harm measures (corners' score)
     by_src = {}
+    loop_L = {pr["s"].name: pr["Le"] for pr in pairs if pr["o"].kind == "overshoot"}
     for pr in pairs:
         by_src.setdefault(pr["s"].name, []).append(pr)
 
     def src_score(name):
+        """corners' score and limit: the price of the source's pairs at a point, and the share of its switch's rating."""
         prs = by_src.get(name) or []
         if not prs:
-            return None
-        return lambda pt: sum(HA.phi(HA.pair_u(pr["o"].kind, pr["o"].bound, pr["Zf"], pr["Le"],
-                                               {k[1]: v for k, v in pt.items()},
-                                               O.rx_at(pr["o"], name, pt))[0]) for pr in prs)
-    cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, score=src_score(s.name)) for s in srcs}
+            return {}
+        own, rest = ([pr for pr in prs if (pr["o"].kind == "overshoot") == x] for x in (True, False))
+
+        def share(pt):                      # ring_volts takes the turn-off's edge
+            val = {k[1]: v for k, v in pt.items()}
+            return max(HA.rating_u(val, HA.ring_volts(pr["s"].meta.get("ring"), pr["Zf"], pr["Le"], val)[0]) for pr in own)
+
+        def score(pt):
+            val = {k[1]: v for k, v in pt.items()}
+            if name in loop_L:
+                val["t_i_s"] = HA.ring_edge(val, loop_L[name])
+            return (HA.price("overshoot", share(pt)) if own else 0.0) + sum(
+                HA.price(pr["o"].kind, HA.pair_u(pr["o"].kind, pr["o"].bound, pr["Zf"], pr["Le"], val, O.rx_at(pr["o"], name, pt))[0]) for pr in rest)
+        return dict(score=score, limit=share if own else None)
+    cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, **src_score(s.name)) for s in srcs}
     _turnoff_currents(bd, brief, srcs, P, cps, bands)
+    bus_limits = []
+    for pr in pairs:
+        if pr["o"].kind == "overshoot":         # what bus this layout allows, at the typical point and at the worst of the others
+            at = [HA.bus_limit(pr["Zf"], pr["Le"], {k[1]: v for k, v in pt.items()}, pr["s"].meta.get("ring")) for pt in cps[pr["s"].name]]
+            if at[0] is not None:
+                bus_limits.append(dict(source=pr["s"].name, V_typ=round(at[0], 3), V_worst=round(min(at), 3), V_abs=P[pr["s"].name]["V_max"].typ))
+    for name, Lp in loop_L.items():
+        for pt in cps[name]:
+            val = {k[1]: v for k, v in pt.items()}
+            if "t_on_s" in val:             # from here on t_i_s is the faster edge at this layout's loop, t_off_s the turn-off's
+                key_i = next(k for k in pt if k[1] == "t_i_s")
+                pt[(key_i[0], "t_off_s")] = val["t_i_s"]
+                pt[key_i] = HA.ring_edge(val, Lp)
     ncp = n_points(n_corners)
     harms = []
     observations = []
@@ -596,10 +621,13 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     tot = [0.0] * ncp
     for pr in pairs:
         o, s = pr["o"], pr["s"]
-        us, parts_, vals, fs = [], None, [], []
+        us, parts_, vals, fs, simple = [], None, [], [], []
         for c in range(ncp):
             val = {k[1]: v for k, v in cps[s.name][c].items()}
             u, d = HA.pair_u(o.kind, o.bound, pr["Zf"], pr["Le"], val, O.rx_at(o, s.name, cps[s.name][c]))
+            if o.kind == "overshoot":       # the switch's rating against the ring estimate; d keeps the simple one (docs: hot-loops.md)
+                est_V = HA.ring_volts(s.meta.get("ring"), pr["Zf"], pr["Le"], val)[0]
+                u, d = HA.rating_u(val, est_V), dict(d, bound=max(HA.v_abs_at(val) - QT.Magnitude.bound(val.get("V_V", 0.0)), 1e-3))
             if c == 0:
                 parts_ = (dict(f_worst_MHz=round(d["f_worst"] / 1e6, 1) if d["f_worst"] else None) if o.kind == "cm" else
                           dict(volts=d["volts"], bound=d["bound"] if math.isfinite(d["bound"]) else None,
@@ -612,20 +640,25 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             if o.kind == "cm":
                 fs.append(d["f_worst"])
                 vals.append(u * O.cm_v_lim(d["f_worst"]) if d["f_worst"] else 0.0)
+            elif o.kind == "overshoot":
+                simple.append(d["volts"])
+                vals.append(est_V)
             else:
                 vals.append(d["volts"])
             us.append(u)
-            tot[c] += HA.phi(u)
+            tot[c] += HA.price(o.kind, u)
         observations.append(O.observation(bd, o, s, vals, us, fs,
                                           ref_value=(parts_ or {}).get("bound") if o.meta.get("rx") else None))
         if pr.get("transfer"):
             observations[-1]["transfer"] = pr["transfer"]
         if o.kind == "overshoot":
-            h = HA.overshoot_hazard(s.name, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r}) + [s.meta.get("sw") or s.a],
-                                    [{k[1]: v for k, v in cps[s.name][c].items()} for c in range(ncp)], vals,
-                                    where=" (copper ring at the edge and fundamental bands)")
-            if h:
-                hazards.append(h)
+            observations[-1]["u_scale"] = "rating"      # haslam.excite.harm.on_rating
+            rep, hz, note = _ring_report(pr, [{k[1]: v for k, v in pt.items()} for pt in cps[s.name]], vals, simple, P[s.name],
+                                         next((x["V_typ"] for x in bus_limits if x["source"] == s.name), None))
+            observations[-1]["ring"] = rep
+            parts_.update(estimate_V=vals[0], share_typ=rep["share_typ"], share_top=rep["share_top"])
+            hazards += hz
+            notes += note
         harms.append(dict(observer=o.name, source=s.name, kind=o.kind, u=us[0], u_lo=min(us), u_hi=max(us),
                           L_nH=round(pr["Le"] * 1e9, 4), Zf_mohm=round(abs(pr["Zf"]) * 1e3, 3),
                           basis=o.basis, src_class=o.src_class, **(parts_ or {})))
@@ -821,6 +854,10 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if bad:
         notes.append(f"{len(bad)} observation(s) implausible, left for haslam.intent to report unpriced: "
                      f"{bad[0]['label']}: {bad[0]['implausible']}")
+    inside = [s.meta["cell"] for s in srcs if s.kind == "cell" and "t_ov" not in P[s.name]]
+    if inside:
+        notes.append(f"switching loss of {', '.join(inside)}: the current's commutation and the node's charge; the voltage's transition "
+                     f"at the gate's plateau is left out, since no gate charge of the switch is known")
     if any(n.startswith(DC_VOID) for n in notes):
         uncomputed.append("dc")
     for ob in observations:              # every value as finally reported (TCR, harmonics and caps applied) is typed
@@ -842,10 +879,10 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             row["external_port"] = True
     result = dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
-                ledger=ledger.rows(), questions=_questions(ledger, dcp) + M.inductance_questions(bd),
+                ledger=ledger.rows(), questions=_questions(ledger, dcp, PA.assumed_bus_questions(P, brief, bd, harms, bus_limits)) + M.inductance_questions(bd),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
-                bands={k: v for k, v in bands.items()}, rings=rings,
+                bands={k: v for k, v in bands.items()}, rings=rings, bus_limits=bus_limits,
                 open_cells=[dict(source=k, why=v) for k, v in sorted(open_cells.items())], cells=cell_rows, drc=drc_src,
                 scope=scope,
                 observers=[dict(name=o.name, kind=o.kind, bound=o.bound, basis=o.basis) for o in obs],
@@ -865,6 +902,50 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
 
 
 
+def _ring_report(pr, vals, volts, simple, Pc, holds_to):
+    """(the observation's `ring`, hazards, notes) of a cell's own loop. ring: how it was estimated, its share of the switch's rating and
+    whether rating and bus are known. A finding needs a known rating, and with an assumed bus it must hold at the lowest voltage of the assumed
+    range; what an assumption alone would make of it is a note that names the fact to state."""
+    s, est = pr["s"], pr["s"].meta.get("ring") or {}
+    known, cell = PA.bus_known(Pc), s.meta.get("cell")
+    bus = [abs(x.get("V_V") or 0.0) for x in vals]
+    # what bus and ring come to, whatever part of it is priced (a bus past the rating counts its ring only: HA.rating_u)
+    share, rated = [(b + r) / HA.v_abs_at(x) for b, x, r in zip(bus, vals, volts)], "V_max" in Pc
+    share, va = (share[0], max(share)), HA.v_abs_at(vals[0])
+    alone = max(b / HA.v_abs_at(x) for b, x in zip(bus, vals))
+    ratio = Pc.get("V_abs_per_bus")
+    objects = sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r})
+    settle = est.get("settle") or ""
+    rep = dict(form="charge" if est.get("model") else "simple", basis=est.get("basis"), missing=est.get("missing") or [], model=est.get("model"),
+               L_loop_H=pr["Le"], simple_V=simple, share_typ=round(share[0], 4), share_top=round(share[1], 4),
+               V_abs=round(va, 4), V_abs_source=Pc["V_max"].source if rated else "assumed",
+               V_abs_interval=[Pc["V_max"].lo, Pc["V_max"].hi] if rated else [round(k * abs(Pc["V"].typ), 4) for k in (ratio.lo, ratio.hi)] if ratio else None,
+               V_bus_source="known" if known else "assumed", settle=settle)
+    hz, notes, state = [], [], []
+    if not known:
+        state.append(f"the bus voltage (nets.{s.meta.get('bus')}.V_V or cells.{cell}.V_V)")
+    if not rated:
+        state.append(f"the switch's rating (cells.{cell}.v_sw_max_V)")
+    if rated:
+        at, v = vals, volts
+        if not known:
+            at = HA.at_bus(vals, min(abs(Pc["V"].lo), abs(Pc["V"].hi)))
+            v = [HA.ring_volts(est, pr["Zf"], pr["Le"], x)[0] for x in at]
+        h = HA.overshoot_hazard(s.name, objects + [s.meta.get("sw") or s.a], at, v, bus_known=known, estimate=est.get("basis") or "",
+                                settle="; ".join([*("state " + x for x in state), settle]))
+        hz = [x for x in (h, HA.supply_hazard(s.name, objects, vals, known, holds_to)) if x]
+    if not hz and max(share) <= 1:
+        notes.append(f"{s.name}: bus and ring take {share[0]:.2f} (typical) and {share[1]:.2f} (top) of the switch's {va:g} V rating "
+                     f"({'known' if rated else 'assumed'}): no cost up to the rating"
+                     + (f"; near the limit: above {CR.OVERSHOOT_DERATE:.0%} of it, the line to design for" if max(share) > CR.OVERSHOOT_DERATE else ""))
+    elif not hz and state:
+        notes.append(f"{s.name}: ring not judged: bus and ring come to {share[0]:.2f} (typical) and {share[1]:.2f} (top) of a {va:g} V rating, but "
+                         f"{'the bus and the rating are' if len(state) > 1 else 'the bus is' if not known else 'the rating is'} assumed; state "
+                         + " and ".join(state)
+                     + (f". At the top of the bus's range the bus alone is {alone:.2f} of the rating; there the price counts the ring only" if alone > 1 else ""))
+    return rep, hz, notes
+
+
 def own_input_pin(o, s, cell_parts):
     """True for the pair (a supply observer at the switching device on that cell's bus net, that cell as
     the aggressor). The voltage there is the cell's own hot-loop voltage, L_loop di/dt between its input pin and its
@@ -881,14 +962,18 @@ def own_input_pin(o, s, cell_parts):
     return not terminals or ref in terminals
 
 
-def _questions(ledger, dcp):
+def _questions(ledger, dcp, buses=None):
     """The ledger's priors (what the commander could supply); a connector export the DC plan assumed at 1 % of
     its rating carries the push-back's fields (haslam.excite.dc.export_questions: kind, field, assumed_A, ask), and so
-    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field)."""
+    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field). buses: haslam.excite.params.
+    assumed_bus_questions, listed first."""
     ex = DC.export_questions(dcp) if dcp else {}
     ex.update(DC.assumed_load_questions(dcp) if dcp else {})
+    ex.update(buses or {})
     return [dict(dict(subject=p.subject, name=p.name, lo=p.lo, hi=p.hi, unit=p.unit, basis=p.basis),
-                 **ex.get((p.subject, p.name), {})) for p in ledger.flagged()]
+                 **ex.get((p.subject, p.name), {}))
+            for p in sorted(ledger.flagged(), key=lambda p: (p.subject, p.name) not in (buses or {}))]
+
 
 # observer kinds whose pairs keep their pickup by pads (`transfer` with dv): haslam.intent.advise's circuit what-ifs
 WHATIF_KINDS = ("victim", "supply")
@@ -1683,16 +1768,17 @@ def cap_implausible_losses(observations, cps, notes):
 def open_cell_observations(bd, o, s, vals, where):
     """An open hot loop's observations at their caps, per corner (vals[c]: {param: value}): the commutated
     current has no path but the switch itself, so the switch node rings until the switch's absolute maximum
-    (overshoot V_abs - V, haslam.physics.criteria.overshoot_limits), and each of the loop's two losses is the
+    (overshoot V_abs - V, u = 1: no excess to price, and the total is not computed for an open cell), and each of the loop's two losses is the
     cell's whole throughput V I (a converter whose hot loop is open converts nothing; a closed loop's layout
     loss is far below it: 1/2 L I^2 f_sw = V I needs L = 2 V / (I f_sw), microhenries). Each layout with the cell
     open prices alike, at most what any closed loop could; haslam.intent prices them and lists them as open."""
     why = f"hot loop open: {where}"
     # the bus's magnitude: a -12 V cell's throughput is 12 V x I (a dissipation, never negative)
     V = [QT.Magnitude.bound(v.get("V_V", s.meta.get("V", 0.0))) for v in vals]
-    ov = [CR.overshoot_limits(Vc, v.get("V_max_V"))[1] for Vc, v in zip(V, vals)]
-    us = [x / max(HA.overshoot_bound(v, o.bound), 1e-9) for x, v in zip(ov, vals)]
+    ov = [max(HA.v_abs_at(dict(v, V_V=Vc)) - Vc, 1e-3) for Vc, v in zip(V, vals)]
+    us = [1.0] * len(vals)
     out = [O.observation(bd, o, s, ov, us)]
+    out[0]["u_scale"] = "rating"
     out[0]["label"] = f"{o.name} <- {s.name}: OPEN, at the switch's absolute maximum"
     # the throughput |V| I: a negative bus (-12 V) converts as much power as a positive one (the signed bus
     # priced an open -12 V cell's losses negative, below any closed layout's)

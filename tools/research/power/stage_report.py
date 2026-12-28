@@ -19,7 +19,7 @@ import sys
 
 PRIMARY = ("L_loop_nH", "R_loop_mohm")
 TERMS = ("loss.loop", "loss.loop_ac", "loss.copper_ac", "loss.swnode")
-LIMITS = ("overshoot", "temp.junction", "pickup", "supply", "radiated", "cable_cm")
+LIMITS = ("overshoot.rating", "overshoot", "temp.junction", "pickup", "supply", "radiated", "cable_cm")
 
 
 def load(paths):

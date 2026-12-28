@@ -16,7 +16,16 @@ Keys: hot loop, loop inductance, nH, di/dt, overshoot, CIN_HF, vertical loop, la
 - AN-139 calls the loop carrying fully switched AC current the "hot loop" and the dominant EMI source. The on- and off-cycle loops are not the ones to optimise. CIN sources all the AC currents, and they end at COUT ([AN-139 mirror](https://theengineer.markallengroup.com/production/content/uploads/2015/01/an139f.pdf) [P]).
 - After the hot loop, the order is: small SW copper → inductor next to SW → COUT → FB by Kelvin connection at COUT, away from SW and L → one quiet AGND tie.
 - Physics: V = L·di/dt. At more than 5 A/ns, 2 nH gives 10 V of overshoot ([TI SLYT682](https://www.ti.com/lit/pdf/slyt682) [P]). 1 nH × 1 A/ns = 1 V.
-- Overshoot criterion (placer, router prices and both evaluators, `haslam.physics.criteria`): report nH, overshoot = L_est × di/dt and EPC-style efficiency impact; the switch-node peak V_in + overshoot ≤ 0.85 × V_abs, a warning above it, a **block hazard above V_abs itself** (the part is outside its rating). V_abs is the switch's rating (its SW-pin transient rating when the datasheet gives one) or a prior one ladder step above 1.25 × V_in. The 0.85 sits between ECSS-Q-ST-30-11C's 80% V_DS derating and Vishay AN-1005's "typically 90% or less"; TI SLYT465 keeps a 30 V FET under 20 V. The older "warn if > 0.2 × V_DS,max (IRP §11)" has no primary source and is not used ([component-priors](../../../research/physics/component-priors.md#overshoot)).
+- Overshoot criterion where a loop is designed (placer, router prices, stage search, `haslam.physics.criteria`): report nH, overshoot = L_est × di/dt and EPC-style efficiency impact; the switch-node peak V_in + overshoot ≤ 0.85 × V_abs. The evaluators' price is the next point. Their finding is a **warning above V_abs itself, never a block** (hazard `overshoot_over_abs_max`), because no estimate of the ring has been confirmed on a board yet; the place report still blocks a loop whose estimate passes a known V_abs. V_abs is the switch's rating (its SW-pin transient rating when the datasheet gives one) or a prior one ladder step above 1.25 × V_in. The 0.85 sits between ECSS-Q-ST-30-11C's 80% V_DS derating and Vishay AN-1005's "typically 90% or less"; TI SLYT465 keeps a 30 V FET under 20 V. The older "warn if > 0.2 × V_DS,max (IRP §11)" has no primary source and is not used ([component-priors](../../../research/physics/component-priors.md#overshoot)).
+- Ring estimate of the evaluators ([Ring estimates compared](#ring-estimates-compared), `haslam.parts.ring`): from the output capacitances, the recovery charge and the gate drive where the records of both MOSFETs and of the driver give them, else L·I/t, which reads low and says so. The observation's `ring` names the form, its inputs, what is missing, the typical and the top share of the rating, and whether the bus and the rating are assumed. An assumed rating or bus gives no finding: with an assumed bus one is made only if it holds at the lowest voltage of the assumed range, and otherwise a note names the fact to state.
+- Price of the evaluators (`harm.price`, `harm.rating_u`): the part of the peak above V_abs. With u = (bus + ring) / V_abs, a peak up to the rating (u ≤ 1) costs nothing and is reported as the share it uses; above it the price is φ(u) − φ(1) = (u − 1) + 4(u − 1)², the slope and barrier φ gives every limit exceeded. The unit is the rating itself. The ring is the estimate above.
+  - The rating's source is in the observation's `ring` and in its reference: recorded, stated or assumed. An assumed one is a multiple of the bus, so that at each corner the switch stands the bus it is on: typically the next standard rating from 1.25 ×, over 1.2 to 6 × (10-90 % of the 70 converter cells on 62 corpus boards whose rating is on record and whose bus the board states).
+  - A bus beyond the rating is the parts' fault. Above the rating the price counts at most the ring. A known bus there is a block; an assumed one stays a note with the whole share.
+  - Between 85 and 100 % the note says "near the limit".
+  - The adverse corner of a cell is steered by the share, which moves where the price does not (`haslam.excite.beliefs.corners`: `limit`). Where another pair of the cell costs more at another corner, the corner of the higher total is taken.
+  - Stored evaluations: an overshoot observation with `u_scale: rating` has u on this scale, and the stage's limit is `overshoot.rating`. Without it u is the ring over the headroom to 85 % of the rating, priced as before and never compared with the new one.
+  - Limits: the ring is the peak at the package's terminals, the die sees more; the larger ring of both switches is held against the lower rating; the switch node's undershoot is not judged.
+- A known bus at or above a known V_abs, before any ring, is a statement about the parts (hazard `bus_over_rating`, a block). The evaluation's `bus_limits` give the highest bus voltage at which this layout's estimated peak stays within V_abs, at the typical point and at the worst corner.
 
 ## Hot-loop membership by topology
 [I] (derived from circuit analysis; consistent with AN-139 and [TI SNVA731](https://www.ti.com/lit/an/snva731/snva731.pdf) [P]):
@@ -79,6 +88,20 @@ Agreement of our model with the EPC curves is model against model; agreement wit
   - Benchmark loops: Si MOSFET about 2 nH ("measured", method not stated), eGaN about 1 nH.
 - **DTU** ([IAS 2020](https://orbit.dtu.dk/files/236953218/IAS_accepted_PCB_for_GaN_2020.pdf)) [S] prefers vertical loops on multilayer boards, but notes they are harder to characterise (via effects).
 - **TI SLYT682** [P]: use a minimum-thickness shield dielectric (for example a 5-mil core) and avoid vias in the hot loop, so noise current stays on the top layer.
+
+## Ring estimates compared
+
+Estimated over simulated peak above the bus, for 760 transients of half bridges of discrete MOSFETs with their makers' models (12, 24 and 48 V; 2026-12-26) [C]. The simulation stands for the switch, not for a board: no measured ring of a board with a known loop has been compared.
+
+| Estimate | Median | 10–90 % | Within a factor of 2 |
+|---|---|---|---|
+| L·I/t, t the class range | 0.07 | 0.01–0.54 | 11 % |
+| L·I/t, t from the MOSFET's gate charge and its driver | 0.39 | 0.10–1.00 | 39 % |
+| charges (`haslam.parts.ring`) | 1.45 | 0.54–3.37 | 57 % |
+
+- The charge form's median is 1.24 at 12 V, 1.76 at 24 V and 1.03 at 48 V, where its 10–90 % spread is widest (0.28–8.5).
+- L·I/t misses what drives the ring at turn-on: the other switch's output charge and its body diode's recovery current. The ring can exceed the bus voltage: [TI SLYT465](https://www.ti.com/lit/pdf/slyt465) measures a peak of 18 V at the node on an 8 V bus [P].
+- Switches inside a converter were not part of the comparison. Their records give no charges, so L·I/t stands for them.
 
 ## Loop-area thresholds
 

@@ -79,9 +79,8 @@ def test_a_negative_bus_cells_implausible_loss_is_capped_at_its_throughput(V):
 def test_a_negative_bus_switch_has_the_positive_ones_overshoot_limits(V_abs):
     from haslam.physics import criteria as CR
     assert CR.overshoot_limits(-12.0, V_abs) == pytest.approx(CR.overshoot_limits(12.0, V_abs))
-    ring = 5.0 if V_abs is None else 15.0           # past the derated line: 1.6 V (16 V prior) or 13.5 V
-    h = CR.overshoot_hazard("cell1", [], -12.0, ring, V_abs)
-    assert h is not None and h["evidence"]["peak_V"] == pytest.approx(-12.0 - ring)
+    h = CR.ring_hazard("cell1", [], (-12.0, -12.0), (20.0, 20.0), V_abs, "")
+    assert h is None if V_abs is None else h["evidence"]["peak_V"] == pytest.approx(-32.0)
     # an open cell rings to the rating on either sign
     assert _open_cell(-12.0)["overshoot.peak"] == pytest.approx(_open_cell(12.0)["overshoot.peak"])
 

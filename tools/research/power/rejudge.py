@@ -70,7 +70,7 @@ def front_without_pickup(rows, ref_u, objectives):
         u = r.get("limit_u") or {}
         got = dict(watts=r["cost_W"], emission=r.get("emission_u", 0.0),
                    resources=(r.get("resources") or {}).get("objective_mm2", S.FAILED["resources"]),
-                   margin=S.margin_u(u, ref_u, keys=("overshoot", "temp.junction")))
+                   margin=S.margin_u(u, ref_u, keys=("overshoot.rating", "overshoot", "temp.junction")))
         pts.append(tuple(got[o] for o in objectives))
         keep.append(r["trial"])
     return {keep[i] for i in S.nondominated(pts)}
@@ -435,7 +435,8 @@ def report(a):
                           disagreement=y_pt if a.disagreement == "yardstick" else None)
         op = meta.get("operating_point_now") or {}
 
-        def fix_w(rec):          # the watts a slower edge would cost to bring the worst-corner overshoot to its bound
+        def fix_w(rec):          # the watts a slower edge would cost to bring the worst-corner overshoot to its bound (of a record whose u
+            # is the ring over that bound; a share of the rating does not say it without its corner's bus: None)
             ov, u = ((rec or {}).get("cell_row") or {}).get("overshoot_V") or {}, ((rec or {}).get("limit_u") or {}).get("overshoot")
             if not (ov.get("worst") and u and op.get("V") and op.get("I") and op.get("f") and op.get("t_i")):
                 return None

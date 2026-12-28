@@ -33,6 +33,7 @@ import re
 from pathlib import Path
 
 from haslam.circuit import cellid
+from haslam.excite.params import T_I
 from haslam.intent.facts import CELL_VALUE_KEYS, PART_CELL_KEYS, facts_of, four_switch_rails, interval
 
 SOURCES = ("intent", "datasheet", "part table", "schematic inference", "class prior")
@@ -46,7 +47,7 @@ PRIORS = {
     "f_sw_Hz": [0.3e6, 1e6, 3e6],
     "I_frac_of_rating": [0.15, 0.6, 1.0],
     "I_rating_A": {"buck": 1.0, "boost": 0.5, "half_bridge": 5.0, "default": 1.0},
-    "t_i_s": {"integrated": (1e-9, 10e-9), "discrete": (5e-9, 30e-9), "gan": (0.5e-9, 3e-9)},
+    "t_i_s": T_I,
     "fom_ron_coss_ohm_pF": (4.0, 15.0),
     "eta_datasheet_band": (0.08, 0.03),     # a datasheet's efficiency is at its own point: -8 / +3 points here
     "divider_tolerance": 0.02,              # two 1 % resistors

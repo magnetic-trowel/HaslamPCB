@@ -15,7 +15,7 @@ Observation fields (haslam.excite.observe.observation): values[0] is the typical
 u = value / bound per corner; reference.value the bound (None for priced losses).
 
 Objective (PST2, lexicographic): limits are u-type terms that must stay at or below 1, or not get worse than the
-reference board's where it already exceeds 1: overshoot (0.85 V_abs line), junction temperature (part class
+reference board's where it already exceeds 1: overshoot (the switch's rating), junction temperature (part class
 rating), pickup and supply noise on named victims, radiated loop emission, cable common mode. Cost: layout watts at
 the typical point = the cell's loss.loop + loss.loop_ac + loss.copper_ac + loss.swnode + the board's loss.copper
 (the rest of the board is identical between candidates, so its copper loss differs only by the stage) + loss.part_temp:
@@ -27,7 +27,10 @@ import math
 
 CELL_COST = ("loss.loop", "loss.loop_ac", "loss.copper_ac", "loss.swnode")
 THERMAL_COST = ("loss.part_temp",)
-LIMITS = ("overshoot", "temp.junction", "pickup", "supply", "radiated", "cable_cm")
+# an overshoot's limit by the scale of its u (haslam.excite.harm.on_rating): RATING, the share of the switch's rating, else "overshoot" of a
+# record from before it, the ring over the headroom to 0.85 of the rating. Two names, so that no comparison sets one against the other
+RATING = "overshoot.rating"
+LIMITS = (RATING, "overshoot", "temp.junction", "pickup", "supply", "radiated", "cable_cm")
 
 
 def _norm(o):
@@ -36,7 +39,7 @@ def _norm(o):
     return dict(id=o.get("id"), typ=vals[0] if vals else None, worst=max(vals, key=abs) if vals else None,
                 u_typ=us[0] if us else None, u_worst=max(us) if us else None, us=[float(u) for u in us],
                 bound=(o.get("reference") or {}).get("value"), open=bool(o.get("open")),
-                implausible=o.get("implausible"), scope={k: (o.get("scope") or {}).get(k) for k in (
+                implausible=o.get("implausible"), u_scale=o.get("u_scale"), scope={k: (o.get("scope") or {}).get(k) for k in (
                     "kind", "observer", "source", "from_struct", "part", "nets", "by_net", "dc_other_W", "ac_W")},
                 label=(o.get("label") or "")[:90])
 
@@ -110,6 +113,7 @@ def full_view(ev, cell_id, parts=None, nets=None):
     temp.junction counts only the cell's own parts (`parts`, refs; default: stage_parts of the evaluated board): every
     other limit is the cell's own observation, and the hottest part elsewhere on the board (a processor, an LDO) is not
     something the stage's layout sets."""
+    from haslam.excite import harm as HA
     if (parts is None or nets is None) and ev.get("board"):
         try:
             p_, n_ = _cell_of(ev["board"], cell_id)
@@ -126,7 +130,7 @@ def full_view(ev, cell_id, parts=None, nets=None):
         if n["id"] in CELL_COST and own:
             v["cost_terms"].setdefault(n["id"], []).append(n)
         elif n["id"] == "overshoot.peak" and own:
-            v["limits"].setdefault("overshoot", []).append(n)
+            v["limits"].setdefault(RATING if HA.on_rating(n) else "overshoot", []).append(n)
         elif n["id"] in ("pickup.peak", "supply.peak") and own and not n["implausible"]:
             v["limits"].setdefault(n["id"].split(".")[0], []).append(n)
         elif n["id"] == "temp.junction" and (parts is None or n["scope"].get("part") in parts):
@@ -299,11 +303,18 @@ def exceeded(view, tol=1e-6):
     return sorted(out, key=lambda d: -d["u"])
 
 
+def limit_phi(limit, u):
+    """The evaluator's price (haslam.excite.harm.price) of a stage limit at u."""
+    from haslam.excite import harm as HA
+    return HA.price("overshoot", u) if limit == RATING else HA.phi(u)
+
+
 def graded(view, limits=None):
     """Each limit of the cell read as a graded cost, not a pass/fail line: {limit: dict(u_typ, u_worst, price, over,
     excess)} and the cell's whole price under "_total".
 
-    The price is the evaluator's own (haslam.excite.harm): phi(u) = u up to the bound, u + 4 (u - 1)^2 beyond it
+    The price is the evaluator's own (haslam.excite.harm.price): phi(u) = u up to the bound, u + 4 (u - 1)^2 beyond it; an overshoot's u is the
+    share of the switch's rating, and it costs nothing up to it, phi(u) - 1 beyond
     (continuous in value and slope at 1: u = 1.05 costs a little more than 0.95, not categorically more), summed over
     the limit's observations at each operating corner, and over the corners the mean of the worst fifth
     (harm.robust, CVaR 20 %): how much of the corner distribution lies above the bound, and by how much, is in the
@@ -323,7 +334,7 @@ def graded(view, limits=None):
     if "obs" not in view:                                   # compact: one worst u per limit
         lu = {k: v for k, v in (view.get("limit_u") or {}).items() if limits is None or k in limits}
         for k, u in lu.items():
-            out[k] = dict(u_typ=None, u_worst=u, price=HA.phi(u), over=None, excess=max(u - 1.0, 0.0),
+            out[k] = dict(u_typ=None, u_worst=u, price=limit_phi(k, u), over=None, excess=max(u - 1.0, 0.0),
                           basis="worst corner")
         out["_total"] = dict(price=sum(v["price"] for v in out.values()), basis="worst corner")
         return out
@@ -335,7 +346,7 @@ def graded(view, limits=None):
         if not us:
             continue
         nc = min(len(u) for u in us)
-        tot = [sum(HA.phi(u[c]) for u in us) for c in range(nc)]
+        tot = [sum(limit_phi(k, u[c]) for u in us) for c in range(nc)]
         top = [max(u[c] for u in us) for c in range(nc)]
         out[k] = dict(u_typ=top[0], u_worst=max(top), u_cvar20=HA.robust(top)[0], price=HA.robust(tot)[0],
                       over=sum(1 for x in top if x > 1.0) / nc, excess=sum(max(x - 1.0, 0.0) for x in top) / nc,

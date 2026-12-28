@@ -119,8 +119,16 @@ def peak_values(ob, corners, zf=None, ze=None, pin=None):
     out = []
     for c in corners:
         val = _pinned(c, *pin) if pin else c
-        out.append(HA.peak(zf, Le, val["I_A"], val.get("D", 0.5), val["t_i_s"], val.get("I_pk_A"))[0])
+        if (ob.get("ring") or {}).get("model"):
+            out.append(HA.ring_volts(ob["ring"], zf, Le, _stated_edge(val, pin))[0])
+        else:
+            out.append(HA.peak(zf, Le, val["I_A"], val.get("D", 0.5), val["t_i_s"], val.get("I_pk_A"))[0])
     return out
+
+
+def _stated_edge(val, pin):
+    """A corner whose current edge is pinned has that one edge, at turn-on and at turn-off."""
+    return {k: v for k, v in val.items() if k not in ("t_on_s", "t_off_s")} if pin and pin[0] == "t_i_s" else val
 
 
 def _reproduces(ob, corners):
@@ -515,7 +523,7 @@ def advise(ev, intent, brief, board=None, limit=12, edits=(), solve_budget=0, so
         out += _move_advice(pr, cir, obs, by_obs, related)
         out += _cout_check(cir, intent)
     out += _facts_advice(pr, ev, obs, ok, corners)
-    out += _assumed_load_advice(ev)
+    out += _assumed_bus_advice(ev) + _assumed_load_advice(ev)
     if cir is not None:
         out += _capacitive(ev, cir, [cir.obs[n] for n in related if n in cir.obs])
     out = _dedupe(out)
@@ -554,7 +562,9 @@ def advise(ev, intent, brief, board=None, limit=12, edits=(), solve_budget=0, so
         notes.append(dict(kind="none", key="report.more", remedy=f"{len(more)} smaller priced entries not shown: "
                           + "; ".join(f"{e['kind']} {e.get('remedy', '')[:60]} ({e['estimate']['delta']:+.3g})"
                                       for e in more)))
-    out = priced + rest + [e for e in out if e.get("decided")] + notes
+    # what a converter's external switches stand off comes before every estimate: these rest on it
+    bus = [e for e in rest if (e.get("key") or "").startswith("facts.bus:")]
+    out = bus + priced + [e for e in rest if e not in bus] + [e for e in out if e.get("decided")] + notes
     for k, e in enumerate(out, 1):
         e["id"] = f"A{k}"
         e.setdefault("options", _options(e))
@@ -1116,8 +1126,22 @@ def _edge_share(ob, cs):
     tr = ob["transfer"]
     Le = _cx(tr["edge"]["z"]).imag / (2 * math.pi * tr["edge"]["f_Hz"])
     c = cs[0]
+    if (ob.get("ring") or {}).get("model"):
+        V, vf, _ = HA.ring_volts(ob["ring"], _cx(tr["fund"]["z"]), Le, c)
+        return (V - vf) / V if V else 0.0
     V, _, ve = HA.peak(_cx(tr["fund"]["z"]), Le, c["I_A"], c.get("D", 0.5), c["t_i_s"], c.get("I_pk_A"))
     return ve / V if V else 0.0
+
+
+def _assumed_bus_advice(ev):
+    """One entry per bus with external switches whose voltage is assumed (haslam.excite.params.assumed_bus_questions), first in the list."""
+    return [dict(kind="facts.question", key=f"facts.bus:{q['field']}", source=q["cell"],
+                 mechanism=f"{q['cell']} is judged at an assumed bus of {q['assumed_V']:.3g} V ({q['band_V'][0]:.3g}-{q['band_V'][1]:.3g})",
+                 remedy=f"state {q['field']}: the allowed overshoot, the duty and the losses follow it",
+                 confidence=dict(level="unpriced", basis="every term of the stage moves with its bus"),
+                 decide=dict(by="llm", question=q["ask"], needs=[_need(q["field"], f"the voltage of {q['rail'] or q['cell']}", "V", known=q["assumed_V"])]),
+                 applies="facts (intent)")
+            for q in ev.get("questions") or [] if q.get("kind") == "assumed_bus"]
 
 
 def _assumed_load_advice(ev):

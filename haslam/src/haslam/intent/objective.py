@@ -76,8 +76,9 @@ KINDS = {
                     "what the pin responds to (haslam.excite.receivers: a loop's crossover, a threshold's margin); "
                     "its reference the pin peak that receiver tolerates."),
     "supply.peak": ("V", "Peak noise on one IC's supply pin from one aggressor through the layout's copper."),
-    "overshoot.peak": ("V", "Peak ring voltage of a switching cell's own loop (its copper inductance times di/dt "
-                       "plus the fundamental): compare with the switch's voltage rating."),
+    "overshoot.peak": ("V", "Peak ring voltage above the bus of a switching cell's own loop: from the switches' charges where "
+                       "their records and gate drive are known, else its inductance times di/dt, which reads low (its `ring` "
+                       "says which, the share of the switch's rating and what is assumed), plus the fundamental."),
     "cable_cm.v": ("V", "Common-mode voltage between two connectors' grounds at its worst harmonic (f_Hz per "
                    "corner), driven by an aggressor through shared ground copper. It radiates only if cables "
                    "are attached: declare them in environment.cables to get emission.cable_E."),
@@ -575,6 +576,17 @@ def _questions(ev, intent, obs, rows):
                        ask=rest[0]["ask"] if len(rest) == 1 else
                        f"What are the inductances of {', '.join(q['subject'] for q in rest)}? Their value fields state none "
                        f"({rest[0]['basis']}); state them in the parts' value fields."))
+    # buses of external switches at an assumed voltage (haslam.excite.params.assumed_bus_questions): before every load, one per rail, and
+    # before the cables when the bus moves the total more than the cables' whole share of it (at the typical point)
+    from haslam.excite.harm import phi
+    cable = sum(phi(o["u"][0]) for o in obs if o["id"] == "cable_cm.v" and o.get("u"))
+    ahead = []
+    for q in {q["field"]: q for q in ev.get("questions", []) if q.get("kind") == "assumed_bus"}.values():
+        row = dict(id=f"Q-bus-{q['cell']}", kind="assumed_bus", ask=q["ask"], field=q["field"], assumed_V=q["assumed_V"],
+                   band_V=q["band_V"], basis=q["basis"], priority=q["priority"],
+                   schema={"oneOf": [{"type": "number"}, {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}]})
+        (ahead if q.get("swing", 0.0) is None or q.get("swing", 0.0) > cable else qs).append(row)
+    qs = ahead + qs
     # converter stages the DC plan ran at an assumed load (haslam.excite.dc.assumed_load_questions): first, each by
     # name, with the value, its basis (fraction x the weakest part's rating, the role) and the facts key to state
     for q in sorted([q for q in ev.get("questions", []) if q.get("kind") == "assumed_load"], key=lambda q: q["cell"]):
@@ -599,7 +611,7 @@ def _questions(ev, intent, obs, rows):
                        ask=f"{len(ex) - EXPORT_QUESTIONS} more connector exports are assumed at 1 % of their rating "
                            f"(the evaluation's questions, kind export_current); state parts.<ref>.I_A for any that "
                            f"carry more."))
-    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load", "unstated_inductance")][:8]:
+    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load", "unstated_inductance", "assumed_bus")][:8]:
         if q.get("kind") == "series_current":
             qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", kind=q["kind"], field=q["field"],
                            ask=q["ask"], basis=q["basis"], band_A=[q["lo"], q["hi"]],
@@ -616,10 +628,10 @@ def _legacy(ev, status):
     from haslam.excite import harm as HA
     obs = [o for o in ev.get("observations") or [] if o.get("u")]
     n = len(obs[0]["u"]) if obs else 0
-    tot = [sum(HA.phi(o["u"][c]) for o in obs) for c in range(n)]
+    tot = [sum(HA.price("overshoot" if HA.on_rating(o) else o.get("id"), o["u"][c]) for o in obs) for c in range(n)]
     status["tiers"] = dict(hard=0.0, limit=0.0, cost=round(HA.robust(tot)[0], 2) if tot else 0.0)
     status["terms"] = [dict(id="L1", tier="cost", obs="*", matched=len(obs), agg="cvar20", value=status["tiers"]["cost"],
-                            why="legacy/u: sum of phi(u) per corner, worst fifth")]
+                            why="legacy/u: sum of the margin price of u per corner, worst fifth")]
     return status
 
 

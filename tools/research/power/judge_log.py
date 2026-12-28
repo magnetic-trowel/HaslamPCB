@@ -41,7 +41,7 @@ import numpy as np
 CORPUS = Path(os.environ.get("HASLAM_CORPUS", Path.home() / "haslam-boards"))
 ROLES = ("vin", "sw", "gnd", "vout", "other")
 COST_TERMS = ("loss.loop", "loss.loop_ac", "loss.copper_ac", "loss.swnode")
-LIMITS = ("overshoot", "pickup", "cable_cm", "temp.junction", "radiated", "supply")
+LIMITS = ("overshoot.rating", "overshoot", "pickup", "cable_cm", "temp.junction", "radiated", "supply")
 COPPER_KEYS = ("margin", "sw_scale", "n_vias", "bias")
 
 
