@@ -76,8 +76,9 @@ KINDS = {
                     "what the pin responds to (haslam.excite.receivers: a loop's crossover, a threshold's margin); "
                     "its reference the pin peak that receiver tolerates."),
     "supply.peak": ("V", "Peak noise on one IC's supply pin from one aggressor through the layout's copper."),
-    "overshoot.peak": ("V", "Peak ring voltage of a switching cell's own loop (its copper inductance times di/dt "
-                       "plus the fundamental): compare with the switch's voltage rating."),
+    "overshoot.peak": ("V", "Peak ring voltage above the bus of a switching cell's own loop: from the switches' charges where "
+                       "their records and gate drive are known, else its inductance times di/dt, which reads low (its `ring` "
+                       "says which, the share of the switch's rating and what is assumed), plus the fundamental."),
     "cable_cm.v": ("V", "Common-mode voltage between two connectors' grounds at its worst harmonic (f_Hz per "
                    "corner), driven by an aggressor through shared ground copper. It radiates only if cables "
                    "are attached: declare them in environment.cables to get emission.cable_E."),
@@ -627,10 +628,10 @@ def _legacy(ev, status):
     from haslam.excite import harm as HA
     obs = [o for o in ev.get("observations") or [] if o.get("u")]
     n = len(obs[0]["u"]) if obs else 0
-    tot = [sum(HA.phi(o["u"][c]) for o in obs) for c in range(n)]
+    tot = [sum(HA.price("overshoot" if HA.on_rating(o) else o.get("id"), o["u"][c]) for o in obs) for c in range(n)]
     status["tiers"] = dict(hard=0.0, limit=0.0, cost=round(HA.robust(tot)[0], 2) if tot else 0.0)
     status["terms"] = [dict(id="L1", tier="cost", obs="*", matched=len(obs), agg="cvar20", value=status["tiers"]["cost"],
-                            why="legacy/u: sum of phi(u) per corner, worst fifth")]
+                            why="legacy/u: sum of the margin price of u per corner, worst fifth")]
     return status
 
 

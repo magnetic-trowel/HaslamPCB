@@ -14,6 +14,7 @@ Commutation cell (switch current I, bus voltage V, input voltage Vin, frequency 
   carries current and voltage at once, both edges together.
 - V_max, the voltage the cell's switches stand: the lowest of its external FETs' V_DS and, where the controller has a pad on
   the switch node, the controller's switch pin rating.
+- How the cell's loop rings: ring_estimate.
 - A controller with external switch FETs: C_sw the sum of the FETs' C_oss, and each FET's own R_on
   (fet_on_resistance; haslam.excite.heat), never an integrated switch's class values.
 - C_sw, the switch node's capacitance: the switch's C_oss from its on-resistance by a figure of merit
@@ -36,6 +37,7 @@ import re
 from haslam.circuit import cellid
 from haslam.parts import board as part_records
 from haslam.parts import commutation
+from haslam.parts import ring as ring_form
 from haslam.physics import converter as CV
 from haslam.physics import criteria as CR
 
@@ -265,7 +267,7 @@ def assumed_bus_questions(P, brief, bd, harms=(), limits=()):
     """{(cell, "V_V"): fields} of each converter with external switches whose bus voltage is assumed (haslam.excite.evaluate adds them to
     `questions`, first): how far the switches are from their rating follows from the bus alone, before any layout.
     harms, limits: the evaluation's, for what the bus voltage changes in the total (`swing`: the overshoot's price from one end of the
-    range to the other at the typical ring; None where an end allows no overshoot) and what this layout allows."""
+    range to the other at the typical ring; None where an end reaches the rating by itself) and what this layout allows."""
     out = {}
     for st in brief.get("structures") or []:
         sid, src = st.get("id"), f"cell:{st.get('id')}"
@@ -277,19 +279,20 @@ def assumed_bus_questions(P, brief, bd, harms=(), limits=()):
         V, top, net = P[src]["V"], P[src].get("V_max"), st.get("rail") or st.get("vout")
         field = f"nets.{net}.V_V" if net else f"cells.{sid}.V_V"
         ask = f"What is the voltage of {net or 'the bus of ' + sid}? Assumed {V.typ:.3g} V ({V.lo:.3g}-{V.hi:.3g})."
+        h = next((h for h in harms if h["source"] == src and h["kind"] == "overshoot"), {})
         if top:
-            ok = [CR.overshoot_limits(v, top.lo)[0] for v in (V.typ, V.hi)]
-            ask += (f" It decides what overshoot the {top.lo:g} V rating of {' and '.join(f[0] for f in fets.values())} allows: {ok[0]:.3g} V at "
-                    f"{V.typ:.3g} V, " + (f"{ok[1]:.2g} V at {V.hi:.3g} V." if V.hi < CR.OVERSHOOT_DERATE * top.lo else
-                                          f"none from {CR.OVERSHOOT_DERATE * top.lo:.3g} V."))
+            ask += (f" It decides how much of the {top.lo:g} V rating of {' and '.join(f[0] for f in fets.values())} the bus takes: {V.typ / top.lo:.2f} at "
+                    f"{V.typ:.3g} V, {V.hi / top.lo:.2f} at {V.hi:.3g} V.")
+            if h.get("share_typ") is not None:
+                ask += f" With this layout's estimated ring: {h['share_typ']:.2f} at typical values, {h['share_top']:.2f} at the top of the ranges."
         more, at = {}, next((x for x in limits if x["source"] == src), None)
         if at:
-            ask += f" This layout holds its limit up to {at['V_typ']:.3g} V."
-        ring = next((h.get("volts") for h in harms if h["source"] == src and h["kind"] == "overshoot"), None)
+            ask += f" The estimated peak stays within the rating up to a bus of {at['V_typ']:.3g} V."
+        ring = h.get("estimate_V", h.get("volts"))
         if top and ring is not None:
-            from .harm import phi
-            end = [phi(ring / CR.overshoot_limits(v, top.lo)[0]) for v in (V.lo, V.hi)]
-            more["swing"] = None if V.hi >= CR.OVERSHOOT_DERATE * top.lo else round(abs(end[1] - end[0]), 4)
+            from .harm import price, rating_u
+            end = [price("overshoot", rating_u(dict(V_V=v, V_max_V=top.lo), ring)) for v in (V.lo, V.hi)]
+            more["swing"] = None if V.hi >= top.lo else round(abs(end[1] - end[0]), 4)
         out[(sid, "V_V")] = dict(kind="assumed_bus", cell=sid, rail=net, assumed_V=round(V.typ, 4), band_V=[round(V.lo, 4), round(V.hi, 4)],
                                  basis=V.basis, field=field, priority="high", ask=ask + f" State {field}.", **more)
     return out
@@ -309,6 +312,34 @@ def _edges(bd, brief, st, main, ctrl_text, amps):
     t = commutation.commutate(fet, rec, amps, ohm, len(refs), volts)
     return t, t.known and driver is not None, f"{ref}: {t.basis}" + (
         "" if driver else "; nothing that drives its gate was found in the circuit, so no gate resistor is counted")
+
+
+def ring_estimate(bd, brief, st, fets, ctrl_text, gan=False):
+    """How a cell's ring is estimated: dict(model, edge, basis, missing, settle). model: haslam.parts.ring.model's numbers, where both switches are
+    MOSFETs with records and what drives the main one is known, else None and the simple L I / t stands (haslam.excite.harm.ring_volts):
+    its basis says that it reads low, and missing what the records lack."""
+    if "main" not in fets:
+        return dict(model=None, edge="integrated", basis=ring_form.simple_basis("integrated"), missing=["a switch inside its controller has no record of its own"],
+                    settle="a measurement of the switch node's peak on this loop")
+    (ref, text, refs), sync = fets["main"], fets.get("sync")
+    main = part_records.record(text, ("mosfet",))
+    other = part_records.record(sync[1], ("mosfet",)) if sync else None
+    drv, ohm, volts = _drive(bd, brief, st, ref, (main or {}).get("polarity", "N"))
+    rec = part_records.record(drv, DRIVERS, commutation.outputs) if drv else None
+    out = rec and commutation.outputs(rec)
+    if out and rec["class"] == "controller" and out["source"].volts:
+        volts = None            # a controller makes its gate supply itself (_edges)
+    if ohm and len(refs) > 1 and len({frozenset(_nets_of(bd, q, _power_nets(st, bd))[0]) for q in refs}) > 1:
+        ohm = tuple(r / len(refs) for r in ohm)
+    m, why = (None, ["a silicon switch (a GaN transistor has no body diode's recovery charge)"]) if gan else \
+        ring_form.model(main, other, rec, ohm, (len(refs), len(sync[2]) if sync else 1), volts)
+    if m:
+        return dict(model=m, edge="record", missing=[], settle="a measurement of the switch node's peak on this loop",
+                    basis=f"{ring_form.FORMULA}; {why}; it gives {ring_form.compared('new')}, and no board's own ring has confirmed it. The peak is that between "
+                          "the package's terminals; the die behind its leads sees more")
+    edge = "prior" if gan or main is None or commutation.gate(main) is None else "record"
+    return dict(model=None, edge=edge, basis=ring_form.simple_basis(edge), missing=why,
+                settle="what the better estimate lacks (" + "; ".join(why) + "), or a measurement of the switch node's peak on this loop")
 
 
 def _under_rating(v, lo, hi, rated):
@@ -656,11 +687,24 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
     else:
         why = f"input rail {vin_net} has no voltage" if vin_net else "input rail not identified"
         out["D"] = _p(L, sid, "D", 0.5, 0.1, 0.9, "", "prior", f"duty unknown ({why})")
+    s.meta["ring"] = ring_estimate(bd, brief, st, fets, text, gan)
     # the switches' voltage rating, for the overshoot requirement
     rated = switch_limit(intent, sid, st, brief, bd, tab, fets)
     if rated:
         out["V_max"] = _p(L, sid, "V_max_V", *rated[:3], "V", *rated[3:])
+    else:
+        # as a multiple of the bus, so that at every corner the switch stands the bus it is on
+        v = max(abs(out["V"].typ), 1e-3)
+        r = CR.v_abs_prior(v) / v
+        out["V_abs_per_bus"] = _p(L, sid, "V_abs_per_bus", r, min(r, RATING_PER_BUS[0]), max(r, RATING_PER_BUS[1]), "", "prior",
+                                  f"no part of the cell has a rating on record: assumed the next standard one >= {CR.RATING_MARGIN:g} x the bus, over the "
+                                  f"10-90 % range of the corpus's cells whose rating and bus are both known; state cells.{sid}.v_sw_max_V")
     return out
+
+
+# a switch's rating over its bus voltage, 10-90 %: the 70 converter cells on 62 of 923 corpus boards (2026-12) whose switch rating is on
+# record and whose bus the board states (median 2.1; all have the switch inside the converter)
+RATING_PER_BUS = (1.2, 6.0)
 
 
 def switch_limit(intent, sid, st, brief, bd, tab, fets):

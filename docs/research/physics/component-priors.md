@@ -9,7 +9,7 @@ Scope: the component priors and shared criteria haslam's checkers and evaluators
 Keys: overshoot criterion, 0.85 × V_abs, V_abs block hazard, cable common mode, Ott short-cable law, 2.6 µA, MLCC DC bias, `mlcc_bias_factor`, ESR vs C, tantalum ESL, crystal C_L, `HASLAM_CRYSTAL_CL`, `crystal_ground_no_plane`, `haslam.physics.criteria`, `haslam.excite.models`, `priors.crystal_budget`
 
 **Results**
-- **One overshoot criterion everywhere:** the switch-node peak V_in + overshoot ≤ 0.85 × V_abs; above V_abs itself the report carries a **block hazard**. The rule docs' "0.2 × V_DS,max" has no primary source and is dropped.
+- **One overshoot criterion everywhere:** the switch-node peak V_in + overshoot ≤ 0.85 × V_abs; above V_abs itself the place report carries a **block hazard** and the evaluators a warning. The rule docs' "0.2 × V_DS,max" has no primary source and is dropped.
 - **Cable common mode:** Ott's short-cable law is capped at the resonant cable's 2·60·I/r (knee 95 MHz for 1 m). The placer's budget is now the evaluator's own line, 2.6 µA at 100 MHz, not 5 µA.
 - **MLCCs are derated for DC bias** with a field proxy V·√(C/body volume) fitted to vendor points, and get an ESR that falls with C. **Polarized capacitors** get ESL/ESR by body (tantalum case, can diameter), from vendor data.
 - **Crystals:** C_L comes from the board (stated, or load caps in series + 3.5 pF stray); the term uses it behind `HASLAM_CRYSTAL_CL=board` until an A/B. Load-cap grounds stay **stitched into the plane**; with no plane under them, haslam flags it.
@@ -23,6 +23,8 @@ What the sources say:
 - **No primary source states 0.2 × V_DS,max.** IR AN-1135/1084/978, TI SLPA010/SLPA005, onsemi AN-4162 and Würth were searched; the rule traces only to the LLM-written interface rule packs (`research_notes/.../interface_rule_packs.md:1291`). TI SLPA005's "reduce ringing by up to 20%" is a likely origin of the number.
 - **Derating against the absolute maximum is the documented practice:** ECSS-Q-ST-30-11C Rev 1, Table 6-34: V_DS "80 % of rated"; Vishay AN-1005: "a voltage derating is maintained between rated BVDSS and VDD (typically 90 % or less)"; TI SLYT465 keeps a 30 V FET's ring under 20 V and states the goal "to keep the ringing below the absolute maximum rating".
 - **Past the rating the part fails:** Vishay AN-1005 (avalanche, "potential device destruction"; parts without an avalanche rating "should not be used" where they see it); TI SLVA494A (the SW pin's positive rating is where the low-side oxide breaks down). Integrated converters often state a short-transient SW rating (TPS563201 21 V for 10 ns, TPS621361 25.5 V for < 10 ns, LMR51430 38 V for < 20 ns), which is the right V_abs for a ring.
+
+Changed 2026-12: the evaluators only warn, above a known V_abs, estimate the ring from the switches' charges where they are known, and price only the part of the peak above the rating ([hot-loops](../../topics/rules/power/hot-loops.md#ring-estimates-compared)). The decision as it was then:
 
 Decision (change): `criteria.overshoot_limits` everywhere, derate 0.85 (between ECSS 80% and Vishay 90%). The evaluate and wideband reports carry `overshoot_over_abs_max` (block when the rating is the part's, warn when it is the prior's) and `overshoot_over_derating` (warn); the place report carries `hot_loop_over_abs_max` when the loop estimate passes the inductance at which the ring reaches V_abs. The commutation cells in the brief now carry the switch's rating from [parts.json](../../../haslam/src/haslam/excite/parts.json) (`excite.V_abs`).
 

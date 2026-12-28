@@ -114,7 +114,7 @@ def test_an_assumed_bus_is_the_first_question():
     for name, unit in (("I_A", "A"), ("V_V", "V")):
         ledger.add(Param("c", name, 1.0, 1.0, 2.0, unit, "prior", ""))
     assert [x.get("kind") for x in EV._questions(ledger, None, q)] == ["assumed_bus", None]
-    assert row["field"] == "nets.VIN.V_V" and row["band_V"] == [3.3, 30.0] and "13.5 V at 12 V" in row["ask"] and "Q1 and Q2" in row["ask"]
+    assert row["field"] == "nets.VIN.V_V" and row["band_V"] == [3.3, 30.0] and "0.40 at 12 V, 1.00 at 30 V" in row["ask"] and "Q1 and Q2" in row["ask"]
     load = dict(kind="assumed_load", cell="c", rail="VOUT", ask="?", field="nets.VOUT.I_A", also="x", assumed_A=1.0, basis="b")
     qs = objective._questions(dict(questions=[load, row]), {}, [], [])
     assert [x["kind"] for x in qs] == ["assumed_bus", "assumed_load"]
@@ -124,12 +124,7 @@ def test_an_assumed_bus_is_the_first_question():
     assert PA.assumed_bus_questions({"cell:c": stated[0]}, stated[2], None) == {}
 
 
-def test_a_hazard_that_rests_on_an_assumed_bus_is_a_warning():
-    from haslam.excite import harm
-    vals = [dict(V_V=24.0, V_max_V=30.0)]
-    assert harm.overshoot_hazard("c", ["Q1"], vals, [10.0])["severity"] == "block"
-    h = harm.overshoot_hazard("c", ["Q1"], vals, [10.0], bus_known=False)
-    assert h["severity"] == "warn" and "assumed" in h["message"] and h["fix"].startswith("state the bus voltage")
+def test_an_assumed_bus_is_told_from_a_known_one():
     assert PA.bus_known(_ledger()[0]) and not PA.bus_known({"V": _assumed()[0]})
 
 
@@ -241,18 +236,14 @@ def test_the_faster_edge_rings_the_loop_and_the_bus_limits_the_slope_of_a_turn_o
     assert harm.ring_edge({k: v for k, v in val.items() if k != "t_on_s"}, 9e-9) == 4e-9        # a switch inside its converter
 
 
-def test_a_bus_without_headroom_is_a_statement_about_the_parts():
+def test_a_known_bus_at_the_rating_is_a_statement_about_the_parts():
     from haslam.excite import harm
     high, over, fine = dict(V_V=27.0, V_max_V=30.0), dict(V_V=31.0, V_max_V=30.0), dict(V_V=12.0, V_max_V=30.0)
-    assert harm.supply_hazard("c", ["Q1"], [fine]) is None and harm.supply_hazard("c", ["Q1"], [dict(V_V=40.0)]) is None      # no rating known
-    h = harm.supply_hazard("c", ["Q1"], [fine, high], holds_to=18.0)
-    assert (h["code"], h["severity"]) == ("bus_over_rating", "warn") and "whatever the layout" in h["message"] and "up to a bus of 18 V" in h["message"]
-    assert harm.supply_hazard("c", ["Q1"], [high, over])["severity"] == "block"
-    h = harm.supply_hazard("c", ["Q1"], [over], bus_known=False)
-    assert h["severity"] == "warn" and "assumed" in h["message"] and h["fix"].startswith("state the bus voltage")
-    ring = lambda val, v, known=True: harm.overshoot_hazard("c", ["Q1"], [val], [v], bus_known=known)      # noqa: E731
-    assert ring(high, 2.0) is None and ring(over, 2.0) is None and ring(high, 5.0, False) is None          # nothing the layout could mend
-    assert ring(high, 5.0)["severity"] == "block" and ring(fine, 15.0)["code"] == "overshoot_over_derating"
+    assert harm.supply_hazard("c", ["Q1"], [fine, high]) is None and harm.supply_hazard("c", ["Q1"], [dict(V_V=40.0)]) is None      # no rating known
+    h = harm.supply_hazard("c", ["Q1"], [high, over], holds_to=18.0)
+    assert (h["code"], h["severity"]) == ("bus_over_rating", "block") and "up to a bus of 18 V" in h["message"]
+    assert harm.supply_hazard("c", ["Q1"], [over], bus_known=False) is None                              # an assumed bus finds nothing
+    assert harm.overshoot_hazard("c", ["Q1"], [over], [2.0]) is None                                     # nothing the layout could mend
 
 
 def test_the_highest_bus_a_layout_allows_needs_no_bus_voltage():
@@ -260,8 +251,8 @@ def test_the_highest_bus_a_layout_allows_needs_no_bus_voltage():
     Le, Zf = 2e-9, 0.02j
     val = dict(V_V=12.0, V_max_V=30.0, I_A=5.0, t_i_s=5e-9, D=0.5)
     v = harm.bus_limit(Zf, Le, val)
-    assert v == harm.bus_limit(Zf, Le, dict(val, V_V=48.0)) and 0 < v < 25.5
-    assert v + harm.peak(Zf, Le, 5.0, 0.5, harm.ring_edge(dict(val, V_V=v), Le), None)[0] == pytest.approx(25.5, rel=1e-6)
+    assert v == harm.bus_limit(Zf, Le, dict(val, V_V=48.0)) and 0 < v < 30.0
+    assert v + harm.peak(Zf, Le, 5.0, 0.5, harm.ring_edge(dict(val, V_V=v), Le), None)[0] == pytest.approx(30.0, rel=1e-6)
     assert harm.bus_limit(Zf, Le, dict(val, I_A=10.0)) < v and harm.bus_limit(Zf, Le, dict(val, V_max_V=None)) is None
 
 

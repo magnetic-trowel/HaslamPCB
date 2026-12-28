@@ -1596,7 +1596,7 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, log=lambd
         st = [n["typ"] for k, ts in v["cost_terms"].items() if k != "loss.part_temp" for n in ts]
         if st and all(x is not None for x in st):
             obj["W.stage"] = float(sum(st)) + float(part_temp_W or 0.0)
-    ids = dict(overshoot="overshoot.peak", pickup="pickup.peak", supply="supply.peak", cable_cm="cable_cm.v")
+    ids = {T.RATING: "overshoot.peak"} | dict(overshoot="overshoot.peak", pickup="pickup.peak", supply="supply.peak", cable_cm="cable_cm.v")
     limits = {}
     for name, ns in v["limits"].items():
         if name == "temp.junction":

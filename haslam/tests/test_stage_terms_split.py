@@ -100,28 +100,56 @@ def test_two_judgements_are_comparable_only_at_one_bus_voltage():
 
 def test_limits_are_graded_by_the_evaluators_own_price_over_the_corners():
     """phi(u) = u to the bound, u + 4 (u - 1)^2 beyond, the mean of the worst fifth of the corners: a stage just over a
-    limit at one corner costs a little, one far over at every corner a lot; nothing is a cliff at 1."""
+    limit at one corner costs a little, one far over at every corner a lot; nothing is a cliff at 1. An overshoot costs
+    nothing up to the switch's rating (u = 1) and the same excess beyond."""
     def ev(us_ov, us_tj):
         own = dict(source="cell:cell:buck:U1", from_struct="cell:buck:U1")
         return dict(cells=[], observations=[
-            dict(id="overshoot.peak", values=[1.0] * len(us_ov), u=us_ov, scope=own, reference=dict(value=1.0)),
+            dict(id="overshoot.peak", values=[1.0] * len(us_ov), u=us_ov, u_scale="rating", scope=own, reference=dict(value=1.0)),
             dict(id="temp.junction", values=[1.0] * len(us_tj), u=us_tj, scope=dict(part="U1"), reference=dict(value=1.0))])
     g = T.graded(T.full_view(ev([0.5, 0.6, 0.7, 0.8, 0.9], [0.2] * 5), "cell:buck:U1", parts={"U1"}, nets={}))
-    assert g["overshoot"] == dict(u_typ=0.5, u_worst=0.9, u_cvar20=pytest.approx(0.9), price=pytest.approx(0.9), over=0.0, excess=0.0,
+    assert g["overshoot.rating"] == dict(u_typ=0.5, u_worst=0.9, u_cvar20=pytest.approx(0.9), price=0.0, over=0.0, excess=0.0,
                                   basis="CVaR 20 % of phi(u) over the corners")
-    assert g["_total"]["price"] == pytest.approx(1.1)                        # worst corner of the sum: 0.9 + 0.2
+    assert g["_total"]["price"] == pytest.approx(0.2)                        # the junction alone
     a = T.limit_price(T.full_view(ev([0.95] * 5, [0.2] * 5), "cell:buck:U1", parts={"U1"}, nets={}))
     b = T.limit_price(T.full_view(ev([1.05] * 5, [0.2] * 5), "cell:buck:U1", parts={"U1"}, nets={}))
-    assert b - a == pytest.approx(0.10 + 4 * 0.05 ** 2)                      # a little worse, not a category
+    assert b - a == pytest.approx(0.05 + 4 * 0.05 ** 2)                      # a little worse, not a category
     over = T.graded(T.full_view(ev([0.5, 0.5, 0.5, 0.5, 2.0], [0.2] * 5), "cell:buck:U1", parts={"U1"}, nets={}))
-    assert over["overshoot"]["over"] == 0.2 and over["overshoot"]["excess"] == pytest.approx(0.2)
-    assert over["overshoot"]["price"] == pytest.approx(2.0 + 4.0)            # the one corner above the bound, in full
+    assert over["overshoot.rating"]["over"] == 0.2 and over["overshoot.rating"]["excess"] == pytest.approx(0.2)
+    assert over["overshoot.rating"]["price"] == pytest.approx(1.0 + 4.0)            # the one corner above the rating, its excess
     # only some limits (the search grades overshoot, pickup and junction temperature; emission is its own objective)
-    assert set(T.graded(T.full_view(ev([0.5], [0.2]), "cell:buck:U1", parts={"U1"}, nets={}), ("overshoot",))) == \
-        {"overshoot", "_total"}
+    assert set(T.graded(T.full_view(ev([0.5], [0.2]), "cell:buck:U1", parts={"U1"}, nets={}), ("overshoot.rating",))) == \
+        {"overshoot.rating", "_total"}
     # a compact row keeps one worst u per limit: graded there, and said so
-    c = T.graded(dict(limit_u={"overshoot": 1.39, "pickup": 0.38}))
-    assert c["overshoot"]["price"] == pytest.approx(1.39 + 4 * 0.39 ** 2) and c["_total"]["basis"] == "worst corner"
+    c = T.graded(dict(limit_u={"overshoot.rating": 1.39, "pickup": 0.38}))
+    assert c["overshoot.rating"]["price"] == pytest.approx(0.39 + 4 * 0.39 ** 2) and c["pickup"]["price"] == pytest.approx(0.38)
+    assert c["_total"]["basis"] == "worst corner"
+
+
+def test_an_overshoot_stored_on_the_old_scale_is_not_set_against_the_new_one():
+    """Before, u was the ring over the headroom to 0.85 of the rating. Without the observation's mark it keeps its price and a limit name of its own."""
+    from haslam.stage import front as F
+    ob = dict(id="overshoot.peak", values=[1.0] * 5, u=[0.9] * 5, scope=dict(source="cell:c", from_struct="c"), reference=dict(value=1.0))
+    old, new = (T.full_view(dict(cells=[], observations=[o]), "c", parts=set(), nets={}) for o in (ob, dict(ob, u_scale="rating")))
+    assert T.limit_price(old) == pytest.approx(0.9) and T.limit_price(new) == 0.0
+    assert set(T.limit_u(old)) == {"overshoot"} and set(T.limit_u(new)) == {"overshoot.rating"}
+    va, vb = (F.vector(dict(limit_u=T.limit_u(v))) for v in (old, new))
+    assert not {k for k in va if not k.startswith("_")} & {k for k in vb if not k.startswith("_")}
+
+
+def test_the_board_rank_counts_a_switch_past_its_rating_and_an_open_loop_as_hard(monkeypatch):
+    from haslam.board import kicad_file
+    from haslam.circuit import brief
+    from haslam.excite import evaluate as EV
+    from haslam.stage import rankstage as RS
+    monkeypatch.setattr(kicad_file, "load", lambda p: p)
+    monkeypatch.setattr(brief, "build", lambda b, **k: dict(structures=[dict(id="cell:buck:U1", kind="commutation_cell")]))
+
+    def hard(u, state):
+        ob = dict(id="overshoot.peak", values=[1.0], u=[u], u_scale="rating", reference=dict(value=1.0), scope=dict(source="cell:cell:buck:U1", from_struct="cell:buck:U1"))
+        monkeypatch.setattr(EV, "evaluate", lambda *a, **k: dict(cells=[dict(source="cell:cell:buck:U1", cell="cell:buck:U1", state=state)], observations=[ob]))
+        return RS.score("b")["score"][0]
+    assert (hard(0.99, "ok"), hard(1.0, "ok"), hard(1.01, "ok"), hard(1.0, "open")) == (0, 0, 1, 1)
 
 
 def test_overshoot_has_a_physical_price_only_beyond_its_bound():

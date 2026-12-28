@@ -45,7 +45,8 @@ TOL = {
                  "impedance 150 ohm: V_lim(f) = 3.8e4 / f V per harmonic to 95 MHz, 0.40 mV above "
                  "(haslam.physics.criteria.cable_v_lim), as the receiver reads it; a harmonic's peak amplitude "
                  "is held to sqrt(2) times that"),
-    "overshoot": (None, "switch-node peak <= 0.85 x the switch's absolute maximum (haslam.physics.criteria)"),
+    "overshoot": (None, "switch-node peak <= 0.85 x the switch's absolute maximum, the design line of the router and the stage model "
+                  "(haslam.physics.criteria); the evaluators take the rating itself (rate_overshoot)"),
 }
 
 
@@ -476,17 +477,25 @@ def rx_at(o, s_name=None, pt=None):
     return rx.at(s_name, pt) if rx is not None else None
 
 
-def rate_overshoot(obs, P):
-    """Each cell's overshoot observer re-based on the switch rating the facts state (the ledger P's V_max with
-    source "intent": cells.<id> or parts.<controller>.v_sw_max_V): its reference bound, basis and source class
-    name that rating and where it came from instead of the 1.25 x V prior. Per-corner bounds already read
-    V_max_V from the ledger (harm.overshoot_bound). A part-table rating leaves the reference as it was (the
-    corpus boards' outputs stay unchanged; their per-corner bounds use it all the same)."""
+def rate_overshoot(obs, P, records=False):
+    """Each cell's overshoot observer re-based on the switch's rating (the ledger P's V_max): its reference bound, basis and source class name
+    that rating and where it came from. records: the evaluators' form, up to the rating itself (harm.rating_u), recorded, stated or
+    assumed. The router and the stage model keep the derated line, and the prior's reference unless the facts state a rating, since their
+    volts are scaled by it (haslam.em.pnr)."""
     for o in obs:
         if o.kind != "overshoot":
             continue
         pv = P.get(o.meta.get("source")) or {}
         vm, V = pv.get("V_max"), pv.get("V")
+        if records and V is not None:
+            # the evaluators' price (harm.price): nothing up to the rating itself, then the excess
+            ratio, vb = pv.get("V_abs_per_bus"), abs(V.typ)
+            va, src = (vm.typ, vm) if vm is not None else (ratio.typ * vb, ratio) if ratio is not None else (CR.v_abs_prior(vb), None)
+            o.bound, o.src_class = max(va - vb, 1e-3), src.source if src else "prior"
+            o.basis = (f"no cost up to the switch's rating of {va:g} V ({'recorded' if vm is not None and vm.source != 'intent' else 'stated' if vm is not None else 'assumed'}"
+                       f"{': ' + src.basis if src else ''}) on a {V.typ:g} V bus; past it the excess as a share of the rating")
+            o.meta["V_abs_V"], o.meta["V_abs_source"] = va, o.src_class
+            continue
         if vm is None or V is None or vm.source != "intent":
             continue
         o.bound = CR.overshoot_limits(V.typ, vm.typ)[0]
