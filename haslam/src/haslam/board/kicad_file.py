@@ -376,7 +376,7 @@ def parse_board(text):
 
 
 class _Reader:
-    def __init__(self, tree, path, arc_tol):
+    def __init__(self, tree, path, arc_tol, *, explicit_stack=False):
         self.tree = tree
         self.path = str(path)
         self.tol = arc_tol
@@ -388,7 +388,7 @@ class _Reader:
             if len(n) >= 3:
                 self.netname[n[1]] = n[2]
         self._layers()
-        self.stackup = self._stackup()
+        self.stackup = self._stackup(explicit_stack)
         self.ncu = len(self.cu)
 
     # ------------------------------------------------------------------ layers, stackup
@@ -408,7 +408,7 @@ class _Reader:
         self.cu = sorted(names, key=order)
         self.cu_set = set(self.cu)
 
-    def _stackup(self):
+    def _stackup(self, explicit=False):
         thickness = _f(value(first(self.tree, "general") or [], "thickness"), 1.6)
         su = first(first(self.tree, "setup") or [], "stackup")
         order, tcu, gaps, ers = [], [], [], []
@@ -443,7 +443,7 @@ class _Reader:
                         diel.append((th(g), er))
         if order and sorted(order) == sorted(self.cu) and all(g > 0 for g in gaps):
             self.cu = order
-            unedited = STACK.untouched_default(gaps, ers, thickness)
+            unedited = None if explicit else STACK.untouched_default(gaps, ers, thickness)
             if unedited is None:
                 return Stackup(copper=order, cu_thickness=tcu, gaps=gaps, er=ers, thickness=thickness, source="file")
             why, thickness = unedited
@@ -951,7 +951,7 @@ _RULE_FIELDS = dict(clearance="min_clearance", track_min="min_track_width", via_
                     max_error="max_error")
 
 
-def read_rules(pcb_path, tree=None):
+def read_rules(pcb_path, tree=None, *, warn_rejection=True):
     """Rules from the sibling .kicad_pro (KiCad 6+) and .kicad_dru; legacy KiCad 5
     setup and net_class blocks in the board as a fallback; KiCad's defaults otherwise."""
     pcb_path = Path(pcb_path)
@@ -963,7 +963,7 @@ def read_rules(pcb_path, tree=None):
     d = None
     if pro.exists():
         try:
-            d = json.loads(pro.read_text(encoding="utf-8", errors="replace"))
+            d = json.loads(pro.read_text(encoding="utf-8-sig", errors="replace"))
         except (ValueError, OSError):
             d = None
     if d is not None:
@@ -972,6 +972,10 @@ def read_rules(pcb_path, tree=None):
         for f, key in _RULE_FIELDS.items():
             if rr.get(key) is not None:
                 setattr(r, f, float(rr[key]))
+                # Non-serialized provenance. An editor reviewing a partial
+                # upload must distinguish an explicit minimum from a default.
+                if f=="edge_clearance" and not isinstance(rr[key],bool):
+                    r._edge_clearance_source = "board.design_settings.rules."+key
         r.mask_to_copper = float(rr.get("solder_mask_to_copper_clearance") or 0.0)
         r.severities = {str(k): str(v) for k, v in (ds.get("rule_severities") or {}).items()
                         if v in ("error", "warning", "ignore")}
@@ -1010,10 +1014,10 @@ def read_rules(pcb_path, tree=None):
         # board rules only (drc-rule-language-reference.md): place against what it checks
         from .dru_check import rejection
         r.dru_rejected = rejection(dru, pcb_path) or ""
-        if r.dru_rejected:
+        if r.dru_rejected and warn_rejection:
             print(f"warning: KiCad drops this rules file ({r.dru_rejected}); using net-class and board "
                   f"rules only, as KiCad's DRC will", file=sys.stderr, flush=True)
-        else:
+        elif not r.dru_rejected:
             try:
                 r.custom = read_dru(dru)
                 r.source = (r.source + " + " if r.source else "") + dru.name
@@ -1032,6 +1036,8 @@ def _legacy_rules(r, tree):
         v = value(st, key)
         if v is not None:
             setattr(r, f, _f(v, getattr(r, f)))
+            if f=="edge_clearance" and _f(v,None) is not None:
+                r._edge_clearance_source = "setup."+key
     ncs = kids(tree, "net_class")
     if not ncs:
         return
@@ -1359,9 +1365,19 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
     path = Path(path)
     text = path.read_text(encoding="utf-8", errors="replace")
     tree = parse_board(text)
+    return from_tree(tree, path, text_length=len(text), arc_tol=arc_tol, rules=rules)
+
+
+def from_tree(tree, path, *, text_length, arc_tol=geom.ARC_TOL, rules=False, explicit_stack=False):
+    """Build from an already parsed, legacy-normalized board expression.
+
+    A caller that already verified the rule sources may pass its newly
+    read Rules instead of asking to read the files again. The builder
+    consumes its temporary net-class assignments.
+    """
     if not tree or tree[0] not in ("kicad_pcb",):
         raise ValueError(f"{path}: not a KiCad board")
-    rd = _Reader(tree, path, arc_tol)
+    rd = _Reader(tree, path, arc_tol, explicit_stack=explicit_stack)
     rd.keepouts, rd.zones, rd.fp_areas = [], [], []
     nodes = [n for n in tree if type(n) is list and n and n[0] in ("footprint", "module")]
     fps = [rd.footprint(n) for n in nodes]
@@ -1423,7 +1439,7 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
     if not outline:
         rd.warnings.append("no closed Edge.Cuts outline")
 
-    rules_obj = read_rules(path, tree) if rules else Rules()
+    rules_obj = rules if isinstance(rules, Rules) else read_rules(path, tree) if rules else Rules()
     nets = {}
     for name in rd.netname.values():
         if name:
@@ -1446,7 +1462,7 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
 
     gen = value(tree, "generator", "") or ""
     gv = value(tree, "generator_version")
-    charge("board_mb", len(text) / 1e6)    # counted work: parsing, footprints' silk and pads into shapes
+    charge("board_mb", text_length / 1e6)    # counted work: parsing, footprints' silk and pads into shapes
     return Board(path=str(path), version=rd.version, footprints=fps, nets=nets, outline=outline,
                  keepouts=rd.keepouts, zones=rd.zones, tracks=tracks, vias=vias, stackup=rd.stackup,
                  rules=rules_obj, generator=f"{gen} {gv}".strip() if gv else gen,
