@@ -39,6 +39,8 @@ def ordinary(root, key):
         raise ValueError("source changed")
     eligible = {"input":base/PCB}
     record = dict(status=status["status"])
+    from fidelity import admission9
+    admission9.ordinary(base,data,part,status,record)
     if (part/"request.json").is_file():
         request = read(part/"shown.json" if (part/"shown.json").exists() else part/"request.json")
         if request:
@@ -63,6 +65,9 @@ def assisted(root,key,tag):
         raise ValueError("wrong input")
     if receipt["state"]!="decided":
         return {"input":src/PCB},{"review":receipt["state"]},"input"
+    from fidelity import admission9
+    if not admission9.assisted(src,original,directory,receipt,candidate=root/"ordinary"/key):
+        raise ValueError("stale assisted request-to-save evidence")
     trials = directory/"trials"
     saved, measured = read(trials/"result.json"),read(trials/"comparison.json")
     if (receipt["chosen"]!=saved["selected"] or receipt["chosen"]!=measured["recommended"]

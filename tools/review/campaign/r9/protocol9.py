@@ -61,6 +61,8 @@ def protocol(arms, cases, seeds, checks, launcher):
         offline, exe = folder
         inputs[name] = kit(offline,exe)
     code = {p.name:sha(p) for p in sorted(HERE.glob("*.py")) if not p.name.startswith("test")}
+    code.update({p.relative_to(HERE).as_posix():sha(p) for p in sorted((HERE/"fidelity").glob("*.py"))
+                 if not p.name.startswith("test")})
     for name in ("apply8.py","cad.py","advice8.py","fixtures8.py"):
         code[name] = sha(HERE.parent/name)
     code["sessions.ps1"] = sha(launcher)

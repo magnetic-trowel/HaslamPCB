@@ -27,6 +27,7 @@ def process(key, *, root, out, exe, driver, settings, count, pitch, solo=False):
     report = call("review", *args, "--refine", "--pitch", pitch, "--assist")
     result["state"] = "review failure"
     if report:
+        result["review_sha256"] = sha(work/"review.out")
         result["state"] = "blocked"
         result["version"] = report.get("solver_version")
         card = call("next", "--report", work/"review.out", "--next")
@@ -36,6 +37,8 @@ def process(key, *, root, out, exe, driver, settings, count, pitch, solo=False):
             if not solo:
                 candidate = root/"ordinary"/key
                 feedback = read(candidate/"outcome.json")
+                from fidelity import admission9
+                admission9.ordinary(source,meta,candidate,feedback,{})
                 if feedback["selected"] == "candidate":
                     if files(candidate/PCB) != feedback["files"]:
                         raise ValueError("changed candidate")
@@ -53,6 +56,11 @@ def process(key, *, root, out, exe, driver, settings, count, pitch, solo=False):
                 result["state"] = "withheld" if row["selected"] is None else "decided"
                 result["chosen"] = row["selected"] or "input"
                 result["files"] = {k:files(work/"trials"/p) for k,p in row["boards"].items()}
+                from fidelity import admission9
+                if not admission9.assisted(source,meta,work,result,
+                                           candidate=root/"ordinary"/key,record=True):
+                    result["state"] = "withheld due to saved route mismatch"
+                    result["chosen"] = "input"
     checked(root, key)
     result["operations"] = [read(p) for p in sorted(work.glob("*-timing.json"))]
     save(work/"receipt.json", result)

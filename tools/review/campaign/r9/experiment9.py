@@ -236,7 +236,9 @@ def ordinary(root,key,attempt=1):
                 raise ValueError("invalid proposed geometry")
             evidence = native(work, src)
             summary.update(native=evidence, status="failed", files=files(dst))
-            if evidence["clear"]:
+            from fidelity.admission9 import check
+            exact = check(base,row,work,summary,edit,record=True)
+            if evidence["clear"] and exact:
                 summary.update(selected="candidate", status="checked")
         else:
             summary.update(status="retained")

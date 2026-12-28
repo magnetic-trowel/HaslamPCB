@@ -31,6 +31,8 @@ def evidence(root,key,i,meta):
     trial = case_dir(root,key,i)
     info = read(trial/"outcome.json")
     row = dict(status=info["status"])
+    from fidelity import admission9
+    admission9.ordinary(root/"starts"/key,meta,trial,info,row)
     label = "candidate" if i==1 else f"retry-{i}"
     if (trial/"shown.json").is_file():
         attempted = read(trial/"shown.json")
