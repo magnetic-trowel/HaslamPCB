@@ -255,6 +255,19 @@ def resolve(brief, nl=None, roles=None):
         if bus in nets and nets[bus].get('volts') is None:
             v, lo, hi, basis = _cell_v_prior(s, nets, structs, text)
             _assume_net(bus, nets[bus], v, lo, hi, 'prior', f"bus of {s['id']}: {basis}")
+    # 1b. a controller's input net behind a 0-ohm resistor from its cell's bus is that bus: a voltage read from the net's name
+    #     ("5V_VIN" of a 5 V buck's block) yields to the bus's where the two cannot both be
+    for s in structs:
+        n, bus = s.get('bus_tied'), _cell_bus(s)
+        d, e = nets.get(n), nets.get(bus) or {}
+        if d is None or not e.get('volts') or d.get('volts') == e['volts'] or f"nets.{n}.volts" in stated:
+            continue
+        v, iv = float(e['volts']), (e.get('volts_assumed') or {}).get('interval')
+        out = (nets.get(s.get('vout')) or {}).get('volts') or 0.0
+        if d.get('volts') and iv and max(iv[0], abs(out) * 1.001) <= abs(d['volts']) <= iv[1]:
+            continue                    # the bus is assumed and the name's voltage lies in its range: neither refutes the other
+        lo, hi = iv or (e.get('volts_belief') or {}).get('interval') or (v, v)
+        _assume_net(n, d, v, lo, hi, 'derived', f"0-ohm resistor to {bus} ({v:g} V), the bus of {s['id']}")
     # 2. power paths do not change voltage: an unknown end takes the other's
     for s in structs:
         if s.get('kind') != 'power_path':

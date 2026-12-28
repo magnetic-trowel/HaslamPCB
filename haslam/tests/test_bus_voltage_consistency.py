@@ -7,11 +7,12 @@ from types import SimpleNamespace
 import pytest
 from shapely.geometry import box
 
-from circuit_fixtures import IC, C, D, L, R, board, fp
+from circuit_fixtures import IC, C, D, L, Q, R, board, fp
 from haslam.board.model import Zone
 from haslam.circuit import brief as B
 from haslam.excite import evaluate as E
 from haslam.excite import models as M
+from haslam.excite import observe as O
 from haslam.excite import sources as S
 from haslam.excite.evaluate import ledger_for
 
@@ -103,6 +104,55 @@ def test_external_switch_does_not_hide_its_controllers_supply_response():
     cell.pa, cell.pb = None, "U2.4"
     observer.meta["ref"] = "U2"
     assert E.own_input_pin(observer, cell, parts)
+
+
+def _controller(bus, vin, link="0R", value="LM25145RGYR", vcc="VCC"):
+    """A buck controller with its two transistors outside; its VIN pin on net `vin`, behind resistor `link` from the bus."""
+    parts = [
+        fp("J1", "Conn_01x02", "Connector_Generic:Conn_01x02", [("1", bus, "", "passive"), ("2", "GND", "", "passive")]),
+        IC("U2", value, "Package_DFN_QFN:VQFN-20", [
+            ("1", "VIN", vin, "power_in"), ("2", "GND", "GND", "power_in"), ("3", "SW", "SW", "output"), ("4", "HO", "HG", "output"),
+            ("5", "LO", "LG", "output"), ("6", "FB", "FB", "input"), ("7", "VCC", vcc, "power_out")]),
+        Q("Q1", "CSD18540Q5B", "HG", bus, "SW"), Q("Q2", "CSD18510Q5B", "LG", "SW", "GND"),
+        C("C1", "10u", bus, "GND"), C("C2", "10u", bus, "GND"), C("C3", "100n", vin, "GND"), C("C4", "2u2", vcc, "GND"),
+        L("L1", "2u2", "SW", "+5V"), C("C5", "22u", "+5V", "GND"), C("C6", "22u", "+5V", "GND"),
+        R("R1", "52k3", "+5V", "FB"), R("R2", "10k", "FB", "GND")]
+    return board(parts + ([R("R3", link, bus, vin)] if vin != bus else []))
+
+
+def _supply(b, net, facts=None):
+    br = B.build(b, facts=facts or False)
+    bd = M.build(b, br)
+    srcs = S.add_all(bd, br, intent=facts)
+    P, L_ = ledger_for(bd, br, srcs, facts)
+    obs = O.rate_victims(O.observers(bd, br, srcs), P, L_, bd, br, srcs, facts)
+    return br, next(o for o in obs if o.name == f"supply:U2:{net}"), L_
+
+
+def test_a_controllers_input_behind_a_0_ohm_resistor_is_its_bus():
+    """A 5 V buck's block names its input net "5V_VIN"; a 0-ohm resistor ties it to the bus. It was a 5 V rail."""
+    br = B.build(_controller("+24V", "5V_VIN"))
+    assert br["nets"]["5V_VIN"]["volts"] == 24.0 and br["nets"]["5V_VIN"]["volts_assumed"]["source"] == "derived"
+    assert B.build(_controller("+24V", "5V_VIN", link="10R"))["nets"]["5V_VIN"]["volts"] == 5.0       # a filter, not a link
+    # an assumed bus does not refute a name's voltage that lies in its range
+    assert B.build(_controller("VIN_RAW", "9V_VIN"))["nets"]["9V_VIN"]["volts"] == 9.0
+    # stated volts stand
+    br = B.build(_controller("+24V", "5V_VIN"), facts={"nets": {"5V_VIN": {"V_V": 23.0}}})
+    assert br["nets"]["5V_VIN"]["volts"] == 23.0
+
+
+def test_a_controllers_input_pin_is_held_to_its_rating_not_to_a_logic_margin():
+    """Its logic runs on its own regulator's output (VCC, with its own capacitor), which keeps the logic margin."""
+    b = _controller("+24V", "+24V")
+    _, o, led = _supply(b, "+24V")
+    assert o.bound == pytest.approx(0.85 * 30 - 24)                 # assumed: the standard rating from 1.25 x 24 V, and asked
+    assert [p.source for p in led.params.values() if p.subject == o.name] == ["prior"]
+    assert "parts.U2.pins.VIN.margin_V" in led.get(o.name, "rx_budget_V").basis
+    _, o, _ = _supply(b, "+24V", {"parts": {"U2": {"pins": {"VIN": {"margin_V": 14.0}}}}})
+    assert (o.bound, o.src_class) == (14.0, "intent")
+    # VCC on the input net itself: no regulator between, the logic margin stays
+    _, o, _ = _supply(_controller("+24V", "+24V", vcc="+24V"), "+24V")
+    assert o.bound == pytest.approx(0.05 * 24)
 
 
 def test_a_converters_rectified_output_is_a_rail_by_the_circuit():
