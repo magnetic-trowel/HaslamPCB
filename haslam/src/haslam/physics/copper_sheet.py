@@ -123,7 +123,7 @@ def _triangles(poly, pitch, adaptive=False):
     ).round(7)
 
 
-def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, loss_map=False):
+def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, loss_map=False, projection=False):
     """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
     if loss_map and not electrical_only and (loss_map not in _REVIEW_MAPS or hz):
         raise ValueError("loss_map requires electrical_only")
@@ -172,6 +172,16 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     if loss_map == 'closed':
         r['moments']=r['moments'].copy()
         r['pad_origins_mm']=r['pad_origins_mm'].copy()
+        r['sheet_power']=dict(r['sheet_power'])
+        origins = r.pop('contact_origins_mm')
+        transport = r.pop('transport_voltage')
+        if projection:
+            if hz:
+                raise ValueError("current projection requires a DC mesh")
+            # Only the caller requesting an internal view holds a reference
+            # to the large immutable assembly, never the response cache.
+            r["projection"] = (origins, _mesh(ts, fs, vs, ps, props, board_h, pitch,
+                                              electrical_only, adaptive, loss_map), transport.copy())
     if loss_map == "vectors":
         r["vectors"] = [(l,x.copy(),j.copy()) for l,x,j in r["vectors"]]
     if loss_map in _REVIEW_MAPS:
@@ -324,8 +334,12 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         loss_map=False  # Reuse the DC mesh without caching spatial maps for each port.
     total = sum(v for k, v in flow if v > 0)
     loads = {k: v / total for k, v in flow}
+    # The review maps and closed-loop moments share the same triangles,
+    # ideal electrodes and signed gradients. Reuse that immutable assembly
+    # across different load patterns and output representations.
+    shape = "closed" if loss_map in _REVIEW_MAPS else loss_map
     nodes, n, blocks, barrels, sinks, layers, depths = _mesh(
-        ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_map)
+        ts,fs,vs,ps,props,height,pitch,electrical_only,adaptive,shape)
     rows, cols, elec, therm = [], [], [], []
     film = np.zeros(n)
 
@@ -399,6 +413,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         for (j,l),index in [(k,i) for k,i in nodes.items() if isinstance(k,tuple)]:
             origins[index]=(*vs[j][:2],depths[l])
         moments=[]
+        sheet_power = {}
         for i,(k,_,_) in enumerate(ps):
             if nodes[k]!=i and k in loads:
                 a,b=origins[i],origins[nodes[k]]
@@ -412,6 +427,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         if electrical_only or loss_map in _REVIEW_MAPS:
             if loss_map:
                 if loss_map=='closed':
+                    sheet_power[l] = sheet_power.get(l, 0.) + float(watts.sum())
                     tri=pts
                     pts=tri.mean(axis=1)
                     conduct=t/(mat.RHO_CU_OHM_MM*factor(hz,t))
@@ -425,6 +441,8 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
                 if loss_map not in _REVIEW_MAPS:
                     samples.append((l, pts, watts))
                 if loss_map in _REVIEW_MAPS:
+                    if loss_map=="review":
+                        pts = pts.mean(axis=1)
                     density_xy = -np.einsum("ni,nij->nj", V[ix], grad) / (mat.RHO_CU_OHM_MM * factor(hz, t))
                     vectors.append((l, pts, density_xy, watts))
                 if loss_map == 'vectors':
@@ -476,7 +494,8 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             raise Unsupported("power balance")
         review = dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()),
                     **({"pad_V": {k:complex(V[nodes[k]]) for k,_,_ in ps if active[nodes[k]]}} if ports_only else {}),
-                    **({'moments':np.vstack(moments),
+                    **({'moments':np.vstack(moments), 'sheet_power':sheet_power, 'contact_origins_mm':origins,
+                        'transport_voltage':V,
                         'pad_origins_mm':{k:tuple(origins[i]) for i,(k,_,_) in enumerate(ps) if k in loads}}
                        if loss_map=='closed' else {}),
                     **({"vectors":vectors} if loss_map == "vectors" else {}),

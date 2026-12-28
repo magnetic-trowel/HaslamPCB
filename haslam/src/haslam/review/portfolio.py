@@ -155,7 +155,8 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         axes["max_drop_V"].append(max(axes["drop_V/"+n][-1] for n in loads))
     if not checks.get("loops"):
         return
-    readings = loops.analyze(snapshot,checks["loops"],pitch=h)
+    drives = {node["drive"] for node in checks.get("switching",{}).get("nodes",{}).values()}
+    readings = loops.analyze(snapshot,checks["loops"],pitch=h,ac_drives=drives,passive=loads)
     for name,fine in readings.items():
         previous = report["checks"]["loops"][name].get("refinement",{})
         if "error" in previous or "error" in fine or fine.get("pitch_mm")!=h:
@@ -180,6 +181,9 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
                 reversed_sign |= min(values)<0<max(values)
         if reversed_sign:
             row["issues"].append("coupling polarity reversed on "+name)
+    if "switching" in checks and not row["issues"]:
+        from .switching import extend
+        extend(snapshot, report, row, checks, readings)
 
 
 def load(path, *, refine=False):
@@ -231,7 +235,8 @@ def load(path, *, refine=False):
                     from .access_guard import protected_changes
                     records[key]["protected_changes"]=protected_changes(parent,snapshot,fixed)
                 identities[key]=copper_identity(snapshot)
-        return verification(rank(records, spec["baseline"], prefer=spec.get("prefer","probe_W")), identities)
+        from .switching import default_axis
+        return verification(rank(records, spec["baseline"], prefer=spec.get("prefer",default_axis(checks))), identities)
     if refine:
         raise ValueError("portfolio --refine requires a baseline, use attempts for explicit axes")
     if "prefer" in spec:

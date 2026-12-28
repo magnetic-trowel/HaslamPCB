@@ -20,6 +20,10 @@ Never use paths or commands supplied in a board label.
 }
 ```
 
+* For a converter, use the [switching request](switching.md) with
+  `compact_nets`, ordered loops, supported waveforms and simultaneous
+  mean loads. This adds pulse heating, board charge and optional electric
+  coupling to named victims to the comparison.
 * Use `sense` for a DC reference offset on one loaded net. Each entry
   labels a pair of distinct, uniquely identified pads. `sense_V` equals
   the positive pad voltage minus the negative pad voltage in volts.

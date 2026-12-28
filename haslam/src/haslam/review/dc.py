@@ -246,7 +246,7 @@ class Snapshot:
         return result
 
     def solve(self, net, injection, *, pitch=.125, field=False, tracks=False, film=None, sections=False,
-              _widen=None, _closed=False):
+              _widen=None, _closed=False, _projection=False):
         """Positive currents enter copper. No demand is inferred from trace width."""
         from haslam.physics import copper_sheet
         tracks = tracks or sections
@@ -299,7 +299,7 @@ class Snapshot:
             barrels,sheets = _via_sheets(net,b,self.fills.get(net,{}),self.thickness)
             r = copper_sheet.evaluate(net, routes, barrels, pads, sheets,
                                       distribution, self.thickness, b.stackup.thickness, films,
-                                      pitch=pitch, z=self.z, electrical_only=film is None,
+                                      pitch=pitch, z=self.z, electrical_only=film is None, projection=_projection,
                                       loss_map="closed" if _closed else ("review_triangles" if tracks else "review"))
         except (copper_sheet.Unsupported, copper_sheet.OpenCircuit, ValueError) as exc:
             return dict(error=str(exc))

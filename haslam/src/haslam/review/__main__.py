@@ -125,7 +125,7 @@ def _main(argv=None, *, session=None):
         parser.add_argument("--batch", type=Path, help="ordered JSON array of argument arrays, one report per line")
         parser.add_argument("--stage", type=Path, help="write only one variant into a new, empty directory")
         parser.add_argument("--frontier", type=Path, help="compare named full reports on explicit physical axes")
-    parser.add_argument("--checks", type=Path, help="JSON with suggest, parts, preserve_nets, compact_nets, returns, loops or edits")
+    parser.add_argument("--checks", type=Path, help="JSON with suggest, parts, preserve_nets, compact_nets, returns, loops, switching or edits")
     placement = parser.add_mutually_exclusive_group()
     placement.add_argument("--plan", type=Path, help="placement JSON with move and paths, or requested poses to legalize")
     placement.add_argument("--settle", type=Path, help="joint pre-route poses with fixed references and optional drive")

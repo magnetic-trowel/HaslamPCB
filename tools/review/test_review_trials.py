@@ -474,6 +474,33 @@ class TrialHost(unittest.TestCase):
             host.run(self.board, report, LOADS, CHECKS, self.out)
         self.assertFalse(self.out.exists())
 
+    def test_warning_moves_even_with_unchanged_count(self):
+        def warning(x):
+            source = dict(drc(),coordinate_units="mm")
+            source["violations"][0]["items"] = [
+                dict(pos=dict(x=x,y=1),description="private text"),
+                dict(pos=dict(x=10.,y=1))]
+            return dict(native=host.drc_summary(source),status="checked",kind="input")
+        view = host.brief(dict(rows=dict(input=warning(2.),moved=warning(4.),same=warning(2.)),
+                              pending=[],selected="input"),short=True)
+        self.assertNotIn("private text",json.dumps(view))
+        self.assertNotIn("new_warning_locations",view["trials"]["same"])
+        self.assertNotIn("warning_delta_by_type",view["trials"]["moved"])
+        new = view["trials"]["moved"]["new_warning_locations"]["silk_overlap"]
+        self.assertEqual(new,dict(count=1,example_mm=[[4.,1],[10.,1]]))
+
+    def test_report_cannot_authorize_additional_switch_branch_edits(self):
+        for key in ("branch_widths_sha256","branch_paths_sha256"):
+            with self.subTest(key=key):
+                report = deepcopy(self.report)
+                policy = report["assist"]["policy"]
+                policy[key] = "0"*64
+                for proposal in report["assist"]["variants"]:
+                    proposal["id"] = host.assist._identity(report, policy, proposal)
+                with self.assertRaisesRegex(ValueError,"policy|role"):
+                    host.run(self.board, report, LOADS, CHECKS, self.out)
+                self.assertFalse(self.out.exists())
+
     def test_invalid_edit_does_not_replace_requested_trial(self):
         report = deepcopy(self.report)
         variants = report["assist"]["variants"]

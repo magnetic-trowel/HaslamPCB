@@ -1,6 +1,6 @@
 ---
 name: review-pcb
-description: Improve a PCB during placement, routing or review. Use offline Haslam Review on a saved KiCad board to check connectivity, compute current, drop, copper loss and coupling, propose edits, and compare alternatives. The reviewer runs without KiCad.
+description: Improve a PCB during placement, routing or review. Use offline Haslam Review on a saved KiCad board to check connectivity, current, drop, copper loss, switching losses and coupling, propose edits, and compare alternatives. The reviewer runs without KiCad.
 ---
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
@@ -42,6 +42,12 @@ same-net reference pads in `sense`. Less total loss can move their
 voltages farther apart. Check the signed offset under the actual loads.
 Replace all examples with supported facts. If currents are unknown, use
 `--two-pad --summary` for connectivity and resistance. Never guess watts.
+
+For a switched power stage, follow the [switching guide](references/switching.md).
+Identify the on-minus-off loop, hard edges, current step, sensitive nets
+and any bootstrap followers. Supply **mean** loads with the waveform.
+Keep unverified excitations out of loss totals. Explicitly authorize
+switch-branch widening or replacement only where appropriate.
 
 ## Ask for one next step
 
@@ -94,9 +100,11 @@ Use `check_neighbors` to see where supply or reference overlap changed.
 Confirm the signal's role from its pads. Inspect `drive_mohm` for pulsed
 paths that DC loads barely exercise. A drive alone cannot predict pickup.
 Compare the actual coupled loops and shared return.
-On switchers, compare the lower-DC-loss option with the compact option.
-Wider switching copper can raise switching loss. Verify the relevant
-waveforms and parasitics before making an efficiency claim.
+On switchers, compare layout power, extra pulse loss and board charging
+on the refilled copies. Check clamped feedback displacement and magnetic
+pickup separately. A lower-loss choice may expose a sensitive input.
+Offer the alternative and its power cost. Verify actual waveforms and
+component models before making an efficiency claim.
 Keep `withheld` choices available, with savings marked unresolved.
 For effects outside the screen, include `check_next` in deeper checks.
 For two sense options, read `magnitude_vs_primary` on the alternative.

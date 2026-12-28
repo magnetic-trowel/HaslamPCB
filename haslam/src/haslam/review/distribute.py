@@ -248,7 +248,7 @@ def _halo(g, width):
 
 class _Room:
     """Per-board obstacle index. Reserve protected and unmodeled planes."""
-    def __init__(self, snapshot, movable):
+    def __init__(self, snapshot, movable, *, board_clearance=False):
         self.buffered = {}
         board = snapshot.board
         r = board.rules
@@ -267,6 +267,10 @@ class _Room:
         for zone in board.zones:
             self.gap[zone.net] = max(self.gap.get(zone.net, _ZONE_GAP), zone.clearance)
             self.track_gap[zone.net] = max(self.track_gap.get(zone.net, 0.), zone.clearance)
+        if board_clearance:
+            # These trials emit per-net rule clearances instead of a
+            # generic zone default. Keep pad/mask/plane overrides.
+            self.gap = dict(self.track_gap)
         movable_ids = {id(g) for row in snapshot.saved.layers if row.net in movable
                        and row.status=="saved_unverified" for g in row.polygons}
         self.shapes = {}

@@ -1,5 +1,12 @@
 # Haslam Review wheel
 
+Version 0.6 adds [switching guidance](../../plugins/haslam/skills/review-pcb/references/switching.md).
+Supply mean currents plus a verified commutation loop and waveform.
+Compare saved edits on pulse heating, board charging, sensitive input
+coupling, return quality and DC loss. A compact decision includes the
+cost of preserving another objective. Loaded switch branches support
+optional width and path trials. The review runs locally without KiCad.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)

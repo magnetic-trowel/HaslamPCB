@@ -120,6 +120,13 @@ def intent(snapshot, loads, checks):
                   checks_sha256=digest(checks))
     if "parts" in checks:
         result["parts_sha256"] = digest(checks["parts"])
+    nodes = checks.get("switching",{}).get("nodes",{})
+    active = {k:v for k,v in nodes.items() if v.get("explore_width") is True}
+    if active:
+        result["branch_widths_sha256"] = digest(active)
+    paths = {k:v for k,v in nodes.items() if v.get("explore_path") is True}
+    if paths:
+        result["branch_paths_sha256"] = digest(paths)
     return result
 
 
@@ -244,11 +251,37 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
                             **{k:v for k,v in trial.items() if k not in ("kind","edit")})
                 except (ValueError,OverflowError,sh.errors.GEOSException) as exc:
                     response["skipped"]["switch_area"] = str(exc)
+        if report.get("checks",{}).get("switching") and edit is None:
+            from . import commutate
+            import shapely as sh
+            try:
+                for trial in commutate.propose(snapshot,report,loads,policy,pitch):
+                    add(trial["kind"],trial["edit"],**{k:v for k,v in trial.items() if k not in ("kind","edit")})
+            except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+                response["skipped"]["pulse"] = str(exc)
+                response["warnings"].append("Pulse trial unavailable. "+str(exc))
+            commutate.prioritize(response["variants"])
+            if "branch_paths_sha256" in policy:
+                from .branch_path import propose as paths
+                variants = response["variants"]
+                first = len(variants)
+                try:
+                    for path in paths(snapshot,report,policy):
+                        add(**path)
+                except (ValueError,ArithmeticError,sh.errors.GEOSException) as exc:
+                    response["skipped"]["branch-path"] = str(exc)
+                if len(variants)>first:
+                    variants.insert(min(2,first),variants.pop(first))
+                else:
+                    response["skipped"].setdefault("branch-path",
+                        "No supported, unlocked two-terminal replacement passed the local checks.")
     return response
 
 
 def _counts(edit):
     counts = dict(resize=len(edit.get("tracks", {})))
+    if edit.get("remove"):
+        counts["remove"] = len(edit["remove"])
     counts.update({k:len(edit.get("geometry", {}).get(k, ())) for k in ("tracks", "vias", "pours")})
     return {k:v for k,v in counts.items() if v}
 
@@ -260,6 +293,9 @@ def _estimate(report, item):
     drop = item.get("estimated_drop_V",{})
     nets = set(item.get("nets",())) | set(item.get("exposed_planes",()))
     info = {}
+    for term in ("pulse","charge","layout"):
+        if "estimated_"+term+"_W" in item:
+            info["estimated_"+term+"_uW"] = float(f"{item['estimated_'+term+'_W']*1e6:.6g}")
     area = item.get("estimated_compact_added_mm2",{})
     if area:
         info["estimated_compact_added_mm2"] = {k:float(f"{v:.5g}") if v is not None else None
@@ -289,6 +325,13 @@ def options(report):
         row = dict(id=item["id"],kind=item["kind"],counts=_counts(item["edit"]))
         additions = item["edit"].get("geometry",{})
         changed = {x["net"] for key in ("tracks","vias","pours") for x in additions.get(key,[])}
+        if "branch" in item:
+            changed.add(item["branch"]["net"])
+            row["branch"] = item["branch"]
+            row["scope"] = "Permitted widened power branch. Verify node area, capacitance and return after refill."
+            if item["kind"]=="branch-path":
+                row["scope"] = ("Full branch replacement on a copy. Review all removals, tap, drill and "
+                                "clearance, then refill, check connectivity and remeasure switched copper.")
         if compact & changed:
             row["compact_additions"] = sorted(compact & changed)
         if item.get("exposed_planes"):

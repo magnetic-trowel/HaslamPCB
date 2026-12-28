@@ -1,0 +1,278 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Local Maxwell diagonal for small switched copper islands.
+
+Reduce planar copper to clipped tiles. Use a normalized in-plane Gaussian
+charge per panel with the same Coulomb self-energy as an equal-area disk.
+Include polarization at the two faces of an infinite dielectric slab using
+images. This is a board-level sensitivity model, with explicit approximations
+for stack, nearby conductors and dielectric edges.
+"""
+from functools import lru_cache
+import math
+import warnings
+
+import numpy as np
+from scipy import linalg
+import shapely as sh
+
+from .fills import drill_mask
+
+
+EPS_PF_MM = .0088541878128
+MODEL = ("Planar zero-thickness conductors at dielectric surfaces, all other copper at AC ground. "
+         "Area-matched patches and dielectric images, effective homogeneous slab in air. "
+         "Excludes mask, vertical walls, component bodies, off-board conductors and board-edge dielectric.")
+
+
+def _faces(snapshot, net, victims=(), followers=()):
+    mask = drill_mask(snapshot)
+    stack = snapshot.board.stackup
+    if (not stack.gaps or len(stack.gaps) != len(stack.copper)-1 or len(stack.er) != len(stack.gaps)
+            or not all(h and math.isfinite(h) and h > 0 for h in stack.gaps)
+            or not all(e and math.isfinite(e) and e >= 1 for e in stack.er)):
+        raise ValueError("check dielectric thickness and permittivity before estimating board capacitance")
+    depth = np.cumsum([0., *stack.gaps])
+    er = depth[-1]/math.fsum(h/e for h,e in zip(stack.gaps,stack.er))
+    kind = {name:-v for v,name in enumerate(victims,1)}
+    kind.update({name:2 for name in followers})
+    kind[net] = 1
+    faces, found = [], set()
+    for layer, z in zip(stack.copper, depth):
+        by_code = {}
+        for n,g,_ in snapshot._shapes.get(layer, ()):
+            by_code.setdefault(kind.get(n,0),[]).append(g)
+            if n in kind and g.area:
+                found.add(n)
+        for code,gs in sorted(by_code.items(), reverse=True):
+            shape = mask(layer, sh.union_all(gs))
+            if shape.area > 0:
+                faces.append((code, float(z), shape))
+    if set(kind) != found:
+        raise ValueError("missing switching surfaces: "+", ".join(sorted(set(kind)-found)))
+    return faces, float(depth[-1]), float(er)
+
+
+def _panels(high, z, shape, target, origin, span, pitch, limit):
+    """Split near the active conductor. Do not turn the whole PCB into a fine raster."""
+    size = pitch * 2**max(0, math.ceil(math.log2(span/pitch)))
+    centres = np.array([origin])
+    out = []
+    while len(centres):
+        x, y = centres.T
+        cells = sh.box(x-size/2, y-size/2, x+size/2, y+size/2)
+        hits = sh.intersects(shape, cells)
+        centres, cells = centres[hits], cells[hits]
+        split = sh.dwithin(target, cells, 1.25*size) if size > pitch else np.zeros(len(cells), bool)
+        leaf = cells[~split]
+        if len(leaf):
+            full = sh.covers(shape,leaf)
+            if full.any():
+                xy = centres[~split][full]
+                if len(xy)+sum(map(len,out)) > limit:
+                    return None
+                out.append(np.column_stack((xy, np.full(len(xy),z),
+                                            np.full(len(xy),size**2),np.full(len(xy),high))))
+            parts = sh.get_parts(sh.intersection(leaf[~full],shape))
+            # A polygon can meet another tile only at a point. Keep only
+            # positive-area material, never a full crossing cell.
+            areas = sh.area(parts)
+            keep = areas > np.finfo(float).eps*size**2
+            if keep.any():
+                xy = sh.get_coordinates(sh.centroid(parts[keep]))
+                out.append(np.column_stack((xy, np.full(len(xy), z), areas[keep], np.full(len(xy), high))))
+        if sum(map(len, out)) > limit or split.sum() > 2*max(1,limit):
+            return None
+        size *= .5
+        centres = (centres[split, None] + size*np.array(
+            [[-.5,-.5], [-.5,.5], [.5,-.5], [.5,.5]]))[..., :].reshape(-1, 2)
+    return np.vstack(out) if out else np.empty((0, 5))
+
+
+def _mesh(faces, fine):
+    metal = [g for high,_,g in faces if high>0]
+    if not metal:
+        raise ValueError("switch node has no supported surface")
+    target = sh.union_all(metal)
+    sh.prepare(target)
+    x0,y0,x1,y1 = target.bounds
+    centre = np.array([(x0+x1)/2, (y0+y1)/2])
+    span = 2*max(abs(x-centre[i%2]) for _,_,g in faces for i,x in enumerate(g.bounds))
+    # Bound dense work. Publish the realized pitch and fail closed when
+    # panel counts no longer increase on the requested refinement.
+    limit = 1040 if fine else 440
+    h = max(math.sqrt(target.area)/6, max(x1-x0,y1-y0)/32.)
+    pitch = h/2 if fine else h
+    for _,_,shape in faces:
+        sh.prepare(shape)
+    for _ in range(12):
+        panels = []
+        for high,z,shape in faces:
+            chunk = _panels(high, z, shape, target, centre, span, pitch, limit-sum(map(len,panels)))
+            if chunk is None:
+                break
+            panels.append(chunk)
+        else:
+            if sum(map(len, panels)) <= limit:
+                return np.vstack(panels), float(pitch)
+        pitch *= 1.25
+    raise ValueError("switch copper exceeds the local panel budget")
+
+
+@lru_cache(maxsize=1)
+def _quadrature():
+    x, w = np.polynomial.legendre.leggauss(16)
+    theta = (x+1)*np.pi/4
+    return np.sin(theta)**2, np.tan(theta)**2, w*(np.pi/4)*math.sqrt(2/np.pi)
+
+
+def _kernel(r2, dz, sigma2):
+    """E[1/r] for two planar Gaussian clouds, combined variance sigma2.
+
+    Substitute sqrt(2)*sigma*t = tan(theta) in the Laplace integral
+    1/r = 2/sqrt(pi) integral exp(-r² t²) dt. Use its second moment in
+    the far field. A disk of radius a has mean self term 16/(3 pi a).
+    """
+    z2 = dz*dz
+    d2 = r2+z2
+    near = d2 < 36*sigma2
+    far = np.where(near, 1., d2)
+    g = (1 + .5*sigma2*(r2-2*z2)/far**2)/np.sqrt(far)
+    if near.any():
+        s = sigma2[near]
+        u, v = r2[near]/(2*s), z2[near]/(2*s)
+        acc = np.zeros_like(s)
+        for a,b,w in zip(*_quadrature()):
+            acc += w*np.exp(-a*u-b*v)
+        g[near] = acc/np.sqrt(s)
+    return g
+
+def _images(za, zb, depth, er):
+    """Collect equal-distance images once, including both surface reflections."""
+    images = {abs(za-zb): 1.}
+    rho = (er-1)/(er+1)
+    weight, order = rho, 0
+    while weight > 1e-5:
+        order += 1
+        if order > 96:
+            raise ValueError("dielectric contrast exceeds image-series budget")
+        u = za+zb-depth if order % 2 else za-zb
+        for z in (order*depth-u, order*depth+u):
+            images[z] = images.get(z, 0.)+weight
+        weight *= rho
+    return order, sorted(images.items())
+
+
+def _field(r2, var, images):
+    """Tabulate smooth distant images in log-distance, per layer pair.
+
+    The first image includes the direct singularity and always gets full
+    quadrature. The remaining point and second-moment terms are smooth
+    functions of r². Re-evaluate the exceptional wide panel pairs exactly.
+    """
+    z, w = images[0]
+    field = w*_kernel(r2, np.full_like(r2,z), var)
+    if len(images) < 4 or len(r2) < 512:
+        for z,w in images[1:]:
+            field += w*_kernel(r2, np.full_like(r2,z), var)
+        return field
+    from scipy.interpolate import CubicSpline
+    start = images[1][0]**2
+    t = np.log1p(r2/start)
+    knots = np.arange(2+math.ceil(96.*float(t.max())))/96.
+    x = start*np.expm1(knots)
+    a, b = np.zeros_like(x), np.zeros_like(x)
+    # Only the largest patches approach any remaining image.
+    need = 36*var-r2
+    wide = np.flatnonzero(need>start)
+    for z,w in images[1:]:
+        z2 = z*z
+        g = w/np.sqrt(x+z2)
+        a += g
+        b += g*(.5*x-z2)/(x+z2)**2
+    tail = CubicSpline(knots,a)(t)+var*CubicSpline(knots,b)(t)
+    if len(wide):
+        # The far expansion can diverge for a wide panel close to an
+        # image. Replace the entire tail on those pairs to avoid subtracting
+        # two large, nearly equal approximations on different grids.
+        r,v = r2[wide],var[wide]
+        tail[wide] = sum(w*_kernel(r,np.full_like(r,z),v) for z,w in images[1:])
+    return field+tail
+
+
+def _maxwell(panels, depth, er):
+    """Solve for two boundary conditions with one factorization if requested.
+
+    Electrode codes: 1 = excited rail, 2 = bootstrap followers,
+    0 = fixed copper, -1, -2, ... = individual fixed potential victims.
+    """
+    x, y, z, area, code = panels.T
+    variance = area*(3*np.pi/32)**2
+    n = len(x)
+    a = np.empty((n,n))
+    groups = [np.flatnonzero(z==v) for v in np.unique(z)]
+    for u, group in enumerate(groups):
+        for v in range(u+1):
+            other = groups[v]
+            if u == v:
+                i,j = np.triu_indices(len(group))
+                i,j = group[i],group[j]
+            else:
+                i,j = np.repeat(group,len(other)), np.tile(other,len(group))
+            r2 = (x[i]-x[j])**2+(y[i]-y[j])**2
+            order, images = _images(z[i[0]],z[j[0]],depth,er)
+            a[i,j] = a[j,i] = _field(r2,variance[i]+variance[j],images)/er
+    driven = [code==1.]
+    if (code==2.).any():
+        driven.append(code>0.)
+    active = np.array(driven, dtype=float).T
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", linalg.LinAlgWarning)
+        try:
+            q = linalg.solve(a,active,assume_a="pos",check_finite=True)
+        except (linalg.LinAlgError, linalg.LinAlgWarning) as exc:
+            raise ValueError("unresolved electrostatic panel system") from exc
+    residual = float(np.max(np.abs(a @ q-active)))
+    q *= 4*math.pi*EPS_PF_MM
+    pf = np.sum(active*q,axis=0)
+    if not np.all(np.isfinite(pf) & (pf>0)) or not residual < 1.e-7:
+        raise ValueError("unresolved switch capacitance")
+    return pf, q, residual, order
+
+
+def _solve(panels, depth, er):
+    pf, _, residual, order = _maxwell(panels,depth,er)
+    return float(pf[0]),residual,order
+
+
+def capacitance(snapshot, net, *, fine, observations=None):
+    request = observations or {}
+    victims = request.get("victims",[])
+    followers = request.get("followers",[])
+    faces, depth, er = _faces(snapshot,net,victims,followers)
+    p,h = _mesh(faces,fine)
+    pf,q,residual,order = _maxwell(p,depth,er)
+    code = p[:,4]
+    result = dict(pF=float(pf[0]),pitch_mm=h,panels=len(p),active_panels=int((code==1).sum()),
+                  dielectric_mm=depth,effective_er=er,image_orders=order,
+                  residual_V=residual,model=MODEL)
+    if followers:
+        if len(pf)!=2:
+            raise ValueError("unable to resolve the specified follower surfaces")
+        result["tracking_pF"] = float(pf[1])
+    if victims:
+        coupled = {}
+        for i,name in enumerate(victims,1):
+            match = code==-i
+            if not match.any():
+                raise ValueError("unable to resolve victim "+name)
+            # For a grounded victim the integrated charge has opposite sign.
+            # A resolved wrong sign is a discretization failure, never a win.
+            values = -np.sum(q[match],axis=0)
+            if not np.all(np.isfinite(values) & (values>0)):
+                raise ValueError("unresolved electric coupling to "+name)
+            coupled[name] = dict(pF=float(values[0]))
+            if followers:
+                coupled[name]["tracking_pF"] = float(values[1])
+        result["coupling"] = coupled
+    return result

@@ -126,9 +126,11 @@ its outstanding checks. Never treat its empty pours as measured copper.
 
 If the trusted `tools/review/review_trials.py` script is available with the
 installed wheel, stage separate copies in a new directory. Use explicit
-variant IDs to choose the trials or let the script select two. If the
-first adds fast-switching copper, it tries an alternative without such
-additions when the reviewer offers one.
+variant IDs to choose the trials or let the script select two.
+With [switching inputs](switching.md), a pulse or branch menu interleaves
+an AC-aware trial, a DC control and another treatment when available.
+In the ordinary menu, if the first adds fast-switching copper the script
+tries an alternative without such additions when the reviewer offers one.
 
 ```sh
 python -I tools/review/review_trials.py board.kicad_pcb --report run.json --loads loads.json --checks checks.json --out trials --next
@@ -150,8 +152,11 @@ environment supports concurrent checks, `--jobs 2` overlaps two
 trial checks after the parent passes. It uses more memory. Read
 `result.json` before acting on `selected`. Inspect ignored rules and
 warnings. Check `warning_delta_by_type` for new copper slivers or assembly
-issues even when the total warning count stays the same. Inspect locations
-as well. Keep the input if
+issues even when the total warning count stays the same. Inspect
+`new_warning_locations` even with identical counts. Each example locates
+the involved objects in that saved copy. Read `drc.json` for the full rule
+and all positions. Zero terminal opens can coexist with dangling tracks,
+vias, narrow connections and assembly problems. Keep the input if
 no comparable edit survives. An editor check
 alone cannot confirm schematic intent, assembly or access. With `--next`,
 the console shows the choice, its costs and native checks. Full evidence
@@ -165,9 +170,9 @@ can move remote boundaries. Small area changes or identical region counts
 cannot clear a failed protection check. Keep the original protection in
 force and try a different path.
 
-Use `--count 3` to try up to three automatic edits, including the
-intermediate switch option when offered. With four or five tries, the
-program prioritizes the remaining controls before unrelated edits.
+Use `--count 3` to try up to three automatic edits. In the ordinary menu
+this includes the intermediate switch option when offered. With four or
+five tries, it prioritizes the remaining controls before unrelated edits.
 For a controlled experiment with a smaller budget,
 select specific IDs with repeated `--variant ID`. Never run these edits
 in sequence on one copy.
@@ -199,6 +204,11 @@ original board. Use trusted reports from the current build.
   "prefer":"probe_W"
 }
 ```
+
+Set `prefer` only if the user has a priority. With one fully declared
+switching node, omitting it chooses `layout_W`. Otherwise the default is
+`probe_W`. The latter compares mean DC only. In `--next`, read
+`switching.alternatives` as additional choices protecting specific axes.
 
 The native driver already writes `trials/comparison.json` when it has
 two usable copies. Read the saved file with the last three commands using

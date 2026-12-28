@@ -64,17 +64,18 @@ def _link(a, b, pitch):
     return np.c_[a+(np.arange(n)[:, None]+.5)*step, np.broadcast_to(step, (n, 3))]
 
 
-def _loop(snapshot, legs, pitch, contact_layers=None):
+def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None):
     if not isinstance(legs, list) or not legs:
         raise ValueError("expected ordered [net, source pad, sink pad] legs")
     rows, voltages, contacts, parts = [], {}, [], []
+    assemblies = []
     for leg in legs:
         if not (isinstance(leg, list) and len(leg) == 3 and all(isinstance(s, str) and s for s in leg)):
             raise ValueError("each leg needs a net and two named terminals")
         net, a, b = leg
         if net in voltages or a == b:
             raise ValueError("use distinct nets and two different terminals per leg")
-        response = snapshot.solve(net, {a: 1., b: -1.}, pitch=pitch, _closed=True)
+        response = snapshot.solve(net, {a: 1., b: -1.}, pitch=pitch, _closed=True, _projection=ac)
         if "error" in response:
             raise ValueError(f"{net} {a} to {b} — {response['error']}")
         pins = {}
@@ -96,8 +97,11 @@ def _loop(snapshot, legs, pitch, contact_layers=None):
                     parts.append(_link(start,end,pitch))
         contacts.append((pins[a], pins[b]))
         parts.append(response["moments"].real)
+        if ac:
+            assemblies.append((a, response["projection"]))
         voltages[net] = response["pad_V"]
         rows.append(dict(net=net, source=a, sink=b, resistance_ohm=response["power"],
+                         sheet_ohm=response["sheet_power"],
                          mesh_sha256=response["mesh_sha256"],sample_count=response["sample_count"],
                          nodes=response["nodes"], fills=sorted(snapshot.zones.get(net, ()))))
     for i, (_, stop) in enumerate(contacts):
@@ -113,10 +117,24 @@ def _loop(snapshot, legs, pitch, contact_layers=None):
     # Center the coordinates before forming the signed magnetic moment.
     vector = .5*np.cross(xyz-contacts[0][0], flow).sum(axis=0)
     info = dict(legs=rows, closure_residual_mm=residual, area_vector_mm2=vector.tolist())
+    if ac:
+        from .eddy import reduce_loop
+        idle = []
+        for net,amps in sorted((passive or {}).items()):
+            if net in voltages:
+                continue
+            # Reuse the declared contacts to identify the connected mesh.
+            # No imposed AC current, load impedance or grounded terminal.
+            row = snapshot.solve(net,amps,pitch=pitch,_closed=True,_projection=True)
+            if "error" in row:
+                raise ValueError(f"unresolved passive sheet on {net}: {row['error']}")
+            idle.append(net)
+            assemblies.append((next(k for k,v in amps.items() if v),row["projection"]))
+        info["ac"] = reduce_loop(assemblies,m,pitch,passive=idle)
     return info, voltages, (xyz, flow)
 
 
-def _evaluate(snapshot, request, pitch):
+def _evaluate(snapshot, request, pitch, *, ac=False, passive=None):
     contacts = request.get("contact_layers",{})
     if not isinstance(contacts,dict) or not all(
             isinstance(k,str) and isinstance(v,str) and v in snapshot.z for k,v in contacts.items()):
@@ -126,7 +144,7 @@ def _evaluate(snapshot, request, pitch):
                  if isinstance(leg,list) for terminal in leg[1:] if isinstance(terminal,str)}
         if contacts.keys()-known:
             raise ValueError("contact_layers names an unused terminal")
-    drive, volts, a = _loop(snapshot, request["drive"], pitch, contacts)
+    drive, volts, a = _loop(snapshot, request["drive"], pitch, contacts, ac=ac, passive=passive)
     out = dict(pitch_mm=pitch, drive=drive,
                drive_area_mm2=math.hypot(*drive["area_vector_mm2"]),
                drive_resistance_ohm=sum(r["resistance_ohm"] for r in drive["legs"]))
@@ -163,7 +181,7 @@ def _evaluate(snapshot, request, pitch):
     return out
 
 
-def _one(snapshot, request, pitch):
+def _one(snapshot, request, pitch, *, ac=False, passive=None):
     try:
         if not isinstance(request, dict) or "drive" not in request:
             raise ValueError("expected drive and optional receiver")
@@ -176,7 +194,7 @@ def _one(snapshot, request, pitch):
                 if type(request[k]) not in (float, int) or not math.isfinite(request[k]):
                     raise ValueError(f"expected finite {k}")
         pending = external_links(snapshot,request)
-        row = _evaluate(snapshot, request, pitch)
+        row = _evaluate(snapshot, request, pitch, ac=ac,passive=passive)
         if pending:
             row["unverified_links"] = pending
             row["warnings"] = ["Check leg direction and external_links between components before using this loop."]
@@ -201,13 +219,13 @@ def compare_meshes(row, fine):
         if a["mesh_sha256"]==b["mesh_sha256"] or a["sample_count"]>=b["sample_count"]]
 
 
-def analyze(snapshot, requests, *, pitch=.125, refine=False):
+def analyze(snapshot, requests, *, pitch=.125, refine=False, ac_drives=(), passive=None):
     """By ID, with an explicit ordered drive and optional adjoint receiver."""
     if not isinstance(requests, dict) or not requests:
         raise ValueError("expected a nonempty JSON object keyed by loop ID")
     results = {}
     for key, request in requests.items():
-        row = results[key] = _one(snapshot, request, pitch)
+        row = results[key] = _one(snapshot,request,pitch,ac=key in ac_drives,passive=passive)
         if "error" in row:
             continue
         row["model"] = ("DC current shape, straight pad-center component closures. "
@@ -216,7 +234,7 @@ def analyze(snapshot, requests, *, pitch=.125, refine=False):
                         "Requested pitch may be coarsened on large sheets.")
         row["excitation"] = {k: request[k] for k in ("current_A", "di_dt_A_per_s") if k in request}
         if refine:
-            fine = row["refinement"] = _one(snapshot, request, pitch/2)
+            fine = row["refinement"] = _one(snapshot,request,pitch/2,ac=key in ac_drives,passive=passive)
             if "error" not in fine:
                 compare_meshes(row, fine)
     return results

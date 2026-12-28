@@ -19,6 +19,7 @@ from haslam_review.review import access_guard, assist, portfolio
 from haslam_review.review.__main__ import _design
 from haslam_review.review.actions import next_step
 from haslam_review.review.dc import Snapshot
+from haslam_review.review.native_warnings import changes, locations
 from haslam_review.review.rule_inputs import RuleInputError
 from haslam_review.review.stage import stage, _files, _write
 from haslam_review.review.summary import digest, read_json
@@ -55,7 +56,7 @@ def drc_summary(data):
         (errors if item["severity"]=="error" else warnings)[item["type"]] += 1
     opens = len(data["unconnected_items"])
     return dict(eligible=not errors and not opens, opens=opens, errors=dict(errors),
-                warnings=dict(warnings), ignored=ignored,
+                warnings=dict(warnings), warning_locations_mm=locations(data), ignored=ignored,
                 version=data["kicad_version"])
 
 
@@ -131,6 +132,10 @@ def select(report, ids, count):
         return [by_id[k] for k in ids]
     if count<1:
         raise ValueError("provide a positive trial count or explicit IDs")
+    if options[0]["kind"].startswith(("pulse-","branch-")):
+        # The pulse menu interleaves the existing DC control with the
+        # opposing switched-node treatment. Preserve the measured order.
+        return options[:count]
     # Try the contrasting compact-node edit on a separate child. A measured
     # comparison can resolve this choice. A geometric estimate cannot.
     other = card["trial"].get("without_compact_additions")
@@ -152,7 +157,7 @@ def select(report, ids, count):
     return options[:count]
 
 
-def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W", exe=None, timeout=300, jobs=1,
+def run(board, report, loads, checks, out, *, ids=(), count=2, prefer=None, exe=None, timeout=300, jobs=1,
         candidate=None):
     if type(jobs) is not int or jobs<1:
         raise ValueError("provide a positive number of native jobs")
@@ -188,7 +193,9 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
                 report["results"][net].get("injection_A")!={k:v for k,v in pins.items() if v}):
             raise ValueError("terminal currents differ from the operating case")
     roles = assist.intent(source,loads,checks)
-    if any(policy.get(k)!=roles[k] for k in ("compact_nets","preserve_nets","compact_declared")):
+    if any(policy.get(k)!=roles.get(k) for k in (
+            "compact_nets", "preserve_nets", "compact_declared",
+            "branch_widths_sha256", "branch_paths_sha256")):
         raise ValueError("saved policy does not match the supplied roles")
     protected = policy["preserve_nets"]
     old = assembly(source,protected)
@@ -305,12 +312,15 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
                   selected=None, boards=boards, rows=rows,
                   pending=["Confirm mechanical fit, access, assembly, return paths and role assignments.",
                            "Inspect native warnings, ignored rules, project exclusions and schematic parity.",
-                           "Check switching, thermal and coupling risks separately."])
+                           "Verify actual switching waveforms, thermal limits and receiver response."])
     if evidence := regeneration(source, rows):
         result["teardrops"] = evidence
     if "candidate" in boards:
         result["pending"].append("Inspect other copper in the supplied revision. Only declared loads are scored.")
     if len(boards)>1 and "input" in boards:
+        if prefer is None:
+            from haslam_review.review.switching import default_axis
+            prefer = default_axis(checks)
         manifest = dict(boards=boards, baseline="input", loads=loads, checks=checks, pitch_mm=pitch,
                         film=report["assumptions"].get("effective_film_W_m2K"), prefer=prefer)
         if intent is not None:
@@ -350,6 +360,9 @@ def brief(result, *, short=False):
             delta.subtract(baseline["warnings"])
             if any(delta.values()):
                 out["warning_delta_by_type"] = {k:v for k,v in sorted(delta.items()) if v}
+            new = changes(baseline.get("warning_locations_mm",{}), data.get("warning_locations_mm",{}))
+            if new:
+                out["new_warning_locations"] = new
             if set(data["ignored"])!=set(baseline["ignored"]):
                 out["ignored_changed"] = True
         return out
@@ -381,7 +394,7 @@ def main():
     group.add_argument("--variant", action="append", help="ID from the saved report, repeat for multiple edits")
     group.add_argument("--count", type=int, default=2,
                        help="up to N proposals, 2 includes a compact option, 3 adds intermediate copper and 4–5 try other switch controls when offered")
-    p.add_argument("--prefer", default="probe_W")
+    p.add_argument("--prefer", help="Choose a measured axis. Default layout_W for one declared switch, otherwise probe_W")
     p.add_argument("--next", action="store_true", help="one choice and one trade with native results")
     p.add_argument("--kicad-cli", type=Path, help="absolute path to trusted kicad-cli 10, otherwise stage only")
     p.add_argument("--timeout", type=float, default=300, help="native time per copy in seconds")

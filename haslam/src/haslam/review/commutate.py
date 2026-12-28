@@ -1,0 +1,275 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Generate independent power edits driven by mean and commutating currents."""
+from collections import defaultdict
+import math
+
+import shapely as sh
+
+from . import distribute as D
+from . import reinforce as R
+from .fills import _areas
+from .probe import _clearance
+from .summary import digest
+
+
+def _drive(snapshot, observations, editable, pitch):
+    # Each current is a *separate* solve. Adding pulse RMS to mean
+    # injections would create a fictitious DC path and an I²R cross-term.
+    pulses = {}
+    for leg in observations["legs"]:
+        net = leg["net"]
+        if net not in editable:
+            continue
+        rms = observations["rms_ac_A"]
+        amps = {leg["source"]:rms, leg["sink"]:-rms}
+        row = snapshot.solve(net, amps, pitch=pitch, sections=True)
+        if "error" in row:
+            raise ValueError(row["error"])
+        pulses[net] = row
+    return pulses
+
+
+def _corridors(snapshot, report, loads, pulses, order, compact, pitch):
+    """Collect contacting metal, including vias actually used by the bypass."""
+    wants = {}
+    for net in order:
+        by_layer = defaultdict(list)
+        states = [report["results"][net]]
+        if net in pulses:
+            states.append(pulses[net])
+        for state in states:
+            profile = D._profile(snapshot, net, loads[net], pitch, state)
+            if "error" in profile:
+                raise ValueError(profile["error"])
+            for l,desired,_,_ in D._wants(profile,net in compact,True,1.):
+                by_layer[l].append(desired)
+            for l,p,q,share in R._contacts(snapshot, net, state):
+                line = sh.LineString([p.centroid,q.centroid])
+                size = min(math.sqrt(p.area),math.sqrt(q.area))
+                width = math.sqrt(line.length*size*share)
+                if width:
+                    by_layer[l].append(line.buffer(width/2,quad_segs=4))
+        for l,parts in by_layer.items():
+            shape = sh.union_all(parts)
+            if net in compact:
+                if not snapshot._strokes.get((net,l)):
+                    continue
+                # A switching rail may have two via transitions and no
+                # loaded pad on a face. Keep the full active face eligible,
+                # bounded by the existing hull including its via lands.
+                shape = sh.union_all([g for n,g,_ in snapshot._shapes[l] if n==net]).convex_hull
+            wants[net,l] = shape
+    return wants
+
+
+def _donor(room, wants, order, cuts=None):
+    claims = defaultdict(dict)
+    pours = []
+    for net in order:
+        for (n,l),shape in wants.items():
+            if n!=net:
+                continue
+            available = room.free(net,l,shape,claims[l],cuts is not None)
+            if not available:
+                continue
+            clear, own, planes = available
+            # A wider local path may move the edge of a known return.
+            # Test the union of earlier edits and this clearance halo.
+            if cuts is not None:
+                for other,plane in planes:
+                    key = other,l,id(plane)
+                    margin = room.gap_for(net,other)+room.tol
+                    change = D._halo(clear,margin)
+                    if not plane.intersects(change):
+                        continue
+                    change = change.union(cuts[key]) if key in cuts else change
+                    if not room.preserves(l,plane,change.buffer(D._ZONE_WEB/2),other):
+                        clear = clear.difference(D._halo(plane,margin))
+            pieces = []
+            for p in _areas(clear):
+                core = p.buffer(-D._ZONE_WEB/2,quad_segs=3)
+                if core.is_empty:
+                    continue
+                allowed = core.buffer(D._ZONE_WEB/2,quad_segs=3).simplify(room.tol).intersection(shape)
+                for g in _areas(allowed):
+                    if g.intersection(own).area < D._ZONE_WEB**2:
+                        continue
+                    for part in D._zone_parts(g)[0]:
+                        if part.difference(own).area <= D._ZONE_WEB**2:
+                            continue
+                        pieces.append(part)
+                        pours.append(dict(layer=l, net=net, ring=[list(p) for p in part.exterior.coords[:-1]]))
+            if pieces:
+                area = claims[l][net] = sh.union_all(pieces)
+                if cuts is not None:
+                    for other,plane in planes:
+                        margin = room.gap_for(net,other)+room.tol
+                        halo = D._halo(area,margin)
+                        if plane.intersects(halo):
+                            key = other,l,id(plane)
+                            cuts[key] = halo.union(cuts[key]) if key in cuts else halo
+    return dict(geometry=dict(pours=pours))
+
+
+def _reserve_branch(snapshot, branch):
+    """Reserve the new power cross section before allocating any other rail.
+
+    Cut an approximate opening only in the currently editable fills. A
+    projected opening never certifies refill, spoke integrity or continuity.
+    The original Snapshot and the editor's saved fills stay untouched.
+    """
+    from dataclasses import replace
+    view = R._view(snapshot)
+    tracks = branch["request"]["tracks"]
+    solid = defaultdict(list)
+    for index,t in enumerate(view.board.tracks):
+        if t.uuid in tracks:
+            larger = replace(t,width=tracks[t.uuid])
+            view.board.tracks[index] = larger
+            shape = R._reserve(larger)
+            solid[t.layer].append(shape)
+            view._shapes[t.layer].append((t.net,shape,None))
+    added = 0.
+    for layer,parts in solid.items():
+        moved = sh.union_all(parts)
+        net = branch["branch"]["net"]
+        occupied = [g for n,g,_ in snapshot._shapes[layer] if n==net]
+        occupied += [g for _,g in snapshot._plated.get(layer,())]+list(snapshot._holes)
+        added += moved.difference(sh.union_all(occupied)).area
+        for other in branch["exposed_planes"]:
+            existing = view.fills.get(other,{}).get(layer,())
+            if not existing:
+                continue
+            gap = max(_clearance(view.board,net),_clearance(view.board,other),
+                      *(z.clearance for z in view.board.zones if z.net==other and layer in z.layers))
+            hole = D._halo(moved,gap)
+            changed = {id(p):p.difference(hole) for p in existing if p.intersects(hole)}
+            if changed:
+                view.fills[other][layer] = [g for p in existing for g in _areas(changed.get(id(p),p))]
+                view._shapes[layer] = [(n,changed.get(id(g),g),node)
+                                       for n,g,node in view._shapes[layer]]
+    return view,added
+
+
+def _joint(snapshot, branch, rails, wants, report, fixed, compact, pulses):
+    """Pair a regenerated two-terminal power branch with only compatible other work."""
+    reserved,area = _reserve_branch(snapshot,branch)
+    room = D._Room(reserved,set(),board_clearance=True)
+    donor = _donor(room,wants,rails)
+    widths,cuts = R._released_widths(reserved,report,set(rails),fixed,compact)
+    paired = R._compose(reserved,report,rails,widths,cuts,donor,set(),"paired",({},{}),pulsed=pulses)
+    exposed = set(branch["exposed_planes"])
+    active = {branch["branch"]["net"]}|exposed
+    if paired:
+        view,item = paired
+        item["kind"] = "branch-paired"
+        item["edit"].setdefault("tracks",{}).update(branch["request"]["tracks"])
+        item["nets"] = sorted(active.union(item["nets"]))
+        item["exposed_planes"] = sorted(exposed.union(item["exposed_planes"]))
+    else:
+        view = reserved
+        item = dict(kind="branch-width",edit=branch["request"],nets=sorted(active),
+                    exposed_planes=sorted(exposed))
+    item.update(branch=branch["branch"],pending=branch["pending"])
+    return view,item,area
+
+
+def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, growth=0.):
+    base = report["results"]
+    delta, drop = {}, {}
+    for name in trial["nets"]:
+        r = view.solve(name,loads[name],pitch=pitch)
+        if "error" in r:
+            raise ValueError(r["error"])
+        delta[name] = r["loss_W"] - base[name]["loss_W"]
+        drop[name] = r["drop_V"]
+    pulse = math.fsum(powers.get("induced_W",{}).values())
+    for leg in powers["legs"]:
+        name = leg["net"]
+        factor = 1.
+        if name in pulses and name in delta:
+            row = pulses[name]
+            r = view.solve(name,row["injection_A"],pitch=pitch)
+            if "error" in r:
+                raise ValueError(r["error"])
+            factor = r["loss_W"]/row["loss_W"]
+        pulse += leg["ac_W"]*factor
+    extra = growth + R._compact_added(snapshot, view, net)
+    original = math.fsum(sh.union_all([g for n,g,_ in items if n==net]).area
+                         for items in snapshot._shapes.values())
+    charge = powers["charge_W"]*(1+extra/original)
+    dc = math.fsum(x["loss_W"] for x in base.values()) + math.fsum(delta.values())
+    trial.update(estimated_delta_W=delta, estimated_drop_V=drop,
+                 estimated_compact_added_mm2={net:extra} if extra else {}, estimated_pulse_W=pulse,
+                 estimated_charge_W=charge, estimated_layout_W=dc+pulse+charge,
+                 model="Trial screen using sheet resistance ratios per pulse leg and node area ratio. "
+                       "Rerun projected AC and capacitance after actual refill.")
+    for p in trial["edit"]["geometry"].get("pours", []):
+        p["board_clearance"] = True
+    return trial
+
+def propose(snapshot, report, loads, policy, pitch):
+    """Make a full envelope and a held-node alternative with a common input."""
+    switched = report["checks"]["switching"]
+    if len(switched)!=1:
+        raise ValueError("evaluate each switching stage separately before a joint pulse edit")
+    net, obs = next(iter(switched.items()))
+    if "error" in obs or any("error" in v for v in report["results"].values()):
+        raise ValueError("resolve switching and load probes before proposing edits")
+    powers = obs["corners"][obs["operating"]]
+    compact = set(policy["compact_nets"])
+    editable = set(policy["editable_nets"])
+    if not editable:
+        raise ValueError("no editable loaded rails")
+    if any(not _clearance(snapshot.board,n)>0 for n in editable):
+        raise ValueError("check board and net clearances")
+    pulses = _drive(snapshot, powers, editable, pitch)
+    scores = {n:report["results"][n]["loss_W"] for n in editable}
+    for leg in powers["legs"]:
+        if leg["net"] in scores:
+            scores[leg["net"]] += leg["ac_W"]
+    order = sorted(editable, key=lambda n:(-scores[n], n))
+    rails = [n for n in order if n not in compact]
+    fixed = set(policy["preserve_nets"])
+    wants = _corridors(snapshot, report, loads, pulses, order, compact, pitch)
+    room = D._Room(snapshot, set(rails), board_clearance=True)
+    widths, width_cuts = R._released_widths(snapshot,report,set(rails),fixed,compact)
+    seen = set()
+    if obs["request"].get("explore_width"):
+        from .branch_width import propose as branches
+        for branch in branches(snapshot,report,policy):
+            view,item,growth = _joint(snapshot,branch,rails,wants,report,fixed,compact,pulses)
+            seen.add(digest(item["edit"]))
+            yield _screen(snapshot,view,item,report,powers,pulses,loads,net,pitch,growth)
+    for kind, selected in (("pulse-envelope", order), ("pulse-held", rails), ("pulse-share", order)):
+        cuts = dict(width_cuts)
+        donor = _donor(room,wants,selected,cuts if kind=="pulse-share" else None)
+        built = R._compose(snapshot, report, rails, widths, cuts, donor,
+                           compact.intersection(selected), "paired", ({},{}), pulsed=pulses)
+        if not built:
+            continue
+        view, item = built
+        item["kind"] = kind
+        key = digest(item["edit"])
+        if key in seen:
+            continue
+        seen.add(key)
+        yield _screen(snapshot,view,item,report,powers,pulses,loads,net,pitch)
+
+
+def prioritize(variants):
+    """Preserve the original first trial as an independent control."""
+    trials = [v for v in variants if "estimated_layout_W" in v]
+    if not trials:
+        return
+    trials.sort(key=lambda v:v["estimated_layout_W"])
+    rest = [v for v in variants if "estimated_layout_W" not in v]
+    first = trials.pop(0)
+    # When a branch has already widened, include the best same-node
+    # alternative. Otherwise preserve one new branch topology if available.
+    if "branch" in first:
+        trials.sort(key=lambda v:bool(v.get("estimated_compact_added_mm2")))
+    else:
+        trials.sort(key=lambda v:"branch" not in v)
+    variants[:] = [first, *rest[:1], *trials, *rest[1:]]

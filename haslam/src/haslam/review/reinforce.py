@@ -209,7 +209,7 @@ def _released_widths(snapshot, report, allowed, fixed, compact):
     return widths, cuts
 
 
-def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks):
+def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks, *, pulsed=None):
     view = _view(snapshot)
     guard, lands = masks
     def blocked(n,l,g):
@@ -225,6 +225,12 @@ def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks)
                 view.fills[n][layer] = [p for g in items for p in _areas(
                     g.difference(cuts[n,layer,id(g)]) if (n,layer,id(g)) in cuts else g)]
             nets.add(n)
+    if pulsed and cuts:
+        # The sheet screen and obstacle query must see identical predicted
+        # plane apertures. Never apply them to the saved source.
+        for layer,items in view._shapes.items():
+            view._shapes[layer] = [(n, g.difference(cuts[n,layer,id(g)]), tag)
+                                   if (n,layer,id(g)) in cuts else (n,g,tag) for n,g,tag in items]
     for i,t in enumerate(view.board.tracks):
         if t.uuid in widths and t.net in order:
             resized = replace(t,width=widths[t.uuid])
@@ -246,7 +252,11 @@ def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks)
     corridors = defaultdict(list)
     for net in order:
         row = report["results"][net]
-        parallel = _access(view,net,row,blocked)
+        states = [row]
+        if pulsed and net in pulsed:
+            states.append(pulsed[net])
+            states.sort(key=lambda state:-state["loss_W"])
+        parallel = next((v for state in states if (v:=_access(view,net,state,blocked))),None)
         if parallel:
             via, arms = parallel
             for t in arms:
@@ -263,7 +273,8 @@ def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks)
             nets.add(net)
         space = Space(view)
         seen = set()
-        for l,p,q,share in sorted(_contacts(view,net,row),key=lambda c:-c[3]):
+        pairs = (c for state in states for c in _contacts(view,net,state))
+        for l,p,q,share in sorted(pairs,key=lambda c:-c[3]):
             a,b = [tuple(round(v,6) for v in g.centroid.coords[0]) for g in (p,q)]
             key = l,min(a,b),max(a,b)
             if a == b or key in seen:
@@ -282,7 +293,7 @@ def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks)
                 radius = math.sqrt(width*_line(t).length)
                 corridors[net,l].append((_line(t).buffer(radius,quad_segs=3),p,q))
 
-    room = D._Room(view, set())
+    room = D._Room(view, set(), board_clearance=bool(pulsed))
     claims = defaultdict(dict)
     extended = False
     for p in donor["geometry"].get("pours", []):
@@ -322,7 +333,7 @@ def _compose(snapshot, report, order, widths, cuts, donor, compact, kind, masks)
             free = room.free(n,l,g,{},False)
             if free:
                 view.fills.setdefault(n,{}).setdefault(l,[]).extend(_areas(free[0]))
-    if not changes and not any(geometry[k] for k in ("tracks","vias")) and not extended:
+    if not changes and not any(geometry[k] for k in ("tracks","vias")) and not extended and not (pulsed and geometry["pours"]):
         return
     edit = dict(geometry=geometry)
     if changes:

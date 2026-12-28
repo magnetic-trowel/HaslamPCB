@@ -171,7 +171,8 @@ def _geometry(geometry, live, editable, compact, priority):
         if not isinstance(rows, list):
             raise ValueError("expected geometry arrays")
         for item in rows:
-            if not isinstance(item, dict) or item.keys() != keys:
+            explicit = kind == "pours" and isinstance(item,dict) and item.get("board_clearance") is True
+            if not isinstance(item, dict) or item.keys() != (keys | {"board_clearance"} if explicit else keys):
                 raise ValueError(f"invalid {kind} fields")
             n = item["net"]
             if not isinstance(n, str) or n not in editable or not n.isprintable():
@@ -204,8 +205,11 @@ def _geometry(geometry, live, editable, compact, priority):
                 priority += 1
                 if not 0 < priority < 2**31:
                     raise ValueError("invalid zone priority")
+                gap = _clearance(live.board,n) if explicit else _ZONE_GAP
+                if explicit and (not math.isfinite(gap) or gap <= 0):
+                    raise ValueError("missing board clearance for the requested pour")
                 text = W.zone_sexpr(n, layer, [ring], "", priority=priority,
-                                    clearance=_ZONE_GAP, min_thickness=_ZONE_WEB, connect="solid")
+                                    clearance=gap, min_thickness=_ZONE_WEB, connect="solid")
                 yield kind, text, None
 
 
@@ -322,13 +326,14 @@ def _screen(live, widths, items, protected):
         view.board.vias.append(via)
 
 
-def _source_edits(text, widths):
+def _source_edits(text, widths, remove=None):
     """Locate direct children by token spans, preserving strings and artwork.
 
     Strip every saved fill output. A width or zone edit can invalidate copper
     on other nets, including ostensibly protected planes.
     """
     stack, edits, seen = [], [], set()
+    remove,deleted = remove or {},set()
     end, priority, versions = None, 0, []
     for token in sexpr._TOK.finditer(text):
         atom = token[0]
@@ -350,10 +355,16 @@ def _source_edits(text, widths):
                 priority = max(priority, int(sexpr.parse(text[start:token.end()])[1]))
             elif len(stack) == 2 and stack[-1][1] in ("segment", "arc") and head == "width":
                 stack[-1][2].append((start, token.end()))
-            elif len(stack) == 1 and head in ("segment", "arc") and widths:
+            elif len(stack) == 1 and head in ("segment", "arc", "via") and (widths or remove):
                 node = sexpr.parse(text[start:token.end()])
                 uid = sexpr.value(node, "uuid")
-                if uid in widths:
+                if uid in remove:
+                    if (head not in ("segment","via") or remove[uid]!=head or uid in deleted
+                            or uid in widths or sexpr.flag(node,"locked")):
+                        raise ValueError("ambiguous, unsupported, or locked removal")
+                    deleted.add(uid)
+                    edits.append((start,token.end(),""))
+                elif uid in widths:
                     if uid in seen or len(fields) != 1 or sexpr.flag(node, "locked"):
                         raise ValueError("ambiguous or locked track")
                     edits.append((*fields[0], f"(width {W.fmt(widths[uid])})"))
@@ -362,6 +373,8 @@ def _source_edits(text, widths):
             raise ValueError("invalid board structure")
         elif stack[-1][1] is None:
             stack[-1][1] = atom
+    if deleted != set(remove):
+        raise ValueError("unresolved branch removal")
     if end is None or seen != widths.keys() or versions != [W.stamp(text)]:
         raise ValueError("unresolved board or width edit")
     return edits, end, priority
@@ -437,11 +450,24 @@ def stage(snapshot, report, key, destination):
     intent = access_guard.bound_intent(report)
     access_guard.require(live, intent)
     request = handoff["trial"]["edit"]
+    screening,remove = live,{}
+    if handoff["trial"].get("kind")=="branch-path":
+        from . import branch_path
+        screening,remove,node,extra = branch_path.replay(live,report,handoff)
+        protected = protected | extra
+        compact = compact - {node}
+        request = {"geometry":request["geometry"]}
     if not isinstance(request, dict) or request.keys() - {"tracks", "width", "geometry"}:
         raise ValueError("only width and additive geometry edits are supported")
-    widths = _widths(live.board, request, editable - compact)
-    edits, end, priority = _source_edits(text, widths)
+    available = editable - compact
+    if handoff["trial"]["kind"] in ("branch-width","branch-paired"):
+        from .branch_width import available as branch_access
+        available = branch_access(live,report,handoff)
+    widths = _widths(live.board,request,available)
+    edits, end, priority = _source_edits(text, widths, remove)
     counts = Counter(resize=len(widths))
+    if remove:
+        counts["removed"] = len(remove)
     additions = []
     items = defaultdict(list)
     with W.seeded_uuids(W.uuid_seed(handoff["board_sha256"], key)):
@@ -456,7 +482,7 @@ def stage(snapshot, report, key, destination):
     blocked = access_conflicts(live, request, access_guard.regions(intent))
     if blocked:
         raise ValueError("board intent conflict: " + blocked[0])
-    _screen(live,widths,items,protected)
+    _screen(screening,widths,items,protected)
     edits.append((end, end, "".join(additions)))
     output, prev = [], 0
     for start, stop, block in edits:

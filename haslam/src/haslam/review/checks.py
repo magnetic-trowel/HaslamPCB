@@ -142,8 +142,8 @@ def _sense(snapshot, specs, results, refine):
 
 def analyze(snapshot, requests, pitch, refine, *, results=None):
     if not isinstance(requests, dict) or not requests or requests.keys() - {
-            "returns", "loops", "sense", "edits", "parts", "preserve_nets", "compact_nets", "suggest"}:
-        raise ValueError("checks expects returns, loops, sense, edits, parts, suggest, compact_nets or preserve_nets")
+            "returns", "loops", "sense", "edits", "parts", "preserve_nets", "compact_nets", "suggest", "switching"}:
+        raise ValueError("checks expects returns, loops, switching, sense, edits, parts, suggest, compact_nets or preserve_nets")
     result = {}
     if sense_ports(requests):
         result["sense"] = _sense(snapshot, requests["sense"], results, refine)
@@ -152,6 +152,12 @@ def analyze(snapshot, requests, pitch, refine, *, results=None):
         result["suggest"] = suggest.analyze(snapshot, requests["suggest"])
     fixed = protected(requests)
     compact = compact_nets(requests)
+    drives = set()
+    if "switching" in requests:
+        from . import switching
+        spec = requests["switching"]
+        switching.validate(spec, compact, requests.get("loops", {}))
+        drives = {node["drive"] for node in spec["nodes"].values()}
     if compact:
         result["compact_nets"] = {n:dict(compact=True) if n in snapshot.board.nets
                                   else dict(error="unknown compact net") for n in sorted(compact)}
@@ -168,7 +174,13 @@ def analyze(snapshot, requests, pitch, refine, *, results=None):
                 _lines(snapshot, net, row)
     if "loops" in requests:
         from . import loops
-        result["loops"] = loops.analyze(snapshot, requests["loops"], pitch=pitch, refine=refine)
+        idle = {n:r["injection_A"] for n,r in (results or {}).items() if r.get("injection_A")}
+        result["loops"] = loops.analyze(snapshot,requests["loops"],pitch=pitch,refine=refine,
+                                        ac_drives=drives,passive=idle)
+    if "switching" in requests:
+        from . import switching
+        result["switching"] = switching.analyze(snapshot, requests["switching"], compact,
+                                                result.get("loops", {}), refine,preserve=fixed)
     if "edits" in requests:
         from . import edits
         probes = edits.analyze(snapshot, requests["edits"], fixed=fixed, compact=compact)

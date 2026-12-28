@@ -20,7 +20,7 @@ def compact(report, limit=5):
         row = {k:v for k,v in item.items() if k in {
             "id","kind","net","request","error","unavailable","warnings","drop_V","loss_W","rise_K",
             "mutual_nH","drive_area_mm2","drive_resistance_ohm","uncovered_mm","change","conditional",
-            "sense_V","positive","negative",
+            "sense_V","positive","negative","pulse_W","charge_W","switching_W","node_pF",
             "nets","layer","xy_mm","sign_reversal","transitions","attribution_errors",
             "reference","projected_mm","shared_ohm","shared_V","magnetic_V","experiment","delta_W",
             "delta_V","delta_K","loss_direction","worst_sink","highest_exclusive_loss_track",
@@ -64,6 +64,7 @@ def compact(report, limit=5):
                trials=take(trials), trial_count=len(trials), fill_status=summary["fill_status"],
                coverage="Screen only. Confirm intent, reroute, refill and verify. Retrieve omitted evidence by ID.")
     out["next_experiment"] = summary["next_experiment"]
+    _switching(report,out)
     _manufacturing(report, out)
     if "contact_limits" in summary:
         out["contact_limits"] = summary["contact_limits"]
@@ -119,12 +120,21 @@ def compact(report, limit=5):
     return out
 
 
+def _switching(report, out):
+    if report.get("checks",{}).get("switching"):
+        from .switching import brief
+        out["switching"] = brief(report)
+        out["switching_scope"] = ("AC pulse and hard-edge board capacitance screen. Confirm mean loads, "
+                                  "drive, corners and stack. Excludes device losses and package impedance.")
+
+
 def next_step(report):
     """One specific next step. Expand the same report for details or alternatives."""
     s = present(report, limit=0)
     c = report["connectivity"]
     out = dict(schema="haslam.review.next/1", board_sha256=report["board_sha256"],
                step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
+    _switching(report,out)
     _manufacturing(report, out)
     if "contact_limits" in s:
         out["contact_limits"] = s["contact_limits"]
@@ -240,6 +250,9 @@ def next_step(report):
     fine = [sample.get("refinement",{}) for sample in samples]
     out.update(largest_rail=rail,rail_count=len(info["rails"]),total_uW=total(samples),
                sample="coarse" if any(fine) else "single",pitch_mm=samples[0]["pitch_mm"])
+    if "switching" in out:
+        from .switching import next_costs
+        next_costs(report,out)
     if all("loss_W" in r and "drop_V" in r for r in fine):
         out["fine"] = dict(pitch_mm=fine[0]["pitch_mm"],probe_uW=total(fine),
                            worst_mV=float(f"{max(r['drop_V'] for r in fine)*1e3:.6g}"))
@@ -297,6 +310,8 @@ def next_step(report):
                         action="This width needs the fill to move. Recheck continuity and loss after refill.")
     out.update(trial=a["try_first"],alternatives=a["alternative_count"],
                step="Confirm roles and locks. Try this ID on a copy. Refill, run native checks and compare loss, drop, returns, coupling and assembly.")
+    if "switching" in out:
+        next_costs(report,out)
     return out
 
 

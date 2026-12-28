@@ -59,6 +59,19 @@ adds 9.83 mΩ. Doubling only the feed width should reduce total loss from
 These synthetic parser fixtures illustrate the math. They do not specify
 a manufacturable board. Use your own currents, returns, switching nodes,
 sensitive signals, connector constraints and real saved copper for a review.
+
+Try the same rails with a 0 to 12 V switched feed driving a resistive
+load. The 2 A step at 50% duty has a mean of 1 A. Even with the same mean
+the loop now carries about 0.99 A of additional RMS ripple. Compare the
+extra copper heating and the change in board charging loss together.
+
+    haslam-review example/input.kicad_pcb --loads example/loads.json --checks example/pwm.json --pitch 0.25 --refine --assist > pwm.json
+    haslam-review --report pwm.json --next
+    haslam-review --portfolio example/switched.json --next
+
+Use the [switching guide](plugins/haslam/skills/review-pcb/references/switching.md)
+to replace this illustrative waveform and identify the correct loop.
+
 The [optional driver](tools/review/review_trials.py) stages separate copies.
 Use `--count 3` to include a smaller switch pour when offered. Read
 `--report comparison.json --summary --limit 0` to compare every option,
@@ -125,6 +138,9 @@ def package(wheel, target):
     entries["example/wider.kicad_pcb"]=parent.replace("(width 0.2)","(width 0.4)").encode()
     for name,value in {
         "checks":example.CHECKS,"loads":example.LOADS,"idea":{"tracks":{example.VIN_ID:.4}},
+        "pwm":example.PWM,
+        "switched":dict(baseline="input",loads=example.LOADS,checks=example.PWM,pitch_mm=.25,
+                        boards=dict(input="input.kicad_pcb",wider="wider.kicad_pcb")),
         "portfolio":dict(baseline="input",loads=example.LOADS,checks=example.CHECKS,pitch_mm=.25,
                          boards=dict(input="input.kicad_pcb",wider="wider.kicad_pcb"))
     }.items():

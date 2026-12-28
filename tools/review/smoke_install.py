@@ -34,6 +34,18 @@ TRACKS = f"""(segment (start 3 3) (end 14 3) (width 0.2) (layer "F.Cu")
 LOADS = {"VIN": {"J1.1": 1, "U1.1": -1}, "GND": {"U1.2": 1, "J1.2": -1}}
 CHECKS = {"preserve_nets": ["GND"], "compact_nets": []}
 
+# Same geometry as a PWM source and a resistive load. The supply is
+# commutated at J1. The return current follows U1 back to J1.
+PWM = dict(
+    compact_nets=["VIN"], preserve_nets=["GND"],
+    loops=dict(load=dict(drive=[["VIN","J1.1","U1.1"],["GND","U1.2","J1.2"]])),
+    switching=dict(schema="haslam.review.switching/1", loads="mean",
+                   operating="run", hard_edges=2, nodes={"VIN":dict(
+                       drive="load", source="Synthetic pulse fixture",
+                       assumptions=["Resistive load, stiff return, one hard rise and fall per cycle"],
+                       corners=[dict(name="run",frequency_Hz=1e6,rise_s=1e-8,fall_s=1e-8,
+                                     duty=.5,swing_V=12.,current_A=2.)])}))
+
 
 def smoke(root, cli):
     def save(name, data):
@@ -98,6 +110,19 @@ def smoke(root, cli):
     assert confirmed["refinement"]["requested_mm"] == [.25, .125, .0625]
     assert set(run("--report", measured, "--summary")["rows"]) == {"input", "trial"}
 
+    pwm = save("pwm.json", PWM)
+    pulse = run(board, "--loads", loads, "--checks", pwm, "--pitch", ".25", "--refine", "--assist")
+    node = pulse["checks"]["switching"]["VIN"]["refinement"]
+    case = node["corners"]["run"]
+    assert abs(case["rms_ac_A"]**2 - (1.-4.*.02/6)) < 1.e-10
+    assert abs(case["charge_W"] - node["node_pF"]*144.e-6) < 1.e-12
+    assert case["pulse_W"] >= .034 * case["rms_ac_A"]**2
+    switched = save("switched.json", dict(json.loads(spec.read_text()), checks=PWM))
+    choice = run("--portfolio", switched, "--next")
+    assert choice["recommended"] == "trial"
+    assert choice["switching"]["paired"]["layout_W"]["change"] == "lower"
+    assert choice["switching"]["saved"]["VIN"]["pulse_leg_uW"][-1] > 0
+
     draft = root / "draft.kicad_pcb"
     draft.write_text(BOARD.format(tracks=""), encoding="utf-8")
     request = save("settle.json", {"fixed": ["J1"], "requested": {"U1": [12, 3, 0]}, "limit": 1})
@@ -137,7 +162,7 @@ def main():
     entry, = dist.entry_points.select(group="console_scripts", name="haslam-review")
     with TemporaryDirectory() as directory:
         smoke(Path(directory), entry.load())
-    print(f"haslam-review {dist.version} passed offline netlist, edit, staging, comparison and placement checks")
+    print(f"haslam-review {dist.version} passed offline netlist, switching, edit, staging, comparison and placement checks")
 
 
 if __name__ == "__main__":

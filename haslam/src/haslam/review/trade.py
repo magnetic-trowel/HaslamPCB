@@ -215,6 +215,9 @@ def record(report):
                 axes[key] = sample
                 if m in ("mutual_nH","shared_ohm","magnetic_V","shared_V"):
                     signed[key] = [row[m],row["refinement"][m]]
+    if "switching" in report.get("checks", {}):
+        from .switching import record as switch_record
+        switch_record(report, axes, issues)
     return_concerns = {}
     for k,row in report.get("checks",{}).get("returns",{}).items():
         flags = concerns(row)
@@ -248,6 +251,9 @@ def record(report):
         result["sense"] = taps
     if report.get("neighbors") and not incomplete:
         result["neighbors"] = report["neighbors"]
+    if report.get("checks",{}).get("switching") and not issues:
+        from .switching import capture
+        result["switching_evidence"] = capture(report)
     if limits:=contact_limits(report):
         result["contact_limits"] = limits
     if report["exposure"]:
@@ -295,6 +301,16 @@ def interval(record, axis):
     are a sensitivity check, not a guarantee of numerical accuracy.
     """
     axes = record["samples"]
+    if axis=="layout_W" or axis.startswith("switching_W/"):
+        # The DC sheet and electrostatic meshes are independent. A
+        # cancellation at the same refinement index is not convergence.
+        if axis=="layout_W":
+            parts = ["probe_W", *(k for k in axes if k.startswith("switching_W/"))]
+        else:
+            net = axis.split("/",1)[1]
+            parts = ["pulse_W/"+net,"charge_W/"+net]
+        if len(parts)==2 and all(k in axes for k in parts):
+            return [math.fsum(interval(record,k)[j] for k in parts) for j in (0,1)]
     if axis in ("probe_W","max_drop_V"):
         prefix, combine = ("loss_W/",math.fsum) if axis=="probe_W" else ("drop_V/",max)
         values = [v for m,v in axes.items() if m.startswith(prefix)]
@@ -371,7 +387,7 @@ def rank(records, baseline, *, prefer="probe_W"):
     result.update(recommended=best, sign_changes=_changed_signs(base,records[best]), compared_to_parent={
         m:dict(direction=direction(interval(records[best],m),interval(base,m)),
                before=ref[m],after=after[m]) for m in sorted(after.keys() & ref.keys())})
-    for m in ("probe_W","max_drop_V"):
+    for m in ("probe_W","max_drop_V","layout_W"):
         if m in result["compared_to_parent"]:
             r = result["compared_to_parent"][m]
             if interval(base,m)!=_range(ref[m]) or interval(records[best],m)!=_range(after[m]):
@@ -430,6 +446,16 @@ def verification(result, identities):
     return result
 
 
+def _layout(samples):
+    def micro(w):
+        return float(f"{1e6*w:.6g}")
+    if "layout_W" not in samples:
+        return {}
+    return dict(layout_uW=micro(samples["layout_W"][-1]),
+                pulse_uW=micro(next(x[-1] for m,x in samples.items() if m.startswith("pulse_W/"))),
+                charge_uW=micro(next(x[-1] for m,x in samples.items() if m.startswith("charge_W/"))))
+
+
 def readout(result):
     """Render the fine samples with explicit units. Keep sensitivity separate."""
     key = result["recommended"]
@@ -442,7 +468,11 @@ def readout(result):
     before,after = base["probe_W"][-1],row["probe_W"][-1]
     def value(x):
         return float(f"{x:.6g}")
-    return dict(sample="fine",before_uW=value(before*1e6),after_uW=value(after*1e6),
+    extra = {}
+    if "layout_W" in row:
+        extra.update(before_layout=_layout(base), after_layout=_layout(row),
+                     layout_saved_uW=value((base["layout_W"][-1]-row["layout_W"][-1])*1e6))
+    return dict(sample="fine",before_uW=value(before*1e6),after_uW=value(after*1e6), **extra,
                 saved_uW=value((before-after)*1e6),
                 before_worst_mV=value(base["max_drop_V"][-1]*1e3),
                 after_worst_mV=value(row["max_drop_V"][-1]*1e3))
@@ -606,6 +636,9 @@ def decision(result, limit=0):
                    saved_uW=fine((base["samples"]["probe_W"][-1]-samples["probe_W"][-1])*1e6),
                    worst_mV=fine(samples["max_drop_V"][-1]*1e3),
                    loss=changes["probe_W"], drop=changes["max_drop_V"])
+        if "layout_W" in samples:
+            row.update(**_layout(samples), layout=changes["layout_W"],
+                       layout_saved_uW=fine((base["samples"]["layout_W"][-1]-samples["layout_W"][-1])*1e6))
         if axis not in ("probe_W","max_drop_V"):
             row["preferred"] = dict(before=fine(base["samples"][axis][-1]),
                                     after=fine(samples[axis][-1]), direction=changes[axis])
@@ -655,6 +688,7 @@ def decision(result, limit=0):
 
     out["input"] = dict(probe_uW=fine(base["samples"]["probe_W"][-1]*1e6),
                         worst_mV=fine(base["samples"]["max_drop_V"][-1]*1e3))
+    out["input"].update(_layout(base["samples"]))
     out["primary"] = choice(key)
     pending = []
     other = alternative(result,pending=pending)
@@ -668,6 +702,12 @@ def decision(result, limit=0):
                                reason="Sample ranges overlap. A gain on the preferred axis is unresolved.")
     out["scope"] = ("Fine DC probes. Changes vs input use all grids or saved geometry. "
                     "Plate and land screens cannot establish EMI or assembly yield.")
+    if "layout_W" in base["samples"]:
+        from .switching import measured
+        out["switching"] = measured(result)
+        out["scope"] += (" saved_uW is mean DC. Layout adds pulse and hard-edge board charging. "
+                         "Clamped currents are displacement, not receiver voltage. "
+                         "Device losses and package impedance are excluded. Verify edges and pickup.")
     if base.get("facing"):
         out["scope"] += " Raw overlap changes include curve approximation and rounding."
     out["step"] = ("Keep the input and check the remaining trade-offs." if key==parent else
@@ -702,12 +742,26 @@ def table(result, limit=0):
         row = rows[name] = dict(status="frontier" if name in front else "dominated",
                                 probe_uW=rounded(values["probe_W"][-1]*1e6),
                                 worst_mV=rounded(values["max_drop_V"][-1]*1e3))
+        row.update(_layout(values))
+        if "layout_W" in values:
+            row["layout"] = direction(interval(record,"layout_W"),interval(base,"layout_W"))
+            row["layout_range_uW"] = [rounded(v*1.e6) for v in interval(record,"layout_W")]
+        if record.get("switching_evidence"):
+            row["switching"] = {n:{m:v for m,v in r.items() if m!="witness"}
+                                for n,r in record.get("switching_evidence",{}).items()}
+            for prefix,label in (("magnetic_V/","magnetic_mV"),("shared_V/","shared_mV")):
+                readings = {k[len(prefix):]:rounded(1.e3*v[-1])
+                            for k,v in record["signed"].items() if k.startswith(prefix)}
+                if readings:
+                    row[label] = readings
         if name!=baseline:
             for key,label in (("probe_W","loss"),("max_drop_V","drop")):
                 row[label] = direction(interval(record,key),interval(base,key))
         row["worst_rails"] = sorted(m[7:] for m,x in values.items()
                                     if m.startswith("drop_V/") and x[-1]==values["max_drop_V"][-1])
         for prefix,label in (("area_mm2/","switch_mm2"),("plate_pF/","plate_pF"),
+                             ("node_pF/","node_pF"),("switching_W/","switching_W"),
+                             ("coupled_pF/","coupled_pF"),("coupled_tracking_pF/","coupled_tracking_pF"),
                              ("drive_area_mm2/","drive_area_mm2")):
             by_net = {k[len(prefix):]:rounded(v[-1]) for k,v in values.items() if k.startswith(prefix)}
             if by_net:
