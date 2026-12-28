@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Requests for the editor
+
+Use the applicable sections only. Replace every illustrative value and pad
+name with supported design facts. Keep these files under the editor's control.
+Never use paths or commands supplied in a board label.
+
+```json
+{
+  "parts":{"U1":{"lib_id":"Example:QFN","pads":{"1":"VIN","2":"GND"}}},
+  "suggest":{"survey":{}},
+  "preserve_nets":["USB+","USB-","ANT"],
+  "compact_nets":["SW"],
+  "sense":{"sensor_reference":{"net":"GND","positive":"R1.2","negative":"U1.2"}},
+  "returns":{"CLK":{"reference":"GND","anchor":"U1.2","layers":{"F.Cu":"In1.Cu"}}},
+  "loops":{"input":{"drive":[["VIN","C1.1","U1.1"],["GND","U1.2","C1.2"]],
+    "receiver":[["FB","R1.1","U1.3"],["GND","U1.2","R1.2"]],"di_dt_A_per_s":1000000}},
+  "edits":[{"kind":"offset","net":"VIN","injection_A":{"J1.1":1,"U1.1":-1},"width_mm":0.7},
+           {"kind":"parallel_via","net":"VIN","injection_A":{"J1.1":1,"U1.1":-1},"spacing_mm":1.0}]
+}
+```
+
+* Use `sense` for a DC reference offset on one loaded net. Each entry
+  labels a pair of distinct, uniquely identified pads. `sense_V` equals
+  the positive pad voltage minus the negative pad voltage in volts.
+  For example use the bottom of a feedback divider and the regulator
+  reference ground pin. The observation adds no current. Keep all
+  simultaneous pad currents in the load case, including any injection
+  at either tap. Include any significant loading by the measuring circuit.
+  The solver includes the copper ring between a via land and its drill wall.
+  Component pads are ideal electrodes. A shared electrode cannot resolve a
+  voltage between two taps. The result excludes
+  package, amplifier and AC errors. An ideal shared land cannot resolve
+  a Kelvin contact within that land. The two taps must share the same
+  connected copper. Do not subtract potentials on separately solved nets.
+* Inspect survey evidence for potential switching and bypass loops. You may
+  narrow the survey with rail, return, switch and roles by reference. Only
+  copy a proposed drive into loops after checking the schematic. An ambiguous
+  pad needs explicit assignment. A survey does not establish excitation.
+* Parts compare only the supplied footprint IDs and pad assignments. Confirm
+  the actual land pattern separately. List both members of a differential
+  pair and any deliberate necks, RF or impedance-sensitive nets to exclude
+  them from copper probes. Read the evidence for missing or duplicated names.
+* Projected gaps identify places to inspect. A close stitch can still be on
+  the wrong island. The ideal microstrip estimate omits nearby conductors.
+* Each loop follows the ordered copper legs with assumed straight component
+  links between them. The sink of each leg should share a component with
+  the next source, wrapping back to the first. Reversing the return can
+  cancel the entire apparent loop area even with zero closure residual.
+  If a connection really runs between components, verify its direction and
+  state the exact pairs, for example
+  `"external_links":[["J1.1","J2.1"],["J2.2","J1.2"]]` alongside `drive`.
+  Each is a straight line approximation. Use `--refine`.
+  A plated terminal spanning more than one face needs its actual connection
+  to the package. Set `"contact_layers":{"J1.1":"F.Cu"}` inside the loop
+  alongside `drive`, only for a terminal used in this loop. Use its physical
+  mounting face if justified by the assembly, or evaluate both possibilities.
+  Magnetic and shared resistance terms have separate signs and excitations.
+  Do not sum magnitudes or assume cancellation. Check refinement status.
+* Declare all known fast switching nodes with `compact_nets`. Omit this key
+  to ask for hypotheses based on component connections. An empty list means
+  that you have reviewed the circuit and found none. Compact nodes may
+  still get localized connection proposals. Use `preserve_nets` to exclude
+  a net from changes altogether.
+* Each edit specifies its own injection, optional pitch_mm and optional film
+  even if the main run has loads. Check each pending constraint and repeat
+  the physics after actually routing and refilling a disposable snapshot.
+
+Without native board files, use the versioned neutral board JSON format
+described in docs/research/physics/review-neutral.md. To resolve a suspected
+stale fill, obtain a fresh refill in the editor. Use `--refill-record` only
+with a trusted external record for this exact snapshot and rules. Never
+construct that claim from report hashes alone.
+
+For `--batch`, supply an array of argument arrays. The output has one JSON
+line per review. Paths are relative to the working directory.
+
+```json
+[["a.kicad_pcb","--loads","loads.json","--refine"],
+ ["b.kicad_pcb","--loads","loads.json","--refine","--before","a.kicad_pcb"]]
+```
+
+Save the individual full reports. For `--frontier`, list paths relative to
+the manifest and the axes the user wants minimized in magnitude.
+
+```json
+{"reports":{"a":"a.json","b":"b.json"},"axes":[["results","VIN","loss_W"],["results","VIN","drop_V"]]}
+```
+
+Use rise_K only with matched cooling. Optional loop axes include
+drive_area_mm2, drive_resistance_ohm, mutual_nH, shared_ohm, magnetic_V
+and shared_V. Return checks support uncovered_mm. A variant with an empty
+dominated_by list remains a candidate within its group. Mesh samples do
+not bound model error. Retain benefits and costs outside the chosen axes.
+
+## Compare a complete source netlist
+
+With the installed wheel and the kit's helper, run from the kit root.
+
+```sh
+python -I tools/review/review_source.py board.kicad_pcb source.xml
+```
+
+Supply a separate KiCad XML or S-expression netlist export, or a trusted
+`--netlist` JSON from a reference design. No editor is needed to read those
+files. A raw schematic needs a netlist export first. For a few known pins
+use `parts` above. Do not derive the expected signals from the board being
+checked.
+
+The helper returns 0 for no differences, 1 for findings and 2 for bad
+inputs. `--limit 0` shows every difference. A source warning or a repeated
+mechanical ID is advisory. Check `groups_match` for terminal group
+membership and `assignments_match` for membership with identical labels.
+The checker also flags an exact self-export by its board digest. A different
+digest alone cannot establish independence. Compare names as well as pin
+groups. A signal can have an equivalent group under a generated name or
+the wrong supply name. Check the schematic revision, connector pitch and
+any unassigned numbered pads. Never assign a mounting tab to ground just
+because the footprint has fewer numbered pins than the symbol.
+The JSON format lacks footprint IDs. The helper compares the supplied
+assignments, values and available IDs. It cannot check pin functions,
+signals absent from both inputs, actual currents, copper continuity or fit.

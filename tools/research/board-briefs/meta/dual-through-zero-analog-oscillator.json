@@ -1,0 +1,76 @@
+{
+ "slug": "dual-through-zero-analog-oscillator",
+ "title": "Two analog oscillators in one Eurorack module, with FM that goes cleanly through zero",
+ "domain": "synth-modular",
+ "idea_id": "synth-modular-02",
+ "length_band": "long",
+ "summary": "Eurorack module with two through-zero analog triangle oscillators that track within 3 cents over five octaves and neither shift pitch under deep FM nor lock together.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://soundsemiconductor.com/downloads/ssi2130datasheet.pdf",
+   "what": "Through-zero capable VCO: direction input, linear frequency current, 200 ppm/C scale drift, 1000:1 range at 1 cent, edge times, tuning procedure, component quality advice"
+  },
+  {
+   "url": "https://electricdruid.net/?p=1256",
+   "what": "Survey of 3340-type VCO designs"
+  },
+  {
+   "url": "https://hackaday.io/project/160538-cem3340-module/log/151718-first-revision-tested",
+   "what": "search result, not opened: VCO noise cured by moving a capacitor away from the triangle output"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "high-impedance",
+  "thermal-isolation",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "Two independent precision oscillators must stay unlocked near unison on one board while a signal-rate direction reversal acts on each core.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "+/-12 V; local quiet rails and precision reference",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Eurorack 16-pin power header",
+  "3.5 mm mono jacks"
+ ],
+ "good_design_must": [
+  "Derive pitch and FM currents from a low-drift reference rather than the raw rails",
+  "Implement FM as absolute value plus direction, or an equivalent four-quadrant core, with matched gain both ways and trimmable offset below 1.7 mV",
+  "Use C0G or film timing capacitors and low-tempco, thin-film resistors in the pitch path",
+  "Compensate the exponential converter for temperature and couple matched devices thermally",
+  "Separate and decouple the supplies and returns of the two oscillators, and keep pulse, comparator and direction signals away from timing and summing nodes, including on the opposite face",
+  "Provide scale, high-frequency and FM offset trims reachable from the rear",
+  "Protect against reversed ribbon, output shorts and inputs at rail voltage",
+  "Generate 10 Vpp outputs centred on ground",
+  "Confirm 8 pots and 14 jacks fit within 20 HP by 110 mm"
+ ],
+ "traps": [
+  "Specifying SSI2130 for JLCPCB assembly: listed with zero stock on 2026-12-25, so it has to be consigned or hand soldered",
+  "A DC offset in the FM path that reads as pitch shift when depth is raised",
+  "Common reference impedance or supply impedance causing injection locking",
+  "Comparator hysteresis or a dead zone at zero crossing that is not symmetric"
+ ],
+ "left_open": [
+  "core implementation",
+  "how signed frequency is made",
+  "sine shaping",
+  "sync type (soft, hard or reversing)",
+  "number and type of trims",
+  "layers and shielding"
+ ],
+ "arithmetic": [
+  "1 V/1200 = 0.83 mV per cent",
+  "3 cents = 0.173 % of frequency; at 1 V per carrier = 1.7 mV; 5 cents = 2.9 mV",
+  "5 V peak at 1 V per carrier: 1+5 = 6x forward, 1-5 = 4x backward",
+  "200 ppm/C x 10 C x 3000 cents (tuned at middle of 5 octaves) = 6 cents, inside 8",
+  "0.2 Hz at 440 Hz = 0.79 cent",
+  "27.5 to 7040 Hz = 8 octaves; 55 to 1760 Hz = 5 octaves",
+  "20 HP x 5.08 = 101.6 mm",
+  "Core current at a 3.9 nF class capacitor and 5 V round trip per cycle: about 137 uA at 7 kHz, 0.54 uA at 27.5 Hz"
+ ]
+}

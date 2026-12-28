@@ -133,6 +133,11 @@ def card_rank(c):
     return board_rank(c.unconnected, c.errors, c.placement_errors)
 
 
+def _rank_text(c, rank):
+    """A card's rank for a reader: never the sentinels of a DRC that did not run."""
+    return str(tuple(rank)) if c.checked.get("drc", True) else "not checked"
+
+
 def accept(old, new, phys_tol=0.005, eff_tiebreak=False, eff_tol=0.01):
     """(keep, why). See the module docstring: the ranked judge, then routed physics on an equal
     rank. `eff_tiebreak` (off by default, an A/B arm): with an equal rank and physics within
@@ -143,7 +148,7 @@ def accept(old, new, phys_tol=0.005, eff_tiebreak=False, eff_tol=0.01):
     if r1 != r0:
         k = next(i for i, (a, b) in enumerate(zip(r0, r1)) if a != b)
         word = "better" if r1 < r0 else "worse"
-        return r1 < r0, f"rank {word} on {FIELDS[k]} {tuple(r0)} -> {tuple(r1)}"
+        return r1 < r0, f"rank {word} on {FIELDS[k]} {_rank_text(old, r0)} -> {_rank_text(new, r1)}"
     p0, p1, opened, closed = physics_change(old, new)
     scale = max(1.0, abs(p0))
     if opened:
@@ -172,13 +177,13 @@ def no_worse(old, new, phys_tol=0.005):
     if r1 != r0:
         k = next(i for i, (a, b) in enumerate(zip(r0, r1)) if a != b)
         if r1 > r0:
-            return False, f"rank worse on {FIELDS[k]} {tuple(r0)} -> {tuple(r1)}"
+            return False, f"rank worse on {FIELDS[k]} {_rank_text(old, r0)} -> {_rank_text(new, r1)}"
     p0, p1, opened, _ = physics_change(old, new)
     if opened:
         return False, f"modules opened ({', '.join(opened)})"
     if p1 > p0 + phys_tol * max(1.0, abs(p0)):
         return False, f"physics worse ({p0:.4f} -> {p1:.4f})"
-    return True, "no worse" if r1 == r0 else f"rank better {tuple(r0)} -> {tuple(r1)}"
+    return True, "no worse" if r1 == r0 else f"rank better {_rank_text(old, r0)} -> {_rank_text(new, r1)}"
 
 
 def physics_guard(old, new, phys_tol=0.005, phys_slack=0.10, eff_tiebreak=False, eff_tol=0.01):

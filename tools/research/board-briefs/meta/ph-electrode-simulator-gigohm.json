@@ -1,0 +1,68 @@
+{
+ "slug": "ph-electrode-simulator-gigohm",
+ "title": "Pocket stand-in for a pH electrode, with a gigohm in series",
+ "domain": "src-field-engineers",
+ "summary": "Battery-powered floating millivolt source with selectable series resistance to 1 Gohm for checking pH transmitters and probe cables.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Glass_electrode",
+   "what": "Opened: glass electrode resistance 50-500 Mohm and need for electrometer input"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nernst_equation",
+   "what": "Opened: 0.05916 V per pH unit at 25 C"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "creepage",
+  "battery-ultra-low-power",
+  "through-hole"
+ ],
+ "distinct_because": "The output, not an input, is the gigohm node: leakage, switch choice, protection and dielectric absorption set the error while the millivolt source itself is easy.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "1.8-3.2 V from 2x AA; bipolar output about a floating mid rail",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "High-resistance node guarded by a driven low-impedance copy of the level, or lifted off the board; this includes the BNC centre insulation",
+  "Mechanical or reed switching with very high insulation at the gigohm node, no ordinary analog switch or TVS there",
+  "Reference and scaling keep 0.3 mV total error across battery life and 5-40 C",
+  "True bipolar output from a floating supply, with BNC shell on the output common and case",
+  "Slopes of 56.18, 59.16 and 62.14 mV per pH at 10, 25 and 40 C",
+  "Low-battery indication trips before the reference loses headroom",
+  "Direct range stays stable driving metres of coax capacitance",
+  "Auto-off without a microcontroller and with negligible standby drain"
+ ],
+ "traps": [
+  "ESD clamp or CMOS switch leakage directly on the 1 G node",
+  "Guarding to common rather than to the driven level, which leaves up to 177 mV or more across the insulation",
+  "Flux residue and solder mask treated as insulators",
+  "A reference that drops out below 2.2 V while the lamp still looks healthy"
+ ],
+ "length_band": "short",
+ "idea_id": "src-field-engineers-17",
+ "left_open": [
+  "switch technology",
+  "guarding scheme",
+  "supply conversion topology",
+  "auto-off circuit",
+  "protection approach",
+  "board outline"
+ ],
+ "arithmetic": [
+  "0.5 mV / 1 Gohm = 0.5 pA",
+  "Slope = 0.19842 mV/K x T: 56.18 (283.15 K), 59.16 (298.15 K), 62.14 (313.15 K); times 3 pH = 168.5, 177.5, 186.4 mV",
+  "0.5 mV of 177.5 mV means unguarded leakage must exceed about 355 Gohm",
+  "3 m coax x 100 pF/m x 1 Gohm = 0.3 s time constant; settle to 0.1 % of step in about 2 s",
+  "0.3 mV = 0.005 pH",
+  "2000 mAh / 200 h = 10 mA permitted average; circuit should need far less",
+  "At +475 mV, 0.5 mV through 1 Gohm needs about 950 Gohm to common, so the BNC insulator counts too",
+  "Largest step pH 4 to 10 = 355 mV; to 0.5 mV takes 6.6 time constants = 2.0 s with 3 m of coax"
+ ],
+ "notes": "1 Gohm chip resistors (0805 thick film, 2512 1 %) seen in stock at JLCPCB. Rotary/toggle switches and BNC are hand-fitted. 475 mV is a customer-chosen round ORP level, not tied to a cited standard."
+}

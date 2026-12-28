@@ -1,0 +1,74 @@
+{
+ "slug": "desalination-cell-charge-shuttle",
+ "title": "Charge shuttle for two capacitive desalination stacks",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-09",
+ "length_band": "terse",
+ "summary": "Bidirectional 60 A constant-current converter for two 0-1.2 V capacitive desalination stacks, returning discharge energy to the other stack or a 12 V solar battery bus.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Capacitive_deionization",
+   "what": "Charge and discharge cycle, constant-current operation for steadier outlet salinity, part of the energy recoverable at desorption"
+  },
+  {
+   "url": "https://www.osti.gov/pages/biblio/1801349-energy-recovery-capacitive-deionization-systems-inverted-operation-characteristics",
+   "what": "Cuk-derived converter moving energy from a discharging cell to a charging one"
+  },
+  {
+   "url": "https://www.mdpi.com/1996-1073/7/6/3823",
+   "what": "Buck-boost energy-recovery converter between desalination cells and why its efficiency matters"
+  },
+  {
+   "url": "https://ecs.confex.com/ecs/226/webprogram/Paper40517.html",
+   "what": "Parallel cells on a multi-input bidirectional converter; aim of more than 50 % recovery"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "power-buckboost",
+  "high-current",
+  "gate-drive",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Bidirectional conversion with a source that falls below a quarter volt at 60 A, where milliohms set the efficiency and the load itself is a dangerous low-impedance source.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "10.5-14.8 V bus; two 0-1.2 V ports; gate-drive and logic rails",
+ "max_current_A": 60,
+ "named_parts": [],
+ "good_design_must": [
+  "Split each 60 A port over several synchronous phases with current sharing",
+  "Keep total series resistance per port, including terminals and shunt, near or below 1.5 milliohm",
+  "Power gate drive and control from the bus or an auxiliary rail, never from the stack",
+  "Measure bidirectional current with a common-mode range including zero volts and 1 % accuracy",
+  "Provide a hardware overvoltage trip on Kelvin sense leads, independent of firmware and safe with an open lead",
+  "Be able to break the stack path if a low-side switch fails short, with fuse or series switches rated for the current",
+  "Clamp or shut down safely when the 12 V battery disconnects during energy return",
+  "Show a thermal budget for fanless operation at 45 C"
+ ],
+ "traps": [
+  "Assuming the bus can always absorb returned energy",
+  "Leaving synchronous low-side switches on at power-up or fault and shorting a charged stack",
+  "Regulating at the board terminals and ignoring cable drop at 60 A",
+  "A shunt chosen for signal size that burns several watts"
+ ],
+ "left_open": [
+  "direct or via-bus energy path",
+  "number of phases and switching frequency",
+  "controller type",
+  "protection switch or fuse arrangement",
+  "heatsinking and board size"
+ ],
+ "arithmetic": [
+  "60 A squared x 5 milliohm = 18 W; mean discharge power at constant current from 1.2 to 0.2 V = 60 x 0.7 = 42 W",
+  "Estimated one-way loss: about 5.4 W conduction at 1.5 milliohm, 2-3 W switching and gate drive = about 8 W, 81 % one way, so 75 % to the bus is achievable but tight; via-bus transfer to the other stack is about 0.81 x 0.88 = 71 % and the bus supplies the rest",
+  "Peak charge 72 W plus about 8 W = 80 W, 7.6 A at 10.5 V",
+  "60 A x 600 s = 36 kC over about 1.2 V = 30 kF",
+  "Half-metre 25 mm2 cable pair is about 0.7 milliohm, 42 mV at 60 A, so sense leads are needed for a 1.25 V trip",
+  "1.2 V from 12 V is 10 % duty, falling towards zero as the stack empties",
+  "Recovery is counted from the board terminals: cable loss of 60 A squared x 0.7 milliohm = 2.5 W would otherwise use up the whole 10.5 W loss allowance (25 % of 42 W) on top of about 8 W in the converter"
+ ]
+}

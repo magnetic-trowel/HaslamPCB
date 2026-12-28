@@ -1,0 +1,79 @@
+{
+ "slug": "nine-gram-servo-bus-brain",
+ "title": "Replacement controller to fit inside a 9 g hobby servo",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-09",
+ "length_band": "short",
+ "summary": "13 x 10 mm in-case servo controller with H-bridge, pot feedback, current and temperature reporting, accepting pulses or a daisy-chained half-duplex bus.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/OpenServoCore/osc-sg90-v006",
+   "what": "proof that a 13 x 10 mm swap board fits the SG90/MG90 case, 2S supply use, and the warning about hot-plug with little bulk capacitance"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8837.pdf",
+   "what": "example bridge: 280 mohm typical, 11 V operating and 12 V absolute maximum, 1.9 A minimum trip, 2 x 2 mm"
+  },
+  {
+   "url": "https://www.electronicoscaldas.com/datasheet/MG90S_Tower-Pro.pdf",
+   "what": "servo size 22.5 x 12 mm, 4.8-6 V rating, 180 degree travel, pulse range"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Servo_(radio_control)",
+   "what": "servo construction, pulse signal, wire order"
+  },
+  {
+   "url": "https://hackaday.com/2026/10/05/building-a-cheap-dexterous-robot-hand/",
+   "what": "low-cost servo-driven hand with motor overheating as a concern"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "inductive-load",
+  "mixed-signal",
+  "mechanical-constraint",
+  "thermal",
+  "double-sided"
+ ],
+ "distinct_because": "Everything is bounded by a sealed 13 x 10 mm space: stall heat, hot-plug ringing with no bulk capacitor, and a clean pot reading beside the bridge.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 4,
+ "voltages": "4.8-8.4 V in (dips to about 4 V); 3.3 V or lower logic",
+ "max_current_A": 1.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Input clamp or damping so a hot-plugged 8.4 V supply stays below the bridge and regulator absolute maximum",
+  "Bridge with low enough resistance for 1.3 A for one second on this copper area, and own overcurrent/thermal shutdown",
+  "Hardware watchdog or equivalent that releases the bridge if firmware stops, with inputs defaulting to off",
+  "Pot excited from and measured against the same reference, sampled away from switching edges, its return not carrying motor current",
+  "Low-dropout logic supply that rides through a 4 V dip and brush noise",
+  "Signal pin tolerant of 5 V and of ground offset, high impedance when not talking",
+  "Current sensing in both directions, and a temperature sensor",
+  "Hand-solderable wire pads and accessible programming pads"
+ ],
+ "traps": [
+  "Assuming 8.4 V is the highest voltage the parts see",
+  "Specifying 10-bit conversion because 180/0.3 = 600, ignoring unused pot track",
+  "Tying motor and pot returns together so torque moves the measured angle",
+  "Bus transceiver or pull-up that fights the pulse input"
+ ],
+ "left_open": [
+  "microcontroller and bridge",
+  "mode detection method",
+  "bus protocol and addressing",
+  "current-sense method",
+  "who supplies the bus idle pull-up",
+  "single or double-sided assembly"
+ ],
+ "arithmetic": [
+  "180 degrees = 2/3 of track; 0.3/180 x 2/3 = 1/900 of full scale; 12-bit conversion gives 4.5 counts, 10-bit about 1.1",
+  "Stall 1.3 A squared x 0.28 ohm = 0.47 W typical, about 0.6 W hot; 0.4 A hold = 0.05 W",
+  "26 AWG about 0.134 ohm/m; 5 x 0.15 m = 0.1 ohm per conductor; 2 x 1.3 A = 0.26 V, about 0.3 V with contacts, twice that round trip",
+  "4.8 V - 0.6 V = 4.2 V at the last servo",
+  "Undamped step: up to 2 x 8.4 = 16.8 V against a 12 V absolute maximum for a typical small bridge",
+  "Five servos x about 20 bytes x 10 bits at 1 Mbit/s = 1 ms per round"
+ ],
+ "notes": "Current figures for the motor are engineering estimates for this servo class; the MG90S sheet gives torque only and rates 4.8-6 V, so 8.4 V running is the user's overdrive. An open board of the same size exists; only the size and the hot-plug warning were taken from it."
+}

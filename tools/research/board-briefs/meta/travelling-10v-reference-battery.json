@@ -1,0 +1,74 @@
+{
+ "slug": "travelling-10v-reference-battery",
+ "title": "10 V travelling standard that arrives still warm",
+ "domain": "precision-metrology",
+ "summary": "Battery-kept ovenised 10 V reference for mailing between labs, with a low-capacitance isolated charging input and an uninterrupted-heat indicator.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://github.com/marcoreps/ADRmu",
+   "what": "open 10 V standard: 1 ppm/year, 0.04 ppm/K, below 2 W, isolation targets, measured 0.012-0.028 ppm rms noise and resistor choices"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/metrology/adr1399-reference/",
+   "what": "Kovar/copper about 40 uV/K, gradients at pins, LTZ1000A 400 C/W, scaling resistor discussion"
+  },
+  {
+   "url": "https://xdevs.com/article/kx-ref/",
+   "what": "LTZ1000A oven set point near 60 C, separate heater return, A version suits portable use"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "thermal-isolation",
+  "power-isolated",
+  "battery-charging",
+  "ground-partition"
+ ],
+ "distinct_because": "The oven must survive days in the post on a sub-watt budget, while the bench input is isolated well enough not to disturb a floating 10 V output.",
+ "size_class": "L",
+ "est_parts": 130,
+ "est_layers": 4,
+ "voltages": "12 V isolated input; 10-14.6 V pack; about 15 V analog rail; 10 V output",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "LTZ1000A or equal"
+ ],
+ "good_design_must": [
+  "Zener on thermally symmetric, thermally isolated copper so both reference leads sit at the same temperature",
+  "Heater current return kept out of the reference and output returns",
+  "Ratio set by a tracking network with ratio tempco around 0.1 ppm/K or better and stated drift",
+  "Output sensed at the binding posts, stable with cable capacitance and current-limited",
+  "Oven set point above 45 C ambient plus self-heating",
+  "Regulated analog rail above the pack voltage range, with converter ripple filtered out of the 10 V",
+  "Isolation barrier with low interwinding capacitance, and seamless changeover between input and pack",
+  "LiFePO4 charging with cell protection and low-pack cutoff; hot-since-reset latch that loses state if the oven ever drops out"
+ ],
+ "traps": [
+  "Buffer or reference fed straight from a pack that falls near 10 V",
+  "Catalogue isolated module with nanofarads across the barrier",
+  "Set point so high it drains the pack and speeds ageing, or too low for a hot van",
+  "Ratio resistors with good absolute tempco but no tracking"
+ ],
+ "length_band": "short",
+ "idea_id": "precision-metrology-01",
+ "left_open": [
+  "oven set point",
+  "scaling network",
+  "buffer amplifier",
+  "analog rail generation",
+  "isolation topology and whether charging pauses",
+  "indicator logic, with or without an MCU",
+  "binding post type",
+  "whether cell protection is in the pack or on the board"
+ ],
+ "arithmetic": [
+  "1 ppm of 10 V = 10 uV = 1 mA x 10 mohm; 7.2 uV at the zener / 40 uV/K = 0.18 K",
+  "Pack 12.8 V x 6 Ah = 77 Wh, under 100 Wh; 72 h x 0.8 W = 58 Wh, 75 % of nominal",
+  "Set point: 45 C ambient + about 5 K box rise + about 14 K zener self-heating (35 mW x 400 K/W) = 64 C, so about 68 C. At 0 C ambient: 0.17 W in the chip; an assumed 300 ohm heater needs 24 mA from 15 V = 0.36 W; zener and amplifiers about 12 mA = 0.18 W; total 0.54 W, 0.63 W with 85 % conversion",
+  "Overnight recharge: 77 Wh in 10 h is about 8 W plus 0.8 W, near 1 A at 12 V",
+  "0.4 uV rms = 0.04 ppm; LTZ1000 typical 1.2 uV p-p is about 0.18 uV rms, or 0.25 uV rms after scaling to 10 V; measured units in the open design reach 0.012-0.028 ppm",
+  "JLCPCB: LTZ1000ACH 47 in stock, ADR1000 none; precision ratio networks are hand-fitted"
+ ]
+}

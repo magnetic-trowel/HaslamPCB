@@ -1,0 +1,68 @@
+{
+ "slug": "tram-axle-pedal-counter",
+ "title": "Axle counter for a tram track pedal",
+ "domain": "src-hardwarex",
+ "summary": "Battery LoRaWAN node that debounces, timestamps and totals reed-switch wheel hits from a rail pedal for five years on one primary cell.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13528340/fullTextXML",
+   "what": "open wheel detector: 10 uA sleep, pedal 14 mm below rail head, 28 mm flange, 22-27 mm magnet gap with 13 mm reed distance, 30 ms validation, pedal settling 17 ms at 90 km/h to 186 ms at 10 km/h, 1.5-1.8 m wheelbase"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lithium_thionyl_chloride_battery",
+   "what": "passivation layer and voltage delay after long storage"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "rf-subghz",
+  "surge-esd",
+  "harsh-environment",
+  "long-cable",
+  "high-impedance"
+ ],
+ "distinct_because": "Microamp contact sensing must stay correct with a contact that may be shut for 5 ms or 12 hours, on a cable beside a traction return rail, with leakage and passivated-cell pulse load pulling the other way.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "3.6 V Li-SOCl2 primary; about 3 V or direct logic rail",
+ "max_current_A": 0.12,
+ "named_parts": [],
+ "good_design_must": [
+  "Edge interrupt or low-power timer input wakes the MCU from a sleep state with RTC running, well inside 5 ms",
+  "Reed bias that costs near nothing when the contact is held closed (switched, pulsed or edge-swapped pull)",
+  "Input network rejects induced pulses yet passes a 5 ms closure, with surge clamp and series impedance at the terminals",
+  "Counting runs by interrupt during LoRa transmit and receive windows",
+  "Pulse reservoir or low enough transmit power so a passivated cold cell does not brown out the logic",
+  "Cable, reed and circuit kept floating from rail and any metal bracket",
+  "868 MHz matched 50 ohm path to the antenna connector with ESD protection",
+  "Non-volatile store for at least 720 hourly totals and a month of axle times, with a way to read the log at the box"
+ ],
+ "traps": [
+  "A fixed pull-up that drains the cell all night with a tram on the pedal",
+  "A megohm pull-up that a wet terminal block can pull low",
+  "A fixed blanking time that either double counts at a crawl or merges axles at speed",
+  "Transmit pulse straight from a bobbin AA cell"
+ ],
+ "length_band": "short",
+ "idea_id": "src-hardwarex-22",
+ "left_open": [
+  "MCU and radio, separate or combined, module or chip",
+  "reed bias and debounce scheme",
+  "pulse support for the cell",
+  "regulator or direct cell supply",
+  "cell size if AA does not close",
+  "board size and enclosure",
+  "how the axle log is read out (programming header or otherwise)"
+ ],
+ "arithmetic": [
+  "Reed closed time: flange overlap 14 mm less 9 mm travel to operate at 22 mm gap = 5 mm; chord = 2*sqrt(2*0.35*0.005) = 0.12 m; 6 ms at 19.4 m/s, so about 5 ms (own geometry, not in the source)",
+  "Bogie wheelbase 1.8 m / 19.4 m/s = 93 ms",
+  "25 uA x 43,800 h = 1.1 Ah, against roughly 2.4 Ah nominal AA, leaving margin for cold, pulses and self-discharge",
+  "Hourly uplink: 0.4 s x 45 mA (14 dBm) / 3600 s = 5 uA average; 0.4 s x 120 mA = 13 uA; plus 10 uA sleep = 15-23 uA",
+  "Radio on-air 0.4 s hourly is 0.01 % duty, but spans several 93 ms axle gaps",
+  "30 days x 24 = 720 totals",
+  "Axle log: 300 a day x 30 days x 4 bytes = 36 kB"
+ ]
+}

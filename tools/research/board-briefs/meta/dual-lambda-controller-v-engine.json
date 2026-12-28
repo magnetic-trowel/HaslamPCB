@@ -1,0 +1,75 @@
+{
+ "slug": "dual-lambda-controller-v-engine",
+ "title": "Dual wideband lambda controller, V-engine",
+ "domain": "automotive",
+ "idea_id": "automotive-08",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Two-channel LSU 4.9 controller with pump-current servos, cell-resistance temperature control, chopped heaters, CAN and ground-offset-tolerant analogue outputs.",
+ "sources": [
+  {
+   "url": "https://www.bosch-motorsport.com/content/downloads/Raceparts/Resources/pdf/Data%20Sheet_69034379_Lambda_Sensor_LSU_4.9.pdf",
+   "what": "Opened: 7.5 W heater, at least 100 Hz control, 10.8-16.5 V, 300 ohm cell, 250 uA maximum load, pump current versus lambda table, pinout"
+  },
+  {
+   "url": "https://wiki.rusefi.com/Wide-Band-Sensors/",
+   "what": "Opened: six harness wires, trim resistor in plug, CAN and 0-5 V use, reliability complaint"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/mck1117/wideband/master/firmware/heater_control.cpp",
+   "what": "Opened: preheat limited to 2 V effective, ramp from 7 V at 0.4 V/s, over and under temperature shutdown"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "mixed-signal",
+  "precision-adc",
+  "high-current",
+  "automotive-transient",
+  "harsh-environment"
+ ],
+ "distinct_because": "A microamp bipolar current servo around a virtual ground shares a cable with a chopped 5 A load, while an AC test signal is injected into the servo's own sense cell.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "10.8-16.5 V in, 6 V crank, load dump; 5 V, 3.3 V, virtual ground",
+ "max_current_A": 10,
+ "named_parts": [
+  "Bosch LSU 4.9 (off board)"
+ ],
+ "good_design_must": [
+  "Separate pump-current servo and virtual ground per bank, with at least +/-2.5 mA compliance",
+  "Read the trim resistor of each sensor and apply it to the pump-current scaling",
+  "AC resistance measurement below 250 uA peak and synchronised or filtered so it does not enter the servo or lambda result",
+  "Heater return current kept out of the analogue reference, and sampling timed against heater edges or filtered",
+  "Heater switches rated for 5 A cold current with current sensing or protected switches and open/short diagnosis",
+  "Analogue outputs referenced to or corrected for the ECU sensor ground, tolerating at least 200 mV offset",
+  "Input protection for reverse, load dump and jump start, with logic supply valid at 6 V",
+  "Every sensor pin tolerates a short to battery and a fault in one bank leaves the other running",
+  "Parts rated for 105 C ambient"
+ ],
+ "traps": [
+  "Referencing the 0-5 V output to local power ground",
+  "Using one shared virtual ground so a shorted sensor takes down both banks",
+  "Sizing the heater switch and supply for the 1 A hot average, not the cold peak",
+  "Full battery voltage on a cold heater after a reset"
+ ],
+ "left_open": [
+  "controller and ADC",
+  "integrated lambda chip or discrete servo",
+  "resistance measurement frequency",
+  "heater switch and current sensing",
+  "staggering of the two heaters",
+  "connector family and board size",
+  "load dump level (suppressed or not), to be stated by the designer",
+  "analogue scaling and the voltage that signals invalid"
+ ],
+ "arithmetic": [
+  "7.5 W at 7.5 V effective = 1 A, 7.5 ohm hot; at 14 V about 1.9 A during on time",
+  "Cold heater about 3 ohm (engineering estimate): 14/3 = 4.7 A each, about 10 A if both overlap",
+  "Bosch table 0.80 to 0.85: 275 uA per 0.05 = 5.5 uA per 0.001; 0.97 to 0.99: 66 uA per 0.02 = 3.3 uA per 0.001, so 10 uA is 0.003 at worst when rich",
+  "10 uA in a 5 mA span is 1 in 500, so 12 bits with margin after gain error is enough",
+  "Sensor accuracy at lambda 0.8 is 0.01, so 0.003 for electronics is a sensible share",
+  "200 mV on a 5 V output spanning 10 AFR is 0.4 AFR, clearly visible"
+ ]
+}

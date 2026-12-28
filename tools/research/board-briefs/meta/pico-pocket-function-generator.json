@@ -1,0 +1,61 @@
+{
+ "slug": "pico-pocket-function-generator",
+ "title": "Function generator that plugs onto a Pico",
+ "domain": "easy-small-hosts",
+ "summary": "Carrier that turns a Raspberry Pi Pico into a USB-powered function generator with a resistor-ladder DAC and a protected +/-10 V BNC output.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "what": "opened: VBUS/VSYS diode, 3.3 V load advice under 300 mA, regulator defaults to PFM at light load and GPIO23 forces PWM"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "power-boost",
+  "mixed-signal",
+  "surge-esd"
+ ],
+ "distinct_because": "A digital-pin resistor DAC, a USB-derived bipolar supply and a fault-proof 20 V p-p output share one small carrier.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "5 V USB in; about +/-12 V, 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Raspberry Pi Pico"
+ ],
+ "good_design_must": [
+  "Output amplifier slew rate comfortably above 31 V/us with enough large-signal bandwidth and headroom from the chosen rails",
+  "Ladder driven from buffered outputs on a clean reference supply, with resistor matching suited to the bit count",
+  "Reconstruction filter passes 500 kHz and strongly attenuates the sample clock",
+  "Amplitude controlled without discarding most of the DAC bits",
+  "Output fault path limits current and clamps energy with +/-24 V applied, powered or unpowered, without pumping up the rails",
+  "Total USB draw under 500 mA including converter start-up",
+  "Pico USB and BOOTSEL accessible; ladder bits on consecutive GPIOs for PIO"
+ ],
+ "traps": [
+  "Low slew-rate op amp turns 500 kHz sines into triangles",
+  "A series resistor alone overheats with 24 V back-fed",
+  "Pico 3.3 V ripple appears directly at the ladder output",
+  "Clamping to weak +/-12 V rails lifts them during a fault"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-small-hosts-21",
+ "left_open": [
+  "DAC bit count and sample rate",
+  "amplitude control method",
+  "supply topology and exact rail voltage",
+  "output impedance",
+  "filter order",
+  "protection circuit",
+  "USB ground is common with the BNC shell; the customer does not mention it"
+ ],
+ "arithmetic": [
+  "2 x pi x 500 kHz x 10 V = 31.4 V/us",
+  "10 V / 1 kohm = 10 mA peak",
+  "Analog about 20 mA quiescent x 24 V + 0.12 W load = 0.6 W; at 75 % about 0.8 W or 160 mA from 5 V, plus about 100 mA for the Pico, under 500 mA",
+  "Ideal 8-bit SNR 49.9 dB, so 50 dB wants more than 8 bits or oversampling",
+  "Fault: 24 V against an output at -10 V through 50 ohm would be 0.68 A and 23 W"
+ ]
+}

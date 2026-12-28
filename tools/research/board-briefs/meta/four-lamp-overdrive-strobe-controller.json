@@ -1,0 +1,64 @@
+{
+ "slug": "four-lamp-overdrive-strobe-controller",
+ "title": "Four-channel strobe controller for overdriven machine-vision lights",
+ "domain": "imaging-sensing",
+ "summary": "Four-output pulsed constant-current controller, 50 mA to 10 A, for overdriving unknown 24 V vision lights from a 24 V cabinet supply with hardware pulse limits.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.imveurope.com/sites/default/files/LED%20Controllers%20White%20Paper%20-%20English.pdf",
+   "what": "current versus voltage drive (28 V vs 40 V for 2x), overdrive limits against pulse width and duty (10x: 1 ms, 2 %), fault types, interfaces"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "fast-pulse",
+  "thermal",
+  "industrial-24v",
+  "safety-interlock",
+  "long-cable"
+ ],
+ "distinct_because": "Fast flat 10 A steps into unknown lamp voltage through cable inductance, with the leftover headroom, shorted lamps and a hung MCU all landing on the output stage.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "20-28 V in; about 40-50 V storage; 3.3 V",
+ "max_current_A": 40,
+ "named_parts": [
+  "STM32 family"
+ ],
+ "good_design_must": [
+  "Storage sized for 40 mC with droop that still leaves headroom for a 36 V lamp",
+  "Boost with input current limit under 3 A including startup and recharge",
+  "If the output stage is linear, devices checked against linear-mode SOA; any other type shown to survive shorted lamp at full storage voltage",
+  "Fast current limit or foldback independent of firmware",
+  "Per-channel hardware maximum on-time and minimum off-time, set at commissioning and not altered by the ordinary flash settings",
+  "Trigger path timed by hardware capture/compare so the filter gives fixed delay, jitter < 1 us",
+  "Kelvin current sensing with offset under 10 mA equivalent, or two ranges",
+  "Clamp for cable inductance at turn-off and defined-off outputs at reset"
+ ],
+ "traps": [
+  "A fixed 48 V rail into a 24 V lamp: 240 W in the pass device during each 10 A pulse",
+  "Using MOSFET switching ratings for linear operation",
+  "Fixed timer limit sized for 10 A only",
+  "Return current of one channel shifting the sense voltage of a 50 mA neighbour"
+ ],
+ "arithmetic": [
+  "10 A x 1 ms = 10 mC per channel, 40 mC for four; 5 V droop needs 8 mF, 8 V needs 5 mF",
+  "40 mC x 20/s = 0.8 A; at 48 V 38 W, about 2.1 A from 20 V at 90 %, inside 3 A",
+  "5 m pair about 3-5 uH; 0 to 10 A in 5 us needs up to 10 V extra",
+  "Shorted lamp at 48 V and 10 A: 480 W; 0.48 J per 1 ms if not cut short",
+  "48 V rail, 24 V lamp, 10 A, 2 % duty: 4.8 W average per channel, 19 W for four, so a rail that follows the lamp or a real heatsink is needed",
+  "At 200 mA a bare 10 mC charge limit would allow 50 ms, so a per-lamp limit is needed",
+  "Rail following a 28 V lamp at about 38 V: 10 V x 0.2 A = 2 W per channel, 8 W for four, plausible in a closed DIN box"
+ ],
+ "length_band": "medium",
+ "idea_id": "imaging-sensing-05",
+ "left_open": [
+  "storage voltage and tracking",
+  "shared or separate reservoirs",
+  "output stage type",
+  "current sensing method",
+  "limiter implementation"
+ ]
+}

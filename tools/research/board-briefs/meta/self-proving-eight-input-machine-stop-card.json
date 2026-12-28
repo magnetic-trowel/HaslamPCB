@@ -1,0 +1,80 @@
+{
+ "slug": "self-proving-eight-input-machine-stop-card",
+ "title": "Input card for old presses that keeps testing itself",
+ "domain": "src-vendor-refdesign",
+ "idea_id": "src-vendor-refdesign-14",
+ "length_band": "medium",
+ "summary": "Eight-input 24 V machine-safety evaluation card that exercises every input within 100 ms and drops two independent contactor enables on any trip or fault.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-010049",
+   "what": "8-channel group-isolated type 1 input concept assessed for SIL 2 and Cat 2 PL d; miswiring diagnostics"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUEN7",
+   "what": "tri-state injection test, 100 k bypass at the sensor, external window watchdog, supply tree tolerating an input-to-output short, 15 us versus 550 us conversion time, diagnostic interval"
+  },
+  {
+   "url": "https://www.sick.com/media/docs/1/41/841/operating_instructions_detec4_safety_light_curtain_en_im0079841.pdf",
+   "what": "curtain outputs: 130-300 us test pulses at 3-10 per second, 2 mA leakage, 2.2 uF load capacity"
+  },
+  {
+   "url": "https://forum.digikey.com/t/ossd-safety-signals-what-the-waveform-tells-a-safety-relay/57545",
+   "what": "safety output pairs carry staggered off-pulses and treat shorts and opens as faults"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "industrial-24v",
+  "isolation-signal",
+  "redundancy",
+  "surge-esd",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The card must inject tests into inputs whose sources run their own pulse tests and watch their own wires, and independence of the monitoring path shapes the whole board.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "19-30 V sensor supply; separate 24 V contactor supply; 5 V and 3.3 V logic; isolated RS-485 supply",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Input test in both directions for all eight channels within 100 ms, with adjacent channels tested in distinguishable patterns",
+  "Test injection isolated from curtain wires, for example behind a series element, so it cannot raise the curtain's off-state voltage",
+  "Input sinks enough current that 2 mA of leakage stays below the off threshold",
+  "Filter or qualification longer than 300 us but consistent with a 20 ms trip",
+  "External window watchdog and supply monitors with their own reference, able to remove the enables without the processor",
+  "Two independently driven and read-back enable switches",
+  "Downstream parts or clamps that tolerate a pass-through regulator failure",
+  "Three isolated groups with no copper or component bridging them, surge energy returned to the field side",
+  "Terminal and routing order that keeps the two channels of one device from being bridged undetected"
+ ],
+ "traps": [
+  "Test pulse back-feeds the curtain and trips it",
+  "A standard type 1 input of about 7 kohm lets 2 mA leakage rise to 14 V and read as uncertain or on",
+  "Watchdog, ADC reference and processor share one regulator",
+  "All channels tested with the same pulse at the same moment, so a bridge is invisible"
+ ],
+ "left_open": [
+  "processor count and family",
+  "test injection circuit",
+  "analog or threshold reading of inputs",
+  "which side of the barrier holds the processor",
+  "isolation parts",
+  "mat excitation scheme",
+  "connector family",
+  "whether the enables return by themselves after a plain trip (firmware)",
+  "RS-485 rate and protocol (firmware)",
+  "which isolated group reads the contactor feedback"
+ ],
+ "arithmetic": [
+  "100 ms / 8 inputs = 12.5 ms each; at two states and several 550 us filtered conversions this fits",
+  "300 us off-pulses x 10/s = 0.3 % of the time; a 1-3 ms qualifier leaves over 15 ms of the 20 ms trip budget",
+  "2 mA x 7 kohm = 14 V, above a 5 V off limit; reading 2 mA as off below 5 V needs about 2.5 kohm or a constant-current sink",
+  "A 3 mA sink at 30 V is 90 mW per input, 0.72 W for eight",
+  "2 x 0.5 A from the contactor supply = 1 A, separate from under 0.5 A on the sensor supply",
+  "1 kV through 42 ohm = about 24 A surge peak",
+  "Sensor side wires: 2 curtain + 8 gate + 4 mat + 2 feedback + 2 reset = 18, about 20 with commons; 20 x 5.08 mm = 102 mm, fits a 120 mm side with 5.08 mm pitch only just, easily at 3.81 mm"
+ ]
+}

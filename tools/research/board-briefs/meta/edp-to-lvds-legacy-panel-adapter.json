@@ -1,0 +1,63 @@
+{
+ "slug": "edp-to-lvds-legacy-panel-adapter",
+ "title": "eDP to dual LVDS adapter for a machine's existing panel",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-06",
+ "length_band": "terse",
+ "summary": "24 V powered adapter from two-lane eDP to a dual-channel LVDS industrial panel with safe panel-voltage selection, sequencing, stored EDID and 12 V backlight supply.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/5942/3/PTN3460.pdf",
+   "what": "PTN3460 datasheet rev 4: 1.62/2.7 Gbit/s, 1 or 2 lanes, 1920x1200 at 60 Hz in dual-bus mode, 7 EDIDs, VESA/JEIDA packing, spread spectrum, panel power sequence"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "lvds",
+  "display-interface",
+  "emi-source",
+  "power-buck",
+  "industrial-24v"
+ ],
+ "distinct_because": "One field-installed adapter must cover three panel supply voltages and two bit mappings without a wrong setting being destructive, with a loose LVDS harness as its main radiator.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "19-30 V in; 12 V; selectable 3.3/5/12 V panel; 3.3 V and possibly 1.8 V bridge",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Bridge that accepts two lanes at 2.7 Gbit/s and outputs dual LVDS at 77 MHz per channel, 24 bpp, rated -20 to 70 C or wider",
+  "Panel voltage fixed by something physical (keyed harness, harness-coded ID or similar) or interlocked so that a wrong setting cannot over-voltage a panel",
+  "Panel supply switched, with soft start tolerant of 3 A inrush, overcurrent protection and off by default",
+  "LVDS inactive until panel power is present, backlight last on and first off, with adjustable timing",
+  "Stored EDID selectable per panel",
+  "100 ohm differential LVDS with matched pairs and a harness pinout giving every pair adjacent ground; spread spectrum or swing control available",
+  "eDP main link at 100 ohm differential (90-100) with AC coupling accounted for (main link normally at the source, AUX at both ends), correct AUX and hot-plug handling, low-capacitance ESD",
+  "24 V input protected against transients and reverse polarity; 12 V rail good for backlight 2.5 A plus a 1 A 12 V panel"
+ ],
+ "traps": [
+  "Plain jumper that can select 12 V for a 3.3 V panel",
+  "LVDS drivers back-powering an unpowered panel through its inputs",
+  "Backlight return current sharing the LVDS harness ground",
+  "Quoting the 1920x1200 mode at one eDP lane",
+  "Ordering the commercial-grade bridge, rated only from 0 C, for a -20 C cabinet"
+ ],
+ "left_open": [
+  "bridge chip (PTN3460I class; JLCPCB showed about 3 pieces of the industrial version, so consigned)",
+  "how panel voltage is made foolproof",
+  "setting method for mapping, timing and EDID",
+  "panel and backlight connectors",
+  "spread spectrum and filtering approach",
+  "converter arrangement",
+  "which emissions standard"
+ ],
+ "arithmetic": [
+  "Two lanes x 2.7 x 0.8 = 4.32 Gbit/s net; 154 MHz x 24 = 3.70 Gbit/s; one lane 2.16 is not enough",
+  "154/2 = 77 MHz per channel x 7 = 539 Mbit/s per pair; 8 data + 2 clock pairs = 10",
+  "Worst load: 12 V x 2.5 A + 12 V x 1 A + 1 W = 43 W; at 90 % 48 W, 2.5 A at 19 V",
+  "Backlight signal level of 5 V is an assumed customer fact",
+  "Today: 30 + 6 + 1 = 37 W, about 1.7 A at 24 V"
+ ]
+}

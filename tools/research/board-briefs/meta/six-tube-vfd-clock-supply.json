@@ -1,0 +1,71 @@
+{
+ "slug": "six-tube-vfd-clock-supply",
+ "title": "Filament and anode supply for a six-tube VFD clock",
+ "domain": "easy-power-split-isolated",
+ "summary": "5 V USB-C supply giving 1.5 V 0.6 A soft-started filament power and a 25 V 120 mA anode rail, with the filament biased above ground so unlit segments are dark.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://groups.google.com/g/neonixie-l/c/tarPYOcsO60",
+   "what": "IV-11 heater 1.5 V 100 mA; static drive about 25 V at 120 mA; series heaters glow unevenly; 5 V destroys the heater"
+  },
+  {
+   "url": "https://groups.google.com/g/neonixie-l/c/8wWT9QhbkCU",
+   "what": "AC versus DC filament, cold inrush, voltage rise when a parallel filament fails on an unregulated supply, grid bias about -3 V, H-bridge after a DC-DC"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vacuum_fluorescent_display",
+   "what": "filament is the directly heated cathode, with grid and phosphor anodes"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "what": "5 V sources advertise default, 1.5 A or 3 A current on the configuration channel"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "power-buck",
+  "display-interface"
+ ],
+ "distinct_because": "The low-voltage load is itself the cathode of the high-voltage load, so filament drive, its average potential and the anode return must be designed together.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V USB-C in; 1.5 V RMS filament; about 28 V to ground (25 V above filament)",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "IV-11 tubes (off-board)"
+ ],
+ "good_design_must": [
+  "Filament output 1.4-1.6 V RMS from one to six tubes, with regulation or low source impedance rather than a series dropper",
+  "Filament mean potential a few volts above ground, held by a bias that can carry the full 120 mA cathode return",
+  "Anode rail raised by the same bias so that 25 V remains across the tube",
+  "Controlled filament ramp of about 0.5 s, and anode enabled only after it",
+  "If AC drive is used, no DC offset across the filament, frequency above visible beating, and no audible magnetics",
+  "USB-C sink resistors plus detection of the 1.5 A advertisement, with lock-out and LED otherwise",
+  "Anode current limit and discharge at off; the boost has no DC path that lights the tubes when disabled"
+ ],
+ "traps": [
+  "Biasing the filament with a resistor divider that shifts as segment current changes",
+  "Grounding one end of the filament and leaving unlit segments at cathode potential",
+  "Measuring a square or PWM filament drive by average instead of RMS",
+  "Soft-start on the converter reference only, with the cold filament pulling it into hiccup current limit"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-split-isolated-07",
+ "left_open": [
+  "AC or DC filament drive",
+  "converter types and frequencies",
+  "bias voltage and how it is made",
+  "board outline",
+  "logic level of the blanking input"
+ ],
+ "arithmetic": [
+  "Filaments: 6 x 1.5 V x 0.1 A = 0.9 W",
+  "Anode: 25 V x 0.12 A = 3.0 W; with 3 V bias the rail is 28 V and delivers 3.36 W, of which 0.36 W is lost in the bias",
+  "Input: 3.36/0.88 + 0.9/0.75 = 3.8 + 1.2 = 5.0 W, 1.0 A at 5 V, 1.06 A at 4.75 V; brief says about 1.1 A",
+  "About 1.1 W converter loss plus bias in a closed wooden case: mild",
+  "1.5 V along the filament is 6% of 25 V; at a 2.5 power law about 15% brightness difference end to end on DC",
+  "The 30 mA minimum segment current is an estimate for a digit pattern with few segments lit"
+ ]
+}

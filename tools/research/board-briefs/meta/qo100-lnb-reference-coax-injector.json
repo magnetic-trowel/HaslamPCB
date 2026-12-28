@@ -1,0 +1,70 @@
+{
+ "slug": "qo100-lnb-reference-coax-injector",
+ "title": "25 MHz reference and power injector for a QO-100 dish",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-04",
+ "length_band": "short",
+ "summary": "Shack-end box that phase-locks a quiet 25 MHz to a 10 MHz standard and sends it with 13/18 V up the coax while passing the 740 MHz IF down.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://wiki.batc.org.uk/G0MJW_Bias-T_and_reference-injection_boards",
+   "what": "two hobby boards combining bias tee and 25 MHz injection, with attenuator pads and connector fit issues"
+  },
+  {
+   "url": "https://baltic-lab.com/2023/07/lnb-modification-for-10-ghz-qo-100-satellite-reception/",
+   "what": "9750 MHz LO from 25 MHz, narrowband at 739.5-740 MHz, 60-90 mA LNB draw, lock seen at about 12 dBm drive, receiver overload"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "power-buckboost",
+  "low-noise-analog",
+  "surge-esd",
+  "emi-sensitive"
+ ],
+ "distinct_because": "DC, a strong 25 MHz carrier and a weak IF bracketed by that carrier's own harmonics share one connector, and reference noise counts 390-fold.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "11-15 V in; 13/18 V LNB; low-noise 3.3 V or 5 V",
+ "max_current_A": 0.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Narrow-bandwidth PLL cleaning the 10 MHz against a quiet voltage-controlled 25 MHz crystal oscillator, with 10 and 25 MHz compared at a common sub-multiple such as 5 MHz",
+  "Loss-of-reference detection that holds the tuning voltage at a calibrated centre",
+  "Reference filtered to a sine before the diplexer, plus high-pass rejection toward the receiver",
+  "Bias inductor that carries 300 mA without saturating and stays high impedance at 25 MHz and 740 MHz",
+  "LNB supply that both raises and lowers its input, or boosts then regulates linearly, with current limit",
+  "No significant ripple component near 22 kHz at any load",
+  "Oscillator and PLL rails filtered from the converter",
+  "ESD/surge clamp on the F port whose capacitance the 740 MHz path tolerates",
+  "10 MHz input, divider and phase-detector edges kept out of the IF path, since the 74th harmonic of 10 MHz is at 740 MHz"
+ ],
+ "traps": [
+  "Plain boost converter for 13 V that passes a 15 V input straight through",
+  "Pulse-skipping converter whose ripple falls near 22 kHz at 60-90 mA load",
+  "VCXO pulled to its rail when the 10 MHz is removed",
+  "Square-wave reference driven onto the coax",
+  "Treating only the 25 MHz harmonics as interference and leaving 10 MHz logic edges unshielded from the receiver path"
+ ],
+ "left_open": [
+  "PLL device or discrete loop",
+  "filter orders and whether any IF attenuator is fitted",
+  "75 to 50 ohm matching or accepted mismatch",
+  "supply topology",
+  "power connector",
+  "board size"
+ ],
+ "arithmetic": [
+  "25 MHz x 390 = 9750 MHz; 10489.5 - 9750 = 739.5 MHz; 10499.5 - 9750 = 749.5 MHz",
+  "20 log10(390) = 51.8 dB; -130 dBc/Hz becomes -78 dBc/Hz at the LO",
+  "1 ppm of 9750 MHz = 9.75 kHz",
+  "29 x 25 = 725; 30 x 25 = 750 MHz",
+  "18 V x 0.3 A = 5.4 W; at 85 % and 11 V input 0.58 A plus electronics",
+  "+7 dBm to -80 dBm needs 87 dB total for each harmonic; to -40 dBm needs 47 dB for the fundamental",
+  "74 x 10 = 740 MHz, inside the 739-750 MHz IF",
+  "LNB noise at the IF: -174 + about 55 dB gain + 1 dB NF + 34 dB (2.7 kHz) = -84 dBm, so -100 dBm in band is about 16 dB under the noise"
+ ],
+ "notes": "The phase-noise, level and rejection figures are the writer's engineering targets, not taken from the sources."
+}

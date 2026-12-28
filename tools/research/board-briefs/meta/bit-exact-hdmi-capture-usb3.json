@@ -1,0 +1,70 @@
+{
+ "slug": "bit-exact-hdmi-capture-usb3",
+ "title": "Uncompressed 1080p60 HDMI capture for screen-comparison tests",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-09",
+ "length_band": "short",
+ "summary": "Bus-powered HDMI 1080p60 to USB 3 raw YUV 4:2:2 capture unit with script-controlled EDID and hot-plug for pixel-comparison test rigs.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.infineon.com/dgdl/Infineon-CYUSB306X_EZ-USB_CX3_MIPI_CSI-2_TO_SUPERSPEED_USB_BRIDGE_CONTROLLER-DataSheet-v16_00-EN.pdf",
+   "what": "CSI-2 to USB 3 bridge: 1 Gbit/s per lane but 2.4 Gbit/s total limit; core up to 192 mA"
+  },
+  {
+   "url": "https://www.cnx-software.com/2022/10/09/10-hdmi-to-usb-3-2-video-acquisition-board-ms2130/",
+   "what": "One-chip capture board formats, and doubts in comments about true uncompressed output"
+  },
+  {
+   "url": "https://community.infineon.com/t5/USB-superspeed-peripherals/CX3-1080p-60/td-p/234176",
+   "what": "Search result only (page not readable directly): 1080p60 needs its own receiver configuration on CX3"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "usb-ss",
+  "mipi",
+  "fpga-bga",
+  "fine-pitch",
+  "surge-esd"
+ ],
+ "distinct_because": "Bit-exact, near the throughput limit of common bridges, with no frame buffer slack and every rail derived from a noisy bus-powered port.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "4.5-5.25 V USB; 3.3, 2.5, 1.8, 1.2 V typical rails",
+ "max_current_A": 0.9,
+ "named_parts": [],
+ "good_design_must": [
+  "A chipset with documented 1080p60 4:2:2 throughput including blanking, not only USB line rate",
+  "Impedance-controlled 100 ohm HDMI and 90 ohm USB 3 pairs, with low-capacitance ESD parts at both connectors",
+  "USB-C orientation handled for SuperSpeed (mux or dual-port chip) and correct CC pull-downs",
+  "Quiet, separately filtered supplies for PLL and receiver pins, low-jitter reference clocks",
+  "EDID emulation and hot-plug under firmware control, EDID stored in non-volatile memory",
+  "No back-feed between HDMI 5 V, DDC, hot-plug and USB supply when either end is off",
+  "Budget and inrush within a 900 mA port at 4.5 V, sequenced rails",
+  "Recovery boot path if a firmware update fails"
+ ],
+ "traps": [
+  "Assuming a consumer one-chip grabber is bit-exact without proof",
+  "Overrunning a bridge's aggregate limit with full blanking",
+  "Wiring only one SuperSpeed pair set to a reversible connector",
+  "EDID ROM wired directly so scripts cannot change it, or DDC powered from the wrong side"
+ ],
+ "left_open": [
+  "chipset (HDMI-to-CSI bridge plus CSI-to-USB, parallel receiver plus FPGA plus FIFO controller, or other)",
+  "rail structure",
+  "layer count",
+  "control protocol over USB",
+  "case fixing",
+  "how dropped or damaged frames are reported to the PC"
+ ],
+ "arithmetic": [
+  "1920 x 1080 x 60 x 16 bit = 1.99 Gbit/s active; with full 2200 x 1125 blanking 148.5 MHz x 16 = 2.376 Gbit/s against the CX3 2.4 Gbit/s total",
+  "5 Gbit/s with 8b/10b = 4.0 Gbit/s raw, about 3.2 Gbit/s practical payload",
+  "One frame = 4.15 MB, so on-chip RAM of a bridge holds only about 1-2 ms",
+  "148.5 MHz x 10 bit = 1.485 Gbit/s per TMDS pair",
+  "4.5 V x 0.9 A = 4.05 W; bridge pair estimated at 1.5-2 W, leaving converter loss margin",
+  "JLCPCB lookup: CYUSB3065 240 pcs, CYUSB3014 3948, ADV7611 about 120, TC358743 and LT6911 zero stock; hence chipset left open. ADV7611 16-bit output at 148.5 MHz is too fast for the FX3 100 MHz port without an FPGA or width conversion"
+ ]
+}

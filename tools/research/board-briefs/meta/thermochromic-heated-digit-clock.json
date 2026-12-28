@@ -1,0 +1,75 @@
+{
+ "slug": "thermochromic-heated-digit-clock",
+ "title": "Silent studio clock with heated colour-change digits",
+ "domain": "src-odd-physics",
+ "idea_id": "src-odd-physics-13",
+ "length_band": "terse",
+ "summary": "Wall clock whose 28 PCB heater segments turn a thermochromic film, with room-compensated power and low thermal bleed.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2022/01/04/improved-thermochromic-clock-uses-pcb-heaters-for-better-contrast/",
+   "what": "earlier clock blurred by lateral heat; air-gapped segments fixed it; ambient compensation; supply of at least 3 A"
+  },
+  {
+   "url": "https://hackaday.com/tag/thermochromic/",
+   "what": "related thermochromic clocks and displays"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Thermochromism",
+   "what": "3-5 C transition spans obtainable across about 17-40 C"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "thermal-isolation",
+  "matrix-routing",
+  "sensor-placement",
+  "emi-source",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board is the display: its own lateral heat conduction and thermal mass set the sharpness and the ghosting.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "5 V USB-C; 3.3 V logic",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Slots or gaps around segments with narrow bridges, and minimal copper across them",
+  "Thin board and low thermal mass, with even heating or a copper spreader per segment",
+  "Heater resistance and switching scheduled so the instantaneous sum stays below 3 A",
+  "Heater power scaled by film temperature minus room temperature",
+  "Room sensor thermally isolated and below or away from the rising warm air",
+  "Independent limit on heater on-time or temperature if the controller hangs",
+  "CC pull-downs, and detection of a 3 A supply or reduced power otherwise",
+  "Crystal or RTC with 4 ppm-class accuracy and backup cell; heater switching edges and rate chosen to avoid audible-band current loops",
+  "Film held only just above 33 C, since overshoot lengthens the fade"
+ ],
+ "traps": [
+  "Solid board: heat spreads with a length near 6 mm, about the segment width",
+  "Printed copper heaters of about 2-3 ohms all switched together, drawing tens of amps",
+  "A fixed 8 C rise, which works at only one room temperature",
+  "Room sensor on the warm board reading high"
+ ],
+ "left_open": [
+  "resistors, copper track or other heater",
+  "slot geometry and board thickness",
+  "heater drive scheme",
+  "controller",
+  "backup cell type",
+  "mounting",
+  "board outline and where the electronics sit around the digits"
+ ],
+ "arithmetic": [
+  "Segment 210 mm2, 0.8 mm board, 10 W/m2K per face: lateral length sqrt(0.8 x 0.0008 / 20) = 5.7 mm; about 12.6 mW/K and 0.84 J/K unslotted",
+  "At 16 C room, 33 C film: 17 K x 12.6 mW = 0.21 W per segment steady; about 0.6 W to get there in 30 s",
+  "Worst minute (19:59 to 20:00) lights 8 new segments, 23 on: 15 x 0.21 + 8 x 0.6 = 8.0 W; most ever on is 26 (5.6 W)",
+  "All 26 cold at 0.6 W = 15.7 W exceeds the supply, hence staggered start",
+  "Cooling, slotted 0.6 mm board with film, about 0.31 J/K per segment and 24 W/m2K both faces: time constant about 64 s; 33 to 30 C in a 24 C room = 64 x ln(9/6) = 26 s, or 33 s from 34 C",
+  "In a 26 C room a 34 C segment on an 0.8 mm slotted board (about 80 s) needs 55 s, over the 45 s limit, so the room range was cut to 24 C (41 s)",
+  "1 oz track 0.15/0.15 mm over 210 mm2: 0.7 m, 4700 squares, 2.3 ohm = 2.1 A at 5 V per segment",
+  "10 s per month = 3.9 ppm"
+ ],
+ "notes": "Changed from the idea: fixed film temperature replaces a fixed 8 C rise. The 09:59 to 10:00 step lights only 4 new segments; the cold start is the real peak."
+}

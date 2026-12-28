@@ -1,0 +1,84 @@
+{
+ "slug": "moving-coil-head-amp-battery",
+ "title": "Battery head amp for a 3 ohm moving-coil cartridge",
+ "domain": "audio-analog",
+ "summary": "Stereo 20/26 dB head amp for 3-10 ohm moving-coil cartridges with under 0.3 nV/rtHz added noise, lithium powered with the charger isolated during play.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hifisonix.com/wp-content/uploads/2019/08/Moving-coil-head-amps-rev-2.pdf",
+   "what": "Downloaded and read: noise tables for 1-10 ohm sources, how amplifier noise resistance adds, 1 ohm = 0.128 nV/rtHz"
+  },
+  {
+   "url": "https://sound-au.com/project187.htm",
+   "what": "Read: MC levels 200-500 uV, 2-10 ohm coils, op-amp noise near 0.9 nV/rtHz, penalty of series resistance, usual 100 ohm load"
+  },
+  {
+   "url": "https://leachlegacy.ece.gatech.edu/headamp",
+   "what": "Read: battery head amp, DC kept out of the cartridge by a floating supply, gain 20, emitter resistors raise noise"
+  },
+  {
+   "url": "https://forum.audiogon.com/posts/311890",
+   "what": "From the idea list (search result): user gave up a transformer because no placement was quiet"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/jfe150.pdf",
+   "what": "From the idea list: JFE150 0.8 nV/rtHz at 5 mA"
+  },
+  {
+   "url": "https://www.auditorium.de/en/vinyl/components/cartridges/ortofon-spu-classic-ge-mkii-cartridge",
+   "what": "Search result: 0.2 mV output, 6 ohm coil, load above 10 ohm"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "audio-analog",
+  "battery-charging",
+  "emi-sensitive",
+  "thermal"
+ ],
+ "distinct_because": "Voltage noise far below any op-amp at a near-zero source impedance, where loop area, series ohms and base current through the coil dominate instead of leakage or bandwidth.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "USB 5 V charge; 3.0-4.2 V per cell (one or two cells); no switcher in play mode",
+ "max_current_A": 1.0,
+ "named_parts": [],
+ "good_design_must": [
+  "Input device noise including rbb/channel noise and gain-setting resistor totals <=0.3 nV/rtHz with 3 ohm source",
+  "Provide bias for bipolar inputs from a path that does not include the cartridge, and prevent coupling-capacitor charge current through it",
+  "Keep each input hot/return pair as a minimal loop and use low-resistance, wide input copper",
+  "Thermally couple or individually bias paralleled devices so they share without noisy ballast resistors",
+  "Break both VBUS and USB ground from the audio circuit in play mode",
+  "Mute output through power-up, power-down and undervoltage cutoff",
+  "Size the cell for 20 h including LED and mute relay current",
+  "RF stopping at the input with negligible series resistance"
+ ],
+ "traps": [
+  "Choosing a 1 nV/rtHz op-amp, which is over four times the source noise",
+  "A 10 ohm gain-setting resistor or RF stopper adding 0.4 nV/rtHz",
+  "Input electrolytic charging through the 3 ohm coil at switch-on",
+  "Only opening VBUS and leaving the USB shield/ground attached"
+ ],
+ "arithmetic": [
+  "3 ohm at 25 C: 0.128*sqrt(3)=0.22 nV/rtHz; with 0.3 added: 0.37 nV/rtHz, 53 nV in 20 kHz; 0.25 mV/53 nV = 73.5 dB unweighted, before RIAA",
+  "Feasibility, bipolar: 4 devices with rbb 1.5 ohm at 3 mA: per device sqrt(0.157^2+0.266^2)=0.31, four in parallel 0.155 nV/rtHz; base-current noise at 60 uA total is 4.4 pA/rtHz, 0.013 nV in 3 ohm, 0.044 nV in 10 ohm",
+  "Feasibility, JFET: 0.8/sqrt(8)=0.28 nV/rtHz needs 8 per channel at 5 mA, 80 mA stereo, 1.6 Ah for 20 h",
+  "Idea corrected: 0.1 ohm raises total source noise only 0.14 dB; ohms, not tenths, matter. Four JFE150 (0.4 nV) miss the target",
+  "Hum: 2*pi*60*1e-7 T*1e-3 m2 = 38 nV",
+  "Max signal: 0.5 mV + 20 dB = 5 mV rms in, x20 = 100 mV rms, 141 mV peak out",
+  "Bipolar runtime: about 24 mA inputs + 16 mA remainder = 40 mA x 20 h = 0.8 Ah"
+ ],
+ "idea_id": "audio-analog-01",
+ "notes": "FZT851 class SOT-223 and JFE150 are stocked at JLCPCB; the RCA sockets, binding post and cell holder may be hand-soldered.",
+ "length_band": "long",
+ "left_open": [
+  "input device type and count",
+  "one or two cells and their format",
+  "bias and coupling scheme at the input",
+  "mute element",
+  "how the USB ground is disconnected",
+  "layer count and board size"
+ ]
+}

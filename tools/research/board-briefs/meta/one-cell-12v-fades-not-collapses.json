@@ -1,0 +1,70 @@
+{
+ "slug": "one-cell-12v-fades-not-collapses",
+ "title": "12 V from a single 21700 that fades instead of dying",
+ "domain": "easy-power-battery",
+ "summary": "Single 21700 to 12 V 1 A boost with a 4 A cell-current ceiling, sagging output near empty, latched cutoff and true load disconnect.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.pololu.com/category/132/step-up-boost-voltage-regulators",
+   "what": "boost modules are rated by input current (4-6 A classes); most boost regulators lack a true shutdown that removes power from the load"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61178.pdf",
+   "what": "an integrated 2.7-20 V input synchronous boost with programmable switch limit and external disconnect FET drive exists, so the function is realistic"
+  },
+  {
+   "url": "https://lygte-info.dk/review/batteries2012/Samsung%20INR21700-50E%205000mAh%20%28Cyan%29%20UK.html",
+   "what": "typical 5 Ah 21700: 9.8 A continuous, 2.5 V cut-off"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-current",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Average cell current is the regulated limit near end of discharge, and constant-power and resistive-like loads must both end cleanly, with a real disconnect in the output path.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "2.8-4.2 V cell in; 12 V out, sagging to about 9 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Limit average cell current near 4 A rather than relying only on a switch peak limit that varies with duty and inductance",
+  "Inductor saturation and switch rating above 4 A plus ripple and limit tolerance",
+  "Series disconnect so the output is at 0 V when off and a shorted output cannot draw through the boost rectifier",
+  "Undervoltage trip on cell or output that latches until the switch is cycled, with a delay so start-up does not trip it",
+  "Start-up controlled into the router's input capacitance without tripping the latch",
+  "Reverse cell protection with a few milliohms, not a series diode",
+  "Off-state current under 10 uA including dividers and latch",
+  "Copper area and part placement spread about 1.6 W in a closed box, away from the cell"
+ ],
+ "traps": [
+  "Plain boost passes cell voltage to the load when off",
+  "Cutoff without a latch oscillates as the cell recovers",
+  "Schottky for reverse protection wastes about 1.5 W at 4 A",
+  "Current limit set from the switch peak alone, so real cell current is well off 4 A"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-battery-22",
+ "left_open": [
+  "converter and switching frequency",
+  "how cell current is sensed and limited",
+  "latch circuit or small MCU",
+  "reverse protection method",
+  "cell fuse",
+  "any indicator"
+ ],
+ "arithmetic": [
+  "12 W / 0.88 = 13.6 W in, 1.64 W loss",
+  "13.6 W / 4 A = 3.41 V: full 12 W is available above about 3.4 V under load",
+  "At 3.0 V and 4 A: 12 W in, about 10.6 W out, so a strip dims slightly",
+  "Router 7 W / 0.88 = 8.0 W: 2.8 A at 2.8 V, never reaches the limit",
+  "Without the limit 12 W at 3.0 V would be 4.5 A",
+  "4.8 Ah x 3.6 V x 0.88 = 15.2 Wh: roughly an hour at 12 W, two at 7 W",
+  "4 A is 0.8C, under half the 9.8 A cell rating",
+  "A 21700 is about 70 mm long, so its holder is nearer 80 mm than 75 mm; board size relaxed to match"
+ ]
+}

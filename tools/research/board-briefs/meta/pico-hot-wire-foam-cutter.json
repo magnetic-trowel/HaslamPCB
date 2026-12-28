@@ -1,0 +1,70 @@
+{
+ "slug": "pico-hot-wire-foam-cutter",
+ "title": "Hot-wire foam cutter base for a Pico",
+ "domain": "easy-small-hosts",
+ "idea_id": "easy-small-hosts-10",
+ "length_band": "terse",
+ "summary": "Pico carrier that heats a nichrome cutting wire at up to 5 A and holds its temperature by measuring its small resistance change.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.kanthal.com/en/products/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-80/",
+   "what": "80/20 NiCr: 1.09 ohm mm2/m, resistance factor 1.01 at 100 C, 1.03 at 300 C, 1.04 at 400 C"
+  },
+  {
+   "url": "https://www.kanthal.com/en/products/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-60/",
+   "what": "60 % nickel grade: factor 1.05 at 300 C, so alloy matters"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "what": "VSYS 1.8-5.5 V, diode-OR advice for a second supply, ADC offset about 30 mV and supply ripple"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "precision-adc",
+  "mixed-signal",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "The heater is its own very weak temperature sensor, so a 0.1 % resistance measurement shares the wire with 5 A switching.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "12 or 24 V in; 5 V or lower for the Pico; 3.3 V logic",
+ "max_current_A": 5,
+ "named_parts": [
+  "Raspberry Pi Pico"
+ ],
+ "good_design_must": [
+  "Separate sense connections taken to the wire itself, beyond flex and clamps",
+  "Voltage and current measured together, ratiometric or on a common reference, resolving about 0.1 % of resistance",
+  "Low-drift current shunt with modest self-heating at 5 A",
+  "Measurement timed or filtered against heater switching, with a cold-resistance reference taken at start",
+  "Hardware current limit or trip for a 2.5 ohm wire on 24 V",
+  "Foot switch interrupts heat in hardware and a stalled Pico turns the heater off by a watchdog or equivalent",
+  "Heater switch held off during power-up and Pico reset",
+  "Pico supply OR-ed safely with USB"
+ ],
+ "traps": [
+  "Using the Pico's own ADC directly, with about 30 mV offset, for a 0.1 % measurement",
+  "Two-wire sensing: 10 milliohm of clamp drift reads as about 20 C on a 5 ohm wire",
+  "A software-only cut-off that leaves the PWM output high after a crash",
+  "Average-current thinking: PWM on 24 V still puts 9.6 A peaks through a 2.5 ohm wire"
+ ],
+ "left_open": [
+  "ADC and amplifier choice",
+  "PWM frequency and measurement timing",
+  "current limiting method",
+  "setpoint controls or display, which the customer did not mention",
+  "board size and connectors for the wire"
+ ],
+ "arithmetic": [
+  "3 % over about 280 C is about 0.011 %/C; 15 C is about 0.16 % of resistance",
+  "5 ohm x 0.16 % = 8 milliohm; at 4 A about 32 mV in 20 V",
+  "12 V / 2.5 ohm = 4.8 A; 24 V / 8 ohm = 3 A; 24 V / 5 ohm = 4.8 A, 115 W; 24 V / 2.5 ohm = 9.6 A, over the 5 A limit",
+  "0.4 mm 80/20 wire is 8.7 ohm/m, so 2.5-8 ohm is roughly 0.3-0.9 m",
+  "1.5 m flex of 1.5 mm2, out and back, is about 35 milliohm, 0.7 % of 5 ohm",
+  "A 10 milliohm shunt at 5 A loses 0.25 W"
+ ]
+}

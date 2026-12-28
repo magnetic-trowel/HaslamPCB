@@ -1,0 +1,80 @@
+{
+ "slug": "singlet-oxygen-afterglow-receiver",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-14",
+ "length_band": "long",
+ "audience": "education",
+ "summary": "USB-powered InGaAs APD receiver that fires a laser, recovers from the flash within 1 us and averages 1270 nm decays at 1 kHz.",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9123435/fullTextXML",
+   "what": "InGaAs APD singlet oxygen detector: diode data (30-40 V, gain 10 and 30, dark current), bias rule, cost motive; published version is steady-state only"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13781860/fullTextXML",
+   "what": "time-resolved 1270 nm measurement with a NIR photomultiplier; lifetimes of about 3.5, 14 and 60 us in water, ethanol and D2O"
+  },
+  {
+   "url": "https://prod.excelitas.com/sites/default/files/assets/product/document/27873.pdf",
+   "what": "opened: InGaAs APD family datasheet, 0.14 typical and 0.2 maximum V/C breakdown drift"
+  },
+  {
+   "url": "https://lasercomponents.com/fileadmin/user_upload/home/Datasheets/lc-apd/ial-series-ingaas.pdf",
+   "what": "search result, not opened: 200 um part, 2.4 pF at gain 10"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "fast-pulse",
+  "power-boost",
+  "emi-sensitive",
+  "high-speed-adc"
+ ],
+ "distinct_because": "Nanoamp decays must be read 1 us after a flash up to 100,000 times larger, with synchronous averaging that preserves any interference locked to the shot.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 25-40 V APD bias; analog rails; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "LSIAPD-S200 (or similar, customer-supplied, not a JLCPCB part)"
+ ],
+ "good_design_must": [
+  "Input clamp or gating with low capacitance and leakage and an amplifier that settles from 100 uA to 1 nA in 1 us",
+  "Total input noise near 1 pA/rtHz with about 3 MHz bandwidth",
+  "Bias adjustable over about 26-39 V with fine resolution (tens of mV), following a sensor thermally tied to the diode",
+  "Bias current limit that protects the diode in room light and an upper bound on voltage",
+  "Converter stopped or filtered to tens of microvolts at the diode during the record",
+  "ADC resolution and gain such that input noise spans several codes, with sampling locked to the laser trigger",
+  "Handling of external sync finer than one sample, by restarting or phase-aligning the sampling clock or timestamping",
+  "Interlock breaking the trigger in hardware",
+  "DC-coupled or carefully restored baseline so the flash does not cause sag"
+ ],
+ "traps": [
+  "Averaging expected to remove interference that is synchronous with the shot",
+  "AC coupling that turns the flash into a long undershoot",
+  "Bias set by a trimmer with no temperature tracking",
+  "Free-running sample clock with an external laser"
+ ],
+ "left_open": [
+  "transimpedance structure and clamp",
+  "converter type and whether it pauses",
+  "ADC and processor",
+  "socket or soldered diode",
+  "how external sync is aligned",
+  "USB protocol"
+ ],
+ "arithmetic": [
+  "Gain slope ln(30/10)/3 V = 37 % per V; 0.1-0.2 V/C is 4-7 % per C uncorrected; 3 % gain needs about 80 mV total bias error",
+  "At 1270 nm about 0.75 A/W x gain 10 = 7.5 A/W: 50 pW = 0.38 nA, 5 nW = 38 nA",
+  "Signal estimate: 1 uJ pulse gives about 1.6e12 excited molecules x 0.2-0.5 per s x 1.6e-19 J = 50-125 nW emitted, about 1 % or less collected and filtered: up to about 1 nW; stronger lasers or solvents reach nW",
+  "Dark current shot noise: 2 nA primary, gain 10, excess noise about 5.5 = 0.6 pA/rtHz",
+  "1 pA/rtHz x sqrt(3 MHz x 1.57) = 2.2 nA rms = 0.29 nW per shot; /sqrt(10000) = 2.9 pW",
+  "Ripple: 2 pi x 1 MHz x 2 pF x 1 mV = 12.6 nA",
+  "Recovery: time constant 53 ns at 3 MHz; ln(100 uA/1 nA) = 11.5 time constants = 0.61 us",
+  "300 us x 10 MS/s = 3000 samples per shot, 3 MS/s average at 1 kHz; 60 us x 5 = 300 us window",
+  "5 V into 50 ohm is 100 mA for at most 0.1 % duty"
+ ],
+ "title": "Receiver for the 1270 nm afterglow of singlet oxygen"
+}

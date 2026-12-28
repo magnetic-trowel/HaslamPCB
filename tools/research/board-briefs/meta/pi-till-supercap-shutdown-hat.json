@@ -1,0 +1,74 @@
+{
+ "slug": "pi-till-supercap-shutdown-hat",
+ "title": "Supercapacitor shutdown HAT for a Raspberry Pi 4 shop till",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "Pi 4 power HAT that rides a 5 W till through at least 15 s of mains loss on supercapacitors, then power-cycles the halted Pi.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "Power HAT+: at least 3 A at 5.1 V, source only, tolerate USB-C; STANDBY state; ID EEPROM; connector access"
+  },
+  {
+   "url": "https://hackaday.com/2023/09/18/sailor-hat-adds-graceful-shutdown-to-pis",
+   "what": "three 20 F 3 V cells in series, the designer's one-minute claim and a reader's doubts"
+  },
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008341-DS-1-raspberry-pi-4-datasheet.pdf",
+   "what": "Pi 4 needs a 5 V 3 A supply; 0-50 C ambient"
+  },
+  {
+   "url": "https://www.cde.com/resources/catalogs/DSF.pdf",
+   "what": "3 V supercapacitors: 15 F is 12.5 x 25 mm, 35/70 mohm AC/DC resistance, -10/+30 % tolerance"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "mechanical-constraint",
+  "thermal"
+ ],
+ "distinct_because": "A bank whose voltage falls as it empties must feed a constant-power computer without a dip, refill without choking the adapter, and end every outage with a clean power cycle.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "12 V in; bank e.g. 10.8 V falling to 6.5 V; 5.1 V out",
+ "max_current_A": 2.5,
+ "named_parts": [
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "5.1 V output good for 2.5 A on mains and held through the bank's whole voltage fall",
+  "Changeover with no dip at the Pi, and no path from the bank back to the adapter",
+  "Hold-up sum counts only the energy above the converter's drop-out, with capacitor tolerance, resistance and ageing",
+  "Charge current limited from an empty bank, with the charger's heat accounted for",
+  "Pi powered at once from the adapter, not through the empty bank",
+  "Cell balancing or per-cell overvoltage protection, and cells run below their rating for life at 50 C",
+  "Halted signal cuts 5 V, which stays off until mains is present, for at least about 2 s",
+  "Signals to the Pi at 3.3 V and not back-powering it while it is off; halted input ignores a floating pin at boot"
+ ],
+ "traps": [
+  "Counting all the stored energy although the converter stops at some minimum voltage",
+  "Charging fast through a linear limiter puts many watts beside the capacitors",
+  "Restarting the Pi from the bank after a halt while the mains is still off",
+  "Tall upright cells or cells over the display ribbon"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-pi-hat-power-io-01",
+ "left_open": [
+  "number, size and arrangement of cells",
+  "charge voltage",
+  "converter and charger circuits",
+  "balancing method",
+  "logic or small controller for the power cycle"
+ ],
+ "arithmetic": [
+  "Reference bank: 4 x 15 F, 3 V in series = 3.75 F at 10.8 V (2.7 V per cell); usable to 6.5 V: 0.5 x 3.75 x (10.8^2 - 6.5^2) = 139 J",
+  "5 W / 0.88 = 5.7 W; 139 / 5.7 = 24 s; less 5 % diode loss 23 s; with 10 % low capacitance 21 s; aged a further 30 % about 15 s, still above the 8 s needed",
+  "Peak from the bank at 6.5 V: 12.75 W / 0.88 / 6.5 V = 2.2 A; x 0.28 ohm (4 x 70 mohm) = 0.6 V sag, so 6.5 V is a sensible floor",
+  "Charge: 3.75 F x 10.8 V = 40.5 C; at 0.1 A 405 s, under 10 min; a linear limiter peaks at 1.2 W and falls",
+  "Adapter: 12.75 W / 0.9 = 14.2 W at peak plus 1.2 W charging = 15.4 W of 24 W",
+  "Converter heat at 5 W: about 0.6 W",
+  "Fit: 15 F 3 V cells are 12.5 x 25 mm; four lying side by side take about 50 x 25 mm of the 65 x 56 mm outline and 13 mm of height",
+  "Case interior 50 C equals the Pi 4 upper ambient limit of 50 C"
+ ]
+}

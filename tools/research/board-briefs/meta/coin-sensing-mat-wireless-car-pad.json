@@ -1,0 +1,69 @@
+{
+ "domain": "ev-charging",
+ "idea_id": "ev-charging-17",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "250 x 250 mm printed-coil tile that finds coins and foil on an 85 kHz wireless car charging pad, before and during charging, with a fail-safe clear contact.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/SAE_J2954",
+   "what": "85 kHz operation, WPT1 3.7 kW class, ground and vehicle assemblies"
+  },
+  {
+   "url": "https://repository.tudelft.nl/file/File_9d71673d-5869-41e5-ac49-0f1c98d41e8b",
+   "what": "TU Delft 2020 paper: balanced and auxiliary detection coils, blind zones and weak points at coil boundaries, coin of 23.25 mm, inductance change around 2 %, detection excitation above 85 kHz"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "low-noise-analog",
+  "matrix-routing",
+  "emi-sensitive",
+  "mixed-signal",
+  "odd-outline"
+ ],
+ "distinct_because": "The bare printed copper is the sensor and sits inside an 85 kHz power field that both swamps the signal and heats any copper that is too wide or forms a closed loop.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "10-15 V in; 5 V and 3.3 V analog/logic; 24 V isolated contact",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Own excitation well away from 85 kHz and its strong harmonics, so detection works with the pad silent",
+  "Balanced or otherwise 85 kHz-cancelling coils, plus filtering, so the front end is not saturated at full field",
+  "Second offset or overlapping coil set covering the null lines, and sensing right to the tile edges that meet other tiles",
+  "No planes, wide copper or closed low-resistance rings (including shield and ground returns) in the 250 x 250 mm area; edge lines routed as small-area pairs",
+  "Multiplexer inputs rated or clamped for the induced voltage of a selected and an unselected coil",
+  "Baseline tracking that separates drift and car arrival from a local change, without learning a coin as normal",
+  "Clear contact opens on power loss, processor hang and open or shorted coil (each coil's continuity is tested)",
+  "Neighbouring tiles prevented from upsetting each other's readings",
+  "Coin already present at power-up is caught: stored factory baseline or differential comparison, not a zero taken at start"
+ ],
+ "traps": [
+  "Ground pour or guard ring in the sensing area heats up and flattens sensitivity",
+  "A figure-eight coil alone leaves a null along its centre line",
+  "Low-voltage analog switches connected straight to coils that see volts of 85 kHz",
+  "Tile seams left uncovered because the coils stop short of the edge",
+  "Zeroing at power-up hides a coin that was already there"
+ ],
+ "left_open": [
+  "coil shape, turns and count",
+  "excitation frequency and detector",
+  "processor",
+  "2 or 4 layers",
+  "how tiles share time",
+  "RS-485 isolation",
+  "tile addressing",
+  "how finely the tripped area is reported"
+ ],
+ "arithmetic": [
+  "500 x 500 mm pad = 4 tiles of 250 x 250 mm; strip up to 50 mm makes a 250 x 300 mm board; strips fall on two outer sides",
+  "2*pi*85 kHz = 5.34e5 rad/s; 10 turns x 1.6e-3 m2 x 1.05 mT peak = 9 V peak (flux level is an assumed plausible value, not from a source)",
+  "Eddy loss in thin strip, sigma*w^2*B^2*width^2/24: 10 mm wide at 1 mT about 7e7 W/m3, 2.4 kW/m2 in 35 um copper before self-shielding; 0.2 mm wide is 2500 times lower",
+  "Around 36 cells of 40 mm with a second offset set = about 72 positions in 0.5 s = 7 ms each, about 590 cycles of 85 kHz",
+  "200 mA x 10 V = 2 W per tile; 0.8 A for four"
+ ],
+ "slug": "coin-sensing-mat-wireless-car-pad",
+ "title": "Coin-sensing mat tile for a wireless car charging pad"
+}

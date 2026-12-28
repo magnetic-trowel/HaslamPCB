@@ -1,0 +1,77 @@
+{
+ "slug": "ultrasonic-double-sheet-detector",
+ "title": "Ultrasonic double-sheet detector for a school print room folder",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-13",
+ "length_band": "medium",
+ "summary": "Narrow 24 V board that sends 300 kHz bursts through paper and stops a folding-machine feeder within 5 ms of a double sheet.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://files.pepperl-fuchs.com/webcat/navi/productInfo/45/455218.pdf",
+   "what": "Commercial double-sheet sensor: 395 kHz, 20-60 mm gap with 45 mm optimum, tilt 0-35 degrees, 15 ms response, 18-30 V, 100 mA PNP outputs, teach-in"
+  },
+  {
+   "url": "https://files.pepperl-fuchs.com/webcat/navi/productInfo/45/451599.pdf",
+   "what": "Related model with separate air, single and double outputs"
+  },
+  {
+   "url": "https://www.steminc.com/PZT/en/air-transducers",
+   "what": "Bare air transducers, including a 300-series pair, are sold in small quantities"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/pga460.pdf",
+   "what": "Transformer burst drive up to 500 mA and 180-480 kHz high band; one possible integrated route"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "high-voltage",
+  "industrial-24v",
+  "inductive-load",
+  "microvolt",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Through-transmission across paper needs microvolt detection 130 us after a 100 V burst on the same narrow board, with a millisecond decision.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "18-30 V in; up to 100 Vpp burst; low-voltage analogue and logic rails",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "customer-supplied 300 kHz transducer pair"
+ ],
+ "good_design_must": [
+  "Generate a burst close to 100 Vpp at 300 kHz without exceeding it, with damping after the burst",
+  "Band-limit the receiver near 300 kHz with a noise floor of order 1 uV and range from about 10 uV to 50 mV",
+  "Clamp and recover the receiver well inside 130 us, then gate the measurement window",
+  "Fit several bursts within 5 ms",
+  "Physically and electrically separate drive, boost converter and receiver input along the narrow board",
+  "Protect the 24 V input from solenoid transients and the outputs from short circuit and coil flyback",
+  "Make ready fail safe, using the clear-air signal or a transducer check",
+  "Store the taught level in non-volatile memory"
+ ],
+ "traps": [
+  "Reading feedthrough as sound, which looks like a single sheet and hides doubles",
+  "Drive supply switching at a harmonic that lands in the 300 kHz band",
+  "Receiver saturated by clear air or feedthrough and slow to recover",
+  "Lack of any signal treated as a double without distinguishing a failed transducer"
+ ],
+ "left_open": [
+  "MCU or analogue decision",
+  "log amplifier, variable gain or fixed gain",
+  "transformer or boost plus bridge drive",
+  "PNP or push-pull output",
+  "receiver cable connector"
+ ],
+ "arithmetic": [
+  "45 mm / 343 m/s = 131 us",
+  "Mass law at 300 kHz: 2*rho*c/(w*m) = 826/(1.885e6*0.08) = -45 dB for 80 g/m2, -55 dB for 250 g/m2, -43 dB for 60 g/m2",
+  "50 mV clear air: 0.28 mV for 80 g, 89 uV for 250 g, about 2.8 uV for two 60 g sheets with an air layer (about -85 dB)",
+  "Noise 5 nV/rtHz over 30 kHz = 0.9 uV",
+  "2 m/s x 5 ms = 10 mm of travel; at 1 ms repetition four or five bursts fit",
+  "5 A4 sheets/s x 0.297 m = 1.5 m/s plus gaps, about 2 m/s",
+  "Two 60 g sheets with air layer (two mass layers, transfer calculation): -65 dB / 28 uV at 10 um gap, -80 dB / 5 uV at 50 um, -90 dB / 1.5 uV at 0.2 mm; heavy card single is 88 uV, so the threshold window is 10 dB when sheets are pressed close and 25 dB at 50 um"
+ ],
+ "notes": "Clear-air level, transducer diameter and voltage limit are representative customer data, not taken from a datasheet."
+}

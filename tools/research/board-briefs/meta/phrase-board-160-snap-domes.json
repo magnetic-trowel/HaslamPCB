@@ -1,0 +1,72 @@
+{
+ "slug": "phrase-board-160-snap-domes",
+ "title": "AAC phrase board: 160 snap domes, speaks on press",
+ "domain": "input-devices",
+ "idea_id": "input-devices-18",
+ "length_band": "medium",
+ "summary": "Battery talking board with 160 snap domes on one face and audio, charging and storage on the other.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/09/05/tactile-communication-board-speaks-the-truth/",
+   "what": "10 x 16 dome board with 160 phrases on an RP2040 board; membrane against spills; users cannot control a touch screen; comments on motor impairment"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "class-d",
+  "battery-charging",
+  "surge-esd",
+  "double-sided",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 160-dome field occupies one entire face while amp-level audio bursts and ESD must never reset the logic on the other.",
+ "size_class": "L",
+ "est_parts": 270,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.0-4.2 V cell; boosted amplifier rail about 5 V; 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "RP2040/RP2350 family (preferred)",
+  "12 mm snap domes"
+ ],
+ "good_design_must": [
+  "No open holes, silkscreen or parts under the domes on the front; any via the centre contact needs is filled and capped or kept clear of the dome and sealed",
+  "Prevent ghost keys (diode per key or a scan that rejects ambiguous combinations)",
+  "Wake from any of 160 keys at under 0.5 mA total, so the matrix can idle in an interrupting state",
+  "Boost or otherwise supply the amplifier for 3 W into 4 ohm at 3.3 V cell",
+  "Hold the logic rail through audio bursts at a low cell",
+  "Clamp or limit matrix lines against ESD and give the discharge a return path that avoids the MCU",
+  "Power-path charging that runs from USB with a flat or absent cell",
+  "At least 42 MB of storage or a compression scheme that needs less",
+  "Gold or similarly durable, non-tarnishing finish on the dome contacts, flat under the dome feet"
+ ],
+ "traps": [
+  "Running the amplifier straight from the cell: cannot reach 3 W",
+  "Open or merely tented vias under domes",
+  "16 MB flash assumed sufficient for two sets",
+  "Charger that needs a battery to start the system",
+  "160 diodes plus parts exceeding the 8 mm rear clearance or landing under dome contact points"
+ ],
+ "left_open": [
+  "matrix arrangement and ghost handling",
+  "wake method",
+  "audio chain",
+  "amplifier supply",
+  "storage type",
+  "charger",
+  "layer count",
+  "volume limit when running from a weak USB port without a cell",
+  "mounting holes and how they stay flush on the front"
+ ],
+ "arithmetic": [
+  "3 W into 4 ohm: 3.46 V rms, 4.9 V peak, 1.22 A peak",
+  "At 3.3 V cell, 3 W / (0.9 x 0.88) = 3.8 W: 1.15 A mean, about 2.3 A at waveform peaks",
+  "Day: 300 x 2 s = 600 s at 0.5 A mean = 83 mAh; five days 417 mAh + idle 0.5 mA x 120 h = 60 mAh, 477 of 2000 mAh",
+  "Six weeks at 0.5 mA: 1008 h = 504 mAh",
+  "22,050 x 2 bytes x 3 s x 160 = 21.2 MB per set",
+  "Dome field 16 x 15 = 240 mm by 10 x 15 = 150 mm fits 260 x 170 with rim",
+  "est_parts counts a possible diode per key, not the domes",
+  "Cable only: 5 V x 1 A = 5 W covers the 3.8 W mean of a loud passage, but 7.6 W waveform peaks need stored energy; a 500 mA port (2.5 W) forces lower volume"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "ultrasound-probe-supply-150v",
+ "title": "Supply board for a handheld teaching ultrasound probe",
+ "domain": "src-vendor-refdesign",
+ "idea_id": "src-vendor-refdesign-12",
+ "length_band": "short",
+ "summary": "Low-profile USB-C supply giving tracking +/-15 to 75 V plus quiet analogue rails, all switchers clock-locked, millimetres below a 64-channel ultrasound receiver.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUFA5",
+   "what": "rail list, 4.25-5.5 V input, 250/500 kHz/1 MHz sync, 0.1 % HV ripple, 1 % transmit duty, 4.3 mm high HV section, 15 W USB limit, 1 % rail matching, 8-layer board and shield"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-010269",
+   "what": "88 x 45 x 20 mm stack, 80 % efficiency claim, transformerless +/-75 V at 25 mA"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-voltage",
+  "low-noise-analog",
+  "emi-source",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 5 V to +/-75 V converter without a tall transformer must sit under microvolt receivers a few millimetres away, with every switcher synchronised so that residual spurs are stationary in the image.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 6,
+ "voltages": "4.4-5.5 V in; +/-15 to 75 V, +/-5 V, 1.2 V, 1.8 V, 3.3 V out",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "All switchers externally synchronised to the 1 MHz input or divisions of it, with defined behaviour when the clock is absent",
+  "Dual-polarity low-profile HV topology (e.g. SEPIC plus Cuk or boost plus inverting multiplier) that reaches the ratio at 4.4 V input and rates switch, diodes and capacitors for 75 V plus input and margin",
+  "HV reservoir sized with DC-bias derating at 75 V for 5 uC bursts at 1 % droop",
+  "Post-regulation of the analogue rails with low headroom plus HF filtering, since LDO rejection collapses above 1 MHz",
+  "Type-C current advertisement sensed and used to gate HV; inrush and overcurrent protection",
+  "Active or passive bleed bringing both HV rails under 30 V within 1 s even when unpowered; hardware HV kill",
+  "Clearance for 75 V to ground and 150 V between rails, including the stacking connector pin assignment",
+  "Shielded inductors, provision for a shield, and thermal path to the underside; 90 ohm USB pair kept from the converters"
+ ],
+ "traps": [
+  "Relying on LDO rejection at 1-15 MHz",
+  "Free-running or spread-spectrum converters that make moving artefacts",
+  "Counting nominal capacitance of 100 V ceramics at 75 V",
+  "Bleed that wastes watts in operation or fails when logic power has gone",
+  "Ferrous shield or tall magnetics breaking the 5 mm limit"
+ ],
+ "left_open": [
+  "HV topology",
+  "which rails use which clock division",
+  "rail sequencing",
+  "shield",
+  "board-to-board connector family",
+  "layer count",
+  "bleed method",
+  "clock-loss behaviour"
+ ],
+ "arithmetic": [
+  "Loads: HV 150 V x 25 mA = 3.75 W; +/-5 V 1.2 W; 1.2 V 1.92 W; 1.8 V 1.8 W; 3.3 V 1.0 W; total 9.67 W",
+  "At 75 % = 12.9 W in; 12.9 / 4.4 V = 2.93 A, inside 3 A; 3.2 W lost on this board",
+  "Stage estimate: HV at 75 % 5.0 W + 5 V rails at 77 % 1.56 + 1.2 V at 77 % 2.5 + 1.8 V at 83 % 2.17 + 3.3 V at 92 % 1.08 = 12.3 W (79 %)",
+  "Burst charge: 25 mA / 5000 per s = 5 uC; 1 % of 75 V = 0.75 V, so about 6.7 uF effective per rail",
+  "Recovery is over 200 us at the average current; peak burst current about 25 mA / 0.01 = 2.5 A from the reservoir",
+  "Bleed: 10 uF from 75 V to 30 V in 1 s needs RC under 1.09 s, about 109 kohm or lower; that would waste 52 mW per rail if permanent",
+  "0.1 % of 75 V = 75 mV HV ripple",
+  "JLC stock seen: LM5158 (85 V switch, synchronisable) 1.2k; TPS7A39 out of stock so no LDO is named"
+ ]
+}

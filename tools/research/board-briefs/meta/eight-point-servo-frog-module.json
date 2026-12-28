@@ -1,0 +1,75 @@
+{
+ "slug": "eight-point-servo-frog-module",
+ "title": "Eight servo points under a model railway, without the twitch",
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-15",
+ "length_band": "terse",
+ "summary": "Baseboard module moving eight micro servos one at a time, with panel buttons and lamps, frog-polarity relays and twitch-free power sequencing.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://forum.arduino.cc/t/servos-backfeeding-voltage/1469158",
+   "what": "Opened: servo supply seen at up to 1.5 V while off, fed through the signal pin; about 650 mA per SG90"
+  },
+  {
+   "url": "https://learn.adafruit.com/16-channel-pwm-servo-driver/hooking-it-up",
+   "what": "Opened: micro servos draw several hundred mA when moving; supply dip and capacitor advice"
+  },
+  {
+   "url": "https://www.towerpro.com.tw/product/sg90-7/",
+   "what": "Opened: SG90 data; maker's comment gives 0.5-2 A operating current"
+  },
+  {
+   "url": "https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf",
+   "what": "Opened: ordinary 5 V relay coil takes 71-89 mA"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "power-buck",
+  "inductive-load",
+  "long-cable",
+  "matrix-routing"
+ ],
+ "distinct_because": "The difficulty is what servos, relays and lamps do while power appears and vanishes, not driving them in steady state.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "12-16 V AC or DC in (about 27 V peak); 5 V servo, logic rail",
+ "max_current_A": 5,
+ "named_parts": [
+  "SG90-size servos"
+ ],
+ "good_design_must": [
+  "Servo rail switched separately, and signal lines held so they cannot feed an unpowered servo",
+  "Defined order: valid pulses at the remembered position with the rail, and orderly removal on falling input",
+  "Position and frog state remembered through a cut without wearing out memory; an interrupted throw is completed slowly on return, not jumped",
+  "Input rectifier and converter rated above 27 V with surge margin",
+  "5 V supply sized for one servo at 2 A peak plus seven holding, with no logic reset on a stall",
+  "Changeover contacts with 5 A copper and clearance from the rest",
+  "Low average coil power, for instance latching relays",
+  "Debounce and protection for 2 m panel wiring"
+ ],
+ "traps": [
+  "Processor pins driving high into unpowered servos",
+  "Converter rated for 16 V because the label says 16 V",
+  "Eight held 5 V coils adding about 0.6 A that the supply was not sized for",
+  "Latching relays assumed to match the servo after a power cut"
+ ],
+ "left_open": [
+  "processor",
+  "relay type",
+  "how end positions are set",
+  "how the panel is wired and how many conductors",
+  "how state is stored at power loss",
+  "size of board",
+  "servo rail split or common"
+ ],
+ "arithmetic": [
+  "18 V AC x 1.414 = 25.5 V; with 6 % high mains 27 V",
+  "One moving servo 0.5-0.75 A, peak up to 2 A; seven idle at roughly 10 mA each = 0.07 A",
+  "Eight held relays: 8 x 71-89 mA = 0.57-0.71 A, 2.9-3.6 W",
+  "Typical 5 V load with latching relays about 0.8 A = 4 W; at 85 % about 0.7 W lost in the converter",
+  "Eight queued throws of 3 s take 24 s"
+ ]
+}

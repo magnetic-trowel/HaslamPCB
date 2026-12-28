@@ -1,0 +1,69 @@
+{
+ "slug": "ecu-bench-load-box",
+ "title": "Load and sensor simulator for bench-testing V8 engine computers",
+ "domain": "src-dense-monsters",
+ "idea_id": "src-dense-monsters-13",
+ "length_band": "short",
+ "summary": "Bench simulator giving an ECU inductive injector, relay, ignition and throttle loads plus sixteen sensors referenced to the ECU's ground, with current and timing capture.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/wiki/rusefi/rusefi/Proteus-Manual.md",
+   "what": "Wiki text opened: 16 low-side 4 A outputs, 12 ignition outputs at 5 V, throttle H-bridges, analog and temperature inputs, 5 V sensor supplies, 6-24 V supply"
+  },
+  {
+   "url": "https://www.megamanual.com/v22manual/minj.htm",
+   "what": "Opened: high-impedance injectors are usually about 12-16 ohm and take 12 V directly; flyback circuit failures"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "automotive-transient",
+  "thermal",
+  "mixed-signal",
+  "ground-partition",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Measured 60 V inductive kicks and over 100 W of load share a board with 10 mV sensor voltages referred to somebody else's moving ground.",
+ "size_class": "XL",
+ "est_parts": 380,
+ "est_layers": 4,
+ "voltages": "8-16 V in; kicks to 70 V; 5 V, 3.3 V, isolated or differential sensor domain",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "Loads fed from the positive rail so low-side ECU outputs sink real current",
+  "Per-channel current and clamp-voltage measurement tolerant of at least 70 V plus margin",
+  "Hardware-timed edge capture for 24 channels plus tooth reference",
+  "Sensor outputs that sense and follow the ECU's sensor ground and 5 V reference, holding 10 mV with 0.5 V ground offset",
+  "Programmable resistances that work against an ECU pull-up and its ground",
+  "Independent over-temperature or stuck-load cut-off that needs no PC",
+  "USB isolation or equivalent break of the earth path",
+  "Copper, connectors and fusing for 20 A with load return kept out of the sensor reference"
+ ],
+ "traps": [
+  "Adding a freewheel diode across each load, which hides the ECU clamp being tested",
+  "Sensor DACs referenced to board ground",
+  "Sizing resistors for 25 % duty when outputs fail stuck on",
+  "Bulk load heat dumped on the board beside precision outputs"
+ ],
+ "left_open": [
+  "inductors on or off board",
+  "current sensing method",
+  "sensor ground scheme",
+  "programmable resistance method",
+  "controller and whether an FPGA is used",
+  "throttle position model",
+  "harness connector"
+ ],
+ "arithmetic": [
+  "14 V / 12 ohm = 1.17 A, 16.3 W; x 8 = 131 W stuck on, 33 W at 25 % duty",
+  "14 V / 90 ohm = 0.16 A, 2.2 W; x 8 = 17 W",
+  "14 V / 2.5 ohm = 5.6 A, 78 W while stalled; this load also needs the plate",
+  "Total peak at 14 V: 9.3 + 1.2 + 7 (ECU including 5.6 A throttle) = 17.5 A; at 16 V about 10.7 + 1.4 + 7.8 = 19.9 A, at the 20 A limit",
+  "100 us at a 70 V clamp from 14 V with 12 ohm in the loop: L = 12 x 100e-6 / ln(1 + 14/56) = 5.4 mH (4.8 mH if resistance is ignored)",
+  "5 us at 6000 rpm = 0.18 crank degree",
+  "10 mV of 5 V = 0.2 %, needs 12-bit or better outputs with low offset"
+ ],
+ "notes": "Reduced from the lead: eight real injector loads plus eight relay loads, and bulk resistors off-board, so the heat holds."
+}

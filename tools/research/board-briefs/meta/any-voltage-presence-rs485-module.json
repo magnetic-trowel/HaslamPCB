@@ -1,0 +1,67 @@
+{
+ "slug": "any-voltage-presence-rs485-module",
+ "title": "Eight-channel voltage-presence module, 5 V to 480 V, RS-485",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-07",
+ "length_band": "medium",
+ "summary": "Eight mutually isolated inputs that detect 5 V to 480 V AC or DC on the same terminals without being fooled by capacitive pickup, reported over isolated RS-485.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/102460",
+   "what": "opened through the site API: request for one input covering 5 V to 480 V, vendors offering separate high-voltage models, answers with depletion-FET and current-regulator inputs, warning about pickup above 5 V when off"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "isolation-signal",
+  "thermal",
+  "rs485-can",
+  "surge-esd"
+ ],
+ "distinct_because": "A 100:1 input range with a ghost-voltage requirement forces a deliberate low-voltage load and a true voltage threshold in each of eight mutually isolated 480 V channels.",
+ "size_class": "M",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "5-480 V AC/DC inputs (750 V peak); 19-30 V supply; isolated 5/3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Input semiconductors rated or stacked well above 750 V peak with surge limiting; a single 600 V depletion FET is not enough",
+  "A sink stronger than 0.77 mA peak at low voltage so 3 nF of coupling cannot raise the input to its threshold",
+  "Detection by voltage across the terminals, not merely by input current, because the pickup current would also light an isolator in series",
+  "Rectification so both DC polarities and AC work, with total drop compatible with a 4 V on threshold",
+  "Hold or filter for AC zero crossings within the 100 ms limit",
+  "Reinforced creepage and clearance between channels and to the logic side (about 12.6 mm and 8 mm for ordinary laminate)",
+  "Heat of up to 4 W spread across the board, not one hot part per channel",
+  "RS-485 supply and data isolated from 24 V and bus terminals surge protected",
+  "Flameproof or fusible series elements at each input"
+ ],
+ "traps": [
+  "600 V parts chosen from the 480 V RMS figure",
+  "Sink too weak near the threshold, or a storage capacitor behind the rectifier that keeps a ghost voltage above the point where a folded-back sink could pull it down (folding back at high voltage is fine if the sink is at full strength again after every zero crossing)",
+  "Series optocoupler with current source that reads pickup current as presence",
+  "Correct isolation to logic but only a few millimetres between neighbouring channels"
+ ],
+ "left_open": [
+  "self-powered or externally powered sensing",
+  "isolator type",
+  "how pickup is rejected",
+  "terminal type and arrangement of channels",
+  "microcontroller",
+  "layer count",
+  "whether AC and DC are distinguished"
+ ],
+ "arithmetic": [
+  "480 V x 1.1 = 528 V rms, 747 V peak",
+  "2 pi x 60 Hz x 3 nF x 480 V = 0.54 mA rms, 0.77 mA peak",
+  "Pickup at 528 V: 0.60 mA rms, 0.84 mA peak, so a constant sink has a window of roughly 0.85 to 0.95 mA",
+  "Polling 32 modules at 115.2 kbit/s takes over 100 ms, so the 100 ms limit applies to the register, not the PLC",
+  "1 mA constant at 528 V rms: mean rectified 475 V, 0.475 W; eight channels 3.8 W",
+  "DC 528 V x 1 mA = 0.53 W, so the constant sink should sit slightly below 1 mA (0.9 mA gives 0.475 W)",
+  "4 V on threshold leaves about 1.2 V bridge + 1.2 V LED + 1.5 V regulation, or a lower-drop bridge",
+  "6 kV impulse at PD2: 5.5 mm basic and 8 mm reinforced clearance; 630 V working: 6.3 mm basic creepage, 12.6 mm reinforced for ordinary laminate (from general knowledge of IEC 60664-1; verify against the standard)",
+  "8 channels at two terminals each on two 160 mm edges: 40 mm per channel, enough for 12.6 mm channel gaps (4 x 18 mm + 3 x 12.6 mm = 110 mm)"
+ ]
+}

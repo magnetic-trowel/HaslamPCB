@@ -1,0 +1,65 @@
+{
+ "slug": "thyristor-soft-start-bridge-card",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-22",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Controlled mains bridge that replaces diode bridge, inrush relay and thermistor in a 3.6 kW PFC rectifier by phase-advancing thyristors.",
+ "sources": [
+  {
+   "url": "https://www.st.com/resource/en/user_manual/um2792-getting-started-with-the-stevaldpstpfc1-36-kw-pfc-totem-pole-with-inrush-current-limiter-reference-design-stmicroelectronics.pdf",
+   "what": "opened: 3.6 kW at 16 A, SCR soft start without NTC or relay, firing late in the half cycle and advancing 30-200 us per half cycle, need for line inductance, separate SCR gate supplies"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "high-current",
+  "gate-drive",
+  "creepage",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Safety and inrush depend on thyristor firing time against a dirty mains, with gate power on a floating positive rail and a card that must live before the main bus does.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "207-253 V AC (survive 264 V); up to 400 V DC bank; 5 V or 3.3 V logic; floating gate supply",
+ "max_current_A": 26,
+ "named_parts": [],
+ "good_design_must": [
+  "Thyristors and diodes rated well over the 373 V line peak plus surge (800 V minimum, 1200 V sensible) with surge current and I2t coordinated with the fuse",
+  "Sustained or repeated gate drive after the ramp so conduction does not drop out near zero current",
+  "Zero-cross detection filtered or tracked, with firing qualified by measured line and bank voltage",
+  "Gates off by default at reset, supply undervoltage, inhibit asserted or sense wire lost; an unpowered PFC controller must not block the ramp",
+  "Mains loss detected within half a cycle and re-ramp from the measured bank voltage",
+  "Housekeeping supply taken from the AC side with 100 ms hold-up",
+  "Creepage for 230 V basic insulation to earthed heatsink and functional spacing for 400 V DC; insulated device mounting",
+  "Copper and terminals good for 18 A rms and 26 A peak",
+  "MOV or other surge limitation and dv/dt snubbing of the thyristors"
+ ],
+ "traps": [
+  "Short gate pulses that fail to latch at light load or near zero crossing",
+  "Continuing to fire on a coasting timer through a dip",
+  "Taking logic power from the bank it is supposed to charge",
+  "Non-isolated debug header",
+  "An enable that waits for a PFC controller which has no supply until the bank is charged"
+ ],
+ "left_open": [
+  "half-controlled layout (common-cathode pair or other)",
+  "MCU or discrete timing",
+  "gate power transfer",
+  "snubber and surge parts",
+  "fault indication",
+  "how the programming header is protected",
+  "terminal type"
+ ],
+ "arithmetic": [
+  "3600/230 = 15.7 A; 3600/207 = 17.4 A, hence 18 A rms; peak 25.5 A",
+  "The idea of a direct 2 mF capacitor-input rectifier at 3.6 kW would need about 26 A rms at PF 0.6, so the card is placed ahead of a boost PFC",
+  "0.5 x 2 mF x 325^2 = 106 J",
+  "Time-step simulation, 253 V, 0.2 ohm: advancing 100 us per half cycle gives 0.5 s and 57 / 38 / 25 A peak at 0.1 / 0.3 / 1 mH; 50 us gives 1.0 s and 35 / 24 / 16 A; a pulse at the crest into an empty bank peaks at about 900 / 630 / 380 A; a single 100 us error on the 50 us ramp at 0.1 mH raises 35 to 48 A",
+  "Hold-up: 0.5 x 2 mF x (390^2 - 325^2) = 46 J / 3.6 kW = 13 ms",
+  "Loss: average 0.9 x 16 = 14.4 A x about 2.1 V = 30 W"
+ ],
+ "title": "Thyristor bridge card to replace the inrush relay in a 3.6 kW rectifier"
+}

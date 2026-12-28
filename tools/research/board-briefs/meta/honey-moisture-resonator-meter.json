@@ -1,0 +1,73 @@
+{
+ "slug": "honey-moisture-resonator-meter",
+ "title": "Pocket honey moisture meter with a microwave resonator under the cup",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-22",
+ "length_band": "terse",
+ "summary": "Hand-held meter that sweeps a printed 2-3 GHz resonator loaded by a cup of honey and converts peak frequency and loss to water content.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8038750/fullTextXML",
+   "what": "Opened (open-access paper): 9-15 mm printed ring resonators read honey in a plastic cup placed on top, modes up to about 3.1 GHz shift down with sample; 17-18 % moisture criterion and fermentation risk"
+  },
+  {
+   "url": "https://jast.modares.ac.ir/article_16175.html",
+   "what": "Opened abstract: linear correlation between permittivity near 2.45 GHz and honey water content; differs by honey type"
+  },
+  {
+   "url": "https://file.scirp.org/Html/93828_93828.htm",
+   "what": "Opened: honey and honey-water permittivity 1-20 GHz, strong dispersion and loss"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Honey",
+   "what": "Opened: finished honey 15.5-18 % water, ferments when diluted"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "thermal-isolation",
+  "mechanical-constraint",
+  "battery-charging",
+  "mixed-signal"
+ ],
+ "distinct_because": "The etched copper and laminate are the transducer, so loading, laminate drift and cup seating are the measurement error.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; 3.3 V",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Resonator field reaches the cup but is not so filled by honey that the resonance disappears; weak coupling chosen for the loaded Q",
+  "Synthesiser tuning range covers empty to wettest warm honey plus etch and laminate tolerance",
+  "Drift handled by a reference (second resonator, empty-cup or air reading before each test)",
+  "Temperature sensor thermally coupled to the cup and kept away from charger, synthesiser and regulator heat, without metal in the resonator field",
+  "Amplitude detection of the peak with enough range, with source level variation normalised out",
+  "Lid and board shielding that do not detune the resonator when the hand moves; mechanical features that locate the cup repeatably",
+  "Microwave section powered only during a reading"
+ ],
+ "traps": [
+  "Restricting the sweep to an 80 MHz radio band so the loaded peak falls outside it",
+  "Solder mask, legend or a flood of copper over or beside the ring changing its field without being accounted for",
+  "Bare exposed copper in the wet area",
+  "Using a 2.4 GHz radio chip RSSI with 1 dB steps to find a broad shallow peak"
+ ],
+ "left_open": [
+  "resonator shape and exact frequency",
+  "drift reference method",
+  "synthesiser and detector",
+  "MCU",
+  "battery size and charge current",
+  "laminate",
+  "board size",
+  "how calibration is entered"
+ ],
+ "arithmetic": [
+  "Engineering estimate: honey relative permittivity roughly 10 near 2.5 GHz with about 0.8 per % water; 10 % field filling on an effective permittivity near 4 gives 0.5 % water = 0.04/4 = 1 % permittivity = about 0.5 % or 12 MHz of shift",
+  "Honey loss tangent is about 0.4 or more; with a quarter of the field energy in it, loaded Q is about 10 and the peak about 250 MHz wide, so a 12 MHz half-percent step is about a twentieth of the width: sets sweep step, averaging and detector noise",
+  "Energy: 5 s of sweeping x 250 mA + 25 s of settling and display x 40 mA = 0.63 mAh per reading, x 200 = 125 mAh, so a 500 mAh cell has ample margin",
+  "Permittivity slope, temperature slope and filling factor are estimates, not taken from the opened papers",
+  "Temperature through about 1 mm of plastic: diffusion time of order L^2/alpha = 10 s, so half a minute lets the wall settle where ten seconds did not"
+ ]
+}

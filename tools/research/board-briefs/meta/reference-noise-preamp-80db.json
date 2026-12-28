@@ -1,0 +1,65 @@
+{
+ "slug": "reference-noise-preamp-80db",
+ "title": "Battery preamp for looking at 0.1-10 Hz voltage reference noise",
+ "domain": "precision-metrology",
+ "summary": "Battery-powered 80/100 dB band-pass preamplifier with a DC-blocking input for viewing 0.1-10 Hz noise of 2.5-10 V references on an oscilloscope.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/metrology/diy-low-frenquency-noise-meter/300/",
+   "what": "Opened. Amplifier builds: 60 nV p-p bipolar op amp, 4.7 uF polypropylene with 10 Mohm and about 70 nV p-p expected, 400 uF film settling in a minute, 0.8 mV scope floor, 6 mA and four days on two 9 V cells, saturation indicators, settle switch, 2 mA limit for zener references"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "high-impedance",
+  "microvolt",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 10 V bias step must be absorbed with under 2 mA of input current and quick settling, although the series resistance that would do it breaks the 100 nV p-p noise floor.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "two 9 V batteries, +/-6.5 to +/-9.6 V",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Input network and first stage chosen together: capacitor size, bias resistor noise and amplifier current noise sum below 100 nV p-p",
+  "Low-leakage, low-absorption coupling capacitor; not a high-K ceramic or unselected electrolytic",
+  "Current limit of 2 mA in both directions during connection, also unpowered, with the resistance out of the signal path when measuring",
+  "Settle function that discharges the input and all interstage couplings",
+  "Saturation indicator watching every gain stage, not only the output",
+  "Gain ranges x10,000 and x100,000 with offset kept from saturating later stages; defined 0.1 and 10 Hz corners and steep upper roll-off",
+  "High-impedance node guarded and clean; input joints thermally symmetric and away from LED, regulator or warm parts",
+  "Battery drain under about 12 mA with a low-battery warning at 6.5 V per battery"
+ ],
+ "traps": [
+  "Permanent 5 kohm protection resistor: alone about 190 nV p-p, and still 4 mA when 10 V is clipped on reversed with the capacitor charged",
+  "10 Mohm with 4.7 uF left to settle by itself: over ten minutes",
+  "Leaky protection diodes on the high-impedance node",
+  "Declaring a saturated stage a quiet reference",
+  "Low-voltage-noise bipolar op amp behind a small film capacitor: its current noise dominates"
+ ],
+ "length_band": "medium",
+ "idea_id": "precision-metrology-04",
+ "left_open": [
+  "bipolar, JFET or chopper first stage",
+  "capacitor type and value",
+  "how current limiting is bypassed",
+  "filter order and topology",
+  "indicator and battery warning circuits"
+ ],
+ "arithmetic": [
+  "100 nV p-p / 6.6 = 15 nV rms over sqrt(9.9 Hz) = 4.8 nV/rtHz average",
+  "5 kohm (10 V / 2 mA) = 9.1 nV/rtHz, 28.6 nV rms, 190 nV p-p: too noisy",
+  "10 Mohm current noise 41 fA/rtHz into 4.7 uF integrates to about 4.3 nV rms, 29 nV p-p; with 60 nV p-p amplifier the sum is 67 nV p-p",
+  "10 Mohm x 4.7 uF = 47 s; 10 V to 1 uV is 16 time constants, 12.6 minutes, hence a settle function",
+  "100 nV x 10,000 = 1 mV p-p against a 0.8 mV scope floor; x 100,000 = 10 mV",
+  "+/-4 V out at 100,000 allows +/-40 uV at the input; at 10,000, +/-400 uV",
+  "Two 9 V at about 500 mAh and 12 mA gives about 40 h; 6 mA gives 83 h",
+  "Bipolar stage at 0.4 pA/rtHz (white part only) into 4.7 uF = 43 nV rms, 280 nV p-p: bipolar needs hundreds of uF or more, a few uF needs a JFET",
+  "Reversed 10 V with the capacitor at 10 V = 20 V across the limiter, so 2 mA needs 10 kohm or an active limit"
+ ],
+ "notes": "Input film capacitor, BNCs and battery leads may be hand soldered. OPA189, ADA4522, OPA140 and JFE2140 had JLCPCB stock; LT1037CS8 showed 17. Large film banks (hundreds of uF) will not fit the given space."
+}

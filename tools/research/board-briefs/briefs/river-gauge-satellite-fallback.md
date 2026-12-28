@@ -1,0 +1,15 @@
+# Flood-warning river gauge with a geostationary satellite fallback
+
+A river gauge high in a steep valley can give the villages downstream an hour or two of warning, but the valleys worth instrumenting have no phone coverage. I need a main board for twelve stations that use ground LTE-M where it reaches and otherwise send through a geostationary narrowband (3GPP Release 17 NTN) satellite in S-band, roughly 2 GHz. Nobody visits between October and April.
+
+**Measurement.** A submerged two-wire 4-20 mA pressure transmitter, 0-10 m of water, sits at the end of up to 30 m of cable. It wants at least 12 V across it and settles about 3 s after power is applied. We read it every 15 minutes, and at other times it should be off. I want 5 mm resolution, and the electronics should add no more than 1 cm of error between -20 and +50 °C. A tipping-bucket rain gauge (dry contact, 5 m cable) must be counted while everything else sleeps. Readings are kept on board for at least a year, whether or not they were sent.
+
+**Reporting.** In normal conditions a message of about 100 bytes goes out every three hours. When the level rises quickly, it is every 15 minutes for up to three days. I would like one module to handle ground, satellite and positioning. The Quectel BG95-S5 is the sort of thing I mean: 23 dBm, a 3.3-4.3 V supply, one antenna port shared by ground and satellite and another for GNSS. An equivalent is welcome. We will buy the modules and supply them to the assembler. No 2G. A separate host processor is up to you, but there must be a nano-SIM holder and a service connector for a laptop.
+
+The satellite is about 38,000 km away and the link closes with almost nothing to spare. Half a decibel lost between module and antenna, or a supply that sags late in a transmission, means more repeats, more energy and finally no message at all. Allow for half-amp transmit bursts recurring for a minute or more, from a battery at -20 °C. The module also needs a fresh position before each satellite session, so GNSS has to work well from the same place.
+
+**Antennas and box.** All antennas live under the polycarbonate lid of a sealed 160 x 120 x 90 mm box on a pole, with clear sky towards the satellite. The board can be at most 140 x 100 mm. Ground LTE-M uses 700-900 MHz as well as higher bands, which the satellite antenna will not cover. Whether you switch between antennas or find one that does everything decently is your decision, but show me what it costs in decibels on the satellite path.
+
+**Energy.** A 3 W, 6 V-class panel on the pole charges an internal battery. The station must run 14 days with no sun, three of them at the flood rate. I estimate 14 Wh used, so roughly 25 Wh of battery once cold and ageing are counted. Pick the chemistry carefully: the box sits below freezing for weeks while the panel is still producing. Sleep current should be under 100 µA in total. If the battery does go flat, the station must recover without a visit.
+
+Lightning nearby is routine, and both field cables come up from wet ground. A strike that kills the sensor should not take the radio with it: I would still like to hear that the sensor is dead.

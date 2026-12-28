@@ -1,0 +1,67 @@
+{
+ "slug": "gallery-theremin-antenna-sensor",
+ "title": "Antenna sensing board for a public theremin exhibit",
+ "domain": "synth-modular",
+ "summary": "USB sensing board with two high-Q LC antenna oscillators and high-resolution frequency measurement for a museum theremin.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/fpga-theremin/theremin/wiki/Oscillator-design",
+   "what": "antenna capacitance varies 10-15 %, LC beats RC, low C and air-core coil preferred, latency over 10 ms is felt, coil winding dimensions"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Theremin",
+   "what": "hand as grounded plate, 0.01 pF class changes giving an octave, separate volume oscillator"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-impedance",
+  "clock-jitter",
+  "emi-sensitive",
+  "surge-esd"
+ ],
+ "distinct_because": "A sub-femtofarad change must be read from an exposed, touchable antenna, so ESD protection and board parasitics fight sensitivity and drift directly.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "5 V USB; quiet 3.3 V",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Antenna node with minimal, temperature-stable added capacitance: no large ground copper beneath it, no ordinary high-capacitance TVS",
+  "ESD path rated for a 15 kV discharge using low-capacitance or series/blocking elements that do not load the tank Q",
+  "Low-drift capacitors (C0G) and an oscillator whose device capacitance is a small, stable part of the tank",
+  "Separate quiet supplies or strong decoupling for each oscillator and separation between them and their coils to prevent injection locking",
+  "Frequency measurement resolving about 2-3 ppm in 1 ms by multi-edge timestamping, heterodyne or similar",
+  "Timebase from a crystal or better, not an RC oscillator",
+  "Oscillator amplitude or presence detection to diagnose an open coil",
+  "Defined reference or earth connection for the player return, with attention to USB common-mode noise",
+  "Fault reporting and watchdog so it recovers unattended"
+ ],
+ "traps": [
+  "Standard ESD diode array on the antenna adds pF that vary with voltage and temperature",
+  "Simple cycle counting for 1 ms gives about 1400 ppm resolution",
+  "USB or MCU clock harmonics falling on the oscillator frequencies",
+  "Both oscillators in one comparator or gate package, so they lock"
+ ],
+ "length_band": "short",
+ "left_open": [
+  "oscillator topology",
+  "frequency measurement method and controller",
+  "USB class used",
+  "coil connector type",
+  "reference/earth scheme",
+  "board size",
+  "USB connector type and its position"
+ ],
+ "arithmetic": [
+  "Tank 10 pF + 5 pF strays: 3.1 mH gives 738 kHz, 6.8 mH gives 498 kHz",
+  "Estimate: grounded hand/arm of about 10 cm effective radius at 60 cm changes a 10 pF rod by about 0.25 pF in total, about 8 fF/cm, 0.8 fF/mm",
+  "0.8 fF of 15 pF = 53 ppm in C, 27 ppm in f per mm; 0.1 mm = 2.7 ppm, about 2 Hz at 700 kHz",
+  "2.7 ppm of 1 ms = 2.7 ns: feasible with averaged timestamps from a 100-200 MHz timer over about 700 edges",
+  "1 cm = 8 fF = about 270 ppm in f; over 8 C that allows 33 ppm/C for the board, feasible with C0G and small device capacitance",
+  "Single-cycle counting at 700 kHz for 1 ms: 1/700 = 1430 ppm"
+ ],
+ "idea_id": "synth-modular-09"
+}

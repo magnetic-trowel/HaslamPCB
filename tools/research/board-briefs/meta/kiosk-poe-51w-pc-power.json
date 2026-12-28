@@ -1,0 +1,79 @@
+{
+ "slug": "kiosk-poe-51w-pc-power",
+ "title": "51 W PoE splitter for a kiosk mini PC",
+ "domain": "ethernet-poe",
+ "idea_id": "ethernet-poe-09",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Class 6 PoE splitter passing gigabit data and giving isolated 12 V at 3.8 A, with a prioritised 12 V adapter input that swaps over without rebooting the PC.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/08/14/adding-power-over-ethernet-support-to-a-mac-mini/",
+   "what": "mini PC run from a PoE+ module at 24.6 W, output diode for backfeed, wish for a PoE++ version"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps2372.pdf",
+   "what": "class table (class 6 = 51 W at PD), allocated-power outputs, automatic maintain-power signature"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps2373.pdf",
+   "what": "PD interface with adapter detect and allocated-power outputs; -4 variant stocked at JLCPCB"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps23734.pdf",
+   "what": "integrated PD plus active-clamp forward controller limited to class 1-4, so not enough here"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "voltage at PD 42.5-57 V, 600 mA per pair set, 51 W for Type 3"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "power-isolated",
+  "thermal",
+  "creepage",
+  "ethernet",
+  "emi-source"
+ ],
+ "distinct_because": "A 46 W isolated converter with no-reboot changeover, where the unused PoE port must be kept alive while an adapter carries the load.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "42.5-57 V PoE in; 12 V adapter in; 12 V isolated out",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Class 6 PD signature on both pair sets, with PD interface rated above 1.2 A",
+  "FET or ideal-diode input bridges; silicon bridges alone lose over 1.5 W",
+  "Synchronous isolated converter with loss budget totalling about 5 W and a heat path to the bracket",
+  "Magnetics whose centre taps carry 0.6 A per pair set with imbalance margin",
+  "Low-loss ORing on 12 V with adapter priority and output never under 11.0 V in either direction",
+  "Maintain-power signature kept while the adapter carries the load, with the converter ready to take over",
+  "12 V output enabled only when the allocated power is 51 W, or an adapter is present",
+  "1500 V AC barrier kept through data magnetics, transformer, feedback and Y capacitor"
+ ],
+ "traps": [
+  "PoE port dropped by the switch while on adapter, so pulling the adapter reboots the PC",
+  "Diode bridges and a Schottky OR use up most of the loss budget",
+  "Gating the PC on power-good only and ignoring granted class",
+  "Status or shield wiring bridging the isolation barrier"
+ ],
+ "left_open": [
+  "converter topology and frequency",
+  "magnetics, integrated or discrete",
+  "ORing and hold-up method",
+  "meaning of LED states",
+  "heat path details",
+  "surge protection level",
+  "DC output and status connector types",
+  "LLDP power negotiation"
+ ],
+ "arithmetic": [
+  "51 W x 0.90 = 45.9 W = 3.8 A at 12 V; loss 5.1 W",
+  "51 W / 42.5 V = 1.2 A total, 0.6 A per pair set",
+  "Two silicon drops x 0.7 V x 1.2 A = 1.7 W, a third of the loss budget",
+  "PC worst case 45 W = 3.75 A, inside 3.8 A",
+  "Adapter low 11.4 V leaves 0.4 V for ORing and switchover above 11.0 V"
+ ]
+}

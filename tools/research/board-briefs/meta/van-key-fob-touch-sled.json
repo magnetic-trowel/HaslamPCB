@@ -1,0 +1,74 @@
+{
+ "slug": "van-key-fob-touch-sled",
+ "title": "Three-pad sled for a van key fob",
+ "domain": "src-accessibility-care",
+ "idea_id": "src-accessibility-care-11",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Coin-cell sled with three large touch pads that close the buttons of the owner's own van fob through floating contacts without detuning its UHF loop.",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/Accessible-Remote-Keyless-System/master/README.md",
+   "what": "Opened: open design challenge; unlock, lock, passenger sliding door, integrated key must stay accessible"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Remote_keyless_system",
+   "what": "Opened: 315 MHz in North America, 433.92 MHz elsewhere"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Button_cell",
+   "what": "Opened: CR2032 typically 220 mAh"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "isolation-signal",
+  "odd-outline",
+  "mechanical-constraint",
+  "surge-esd",
+  "sensor-placement"
+ ],
+ "distinct_because": "Large electrodes, a battery and button wires must coexist with somebody else's tuned UHF loop, while a two-year coin cell pays for floating closures.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "CR2032, 2.0-3.2 V; floating closures at 3 V",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "CR2032"
+ ],
+ "good_design_must": [
+  "Keep the battery, planes and electrode copper out of the area under the fob, or shape the outline around it",
+  "Make the fob wires look high-impedance at UHF or otherwise limit their coupling at the exit",
+  "Three closures isolated from the sled supply and one another, bipolar, under 1 uA leakage",
+  "Sleep current of a few microamps with periodic low-power sensing",
+  "Reject simultaneous multi-pad contact and ignore long static contact, with drift compensation for temperature and rain",
+  "Closures open at power loss, brown-out and reset",
+  "ESD path for large user-touched electrodes on a floating battery product",
+  "Reservoir capacitance so press pulses do not sag a cold coin cell"
+ ],
+ "traps": [
+  "A full-board ground pour under the fob's loop",
+  "One common return across three buttons that are not common in the fob",
+  "Baseline tracking that adapts to a resting bag, then sees its removal as a press",
+  "Closure drive current and indicator light taking more energy than standby"
+ ],
+ "left_open": [
+  "capacitive or other sensing",
+  "opto-MOS, reed or other closure",
+  "light or beep",
+  "where the fob sits relative to the pads",
+  "board outline",
+  "the bag-rejection rule"
+ ],
+ "arithmetic": [
+  "730 days = 17520 h; 5 uA standby = 88 mAh",
+  "20 presses/day x 2 s x 10 mA (closure drive plus indicator) = 0.11 mAh/day = 81 mAh in two years",
+  "Total 169 mAh of about 220 mAh; standby near 3 uA gives 134 mAh and better cold margin",
+  "Three 35 mm pads with two 15 mm gaps = 135 mm long",
+  "Opto-MOS relays with 1000 Mohm off resistance leak about 3 nA at 3 V",
+  "The 1 uA and 500 ohm fob limits are engineering estimates, not sourced",
+  "If all 20 daily presses lasted 10 s at 10 mA: 0.56 mAh/day = 406 mAh, over the cell; hence the typical 2 s in the brief",
+  "The 40 x 70 mm fob board limit is an estimate, not sourced"
+ ]
+}

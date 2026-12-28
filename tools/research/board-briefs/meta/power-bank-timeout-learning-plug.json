@@ -1,0 +1,64 @@
+{
+ "slug": "power-bank-timeout-learning-plug",
+ "title": "Plug that learns how to keep a power bank awake",
+ "domain": "easy-power-battery",
+ "summary": "USB-A pass-through that measures a power bank's shut-off time and minimum pulse, stores them, and then keeps the bank on with the least wasted charge.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/(yet-another)-power-bank-stay-on/",
+   "what": "user measurements: about 30 s timeout with 150 ms pulses (100 ms unreliable), about 40 s with 400 ms, others needing 200 mA for 0.3 s every 4.5 s or 3 s every 100 s"
+  },
+  {
+   "url": "https://blog.zakkemble.net/smart-power-bank-keep-alive/",
+   "what": "three banks with keep-alive currents of 10-100 mA and timeouts of 10-18 s; pulsed current sink"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The experiment that finds the setting removes the board's own supply, so it must record the result as its rail collapses and resume after a manual restart.",
+ "size_class": "S",
+ "est_parts": 22,
+ "est_layers": 2,
+ "voltages": "5 V USB in and out",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "USB-A plug and socket"
+ ],
+ "good_design_must": [
+  "Detect loss of bank voltage and hold the controller up long enough to store the measured time, or log progress beforehand",
+  "Stored energy isolated from the output so the logger does not drain it",
+  "Learning resumes correctly after each supply loss, and settings survive power-off",
+  "Pulse load limited or timed in hardware, or rated for continuous 1 W, so a hang cannot overheat it",
+  "Own draw under 0.5 mA between pulses, including any LED and regulator",
+  "Pass-through path drops little at 1 A plus the pulse",
+  "Outline narrow enough to leave a neighbouring USB-A port usable"
+ ],
+ "traps": [
+  "Assuming the bank wakes by itself after a timeout",
+  "Hold-up capacitor directly on the output rail, emptied by the logger",
+  "Pulse resistor sized for average instead of stuck-on power",
+  "Large input capacitance that delays or hides the bank's shut-off"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-battery-06",
+ "left_open": [
+  "controller",
+  "fixed or adjustable pulse current",
+  "search method and margin",
+  "hold-up method",
+  "whether pulses are skipped while the logger draws enough",
+  "that the logger loses power during learning, unless the designer rides it through",
+  "outline and enclosure"
+ ],
+ "arithmetic": [
+  "200 mA x 0.3 s / 4.5 s = 13.3 mA average, more than the 10 mA logger",
+  "200 mA x 0.15 s / 27 s = 1.1 mA; 200 mA x 3 s / 100 s = 6 mA",
+  "About 6 Ah at 5 V from a 10 Ah bank: 6000/(10+13.3+0.5) = 252 h (10.5 days); 6000/(10+1.1+0.5) = 517 h (21.5 days), before the bank's own overhead",
+  "Pulse heat 5 V x 0.2 A = 1 W while on",
+  "Holding 1 mA for 20 ms with 1 V droop needs 20 uF"
+ ]
+}

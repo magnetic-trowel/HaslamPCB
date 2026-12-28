@@ -1,0 +1,69 @@
+{
+ "slug": "gan-on-voltage-clamp-probe",
+ "title": "On-state voltage clamp for a GaN double-pulse rig",
+ "domain": "probes-adapters",
+ "idea_id": "probes-adapters-17",
+ "length_band": "terse",
+ "summary": "Small clamp probe that blocks 400 V and passes a GaN transistor's 0-3 V on-state drop to a 50 ohm scope input, settled within 200 ns.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://publikationen.bibliothek.kit.edu/1000176527/155655990",
+   "what": "Opened: comparison of three clamp circuits at about 10 A with response times of 120, 160 and 275 ns, and noise figures"
+  },
+  {
+   "url": "https://www.osti.gov/servlets/purl/2446700",
+   "what": "Opened: multifunction double-pulse tester for GaN; why dynamic on-resistance must be measured soon after turn-on; diode capacitance issues"
+  },
+  {
+   "url": "https://www.keysight.com/tw/zh/assets/7122-1079/article-reprints/Dynamic-On-Resistance-Measurement-Technique-for-GaN-Power-Transistors.pdf",
+   "what": "Search result only (fetch refused): scope range at 400 V gives about 0.78 V steps, too coarse"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "fast-pulse",
+  "low-noise-analog",
+  "thermal"
+ ],
+ "distinct_because": "It must recover from a 400 V, 50 V/ns edge to millivolt accuracy in a couple of hundred nanoseconds, rather than attenuate the high voltage linearly.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "5 V in; up to 650 V blocked at the input",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Blocking element rated at least 650 V with low output capacitance and low recovery charge",
+  "Clamp and return path able to absorb the displacement current of the edge without lifting the output reference",
+  "Compensation for the blocking element's own drop with thermally matched parts, or a topology with negligible drop",
+  "Buffer that recovers quickly from overload and drives 1.5 V into 50 ohm",
+  "Creepage and clearance for 650 V, with slots or part spacing as needed",
+  "Survive -5 V undershoot",
+  "Provision for offset zeroing",
+  "Drift from self-heating and stored charge stays under 2 mV referred to the drain over a 20 µs conduction pulse"
+ ],
+ "traps": [
+  "Slow clamp diode or saturated op-amp hiding behind a good DC accuracy figure",
+  "Compensation diode at a different temperature from the blocking diode",
+  "Total input capacitance counted from the part only, ignoring pads and leads",
+  "USB converter ripple appearing as millivolts at the output",
+  "Power bank switching itself off because the probe draws too little current"
+ ],
+ "left_open": [
+  "blocking topology (depletion FET, diode with current source, switched FET)",
+  "clamp level",
+  "negative rail if any",
+  "output connector type",
+  "board size",
+  "indicator and enclosure"
+ ],
+ "arithmetic": [
+  "10 A x 50 mohm = 0.5 V; 1 % = 5 mV",
+  "400 V / 50 V/ns = 8 ns edge; 10 pF x 50 V/ns = 0.5 A displacement current",
+  "3 V halved into 50 ohm = 30 mA",
+  "Idea asked for 1 mV within 100 ns; relaxed because published clamps take 120-275 ns",
+  "A junction drifts about 2 mV/K, so 2 mV over 20 µs allows roughly 1 K mismatch between blocking and compensating parts"
+ ]
+}

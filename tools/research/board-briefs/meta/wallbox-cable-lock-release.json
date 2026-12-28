@@ -1,0 +1,81 @@
+{
+ "slug": "wallbox-cable-lock-release",
+ "title": "Lock driver that gives the charging cable back when the wallbox dies",
+ "domain": "ev-charging",
+ "summary": "Add-on that drives 12 V Type 2 socket lock actuators and releases the cable from supercapacitors after supply loss or controller failure, interlocked with the contactor.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://docs.rs-online.com/22a5/A700000013633164.pdf",
+   "what": "Lock actuator datasheet: 9-16 V, 0.25 A typical, 1.5 A max reverse current for 1 s, 600 ms pulse, 3 s pause"
+  },
+  {
+   "url": "https://docs.rs-online.com/31d7/A700000013632305.pdf",
+   "what": "Type 2 socket with actuator limited to 1 A for 1000 ms"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/dingo35/SmartEVSE-3.5/master/docs/configuration.md",
+   "what": "Actuators differ: solenoid and motor types, signal wire reversed"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/dingo35/SmartEVSE-3.5/master/SmartEVSE-3/src/main.cpp",
+   "what": "600 ms pulse, 5 s retry, inverted switch sense per type"
+  },
+  {
+   "url": "https://github.com/dingo35/SmartEVSE-3.5/issues",
+   "what": "User report (issue 384, read through the API) of a cable not always released"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-010239",
+   "what": "Reference charger with 7.5 W for 3 s supercapacitor backup"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "motor-drive",
+  "power-boost",
+  "inductive-load",
+  "long-cable",
+  "redundancy"
+ ],
+ "distinct_because": "Peak-power delivery from an aged cold supercap bank, plus a fail-operational release sequence that is independent of firmware and must not act on blips.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 2,
+ "voltages": "12 V in; supercap bank about 5 V; 12 V motor rail; 3.3 V",
+ "max_current_A": 9,
+ "named_parts": [],
+ "good_design_must": [
+  "Bank voltage under load, including cold end-of-life ESR, still supports about 21 W boost input for 600 ms, twice",
+  "Charge current limited so total draw from 12 V stays under 500 mA",
+  "Release sequencer and one-second motor limit work with the MCU held in reset, with the site settings for polarity, pulse length and current reaching that hardware path directly",
+  "Unlock gated by the closed mirror contact in every path, so a broken wire or welded contactor keeps the cable locked and raises a fault",
+  "Locking inhibited until the bank is charged and proven",
+  "Cells balanced and derated in voltage for 60 C life",
+  "Bank cannot back-feed the failed 12 V input, which must be sensed separately",
+  "Filtered and ESD-protected switch and motor lines, with open-wire detection"
+ ],
+ "traps": [
+  "Sizing the bank by joules and ignoring ESR and boost input current at low bank voltage",
+  "Power-fail detector fooled because the bank holds up the sensed node",
+  "Keeping polarity only in MCU memory, so the firmware-independent release drives the wrong way",
+  "H-bridge inputs floating during reset, giving an uncommanded stroke"
+ ],
+ "length_band": "long",
+ "idea_id": "ev-charging-06",
+ "left_open": [
+  "bank voltage and cell count",
+  "boost topology and motor driver",
+  "hardware sequencer implementation",
+  "setting method for actuator type"
+ ],
+ "arithmetic": [
+  "12 V x 1.5 A = 18 W; x 0.6 s = 10.8 J; two pulses 21.6 J",
+  "21.6 J / 0.85 + about 0.3 W x 14 s = about 30 J from the bank",
+  "18 W / 0.85 = 21 W; at 2.5 V bank that is 8.5 A",
+  "Example two 25 F cells in series: 12.5 F, 5 V to 2.5 V releases 117 J new, so the margin covers ageing",
+  "Charging 156 J at a net 4 W takes about 40 s, inside two minutes",
+  "2 s hold-off + 0.6 + 3 + 0.6 s = 6.2 s, inside 10 s for a release that needs the retry"
+ ],
+ "notes": "The brief allows one actuator retry. A contactor proven closed keeps the cable locked even without mains; the actuator's manual release remains for that case."
+}

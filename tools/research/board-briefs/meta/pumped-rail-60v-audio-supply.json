@@ -1,0 +1,66 @@
+{
+ "slug": "pumped-rail-60v-audio-supply",
+ "title": "±60 V, 500 W supply for our half-bridge class-D speakers",
+ "domain": "gap-power-dense",
+ "summary": "Isolated 390 V to ±60 V audio supply, 250 W continuous and 500 W peak, that holds both rails within 52-68 V while a half-bridge class-D amplifier pumps them at 20 Hz.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.infineon.com/assets/row/public/documents/24/44/infineon-class-d-audio-reference-design-iraudamp5-2x120w-featuring-irs2092s-and-irf6645-usermanual-en.pdf",
+   "what": "opened: bus-pumping mechanism, aggravating factors (low frequency, low impedance, small bus capacitance) and over-voltage shutdown in a half-bridge class-D reference"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-voltage",
+  "mains-isolation",
+  "high-current",
+  "creepage",
+  "thermal"
+ ],
+ "distinct_because": "The load returns energy to one output while drawing from the other, which an ordinary sum-regulated isolated converter with rectifiers cannot correct.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "340-410 V DC in; ±60 V, ±15 V out",
+ "max_current_A": 14,
+ "named_parts": [],
+ "good_design_must": [
+  "Quantify the pumped charge and provide storage, active rail balancing or both that keep each rail in 52-68 V at 20 Hz",
+  "Reinforced primary-secondary insulation, including transformer construction, feedback and any Y capacitor",
+  "Full power from 340 V and regulation at 410 V",
+  "Light-load control that does not burst at audio rate",
+  "Output capacitors rated above the 68 V limit with suitable ripple current",
+  "Short-circuit protection and soft start into the full output capacitance",
+  "Independent over/undervoltage detection on each rail with shutdown of both",
+  "Heat path to the rear panel with insulation for primary-side devices",
+  "Sums cover the rail being drawn from as well as the pumped one: 7.7 A average for 25 ms at full 20 Hz drive"
+ ],
+ "traps": [
+  "Regulating only the 120 V sum and never seeing imbalance",
+  "Sizing for full volume although pumping peaks at about 64 % modulation",
+  "Burst mode audible at 10 W",
+  "Treating the pumped current as something a synchronous rectifier will always absorb without checking its reverse-current limit"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-power-dense-07",
+ "left_open": [
+  "converter topology",
+  "capacitance versus active balancing",
+  "how the ±15 V and primary housekeeping supplies are made",
+  "latched or timed restart",
+  "connectors",
+  "output discharge",
+  "the amplifier's own rail capacitance is not stated; the supply should hold without counting on it"
+ ],
+ "arithmetic": [
+  "500 W / 120 V = 4.2 A per rail average",
+  "4 ohm, 56 V peak: 14 A peak, 392 W; about 430 W with 90 % amplifier efficiency",
+  "Returned current i = (V m s)(1 - m s)/(2R): maximum 60 x 0.25 / 8 = 1.9 A",
+  "Returned charge per half cycle V m (2 - m pi/2)/(2R w): 38 mC at 20 Hz with m = 0.64; 30 mC at m = 0.93",
+  "38 mC / 8 V = 4.7 mF per rail if capacitance alone does it, before tolerance, regulation error and idle current",
+  "93 % at 250 W: 19 W loss",
+  "Loaded rail at full drive averages about 7.7 A over the half cycle, 13.5 A peak",
+  "Full drive at 20 Hz takes 192 mC from one rail in 25 ms; a converter giving each rail only its 4.2 A average supplies 105 mC, so 87 mC / 8 V = 11 mF unless it can push well over the average into one rail"
+ ]
+}

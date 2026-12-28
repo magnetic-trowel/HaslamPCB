@@ -1,0 +1,75 @@
+{
+ "slug": "voltmeter-integrator-hybrid-replacement",
+ "title": "Plug-in replacement for the U180 hybrid in a 3458A voltmeter",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-23",
+ "length_band": "medium",
+ "summary": "Plug-in board replacing the U180 current-steering and resistor hybrid of an 8.5-digit voltmeter, with full host pin functions.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/metrology/nu180-a-u180-drop-in-project-for-the-3468a-dvm/",
+   "what": "Why the hybrid is needed, 20 mm to cover, resistor tracking and noise, -0.6 V switch rail measured, setup time discussion, FPGA delay modulation"
+  },
+  {
+   "url": "https://github.com/NuZondar/NU180",
+   "what": "Pin functions, control equations, noise 20-30 % above specification, sensitivity of the 80 k control lines"
+  },
+  {
+   "url": "https://github.com/EleDes/3458A_U180_replacement_PoC",
+   "what": "CC0 proof of concept: independent pin map, resistor values, pin grid and 50 x 50 mm notched outline"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "clock-jitter",
+  "low-noise-analog",
+  "thermal",
+  "ground-partition",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A fixed 64-pin socket and pattern-independent switch timing at picosecond level, beside resistors that must track below 1 ppm/K.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 6,
+ "voltages": "5 V logic; +4.4/-0.6 V switches; +/-12 V references",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "3458A U180 socket (pin map)"
+ ],
+ "good_design_must": [
+  "Reproduce the pin map, pin rings and outline exactly, viewed from the correct side",
+  "Retiming flip-flops outside any programmable logic for at least the four 80 k switch controls, on a clean separately filtered supply",
+  "Break-before-make or matched changeover switches with low charge injection and picoamp-class leakage, operated between pins 52 and 53",
+  "80 k and 50 k elements interleaved or grouped isothermally, away from logic heat, of low-excess-noise construction with sub-ppm/K tracking",
+  "Reference resistor currents flow to analog ground whenever not steered to a sum node",
+  "Unbroken grounds with logic return current kept out of analog ground (57, 58); short, guarded, low-capacitance sum nodes",
+  "Decode logic meets setup inside about 20 ns at 20 MHz, with 5 V CMOS-compatible inputs",
+  "In-circuit programming access and the requested test points"
+ ],
+ "traps": [
+  "Pin map mirrored because numbering was read from the wrong side",
+  "3.3 V logic without 5 V tolerant inputs, or control levels unsuited to switches with a -0.6 V lower rail",
+  "Generic thin-film arrays with excess noise",
+  "Opening unused reference resistors so their heating and current step"
+ ],
+ "arithmetic": [
+  "12 V / 80 k = 150 uA, 10 V / 50 k = 200 uA",
+  "1 ps pattern-dependent error at about 3e5 edges/s = 0.3 ppm of time, x 150/200 = 0.2 ppm of full scale (edge rate is an estimate)",
+  "0.5 ppm/K tracking x 0.2 K = 0.1 ppm",
+  "Gain 1 + 5/7 = 1.714: 7.0 V reference becomes 12.0 V",
+  "-12 V x 10/24 inverted = +5 V",
+  "10 V in 50 k = 2 mW; 12 V in 80 k = 1.8 mW each",
+  "Outline: 25.4 + 22 + 1.5 by 25.4 + 5 + 19 = about 49 x 49 mm",
+  "20 MHz period 50 ns, half 25 ns"
+ ],
+ "left_open": [
+  "Programmable or discrete decode logic",
+  "Resistor technology and series/parallel make-up",
+  "Switch type",
+  "Local regulation",
+  "Layer count up to six",
+  "Pin and socket hardware"
+ ],
+ "notes": "Resistor values and pin assignments are given because the host instrument fixes them. The outline follows a published CC0 proof of concept that was marked untested; pin 13 is tied to 11 in one published map and open in another. Precision 80 k and 50 k resistors are likely not stocked by JLCPCB; ADG734 had about 280 in stock when checked."
+}

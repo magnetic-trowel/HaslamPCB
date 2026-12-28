@@ -1,0 +1,84 @@
+{
+ "slug": "hot-pull-nvme-recorder-backplane",
+ "title": "Four-drive NVMe backplane for a microscope that cannot stop recording",
+ "domain": "datacenter-server",
+ "idea_id": "datacenter-server-06",
+ "length_band": "short",
+ "summary": "Four-slot U.2 Gen4 x4 backplane with independent per-slot power, sequencing and airflow openings, so one drive can be swapped while three keep recording.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://web.archive.org/web/20170829000000id_/http://ssdformfactor.org/docs/SSD_Form_Factor_Version1_00.pdf",
+   "what": "Opened. Enterprise SSD Form Factor 1.0: 25 W, 2.45 A continuous, 4.5 A peak, 12 V +/-15 %, 5 uF maximum exposed capacitance, staged pins, drive-type decode, reset timing, 3.3 Vaux current"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/U.2",
+   "what": "Opened. Four PCIe lanes, hot swap, U.3 drives work in U.2 hosts but not the reverse"
+  },
+  {
+   "url": "https://members.snia.org/document/dl/27380",
+   "what": "Opened. SFF-9402 Rev 1.1: multi-protocol cable sidebands; warns that PCIe use of these connectors has been vendor specific"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Drive_bay",
+   "what": "Opened. Half-height 5.25-inch bay is 41.3 x 146.1 mm, full height 82.6 mm"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25982.pdf",
+   "what": "Opened as feasibility proof for an integrated 12 V hot-swap eFuse with controlled slew rate"
+  }
+ ],
+ "challenges": [
+  "pcie",
+  "hot-swap",
+  "backplane",
+  "mechanical-constraint",
+  "high-current",
+  "odd-outline"
+ ],
+ "distinct_because": "Surprise insertion and faults on one 12 V feed shared by live neighbours, on a board that must also be one third holes while carrying 32 Gen4 pairs.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "12 V in; four switched 12 V slots; 3.3 V and switched 3.3 V aux",
+ "max_current_A": 18,
+ "named_parts": [
+  "SFF-8639 (U.2) receptacles",
+  "SlimSAS 4i SFF-8654 connectors, SFF-9402 sidebands",
+  "8-pin PCIe power inlet"
+ ],
+ "good_design_must": [
+  "Separate current-limited, slew-controlled 12 V switch per slot with fast short-circuit cut-off that still passes 4.5 A peaks",
+  "Power enabled only after correct drive-type decode (PRSNT# open and IfDet# low for NVMe), with debounce, and off promptly on removal",
+  "Per-slot reset held until 12 V is good and the clock has been stable, combined with the host reset from the cable",
+  "Clock and sidebands isolated or off when a slot is unpowered; precharge pin used properly; safe-to-pull light driven by the host over the chosen link, not guessed from activity",
+  "16 lanes in each direction at 85 ohm differential with clean connector launches, continuous reference and skew control, not routed across air openings",
+  "About a third of the board open and aligned to the gaps between drives, with copper cross-section left for 8.3 A continuous",
+  "Bulk capacitance on the common 12 V and a feed impedance consistent with the 0.3 V limit",
+  "SMBus/3.3 Vaux per slot protected so a dead drive cannot hang the others"
+ ],
+ "traps": [
+  "One shared inrush limiter for all four slots",
+  "Feeding clock or 3.3 V pull-ups into an unpowered drive and back-powering it",
+  "eFuse limit set to 25 W average so it trips on 4.5 A peaks",
+  "Vent openings that cut the reference under Gen4 pairs or neck down the 12 V path",
+  "Assuming U.3 lane mapping, or a vendor-specific SlimSAS sideband pinout"
+ ],
+ "left_open": [
+  "microcontroller or logic",
+  "redriver or passive link",
+  "connector spacing and orientation",
+  "clock pass-through or fan-out",
+  "light pipes or side-view LEDs",
+  "safe-to-pull link: USB or cable sidebands"
+ ],
+ "arithmetic": [
+  "4 x 25 W = 100 W = 8.3 A at 12 V; 4 x 4.5 A = 18 A peak",
+  "8-pin PCIe lead is rated 150 W, 6-pin only 75 W, so the 8-pin was chosen",
+  "12 V - 15 % = 10.2 V, the neighbour limit during a short",
+  "Air: 100 W at 10 K rise = 0.0083 m3/s = 17.6 CFM; through a third of 112 cm2 (37 cm2) = 2.2 m/s, about 8 Pa at discharge coefficient 0.6, within reach of an 80 mm fan",
+  "Two bays give 146 x 82.6 mm; 140 x 80 mm fits; four 15 mm drives on edge (70 mm tall) allow up to 35 mm pitch",
+  "4 slots x 4 lanes x 2 directions = 32 pairs, plus 4 clocks"
+ ],
+ "notes": "The idea blamed large drive input capacitance. The spec caps exposed capacitance at 5 uF, so the text asks for tolerance of drives that exceed it. U.3 hosting dropped. SFF-8639 and SFF-8654 are listed at JLCPCB but with zero stock: consign or hand solder. PCIe lead ratings and air-flow coefficient are general knowledge."
+}

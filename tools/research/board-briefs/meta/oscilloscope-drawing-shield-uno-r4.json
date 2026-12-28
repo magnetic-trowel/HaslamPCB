@@ -1,0 +1,74 @@
+{
+ "slug": "oscilloscope-drawing-shield-uno-r4",
+ "title": "Oscilloscope drawing shield",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-17",
+ "length_band": "short",
+ "summary": "Uno R4 shield with two simultaneously updated +/-5 V outputs and a self-protecting blanking output for drawing vectors on an X-Y oscilloscope.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Vector_monitor",
+   "what": "Opened: clock drawn on an X-Y oscilloscope using dual DACs"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf",
+   "what": "Opened: Uno R4 Minima 5 V logic, one on-chip DAC on A0, SPI on D10-D13, USB-C at 5 V"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20002249B.pdf",
+   "what": "Opened: an example dual 12-bit SPI DAC with common latch, 0.55 V/us slew, 4.5 us settling, 45 nV-s major-carry glitch"
+  },
+  {
+   "url": "https://w140.com/tekwiki/wiki/2215",
+   "what": "Opened: a typical old scope with X-Y operation and an external Z-axis input"
+  }
+ ],
+ "challenges": [
+  "mixed-signal",
+  "high-speed-dac",
+  "low-noise-analog",
+  "power-boost",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Point-plotting pair whose simultaneity and settling set picture quality, with bipolar rails made on the shield from 5 V and hardware beam protection.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V in (about 4.7 V when the Uno runs from USB); roughly +/-7 to +/-12 V analogue rails",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "Arduino Uno R4 Minima"
+ ],
+ "good_design_must": [
+  "Both DAC channels latched by one common signal",
+  "DAC and amplifier together settle a 1 V output step to 10 mV within about 12 us, and a 10 V jump within 40 us, with 120 pF cable load",
+  "Both positive and negative rails exceed +/-5 V by the amplifier headroom, made from the 5 V pin at 4.7 V",
+  "Rail ripple filtered to keep output noise near 5 mV",
+  "Shared reference and matched gain-setting for 1 % channel matching",
+  "Hardware timeout blanks the beam within about 50 ms of the last update, in either polarity",
+  "Output isolation or series resistance for cable stability and short-circuit survival",
+  "Correct Uno outline with BNCs clear of USB-C and jack"
+ ],
+ "traps": [
+  "Supplying the positive side of the op-amps from 5 V, so outputs clip",
+  "Updating X and Y one after the other over SPI",
+  "Filtering outputs to hide converter ripple and so rounding every corner",
+  "Blanking timeout that only works for one polarity setting"
+ ],
+ "left_open": [
+  "DAC resolution and type",
+  "rail voltages and converter type",
+  "reference",
+  "timeout circuit",
+  "SPI and latch pins",
+  "BNC orientation"
+ ],
+ "arithmetic": [
+  "50 k points/s = 20 us per point; 2 x 16 bits = 32 bits per point = 1.6 Mbit/s before overhead",
+  "50000/50 = 1000 points per frame",
+  "0.1 % of 10 V span = 10 mV; 12 bits = 2.4 mV per step",
+  "Example DAC: 0.55 V/us typical slew and 4.5 us typical settling; a tenth of a 4.1 V span slews in 0.75 us and settles inside 12 us with room for a light filter; a full-span jump slews in 7.4 us and fits 40 us. 120 pF x 5 V/us = 0.6 mA cable current",
+  "150 mA x 4.7 V = 0.7 W; at 75 % conversion about 0.53 W, or +/-9 V at about 29 mA per rail"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "load-cell-toolhead-can",
+ "title": "Printer toolhead board that feels the nozzle touch the bed",
+ "domain": "motor-stepper-dc",
+ "summary": "42 mm CAN toolhead board for enclosed 3D printers combining extruder drive, 60 W heater and fans with a strain-gauge front end that detects nozzle contact.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.klipper3d.org/Load_Cell.html",
+   "what": "Opened: 24-bit, gain 128, data-ready, 350 Hz-2 kHz advice; noise on printer 5 V bus; force and drift discussion"
+  },
+  {
+   "url": "https://www.klipper3d.org/CANBUS_Troubleshooting.html",
+   "what": "Opened: exactly two 120 ohm terminators"
+  },
+  {
+   "url": "https://www.klipper3d.org/Config_Reference.html",
+   "what": "Opened: supported gauge converters HX711, HX717, CS1237, ADS1220, ADS131M0x"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "mixed-signal",
+  "emi-sensitive",
+  "thermal",
+  "motor-drive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A sub-microvolt-per-gram bridge must be read while a chopper driver and 2.5 A heater switch operate on the same 42 mm board in a 60 C chamber.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "24 V in; 5 V, 3.3 V, quiet bridge excitation",
+ "max_current_A": 4,
+ "named_parts": [
+  "STM32G0B1",
+  "4-pin 3.0 mm Micro-Fit style connector"
+ ],
+ "good_design_must": [
+  "Ratiometric bridge measurement: converter reference derived from bridge excitation",
+  "Bridge supply filtered or separately regulated from the buck and driver logic supply",
+  "Heater and motor return current does not pass through the gauge front-end ground region",
+  "Heater gate held off in reset, with a hardware timeout or watchdog-backed off state",
+  "Switchable 120 ohm termination and ESD protection on CAN",
+  "Copper and part ratings for board temperature well above 60 C ambient, including driver and capacitors",
+  "31 mm hole pattern, 42 mm outline, side-exit latching connectors, height under 12 mm",
+  "Data-ready routed to an MCU pin; converter on SPI or otherwise supported"
+ ],
+ "traps": [
+  "Placing the front end beside the driver, buck or heater MOSFET",
+  "Thermal gradient across the gauge input connector and filter parts creating microvolt thermocouple errors",
+  "Assuming heater and motor are off during probing",
+  "A 24 V bulk capacitor too tall or rated only for 85 C"
+ ],
+ "length_band": "short",
+ "idea_id": "motor-stepper-dc-19",
+ "left_open": [
+  "gauge converter choice",
+  "stepper driver choice",
+  "whether excitation is 3.3 or 5 V",
+  "programming and first-flash access",
+  "heater fail-safe method",
+  "side allocation of parts"
+ ],
+ "arithmetic": [
+  "60 W / 24 V = 2.5 A; motor supply share under 1 A; fans 0.4 A; total under 4 A",
+  "0.2 uV/V per gram = 1 mV/V at 5 kg: 3.3 V gives 0.66 uV/g, 5 V gives 1 uV/g",
+  "5 g p-p = 3.3 to 5 uV p-p, about 0.5-0.75 uV rms, within reach of a 24-bit converter at gain 128 and 500-1000 S/s",
+  "Crash 5 kg = 3.3-5 mV, inside about +/-19 to 39 mV range at gain 128, leaving room for bridge offset",
+  "5 V / 350 ohm = 14 mA, 71 mW in the bridge",
+  "2.5 m cable at 18 AWG, 5 m loop x 21 mohm/m = 0.105 ohm; heater steps move the 24 V by about 0.26 V",
+  "ADS1220 datasheet, gain 128: 2.93 uV p-p at 660 S/s turbo, 3.34 uV p-p at 600 S/s normal, against a 3.3 uV (3.3 V) or 5 uV (5 V) allowance: tight at 3.3 V, comfortable only with 5 V excitation or a quieter converter"
+ ],
+ "notes": "STM32G0B1, ADS1220, ADS131M02, CS1237, TMC2209 and TMC2240 all seen in stock at JLCPCB."
+}

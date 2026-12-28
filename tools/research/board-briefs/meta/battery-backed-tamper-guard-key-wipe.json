@@ -1,0 +1,78 @@
+{
+ "slug": "battery-backed-tamper-guard-key-wipe",
+ "title": "Tamper guard that holds a key and destroys it when the box is opened",
+ "domain": "security-safety",
+ "summary": "Battery-backed tamper supervisor that holds a 32-byte key for five years and erases it in under 100 microseconds after a fault is recognised.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/FIPS_140-2",
+   "what": "Opened: zeroise on cover opening, and voltage and temperature excursion protection at the top level"
+  },
+  {
+   "url": "https://jaseg.de/blog/hsm-basics/",
+   "what": "Opened: base, payload and measures split; cost of existing modules; mesh and switch sensing"
+  },
+  {
+   "url": "https://jaseg.de/blog/ihsm-worlds-first-diy-hsm/",
+   "what": "Opened: secrets destroyed within microseconds of tampering"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlv3691.pdf",
+   "what": "Opened: 75 nA comparator, delay in tens of microseconds, showing the sensing budget is possible"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32u585ci.pdf",
+   "what": "Opened: an MCU family with VBAT-domain tamper pins, meshes and hardware erase of backup registers"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "high-impedance",
+  "emi-sensitive",
+  "safety-interlock",
+  "surge-esd",
+  "redundancy"
+ ],
+ "distinct_because": "Continuous nanoamp sensing for years, a one-shot erase that must outlive its own power supply, and an equal penalty for false alarms.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "3.6 V lithium cell; 5 V in; 3.3 V I2C",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Show a current budget by function averaging below 10 uA with all sensors armed",
+  "Erase through a hardware path independent of firmware and main clock, with locally stored energy enough to finish after both supplies are shorted",
+  "Actively overwrite or erase the key, not merely remove power, given low-temperature remanence",
+  "Detect open, short, loop-to-loop bridge and 20 % change on each mesh loop, continuously or at intervals within 1 ms total",
+  "Protect high-value mesh nodes from leakage and RF by filtering, guarding or coating, with the filter delay inside 1 ms",
+  "Block back-powering and latch-up through I2C and interrupt lines, and stop a held bus from draining the cell or blocking the wipe",
+  "Hand over between 5 V and the cell, including abrupt 5 V loss, without crossing trip thresholds, while still tripping on 5 V overvoltage and on the cell going high or low",
+  "Keep a tamper cause record that is readable after the wipe"
+ ],
+ "traps": [
+  "Feeding a 1 megohm loop continuously from 3.6 V and forgetting it alone takes 3.6 uA, or using 100 k and spending 36 uA",
+  "Drawing the erase pulse directly from a passivated thionyl chloride cell",
+  "Connecting the cell straight to a 3.6 V maximum backup pin: fresh cells sit slightly above that",
+  "Nanopower comparators plus heavy filters that quietly exceed 1 ms"
+ ],
+ "length_band": "medium",
+ "idea_id": "security-safety-12",
+ "left_open": [
+  "tamper MCU versus discrete comparators and memory",
+  "continuous or strobed sensing",
+  "mesh end resistor value and drive",
+  "light sensor type",
+  "cell holder or tabs",
+  "board shielding"
+ ],
+ "arithmetic": [
+  "5 years = 43 800 h; 1200 mAh x 0.8 / 43 800 h = 21.9 uA available; 10 uA uses 438 mAh, a factor 2.2 margin after derating",
+  "Two 1 Mohm loops at 3 V = 6 uA if driven continuously; leaves about 4 uA for comparators, light, temperature and key store; lower drive voltage or strobing recovers more",
+  "10 Mohm moisture film across a 1 Mohm loop shifts it by 9 %, inside a 20 % window; 4 Mohm reaches 20 %",
+  "Input filter: 1 Mohm x 100 pF = 100 us, plus tens of us comparator delay, fits 1 ms",
+  "Erase energy: 10 mA x 100 us = 1 uC, a 1 V droop on 1 uF, so a small local capacitor suffices",
+  "Correction to the idea: detection (1 ms) and erasure (100 us) are separated, since nanoamp filtered sensing cannot itself react in microseconds"
+ ]
+}

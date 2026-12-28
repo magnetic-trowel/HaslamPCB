@@ -1,0 +1,74 @@
+{
+ "slug": "plus-minus-classroom-electroscope",
+ "title": "Electronic electroscope that shows plus and minus",
+ "domain": "easy-analog-no-mcu",
+ "summary": "Handheld 9 V static-charge wand with red and blue LEDs showing sign and strength, holding zero for a minute and surviving sparks.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "http://amasci.com/emotor/chargdet.html",
+   "what": "Read: one-FET detector responds to combing at five metres on a dry day, responds differently to positive and sticks dark, input easily damaged by sparks, humidity spoils it"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmc6041.pdf",
+   "what": "Read: 2 fA typical input current, 4.5-15 V single supply; datasheet warns that board leakage dominates"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmc6482.pdf",
+   "what": "Read: 20 fA typical input current, rail-to-rail; well stocked alternative"
+  },
+  {
+   "url": "https://www.who.int/news-room/questions-and-answers/item/radiation-electromagnetic-fields",
+   "what": "Read: mains electric fields of roughly 60-180 V/m at 30 cm from household appliances"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "surge-esd",
+  "low-noise-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A femtoamp-class charge node that must hold for a minute is also the thing children deliberately spark with 10 kV.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 2,
+ "voltages": "6.5-9.6 V battery, mid-supply reference",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "Input node drift within about 80 fA in total, with guarding, clean insulation and possibly a slot or no solder mask around it",
+  "Input op-amp with femtoamp typical bias current",
+  "Series resistance plus a low-leakage clamp that survives repeated 10 kV sparks without loading the node",
+  "Zero switch whose off-state leakage and charge injection do not spoil the hold",
+  "Mains rejection before any stage that could saturate or rectify it",
+  "Sign-steered LED drive with a dead band so both are dark at zero",
+  "Average current compatible with 30 h from a 9 V block",
+  "Circuit common brought out to the handle contact"
+ ],
+ "traps": [
+  "Ordinary ESD diodes at the input leaking picoamps to nanoamps",
+  "Reset button wired directly across unguarded board to the input",
+  "Flux residue or fingerprints on the high-impedance area",
+  "Mains field averaging in the LEDs so both colours glow"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-analog-no-mcu-24",
+ "left_open": [
+  "plate as board copper or separate disc",
+  "charge amplifier or voltage follower",
+  "reset method",
+  "clamp method",
+  "guard arrangement",
+  "dead band and gain values",
+  "LED drive"
+ ],
+ "arithmetic": [
+  "Balloon of 0.1 uC: E = kQ/r^2 = 900 V/m at 1 m, 100 V/m at 3 m",
+  "20 cm2 plate with field enhancement about 3: eps0 x E x A x 3 = about 5 pC at 3 m, 48 pC at 1 m",
+  "A flat disc filling the 40 mm tube is only 12.6 cm2: about 3 pC at 3 m with the same factor of 3, so 56 fA over a minute; 20 cm2 needs a plate along the board or a cap",
+  "5 pC / 60 s = 83 fA allowed drift; 5 pC into 100 pF = 50 mV",
+  "Virtual-ground node with 5 mV offset across 1e12 ohm leaks 5 fA; the same across 1e10 ohm leaks 500 fA and fails",
+  "30 h x 10 mA average = 300 mAh, within a typical alkaline 9 V block to 6.5 V; aim below that"
+ ]
+}

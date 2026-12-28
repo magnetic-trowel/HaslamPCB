@@ -1,0 +1,73 @@
+{
+ "slug": "uno-two-shields-side-by-side-patchboard",
+ "title": "Side-by-side patch board for two Uno shields that won't share",
+ "domain": "easy-arduino-io",
+ "idea_id": "easy-arduino-io-24",
+ "length_band": "medium",
+ "summary": "Passive adapter holding an Uno R3 and two shields side by side, with a per-shield jumper and patch point on every signal and separable, measurable shield supplies.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://learn.adafruit.com/adafruit-motor-shield-v2-for-arduino/faq",
+   "what": "Opened: servos fixed to pins 9 and 10, I2C default 0x60 plus 0x70 all-call, motors causing brownout resets, split supplies advised"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address",
+   "what": "Opened: LED backpacks default to 0x70, the same as the motor shield all-call"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-2-8-tft-touch-shield-v2/pinouts",
+   "what": "Opened: display shield using SPI, a chip select and I2C touch, with cuttable jumpers"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Opened: Uno R3 header pinout, A4/A5 duplicated on the SDA/SCL pins, VIN 7-12 V, 16 MHz AVR"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "dense-connector-pinout",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Purely a crossing and labelling problem: forty patchable signals in two layers, with duplicated contacts treated as one signal and a usable SPI clock.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "5 V, 3.3 V, VIN 7-12 V from the Uno; external 5 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Correct Uno R3 header geometry, including the offset digital header and the ICSP position, for both bays",
+  "A4/SDA, A5/SCL and D11-D13/ICSP contacts joined on the shield side of each jumper, so one patch moves both",
+  "Patch points on both the Uno side and the shield side of every jumper, reachable with shields in place",
+  "Continuous ground under the SPI signals and ground carried through every header",
+  "Per-shield 5 V source selection that cannot join external 5 V to the Uno 5 V, with 2 A capability",
+  "Reverse protection on the external 5 V input with low drop",
+  "IOREF (tied to 5 V on the Uno) and the 5 V contact of the ICSP connector follow each shield's selected 5 V, so neither bypasses the link or back-feeds the Uno",
+  "VIN links per shield",
+  "USB and barrel connectors reachable and clear of the adapter, mounting holes that support both bays"
+ ],
+ "traps": [
+  "Moving pin 11 or A4 at the header while the ICSP or SDA contact stays tied to the Uno",
+  "A link arrangement in which two shunts bridge external 5 V to the Uno and USB",
+  "ICSP 5 V or IOREF wired straight to the Uno, bypassing the shield's 5 V link",
+  "Patch field hidden under the shields",
+  "Ground cut into strips by the crossings"
+ ],
+ "left_open": [
+  "Uno position and how it connects",
+  "patch-field form",
+  "whether the shield sockets sit in line or side by side",
+  "source selector type",
+  "reverse protection method",
+  "board outline"
+ ],
+ "arithmetic": [
+  "20 signals x 2 shields = 40 jumpers",
+  "8 MHz = 16 MHz / 2; half period 62.5 ns, far longer than the delay of 300 mm of track (about 2 ns), so edge quality matters rather than delay",
+  "External 5 V: 2 A total; a 0.5 V series diode would lose 1 W and leave 4.5 V, so a low-drop method is preferred",
+  "Uno R3 is 68.6 x 53.4 mm, so two adjacent bays need roughly 110 x 70 mm before the patch area"
+ ]
+}

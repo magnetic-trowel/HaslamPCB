@@ -1,0 +1,67 @@
+{
+ "slug": "rogowski-probe-amplifier",
+ "title": "Clip-round current probe amplifier for the power electronics lab",
+ "domain": "lab-instruments",
+ "idea_id": "lab-instruments-18",
+ "length_band": "short",
+ "summary": "Battery-powered Rogowski coil integrator giving 100 mV/A from 1 kHz to 25 MHz for viewing SiC and GaN switch currents.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/westonb/rogowski-relief",
+   "what": "open probe: 800 Hz-25 MHz, 0.1 V/A, 30 A, 6 mA rms noise, 1 A/ns, Wi-Fi pickup complaint, flashover protection"
+  },
+  {
+   "url": "https://hackaday.com/2023/07/16/a-current-sensing-coil-thats-open-ended/",
+   "what": "coverage of that probe and its 888 Hz to 25 MHz range"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "fast-pulse",
+  "emi-sensitive",
+  "mixed-signal",
+  "battery-charging",
+  "surge-esd"
+ ],
+ "distinct_because": "A differentiating source has to be integrated flat over 4.4 decades beside 50 V/ns nodes, on floating battery power.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell, 5 V USB; low-noise bipolar analog rails of about +/-5 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Treat the coil's built-in 680 ohm and the coax capacitance (about 50 pF) as part of the input network; do not load the coil with 50 ohm, which would cut in at about 1.7 MHz",
+  "Match high-frequency passive and low-frequency active integration at the crossover, or otherwise show a flat response, with a trim",
+  "Limit low-frequency gain so offset and drift do not saturate the output",
+  "Output swing of +/-3 V into 1 megohm with a source-terminated, 50 ohm tolerant driver",
+  "Trim range of at least +/-20 % for coil spread",
+  "Filter the converter generating bipolar rails and keep its ripple out of the 1 kHz-25 MHz band at the output",
+  "Shield the front end with a can",
+  "Fail-safe clamp or fuse and spark gap or discharge tube for coil flashover, isolating from the scope"
+ ],
+ "traps": [
+  "Front-end op amp driven into slew limiting by the raw 10 V coil spike before any passive integration",
+  "Switching converter noise integrated together with the signal",
+  "USB ground tied to scope ground while measuring",
+  "50 ohm shunt termination at the MMCX input out of habit: divides the signal by about 15 and defeats the passive integration"
+ ],
+ "left_open": [
+  "integrator topology",
+  "bipolar supply method",
+  "shield can and enclosure grounding",
+  "how charging and measuring are interlocked",
+  "cell size"
+ ],
+ "arithmetic": [
+  "M = 10 nH: 1 A at 1 kHz gives 2*pi*1000*10e-9 = 63 uV; 1 A/ns gives 10 V open circuit",
+  "100 mV/A * 30 A = 3 V peak",
+  "1 pF * 50 V/ns = 50 mA for 8 ns; into an assumed 25-200 ohm effective impedance that is 10-80 nVs, /10 nH = 1-8 A apparent",
+  "1 A/ns at 0.1 V/A = 100 V/us output slew; a 30 A edge takes 30 ns versus 14 ns rise time at 25 MHz",
+  "Coil winding check: mu0*6700 turns/m*1.1 mm2 = about 9 nH; about 540 turns gives about 5 uH; sqrt(4.7 uH/7 pF) = 820 ohm, damped by 680 ohm",
+  "About 0.5 W load for 6 h = 3 Wh, a single 1000 mAh cell (3.7 Wh)",
+  "680 ohm * about 250 pF = 170 ns passive time constant, so about 59 mV/A before gain",
+  "680 ohm noise 3.3 nV/rtHz over 63 uV/A at 1 kHz = 53 uA/rtHz, about 1.7 mA integrated from 1 kHz, against 50 mA ripple to be seen"
+ ]
+}

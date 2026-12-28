@@ -1,0 +1,90 @@
+{
+ "slug": "library-epaper-frame-controller",
+ "title": "Wall frame controller for bare 10.3 inch e-paper",
+ "domain": "video-display",
+ "idea_id": "video-display-04",
+ "length_band": "medium",
+ "summary": "Battery Wi-Fi controller that drives salvaged 10.3 inch parallel e-paper panels with sequenced bias rails and lasts a year per charge.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/128415/1/P-511-754-V1_ES103TC1.pdf",
+   "what": "10.3 inch 1872x1404 panel: rail voltages, 200 mA maximum on each 15 V rail, 1.61 A VCOM inrush, power sequence, 40-pin connector"
+  },
+  {
+   "url": "https://download.kamami.pl/p582541-10.3inch_e-Paper_%28D%29_Specification.pdf",
+   "what": "another 10.3 inch panel with the same connector and sequence but 25 V gate high; VCOM within 0.1 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps65185.pdf",
+   "what": "e-paper supply chip: rails, current limits by input voltage, 3.5 uA typical and 10 uA maximum in sleep, 10 mV VCOM steps"
+  },
+  {
+   "url": "https://github.com/vroland/epdiy",
+   "what": "open driver on ESP32-S3, panel list, VCOM calibration complaints"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/vroland/epdiy/main/src/displays.c",
+   "what": "1872x1404 panels use a 16-bit bus at 11 MHz"
+  },
+  {
+   "url": "https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1558518/tps65185-how-to-properly-set-up-a-new-power-up-sequence-and-activate-it",
+   "what": "10.3 inch panel tripping negative-rail undervoltage, and the larger capacitors on a working board"
+  },
+  {
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+   "what": "7-8 uA deep sleep, pins used by octal PSRAM"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "power-boost",
+  "display-interface",
+  "fine-pitch",
+  "flex-interface",
+  "battery-charging"
+ ],
+ "distinct_because": "Burst bias power of 6 W with strict sequencing comes from a sagging single cell on a board whose whole sleep budget is 30 uA.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell, 5 V USB; 3.3 V, +/-15 V, +25/+28 V, -20 V, 0 to -5 V",
+ "max_current_A": 2.5,
+ "named_parts": [
+  "E Ink ES103TC1 panel (or same-pinout relative)",
+  "ESP32-S3 module with 8 MB PSRAM"
+ ],
+ "good_design_must": [
+  "Bias supply delivers 200 mA on both 15 V rails from a cell above about 3.6 V, with suitable inductors and effective capacitance after voltage derating",
+  "Panel rails sequence up and down correctly and are forced off on reset or watchdog",
+  "3.3 V logic supply holds through the 2 A panel burst and Wi-Fi peaks at low cell voltage",
+  "Sleep current under 30 uA for the whole board, including divider, charger, regulator and panel supply",
+  "16-bit bus and controls mapped around PSRAM and strapping pins, with an expander if needed for slow signals",
+  "Stored, settable VCOM with a place or circuit to measure it",
+  "Charger with thermistor input and cell protection",
+  "Antenna at a board edge clear of the panel, copper and battery, and all parts within 5 mm height"
+ ],
+ "traps": [
+  "Copying a small-panel reference circuit with ceramic capacitors that lose most of their value at 15 V",
+  "Panel logic or data lines left driven while its supply is off",
+  "Battery divider or charger drawing more than the sleeping processor",
+  "Processor pins floating the panel supply enable high during reset"
+ ],
+ "left_open": [
+  "bias converter design or integrated chip",
+  "3.3 V regulator type",
+  "load switching",
+  "charger",
+  "watchdog or hardware shutdown method",
+  "temperature sensor",
+  "how the 16-bit bus and slow signals share the module's few pins"
+ ],
+ "arithmetic": [
+  "17 updates a day x 365 = 6205; x 0.3 mAh = 1860 mAh; sleep 30 uA x 8760 h = 263 mAh; self-discharge at 2 % a month = 1200 mAh; total 3320 mAh of about 4000 usable",
+  "Per update: 6 s at 110 mA = 0.18 mAh radio, about 1 s near 400 mA = 0.11 mAh panel, 0.29 in all",
+  "15 V x 0.2 A x 2 = 6 W; at 80 % and 3.5 V = 2.1 A",
+  "1872 x 1404 x 4 bit = 1.31 MB per frame, inside 8 MB PSRAM",
+  "1872 pixels at 2 bits on 16 lines = 234 clocks, 21 us a line at 11 MHz; 1404 lines = 30 ms per scan"
+ ],
+ "notes": "TPS651851RSLR was in stock at JLCPCB when checked, the plain TPS65185 was not. Its current rating drops below 200 mA under 3.6 V in, so the low-battery refusal matters."
+}

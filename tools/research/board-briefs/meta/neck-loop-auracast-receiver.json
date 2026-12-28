@@ -1,0 +1,74 @@
+{
+ "slug": "neck-loop-auracast-receiver",
+ "title": "Neck-loop pendant: Auracast audio for telecoil hearing aids",
+ "domain": "wireless-short",
+ "idea_id": "wireless-short-15",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Battery pendant that receives LE Audio broadcasts and drives its neck cord as an induction loop for telecoil hearing aids.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Audio_induction_loop",
+   "what": "Opened: 100 mA/m average field basis and IEC 60118-4 as the governing standard"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Telecoil",
+   "what": "Opened: neck loops with telecoils, buzz from interference"
+  },
+  {
+   "url": "https://www.nordicsemi.com/Nordic-news/2025/11/Bettears-B-RTX-Auracast-transceiver-employs-Nordics-nRF5340-SoC-and-nRF21540-RF-FEM",
+   "what": "Search result only (page blocked): Auracast transceiver on nRF5340 with a jack for neck loops"
+  }
+ ],
+ "challenges": [
+  "audio-digital",
+  "class-d",
+  "rf-2g4",
+  "antenna-pcb",
+  "battery-charging",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The audio load is a wire around the wearer's neck in which any supply ripple at the radio frame rate becomes audible field, and which also sits next to the antenna.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "USB 5 V; 3.0-4.2 V cell; 1.8/3 V rails",
+ "max_current_A": 0.7,
+ "named_parts": [
+  "nRF5340"
+ ],
+ "good_design_must": [
+  "Current drive or equivalent compensation so cord inductance and resistance do not tilt the response",
+  "Turns count and amplifier chosen together from the 0.7 ampere-turn and the 126 mW average budget",
+  "Loop amplifier supply rejection or a separate regulated supply so 100 Hz frame pulses stay 50 dB down at low cell voltage",
+  "Output stable and unharmed when the cord opens at full current, including the inductive kick",
+  "Antenna at the end away from the cord exits with keep-out, cord conductors choked or filtered at 2.4 GHz",
+  "USB-C sink resistors, charger with charge current suited to 400 mAh, cell protection",
+  "ESD protection on the cord contacts and USB"
+ ],
+ "traps": [
+  "Linear output stage with one or two turns, which empties the cell in a few hours",
+  "Assuming the buzz is radiated by board loops when it mostly arrives through the amplifier supply",
+  "Voltage drive into the cord",
+  "Class-D output with unfiltered edges on a 75 cm antenna"
+ ],
+ "left_open": [
+  "turns count",
+  "amplifier class and output filter",
+  "codec or digital-input amplifier",
+  "bare SoC or module",
+  "antenna type",
+  "volume in firmware or hardware",
+  "charging current",
+  "how the cord's turns pass through the clasp and connect to the board"
+ ],
+ "arithmetic": [
+  "Biot-Savart for a 12 cm radius loop, ear 15-20 cm above and 8 cm off axis: 0.4 A/m peak needs 0.5-1.0 ampere-turn; 0.7 chosen",
+  "100 mA/m average is 12 dB below 400 mA/m peak, a quarter: about 0.17 ampere-turn",
+  "0.4 Ah x 3.7 V = 1.48 Wh, 85 % usable = 1.26 Wh; over 10 h 126 mW average",
+  "Linear stage with 5 turns averages about 30 mA, over 100 mW, leaving nothing for a 40-60 mW radio and codec; a switching stage needs about 10-20 mW",
+  "50 dB below 0.7 ampere-turn is 2.2 mA-turn",
+  "Direct field of a 1 cm2 board loop at 10 mA and 20 cm is about 0.01 mA/m, 80 dB below average programme: conducted ripple dominates"
+ ],
+ "notes": "Idea's claim that board loops radiate audible buzz did not hold at ear distance; the brief targets buzz conducted into the cord. 400 mA/m peak is from general knowledge of IEC 60118-4, not read in the standard."
+}

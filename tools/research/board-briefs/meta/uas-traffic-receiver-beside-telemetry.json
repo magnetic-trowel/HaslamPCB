@@ -1,0 +1,85 @@
+{
+ "slug": "uas-traffic-receiver-beside-telemetry",
+ "title": "Crewed-traffic receiver for a survey drone, 1090 MHz and 869 MHz",
+ "domain": "drones-aero",
+ "idea_id": "drones-aero-22",
+ "length_band": "medium",
+ "summary": "Dual-band ADS-B and 869 MHz glider-beacon receiver for a drone that must keep its sensitivity with 0 dBm of 921-928 MHz telemetry at its inputs.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://ardupilot.org/plane/docs/common-ads-b-receiver.html",
+   "what": "ADS-B receiver on an autopilot serial port, MAVLink2 at 57600 baud"
+  },
+  {
+   "url": "https://docs.px4.io/main/en/peripherals/adsb_flarm.html",
+   "what": "ADS-B/FLARM receivers used by autopilots for traffic avoidance"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/FLARM",
+   "what": "FLARM blocks, encrypted licensed protocol, GPS and baro"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/pjalocha/esp32-ogn-tracker/master/main/freqplan.h",
+   "what": "Regional frequency plan: New Zealand single channel at 869.25 MHz; Europe 868.2/868.4; USA and Australia in the 915 MHz band"
+  },
+  {
+   "url": "https://gazette.govt.nz/notice/id/2010-go5477",
+   "what": "Search result only, page not opened; the search summary quoted a 2010 New Zealand licence notice (this or 2010-go5859, both old): 921-928 MHz at 1000 mW, 915-921 MHz at 3 mW; current limits should be checked"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "rf-subghz",
+  "emi-sensitive",
+  "low-noise-analog",
+  "mixed-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The design is set by a known 0 dBm blocker 52 MHz from one wanted signal and 162-169 MHz from the other, not by sensitivity alone.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "4.7-5.4 V or USB 5 V in; 3.3 V digital, separate quiet RF rail(s)",
+ "max_current_A": 0.25,
+ "named_parts": [
+  "JST-GH 6-pin telemetry connector",
+  "SMA"
+ ],
+ "good_design_must": [
+  "Filter ahead of the first active device in each chain, low loss, with enough rejection at 921-928 MHz that the amplifier stays linear at 0 dBm input",
+  "Enough further selectivity after gain in the 1090 MHz chain (more SAW stages or a narrow IF): about 90 dB total at 921-928 MHz ahead of any wideband log detector, so a 0 dBm carrier ends up below a -81 dBm message",
+  "The 869 MHz filter passes 869.25 MHz with tens of dB rejection by 921 MHz (narrow SAW, not an LC filter alone)",
+  "Log detector or equivalent with about 70 dB range and settling well below 0.5 us, filtered no slower than the pulses need",
+  "Pulse timing captured in hardware at 100 ns or finer without gaps",
+  "RF supply regulated and filtered separately from logic; switching converter, if any, kept off the RF supply",
+  "50 ohm lines SMA to filter to amplifier, ESD protection of low capacitance, shield footprint around the RF chains",
+  "JST 5 V and USB 5 V combined so neither back-feeds the other"
+ ],
+ "traps": [
+  "LNA first for best noise figure, then overloaded by telemetry",
+  "Using a European 868.3 MHz filter whose passband misses 869.25 MHz or a 915 MHz ISM filter that passes the blocker",
+  "Slow detector video filter or AC-coupled threshold that loses a weak message after a strong one",
+  "MCU or crystal harmonics in 869 or 1090 MHz bands",
+  "Stopping at one or two 30 dB filters: the LNA survives but the log detector still sees the carrier above weak messages"
+ ],
+ "left_open": [
+  "detector plus comparator versus ADC",
+  "processor",
+  "868/869 MHz transceiver chip",
+  "filter order and LNA choice",
+  "linear or switching supply",
+  "layer count"
+ ],
+ "arithmetic": [
+  "+30 dBm - 30 dB isolation = 0 dBm at each input",
+  "Spacing: 921-869.25 = 51.75 MHz; 1090-928 = 162 MHz",
+  "1090 noise: -174 + 10log(8 MHz)=69 + NF 5 = -100 dBm; +13 dB for pulses = -87 dBm, so -84 dBm is feasible",
+  "70 W (48.5 dBm) aircraft at 20 km: path loss 119 dB -> -71 dBm with 0 dBi, 13 dB margin; 500 W at 100 m: 57-73 = -16 dBm",
+  "869 noise in 200 kHz with NF 6: -115 dBm; -100 dBm leaves 15 dB; 14-16 dBm beacon at 5 km (105 dB) arrives about -89 dBm",
+  "JLC stock seen: TA1090EC 1090 MHz SAW lists 30-33.5 dB rejection and 3 dB loss, so 0 dBm falls to about -30 dBm at the LNA; RSF-869.000 SAW lists 45-50 dB (only 5 in stock, may need consigning); AD8313, SX1262, CC1101 in stock",
+  "UART: an ADS-B vehicle message is about 50 bytes = 500 bits, 57600 baud carries about 115/s",
+  "Current: MCU 50 + LNAs 60-100 + detector 14 + receiver 15 + LEDs 5 = under 200 mA",
+  "Total 1090 selectivity: 0 dBm carrier must land near -90 dBm input-equivalent to spare a -81 dBm pulse (3 dB degraded), so about 90 dB: three 30 dB SAWs, or two of 45 dB, or a filtered IF"
+ ]
+}

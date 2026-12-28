@@ -1,0 +1,69 @@
+{
+ "slug": "street-light-power-line-node",
+ "title": "Lamp post controller that talks over the supply cable",
+ "domain": "src-vendor-refdesign",
+ "summary": "230 V lamp post node with 35-91 kHz power-line modem, lamp relay, isolated 0-10 V dimming and phase detection.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/afe031.pdf",
+   "what": "Opened: 12 Vpp at 1.5 A from 15 V, 20 uVrms sensitivity, CENELEC A, zero-crossing detectors, thermal resistance against board area"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/SBOA130",
+   "what": "Opened: 1 Vrms into 2 ohm case, 17.5 V supply for OFDM, 2.1 W in the amplifier, coupling capacitor impedance, surge parts"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "surge-esd",
+  "low-noise-analog",
+  "thermal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Transmitter and microvolt receiver share the 230 V terminals, so one coupling network sets range, surge survival and noise at once.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "230 V AC in; about 12-18 V line driver; 3.3 V; isolated 0-10 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Coupling network with low series impedance over 35-91 kHz that blocks 50 Hz, using a safety-rated capacitor",
+  "Staged surge protection for 6 kV/3 kA: varistor at mains, fast clamps at the line driver",
+  "Reinforced isolation of the 0-10 V terminals from mains and mains-referenced circuits",
+  "Line driver supply for 1.5 A peaks with local storage, and a converter whose noise is kept out of 35-91 kHz",
+  "Relay rated for LED driver inrush, or zero-cross switching",
+  "Lamp defaults to on when communication or processor fails",
+  "Line driver thermal path sized for about 2 W in a sealed box at 60 C",
+  "Zero-crossing and lamp-current sensing with proper isolation or impedance"
+ ],
+ "traps": [
+  "The lamp driver's input capacitors shunt the carrier unless some impedance separates them from the modem",
+  "Offline converter running in the 35-91 kHz band raises the receive noise floor",
+  "Coupling capacitor alone is over 8 ohm at 40 kHz, far above a 2 ohm line",
+  "A standard relay welds on LED driver inrush"
+ ],
+ "length_band": "short",
+ "idea_id": "src-vendor-refdesign-08",
+ "left_open": [
+  "modulation and modem chip",
+  "transformer or capacitive coupling ratio",
+  "isolated dimming method",
+  "lamp fail-on method (relay contact sense or local clock)",
+  "processor",
+  "filtering between lamp and modem",
+  "what is mains-referenced and what is isolated"
+ ],
+ "arithmetic": [
+  "1 Vrms / 2 ohm = 0.5 A rms; multi-carrier peak about 3 V / 2 ohm = 1.5 A",
+  "470 nF at 40 kHz = 8.5 ohm",
+  "Amplifier loss 2.1 W, 2.6 W total with load, from the application report",
+  "Lamp 250 W / 230 V = 1.1 A steady",
+  "Lamp driver X capacitor of 1 uF at 70 kHz = 2.3 ohm, consistent with the 2 ohm line",
+  "JLCPCB stock seen: AFE031AIRGZT 42, ST7580TR 103, both below 330, so no modem is named; the quantity needs sourcing or a discrete line driver",
+  "Traffic: 300 posts x 200 bytes per hour = 17 B/s = 133 bit/s; about 0.7 kbit/s with five hops, so even a 2400 baud link copes",
+  "Transmitter duty is low on average, but one long or relayed message still heats the line driver for seconds"
+ ]
+}

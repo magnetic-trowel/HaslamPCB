@@ -1,0 +1,70 @@
+{
+ "slug": "pv-module-rapid-shutdown-receiver",
+ "title": "Rapid-shutdown receiver, one PV module",
+ "domain": "solar-power",
+ "idea_id": "solar-power-05",
+ "length_band": "terse",
+ "audience": "industrial",
+ "summary": "Potted module-level series switch that stays closed only while it decodes the SunSpec S-FSK permission code on the PV wires.",
+ "sources": [
+  {
+   "url": "https://sunspec.org/wp-content/uploads/2025/01/SunSpec-Specification-Communication-Signal-For-Rapid-Shutdown-APPROVED-20210420.pdf",
+   "what": "Opened: tones, timing, 1.20-142 mA range, line impedance limits in both states, 0.6 V and 10 mA standby, 13 s and 20 s limits, 6-30 receivers in series"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-060001",
+   "what": "Opened: reference design for SunSpec FSK with a power-line front end and C2000 processor"
+  }
+ ],
+ "challenges": [
+  "mixed-signal",
+  "emi-sensitive",
+  "high-current",
+  "surge-esd",
+  "safety-interlock",
+  "harsh-environment"
+ ],
+ "distinct_because": "The receiver sits in series with 15 A and must keep a bounded tone impedance to its neighbours in both switch states while decoding about a milliamp.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 4,
+ "voltages": "module 0-60 V; string to 1000 V to earth; about 10 V gate, 3.3 V",
+ "max_current_A": 15,
+ "named_parts": [],
+ "good_design_must": [
+  "Coupling element that carries 15 A DC without saturating and gives 1-8 ohm at both tones",
+  "Tone path that remains with the MOSFET open, so sleeping units can wake and pass the signal on",
+  "Band-pass front end with gain range or enough converter range for 118:1 and out-of-band rejection of 40-50 dB",
+  "Bypass device rated for 15 A continuous at 85 C with real heat spreading in the potting",
+  "Standby output 0.6-1 V at 10 mA or more, tolerant of being shorted or back-driven",
+  "Switch on-resistance of a few milliohms and 80-100 V rating with surge clamping",
+  "Fail-open gate drive refreshed by firmware, with a watchdog",
+  "Decoder accepts only the W1 W1 W1 triplet, confirmed over at least two cycles, and rejects W0 and other codes; supply starts from low dawn irradiance; no capacitor type that wears out within 25 years at 85 C"
+ ],
+ "traps": [
+  "Large input or output capacitors that short out the tone or detune the line impedance",
+  "Tone path lost when the switch opens, so the string never restarts",
+  "Bypass diode sized for brief shading only",
+  "Ferrite coupler saturating at 15 A"
+ ],
+ "left_open": [
+  "receiver architecture",
+  "processor",
+  "inductor, transformer or shunt coupling",
+  "diode or active bypass",
+  "string surge energy and clamp choice",
+  "standby supply topology",
+  "board size",
+  "module voltage at which receiver must run"
+ ],
+ "arithmetic": [
+  "142 / 1.20 = 118:1 = 41 dB; 1.2 mA across 1-8 ohm = 1.2-9.6 mV rms",
+  "1.2 mA against 15 A is 1 part in 12,500 (-82 dB)",
+  "Standby 30 modules x 1 V = 30 V, the code limit",
+  "Bypass 15 A x 0.5 V = 7.5 W; 3 mohm switch 0.68 W cold, about 1.1 W hot",
+  "Cycle 19 words x 11 bits is 209 bits x 5.12 ms = 1.07 s; about 12 cycles fit in 13 s, so several can be missed before opening",
+  "String wiring up to 259 uH at 15 A stores 29 mJ",
+  "SunSpec W1 = -1 -1 -1 +1 +1 +1 -1 +1 +1 -1 +1 with +1 = mark = 131.25 kHz, i.e. 00011101101"
+ ],
+ "notes": "Values restate the public SunSpec specification. Regulatory certification is out of scope."
+}

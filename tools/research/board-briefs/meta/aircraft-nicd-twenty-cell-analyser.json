@@ -1,0 +1,79 @@
+{
+ "slug": "aircraft-nicd-twenty-cell-analyser",
+ "title": "Twenty-cell analyser for vented aircraft NiCd batteries",
+ "domain": "battery-systems",
+ "idea_id": "battery-systems-16",
+ "length_band": "long",
+ "summary": "Bench board that reads twenty series vented NiCd cells once a second through charge, discharge and reversal, stops the external load, and levels each cell overnight through its own resistor.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://web.archive.org/web/20160304070805/http://aircraft.saftbatteries.com/SAFT/UploadedFiles/Aircraft/PDF/omm.pdf",
+   "what": "opened: aircraft NiCd operating manual; end-of-charge minimum 1.5/1.55 V per cell, capacity test ends at first cell to 1.0 V, equalizing resistors per cell for 12-16 h below 1.0 V"
+  },
+  {
+   "url": "https://www.scribd.com/document/396652659/CMM-24-31-05-757",
+   "what": "search result only: 1.0 ohm, 3 W minimum resistor across each cell below 1.0 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nickel%E2%80%93cadmium_battery",
+   "what": "opened: 1.71 V upper and 1.55 V lower cell limits in top-up charge, aircraft use"
+  },
+  {
+   "url": "https://batteryuniversity.com/article/bu-407-charging-nickel-cadmium",
+   "what": "opened: flooded NiCd charge method; end-of-charge voltage drop not usable"
+  },
+  {
+   "url": "https://batterymanuals.tpub.com/TM-11-6140-203-14-1/TM-11-6140-203-14-10011.htm",
+   "what": "opened: 19-cell aircraft battery, 1.0 V lowest usable cell voltage"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "isolation-signal",
+  "thermal",
+  "safety-interlock",
+  "dense-connector-pinout",
+  "harsh-environment"
+ ],
+ "distinct_because": "Cells must be read accurately through zero and into reversal on a 34 V stack while each also has a 1 A drain switch that must be physically unable to connect across a mis-clipped group of cells.",
+ "size_class": "XL",
+ "est_parts": 380,
+ "est_layers": 4,
+ "voltages": "12 V in; isolated 3.3/5 V measuring side; 34 V cell stack; per-cell -2 to +2.5 V",
+ "max_current_A": 1.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Bipolar per-cell range of at least -2 to +2.5 V with common-mode error included in the 5 mV budget at 34 V",
+  "Every sense lead limited or fused near the connector so any pair survives 34 V of either polarity indefinitely",
+  "Hardware lock-out of each levelling switch on cell voltage magnitude and polarity, independent of firmware",
+  "Levelling switch drive supplied from the board, not the cell, and working with the switch at any stack potential down to zero cell volts",
+  "Switch blocks current both ways when off, with no body-diode path when clips are reversed",
+  "Voltage read with levelling current off, or separate sense wiring, so lead drop does not corrupt it",
+  "About 20 W spread so touchable surfaces stay below 60 C at 30 C ambient without a fan",
+  "Fail-safe stop relay (opens on power loss or watchdog) and reinforced-spacing isolation of USB and the 12 V supply from the stack; stop at 1.0 V by default, with a deliberate laptop-selected mode that runs on to a negative limit"
+ ],
+ "traps": [
+  "Using a lithium battery-monitor chip that cannot measure negative cells",
+  "Resistor dividers with 0.1 % parts, giving tens of mV of error on the top cell",
+  "Single MOSFET per cell whose body diode shorts a reversed clip",
+  "Levelling resistor seeing 34 V: over 1 kW"
+ ],
+ "left_open": [
+  "scan architecture and ADC",
+  "shared or separate force and sense contacts at the clip",
+  "processor",
+  "connector family",
+  "whether resistors are pulsed or steady",
+  "how a running charger or load is recognised without a current sensor (cell voltages, holding the stop contact open)",
+  "insulation rating to assume for chargers of unknown earth reference"
+ ],
+ "arithmetic": [
+  "20 x 1.71 V = 34.2 V stack",
+  "1 mV error from 34.2 V common mode needs 91 dB rejection",
+  "Levelling: 1.0 V / 1 ohm = 1 A, 1 W per cell, 20 W for 20 cells",
+  "Mis-clip across 20 cells: 34 V across 1 ohm = 34 A, 1.2 kW",
+  "4 m loop of 0.5 mm2 lead is about 0.14 ohm, 0.14 V at 1 A, far above 5 mV",
+  "12 V input: isolated bias, relay and lights estimated under 10 W"
+ ]
+}

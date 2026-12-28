@@ -1,0 +1,84 @@
+{
+ "slug": "handheld-hp45-inkjet-marker",
+ "title": "Controller for hand-swiped carton marker, HP45 cartridge",
+ "domain": "src-crowdfunding",
+ "summary": "Battery handheld inkjet controller driving a 300-nozzle HP45 cartridge from an encoder wheel, with firmware-independent pulse limiting.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://ytec3d.com/hp45-inkjet-printhead/",
+   "what": "opened: 52 contacts, 22 addresses, 14 primitives, 30 ohm heaters, 9-12 V, 2/2/3 us timing, damage warnings, temperature resistor"
+  },
+  {
+   "url": "https://ytec3d.com/hp45-controller-v4/",
+   "what": "opened: existing controller specs, 110 mm/s at 600 dpi, discontinued processor module"
+  },
+  {
+   "url": "https://github.com/ottobunge/librejet",
+   "what": "opened, with its hp45.yaml data file: contact counts, cartridge envelope, Molex 52180 connector outline"
+  },
+  {
+   "url": "https://github.com/yvodehaas/HP45-standalone-controller-V4.02",
+   "what": "opened footprint file: pad pitch and outline of the contact connector"
+  },
+  {
+   "url": "https://hackaday.com/2018/03/20/repurposing-inkjet-technology-for-3d-printing/",
+   "what": "fetched: background on reusing inkjet heads"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "high-current",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "power-boost",
+  "safety-interlock"
+ ],
+ "distinct_because": "A 22 x 14 multiplexed matrix of 30 ohm heaters needs microsecond pulses of content-dependent current with a hardware on-time limit and enforced turn-off order.",
+ "size_class": "L",
+ "est_parts": 220,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V battery; 9-12 V adjustable heater rail; 12 V address rail; 5 V encoder; 3.3 V",
+ "max_current_A": 5.6,
+ "named_parts": [
+  "HP45 / 51645A cartridge",
+  "Molex 52180-series contact connector"
+ ],
+ "good_design_must": [
+  "14 high-side heater drivers able to source 0.4 A each with sub-microsecond edges, and 22 address drivers at 12 V",
+  "A hardware one-shot or equivalent that ends every heater pulse by 3 us without firmware",
+  "Power-down and reset sequencing that removes heater supply before the address lines fall",
+  "Local energy storage at the heater drivers so the 5.6 A, 2 us step sags well under the 5 % voltage budget, with all 14 ground contacts used",
+  "Drivers default off through pull resistors while the processor is in reset",
+  "Nozzle test uses a current-limited path separate from the firing path",
+  "Series-cell charger that boosts from 5 V USB, with reverse-cell protection",
+  "Temperature measured ratiometrically against the 300 ohm reference and sampled between firings"
+ ],
+ "traps": [
+  "Relying on a firmware timer or DMA for pulse width",
+  "Letting the address rail collapse before the heater rail at battery removal",
+  "Feeding the heater rail through long shared copper so density depends on the number of active nozzles",
+  "Tall parts under the cartridge outline"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-crowdfunding-01",
+ "left_open": [
+  "processor and radio module",
+  "discrete or integrated drivers",
+  "pulse limiter circuit",
+  "boost and charger topology",
+  "layer count",
+  "the connector is not stocked at JLCPCB and is hand fitted",
+  "encoder counts per mm (make it a setting)"
+ ],
+ "arithmetic": [
+  "12 V / 30 ohm = 0.4 A; x14 = 5.6 A",
+  "22 x (2+2+3) us = 154 us; column time at 110 mm/s = 42.33 um / 110 = 385 us; at 300 dpi and 220 mm/s also 385 us",
+  "Energy 12^2/30 x 2 us = 9.6 uJ; x300 x 2600/s = 7.5 W",
+  "5.6 A for 2 us in each 7 us = 1.6 A average during a column burst; charge 11.2 uC per pulse",
+  "10 % energy = about 5 % voltage = 0.6 V at 12 V",
+  "Battery 7.4 V x 3 Ah = 22 Wh, 19 Wh after conversion; heaters 7.5 W x 0.15 x 0.25 x 8 h = 2.3 Wh; leaves about 2 W for electronics over 8 h",
+  "Temperature resistor 11 ohm per 10 C; 70 C is about 65 ohm above the reference",
+  "Temperature resistor about 310 ohm at 20 C and 365 ohm at 70 C with a 300 ohm reference"
+ ]
+}

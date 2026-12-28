@@ -1,0 +1,73 @@
+{
+ "slug": "lens-ring-controller-sorter-cameras",
+ "title": "C-shaped lens controller for EF lenses on sorting-line cameras",
+ "domain": "gap-tiny-dense",
+ "idea_id": "gap-tiny-dense-15",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "C-shaped board inside a lens adapter ring that drives EF lens focus and aperture over RS-485 for industrial cameras.",
+ "sources": [
+  {
+   "url": "https://github.com/Jana-Marie/EF-S-Adapter",
+   "what": "Open EF/EF-S lens controller; its README says v1 may short power rails on lens attachment; its KiCad files show 8 contacts at 22.3 mm radius, 41.8 mm opening, 5-6 V motor and 5-5.5 V logic supplies"
+  },
+  {
+   "url": "https://pickandplace.wordpress.com/2011/10/05/canon-ef-s-protocol-and-electronic-follow-focus/",
+   "what": "Protocol measurements: about 80 kHz clock, lens pulls clock low to acknowledge, separate motor supply"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Canon_EF_lens_mount",
+   "what": "54 mm mount inner diameter, 44 mm flange, 8 contacts"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "mechanical-constraint",
+  "level-shifting",
+  "inductive-load",
+  "rs485-can",
+  "fine-pitch"
+ ],
+ "distinct_because": "Every rail and signal shares one 10 mm wide open arc, with lens hot-plug shorts and ampere motor pulses beside a 5 V bidirectional-clock bus.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "12-24 V in, USB 5 V; 5-6 V motor, 5 V logic, 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "STM32 family",
+  "Canon EF lens mount contacts"
+ ],
+ "good_design_must": [
+  "Arc outline: 42 mm clear opening, 62 mm outside, 60 degree gap, spring contacts at 22.3 mm radius on the lens face",
+  "Current-limited, individually switched motor and logic supplies, off until lens-present is seen",
+  "Lens signal pins survive a short to the motor supply",
+  "Clock driver open-drain or equivalent, with readback of the lens busy low",
+  "Hardware timeout or latched current limit on the motor supply, independent of firmware",
+  "Line input good for 24 V plus cable transients, with input current kept under 1 A and rising gently so a motor start does not upset the shared feed",
+  "RS-485 load low enough for 36 nodes, with no fixed termination on every ring",
+  "USB and line supply OR-ed without back-feed; nonvolatile storage for address and position"
+ ],
+ "traps": [
+  "Push-pull clock fighting the lens acknowledge",
+  "Relying on firmware to stop a stalled motor",
+  "Copper or components at the rim shorting to the aluminium housing",
+  "Termination fitted on all 36 nodes"
+ ],
+ "left_open": [
+  "layer count",
+  "converter architecture",
+  "exact MCU",
+  "cable connector",
+  "spring contact part",
+  "how the motor pulse is buffered"
+ ],
+ "arithmetic": [
+  "Band width (62-42)/2 = 10 mm",
+  "Motor pulse 1.2 A x 6 V = 7.2 W; at 85 % that is 0.71 A from 12 V or 0.35 A from 24 V",
+  "36 nodes: more than 32 unit loads unless fractional-load transceivers are used; bus stub and 60 m length are easy at 115.2 kbit/s",
+  "The 1.2 A motor peak and 150 mA logic load are stated as the customer's figures; they are estimates, not from a published source",
+  "8 contacts on 22.3 mm radius (six 2.2 mm steps, one 3.5 mm) span about 43 degrees; centred 90 degrees from the gap centre they clear its edge by about 38 degrees",
+  "Motor pulse 7.2 W x 30 ms = 0.2 J, too much to store under 3.5 mm height, so the feed must supply it: 0.71 A at 12 V fits the 1 A allowance"
+ ]
+}

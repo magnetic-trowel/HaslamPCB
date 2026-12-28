@@ -1,0 +1,78 @@
+{
+ "slug": "eye-movement-switch-interface",
+ "title": "Eye-movement switch for a person who can only move their eyes",
+ "domain": "src-accessibility-care",
+ "idea_id": "src-accessibility-care-16",
+ "length_band": "long",
+ "summary": "DC-coupled two-channel electrooculography interface that turns glances and blinks into four isolated switch closures and an isolated USB data stream.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electrooculography",
+   "what": "signal origin and electrode placement"
+  },
+  {
+   "url": "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2014/skg73_wfh42/skg73_wfh42/",
+   "what": "5-20 uV per degree, varying electrode offset, an AC-coupled student design and its compromises"
+  },
+  {
+   "url": "https://arxiv.org/html/2509.07416v1",
+   "what": "search result: high-pass filtering distorts EOG; baseline drift is the main difficulty"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1299.pdf",
+   "what": "feasibility: about 1 uVpp noise, 300 pA input current, 80 nV/C offset drift, 4.5 V reference with gain settings"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/Twitch-Switch/main/README.md",
+   "what": "users with ALS and the switch-adapted devices they drive"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "high-impedance",
+  "isolation-signal",
+  "ground-partition",
+  "low-noise-analog"
+ ],
+ "distinct_because": "The information is a held DC level of a few hundred microvolts on a 300 mV wandering offset, so the front end cannot be AC coupled and input current itself becomes false gaze.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "5 V USB; isolated 5 V and 3.3 V on the electrode side; switch contacts to 24 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "DC-coupled differential channels that accept +/-300 mV offset with enough resolution, for example a 24-bit converter at low or moderate gain",
+  "Input bias current and its drift low enough that 50 kohm sources stay within 5 uV over an hour",
+  "Series resistance in every electrode lead, body drive included, limiting single-fault current to 50 uA",
+  "Isolation barrier with two means of patient protection at 240 V across data and power, with creepage kept clear in every layer",
+  "Isolated supply chosen and filtered for low common-mode current across the barrier",
+  "Contact check that does not add DC current to the measurement, such as AC or intermittent excitation",
+  "Four mutually isolated, polarity-indifferent, normally open outputs that stay open in reset and power loss",
+  "Leakage control at the input sockets against disinfectant residue"
+ ],
+ "traps": [
+  "High-pass filtering the input to get rid of electrode offset",
+  "Using a gain that saturates with 300 mV offset",
+  "Barrier capacitance added to pass emissions, which then drives mains and switching current into the person",
+  "Continuous DC lead-off current creating a false reading through changing contact resistance"
+ ],
+ "left_open": [
+  "converter and gain",
+  "microcontroller and side of the barrier",
+  "isolator and isolated supply type",
+  "output switch type",
+  "form of sensitivity control",
+  "contact-check method"
+ ],
+ "arithmetic": [
+  "25 degrees x 5-20 uV = 125-500 uV; 300 mV offset is 600-2400 times larger",
+  "+/-375 mV range at gain 12 with 4.5 V reference: 24-bit step 45 nV",
+  "300 pA into a 50 kohm mismatch = 15 uV static; staying within 5 uV over the hour requires its change to be under 100 pA; 5 C x 80 nV/C = 0.4 uV offset drift",
+  "50 uA fault limit with 5 V isolated supply: at least 100 kohm total in the worst path",
+  "USB 300 mA x 5 V = 1.5 W, against well under 0.5 W for the electrode side",
+  "Noise with sockets shorted: 100 kohm of series protection in the pair gives 41 nV/rtHz, 0.22 uVrms or 1.5 uVpp in 30 Hz; with about 1 uVpp of converter noise 1.8 uVpp, under 3. More than about 300 kohm in the pair would fail"
+ ]
+}

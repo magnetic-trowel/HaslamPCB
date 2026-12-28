@@ -1,0 +1,73 @@
+{
+ "slug": "power-bank-two-swappable-cells",
+ "title": "Power bank whose two cells can be swapped one at a time",
+ "domain": "easy-power-battery",
+ "summary": "Open-frame 5 V 1.5 A USB-C power bank with two 21700 holders whose cells can be hot-swapped, mismatched or reversed without a surge or an output dropout.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/09/11/lithium-ion-battery-hotswapping-polarity-holders/",
+   "what": "hot-swapping cells, diode-OR losses, holders that allow reversed insertion"
+  },
+  {
+   "url": "https://hackaday.com/2025/11/04/lithium-ion-batteries-why-they-demand-respect/",
+   "what": "risks of unprotected parallel cells in a badge; reader remarks on a full cell beside a flat one"
+  },
+  {
+   "url": "https://www.molicel.com/wp-content/uploads/INR21700P42A-V4-80092.pdf",
+   "what": "4.0-4.2 Ah 21700 cell: 16 mohm DC, 4.2 V charge, 2.5 V discharge limit, charge 0 to 45 C"
+  },
+  {
+   "url": "https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf",
+   "what": "vSafe5V lower limit 4.75 V, Type-C current advertisement"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "hot-swap",
+  "redundancy",
+  "high-current"
+ ],
+ "distinct_because": "Two single cells are removable sources that must each carry full load alone, with no path between them in any state including reversed insertion.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "2 x 2.5-4.2 V cells; 5 V 1.5 A out",
+ "max_current_A": 3.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Each cell feeds the converter through an ideal-diode-type path that blocks cell-to-cell current when running and when off",
+  "Reverse blocking fast enough when a full cell is dropped in beside a flat one",
+  "Changeover plus converter input storage keep the output above 4.75 V when the loaded cell is pulled at 1.5 A, including the moment the other path still drops a diode",
+  "Boost and path rated for about 2.8 A from one 3.0 V cell, with inductor saturation margin above the ripple peak",
+  "Per-holder protection that withstands a reversed cell with the other at 4.2 V (8.4 V in all), and a red light per holder",
+  "Overcurrent protection, such as a fuse, close to each cell",
+  "Low-cell light per holder and shutdown before 2.5 V",
+  "Type-C source terminations advertising 1.5 A, and under 50 uA per cell when switched off"
+ ],
+ "traps": [
+  "A MOSFET fitted the wrong way round leaves a body diode from the full cell to the flat one",
+  "Reversed cell in series with the good one puts up to 8.4 V across a part rated for one cell",
+  "Undervoltage lockout trips on the brief diode drop during changeover",
+  "Low-cell and reverse sensing dividers that stay connected and break the 50 uA limit"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-battery-16",
+ "left_open": [
+  "sharing or fuller cell first",
+  "ideal-diode controller or discrete",
+  "converter",
+  "how low and reversed cells are sensed",
+  "fuse type",
+  "holder type and outline"
+ ],
+ "arithmetic": [
+  "7.5 W / 0.90 = 8.3 W; / 3.0 V = 2.8 A",
+  "Converter loss about 0.8 W; 30 mohm path at 2.8 A adds 0.24 W; about 1.1 W on an open board, inside a 35 C rise with modest copper",
+  "Schottky instead: 0.4 V x 2.8 A = 1.1 W, doubling the heat and losing about 13 % of the energy at 3 V",
+  "Changeover through a body diode: about 3.0 - 0.7 = 2.3 V and 3.6 A at the converter for some tens of microseconds",
+  "(4.2 - 3.0) V / (2 x 16 + about 10 mohm) = 29 A",
+  "One 4 Ah cell is about 14.5 Wh x 0.9 = 13 Wh out, 1.7 h at full load",
+  "50 uA x 8760 h = 0.44 Ah a year, about 10% of a 4.2 Ah cell"
+ ]
+}

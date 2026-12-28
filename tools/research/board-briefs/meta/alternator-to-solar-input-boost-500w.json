@@ -1,0 +1,68 @@
+{
+ "slug": "alternator-to-solar-input-boost-500w",
+ "title": "500 W boost from van alternator to a power station's solar input",
+ "domain": "dcdc-converters",
+ "summary": "Fanless 11-15 V to 30-48 V, 500 W boost that feeds a power station's MPPT solar input from a vehicle alternator, with true output disconnect and engine-running detection.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/01/01/putting-a-cheapo-1800w-dc-dc-boost-converter-to-the-test/",
+   "what": "Opened. Review of the generic boost module (1-7 V p-p output noise, cannot fully turn off); a reader comment reports 450 W at 12.5 V in, 45 V out, 80 % efficiency, capacitors at 100 C, feeding a 12-60 V solar input from a car alternator"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5122.pdf",
+   "what": "Opened. Shows that a synchronous boost controller with multiphase interleaving exists; used as feasibility evidence only"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "power-multiphase",
+  "high-current",
+  "thermal",
+  "automotive-transient"
+ ],
+ "distinct_because": "High-ratio low-voltage 45 A boost whose load is itself an MPPT tracker, with a need for real disconnect and a shut-off decision made ambiguous by smart alternators and cable drop.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "11-15 V in (35 V load dump); 30-48 V out, 58 V absolute ceiling",
+ "max_current_A": 45,
+ "named_parts": [],
+ "good_design_must": [
+  "Interleave phases (or otherwise prove capacitor ripple current) so input and output capacitors stay under 85 C at 43 A with a 55 C panel",
+  "Provide a series disconnect that interrupts the boost's input-to-output path on short circuit and when off",
+  "Independent fast overvoltage limit below 58 V that holds when the load is unplugged at 500 W",
+  "Limit average input current to 45 A and output current to the set value, with a drooping or constant-current knee stable against an MPPT load",
+  "Survive reverse connection and 35 V for 400 ms at the input with suitably rated FETs and controller",
+  "Engine-running decision combining ignition and voltage, compensated for cable drop or measured at low current, with delay and hysteresis",
+  "Off-state drain below 1 mA including dividers and housekeeping supply",
+  "Heat path from FETs and inductors to the panel with electrical insulation; terminals and copper rated for 45 A continuous"
+ ],
+ "traps": [
+  "Boost with no disconnect: a shorted output is fed directly from the battery",
+  "Single undervoltage threshold that oscillates as cable drop vanishes when the converter stops",
+  "Capacitors chosen by capacitance and voltage but not ripple current and temperature",
+  "25 V input parts that die in load dump"
+ ],
+ "length_band": "short",
+ "idea_id": "dcdc-converters-12",
+ "left_open": [
+  "phase count",
+  "controller and whether an MCU is used",
+  "disconnect at input or output",
+  "shape of the output knee",
+  "connectors",
+  "EMI filter; radio reception is only stated as a wish",
+  "panel mounting method and insulation",
+  "board size"
+ ],
+ "arithmetic": [
+  "500 W / 0.94 / 12.5 V = 42.6 A; loss 500/0.94 - 500 = 31.9 W",
+  "At 11 V full power would need 48.4 A, so the brief allows foldback: 11 V x 45 A x 0.94 = 465 W",
+  "17 A x 30 V = 510 W, so the current limit range covers 500 W at the lowest setting; 500/48 = 10.4 A",
+  "45 V x 11.1 A = 500 W at the efficiency test point",
+  "Generic module: 450 W out at 80 % is 112 W lost",
+  "45 A limit reaches 500 W out at 94 % down to 11.8 V in; below that power folds back"
+ ],
+ "notes": "35 V/400 ms suppressed load dump, 12.3 V smart-alternator voltage and 60 V station limit margin are engineering knowledge except the 12-60 V input range, which is in the Hackaday comment."
+}

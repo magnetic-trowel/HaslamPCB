@@ -1,0 +1,74 @@
+{
+ "slug": "subwoofer-auto-on-standby-board",
+ "domain": "src-eevblog",
+ "idea_id": "src-eevblog-22",
+ "title": "Auto-on board for a subwoofer with a dead standby circuit",
+ "summary": "Universal mains standby board that detects 3 mV of line-level bass, relay-switches a 500 VA toroid and holds it on for 15 minutes.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.manualslib.com/manual/956531/Sunfire-Xteq8.html?page=21",
+   "what": "search result: standby after about fifteen minutes; background hum can keep the unit awake"
+  },
+  {
+   "url": "https://help.snapone.com/subamp-qs/Content/Triad%20Sub%20Amp%20700-1200-2400/SUBAMP%20User%20Interface.htm",
+   "what": "search result: wake threshold too low lets ground hum prevent turn-off, too high cuts out in quiet passages"
+  },
+  {
+   "url": "https://www.diyaudio.com/community/threads/dayton-spa250-plate-amplifier-repair-help.258020/page-7",
+   "what": "search result only (page refused direct fetch): plate amplifier repairs with failed standby and auto-on parts"
+  },
+  {
+   "url": "https://www.meanwell.com/Upload/PDF/IRM-01/IRM-01-SPEC.PDF",
+   "what": "1 W isolated module: 85-305 Vac input, 83 mA at 12 V, leakage below 0.25 mA, 150 mVp-p ripple"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "audio-analog",
+  "creepage",
+  "inductive-load",
+  "harsh-environment"
+ ],
+ "distinct_because": "The detector listens for millivolts in the very band where mains hum lies, centimetres from the mains relay whose own switching can retrigger it.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "100-240 Vac; isolated low-voltage rail, about 5-12 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced isolation between mains and audio across supply, relay coil and any other crossing, with creepage and clearance for 240 V and slots where needed",
+  "Relay contacts or inrush-limiting scheme rated for a 500 VA toroid turn-on, not just its running current",
+  "Fuse and surge protection for the board's own supply, with switched mains path sized for the full load current",
+  "Band-limited, averaged detector that wakes at 3 mV rms, ignores 1 mV of hum, and has enough margin above supply ripple and self-generated hum",
+  "Detector blanked or otherwise immune while the relay changes state",
+  "Relay coil de-energised in standby, total below 0.5 W at 240 V",
+  "High-impedance audio tap that does not load or distort the line signal, with ESD protection",
+  "Long-life capacitors rated for the heat, heavy parts secured against vibration"
+ ],
+ "traps": [
+  "Relay chosen by its resistive rating, which then welds",
+  "Relay release or contact arc retriggers the detector so it never sleeps",
+  "Switching-supply common-mode current returned through the audio ground",
+  "Fifteen-minute delay from a leaky electrolytic that drifts badly with heat"
+ ],
+ "length_band": "terse",
+ "left_open": [
+  "supply type (module or transformer)",
+  "relay rating and inrush method",
+  "one-pole or two-pole switching",
+  "timer method",
+  "connector types",
+  "threshold adjustment",
+  "fusing: the owner does not mention it"
+ ],
+ "arithmetic": [
+  "500 VA is 5 A rms at 100 V and 2.2 A at 230 V; turn-on peaks can be tens of amps",
+  "A 0.4 W relay coil runs only when on, so a 1-2 W isolated supply is enough",
+  "Standby: about 0.1 W module no-load plus a few mA at 5-12 V (under 50 mW) is well below 0.5 W",
+  "Input 3 mV rms = 8.5 mV p-p; module ripple of 150 mV p-p therefore needs strong supply rejection",
+  "Leakage of 0.25 mA through a 0.1 ohm cable shield is 25 uV, about 1 % of threshold, but 0.25 mV at 1 ohm",
+  "50 and 60 Hz lie inside 20-150 Hz, so filtering alone cannot remove hum; the 3 mV to 1 mV gap leaves 9.5 dB for threshold tolerance"
+ ]
+}

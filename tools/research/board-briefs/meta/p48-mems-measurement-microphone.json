@@ -1,0 +1,69 @@
+{
+ "slug": "p48-mems-measurement-microphone",
+ "title": "Phantom-powered MEMS measurement microphone in a 12 mm tube",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-15",
+ "summary": "Preamplifier strip plus snap-off capsule tip for a 12 mm tube microphone, running from 48 V phantom and driving a balanced line at unity gain.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11841207/fullTextXML",
+   "what": "P48 MEMS microphone: tube size, cost, 5.4 mA operating point, 1.25 uV(A) measured electronics noise, resonance near 30 kHz, warning about hot-plugging"
+  },
+  {
+   "url": "https://www.infineon.com/dgdl/Infineon-IM73A135-DataSheet-v01_00-EN.pdf?fileId=8ac78c8c7f2a768a017fadec36b84500",
+   "what": "IM73A135: 3.0 V maximum supply, 73 dB(A) SNR, -111 dBV(A) noise floor, 20 Hz low-frequency roll-off, 25 kohm / 100 pF load, bottom sound port"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "mechanical-constraint",
+  "odd-outline",
+  "emi-sensitive",
+  "long-cable"
+ ],
+ "distinct_because": "The capsule must face out of the end of a 10 mm bore while the supply, the balanced buffer and hot-plug protection share one narrow strip fed only through the signal pair.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "48 V phantom through 6.8 kohm per leg; about 2.7 V capsule rail",
+ "max_current_A": 0.01,
+ "named_parts": [
+  "IM73A135 MEMS microphone",
+  "three-pin mini XLR male insert"
+ ],
+ "good_design_must": [
+  "Balanced buffer biased from the phantom resistors, with about 5 mA total and at least 1 V peak swing per leg into the interface load",
+  "Capsule rail regulated below 3.0 V and filtered so its noise does not reach the capsule",
+  "Capsule loaded with at least 25 kohm and no more than 100 pF per output",
+  "Coupling corner at or below 2 Hz without high-K ceramics distorting the signal path",
+  "Clamping of capsule outputs and rail when 48 V coupling capacitors charge or discharge on hot-plug",
+  "RF filtering on both legs at the connector and a low-inductance bond of ground to the tube",
+  "Sound port hole under the capsule, tip piece round and centred, right-angle solder joint that carries signals and holds mechanically"
+ ],
+ "traps": [
+  "Hanging a tall electrolytic on a strip in a 10 mm bore",
+  "Class 2 ceramics as coupling capacitors: distortion and microphonics",
+  "Trying to make the microphone flat to 16 Hz when the capsule itself is 3 dB down at 20 Hz",
+  "Hard RF capacitors directly on the capsule outputs, beyond its 100 pF limit",
+  "Filtering the capsule rail so heavily that it ramps slowly: the datasheet asks for the supply to settle within 5 ms"
+ ],
+ "left_open": [
+  "buffer topology and device type",
+  "coupling capacitor type",
+  "tip-to-strip joint",
+  "how ground reaches the tube",
+  "layer count",
+  "operating current"
+ ],
+ "arithmetic": [
+  "Capsule noise -111 dBV(A) = 2.8 uV; a 1 dB rise allows 2.8 x sqrt(10^0.1 - 1) = 1.4 uV(A) of electronics noise; published design measured 1.25 uV including the interface",
+  "-38 dBV at 94 dB SPL + 41 dB = +3 dBV RMS = 2 V peak differential at 135 dB SPL",
+  "Phantom: 48 V, 6.8 kohm per leg; 2.7 mA per leg drops 18 V, leaves about 30 V at each leg",
+  "1 V peak per leg into about 3.4 kohm = 0.3 mA, well inside 2.7 mA",
+  "30 m x 100 pF/m = 3 nF: 1 V peak at 20 kHz needs 0.4 mA",
+  "Source idea said flat to 16 Hz; that holds only for the preamplifier, so the brief asks for the electronics corner alone"
+ ],
+ "length_band": "terse"
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "dpoae-ear-probe-front-end",
+ "title": "USB front end for listening to the ear's own distortion",
+ "domain": "health-assistive",
+ "summary": "Isolated USB front end that drives two earphones with separate tones and records the microvolt-level distortion product returned by the inner ear.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Otoacoustic_emission",
+   "what": "two-tone test, 65/55 dB SPL levels, 2f1-f2 product"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9717525/",
+   "what": "low-cost probe: f2 2-5 kHz, ratio 1.21-1.23, 48 kHz sampling, noise floor to -20 dB SPL after averaging, 2 ml cavity distortion check, emission threshold -10 dB SPL"
+  },
+  {
+   "url": "https://doc.es.aau.dk/labs/acoustics/equipment/er10/",
+   "what": "established laboratory probe is battery operated with a driver-preamp"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "ground-partition",
+  "usb-fs",
+  "isolation-signal",
+  "power-isolated"
+ ],
+ "distinct_because": "Drive-channel intermodulation falls exactly on the wanted signal, so channel separation rather than noise alone sets the result.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5 V USB; isolated analogue and digital rails",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate output amplifiers, filtered supplies and return conductors for the two earphones",
+  "Residual at 2f1-f2 at least 85 dB below the 65 dB SPL tone",
+  "DAC and ADC clocked from one low-jitter source",
+  "Microphone input noise near or below 20 nV/rtHz at 1-6 kHz with quiet capsule bias",
+  "Data and power isolated from USB with creepage matching a stated isolation rating",
+  "Passive or otherwise hardware-fixed limit at about 57 mV RMS per earphone",
+  "Drive attenuated after the DAC so full scale is not wasted and noise falls with it",
+  "Isolated converter frequency and its beats kept out of 1-6 kHz"
+ ],
+ "traps": [
+  "One stereo headphone amplifier for both tones",
+  "Common earphone return wire or shared connector pin",
+  "Limiting loudness only in software",
+  "USB bus-frame current at 1 kHz and harmonics reaching the microphone bias"
+ ],
+ "left_open": [
+  "processor",
+  "converters",
+  "isolation device, isolated supply and isolation voltage rating (none stated; designer should state the one assumed)",
+  "probe connector",
+  "limiter circuit",
+  "clock scheme"
+ ],
+ "arithmetic": [
+  "0 dB SPL = 20 uPa x 10 mV/Pa = 0.2 uV; 65 dB SPL = 0.36 mV",
+  "-20 dB SPL = 0.02 uV; in 1 Hz that is 20 nV/rtHz",
+  "65 - (-20) = 85 dB",
+  "65 dB SPL at 100 dB/mW: -35 dBm = 0.32 uW in 32 ohm = 3.2 mV; 90 dB SPL = 0.1 mW = 57 mV",
+  "f2 = 2 kHz, f1 = 1.64 kHz: 2f1-f2 = 1.28 kHz; f2 = 5 kHz gives 3.2 kHz; inside 1-6 kHz",
+  "48 kHz x 24 bit x 3 channels = 3.5 Mbit/s, within 12 Mbit/s full speed",
+  "Probe sensitivities are assumed typical values, not from a cited datasheet"
+ ],
+ "length_band": "short",
+ "idea_id": "health-assistive-14"
+}

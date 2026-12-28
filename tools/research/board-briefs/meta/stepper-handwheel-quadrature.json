@@ -1,0 +1,72 @@
+{
+ "slug": "stepper-handwheel-quadrature",
+ "title": "Stepper motor as a handwheel, with quadrature out",
+ "domain": "motor-stepper-dc",
+ "summary": "Through-hole analog board turning the back-EMF of a hand-turned stepper into clean 5 V quadrature from 5 to 600 rpm.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.orientalmotor.com/stepper-motors/technology/2-phase-vs-5-phase-stepper-motors.html",
+   "what": "50 rotor teeth and 200 steps per turn in two-phase motors"
+  },
+  {
+   "url": "https://www.pololu.com/product/2267",
+   "what": "typical NEMA 17: 1.7 A per phase, 3.7 kg-cm holding torque, used to estimate back-EMF"
+  },
+  {
+   "url": "https://hackaday.com/2020/04/08/from-the-macgyver-files-using-a-stepper-motor-as-an-encoder",
+   "what": "hobby use of a printer stepper as an encoder with an op-amp per coil"
+  },
+  {
+   "url": "https://blog.arduino.cc/2018/07/16/stepper-motor-utilized-as-a-rotary-encoder-with-arduino/",
+   "what": "search result: does not work reliably when turned too slowly"
+  }
+ ],
+ "challenges": [
+  "through-hole",
+  "low-noise-analog",
+  "surge-esd",
+  "level-shifting"
+ ],
+ "distinct_because": "Signal amplitude is proportional to speed over a range of hundreds to one, and both phases invert together when direction reverses.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "5 V supply; motor inputs up to about ±30 V",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Bipolar winding signals handled from a single 5 V supply with a stable mid reference",
+  "Series impedance and clamps that keep 30 V peaks within input ratings without injecting current into the reference or supply",
+  "Switching thresholds above hum and comparator offset but well below the 5 rpm amplitude of about 80 mV peak, for example within ±15 to ±40 mV (or an equivalent margin if the signal is integrated)",
+  "Defined, unmoving outputs with the wheel at rest and with a winding open",
+  "Winding load high enough not to brake the wheel",
+  "5 V logic outputs able to drive 1 m cable, protected against ESD",
+  "Fits 42 mm square with through-hole parts and usable terminals"
+ ],
+ "traps": [
+  "Clamp current shifts the shared mid reference, so one phase moves the threshold of the other",
+  "Hysteresis set so large that slow turning gives nothing",
+  "Ignoring that both phases flip at reversal, an illegal quadrature transition",
+  "Clamps straight across the winding act as an electrical brake",
+  "Overlooking that the rotor rings as it drops into a detent: a few tenths of a step at tens of hertz makes more voltage than steady turning at 5 rpm"
+ ],
+ "length_band": "terse",
+ "idea_id": "motor-stepper-dc-22",
+ "left_open": [
+  "comparator on the raw voltage or integrating to recover a flux signal that does not depend on speed",
+  "single-ended or differential input",
+  "clamp and filter values",
+  "output connector",
+  "how the board clears a rear shaft or screws",
+  "indicator LEDs"
+ ],
+ "arithmetic": [
+  "50 electrical cycles per turn x 4 edges = 200 counts",
+  "Peak EMF constant approx 0.363 N m / (1.7 A x 1.414) = 0.15 V per rad/s: 5 rpm (0.524 rad/s) gives 79 mV peak at 4.2 Hz",
+  "10 rev/s = 62.8 rad/s: 9.5 V peak at 500 Hz for that motor; low-current windings about three times more, 30 V",
+  "Count rate 2 kHz at 10 rev/s; 16.7 counts/s at 5 rpm",
+  "EMF = speed x sin/cos of electrical angle, so changing the sign of speed inverts both phases",
+  "Detent ringing, assumed 0.2 step (0.36°) at 80 Hz: peak speed 181°/s = 30 rpm, about 0.47 V peak, so those small real movements will show at the outputs and should cancel in the count"
+ ]
+}

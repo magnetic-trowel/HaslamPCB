@@ -1,0 +1,71 @@
+{
+ "slug": "active-precharge-800v-bus",
+ "title": "Switched precharge for an 800 V traction bus, no power resistor",
+ "domain": "ev-charging",
+ "summary": "Firmware-free floating hysteretic-style converter that charges a 1.5 mF inverter bank to 800 V in under 400 ms from a 5 V supply and command.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-050063",
+   "what": "active precharge without microcontroller, 5 V supply, reinforced 5 kVrms isolation"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/SSZTD93",
+   "what": "constant-current charging equations, switching frequency peaks at half the pack voltage, floating bias limited to tens of milliwatts"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpsi3052-q1.pdf",
+   "what": "isolated driver with integrated bias: up to 50 mW auxiliary power, 5 kVrms reinforced, 3 to 5.5 V input"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "isolation-signal",
+  "creepage",
+  "gate-drive",
+  "safety-interlock",
+  "harsh-environment"
+ ],
+ "distinct_because": "The converter must start into an effective short with the full 800 V across one switch while its sensing and control float on the switch node with only a tiny self-made supply.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "550-850 V DC pack; 5 V control; isolated gate and sense bias",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced creepage and clearance for 850 V DC between control and HV sides on ordinary FR-4 (sealed box with occasional condensation: pollution degree 2 at least, about 17 mm creepage for material group III, 8.5 mm for group I parts), with slots where the board material needs them; functional spacing across the switch and between input and output",
+  "Switch and diode rated 1200 V or more with margin for cable-inductance ringing at 850 V",
+  "Peak current including sense and turn-off delay at zero output voltage stays under 10 A and below inductor saturation",
+  "Floating bias budget closes at the highest switching rate, near half pack voltage",
+  "Undervoltage lockout keeps the switch off if the floating bias collapses",
+  "Done derived from measured pack-to-bus difference, passed across the barrier with reinforced isolation",
+  "800 ms timeout that latches off until the command is removed, without firmware",
+  "DC fuse rated for at least 850 V DC with suitable breaking capacity, or an equivalent, that clears a shorted switch; divider strings rated for the voltage"
+ ],
+ "traps": [
+  "Inductor sized for average current, saturating on the first pulses into zero volts",
+  "Bias collapses at mid-charge where switching frequency peaks",
+  "Done inferred from elapsed time or from current alone, so a stuck bus reads as charged",
+  "Input capacitance and cable inductance ring above the switch rating when the negative contactor closes"
+ ],
+ "length_band": "long",
+ "idea_id": "ev-charging-10",
+ "left_open": [
+  "inductance and ripple",
+  "MOSFET, IGBT or SiC",
+  "current-sense method",
+  "feedback path for done and fault",
+  "fuse type and mounting",
+  "logic polarity of the outputs"
+ ],
+ "arithmetic": [
+  "0.5 x 1.5 mF x 800^2 = 480 J; at 850 V 542 J",
+  "1.5 mF x 800 V = 1.2 C; at 4 A 300 ms; 400 ms needs 3.0 A average",
+  "850 V at 4 A: 319 ms; with +20 % capacitance 383 ms, inside the 800 ms timeout",
+  "4 A x 800 V = 3.2 kW at the end of charge",
+  "Example 250 uH, 8 A ripple: rise 3.2 A/us, fall into 0 V at 1.5 V diode about 1.3 ms, peak frequency 800/(4 x 250u x 8) = 100 kHz",
+  "At 97 % efficiency about 15 J loss per shot, six shots 90 J, 1.5 W averaged over 10 s spacing",
+  "15 V residual: 0.17 J dumped at contactor closing"
+ ]
+}

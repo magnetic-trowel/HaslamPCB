@@ -888,6 +888,26 @@ def fill_layers(board, opts=None):
     return [l for l in dict.fromkeys([cu[1], cu[-2]]) if l not in planes]
 
 
+def expected_zones(board, brief, opts=None):
+    """The reference pours this module will give `board`, as zones over the whole board: what a stage that runs before
+    routing (the placer's terms) has to expect under its links. Both outer layers of a two-layer board, the inner
+    layers next to the outer ones of a thicker board (as planes before routing or as fill after it: fill_layers); a
+    layer pre_route gives to a power rail is an equally near reference, only its net is not known yet. The outline
+    is uncut: the routing that will perforate it does not exist."""
+    from haslam.board.model import Zone
+    net, _why = reference_net(brief, board.nets)
+    if net is None:
+        return []
+    shapes = board.outline or []
+    shapes = [shapes] if hasattr(shapes, "geom_type") else shapes
+    out = unary_union([g for g in shapes if g is not None and not g.is_empty])
+    if out.is_empty:
+        return []
+    have = {l for z in board.zones or [] if z.net == net for l in (z.layers or [])}
+    return [Zone(uuid=f"expected-{l}", name=NAME + net, net=net, layers=[l], outline=out)
+            for l in fill_layers(board, opts) if l not in have]
+
+
 def plan(board_path, opts=None, log=print, deadline=None):
     """The finish part's plan on a routed board: (zones [(uuid, sexpr, layer)], vias [(net, x, y, D, d, uuid, False)],
     report)."""

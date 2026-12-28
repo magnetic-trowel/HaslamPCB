@@ -1,0 +1,68 @@
+{
+ "slug": "inverter-drive-speed-shield-isolated",
+ "title": "Uno shield that sets the speed of an inverter drive",
+ "domain": "easy-arduino-io",
+ "summary": "Uno R3 shield giving an inverter drive an isolated 0-10 V speed command and a watchdog-held volt-free contact that closes to run.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://cdn.automationdirect.com/static/manuals/gs2m/gs2m.pdf",
+   "what": "read: GS2 drive manual; 0-10 V input 10 kohm, 10-bit; carrier 1-12 kHz; no external voltage on digital inputs; run/stop by external contact"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/0-10_V_lighting_control",
+   "what": "read: sourcing 0-10 V convention, for comparison (lighting receivers about 100 kohm)"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "read: Uno R3 is powered through its USB-B connector"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "ground-partition",
+  "safety-interlock",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A precise analogue output must sit on a drive common that jumps with PWM edges, fed by an isolated converter whose own ripple is comparable to the resolution.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "5 V from Uno; isolated 12-15 V class rail for a 0-10 V output; 24 V logic contact",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Unbroken isolation gap between Uno side and drive side across supply, data and relay contact, with no copper bridging it",
+  "DAC of 12 bits or more, output amplifier able to reach a true 0 V and 10 V into 10 kohm with supply headroom",
+  "Isolated supply filtered or post-regulated so output ripple is under 5 mV peak to peak, and common-mode current through the converter capacitance considered",
+  "Output at 0 V and contact open through power-up, reset, bootloader and loss of either supply",
+  "Hardware timeout that needs deliberate heartbeats, not a static level or free-running PWM, and latches until re-armed",
+  "Relay contact suited to milliamp 24 V signals (gold or bifurcated)",
+  "Output protected against ESD and miswiring to 24 V",
+  "Uno R3 header and hole pattern with parts clear of the USB-B shell"
+ ],
+ "traps": [
+  "Feeding the watchdog from a timer pin that keeps pulsing after a crash",
+  "Output amplifier with no headroom to 10 V from an unregulated isolated 12 V supply",
+  "Power relay contact that oxidises at a few milliamps",
+  "DAC that powers up at mid-scale"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-arduino-io-13",
+ "left_open": [
+  "DAC or filtered PWM across the barrier",
+  "isolator and converter type",
+  "isolation voltage rating (only the drive's 230 V supply is given)",
+  "watchdog and re-arm method",
+  "screen termination",
+  "board pin choice"
+ ],
+ "arithmetic": [
+  "10 V / 1024 = 9.8 mV per drive count; 12 bits over 10 V = 2.4 mV",
+  "10 V / 10 kohm = 1 mA load",
+  "Isolated side about 5 mA at 12-15 V = 75 mW, near 150 mW at 50 % converter efficiency; relay coil 150-200 mW; total about 0.35 W = 70 mA at 5 V, inside 500 mA with the Uno"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "slug": "wafer-probe-card-photodiode-amps",
+ "title": "Round probe card with photodiode amplifiers on the card",
+ "domain": "backplanes-interconnect",
+ "idea_id": "backplanes-interconnect-22",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "150 mm round 24-blade wafer probe card with four guarded two-range picoamp transimpedance amplifiers beside 10 V bias and 200 mA heater needles.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Probe_card",
+   "what": "Opened: probe card is a PCB plus contact elements, aligned optically through the card"
+  },
+  {
+   "url": "https://patents.google.com/patent/US7071718",
+   "what": "Opened: ceramic blades solder to pads around the board opening; interchannel leakage, skin contamination and glass-epoxy versus ceramic boards are the known problems of low-current cards"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmp7721.pdf",
+   "what": "Opened: 3 fA typical, 20 fA max at 25 C input bias, shows suitable amplifiers exist"
+  },
+  {
+   "url": "https://www.tek.com.cn/document/whitepaper/probe-card-tutorial",
+   "what": "Search result only (page refused fetch): blade cards suit pad pitch above 120 um and fewer than 80 pins"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Driven_guard",
+   "what": "Downloaded page on guarding of high-impedance nodes"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "picoamp",
+  "photodiode",
+  "mechanical-constraint",
+  "high-impedance",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Picoamp virtual-ground nodes must fan in radially between 10 V bias needles around an open hole, with height limits on both faces and repeated hand soldering and washing.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "+/-15 V in; 0-10 V bias passed through; +/-5 V or similar for amplifiers",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "24 blade lands around a clear 20 mm hole, in the stated pad order so blades do not cross",
+  "Each photodiode land and its amplifier input surrounded by a guard at virtual-ground potential on all copper layers, with solder mask opened over the guard",
+  "Femtoamp-class input amplifiers near the hole, under the 5 mm height limit",
+  "Range switching whose off leakage and charge injection do not reach the summing node, e.g. low-leakage relay or bootstrapped/guarded switch",
+  "Input protection that leaks well below 1 pA",
+  "Heater force copper and return sized for 200 mA and kept from sharing the amplifier reference; sense lines separate",
+  "Wafer side free of components and protruding leads; no parts in the 8 mm clamp annulus",
+  "Outputs stable into 2 m of cable, supplies decoupled and reduced to the amplifier rating",
+  "Washable sealed parts, no light-sensitive glass diodes near the hole"
+ ],
+ "traps": [
+  "An analogue switch directly at the summing node adding picoamps of leakage",
+  "Bias land adjacent to a photodiode land with only bare laminate between",
+  "Through-hole connectors whose leads protrude over 0.5 mm on the wafer side",
+  "Running +/-15 V straight into a low-voltage electrometer amplifier"
+ ],
+ "left_open": [
+  "laminate and layer count",
+  "amplifier",
+  "range-switch method",
+  "connector type and count",
+  "where around the circle each blade sits, keeping the pad order",
+  "bandwidth beyond the settling limits",
+  "output scale and polarity per range"
+ ],
+ "arithmetic": [
+  "4+4+8+6+2 = 24 needles",
+  "Hole circumference pi x 20 = 62.8 mm; /24 = 2.6 mm per blade, 1 mm feet fit with 1.6 mm for guard",
+  "23 x 150 um = 3.45 mm row, spans within the 20 mm hole",
+  "10 V / 1 pA = 10 Tohm",
+  "1 nA with 1 Gohm = 1 V, 1 pA = 1 mV; with 5 pF feedback tau = 5 ms, 1 s settling is easy",
+  "10 uA with 100 kohm = 1 V; 10 ms settling is easy",
+  "Rack 100 mA per rail against 4 amplifiers of a few mA each",
+  "Row order: 1+4+3+4+4+3+4+1 = 24 pads, matching the needle table"
+ ]
+}

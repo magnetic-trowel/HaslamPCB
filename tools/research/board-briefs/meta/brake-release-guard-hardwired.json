@@ -1,0 +1,63 @@
+{
+ "slug": "brake-release-guard-hardwired",
+ "title": "Brake release guard for our driverless race car, hardware only",
+ "domain": "src-student-teams",
+ "idea_id": "src-student-teams-11",
+ "length_band": "short",
+ "summary": "Hardware-only interlock that energises two brake-release valves only while heartbeat, loop, pressure and arming are good.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://formulastudent.de/fileadmin/user_upload/all/2024/rules/FS-Rules_2024_v1.1.pdf",
+   "what": "T 15.2-15.4: passive mechanical energy, power loss brakes, 200 ms reaction limit, half performance after a single failure"
+  },
+  {
+   "url": "https://www.eurocircuits.com/student-projects/tu-delft-hyperloops-custom-safety-system-mixed-signal-board/",
+   "what": "A pod team rebuilds an analog-only braking board every year to exclude software faults"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "redundancy",
+  "inductive-load",
+  "industrial-24v",
+  "harsh-environment"
+ ],
+ "distinct_because": "Correctness is defined by single-fault behaviour, including latent switch shorts and harness shorts, with fast coil decay.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "20-30 V in; 5 V logic",
+ "max_current_A": 1.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Detect the heartbeat by its edges so either stuck level trips",
+  "Switch each valve with two independently driven elements, one on each side of the coil, so a wire shorted to battery cannot hold it",
+  "Duplicate the decision path so no shared part can release both brakes",
+  "Allow an elevated coil clamp voltage for decay within 10 ms, with switches rated for battery plus clamp",
+  "Make each switch testable individually before arming, with visible evidence",
+  "Treat pressure signals outside the valid band as a trip, and keep a short on one sensor supply from disturbing the other channel",
+  "Require a fresh edge of the arming switch after a trip",
+  "Latch only the first cause and isolate or buffer the status link"
+ ],
+ "traps": [
+  "A freewheel diode across each coil",
+  "Two series transistors sharing one gate driver or one logic gate",
+  "A latch that powers up in the released state",
+  "Switch leakage or a test pulse wrongly holding or dropping a valve"
+ ],
+ "left_open": [
+  "Logic family",
+  "Self-test method",
+  "Clamp method",
+  "Connector family",
+  "Whether status link is isolated"
+ ],
+ "arithmetic": [
+  "Valve 24 V / 0.5 A = 48 ohm; 0.62 A at 30 V, 1.25 A for two",
+  "At 0.4 H: time constant 8.3 ms; diode clamp takes about 17 ms to 10%; a 48 V clamp about 3 ms",
+  "Stored energy 0.5 x 0.4 x 0.5^2 = 50 mJ per release",
+  "6 bar = 0.5 + 0.6 x 4.0 = 2.9 V",
+  "Heartbeat 50 ms + decay 10 ms = 60 ms; loop path about 10 ms of the 200 ms limit"
+ ]
+}

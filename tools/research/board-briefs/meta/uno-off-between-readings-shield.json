@@ -1,0 +1,81 @@
+{
+ "slug": "uno-off-between-readings-shield",
+ "title": "Shield that turns its own Arduino off between readings",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-20",
+ "length_band": "medium",
+ "summary": "Uno R3 logging shield that powers the whole Arduino from four AA cells for five seconds every ten minutes and removes all power in between.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "http://www.gammon.com.au/power",
+   "what": "measured Uno R3 draw: about 50 mA through the jack, 49 mA through the 5 V pin, 34.5 mA with the processor asleep"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-tpl5110-power-timer-breakout",
+   "what": "power timer breakout, about 20 uA standing current"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-data-logger-shield/shield-overview",
+   "what": "logger shield: card level shifting, own 3.3 V regulator because card writes could reboot some Arduinos"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Uno R3 input range 7-12 V on VIN/jack, header pinout"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf",
+   "what": "USB 5 V reaches the 5 V rail through a transistor switch"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AA_battery",
+   "what": "alkaline AA capacity 1,700-2,850 mAh"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "level-shifting",
+  "power-buckboost",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The shield removes power from its own host, so every shared pin becomes a leakage path and the host cannot be trusted to hold its own supply on.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "4.0-6.4 V in; 5 V to Uno; 3.3 V for card; always-on clock supply",
+ "max_current_A": 0.4,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Regulated 5 V into the 5 V pin over 4.0-6.4 V input, either side of the output voltage",
+  "True disconnect when off: converter output and input leakage included in the 20 uA budget",
+  "No path from clock, its pull-ups, alarm line or battery divider into the unpowered Uno",
+  "Latch ignores a floating done pin at boot, with an independent timeout near one minute",
+  "Reverse blocking so USB-fed 5 V cannot reach the converter input or the cells, and the shield supply is not started while USB already holds the 5 V rail up",
+  "3.3 V card supply good for 150 mA bursts, with level translation and removed with the Uno supply",
+  "Clock backed up through a cell change",
+  "Uno R3 outline with clearance over USB and jack, card accessible from an edge"
+ ],
+ "traps": [
+  "Four AAs wired straight to the 5 V pin or to VIN",
+  "I2C pull-ups to the always-on supply feeding the dead Uno",
+  "Using the Uno 3.3 V pin (50 mA) for the card",
+  "Done pin active in the state it floats to"
+ ],
+ "left_open": [
+  "clock chip and backup method",
+  "converter type",
+  "timer from clock alarm or separate part",
+  "which pins, apart from bus pins",
+  "reverse battery protection",
+  "moisture protection"
+ ],
+ "arithmetic": [
+  "49 mA from 2500 mAh: 51 h, about two days",
+  "On time 5 s in 600 s = 1/120",
+  "On-state average about 50 mA Uno + 10 mA probes + 10 mA card = 70 mA at 5 V = 0.35 W; /0.85 = 0.41 W; at 5 V mean cell voltage 82 mA; /120 = 0.69 mA",
+  "0.69 + 0.02 = 0.71 mA; 100 days = 1.7 Ah from a 2-2.5 Ah cell",
+  "Peak: (50 + 10 + 150) mA x 5 V / 0.85 / 4 V = 0.31 A if the card supply is linear from 5 V"
+ ]
+}

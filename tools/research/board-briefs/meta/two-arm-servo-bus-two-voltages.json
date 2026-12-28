@@ -1,0 +1,81 @@
+{
+ "slug": "two-arm-servo-bus-two-voltages",
+ "title": "One USB board for a pair of teaching robot arms",
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-07",
+ "length_band": "medium",
+ "summary": "USB-C hub board with two independent 1 Mbit/s half-duplex servo buses, one at 7.4 V 5 A and one at 12 V, proof against the arms being plugged into each other's port.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://wiki.seeedstudio.com/bus_servo_driver_board/",
+   "what": "Opened: 5-12 V adapter whose supply must match the servos, jumper settings, warning to disconnect power before plugging"
+  },
+  {
+   "url": "https://www.waveshare.com/wiki/Bus_Servo_Adapter_(A)",
+   "what": "Opened: input voltage must match servo voltage; UART/USB jumper; 42 x 33 mm"
+  },
+  {
+   "url": "https://www.waveshare.com/wiki/ST3215_Servo",
+   "what": "Opened: 12 V servo, 1 Mbps half duplex, 200 mA no-load, 2.7 A locked rotor"
+  },
+  {
+   "url": "https://www.feetechrc.com/en/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear.html",
+   "what": "Opened: 7.4 V STS3215 operating range 6-7.4 V, 2 A stall at 6 V, half-duplex serial up to 1 Mbps, 150 mm lead"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main/README.md",
+   "what": "Opened: leader arm always 7.4 V, follower optionally 12 V needing a 12 V 5 A+ supply, six servos in each arm"
+  }
+ ],
+ "challenges": [
+  "usb-fs",
+  "power-buck",
+  "hot-swap",
+  "surge-esd",
+  "mixed-signal",
+  "thermal"
+ ],
+ "distinct_because": "Two identical-looking servo buses at different voltages share one board, so protection against a cross-plugged chain matters as much as the automatic half-duplex turnaround.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "12 V in; 7.4 V 5 A; 5 V USB; 3.3 V logic",
+ "max_current_A": 10,
+ "named_parts": [
+  "STS3215 servos (off board)"
+ ],
+ "good_design_must": [
+  "Direction control derived from the transmitted data or a USB-serial transmit-enable output, releasing the line well inside one bit after the last stop bit",
+  "Defined idle level on each bus with a pull-up strong enough for 1 Mbit/s on 1.5 m of cable",
+  "Leader rail set below 7.4 V including tolerance (for example about 7.2 V), with no overshoot and a clamp or sink for regenerated energy",
+  "Mechanical keying or sensing that keeps 12 V off a 7.4 V chain by default",
+  "Independent current limit or electronic fuse with latch-off and soft start on each arm",
+  "USB VBUS isolated from the servo supplies, and data buffers that do not back-power the PC side when 12 V is absent",
+  "Data pins that survive contact with the adjacent servo supply pin during plugging",
+  "Copper and heat spreading for about 2.5-3 W converter loss without a fan"
+ ],
+ "traps": [
+  "Turnaround timed by PC software or a slow RC that clips the servo's reply",
+  "A buck set to 7.4 V nominal that exceeds the servos' maximum with tolerance or overshoot",
+  "Follower current limit so high that a stall pulls down the common 12 V input and resets the leader",
+  "Assuming a hand-moved leader arm only consumes power"
+ ],
+ "left_open": [
+  "dual USB-serial chip or microcontroller",
+  "keying or detection against cross-plugging",
+  "current-limit thresholds for the follower",
+  "bus buffer and logic level",
+  "handling of regenerated energy",
+  "connectors and board size",
+  "supply connector"
+ ],
+ "arithmetic": [
+  "Leader: 7.4 V x 5 A = 37 W; at 93 % 39.8 W in, 3.3 A from 12 V, 2.8 W loss",
+  "Leader 3.3 A + follower 5 A = 8.3 A, below 10 A",
+  "Six stalled 12 V servos: 6 x 2.7 = 16.2 A, above the supply, so the follower port needs its own limit",
+  "1 Mbit/s: 10 us per byte, 1 us per bit",
+  "100 Hz polling: 10 ms per cycle; six servos x about 25 bytes request+reply = 150 bytes = 1.5 ms plus turnarounds, fits full-speed USB with synchronous reads",
+  "Two ports at 1 Mbit/s are well within 12 Mbit/s USB"
+ ]
+}

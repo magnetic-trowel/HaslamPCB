@@ -1,0 +1,67 @@
+{
+ "slug": "weighbridge-eight-cell-digital-junction-box",
+ "title": "Eight-cell digital junction box for truck scales",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-15",
+ "summary": "Digitises eight 350 ohm load cells separately in a damp roadside box, with per-cell excitation, surge protection and fully isolated 300 m power and RS-485.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1235.pdf",
+   "what": "Bridge converter: about 0.05-0.1 uV p-p at 10 SPS and gain 128, 1 nV/C chop drift (10 nV/C without), AC excitation control, three inputs"
+  },
+  {
+   "url": "https://www.ics-schneider.de/feuchtigkeit-im-waegezellen-summierkasten-kriechstroeme-signaldrift-und-abdichtung-systematisch-pruefen/?lang=en",
+   "what": "Moisture films in summing boxes, leakage between excitation and signal, intermittent zero drift"
+  },
+  {
+   "url": "https://res.cloudinary.com/flintec/image/upload/v1752502060/strapiDev/kpfd_8_datasheet_en_f4a59058c0.pdf",
+   "what": "Commercial eight-cell box: IP66, screw terminals, surge arrestors, long narrow outline"
+  },
+  {
+   "url": "https://weighingreview.com/content/load-cell-diagnostics",
+   "what": "Search result: junction box corrosion and loose terminals as common failures"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "surge-esd",
+  "long-cable",
+  "power-isolated",
+  "harsh-environment"
+ ],
+ "distinct_because": "Surge clamps, damp terminals and thermocouples at eight field connections each inject errors larger than the converter noise, and one failed cable must stay contained.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "15-30 V in; isolated 5 V excitation and analogue; 3.3 V; separate bus-side supply",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Each cell has its own current-limited, self-recovering, reversible excitation so a shorted cable leaves seven working",
+  "Conversion is ratiometric to each cell's sense lines, with all eight cells converted within 100 ms",
+  "Terminal order and guarding stop excitation-to-signal surface leakage; leakage paths meet over 650 Mohm or go to a harmless node",
+  "Clamp and filter leakage on the signal lines is below about 4 nA (or matched) at 60 C",
+  "Staged surge protection returns to the earth stud beside the connectors, not through the measuring ground",
+  "Both the 24 V input and RS-485 are isolated from the measuring side, with a barrier rated for the 4 kV surge or coordinated with arrestors",
+  "Input accepts 15-30 V, reversal and surge; total under 3 W",
+  "Open, shorted and out-of-range cells are detectable through excitation current and signal checks"
+ ],
+ "traps": [
+  "Placing excitation-plus directly beside a signal terminal",
+  "Low-voltage TVS diodes on signal lines leaking microamps when hot: 1 uA is about 500 kg",
+  "Isolating RS-485 while the 24 V return is common",
+  "One shared excitation rail or reference that any single shorted cell pulls down"
+ ],
+ "arithmetic": [
+  "5 V / 350 ohm = 14.3 mA; x8 = 114 mA, 0.57 W",
+  "2 mV/V x 5 V = 10 mV for 30 t; 20 kg = 6.67 uV; 2 kg = 0.67 uV",
+  "Eight converters at 0.1 uV p-p each: sqrt(8) x 0.1 = 0.28 uV = 0.85 kg p-p on the total",
+  "Leak R from signal to excitation: 2.5 V x 175 ohm / R; 1 Mohm gives 437 uV = 1.3 t; 0.67 uV needs 656 Mohm",
+  "0.67 uV / 175 ohm = 3.8 nA",
+  "Drift 4 kg per 5 C = 1.33 uV on the sum = 33 nV/C per cell if all move together; 1-10 nV/C converter drift fits",
+  "300 m of 0.75 mm2: 600 m x 0.0237 ohm/m = 14.2 ohm; 3 W at 24 V = 0.125 A, 1.8 V drop",
+  "About 75 bytes x 10/s = 6 kbit/s of data, 7.5 kbaud with start and stop bits, 39 % of 19,200 baud"
+ ]
+}

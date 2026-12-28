@@ -1,0 +1,71 @@
+{
+ "slug": "bayard-alpert-ion-gauge-controller",
+ "title": "Controller for second-hand hot-filament vacuum gauges",
+ "domain": "physics-lab",
+ "idea_id": "physics-lab-11",
+ "length_band": "medium",
+ "summary": "Controller for bare Bayard-Alpert ion gauges: regulated filament emission, 180 V grid, picoamp collector electrometer and fast hardware filament protection.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://cdn.hackaday.io/files/1908128960/ig2200.pdf",
+   "what": "Commercial controller manual: grid +180 V, filament +30 V, collector 0 V, sensitivity 10/Torr, emission 1-25.5 mA, range 9.9e-4 to 2e-9 Torr"
+  },
+  {
+   "url": "https://mmrc.caltech.edu/Vacuum/SRS%20IGC100/igc100m_2-10.pdf",
+   "what": "Filament supply 7 A 7 V, grid 180 V to 12 mA, emission 0.1-10 mA practice, overpressure threshold 1e-3 Torr for tungsten, filament life near 1e-3 Torr"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hot-filament_ionization_gauge",
+   "what": "Electrode potentials, picoamp collector current, damage when hot at high pressure"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "high-voltage",
+  "creepage",
+  "safety-interlock",
+  "mixed-signal"
+ ],
+ "distinct_because": "A picoamp electrometer shares a board with a 30 W filament supply sitting at 30 V and a 180 V node, inside a thermionic emission control loop.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "24 V in; 180 V grid; 30 V bias; 0-6 V filament floating at 30 V; analogue and 3.3 V rails",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Collector input guarded and separated from the 180 V node, low-leakage protection and range switching, cleanable or slotted area",
+  "Electrometer spanning about 10 pA to 100 uA without manual ranging",
+  "Bias supply able to sink the full emission current, since emission flows into the 30 V node",
+  "Emission measured independently of leakage and filament current, regulated to 1 % at 0.1-10 mA",
+  "Filament current limit and soft start, with a bounded time to reach emission",
+  "Hardware shutdown path within 50 ms, latched, with cause reported, independent of the processor",
+  "Grid supply current-limited and disabled when cable detect or interlock opens; live lamp driven from the 180 V itself",
+  "Earth/chamber/USB grounding arranged so laptop currents do not enter the collector return"
+ ],
+ "traps": [
+  "30 V bias from a source-only regulator that is pushed up by emission current",
+  "180 V routed or connected next to the collector pin",
+  "Voltage-driven filament at full output into a cold wire",
+  "Fixed collector-current trip level that ignores the chosen emission, so the pressure limit is wrong by up to 100 times",
+  "Overpressure trip done only in firmware, or taken from a slow filtered pressure value"
+ ],
+ "left_open": [
+  "Filament converter topology",
+  "Electrometer type and ranging",
+  "USB isolation or other grounding scheme",
+  "Electrode connector type",
+  "Cable-detect method",
+  "Display module and MCU",
+  "Allowance for filament voltage drop in the 3 m cable"
+ ],
+ "arithmetic": [
+  "I = S*Ie*P: 10/Torr*1 mA*1e-9 = 10 pA; *1e-3 = 10 uA; at 10 mA and 1e-3 Torr 100 uA; at 0.1 mA and 1e-3 Torr 1 uA",
+  "Leakage from the +180 V grid into the collector node has the same sign as ion current, so dirt reads as false high pressure",
+  "1 pA (10 % of 10 pA) from 180 V needs more than 1.8e14 ohm without a guard",
+  "Filament 6 V x 5 A = 30 W, about 35 W at the input; grid 180 V x 10 mA = 1.8 W; total under 45 W of 72 W",
+  "1 V/decade: 1e-11 to 1e-2 Torr fits 0-10 V"
+ ]
+}

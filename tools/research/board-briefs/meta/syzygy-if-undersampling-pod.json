@@ -1,0 +1,75 @@
+{
+ "slug": "syzygy-if-undersampling-pod",
+ "title": "SYZYGY pod: dual 14-bit IF sampler with its own clock",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-10",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Single-width SYZYGY Standard pod with two transformer-coupled 14-bit 125 MS/s channels and an on-board low-jitter clock for undersampling 70 and 144 MHz signals.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/an/slyt379/slyt379.pdf",
+   "what": "Jitter-limited SNR formula, 400 fs gives 72 dB at 100 MHz"
+  },
+  {
+   "url": "https://docs.opalkelly.com/syzygy-peripherals/szg-adc-ltc226x/",
+   "what": "Existing dual 14-bit pod: FPGA clock by default, SMA clock only after resistor changes, serial LVDS pin use, DNA fields, 500 mA on 3.3 V, readback problem caused by a level translator"
+  },
+  {
+   "url": "https://docs.opalkelly.com/syzygy-peripherals/szg-adc-ltc226x/syzygy-adc-ip/",
+   "what": "Lane, frame and clock connections of a dual serial-LVDS pod at 125 MS/s"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/adc3244.pdf",
+   "what": "Feasibility part: dual 14-bit 125 MS/s, 130 fs aperture jitter, 73.5 dBFS thermal noise, 540 MHz bandwidth, 2 Vpp full scale, two-wire serial LVDS at 7x"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "clock-jitter",
+  "lvds",
+  "mixed-signal",
+  "mechanical-constraint",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Undersampling at 144 MHz makes the pod's own clock and its supply the noise limit, on a small module fed by FPGA rails and governed by a pod identification standard.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 6,
+ "voltages": "5 V and 3.3 V from carrier; 1.8 V analog and digital, clean clock rail; carrier-set VIO",
+ "max_current_A": 0.4,
+ "named_parts": [
+  "Samtec QTE-020 (SYZYGY Standard connector)"
+ ],
+ "good_design_must": [
+  "Oscillator plus clock path under about 270 fs rms integrated jitter, supplied from its own low-noise regulator",
+  "ADC with input bandwidth well above 150 MHz and specified SNR above 70 dBFS near 144 MHz",
+  "Balun and termination network matched over 60-150 MHz including the ADC's sampling kick-back",
+  "External clock selection that powers down or isolates the unused source",
+  "Data, bit clock and frame on the port's differential pairs with the bit clock on a clock-capable pair, 100 ohm and length matched",
+  "DNA MCU on the always-present 3.3 V, with address strap read and pod regulators or outputs held off until VIO is valid",
+  "Control-line level shifting that works in both directions across the declared VIO range",
+  "Quiet rails derived by filtering and linear regulation from the noisy carrier supplies"
+ ],
+ "traps": [
+  "Feeding the sample clock through FPGA or general logic and losing the SNR",
+  "Sharing the oscillator rail with the LVDS driver supply",
+  "Using a level translator that cannot pass the register readback line",
+  "Leaving the on-board oscillator running while the external clock is in use"
+ ],
+ "left_open": [
+  "ADC, oscillator and regulators",
+  "balun ratio and exact full-scale level",
+  "how the clock source is selected",
+  "layer count and declared VIO range"
+ ],
+ "arithmetic": [
+  "70 MHz at 125 MS/s folds to 55 MHz (2nd zone); 144-148 MHz folds to 19-23 MHz (3rd zone)",
+  "jitter: -20log(2*pi*144e6*270e-15)=72.2 dB",
+  "ADC3244 alone near 144 MHz about 71.5 dBFS full Nyquist (datasheet 72.1 at 100, 71.4 at 170 MHz); adding 270 fs external clock at 72.2 dB gives 68.8 dBFS, so 68 dBFS is reachable but tight",
+  "2-wire serial: 14 bit x 125 MS/s / 2 = 875 Mb/s per pair; 4 data + frame = 5 of the 8 data pairs, bit clock on the port's separate pod-to-carrier clock pair",
+  "2 Vpp across 50 ohm = +10 dBm full scale with a 1:1 balun",
+  "power: ADC 0.33 W max, oscillator 0.1-0.2 W, linear regulation loss and MCU below 0.6 W, about 1.1 W total against 1.5 W"
+ ],
+ "notes": "syzygyfpga.io refuses automated access (403), so the pod outline is referred to, not quoted. ADC3244 showed about 27 pcs at JLCPCB on the day checked; LTC2268 and AD9648 showed none, hence no named converter."
+}

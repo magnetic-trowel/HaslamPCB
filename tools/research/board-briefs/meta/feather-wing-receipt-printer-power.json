@@ -1,0 +1,75 @@
+{
+ "slug": "feather-wing-receipt-printer-power",
+ "title": "Receipt printer wing that runs from the Feather's own battery",
+ "domain": "easy-small-hosts",
+ "summary": "Feather-width wing that feeds a small thermal printer 2 A bursts from on-board stored energy while limiting battery draw to 1 A.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://learn.adafruit.com/mini-thermal-receipt-printer?view=all",
+   "what": "58 mm printer needs 5-9 V DC and at least 2 A, damaged by 12 V; 3.3 V serial, 5 V tolerant; brownout warning"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-feather/feather-specification?view=all",
+   "what": "0.9 x 2.0 inch outline, header positions, 3.3 V logic, VBAT use by wings, EN does not remove VBAT, longer boards allowed"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-huzzah32-esp32-feather?view=all",
+   "what": "ESP32 Feather with PCB antenna module at the end of the board; BAT pin tied to the LiPo connector"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-current",
+  "mechanical-constraint",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The converter is sized for average power with a hard input-current limit, and stored energy on a Feather-width board carries the printing peaks.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "3.4-4.2 V cell; 5-9 V printer supply; 3.3 V logic",
+ "max_current_A": 2,
+ "named_parts": [
+  "Adafruit Feather format"
+ ],
+ "good_design_must": [
+  "Battery current limited to 1 A in all states, including charging empty storage and a shorted printer lead",
+  "Storage with enough energy and low enough series resistance for 2 A over 0.3 s without falling below 5 V",
+  "Printer supply never above 9 V",
+  "If series supercapacitors are used, voltage rating and balancing handled within the sleep budget",
+  "Real load disconnect: the boost path does not leak cell voltage to the printer when off",
+  "Serial lines isolated or high-impedance when the printer is unpowered",
+  "Off when EN is low, and under 20 uA in total",
+  "Tail kept free of copper and tall parts near the ESP32 antenna"
+ ],
+ "traps": [
+  "Boost sized for 10 W straight from the cell",
+  "Bulk electrolytic of a few hundred microfarads assumed to be enough",
+  "Limiting the inductor or output current and calling it a battery limit",
+  "Printer back-powered through its RX pin",
+  "Feeding the printer straight from a high storage voltage, so the resistive head takes 2.5 times the power"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-small-hosts-04",
+ "left_open": [
+  "storage type and voltage",
+  "one or two conversion stages",
+  "input-current limit method",
+  "ready signal pin and threshold",
+  "printer connectors",
+  "which side carries the tall parts"
+ ],
+ "arithmetic": [
+  "5 V x 2 A = 10 W; at 3.7 V and 90% efficiency 3.0 A from the cell",
+  "1 A x 3.4 V x 0.88 = 3.0 W available at empty cell against 5 V x 0.5 A = 2.5 W average",
+  "Logo: 10 W x 0.3 s = 3 J, of which about 0.9 J comes live and 2.1 J from storage",
+  "Printer fed direct from storage at 5.4 V falling to 5.0 V: about 10.8 W x 0.3 s = 3.2 J, 0.9 J live, 2.3 J from storage, about 1.1 F before ESR",
+  "Storage at 8 V falling to 6 V behind a second converter giving 5 V: 2.1 J needs 0.15 F before losses",
+  "Resistive head fed 8 V direct: 3.2 A, 26 W, and text averages 6.4 W against 3.0 W available unless firmware shortens the heating time",
+  "10 s start at 3 W gives 30 J, ample for either",
+  "2000 mAh cell: 1 A limit is 0.5C",
+  "20 uA x 30 days = 14 mAh",
+  "Average current and logo time are design assumptions"
+ ]
+}

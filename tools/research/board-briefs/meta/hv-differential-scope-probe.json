@@ -1,0 +1,77 @@
+{
+ "slug": "hv-differential-scope-probe",
+ "idea_id": "probes-adapters-01",
+ "title": "Differential probe for looking at the hot side of power supplies",
+ "domain": "probes-adapters",
+ "summary": "USB-powered +/-1 kV high-impedance differential oscilloscope probe with 1:50 and 1:500 ranges, 50 ohm output and full common-mode range in both.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/oshw-diy-1kv-100mhz-differential-probe-(dilemma-vs-hope)",
+   "what": "DIY build: 45 dB CMRR at 1 MHz, 25 dB at 10 MHz, about 200 mVpp noise; resistor voltage rating, tempco and clearance criticism"
+  },
+  {
+   "url": "https://circuitcellar.com/research-design-hub/high-voltage-differential-probe/",
+   "what": "4 Mohm string of four resistors, about 2.5 pF top capacitance, trimming procedure, FET-input amplifiers; resistor string limited to 800 V"
+  },
+  {
+   "url": "https://eevblog.com/forum/projects/high-voltage-differential-probe-design-for-review",
+   "what": "Divider tolerance and strays dominate CMRR; copper under the dividers; earthed metal box concerns"
+  },
+  {
+   "url": "https://www.batronix.com/files/Micsig/DP-Serie/DP-Brochure-EN.pdf",
+   "what": "Search result: commercial 50x/500x probe class, CMRR >80 dB DC, >60 dB 100 kHz, >30 dB 10 MHz"
+  },
+  {
+   "url": "https://ti.com/document-viewer/lit/html/SLLA563/GUID-A26A8BF1-0AA9-4DB6-9517-AC5574D7E3FF",
+   "what": "Search result among those reproducing IEC 61010-1 creepage/clearance figures for 300-600 V and 600-1000 V"
+  },
+  {
+   "url": "https://www.mouser.co.za/new/pomona-electronics/pomona-73099-safety-jacks",
+   "what": "PCB right-angle 4 mm safety jack rated 1000 V CAT III exists"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "high-impedance",
+  "low-noise-analog",
+  "emi-sensitive",
+  "surge-esd"
+ ],
+ "distinct_because": "Two picofarad-level dividers must match to 0.1 % in capacitance while being physically long for creepage, and the sensitive range must still accept full common mode.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "+/-1000 V peak inputs; 5 V USB; about +/-5 V analog",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Build each divider top leg from enough series resistors (about 11 of 200 V-rated 1206 with 400 V overload rating, or fewer HV-rated parts, so 1000 V peak stays inside the rating with one shorted, and a 4 kV surge inside the overload rating) and voltage-rated C0G capacitors, total >=4 Mohm per input to ground",
+  "Keep first-stage common-mode range at full +/-1000 V in the 1:50 range (fixed ~1:500 divider followed by about x10 gain, or an equivalent)",
+  "Mirror-symmetric placement and copper for both dividers, with no uncontrolled ground copper beside or under them; any shield symmetric and included in compensation",
+  "Provide DC CMRR trim, AC (capacitive) CMRR trim and compensation accessible from the low-voltage side with insulated tool",
+  "Reinforced creepage for 600 V rms (about 6-12 mm by material group; FR-4 group III gives the large end) between HV section and user-accessible/low-voltage parts; slots if needed",
+  "Use low-input-current FET-input amplifiers with clamps whose leakage and capacitance do not spoil match",
+  "Drive +/-2 V behind 50 ohm (20 mA into 50 ohm load) from bipolar rails with >=450 V/us slew",
+  "Detect over-range on each input's common mode as well as the output, with a pulse stretcher",
+  "Filter the negative/boost converter well away from the divider taps"
+ ],
+ "traps": [
+  "Switching the divider ratio for 1:50 so the input stage saturates on 400 V common mode",
+  "Using too few 1206 resistors: watts fine, volts exceeded",
+  "Ground plane under one divider only, wrecking CMRR",
+  "Treating the probe as isolated: BNC and USB shells are connected through the dividers to mains"
+ ],
+ "arithmetic": [
+  "1000 V / 500 = 2 V open circuit, 1 V into 50 ohm = 20 mA; 100 V / 50 = 2 V",
+  "60 dB = 0.1 %; 0.1 % of ~2.5 pF = 2.5 fF",
+  "1000 V peak across 4 Mohm = 0.25 mA; 600 V rms gives 90 mW per string; with eleven elements, one shorted raises current only to 0.275 mA and leaves 100 V on each of the others; a 4 kV surge is then 400 V each",
+  "Buffer noise ~6.5 nV/rtHz for the pair incl. gain resistors x sqrt(1.57 x 50 MHz) = 58 uV; x500 = 29 mV rms, less at 20 MHz; 1:500 range adds output stage noise, 150 mV allowed",
+  "50 MHz = 7 ns edge; 4 V x 0.8 / 7 ns = 457 V/us",
+  "Low-range signal check: 100 V / 500 = 0.2 V full scale at the first amplifier in the low range, 12 V gate drive = 24 mV",
+  "Supply: about 150 mA at 10 V total = 1.5 W, /0.8 = 1.9 W = 375 mA at 5 V, under 500 mA",
+  "400 V common mode at 35 dB (10 MHz) is 7 V error; at 60 dB is 0.4 V"
+ ],
+ "notes": "Idea corrected: CMRR targets kept but placed against commercial figures; EPC table was not rechecked. Brief states ratio definitions into 1 Mohm versus 50 ohm. Creepage values came from secondary sources; confirm against the standard. Safety jacks are hand-soldered, not JLC stock."
+}

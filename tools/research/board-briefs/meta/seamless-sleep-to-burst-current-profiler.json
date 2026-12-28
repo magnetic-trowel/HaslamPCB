@@ -1,0 +1,72 @@
+{
+ "slug": "seamless-sleep-to-burst-current-profiler",
+ "title": "Current profiler that follows a radio from sleep to transmit",
+ "domain": "lab-instruments",
+ "idea_id": "lab-instruments-05",
+ "length_band": "long",
+ "audience": "hobbyist",
+ "summary": "High-side autoranging current profiler, 50 nA to 1.5 A in a 1.8-5 V supply lead, streaming 500 kS/s with range and marker bits over high-speed USB.",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/193628-metashunt-high-dynamic-range-current-measurement",
+   "what": "Opened: need for one trace from 50 nA to 1.5 A on IoT devices using stepped shunts"
+  },
+  {
+   "url": "https://hackaday.io/project/162509-currentranger",
+   "what": "Opened: 10 mohm/10 ohm/10 kohm shunts, 10 uV/nA burden, over 300 kHz bandwidth, demand for glitch-free range changes"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_communications",
+   "what": "Opened: about 38 MB/s sustainable on a high-speed bulk endpoint, so 1.5 MB/s is easy there"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "picoamp",
+  "usb-hs",
+  "mixed-signal",
+  "fast-pulse"
+ ],
+ "distinct_because": "A high-side measurement must hand over between shunts in a few microseconds without browning out the target, while everything on the output node leaks below 10 nA.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "USB 4.4-5.25 V; measured rail 1.8-5 V high side",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "High-side sensing that works up to 5 V common mode from a 4.4 V USB supply, by a boosted rail or floating front end",
+  "Range-up decided in hardware in roughly 4 us or less including gate drive",
+  "Total series resistance of about 33 mohm or less at 1.5 A including terminals and switches",
+  "Leakage of clamps, voltage divider, marker inputs and off switches consistent with 10 nA at the target node",
+  "Hysteresis or hold time on range-down so ranges do not chatter",
+  "Range and changeover-invalid flags carried with each sample",
+  "High-speed USB with controlled 90 ohm pair and enough buffering for gap-free streaming",
+  "Survives 3 A output short and reversed input without the high-value shunt or amplifier seeing full voltage"
+ ],
+ "traps": [
+  "ESD clamp or voltage-measurement divider on the measured side of the shunt drawing microamps",
+  "Bulk capacitance added after the shunt, giving long time constants with a kilohm-range shunt",
+  "Front end powered from raw USB that cannot reach a 5 V common mode",
+  "Too few ranges, leaving microvolts of signal just above a changeover"
+ ],
+ "left_open": [
+  "number of ranges and shunt values",
+  "switched shunts or active feedback scheme",
+  "ADC type and count",
+  "processor with built-in or external high-speed USB PHY",
+  "supply rails for the front end",
+  "protection scheme and overload threshold",
+  "isolation from PC, not requested"
+ ],
+ "arithmetic": [
+  "50 mV / 1.5 A = 33 mohm total",
+  "100 mA into 4.7 uF = 21 mV/us; 100 mV less existing burden leaves roughly 3-4 us to act",
+  "100 pC / 2 us = 50 uA",
+  "500 kS/s x 3 bytes = 1.5 MB/s; full-speed bulk tops out at 19 x 64 bytes per ms = 1.2 MB/s",
+  "10 uA range with 50 mV full scale and 5 uV residual offset holds 2 % down to 250 uV, a 200:1 span, so three to four ranges cover 50 nA to 1.5 A",
+  "50 mV / 10 uA = 5 kohm; 5 kohm x 4.7 uF = 24 ms, why the target capacitor limits sleep bandwidth and why extra output capacitance hurts",
+  "5 V across a 1 Mohm divider is 5 uA, 100 times the lowest current"
+ ]
+}

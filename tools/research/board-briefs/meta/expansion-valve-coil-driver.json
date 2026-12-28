@@ -1,0 +1,77 @@
+{
+ "slug": "expansion-valve-coil-driver",
+ "title": "Pocket tester and driver for expansion valve coils",
+ "domain": "src-field-engineers",
+ "summary": "Pocket 18650-powered tool that sorts out any wiring of 5- or 6-wire unipolar valve coils, measures windings and drives the valve a counted number of steps.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.hvacrschool.com/electronic-expansion-valve-troubleshooting/",
+   "what": "Common identification, 40-50 ohm typical within 10 %, 26-750 ohm range, six-wire coils with two commons, diagnosis by sound"
+  },
+  {
+   "url": "https://www.hvacrschool.com/get-an-eev-open-like-magic/",
+   "what": "Magnet workaround for a stuck valve"
+  },
+  {
+   "url": "https://assets.danfoss.com/documents/375283/AI395332395118en-000301.pdf",
+   "what": "Unipolar 46 +/- 3 ohm coil, 500 half-step pulses, 30-90 pps"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "inductive-load",
+  "power-boost",
+  "mixed-signal",
+  "battery-charging",
+  "surge-esd"
+ ],
+ "distinct_because": "Every one of six pins must source, sink and measure because the wiring is unknown, and equal windings can be paired only by their magnetic coupling.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; 12 or 24 V boost; 3.3 V",
+ "max_current_A": 4.5,
+ "named_parts": [
+  "18650 cell"
+ ],
+ "good_design_must": [
+  "All six clips can independently source, sink and be measured",
+  "Ohmmeter range covering 26 to 1500 ohm between clips to 2 %, with lead and switch resistance handled",
+  "Transient or coupling measurement to pair the opposite windings",
+  "Switch and rail ratings and clamp path chosen for about twice 24 V on the undriven partner winding",
+  "Boost sized for about 4 A cell current at 3.2 V and output current limit",
+  "Survives 24 V AC (34 V peak) between any clips while off and on, detected before the bridges are enabled",
+  "Rail defaults to 12 V at every start",
+  "Cell reverse-insertion, undervoltage and charge protection",
+  "Half-step sequence with correct step counting; 24 V refused or current-limited on a coil that would exceed the power budget"
+ ],
+ "traps": [
+  "Half-bridge body diodes clamp the partner winding and short out the flux, costing torque",
+  "Claiming to detect opening direction from the wiring",
+  "Boost overvoltage when windings release energy into a lightly loaded rail",
+  "Body diodes rectify an external 24 V AC source into the rail"
+ ],
+ "length_band": "short",
+ "idea_id": "src-field-engineers-02",
+ "left_open": [
+  "processor and display",
+  "bridge or switch matrix scheme",
+  "pairing method",
+  "boost topology",
+  "clamp scheme",
+  "off-state current",
+  "step rate choice",
+  "what to do when 24 V is chosen on a low-resistance coil (refuse or limit current)",
+  "behaviour if USB is plugged in while clipped to a live board"
+ ],
+ "arithmetic": [
+  "26 ohm at 12 V = 0.46 A; two windings 0.92 A, 11 W",
+  "11 W / 0.85 / 3.2 V = 4.1 A from the cell",
+  "500 steps at 30 pps = 17 s; 17 s x 13 W = 220 J = 0.06 Wh; cell about 9 Wh, over 100 full strokes",
+  "Winding end to end is twice the common reading: 52 to 1500 ohm",
+  "24 V AC peak = 34 V; partner winding at 24 V drive swings to about 48 V",
+  "26 ohm at 24 V would be 44 W with two windings on, beyond the cell, so it must be refused or limited",
+  "Half stepping alternates one and two windings: 11 W peak, about 8.3 W average"
+ ]
+}

@@ -124,7 +124,7 @@ class LoopComp:
     'body'; widths[k]; zb[k] body height for 'body' hops; gnd_hop: index of the board hop
     on the return (ground) net, or None; gnd_nets: set of ground net names."""
 
-    def __init__(self, bv, terms, kinds, widths, zb, gnd_hop=None, gnd_nets=(), knobs=None, rvia=0.15, kern=None,
+    def __init__(self, bv, terms, kinds, widths, zb, gnd_hop=None, gnd_nets=(), rvia=0.15, kern=None,
                  body_min=None, detour=1.0):
         self.bv = bv
         self.T = terms
@@ -134,7 +134,6 @@ class LoopComp:
         self.gnd_hop = gnd_hop
         self.gnd_nets = set(gnd_nets)
         self.parts = tuple(sorted({t.i for t in terms}))
-        self.cos_min = knobs.pair_cos_min if knobs else 0.3
         self.detour = float(detour)          # c of the expected detour 1 + c sqrt(l) (priors.HOP_DETOUR)
         self.rvia = rvia
         n = len(terms)
@@ -173,13 +172,13 @@ class LoopComp:
         _, _, _, Hb, Nb = bv._hraster[-1]
         if self.kern is not None:
             return self.kern.loop_core(st.Xa, st.Ya, st.Ca, st.Sa, st.Ga, self.a_ti, self.a_lx, self.a_ly, self.a_body,
-                                       self.a_w, self.a_zb, self.a_bd, self.n, self.g, self.cos_min, bv.clearance,
+                                       self.a_w, self.a_zb, self.a_bd, self.n, self.g, bv.clearance,
                                        self.detour,
                                        bv.thickness, self.rvia, Hf, Hb, Nf, Nb, bv.gmask(self.gnd_nets), x0, y0, res,
                                        *self.a_scr)
         from .jit import PY
         return PY.loop_core(st.X, st.Y, st.C, st.S, st.G, self.l_ti, self.l_lx, self.l_ly, self.l_body, self.l_w,
-                            self.l_zb, self.l_bd, self.n, self.g, self.cos_min, bv.clearance, self.detour,
+                            self.l_zb, self.l_bd, self.n, self.g, bv.clearance, self.detour,
                             bv.thickness, self.rvia,
                             Hf, Hb, Nf, Nb, bv.gmask(self.gnd_nets), x0, y0, res, *self.l_scr)
 

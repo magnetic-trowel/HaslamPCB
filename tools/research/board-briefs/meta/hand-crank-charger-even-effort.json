@@ -1,0 +1,69 @@
+{
+ "slug": "hand-crank-charger-even-effort",
+ "title": "Hand-crank phone charger with an even handle",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-17",
+ "length_band": "medium",
+ "summary": "Hand-crank USB charger whose input stage makes the generator feel like a viscous load, with a battery-free energy buffer and a crank-power LED bar.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/06/11/ai-the-truly-environmentally-friendly-way/",
+   "what": "crank USB supply browned out on load peaks, needed a capacitor board, handle resistance followed the load"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "dedicated charging port: D+ and D- joined by up to 200 ohm, 0.5-1.5 A, no current limiting below 0.5 A"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Human-powered_equipment",
+   "what": "sustained human mechanical output of about 75 W for a labourer, so under 10 W at a hand crank is modest"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "power-buckboost",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The input converter regulates how the source feels (current proportional to speed) and the output has to adapt to it, the reverse of a normal supply.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "4-24 V generator in (either polarity); 5 V out; low-voltage buffer",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Input stage controlled for input current or power as a function of speed, not simply for output voltage",
+  "Input works from about 4 V open circuit to 24 V plus margin, and survives reversed cranking",
+  "Allows for the 3 ohm winding drop when inferring speed from terminal voltage",
+  "Buffer delivers 10 J usable within its voltage window, with cell balancing if capacitors are in series",
+  "USB-A presents as a dedicated charging port with current-limited output that falls with available power",
+  "Port enable has energy hysteresis so it does not chatter",
+  "Defined, gradual behaviour when the buffer is full, with overvoltage protection of the buffer",
+  "Cold start from zero stored energy without a control rail deadlock"
+ ],
+ "traps": [
+  "An ordinary constant-output converter on the crank draws more current as speed falls and stalls the handle",
+  "Buffer sized on total stored energy instead of the energy usable above the converter's cut-off",
+  "LED bar shows output power, so it moves with the phone",
+  "Buffer full: the input converter stops at once and the handle suddenly runs free",
+  "Dumping the full surplus (5-10 W) as heat inside a small unvented plastic case that a hand rests on"
+ ],
+ "left_open": [
+  "converter topology",
+  "buffer type, size and voltage",
+  "dump or ease off when full",
+  "how the phone is made to draw less",
+  "MCU or analog control"
+ ],
+ "arithmetic": [
+  "90 rpm: E = 12 V; 6 W at the terminals with 3 ohm needs 0.585 A at 10.25 V (1.03 W lost in the winding)",
+  "Two stages at about 0.9 each: 6 W x 0.81 = 4.9 W, less 0.2-0.3 W for LEDs and control = 4.6 W, about 5 V 0.9 A; about 1.4 W heat on the board",
+  "Equivalent board load about 17.5 ohm; at 30 rpm 4 V gives 0.195 A and 0.67 W",
+  "At 180 rpm the same law would give 24 W, hence the 10 W ceiling (0.44 A at 22.7 V)",
+  "Torque at 90 rpm about 7 W / 9.42 rad/s = 0.74 Nm before gear loss, 7.4 N on a 100 mm handle",
+  "5 W x 2 s = 10 J delivered, about 12 J from store at 85 %; 15 s x 5 W = 75 J available to fill it",
+  "Motor constants are assumed, representative figures"
+ ]
+}

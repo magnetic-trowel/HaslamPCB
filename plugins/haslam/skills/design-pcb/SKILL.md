@@ -6,6 +6,10 @@ description: Design a printed circuit board with HaslamPCB, from a plain-languag
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Design a PCB with HaslamPCB
 
+For review of an existing layout's connectivity, current distribution or
+voltage drop, use the lightweight review-pcb skill. It does not need the full
+installation below.
+
 You write the circuit; haslam's commands do the geometry and the checks. HaslamPCB is a beta: never tell the user a board
 is ready to order because the checks passed.
 

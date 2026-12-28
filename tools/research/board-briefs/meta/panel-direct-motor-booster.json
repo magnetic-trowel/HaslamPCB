@@ -1,0 +1,62 @@
+{
+ "slug": "panel-direct-motor-booster",
+ "title": "Motor starter for a fan or bilge pump run straight off a solar panel",
+ "domain": "solar-power",
+ "idea_id": "solar-power-24",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Analog buck that regulates its own input at the panel's best voltage to give a stalled 12 V motor more starting current, no battery and no firmware.",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/US20030169006A1/en",
+   "what": "Opened: battery-free panel-to-DC-motor driver; panel held at a fixed reference near 15 V, 16 V in cold regions; stalled motors as the problem"
+  },
+  {
+   "url": "https://www.altestore.com/static/datafiles/others/LCB_Solar_Pump_%26_Fan_Controller_Installation_and_Operation_Instructionsv2.pdf",
+   "what": "Search result only (direct fetch did not return the PDF): in low light the panel voltage drops to nearly zero and the pump stalls; boosted current starts it"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "inductive-load",
+  "motor-drive",
+  "harsh-environment"
+ ],
+ "distinct_because": "The converter regulates its input, not its output, from a source that collapses if pulled too hard, into a load that can be a dead short or a generator.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "0-25 V panel in; 0-14 V motor out",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Loop reduces duty when panel voltage falls below the setpoint, stable from open circuit to stall",
+  "Output voltage limit at 14 V and current limit at 5 A that override the panel loop",
+  "Clean start and restart from a slowly rising panel with no latched state; undervoltage lockout with hysteresis below the setpoint",
+  "Setpoint compensated about -70 mV per C from a sensor at the panel, with safe behaviour if the lead breaks",
+  "Path for motor current and back-feed so the input cannot be pumped above its ratings",
+  "Input parts rated well above 25 V plus surge, and reverse-panel protection with low loss",
+  "Bulk input capacitance rated for ripple and 60 C ambient",
+  "Parts and terminals that suit hand repair and coating"
+ ],
+ "traps": [
+  "An ordinary output-regulated buck, which drags the panel down and latches at its low-voltage point",
+  "Hiccup or latched overcurrent that treats a stalled motor as a fault",
+  "A synchronous stage that boosts motor energy back into the panel input",
+  "Compensating with the board's own temperature, which can be far from the panel's"
+ ],
+ "left_open": [
+  "controller chip or discrete analog",
+  "synchronous or diode rectifier",
+  "where and how panel temperature is sensed",
+  "limiting time in a jammed stall",
+  "reverse protection method",
+  "board size"
+ ],
+ "arithmetic": [
+  "50 W / 3 = 16.7 W, 0.98 A at 17 V",
+  "At 88 % = 14.7 W; into the 1 ohm stalled motor plus about 0.2 ohm of cable and terminals = 3.5 A at 4.2 V, against 0.98 A direct, about 3.6 times the torque",
+  "Full sun 50 W x 0.9 / 12 V = 3.75 A, inside the 5 A limit",
+  "17 V x 0.4 % = 68 mV per C; 25 C to 65 C moves the setpoint by 2.7 V"
+ ]
+}

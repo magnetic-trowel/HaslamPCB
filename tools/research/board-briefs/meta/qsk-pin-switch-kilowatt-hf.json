@@ -1,0 +1,94 @@
+{
+ "slug": "qsk-pin-switch-kilowatt-hf",
+ "title": "Silent antenna changeover for a 1.5 kW HF amplifier",
+ "domain": "rf-transmit",
+ "idea_id": "rf-transmit-03",
+ "length_band": "long",
+ "summary": "Four-port PIN diode transmit/receive switch for a 1.5 kW 1.8-30 MHz amplifier, with on-board high-voltage bias, verified changeover sequencing and an unpowered bypass.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.frostburg.edu/personal/latta/ee/qsk5/pindiodes/pindiodes.html",
+   "what": "opened: PIN bias, resistance and capacitance, eight series diodes in the receive path of a commercial switch"
+  },
+  {
+   "url": "https://www.frostburg.edu/personal/latta/ee/qsk5/hotswitching/hotswitching.html",
+   "what": "opened: hot switching burns out diodes and why it happens in practice"
+  },
+  {
+   "url": "https://www.frostburg.edu/personal/latta/ee/qsk5/handshake/handshake.html",
+   "what": "opened: 600 V bias, and go-ahead signal derived from sensed bias on both paths"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4532433",
+   "what": "opened: more than 325 V reverse bias for 1 kW, worse below 10 MHz"
+  },
+  {
+   "url": "https://lso.fe.uni-lj.si/literatura/VajeVT/PIN/priprava/AN3022.pdf",
+   "what": "opened: minimum reverse bias analysis; may be below peak RF voltage but diode fails if too low"
+  },
+  {
+   "url": "https://users.cecs.anu.edu.au/%7EGerard.Borg/engn4545_borg/PIN_DIODES/pin_diodes_chapter2.pdf",
+   "what": "opened: 1 kW HF switch example with 1 A forward and 500 V reverse bias"
+  },
+  {
+   "url": "https://www.frostburg.edu/personal/latta/ee/qsk5/schematic/MA4P4001B-402.pdf",
+   "what": "opened: high-power PIN family to 600 V parts, dissipation 7.5-12 W, thermal resistance"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-voltage",
+  "high-current",
+  "creepage",
+  "safety-interlock",
+  "thermal"
+ ],
+ "distinct_because": "Bias of an amp one way and hundreds of volts the other must be swapped and proved on a line carrying 1.5 kW from 1.8 MHz up, with hardware that never lets the diodes change state under RF.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 2,
+ "voltages": "11-15 V in; high-voltage bias of several hundred volts; up to 775 V peak RF",
+ "max_current_A": 7.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Transmit diodes chosen and biased for stored charge at 1.8 MHz with 11 A peak RF current",
+  "Off-state diode strings rated for bias plus peak RF (over 1 kV at 2:1 SWR), with voltage sharing",
+  "Bias chokes free of series resonance across 1.8-30 MHz and rated for full RF voltage and forward current",
+  "Hardware sequence: diode state sensed on both paths before amplifier key and go-ahead outputs",
+  "Return to receive gated by RF actually ending; lock-out on unexpected RF",
+  "High-voltage converter filtered and shielded so no products are heard in receive, or arranged to be quiet then",
+  "Diode heat taken into the enclosure through insulation that adds little capacitance",
+  "High-voltage bleed below 50 V in 5 s, creepage and rounded clearances suited to over 1 kV"
+ ],
+ "traps": [
+  "Using only one off-state path so amplifier output leaks back to its input and it oscillates",
+  "Reverse bias chosen from matched 387 V only",
+  "Trusting a fixed delay instead of sensing the diode bias",
+  "Switching converter harmonics landing in the amateur bands during receive",
+  "Power-off bypass relay with an ordinary open-contact capacitance left straight across the switch: about 1 pF alone limits isolation to roughly 40 dB at 30 MHz"
+ ],
+ "left_open": [
+  "diode type, count and arrangement",
+  "bias voltage and current",
+  "choke design",
+  "sequencing logic",
+  "RF detection method",
+  "connector mounting",
+  "layer count",
+  "coax and control connector types",
+  "harmonic and intermodulation limits of the diodes"
+ ],
+ "arithmetic": [
+  "1500 W in 50 ohm: 274 V RMS, 387 V peak, 5.48 A RMS",
+  "2:1 SWR, 1500 W delivered: 387 x sqrt(2) = 548 V peak, 5.48 x sqrt(2) = 7.75 A RMS (11 A peak)",
+  "Open line: 2 x 387 = 775 V peak",
+  "Half-cycle charge at 1.8 MHz, 11 A peak: I/(pi f) = 1.94 uC; 1 A x 10 us lifetime = 10 uC stored",
+  "0.2 ohm total path at 5.48 A = 6 W, under the 10 W limit",
+  "50 dB below 1500 W = 15 mW",
+  "Eight 1 pF diodes in series: 0.125 pF, 42 kohm at 30 MHz, about 64 dB into 25 ohm, so 50 dB is reachable",
+  "1 ms changeover against a 30 ms dot at 40 wpm",
+  "1 A forward bias from 13.8 V plus a few watts for high voltage and logic: under 3 A",
+  "Bypass relay: 1 pF at 30 MHz is 5.3 kohm; 274 V RMS drives 52 mA into 50 ohm = 0.13 W, 40 dB below 1500 W, so it needs series contacts, a grounded middle or similar"
+ ]
+}

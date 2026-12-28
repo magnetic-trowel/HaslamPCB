@@ -1,0 +1,77 @@
+{
+ "slug": "linux-ethercat-machine-controller",
+ "title": "One controller board for our packaging machines: Linux, EtherCAT and I/O",
+ "domain": "gap-memory-compute",
+ "summary": "DIN-rail machine controller on an AM6442 with DDR4, eMMC, retained data, four gigabit Ethernet ports and 16 isolated 24 V I/O.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/am6442.pdf",
+   "what": "cores, 441-ball 0.8 mm package, 16-bit DDR4 at 1600 MT/s with inline ECC up to 2 GB, two ICSSG blocks with two Ethernet ports each, feature codes C/D/E/F deciding industrial Ethernet support, 105 C junction"
+  },
+  {
+   "url": "https://www.ti.com/product/AM6442",
+   "what": "product page: interfaces and applications"
+  },
+  {
+   "url": "https://www.ti.com/tool/TMDS64EVM",
+   "what": "evaluation board has three RJ45 ports, showing a typical port arrangement"
+  }
+ ],
+ "challenges": [
+  "ddr",
+  "fpga-bga",
+  "ethernet",
+  "industrial-24v",
+  "isolation-signal",
+  "thermal"
+ ],
+ "distinct_because": "Combines a BGA processor with DDR4 and four RGMII PHYs in a fanless hot cabinet with an energy-budgeted power-loss save and isolated field I/O.",
+ "size_class": "XL",
+ "est_parts": 420,
+ "est_layers": 6,
+ "voltages": "19.2-30 V in; separate 24 V output feed; 5 V, 3.3 V, 1.8 V, 1.2 V, 0.75/0.85 V core",
+ "max_current_A": 4,
+ "named_parts": [
+  "TI AM6442"
+ ],
+ "good_design_must": [
+  "Choose an AM6442 orderable with ICSSG industrial Ethernet enabled (feature code D or above; E/F for hardware auto-forwarding) and an extended-temperature DDR4 part",
+  "Follow TI's DDR4 topology, impedance and length rules, with VTT/VREF and decoupling as required",
+  "Give each of the four PHYs its own RGMII timing budget, with clean magnetics, ESD parts and shield bonding on 50 m cables",
+  "Provide hold-up energy for about 30 ms at full load from the minimum input, with early power-fail detection ahead of the hold-up store",
+  "Sequence processor rails and reset per datasheet, with an external watchdog",
+  "Isolate inputs and outputs, supply the outputs from their own feed, sense that feed, and default the outputs off",
+  "Protect the 24 V inputs against surge and reverse polarity without shorting the hold-up store back into the supply",
+  "Provide a heat path for processor, PHYs and DDR4 at 55 C ambient without a fan",
+  "Share the processor's single USB controller sensibly: USB-C console through a UART bridge (or a hub), leaving a host port for USB-A with a 500 mA current limit"
+ ],
+ "traps": [
+  "Selecting a feature-code C part (or an AM641x) with the industrial Ethernet function disabled",
+  "Hold-up capacitance placed ahead of the reverse-protection element, so other cabinet loads drain it",
+  "Commercial-temperature DDR4 or PHYs in a hot housing",
+  "Outputs glitching on during boot while processor pins float",
+  "Assuming the AM6442 has two USB ports; it has one dual-role controller"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-memory-compute-21",
+ "left_open": [
+  "retention method (FRAM, MRAM, supercapacitor-backed)",
+  "assignment of ports to ICSSG and CPSW",
+  "power architecture",
+  "isolation parts",
+  "layer count 6 or 8",
+  "PHY choice",
+  "boot source order",
+  "24 V input type (IEC 61131-2 type 1 or 3)"
+ ],
+ "arithmetic": [
+  "DDR4: 1600 MT/s x 2 bytes = 3.2 GB/s raw; inline ECC reserves 1/9 (one ECC byte per eight data bytes), leaving about 0.89 GB of 1 GB",
+  "Hold-up: 10 W x 30 ms = 0.3 J; at 85 % efficiency 0.35 J; from 19.2 V down to 8 V needs 2 x 0.35 / (369-64) = about 2.3 mF",
+  "32 kB over 20 MHz SPI (2.5 MB/s) = 13 ms, inside 20 ms",
+  "PHYs: about 0.49 W each (JLCPCB listing for DP83867) x 4 = 2 W",
+  "Board estimate: SoC 2.5 + PHY 2 + DDR/eMMC 0.8 + I/O 0.7 = 6 W, plus USB 2.5 W = 8.5 W, /0.85 = 10 W, under 12 W",
+  "Outputs: 8 x 0.5 A = 4 A from the separate feed",
+  "JLCPCB lookup on the day: AM6442BSEFHAALV 96 in stock, others 0-3; MT40A512M16 8 Gbit x16 available, industrial-temperature version thin"
+ ]
+}

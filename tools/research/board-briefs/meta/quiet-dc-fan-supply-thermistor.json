@@ -1,0 +1,63 @@
+{
+ "slug": "quiet-dc-fan-supply-thermistor",
+ "title": "Silent DC speed control for two-wire cabinet fans",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-13",
+ "length_band": "short",
+ "summary": "Analog thermistor-steered step-down supply giving smooth 5-12 V to one to three two-wire fans from 12 V, inaudible and fail-safe to full speed.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/product/TPS62933",
+   "what": "Opened: 3.8-30 V, 3 A buck, 200 kHz-2.2 MHz, 98 % maximum duty, forced-continuous and out-of-audio variants"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+   "what": "Opened: on-time extension near dropout, 98 % maximum duty, out-of-audio variant holds at least about 30 kHz at very light load"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "thermal",
+  "emi-sensitive",
+  "inductive-load"
+ ],
+ "distinct_because": "A plain analog control loop moves the output from less than half the input to almost all of it, while light-load operation stays out of the audible band and every sensor fault means full speed.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "11.4-12.6 V in; 5-12 V out",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "10 k NTC thermistor"
+ ],
+ "good_design_must": [
+  "Converter with near 100 % duty or a bypass, output within 0.5 V of the input at 0.75 A including inductor and switch drop",
+  "Continuous or out-of-audio light-load operation down to one fan at 5 V",
+  "Open thermistor detected explicitly and giving full speed; short also giving full speed",
+  "Start kick of about 2 s at every power-up, not only after a long off period",
+  "Current limit with recovery that keeps the 12 V input up during an output short",
+  "Input filtering that holds reflected ripple below 20 mV p-p without ringing against the wiring",
+  "Loss at or below 0.8 W and components rated for 60 °C local air"
+ ],
+ "traps": [
+  "With an NTC and a simple divider, an open wire reads as cold and gives minimum speed",
+  "Pulse-skipping buck that drops into the audible band with one fan",
+  "Steering the feedback node so that a control fault drives the output the wrong way",
+  "Choosing a converter that cannot approach 100 % duty"
+ ],
+ "left_open": [
+  "converter part and frequency",
+  "control circuit and NTC curve fitting",
+  "per-fan or shared short protection",
+  "kick timer method",
+  "reverse-polarity protection",
+  "indicator LED"
+ ],
+ "arithmetic": [
+  "3 x 0.25 A x 12 V = 9 W; 0.8 W loss allows 91.8 % at full load",
+  "Linear regulator: with I = 0.75 x V/12, loss (12 - V) x V x 0.0625 peaks at V = 6: 2.25 W",
+  "Dropout: 98 % of 12 V = 11.76 V, less about 0.15 V in switch and inductor at 0.75 A = 11.6 V, inside the 0.5 V limit",
+  "At 5 V: 3 x 0.1 A x 5 V = 1.5 W; one fan alone 0.5 W"
+ ]
+}

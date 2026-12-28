@@ -1,0 +1,61 @@
+{
+ "slug": "one-knob-tracking-supply-school-bench",
+ "title": "One-knob plus and minus supply for the school bench",
+ "domain": "easy-power-split-isolated",
+ "summary": "Through-hole linear bench supply giving matched ±1.5 to ±15 V at 0.5 A from one knob, with both rails falling together when either limits.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+   "what": "adjustable positive regulator: input-output differential limits and minimum load current"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm337.pdf",
+   "what": "negative adjustable regulator datasheet, retrieved as a candidate counterpart"
+  }
+ ],
+ "challenges": [
+  "through-hole",
+  "thermal",
+  "low-noise-analog"
+ ],
+ "distinct_because": "The rails must track in overload in both directions, not just in regulation, and peak heat falls at the lowest output voltage.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "18-0-18 VAC in; about ±24 V raw (±26.5 V high mains); ±1.5 to ±15 V out",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Regulate at ±15 V, 0.5 A with mains 10 % low, counting ripple trough, diode and regulator dropout",
+  "Separate limit of about 0.6 A per side, not the regulator IC's built-in limit of over 1 A",
+  "A short on either side pulls the other down, with no latch-up and automatic recovery",
+  "Neither rail appears alone at switch-on or as the reservoirs discharge",
+  "Heatsink for each side sized from about 12 W at 1.5 V and 15 W shorted, with insulated tabs accounted for",
+  "Pass devices still guaranteed to carry 0.6 A at about 25 V across them (safe-area limiting), with junction temperature checked, not just the heatsink",
+  "Reservoir capacitors rated above the unloaded high-mains peak",
+  "Reverse and discharge protection for the pass devices with capacitive or cross-rail loads"
+ ],
+ "traps": [
+  "Tracking only negative-follows-positive, so a shorted negative rail leaves the positive one up",
+  "Sizing heatsinks at ±15 V where dissipation is lowest",
+  "Assuming LM317 and LM337 tabs can share one bare heatsink; the tabs are at different potentials"
+ ],
+ "left_open": [
+  "regulator ICs or discrete pass stage",
+  "tracking scheme",
+  "heat reduction method or plain heatsinks",
+  "board size and knob position"
+ ],
+ "arithmetic": [
+  "18 V rms at -10 %: 22.9 V peak, less 1 V diode and about 1 V ripple (4700 uF, 0.5 A, 10 ms) = 20.9 V trough, so 5.9 V over 15 V",
+  "Nominal raw about 24 V mean: (24-1.5) x 0.5 = 11.3 W per side; at +10 % about 12.5 W",
+  "Short at 0.6 A: 24 to 26.4 V x 0.6 = 14.4 to 15.8 W on the shorted side",
+  "Winding current about 1.8 x 0.5 = 0.9 A rms against 40 VA / 36 V = 1.11 A",
+  "60 C limit in 30 C room at about 12 W: heatsink near 2.5 K/W per side, or 2 K/W at 15 W",
+  "Junction at 15 W: a 4.2 K/W package plus about 1 K/W insulator on a 60 C sink gives about 138 C, over a 125 C limit; a package near 1 to 3 K/W, two devices or less heat is needed",
+  "The idea's 9 W figure from 20 V raw was raised: 20 V raw leaves no margin at low mains"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-split-isolated-21"
+}

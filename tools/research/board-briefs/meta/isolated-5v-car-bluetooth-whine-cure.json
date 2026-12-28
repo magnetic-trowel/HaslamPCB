@@ -1,0 +1,73 @@
+{
+ "slug": "isolated-5v-car-bluetooth-whine-cure",
+ "title": "Isolated 5 V supply to cure alternator whine from a car Bluetooth receiver",
+ "domain": "easy-power-split-isolated",
+ "summary": "Behind-the-dash 12 V to isolated 5 V, 1 A USB supply that breaks the ground loop through a Bluetooth receiver without adding audible converter noise.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/ISOLOWNOISESPLITRAILGEN-REF",
+   "what": "isolated low-noise flyback reference: isolation avoids unwanted ground currents and noise pickup"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/slla566",
+   "what": "common-mode current through transformer capacitance across an isolation barrier"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/snva681",
+   "what": "12 V battery normally 9-16 V; cold crank to about 3 V then 6 V; unsuppressed load dump 65-87 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "load dump can last up to 400 ms; commonly clamped to 40 V in 12 V vehicles"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5180-q1.pdf",
+   "what": "feasibility: 4.5-65 V flyback converter with up to 7 W output; frequency falls at light load"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "automotive-transient",
+  "audio-analog",
+  "ground-partition",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The isolation barrier exists for audio noise, so its capacitance and the converter's light-load frequency matter more than its voltage rating.",
+ "size_class": "M",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "9-16 V in (87 V, 0.4 s transient); isolated 5 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "No DC path from vehicle ground to USB ground, including socket shell, mounting hole and any feedback part",
+  "Barrier noise handled deliberately: low-capacitance transformer, common-mode filtering and a return capacitor across the barrier if useful",
+  "Switching stays above 20 kHz down to 20 mA load, by controller choice or preload, and AM-band harmonics are filtered",
+  "87 V, 0.4 s survived by a series disconnect or adequately rated stage, not by a small TVS absorbing the whole pulse",
+  "Reverse polarity protection and an input fuse",
+  "1 A continuous at 9 V in without saturating the transformer or overheating at 60 C ambient",
+  "Clean restart after a slow or repeated brown-out during cranking"
+ ],
+ "traps": [
+  "Metal screw or USB shell bridging the two grounds",
+  "Pulse skipping at light load lands in the audio band",
+  "A capacitor across the barrier so large that alternator noise passes through it",
+  "A TVS chosen for a short pulse destroyed by a real load dump"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-split-isolated-14",
+ "left_open": [
+  "converter topology and frequency",
+  "transformer part",
+  "load-dump method",
+  "common-mode filtering",
+  "output charging-port signature",
+  "fuse form"
+ ],
+ "arithmetic": [
+  "5 V x 1 A = 5 W; at 80 % efficiency 6.25 W in: 0.52 A at 12 V, 0.69 A at 9 V",
+  "Heat 1.25 W; case 70x35x20 mm has about 91 cm2, at 10 W/m2K about 14 K rise, so about 75 C inside at 60 C ambient",
+  "100 uV against 1 V is -80 dB; with an assumed 0.1 ohm shield it permits about 1 mA of audio-band current"
+ ]
+}

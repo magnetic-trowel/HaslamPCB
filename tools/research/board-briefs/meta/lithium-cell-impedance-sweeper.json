@@ -1,0 +1,67 @@
+{
+ "slug": "lithium-cell-impedance-sweeper",
+ "title": "Impedance sweep board for sorting used lithium cells",
+ "domain": "battery-systems",
+ "idea_id": "battery-systems-02",
+ "length_band": "short",
+ "audience": "industrial",
+ "summary": "Galvanostatic 0.1 Hz to 5 kHz impedance spectrometer for single lithium cells from 0.3 to 100 mOhm, with USB to a PC.",
+ "sources": [
+  {
+   "url": "https://www.gamry.com/application-notes/EIS/eis-measurement-of-a-very-low-impedance-lithium-ion-battery/",
+   "what": "Opened: mutual inductance acts as series M; 11 nH with their good cable, 1.3 nH on a surrogate in a fixture; galvanostatic mode and at least 10 uV signal advised; about 1 A pk-pk used"
+  },
+  {
+   "url": "https://batteryuniversity.com/article/bu-907-testing-lithium-based-batteries",
+   "what": "Opened: 0.1 Hz to 1 kHz scans, good and faded cells differ most between 1 and 10 Hz"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "low-noise-analog",
+  "mixed-signal",
+  "ground-partition"
+ ],
+ "distinct_because": "The error to beat is nanohenry-level magnetic coupling between an ampere loop and a microvolt sense loop, plus DC removal without phase error at 0.1 Hz.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "12 V in; cell 2.0-4.3 V; analog and logic rails",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Route force and sense as separate tightly paired loops with minimal shared area, including through the connector pinout",
+  "Use a Kelvin-connected low-inductance current shunt and simultaneous sampling of current and voltage",
+  "Remove cell DC without a high-pass corner near 0.1 Hz (offset DAC, DC-coupled high-resolution ADC, or a characterised servo)",
+  "Source and sink current across the 2.0-4.3 V cell range, with headroom for lead drop",
+  "Match the anti-alias and gain phase of both channels to 5 kHz",
+  "Provide reverse-cell and fault-current protection in the force path, and protection of the sense inputs",
+  "Stop DC in hardware or by watchdog if firmware halts",
+  "Handle the heat of a linear output stage, or filter a switching one well beyond 5 kHz"
+ ],
+ "traps": [
+  "AC-coupling the sense input with a corner that corrupts phase at 0.1 Hz",
+  "Adjacent force and sense pins in the connector",
+  "Separate ADCs for current and voltage without a common sample clock",
+  "Shunt inductance read as cell capacitance"
+ ],
+ "left_open": [
+  "linear or switched current source",
+  "DC removal method",
+  "ADC and gain ranges",
+  "controller",
+  "USB isolation",
+  "fixture connector",
+  "whether a reversed cell is blocked electronically or by a replaceable fuse"
+ ],
+ "arithmetic": [
+  "1 A x 0.3 mOhm = 300 uV peak; 10 mV / 100 mOhm = 100 mA, so current must be scaled down",
+  "2 pi x 5 kHz x 10 nH = 0.314 mOhm; 1 nH = 31 uOhm at 5 kHz",
+  "1 % of 0.3 mOhm + 5 uOhm = 8 uOhm, or 8 uV at 1 A: practical with synchronous averaging",
+  "Two cycles per point, five per decade: 20 s at 0.1 Hz, geometric sum with ratio 0.63 gives about 54 s for the sweep, plus settling, under 2 min",
+  "Half-cycle charge at 1 A, 0.1 Hz = 1/(pi x 0.1) = 3.2 C = 0.9 mAh, negligible",
+  "12 V x 1 A peak from the adapter when sourcing linearly, inside 2 A",
+  "At 5 kHz: 5 % of 0.3 mOhm + 5 uOhm = 20 uOhm = 0.64 nH, so coupling under 1 nH (31 uOhm) that stays constant is removed by the shorting-bar run"
+ ]
+}

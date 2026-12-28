@@ -1,0 +1,74 @@
+{
+ "slug": "venetian-blind-tilter-no-encoder",
+ "title": "Venetian blind tilter with no encoder and no limit switches",
+ "domain": "easy-motor-dc-servo-bldc",
+ "summary": "Headrail-sized BLE motor board that tilts blind slats and tracks angle by counting motor current ripple, running six months from a two-cell Li-ion pack.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8214.pdf",
+   "what": "1.65-11 V, 2 A RMS H-bridge with ripple counting and stall detection; VM sleep current 100 nA typical, 170 nA maximum"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/slvafo8",
+   "what": "six ripples per turn for 2 brushes and 3 commutator segments; low average current, PWM and inrush listed as hard cases"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/slvafr5",
+   "what": "ripple counting, soft start and speed regulation in place of encoders"
+  },
+  {
+   "url": "https://www.pololu.com/product/2373",
+   "what": "6 V micro metal gearmotor family with ratios to about 1000:1 and running currents near 100 mA"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "battery-ultra-low-power",
+  "battery-charging",
+  "rf-2g4",
+  "mechanical-constraint",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Position comes only from commutation ripple tens of milliamps high, while the same bridge must limit an 8.4 V pack to a 6 V motor and the radio sits in a steel channel.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "5 V USB-C in; 6.0-8.4 V pack; 6 V motor; about 3 V logic",
+ "max_current_A": 0.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Ripple detection by an integrated driver or an amplifier and filter matched to roughly 1 kHz ripple",
+  "Motor voltage limited to about 6 V without PWM masking the ripple",
+  "Soft start and a counted braked stop",
+  "End stop found with current limited well below the 700 mA stall",
+  "Average standby below about 110 uA, including dividers, regulator, BLE and charger leakage",
+  "Two-cell charger that boosts from 5 V, with cell protection, balancing and temperature cut-off",
+  "Antenna at the plastic-capped end, clear of steel, motor and battery, and sharing that end with the USB socket and button without being shadowed by them",
+  "Position stored in non-volatile memory with a flag for an interrupted move"
+ ],
+ "traps": [
+  "Single-cell charger fitted to a two-cell pack",
+  "PWM at a frequency that falls in the ripple band",
+  "Always-on battery divider using most of the standby budget",
+  "Antenna placed mid-board inside the steel trough"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-motor-dc-servo-bldc-05",
+ "left_open": [
+  "driver and ripple method",
+  "BLE chip or module",
+  "charger and regulator",
+  "PWM or regulated motor supply",
+  "stall threshold",
+  "connectors"
+ ],
+ "arithmetic": [
+  "4 moves x 5 s x 150 mA = 0.83 mAh/day; 150 mAh in 180 days",
+  "800 mAh pack at 80% usable = 640 mAh; (640-150)/(180 x 24 h) = 113 uA average for standby and self-discharge",
+  "5,000 ripples / 6 = 833 motor turns in 5 s = 10,000 rpm, ripple about 1 kHz; half a rod turn implies about 1,670:1 overall reduction",
+  "10 degrees of 180 = 278 ripples over ten moves, about 28 per move",
+  "Charging 800 mAh at 0.25 A: 8.4 V x 0.25 A / 0.88 = 2.4 W, under 0.5 A at 5 V, about 4 h",
+  "Ripple height, cord and rail figures are engineering estimates"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "usb-c-nfc-login-key",
+ "title": "Batteryless login key, USB-C and NFC",
+ "domain": "security-safety",
+ "idea_id": "security-safety-17",
+ "length_band": "terse",
+ "summary": "Potted FIDO2 key with a male USB-C plug and a printed 13.56 MHz loop that both communicates and powers an nRF52840 from a phone field.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/solokeys/solo2-hw",
+   "what": "open key keeps circuitry on a module PCB and the NFC antenna as a separate item"
+  },
+  {
+   "url": "https://github.com/solokeys/solo-hw",
+   "what": "earlier open key hardware sources"
+  },
+  {
+   "url": "https://www.st.com/resource/en/application_note/an4913-energy-harvesting-delivery-impact-on-st25dvi2c-series-behavior-during-rf-communication-stmicroelectronics.pdf",
+   "what": "measured harvest on a full class 1 antenna: 6.7 mA maximum at 1.5 A/m, only 0.7 mA with undisturbed communication at that field"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6263776/",
+   "what": "survey: typical tag harvest around 5 mA at 2-3 V at 3.5-5 A/m"
+  }
+ ],
+ "challenges": [
+  "nfc-rfid",
+  "antenna-pcb",
+  "energy-harvesting",
+  "usb-fs",
+  "fine-pitch",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The same small printed loop beside a metal plug must carry card emulation and supply the processor through a signature, with USB as an alternative source.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 4,
+ "voltages": "USB 5 V, or rectified 13.56 MHz field clamped; about 3 V rail",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "nRF52840"
+ ],
+ "good_design_must": [
+  "Loop at the end away from the plug with no copper planes inside or across it, on all layers",
+  "Rectifier from the loop with a clamp that protects both the supply and the NFC pins in strong fields",
+  "Storage sized for the signature burst, yet charging fast enough to answer within the phone poll, with a clean power-on reset",
+  "Rectifier and storage loading kept from swamping load modulation (separation of supply and signal, low-capacitance diodes)",
+  "USB and field supplies combined without back-feeding VBUS or loading the loop from the USB side",
+  "Selectable tuning capacitors at 13.56 MHz, calculated for epoxy and phone loading",
+  "USB-C plug wired as a device (Rd on CC), ESD protection, mechanically anchored plug",
+  "Touch electrode outside the loop or patterned so it does not form a shorted turn; SWD pads reachable before potting"
+ ],
+ "traps": [
+  "Assuming the nRF NFC pins harvest power",
+  "Using an ISO 15693 or memory tag chip, which cannot carry FIDO over NFC (ISO 14443-4)",
+  "Ground plane or keyring metal closing a turn around the loop",
+  "Low-dropout chain that browns out at 2-3 mA"
+ ],
+ "left_open": [
+  "loop shape and turns",
+  "rectifier, clamp and regulator",
+  "storage capacitance",
+  "source selection",
+  "touch method",
+  "plug part and mounting",
+  "whether a secure element is added later"
+ ],
+ "arithmetic": [
+  "Loop check: area 16 x 22 mm = 3.5e-4 m2, 5 turns, 1.5 A/m rms: V = 2 pi 13.56e6 x 4 pi e-7 x 1.5 x 5 x 3.5e-4 = 0.28 V rms open circuit; loaded Q near 12-15 gives about 3.5-4 V rms, so it is feasible but marginal",
+  "3 V x 2 mA = 6 mW average. Loop available power at 1.5 A/m: 0.283 V rms squared / (4 x about 1.3 ohm AC resistance) = about 15 mW at a perfect match, perhaps 9 mW after detuning and rectifier loss, before keeping bandwidth for data",
+  "Burst estimate: 6 mA for 20 ms with 2 mA arriving = 80 uC; 47 uF drops 1.7 V from a clamp near 5 V, and takes about 0.1 s to charge at 2 mA, so slower clocking or less storage is a real trade. Signature time and current are engineering estimates to measure",
+  "USB-C plug shell is roughly 2.4 mm thick, so 3.5 mm overall leaves about 0.5 mm of epoxy each side",
+  "JLC stock seen: nRF52840 QIAA 33k, QFAA 2.6k; male Type-C board-straddling plugs in stock"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "hot-tweezer-station-two-arm",
+ "title": "Two-arm hot tweezer controller board",
+ "domain": "workshop-tools",
+ "idea_id": "workshop-tools-03",
+ "length_band": "short",
+ "summary": "24 V controller for two-heater micro tweezers that reads each arm's series thermocouple in brief off windows without crosstalk from the other arm.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/sparkybg/UniSolder-5.2",
+   "what": "JBC NP115/AN115 nano tweezers have two separate heaters each with series thermocouple, a pair of wires per heater plus common shell wire, diodes in the original instrument to be removed or shorted; inductive-peak shaping; ID resistors"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/AxxAxx/AxxSolder/main/README.md",
+   "what": "22 W limit for NT115 handle, 40 readings/s with 0.5 ms settling, amplifier gain 240 with C115 count-to-temperature fit, 490 degC cut-out, 0.4 s heater stall cut, warning against earth-referenced supplies"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "high-current",
+  "mixed-signal",
+  "ground-partition",
+  "precision-adc",
+  "safety-interlock"
+ ],
+ "distinct_because": "Two heater loops and two microvolt sensors share wires, supply and connector, so one arm's amps must not appear in the other arm's microvolts.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "24 V in; gate supply, 5 V, 3.3 V, isolated USB side",
+ "max_current_A": 12,
+ "named_parts": [
+  "JBC AN115 tweezers"
+ ],
+ "good_design_must": [
+  "Sense each arm differentially at the socket and sample with both heaters off or provably undisturbed",
+  "Clamp amplifier inputs with low-leakage parts and recover in well under a millisecond",
+  "Use low-drift amplification suited to tens of microvolts and compensate cold-junction temperature near the socket",
+  "Stagger or smooth heater pulses with enough local energy storage that the 4 A brick does not fold back",
+  "Include a hardware timeout on the heaters, 50 ms or less, independent of firmware",
+  "Include a second means of removing heater power if a switch fails short",
+  "Detect open, shorted and unidentified cartridges with a low-energy test before heating",
+  "Isolate USB and keep heater return current off the earth and shell wiring"
+ ],
+ "traps": [
+  "Common heater return shared with the sense reference",
+  "Overlapping 12 A pulses pulling the 24 V input down",
+  "Relying on firmware alone for over-temperature cut-off",
+  "Clamp leakage or heating shifting the microvolt reading",
+  "Joining the shell or earth wire to a heater return, which ties the floating supply to earth through the tips"
+ ],
+ "left_open": [
+  "pulse timing and switching frequency",
+  "amplifier and ADC choice",
+  "high-side switch arrangement",
+  "secondary cut-off method",
+  "energy storage",
+  "case and board size",
+  "panel socket type"
+ ],
+ "arithmetic": [
+  "C115 fit slope 0.42 degC per ADC count near zero; one 12-bit count at 3.3 V and gain 240 = 3.36 uV, giving 8 uV/degC, falling to about 6.8 uV/degC at 350 degC",
+  "2 degC = 14-16 uV; 5 degC = 34-40 uV; 1 mV = roughly 125-145 degC",
+  "350 degC is about 717 counts = 2.4 mV",
+  "24 V / 2 ohm = 12 A, 288 W peak; 22 W average = 7.6 % duty",
+  "Two arms 44 W plus about 3 W electronics = 47 W, 2 A average from a 96 W brick",
+  "Firmware hang with the switch on: the brick limits to about 96 W, so 50 ms is about 5 J plus the local storage; the earlier half second would be 48 J, enough to destroy a sub-gram tip",
+  "40 readings/s x 0.5 ms = 2 % of the time per arm, far below the 92 % idle time"
+ ],
+ "notes": "Heater resistance could not be sourced; the brief says so and gives a conservative design value. OPA2387 (used by an existing controller) was in stock at JLC but is not named."
+}

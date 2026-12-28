@@ -1,0 +1,81 @@
+{
+ "slug": "household-battery-judge-front-panel",
+ "domain": "easy-gadgets",
+ "idea_id": "easy-gadgets-15",
+ "length_band": "terse",
+ "summary": "Front-panel board that load-tests AA to D, coin and 9 V batteries for 100 ms and shows good, weak or dead, powered only by the battery under test.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/10/09/what-happened-to-duracell-powercheck/",
+   "what": "on-label testers judged health from voltage and assumed 70 F"
+  },
+  {
+   "url": "https://hackaday.com/2024/07/06/2024-business-card-challenge-a-battery-tester-with-blinkenlights/",
+   "what": "card-size tester with pogo pins as battery contacts"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/batteryir.pdf",
+   "what": "100 ms, 505 mA pulse over a 5 mA background is the maker's own resistance test; fresh alkaline cells 150-300 mohm"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/522.pdf",
+   "what": "alkaline 9 V block dimensions and 10-50 mA discharge data"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/swra349",
+   "what": "CR2032 behaviour under 15 and 30 mA peak loads"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/List_of_battery_sizes",
+   "what": "AAA 44.5, AA 50.5, D 61.5 mm long"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "mechanical-constraint",
+  "precision-adc",
+  "surge-esd",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The instrument's only supply is the item being tested, which collapses exactly when the measurement is made.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "0.9-1.6 V, 2-3.3 V or 5-9.6 V from the battery under test; about 3 V internal",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate sense contacts from load contacts for the round cells, both polarities",
+  "Supply starts from 0.9 V and stored energy carries the measurement through a collapsing cell",
+  "LEDs and startup current kept off during the pulse and within what a coin cell can give",
+  "Load selected by battery position, with a safe default",
+  "Reverse polarity blocked without a diode drop that defeats a 0.9 V start",
+  "The three inputs cannot feed each other when two batteries are present",
+  "Load pulse ends in hardware or by safe default if the controller stalls",
+  "Contacts fit AAA to D length and diameter; no tall part or live pad that a metal can will short"
+ ],
+ "traps": [
+  "Measuring on the load contacts, so contact resistance reads as a weak cell",
+  "Series Schottky for reverse protection leaves under 0.6 V",
+  "Boost converter's own inrush collapses a coin cell and loops through resets",
+  "A 9 V block feeding a coin cell through a shared supply rail"
+ ],
+ "left_open": [
+  "good/weak/dead thresholds",
+  "contact type",
+  "controller or comparator",
+  "number of LEDs",
+  "how the battery type is recognised",
+  "board outline",
+  "blank also means backwards, so the legend should say so"
+ ],
+ "arithmetic": [
+  "0.5 A x 0.3 ohm = 0.15 V fresh drop; an extra 0.2 ohm of contact adds 0.1 V",
+  "0.5 A x 1.5 V = 0.75 W, 75 mJ per pulse; 9 V x 50 mA = 0.45 W, 45 mJ",
+  "Hold-up: 1 mA for 100 ms from 3.3 to 2.5 V needs about 125 uF with LEDs off",
+  "Three LEDs at 2 mA, 3 V = 18 mW, about 27 mA from a 0.9 V cell at 75%",
+  "The load currents for 9 V and coin cells are engineering choices"
+ ],
+ "title": "Kitchen-drawer battery tester"
+}

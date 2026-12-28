@@ -1,0 +1,77 @@
+{
+ "slug": "mid-drive-ring-controller",
+ "title": "Ring-shaped replacement controller for orphaned mid-drive e-bike motors",
+ "domain": "bike-micromob",
+ "idea_id": "bike-micromob-13",
+ "length_band": "medium",
+ "summary": "Annular 90 mm FOC controller for 36/48 V, 250 W mid-drive motors with on-board off-axis rotor sensing, torque and cadence inputs and UART or CAN display.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/07/18/open-source-mid-drive-e-bike-motor-has-lots-of-promise-and-hyphens/",
+   "what": "rider unable to repair his mid-drive motor unit; 25 km/h target"
+  },
+  {
+   "url": "https://hackaday.com/2026/06/08/fixing-the-failure-of-the-reevo/",
+   "what": "e-bike whose controller had to be jailbroken because its app was gone"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stspin32g4.pdf",
+   "what": "driver plus STM32G4: 5.5-75 V operating, 78 V absolute maximum, 1 A gate drive, 15 uA standby, CAN and UART"
+  },
+  {
+   "url": "https://pi-pop.fr/wp-content/uploads/2026/02/TORG2B.pdf",
+   "what": "bottom bracket torque sensor: 5 V, 0.7-4.3 V output, 32 pulses per turn"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "high-current",
+  "odd-outline",
+  "sensor-placement",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Power stage, bulk capacitance and an off-axis magnetic angle sensor share a ring with a shaft hole, a single cable exit and a warm casting as the only heatsink, and phase-current fields corrupt the angle.",
+ "size_class": "L",
+ "est_parts": 135,
+ "est_layers": 4,
+ "voltages": "30-54.6 V in; gate supply, 6 V, 5 V, 3.3 V",
+ "max_current_A": 25,
+ "named_parts": [
+  "STM32G4 family"
+ ],
+ "good_design_must": [
+  "MOSFETs rated 80-100 V with bus transient control so driver absolute maximum is not exceeded on live plug-in or switching",
+  "Bulk and ceramic capacitance distributed so each half bridge has a local low-inductance loop, tall parts only in the 60 degree pocket",
+  "Angle sensor at the inner edge facing the magnet, away from or symmetrically flanked by phase and bus conductors, or a differential or current-compensated scheme",
+  "FET heat spread into the casting face, with electrical isolation and flatness across the pad",
+  "Brake inputs disable gate drive in hardware",
+  "Torque input range checks distinguish open and short from 0.7-4.3 V, and pulls bias a broken wire out of range",
+  "Pack fuse, and soft power latch from display with under 100 uA off draw",
+  "UART and CAN both supported, with ESD protection and tolerance of pack voltage on neighbouring display pins"
+ ],
+ "traps": [
+  "Sensor placed next to a phase output so angle error grows with torque",
+  "Electrolytics on the 6 mm face",
+  "Through-hole or tall parts on the casting face",
+  "Ignoring hot-plug ringing on 400 mm of cable"
+ ],
+ "left_open": [
+  "integrated or discrete gate driver",
+  "current sensing method",
+  "angle sensor type",
+  "capacitor bank arrangement",
+  "connectors or pads",
+  "CAN/UART by population or both fitted"
+ ],
+ "arithmetic": [
+  "13S x 4.2 = 54.6 V; 10S x 3.0 = 30 V",
+  "250 W at about 80 % efficiency = 310 W, 8.7 A at 36 V, under the 15 A limit",
+  "25 A peak = 17.7 A rms; 3 x 17.7^2 x 3 mohm = 2.8 W conduction, plus roughly 2-3 W switching at 20 kHz",
+  "4000 rpm x 8 pole pairs = 533 Hz electrical; 1 degree mechanical = 8 degrees electrical, cos 8 = 0.99",
+  "B = 2e-7 x 25 / 0.02 = 0.25 mT; against an assumed 25-30 mT = about 0.5 degree",
+  "100 uA x 8760 h = 0.88 Ah per year",
+  "Ring area about 60 cm2 per face"
+ ]
+}

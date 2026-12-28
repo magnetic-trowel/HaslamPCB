@@ -1,0 +1,73 @@
+{
+ "slug": "pcb-motor-drum-watch-mainboard",
+ "title": "Mainboard for a spinning-drum watch with a coreless motor",
+ "domain": "wearables",
+ "idea_id": "wearables-05",
+ "length_band": "medium",
+ "summary": "26 mm watch mainboard that drives a near-zero-inductance two-phase motor with clean sines and flashes LEDs locked to drum angle.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/207451-atompunk-nipkow-display-wristwatch",
+   "what": "build logs: under an hour of display, half-day target, 12 mm two-phase PCB motor, over 1 A when cell voltage is applied, filtered PWM reasoning, screw-head charging contacts"
+  },
+  {
+   "url": "https://hackaday.com/2026/12/07/our-favorite-atompunk-nipkow-drum-wristwatch/",
+   "what": "overview; maker's comment gives about 40 Hz drum speed"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "emi-source",
+  "clock-jitter",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "mixed-signal"
+ ],
+ "distinct_because": "The motor is electrically a 3 ohm resistor needing 0.35 V sines from a 4 V cell, on a coin-sized board shared with the magnetic angle sensing.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 6,
+ "voltages": "3.0-4.2 V cell; 5 V charge; 1.8-3.3 V logic",
+ "max_current_A": 0.8,
+ "named_parts": [
+  "STM32 L4 or U0 family"
+ ],
+ "good_design_must": [
+  "Motor drive with output filtering or equivalent so winding ripple is small compared with 70 mA peak",
+  "Efficient at 0.35 V output and 50 mA, not just at full current",
+  "Angle sensors at the rotor edge, away from inductors and high-current paths, with power gating",
+  "LED pulses fed from local storage and timed by hardware timers",
+  "Cell path isolated from exposed charge contacts, with reverse, ESD and short protection",
+  "Charge current suitable for 150 mAh and cell protection for undervoltage and short",
+  "Sleep total at or below 20 uA with 32 kHz crystal timekeeping and tap wake",
+  "Component heights respected on both faces of the 26 mm disc"
+ ],
+ "traps": [
+  "Off-the-shelf three-phase or H-bridge driver switched straight into the winding",
+  "Two always-on linear Hall sensors taking about 40 mW",
+  "Exposed charge contacts live from the cell and corroding",
+  "Inductor stray field or motor current field reading as rotor angle"
+ ],
+ "left_open": [
+  "bridge topology and modulation",
+  "filter and switching frequency",
+  "Hall, back-EMF or both",
+  "LED drive method",
+  "charger and RTC choice"
+ ],
+ "arithmetic": [
+  "12 mm drum: 37.7 mm x 40 rev/s = 1.51 m/s; 0.05 mm = 33 us",
+  "5 uH / 3 ohm = 1.7 us time constant; 4.2 V / 3 ohm = 1.4 A",
+  "Motor power 2 x 0.25 V rms x 50 mA = 25 mW, of which copper loss 2 x 0.05^2 x 3 = 15 mW",
+  "Linear drive: 2 phases x 45 mA average x 3.7 V = 333 mW, 13 times the motor power",
+  "LEDs: 35 dots x 20 us / 25 ms = 2.8 %, half lit 1.4 % x 4 x 100 mA x 3.7 V = 21 mW",
+  "Budget: motor 25/0.6 = 42 mW + LED 21 + MCU 10 + gated sensors 5 = 78 mW against 555 mWh x 0.85 / 5 h = 94 mW",
+  "20 uA x 2160 h = 43 mAh, 29 % of the cell",
+  "Start: 0.4 A peak into 3 ohm = 1.2 V, total 0.48 W for two phases, about 0.2 A from the cell with losses",
+  "8 poles x 40 rev/s = 160 Hz electrical",
+  "Amber LEDs at about 2.2 V run from a 3.0 V cell without a boost",
+  "Clock: 2 min in 90 days is 15 ppm, so a 20 ppm crystal needs trimming",
+  "Magnets 2 mm above the board clear parts up to 1.5 mm tall"
+ ]
+}

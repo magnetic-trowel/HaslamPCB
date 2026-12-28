@@ -1,0 +1,76 @@
+{
+ "slug": "planar-shim-board-benchtop-nmr",
+ "title": "Planar shim coils and current drivers for a 0.5 T benchtop NMR",
+ "domain": "src-odd-physics",
+ "idea_id": "src-odd-physics-08",
+ "summary": "One board with eight printed shim coils on a non-magnetic tongue and eight quiet +/-250 mA bipolar drivers on its tail.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Shim_%28magnetism%29",
+   "what": "Opened: active shimming principle and homogeneity targets"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9389490/fullTextXML",
+   "what": "Opened: local planar shims in a permanent magnet used about 3-98 mA per axis and reduced linewidth from 400 to 28 Hz"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12141947/fullTextXML",
+   "what": "Opened: compact NMR, 5 mm tubes, reported 10 ppm over 3x3x5 mm at 0.6 T for a small magnet, temperature sensitivity"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "thermal",
+  "emi-sensitive",
+  "mechanical-constraint",
+  "odd-outline",
+  "isolation-signal"
+ ],
+ "distinct_because": "The load is printed on the same board, inside a temperature-sensitive magnet and next to a microvolt 21.3 MHz receiver.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 6,
+ "voltages": "12 V in; low bipolar driver rails, quiet reference, 3.3 V; isolated USB 5 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Eight coil patterns shown by field calculation, with the steel poles included, to be independent and to reach the four stated ranges within 250 mA",
+  "Coil resistance about 6 ohm or less average so 100 mA each gives under 0.5 W",
+  "Current sensed with low-drift Kelvin-connected resistors and a low-noise reference; DAC step 10 uA or finer (16 bit marginal, more is easier)",
+  "No ENIG on the tongue, no components, connectors or steel there",
+  "Forward and return of every coil feed run together so feeds make no stray field",
+  "Outputs forced to zero in hardware at reset and on link loss",
+  "Switching and clock harmonics kept away from 21.3 MHz and filtered on the coil feeds",
+  "USB fully isolated including its power",
+  "Driver heat spread in the tail with thermal separation from the tongue"
+ ],
+ "traps": [
+  "ENIG finish chosen by habit puts nickel in the gap",
+  "Eight near-identical patterns, leaving the solve ill-conditioned",
+  "Ferrite inductor or isolated converter at the near end of the tail saturating and distorting the field",
+  "Running drivers linearly from 12 V rails: about 20 W worst case"
+ ],
+ "arithmetic": [
+  "42.58 MHz/T x 0.5 T = 21.3 MHz; 1 Hz = 0.047 ppm",
+  "30 ppm of 0.5 T = 15 uT",
+  "Biot-Savart check, 10-turn loops 5.4 mm from the axis: 10 ppm linear along tube needs about 60 mA, 10 ppm quadratic about 85 mA, across-tube terms at 2 mm about 130-145 mA, each with 6-23 % shape error; 30 ppm needs about 180 mA",
+  "One 10-turn loop of 3.8 mm outer radius gives roughly 115 ppm on the axis at 250 mA, so 5 uA is about 0.0023 ppm = 0.05 Hz; eight uncorrelated about 0.14 Hz",
+  "+/-250 mA over 16 bits = 7.6 uA per step",
+  "8 x (0.1 A)^2 x 6 ohm = 0.48 W",
+  "All channels same sign: 2 A; 12 V x 3 A = 36 W covers it",
+  "0.1 %/K x 0.01 K = 10 ppm",
+  "Gap: 7 mm from pole to axis, less 1.6 mm board = 5.4 mm; tube radius 2.5 mm leaves 2.9 mm",
+  "Reviewer check, 4 x 2 grid of 10-turn loops, 2-3.8 mm radius: 30 ppm along the tube needs about 300 mA peak in air but about 155 mA with ideal steel poles mirrored at +/-7 mm; across-tube terms 60-175 mA; shape errors are large (8-80 %) for this unoptimised grid"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "Coil shapes and the last four terms",
+  "Driver topology and rails",
+  "Converter resolution",
+  "Coil temperature estimate (copper resistance is one route)",
+  "Microcontroller",
+  "Layer count",
+  "Whether the four ranges must be reached at the same time; more turns per loop make room for it"
+ ]
+}

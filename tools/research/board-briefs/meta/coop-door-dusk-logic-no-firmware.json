@@ -1,0 +1,67 @@
+{
+ "slug": "coop-door-dusk-logic-no-firmware",
+ "title": "Coop door controller, light-operated, no firmware",
+ "domain": "agriculture",
+ "summary": "Discrete-logic controller that opens and closes a chicken coop door by light level, with adjustable closing force, retry on obstruction and sub-100 uA standby.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/10/16/chicken-squisher-3000-squish-proof-security/",
+   "what": "Opened. Light-operated 12 V gearmotor door, adjustable stall limit set between door friction and bird safety, override buttons; that build does use a small MCU"
+  },
+  {
+   "url": "https://hackaday.com/2026/04/03/chicken-coop-door-performs-in-harsh-environment/",
+   "what": "Opened. Mud, snow and ice as failure causes, raccoons, battery powered, state-machine recovery after power loss"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "battery-ultra-low-power",
+  "safety-interlock",
+  "inductive-load",
+  "harsh-environment",
+  "high-impedance"
+ ],
+ "distinct_because": "Ten-minute timing, hysteresis and an obstruction-retry sequence must be made from logic and comparators on microamps, in a damp box where leakage rivals the timing currents.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "10.5-14.8 V battery; low-current logic rail",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Standby including light sensor bias, trimmers, regulator and limit-switch pull-ups totals under 100 uA",
+  "Separate close and open light thresholds with a gap, each followed by a delay that resets or averages when light changes",
+  "Defined power-up state: limit switches and light decide the direction, no latch left indeterminate",
+  "Closing current limit adjustable and distinct from opening limit, with start-surge blanking",
+  "Reverse on obstruction, about one minute pause, then retry until the closed switch is reached",
+  "Interlock so both bridge directions can never be on together; motor transients clamped on 3 m wiring",
+  "Limit switches stop travel directly in every switch position",
+  "High-value nodes protected from condensation by guarding, spacing, coating or lower impedance"
+ ],
+ "traps": [
+  "Electrolytic timing capacitors whose leakage stops the 10-minute delay from ever completing in heat or damp",
+  "A close threshold below the yard-lamp level, so the door never shuts",
+  "Inrush read as an obstruction, giving endless reversing",
+  "Low-value dividers that eat the standby budget"
+ ],
+ "length_band": "terse",
+ "idea_id": "agriculture-20",
+ "left_open": [
+  "timer method (RC, oscillator and counter)",
+  "light sensor type",
+  "bridge (relay, integrated driver, discrete)",
+  "behaviour at low battery",
+  "reverse polarity and fuse",
+  "whether retries are ever limited",
+  "what to do when opening stalls against ice"
+ ],
+ "arithmetic": [
+  "Standby 100 uA x 4380 h (six months) = 0.44 Ah",
+  "Motor 0.3 A x 20 s x 2 per day = 3.3 mAh/day, 0.61 Ah in six months",
+  "Total about 1.05 Ah of 7 Ah; self-discharge around 3 %/month (general knowledge) takes about 1.2 Ah; cold derating still leaves margin",
+  "A door blocked all night, worst case mid-travel: 10 s closing plus 10 s reopening at 0.3 A, then 60 s wait = 75 mA average, 0.9 Ah in 12 h; survivable for a night, not for weeks",
+  "Lamp at 5 lux lies below the 15 lux close and 40 lux open levels, so it neither blocks closing nor reopens"
+ ],
+ "notes": "Light levels, currents and travel time are engineering choices, not source values. Idea class S raised to M because the retry sequence in logic adds parts."
+}

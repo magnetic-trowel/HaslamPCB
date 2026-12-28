@@ -1,0 +1,76 @@
+{
+ "slug": "bean-sorter-32-ejector-line-camera",
+ "title": "Camera and air-valve board for a 100 mm bean sorter",
+ "domain": "agriculture",
+ "summary": "Single-board line camera, strobe driver, decision logic and 32 fast valve drivers for a small free-fall bean sorter.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Color_sorter",
+   "what": "working principle, crops sorted, pneumatic ejection"
+  },
+  {
+   "url": "https://hackaday.com/2026/08/08/grading-tomatoes-with-an-esp32-and-ml/",
+   "what": "small-scale optical grading interest"
+  },
+  {
+   "url": "https://www.hamamatsu.com/resources/pdf/ssd/s9227_series_kmpd1122e.pdf",
+   "what": "S9227: 512 px, 6.4 mm, 5 MHz, minimum start cycle 530 clocks, simultaneous integration, 4.3 V saturation, 0.45 mV noise"
+  }
+ ],
+ "challenges": [
+  "mixed-signal",
+  "inductive-load",
+  "led-high-power",
+  "emi-source",
+  "high-speed-adc",
+  "sensor-placement"
+ ],
+ "distinct_because": "Continuous 5 MS/s line imaging must stay clean and time-exact beside 32 fast solenoid channels and amp-level LED strobes.",
+ "size_class": "XL",
+ "est_parts": 330,
+ "est_layers": 4,
+ "voltages": "24 V in; about 5 V analog and digital, 3.3 V, core rail",
+ "max_current_A": 13,
+ "named_parts": [
+  "Hamamatsu S9227-04"
+ ],
+ "good_design_must": [
+  "Capture 512 pixels at 12 bits or better at 5 MS/s with a line period of 137 us",
+  "Generate exposure, strobe and valve timing in hardware from one clock, independent of network traffic",
+  "Peak-and-hold (or equivalent) drive: near 1 A for about 1 ms then about 0.3 A, per-channel protection and open/short detection",
+  "Decay coil current within 0.5 ms with a clamp voltage and energy path rated for 11 channels",
+  "Supply valve and LED pulse current from local storage, with their returns kept out of the sensor analog reference",
+  "Hold valves and LEDs off by hardware during reset, brown-out and watchdog timeout",
+  "Bound LED pulse length in hardware and regulate pulse current with little headroom above the 20 V strings from 24 V",
+  "Mechanical room and connector edges for the lens holder, with the sensor on the bean side"
+ ],
+ "traps": [
+  "Plain freewheel diodes keep valves open too long",
+  "Valve return current shifts the video reference and gives dark bands",
+  "Software timing under Ethernet load wanders beyond 0.2 ms",
+  "LED headroom vanishes when the 24 V input sags under a valve burst"
+ ],
+ "left_open": [
+  "FPGA or MCU with hardware timers",
+  "ADC",
+  "valve driver topology and energy recovery",
+  "LED driver topology",
+  "connector types",
+  "number of analog channels"
+ ],
+ "arithmetic": [
+  "v=sqrt(2*9.81*0.3)=2.43 m/s; 1 mm=412 us; three exposures =137 us each =7280 lines/s",
+  "530 clocks/5 MHz=106 us < 137 us",
+  "512*12*7280=44.7 Mbit/s, fits 100BASE-TX with about half spare",
+  "100 mm/6.4 mm sensor: 0.2 mm per pixel; nozzle pitch 3.1 mm",
+  "40 mm from the line: 2.43t+4.905t^2=0.04 gives 15.9 ms; 0.2 ms = 0.5 mm",
+  "Coil 18 ohm, 10 mH: tau 0.56 ms, 1.33 A final, 1.1 A at 1 ms from 24 V",
+  "0.3 A off in 0.5 ms needs about 6 V plus reverse; 0.45 mJ stored at hold",
+  "11 valves: 11-12 A if opened together, 3.3 A holding; LEDs 2 A*60/137=0.9 A average; average fits 10 A, opening burst needs local storage",
+  "50 kg/h at 0.15 g per bean = 93 beans/s"
+ ],
+ "notes": "Sensor is not stocked at JLCPCB (customer fits it). Idea simplified from 0.5 mm to 1 mm per colour set, because the available sensor cannot reach 14.5k lines/s. Coil figures are engineering estimates, stated as the customer's measured values.",
+ "length_band": "medium",
+ "idea_id": "agriculture-14"
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "gigabit-optical-data-diode",
+ "title": "One-way gigabit link between a plant control network and a research network",
+ "domain": "security-safety",
+ "idea_id": "security-safety-18",
+ "length_band": "short",
+ "audience": "lab",
+ "summary": "Two electrically separate gigabit copper-to-fibre halves joined by one fibre strand, so data can only leave the plant network.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Unidirectional_network",
+   "what": "Opened: simplest form is a fibre link with one direction removed and link-failure protection disabled"
+  },
+  {
+   "url": "https://www.ti.com/lit/gpn/dp83869hm",
+   "what": "Opened: copper-to-1000BASE-X converter mode, link-loss pass-through behaviour and strap, speed must match on both sides, force-link bit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gigabit_Ethernet",
+   "what": "Opened: 1000BASE-X family and 8b/10b coding"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "lvds",
+  "isolation-signal",
+  "ground-partition",
+  "clock-jitter",
+  "industrial-24v"
+ ],
+ "distinct_because": "Two complete gigabit converters must come up with no return signal, and the absence of any path between them must be visible by eye.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "2 x 18-32 V DC; 3.3 V and PHY core rails on each half",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "standard pluggable gigabit optical module (SFP)"
+ ],
+ "good_design_must": [
+  "Unused serial pair at each module left physically unconnected to the PHY; receive pair on plant side, transmit pair on laboratory side",
+  "Plant half brings up copper and keeps the laser on with no received light, by hardware straps, forced link or local looped signal",
+  "Fibre side autonegotiation off or satisfied locally, and copper held to gigabit so rates match",
+  "Link-loss pass-through not able to kill the plant copper link",
+  "Continuous 10 mm gap on all layers with no copper, mounting metal or shared shield crossing",
+  "Separate protected 24 V converters, crystals, resets and indicators per half",
+  "100 ohm differential serial and MDI pairs, low-jitter clock within 1000BASE-X tolerance",
+  "Signal-lost indication on the laboratory half"
+ ],
+ "traps": [
+  "Laser disabled or copper dropped because the converter chip passes link loss through",
+  "PHY optical autonegotiation waiting for a partner for ever",
+  "Shared MDIO, status LED or DIN-rail chassis copper bridging the halves",
+  "Unused module direction only disabled by a register"
+ ],
+ "left_open": [
+  "PHY or converter chip",
+  "how local link is forced",
+  "processor or straps",
+  "converter topology",
+  "module orientation and fibre routing",
+  "surge protection level"
+ ],
+ "arithmetic": [
+  "100 Mbit/s x 86400 s = 8.64e12 bit/day; under one error a day needs BER below about 1.2e-13, better than the usual 1e-12 limit, so optical power margin on a short strand is needed",
+  "Per half: PHY about 0.6-0.9 W + module up to 1 W + converter loss at 80 % = about 2.4 W, below 4 W",
+  "4 W / 18 V = 0.22 A input; 3.3 V rail peak about 1.2 A allowed for start-up",
+  "The two copper hops count as well: 1000BASE-T only promises 1e-10, so the target relies on normal margin on short, good cable and clean 24 V transient behaviour"
+ ],
+ "notes": "DP83869 was read for behaviour but had zero JLCPCB stock; RTL8211FS and 88E1512 families were in stock and are candidates to check. Optical modules and the fibre are fitted by hand."
+}

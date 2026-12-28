@@ -1,0 +1,67 @@
+{
+ "slug": "volcano-watch-microbarometer",
+ "title": "Analog infrasound front end for a volcano-watching logger",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-13",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "All-analog 0.05-20 Hz microbarometer: low-range bridge, chopper-class gain, steep low-pass and balanced line output for an existing logger.",
+ "sources": [
+  {
+   "url": "https://www.infiltec.com/Infrasound@home/",
+   "what": "Opened: 0.05-20 Hz, 1 mPa resolution over +/-25 Pa, 8-pole elliptic at 20 Hz, 50 samples/s, zero-drift amplifier, 1 inch water bridge, need for constant temperature"
+  },
+  {
+   "url": "https://manual.raspberryshake.org/boom.html",
+   "what": "Opened: capillary pneumatic high-pass, sensor snapping off when tubes are pushed, uncovered board shows long-period wander, discontinued in 2023"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "thermal-isolation",
+  "sensor-placement",
+  "mechanical-constraint",
+  "long-cable"
+ ],
+ "distinct_because": "Trapped air is the thermometer: board heat and draughts, not electronic noise, set the low-frequency floor.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "10.5-15 V in; quiet 5-8 V analog rail",
+ "max_current_A": 0.015,
+ "named_parts": [],
+ "good_design_must": [
+  "Zero-drift or very low 1/f first stage with total input-referred noise (bridge, amplifier, excitation) consistent with 5 mPa rms at the chosen bridge's sensitivity, roughly 100-300 nV rms",
+  "Bridge excitation quiet or filtered over 0.05-20 Hz, since offset turns excitation noise into signal",
+  "DC offset removed or trimmed before gain uses up the range, with a corner below 0.05 Hz",
+  "Low-pass within 1 dB to 20 Hz and 50 dB down at 30 Hz, with tolerance analysis",
+  "Heat sources away from the sensor and ports, thermal slots or equivalent, provision for a draught cover",
+  "Balanced driver stable into 20 m cable with +/-5 V differential swing at 10.5 V battery",
+  "Sensor mechanically supported against tube insertion force",
+  "Reverse and surge protection on battery and cable"
+ ],
+ "traps": [
+  "Placing the regulator beside the sensor or flask tubing",
+  "High-gain DC coupling that saturates on bridge offset",
+  "Leaky electrolytic or X7R capacitors in the sub-hertz high-pass, adding drift and microphonics",
+  "A gentle filter that lets energy above 25 Hz alias into the band"
+ ],
+ "left_open": [
+  "bridge part and excitation",
+  "filter order and family",
+  "how offset is removed",
+  "reference/output common mode",
+  "board size and draught cover",
+  "connector types",
+  "JLCPCB stock of low-range passive bridges is zero, so the sensor is hand-fitted"
+ ],
+ "arithmetic": [
+  "0.2 V/Pa differential x +/-25 Pa = +/-5 V (each leg +/-2.5 V, fits a 7-8 V rail from 10.5 V)",
+  "assumed typical 5 V excited 250 Pa bridge about 16 mV full scale = 64 uV/Pa; 5 mPa = 320 nV rms; a weak bridge at 25 uV/Pa still gives 125 nV rms (estimates, sensor datasheet not retrieved)",
+  "5 kohm bridge 9.1 nV/rtHz x sqrt(20 Hz) = 41 nV rms, leaves room for the amplifier",
+  "trapped air: 101325 Pa / 293 K = 346 Pa/K, so 1 mPa = 2.9 uK",
+  "50 dB at 30 Hz: ideal 0.5 dB/60 dB elliptic reaches 50 dB at 1.36 fc for order 6, 1.11 fc for order 8; 30 Hz is 1.5 fc and folds to 20 Hz at 50 S/s",
+  "bridge 1 mA at 5 V plus 6-10 low-power amplifiers fits 15 mA"
+ ]
+}

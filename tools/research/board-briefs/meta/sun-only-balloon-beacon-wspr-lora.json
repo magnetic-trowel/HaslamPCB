@@ -1,0 +1,77 @@
+{
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-13",
+ "length_band": "terse",
+ "summary": "Under-3-gram batteryless solar tracker for amateur pico balloons with GNSS, 20 m WSPR and LoRa.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://traquito.github.io/tracker/",
+   "what": "solar WSPR tracker stacked on a Pico, 3.0-5.5 V buck/boost input, thin wire dipole"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/WSPR_(amateur_radio_software)",
+   "what": "162 symbols, 1.4648 Hz tones, 110.6 s, even-minute start"
+  },
+  {
+   "url": "https://www.qrp-labs.com/images/u4b/HighAlt.pdf",
+   "what": "integrated tracker of 33 x 12.7 mm and about 1.5 g; ~10 g payloads"
+  },
+  {
+   "url": "https://github.com/EngineerGuy314/pico-WSPRer",
+   "what": "search result: Pico and GPS starting together on a slow sunrise ramp can crash; 12-13 km altitude; its readme describes disciplining the clock from GNSS"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "rf-hf",
+  "rf-gnss",
+  "rf-subghz",
+  "clock-jitter",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Sub-hertz HF stability for two minutes from a collapsing supply on a board with almost no thermal mass, with three radios sharing 3 g.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "0-4.7 V solar in; regulated 3.3 V or lower",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "RP2040"
+ ],
+ "good_design_must": [
+  "Supply start-up is gated by a threshold with real hysteresis, plus a clean reset, so a slow ramp cannot latch up the MCU or GNSS",
+  "Regulator covers input both below and above its output, or the rail is chosen so it need not",
+  "Firmware can measure solar voltage under load before starting a message, and loads can be switched off; the transmit-only load is budgeted against the one-third-sun panel output",
+  "HF reference is a temperature-compensated oscillator, or one disciplined from GNSS time, on a quiet supply and thermally separated from transmitter and regulator",
+  "HF output is filtered for harmonics and drives a balanced dipole at about 10 mW",
+  "GNSS is a type with a high-altitude (airborne) mode and is protected from HF and LoRa transmitter energy",
+  "Weight estimated: board area and thickness plus parts total under 3 g, excluding cells and aerials",
+  "Bench programming by pads or a removable connector"
+ ],
+ "traps": [
+  "Relying on a capacitor to carry a whole WSPR message (tens of joules)",
+  "Undervoltage threshold without hysteresis, causing endless reboot at dawn",
+  "Oscillator beside the regulator or synthesiser output, drifting as it heats",
+  "GNSS module left in a default ground mode that stops giving fixes near 12 km"
+ ],
+ "left_open": [
+  "oscillator strategy",
+  "LoRa power and whether an RF switch is needed",
+  "aerial types for GNSS and LoRa",
+  "whether radios and GNSS run together or in turn",
+  "part temperature: most parts are rated only to -40 C and the customer says -50 C, to be flagged",
+  "geofencing by region is firmware",
+  "supply topology"
+ ],
+ "arithmetic": [
+  "0.5 Hz at 14.0956 MHz = 0.035 ppm over 111 s, tighter than any raw TCXO temperature spec, so thermal isolation or GNSS correction matters",
+  "Six cells: open-circuit about 3.6 V at 25 C plus 6 x 2.1 mV/K x 85 K = 1.1 V, about 4.7 V at -60 C",
+  "Load estimate: MCU 25 mA, GNSS 25 mA, synthesiser 25 mA, about 75 mA at 3.3 V = 0.25 W; panel 3 V x 0.15 A = 0.45 W in full sun, 0.15 W at one third, so everything together browns out; transmitting with GNSS and LoRa off and the MCU clocked down is roughly 0.11-0.13 W and just fits",
+  "One message 0.25 W x 111 s = 28 J; 1 mF from 4.5 to 3 V holds 5.6 mJ",
+  "Weight: 45 x 15 x 0.8 mm FR4 = 0.54 cm3 x 1.85 = 1.0 g, leaving 2 g for copper, solder and parts",
+  "JLCPCB listing checked: RP2040, SX1262 and Si5351A in stock as feasible options"
+ ],
+ "slug": "sun-only-balloon-beacon-wspr-lora",
+ "title": "Sun-powered balloon beacon, WSPR plus LoRa"
+}

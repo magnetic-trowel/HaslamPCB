@@ -37,7 +37,7 @@ from pathlib import Path
 from haslam.board import pcbnew_io
 from haslam.proc import publish
 
-from . import constraints, drc, freerouting, specctra, stepcache, tracemaker, translate
+from . import constraints, drc, external, freerouting, specctra, stepcache, tracemaker, translate
 
 def check_import(ses_path, res):
     """Compare what a session holds (specctra.session_counts) with what KiCad's import put
@@ -191,7 +191,10 @@ DEFAULT_OPTS = dict(
     first_router="freerouting",  # the first routing (step 3): "freerouting"; "tracemaker" (haslam.route.tracemaker,
                              # a separate GPL program, routes the escaped input; every later stage runs as after
                              # Freerouting, the repair rounds re-routing with Freerouting); "tracemaker-only"
-                             # (TraceMaker on the input and nothing else: no escapes, no repair, no DRC)
+                             # (TraceMaker on the input and nothing else: no escapes, no repair, no DRC);
+                             # "trouting" (haslam.route.external: a separate MIT program in a sandbox, on the input
+                             # without the escapes; every later stage runs as after Freerouting)
+    trouting_setups=4,       # with "trouting": how many of its setups are tried (the trial's; its own default is 6)
     tracemaker=None,         # with TraceMaker: the build (HASLAM_HOME/tracemaker-<sha8>, e.g. "db5950f4") or a path
     tm_seconds=600.0,        # with TraceMaker: its --time, each variant's limit on the tm_clock (not counted work)
     tm_clock="wall",         # with TraceMaker: "wall" (--time in wall seconds, as first run) or "cpu" (in each
@@ -292,8 +295,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         return -1.0 if t0 == math.inf else time_s - (clock_now() - t0)
 
     first = opts.get("first_router") or "freerouting"
-    if first not in ("freerouting", "tracemaker", "tracemaker-only"):
-        raise ValueError(f"first_router {first!r}: freerouting, tracemaker or tracemaker-only")
+    if first not in ("freerouting", "tracemaker", "tracemaker-only", *external.ROUTERS):
+        raise ValueError(f"first_router {first!r}: freerouting, tracemaker, tracemaker-only or {', '.join(external.ROUTERS)}")
     try:
         keep.__enter__()
         if first == "tracemaker-only":
@@ -349,6 +352,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             except Exception as e:  # noqa: BLE001 - advisory planner, keep the normal route and DRC
                 access = dict(error=f"{type(e).__name__}: {e}"[:300])
             report["thermal_access"] = access
+        plain_input = input_path    # without the escapes below, for a router that lays its own
         p = constraints.plan(info, input_path, opts)
         for k in ("ripup_cost_big", "ripup_big_pads"):   # the board's HASLAM_<NAME> text variable, else --set
             opts[k] = constraints.setting(k, input_path, opts)
@@ -469,6 +473,22 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 log(f"tracemaker wrote no board (rc {tm['rc']}): the repair rounds start from the input")
                 publish(input_path, output_path)
                 report["status"] = "no_session"
+            routed = routing(output_path)
+        elif first == "trouting":
+            # as TraceMaker above: the stages after it get the budget they get after Freerouting
+            from haslam.place.pipeline import _default_workers
+            run = None
+            tb = clock_now()
+            report["router"] = ext = external.trouting(plain_input, wd / "external", cpu_s=budget, log=log,
+                                                       setups=int(opts["trouting_setups"]), jobs=_default_workers())
+            _budget.add_cpu(ext["cpu_s"])      # in a process namespace of its own, which os.times() does not see
+            t0 += (clock_now() - tb) - budget
+            ext["router_share_s"] = round(budget, 1)
+            if not ext["ok"]:       # the rounds below would be our own router on an unrouted board
+                raise external.ExternalRouterError(f"trouting wrote no board (rc {ext['rc']}, killed {ext['killed']}): {ext['error']}")
+            report["status"] = "routed"
+            publish(ext["board"], output_path)
+            from .critical_write import routing
             routed = routing(output_path)
         else:
             run = freerouting.route(dsn, wd / "board.ses", wd, passes=opts.get("passes") or 0, settings=settings,

@@ -1,0 +1,62 @@
+{
+ "slug": "gan-amplifier-gate-first-supply",
+ "title": "Gate and drain supply for a 10 W GaN amplifier",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-13",
+ "length_band": "terse",
+ "summary": "Makes an adjustable negative gate bias from 28 V and switches 1 A of drain power so that the gate is always negative first and last.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://cdn.macom.com/datasheets/CGH40010.pdf",
+   "what": "Opened: 28 V operation, gate rating -10 to +2 V, threshold -3.8 to -2.3 V, quiescent gate -2.7 V at 200 mA, 4 mA maximum forward gate current, 1.5 A long-term drain limit, 65 % efficiency at about 13 W"
+  },
+  {
+   "url": "https://ti.com/lit/pdf/sszt970",
+   "what": "Opened: inverting charge pumps can exceed 90 % but are unregulated, so a negative LDO follows to regulate and clean the rail"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "safety-interlock",
+  "rf-microwave",
+  "low-noise-analog"
+ ],
+ "distinct_because": "The load is destroyed by the absence of a small bias voltage, so stored energy and turn-off order matter more than either supply rail.",
+ "size_class": "M",
+ "est_parts": 42,
+ "est_layers": 2,
+ "voltages": "26-30 V in; -2 to -5 V gate; switched 28 V drain",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "CGH40010F (off board)"
+ ],
+ "good_design_must": [
+  "Drain switch defaults off and is enabled only by a comparison of the actual gate output with its setting",
+  "Gate rail has enough stored energy, fed through a blocking path, to outlast the drain on loss of input",
+  "Drain output has a discharge path, permanent or switched, sized together with the gate hold-up",
+  "Gate output can both sink and source several milliamps",
+  "Drain switch limits inrush into 10 uF and latches off at about 1.5 A without tripping on that inrush",
+  "Gate output bounded between 0 V and -8 V through start-up, shutdown and trimmer failure",
+  "Input clamp and part voltage ratings suit live plugging of 30 V"
+ ],
+ "traps": [
+  "Ordinary negative regulator that cannot supply current of the opposite sign and lets the gate drift under RF drive",
+  "Supervisor that watches the internal negative rail rather than the output pin",
+  "Gate and drain collapsing together when the input is unplugged",
+  "Interlock threshold fixed at a voltage where the transistor is already conducting heavily"
+ ],
+ "left_open": [
+  "charge pump or inductive negative supply",
+  "discrete sequencing or hot-swap controller",
+  "bleed or switched discharge",
+  "connector type and board outline",
+  "behaviour of the gate while disabled"
+ ],
+ "arithmetic": [
+  "28 V x 1 A = 28 W through; 100 mohm switch: 1^2 x 0.1 = 0.1 W, no heatsink needed",
+  "Passive discharge example: 10 uF x 2.2 k x ln(30/2) = 60 ms, bleed heat 30^2/2200 = 0.41 W; 5 mA of gate load for 60 ms is 0.3 mC, so 300 uF for 1 V of droop ahead of the regulator; a switched discharge needs far less",
+  "Inrush: 10 uF to 28 V in 1 ms takes 0.28 A, well under the trip",
+  "Amplifier takes about 13 W / 0.65 / 28 V = 0.71 A at saturation, inside 1 A; the 1.5 A trip equals the datasheet long-term drain limit; -5 V is below the lowest threshold of -3.8 V and -8 V is inside the -10 V gate rating"
+ ]
+}

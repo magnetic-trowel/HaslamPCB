@@ -1,0 +1,79 @@
+{
+ "slug": "pv-arc-listener-four-string",
+ "title": "Four-string PV arc detector and waveform recorder",
+ "domain": "solar-power",
+ "idea_id": "solar-power-06",
+ "length_band": "long",
+ "summary": "Four-channel isolated DC arc noise detector for 1000 V, 20 A PV strings with fail-safe contactor drive, self-test and gap-free waveform recording.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://ti.com/lit/pdf/tiduf85",
+   "what": "read: arc noise of a few mA on about 20 A, up to 100-200 mA; 30-100 kHz band at 250 kS/s; current transformer about 3 dB down in band at 20 A; false-alarm sources"
+  },
+  {
+   "url": "https://www.ti.com/lit/ug/tiduez9/tiduez9.pdf",
+   "what": "read: earlier 1000 V, 10 A four-channel design; CT saturation and ripple driving the amplifier into clipping"
+  },
+  {
+   "url": "https://www.osti.gov/servlets/purl/1648699",
+   "what": "search result from the UL 1699B query: trip in under 2 s or 750 J divided by arc power"
+  },
+  {
+   "url": "https://www.osti.gov/servlets/purl/1146568",
+   "what": "search result: arc-fault detection and trip-time literature"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "mixed-signal",
+  "emi-sensitive",
+  "high-speed-adc",
+  "safety-interlock",
+  "isolation-signal"
+ ],
+ "distinct_because": "Milliamp broadband noise must be pulled from beside ampere-level ripple in four matched channels whose crosstalk decides which safety contactor opens.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "1000 V DC strings through sensors only; 20-28 V in; low-noise analog rail; 3.3 V and core rails",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Current sensors specified or gapped for 20 A DC bias with known in-band gain",
+  "Reinforced insulation, creepage and clearance for 1000 V DC between cable aperture and electronics, not relying on cable jacket",
+  "Front end takes 1 A peak ripple without clipping yet reaches 0.3 mA rms in band",
+  "Anti-alias filtering effective against 130-145 kHz signalling at the chosen sample rate",
+  "Four simultaneous-sampling channels with crosstalk below -60 dB from sensor to ADC",
+  "Contactor drives that fall out on watchdog timeout and power loss, with nonvolatile latch",
+  "Fast coil decay clamp and suppressed coil switching noise",
+  "Self-test winding or injection path per sensor",
+  "Memory for 10 MB event at 2 MB/s plus sustained card or high-speed USB throughput"
+ ],
+ "traps": [
+  "Choosing a CT on its AC current rating alone",
+  "Multiplexed ADC with one driver, so channels leak into each other",
+  "Freewheel diode across the coil delaying the opening",
+  "Full-speed USB assumed to carry 2 MB/s",
+  "Cabinet supply noise at 30-100 kHz reaching the analog rail"
+ ],
+ "left_open": [
+  "CT, Rogowski or other sensor and where it sits",
+  "analog or digital filtering split, notch or not",
+  "ADC internal or external and resolution",
+  "processor family",
+  "card or USB for streaming",
+  "coil economiser",
+  "cable aperture size and how an uncut cable is threaded",
+  "enclosure size and mounting"
+ ],
+ "arithmetic": [
+  "1 A peak against 0.3 mA rms: 0.707/0.0003 = 67 dB, needs about 11 effective bits in 125 kHz, so 14-16 bit converter is comfortable",
+  "Leakage 1/1000 of a 200 mA arc = 0.2 mA, below the 0.3 mA floor",
+  "4 ch x 250 kS/s x 2 bytes = 2 MB/s; 5 s = 10 MB, 2 s pre-trigger = 4 MB; 1 h = 7.2 GB",
+  "1024 samples at 250 kS/s = 4.1 ms per frame; about 70 frames in 300 ms",
+  "UL allowance 750 J: 0.83 s at 900 W (45 V arc at 20 A), 1.9 s at 400 W; 300 ms plus contactor opening is inside it",
+  "Coils 4 x 10 W / 24 V = 1.7 A, board 0.2 A, inside 4 A",
+  "130-145 kHz sampled at 250 kS/s aliases to 105-120 kHz, just above the band"
+ ]
+}

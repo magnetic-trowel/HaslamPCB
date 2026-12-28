@@ -1,0 +1,74 @@
+{
+ "slug": "busbar-hole-fluxgate-tongue",
+ "title": "Plug-in DC current probe for a drilled busbar",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-19",
+ "length_band": "terse",
+ "summary": "Narrow PCB tongue carrying two opposed fluxgates inside a drilled busbar hole, giving an isolated +/-400 A differential reading.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv425.pdf",
+   "what": "Sensor limits (2 mT, 8 uT offset, 1.4 uT hysteresis, 12.2 mA/mT) and busbar hole method with a measured 16 x 6 mm bar"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/sloa237/sloa237.pdf",
+   "what": "Hole geometry, tongue orientation, sensor spacing, adjacent-bar error and saturation"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "sensor-placement",
+  "mechanical-constraint",
+  "double-sided",
+  "thermal",
+  "creepage"
+ ],
+ "distinct_because": "The board outline and thickness are part of the magnetic circuit: spacing sets gain, and the neighbouring bar can saturate a sensor even though it cancels in the difference.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "5 V in; 400 V DC on the bar, isolated by sleeve",
+ "max_current_A": 0.08,
+ "named_parts": [
+  "DRV425 or similar"
+ ],
+ "good_design_must": [
+  "Sensors mounted symmetrically about the tongue centreline with opposed sensing direction, one on each face or an equivalent arrangement",
+  "Sensing elements at the bar's mid-thickness, 15 mm down the bore: gain falls about 13 % at 2 mm off",
+  "Peak field per sensor below 2 mT at 400 A including the return bar, checked with the chosen board thickness and orientation",
+  "Independent readout with external differencing, or proof that the series-coil circuit has enough range at 5 V",
+  "Assembled tongue cross-section fits the 8 mm bore including components, and is at least 25 mm long",
+  "Low-drift matched resistors for shunts and differencing; reference able to hold 2.5 V common mode",
+  "Magnetic parts and the connector kept on the head, away from the sensors; supply return currents routed so they do not make a field at the sensors",
+  "Output driver stable into 1.5 m of cable, error flags combined into the over-range output",
+  "Works out the return bar's field (about 0.8 mT) and the 2 mT per-sensor limit without being told either"
+ ],
+ "traps": [
+  "Checking only the difference signal and missing single-sensor saturation from the neighbour",
+  "Standard 1.6 mm board chosen without checking the field it implies",
+  "Nickel-bearing parts or steel connector beside the fluxgates",
+  "Using the half-range series-coil circuit without noticing the lost range"
+ ],
+ "left_open": [
+  "board thickness and sensor spacing",
+  "sensing axis orientation",
+  "differencing circuit",
+  "connector family",
+  "calibration storage or trim",
+  "over-range flag level and polarity",
+  "number of sensors and whether the readout is closed around each one"
+ ],
+ "arithmetic": [
+  "Own numeric model (sheet current round a hole, Biot-Savart) for 30 x 6 mm bar, 12 mm hole: 2.55-2.7 uT/A per mm of offset from centre",
+  "Model check: 16 x 6 mm bar with 0.5 mm offset gives about 2.2 uT/A, 2 mT near 900-1000 A, agreeing with TI's +/-1000 A independent range",
+  "0.8 mm offset: 2.1 uT/A x 400 A = 0.86 mT; plus neighbour 2e-7 x 400 / 0.1 = 0.8 mT gives 1.66 mT, under 2 mT; at 1.2 mm offset 1.29 + 0.8 = 2.09 mT saturates if the sensing axis lies along the neighbour field",
+  "Neighbour gradient 8 uT/mm x 0.8 mm = 6.4 uT against 860 uT = 0.75 %, constant ratio if currents are equal, so removable by in-place calibration",
+  "Offset 8 uT / 2.1 = 3.8 A before zeroing; drift 5 nT/K x 60 K = 0.3 uT = 0.14 A",
+  "Fault: 2 kA gives 4.3 + 4 = 8.3 mT, inside the 10 mT hysteresis test; 1.4 uT = 0.7 A",
+  "Supply: two sensors about 10 mA each plus up to 1.66 mT x 12.2 = 20 mA coil each = 60 mA, plus output stage under 80 mA",
+  "Fit: 5.5 mm wide tongue, 0.8 mm board plus two 0.8-0.9 mm packages = 2.6 mm; diagonal 6.1 mm in 8 mm bore",
+  "JLCPCB lookup: DRV425RTJR 959 pcs",
+  "Copper skin depth at 1 kHz is 2.1 mm in a 6 mm bar, so gain shifts with frequency; the 1 % figure therefore applies at DC and 1 kHz is bandwidth only"
+ ]
+}
