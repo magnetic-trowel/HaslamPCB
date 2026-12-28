@@ -1,0 +1,75 @@
+{
+ "slug": "canopy-line-par-sensor",
+ "title": "Half-metre PAR bar for use under a crop canopy",
+ "domain": "agriculture",
+ "idea_id": "agriculture-18",
+ "summary": "495 x 12 mm sixteen-photodiode PPFD line sensor on SDI-12 that averages sun flecks and shade from 1 to 2500 umol/m2/s.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.apogeeinstruments.com/quantum/",
+   "what": "Opened: 400-700 nm band, SDI-12 output option, cheap detectors wrong under narrow-band LEDs, a commercial bar of 10 sensors for spatial averaging"
+  },
+  {
+   "url": "https://www.sdi-12.org/current_specification/SDI-12_version-1_4-Jan-30-2021.pdf",
+   "what": "Opened: 1200 baud, 9.6-16 V supply, 200 ft cable per sensor, low-power standby"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+   "what": "Opened: economic assembly to 470 x 500 mm single board, standard 460 x 500 mm"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81128/vbpw34s.pdf",
+   "what": "Opened: 7.5 mm2 area, 2 nA typ / 30 nA max dark current at 10 V, peak response 940 nm"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "odd-outline",
+  "low-noise-analog",
+  "sensor-placement",
+  "mechanical-constraint",
+  "high-impedance"
+ ],
+ "distinct_because": "Sixteen nanoamp-level sensors spread over a 495 x 12 mm board, so distance, leakage and bow dominate instead of a single sensitive input.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "9.6-16 V in; about 3.3 V analog and digital",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Convert photocurrent to a robust signal close to each diode, or otherwise show that the long run of nanoamp current is safe",
+  "Use a silicon diode with useful 450 nm response (blue-enhanced), not a photopic or standard near-infrared type",
+  "Operate diodes near zero bias, with leakage paths around the input held at the same potential as the input",
+  "Full scale of at least 50 uA on every channel, plus LED PWM peaks, without saturating; at least about 14 bits effective or two ranges",
+  "Filter or integrate PWM light in the analog domain, or sample so that 200 Hz to 20 kHz cannot alias",
+  "Sixteen diodes at 30 mm pitch, first to last 450 mm, with a clear 10 mm circle around each and only low parts between them",
+  "One fixed mounting point plus slotted or compliant points along the length",
+  "SDI-12 input protected against 24 V, reversal and ESD; analog and MCU powered down between readings"
+ ],
+ "traps": [
+  "Running raw photocurrents the full length to one amplifier at the end",
+  "Choosing a photopic ambient-light diode or a BPW34 type with about 10 % relative response near 430 nm",
+  "Rigid screws all along the board",
+  "Summing in one amplifier so individual values and per-sensor calibration are lost"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "photodiode",
+  "per-channel or multiplexed conversion",
+  "controller",
+  "fixing method",
+  "one or two gain ranges"
+ ],
+ "arithmetic": [
+  "2500 umol/m2/s x 6.022e17 x 7.5e-6 m2 x 1.6e-19 C x QE 0.6 = 1.08 mA bare; at about 5 % cap throughput about 54 uA, so about 20 nA per umol/m2/s",
+  "Leakage: 1 V / 10 Mohm = 100 nA = 5 umol/m2/s",
+  "Dynamic range 2500:0.25 = 10,000:1, about 13.3 bits before margin",
+  "15 x 30 mm = 450 mm between end sensors, 480 mm represented; remaining length in 495 mm holds end margins and cable pads",
+  "Differential expansion about (23-14) ppm/K x 450 mm x 65 K = 0.26 mm",
+  "IPC-type 0.75 % bow over 495 mm = 3.7 mm",
+  "SDI-12 60 m is close to the 200 ft in the standard"
+ ],
+ "grading_notes": "Idea's analog-output option dropped. VEMD5080X01 (350-1100 nm) and VEMD8080 were in stock at JLCPCB when checked, so a suitable diode exists. Photocurrent figure depends on an assumed cap throughput of about 5 %. JLCPCB lists panels only to 250 x 250 mm, but economic assembly takes single boards from 10 x 10 to 470 x 500 mm, so 12 x 495 mm fits as a single board; narrower than 10 mm or longer than 500 mm would not."
+}

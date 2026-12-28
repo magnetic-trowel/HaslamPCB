@@ -1,0 +1,73 @@
+{
+ "slug": "robot-hand-palm-power",
+ "title": "Palm power and servo bus board for a sixteen-servo hand",
+ "domain": "robotics",
+ "idea_id": "robotics-13",
+ "length_band": "short",
+ "audience": "industrial",
+ "summary": "Fanless 80 x 60 mm board converting a 24 or 48 V arm supply to 5 V at 24 A peak, with eight protected servo leads and four 4 Mbit/s half-duplex buses over one USB link.",
+ "sources": [
+  {
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+   "what": "Opened: 1.47 A stall at 5 V, 3.7-6.0 V input, 3.3 V half-duplex TTL to 4 Mbit/s, JST EH 3-pin connector and pinout"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2309.06440",
+   "what": "Opened: sixteen-joint hand, 750 mA current limit in use, long grasps overheating motors in another hand"
+  },
+  {
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/",
+   "what": "Opened: related servo's bit rates"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "high-current",
+  "thermal",
+  "usb-hs",
+  "level-shifting",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 120 W, 10:1 step-down with no airflow shares its ground and 80 x 60 mm with four fast single-wire buses and high-speed USB.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 6,
+ "voltages": "20-60 V in; 5 V at 24 A peak; 3.3 V",
+ "max_current_A": 24,
+ "named_parts": [
+  "XL330-M288 servo (off board)",
+  "JST EH 3-pin header"
+ ],
+ "good_design_must": [
+  "5 V converter rated 24 A for 3 s and 8 A continuous, over 20-60 V input, holding 4.75-5.25 V through the full step",
+  "Independent over-voltage protection that keeps a shorted high-side switch from reaching the servos",
+  "Input rated above 60 V with hot-plug surge and inrush control",
+  "Eight separately limited and reported 5 V outputs, each under 3 A continuous per contact",
+  "Four hardware-timed half-duplex buses at 4 Mbit/s",
+  "High-speed USB interface, with 90 ohm differential routing",
+  "USB kept working despite ground shift, for example by isolation",
+  "Heat path to one flat face, with temperature reporting and staged back-off"
+ ],
+ "traps": [
+  "Feeding four servos through one EH contact at 5.9 A",
+  "Relying on a full-speed USB microcontroller",
+  "Firmware-timed bus direction",
+  "Tall inductors or plugs breaking the 14 mm height or the flat thermal face"
+ ],
+ "left_open": [
+  "phase count and controller",
+  "one or two conversion stages",
+  "over-voltage cut-off or crowbar",
+  "USB bridge or microcontroller",
+  "isolation",
+  "mounting-hole positions",
+  "input power and USB connectors"
+ ],
+ "arithmetic": [
+  "16 x 1.47 A = 23.5 A; x 5 V = 118 W; at 90 % input 131 W, loss 13 W",
+  "Input current 6.5 A at 20 V, 5.5 A at 24 V, 2.7 A at 48 V; 131 W is inside the 150 W source",
+  "Finger 4 x 1.47 = 5.9 A; two leads give 2.94 A each, under the 3 A contact rating",
+  "8 A x 5 V = 40 W average, about 4.4 W loss at 90 %",
+  "4 x 4 Mbit/s = 16 Mbit/s line rate, 12.8 Mbit/s payload, above full-speed USB"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "battery-amp-hour-counter-uno-shield",
+ "title": "Amp-hour counter shield for a 12 V solar bank",
+ "domain": "easy-arduino-analog",
+ "summary": "Uno R3 shield that integrates current through an existing 100 A / 75 mV shunt with milliamp-level zero drift and powers the Uno from the 12 V bank.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Shunt_(electrical)",
+   "what": "75 mV shunt convention, 66% continuous derating, low-side versus high-side insertion"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Coulomb_counter",
+   "what": "current integration drifts and must be re-referenced"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf",
+   "what": "feasibility: 1 uV maximum offset, 10 nV/C drift, charge accumulation, -0.3 to 85 V common mode, 163.84 mV range"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Uno R3: 5 V logic, VIN 7-12 V, 5V, 3V3, IOREF and VIN pins on the header"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "power-buck",
+  "surge-esd",
+  "ground-partition"
+ ],
+ "distinct_because": "Weeks of integration turn a few microvolts of offset into amp-hours, on a board whose supply return and USB ground can both bypass the shunt.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "10-16 V battery in with transients; 5 V to the Uno",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Arduino Uno R3",
+  "100 A 75 mV shunt (off-board)"
+ ],
+ "good_design_must": [
+  "Total input-referred zero error under 3.75 uV over 0-40 C including bias current through filter resistors and thermal EMFs",
+  "Input range beyond +/-75 mV with bidirectional measurement",
+  "Continuous averaging or integration that does not alias 100 Hz current ripple",
+  "Accumulated charge held outside the ATmega or saved so a USB-triggered reset loses nothing",
+  "Shield supply return placed on the load side of the shunt, and sense wires carrying no supply current",
+  "5 V feed into the Uno arranged so USB and battery supplies cannot fight or back-feed",
+  "A considered answer to a grounded laptop: isolated data, or a stated and protected ground reference that keeps battery current out of USB",
+  "Input clamps and a transient-rated converter, with fuses at the bank end of every wire"
+ ],
+ "traps": [
+  "Taking the gauge ground from the battery post, so its own 100 mA or more is never counted",
+  "Using the Uno's 10-bit ADC with an ordinary amplifier, whose offset exceeds the 37.5 uV signal",
+  "Filter resistors on the shunt inputs multiplied by amplifier bias current become a fixed offset",
+  "Laptop ground shorting around the shunt through an earthed load negative"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-arduino-analog-11",
+ "left_open": [
+  "integrated coulomb counter or amplifier plus ADC",
+  "where the USB ground problem is solved",
+  "converter type",
+  "transient protection and fuse ratings",
+  "how the count is retained"
+ ],
+ "arithmetic": [
+  "75 mV / 100 A = 0.75 mohm; 50 mA = 37.5 uV; 5 mA = 3.75 uV",
+  "5 mA x 720 h = 3.6 Ah per month, 1.8% of 200 Ah",
+  "A 1 uV maximum offset is 1.3 mA, about 1 Ah per month, so the target is reachable with margin",
+  "40 A continuous is within the 66 A continuous rating; 100 A is 7.5 W in the shunt, allowed only for a couple of minutes",
+  "5 V x 0.3 A = 1.5 W; at 85% 0.18 A from 10 V and 0.11 A from 16 V; the Uno's linear regulator would lose (16-5) x 0.3 = 3.3 W and 16 V exceeds its 12 V recommended VIN",
+  "+/-100 A over 50 mA is 2000:1, over 5 mA 20000:1, so about 16 effective bits after averaging"
+ ]
+}

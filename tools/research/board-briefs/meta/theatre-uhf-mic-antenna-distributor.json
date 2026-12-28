@@ -1,0 +1,76 @@
+{
+ "slug": "theatre-uhf-mic-antenna-distributor",
+ "title": "UHF antenna distributor for eight wireless microphone receivers",
+ "domain": "gap-cellular-uwb-gnss",
+ "summary": "1U rack board that filters, amplifies and splits two UHF antennas to eight diversity wireless-microphone receivers with high linearity, A/B separation and protected 12 V antenna feeds.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Wireless_microphone",
+   "what": "Opened: diversity reception, UHF TV band 470-614 MHz in the US"
+  },
+  {
+   "url": "https://www.minicircuits.com/pdfs/PGA-103+.pdf",
+   "what": "Datasheet opened: typical SOT-89 linear MMIC, gain 22.1 dB and OIP3 +39 dBm at 0.4 GHz, 16.2 dB and +41.9 dBm at 1 GHz, NF 0.5-0.6 dB, 97 mA at 5 V; used to test that the overload target is reachable"
+  },
+  {
+   "url": "https://www.manualslib.com/manual/576278/Shure-Ua844.html?page=2",
+   "what": "Search result only, page refused fetch: commercial four-way distributor, output gain -0.5 to 3 dB, output connector isolation at least 25 dB"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Free-space_path_loss",
+   "what": "Opened: path loss formula used for the -15 dBm input level"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "low-noise-analog",
+  "matrix-routing",
+  "dense-connector-pinout",
+  "surge-esd",
+  "thermal"
+ ],
+ "distinct_because": "Overload products, not noise figure, set the gain plan, while two identical eight-way RF trees must stay isolated and tolerate DC arriving from either end of the coax.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "15 V in; 12 V antenna feeds, about 5 V amplifiers",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Input-referred third-order intercept of at least +22.5 dBm, shown with a cascade gain and intercept calculation",
+  "Band filtering ahead of the first amplifier, 470-608 MHz pass, at least 30 dB below 300 MHz and above 800 MHz",
+  "Net gain 0 to +3 dB at every output, with 50 ohm lines and isolated splitters so an open port changes others by under 1 dB",
+  "At least 40 dB between channel A and B, including separate or well decoupled amplifier supplies",
+  "Per-antenna 12 V feed with independent switch and current limit that survives an indefinite short, checked for heat",
+  "DC blocking on all sixteen outputs and on the RF path behind each bias tee",
+  "Low-capacitance, linear ESD and surge protection at the antenna inputs",
+  "Heat path from the amplifiers to the steel box"
+ ],
+ "traps": [
+  "One high-gain low-noise amplifier straight at the antenna, which gives false carriers",
+  "Choosing an ESD diode whose nonlinearity or capacitance spoils the input",
+  "Bias inductor with a self-resonance inside the band",
+  "Shared amplifier rail that couples A into B"
+ ],
+ "length_band": "long",
+ "idea_id": "gap-cellular-uwb-gnss-23",
+ "left_open": [
+  "splitter type",
+  "gain before, between or after splits",
+  "amplifier choice and number",
+  "regulator types",
+  "BNC order on the rear edge",
+  "test access"
+ ],
+ "arithmetic": [
+  "Free space at 550 MHz, 3 m: 27.3 + 9.5 = 36.8 dB; 50 mW = +17 dBm gives -20 dBm isotropic, about -14 dBm with a 6 dBi antenna",
+  "IIP3 = -15 + (-15+90)/2 = +22.5 dBm",
+  "Eight-way split 9 dB + about 1.5 dB excess + 2 dB filter = 12.5 dB, so 13-15 dB of gain is needed for 0 to +3 dB",
+  "2 dB filter + 3 dB pad + 20 dB amplifier with OIP3 +39.5 dBm: IIP3 = 39.5-20+5 = +24.5 dBm, noise figure about 5.6 dB plus splitter contribution, below 7 dB; without the pad +21.5 dBm just fails",
+  "Products of 520.0 and 520.4 MHz: 519.6 and 520.8 MHz",
+  "7th-order 0.5 dB Chebyshev corner at 608 MHz gives about 32 dB at 800 MHz before component losses; 617 MHz cannot be rejected with lumped parts",
+  "Power: feeds 12 V x 0.3 A = 3.6 W; four amplifiers at 5 V x 0.1 A = 2 W; about 7 W with losses, 0.5 A at 15 V",
+  "Corrections to the idea: 470-608 MHz rather than 614 (608-614 is not a TV channel), tunable filters dropped"
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "slug": "newborn-phototherapy-underlight-panel",
+ "title": "Sealed blue light panel to go under a newborn's bassinet",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-03",
+ "length_band": "long",
+ "summary": "Fanless 460-490 nm LED panel with fault-tolerant drivers and self-monitoring of dose, for treating neonatal jaundice in district hospitals.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.designthatmatters.org/firefly",
+   "what": "Field failures: broken fans, misadjusted height, several infants per lamp; sealed, fixed-distance, single-infant design; 44,000 h LEDs"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Neonatal_jaundice",
+   "what": "460-490 nm phototherapy band"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6568284/fullTextXML",
+   "what": "Guideline: intensive phototherapy at least 30 uW/cm2/nm, possible adverse effects above 65; lower limits for preterm infants"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10995653/fullTextXML",
+   "what": "Review confirming at least 30 uW/cm2 per nm for intensive phototherapy"
+  },
+  {
+   "url": "https://cdn.standards.iteh.ai/samples/15529/debaae0458a148d79c99d76c242e3b39/IEC-60601-2-50-2009.pdf",
+   "what": "Preview: definitions of effective irradiated area and uniformity"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "power-buckboost",
+  "thermal",
+  "photodiode",
+  "sensor-placement",
+  "redundancy"
+ ],
+ "distinct_because": "Light dose has both a floor and a ceiling over a large area, through LED failures, ageing and a 10.5-28 V supply, while the panel measures itself in a sunlit room.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "10.5-28 V in; LED strings set by designer; 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Spread LEDs so 35-60 uW/cm2/nm holds over 45 x 25 cm at 60 mm, with edge compensation",
+  "Regulate each group's current over 10.5-28 V, including input crossing the string voltage",
+  "Interleave groups so one open or shorted LED leaves no dark patch and does not overdrive others",
+  "Limit maximum LED current in hardware, independent of firmware",
+  "Distinguish panel light from room light, for example by brief synchronous dark readings, using more than one sensing point",
+  "Protect against reverse battery and ride through or restart cleanly on changeover",
+  "Give drivers and LEDs a heat path to the bottom plate, with isolation from the plate",
+  "Keep tall parts out of the light path"
+ ],
+ "traps": [
+  "One photodiode beside one LED standing in for the whole panel",
+  "Parallel strings on one current source, so an open string raises current in the rest",
+  "A boost-only driver that loses regulation when 28 V exceeds the string voltage",
+  "Dose alarm reading daylight as good output"
+ ],
+ "left_open": [
+  "LED type, count and grouping",
+  "driver topology",
+  "FR-4 or aluminium substrate",
+  "number and position of light sensors",
+  "ambient rejection method",
+  "microcontroller"
+ ],
+ "arithmetic": [
+  "45 x 25 = 1125 cm2; 45 uW/cm2/nm x 30 nm = 1.35 mW/cm2; total 1.52 W in band",
+  "1.52/0.75 band fraction/0.45 optical coupling/0.5 LED efficiency/0.9 driver = about 10 W (fractions are estimates); 15 W ceiling leaves 1.5x for ageing",
+  "Limits: floor 30, ceiling 65, new range 35-60 leaves 14 % ageing margin at the dimmest point before the alarm without compensation",
+  "15 W at 10.5 V = 1.43 A",
+  "Heat about 8 W; box and plate about 0.09 m2 x 2 x 10 W/m2K = 1.8 W/K, about 4.5 K rise, so below 40 C in a 35 C ward only if heat goes down",
+  "Pitch: about 70 LEDs over 470 x 270 mm = 43 mm pitch against 60 mm distance, adequate uniformity with a diffuser",
+  "Edge light: a 45 x 25 cm field at 60 mm from bare Lambertian LEDs is feasible on 460-480 x 270-280 mm boards (best max/min about 1.05, about 2.2 W in-band LED output); on the earlier 400 x 220 mm it was not (best 1.9 against the allowed 60/35 = 1.71)",
+  "Five years continuous = 43,800 h"
+ ]
+}

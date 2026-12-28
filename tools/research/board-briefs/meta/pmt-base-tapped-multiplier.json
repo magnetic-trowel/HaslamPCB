@@ -1,0 +1,80 @@
+{
+ "slug": "pmt-base-tapped-multiplier",
+ "title": "Low-power base for a 38 mm photomultiplier, no resistor divider",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-17",
+ "length_band": "medium",
+ "summary": "Round 50 mm socket board that feeds each dynode of a ten-stage photomultiplier from the taps of a voltage multiplier, from 5 V at 20 mW, with a quiet fast anode output.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/etd/High_energy_PMT_TPMZ0003E.pdf",
+   "what": "R580: 38 mm, 10 stages, E678-12A socket, 1.1e6 gain at 1250 V, 2.7 ns rise, 1750 V and 0.1 mA maxima, pinout, 2:1:1... distribution, socket outline"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Photomultiplier_tube",
+   "what": "dynode voltages and polarity"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cockcroft%E2%80%93Walton_generator",
+   "what": "multiplier sag and ripple with load and stage count"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "odd-outline",
+  "emi-sensitive",
+  "battery-ultra-low-power",
+  "fast-pulse"
+ ],
+ "distinct_because": "The multiplier is the dynode divider itself: eleven unequal-load kilovolt taps, pulse charge storage and a sub-100 uV nanosecond output share a 50 mm disc at 20 mW.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "4.5-5.5 V in; -700 to -1200 V in twelve shares",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Hamamatsu R580",
+  "E678-12A socket"
+ ],
+ "good_design_must": [
+  "If a multiplier is used, its drive end at the anode/last-dynode end, cathode at the far end",
+  "Tap ratios of 2:1:...:1 (12 shares) with parts rated for 100 V per share at -1200 V plus margin, 200 V for the first gap",
+  "At least about 10 nF effective reservoir at the last dynodes, referred to the anode return",
+  "Feedback and monitor sensing in the hundreds of megohms to gigohm range with a low-bias amplifier, voltage-rated resistor strings and guarded or slotted surfaces",
+  "Light-load operation that meets 20 mW without audible/low-rate bursts reaching the anode",
+  "DC path from anode to ground so an unplugged cable cannot charge up",
+  "Converter magnetics and switching node separated and shielded from the anode; controlled 50 ohm path to the connector",
+  "Creepage from the cathode ring to the grounded housing and between adjacent socket pins considered for damp conditions"
+ ],
+ "traps": [
+  "Fitting a conventional divider after the multiplier, which brings back the 100 mW",
+  "Burst-mode ripple counted as low-energy events",
+  "Feedback divider at 10 to 50 Mohm that eats the power budget",
+  "X7R capacitors losing much of their value at working voltage"
+ ],
+ "left_open": [
+  "converter topology and frequency",
+  "how the taps are made (multiplier expected, sections per tap open)",
+  "regulation and compensation",
+  "coax connector type",
+  "layer count and assembly sides",
+  "rear connector for power and control"
+ ],
+ "arithmetic": [
+  "1000 V squared / 10 Mohm = 100 mW, 100 uA",
+  "2 + 9 + 1 = 12 shares; 1000/12 = 83 V, first gap 167 V; 100 V and 200 V at -1200 V",
+  "Gain at 1000 V about 1.1e6 x 0.8^7.5 = 2e5; about 8 photoelectrons/keV gives 170 pC at 662 keV and 0.8 nC at 3 MeV",
+  "1 nC for 0.1 % of 83 V needs 12 nF",
+  "20,000/s x about 100 pC mean = 2 uA; tube maximum average is 100 uA",
+  "10 keV: 2.6 pC in 230 ns = 11 uA peak, 0.56 mV in 50 ohm",
+  "1 Gohm sense string at 1 kV = 1 mW of the 20 mW budget; 20 mW = 4 mA at 5 V",
+  "Series stack of about 1-2 nF into 1 Gohm: 1-2 s time constant, three constants to 50 V, well inside 30 s",
+  "Board edge to housing: (54-50)/2 = 2 mm",
+  "Control: 2.5 V x 500 V/V = -1250 V full scale, covers -1200 V",
+  "E678-12A socket is 47 mm across, fits the 50 mm board",
+  "At -1200 V gain is about 4x that at -1000 V: 2 uA becomes about 8 uA, inside the 10 uA worst case"
+ ],
+ "notes": "Socket is a hand-fitted Hamamatsu part, not assembled by JLCPCB. 10 nF 1 kV 1206 X7R capacitors are well stocked at JLCPCB."
+}

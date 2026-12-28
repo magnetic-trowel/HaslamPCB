@@ -1,0 +1,68 @@
+{
+ "slug": "eight-motor-optical-oscillator-bank",
+ "title": "Main board for an instrument that plays eight spinning discs",
+ "domain": "src-crowdfunding",
+ "idea_id": "src-crowdfunding-02",
+ "length_band": "medium",
+ "summary": "Large instrument board with eight closed-loop sensorless BLDC drives and 24 analogue reflective optical channels forming a four-note polyphonic synthesiser.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2019/05/30/the-motor-synth-is-what-you-get-when-you-forget-hammond-organs-exist/",
+   "what": "Crowdfunded instrument with eight brushless motors, reflective discs, infrared detectors and four-note, two-voice polyphony"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "photodiode",
+  "audio-analog",
+  "mixed-signal",
+  "emi-source",
+  "sensor-placement"
+ ],
+ "distinct_because": "The photocurrents are the audio programme itself and sit under discs driven by eight PWM motor stages whose commutation falls in the same band, with simultaneous regeneration.",
+ "size_class": "XL",
+ "est_parts": 550,
+ "est_layers": 4,
+ "voltages": "12 V in; motor rail, 5 V, 3.3 V, analogue rails",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Eight three-phase drives good for 1 A peak with current sensing or an equivalent low-ripple commutation method",
+  "Speed loop with a time base and feedback resolution able to hold 0.12 %, locked to optical or rotor feedback",
+  "24 separate transimpedance channels located at the ring radii under each disc, with ambient light rejection",
+  "Analogue level control per ring or voice with no digitised audio path",
+  "A brake clamp, bulk storage or controlled deceleration that bounds the motor rail on an all-down glide",
+  "Quiet, separately regulated supply for emitters and analogue stages; emitter current ripple is a gain error on the audio",
+  "Motor current returns kept out of the photodiode and mixer reference",
+  "Parts under discs below 2 mm, cut-outs on the 80 mm grid, isolated DIN MIDI input"
+ ],
+ "traps": [
+  "Mixing PWM and sensing on the same noisy reference and expecting to filter 70-580 Hz commutation",
+  "Ignoring regenerated energy: the brick cannot sink it and the 12 V rail overshoots",
+  "Sensorless start and lock at the low-speed end",
+  "Modulating the light for ambient rejection at a rate that aliases into the audio"
+ ],
+ "left_open": [
+  "Commutation scheme (FOC, sine, trapezoidal) and driver ICs",
+  "Speed feedback source",
+  "Ambient light rejection method",
+  "Emitter wavelength and sensor type",
+  "Processor count",
+  "VCA or multiplying-DAC level control",
+  "Handling of braking energy"
+ ],
+ "arithmetic": [
+  "82.4 Hz / 8 marks = 10.3 rev/s = 618 rpm; 659.3 / 8 = 82.4 rev/s = 4,944 rpm; 32 marks at the top = 2,637 Hz",
+  "2^(2/1200) - 1 = 0.116 %",
+  "Commutation 7 pole pairs x 10.3-82.4 rev/s = 72-577 Hz electrical",
+  "Disc 70 mm x 1 mm plastic about 4.6 g gives 2.8e-6 kg m2; with rotor about 4.5e-6 (45 g cm2, now stated in the brief). 259 rad/s in 100 ms needs 11.7 mN m; Kt at 650 rpm/V = 14.7 mN m/A, so 0.8 A plus drag, within 1 A",
+  "Back-EMF at 4,944 rpm = 7.6 V, leaving headroom on 12 V",
+  "Octave down from the top releases 0.5 x 4.5e-6 x (518^2 - 259^2) = 0.45 J per motor, 3.6 J for eight; 1000 uF alone starting at 12 V would reach about 86 V",
+  "Glide up, all eight: 36 W mechanical on average, 48 W at the top (11.7 mN m x 518 rad/s x 8), plus copper and drag about 20 W and a few watts of light and electronics = about 73 W peak, inside the 96 W brick (a 6 A brick would have been marginal)",
+  "Grid 4 x 80 = 320 mm by 2 x 80 = 160 mm fits 340 x 190 mm; ring gap between 70 mm discs 10 mm",
+  "Rings 20/26/32 mm +/-2.5 mm fit between a 14 mm radius motor and a 35 mm radius disc; 32 marks at 32 mm radius = 6.3 mm pitch",
+  "Motor size and ring radii are assumed customer mechanics",
+  "72-577 Hz is the electrical frequency; six-step switching events come at six times that"
+ ]
+}

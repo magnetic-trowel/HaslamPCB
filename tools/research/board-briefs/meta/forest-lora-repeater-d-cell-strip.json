@@ -1,0 +1,72 @@
+{
+ "slug": "forest-lora-repeater-d-cell-strip",
+ "title": "Five-year power and radio strip for a LoRa repeater in a pipe full of D cells",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-04",
+ "length_band": "short",
+ "summary": "Narrow in-pipe board that runs an SX1262 LoRa repeater for five years from an 18-cell alkaline stack at 16-30 V.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/203696-loratube/details",
+   "what": "18 D cells in a 40 mm pipe with 36 mm bore, 405-486 Wh, two-month life of v1 from converter and standby draw, need for hardware timer, watchdog and full shutdown"
+  },
+  {
+   "url": "https://www.semtech.com/products/wireless-rf/lora-connect/sx1262",
+   "what": "SX1262 +22 dBm, 4.6 mA receive with DC-DC"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmr36503.pdf",
+   "what": "65 V buck with about 4 uA no-load input at 24 V in, 3.3 V out: shows the standby target is feasible with an always-on converter"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "battery-ultra-low-power",
+  "rf-subghz",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "The lifetime depends on microamp losses on a 30 V primary stack rather than on a low-voltage cell or harvester, in a round 36 mm bore.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "16-30 V battery; 3.3 V",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "SX1262-based LoRa module"
+ ],
+ "good_design_must": [
+  "Choose a buck rated above 30 V with a few microamps no-load input current and good light-load efficiency",
+  "Total sleep current under 20 uA at the battery including divider, protection and timer",
+  "Switch the battery divider or make it very high impedance and buffer it",
+  "Reverse protection that survives -30 V without microamp leakage or large loss",
+  "Independent watchdog that power-cycles MCU and radio",
+  "Sleep timekeeping within 2 s per day (about 23 ppm) down to -15 C: a temperature-compensated RTC or a crystal corrected in firmware, within the sleep budget",
+  "50 ohm feed from module to end-mounted SMA, with converter kept away from it",
+  "Keep tall parts in the centre of the 33 mm width"
+ ],
+ "traps": [
+  "Always-on resistive divider at 30 V",
+  "Large switched rail capacitors recharged 1440 times a day, or leaky electrolytics",
+  "Buck chosen on full-load efficiency that uses milliamps at no load",
+  "Radio or MCU pins backfeeding a switched-off rail"
+ ],
+ "left_open": [
+  "MCU",
+  "always-on converter versus full shutdown with separate timer supply",
+  "reverse protection method",
+  "programming header type",
+  "connectorisation of battery wires",
+  "sleep clock type (2 s a day is 23 ppm; an uncompensated 32 kHz crystal is about 50 ppm slow at -15 C, 4 to 5 s a day)"
+ ],
+ "arithmetic": [
+  "300 Wh / 43,800 h = 6.8 mW = 164 mWh/day",
+  "Listening 4 h/day x about 20 mW (5 mA radio plus about 1 mA MCU at 3.3 V) = 80 mWh; TX 100 s x 0.4 W = 11 mWh; 91 mWh at load / 0.8 = 114 mWh",
+  "Sleep 20 uA x 25 V x 20 h = 10 mWh/day; total about 124 mWh/day = 226 Wh in 5 years, 25 % margin",
+  "TX burst 0.4 W / 0.85 / 16 V = 29 mA; 9 ohm cold stack drops 0.26 V",
+  "16 V = 0.89 V/cell; 18 x 1.65 V = 29.7 V fresh",
+  "33 mm chord in 36 mm bore leaves about 7.2 mm each side of centre plane at the board edge",
+  "100 s airtime per day is 0.12 %, far below the 10 % duty limit of the 869.4-869.65 MHz sub-band, which also allows 22 dBm (868.0-868.6 MHz would not)"
+ ]
+}

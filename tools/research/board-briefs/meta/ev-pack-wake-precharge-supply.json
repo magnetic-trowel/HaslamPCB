@@ -1,0 +1,62 @@
+{
+ "slug": "ev-pack-wake-precharge-supply",
+ "title": "Isolated wake-up and precharge supply for salvaged EV packs",
+ "domain": "battery-systems",
+ "summary": "Isolated 12 V to 100-450 V current-limited supply that charges a 470 uF DC link so a salvaged EV pack will close its contactors, then disconnects safely.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://dalathegreat.github.io/Battery-Emulator-Wiki/setup/hardware/high_voltage_source/",
+   "what": "Opened. Workarounds and faults: DC/DC with 360 mA standby, 470 uF worked, cheap boards with differing polarity, BMS destroyed by unloaded overvoltage, inverter loading the link during precharge"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-isolated",
+  "creepage",
+  "isolation-signal",
+  "safety-interlock"
+ ],
+ "distinct_because": "The supply must run from a dead short up to a regulated 450 V, then survive a live pack being tied to its output, with opposite discharge behaviour before and after takeover.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "9-15 V in; 100-450 V isolated out; 5 V, 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced isolation in transformer, feedback and CAN/gate paths for at least 480 V DC working voltage, with creepage and clearance chosen for a stated pollution degree and an overvoltage category that allows for the mains-tied inverter joining the link, and no copper crossing the barrier",
+  "Constant-current or constant-power charging from 0 V with input current under 1.5 A at 9 V; transformer and switch rated for near-short start",
+  "Independent hardware overvoltage shutdown below 480 V with its own divider and reference, plus tolerance of a single open or short divider resistor",
+  "Output disconnect and rectifier rated for the pack voltage with either polarity of mismatch, and a DC-rated fuse of at least 500 V DC with adequate breaking capacity on the pack side",
+  "Automatic bleed that brings 470 uF from 450 V to under 60 V in 60 s without 12 V, yet is blocked, disconnected or self-limiting when a stiff pack is present",
+  "Pack-side leakage below 100 uA at 450 V including measuring dividers",
+  "Emergency stop acts on converter enable in hardware",
+  "Series resistor strings sized for voltage per part, and polarity marked at the terminals"
+ ],
+ "traps": [
+  "Feedback loss on the isolated side makes the converter run away with no load",
+  "A permanently connected bleeder of about 60 kohm burns over 3 W across the pack after takeover and breaks the 100 uA limit",
+  "Discharge logic that fires on loss of 12 V while the contactors are closed",
+  "Fuse or relay with only an AC voltage rating"
+ ],
+ "length_band": "short",
+ "idea_id": "battery-systems-12",
+ "left_open": [
+  "converter topology",
+  "mechanical relay or solid-state disconnect",
+  "where voltage and current are sensed and how they cross the barrier",
+  "how takeover is detected",
+  "bleed method",
+  "connector types",
+  "board size"
+ ],
+ "arithmetic": [
+  "470 uF at 450 V = 47.6 J; over 15 s average 3.2 W",
+  "Constant current 470 uF x 450 V / 15 s = 14.1 mA, peaking at 6.3 W at the end; with 75 % efficiency 8.5 W, 0.94 A at 9 V, inside 1.5 A",
+  "If a 60 kohm bleeder stays on while charging it adds 3.4 W at 450 V: 9.7 W out, 13 W in, 1.44 A at 9 V, so only just inside 1.5 A",
+  "450 to 60 V in 60 s: ln(7.5) = 2.01, RC = 29.8 s, R about 63 kohm, 3.2 W at 450 V",
+  "100 uA at 450 V means total standing resistance of at least 4.5 Mohm",
+  "5 V in 450 V = 1.1 %"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "battery-stick-welder-power-stage",
+ "title": "Battery-fed constant-current source for stick welding in the field",
+ "domain": "gap-power-dense",
+ "summary": "3 kW step-down constant-current welding source from a 48 V LiFePO4 pack, with hot start, anti-stick, low idle voltage and arc monitor outputs.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2015/07/25/field-expedient-stick-welder-from-cordless-tool-battery-packs",
+   "what": "Improvised battery welding, 160 A short current, discussion of constant voltage battery versus constant current arc"
+  },
+  {
+   "url": "https://docs.rs-online.com/7f24/A700000010221162.pdf",
+   "what": "Commercial 740 Wh battery welder: twenty 2.5 mm x 300 mm rods at 85 A"
+  },
+  {
+   "url": "https://www.millerwelds.com/en-us/equipment/welders/battery-powered/venture-150-s-m90600",
+   "what": "Low open-circuit-voltage mode of 12-16 V when idle, 80 V maximum open-circuit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Shielded_metal_arc_welding",
+   "what": "Why manual stick welding needs constant current"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "high-current",
+  "inductive-load",
+  "thermal",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "The load moves between short, arc and open circuit within a millisecond at 120 A while the battery itself may disconnect mid-weld.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "44-58 V in; 0-35 V arc output, 12-16 V idle; gate-drive and logic rails",
+ "max_current_A": 200,
+ "named_parts": [
+  "M8 cable lugs",
+  "16-cell LiFePO4 pack"
+ ],
+ "good_design_must": [
+  "Interleaved phases or equivalent, each saturating well above its share of the 200 A peak and with current shared between phases",
+  "Current loop fast enough, with inductance chosen, to recover within 1 ms at 44 V input and stay under 200 A into a short",
+  "Input clamp or bulk storage that survives the pack opening at full current and energy returning from the output",
+  "Output clamp or freewheel path for the weld-lead energy at arc break",
+  "Inrush limiting on live connection, reverse-battery protection and a DC-rated fuse",
+  "Copper cross-section or bolted busbars shown adequate for 120 A continuous minutes, 156 A hot start and about 100 A input",
+  "More than 220 W removed at 40 C ambient with a heatsink path and over-temperature fold-back",
+  "Low idle voltage by default, and monitor outputs filtered against switching ripple but flat to 20 kHz"
+ ],
+ "traps": [
+  "Input rail overshoot when the BMS opens because the converter pumps output energy back into small capacitors",
+  "Relying on FR4 copper alone for 120 A",
+  "Voltage-mode regulation that overshoots each time a droplet shorts the arc",
+  "Exposed high-current nodes bridged by conductive grinding dust"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-power-dense-09",
+ "left_open": [
+  "phase count and switching frequency",
+  "controller, analogue or digital",
+  "current sensing",
+  "busbars and thermal construction",
+  "input protection scheme",
+  "user interface parts beyond the knob"
+ ],
+ "arithmetic": [
+  "Arc at 120 A: 20 + 0.04 x 120 = 24.8 V, 2.98 kW; /0.93 = 3.2 kW; 70 A at 46 V, 73 A at 44 V",
+  "Loss at 93 %: 3.2 - 2.98 = 0.22 kW",
+  "Hot start: 156 A x 26.2 V = 4.1 kW, /0.92 = 4.4 kW, 101 A at 44 V",
+  "Headroom: 35 V long arc plus about 1 V in 10 m of 25 mm2 lead leaves 8 V below a 44 V pack",
+  "Lead energy: about 10 uH x 0.5 x 200^2 = 0.2 J (inductance estimated, more if coiled)",
+  "Energy per rod: 740 Wh / 20 = 37 Wh in the reference product; one hour at 90 A, 50 % duty = 23.6 V x 90 A x 0.5 h = 1.06 kWh out, 1.14 kWh in, well inside a 5.1 kWh pack",
+  "IEEE 8624815 in the idea notes was not opened and is not relied on"
+ ]
+}

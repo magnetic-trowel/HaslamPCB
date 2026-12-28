@@ -1,0 +1,72 @@
+{
+ "slug": "displayport-aux-tap-recorder",
+ "title": "DisplayPort in-line tap that logs the AUX channel",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-14",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Passive four-lane DisplayPort feed-through with an unobtrusive AUX and hot-plug listener streaming timestamped transactions over USB.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/slla680",
+   "what": "Opened: AUX half duplex 1 Mbit/s Manchester II; bias resistors 10k-105k source and 1M sink between coupling capacitors and connectors; monitoring link training with an LVDS receiver board and logic analyser"
+  },
+  {
+   "url": "https://hackaday.com/2023/07/17/displayport-under-the-hood",
+   "what": "Opened: AUX pull-ups and pull-downs signal the connection state"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/DisplayPort",
+   "what": "Opened: 8.1 Gbit/s per lane, receptacle pinouts mirrored between source and sink, pin 20 power 3.3 V 500 mA"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1046-dci.pdf",
+   "what": "Opened: HPD low for more than 2 ms treated as disconnect; AUX+ DC 0-0.4 V and AUX- DC 2.7-3.6 V"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "high-impedance",
+  "usb-fs",
+  "emi-sensitive",
+  "surge-esd"
+ ],
+ "distinct_because": "The board succeeds by not being noticed: 8.1 Gbit/s lanes pass untouched while a listener follows a bidirectional pair whose DC bias it must not disturb even when unpowered.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Source-side and sink-side receptacle pinouts handled correctly so lanes, AUX and HPD arrive on the right pins at the far cable",
+  "Main lanes 100 ohm differential on a controlled stackup, matched within pairs, continuous reference, no stubs",
+  "AUX tap input resistance far above 1 Mohm at DC or AC-coupled, with only a few pF on the pair and no added termination",
+  "Tap input tolerates powered links with its own supply off, with no path into the unpowered rail",
+  "Receiver recovers data despite the roughly 3 V idle offset between the wires, for example AC-coupled with its own bias",
+  "HPD sensed with high impedance and 0.5 ms pulses captured with 1 us timestamps",
+  "Any ESD parts on lanes have a fraction of a pF; AUX and HPD protection leaks well under 1 uA",
+  "DP power pins of the two connectors not tied together blindly"
+ ],
+ "traps": [
+  "LVDS receiver wired straight to AUX, where the idle offset hides the data or its fail-safe bias loads the pair",
+  "ESD diodes or MCU pins that clamp AUX to an unpowered 3.3 V rail",
+  "Same connector pinout copied at both ends, crossing the lanes",
+  "100 ohm termination added at the tap"
+ ],
+ "left_open": [
+  "AUX receiver type",
+  "microcontroller",
+  "ESD on main lanes or not",
+  "USB speed",
+  "whether pin 20 is connected",
+  "enclosure"
+ ],
+ "arithmetic": [
+  "AUX at 1 Mbit/s = at most 125 kB/s raw; with timestamps this fits full-speed USB (about 1 MB/s practical)",
+  "8.1 Gbit/s NRZ has its Nyquist at 4.05 GHz; standard FR-4 about 0.2-0.25 dB/cm, so 1 dB allows roughly 40-50 mm",
+  "Bias: source pair 100k to 0 and 3.3 V, sink 1M to 3.3 V and 0: AUX+ = 3.3 x 100/1100 = 0.30 V, AUX- = 3.0 V, difference 2.7 V",
+  "1 uA leakage into 91k shifts a wire by 0.09 V",
+  "Full-size DP receptacles stocked at JLCPCB (C7527520 about 3400, C587824 about 3000); LVDS receiver SN65LVDS2 about 4900"
+ ]
+}

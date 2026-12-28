@@ -1,0 +1,63 @@
+{
+ "slug": "cabinet-12v-dual-adapter-feed",
+ "title": "Two adapters, one 12 V feed, and a light when one dies",
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-02",
+ "length_band": "short",
+ "summary": "Two 12 V 5 A adapters combined into one 5 A feed with low loss, honest per-input health lights and a fail-safe alarm contact.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://ti.com/document-viewer/lit/html/SLVAE57B/GUID-83FF079C-204C-4C2B-84FD-4B92948A1739",
+   "what": "Opened: ORing two supplies with MOSFET ideal diodes, 12 V and 15 V switchover when one fails, lower leakage and heat than Schottky"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf",
+   "what": "Opened: 20 mV forward regulation, -11 mV reverse threshold, under 0.75 us reverse response, survives -65 V input"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "hot-swap",
+  "high-current",
+  "thermal"
+ ],
+ "distinct_because": "Redundancy is only useful if the failed side is reported honestly, so reverse leakage into the health sensing matters as much as the low-loss switchover.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "2 x 12 V in (about 11.4-12.6 V); 12 V out",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Active low-drop ORing on each input rated for well over 5 A, with fast reverse turn-off so a shorted adapter does not pull the output below 10.5 V",
+  "Output capacitance sized to cover the turn-off and body-diode interval",
+  "Health sensing at each input with a defined bleed, so off-state leakage cannot light a dead input",
+  "Threshold near 11 V with hysteresis",
+  "Relay energised when all is healthy, so loss of one or both inputs, or of board power, gives the alarm state",
+  "About one second of alarm delay",
+  "Reversed adapter blocked, including by the sensing circuits and lights",
+  "Jacks, terminals and copper rated for 5 A continuous at 50 C ambient"
+ ],
+ "traps": [
+  "Schottky ORing at over 2 W",
+  "Alarm relay that energises on fault and so stays silent when all power is lost",
+  "Barrel jack rated 2-3 A used at 5 A",
+  "Health light fed from the common output or lit by leakage"
+ ],
+ "left_open": [
+  "ORing controller and MOSFET choice",
+  "comparator or supervisor arrangement",
+  "relay type and which contacts are brought out",
+  "fusing",
+  "what the terminals look like"
+ ],
+ "arithmetic": [
+  "Schottky 0.45 V x 5 A = 2.25 W",
+  "MOSFET 10 mohm x 5^2 = 0.25 W, 50 mV drop",
+  "Relay about 0.2-0.4 W plus two bright LEDs at about 5 mA x 12 V = 0.12 W; total about 0.6-0.8 W, under 1 W",
+  "Jack contacts excluded from the 1 W: a typical 5 A jack is specified at 30 mohm maximum contact resistance, 0.75 W per contact at 5 A",
+  "Low adapter 11.4 V - 0.05 V = 11.35 V; body-diode interval about 10.7 V, still over 10.5 V",
+  "0.75 us response at a 100 A reverse fault removes 75 uC, 0.16 V from 470 uF"
+ ]
+}

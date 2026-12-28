@@ -1,0 +1,75 @@
+{
+ "slug": "eight-digitizer-clock-sysref-card",
+ "title": "Clock and SYSREF card for eight radar digitisers",
+ "domain": "timing-sync",
+ "summary": "Dual-loop clock card delivering eight repeatable 250 MHz device clock and SYSREF pairs over coax to phased-array digitisers, with asynchronous sync input.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmk04832.pdf",
+   "what": "14 device or SYSREF outputs, 930 mA typical and 1120 mA maximum at 3.3 V during sync, 60-100 ps output skew at 250 MHz, SYSREF pulser and sync procedure, VCO ranges, 24.3 °C/W"
+  },
+  {
+   "url": "https://www.ti.com/product/LMK04828",
+   "what": "from the idea notes: related JESD204B clock part"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phased_array",
+   "what": "from the idea notes: relative phase between elements steers the beam"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "lvds",
+  "matrix-routing",
+  "thermal",
+  "low-noise-analog",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The product is repeatable alignment of sixteen differential paths, which exceeds what one clock chip can drive, so fan-out symmetry, divider reset and thermal gradients matter more than raw jitter.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 6,
+ "voltages": "12 V in; low-noise 3.3 V rails, 3.3 V logic; 5 V USB sense",
+ "max_current_A": 1,
+ "named_parts": [
+  "LMK04832 (preference, not required)"
+ ],
+ "good_design_must": [
+  "Sixteen outputs from a fan-out or cascade whose dividers are all reset deterministically; no unsynchronised divider in any path",
+  "All eight device clocks pass through the same type of path, likewise all eight SYSREFs",
+  "Asynchronous sync pulse retimed so all SYSREF outputs start on the same clock edge",
+  "DC-coupled LVDS-level SYSREF with a defined quiet state and burst mode",
+  "Matched 100 ohm differential routing split cleanly into 50 ohm coax pairs, matched through the connectors",
+  "Low-noise supplies for VCXO and clock chip, separated from the buck and digital loads, with the 12 V input filtered",
+  "Heat of the clock chip spread evenly with respect to the outputs",
+  "Settings held in non-volatile memory and loaded without USB; holdover and lock status brought out"
+ ],
+ "traps": [
+  "Using one LMK04832 alone and finding only seven pairs",
+  "AC-coupling a burst SYSREF",
+  "Second divider chip that restarts in a random phase after power-up",
+  "Output connectors fed by unequal paths, some passing beside the hot chip"
+ ],
+ "length_band": "long",
+ "left_open": [
+  "cascade or buffers",
+  "clock chip",
+  "VCXO frequency and loop bandwidths",
+  "output connector type and arrangement",
+  "MCU",
+  "regulator arrangement",
+  "reference selection, automatic or commanded",
+  "sync input termination"
+ ],
+ "arithmetic": [
+  "8 x (clock + SYSREF) = 16 differential = 32 coax; one LMK04832 gives 14, or 7 pairs",
+  "VCO 3000 MHz (inside 2945-3255) / 12 = 250 MHz; / 384 = 7.8125 MHz; 250 / 32 = 7.8125",
+  "9 x 7.8125 = 70.3125 MHz",
+  "360 x 70 MHz x 20 ps = 0.50 degree; 100 ps = 2.5 degrees",
+  "200 fs at 70 MHz IF: jitter-limited SNR 81 dB",
+  "Clock chip 3.3 V x 0.93 A = 3.1 W typical, 1.12 A = 3.7 W; at 24.3 °C/W a 75-90 °C rise without better heat spreading",
+  "Chip 3.7 W + 16 buffered outputs, VCXO, MCU about 2.5 W + regulator loss about 2.5 W = under 9 W, below 12 W; 0.75 A at 12 V"
+ ],
+ "idea_id": "timing-sync-06"
+}

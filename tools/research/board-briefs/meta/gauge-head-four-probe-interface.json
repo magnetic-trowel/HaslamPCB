@@ -1,0 +1,51 @@
+{
+ "slug": "gauge-head-four-probe-interface",
+ "title": "Four-channel interface for inductive gauge heads",
+ "domain": "precision-metrology",
+ "summary": "A four-channel excitation and ratiometric demodulation board for used LVDT and half-bridge gauging probes, resolving 0.1 um over a 2 mm stroke.",
+ "audience": "professional",
+ "sources": [
+  {"url": "https://en.wikipedia.org/wiki/Linear_variable_differential_transformer", "what": "Demodulating each secondary separately and monitoring the near-constant sum for broken-winding detection; quadrature residue near null"},
+  {"url": "https://power.cdiweb.com/datasheets/solartron/SolartronBlockGage.pdf", "what": "Search result: LVDT probes calibrated at 5 kHz into 10 kohm, half-bridge at 10 kHz into 2 kohm, sensitivities 200 mV/V/mm (LVDT) and 73.5 mV/V/mm (half bridge) for the 2 mm range"},
+  {"url": "https://engnet.co.za/documents/pdfcatalog/AME055_311212095540_uk_-_gauging.pdf", "what": "Search result: calibration at 3 V, and operation specified over 1-10 V and 2-20 kHz with performance unspecified outside calibration conditions"}
+ ],
+ "challenges": ["precision-adc", "low-noise-analog", "long-cable", "mixed-signal", "dense-connector-pinout"],
+ "distinct_because": "Four heads of two different winding forms, each on metres of cable with its own phase shift, must be read at the same instant to 1 part in 20,000 while bundled in one conduit.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "5 V USB or 12 V adapter; excitation 1-10 V settable per channel",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Accept both three-winding LVDT and centre-tapped half-bridge heads on the same channel, with per-channel excitation amplitude (1-10 V) and frequency (2-20 kHz) settable and stored",
+  "Sample all four channels simultaneously, so a geometry computed from differences between heads carries no time skew",
+  "Compute position ratiometrically (difference over sum of the secondaries, or the half-bridge tap against its measured drive), making the reading independent of drive amplitude",
+  "Flag a broken winding or lead for both probe forms, e.g. the sum of secondaries or the drive current leaving its expected window",
+  "Recover each channel's true demodulation phase rather than assuming the drive phase, since 2-5 m of screened cable shifts it per probe",
+  "Hold channel-to-channel crosstalk below the 0.1 um figure with all four excited and cables bundled, by matching or frequency separation, without giving up simultaneous sampling",
+  "Reach a noise floor equivalent to 0.1 um at 100 updates/s per channel, i.e. below 60 uV (LVDT) and 22 uV (half-bridge) at the probe"
+ ],
+ "traps": [
+  "Simple in-phase subtraction, leaving a quadrature residue that hides the true null",
+  "Exciting all four heads from one unregulated drive so their cables and the shared supply couple them together",
+  "Time-interleaving the heads to cure crosstalk and so losing the simultaneous reading",
+  "Assuming every head wants the same frequency, and losing half the shop's probes"
+ ],
+ "length_band": "short",
+ "idea_id": "precision-metrology-21",
+ "left_open": [
+  "Excitation generation (DAC plus filter, class of amplifier, transformer drive) and its distortion budget",
+  "Analogue versus digital synchronous demodulation and where the gain sits",
+  "ADC family and channel count, and whether one converter is multiplexed with simultaneous sample-and-holds",
+  "MCU and USB stack",
+  "Shield termination and board-side DIN socket choice",
+  "Enclosure, power source selection between USB and adapter"
+ ],
+ "arithmetic": [
+  "0.1 um over a +/-1 mm stroke is 1 part in 20,000 of the 2 mm travel",
+  "200 mV/V/mm at 3 V excitation = 0.6 V/mm, so 0.1 um (1e-4 mm) of travel is 60 uV at the probe terminals against +/-0.6 V full stroke; noise in 50 Hz is easy to meet, so crosstalk (60 uV on 3 V is -94 dB), ratio stability and phase set the difficulty",
+  "Half-bridge sensitivity 73.5 mV/V/mm is 2.7x lower, 0.22 V/mm at 3 V, so 0.1 um is 22 uV",
+  "100 samples/s per channel on four channels with simultaneous sampling implies a demodulation bandwidth of order 50 Hz, so 2 kohm of source resistance adds only about 40 nV RMS of Johnson noise"
+ ]
+}

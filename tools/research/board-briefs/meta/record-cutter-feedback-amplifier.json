@@ -1,0 +1,69 @@
+{
+ "slug": "record-cutter-feedback-amplifier",
+ "title": "Stereo drive amplifier for a feedback record-cutting head",
+ "domain": "audio-analog",
+ "idea_id": "audio-analog-15",
+ "length_band": "terse",
+ "summary": "Two-channel RIAA record equaliser, motional-feedback loop and 4.5 A peak coil driver with coil-temperature protection for a record-cutting head.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/RIAA_equalization",
+   "what": "Recording curve time constants; cutting amplifiers always add a roll-off above the audio band (one example: second order at 49.9 kHz)"
+  },
+  {
+   "url": "https://www.psaudio.com/blogs/copper/around-the-world-in-80-lathes-part-ten",
+   "what": "Drive plus sense coil principle, strong open-loop resonance, phase-shift instability, and that a cutting amplifier can melt the coils in milliseconds"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "high-current",
+  "thermal",
+  "safety-interlock",
+  "low-noise-analog",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The amplifier's feedback is a 10 mV motion signal from a coil magnetically coupled to the 4.5 A drive coil, and the load is a small coil that must be kept alive by estimating its temperature.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "48 V in; bridged or mid-rail output stage, low-noise analogue rails",
+ "max_current_A": 9,
+ "named_parts": [],
+ "good_design_must": [
+  "Output swing covers about 40 V peak so 4.5 A still flows at 15 kHz when the coil is hot (bridged from 48 V, or a boosted/split rail)",
+  "Local bulk energy for coincident 4.5 A peaks in both channels, above the 5 A brick rating",
+  "Sense input is differential, low noise, and its return is separate from drive current on board and in the connector pinout",
+  "Loop compensation gives stated phase margin with a means to null or roll off direct inductive coupling; gain trim per channel",
+  "RIAA record network (3180/318/75 us) with a defined ultrasonic low-pass ahead of the power stage",
+  "Coil temperature from voltage and current sensing (resistance rise) or an equivalent thermal model, tripping before 150 C",
+  "Any-channel fault latches both outputs off in hardware; output held disconnected through power-up and power-down",
+  "Output stage dissipation is calculated and has a path to a heatsink or the case"
+ ],
+ "traps": [
+  "Class-D output filter phase shift and ripple picked up by the sense coil destabilise the loop",
+  "Loss of the sense signal removes feedback and drives the head to full power",
+  "A fuse or average-current limit alone misses short treble bursts",
+  "An abrupt relay break or offset gives a thump that itself damages the head or the groove"
+ ],
+ "left_open": [
+  "linear or class-D output",
+  "how coil temperature is estimated",
+  "fixed or adjustable feedback compensation",
+  "connector types",
+  "board size and heatsinking",
+  "level metering",
+  "trip time"
+ ],
+ "arithmetic": [
+  "RIAA record curve relative to 1 kHz: +19.6 dB at 20 kHz, -19.3 dB at 20 Hz",
+  "4.5 A x 4.5 A x 5 ohm = 101 W instantaneous, 22.5 V peak cold",
+  "Copper 0.393 %/K: 25 to 150 C raises 5 ohm to 7.46 ohm, so 4.5 A needs 33.6 V peak hot; below 48 V if bridged",
+  "8 W in 5 ohm = 1.26 A rms; 16 W delivered in total. Sine-equivalent class-B draw from 48 V about 1.14 A per channel = 55 W, so roughly 47 W heat per channel at full sustained level, 2.3 A of the 5 A brick",
+  "Sense level is an assumed plausible value: 0.8 T x 0.2 m wire x 0.05 m/s = 8 mV. Coil resistance, resonance and sensitivity are customer-stated assumptions, no head datasheet was found",
+  "Coil 50 uH at 15 kHz = 4.7 ohm; with 7.46 ohm hot, |Z| = 8.8 ohm, 39.7 V peak at 4.5 A, still inside a 48 V bridge",
+  "0.5 A for 10 mV at 10 kHz, times the +13.7 dB record boost (x4.9) = 2.4 A at normal level, inside 4.5 A peak",
+  "The 50 uH and 0.5 A at 10 kHz figures are customer-stated assumptions, not from a datasheet"
+ ]
+}

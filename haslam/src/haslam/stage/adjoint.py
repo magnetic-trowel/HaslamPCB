@@ -440,7 +440,7 @@ def window(board_path, cell=None, intent=None, pitch=None, nsub=2, skin=True, lo
     name_parts(b, intent or {})
     b.stackup, _, _ = assume_stackup(b)
     brief = B.build(b)
-    bd = M.build(b, brief)
+    bd = M.build(b, brief, intent)
     srcs = S.add_all(bd, brief, intent=intent)
     cells = [s for s in srcs if s.kind == "cell"]
     if cell is not None:

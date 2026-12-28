@@ -1,0 +1,72 @@
+{
+ "slug": "rs485-inline-talker-side-tap",
+ "title": "In-line RS-485 tap that shows which side is talking",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-22",
+ "length_band": "short",
+ "summary": "Isolated pass-through RS-485 monitor that derives the talker's side per bit from voltage and millivolt series-drop polarity, and streams or logs tagged bytes.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/RS-485",
+   "what": "1.5 V into 54 ohm driver minimum, 200 mV receiver threshold, -7 to +12 V common mode, 120 ohm ends"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina241a.pdf",
+   "what": "Feasibility of fast current sensing under moving common mode: 1.1 MHz bandwidth, 104 dB AC CMRR at 100 kHz, 89 dB at 1 MHz, -5 to 110 V range"
+  }
+ ],
+ "challenges": [
+  "rs485-can",
+  "long-cable",
+  "isolation-signal",
+  "low-noise-analog",
+  "surge-esd",
+  "industrial-24v"
+ ],
+ "distinct_because": "Direction is recovered from the polarity of a 12.5 mV drop correlated with a much larger bit-rate swing, in a tap that must remain electrically invisible.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "24 V AC/DC or 5 V USB in; isolated 5 V and 3.3 V",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "USB-C",
+  "microSD"
+ ],
+ "good_design_must": [
+  "Series path is passive and symmetrical, at most 2 ohm per wire, conducting with power off",
+  "Current sensing with high common-mode rejection at bit-rate edges, not only at DC, over -7 to +12 V",
+  "Direction found from the product of voltage and current polarity, with a minimum-current threshold giving 'unclear'",
+  "Decision settles within a bit at 1 Mb/s and is matched in delay to the data path",
+  "No transmitter able to drive the bus; high-impedance when unpowered",
+  "Isolated supply and signals between bus side and USB/24 V side, and no damaging current path between an earthed 24 V AC secondary and USB ground",
+  "Input survives 24 V AC nominal plus tolerance (about 41 V peak) and either DC polarity",
+  "Bus terminals tolerate sustained 24 V AC and surge without damaging the shunts or the amplifier"
+ ],
+ "traps": [
+  "Difference amplifier from ordinary 0.1 % resistors: the line swing appears as several millivolts of false current",
+  "An amplifier whose input range stops at -5 V or at ground",
+  "USB ground tied to the 24 V AC secondary through a non-isolated rectifier, half-wave or bridge: with both earthed, fault current flows through the laptop",
+  "A TVS chosen for -7/+12 V that burns up under a sustained 24 V AC miswire"
+ ],
+ "left_open": [
+  "isolation placement before or after the comparators",
+  "sampling versus comparator direction detection",
+  "MCU family",
+  "shunt value",
+  "miswire protection method",
+  "housing width",
+  "clock backup for log timestamps",
+  "how rate and parity settings are stored and shown",
+  "isolation voltage"
+ ],
+ "arithmetic": [
+  "1.5 V / 120 ohm = 12.5 mA; x 1 ohm = 12.5 mV per wire, 25 mV if both wires are used",
+  "60 dB rejection of a 5 V swing leaves 5 mV, 40 % of the signal; 80 dB leaves 0.5 mV",
+  "2 ohm per wire = 4 ohm loop against 120 ohm, about 3 % level loss",
+  "One unit-load receiver takes about 1 mA at 12 V; a stub with only receivers gives too little current, so it is reported as unclear",
+  "24 V AC + 20 % = 28.8 V rms = 41 V peak",
+  "1 Mb/s is about 100 kbyte/s raw; at 9.6-115.2 kb/s a week of fully busy bus is about 0.6-7 Gbyte raw, tags several times that, fitting common cards at building rates"
+ ]
+}

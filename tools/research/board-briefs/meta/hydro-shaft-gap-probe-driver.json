@@ -1,0 +1,66 @@
+{
+ "slug": "hydro-shaft-gap-probe-driver",
+ "title": "Shaft gap probe driver for a volunteer-run hydro station",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-11",
+ "length_band": "terse",
+ "summary": "Analog eddy-current proximity probe driver, -24 V powered, giving a linear -1 to -17 V gap signal compatible with existing monitor racks.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://core.instrumart.com/assets/bently-nevada-3300-xl-proximity-transducer-system-datasheet.pdf",
+   "what": "Opened: 7.87 V/mm +/-5 %, 0.25-2.3 mm, -1 to -17 V, 0.025 mm linearity at 0-45 C, 69.9 pF/m, 12 mA max, 50 ohm output, 10 kohm test load, 305 m wiring limit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Eddy-current_sensor",
+   "what": "Opened: principle and use on rotating shafts"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "industrial-24v",
+  "harsh-environment",
+  "long-cable"
+ ],
+ "distinct_because": "The remote coil and its 5 m coax are part of the oscillator tank, and a non-linear RF amplitude must become a linear wholly negative voltage compatible with old racks.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "-23 to -26 V in; -1 to -17 V out",
+ "max_current_A": 0.012,
+ "named_parts": [],
+ "good_design_must": [
+  "Treat the 350 pF of coax plus coil as part of the tank and use low-drift capacitors there",
+  "Use an amplifier/output stage whose swing covers -1 V and -17 V from a single negative rail at -23 V",
+  "Linearise the coil response to 0.025 mm equivalent, about 0.2 V",
+  "Stay stable driving 100 m of cable capacitance and survive a sustained output short",
+  "Keep total current within 12 mA including the 1.7 mA load current at full output",
+  "Orient every polarised part and protection device for a negative supply",
+  "Provide substantially independent gain, offset and linearity trims",
+  "Drive open and shorted probe conditions outside -1 to -17 V"
+ ],
+ "traps": [
+  "Assuming positive-supply polarity for capacitors, regulator or surge clamp",
+  "High-K ceramics in the tank",
+  "Detector filter that rolls off below 10 kHz or leaves carrier on the output",
+  "Fault state that reads like mid-gap"
+ ],
+ "left_open": [
+  "Oscillator frequency and topology",
+  "Linearisation method",
+  "Probe coax connector and terminals (coax end can be re-terminated)",
+  "Board size, enclosure and mounting",
+  "Surge protection level"
+ ],
+ "arithmetic": [
+  "2.05 mm * 7.87 V/mm = 16.1 V, matching -1 to -17 V",
+  "5 m * 70 pF/m = 350 pF, so 1 pF is 0.3 % of the tank capacitance contribution",
+  "0.05 mm drift = 0.39 V; 0.025 mm linearity = 0.20 V",
+  "17 V into 10 kohm = 1.7 mA, leaving about 10 mA for circuitry",
+  "100 m at an assumed 150 pF/m = 15 nF; at 10 kHz and 1 V peak that is about 1 mA. Vibration amplitudes at 10 kHz are far smaller",
+  "-23 V supply leaves 6 V headroom beyond -17 V",
+  "Datasheet: 8.73 ohm DC for a 5 m probe, stated as 9 ohm",
+  "60 uH is an assumed customer reading, not from a source: Wheeler estimate for about 100 turns in an 8 mm tip; with 350 pF it resonates near 1.1 MHz"
+ ]
+}

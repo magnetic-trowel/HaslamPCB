@@ -1,0 +1,70 @@
+{
+ "slug": "dim-light-window-contact-node",
+ "title": "Battery-free window sensor for offices",
+ "domain": "solar-power",
+ "idea_id": "solar-power-20",
+ "length_band": "terse",
+ "summary": "Indoor-light-powered BLE window contact and temperature node with an average budget near 10 uW and unattended restart from empty.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25570.pdf",
+   "what": "Read: 600 mV typical, 15 uW typical cold start, 488 nA quiescent; slow start into a discharged supercapacitor"
+  },
+  {
+   "url": "https://panasonic.net/electricworks/amorton/assets/pdf/spec_PDF/indoor/AM-1801.pdf",
+   "what": "Opened: size 53 x 25 mm and output curves against illuminance, operating voltage 3.0 V"
+  },
+  {
+   "url": "https://na.industrial.panasonic.com/products/sensors/amorphous-silicon-solar-cells/lineup/indoor-solar-cells/series/138331/model/151064",
+   "what": "Search result: 18.9 uA at 3 V, 20.2 uA short-circuit, about 5 V open-circuit at 200 lx"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "battery-ultra-low-power",
+  "high-impedance",
+  "rf-2g4",
+  "antenna-pcb"
+ ],
+ "distinct_because": "Cold start must succeed from a cell that supplies less than a popular harvester chip needs to wake, with an entire node budget near 10 uW.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "cell 0-5 V; store roughly 2-4.5 V; 1.8-3 V load",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "Panasonic AM-1801"
+ ],
+ "good_design_must": [
+  "Start path that works from about 20 uA, checked against the harvester clamp voltage and minimum power",
+  "Small fast-start capacitor separate from the main store so transmission begins in under an hour",
+  "Load held off with hysteresis until enough energy exists for a full boot and transmission",
+  "Store sized for at least 3.1 J usable plus leakage, with leakage near 1 uA or less specified",
+  "Window contact sensed without a standing pull-up current in either state",
+  "Antenna keepout and orientation that tolerate an aluminium frame, clear of the solar cell",
+  "Radio peak current supplied from local capacitance, not the high-resistance store",
+  "High-impedance setpoint nodes protected from contamination",
+  "Energy store and leakage budget hold over the stated -5 to 50 °C frame temperature"
+ ],
+ "traps": [
+  "BQ25570 at 200 lux: 20 uA x 0.6 V = 12 uW, below its 15 uW typical cold-start need",
+  "Reed switch with a 1 Mohm pull-up wasting 9 uW in the closed state",
+  "Supercapacitor with 5 uA leakage using twice the budget"
+ ],
+ "left_open": [
+  "harvester or direct charging",
+  "type and size of energy store",
+  "BLE chip or module",
+  "contact type (reed or magnetic sensor)",
+  "temperature sensor",
+  "no mention of commissioning, security or how the store voltage is reported"
+ ],
+ "arithmetic": [
+  "Harvest: 18.9 uA x 3 V = 57 uW; x 10 h x 5 d = 10.2 J/week; at 80 % = 8.2 J; load 10 uW x 168 h = 6.0 J",
+  "Dark run 86 h x 10 uW = 3.1 J; 1 F from 4.2 V to 2.2 V = 6.4 J",
+  "Restart hour: 57 uW x 3600 s = 0.2 J raw; charging 1 F to 2.2 V needs 2.4 J (12 h), hence a separate small start capacitor",
+  "3 V across 9 Mohm = 1 uW, one tenth of budget",
+  "BLE event about 100 uJ / 300 s = 0.33 uW; sleep 1.5 uA x 3 V = 4.5 uW"
+ ]
+}

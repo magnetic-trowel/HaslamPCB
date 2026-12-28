@@ -1,0 +1,78 @@
+{
+ "slug": "mistake-proof-breadboard-uno-shield",
+ "title": "Mistake-proof prototyping shield for a classroom",
+ "domain": "easy-arduino-io",
+ "summary": "Uno R3 shield with a mini breadboard, a current-limited 5 V student supply and twelve signals that survive a 9 V battery for a lesson.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.rugged-circuits.com/10-ways-to-destroy-an-arduino",
+   "what": "how Unos are killed; 40 mA pin and 200 mA total limits; 220 ohm resettable fuse plus clamp approach"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Uno R3 supply inputs and header signals"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Arduino_Uno",
+   "what": "3.3 V pin limited to 50 mA, 68.6 x 53.4 mm outline, serial on pins 0 and 1"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+   "what": "pin absolute maximum VCC + 0.5 V; ADC optimised for 10 kohm sources or less"
+  },
+  {
+   "url": "https://www.sparkfun.com/products/12043",
+   "what": "170-point mini breadboard, 47 x 35 x 10 mm"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "safety-interlock",
+  "hot-swap",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Protection is an add-on over an unmodified Uno, so faults must be kept out of its 5 V line and USB port while the student supply shares the same 500 mA.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "5 V from Uno; 5 V student supply; +9.6 V fault on any hole",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Arduino Uno R3",
+  "170-point mini breadboard"
+ ],
+ "good_design_must": [
+  "Student supply has a fast active current limit with reverse blocking, so 9.6 V on its hole does not reach the Uno's 5 V or USB",
+  "Total from USB stays under 500 mA with the supply shorted, allowing for limit tolerance, inrush and Uno consumption",
+  "Limiter output rated or protected for 9.6 V, not only 5.5 V",
+  "Red light driven by the fault, with automatic recovery",
+  "Series resistance per signal of roughly 200-330 ohm, rated for the 9.6 V fault with a dead Uno",
+  "External clamping per signal so the fault current does not flow through the ATmega pin diodes, and does not lift the 5 V line, also with the Uno unpowered",
+  "Uno outline and offset header respected, underside clear over the USB socket, reset button and pin 13 light repeated on top"
+ ],
+ "traps": [
+  "A resettable fuse alone on the 5 V supply: too slow, so the first instant of a short resets the Uno",
+  "Limit switch rated for 5.5 V destroyed by 9.6 V on its output",
+  "Relying on the ATmega internal diodes for 50 minutes",
+  "Tiny signal resistors that overheat when the Uno is dead and most of 9.6 V is across them"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-arduino-io-22",
+ "left_open": [
+  "clamp type and where its current goes",
+  "limiter type",
+  "signal resistor value",
+  "socket arrangement around the breadboard",
+  "which side the protection parts go on"
+ ],
+ "arithmetic": [
+  "200 mA plus about 50 mA for the Uno = 250 mA; 250 mA left for limit tolerance and lights",
+  "LED: (4.75 V low USB - 2.0 V) / 4 mA = 688 ohm; less 330 ohm kit resistor and about 25 ohm pin leaves up to about 330 ohm on the shield",
+  "Example 270 ohm, live Uno: (9.6 - 5.7) / 270 = 14 mA into the clamp, less than the Uno draws even if it goes to 5 V",
+  "Example 270 ohm, dead Uno, clamped near 0.6 V: 9.0 / 270 = 33 mA, 0.30 W in the resistor, too much for 0805",
+  "Two outputs fighting, or a high pin shorted to ground, through 270 ohm: under 19 mA, inside the 40 mA pin maximum",
+  "10 kohm potentiometer has at most 2.5 kohm source resistance; plus 270 ohm stays under the 10 kohm the ADC wants",
+  "Parts: 12 x (resistor, clamp) = 24, limiter and light about 9, headers and sockets about 9, button, pin 13 light and its driver about 5"
+ ]
+}

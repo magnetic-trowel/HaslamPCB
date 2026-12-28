@@ -1,0 +1,78 @@
+{
+ "slug": "rescued-sem-digital-scan-box",
+ "title": "Digital scan and image capture for a rescued analog SEM",
+ "domain": "imaging-sensing",
+ "summary": "USB-powered isolated scan generator and detector digitiser for old analog SEMs, with 16-bit X/Y ramps, relay bypass and beam parking.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://gitee.com/ZTS11/Open-Beam-Interface",
+   "what": "mirror of an open SEM scan project's README: XY inputs +/-1-10 V single ended or differential, similar video range, relay to flip between internal and external scan, 14-bit converters, USB as the limit"
+  },
+  {
+   "url": "https://nanographs.github.io/Open-Beam-Interface/hardware.html",
+   "what": "section list of that project: DAC and ADC channel adjustment, scan selector boards"
+  },
+  {
+   "url": "https://hackaday.com/tag/scanning-electron-microscope/",
+   "what": "hobbyists reviving SEMs with external deflection; a machine with no beam blanking"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Everhart%E2%80%93Thornley_detector",
+   "what": "detector chain: +300 V grid, about 10 kV scintillator, photomultiplier"
+  }
+ ],
+ "challenges": [
+  "high-speed-dac",
+  "isolation-signal",
+  "power-isolated",
+  "low-noise-analog",
+  "ground-partition",
+  "usb-hs"
+ ],
+ "distinct_because": "Two hum-free 16-bit ramps and a synchronous video ADC must work across an isolation barrier at pixel rate, with a fail-safe bypass to the original instrument.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "5 V USB; isolated bipolar analog about +/-12-15 V; 3.3 V logic",
+ "max_current_A": 0.9,
+ "named_parts": [],
+ "good_design_must": [
+  "High-speed USB with a controller and buffer holding at least 200 kB of video plus scan data",
+  "USB-C sink that checks the advertised current before drawing more than 500 mA",
+  "16-bit scan DACs with low glitch and output noise under 150 uV rms, able to drive 2 m of coax stably",
+  "Isolated supply filtered on the analog side, with switching frequency fixed or synchronised relative to the pixel clock",
+  "Pixel clock distributed so DAC update and ADC sample are both timed from one source, not from isolated SPI edges with variable delay",
+  "Break-before-make or otherwise safe relay bypass that defaults to pass-through without power, plus a watchdog that releases it",
+  "Video input that is differential with respect to its BNC shell and has selectable range and overvoltage protection",
+  "Hardware or autonomous parking on underrun",
+  "Floating contact isolated from both sides",
+  "Scan reference and gain drift under about 490 ppm of full scale in an hour, warm-up considered"
+ ],
+ "traps": [
+  "Bonding all BNC shells and the USB shield to one ground, closing the hum loop",
+  "Isolated converter ripple capacitively driving the floating island against the PC",
+  "Relay contacts paralleling the microscope's scan generator with the board's output",
+  "Full-speed USB controller that cannot carry 2 MB/s"
+ ],
+ "length_band": "medium",
+ "idea_id": "imaging-sensing-16",
+ "left_open": [
+  "one floating section or two",
+  "MCU or small FPGA",
+  "which side holds the master clock",
+  "range switching method",
+  "averaging in hardware or firmware",
+  "isolator type"
+ ],
+ "arithmetic": [
+  "20 V / 65536 = 305 uV; a full-field pixel is 20 V / 2048 = 9.8 mV, and a pixel is one step only when zoomed to 1/32 of the range",
+  "2048^2 x 1 us = 4.19 s plus 2048 x 20 us flyback = 0.04 s",
+  "1 Mpixel/s x 2 bytes = 2 MB/s; full-speed USB gives about 1.2 MB/s at best",
+  "100 ms at 2 MB/s = 200 kB",
+  "Isolated link: two 16-bit words out = 32 Mbit/s if positions are streamed, 16 Mbit/s back",
+  "Settling 20 V to 305 uV = 11.1 time constants, so tau below 1.8 us, bandwidth above 90 kHz",
+  "Power: controller about 0.6 W, isolated analog 1.2 W at 65 % = 1.9 W, relays 0.4 W: 2.9 W of 4.5 W",
+  "Drift of one pixel in 2048 = 490 ppm of full scale over an hour"
+ ]
+}

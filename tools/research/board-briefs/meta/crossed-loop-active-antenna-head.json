@@ -1,0 +1,76 @@
+{
+ "slug": "crossed-loop-active-antenna-head",
+ "title": "Remote-switched crossed-loop active antenna head",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-07",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "Mast-head balanced amplifier for two crossed 1 m loops with four remotely selected modes including dipole, over one 30 m shielded Cat5e cable.",
+ "sources": [
+  {
+   "url": "https://sites.google.com/site/randomwok/Home/electronic-projects/aerials/lz1aq-clone-on-aliexpress",
+   "what": "Opened: measured clone with about 18 dB CMRR, OIP3 above 26 dBm, gain peak at 90 MHz"
+  },
+  {
+   "url": "https://sites.google.com/site/randomwok/Home/electronic-projects/aerials/modifying-the-lz1aq-clone-to-prevent-fmbc-blocking-intermodulation",
+   "what": "Opened: adding the missing low-pass reduced FM-band gain about 24 dB"
+  },
+  {
+   "url": "https://active-antenna.eu/amplifier-kit/",
+   "what": "Opened: four modes including loops as dipole arms, separate low-Z and high-Z amplifiers, 125-170 mA at 13.8 V, 2.4 uH loop, 0.35-51 MHz within 3 dB"
+  },
+  {
+   "url": "http://www.lz1aq.signacor.com/docs/wsml/wideband-active-sm-loop-antenna.htm",
+   "what": "Opened: 4 uH thin loop, about 0.7 uV/m noise floor in 1 kHz, short-circuit mode explained, matched pairs help second-order distortion"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "long-cable",
+  "surge-esd",
+  "harsh-environment",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The same metalwork must feed a near-short-circuit current input in loop modes and a picofarad-source high-impedance input in dipole mode, with symmetry good enough for a deep null.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 2,
+ "voltages": "12.5-14.5 V at the far end of 30 m Cat5e; about 11.5 V minimum at the head",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Balanced low-impedance loop input of a few ohms or less with mirror-symmetric layout from terminals to output",
+  "Separate high-impedance path for dipole mode, with off-state relay capacitance and protection capacitance small against the arm capacitance",
+  "Relays with low, stable contact resistance at microvolt signal levels, in positions that do not unbalance the loops",
+  "VHF low-pass giving 20 dB or more at 88-108 MHz, placed so it neither raises input impedance in band nor breaks symmetry",
+  "Balanced 100 ohm output with common-mode isolation from the cable shield and DC feed",
+  "Low-capacitance, symmetrical, high-threshold input protection plus a static bleed path",
+  "Mode wires filtered at the RJ45 and fail-safe to loop A",
+  "Cable drop, linear regulation and 2.5 W heat path in a plastic box all checked at 45 °C",
+  "Pair allocation documented on the board or schematic"
+ ],
+ "traps": [
+  "Long relay traces adding inductance and asymmetry ahead of the amplifier",
+  "Protection diodes biased near conduction creating intermodulation from strong broadcasters",
+  "Omitting the VHF filter, giving a gain peak near 90 MHz",
+  "Connecting cable shield to the amplifier common so that feedline noise enters"
+ ],
+ "left_open": [
+  "amplifier topology and operating currents",
+  "one shared or two separate amplifiers",
+  "relay type and where switching occurs",
+  "allocation of three cable pairs and mode encoding",
+  "protection parts",
+  "board size and heat path"
+ ],
+ "arithmetic": [
+  "3 uH: 0.94 ohm at 50 kHz, 9.4 ohm at 500 kHz, 565 ohm at 30 MHz",
+  "A 3 dB corner at 500 kHz with 3 uH allows about 9 ohm total input resistance; lower extends the response downward",
+  "30 m of 24 AWG pair: 60 m x 0.084 ohm/m = 5.05 ohm; 0.2 A drops 1.0 V, leaving 11.5 V from 12.5 V",
+  "0.2 A x (14.5-1.0) V = 2.7 W at the extreme supply and full current; about 2.5 W at 13.8 V",
+  "Dipole mode: a 1 m ring of 9 mm tube is about 25 pF to free space, so two in series give roughly 13 pF",
+  "20 dB between 30 and 88 MHz (1.55 octaves, 9.3 dB per pole) needs about a third-order low-pass",
+  "Existing design draws 125-170 mA; 30-75 mA remains for relays"
+ ]
+}

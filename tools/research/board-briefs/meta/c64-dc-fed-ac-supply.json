@@ -1,0 +1,67 @@
+{
+ "slug": "c64-dc-fed-ac-supply",
+ "title": "Commodore 64 power supply with synthesised 9 V AC",
+ "domain": "retro-computing",
+ "idea_id": "retro-computing-15",
+ "length_band": "short",
+ "summary": "24 V DC fed Commodore 64 supply giving a tightly held, fault-protected 5 V rail and an isolated, crystal-accurate 50/60 Hz 9 V AC sine.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.c64-wiki.com/wiki/Power_Supply",
+   "what": "opened: 4.95 to 5.10 V window, 8.1 V AC minimum, damage above 6 V, separation advice, 2.5 A need with expansions"
+  },
+  {
+   "url": "https://www.c64-wiki.com/wiki/Power_Supply_Connector",
+   "what": "opened: 7-pin DIN pinout, 5 V 1.5 A and 9 V AC 1.0 A, AC used as the clock reference"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "power-buck",
+  "class-d",
+  "emi-sensitive",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "A small isolated sine inverter must feed peaky rectifier loads and act as a clock reference, next to a 5 V rail with a 150 mV window and single-fault overvoltage cut-off.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "24 V in; 5 V at 2.5 A; isolated link about 15-18 V; 9 V RMS AC floating",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Isolated converter for the AC link, with the inverter and its feedback on the floating side",
+  "Link voltage above 12.7 V peak plus losses and with enough storage for the 100/120 Hz power pulsation",
+  "Bridge and filter rated for at least 3 A repetitive peaks, inductor not saturating",
+  "Crystal-derived 50/60 Hz, amplitude soft-start and output amplitude regulation",
+  "Filtered output with clean monotonic zero crossings",
+  "5 V regulation that corrects for cable drop, by remote sense or an equivalent, safe if a sense wire opens",
+  "Independent overvoltage detector and a second cut-off element or crowbar with fuse, latched, not relying on the buck controller",
+  "Loss budget near 5-6 W spread in a sealed box"
+ ],
+ "traps": [
+  "Sizing the inverter for 1 A RMS but tripping or clipping at 3 A crests",
+  "Overvoltage protection that only disables the same buck whose switch has shorted",
+  "Regulating 5 V at the board and losing the window in the cable",
+  "Tying the AC return to 5 V ground through feedback or a scope-style sense divider"
+ ],
+ "left_open": [
+  "inverter topology and carrier",
+  "microcontroller or hardware sine source",
+  "isolation topology",
+  "cable-drop compensation method",
+  "crowbar or series disconnect",
+  "connector or wire entry detail"
+ ],
+ "arithmetic": [
+  "5 V x 2.5 A = 12.5 W; 9 V x 1 A = up to 9 W; 21.5 W out",
+  "At 80 % overall: 27 W in = 1.12 A at 24 V, within a 2 A brick; loss about 5.4 W",
+  "9 V RMS = 12.73 V peak; 9.5 V = 13.4 V peak",
+  "1.2 m lead of 20 AWG, out and back: 2.4 m x 33 mohm/m = 80 mohm; 2.5 A gives 200 mV, more than the 150 mV window",
+  "50 ppm = 4.3 s per day",
+  "3 A x 12.7 V = 38 W instantaneous at the crest versus 9 W average, so link storage matters",
+  "Box about 0.038 m2 outside; 5.4 W at roughly 8 W/m2K is about 18 K skin rise, plausible at 35 C without a fan"
+ ]
+}

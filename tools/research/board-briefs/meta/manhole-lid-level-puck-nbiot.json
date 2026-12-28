@@ -1,0 +1,75 @@
+{
+ "slug": "manhole-lid-level-puck-nbiot",
+ "title": "Water-level puck that hangs under an iron manhole cover",
+ "domain": "gap-cellular-uwb-gnss",
+ "summary": "Five-year single-cell NB-IoT water level sensor whose antenna must stay matched at an unknown distance from an iron manhole cover.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://arxiv.org/pdf/2006.00880",
+   "what": "Opened: deep-underground NB-IoT measurements at 820 MHz; repetitions up to 128 in uplink and the resulting energy cost"
+  },
+  {
+   "url": "https://comnets.etit.tu-dortmund.de/storages/cni-etit/r/Research/Publications/2018/Joerke_GLOBECOM/Joerke_GLOBECOM_12_2018.pdf",
+   "what": "Opened: NB-IoT power model, 623.7 mW transmitting at 23 dBm, 10 uW PSM"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7146203",
+   "what": "Opened: measured NB-IoT behaviour near 164 dB coupling loss; coverage levels against RSRP"
+  },
+  {
+   "url": "https://www.nordicsemi.com/Nordic-news/2021/09/metasphere-uses-nrf9160-in-art-sewer",
+   "what": "Search result only (403 on fetch): deployed sewer sensor, 15 minute sampling, five-year claim"
+  }
+ ],
+ "challenges": [
+  "rf-cellular",
+  "battery-ultra-low-power",
+  "antenna-pcb",
+  "harsh-environment",
+  "sensor-placement"
+ ],
+ "distinct_because": "The antenna works against a metal plate at an unknown gap, and long repeated transmissions from an aged high-impedance cell set the power design.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "3.6 V Li-SOCl2 (down to about 3 V loaded); about 3.3-3.8 V modem; 1.8/3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Antenna type and match chosen for a nearby ground plane, with match bandwidth at 25-60 mm spacing addressed, not a free-space chip antenna copied from an app note",
+  "Matching network with spare positions and a separable conducted test point for modem and antenna",
+  "Pulse storage and conversion sized for more than half a minute of transmitting in one session, not only one burst; cell current limited",
+  "Leakage of storage capacitor, dividers and regulators counted in the 13 uA sleep budget",
+  "Sensor powered off between readings",
+  "Undervoltage lockout with hysteresis or firmware back-off so attach attempts cannot loop",
+  "Exposed contacts, SIM and switch protected from H2S and moisture; ESD on SIM",
+  "Radar or ultrasonic aperture facing down, antenna at the lid side, cell and metalwork kept from the antenna"
+ ],
+ "traps": [
+  "Tuning the antenna in free space",
+  "Supercapacitor leakage or a buck-boost quiescent current eating the sleep budget",
+  "Assuming a normal-coverage energy figure for the daily report",
+  "Potting compound over the antenna detuning it, or covering an acoustic sensor"
+ ],
+ "left_open": [
+  "modem and MCU",
+  "radar or ultrasound",
+  "antenna style and position",
+  "pulse buffer scheme",
+  "regulators",
+  "magnet sensor"
+ ],
+ "arithmetic": [
+  "12 Ah x 3.4 V x 3600 = 147 kJ; /1826 days = 80 J/day",
+  "45+15+4+16 = 80 J",
+  "4 J/86400 s/3.5 V = 13 uA",
+  "15 J/96 = 0.156 J per reading",
+  "45 J at 0.62 W (paper value) = 72 s on air; at 1.3 W (about 370 mA from 3.6 V, typical module) = 35 s, so the brief asks for a session with over half a minute of transmitting",
+  "96 readings x 4 B = 384 B/day",
+  "6 dB return loss (VSWR 3) over 8.6 % (791-862 MHz) needs antenna Q of about 1.15/0.086 = 13; both bands at once (19 %) would need Q of about 6, unrealistic for a 120 mm antenna 25 mm from iron, so one band at a time and in-unit tuning are allowed",
+  "JLC search 2026-12: nRF9160 about 1600 and SIM7080G about 1570 in stock; BC660K and BG95 at zero"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-cellular-uwb-gnss-18"
+}

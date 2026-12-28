@@ -1,0 +1,67 @@
+{
+ "slug": "ten-megahertz-eight-way-isolator",
+ "title": "Eight-way 10 MHz splitter that keeps its outputs apart",
+ "domain": "rf-test",
+ "idea_id": "rf-test-10",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "One-in, eight-out 10 MHz sine distribution amplifier with 80 dB output-to-output and 100 dB reverse isolation and very low added phase noise.",
+ "sources": [
+  {
+   "url": "https://eevblog.com/forum/metrology/cheap-10-mhz-distribution-amplifier-caveat-emptorrecently-i-purchased-an-inex/msg1355869",
+   "what": "Opened: weak channel, two banks about 180 degrees apart, 0.4 ns spread within a bank, logic buffer design"
+  },
+  {
+   "url": "https://www.mail-archive.com/time-nuts@febo.com/msg24369.html",
+   "what": "Opened: two cascaded stages give about 120 dB reverse and 80 dB between channels; coupling through common supply; at least 300 mW per transistor at 10-30 mA"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "ground-partition",
+  "thermal",
+  "clock-jitter",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Isolation of 80 to 100 dB at one frequency across nine connectors on one board, set by shared supply and ground instead of by the amplifiers.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "15 V in; quiet filtered rails per channel",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "At least two stages of reverse isolation between each output and the shared split point",
+  "Individual supply filtering or regulation per channel, effective at 10 MHz and also at audio rates where supply noise becomes phase noise",
+  "Identical signal path and polarity for all eight outputs, with transformer phasing checked",
+  "Output source match near 50 ohm with DC isolation, stable into short and open",
+  "Stages biased for +13 dBm (1 V rms, 2.8 V peak to peak) with harmonics 40 dB down",
+  "Total draw below 1 A with a heat path from the transistors or regulators to the case",
+  "Signal lamps sense the actual output without adding a coupling path between channels",
+  "Input switching noise from the wall block filtered before any RF stage"
+ ],
+ "traps": [
+  "One common decoupled rail that couples outputs at -50 dB",
+  "Logic buffers or a shared package for several outputs",
+  "Unequal track lengths from the split to the outer connectors, which alone exceed one degree",
+  "Reversing one transformer winding in part of the channels",
+  "A shared lamp-detector supply or comparator that bridges channels"
+ ],
+ "left_open": [
+  "amplifier topology and devices",
+  "passive split or driven bus",
+  "grounding of BNC shells to the case",
+  "rail voltage and regulation",
+  "shielding",
+  "layer count"
+ ],
+ "arithmetic": [
+  "+13 dBm in 50 ohm = 20 mW = 1.0 V rms = 2.83 V peak to peak",
+  "1 degree at 10 MHz = 0.28 ns, about 55 mm of coax or 40 mm of board track; a centre feed to a 220 mm row differs by up to 100 mm (over 2 degrees), so paths must be matched; the 0.4 ns seen in the poor unit is 1.4 degrees",
+  "80 dB: equal interfering signal moves phase by at most 1e-4 rad = 1.6 ps",
+  "17 stages x 30 mA = 0.51 A at 15 V = 7.7 W, within 1 A; two transistors at 300 mW per output = 4.8 W in devices",
+  "Floor: thermal phase noise -177 dBm/Hz; +10 dBm split eight ways is about +1 dBm into each stage with 6-10 dB noise figure gives -167 to -171 dBc/Hz, inside -160",
+  "Nine BNCs at 20 mm pitch = 180 mm, fits 220 mm"
+ ]
+}

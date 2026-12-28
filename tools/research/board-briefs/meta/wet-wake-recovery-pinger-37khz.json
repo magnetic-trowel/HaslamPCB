@@ -1,0 +1,71 @@
+{
+ "slug": "wet-wake-recovery-pinger-37khz",
+ "title": "37.5 kHz pinger that wakes up when it lands in the sea",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-15",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Seawater-activated acoustic beacon driving a piezo ring from one CR123A for 90 days after up to three years of sleep.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Underwater_locator_beacon",
+   "what": "Opened: 10 ms per second at 37.5 kHz, 160.5 dB, 1-2 km range, 90-day rule, beacon found flat after its water switch triggered in use"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/123.pdf",
+   "what": "Opened: CR123A 1500 mAh to 2.0 V at 21 C, 17 mm diameter, 34.5 mm long, 1.5 A continuous, PTC inside"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1204.0809",
+   "what": "Opened: a free-flooded ring with 133 dB re 1 uPa/V at 30 kHz, showing 135 dB/V is realistic"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "inductive-load",
+  "odd-outline",
+  "harsh-environment",
+  "surge-esd"
+ ],
+ "distinct_because": "Acoustic output per coulomb and trustworthy water sensing matter more than drive voltage, on an 18 mm strip that cannot be trimmed after potting.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "2.0-3.3 V cell; about 36 V peak to peak at the transducer",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "CR123A"
+ ],
+ "good_design_must": [
+  "Bridge or push-pull drive with step-up giving about 13 V rms near 37.5 kHz",
+  "Reactive current of the ceramic tuned out or recovered with a network tolerant of 1 kHz resonance shift",
+  "Crystal or otherwise 1 % timing without trimming",
+  "Water threshold set by conductance and persistence, with brief alternating or balanced excitation",
+  "Sleep current below 2 uA including water checks and leakage",
+  "Transmit supply energy from a local reservoir so the logic does not reset at 2 V and cold",
+  "Clamps against ring-down and shock-generated voltage at the driver",
+  "Strip outline with cell and transducer connections at opposite ends and no tall parts"
+ ],
+ "traps": [
+  "Sharp resonant tuning that detunes with the ceramic",
+  "DC bias on the studs, building scale and oxide until immersion is no longer sensed, and wasting charge",
+  "High-impedance water input that triggers on damp salt",
+  "Transformer saturating from an unequal or stuck drive"
+ ],
+ "left_open": [
+  "microcontroller or logic",
+  "transformer, boosted bridge or tuned inductor",
+  "how the health check is triggered",
+  "transmit level regulation",
+  "wake threshold in ohms",
+  "magnetics source: a stock part or hand-wound"
+ ],
+ "arithmetic": [
+  "157 dB: 10^((157-170.8)/10) = 0.042 W acoustic; aviation 160.5 dB would be 0.093 W",
+  "157-135 = 22 dB = 12.6 V rms; 12.6^2/2200 = 72 mW into the ring, 58 % acoustic efficiency",
+  "72 mW x 10 ms / 0.75 = 0.96 mJ per ping; x 7.78 million pings = 2.07 Wh = 0.77 Ah at 2.7 V",
+  "running overhead 20 uA x 2160 h = 0.043 Ah; three years at 2 uA = 0.053 Ah; total 0.87 Ah, inside 1 Ah and the 1.5 Ah cell even after cold derating",
+  "5 nF at 37.5 kHz = 849 ohm, so untuned reactive current is 2.6 times the useful current",
+  "burst current about 96 mW / 2 V = 48 mA plus reactive current, far below the cell limit"
+ ]
+}

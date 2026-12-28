@@ -1,0 +1,99 @@
+{
+ "slug": "led-panel-driver-v2",
+ "title": "Constant-current driver for a machine-vision light bar",
+ "domain": "families",
+ "summary": "12 V to 1.6 A constant-current step-up/down LED driver whose string voltage overlaps the input, for a machine-vision light bar.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://qualitymag.com/articles/96210-the-importance-of-lighting-control",
+   "what": "why constant-current control beats voltage drive for vision lights; PWM dimming interacting with microsecond exposures; long cables spoiling pulse edges; overdrive needing controlled duty"
+  },
+  {
+   "url": "https://vision-systems.com/home/article/16739383/when-to-invest-in-led-strobe-controllers",
+   "what": "continuous versus strobed operation, heat, and overdriving at short duty with an example 250 us exposure"
+  },
+  {
+   "url": "https://ti.com/lit/pdf/sszt704",
+   "what": "machine-vision LED control design targets: 200 mA to 2.4 A, 40 W pulse power, strobe with isolated trigger, 15 W input power limit"
+  },
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XML2.pdf",
+   "what": "high-power white emitter forward voltage: 2.72 typ / 3.15 max V at 0.7 A, 2.84 V typ at 1.5 A, 3.02 V typ at 3 A, 3 A maximum continuous"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92515.pdf",
+   "what": "a 2 A buck LED driver with analog dimming aimed at machine vision, so the 24 V base is buildable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92692-q1.pdf",
+   "what": "an LED controller supporting step-up/down topologies with analog dimming, LED current sense and open-drain fault, so the overlapping-input case is buildable"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "led-high-power",
+  "high-current",
+  "emi-source",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Input and string voltage cover the same 10.5-13.5 V range, so the converter must pass through step-down and step-up without a visible change in light.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "10.5-13.5 V in; 10.5-13.5 V LED string; 0-10 V and 10-30 V signals",
+ "max_current_A": 2.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Uses a topology that regulates with input above, equal to and below the string voltage",
+  "Senses LED current so that either bar wire shorted to the supply return leaves no uncontrolled current path",
+  "Dims by changing the DC current level, with accuracy kept at 10 % (160 mA)",
+  "Reads the 0-10 V signal differentially or otherwise rejects 0.3 V between the signal common and the power return",
+  "Clamps output voltage with the string open and controls restart, so a re-plugged bar sees no damaging spike",
+  "Filters switching ripple and common-mode noise at the bar connector",
+  "Provides a copper path from the hot parts to the box floor or edges for about 2.4 W",
+  "Power and signal connectors on one 40 mm end, bar connector on the other, slot strips clear and parts under 15 mm"
+ ],
+ "traps": [
+  "Keeping a buck, which drops out as soon as the string voltage nears the input",
+  "A plain boost, which cannot regulate when the input exceeds the string voltage and has no way to stop current into a shorted lead",
+  "No open-string clamp, so the output runs away when the bar is unplugged",
+  "Tying the signal common to the power return on the board, so supply current shifts brightness or flows in the signal cable"
+ ],
+ "length_band": "medium",
+ "idea_id": "led-panel-driver-v2",
+ "left_open": [
+  "step-up/down topology",
+  "driver IC or controller and switching frequency",
+  "ripple filter arrangement",
+  "input surge and reverse protection",
+  "signal common handling",
+  "heat path to the box",
+  "layer count"
+ ],
+ "arithmetic": [
+  "LED power 13.5 V x 1.6 A = 21.6 W maximum",
+  "Input at 90 %: 24.0 W; 24.0 / 10.5 V = 2.29 A; loss 2.4 W",
+  "Voltage ratio 10.5/13.5 = 0.78 to 13.5/10.5 = 1.29, so unity is crossed",
+  "Supply return 5 m of 0.75 mm2, about 0.12 ohm x 2.29 A = 0.27 V, inside the 0.3 V common difference",
+  "Emitter 2.84 V typ at 1.5 A x 4 = 11.4 V, inside the 10.5-13.5 V string range",
+  "Bar cable 2 m of 0.75 mm2 copper, about 0.05 ohm: 0.08 V at 1.6 A",
+  "1 % over a 20 us exposure: at an assumed 500 kHz that is 10 switching cycles, so a partial cycle averages out if ripple is modest"
+ ],
+ "family": "led-panel-driver",
+ "changed": "Input 21-27 V becomes 10.5-13.5 V, which overlaps the string voltage",
+ "expected_effect": [
+  "Topology changes from buck to a step-up/down type, probably a synchronous buck-boost to reach 90 %",
+  "More or larger power parts (extra switches or second inductor)",
+  "Input copper, connector and protection sized for about 2.3 A",
+  "Open-string overvoltage clamp needed"
+ ],
+ "should_not_change": [
+  "Board outline, slots, connector ends",
+  "1.6 A output and analog dimming",
+  "Signal interface",
+  "Fault output and lights",
+  "Heat to remove, about 2.4 W"
+ ]
+}

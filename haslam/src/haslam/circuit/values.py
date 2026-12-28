@@ -254,13 +254,55 @@ def not_fitted(text: str | None) -> bool:
 
 def resistance(text: str | None) -> float | None:
     """Ohms from a resistor value ('10k', '4K7', '0R05', 'R010', '50m', '2.2 kOhm', '0', '1M', '1,5k',
-    '1% 4.7k').
+    '1% 4.7k', '330E': e_ohms).
 
     Package codes are removed first so '10k/0402' does not read as 0.0402 ohm."""
+    if zero_ohm(text) or zero_inductance(text):
+        return 0.0
     return _pick('resistance', _resistance, text)[0]
 
 
+_E_OHM = re.compile(r'(\d+(?:\.\d+)?)E(\d{1,2})?')
+# what may stand beside a value written with E: a rating ('800mA', '0.1W', '50V', '100ppm'), a number ('1/4W' split) or a word
+_E_PKG = re.compile(r'_?(?<![\d.])(?:' + '|'.join(_PKG_IMPERIAL) + r')(?![\d.])_?')
+_E_BESIDE = re.compile(r'\d+(?:\.\d+)?(?:[mkun]?[WVA]|VDC|ppm)?|[^\W\d_]+', re.I)
+
+
+def e_ohms(text: str | None) -> tuple[float | None, tuple | None]:
+    """(ohms, None) of a value field that writes ohm as E ('10E', '330E', '49.9E', '4E7' = 4.7 ohm, '150E/800mA'); (None, its
+    two readings) when the text does not say which is meant; (None, None) when it is not in this notation.
+
+    E is also an exponent and a letter of part numbers, so the number stands alone in the field, beside ratings and words only
+    ('3313J-1-103E' and 'SW_MEC_5E' are part names, '10E-6' an exponent). Two readings remain:
+    - digits after the E: a decimal ('4E7') or an exponent ('1E3' is 1.3 ohm or 1000). An exponent's number is a preferred
+      one; where it is not (4 is in no series, 4.7 is), the decimal is meant;
+    - three digits and more: ohms ('470E'), or a marking code when they are no preferred value ('103E': 103 ohm or 10 k)."""
+    v = _E_PKG.sub(' ', _TOL.sub(' ', _norm(text)))
+    toks = re.sub(r'[/,;|()\[\]]+', ' ', v).split()                       # not '_': 'SW_MEC_5E' is one name
+    es = [m for m in map(_E_OHM.fullmatch, toks) if m]
+    if len(es) != 1 or not all(_E_BESIDE.fullmatch(t) or _E_OHM.fullmatch(t) for t in toks):
+        return None, None
+    num, dec = es[0].groups()
+    x = float(num)
+
+    def made(y):
+        return _preferred(y, _E24) or _preferred(y, _E96)
+    if dec is None:
+        if num.isdigit() and len(num) >= 3 and num[-1] != '0' and not made(x):
+            return None, (x, float(int(num[:-1]) * 10 ** int(num[-1])))
+        return x, None
+    if '.' in num:
+        return None, None                                                   # '4.7E3': an exponent
+    y = float(f"{num}.{dec}")
+    if made(x):
+        return None, (y, x * 10 ** int(dec))
+    return (y if made(y) or y == 0 else None), None
+
+
 def _resistance(v: str) -> float | None:
+    e = e_ohms(v)[0]
+    if e is not None:
+        return e
     v = v.replace('Ω', 'R').replace('Ohm', 'R').replace('ohm', 'R').replace('OHM', 'R')
     v = _PKG_RE.sub(' ', _SEP.sub(' ', _TOL.sub(' ', v)))
     if not v.strip():
@@ -286,9 +328,34 @@ def _resistance(v: str) -> float | None:
     return None
 
 
+_LINK_WORDS = re.compile(r'(?<![A-Za-z0-9])(?:THT|SMD|SMT|link|jumper|bridge|[RL](?=[\s_/,;|()\[\]-]))(?![A-Za-z0-9])', re.I)
+_ZERO = re.compile(r'0+(?:[.,]0+)?\s*(?:[RE]0*|ohms?|Ω)?', re.I)          # E for ohm: '0E' beside '10E', '330E'
+_ZERO_L = re.compile(r'0+(?:[.,]0+)?\s*(?:[munpµμ]?H|[unµμ])', re.I)
+
+
+def _whole(text):
+    """The value field without its tolerance, package code and the words that name a link."""
+    v = _LINK_WORDS.sub(' ', _TOL.sub(' ', (text or '').strip()))
+    v = re.sub(r'(?<![\w.])R?(?:' + '|'.join(_PKG_IMPERIAL) + r')(?![\w.])', ' ', _SEP.sub(' ', v))
+    return v.strip(' -')
+
+
+def zero_ohm(text: str | None) -> bool:
+    """True when the value field states 0 ohm and nothing else: '0', '0R', '0E', '0 ohm', '0.0', 'THT-0ohm',
+    '0402/0R/5%', 'R_0402_0', '0R link'.
+
+    The whole field is read, not a zero in it: 'IHLP1212_470n_0', 'PCV-0-223-10L' and '0R05' are no links."""
+    return bool(_ZERO.fullmatch(_whole(text)))
+
+
+def zero_inductance(text: str | None) -> bool:
+    """True when the value field states an inductance of zero ('0u', '0nH', '0H'): no part has one, the field is unfilled."""
+    return bool(_ZERO_L.fullmatch(_whole(text)))
+
+
 def inductance(text: str | None) -> float | None:
-    """Henries from an inductor value ('10uH', '4.7 uH', '2u2', '33n', 'IND_2.2UH_20%')."""
-    return _pick('inductance', _inductance, text)[0]
+    """Henries from an inductor value ('10uH', '4.7 uH', '2u2', '33n', 'IND_2.2UH_20%'); a zero ('0u') is no value."""
+    return _pick('inductance', _inductance, text)[0] or None
 
 
 def _inductance(v: str) -> float | None:

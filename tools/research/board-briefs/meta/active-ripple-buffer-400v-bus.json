@@ -1,0 +1,69 @@
+{
+ "slug": "active-ripple-buffer-400v-bus",
+ "title": "Film-capacitor stand-in for the bulk electrolytics on a 400 V bus",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-05",
+ "length_band": "short",
+ "summary": "Self-powered bidirectional ripple buffer with film capacitors replacing about 400 uF of electrolytics on a 1 kW PFC bus.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://vbn.aau.dk/ws/files/222695496/JESTPE_PowerDecoupling_pure.pdf",
+   "what": "Benchmark of active power decoupling at 2 kW: a single 30 uF/800 V film capacitor in the DC-side buffer, 30 kHz switching, efficiency drop under 0.5 %"
+  },
+  {
+   "url": "https://experts.illinois.edu/en/publications/a-2-kw-single-phase-7-level-gan-inverter-with-an-active-energy-bu/",
+   "what": "Active buffer with eightfold capacitance reduction, above 99 % efficient (search result, not opened)"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-buckboost",
+  "gate-drive",
+  "creepage",
+  "thermal",
+  "emi-source"
+ ],
+ "distinct_because": "A converter with no output: it circulates up to 1 kVA at twice mains frequency on a bus whose voltage another controller regulates, and every watt is loss.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "400 V bus (440 V peak); storage capacitor about 200-380 V if buck type; gate-drive and logic rails made from the bus",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Storage capacitance and voltage swing that exchange 3.2 J at 50 Hz with margin for tolerance and ageing",
+  "Switches and capacitors rated for 440 V bus plus ringing",
+  "Local film or ceramic capacitance on the bus rated for PFC switching ripple current",
+  "Control that separates twice-line ripple from the bus average, with slow regulation of the storage voltage",
+  "Controlled precharge before switching starts",
+  "Shutdown path that disconnects or safely stops the stage, including a shorted switch (fuse), plus isolated fail-safe inhibit contact",
+  "Start-up and auxiliary supply from the 400 V bus with no electrolytic",
+  "Mains-level creepage around bus, storage node and contact; bleed that meets 50 V in two minutes on both capacitor banks"
+ ],
+ "traps": [
+  "Using 1.6 J instead of 3.2 J for the energy per half cycle",
+  "Regulating the bus average and fighting the PFC loop",
+  "Assuming the half-bridge body diodes isolate the storage capacitor from the bus",
+  "Electrolytic capacitors in the auxiliary supply",
+  "Letting the storage voltage run out of range during the load ramp or a load drop because its mean is not managed"
+ ],
+ "left_open": [
+  "topology",
+  "switch technology and frequency",
+  "analog or digital control",
+  "storage capacitor voltage range",
+  "fault disconnect method",
+  "lid insulation"
+ ],
+ "arithmetic": [
+  "Energy exchanged = P/(2 pi f) = 1000/314 = 3.18 J at 50 Hz, 2.65 J at 60 Hz (the lead said 1.6 J, which is wrong)",
+  "Passive: 3.18/(400 V x 20 V) = 398 uF",
+  "Film swing 200-380 V: 2 x 3.18/(380^2-200^2) = 61 uF",
+  "Storage current with 61 uF: 3.4 A peak, 2.4 A RMS before switching ripple",
+  "12 W on 1 kW = 1.2 %; published 2 kW drop under 0.5 %",
+  "Remaining 20 uF alone on the bus would give a nominal 400 V peak-to-peak swing, hence the inhibit",
+  "Bleed: 100 uF from 440 V to 50 V in 120 s needs tau 55 s = 550 kohm, 0.3 W at 400 V",
+  "An abrupt 800 W step would need about 800 W x 15-30 ms = 12-24 J from a slow PFC loop, while 61 uF film holds only 1-2 J of spare swing; hence a ramp of about 1 s (2 A/s, a few volts of bus error with a 10 Hz loop and 400 uF equivalent) and the PFC overvoltage trip for load drops"
+ ]
+}

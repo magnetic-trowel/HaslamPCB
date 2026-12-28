@@ -1,0 +1,87 @@
+{
+ "slug": "spinning-image-rotor-coil-powered",
+ "title": "New rotor for a dead spinning-image display",
+ "domain": "video-display",
+ "idea_id": "video-display-12",
+ "length_band": "short",
+ "summary": "A 205 mm rotating PCB with 64 clocked RGB LEDs, powered through a 130 kHz hub coil, with Wi-Fi image loading and a magnetic index.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/159306-volumetric-pov-display",
+   "what": "Rotating display with inductive coil pair, Hall index, 2 mm APA102-type LEDs, 30 Hz / 1800 rpm target; about 20 mA per LED at full white measured at 3.3 V"
+  },
+  {
+   "url": "https://cpldcpu.com/2014/08/27/apa102/",
+   "what": "Measured APA102 PWM: colour at 19.2 kHz but global brightness at only about 582 Hz"
+  },
+  {
+   "url": "https://hackster.io/danfoisy/flicker-a-spherical-display-driven-by-a-pi-and-fpga-26ec81",
+   "what": "Search result only (page refused access): vibration trouble at about 15 rev/s and a balancing jig"
+  },
+  {
+   "url": "https://cpldcpu.com/2016/12/13/sk9822-a-clone-of-the-apa102/",
+   "what": "Measured SK9822 colour PWM about 4.7 kHz against about 19 kHz for APA102; global brightness by current"
+  },
+  {
+   "url": "https://www.lcsc.com/datasheet/C2909059.pdf",
+   "what": "SK9822-EC20 datasheet: PWM 1.2 kHz typical, 15 MHz maximum data clock, 18 mA per colour"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "odd-outline",
+  "power-buck",
+  "sensor-placement",
+  "rf-2g4",
+  "led-matrix"
+ ],
+ "distinct_because": "The PCB is a balanced rotating blade fed through a weak air-coupled supply whose coil, index sensor and antenna all compete for the hub.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 4,
+ "voltages": "9-20 V rectified; 5 V; 3.3 V",
+ "max_current_A": 2.5,
+ "named_parts": [
+  "ESP32 family"
+ ],
+ "good_design_must": [
+  "64 LEDs at about 2.4 mm pitch with the arms offset by half a pitch, on the viewer face",
+  "LED type whose colour PWM completes at least one cycle in a 156 us column (above about 6.4 kHz) and whose clock input takes the chosen data rate",
+  "5 V rail holds LED supply tolerance through a 2.5 A, 0.5 ms burst using storage before or after the converter, not coil power",
+  "Rectifier, clamp and converter rated above the 20 V unloaded level with margin for load dump",
+  "No closed copper loops or large planes facing the coil beyond its ferrite; antenna clear of coil, copper and motor",
+  "Index sensor at 30 mm radius with rejection of 130 kHz flux by siting, bandwidth or shielding",
+  "5 V logic levels for LED clock and data",
+  "Mass budget about the centre, heavy parts at the hub or mirrored, trim pads at both tips",
+  "Mounting hole pattern fits the 16 mm circle and clears the coil and components"
+ ],
+ "traps": [
+  "Offsetting the arms or fitting the USB connector and module on one side without compensating mass",
+  "Choosing the well-stocked SK9822-EC20: its datasheet PWM is 1.2 kHz, about 830 us or five columns",
+  "Startup hiccup when bulk capacitance loads a source limited to 7 W",
+  "Tall electrolytics away from the hub",
+  "Using APA102-type global brightness for dimming, whose extra PWM at a few hundred Hz is slower than a column"
+ ],
+ "left_open": [
+  "resonant tuning and rectifier",
+  "converter topology and where energy is stored",
+  "index sensor type",
+  "antenna type",
+  "one or two LED chains",
+  "blade outline, thickness and layer count",
+  "flash size",
+  "LED part number"
+ ],
+ "arithmetic": [
+  "1/25 s / 256 = 156 us per column",
+  "32 LEDs per arm: about 1,090 bits per column = 7 Mbit/s; one chain of 64 needs about 13.6 Mbit/s",
+  "LEDs from 24 mm radius: 31 x 2.4 = 74.4 mm, ends near 98.4 mm plus offset 1.2 mm, inside 102.5 mm",
+  "64 x 15 mA x 5 V = 4.8 W; with 0.5 W for the processor and 88 % conversion = 6.0 W of 7 W",
+  "2.5 A less about 1 A average for 0.5 ms = 0.75 mC; 0.25 V droop needs 3 mF at 5 V, far less if stored at 9-20 V with a converter good for 2.5 A",
+  "100 mm at 157 rad/s = 2,467 m/s2 = 251 g; 1 g mm imbalance = 0.025 N",
+  "2.5 A is 39 mA per LED, an estimate for full white at 5 V",
+  "JLCPCB check: SK9822-EC20 in stock but too slow (1.2 kHz PWM, 15 MHz clock); APA102-2020 and HD107S-2020 listed with no stock, so the LEDs are customer supplied or consigned",
+  "PWM: 1/156 us = 6.4 kHz minimum; APA102 colour PWM about 19 kHz passes, SK9822 measured 4.7 kHz or 1.2 kHz by datasheet fails"
+ ]
+}

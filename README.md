@@ -9,7 +9,8 @@ code by an LLM, placed and routed by haslam. [How it was designed](tools/researc
 It has not been built yet.*
 
 > **Are you an LLM or coding agent?** Skip this page. To design a board, read
-> [docs/agents/design-a-board.md](docs/agents/design-a-board.md). To change haslam itself, read
+> [docs/agents/design-a-board.md](docs/agents/design-a-board.md). To review or improve a saved layout,
+> use the [offline review skill](plugins/haslam/skills/review-pcb/SKILL.md). To change haslam itself, read
 > [docs/agents/improve-haslam.md](docs/agents/improve-haslam.md).
 
 ## How it works
@@ -24,7 +25,36 @@ Haslam never calls an AI model. It is free, open source, and runs on your own co
 
 ## Try it
 
-Haslam runs on Windows and Linux, and should run on a Mac through Docker:
+### Review an existing layout without KiCad
+
+Give a coding agent the [review-pcb skill](plugins/haslam/skills/review-pcb/SKILL.md)
+and the [small Python package](tools/review/README.md). After installation try
+
+```sh
+haslam-review board.kicad_pcb --two-pad --summary
+```
+
+The agent supplies the circuit intent and operating currents. Haslam computes
+where current flows, which paths lose power or drop voltage, and what copper
+changes might help. Ask for one next step or compare several alternatives.
+The program can stage a separate board. Refill pours and verify native design
+rules and mechanics in an editor before accepting a change.
+
+With known currents and critical nets, use the [load and check format](plugins/haslam/skills/review-pcb/references/checks.md).
+
+```sh
+haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --refine --assist > run.json
+haslam-review --report run.json --next
+```
+
+The saved report keeps the detailed measurements local. The agent can
+ask for a single action, a competing proposal or every measured trade-off.
+See [the comparison with unaided edits and human layouts](docs/research/physics/review-r8.md)
+for the accuracy, runtime and limits of the screen.
+
+### Run the full design pipeline
+
+Haslam runs on Windows and Linux. Docker support on Mac is untested.
 
 | Your computer | How to run it |
 |---|---|

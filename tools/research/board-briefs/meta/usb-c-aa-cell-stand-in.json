@@ -1,0 +1,71 @@
+{
+ "slug": "usb-c-aa-cell-stand-in",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-15",
+ "length_band": "short",
+ "summary": "AA-shaped converter fed by a USB-C lead that replaces one or two cells with 1.5 or 3 V, quiet enough for an AM radio.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/AA_battery",
+   "what": "AA dimensions: 49.5-50.5 mm long, 13.7-14.5 mm diameter, button at least 1 mm high and at most 5.5 mm wide, negative contact at least 7 mm"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Battery_eliminator",
+   "what": "AC adapter article: poor regulation and medium-wave interference from cheap switching supplies"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps62a01.pdf",
+   "what": "2.5-5.5 V input step-down parts at 2.4 MHz with a forced-PWM option and hiccup short-circuit protection, SOT-23"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "emi-source",
+  "emi-sensitive",
+  "mechanical-constraint",
+  "odd-outline"
+ ],
+ "distinct_because": "A battery-shaped converter works inside a radio, a few centimetres from the ferrite antenna, at both light and full load.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 2,
+ "voltages": "4.5-5.25 V in; 1.5 or 3 V out",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "AA cell outline",
+  "two-wire USB-C lead"
+ ],
+ "good_design_must": [
+  "Switching frequency above 1.7 MHz, or another arrangement whose fundamental and harmonics stay out of 530-1700 kHz",
+  "No pulse skipping or burst operation that lands in the AM or audio band at 0-100 mA",
+  "Filtering on both the input lead and the output, since both act as aerials, and a low-stray-field inductor",
+  "Losses under 0.5 W with heat spread along the board",
+  "With USB absent, survives a series alkaline cell pushing load current through the dead output, which pulls the output below its negative contact",
+  "Current limit with automatic recovery",
+  "Total length, button and flat contact inside AA limits, with contacts mechanically supported against springs",
+  "Setting marked in volts, with 1.5 V as the result if the selector is open or half-set"
+ ],
+ "traps": [
+  "Light-load power-save mode whistles in the radio",
+  "A common 1-1.5 MHz converter puts its fundamental inside the band",
+  "Fitting a USB-C receptacle that cannot mate inside the battery bay",
+  "Selector open circuit drives the output high",
+  "A linear regulator is silent but burns 3 W or more at 1.5 V 1 A"
+ ],
+ "left_open": [
+  "converter and frequency",
+  "selector type",
+  "contact construction",
+  "lead exit and strain relief"
+ ],
+ "arithmetic": [
+  "3 V x 1 A = 3 W; / 0.90 = 3.33 W in, 0.33 W loss, 0.74 A at 4.5 V",
+  "1.5 V x 1 A = 1.5 W; / 0.84 = 1.79 W in, 0.29 W loss, 0.40 A at 4.5 V",
+  "Linear alternative: (5 - 1.5) V x 1 A = 3.5 W, seven times the limit",
+  "Step-down duty 1.5/5.25 = 0.29 to 3/4.5 = 0.67; at 2.4 MHz the shortest on-time is about 120 ns",
+  "Tolerance 5 %: 75 mV at 1.5 V, 150 mV at 3 V, including contact and board drop at 1 A",
+  "0.74 A exceeds the 0.5 A default of a USB 2 port: full load needs a charger or USB 3 class port"
+ ],
+ "title": "USB-C power in the shape of one AA cell"
+}

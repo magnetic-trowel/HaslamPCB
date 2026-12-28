@@ -1,0 +1,71 @@
+{
+ "slug": "pedalboard-supply-eight-isolated",
+ "title": "Eight isolated pedal outputs from one 24 V brick",
+ "domain": "audio-analog",
+ "summary": "Slim fanless 36 W pedal supply: 24 V in, eight mutually isolated low-noise outputs, two of them 9/12/18 V selectable.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.strymon.net/effects-pedal-power-supplies-white-paper/",
+   "what": "Read: 24 V stage feeding one flyback transformer per output, common-mode chokes, output filtering, controlled edges, 500 mA per output"
+  },
+  {
+   "url": "https://www.premierguitar.com/pro-advice/state-of-the-stomp/guitar-pedal-power-supply-noise",
+   "what": "Read: crosstalk through shared supply, ground loops, positive-ground short"
+  },
+  {
+   "url": "https://www.soundonsound.com/sound-advice/pedal-power",
+   "what": "Read: centre-negative convention, polarity-swap cables, stacking two 9 V outputs for 18 V, pseudo-isolated supplies, switch-mode noise"
+  },
+  {
+   "url": "https://www.musiciansfriend.com/accessories/voodoo-lab-pedal-power-x8-isolated-power-supply",
+   "what": "From the idea list (search result): commercial unit with eight isolated 9 V 500 mA outputs"
+  },
+  {
+   "url": "https://www.ti.com/product/SN6507",
+   "what": "Search result: 36 V, 0.5 A push-pull driver, 100 kHz-2 MHz, external clock; proves a small synchronised channel is feasible"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "emi-source",
+  "ground-partition",
+  "thermal",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "Eight mutually floating supplies are judged by common-mode current between them at the switching frequency and by audible beats, not by isolation voltage.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "21-30 V in (24 V nominal); six 9 V, two 9/12/18 V isolated",
+ "max_current_A": 5.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Eight separate secondary domains with no shared copper, LED return, switch pole or jack shell",
+  "One clock (or locked phases) for all converters, fixed frequency at light load, above the few hundred kHz used by analogue-delay clocks",
+  "Low interwinding capacitance and/or common-mode chokes and return capacitors that send barrier current back to the primary",
+  "Fault indication across the barrier without defeating isolation",
+  "Per-output current limit with foldback or hiccup that does not disturb the shared input",
+  "Protection when stacked outputs start unequally and drive each other in reverse",
+  "Input reverse, overvoltage and hot-plug protection sized for 24 V pass-through current",
+  "Loss spread along the bar with a path to the case; magnetics mechanically secured under 16 mm"
+ ],
+ "traps": [
+  "Independent converters or pulse skipping beating in the audio band",
+  "Grounding all jack shells to the metal case",
+  "Linear post-regulator headroom that breaks the 9 W loss budget, notably on the switchable outputs",
+  "Overlapping ground areas across layers adding tens of pF between domains"
+ ],
+ "arithmetic": [
+  "8 x 4.5 W = 36 W; at 80 % 45 W in, 9 W loss, 1.9 A at 24 V, 2.14 A at 21 V; adapter is 65 W",
+  "9 V x 0.5 A = 12 V x 0.375 A = 18 V x 0.25 A = 4.5 W",
+  "Post-regulator with 0.5 V drop at 0.5 A costs 0.25 W each, 2 W total",
+  "Common mode: fundamental of 24 Vpp square is 10.8 V rms; x 2*pi*300 kHz*30 pF = 0.61 mA per channel; limit of 5 mV in 50 ohm is 100 uA, about 16 dB better",
+  "Case: about 0.044 m2 exposed with the top face blocked, 10 W/m2K convection plus radiation: 9 W gives about 20 K rise, so 60 C at 40 C ambient had no margin; 65 C allows about 11 W",
+  "8 jacks at 30 mm pitch span 210 mm between centres, within 280 mm",
+  "Inlet with pass-through: 2.7 + 2.7 = 5.4 A, which needs a larger adapter than the standard one"
+ ],
+ "idea_id": "audio-analog-05",
+ "notes": "Pass-through is only useful with a larger 24 V adapter. Transformers are catalogue parts but may need consignment at JLCPCB; suitable synchronisable drivers such as SN6507 have low JLC stock."
+}

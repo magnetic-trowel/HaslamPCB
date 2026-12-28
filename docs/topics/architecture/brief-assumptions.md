@@ -51,6 +51,7 @@ questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, 
 | a cell's f_sw | part table, switcher table, else `F_SW_PRIOR` by kind: motor driver 20 kHz (1-100k), discrete half bridge 100 kHz (20-500k), integrated converter 1 MHz (0.3-3M) |
 | a cell's t_sw | part table `t_i_s`, else the brief's class default for its switch kind (a gate driver with external FETs is a discrete bridge) within the evaluator's class range `excite.params.T_I` |
 | a power path's I | its pass elements' ratings and dissipation (`structures._path_current`) |
+| an inductor whose value field states none: "0nH", "0u" or "0H", or a 0 on a converter's switch pin (`roles._unfilled_inductors`) | a value coded in its part number, else the evaluator's 10 uH stand-in (`excite.models.L_DEFAULT`). `fact` is the part's value field, no facts key; the evaluation asks for it in `questions` (`unstated_inductance`). Elsewhere "0", "0R" or "0E" in an inductor's or a bead's position is a 0-ohm link, a resistor to every stage |
 
 ## Open questions
 

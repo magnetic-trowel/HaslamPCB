@@ -1,0 +1,76 @@
+{
+ "slug": "in-comb-queen-piping-sensor",
+ "title": "Vibration sensor that lives inside the comb",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-19",
+ "length_band": "terse",
+ "audience": "lab",
+ "summary": "Thin, light, low-heat vibration sensor embedded in brood comb, streaming digitised comb motion over a flat cable to a Raspberry Pi outside the hive.",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7298004/",
+   "what": "opened: tooting 350-500 Hz, quacking 200-350 Hz, 20 Hz feature before swarming, accelerometers set in comb wax for whole seasons"
+  },
+  {
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0141926",
+   "what": "opened: accelerometers of 100 and 1000 mV/g pressed in the central frame, measuring transverse to the comb and covered with wax"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Queen_bee",
+   "what": "opened: queen piping (tooting and quacking) as a vibration signal"
+  },
+  {
+   "url": "https://wiki.analog.com/resources/eval/user-guides/eval-adicup360/hardware/adxl355",
+   "what": "opened: a digital MEMS accelerometer with 25 ug/rtHz noise, filtering to 1 kHz and under 200 uA"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "flex-interface",
+  "mechanical-constraint",
+  "sensor-placement",
+  "harsh-environment",
+  "long-cable"
+ ],
+ "distinct_because": "The board is part of the thing it measures, so mass, stiffness, heat and cable drag limit it as much as electrical noise.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "5 V or 3.3 V over cable; clean local sensor rail",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Sensor noise at or below 30 ug/rtHz above 100 Hz with useful response from 20 Hz to 1 kHz",
+  "Sampling with anti-alias filtering suited to a 1 kHz band",
+  "Sensing axis perpendicular to the board plane, sensor rigidly mounted away from the cable exit",
+  "Local supply filtering so Pi and cable noise stay out of the sensor",
+  "Link that works over 1.5 m of flat cable with edges controlled, within the 20 mW total",
+  "Low-profile, sealed cable attachment with strain relief",
+  "Overall height within 4 mm including parts and coating"
+ ],
+ "traps": [
+  "General-purpose MEMS accelerometer several times too noisy",
+  "Terminated high-speed differential link that alone exceeds the power and heat budget",
+  "Tall connector or open contacts that bees seal with propolis",
+  "Bare SPI at full speed down 1.5 m of flat cable"
+ ],
+ "left_open": [
+  "piezo or MEMS sensor",
+  "analog front end or digital-output sensor",
+  "converter and sample rate",
+  "data link and how the Pi receives it",
+  "5 V or 3.3 V supply",
+  "cable attachment",
+  "coating",
+  "electrical protection at the cable"
+ ],
+ "arithmetic": [
+  "4 kHz x 24 bit = 96 kbit/s, about 1.04 GB per day, easy for the link and stored on the Pi",
+  "45 x 20 x 0.8 mm FR-4 = 0.72 cm3 = 1.3 g, leaving over 3 g for parts, coating and solder",
+  "20 mW over about 18 cm2 of surface at 10 W/m2K effective = about 1 K rise",
+  "30 ug/rtHz x sqrt(900 Hz) = 0.9 mg RMS over the band; about 52 ug in a 3 Hz bin",
+  "JLCPCB lookup showed ADXL355 (821 in stock, 3.3 V, 1 kHz bandwidth) and ADXL1002 (41); the ADXL355 is listed at 25 ug/rtHz and under 200 uA on the Analog Devices wiki, so the noise and power limits can be met together",
+  "20 mW at 3.3 V = 6 mA for everything",
+  "Piping amplitude in g was not found in the sources; the noise limit is an engineering choice"
+ ]
+}

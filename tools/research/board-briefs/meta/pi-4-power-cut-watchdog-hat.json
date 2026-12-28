@@ -1,0 +1,80 @@
+{
+ "slug": "pi-4-power-cut-watchdog-hat",
+ "title": "Watchdog board that pulls the plug on a hung Raspberry Pi 4",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "Header-mounted 5 V, 3 A switch that power-cycles a frozen Raspberry Pi 4 and properly discharges its supply rail.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "HAT+ rules: power boards only source current, ID EEPROM, STANDBY state, class addresses, fit"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+   "what": "official documentation source: Pi 4 wants 5.1 V and 3 A, low-voltage detection at 4.63 V +/-5 %, back-powering warning"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc",
+   "what": "3.3 V GPIO not 5 V tolerant, two 5 V pins on the header"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/firmware/master/boot/overlays/README",
+   "what": "gpio-poweroff overlay can signal a deliberate halt"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0534/4392/0067/files/Multi-IO-UsersGuide.pdf",
+   "what": "commercial card with 120 s watchdog timeout and 10 s power cut"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "safety-interlock",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The switch must be nearly lossless when on and hold the rail down against back-feed when off, while failing in the on state.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "5.1 V USB-C in; switched 5 V; 3.3 V logic",
+ "max_current_A": 3,
+ "named_parts": [
+  "Raspberry Pi 4",
+  "USB-C"
+ ],
+ "good_design_must": [
+  "Under 0.1 V total at 3 A between USB-C socket and header, counting protection, switch and copper in both 5 V and ground",
+  "Switch blocks reverse current, so a second supply on the Pi is not fed back into the USB-C input",
+  "Active discharge holds the rail under 0.5 V with 50 mA back-feed and never overlaps with the switch being on",
+  "Heartbeat, I2C and ID signals do not power the Pi through its GPIO while its rails are off",
+  "Supervisor runs from the input side; its failure or reset leaves the Pi powered",
+  "USB-C sink termination on both CC pins so a compliant supply turns on",
+  "ID EEPROM and 3.9 kohm pull-ups on the ID pins, at least one Pi mounting hole aligned, spare pins still reachable",
+  "Controlled turn-on into the Pi's capacitance without tripping the supply"
+ ],
+ "traps": [
+  "Single MOSFET whose body diode passes current backwards when off",
+  "Discharge resistor sized for energy in capacitors but not for continuous back-feed or a second live supply",
+  "Logic powered from the switched rail, so it can never turn the Pi back on",
+  "Watchdog requiring a heartbeat before it arms, missing a hang during boot"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-pi-hat-power-io-16",
+ "left_open": [
+  "heartbeat interface",
+  "supervisor part",
+  "switch arrangement",
+  "discharge circuit",
+  "backoff schedule beyond one hour",
+  "how the event count is displayed",
+  "outline and component side"
+ ],
+ "arithmetic": [
+  "0.1 V / 3 A = 33 mohm on the board, 5 V and ground together, and 0.3 W; mating contact resistance is extra",
+  "Two header 5 V pins share 3 A: 1.5 A each",
+  "0.5 V at 50 mA needs 10 ohm or less; from 5 V that starts at 0.5 A and 2.5 W; with an assumed 1000 uF the time constant is 10 ms",
+  "A second 5 V supply on the Pi would put 2.5 W continuously into 10 ohm, so discharge needs a time or thermal limit",
+  "The 5 A idea was reduced to the Pi 4's 3 A, avoiding USB-PD negotiation required by a Pi 5",
+  "A strict HAT+ power board must deliver 3 A at 5.1 V; passing through a 5.1 V supply cannot fully guarantee that, so the brief asks for the rules on fit, ID and sourcing only",
+  "A heartbeat uses GPIO, so the HAT+ Standard class (which allows supplying power) applies, not the Power class"
+ ]
+}

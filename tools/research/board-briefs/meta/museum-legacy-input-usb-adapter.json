@@ -1,0 +1,76 @@
+{
+ "slug": "museum-legacy-input-usb-adapter",
+ "title": "USB adapter for museum mice, keyboards and joysticks",
+ "domain": "input-devices",
+ "summary": "USB-C HID adapter with live-swappable PS/2, ADB, game port, InPort bus mouse and RS-232 sockets, each with individually protected 5 V.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/PS/2_port",
+   "what": "open-collector clock and data, 10-16.7 kHz, 5 V at 275 mA, not designed for hot swap"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Apple_Desktop_Bus",
+   "what": "single 5 V open-collector data wire, 65/35 us bit cells, 100 mA per device, hot plugging can open a motherboard fuse"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Game_port",
+   "what": "axes are 100 kohm potentiometers timed against a capacitor"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Bus_mouse",
+   "what": "InPort 9-pin mini-DIN: 5 V, two quadrature pairs, three buttons"
+  },
+  {
+   "url": "https://hackaday.com/2023/02/07/old-3d-cad-mouse-gets-new-lease-of-life/",
+   "what": "RS-232 puck revived with an RS-232 transceiver using RX, TX, RTS and CTS; null-modem and gender confusion"
+  }
+ ],
+ "challenges": [
+  "level-shifting",
+  "retro-5v-bus",
+  "surge-esd",
+  "hot-swap",
+  "dense-connector-pinout",
+  "usb-fs"
+ ],
+ "distinct_because": "Six unlike legacy sockets share one USB power budget, and the five that expose a 5 V pin must each be able to short indefinitely without disturbing the others.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "5 V USB-C in; switched 5 V per socket; 3.3 V logic; about +/-5.5 V or more RS-232",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate current-limited 5 V switch with fault reporting and automatic retry for each powered socket",
+  "USB-C sink that reads the advertised current, or enumerates for it, and sheds sockets at 500 mA",
+  "Bidirectional open-collector 5 V interface with 5 V pull-ups on PS/2 clock and data and on ADB data, safe for the MCU",
+  "DE-9 male wired as DTE, with DTR and RTS driven by a real RS-232 transceiver able to supply the puck",
+  "Joystick measurement with ratio to 5 V or calibration, and limited current at zero pot resistance",
+  "ESD protection at every connector pin, returned to shell or ground at the connector edge",
+  "5 V outputs that cannot back-feed USB when a self-powered device is attached",
+  "USB bootloader entry reachable without opening the box"
+ ],
+ "traps": [
+  "One shared polyfuse for all sockets, so one short drops everything",
+  "5 V pulled-up lines straight into 3.3 V-only pins",
+  "DE-9 wired as DCE so the puck needs a null modem",
+  "Large hot-plug capacitance dragging the common 5 V rail down"
+ ],
+ "arithmetic": [
+  "Load estimate: PS/2 keyboard 275 + PS/2 mouse 100 + ADB 2 x 100 + bus mouse 100 + game port 25 + RS-232 50 + MCU and LEDs 100 = 850 mA; fits a 1.5 A Type-C source, not 500 mA",
+  "ADB 100 us bit cell = 10 kbit/s; PS/2 clock below 17 kHz: slow edges are fine",
+  "Pot full scale 5 V / 100 kohm = 50 uA; 1 % is 0.5 uA or 50 mV, easy to upset with coupled charge-pump ripple",
+  "Signals: PS/2 4, ADB 1-2, game 8, bus mouse 7, RS-232 6, power enables and faults 12, LEDs 6 = about 45 pins, so an expander or larger MCU"
+ ],
+ "length_band": "terse",
+ "idea_id": "input-devices-16",
+ "left_open": [
+  "MCU, and whether an expander is used",
+  "per-socket current limits",
+  "timed capacitor or ADC for the axes",
+  "which socket is refused first at 500 mA",
+  "source for the 9-pin mini-DIN (likely hand-fitted; not found by a JLCPCB lookup)",
+  "whether the ADB power-key line is used"
+ ]
+}

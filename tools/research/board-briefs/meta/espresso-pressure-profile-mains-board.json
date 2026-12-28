@@ -1,0 +1,79 @@
+{
+ "slug": "espresso-pressure-profile-mains-board",
+ "title": "Mains control board for a single-boiler espresso machine",
+ "domain": "mains-offline",
+ "idea_id": "mains-offline-24",
+ "audience": "professional",
+ "length_band": "medium",
+ "summary": "Single mains board running an espresso machine's boiler, half-wave pump and valve with isolated sensing and an independent over-temperature cutout.",
+ "sources": [
+  {
+   "url": "https://github.com/Zer0-bit/gaggiuino",
+   "what": "demand: STM32F411 plus dimmer espresso modification with about 2.7k stars"
+  },
+  {
+   "url": "https://docs.openenergymonitor.org/pv-diversion/introduction/choosing-an-energy-diverter.html",
+   "what": "burst firing causes flicker on weak supplies; phase control generates interference and needs filters"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+   "what": "insulated 16 A triac: 2.1 C/W junction to case, 60 C/W to ambient, commutation limits"
+  },
+  {
+   "url": "https://www.gev-online.com/resources/Artikelinfo/TEYxMzMxMDI2X1Byb0Rlc183MDQyN19fQWxsIGxhbmd1YWdlcyAtIGl0ZW0gZGVzY3JpcHRpb25fV1NGUkVJ.pdf",
+   "what": "search result, not opened: 48 W, 230 V vibratory pump with built-in 1N4007 diode, 15 bar"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "inductive-load",
+  "thermal",
+  "safety-interlock",
+  "creepage",
+  "harsh-environment"
+ ],
+ "distinct_because": "Whole-cycle boiler control and arbitrary-phase firing of a half-wave inductive pump share one zero-cross reference, with earthed sensors and an independent cutout.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 2,
+ "voltages": "230 V AC in; 5 V, 3.3 V isolated",
+ "max_current_A": 6.7,
+ "named_parts": [
+  "STM32 family"
+ ],
+ "good_design_must": [
+  "At least 8 mm creepage between mains and touchable circuits, with slots where parts need them and isolators rated for reinforced insulation",
+  "Random-phase triac driver for the pump (not a zero-crossing type)",
+  "Commutation of the pump and valve handled with snubberless devices, snubbers or both, and varistor at the inlet",
+  "Boiler triac mounted at the short edge for the chassis panel, with an insulated tab or pad",
+  "Cutout with its own sensor, comparator, latch and relay or contactor in series with the boiler triac, fail-safe on an open or shorted sensor",
+  "Triac gates default off at reset and through a watchdog or AC-coupled enable",
+  "Low-voltage supply derated for 70 C ambient",
+  "Zero-cross detector filtered with known, repeatable delay"
+ ],
+ "traps": [
+  "Zero-crossing opto-triacs on the pump prevent partial strokes",
+  "Snubber leakage energising the valve coil or making it hum",
+  "Calling the sensor side safe because it is earthed, while the USB laptop ties to it with only functional insulation",
+  "Relying on the same sensor or MCU for both control and cutout"
+ ],
+ "left_open": [
+  "triac types and heatsinking detail",
+  "zero-cross circuit",
+  "AC-DC module or discrete flyback",
+  "PT1000 front end",
+  "cutout topology",
+  "type of the second temperature sensor",
+  "low-voltage connector types",
+  "filter values"
+ ],
+ "arithmetic": [
+  "1400 W / 230 V = 6.1 A; at 253 V into the same element 6.7 A and 1.69 kW",
+  "About 1 W/A in a triac gives 6-7 W; 7 W x 2.1 C/W = 15 C junction-to-case; at 60 C/W free-air rise would be 400 C, so a heatsink is mandatory",
+  "0.05 bar of 16 bar over 4 V = 12.5 mV, within a 12-bit ADC (0.8 mV at 3.3 V, before scaling)",
+  "Half cycle 10 ms; 100 us is 1 % of it",
+  "Low-voltage load: display 2.5 W + relay about 0.4 W + MCU and sensors 0.4 W = 3.3 W, so a 5 W supply with derating is needed",
+  "One stroke per 20 ms = 50 strokes/s; skipping over a 0.2 s window gives 10 % steps",
+  "Boiler at 145 C steam, cutout 165 C gives 20 C margin"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "true-zero-negative-bias-stamp",
+ "title": "A little below zero for the logger amplifiers",
+ "domain": "easy-power-split-isolated",
+ "summary": "Stamp module making a regulated, quiet -0.23 V at up to 20 mA from 3-5.25 V so single-supply op-amps read linearly to 0 V.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/sbaa373",
+   "what": "read: op-amp may clip 20 mV and go nonlinear 100 mV above its negative rail; -0.232 V rail from 3-5.25 V; clock feedthrough named as the key concern, reduced with larger capacitors"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm7705.pdf",
+   "what": "read: 4 mVpp typical ripple at 20 mA, about 92 kHz oscillator, 78 uA typical quiescent current"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "precision-adc",
+  "castellated-module"
+ ],
+ "distinct_because": "The output is only a quarter volt with a 100 mV window, and its ripple feeds the very amplifiers it serves.",
+ "size_class": "S",
+ "est_parts": 9,
+ "est_layers": 2,
+ "voltages": "3-5.25 V in; -0.23 V out",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Output stays between -0.25 and -0.15 V over 0-20 mA and 3-5.25 V input, including any filter drop",
+  "Ripple under 1 mVpp at 20 mA, by larger low-ESR capacitors and/or a filter stage beyond the usual 4 mVpp circuit",
+  "Capacitors chosen for effective value and voltage rating, with switching current kept out of the output ground return",
+  "Low-drop clamp or equivalent so the output cannot rise noticeably above ground during start-up",
+  "No-load current below 200 uA",
+  "Castellated or edge pads at 2.54 mm pitch, all parts on top, within 20 x 15 mm"
+ ],
+ "traps": [
+  "Using a plain unregulated inverter that gives -5 V and overstresses the amplifiers",
+  "Adding so much filter resistance that the rail collapses at 20 mA",
+  "Accepting datasheet typical ripple of 4 mVpp",
+  "Ignoring amplifier supply current lifting the negative pin before the converter starts"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-split-isolated-02",
+ "left_open": [
+  "regulated charge pump or inverter plus regulator",
+  "filter type",
+  "clamp type",
+  "pad order and test points"
+ ],
+ "arithmetic": [
+  "5.25 + 0.25 = 5.50 V, at the amplifier rating",
+  "5 V / 65536 = 76 uV per count",
+  "1 mVpp with 40 dB amplifier supply rejection at the clock frequency leaves about 10 uV, below one count",
+  "A 2 ohm filter drops 40 mV at 20 mA: 0.232 - 0.040 = 0.19 V, still inside the window; allow for regulation too",
+  "Output power 4.6 mW; loss in the 20 mA load path from 5 V about 0.1 W, no heat concern"
+ ]
+}

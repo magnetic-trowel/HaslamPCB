@@ -1,0 +1,73 @@
+{
+ "slug": "through-zero-flanger-two-bbd",
+ "title": "Flanger pedal that goes through zero, with two bucket-brigade chips",
+ "domain": "audio-analog",
+ "summary": "9 V stompbox with one fixed and one swept 1024-stage BBD line whose clocks cross in frequency on each sweep.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.experimentalistsanonymous.com/diy/Datasheets/MN3207.pdf",
+   "what": "MN3207 data sheet: 1024 stages, 10-200 kHz clock, 2.56-51.2 ms, 4-10 V, 700 pF clock pins, insertion loss -4 to +4 dB, S/N 73 dB typ"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Bucket-brigade_device",
+   "what": "BBD principle, need for anti-alias and reconstruction filters, pedal use, reissued parts"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "mixed-signal",
+  "clock-jitter",
+  "emi-source",
+  "low-noise-analog",
+  "through-hole"
+ ],
+ "distinct_because": "Two independent high-capacitance clocks pass through equal frequency, so their coupling product sweeps the audio band at the deepest audio null.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "9 V in (survives reverse and 18 V); internal analog rail and bias, BBD supply 4-10 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "3207-type 1024-stage BBD (customer supplied, socketed)"
+ ],
+ "good_design_must": [
+  "Keep each BBD clock between 10 and 200 kHz: about 102 kHz fixed, about 51-200 kHz swept",
+  "Drive every 700 pF clock phase from a proper low-impedance complementary driver, with fast enough edges and crossover below 0.3 of clock high",
+  "Separate and decouple the supplies and return paths of the two clock generators from each other and from the audio sum",
+  "Anti-alias and reconstruction filters on both lines, matched so the null survives across the band",
+  "Gain trim between lines with enough range for +/-4 dB per chip, and bias trim for each BBD",
+  "Input protection against reversed supply and 18 V that also keeps BBD supply at or below 10 V",
+  "Input about 1 megohm, silent bypass that passes signal unpowered",
+  "If companded, both lines must track so the difference still nulls"
+ ],
+ "traps": [
+  "Running both clocks from one package or one unfiltered rail, causing beat whistle or injection locking",
+  "Assuming a low-pass filter removes the heterodyne, which is itself in the audio band",
+  "Mismatched filters or companders that ruin the null",
+  "Feeding 9 V straight through so an 18 V adapter destroys the BBDs",
+  "Checking for whistle only at the crossing and missing the second-harmonic beats near 10 ms and 2.6 ms"
+ ],
+ "length_band": "medium",
+ "idea_id": "audio-analog-07",
+ "left_open": [
+  "clock generator type",
+  "LFO type and law",
+  "companding",
+  "filter order",
+  "clock/audio supply split",
+  "mechanical or solid-state bypass"
+ ],
+ "arithmetic": [
+  "Delay = 1024/(2 f): 200 kHz 2.56 ms; 102.4 kHz 5 ms; 51.2 kHz 10 ms",
+  "Difference frequency below 20 kHz for swept clock 82.4-122.4 kHz = 6.21-4.18 ms",
+  "30 dB null needs about 3 % residual, i.e. gain within 0.27 dB plus phase; insertion loss +/-4 dB per chip needs trim",
+  "Clock drive: 700 pF x 9 V x 200 kHz = 1.3 mA per phase, about 5 mA for four worst case; fits 100 mA",
+  "Lowest clock 51 kHz gives 25.6 kHz Nyquist, so 10 kHz bandwidth leaves room for filters",
+  "Idea's 1 MHz clocks dropped: outside the 200 kHz data-sheet limit",
+  "No 3207-type BBD found at JLCPCB: sockets fitted, chips customer supplied",
+  "Second-harmonic beats also occur at the sweep ends: 2 x 51.2 kHz = 102.4 kHz at 10 ms, and 2 x 102.4 = 204.8 kHz against 197 kHz at 2.6 ms (7.8 kHz)",
+  "Hiss: data sheet 73 dB typical A-weighted per chip, about 70 dB for two before feedback; at the 0.25 mV maximum it is 63 dB per chip, so 65 dB needs typical chips or companding",
+  "30 dB at 1 kHz allows about 5 us of delay error, 0.1 % of 5 ms, hence tested during a slow sweep and not parked by hand"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "ventilator-two-fan-airflow-balancer",
+ "title": "Airflow balancing controller for my heat-recovery ventilator",
+ "domain": "home-automation",
+ "summary": "Two-channel pascal-level airflow controller that trims two EC fans with separate control commons and thaws the core.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://sensirion.com/media/documents/90500156/6167E43B/Sensirion_Differential_Pressure_Datasheet_SDP8xx_Digital.pdf",
+   "what": "Opened: 0.1 Pa zero, 3 % span, 3.8 mA typical, flow-through element, non-condensing media, I2C addresses 0x25 and 0x26 by variant"
+  },
+  {
+   "url": "https://www.lennox.com/dA/d15970ca69/507363-04j.pdf",
+   "what": "Opened: residential HRV with recirculating damper defrost starting below -3 C outdoors, and airflow balancing by pitot tube"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Heat_recovery_ventilation",
+   "what": "Opened: frosting and ways to avoid it"
+  },
+  {
+   "url": "https://www.manualslib.com/manual/5327/Amana-Hrv-150.html?page=20",
+   "what": "Search result: 10 % balance deviation is acceptable"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "isolation-signal",
+  "precision-adc",
+  "mixed-signal",
+  "inductive-load",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Equality of two flows rests on fractions of a pascal while the two fans have control commons that must not be joined.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "20-28 V DC in; 3.3 V, isolated 10 V rails",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Sensirion SDP8xx (preferred, or similar)"
+ ],
+ "good_design_must": [
+  "Isolate each fan's 0-10 V output and tach from the board and from the other fan, or give a scheme with equivalent rejection",
+  "Resolve the address clash if two SDP8xx sensors are used: SDP810 is 0x25 and SDP811 is 0x26, or use two buses",
+  "Mount hose ports so condensate drains away from the sensors and hoses exit on the left",
+  "Keep sensors away from converter heat and drafts so their gas-temperature compensation stays valid",
+  "Balance mass flow, correcting each ring reading for air density from the stream temperatures",
+  "Default both fans to an equal low speed when firmware hangs or resets",
+  "Drive the 24 V damper with clamping and tolerate supply sag",
+  "Read 10 k thermistors to 0.5 C over -30 to 40 C with sensible divider range and filtering of 50 Hz",
+  "Fit within 130 x 90 x 60 mm, hoses and their bends included, with clearance from the mains terminals nearby"
+ ],
+ "traps": [
+  "Two identical SDP810 parts on one I2C bus",
+  "Tying the two fan commons together through the 0-10 V outputs or tach pull-ups",
+  "Mounting sensor ports as the low point of a hose carrying saturated air",
+  "Supplying both isolated outputs from one shared secondary, which rejoins the commons"
+ ],
+ "length_band": "short",
+ "idea_id": "home-automation-17",
+ "left_open": [
+  "isolation scheme",
+  "processor",
+  "local way to set flow",
+  "how the damper is driven",
+  "how frost is decided",
+  "behaviour on complete power loss"
+ ],
+ "arithmetic": [
+  "100 Pa x (60/250)^2 = 5.8 Pa; at 120 m3/h 23 Pa",
+  "At 23 Pa: zero 0.1/23 = 0.43 % and span 3 % give 3.4 % in pressure, 1.7 % in flow; two sensors opposed 3.4 %, inside 5 %",
+  "At 5.8 Pa: 1.7 % + 3 % = 4.7 % pressure, 2.4 % flow; two opposed 4.7 %, inside 10 %",
+  "Air at -20 C is about 16 % denser than at +20 C: an uncorrected ring reading is about 8 % off in mass flow, more than the 5 % target; 0.5 C is only 0.2 % in density",
+  "300 mA damper leaves 200 mA at 24 V = 4.8 W; electronics and two isolated 10 V rails need under 2 W",
+  "Research note corrected: this thermal sensor has no quoted orientation shift; condensation and address clash are the real issues",
+  "SDP81x stands 10.25 + 13.5 = 23.75 mm above the board with ports perpendicular to it; 35 mm total left no room to bend a hose, 60 mm does"
+ ]
+}

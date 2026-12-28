@@ -1,0 +1,67 @@
+{
+ "slug": "four-beam-butler-panel-2g4",
+ "title": "Four-beam 2.45 GHz antenna, all copper, pick a port to pick a beam",
+ "domain": "src-odd-physics",
+ "length_band": "terse",
+ "idea_id": "src-odd-physics-05",
+ "summary": "Passive printed 4 x 4 Butler matrix and four-patch array on one FR-4 board giving four fixed beams from four SMA ports.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Butler_matrix",
+   "what": "function, hybrids, planar crossovers, reciprocity, beam angle expression"
+  },
+  {
+   "url": "https://or.niscpr.res.in/index.php/IJPAP/article/download/29976/6148/143441",
+   "what": "four-element 2.45 GHz bow-tie array with Butler matrix on 1.6 mm FR-4: reported 8.71 dBi, beams near +14, -11, -35 and +38 degrees at wider spacing"
+  },
+  {
+   "url": "https://ece4012y202002.ece.gatech.edu/sd20p10/RFID_Demo_Paper.pdf",
+   "what": "2.45 GHz Butler-fed four-patch board on low-loss laminate, 22.9 x 30.5 cm, beams at 15 and 45 degrees"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "antenna-pcb",
+  "rf-microwave",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "All function lies in copper geometry on a loosely specified laminate, and patch mismatch shows up at a different port from the one being driven.",
+ "size_class": "S",
+ "est_parts": 4,
+ "est_layers": 2,
+ "voltages": "none; 100 mW RF",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Correct 4x4 topology: four 90-degree hybrids, two 45-degree shifts, and crossover delay compensated in the uncrossed paths",
+  "Element spacing near half a free-space wavelength (about 61 mm)",
+  "Line and patch dimensions computed for the actual laminate and thickness, with loss, preferably by EM simulation",
+  "Antenna and matrix geometry checked for dielectric-constant spread, with predicted shift in frequency and beam angle",
+  "Equal electrical lengths from matrix outputs to patches",
+  "Continuous reference copper under the matrix and clean SMA launches; holes clear of patches and lines",
+  "Silkscreen beam labels match the true port-to-beam mapping, seen from a stated side"
+ ],
+ "traps": [
+  "Judging the antenna by port match alone when patch reflections emerge at another port",
+  "Crossover phase left out of the phase budget",
+  "Assuming sockets run in beam order: in the usual matrix the outer ports give the inner beams, and the ports alternate left and right",
+  "Thin laminate chosen for convenience, making patches too narrowband",
+  "Exposed matrix lines radiating beside the patches",
+  "Quoting the array-factor angle for the outer beams and ignoring the inward pull of the patch pattern"
+ ],
+ "left_open": [
+  "layer count, laminate thickness and whether the matrix sits beside or behind the patches",
+  "patch feed and any bandwidth widening",
+  "crossover type",
+  "polarisation",
+  "solder mask over RF copper"
+ ],
+ "arithmetic": [
+  "Wavelength at 2.45 GHz 122.4 mm, half = 61.2 mm; three spacings 184 mm + 37 mm patch = 221 mm, inside 280 mm",
+  "Array factor alone: asin(45/180) = 14.5 deg and asin(135/180) = 48.6 deg; the patch pattern pulls the peaks inward to about 13-14 and 40-46 deg depending on polarisation, so 45 +/- 5 is reachable but polarisation and spacing matter",
+  "Reflections: equal patch mismatch sums over four elements with phase step 2 x 45 or 2 x 135 deg, which cancels at the driven port and adds at another",
+  "FR-4 loss about 0.1 dB/cm x about 25 cm = 2.5 dB; patch efficiency about 45 % = 3.5 dB; ideal directivity about 12 dBi, so about 6 dBi; 5 dBi asked",
+  "Lossy 1.6 mm FR-4 patch Q about 26: band-edge reflection about -8 dB, minus round-trip matrix loss of 4 dB or more gives about -12 dB port isolation, so 10 dB is achievable but not loose"
+ ]
+}

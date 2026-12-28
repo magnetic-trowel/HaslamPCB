@@ -1,0 +1,66 @@
+{
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-06",
+ "length_band": "terse",
+ "summary": "3S-6S to 6.0/7.4 V, 10 A (18 A peak) servo supply that keeps regulating and limits the rail while servos return 5 A pulses.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.pololu.com/product/3779",
+   "what": "decelerating motors return energy to the supply; a supply that cannot sink it sees its voltage build up; shunt regulators absorb it"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Servo_control",
+   "what": "three-wire hobby servo interface"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-current",
+  "inductive-load",
+  "thermal"
+ ],
+ "distinct_because": "The step-down converter must live with load current of both signs, and neither its output nor its source can be relied on to take the returned energy.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 4,
+ "voltages": "9-25.2 V in; 6.0 or 7.4 V out",
+ "max_current_A": 18,
+ "named_parts": [
+  "XT60 connector"
+ ],
+ "good_design_must": [
+  "Converter, inductor and copper rated for 18 A for 0.5 s without current limit, 10 A continuous without a fan",
+  "Clamp or sink on the output handling 5 A for 100 ms, threshold tracking the 6.0/7.4 V setting and staying under +1 V",
+  "Overvoltage protection of the converter set above the clamp level, or a type that does not latch off",
+  "If a forced-PWM synchronous stage returns energy to the input, the input rise on a non-sinking supply is bounded",
+  "Clamp threshold clear of the regulation tolerance so it does not conduct in normal running",
+  "Missing jumper selects 6.0 V",
+  "Duty cycle and dropout allow 7.4 V out at 9 V in and 18 A",
+  "Each servo header power pin fed by wide copper rather than daisy-chained thinly"
+ ],
+ "traps": [
+  "Fixed 8.4 V clamp that lets a 6.0 V rail rise by 2.4 V",
+  "Synchronous buck quietly boosting returned energy into a bench supply until the input overvolts",
+  "Clamp and converter regulating against each other and cooking the clamp"
+ ],
+ "left_open": [
+  "how the returned energy is absorbed",
+  "converter type and switching frequency",
+  "pack fusing and reverse-polarity protection",
+  "low-battery cutoff",
+  "clamp behaviour if the returned energy exceeds the stated amount"
+ ],
+ "arithmetic": [
+  "7.4 V x 10 A = 74 W; at 94% input 78.7 W, loss 4.7 W, input 8.7 A at 9 V",
+  "7.4 V x 18 A = 133 W; at 92% about 16 A from 9 V for 0.5 s; XT60 class is adequate",
+  "Duty 7.4/9 = 82%, 6.0/25.2 = 24%",
+  "Return pulse at 8.4 V: 42 W peak, 4.2 J per 100 ms, 2.1 W average every 2 s; at 7.0 V 35 W and 3.5 J",
+  "Absorbing it in capacitance alone from 7.4 to 8.4 V would take 5 A x 0.1 s / 1 V = 0.5 F, so a sink is needed",
+  "Heat: about 4.7 W converter + 2.1 W clamp = 6.8 W; both faces of 100 x 80 mm are 0.016 m2, at about 10 W/m2K a 43 K average rise, 78 C at 35 C ambient (80 x 60 mm would have been about 70 K)",
+  "Four layers suggested because about 5 W plus 2 W must spread into still air; two with heavy copper is possible",
+  "The 5 A return pulse is an engineering estimate for eight large servos; the idea's original blog source now returns 404 and is not cited"
+ ],
+ "slug": "servo-rail-absorbs-pushback",
+ "title": "Servo supply for a robot arm that pushes back"
+}

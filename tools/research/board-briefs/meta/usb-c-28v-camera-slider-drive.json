@@ -1,0 +1,73 @@
+{
+ "domain": "usb-pd-power",
+ "idea_id": "usb-pd-power-10",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "28 V USB-C single-axis FOC drive for a camera slider with very smooth crawling, a local regeneration clamp, shaft encoder and CAN.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8316.pdf",
+   "what": "typical integrated driver: 35 V operating limit, overvoltage trip 32.5-35 V that floats the outputs, phase gain matching +/-4.5 %, offset +/-50 mA"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "28 V 5 A 140 W EPR level and the need for a marked EPR cable"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "motor-drive",
+  "inductive-load",
+  "precision-adc",
+  "rs485-can",
+  "thermal"
+ ],
+ "distinct_because": "The supply is a charger that cannot absorb braking energy, only a few volts above nominal are available for a clamp, and milliamp current errors show up on camera.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "5 V, 20 V or 28 V USB-C in; 5 V and 3.3 V logic",
+ "max_current_A": 5,
+ "named_parts": [
+  "SimpleFOC-supported MCU (STM32 preferred)"
+ ],
+ "good_design_must": [
+  "EPR-capable sink controller at 28 V with 20 V fallback and motor bus disconnected at 5 V",
+  "Reverse blocking between motor bus and VBUS that also acts during a cable pull",
+  "Clamp independent of firmware, threshold above 29.4 V plus tolerance and below the lowest driver limit or overvoltage trip",
+  "Dump element rated for 5 J pulses and 2.5 W average, thermally away from encoder and housing contact",
+  "Bulk capacitance behind a soft-start switch, not on VBUS at attach",
+  "External matched phase current sensing with 1 % matching and under 10 mA offset, amplifier surviving PWM edges",
+  "Encoder on the shaft axis with phase currents routed so their field does not shift the angle; clean encoder supply",
+  "Watchdog action that brakes safely, for example shorting the windings, rather than floating the bridge"
+ ],
+ "traps": [
+  "Relying on bulk capacitance: 5 J in 1000 uF from 28 V reaches about 104 V",
+  "Driver overvoltage trip releases the motor in mid stop",
+  "Built-in driver current sensing with several percent mismatch used for crawling",
+  "Clamp threshold overlapping the charger's upper tolerance and burning power continuously",
+  "Shorting the windings at full speed without checking the current the bridge then carries"
+ ],
+ "left_open": [
+  "integrated or discrete bridge",
+  "sink controller",
+  "clamp type and voltage",
+  "encoder part",
+  "CAN isolation or ground handling between chargers",
+  "switching frequency",
+  "exact processor"
+ ],
+ "arithmetic": [
+  "0.5 x 10 kg x (1 m/s)^2 = 5 J; over 0.2 s 25 W mean, 50 W initial; one per 2 s = 2.5 W average",
+  "sqrt(28^2 + 2 x 5/1000 uF) = 104 V",
+  "50 N x 10 mm = 0.5 N m = 3.3 A at 0.15 N m/A; 5 A gives 0.75 N m",
+  "1 m/s / 10 mm = 100 rad/s = 955 rpm; back-EMF about 10 V peak per phase plus 4 V resistive at 5 A = 14 V, under 28/sqrt(3) = 16.2 V but over 20/sqrt(3) = 11.5 V",
+  "0.1 mm/s = 0.095 rpm, one turn in 10.5 min",
+  "0.03 mm / 10 mm = 3 mrad = 0.17 deg; 14 bits = 0.022 deg = 3.8 um",
+  "28 V + 5 % = 29.4 V; typical integrated driver trip minimum 32.5 V leaves about 3 V",
+  "Shorted-winding braking at 1 m/s: 10 V peak / 0.8 ohm = 12.5 A peak before inductance limits it, so the bridge must survive more than the 5 A running peak; stops with a time constant near 50 ms (J = 10 kg x (10 mm)^2 = 1e-3 kg m2)",
+  "1 m/s at 5 A: 75 W mechanical + 30 W copper = 105 W, inside 140 W"
+ ],
+ "slug": "usb-c-28v-camera-slider-drive",
+ "title": "USB-C powered silent motor drive for a camera slider"
+}

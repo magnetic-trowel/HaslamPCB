@@ -1,0 +1,74 @@
+{
+ "slug": "camcorder-battery-three-axis-camera-slider",
+ "title": "Slide, pan and tilt controller on a camcorder battery",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-13",
+ "length_band": "terse",
+ "summary": "Three quiet 0.6 A stepper axes with Bluetooth on a 2S camcorder pack, with reserve energy that holds the tilt axis for 5 s after the battery is pulled.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stspin220.pdf",
+   "what": "low-voltage stepper driver: 1.8-10 V operating, 11 V absolute maximum, 1.3 A rms, 0.4 ohm, up to 1/256 step"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8834.pdf",
+   "what": "alternative driver: 2.5-10.8 V operating, 305 mohm"
+  },
+  {
+   "url": "https://www.pololu.com/product/2134",
+   "what": "warning that ceramic capacitors and supply leads ring at hot-plug beyond the 11.8 V rating of a low-voltage driver"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-stspin220-stepper-motor-driver-breakout-board",
+   "what": "low-voltage stepper driver breakout for battery projects"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "rf-2g4",
+  "inductive-load",
+  "hot-swap",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The supply can vanish by hand at any moment while one axis carries a gravity load, so stored energy is steered to one motor out of three.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "6.0-8.4 V in (2S Li-ion); 3.3 V logic",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Reserve storage feeds only the tilt driver and logic, isolated from the battery contacts and the other two axes",
+  "About 10 J usable from a 6.0 V start, down to a voltage where the tilt driver still regulates 0.6 A",
+  "Reserve charged with limited current so that inserting a pack causes no large inrush",
+  "Hot-plug ringing kept below the absolute maximum of the chosen drivers",
+  "Battery removal detected at once, separate from the slow low-battery measurement",
+  "Low-battery stop set above the pack protection cut-off, leaving at least about 0.3 Wh",
+  "Fine microstepping with chopping above hearing and smooth current near zero",
+  "Module antenna at a board edge under the plastic lid, clear of the aluminium and motor leads"
+ ],
+ "traps": [
+  "Bulk electrolytics expected to hold the tilt motor for seconds",
+  "Reserve back-feeding the slide and pan drivers or the battery contacts",
+  "11 V-rated drivers on a ringing 8.4 V hot-plug",
+  "Driver enable or reset pins glitching at brown-out, so the head drops although energy remains"
+ ],
+ "arithmetic": [
+  "Copper loss with 0.6 A peak sine/cosine drive: 0.6^2 x 4 = 1.44 W per motor, 4.3 W for three",
+  "Driver loss 0.36 x 0.4 = 0.15 W per axis; total with logic and switching about 5.5 W",
+  "2.2 Ah x 7.2 V = 15.8 Wh; /5.5 W = 2.9 h, so 2 h plus reserve is reachable",
+  "Tilt hold: about 1.6 W + 0.3 W logic for 5 s = about 10 J",
+  "From 6.0 V to 3.5 V: 0.5 x C x (36 - 12.25) = 10 J gives C = 0.84 F, so supercapacitor size; a boosted or other reserve is also possible",
+  "Ten minutes of tilt hold: 1.9 W x 1/6 h = 0.32 Wh, about 2 % of the pack",
+  "0.6 A x 4 ohm = 2.4 V per winding, so headroom exists even at 6.0 V"
+ ],
+ "left_open": [
+  "driver chip",
+  "reserve energy method",
+  "Bluetooth module and processor",
+  "motor and battery connectors",
+  "end-stop or homing method",
+  "programming and debug access"
+ ]
+}

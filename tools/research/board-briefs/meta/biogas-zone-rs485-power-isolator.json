@@ -1,0 +1,79 @@
+{
+ "slug": "biogas-zone-rs485-power-isolator",
+ "title": "DIN-rail isolator: RS-485 and sensor power into a biogas gas zone",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-18",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Associated apparatus for the safe area that supplies 50 mA and a half-duplex 115.2 kbaud RS-485 bus into a IIB gas zone through infallible isolation and energy limiting.",
+ "sources": [
+  {
+   "url": "https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.60079-11.2011.pdf",
+   "what": "Opened: spacing table at 375 V (6 mm clearance, 10 mm creepage, 3.3 mm coated, 1 mm solid), 50 mm terminal separation, two-thirds rating rule, permitted current and capacitance at 14.4 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Intrinsic_safety",
+   "what": "Opened: limiting by fail-open resistors and multiple zeners; isolating barriers against earthed shunt barriers"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso1410.pdf",
+   "what": "Fetched: isolated RS-485 transceiver class, the kind of part whose package creepage must be checked against 10 mm"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "isolation-signal",
+  "rs485-can",
+  "creepage",
+  "safety-interlock",
+  "industrial-24v"
+ ],
+ "distinct_because": "Output impedance is set by ignition limits under two faults, so sensor supply, bus amplitude, dissipation and wide spacing all trade against each other.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "18-32 V in; isolated clamped field supply below 15 V and about 5 V bus rail; 5 or 3.3 V safe logic",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Three independent voltage clamps on each limited rail, each able to carry the fault current set by the upstream fuse or limiter",
+  "Current limiting by fail-open resistors dimensioned for short circuit at two-thirds rating or less",
+  "Power and bus current, voltage and matched power added together under worst-case tolerances and shown below 15 V, 300 mA and 1.2 W",
+  "10 mm creepage, or 3.3 mm coated on the board, plus 1 mm solid insulation kept through all layers and under isolators and transformer",
+  "Transformer and signal isolators individually compliant on package creepage",
+  "Each bus line resistively limited in both transmit and receive paths, with clamps of low enough capacitance for 115.2 kbaud",
+  "No unprotected storage capacitance directly visible at the field terminals",
+  "Automatic direction control that keeps bit distortion small against the 8.7 us bit at 115.2 kbaud and does not latch",
+  "50 mm terminal separation and distinct plugs"
+ ],
+ "traps": [
+  "An ordinary 8 mm wide-body isolator or 1 W DC-DC module assumed to be enough",
+  "An electronic current limiter counted as the safety limit",
+  "Resistors rated for 50 mA running current, not the short-circuit current",
+  "Limiting the power pair and forgetting that the bus pair adds to it",
+  "Clamp voltage tolerance ignored, leaving either an unsafe maximum or a leaking clamp"
+ ],
+ "left_open": [
+  "converter topology and transformer",
+  "signal isolation technology",
+  "direction sensing",
+  "termination and bias",
+  "split of limiting parts",
+  "fuse and clamp ratings",
+  "board thickness and layer use",
+  "how the 15 V, 300 mA, 1.2 W allowance is split between supply and bus",
+  "far-end terminator fitted or not"
+ ],
+ "arithmetic": [
+  "One split that closes: power pair 14.4 V max and 220 mA max (at least 65.5 ohm), bus 5.5 V max and 60 mA max; total 280 mA of 300, voltage 14.4 of 15 V in parallel on one common",
+  "Matched power 14.4 x 0.22 / 4 = 0.79 W plus 5.5 x 0.06 / 4 = 0.08 W, total 0.87 W of 1.2 W",
+  "250 m of 0.75 mm2 is about 12 ohm loop, 0.6 V at 50 mA: 7.1 V needed at our terminals for 6.5 V at the far sensor",
+  "Clamp window: 68 ohm +/-2 % (69.4 max) drops 3.5 V at 50 mA, so the rail must be at least 10.6 V while every clamp stays under 14.4 V over tolerance, temperature and fault current: about 3.8 V of window (it was 1.8 V under the former fixed 12.6 V / 200 mA limits)",
+  "Short circuit: 14.4 x 0.22 = 3.2 W worst case in the limiter, so 4.8 W of resistor at two-thirds rating; about 2 W with a nominal 12 V rail",
+  "Bus: 5.5 V / 60 mA shared by two lines = 183 ohm per line; from 5 V one far termination gives 5 x 120 / (366 + 12 + 120) = 1.2 V, two give about 0.64 V at the far end, against the 200 mV receiver threshold",
+  "IEC 60079-11 Table A.2 at 14.4 V permits 4.18 uF in IIB with the 1.5 factor (0.67 uF IIC); cable about 50 nF",
+  "Inductance at 300 mA, IIB 160 uJ with 1.5 factor: 2 x 160e-6 / 0.45^2 = 1.6 mH; cable about 0.25 mH",
+  "115.2 kbaud bit is 8.7 us; 250 m round trip about 2.5 us, so an unterminated far end is arguable",
+  "253 V rms = 358 V peak, inside the 375 V row"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "six-pump-reef-doser-run-limiter",
+ "title": "Six-pump reef doser that cannot stick on",
+ "domain": "easy-motor-steppers",
+ "summary": "Wi-Fi doser for six stepper peristaltic pumps with an independent latching limit on pump time per hour.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://learn.adafruit.com/reef-pi-guide-5-dosing-controller?view=all",
+   "what": "aquarium doser with 12 V peristaltic pumps driven for fixed intervals"
+  },
+  {
+   "url": "https://forums.reefcentral.com/threads/help-dosing-pump-stuck-on.999647",
+   "what": "search-result title only (page showed a browser check): aquarium dosing pump stuck on"
+  },
+  {
+   "url": "https://www.kamoer.com/us/product/index.html",
+   "what": "small peristaltic pumps commonly give 1 to 90 ml/min, so 40 ml/min is typical"
+  },
+  {
+   "url": "https://esphome.io/components/stepper/",
+   "what": "ESPHome supports stepper drivers"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+   "what": "representative stepper driver, for feasibility at 12 V and 0.5 A"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "motor-drive",
+  "rf-2g4",
+  "redundancy",
+  "harsh-environment"
+ ],
+ "distinct_because": "The core is a pump-time budget that firmware cannot reset, with a one-shot manual exception, on a board exposed to salt leakage.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "12 V in; 3.3 V logic",
+ "max_current_A": 1,
+ "named_parts": [
+  "ESP32-family module"
+ ],
+ "good_design_must": [
+  "Limiter gates the motor supply itself and needs no cooperation from the main processor",
+  "Limiter accumulates pump time over an hour; short off periods and processor resets do not clear it",
+  "Trip is latched, and only a new press of the button clears it",
+  "Calibration grant is edge-triggered and single-use, so a stuck button gives nothing further",
+  "Processor can read trip state and the motor rail, making a shorted power switch detectable by self-test",
+  "Timing survives salt leakage: digital timing or low-impedance nodes, with failures biased to off",
+  "Drivers survive a motor unplugged while running; motor connectors are keyed",
+  "Module antenna clear of copper, cables and metal"
+ ],
+ "traps": [
+  "Retriggerable timer that stuttering firmware can feed forever",
+  "Limiter acting only on the driver enable, which may be the part that shorted",
+  "Megohm RC timing upset by a salt film",
+  "Button wired straight across the limiter so holding it defeats protection"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-motor-steppers-09",
+ "left_open": [
+  "limiter timekeeping, for example logic timer or second small controller",
+  "stepper driver part",
+  "clock backup method",
+  "connector family",
+  "board shape",
+  "how the button separates trip reset from calibration"
+ ],
+ "arithmetic": [
+  "Normal use assumption: six pumps x 2 ml an hour = 12 ml; at 40 ml/min 18 s an hour, so 60 s leaves 3x margin",
+  "60 s x 40 ml/min = 40 ml worst case before latch; calibration 3 min = 120 ml",
+  "Motor: 2 phases x 0.5 A at an assumed 8 ohm = 4 W, about 0.4 A from 12 V with driver loss; Wi-Fi peak 0.35 A x 3.3 V / 0.85 = 1.4 W, 0.11 A; about 0.5 A total on a 2 A adapter"
+ ]
+}

@@ -139,7 +139,7 @@ class PhysRouter:
         from haslam.intent import facts as F
         F.name_parts(b, intent or {})
         self.brief = B.build(b, facts=F.facts_of(intent) or None)
-        bd = self.bd = M.build(b, self.brief)
+        bd = self.bd = M.build(b, self.brief, intent)
         self.srcs = S.add_all(bd, self.brief, intent=intent)
         self.obs = O.observers(bd, self.brief, self.srcs)
         self.f = O.F_PATTERN

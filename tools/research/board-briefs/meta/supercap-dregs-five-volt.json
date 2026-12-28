@@ -1,0 +1,55 @@
+{
+ "slug": "supercap-dregs-five-volt",
+ "title": "Five volts from one supercapacitor, down to the dregs",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-10",
+ "length_band": "short",
+ "challenges": [
+  "power-boost",
+  "high-current"
+ ],
+ "est_layers": 2,
+ "size_class": "S",
+ "summary": "Boost converter that runs a 5 V, 250 mA load from one 100 F supercapacitor down to 0.9 V, then stops cleanly until recharged.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61022.pdf",
+   "what": "Opened: boost with 0.5-5.5 V input once running, 1.8 V needed to start, 6.5 A minimum valley current limit; shows the job is feasible"
+  }
+ ],
+ "distinct_because": "Constant-power load on a source that sags threefold, where conduction loss at the lowest voltage and a latched stop with wide restart hysteresis decide the result.",
+ "est_parts": 22,
+ "voltages": "0.9-2.7 V in; 5 V out",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Converter rated to run at 0.9 V input or less and to start by about 2 V",
+  "Switch current limit above about 2 A plus ripple at 0.9 V input",
+  "Total series resistance from capacitor to converter of a few tens of milliohms at most",
+  "Undervoltage stop near 0.9 V and restart near 2 V, with the threshold circuit still valid at the lowest capacitor voltage",
+  "True load disconnect when off, so no body-diode path from capacitor to output",
+  "Survives output short circuit",
+  "Off-state drain below 50 uA including dividers and indicator"
+ ],
+ "traps": [
+  "Boost with ordinary UVLO hysteresis that restarts on capacitor rebound",
+  "Non-disconnecting boost that passes capacitor voltage to the load when off",
+  "Reverse-blocking diode in the input path that wastes a third of the last volt",
+  "Enable threshold made from a supply that has already collapsed"
+ ],
+ "left_open": [
+  "converter part and frequency",
+  "how the stop is latched and what powers the supervisor",
+  "capacitor orientation and retention",
+  "indicator",
+  "board size"
+ ],
+ "arithmetic": [
+  "0.5 x 100 x 2.7^2 = 365 J; minus 0.5 x 100 x 0.9^2 = 40.5 J gives 324 J",
+  "Three minutes at 1.25 W = 225 J, 69 % of 324 J, or 77 % if the capacitor is 10 % low",
+  "At 80 % efficiency: 1.25/0.8/0.9 = 1.74 A at the end, 0.58 A at 2.7 V; run time 207 s",
+  "10 milliohm at 1.74 A loses 30 mW, about 2 % of the input; 100 milliohm would lose 0.30 W, about 19 %",
+  "Converter heat about 0.3 W at the end"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "magnet-quench-detector-100a",
+ "title": "Quench detector for an old 100 A superconducting magnet",
+ "domain": "physics-lab",
+ "summary": "Isolated five-tap quench detector with balanced bridge, whole-coil and lead trips, broken-wire detection and two fail-safe contacts.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://jacow.org/ipac2021/papers/TUPAB374.pdf",
+   "what": "FAIR detector: bridge of two magnet halves, separate lead channels, adjustable thresholds, 5-10 ms validation, input ranges 100 mV to 200 V"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2112.00823",
+   "what": "Fermilab detector: input isolation because taps reach 600 V in extraction, validation time against spikes, trim for unequal coil halves"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Superconducting_magnet",
+   "what": "slow ramping, quench behaviour, asphyxiation risk, voltage imbalance between coil sections"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "isolation-signal",
+  "safety-interlock",
+  "redundancy",
+  "power-isolated",
+  "creepage"
+ ],
+ "distinct_because": "Tens of millivolts must be judged on floating taps that jump by hundreds of volts, with open wires failing safe and two independent hardware trip paths.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "24 V in; isolated front-end rails; taps to 500 V between, 1 kV to chassis",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Inputs rated for 500 V between taps and 1 kV to chassis, including resistor voltage ratings and creepage",
+  "Current into any tap wire limited under single faults by protected series impedance at the tap entry",
+  "Open-tap detection whose test current through 50-200 ohm unequal wires adds only a small part of the 5 mV error",
+  "Bidirectional trips for bridge, whole coil and each lead",
+  "Validation timer that resets when the signal drops back, with little filtering delay ahead of it",
+  "Two independent trip paths with no shared part whose failure keeps both contacts closed",
+  "Latched trip, first-cause indication, manual reset and energise-to-run contacts",
+  "Hold-up through a 20 ms dip of the 24 V supply",
+  "Contactor coil clamp that does not greatly lengthen release",
+  "MCU connected so its failure cannot change the trip logic, with USB isolated"
+ ],
+ "traps": [
+  "Broken centre tap reads as perfect balance or floats to mid-voltage",
+  "Test current times tap resistance treated as zero",
+  "Trip path depends on firmware",
+  "Plain flywheel diode across the contactor coil adds tens of milliseconds"
+ ],
+ "length_band": "long",
+ "idea_id": "physics-lab-23",
+ "left_open": [
+  "isolation method and where the barrier sits",
+  "one-of-two or other redundancy scheme",
+  "threshold and balance adjustment method",
+  "relays or solid-state contacts",
+  "open-wire detection method",
+  "connectors",
+  "whether the logger has its own converter"
+ ],
+ "arithmetic": [
+  "0.5 x 10 H x 100 A squared = 50 kJ",
+  "50 kJ / about 2.6 kJ per litre latent heat = 19 L helium; x about 750 = 14 m3 gas",
+  "10 H x 0.2 A/s = 2 V; 6 % difference between 1 V halves = 60 mV",
+  "100 mV / 100 A = 1 milliohm, 10 W",
+  "100 A x 3 ohm = 300 V; L/R = 3.3 s",
+  "1 mA test current in 200 ohm would add 200 mV; 5 uA adds 1 mV",
+  "Slowest total: 50 ms validation + 10 ms contacts + 25 ms contactor = 85 ms plus filter delay",
+  "Log: 4 channels x 2 bytes x 1 kS/s x 2 s = 16 kB",
+  "Persistent-mode logic from the idea was dropped by giving this magnet no persistent switch"
+ ]
+}

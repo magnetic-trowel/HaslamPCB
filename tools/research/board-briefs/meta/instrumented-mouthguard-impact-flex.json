@@ -1,0 +1,72 @@
+{
+ "slug": "instrumented-mouthguard-impact-flex",
+ "title": "Instrumented mouthguard circuit for measuring head impacts",
+ "domain": "gap-tiny-dense",
+ "idea_id": "gap-tiny-dense-22",
+ "length_band": "short",
+ "audience": "lab",
+ "summary": "Two-island flex circuit sealed in a mouthguard that logs high-g acceleration and rotation around each head impact, with induction charging and Bluetooth unloading.",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3954756",
+   "what": "Opened: mouthguard with 200 g accelerometer and 40 rad/s gyro, 1024 Hz, 15 g threshold, pre- and post-trigger buffer, in-mouth sensor"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2010.08485",
+   "what": "Opened: research mouthguard with ±400 g and ±4000 deg/s sensors, 200 ms events with 50 ms pre-trigger, sealed in three EVA layers, infrared wear detection, Bluetooth"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/flex-pcb-capabilities",
+   "what": "Opened: 1, 2 and 4 layer flex offered, rigid-flex not supported"
+  }
+ ],
+ "challenges": [
+  "flex-interface",
+  "odd-outline",
+  "mechanical-constraint",
+  "sensor-placement",
+  "battery-charging",
+  "rf-2g4"
+ ],
+ "distinct_because": "Everything must fit two 25 x 10 mm stiffened islands joined by a bending strip, be laminated hot before the cell is fitted, and be safe in a mouth after a seal failure.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "3.0-4.2 V cell; 1.8 or 3 V logic; induction input",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Accelerometer range at least ±200 g and gyro ±4000 deg/s, adjacent on one stiffened island over teeth",
+  "Continuous ring buffering so 50 ms before the trigger is stored in nonvolatile memory",
+  "No components, vias or stiffener edges in the bending strip, with conductors shaped for bending",
+  "Average recording current consistent with a cell of 25 mAh or less, and shelf drain below about 17 uA",
+  "Real-time clock kept running from the cell and set over Bluetooth, so events can be matched to video",
+  "Cell protection for over-current, over-charge and under-voltage placed at the cell connection, and cell temperature sensing",
+  "Charging blocked while wear is sensed and rate limited to suit a tiny cell",
+  "Antenna and charging coil kept from detuning each other or being shadowed by the cell",
+  "Cell connection that can be made after hot lamination without heating the cell"
+ ],
+ "traps": [
+  "A phone-class wireless charging receiver whose size, heat and minimum load do not suit a 10 mA charge",
+  "A ±16 g or ±32 g motion sensor that saturates on the hard blows that matter most",
+  "Components straddling the stiffener edge",
+  "Assuming the seal is the only protection for the cell"
+ ],
+ "left_open": [
+  "sensor and radio parts",
+  "coil frequency",
+  "wear-sensing method",
+  "island split",
+  "cell joint method",
+  "flash size and sampling format"
+ ],
+ "arithmetic": [
+  "About 3.5 mA average x 3 h = 10.5 mAh, 42 % of 25 mAh",
+  "Half of 25 mAh over 720 h = 17 uA",
+  "Two-hour charge of 25 mAh = about 12-15 mA, 0.5-0.6 C",
+  "Event 200 ms: 1 kHz x 6 B + 2 kHz x 6 B = 3.6 kB; x 400 = 1.44 MB, fits 16 Mbit",
+  "1.44 MB at 20-50 kB/s over BLE unloads in 30-70 s",
+  "Published 40 rad/s = 2290 deg/s, inside ±4000 deg/s",
+  "25 mAh x 3.7 V = 93 mWh, about 0.3 cm3 at 300 Wh/l, 0.6 cm3 at a more typical 150 Wh/l for tiny cells: 2.5 mm over a whole 25 x 10 mm island, so a smaller cell (about 15 mAh still covers play) eases the height"
+ ]
+}

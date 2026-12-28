@@ -1,0 +1,76 @@
+{
+ "slug": "wifi-5ghz-steerable-reflector-tile",
+ "title": "Steerable 5 GHz reflector tile, 16 by 16 cells",
+ "domain": "src-odd-physics",
+ "idea_id": "src-odd-physics-04",
+ "length_band": "medium",
+ "summary": "256-element one-bit reconfigurable reflecting panel for 5.15-5.875 GHz on FR-4, with USB and Bluetooth control and battery operation, tileable edge to edge.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://arxiv.org/pdf/2307.06868",
+   "what": "Opened: 16x16 FR-4 tile, 20 x 13 mm cell, one SPDT switch per patch, 180 degrees at 5.53 GHz, 92 degrees at 5.875 GHz, -5.2 dB worst reflection, separate controller board"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/652a1af3dd9e97b5c34a8b2f14e93163.pdf",
+   "what": "Opened: BGS12P2L6 switch, 65 uA typical and 110 uA maximum supply current, 1.5 us switching, use to 6 GHz"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "Opened: 4-layer FR-4 to 663 x 593 mm, 6-layer to 656 x 586 mm"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "antenna-pcb",
+  "matrix-routing",
+  "rf-2g4",
+  "mechanical-constraint",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The board itself is a repeated 5 GHz reflecting structure, and 256 identical switch, bias and control cells must hide behind it without altering any one cell.",
+ "size_class": "XL",
+ "est_parts": 640,
+ "est_layers": 4,
+ "voltages": "5 V USB-C; 3.0-4.2 V cell; about 3.0 V RF switch and logic rail",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "An unbroken ground layer between patches and control circuits except for the feed holes",
+  "A single cell layout repeated exactly, with control routing the same in every cell or isolated from the tuning line",
+  "Outline equal to 16 cell pitches each way so spacing continues across tiles",
+  "RF switch supply kept inside its limit over the battery range, with local bypassing at each switch",
+  "Shift chain with separate output latch, clock buffering or segmentation over a board this large, and serial readback",
+  "Known output state at power-up",
+  "Bluetooth antenna on a rear edge or otherwise clear of the ground sheet, facing backwards",
+  "Battery charging with load sharing and connectors only on the back",
+  "Dielectric thickness and constant called out as controlled, with a cell tolerance study"
+ ],
+ "traps": [
+  "Treating the control board as ordinary logic and running lines over the tuning stubs",
+  "Feeding 3.6 V or more to switches limited near 3.4 V",
+  "Making the outline larger than the array for connectors or screw holes",
+  "Daisy-chaining one unbuffered clock past 32 registers",
+  "Putting the Bluetooth antenna over the ground sheet"
+ ],
+ "left_open": [
+  "cell geometry and stack",
+  "switch part",
+  "one latch chain or several",
+  "processor",
+  "regulator topology",
+  "how phase bandwidth and loss are traded",
+  "rear fixing method"
+ ],
+ "arithmetic": [
+  "16 x 20 mm = 320 mm and 16 x 13 mm = 208 mm; inside the 4-layer size limit, so the 430 mm worry in the idea does not apply",
+  "Wavelength 58.2 mm at 5.15 GHz and 51.0 mm at 5.875 GHz; half-wave at the top is 25.5 mm, above both pitches",
+  "Beam about 8.6 degrees by 13.3 degrees at 5.5 GHz",
+  "One-bit useful amplitude sin(delta/2): 120 degrees costs 1.2 dB, 92 degrees costs 2.9 dB",
+  "256 x 65 uA = 16.6 mA typical, 256 x 110 uA = 28 mA maximum",
+  "2000 mAh x 0.85 / 48 h = 35 mA, leaving about 7 mA for the processor at worst-case switch current",
+  "256 bits at 1 MHz = 0.26 ms, inside 5 ms",
+  "Charging 2000 mAh at 0.7 A takes about 3.5 h"
+ ],
+ "notes": "BGS12P2L6 had 3300 in stock at JLCPCB (enough for about 12 tiles), BGS12SN6 31485. Assembly size limits for a 320 x 208 mm board should be confirmed when ordering. The reference design uses a separate controller board; here all functions are on one PCB."
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "homodyne-balanced-photodetector",
+ "title": "Balanced photodetector that can see shot noise",
+ "domain": "physics-lab",
+ "idea_id": "physics-lab-17",
+ "summary": "Two-photodiode subtracting detector with under 8 pA/rtHz electronic noise from 10 kHz to 50 MHz and separate DC monitors.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2605.24199",
+   "what": "Opened: balanced receiver trade between diode capacitance, bandwidth and noise; over 30 dB rejection only to 100 kHz with a field plate"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/TU-Darmstadt-APQ/PDH_photodiode/master/README.md",
+   "what": "Opened: open detector with about 160 MHz at 20 kohm; tens of femtofarads of feedback capacitance limit bandwidth"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/s5971_etc_kpin1025e.pdf",
+   "what": "Opened: S5971 0.55 A/W at 780 nm, 3 pF and 100 MHz at 10 V, 20 V max reverse, TO-18, 1.2 mm active diameter"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa847.pdf",
+   "what": "Opened: feasibility example, 3.9 GHz gain-bandwidth, 0.85 nV/rtHz, 2.5 pA/rtHz"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "emi-sensitive",
+  "sensor-placement",
+  "mechanical-constraint",
+  "ground-partition"
+ ],
+ "distinct_because": "Noise floor is set by capacitance at a node that must physically span 20 mm between two matched diodes, while DC imbalance and monitoring attach to the same node or its bias.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "+/-12 V in; quiet amplifier rails and diode bias near +/-10 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Hamamatsu S5971"
+ ],
+ "good_design_must": [
+  "Series-connect the diodes and amplify only the difference current at their junction",
+  "Input-referred noise budget under 8 pA/rtHz at 50 MHz including en x omega x C with both diodes, amplifier and copper counted",
+  "Transimpedance and stability set for real total input capacitance, with over 50 MHz bandwidth",
+  "At least about 1.6 kV/A into 50 ohm so shot noise exceeds -135 dBm/Hz",
+  "Monitor each diode's current from its bias side, with local bypassing so the monitor adds no noise to the junction",
+  "Symmetric placement and bias impedance for both diodes, 20 mm apart on the same face",
+  "Survive and recover from +/-1 mA unbalanced current, either by headroom or a DC path that adds little noise",
+  "Filter and re-regulate the shared +/-12 V, with reverse protection; diode bias within its 20 V limit"
+ ],
+ "traps": [
+  "Two separate amplifiers followed by a subtractor",
+  "A DC-removal resistor at the junction small enough that its thermal noise breaks the budget",
+  "Ground copper under the junction adding picofarads",
+  "Forgetting that a blocked beam puts 1 mA of either polarity through the amplifier"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "amplifier and number of stages",
+  "DC servo or headroom",
+  "diode bias voltage",
+  "monitor circuit",
+  "shielding against 80 MHz",
+  "test input"
+ ],
+ "arithmetic": [
+  "sqrt(2 x 1.6e-19 x 1e-3) = 17.9 pA/rtHz; two diodes 25.3; minus 10 dB = 8.0",
+  "1.8 mW x 0.55 A/W = 0.99 mA; dissipation 10 V x 1 mA = 10 mW plus light, under 50 mW",
+  "Example: C = 3+3 (diodes) + 4 (amplifier) + 4 (copper) = 14 pF; 0.85 nV x 3.14e8 x 14 pF = 3.7 pA; 3 kohm thermal 2.3 pA; amplifier current 2.5 pA; total 5.1 pA/rtHz",
+  "Bandwidth sqrt(3.9 GHz/(2 pi x 3 kohm x 14 pF)) = 122 MHz",
+  "3 kohm halved by a 50 ohm source match = 1.5 kV/A; 25.3 pA x 1.5 kV/A = 38 nV/rtHz = -135.4 dBm/Hz, so slightly more gain or a second stage is needed",
+  "30 dB = 0.0316 = 2 pi x 50 MHz x dt, so dt = 100 ps, 30 mm of light path",
+  "1 mA x 3 kohm = 3 V, which a +/-5 V amplifier can just about follow; 50 uA gives 0.15 V"
+ ],
+ "grading_notes": "S5971 is not stocked at JLCPCB; hand-soldered by the customer. The idea's S size grew to M once two monitors, servo and supplies were counted. Diode bandwidth is 100 MHz at 10 V, so bias near 10 V matters."
+}

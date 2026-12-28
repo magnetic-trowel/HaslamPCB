@@ -1,0 +1,63 @@
+{
+ "slug": "windowsill-forgotten-window-alarm",
+ "title": "Windowsill alarm for a window left open",
+ "domain": "easy-gadgets",
+ "size_class": "S",
+ "length_band": "short",
+ "idea_id": "easy-gadgets-09",
+ "est_layers": 2,
+ "summary": "Coin-cell windowsill gadget that detects a forgotten open window from the rate of air cooling and beeps after five minutes.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/ArminJo/Arduino-OpenWindowAlarm",
+   "what": "existing design: 24 s sampling, 1 degree resolution, five minute delay, board current reduced from 6 mA to 27 uA asleep and a 9 uA average"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/CR2032_battery",
+   "what": "CR2032 capacity about 220 mAh, 20 x 3.2 mm"
+  }
+ ],
+ "challenges": [
+  "thermal-isolation",
+  "sensor-placement",
+  "battery-ultra-low-power",
+  "odd-outline"
+ ],
+ "distinct_because": "Rate-of-change air sensing on a cold surface: the board shape is the thermal design, while a coin cell has to drive a loud sounder in the cold.",
+ "est_parts": 22,
+ "voltages": "2.0-3.0 V from CR2032",
+ "max_current_A": 0.01,
+ "named_parts": [
+  "CR2032"
+ ],
+ "good_design_must": [
+  "Sensor on a narrow slotted tongue or equivalent with little copper, at an edge exposed to the vents and away from the battery",
+  "Sensor traces thin, no ground pour under or around the sensor",
+  "Resolution of 0.1 C or better, with sensor divider powered only while sampling",
+  "Average current of 15 uA or less, including sleep, sampling and LED blinks",
+  "Bulk capacitance or limited sounder drive so a cold, aged cell does not brown out the processor",
+  "Sounder driven for loudness from 3 V, for example a bridge-driven piezo at resonance",
+  "Programming pads, hush button and a battery holder with protection against reversed insertion"
+ ],
+ "traps": [
+  "Relying on the processor internal sensor, which reads the board and sill in coarse steps",
+  "Ground pour carried under the sensor, tying it to the battery mass",
+  "Magnetic buzzer pulling tens of mA from a cold coin cell",
+  "Thermistor divider left powered all the time"
+ ],
+ "left_open": [
+  "processor",
+  "sensor type",
+  "sounder and drive",
+  "board outline and slot shape",
+  "sampling interval and algorithm",
+  "battery holder"
+ ],
+ "arithmetic": [
+  "October to the April after next is 19 months, about 13,900 h with the summer included; 220 mAh / 13,900 h = 15.8 uA",
+  "A 10 k thermistor divider left on at 3 V would draw 150 uA, ten times the budget; 5 ms every 20 s averages 0.04 uA",
+  "Sounder at 3 mA average for one minute a day over 425 days: 21 mAh, about 10 % of the cell, about 1.5 uA averaged over the 19 months, so sleep, sampling and blinks should aim for 12 uA or less",
+  "0.1 C on a 10 k NTC at about 4 %/C is 0.4 %, around 1 mV per volt of divider supply, 4 counts of a 12-bit ADC"
+ ]
+}

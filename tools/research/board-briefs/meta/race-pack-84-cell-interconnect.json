@@ -1,0 +1,81 @@
+{
+ "slug": "race-pack-84-cell-interconnect",
+ "title": "Cell interconnect board for a 14s6p race battery segment",
+ "domain": "src-student-teams",
+ "idea_id": "src-student-teams-07",
+ "length_band": "medium",
+ "audience": "education",
+ "summary": "Single board that joins, fuses and senses 84 cells in a 14s6p race battery segment carrying 180 A peaks.",
+ "sources": [
+  {
+   "url": "https://formulastudent.de/fileadmin/user_upload/all/2024/rules/FS-Rules_2024_v1.1.pdf",
+   "what": "Opened: EV 5.3.2 segment limits 120 V, 6 MJ, 12 kg; EV 5.8.3-5.8.5 30 % of cells, negative terminal or within 10 mm, 60 C"
+  },
+  {
+   "url": "https://www.molicel.com/wp-content/uploads/INR21700P45B_1.2_Product-Data-Sheet-of-INR-21700-P45B-80109.pdf",
+   "what": "Opened: representative cell, 4.5 Ah, 45 A, 15 mohm DC, 21.55 mm diameter, 70 g"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "Opened: 2-layer copper to 4.5 oz, multilayer outer to 2 oz, board sizes above 600 mm"
+  },
+  {
+   "url": "https://www.eurocircuits.com/student-projects/q-solarboat-innovation-above-the-water/",
+   "what": "Opened: student team reports its battery board was its largest and highest-current yet"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "thermal",
+  "mechanical-constraint",
+  "sensor-placement",
+  "creepage",
+  "odd-outline"
+ ],
+ "distinct_because": "The copper itself is the circuit: busbar, selective fuse array and thermometer mount in one passive board.",
+ "size_class": "L",
+ "est_parts": 215,
+ "est_layers": 2,
+ "voltages": "Up to 58.8 V DC across the segment, 4.2 V per group",
+ "max_current_A": 180,
+ "named_parts": [
+  "21700 cells in a 14 x 6 holder at 22.5 mm pitch"
+ ],
+ "good_design_must": [
+  "Row-to-row current flows straight across the full board width, using heavy copper on both layers",
+  "End-row collection sized or terminal metal shaped so sharing stays within 10 %",
+  "Cell link proven by calculation to hold 30 A for 10 s and 60 A during a fault, and to open below 300 A within 1 s",
+  "Total resistance below 4 mohm including tabs, links and terminals",
+  "Each of 15 taps fused beside its source, rated above 58.8 V DC with ample breaking capacity, and above 200 mA",
+  "At least 26 thermistors coupled to the negative shoulder area and insulated from power copper at pack voltage",
+  "Latching connectors that cannot be interchanged, with spacing between taps suited to their voltage difference",
+  "Tabs flex with cell movement, and the positive tab is insulated where it crosses the live can shoulder"
+ ],
+ "traps": [
+  "A short copper neck used as a fuse: heat conducts away and it may never open",
+  "Fusing taps at the connector rather than at the source",
+  "Thermistor placed on the hot link side",
+  "Relying on solder mask as the insulation beneath a positive tab"
+ ],
+ "left_open": [
+  "Fuse link type",
+  "Copper weight and any added metal",
+  "Tab shape and attachment",
+  "Terminal hardware",
+  "Thermistor count above 26 and return sharing",
+  "Connector family",
+  "Probe point arrangement"
+ ],
+ "arithmetic": [
+  "14 x 4.2 V = 58.8 V; 84 x 4.5 Ah x 3.6 V = 1361 Wh = 4.9 MJ, below 6 MJ; cells 84 x 70 g = 5.9 kg, below 12 kg",
+  "180 A / 6 = 30 A and 50 / 6 = 8.3 A RMS per cell",
+  "50 A RMS x 25 min is at most 20.8 Ah, inside the 27 Ah segment",
+  "10 W / 50 A squared = 4 mohm; at 180 A that is 0.72 V and 130 W for 10 s",
+  "Row-to-row copper: 22.5 mm long, about 55 mm effective width, two 70 um layers = 50 uohm, x 13 = 0.65 mohm; 84 links of 1 mohm give 14/6 = 2.3 mohm; total near 3 mohm plus terminals",
+  "Parts: 84 positive tabs, 84 negative tabs, 15 tap fuses, 26 thermistors, connectors and terminals, about 215",
+  "Internal short: 4 V / (15/5 + about 10) mohm = about 300 A, or 60 A from each neighbour",
+  "Link example: 0.38 mm2 x 20 mm copper is 0.9 mohm, rises about 11 K at 30 A by end conduction, and melts at about 2e4 A2s, 0.2 s at 300 A",
+  "30 % of 84 = 25.2, so 26 sensors",
+  "14 x 22.5 = 315 mm and 6 x 22.5 = 135 mm, inside 350 x 150 mm, leaving about 17 mm at each end for terminals and 7 mm along each side"
+ ]
+}

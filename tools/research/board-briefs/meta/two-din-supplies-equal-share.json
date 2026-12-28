@@ -1,0 +1,69 @@
+{
+ "slug": "two-din-supplies-equal-share",
+ "title": "Load-sharing module for two 24 V DIN-rail supplies",
+ "domain": "easy-power-system",
+ "summary": "DIN-rail module that forces two unmodified 24 V, 10 A supplies to split a 16 A load equally, blocks back-feed and shows each supply's share.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.meanwell.com/Upload/PDF/NDR-240/NDR-240-SPEC.PDF",
+   "what": "typical 24 V 10 A DIN supply: trimmer 24-28 V, ±1% tolerance and load regulation, constant-current limit at 105-130%, over-voltage shutdown 29-33 V"
+  },
+  {
+   "url": "https://ti.com/document-viewer/lit/html/SLVAE57B/GUID-83FF079C-204C-4C2B-84FD-4B92948A1739",
+   "what": "ORing with ideal-diode controllers and MOSFETs, need for fast reverse turn-off"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc39002.pdf",
+   "what": "dedicated load-share controllers, share-bus principle and achievable accuracy"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "high-current",
+  "industrial-24v",
+  "thermal"
+ ],
+ "distinct_because": "Sharing is forced by burning a few hundred millivolts in series, because the supplies offer no adjustment input, so heat, accuracy and loop speed trade against each other.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "2 x 24-25 V in; 24 V out",
+ "max_current_A": 16,
+ "named_parts": [],
+ "good_design_must": [
+  "Series drop applied mainly to the higher-voltage path while the lower path stays fully on",
+  "Sharing loop slow compared with the supplies' own regulation, with a defined compensation",
+  "Reverse blocking on each path that is fast and independent of the slow sharing loop",
+  "MOSFETs chosen for DC linear operation at about 8 A and 0.3 V, with copper or heatsinking for about 2.4 W",
+  "Low-value Kelvin-sensed shunts and low-offset amplifiers",
+  "Survivor path goes fully on when the other supply is lost, and is sized for 13 A",
+  "Gate drive above the 24 V rail for N-channel devices",
+  "Fail contact de-energises to alarm",
+  "16 A output copper and terminals sized with margin"
+ ],
+ "traps": [
+  "Two plain ideal diodes: the higher supply takes nearly everything",
+  "Sharing loop so fast it fights the supplies",
+  "Amplifier offset ruining sharing at 4 A total",
+  "Exceeding about 0.6 V drop, where the body diode bypasses control"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-system-03",
+ "left_open": [
+  "sharing method and which path is throttled",
+  "shunt value",
+  "heatsinking",
+  "outline length",
+  "light count and scaling",
+  "fusing and surge suppression"
+ ],
+ "arithmetic": [
+  "16 A / 2 = 8 A each; 10% is 7.2-8.8 A; 80% of a 10 A rating",
+  "Correcting 300 mV at 8 A = 2.4 W in one path",
+  "Resistive loss with about 4 mohm per path: 2 x 64 x 0.004 = 0.5 W; plus about 0.3 W of electronics = 3.2 W, under 4 W",
+  "Survivor at 13 A in 4 mohm: 0.7 W",
+  "Current limit 105-130% of 10 A = 10.5-13 A, so one supply cannot carry 16 A",
+  "10% of 2 A per path at the 4 A lower limit = 0.2 A: 0.4 mV on a 2 mohm shunt, so offset matters"
+ ]
+}

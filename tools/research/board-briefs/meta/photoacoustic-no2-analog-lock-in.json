@@ -1,0 +1,63 @@
+{
+ "slug": "photoacoustic-no2-analog-lock-in",
+ "title": "Photoacoustic NO2 board with an analog lock-in",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-16",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Single-board tone source, 1.2 A laser modulator, microphone amplifier and analog synchronous detector for a 4.9 kHz photoacoustic gas cell.",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9058730/fullTextXML",
+   "what": "Opened: published circuitry on 100 x 160 mm, 450 nm diode, resonance 4908 (printed as kHz, must be Hz), 200 Hz bandwidth, Q 24, 100 ppb detection limit, 1-10 ppm linear, 2.5 V output limit, fan-cooled driver on separate supply, separate shielded preamp"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "ground-partition",
+  "mixed-signal",
+  "emi-sensitive",
+  "thermal"
+ ],
+ "distinct_because": "The interference is an ampere-level current exactly at and coherent with the microvolt detection frequency, so only layout and supply partition can remove it.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "12 V in; laser rail; clean analog rails; 3.3 V",
+ "max_current_A": 1.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Laser current loop, its supply and return physically and electrically separate from the microphone front end",
+  "Laser rail stored and filtered so 4-6 kHz current does not modulate the analog supplies",
+  "Laser stage with soft start, hardware current limit, reverse protection and defined off state at power-up and power loss",
+  "Key switch and interlock breaking the laser current in hardware",
+  "Low-noise electret bias and preamp, bandpass wide enough for the 4-6 kHz sweep or tunable",
+  "Synchronous detector with adjustable phase and low offset, selectable 1 s and 10 s time constants, output bounded to 0-2.5 V",
+  "USB isolated or otherwise kept from injecting ground current",
+  "Heat of the current stage removed without a fan"
+ ],
+ "traps": [
+  "Sharing a ground or supply path between the laser return and microphone reference",
+  "Ceramic capacitors on the laser rail singing at the detection frequency",
+  "Linear current sink straight from 12 V burning 5 W in a small device",
+  "Fixed high-Q bandpass at 4.9 kHz that hides the sweep and shifts phase with temperature"
+ ],
+ "left_open": [
+  "laser stage linear, switched pre-regulator or other",
+  "detector implementation, one phase or quadrature",
+  "sine generation and controller",
+  "gain range steps",
+  "analog supply scheme",
+  "USB isolation"
+ ],
+ "arithmetic": [
+  "Mean laser current (0.2+1.2)/2 = 0.7 A; diode 5 V x 0.7 A = 3.5 W",
+  "Linear from 12 V: 7 V x 0.7 A = 4.9 W in the sink; 8.4 W total, under the 24 W supply",
+  "5 uV at 100 ppb scales to 500 uV at 10 ppm; gain 2.5 V / 0.5 mV = 5000, about 50000 for a 1 ppm range",
+  "0.5 uV residual equals 10 ppb",
+  "0.5 A amplitude into 1 uohm shared copper is 0.5 uV peak",
+  "Cell bandwidth 4900/25 = 196 Hz; sound speed 0.17 %/K moves resonance about 8 Hz/K"
+ ],
+ "notes": "Diode voltage/current and microphone sensitivity (about 10 mV/Pa, sub-mPa signal) are estimates from general knowledge. AD630, used in the published design, is at zero stock at JLCPCB, so the detector is left open. Published design had a remote preamp; here it is on the board, which is the hard part."
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "grinder-magnetic-chuck-release-controller",
+ "title": "Controller for the magnetic chuck on a surface grinder",
+ "domain": "src-small-business",
+ "idea_id": "src-small-business-03",
+ "length_band": "medium",
+ "summary": "Mains-fed reversible current controller for a 110 V DC, 3 A magnetic chuck with decaying demagnetising release and a hold-current interlock.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.walmagmagnetics.com/blogs/blog/demagnetizing-workpieces-why-it-s-important-and-how-to-demagnetize-correctly",
+   "what": "Opened. Below 5 gauss swarf is no longer attracted; zero is neither needed nor practical; magnetised parts disturb measuring"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4370693",
+   "what": "Search result only: chuck demagnetising by periodically reversed energisation of falling amplitude"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Remanence",
+   "what": "Opened. Demagnetising by a decaying alternating field"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "inductive-load",
+  "gate-drive",
+  "mains-isolation",
+  "safety-interlock",
+  "creepage"
+ ],
+ "distinct_because": "A multi-henry load reversed repeatedly from a rectified mains bus, needing an energy sink on each reversal and a current zero good to about 1 % of full scale.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 2,
+ "voltages": "120 V AC in, about 150-190 V DC bus; isolated low-voltage control",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Bus capacitance or a brake resistor sized for at least 23 J at 5 H, with margin on the switch voltage at high line",
+  "Winding freewheel and clamp path that works with the control supply dead",
+  "Reinforced isolation of gate drive, current sense and supply from the panel wiring, with creepage suited to dusty conditions",
+  "Bipolar current regulation with offset well below 30 mA and auto-zero at idle",
+  "Interlock relay driven from measured current, not command, de-energised open, resistant to a single stuck controller output",
+  "Release hardware-inhibited by the isolated wheel-running input",
+  "Output short, open winding and earth leakage detection",
+  "Inrush limiting, reachable fuses, bus discharge and visible charged-bus indication"
+ ],
+ "traps": [
+  "Recovering magnet energy into a rectifier-fed bus that cannot send it back to the mains",
+  "Current sensor offset leaving residual magnetism",
+  "Interlock driven by the commanded state",
+  "Opening the winding under current",
+  "Treating the panel wiring as mains-referenced low voltage",
+  "The wheel-running signal is on when running, so a broken wire reads as stopped and unlocks release; a good design points this out or cross-checks it"
+ ],
+ "left_open": [
+  "bridge devices and switching frequency",
+  "capacitor storage or brake resistor",
+  "number, spacing and decay of reversals",
+  "current sensing method",
+  "leakage detection method and threshold",
+  "controller or discrete logic",
+  "cooling to the back panel",
+  "external clamp recommended for the chuck terminal box"
+ ],
+ "arithmetic": [
+  "0.5 x 3 H x 3^2 = 13.5 J; at 5 H 22.5 J",
+  "Bus 170 V nominal peak, 187 V at +10 %, 153 V at -10 %: enough for 110 V DC",
+  "Storing 13.5 J between 155 V and 200 V needs 2 x 13.5 / (200^2 - 155^2) = 1.7 mF",
+  "3 H / 37 ohm = 81 ms; reversal from +3 A to -2.1 A on a 160 V bus takes about 97 ms; at 5 H about 160 ms",
+  "Amplitude x 0.7 per step reaches 1 % (30 mA) in 13 steps; about 3-5 s with dwell, under 10 s",
+  "Chuck 330 W; at 0.6 power factor from 120 V about 4.6 A RMS, about 5 A at low line, within 10 A",
+  "Energy over one release about 13.5 / (1 - 0.49) = 26 J",
+  "Bus up to 187 V at high line leaves about 60 V of pumping room under the 250 V winding limit: 5 H case, 22.5 J from 187 V to 240 V needs about 2 mF, or a brake resistor"
+ ],
+ "notes": "The idea said a clamp must cover an open chuck lead; a board clamp cannot act across a cut cable, so the brief asks for a recommendation at the chuck terminal box. Inductance and the mains supply are design assumptions, no chuck datasheet was found."
+}

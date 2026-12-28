@@ -29,6 +29,8 @@ import math
 import re
 from pathlib import Path
 
+from haslam.circuit import cellid
+
 # top-level blocks of a .kicad_pcb that are layout, not the board's definition
 LAYOUT_HEADS = ("segment", "arc", "via", "zone", "gr_line", "gr_rect", "gr_arc", "gr_circle", "gr_poly", "gr_curve",
                 "gr_text", "gr_text_box", "dimension", "image", "group", "generated", "target", "table", "barcode")
@@ -173,7 +175,7 @@ def port_facts(board, cell, facts):
     capacitor."""
     import copy
     f = copy.deepcopy(facts or {})
-    io = ((f.get("cells") or {}).get(cell.get("id")) or {}).get("I_out_A")
+    io = cellid.entry(f, cell.get("id")).get("I_out_A")
     by = {fp.uuid: fp for fp in board.footprints}
     refs = [by[u].ref for u in cell.get("output_caps") or [] if u in by]
     if io is None or not refs:

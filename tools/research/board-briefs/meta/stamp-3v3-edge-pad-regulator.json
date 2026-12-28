@@ -1,0 +1,66 @@
+{
+ "slug": "stamp-3v3-edge-pad-regulator",
+ "title": "A 3.3 V supply the size of a stamp that solders flat",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-16",
+ "length_band": "medium",
+ "summary": "12 x 12 mm castellated tile, 2.5 mm tall, giving 3.3 V at 2 A from 5-15 V with no parts on the host.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps82130.pdf",
+   "what": "Opened: 3-17 V in, 20 V absolute maximum, 3 A, 1.53 mm maximum height, 20 uA idle, efficiency at 3.3 V out against input, 46-58 C/W, thermal derating curve, 125 C limit"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "Opened: castellated holes at least 0.5 mm, board at least 10 x 10 mm and 0.6 mm thick; thickness tolerance 0.1 mm below 1 mm"
+  }
+ ],
+ "challenges": [
+  "castellated-module",
+  "thermal",
+  "power-buck",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "A hobbyist drop-in part that must bring its own hot-plug protection and capacitors in 2.5 mm of height and lose its heat through hand-soldered edge pads into an unknown host.",
+ "size_class": "S",
+ "est_parts": 14,
+ "est_layers": 4,
+ "voltages": "5-15 V in; 3.3 V out",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Height stack closed at worst case: tile board, solder and tallest part inside 2.5 mm",
+  "Tile board of at least 0.6 mm with half-holes at least 0.5 mm on 2.54 mm pitch",
+  "Several ground edge pads tied by wide copper and thermal vias to the converter's heat pad",
+  "All input and output capacitance on the tile, derated for bias at 15 V and 3.3 V",
+  "Hot-plug overshoot held below the converter's absolute maximum by a clamp, damping, or a converter with enough voltage rating",
+  "Enable defined when unconnected",
+  "Asymmetric pad pattern or clear mark so a rotated tile is obvious",
+  "Host footprint with recommended copper and a current rating for low-copper hosts"
+ ],
+ "traps": [
+  "Ceramic-only input that rings a 12 V hot-plug to about 24 V on a 20 V part",
+  "A 15 V clamp whose clamping voltage is above the converter's rating",
+  "Heat path that relies on a bottom pad an iron cannot reach",
+  "Standard-height electrolytic or SMA clamp that breaks the height limit"
+ ],
+ "left_open": [
+  "converter: integrated inductor or separate low-profile inductor",
+  "hot-plug protection method",
+  "pad order and count",
+  "reverse polarity",
+  "power-good",
+  "two or four layers",
+  "panel breakaway"
+ ],
+ "arithmetic": [
+  "6.6 W out; about 87.5 % at 12 V in gives 0.94 W, about 85.5 % at 15 V gives 1.1 W, about 90 % at 5 V gives 0.7 W",
+  "1.1 W x 46 C/W = 51 K; 40 + 51 = 91 C on a board like the evaluation module; 110 C allows 64 C/W",
+  "1 A at 12 V: 3.3 W at 89 % loses 0.41 W; 70 K rise allows 170 C/W, plausible with little copper",
+  "With one candidate module 1.53 mm tall: 0.8 + 0.1 + 0.05 + 1.53 = 2.48 mm worst case; 0.6 mm board gives 2.28 mm",
+  "Three lithium cells 12.6 V fits; four are 16.8 V and do not",
+  "Undamped LC step rings to twice the supply: 24 V from 12 V"
+ ]
+}

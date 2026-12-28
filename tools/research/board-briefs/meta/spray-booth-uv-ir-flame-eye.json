@@ -1,0 +1,82 @@
+{
+ "slug": "spray-booth-uv-ir-flame-eye",
+ "title": "Two-sensor flame detector board for a paint spray booth",
+ "domain": "security-safety",
+ "idea_id": "security-safety-05",
+ "length_band": "short",
+ "audience": "industrial",
+ "summary": "24 V flame detector combining a 325 V UV discharge tube and a 4.3-4.4 micron pyroelectric flicker channel, with alarm and fault relays.",
+ "sources": [
+  {
+   "url": "https://www.hamamatsu.com/us/en/product/type/R2868/index.html",
+   "what": "Opened: 185-260 nm, 325 +/-25 V, starts at 280 V max, sustains at 240 V typ, 5000 counts/min typ, background 10/min max, 2 ms minimum quench, 0.3 mA recommended average, 30 mA peak"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/etd/UVtron_TPT1040E.pdf",
+   "what": "Opened: keep tube near its driver, over 100 pF cable needs a series resistor, surface leakage in humidity drops the tube voltage"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/etd/UVtron_tec_TPT1039E.pdf",
+   "what": "Opened: external quenching principle, 10-30 Mohm and 40-470 pF ranges"
+  },
+  {
+   "url": "https://www.infratec.eu/sensor-division/pyroelectric-detectors/",
+   "what": "Opened, with its LME-335 data sheet: TO39 detector, internal op amp and 100 Gohm feedback, 85,000 V/W, 45 uV/rtHz, 300 uV/g acceleration response"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Flame_detector",
+   "what": "Opened: UV false alarms from welding, 4.3-4.4 micron CO2 emission, 1-20 Hz flicker, blocked-window problem"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-boost",
+  "high-impedance",
+  "microvolt",
+  "creepage",
+  "industrial-24v"
+ ],
+ "distinct_because": "A tube that repeatedly collapses by about 85 V shares a small board with a sub-20 Hz infrared channel, and the two must remain independent witnesses.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 2,
+ "voltages": "18-30 V in; 325 V tube supply; 5 V or 3.3 V analog and logic",
+ "max_current_A": 1,
+ "named_parts": [
+  "Hamamatsu R2868 or equivalent"
+ ],
+ "good_design_must": [
+  "Regulated 300-350 V supply across 18-30 V input",
+  "External quenching giving at least 2 ms, with average tube current no higher than 0.3 mA",
+  "Tube voltage or supply health monitored without loading the weak supply, feeding the fault relay",
+  "Creepage and clearance for 350 V in a dusty damp place, coating noted, bleed path and marking",
+  "Pyro channel band about 1-20 Hz, digitised at 100 S/s or more, with converter and discharge pulses kept out",
+  "Alarm only on both channels, and a fault relay that drops on power loss or a hung processor",
+  "Relays plus logic within 100 mA from 24 V, and the 24 V input protected",
+  "R2868 and pyro hand-fitted, facing the same way on 40 mm centres"
+ ],
+ "traps": [
+  "Ordinary 10 Mohm divider that drags down the tube supply",
+  "Tube pulses rectified by the infrared amplifier into false flicker",
+  "Fault contact that is energised on fault",
+  "Voltage rating of a single 0603 resistor exceeded at 325 V"
+ ],
+ "left_open": [
+  "high-voltage topology",
+  "quenching by passive or active means",
+  "pyro detector type and gain",
+  "processor",
+  "service port type",
+  "sampling and vote logic",
+  "test sequence",
+  "whether the alarm latches, and how it is reset"
+ ],
+ "arithmetic": [
+  "5000 counts/min = 83 per second at the rated test light; background 10/min = 0.17 per second",
+  "325 V down to 240 V = 85 V collapse per discharge",
+  "325 V x 0.3 mA = 0.1 W",
+  "Two relays at about 10-17 mA of 24 V plus 20-30 mA electronics is about 65 mA, below 100 mA; test outputs are counted separately",
+  "100 mm dish = 0.0079 m2, about 5 kW fire, about 200 W in the CO2 band, about 1 W/m2 at 4 m, about 4 uW on 4 mm2; with roughly 10 % flicker 0.4 uW, tens of mV from a high-gain current-mode detector, around 0.1 mV from a voltage-mode type",
+  "3 s holds 3 cycles at 1 Hz; the idea's one-second target was relaxed for this reason"
+ ]
+}

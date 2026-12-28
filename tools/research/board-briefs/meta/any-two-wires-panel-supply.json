@@ -1,0 +1,81 @@
+{
+ "slug": "any-two-wires-panel-supply",
+ "title": "5 W DIN-rail supply for 120 to 480 V panels",
+ "domain": "mains-offline",
+ "summary": "5 W DIN-rail supply giving isolated 12 V and 3.3 V from any two live wires of a 120-480 V panel.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-00173",
+   "what": "380-690 V AC flyback auxiliary supply: quasi-resonant, primary-side regulation, under 5 % regulation"
+  },
+  {
+   "url": "https://www.ti.com/tool/PMP23431",
+   "what": "60-1000 V DC primary-side regulated 10 W flyback overview"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tidt358",
+   "what": "Test report: 85.8 % at 60 V and 7 W, 77 % at 800 V and 7 W, 71 % at 800 V and 4 W, 1150 V switch stress at 1000 V input"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28730-q1.pdf",
+   "what": "Typical primary-side controller whose start-up pin is limited to 700 V"
+  },
+  {
+   "url": "https://www.idealpower.co.uk/product-category/din-rail-power-supplies/",
+   "what": "Search result only: wide-range DIN supplies top out at 305 V AC, showing the gap"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-voltage",
+  "mains-isolation",
+  "creepage",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Full three-phase-plus-neutral input from 85 to 528 V AC with no selection, so stacked bulk capacitors, surge let-through and reinforced spacing all land in a two-module box.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "85-528 V AC in, about 90-750 V DC bus; isolated 12 V and 3.3 V",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Rectifier with a leg for each of L1, L2, L3 and N, with diode ratings that survive surge let-through",
+  "Series bulk capacitors with balancing that dominates leakage mismatch, each below its rating at 747 V including tolerance, while bleed stays inside the 1 W no-load budget",
+  "Bulk energy enough for 20 ms at 120 V and for the troughs at 85 V single phase",
+  "Switch and clamp rated for bus plus reflected voltage plus spike plus surge let-through",
+  "Start-up and bus sensing not exposed above the controller or resistor voltage ratings",
+  "Fusing in the line conductors with parts rated at least 528 V AC and 10 kA breaking (or fault current limited by a rated fusible resistor to what the fuse can break), so a fault between any two wires is cleared",
+  "Reinforced insulation for 480 V systems in category III across transformer, feedback and any Y capacitor, about 8 mm clearance and 10 mm creepage",
+  "12 V holding 5 % through the 50 mA to 0.4 A radio step, with 3.3 V within 3 %",
+  "Surge parts whose continuous rating exceeds 528 V AC line to line"
+ ],
+ "traps": [
+  "Two 450 V capacitors in series without accounting for leakage and tolerance mismatch",
+  "Using a 700 V integrated offline switcher or a high-voltage start-up pin straight on the bus",
+  "Treating 277 V as the highest line-to-earth voltage and missing the corner-earthed delta",
+  "Fusing only one line, using 250 V fuses, or using small 600 V surface-mount fuses that only break 35 to 60 A at 600 V AC"
+ ],
+ "length_band": "medium",
+ "idea_id": "mains-offline-08",
+ "left_open": [
+  "converter type and switch arrangement",
+  "feedback across the barrier",
+  "how 3.3 V is derived",
+  "EMI filter and surge coordination",
+  "indicator, not requested"
+ ],
+ "arithmetic": [
+  "528 x 1.414 = 747 V; 85 x 1.414 = 120 V; ratio 6.2:1",
+  "12 V x 0.4 A = 4.8 W, 3.3 V x 0.6 A = 2 W; each rail maximum, 5 W combined",
+  "5 W at 70 % = 7.1 W in, 2.1 W lost; at 65 % 7.7 W in, 2.7 W lost",
+  "20 ms from 170 V peak down to 70 V: 0.143 J, C = 2 x 0.143 / (28900 - 4900) = 12 uF minimum; two 47 uF 450 V in series = 23.5 uF gives margin",
+  "85 V trough with 23.5 uF: 0.071 J per half cycle, sqrt(14400 - 6040) = 91 V, so the converter must run from about 90 V",
+  "Capacitors at +/-20 % share 747 V as 448/299 V in the worst case on charging alone, right at a 450 V rating",
+  "Balancing chain of 2 Mohm total at 747 V costs 0.28 W of the 1 W no-load allowance",
+  "Efficiency at 480 V set to 65 %: PMP23431 gives about 73 % near 5 W at 800 V DC, less conversion to 3.3 V, balancing and filter loss",
+  "Category III, 600 V line to earth: 6 kV impulse, reinforced 8 kV class, about 8 mm clearance; creepage 2 x 5 = 10 mm at 500 V PD2 group III"
+ ]
+}

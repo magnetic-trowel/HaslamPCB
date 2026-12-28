@@ -1,0 +1,81 @@
+{
+ "slug": "sixty-hertz-supply-old-motors",
+ "title": "60 Hz, 115 V sine supply for American clocks, turntables and an organ motor",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-11",
+ "length_band": "long",
+ "audience": "hobbyist",
+ "summary": "Crystal- or GPS-timed 60 W, 115 V 60 Hz sine inverter from 24 V through an external toroid, for vintage synchronous motors.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Hammond_organ",
+   "what": "Opened: separate start and run motors, tonewheels driven by a synchronous motor"
+  },
+  {
+   "url": "https://shop.keyboardpartner.de/en/p/sqc-60-mk3-square-wave-inverter",
+   "what": "Opened: 40 W 60 Hz converter wired to the run motor only, glides 50 to 60 Hz at start"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Telechron",
+   "what": "Opened: synchronous clocks depend on line frequency"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Utility_frequency",
+   "what": "Opened: grid time error correction"
+  },
+  {
+   "url": "https://www.mikrocontroller.net/attachment/207827/SWC60.pdf",
+   "what": "Search result only (403 on opening): 50 W sine converter placed in the run motor supply"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "high-voltage",
+  "inductive-load",
+  "mains-isolation",
+  "creepage",
+  "emi-source"
+ ],
+ "distinct_because": "A silent DC-coupled bridge must drive a toroid without offset and hold clock-grade phase continuity into small reactive motors.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "23-25 V DC in; about 12-13 V RMS bridge output; 115 V RMS out; 3.3 V logic",
+ "max_current_A": 22,
+ "named_parts": [],
+ "good_design_must": [
+  "Bridge, filter and current sensing sized for about 11 A peak at 100 VA and roughly twice that briefly",
+  "Bus storage for 120 Hz ripple and reactive energy, with inrush control for the desktop supply",
+  "Active or passive removal of DC offset to a few millivolts at the primary",
+  "Reinforced isolation between 115 V and all touchable circuits, including voltage sensing",
+  "Independent hardware shutdown above 130 V and on loss of feedback",
+  "Clamp for energy released on unplugging and fused secondary",
+  "Phase-continuous frequency changes and slow discipline to the pulse input",
+  "Filter that attenuates switching harmonics in 530-1700 kHz, with damping at no load",
+  "Low idle loss, below 5 W with a 3 W load"
+ ],
+ "traps": [
+  "Sizing the bridge for 60 W resistive instead of 100 VA and start-up",
+  "Toroid saturation from bridge offset or hard switch-on",
+  "Feedback divider that quietly bridges the isolation barrier",
+  "Undamped output filter resonance with a light motor load",
+  "Holding full voltage while running at 50 Hz, which raises core flux by 20 % over 60 Hz"
+ ],
+ "left_open": [
+  "Modulation and switching frequency",
+  "MCU or logic",
+  "offset nulling method",
+  "isolated voltage sensing method",
+  "energy storage size",
+  "fault timing",
+  "whether the button and LEDs sit on the board edge or on leads"
+ ],
+ "arithmetic": [
+  "60 W / 0.85 = 71 W = 2.9 A average at 24 V, 5.9 A sine-squared peak",
+  "23 V / 1.414 = 16.3 V RMS maximum, leaving margin over 12-13.5 V RMS",
+  "100 VA / 13 V = 7.7 A RMS = 10.9 A peak; twice for starts = 22 A peak",
+  "Ripple energy 71 W / (2 pi 120) = 94 mJ peak to peak; 2 V ripple at 24 V needs about 2 mF",
+  "1 ppm x 604800 s = 0.6 s per week",
+  "50/60: a clock loses 10 minutes per hour; 12 log2(1.2) = 3.2 semitones"
+ ]
+}

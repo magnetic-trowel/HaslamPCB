@@ -1,0 +1,73 @@
+{
+ "title": "Listening stick for EV charging cables",
+ "domain": "ev-charging",
+ "idea_id": "ev-charging-04",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Contactless AAA-powered untuned 2-28 MHz envelope detector with earphone output for telling what a CCS charging cable is doing.",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/uhi22/pyPLC/master/doc/hardware.md",
+   "what": "Opened: the CCS detector section lists silence, uniform rattle, 1 kHz tone and clicks, and says loudness varies by charger and modem supply"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/HomePlug",
+   "what": "Opened: OFDM carriers from 2 to 30 MHz; Green PHY is the EV charging subset"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/SAE_J1772",
+   "what": "Opened: control pilot is a 1 kHz square wave at +/-12 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AAA_battery",
+   "what": "Opened: alkaline AAA capacity 860-1200 mAh"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "low-noise-analog",
+  "audio-analog",
+  "antenna-pcb",
+  "battery-ultra-low-power",
+  "emi-sensitive"
+ ],
+ "distinct_because": "An untuned high-impedance HF pickup with 60 dB range shares a hand-held stick with an earphone lead that radiates back into it.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "1.0-3.2 V from one or two AAA; about 3 V rail if boosted",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Buffer the pickup with a high-impedance stage and present little shunt capacitance to it",
+  "Reject 50/60 Hz field ahead of the first active stage while passing 2-28 MHz",
+  "Compress or log-detect about 60 dB without a manual volume control",
+  "Recover envelope bandwidth covering bursts and a 1 kHz tone",
+  "Limit output to about 1 mW into 32 ohm, about 0.18 V rms, for the loudest input",
+  "Keep earphone lead currents and any boost harmonics out of the detector band",
+  "Auto power-off with microamp standby and battery range to 1.0 V per cell",
+  "Make 'off' or 'battery flat' distinguishable from 'on and hearing nothing'"
+ ],
+ "traps": [
+  "Bare diode detector that is deaf at 1 mV",
+  "Boost converter whose harmonics fill 2-28 MHz with constant noise",
+  "Earphone lead or hand coupling back to the pickup causing howl",
+  "Silent auto-off or a flat cell read as a dead charger"
+ ],
+ "left_open": [
+  "detector and gain scheme",
+  "one or two cells and whether to boost",
+  "pickup shape",
+  "how a user restarts it after auto-off",
+  "stick length",
+  "how the stick shows that it is awake"
+ ],
+ "arithmetic": [
+  "60 mW average for 20 h = 1.2 Wh, about one alkaline AAA (1.2 V x 1 Ah); two cells give margin",
+  "1 mW in 32 ohm = 0.18 V rms, 5.6 mA rms",
+  "1 mV to 1 V = 60 dB",
+  "The 1 mV to 1 V pickup range is an engineering estimate, not from a source",
+  "Pilot edge of 24 V in about 2 us through a 2 MHz high-pass (80 ns) leaves about 1 V on the wire, so the 1 kHz tone is detectable in the 2-28 MHz envelope"
+ ],
+ "slug": "ev-cable-rf-listening-stick"
+}

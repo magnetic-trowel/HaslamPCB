@@ -1,0 +1,66 @@
+{
+ "slug": "uwb-shot-trigger-box",
+ "title": "Radio trigger boxes for a mine field school",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-03",
+ "length_band": "terse",
+ "audience": "education",
+ "summary": "Battery box that sends or receives a trigger over ultra-wideband radio and reproduces it on a 50 ohm BNC within 10 ns across five units.",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12549783/fullTextXML",
+   "what": "Opened: DWM1000 interrupt edge as trigger; +/-3.8 ns sender to receiver, +/-6.2 ns receiver to receiver (95 %), 7.4 us fixed delay, 1.1 % missed at 25 m with default settings, multipath and foreign-frame warnings"
+  }
+ ],
+ "challenges": [
+  "rf-uwb",
+  "clock-jitter",
+  "fast-pulse",
+  "battery-charging",
+  "surge-esd",
+  "antenna-pcb"
+ ],
+ "distinct_because": "The product is the timing of one interrupt edge from a radio, which must reach a 50 ohm BNC without added jitter or disturbing the receiver.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "Li-ion 3.0-4.2 V, USB 5 V; 3.3 V and about 5 V for the output stage",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "DW1000 (or a module using it)"
+ ],
+ "good_design_must": [
+  "Radio event pin reaches the output driver through fast hardware gating, never through firmware",
+  "Same hardware path for sender and receiver outputs so their offsets match",
+  "Firmware only arms or blanks the output, preventing pulses at power-up, set-up and on non-trigger events",
+  "Output stage delivers 2.5 V into 50 ohm (50 mA) with nanosecond edges and local energy storage, on a supply separated from the radio",
+  "ESD and overvoltage protection on both BNCs that does not slow the output edge",
+  "Antenna at the board edge clear of copper, battery and BNC metal, with 50 ohm matched feed if the bare chip is used",
+  "Low-noise radio supply and correct reference crystal",
+  "Cell charging from USB-C with correct CC resistors and cell protection"
+ ],
+ "traps": [
+  "Re-issuing the trigger from an MCU interrupt",
+  "Using the preamble-detected event, which spread by nearly 8 us in the published test",
+  "Assuming the input edge to output delay is as stable as the output to output delay",
+  "18650 or BNC shell placed against the antenna"
+ ],
+ "left_open": [
+  "module or bare DW1000 (bare chip was in stock at JLCPCB, DWM1000 module was not)",
+  "processor",
+  "output amplitude above 2.5 V and driver",
+  "input threshold and protection",
+  "role selection control",
+  "indicators",
+  "how pulse length is set",
+  "board size",
+  "behaviour with foreign UWB traffic"
+ ],
+ "arithmetic": [
+  "Event clock 125 MHz = 8 ns steps: +/-3.8 ns one unit, +/-6.2 ns two receivers at 95 %, leaving about 3.8 ns (straight sum) for channel and temperature spread in the rest of the path within +/-10 ns",
+  "30 m of travel = 100 ns fixed offset",
+  "2.5 V / 50 ohm = 50 mA for 10 us at 100/s, 0.1 % duty, negligible average",
+  "Receiver about 0.5 W (engineering estimate) + 0.3 W other = 0.8 W x 8 h = 6.4 Wh; 2600 mAh x 3.6 V = 9.4 Wh, about 8 Wh after conversion",
+  "Published missed rate 1.1 % at 25 m with default settings; 1 % at 30 m needs better radio settings, for example longer preamble"
+ ]
+}

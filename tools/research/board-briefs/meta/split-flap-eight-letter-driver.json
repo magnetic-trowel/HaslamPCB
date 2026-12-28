@@ -1,0 +1,72 @@
+{
+ "slug": "split-flap-eight-letter-driver",
+ "title": "Driver for eight split-flap letters, chained along a wall",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-03",
+ "length_band": "medium",
+ "summary": "Eight-channel unipolar stepper sink driver with hall inputs on a long verified serial chain, with coils guaranteed off at power-up and on loss of refresh.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/scottbez1/splitflap",
+   "what": "Read README and docs/ElectronicsGuide.md: six modules per 12 V board, loopback check of the chain, at most six drivers per power branch, coil resistance varies, warning that coils can be stuck on if the controller is not running"
+  },
+  {
+   "url": "https://components101.com/sites/default/files/component_datasheet/28byj48-step-motor-datasheet.pdf",
+   "what": "Opened: 28BYJ-48 5 V version, 4 phases, 50 ohm winding, 1/64 gearing; the 12 V resistance is not in it, so the brief states a measured value"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "inductive-load",
+  "dense-connector-pinout",
+  "long-cable",
+  "safety-interlock"
+ ],
+ "distinct_because": "The outputs are easy; the design problem is a twelve-board clock chain that proves its own integrity and keeps 384 windings off whenever data is absent.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "12 V motors; 3.3 V logic and sensors",
+ "max_current_A": 6.4,
+ "named_parts": [
+  "28BYJ-48 style 12 V motors (off board)",
+  "ESP32 controller (off board)"
+ ],
+ "good_design_must": [
+  "Outputs held off by hardware during any supply order until the first valid data",
+  "Watchdog on refresh activity that disables all outputs after about half a second",
+  "Clock and latch re-driven on each board with clean edges, and data timing that holds over twelve boards",
+  "Loopback or marker bits that reveal a broken chain and board count",
+  "Flyback path for all 32 windings back to 12 V",
+  "Pass-through 12 V copper and terminals rated for four boards, with a fuse or equivalent on each board branch",
+  "Sensor inputs with pull-ups and filtering",
+  "Motor and sensor connectors in letter order, chain in and out at opposite ends",
+  "Chain logic on a board still passes data when that board's motor supply protection has opened, or the choice not to do so is justified"
+ ],
+ "traps": [
+  "Shift registers that power up with random outputs and an output enable that floats",
+  "Watchdog fed by a clock line that is stuck or free-running rather than by complete refreshes",
+  "Logic input thresholds that do not accept 3.3 V when a 5 V register is used",
+  "Fuse placed in the pass-through, so one fault darkens the rest of the branch"
+ ],
+ "left_open": [
+  "Darlington arrays, MOSFET arrays or power shift registers",
+  "local or chained 3.3 V",
+  "ribbon connector and pinout",
+  "how chain integrity is encoded",
+  "watchdog circuit",
+  "protection device type"
+ ],
+ "arithmetic": [
+  "12 V / 120 ohm = 100 mA; two windings 200 mA and 2.4 W per motor",
+  "Eight motors 1.6 A, 19 W per board; four boards 6.4 A through the first; 96 motors 19.2 A",
+  "All 32 windings on: 3.2 A per board, 38 A for twelve",
+  "12 boards x 32 outputs = 384 bits x 1000/s = 384 kbit/s; with check bits about 0.5 Mbit/s, so a 1-2 MHz clock suffices",
+  "Darlington at about 0.9 V x 100 mA x 16 = 1.4 W per board; MOSFET sinks far less",
+  "Letters span centres of 420 mm; the end motor is 210 mm from board centre, 85 mm past the end of a 250 mm board, within 24 cm leads",
+  "Sensors 8 x 5 mA = 40 mA per board",
+  "Boards repeat every 8 x 60 = 480 mm, so a 30 cm ribbon needs a board (or connector span) of at least about 200 mm; 250 mm leaves a 230 mm gap",
+  "Eight 5-pin plugs at about 15 mm and eight 3-pin at about 10 mm take 200 mm of the 250 mm edge"
+ ]
+}

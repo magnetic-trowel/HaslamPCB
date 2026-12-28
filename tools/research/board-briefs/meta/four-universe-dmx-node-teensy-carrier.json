@@ -1,0 +1,86 @@
+{
+ "slug": "four-universe-dmx-node-teensy-carrier",
+ "title": "Four-universe lighting node, carrier for Teensy 4.1",
+ "domain": "easy-small-hosts",
+ "summary": "Teensy 4.1 carrier turning Ethernet lighting data into four individually isolated, fault-independent DMX512 outputs from a 9-15 V adapter.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.pjrc.com/store/teensy41.html",
+   "what": "on-board DP83825 PHY with 6 pins, 3.3 V-only I/O, eight serial ports usable for DMX, VIN and VUSB joined unless pads are cut, about 100 mA, 250 mA limit on the 3.3 V pin"
+  },
+  {
+   "url": "https://www.pjrc.com/store/ethernet_kit.html",
+   "what": "external magnetics jack, 2 x 3 header at 2 mm pitch and one capacitor complete the Ethernet port"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/DMX512",
+   "what": "250 kbit/s, 120 ohm cable and terminator, 32 unit loads, 5-pin XLR female on outputs, 3-pin adapters and phantom power hazard, isolated ports"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "48 V through 6.81 kohm on each signal conductor relative to shield, about 10 mA maximum per microphone by standard"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Art-Net",
+   "what": "DMX512 lighting data carried in UDP packets"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso1500.pdf",
+   "what": "example isolated half-duplex RS-485 transceiver, 1 Mbit/s, needs a separate 4.5-5.5 V bus-side supply"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "rs485-can",
+  "power-isolated",
+  "surge-esd",
+  "long-cable"
+ ],
+ "distinct_because": "Four outputs must be isolated from each other as well as from the host, survive an indefinite short or phantom voltage, and share one cheap supply without a fault crossing over.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "9-15 V in; 5 V; 3.3 V; four isolated 5 V rails",
+ "max_current_A": 1,
+ "named_parts": [
+  "Teensy 4.1"
+ ],
+ "good_design_must": [
+  "Four separate isolated supplies and signal barriers, with isolation gaps also between adjacent ports",
+  "A permanent short on one port, including its isolated supply to its own common, does not pull down the shared 5 V rail",
+  "Port protection withstands 48 V through 6.8 kohm per wire continuously, powered and unpowered, without a clamp overheating",
+  "5-pin female XLR with common on pin 1, data minus on pin 2 and data plus on pin 3",
+  "Ethernet magnetics jack wired to the Teensy 2 x 3, 2 mm header with short differential pairs and the centre-tap capacitor",
+  "Board 5 V blocked from flowing out through the Teensy USB port without modifying the Teensy",
+  "Input withstands reversal and hot-plug, and the regulator runs from 9 V to 15 V",
+  "Drivers held disabled or in idle state while the Teensy is absent, booting or being programmed"
+ ],
+ "traps": [
+  "One isolated supply shared by all four ports, which ties the runs together and spreads a short",
+  "Low-voltage surge clamps conducting phantom current all evening beyond their continuous rating",
+  "Tying VIN hard to the 5 V rail so USB and adapter fight",
+  "Regarding a UART activity light on the logic side as proof that data leaves the port"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-small-hosts-22",
+ "left_open": [
+  "isolated transceiver or digital isolator plus transceiver",
+  "isolated supply type",
+  "shield and case bonding",
+  "USB back-feed prevention",
+  "protection parts",
+  "regulator",
+  "mounting holes and connector spacing"
+ ],
+ "arithmetic": [
+  "513 slots x 44 us + about 0.12 ms break and mark = 22.7 ms, 44 frames/s",
+  "Load per port: 2-3 V across 120 ohm is 17-25 mA, plus transceiver, about 40-50 mA at 5 V = 0.25 W; four ports at 70 % converter efficiency 1.4 W",
+  "Teensy with Ethernet estimated 0.2 A at 5 V = 1 W; total 2.4 W, about 2.8 W at the input at 85 %; 0.31 A at 9 V",
+  "Phantom: 48 V / 6.8 kohm = 7 mA per wire, 14 mA per port maximum",
+  "A 12 V clamp would see (48-12)/6.8k = 5.3 mA, 64 mW per wire continuously",
+  "300 m at about 5 ns/m is 1.5 us one way against a 4 us bit; needs the far terminator",
+  "Four 5-pin XLRs at about 26-30 mm pitch take about 110-120 mm of the 160 mm side",
+  "Teensy 4.1 has no hardware reset signal (PJRC page), so the panel button is a firmware input, not a reset line"
+ ]
+}

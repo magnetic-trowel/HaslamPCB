@@ -1,0 +1,72 @@
+{
+ "slug": "salt-proof-cockpit-usb-c",
+ "title": "USB-C charging outlet for open boats and motorcycles: requirements",
+ "domain": "usb-pd-power",
+ "summary": "45 W USB PD source for 12/24 V vehicles that detects salt water in its receptacle, removes all bias until dry and signals why.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/SDAA491",
+   "what": "Liquid detection principle: contacts biased to 0 and 3.3 V, power path off and CC open when wet; idle CC bias alone corrodes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps26750.pdf",
+   "what": "PD controller with liquid detection on SBU pins using external circuitry"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4s480.pdf",
+   "what": "Port protector for CC and SBU short to VBUS"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "harsh-environment",
+  "surge-esd",
+  "power-buckboost",
+  "automotive-transient",
+  "high-impedance"
+ ],
+ "distinct_because": "Microamp moisture sensing on the same contacts that need ESD clamps, 20 V tolerance and PD signalling, with a 100 uA always-on budget.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "9-32 V in, 58 V surge; 5/9/15/20 V out; 3.3 V",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Buck-boost delivering 45 W at 20 V from 9 V and 5-15 V from 32 V, behind an input stage that blocks reverse polarity and holds off 58 V for 400 ms if the converter is rated lower",
+  "Moisture check before VBUS and while idle and attached, with CC pull-ups off when wet",
+  "Clamp leakage over temperature small against the 100 kohm wet threshold at the sense voltage",
+  "CC and any sense contacts tolerate continuous 20 V, with CC capacitance still within the USB PD receiver range after protection is added",
+  "Idle current sum under 100 uA including divider, regulator, controller and sense pulses",
+  "VBUS actively discharged and battery-fed copper kept away from the uncoated zone",
+  "Thermal foldback through a re-advertised lower power offer",
+  "Input and output filtering against conducted noise in the FM and marine VHF bands"
+ ],
+ "traps": [
+  "Using CC alone, where a 5 kohm salt film equals a valid sink",
+  "Continuous DC sense bias that itself corrodes the contacts",
+  "Bias resistors on a laptop's sideband pins read as moisture",
+  "Input divider or TVS leakage exceeding the idle budget"
+ ],
+ "length_band": "long",
+ "idea_id": "usb-pd-power-15",
+ "left_open": [
+  "PD controller or MCU",
+  "sense contacts and waveform",
+  "converter topology",
+  "surge protection method",
+  "low-battery thresholds and 12/24 V recognition",
+  "how a plug-in is noticed, or the wet pattern shown, while the socket is wet and unbiased"
+ ],
+ "arithmetic": [
+  "20 V x 2.25 A = 15 V x 3 A = 45 W; 9 V x 3 A = 27 W; 5 V x 3 A = 15 W",
+  "45 W / 0.91 / 9 V = 5.5 A, below the 7.5 A fuse",
+  "45 W / 0.92 - 45 W = 3.9 W loss",
+  "100 uA x 8760 h = 0.88 Ah per year",
+  "Sea water near 0.2 ohm m, 0.25 mm gap, 1 mm long contact: 0.1 mm film about 500 ohm, 1 um film about 50 kohm (own estimate)",
+  "3.3 V across 100 kohm = 33 uA, so sensing needs a duty of a few percent or less for a 1 uA average",
+  "3.3 V through 300 ohm of fresh film is 11 mA, so 1 uA average needs series resistance as well as low duty"
+ ],
+ "notes": "TPS26750 had 4 pieces at JLCPCB when checked, so no controller is named. TPS55288 (36 V max input) and TPD4S480 were in stock."
+}

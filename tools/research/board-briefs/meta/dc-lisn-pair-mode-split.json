@@ -1,0 +1,69 @@
+{
+ "slug": "dc-lisn-pair-mode-split",
+ "title": "Two-line 5 µH LISN with common-mode and differential-mode outputs",
+ "domain": "lab-instruments",
+ "idea_id": "lab-instruments-08",
+ "length_band": "short",
+ "audience": "lab",
+ "summary": "Passive dual 5 uH, 60 V, 20 A line impedance network with protected line outputs and sum/difference outputs for one spectrum analyser.",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/181265-diy-cispr-25-lisn",
+   "what": "Opened: 5 uH to 60 V build; compact many-inductor version fails below 200 kHz and above 30 MHz with response dips; coil crosstalk in one box; wire length matters above about 50 MHz"
+  },
+  {
+   "url": "https://github.com/bvernoux/EMC_5uH_LISN",
+   "what": "README opened: dual 5 uH, 5 A, 0-60 V LISN with 10 dB attenuator and transient limiter to 110 MHz"
+  },
+  {
+   "url": "https://www.minicircuits.com/pdfs/T1-6T-KK81+.pdf",
+   "what": "Opened: 1:1 RF transformer covering 0.015-300 MHz, showing the combiner bandwidth is available"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "emi-sensitive",
+  "surge-esd",
+  "mechanical-constraint",
+  "thermal",
+  "through-hole"
+ ],
+ "distinct_because": "A passive board whose parasitics are the specification: 20 A copper and 108 MHz impedance accuracy in the same path, with line-to-line isolation setting the mode split.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "0-60 V DC through; no internal supply",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "Two separate 5 uH air-core networks with winding data stated, coils spaced, crossed or shielded against mutual coupling",
+  "Several parallel capacitors with adequate voltage rating at 60 V bias and low inductance to the chassis reference",
+  "Supply-side network damped so harness inductance does not disturb the low-frequency impedance",
+  "20 A path below 17.5 milliohm per line including winding, terminals and copper",
+  "Attenuation and limiter that stay linear at 100 dBuV and survive a 60 V step through the coupling capacitor",
+  "Sum and difference made by matched broadband transformers with stated scale factor",
+  "Both networks terminated in 50 ohm for every output choice",
+  "Bleed path that discharges the capacitors in seconds at tolerable dissipation"
+ ],
+ "traps": [
+  "Ferrite-cored inductors that saturate at 20 A",
+  "Two coils side by side on one axis",
+  "Clamp diodes placed without prior attenuation, producing harmonics that look like noise",
+  "Unused port left open, changing the impedance"
+ ],
+ "left_open": [
+  "winding geometry",
+  "limiter topology and attenuation",
+  "combiner type",
+  "how unused ports are terminated",
+  "box size and connector types"
+ ],
+ "arithmetic": [
+  "0.35 V / 20 A = 17.5 milliohm; 7 W per line, 14 W total",
+  "About 1.9 m of 2.5 mm2 copper is 13 milliohm, leaving about 4 milliohm for joints and copper when cold; copper 40 K warmer is 15 milliohm, so thicker wire or a shorter winding is sensible",
+  "5 uH at 150 kHz = 4.7 ohm, at 108 MHz = 3.4 kohm, so the curve goes from inductive to 50 ohm",
+  "30 dB mode rejection needs the two paths matched to about 0.5 dB (6 %)",
+  "100 dBuV = 0.1 V, far below diode conduction",
+  "Energy in 5 uH at 20 A = 1 mJ"
+ ]
+}

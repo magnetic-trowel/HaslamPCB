@@ -1,0 +1,69 @@
+{
+ "slug": "puck-uwb-tag-potted",
+ "title": "UWB position tag, potted inside an ice hockey puck",
+ "domain": "gap-cellular-uwb-gnss",
+ "summary": "Round 50 Hz UWB transmit tag with two-sided radiation, wireless charging and thousands-of-g shock survival, potted in a hockey puck.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/US11458370",
+   "what": "puck electronics: a transmitter board on each side of the battery, IMU to pick the upward one, elastic embedding, density matched to rubber, inductive charging coil"
+  },
+  {
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20220621/2EAA42E8F3E2D83DDB8686FF8DCFAD44.pdf",
+   "what": "DW3000 data sheet: power profile figures of 48 mA transmit, 70-78 mA receive, 260 nA deep sleep; TDoA support"
+  }
+ ],
+ "challenges": [
+  "rf-uwb",
+  "antenna-pcb",
+  "battery-charging",
+  "odd-outline",
+  "harsh-environment",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The antenna must work from either face through lossy rubber while cell, coil shield, mass budget and shock all compete for the same 40 mm disc.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 1.8-3.3 V rails",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Qorvo DW3000 family"
+ ],
+ "good_design_must": [
+  "Provide a radiating path on both faces (two antennas with switch, two transceivers, or a proven two-sided radiator) with cell and coil ferrite clear of both",
+  "Select the face from an accelerometer/IMU and tolerate its saturation during impact",
+  "50 ohm controlled feeds with matching or trim footprints near each antenna and a way to connect a VNA before potting",
+  "Supply 50 mA bursts from local storage so a cold cell's sag does not reset the radio",
+  "Charge inhibit below 0 C using a sensor thermally tied to the cell",
+  "Shelf current of a few microamps with motion wake; no dead-cell lockout, since charging power alone must restart it",
+  "Low, light components, heavy parts near the centre, mass and centre-of-mass estimate reported"
+ ],
+ "traps": [
+  "Charging coil ferrite or cell placed over the antenna that will be face-up",
+  "Tuning the antenna in air only",
+  "Tall inductors or can crystals that shear at 4000 g",
+  "Charging immediately when the ice-cold puck reaches the cradle"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-cellular-uwb-gnss-09",
+ "left_open": [
+  "one or two transceivers/antennas",
+  "MCU",
+  "cell chemistry and size",
+  "wireless charging scheme and frequency",
+  "IMU",
+  "layer count",
+  "where the coil sits"
+ ],
+ "arithmetic": [
+  "Puck volume pi*3.8^2*2.54=115 cm3; at 160 g density 1.39 g/cm3; cavity pi*2.0^2*1.2=15.1 cm3 = 21 g",
+  "(25.4-12)/2=6.7 mm rubber each side",
+  "40 m/s stopped in 1 ms = 40,000 m/s2 = 4,080 g",
+  "Average current estimate: wake about 2 ms at 15 mA x 50 Hz = 1.5 mA, 150 us at 48 mA x 50 Hz = 0.36 mA, IMU+MCU about 3 mA, total about 5 mA; 3 h = 15 mAh; at about 60% cold capacity a 30-40 mAh cell (about 1 g) fits",
+  "Two months shelf at 10 uA = 14 mAh, so aim well below that",
+  "DW3110TR13 is JLCPCB C3040882, only 36 in stock when checked: may need pre-ordering or consignment",
+  "Link: DW3110 data sheet budget 89 dB at channel 5, 6.8 Mb/s, short frame (0 dBi both ends, 9 dB gating gain); free-space loss at 40 m and 6.49 GHz is 80.7 dB; with 6 dBi anchors about 14 dB remains for rubber loss, tag antenna and polarisation, so a poor tag antenna fails at full range"
+ ]
+}

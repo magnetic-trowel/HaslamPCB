@@ -1,0 +1,81 @@
+{
+ "slug": "usb-c-epr-inline-analyser",
+ "title": "See what my USB-C charger and laptop are saying, up to 240 W",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-01",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Passive USB-C pass-through for 48 V 5 A and 10 Gb/s that logs PD messages on both CC wires plus VBUS voltage and current to a separately powered USB port.",
+ "sources": [
+  {
+   "url": "https://www.chromium.org/chromium-os/developer-library/guides/hardware-schematics/twinkie",
+   "what": "Opened: open PD interposer, VBUS path designed only for SPR up to 20 V, experimental VBUS analogue capture"
+  },
+  {
+   "url": "https://hackaday.com/2026/10/06/usb-c-pd-tamed-with-this-analyzer/",
+   "what": "Opened: interest in an open inline PD analyser up to 48 V / 240 W"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "what": "Opened: pinout with VBUS next to CC1/CC2, EPR 48 V x 5 A"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf",
+   "what": "Datasheet opened: 85 V common mode, 20 bit, 1 uV maximum offset, noise-free bits against conversion time"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4s480.pdf",
+   "what": "Datasheet opened: CC short-to-VBUS protection for 48 V EPR; 40-120 pF on CC"
+  },
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/fusb302b-d.pdf",
+   "what": "Datasheet opened: CC receiver 50 pF, CC pin absolute maximum 6 V"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "usb-ss",
+  "high-current",
+  "surge-esd",
+  "precision-adc",
+  "fine-pitch"
+ ],
+ "distinct_because": "A 5 A, 48 V path with a sense element has to share a very short pass-through with 10 Gb/s pairs while the CC tap stays invisible.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "VBUS 5-48 V (50.4 V with tolerance), VCONN 5 V, analyser 5 V USB to 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Pass CC1, CC2, SBU, D+/D- and all four high-speed pairs so that every insertion orientation works, for example a plug at one end and receptacle at the other",
+  "Controlled 90 ohm differential pass-through, very short, with no stubs from taps or ESD parts",
+  "5 A carried on all four VBUS and all GND contacts with EPR-rated connectors",
+  "Bidirectional high-side current measurement with common mode above 51 V and margin, with sense drop and converter noise that resolve 1 mA at 100 averaged readings a second",
+  "CC tap below 100 pF including protection, surviving a short to 48 V and tolerating VCONN",
+  "CC tap high impedance when the analyser is unpowered, no pull-downs presented",
+  "PD capture by hardware or DMA so ADC transfers cannot drop messages",
+  "A deliberate solution for the host ground path, such as isolating the host port or the measurement"
+ ],
+ "traps": [
+  "Two receptacles wired straight through, which connect CC in only some plug orientations",
+  "Adding an inline CC protector whose own capacitance consumes the loading limit",
+  "Using a normal PD PHY that presents Rd and becomes a party to the negotiation",
+  "Part of the 5 A return flowing through the PC cable shield"
+ ],
+ "left_open": [
+  "connector arrangement; not told that receptacle-to-receptacle fails in some orientations",
+  "isolated or shared host ground",
+  "PD receiver or comparator plus timer",
+  "shunt value and amplifier",
+  "microcontroller",
+  "board size"
+ ],
+ "arithmetic": [
+  "48 V x 5 A = 240 W; 48 V +5 % = 50.4 V",
+  "5 mohm at 5 A = 25 mV, 125 mW; 1 mA = 5 uV. INA228 table 8-2: at 540 us noise-free 12.4 bits of 81.92 mV = 15 uV p-p (3 mA), so 1 mA is not met per 1 ms reading; averaged x16 (8.6 ms) 14.3 bits = 4.1 uV p-p (0.8 mA), so 1 mA at about 100 readings/s is feasible",
+  "300 kbit/s on the active CC is about 38 kB/s raw worst case; 1000 samples/s x 12 bytes = 12 kB/s; together far below full-speed USB",
+  "24-pin EPR-rated USB-C plug was not found by name in the JLCPCB list; may need global sourcing or hand assembly",
+  "INA228 voltage and current conversions run in turn: 2 x 540 us = 1.08 ms, just too slow for 1000 pairs/s; use 280 us each and average, a larger shunt, or a separate ADC"
+ ]
+}

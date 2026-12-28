@@ -1,0 +1,73 @@
+{
+ "slug": "thionyl-d-cell-pulse-disc",
+ "title": "Pulse buffer and gauge disc for a lithium-thionyl D cell",
+ "domain": "battery-systems",
+ "summary": "32 mm disc on a Li-SOCl2 D cell that buffers 500 mA radio bursts from a 15 mA-limited cell and gauges end of life on under 5 uA.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq35100.pdf",
+   "what": "primary-cell gauge: 0.05-0.35 uA averages when host gated; end-of-service needs pulses of tens of mA for tens of ms many hours apart on a relaxed cell, at least 100 mV of sag; capacitor in parallel alters the reading"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61094.pdf",
+   "what": "60 nA buck/boost with supercapacitor management, one possible route"
+  },
+  {
+   "url": "https://ultralifecorporation.com/wp-content/uploads/2025/12/UHE-ER34615-X2.pdf",
+   "what": "bobbin D cell: OCV 3.65 V, loaded 3.4 to 3.0 V, 200 mA continuous, 400 mA for 0.1 s pulses, non-rechargeable, under 1 % per year self-discharge"
+  },
+  {
+   "url": "https://www.jauch.com/downloadfile/5d4abf84bbcebd389f21de6f6ddc74de4/er34615j-s.pdf",
+   "what": "19 Ah D cell at 2 mA: 230 mA continuous, 300 mA pulse"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "odd-outline",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "A microamp-level energy buffer hides the cell from the load while the gauge must still see the bare cell sag under a known pulse, all on a coin-sized disc.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 4,
+ "voltages": "3.0-3.65 V cell; 2.8-3.7 V host supply; 3.3 V I2C",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Hard current limit of 15 mA or less from the cell, including into an empty store at first connection",
+  "Store sized for 0.4 C plus ESR drop at -30 C, with a voltage rating above 3.65 V (balanced series pair or 3.8 V hybrid type)",
+  "Two independent barriers against reverse current into the cell",
+  "Total leakage budget tabulated: store, regulator, gauge, protection, pull-ups, below 5 uA",
+  "Gauge powered only when needed, with I2C pull-ups that do not leak or back-power it",
+  "A way to apply a known pulse of tens of mA to the cell itself after rest, sensed on the cell side of the buffer",
+  "High-impedance nodes guarded or kept low in resistance against residue",
+  "Supply held between 2.8 and 3.7 V, including when the loaded cell is only 3.0 V"
+ ],
+ "traps": [
+  "Placing the gauge where it only sees the 15 mA refill",
+  "Supercapacitor balancing resistors that consume the whole budget",
+  "Electrolytic or supercapacitor whose cold ESR drops the rail at 500 mA",
+  "Schottky blocking with microamps of hot reverse leakage as the only barrier to charging"
+ ],
+ "length_band": "terse",
+ "idea_id": "battery-systems-14",
+ "left_open": [
+  "type of energy store",
+  "boosted or direct-coupled buffer",
+  "gauge IC or own measurement",
+  "who triggers the test pulse",
+  "first-charge time",
+  "how the board stands on the cell tab"
+ ],
+ "arithmetic": [
+  "Burst 0.5 A x 0.2 s = 0.1 C; four = 0.4 C. From 3.5 V to 2.8 V: at least 0.57 F before ESR",
+  "ESR of 0.3 ohm costs another 0.15 V at 0.5 A",
+  "Refill 0.4 C at 15 mA = 27 s",
+  "Burst average 0.4 C / 21600 s = 18.5 uA = 1.6 Ah in ten years",
+  "5 uA x 87600 h = 0.44 Ah, 2.3 % of 19 Ah; 1 %/year self-discharge = 190 mAh/year = 22 uA",
+  "3.6 V across 1 Mohm = 3.6 uA, 72 % of the budget",
+  "Direct-coupled from 3.0 V leaves 0.2 V: 0.4 C needs over 2 F even before ESR, so a boost or a large low-ESR store is needed"
+ ]
+}

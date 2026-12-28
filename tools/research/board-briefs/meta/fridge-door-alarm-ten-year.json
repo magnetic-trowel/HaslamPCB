@@ -1,0 +1,72 @@
+{
+ "slug": "fridge-door-alarm-ten-year",
+ "title": "Fridge door alarm that lasts ten years on one coin cell",
+ "domain": "appliances-kitchen",
+ "idea_id": "appliances-kitchen-20",
+ "length_band": "medium",
+ "summary": "Coin-cell fridge door-ajar alarm with no programmable part: magnetic sensing, one-minute nanopower delay and an escalating piezo, for a ten-year life.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/01/16/dont-lose-your-cool-with-this-fridge-buzzer/",
+   "what": "Read: MCU-based equivalent, under 3 uA, nine-year estimate on 235 mAh CR2032, adjustable magnet that detects a partly closed door"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv5032.pdf",
+   "what": "Read: Hall switch average current at 3 V 0.69 uA typ / 1.8 uA max (5 Hz) and 1.6 / 3.5 uA (20 Hz); thresholds and hysteresis of a few mT; 2 mA sampling peaks"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpl5110.pdf",
+   "what": "Read: nanopower timer 35 nA typical, 50 nA max; intervals 100 ms to 7200 s"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "high-impedance",
+  "harsh-environment",
+  "mechanical-constraint",
+  "sensor-placement"
+ ],
+ "distinct_because": "A no-firmware timer whose timing and standby currents are comparable to board leakage in condensation, with a sounder load thousands of times larger on a cold, aged coin cell.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "2.0-3.2 V coin cell; higher sounder drive optional",
+ "max_current_A": 0.01,
+ "named_parts": [
+  "CR2032"
+ ],
+ "good_design_must": [
+  "Closed-door worst-case (not only typical) current leaves a ten-year life; budget shown for sensor, timer, logic inputs, pull-ups and capacitor leakage",
+  "No programmable device anywhere",
+  "Sensor choice plus magnet gives a clean switch between 5-8 mm closed and +10 mm ajar, including threshold tolerance; sensor sits near the board rim facing the frame",
+  "Timing node either uses a current well above plausible surface leakage while running, a digital nanopower timer, or is guarded",
+  "Sounder fed from local storage and isolated from timer supply so battery sag does not reset the sequence",
+  "Alarm average current over 64 h is about 180 uA or less, by low beep duty",
+  "At least three loudness levels, reset at once by door closure",
+  "Round outline up to 40 mm with 20 mm cell, sounder and class-solderable joints; no floating CMOS inputs when idle"
+ ],
+ "traps": [
+  "Choosing a 20 Hz Hall switch on its typical figure: 1.6 uA typical, 3.5 uA maximum breaks the budget",
+  "A normally-open reed that is held closed by the shut door, with a pull-up burning current for ten years",
+  "RC timing with tens of megohms and no thought for condensation or electrolytic leakage",
+  "Continuous beeping over a weekend empties the cell"
+ ],
+ "arithmetic": [
+  "235 mAh / 87,600 h = 2.68 uA; with 15 % lost to ageing and cut-off (assumed) 200 mAh = 2.28 uA",
+  "0.69 uA typ sensor + 0.05 uA timer + leakage is about 0.8 uA, 70 mAh in ten years; sensor maximum 1.8 uA gives 158 mAh, still under 200",
+  "60 x 15 s = 15 min/day, about 1 % of the time with the timer running",
+  "5 % of 235 mAh = 11.75 mAh over 64 h = 184 uA average, so a 3 mA beep needs about 6 % duty or less",
+  "3 mA continuous for 64 h = 192 mAh, nearly the whole cell",
+  "3 V across 100 Mohm of surface film = 30 nA; 1 uF to 1.5 V in 60 s = 25 nA",
+  "Weekly one-minute alarms: 520 min = 8.7 h in ten years; at 3 mA average 26 mAh, 11 % of the cell; with a worst-case 1.8 uA sensor (158 mAh) that totals 184 of about 200 mAh, before timer and leakage"
+ ],
+ "left_open": [
+  "magnetic sensor type (Hall, reed, TMR)",
+  "timer method",
+  "sounder drive and voltage boost",
+  "which parts are factory fitted",
+  "how a flat battery is noticed (the customer complains of it but does not ask for a feature)"
+ ],
+ "notes": "Sound level is a requirement chosen from common 3-6 V piezo sounder performance, not from an opened datasheet. Magnet is the customer's and its size is for the designer to recommend."
+}

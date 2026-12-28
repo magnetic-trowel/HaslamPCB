@@ -1,0 +1,73 @@
+{
+ "slug": "missed-step-watchdog-cnc",
+ "title": "Missed-step watchdog for one CNC axis",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-21",
+ "length_band": "short",
+ "summary": "Passive single-axis monitor that compares step/direction with a screw encoder and opens a fail-safe relay when the axis falls behind.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/wiki/gnea/grbl/Connecting-Grbl.md",
+   "what": "step/direction pins wired straight to drivers; feed-hold is a normally-open contact to ground"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/wiki/gnea/grbl/Grbl-v1.1-Configuration.md",
+   "what": "step pulse length setting, about 10 us recommended, shortest the driver recognises preferred"
+  },
+  {
+   "url": "https://www.klipper3d.org/TMC_Drivers.html",
+   "what": "normal positional lag of about 0.15 mm measured in one stepper drive mode"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/am26lv32.pdf",
+   "what": "quad differential receiver: 200 mV sensitivity, input resistance 7-12 kohm, open-circuit fail-safe"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "long-cable",
+  "safety-interlock",
+  "surge-esd",
+  "industrial-24v"
+ ],
+ "distinct_because": "It only listens: fast step pulses must be captured without loading someone else's signals, powered or not, and every internal failure must end in an open contact.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "24 V in; 5 V encoder; 3.3 V logic",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Tap inputs high impedance and non-clamping with the watchdog unpowered",
+  "Step/direction and quadrature counted in hardware or an equally safe method, with 3 us pulses never missed",
+  "Encoder inputs received differentially, terminated and protected; an unplugged encoder or broken wire trips no later than the next move",
+  "Relay energised only while healthy, driven so that a hung program cannot hold it",
+  "Relay coil clamp that keeps release fast enough for 10 ms in total",
+  "24 V input protected against contactor coil transients and reversal",
+  "Trip latched until reset, which re-zeroes the comparison; switches readable with the box on the rail"
+ ],
+ "traps": [
+  "ESD diodes to an unpowered rail load the step line when the box is off",
+  "Relay that energises to trip",
+  "Plain flyback diode across the relay coil, which stretches the release time and eats the 10 ms budget",
+  "Fail-safe receiver outputs taken as a fault signal in themselves: a dead encoder simply reads as standing still"
+ ],
+ "left_open": [
+  "microcontroller and counting method",
+  "tap circuit and threshold",
+  "relay type and drive",
+  "switch types",
+  "state after power-up",
+  "board size and terminal order"
+ ],
+ "arithmetic": [
+  "1500 rpm = 25 rev/s; 25 x 3200 = 80,000 steps/s; 1000 lines x 4 x 25 = 100,000 edges/s",
+  "80,000 steps/s is a 12.5 us period, so a 3 us pulse fits",
+  "4000 counts/turn: a hundredth of a turn is 40 counts, a tenth is 400",
+  "A stepper slips by 4 full steps = 1/50 turn, so the hundredth setting catches a single slip; healthy lag stays below 1 full step = 1/200 turn or little more",
+  "A dead stall at 25 rev/s passes a hundredth of a turn in 0.4 ms and a tenth in 4 ms",
+  "Encoder 60 mA x 5 V = 0.3 W, logic and relay under 1 W: below 0.1 A from 24 V",
+  "10 ms budget: comparison every 1 ms plus about 3-6 ms relay release with a fast coil clamp fits; a plain diode can roughly double the release"
+ ]
+}

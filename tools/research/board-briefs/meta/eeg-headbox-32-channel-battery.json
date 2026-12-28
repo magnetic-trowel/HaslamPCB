@@ -1,0 +1,73 @@
+{
+ "slug": "eeg-headbox-32-channel-battery",
+ "title": "32-channel EEG headbox that runs on a battery",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-23",
+ "length_band": "medium",
+ "summary": "Battery-only belt box that digitises 32 scalp electrodes with four synchronised 24-bit converters, streams over Wi-Fi and records to microSD.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://docs.openbci.com/Cyton/CytonSpecs/",
+   "what": "common open board stops at 16 channels with an add-on that needs a passed-over 2.048 MHz clock; +/-2.5 V rails"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1299.pdf",
+   "what": "noise vs gain and rate, 39 mW per chip, bias amplifier chaining, shared clock and START for several devices"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "high-impedance",
+  "rf-2g4",
+  "battery-charging",
+  "isolation-signal"
+ ],
+ "distinct_because": "Four biopotential converters must share one clock, start, reference electrode and bias loop while a bursty radio runs from the same cell.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB charge; 5 V analogue (or +/-2.5 V), 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [
+  "ADS1299 (x4)",
+  "ESP32-S3 module"
+ ],
+ "good_design_must": [
+  "One clock source feeds all four converters and one START line releases them together",
+  "Reference electrode reaches all 32 negative inputs at one buffered or common node; reference voltages matched or shared",
+  "One closed bias loop that senses all four chips, not four bias amplifiers fighting on one electrode",
+  "Clean analogue supply regulated separately from the radio and card supply, with enough headroom that burst droop is rejected",
+  "Hardware or mechanical interlock prevents a USB connection while the cap is connected",
+  "Series resistance and ESD clamps on all 34 lines, with low leakage and stated worst-case fault current",
+  "Marker input crosses a reinforced-type isolation barrier with creepage kept clear",
+  "Antenna at the opposite end from the electrode header with its keep-out respected"
+ ],
+ "traps": [
+  "Running each chip from its own internal oscillator",
+  "Using gain 24, which clips with 300 mV electrode offset on a 4.5 V reference",
+  "Firmware-only charge lockout",
+  "Lead-off currents of 32 channels summing in the reference electrode"
+ ],
+ "left_open": [
+  "interlock method",
+  "electrode series resistance and fault current",
+  "analogue rail generation (unipolar or bipolar)",
+  "clock source",
+  "lead-off method",
+  "isolator type",
+  "how the source side of the marker isolator is driven or powered",
+  "cap header pin order"
+ ],
+ "arithmetic": [
+  "32 x 24 bit x 1 kS/s = 768 kb/s; with 24 status bits per chip 4 x 27 bytes x 1000 = 864 kb/s",
+  "Datasheet noise at 1 kS/s (262 Hz BW): 0.39 uVrms gain 8, 0.32 gain 12, 0.28 gain 24, so <0.5 uV in 0.5-100 Hz is met at gain 12, leaving room for resistor noise",
+  "Full scale at gain 12: 4.5/12 = +/-375 mV > 300 mV offset; gain 24 gives only +/-188 mV",
+  "Converters 4 x 39 mW = 156 mW, about 0.2 W from cell; Wi-Fi average assumed about 0.45-0.5 W; total about 0.7 W. 2000 mAh x 3.7 V = 7.4 Wh, 10 h ideal, 8 h needs <0.83 W at 90 % usable",
+  "Beacon interval 102.4 ms = 9.8 Hz, inside the 8-12 Hz alpha band",
+  "Resistor noise: 10 kohm gives 12.9 nV/rtHz, 0.13 uVrms in 100 Hz, 0.18 with signal and reference resistors; with 0.32 converter noise 0.37 uVrms total, inside 0.5",
+  "Fault current: 5 V / 10 kohm = 0.5 mA, 5 V / (10 k + 10 k) = 0.25 mA; keeping to 50 uA (the usual medical single-fault figure) needs 100 kohm in the loop. 100 kohm in every signal lead would be 0.4 uVrms per resistor and 0.57 with the reference, over the noise limit, so the large resistor belongs in the bias lead, where it adds little noise. Signal-to-signal faults still see only the two series resistors"
+ ],
+ "notes": "Idea changed: fibre USB link dropped (it would need a second board at the far end); microSD added as the wired fallback. ADS1299IPAGR showed 687 in JLCPCB stock on lookup."
+}

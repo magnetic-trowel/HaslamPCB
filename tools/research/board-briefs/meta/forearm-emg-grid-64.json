@@ -1,0 +1,75 @@
+{
+ "slug": "forearm-emg-grid-64",
+ "title": "64-channel amplifier that rides on a forearm electrode grid",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-03",
+ "length_band": "short",
+ "summary": "Grid-mounted 64-channel surface EMG headstage with Intan amplifier chips, fault-limited inputs and an LVDS cable to a worn logger.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://intantech.com/files/Intan_RHD2000_series_datasheet.pdf",
+   "what": "Opened: 2.4 uVrms noise, +/-5 mV input, 12 pF per input, 325 pF shared reference, 82 dB CMRR, 3.2-3.6 V, QFN-56 RHD2132"
+  },
+  {
+   "url": "https://intantech.com/files/Intan_RHD2164_datasheet.pdf",
+   "what": "Opened: 104-ball 0.5 mm BGA, 250 um pads, 75 um tracks, supply current guidelines, DDR link needing an FPGA"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electromyography",
+   "what": "From the idea notes, not opened: EMG amplitude range"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "fine-pitch",
+  "dense-connector-pinout",
+  "lvds",
+  "flex-interface"
+ ],
+ "distinct_because": "Sixty-four matched high-impedance inputs with per-contact fault limiting fan into tiny amplifier packages on a skin-worn board, beside an LVDS link.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 6,
+ "voltages": "3.4-4.2 V in; 3.3 V",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "RHD2164 or 2x RHD2132 (consigned)"
+ ],
+ "good_design_must": [
+  "Series limiting on all 64 inputs, reference and ground sized for 50 uA at 4.2 V (84 kohm or more in total)",
+  "Reference path keeps its impedance low at the chip despite fault limiting, for example buffered, so CMRR survives the 325 pF or larger load",
+  "Input routes similar in length and capacitance and shielded from the digital side",
+  "LVDS pairs at 100 ohm with command-side terminations on the board and none wrongly placed on the data-out pair",
+  "Low-noise 3.3 V regulator that stays in the 3.2-3.6 V window at 3.4 V input",
+  "Input ESD protection with low capacitance and leakage, ahead of the limiters",
+  "BGA fan-out rules JLCPCB can make, or the two-QFN option",
+  "Input and link connectors at opposite sides, latch and strain relief, height under 8 mm"
+ ],
+ "traps": [
+  "Putting the same large resistor in the shared reference as in the inputs and losing common-mode rejection",
+  "Limiting only the ground lead and leaving inputs able to source fault current",
+  "LDO dropout at 3.4 V pushing the chip below 3.2 V",
+  "Assuming the 0.5 mm BGA escapes with ordinary clearances"
+ ],
+ "left_open": [
+  "one RHD2164 or two RHD2132",
+  "grid and cable connectors",
+  "layer count",
+  "reference and body-ground scheme",
+  "ESD parts",
+  "impedance-test support"
+ ],
+ "arithmetic": [
+  "Payload 64 x 16 bit x 2 kS/s = 2.05 Mbit/s, 4.1 Mbit/s at 4 kS/s; far below the 24 MHz SCLK limit",
+  "RHD2164 at 2 kS/s, 1 kHz bandwidth, LVDS on: 2.04 + 5.7 = 7.7 mA; two RHD2132 with two LVDS ports still expected under 20 mA",
+  "Fault limit 4.2 V / 50 uA = 84 kohm",
+  "100 kohm thermal noise 40.7 nV/rtHz x sqrt(490) = 0.90 uV; with 2.4 uV gives 2.56 uV; reference path adds a similar term, about 2.7 uV, under 3.5",
+  "100 kohm into 325 pF at 500 Hz (980 kohm) shifts phase about 6 degrees; an RHD2164 reference would be about twice the load",
+  "2 pF mismatch at 50 Hz is 1.6 Gohm; against 100 kohm and 15 mV common mode gives about 1 uV of hum",
+  "Two RHD2132: each about 5.7 mA LVDS plus roughly 1 mA of amplifiers and ADC at 2 kS/s, about 14 mA together",
+  "Parts: 66 series limiters plus ESD arrays, terminations, regulator, decoupling and connectors, about 110 (fewer with resistor arrays)"
+ ],
+ "notes": "RHD2164 and RHD2132 are listed at JLCPCB with zero stock: consigned parts."
+}

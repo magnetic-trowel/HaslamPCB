@@ -1,0 +1,69 @@
+{
+ "slug": "usb-isolated-dual-phantom-preamp",
+ "title": "Two-channel microphone preamp with real 48 V phantom, run from a phone charger",
+ "domain": "usb-pd-power",
+ "idea_id": "usb-pd-power-06",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Two-channel XLR preamp with 10 mA per channel P48, galvanically isolated from a 5 V USB-C charger.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "Opened: 6.81 kohm feeds matched to 0.1 %, 10 mA maximum per microphone, hot-plug transients, clamps"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina849.pdf",
+   "what": "Opened: 1 nV/rtHz instrumentation amplifier aimed at microphone preamps; shows the noise target is reachable"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "what": "Opened: 5 V sources may advertise 1.5 A or 3 A on the configuration channel"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "power-isolated",
+  "power-boost",
+  "low-noise-analog",
+  "microvolt"
+ ],
+ "distinct_because": "Sub-half-microvolt audio inputs share a small board with an isolated converter and a 48 V boost, with barrier capacitance itself a noise path.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "5 V USB-C in; isolated bipolar audio rails; 48 V phantom",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "CC pins sensed so converters start only with 1.5 A or 3 A advertised",
+  "Isolated supply with low barrier capacitance and no copper bridging the barrier",
+  "48 V within P48 tolerance at 20 mA, post-filtered, surviving 28 mA with both inputs shorted",
+  "6.81 kohm feeds matched to 0.1 % or better",
+  "Input clamps and series elements sized for coupling-capacitor discharge without adding significant noise",
+  "Input amplifier plus gain network near 2.6 nV/rtHz or lower total",
+  "Converter frequencies far above audio and synchronised or spaced so beats fall outside it",
+  "Charger-side ground kept off the metal box, audio ground tied to it",
+  "Phantom feed resistors rated for a continuous short: about 0.34 W each at 48 V"
+ ],
+ "traps": [
+  "Negotiating higher PD voltages that many phone chargers lack",
+  "Large Y capacitor across the barrier that reconnects the hum loop",
+  "Two free-running converters with an audible difference frequency",
+  "Tiny clamp diodes destroyed by the 48 V capacitor dump"
+ ],
+ "left_open": [
+  "one or two converter stages",
+  "amplifier choice",
+  "gain control type",
+  "output connector",
+  "clip indication",
+  "layers and size"
+ ],
+ "arithmetic": [
+  "2 x 10 mA x 48 V = 0.96 W; both shorted 2 x 48/3405 ohm = 28 mA, 1.35 W",
+  "Audio rails about 1.5 W; near 2.5-3 W delivered, about 4.2 W in at 70 % = 0.85 A at 5 V, inside 1.5 A",
+  "-125 dBu = 0.436 uV rms; 150 ohm in 20 kHz = 0.22 uV (-131 dBu); leaves 0.376 uV, 2.66 nV/rtHz",
+  "60 dB gain gives -65 dBu output noise, 83 dB below +18 dBu",
+  "Shorted feed resistor: 48^2 / 6810 = 0.34 W each, four of them 1.35 W"
+ ]
+}

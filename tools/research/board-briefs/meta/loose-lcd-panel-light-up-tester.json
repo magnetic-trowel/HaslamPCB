@@ -1,0 +1,72 @@
+{
+ "slug": "loose-lcd-panel-light-up-tester",
+ "title": "Handheld tester for loose LVDS laptop and monitor panels",
+ "domain": "gap-memory-compute",
+ "idea_id": "gap-memory-compute-17",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Palm-size tester that lights unknown LVDS panels up to 1080p60, with hardware-enforced panel voltage, universal LED backlight supply and photographs scanned from one HyperRAM.",
+ "sources": [
+  {
+   "url": "https://www.olimex.com/Products/OLinuXino/LCD/LCD-OLinuXino-15.6/resources/B156XW04V5.pdf",
+   "what": "Opened, AUO 15.6 in panel datasheet: 3.0-3.6 V supply, 4.0 V absolute max, 166 mA, 2 A inrush, 7-21 V LED supply, power sequence, inputs low or Hi-Z when unpowered, 69.3 MHz clock"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/FPD-Link",
+   "what": "Opened: serialisation by seven and five pairs for 24-bit colour"
+  },
+  {
+   "url": "https://www.latticesemi.com/view_document?document_id=50461",
+   "what": "Opened, ECP5 datasheet: 7:1 LVDS output gearing and 400 MHz LVDS25 (800 Mb/s), showing a small FPGA can drive the panel directly"
+  }
+ ],
+ "challenges": [
+  "lvds",
+  "display-interface",
+  "power-boost",
+  "safety-interlock",
+  "fine-pitch",
+  "surge-esd"
+ ],
+ "distinct_because": "The panel supply must be made incapable of overvoltage independently of firmware, while one x8 DDR memory runs at over 60 % of its peak bandwidth.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 6,
+ "voltages": "USB-C PD 9-20 V in; panel 3.3/5/12 V; LED 12 V and 20-60 V; 3.3, 2.5, 1.8 V and core",
+ "max_current_A": 5,
+ "named_parts": [
+  "x8 1.8 V HyperRAM, 200 MHz (e.g. W956D8MBYA5I or W958D8NBYA5I, both in stock at JLCPCB)"
+ ],
+ "good_design_must": [
+  "Panel voltage bounded by hardware tied to the cable, defaulting to off or 3.3 V with blank logic",
+  "Panel switch passes a brief 2 A inrush yet trips on a short",
+  "Panel supply discharge and LVDS outputs low or high-impedance when panel power is off",
+  "Ten 100 ohm differential pairs length matched within and across channels, with low-capacitance ESD parts",
+  "HyperRAM on its own 1.8 V bank with DQS-timed capture and short matched routing",
+  "Constant-current string outputs with open-string overvoltage clamp and per-string balance and discharge",
+  "Budget near 40 W handled within the PD contract, with a refusal message on weak supplies",
+  "No path for panel or EEPROM pins to back-power the FPGA"
+ ],
+ "traps": [
+  "Voltage chosen by a firmware GPIO that floats or glitches at configuration",
+  "Relying on current limit to protect a 3.3 V panel from 5 V",
+  "Driving LVDS into an unpowered panel",
+  "Assuming 24-bit photographs fit because 373 is below 400 MB/s"
+ ],
+ "left_open": [
+  "FPGA and processor choice",
+  "how cable identity limits the voltage",
+  "backlight topology and how the two backlight types share it",
+  "tester connector and pinout",
+  "flash size and user interface",
+  "layer count and case size"
+ ],
+ "arithmetic": [
+  "1920x1080x60 = 124.4 Mpixel/s: 249 MB/s at 16 bit, 373 MB/s at 24 bit; HyperRAM x8 200 MHz DDR = 400 MB/s peak",
+  "Bursts limited to about 4 us (800 clocks) with roughly 20 clocks overhead give about 390 MB/s, so 24 bit has about 4 % slack",
+  "148.5 MHz pixel clock / 2 channels = 74.25 MHz x 7 = 520 Mb/s per pair; 1366x768 at 69.3 MHz x 7 = 485 Mb/s",
+  "One 16-bit 1080p frame = 4.15 MB; fits a 64 Mbit part (8.39 MB) twice",
+  "Panel 12 V x 1 A = 12 W + backlight 20 W + logic about 3 W = 35 W; at 90 % = 39 W, under 45 W",
+  "4 strings x 60 V x 0.1 A = 24 W, so the 20 W cap binds"
+ ]
+}

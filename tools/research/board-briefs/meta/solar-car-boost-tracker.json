@@ -1,0 +1,76 @@
+{
+ "slug": "solar-car-boost-tracker",
+ "title": "Boost power tracker for our solar race car",
+ "domain": "solar-power",
+ "idea_id": "solar-power-16",
+ "length_band": "short",
+ "summary": "Lightweight 300 W boost maximum-power-point tracker from an 88-cell string to a 90-126 V race-car pack with load-dump protection and isolated CAN.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/World_Solar_Challenge",
+   "what": "Read: 3000 km race; 2025 rules allow 6 m2 of collector and limit the pack to 11 MJ"
+  },
+  {
+   "url": "https://github.com/fl4p/fugu-mppt-firmware/issues/2",
+   "what": "Read: tracker builders report about 40 % output transients when the load is cut, and noise problems cured by reducing switch-node ringing"
+  },
+  {
+   "url": "https://www.enfsolar.com/pv/cell-datasheet/1740",
+   "what": "Search result: 125 mm back-contact cell, Vmpp 0.612-0.632 V, Impp 5.79-5.89 A, Voc 0.713-0.73 V"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "gate-drive",
+  "high-voltage",
+  "thermal",
+  "isolation-signal",
+  "emi-source"
+ ],
+ "distinct_because": "Efficiency and mass are both the headline, and the load can vanish from a boost stage at full power.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "48-56 V working, 70 V max in; 90-126 V out, 140 V clamp; 12 V CAN side",
+ "max_current_A": 9,
+ "named_parts": [],
+ "good_design_must": [
+  "Synchronous boost with switches rated 150 V or more with margin above the 140 V clamp; 200 V is a sensible class",
+  "Hardware overvoltage trip that stops switching in microseconds, independent of firmware",
+  "Blocks pack-to-array reverse current when dark, including through the synchronous switch, with under 1 mA pack drain",
+  "Written loss budget totalling 4.5 W or less at 300 W, split over inductor copper, core, conduction and switching",
+  "Controlled gate drive and damped switch node; current sensing that rejects common-mode switching steps",
+  "Isolated CAN with the bus side fed from the car's 12 V",
+  "Output capacitors rated for 140 V with DC-bias derating considered",
+  "Total mass estimate under 150 g including inductor"
+ ],
+ "traps": [
+  "Relying on the MCU ADC loop for overvoltage",
+  "Shared-bus voltage keeping the body diode path energised at night",
+  "100 V switches or 100 V capacitors on a 126 V bus",
+  "Class 2 ceramics losing most of their capacitance at 126 V, so the dump overshoots",
+  "Contactor recloses a 126 V pack onto an output sitting near array voltage, or a connector is plugged live: uncontrolled inrush"
+ ],
+ "left_open": [
+  "GaN or silicon",
+  "switching frequency",
+  "inductor",
+  "microcontroller",
+  "blocking device at the output",
+  "reported trade between mass and efficiency",
+  "pack-side and logic supply source",
+  "inrush handling when the pack returns",
+  "connector family, fusing and moisture protection"
+ ],
+ "arithmetic": [
+  "Idea corrected: eight 300 W trackers would be 2.4 kW, more than 6 m2 of silicon can give; four strings of 88 cells = 352 cells x about 155 cm2 = 5.5 m2, about 1.27 kW",
+  "88 x 0.62 V = 54.6 V, x 5.83 A = 318 W STC; at 60 C cell about 285 W",
+  "88 x 0.73 V = 64 V Voc at 25 C, plus about 88 x 1.74 mV x 25 K = 3.8 V at 0 C = 68 V, under 70 V",
+  "11 MJ = 3.06 kWh pack",
+  "30 cells x 3.0-4.2 V = 90-126 V",
+  "98.5 % at 300 W = 4.5 W loss; 99 % = 3 W",
+  "Output 300 W / 90 V = 3.3 A; four units 13 A",
+  "Load dump: 2.4 A into 20 uF rises 0.12 V/us, so 126 to 140 V in about 120 us"
+ ]
+}

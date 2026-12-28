@@ -1,0 +1,72 @@
+{
+ "slug": "air-sampling-smoke-detector",
+ "title": "Air-sampling smoke detector main board",
+ "domain": "security-safety",
+ "summary": "Main board of an aspirating detector: laser scatter front end at tens of picoamps, sensorless blower drive, airflow supervision and fail-safe relays.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Aspirating_smoke_detector",
+   "what": "Sampling pipes, filtering, laser chamber, several alarm levels and integrity monitoring of the air path"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Smoke_detector",
+   "what": "Obscuration ratings: photoelectric 0.70-13 %/m, aspirating 0.005-20.5 %/m"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUF52",
+   "what": "Modulated photoelectric chain with 18 pA rms input noise over 300 pulses, as a yardstick"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "picoamp",
+  "motor-drive",
+  "emi-sensitive",
+  "industrial-24v",
+  "safety-interlock"
+ ],
+ "distinct_because": "A 20 pA synchronous optical signal shares a board with a three-phase blower drive, and airflow loss is itself a safety fault to be measured to a few percent.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "18-30 V in; 5 V, 3.3 V, quiet analogue rail; isolated RS-485 supply",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Photodiode input guarded against leakage and shielded from laser drive and motor phases, with the photodiode at the chamber end",
+  "Laser power measured or regulated well below 0.5 %, over minutes, using the monitor photodiode; its tracking error over temperature is larger than that, so slow drift is corrected by temperature or a slowly tracked clean-air baseline",
+  "Modulation frequency distinct from motor commutation, PWM and converter harmonics, with synchronous detection",
+  "Range for 4 nA rising background plus the 5 %/m signal (about 20 nA) while resolving 20 pA",
+  "Flow sensing that resolves a few percent with air temperature compensation",
+  "Fault relay energised in the healthy state, dropped by watchdog, supply loss, laser and airflow faults",
+  "Lid switch interrupts laser current in hardware",
+  "RS-485 isolated, and surge and miswiring protection on all field terminals",
+  "Average current budget below 400 mA including relays held in"
+ ],
+ "traps": [
+  "Laser drive return current shared with the photodiode amplifier ground, giving a steady false smoke signal",
+  "Calling clean-air background zero, so laser drift or ageing reads as smoke",
+  "Relying on motor speed alone as proof of airflow",
+  "Normally open fault contact that is silent when the board is dead"
+ ],
+ "length_band": "medium",
+ "idea_id": "security-safety-04",
+ "left_open": [
+  "processor",
+  "modulation frequency and detection scheme",
+  "motor driver",
+  "flow sensing method",
+  "rails and partitioning",
+  "log memory"
+ ],
+ "arithmetic": [
+  "0.005 %/m = 5e-5 per m; 5 mW x 5e-5 x 5 mm viewed path = 1.25 nW scattered; about 4 % collected at 0.42 A/W = 21 pA (geometry assumed)",
+  "0.5 % of 4 nA = 20 pA",
+  "5 %/m is 1000 times 20 pA = 20 nA",
+  "Shot noise of 4 nA: sqrt(2*1.6e-19*4e-9) = 36 fA/rtHz, negligible at 1 Hz bandwidth",
+  "One of ten equal holes blocked: at most 10 % flow loss at constant pressure, less with pipe and blower resistance",
+  "Supply: blower 6 W = 250 mA at 24 V, electronics and laser about 1.2 W = 50 mA, relays 20-60 mA; about 360 mA, below 400 mA; 24 h needs 9.6 Ah",
+  "Log: 2.6 million one-second readings a month; 16 bytes a minute gives 43 200 x 16 = 0.7 MB"
+ ]
+}

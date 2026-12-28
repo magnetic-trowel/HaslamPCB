@@ -1,0 +1,75 @@
+{
+ "slug": "calculable-vhf-noise-diode-source",
+ "title": "Calculable noise source with a 2D3B vacuum diode",
+ "domain": "rf-test",
+ "idea_id": "rf-test-08",
+ "length_band": "terse",
+ "audience": "education",
+ "summary": "Temperature-limited 2D3B vacuum-diode noise source, 0 to 7 dB ENR from 200 kHz to 200 MHz, with filament-controlled anode current and output fault protection.",
+ "sources": [
+  {
+   "url": "https://electronicprojectsforfun.wordpress.com/making-noise/noise-sources-i-have-built/a-tube-noise-source-using-the-2d3b-tube/",
+   "what": "Opened: 0-7 dB ENR, +/-0.1 to 0.2 dB flatness and 20 dB return loss 0.2-200 MHz, tube 2.2 V/110 mA and 150 V/5 mA, solder-in, lead resonance"
+  },
+  {
+   "url": "https://electronicprojectsforfun.wordpress.com/making-noise/noise-sources-i-have-built/a-tube-noise-source-using-the-2d2s-tube/",
+   "what": "Opened: a broken filament can touch the anode and discharge the HV capacitor into the RF output, so a limiter is used"
+  },
+  {
+   "url": "https://i0.wp.com/electronicprojectsforfun.wpcomstaging.com/wp-content/uploads/2017/08/tube2d3bdatasheet.png",
+   "what": "Opened: scan of the 2D3B data sheet: 38 mm x 10.2 mm maximum, four 0.4 mm leads (anode, cathode, cathode, anode), anode 150 V maximum, filament 2.2 V nominal, 2.3 V and 110 mA maximum, 2.4 pF"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "low-noise-analog",
+  "rf-hf",
+  "emi-sensitive",
+  "surge-esd",
+  "through-hole"
+ ],
+ "distinct_because": "A 150 V converter and a slow exponential filament loop serve an output where one microvolt is full scale.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "12 V in; just under 150 V anode; up to 2.2 V filament",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "2D3B"
+ ],
+ "good_design_must": [
+  "DC anode current sensed at 1 % without upsetting the 50 ohm RF path",
+  "Loop compensated for slow filament lag and steep emission, with hard filament voltage/current limit and soft start",
+  "Broadband 50 ohm termination and anode feed from 200 kHz to 200 MHz with minimum tube lead inductance",
+  "DC blocked output",
+  "Limiter plus small, current-limited stored HV energy for the anode short case",
+  "HV converter ripple filtered and shielded so output spurs are far below 1 uV",
+  "HV spacing, bleeder and shutdown on open filament",
+  "Anode supply tolerance keeps the tube at or below 150 V while staying saturated at 5 mA"
+ ],
+ "traps": [
+  "Large HV reservoir capacitor able to dump into the output",
+  "Loop winding up the filament drive at cold start",
+  "Anode choke resonances inside 200 kHz-200 MHz",
+  "Limiter or blocking capacitor capacitance spoiling return loss"
+ ],
+ "left_open": [
+  "HV converter topology",
+  "filament drive linear or switched",
+  "limiter circuit",
+  "meter scale",
+  "board size and shielding",
+  "warm-up and fault indication",
+  "HV off switch and discharge",
+  "behaviour if the filament opens",
+  "microcontroller or none"
+ ],
+ "arithmetic": [
+  "ENR = 10 log10(20 I R): 1 mA x 50 ohm = 0 dB; 5 mA = 7.0 dB (idea listed 0.5 mA as 0 dB; it is -3 dB, so the range was corrected)",
+  "1 % current error = 0.04 dB",
+  "Excess noise at 7 dB: 5kT0B = 2.0e-14 W in 1 MHz = 1.0 uV rms in 50 ohm",
+  "Anode 150 V x 5 mA = 0.75 W, filament 2.2 V x 110 mA = 0.24 W; well inside 12 W",
+  "150 V straight into 50 ohm would be 450 W peak, hence energy limiting",
+  "Tube 2.4 pF at 200 MHz is about 330 ohm across the 50 ohm termination: return loss about 22 dB from capacitance alone if uncompensated, so 20 dB is tight but feasible"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "pocket-sipm-bias-supply",
+ "title": "Coin-sized bias supply for a pocket scintillator",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-12",
+ "length_band": "terse",
+ "summary": "Micropower 28-42 V bias supply for one SiPM, temperature-tracking and quiet enough to sit against the pulse amplifier.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/194457/log/229126",
+   "what": "Opened: MAX1932 drew 4.35 mA from 3.3 V at 41 V; burst boost plus linear regulator averaged about 600 uA unloaded and 650 uA with a SiPM; struggles at high count rate"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2002.01700",
+   "what": "Opened: SiPM supply paper; instability plus noise must be below 10 mV; 1 mV gives about 0.05 % gain; load changes are a further problem"
+  },
+  {
+   "url": "https://docs.broadcom.com/doc/AFBR-S4N44C013-DS",
+   "what": "Opened datasheet: breakdown 26.9 V typical, 26 mV/K, dark current 0.5 uA at 3 V and 3.4 uA at 7 V overvoltage, about 1 nF or less"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "battery-ultra-low-power",
+  "photodiode",
+  "low-noise-analog",
+  "sensor-placement"
+ ],
+ "distinct_because": "The power-saving burst itself resembles the signal being measured, and all control overhead must fit in a fraction of a milliamp.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "3.3 V in; 28-42 V out, internal store above that",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Average input current under 0.7 mA including dividers, reference and temperature circuit at 5 uA load",
+  "High-voltage store followed by a low-dropout linear or strongly filtered stage so burst ripple does not reach the output",
+  "Converter able to refill at 50 uA continuous load at 42 V",
+  "Remote temperature sensor connection at the crystal, positive voltage slope adjustable about 20-35 mV/C",
+  "High-value feedback dividers kept from leakage and pickup, current accounted for",
+  "Shielded or low-stray inductor and slow enough edges for an amplifier a few millimetres away",
+  "Capacitors rated and derated for the internal voltage, with height under 3 mm",
+  "Enable off removes divider and reference current, total below 5 uA, output falls to a safe level",
+  "Reference and divider drift low enough for the 100 mV window, which also covers the load change"
+ ],
+ "traps": [
+  "Boost ripple filtered only by a ceramic whose capacitance has collapsed at 40 V",
+  "Temperature sensed on the board beside the converter",
+  "Feedback divider drawing tens of microamps at 42 V, reflected about 20-fold to the input",
+  "Compensation with the wrong sign"
+ ],
+ "left_open": [
+  "burst boost with linear stage or another scheme",
+  "voltage and slope setting method",
+  "sensor type at the crystal",
+  "connector or solder pads",
+  "short-circuit limit",
+  "burst timing"
+ ],
+ "arithmetic": [
+  "5 uA x 42 V = 0.21 mW; 0.7 mA x 3.3 V = 2.3 mW, so nearly all the budget is overhead; the published circuit reached 0.6-0.65 mA",
+  "50 uA x 42 V = 2.1 mW; from a 50 V store 2.5 mW; at 60 % conversion 4.2 mW = 1.3 mA, hence the relaxed limit near a source",
+  "50 C x 26 mV = 1.3 V, x 35 mV = 1.75 V of tracking; 100 mV error is 6-8 % of that",
+  "10 mV x 0.05 %/mV = 0.5 % gain; 100 mV about 2-5 % depending on overvoltage",
+  "10 uA divider at 42 V = 0.42 mW, about 0.2 mA at the input at 60 %",
+  "35 mV/C for the second detector and the 5/50 uA loads are engineering estimates",
+  "Drift: 42 V x 35 C x 25 ppm/C = 37 mV for the reference alone, and as much again for the divider, so both need to be about 25 ppm/C or better",
+  "42/3.3 = 12.7, over 60 % conversion = 21-fold current reflection",
+  "Board and parts under 3 mm beneath an amplifier 5 mm above leaves 2 mm or more clear"
+ ]
+}

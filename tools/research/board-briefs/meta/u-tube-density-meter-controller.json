@@ -1,0 +1,71 @@
+{
+ "slug": "u-tube-density-meter-controller",
+ "title": "Density meter controller: vibrating glass U-tube, optical pickup, Peltier block",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-24",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Drives and times a vibrating glass U-tube with optical pickup and holds its block to 5 mK with a Peltier, on one board.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Oscillating_U-tube",
+   "what": "Opened: density from period squared, piezo drive, optical pickup, Peltier control, air and water calibration, viscosity error"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6479486/fullTextXML",
+   "what": "Opened: glass resonator example at 2000 rad/s with Q of 1000, pulsed excitation and free-decay measurement"
+  },
+  {
+   "url": "https://patents.google.com/patent/US10119895B2/en",
+   "what": "Opened: glass oscillators near 300 Hz, wide Q range, forced period differs from free period because of excitation phase errors"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "thermal",
+  "precision-adc",
+  "clock-jitter",
+  "mixed-signal"
+ ],
+ "distinct_because": "Drive phase and drive-to-pickup crosstalk translate directly into density error while a 3 A bidirectional thermal drive runs on the same board.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 4,
+ "voltages": "12 V in; about 20 V pk-pk piezo; 5 V, 3.3 V analogue and digital",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Pickup amplifier handles 20 uA steady current with 0.2 uA of modulation without saturating",
+  "Total drive-to-pickup phase error well below one degree over 280-450 Hz, or measurement in free decay",
+  "Crosstalk from piezo drive to photodiode controlled at the shared connector and cable",
+  "Timebase within 1 ppm over 15-35 C, so a TCXO or better rather than a plain crystal",
+  "Reciprocal timing or full waveform fit reaching about 3 ppm in seconds",
+  "Smooth bidirectional Peltier drive with filtered current, 3 A",
+  "Four-wire ratiometric PT100 reading resolving about 1 mK, with low self-heating",
+  "Hardware over-temperature cut-off independent of firmware"
+ ],
+ "traps": [
+  "Measuring the driven period with uncorrected amplifier phase",
+  "Raw PWM across the Peltier and its cable beside nanoamp signals",
+  "Ordinary crystal drift of tens of ppm mistaken for density",
+  "Peltier return current shared with the PT100 or pickup reference"
+ ],
+ "left_open": [
+  "driven or free-decay measurement",
+  "switching or linear Peltier drive",
+  "analogue or digital oscillation loop",
+  "processor and converters",
+  "how the piezo voltage is generated",
+  "LED modulation or steady light"
+ ],
+ "arithmetic": [
+  "2000 rad/s = 318 Hz, period 3.14 ms; Q 1000 gives amplitude time constant 2Q/w = 1.0 s",
+  "rho = A t^2 - B with B near 1.9 g/cm3 (estimate for a glass tube): 1e-4 corresponds to 1e-4/(2 x 2.9) = 17 ppm; 2e-5 is 3.4 ppm or about 11 ns of one period",
+  "Phase: df/f = dphi/(2Q) = 0.01745/2000 = 8.7 ppm per degree, 0.5e-4 g/cm3",
+  "Ethanol expands about 0.00085 g/cm3 per C, so 0.03 C is 2.6e-5 and 0.005 C is 0.4e-5",
+  "Power: Peltier 36 W + fan 2.4 W + electronics about 2 W = 40 W of 60 W",
+  "Piezo 10 nF at 450 Hz, 10 V peak: 0.28 mA peak",
+  "PT100: 1 mK = 0.385 mohm, 0.385 uV at 1 mA"
+ ]
+}

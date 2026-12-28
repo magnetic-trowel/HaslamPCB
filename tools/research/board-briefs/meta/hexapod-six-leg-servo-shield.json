@@ -1,0 +1,85 @@
+{
+ "slug": "hexapod-six-leg-servo-shield",
+ "title": "Uno shield for a 12-servo walking robot",
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-01",
+ "length_band": "short",
+ "summary": "Uno R3 shield generating 12 servo signals with six separately protected leg feeds from a 6 V, 10 A supply.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://forum.arduino.cc/t/power-requirements-for-18-mg996r-servos/1157351",
+   "what": "Opened: 18-servo hexapod, 1.5 A at 5 V and 2.5 A at 6 V stall, reported servo-board burnouts above 10 A, full stall current for 5-10 ms at each start"
+  },
+  {
+   "url": "https://forum.arduino.cc/t/servos-backfeeding-voltage/1469158",
+   "what": "Opened: voltage on a disabled servo rail arriving through signal pins; advice to stop pulses"
+  },
+  {
+   "url": "https://learn.adafruit.com/16-channel-pwm-servo-driver/hooking-it-up",
+   "what": "Opened: do not power servos from the Arduino 5 V pin; bulk capacitance rule of thumb"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Opened: Uno R3 pinout, 5 V logic, I2C shared with A4 and A5"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+   "what": "read: example 2.7-23 V, 5.5 A, 28 mohm eFuse with adjustable limit, blanking timer passing up to twice the limit, latch-off variants, fault pin on the TPS259470, -15 V input tolerance"
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/datasheets/PCA9685.pdf",
+   "what": "read: 16-channel 12-bit PWM over I2C, 24-1526 Hz, 2.3-5.5 V supply"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "motor-drive",
+  "mixed-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Six independently tripping high-side feeds share a small shield, and the control signals must be gated together with each feed.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "6 V servo supply; 5 V Uno logic",
+ "max_current_A": 10,
+ "named_parts": [
+  "Arduino Uno R3",
+  "MG996R class servos"
+ ],
+ "good_design_must": [
+  "Six independent high-side switches that pass 5 A for 10 ms, trip a sustained overload above about 3 A within 0.5 s, and latch until the sketch resets them",
+  "A shorted or jammed leg does not pull down the shared 6 V input",
+  "Trip state readable per leg by the Uno",
+  "Both signals of a leg forced low or high impedance in hardware when that leg is off or tripped",
+  "Supply plus ground drop within 0.25 V at 10 A total and 1.7 A per leg",
+  "Reverse supply survived, bulk capacitors included",
+  "Servo supply and Uno 5 V separate, common ground without 10 A returning through the Uno header",
+  "Input connector and copper rated for 10 A; low-profile or insulated underside over the USB socket"
+ ],
+ "traps": [
+  "Fast current limit that trips on every normal step",
+  "Fault that cuts power but leaves pulses backfeeding the servo",
+  "Reverse protection placed after the bulk capacitors",
+  "Using so many Uno pins for enables and faults that the serial pins or I2C are lost"
+ ],
+ "left_open": [
+  "eFuses or MOSFETs with separate sensing",
+  "PWM generation",
+  "how the signals are gated",
+  "bulk capacitance",
+  "supply connector",
+  "header rows and orientation",
+  "copper weight"
+ ],
+ "arithmetic": [
+  "Leg stalled 2 x 2.5 = 5 A; five legs walking at about 1 A each plus one stalled = 10 A, the supply rating",
+  "10 A over six legs = 1.7 A average per leg",
+  "Drop, supply and ground together: 3 mohm shared x 10 A = 30 mV plus about 40 mohm per leg (28 mohm switch and copper) x 1.7 A = 67 mV; total about 97 mV against 250 mV",
+  "Heat: 10^2 x 3 mohm = 0.3 W shared; 6 x 1.67^2 x 40 mohm = 0.67 W in the legs; about 1 W total",
+  "Uno pins: 20 less 2 serial and 2 I2C = 16; six enables and six fault inputs use 12",
+  "Example eFuse blanking: 1.51 V x 120 nF / 1.8 uA = 100 ms, between 10 ms and 0.5 s; a 3 A limit passes up to 6 A meanwhile",
+  "12 headers at 2.54 mm = 30.5 mm in one row, inside a roughly 69 x 53 mm shield"
+ ]
+}

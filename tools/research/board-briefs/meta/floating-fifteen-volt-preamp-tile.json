@@ -1,0 +1,62 @@
+{
+ "slug": "floating-fifteen-volt-preamp-tile",
+ "title": "Floating ±15 V supply tile for a sensor preamp",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-03",
+ "length_band": "terse",
+ "challenges": [
+  "power-isolated",
+  "low-noise-analog",
+  "ground-partition",
+  "castellated-module"
+ ],
+ "est_layers": 2,
+ "size_class": "S",
+ "summary": "Solder-down 1.5 W module giving isolated, low-noise +/-15 V at 50 mA from 5 V with very low barrier capacitance.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn6505b.pdf",
+   "what": "Opened: 2.25-5.5 V push-pull transformer driver, 1 A, and catalogue transformers measured with it"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slla566/slla566.pdf",
+   "what": "Opened: parasitic capacitance and ringing in push-pull isolated supplies drive common-mode current across the barrier"
+  }
+ ],
+ "distinct_because": "Judged on common-mode current through the barrier into a sensor cable, not on differential ripple.",
+ "est_parts": 30,
+ "voltages": "4.75-5.25 V in; isolated +/-15 V out",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Transformer with low interwinding capacitance, total barrier capacitance 30 pF or less including the board",
+  "No copper overlap between primary and secondary areas on any layer",
+  "Enough unregulated headroom at 4.75 V input and full load, without excess regulator heat at 5.25 V and light load",
+  "Post-regulation of both polarities with useful rejection at the ripple frequency",
+  "Symmetrical primary drive or another means of avoiding transformer saturation",
+  "Slowed or damped edges to cut common-mode current",
+  "Short-circuit protection on both outputs and stable behaviour with unequal loads",
+  "Edge contacts grouped by side of the barrier, no parts underneath"
+ ],
+ "traps": [
+  "Large capacitor across the barrier added by habit for emissions",
+  "Transformer chosen for isolation rating without checking its capacitance",
+  "Regulators running out of headroom at low input and full load",
+  "Input and output copper overlapping under the transformer on two layers"
+ ],
+ "left_open": [
+  "topology",
+  "transformer",
+  "regulators",
+  "shielding or balancing of the barrier",
+  "edge-contact arrangement",
+  "soft start"
+ ],
+ "arithmetic": [
+  "2 x 15 V x 50 mA = 1.5 W out",
+  "At 70 %: 2.14 W in, 0.43 A at 5 V, 0.45 A at 4.75 V; 0.64 W heat",
+  "With +/-17 V before regulation: 1.70 W, regulators lose 0.2 W, leaving 0.44 W for driver, transformer and rectifiers",
+  "Low-noise linear regulators in this class are about 15 uV RMS, so 100 uV leaves room for coupled ripple"
+ ]
+}

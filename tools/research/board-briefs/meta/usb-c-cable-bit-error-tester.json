@@ -1,0 +1,71 @@
+{
+ "slug": "usb-c-cable-bit-error-tester",
+ "title": "USB-C cable tester that counts bit errors",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-12",
+ "length_band": "medium",
+ "summary": "Desktop tester that runs 5 Gbit/s pseudo-random data through all four SuperSpeed pairs of a USB-C cable, measures VBUS and ground milliohms and reads the e-marker.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/08/11/usb-c-cable-tester-is-compact-and-affordable/",
+   "what": "Opened: open cable tester that checks only basic continuity"
+  },
+  {
+   "url": "https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf",
+   "what": "Opened: 500 mV VBUS and 250 mV ground IR drop including mated contacts, 40 mohm contact limit, -7 dB at 2.5 GHz for Gen1-only cable"
+  },
+  {
+   "url": "https://www.latticesemi.com/Products/FPGAandCPLD/ECP5",
+   "what": "Opened: ECP5-5G 5 Gbit/s SERDES, channel counts per device and package"
+  }
+ ],
+ "challenges": [
+  "usb-ss",
+  "fpga-bga",
+  "clock-jitter",
+  "precision-adc",
+  "surge-esd",
+  "mixed-signal"
+ ],
+ "distinct_because": "The cable ground being measured is shorted by the tester's own board unless one end is separated, while that same ground is the return for 5 Gbit/s pairs.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "12 V in; 5 V, 3.3 V, 1.8 V and FPGA core and transceiver rails",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Four transmit lanes to one receptacle and four receive lanes to the other with no high-speed switches (one direction covers passive pairs; orientation is resolved by lane identity)",
+  "Separate DC ground and shell of one receptacle from board ground while giving the pairs a low-impedance RF return",
+  "Four-wire sensing at the receptacle pins for VBUS and for ground",
+  "AC coupling and 90 ohm differential routing with matched receptacle launches",
+  "Low-jitter reference clock and quiet transceiver supplies",
+  "VCONN on the correct CC pin for either orientation, current limited",
+  "ESD parts of sub-picofarad capacitance on fast pairs; current-limited VBUS and fault detection",
+  "FPGA chosen with four bonded-out transceivers in the exact package"
+ ],
+ "traps": [
+  "Measuring ground resistance through the common board plane or connector shells",
+  "Picking an FPGA package with only two transceivers bonded out",
+  "Adding orientation muxes that spend the 2 dB channel budget",
+  "Using a USB-C power port that gets confused with the test ports"
+ ],
+ "left_open": [
+  "FPGA family",
+  "ground separation method",
+  "test current",
+  "margin sweep through transmitter swing or other calibrated means",
+  "MCU or soft core",
+  "power tree"
+ ],
+ "arithmetic": [
+  "3e10 bits / 5e9 = 6 s, zero errors gives BER < 1e-10 at 95 %; about 8 sweep steps x 1 s (5e9 bits each) + resistance, e-marker and continuity = roughly 20 s, inside half a minute; 10 min = 3e12 bits",
+  "500 mV / 5 A = 100 mohm; 250 mV / 5 A = 50 mohm",
+  "1 V to 0.25 V = 12 dB of drive range",
+  "3 mohm at 1 A = 3 mV, easily resolved",
+  "FPGA, transceivers and conversion loss about 5-6 W, plus 1 A test current at 5 V = 5 W: inside 24 W",
+  "ECP5-5G parts all showed zero stock at JLCPCB; Artix-7 XC7A35T/50T/100T-2FGG484 (four transceivers, faster than 5 Gbit/s; from general knowledge, datasheet not opened) showed 100+ stock",
+  "Outer-layer FR-4 pair at 2.5 GHz estimated at 0.15-0.2 dB/cm: 8 cm total is 1.2-1.6 dB, leaving a few tenths for receptacles, capacitors and ESD parts, so 2 dB is tight but possible"
+ ]
+}

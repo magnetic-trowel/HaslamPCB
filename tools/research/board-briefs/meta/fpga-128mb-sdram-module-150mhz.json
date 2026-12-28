@@ -1,0 +1,76 @@
+{
+ "slug": "fpga-128mb-sdram-module-150mhz",
+ "title": "128 MB SDRAM module for our club's FPGA consoles",
+ "domain": "fpga-boards",
+ "summary": "Two-chip 128 MB SDR SDRAM module on a fixed 40-pin 2.54 mm header with guaranteed 150 MHz memory-test margin.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/alijani1/MemTest256",
+   "what": "frequency bands: below 130 MHz marginal, 145-150 good, most cores need 126 MHz"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/MiSTer-devel/Hardware_MiSTer/master/releases/sdram_xsds_3.0.pdf",
+   "what": "published schematic: header pinout, DQM tied to A11/A12, CKE high, second select by single-gate inverter, 5 V fed regulator"
+  },
+  {
+   "url": "https://github.com/jotego/jtsdram",
+   "what": "sanity-check suite for these modules; clock phase cannot be controlled precisely from the FPGA"
+  },
+  {
+   "url": "https://www.misterfpga.org/viewtopic.php?p=8579",
+   "what": "search result only: supply conditioning and signal integrity blamed"
+  },
+  {
+   "url": "https://www.misterfpga.org/viewtopic.php?p=25980",
+   "what": "search result only: 140-141 MHz stable, 150 MHz reached after shortening header pins"
+  }
+ ],
+ "challenges": [
+  "sdram",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "A fixed pinout with two ground pins, two loads per line and a derived chip select must hit a guaranteed clock rate with no change at the driver end.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 4,
+ "voltages": "5 V and 3.3 V from header; 3.3 V memory",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "DE10-Nano (host)"
+ ],
+ "good_design_must": [
+  "Header pinout exactly as listed, with the socket on the correct side and pin 1 orientation checked",
+  "DQML to A11, DQMH to A12, CKE high on both chips",
+  "Second chip select from a sub-3 ns gate, or equivalent, with its delay counted in the 6.67 ns setup budget",
+  "Continuous ground reference under the bus from the header ground pins to both chips",
+  "Low-impedance 3.3 V with local decoupling at every VDD/VDDQ pair",
+  "Matched, short clock branches to both chips, isolated from DQ8 and A11",
+  "Any series damping placed for the actual driver direction; data lines are bidirectional"
+ ],
+ "traps": [
+  "Slow inverter for the second select",
+  "Relying on capacitors alone while return current detours through a split plane",
+  "Using the shared header 3.3 V directly without filtering",
+  "Mirrored header pinout on a bottom-mounted socket"
+ ],
+ "length_band": "short",
+ "idea_id": "fpga-boards-05",
+ "left_open": [
+  "supply from 5 V or 3.3 V pin",
+  "damping or termination",
+  "chips on one or both sides",
+  "select gate",
+  "layer use",
+  "which way the module overhangs the header, and socket height"
+ ],
+ "arithmetic": [
+  "2 x 512 Mbit = 1 Gbit = 128 MB",
+  "1/150 MHz = 6.67 ns; a 3-4 ns gate leaves about 3 ns less flight time and 1.5 ns setup",
+  "36 signals + 5 V + 3.3 V + 2 GND = 40 pins",
+  "5 V to 3.3 V linear at 0.3 A: 0.51 W"
+ ],
+ "notes": "512 Mbit x16 TSOP parts (AS4C32M16SB, IS42S16320F) show near-zero JLCPCB stock on 2026-12-25, hence customer-supplied chips."
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "navtex-dual-channel-receiver",
+ "title": "NAVTEX receiver, 518 and 490 kHz together",
+ "domain": "marine-rv",
+ "summary": "Always-on two-channel MF NAVTEX receiver with antenna feed over coax, message store and isolated NMEA 0183.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/NAVTEX",
+   "what": "Opened: 490 and 518 kHz, 100 baud, 170 Hz shift, SITOR-B coding with repeated characters"
+  },
+  {
+   "url": "https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.61097-6.2005.pdf",
+   "what": "Opened, IEC 61097-6: 2 uV e.m.f. at 50 ohm for < 4 % character errors, +70 dB interferer beyond 3 kHz, 200 messages of 500 characters per receiver, NRX sentences"
+  },
+  {
+   "url": "https://open-boat-projects.org/en/navtex-decoder-encoder-mit-hintergrundinfos/",
+   "what": "Opened: 10 minute station slots, hobby reception with an active whip"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/NMEA_0183",
+   "what": "Opened: 4800 baud, RS-422 style signalling, isolated listeners"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "emi-sensitive",
+  "isolation-signal",
+  "automotive-transient",
+  "mixed-signal"
+ ],
+ "distinct_because": "Microvolt signals at exactly the frequencies where DC-DC converters switch, received continuously on two channels at milliwatt power.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "10-32 V in; 9-15 V antenna feed; 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Supply converter frequency and harmonics (including spread) kept clear of 490 and 518 kHz, or linear regulation within the power budget, with filtering",
+  "Front-end selectivity and dynamic range that tolerate a +70 dB interferer beyond 3 kHz",
+  "Narrow filtering around each 170 Hz shift signal, both channels simultaneously",
+  "Receiver tuning within 10 Hz (19 ppm) in total over -10 to +55 C, ageing included, untrimmed",
+  "Antenna feed current-limited with fault sensing, and injection that does not add supply noise to the input",
+  "Common-mode rejection at the coax: isolated or transformer-coupled input with the shield handled deliberately",
+  "Isolated NMEA 0183 driver and a USB port that does not inject laptop noise",
+  "Reverse, load-dump and surge protection to 32 V systems"
+ ],
+ "traps": [
+  "A 500 kHz buck converter landing between the two channels",
+  "Tying coax shield, USB shell and battery negative together at random",
+  "Trusting DSP filtering alone while the ADC overloads on a nearby broadcaster",
+  "NMEA isolator powered by a noisy little isolated converter"
+ ],
+ "arithmetic": [
+  "Power: 0.75 W at 12 V = 62 mA, 1.5 Ah a day; antenna 20 mA x 12 V = 0.24 W leaves 0.51 W for the receiver",
+  "10 Hz at 518 kHz = 19 ppm total tuning error",
+  "2 uV e.m.f. = 1 uV across 50 ohm = -107 dBm; +70 dB = -37 dBm, about 3.2 mV",
+  "Character rate: 100 baud / 7 bits / 2 repeats = 7.1 char/s per channel, far under 4800 baud",
+  "Store: 2 x 200 x 500 = 200 kB"
+ ],
+ "length_band": "short",
+ "idea_id": "marine-rv-08",
+ "left_open": [
+  "receiver architecture",
+  "processor",
+  "supply scheme and whether anything switches",
+  "NMEA sentence details",
+  "board size and enclosure",
+  "how USB is isolated or quieted"
+ ],
+ "notes": "Brief asks for hobby use against selected figures from the ship standard; it is not a type-approval request."
+}

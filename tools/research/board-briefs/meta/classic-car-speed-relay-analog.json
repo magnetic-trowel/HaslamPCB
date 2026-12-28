@@ -1,0 +1,64 @@
+{
+ "slug": "classic-car-speed-relay-analog",
+ "title": "Speed relay for an old truck: in at 35 mph, out at 33",
+ "domain": "src-eevblog",
+ "idea_id": "src-eevblog-16",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Processor-free through-hole speed switch that converts a variable-reluctance pickup into a relay drive with thresholds of 35 and 33 mph.",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/beginners/ideas-for-a-speed-activated-switch/",
+   "what": "35 on and 33 off, variable-reluctance cruise-control sensor, 78 and 73 Hz figures, 160 mA relay coil, analogue preference and conflicting schematics"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm2907.pdf",
+   "what": "Tachometer input thresholds, two charge pulses per cycle, ripple against response trade, +/-28 V input limit, 28 V supply limit, regulator behaviour from 9 to 16 V"
+  }
+ ],
+ "challenges": [
+  "automotive-transient",
+  "low-noise-analog",
+  "inductive-load",
+  "through-hole",
+  "surge-esd"
+ ],
+ "distinct_because": "A 6 % hysteresis gap must hold against conversion ripple at only 78 Hz while still acting inside a second, from a pickup spanning more than two decades of amplitude.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "12 V automotive, 9-16 V working, 80 V surge, reverse battery; internal regulated 5-8 V",
+ "max_current_A": 0.25,
+ "named_parts": [],
+ "good_design_must": [
+  "Input limiting that takes 40 Vpp or more without shifting the zero crossing or exceeding the converter's input rating",
+  "Pickup threshold and filtering that ignore ignition pickup at standstill",
+  "Conversion ripple at the comparator well under the 2 mph gap even at 39 Hz, with total response under 1 s",
+  "Thresholds and converter output ratioed to the same regulated reference",
+  "Low-drift timing capacitor and resistors and stable trimmers",
+  "Regulator that still has headroom at 9 V",
+  "Reverse-battery and roughly 80 V load-dump survival with an adequately rated clamp or blocking stage",
+  "Flyback path for a relay coil with no internal suppression, and defined off state at power-up"
+ ],
+ "traps": [
+  "Smoothing with one large capacitor until the relay reacts seconds late",
+  "A ceramic timing capacitor that drifts by more than the half-mph allowance",
+  "Reference that sags with the battery during cranking or at 9 V",
+  "Sizing only for 16 V and letting load dump destroy the converter, rated 28 V"
+ ],
+ "left_open": [
+  "conversion method and chip",
+  "ripple filter order",
+  "surge strategy: clamp or disconnect",
+  "scaling between the trimmer and a range link"
+ ],
+ "arithmetic": [
+  "78 Hz at 35 mph = 2.23 Hz/mph = about 8000 pulses per mile; 33 mph = 73.5 Hz; gap 4.5 Hz or 5.8 %",
+  "half to double scale: 39 to 156 Hz at 35 mph",
+  "half mph at 34 mph = 1.5 % allowed drift",
+  "two charge pulses per cycle at 78 Hz = 156/s: single pole tau 0.3 s gives about 1/(156 x 0.3) = 2.1 % ripple = 0.75 mph pk-pk; at 39 Hz it doubles to 1.5 mph, so a second-order filter is indicated",
+  "pickup amplitude proportional to speed: 0.1 Vpp at 3 mph = 0.67 Vpp at 20, 1.2 Vpp at 35 and 3 Vpp at 90 mph; 40 Vpp is the hot-pickup limit; LM2907 family thresholds are +/-10 to +/-40 mV, so 0.1 Vpp is just enough",
+  "coil 160 mA at 12 V = 75 ohm, about 215 mA at 16 V"
+ ],
+ "notes": "LM2917N-8 DIP showed about 11 pcs at JLCPCB; SOIC and TSSOP versions in the thousands. The customer hand-solders. Pickup amplitudes, vehicle year and the 80 V surge are engineering estimates, and the lock-up clutch use is an assumed purpose, not from the thread."
+}

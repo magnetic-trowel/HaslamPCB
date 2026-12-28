@@ -1,0 +1,77 @@
+{
+ "slug": "mast-top-5g-modem-poe-carrier",
+ "title": "Mast-head carrier for a 5G M.2 modem, powered over its Ethernet cable",
+ "domain": "gap-cellular-uwb-gnss",
+ "summary": "PoE+ powered outdoor carrier that joins a 5G M.2 modem to 2.5 Gbit/s Ethernet through a PCIe controller in a sealed box.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/rm520_5F00_modem_5F00_datasheet.pdf",
+   "what": "Opened, RM520N hardware design v1.1: 3.135-4.4 V, power-off below 3.135 V, 3.0 A continuous and 4 A peak supply, ripple < 100 mV, averaged currents to 1.5 A, -30 to +75 C within 3GPP, PCIe RC mode, USB 2.0 for firmware upgrade"
+  },
+  {
+   "url": "https://forums.quectel.com/t/salvaging-unreliable-mcuzone-mr5210p-m-2-to-ethernet-usb-board-box/38209",
+   "what": "Opened: carrier that loads first requests then hangs, cured by another carrier; supply suspected"
+  },
+  {
+   "url": "https://forums.quectel.com/t/rm520n-gl-rgmii-ethernet-port-issues-drops/29512",
+   "what": "Opened: Ethernet and PCIe link drops with RTL8125 carriers, driver in modem firmware, power complaints"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "Opened: 25.5 W at an 802.3at powered device"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "power-isolated",
+  "ethernet",
+  "pcie",
+  "thermal",
+  "surge-esd"
+ ],
+ "distinct_because": "A burst-loaded low-voltage modem rail made from isolated PoE in a sealed hot box, beside a PCIe-to-2.5G PHY and low-band receivers.",
+ "size_class": "L",
+ "est_parts": 165,
+ "est_layers": 4,
+ "voltages": "42.5-57 V PoE in; about 3.7 V modem rail; 3.3 V and PHY core rail",
+ "max_current_A": 4,
+ "named_parts": [
+  "Quectel RM520N-GL",
+  "Realtek RTL8125B family (industrial-grade variant)",
+  "M.2 Key B socket"
+ ],
+ "good_design_must": [
+  "802.3at Type 2 PD interface with detection, classification, inrush limit and 1500 V-class isolation kept across converter, feedback and magnetics",
+  "Modem rail stays above 3.135 V with < 100 mV ripple at 4 A peak, measured at the socket, with bulk and high-frequency decoupling there",
+  "Controlled-impedance PCIe pairs with AC coupling, reference clock and sideband signals wired for the modem as root complex",
+  "2.5GBASE-T rated magnetics with PoE current rating and low-capacitance surge protection",
+  "Defined thermal path from the underside or top of the modem card to the casting, and converter and PHY heat also led out",
+  "Industrial-grade PHY (RTL8125BI rather than the 0-70 C BG)",
+  "USB-C VBUS cannot back-feed the modem rail; correct CC resistors",
+  "SIM socket with ESD protection close to the modem; connectors on opposite ends"
+ ],
+ "traps": [
+  "Sizing the modem rail from average current, so bursts dip below the shutdown threshold",
+  "Choosing the 0-70 C PHY that has most stock",
+  "Wiring PCIe as if the modem were the endpoint",
+  "Converter noise coupling into the antenna leads and desensing 700-800 MHz"
+ ],
+ "arithmetic": [
+  "Worst continuous: 3 A x 3.7 V = 11.1 W + about 1.5 W PHY = 12.6 W; at 85 % = 14.8 W, under 25.5 W",
+  "Peak: 4 A x 3.7 V = 14.8 W + 1.5 = 16.3 W; at 85 % = 19.2 W, under 25.5 W",
+  "Typical heat: 1.0-1.5 A x 3.7 V = 3.7-5.6 W in the modem",
+  "75 C module limit minus 60 C casting = 15 K; at 5.6 W the path must be below about 2.7 K/W",
+  "Card NR downlink up to 2.4 Gbit/s (SA) matches 2.5GBASE-T; PCIe Gen2 x1 carries 4 Gbit/s after coding"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-cellular-uwb-gnss-06",
+ "left_open": [
+  "converter topology and rail count",
+  "thermal route",
+  "discrete magnetics or integrated jack",
+  "board outline and mounting",
+  "modem reset and power sequencing"
+ ],
+ "notes": "Modem card and probably the magnetics are not JLCPCB assembly items. RTL8125BI-CG showed 388 in stock, BG 5429. 60 C casting and PHY power are estimates."
+}

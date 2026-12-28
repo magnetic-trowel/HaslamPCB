@@ -1,0 +1,72 @@
+{
+ "slug": "five-phase-pentagon-stepper-drive",
+ "title": "Replacement drive for five-phase stepper motors",
+ "domain": "motor-stepper-dc",
+ "idea_id": "motor-stepper-dc-09",
+ "length_band": "short",
+ "summary": "Isolated step/direction microstepping drive for 5-lead pentagon-wound five-phase steppers, 0.75-1.4 A per phase from 24-36 V.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.orientalmotor.com/stepper-motors/technology/2-phase-vs-5-phase-stepper-motors.html",
+   "what": "500 vs 200 steps per turn, microstepping behaviour, vibration"
+  },
+  {
+   "url": "https://www.orientalmotor.com/stepper-motors/technology/stepper-motor-pentagon-bipolar-driver.html",
+   "what": "Pentagon driver uses ten transistors, 10 full steps per electrical cycle, 4 phases on"
+  },
+  {
+   "url": "https://patents.google.com/patent/US5194796",
+   "what": "Ring-connected five-phase motor with five half-bridges; line current differs from phase current in microstepping"
+  },
+  {
+   "url": "https://forum.arduino.cc/t/simple-driver-for-5-phase-vexta-stepper-1000-steps-revolution/678042",
+   "what": "Salvaged five-phase motor, little information available, driver costs about 200 USD"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "gate-drive",
+  "mixed-signal",
+  "isolation-signal",
+  "thermal",
+  "emi-source"
+ ],
+ "distinct_because": "Five coordinated half-bridges feeding a ring of shared windings, with five matched current readings instead of a two-phase driver IC",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "24-36 V in; gate supply, 5 V, 3.3 V, isolated 5 V input side",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Use five half-bridges each rated above 2.8 A peak at 36 V plus regeneration and ringing margin",
+  "Treat lead current as the difference of two winding currents when setting full scale and command waveforms",
+  "Sense all five leads (or four with a checked fifth) with matched gain, tight-tolerance shunts and offset calibration, sampled synchronously with PWM",
+  "Handle extreme duty where a low-side reading window vanishes, by inline sensing or by reconstructing from the leads that sum to zero",
+  "Clamp or absorb regenerated energy on the DC bus and stop back-feed to the supply",
+  "Isolate step, direction, enable and fault with parts good for 250 kHz and low skew",
+  "Hardware overcurrent for lead-to-lead, lead-to-supply and lead-to-ground shorts",
+  "Provide a thermal path to the box wall for continuous standstill current in the worst lead"
+ ],
+ "traps": [
+  "Sizing the bridges and shunts for the phase rating, half the real lead current",
+  "Using RMS heating averaged over a cycle although at standstill one lead sits at peak",
+  "Choosing a three-phase timer and driver and running out of synchronised PWM or simultaneous ADC channels"
+ ],
+ "left_open": [
+  "integrated bridges or discrete FETs",
+  "sensing topology",
+  "MCU",
+  "how current and resolution are set",
+  "bus clamp method"
+ ],
+ "arithmetic": [
+  "Full step, 4 windings on: a lead shared by two on windings carries 2 x 1.4 = 2.8 A",
+  "Sinusoidal: ring neighbours 144 deg apart, lead peak = 2 sin 72 = 1.90 x phase = 2.66 A for 1.4 A",
+  "10,000 steps/rev at 250 kHz = 25 rev/s = 1500 rpm",
+  "Holding loss at 1.4 A with an assumed 1.5 ohm winding: 4 x 1.96 x 1.5 = 12 W, 0.5 A at 24 V, inside the 5 A supply",
+  "Lowest matched level 10 % of 2.8 A = 0.28 A; 2 % of that is 5.6 mA, or 0.28 mV on a 50 mohm shunt, so offset must be calibrated out",
+  "36 V x 5 A = 180 W available, above these motors' shaft power"
+ ]
+}

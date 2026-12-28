@@ -1,0 +1,66 @@
+{
+ "slug": "rtk-rover-dome-lte-corrections",
+ "title": "Survey rover head with its own LTE, for a school mapping club",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-01",
+ "length_band": "terse",
+ "summary": "Pole-top multi-band RTK rover board with an LTE modem and both antennas sharing one 140 mm dome.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.infineon.com/assets/row/public/documents/30/42/infineon-an628-bga123n6-applicationnotes-en.pdf",
+   "what": "GNSS LNA note: 26-37 dB rejection at 787 MHz, NF 1.05-1.3 dB, B13/B14 second harmonic is the problem case"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf",
+   "what": "85 mA tracking, 130 mA peak, 17-50 dB external gain, L1/L2 signals, -130 dBm reference level"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "rf-cellular",
+  "emi-sensitive",
+  "antenna-pcb",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board's own transmitter makes an in-band harmonic centimetres from the GNSS patch, so cleaning the modem's output and antenna isolation matter more than LNA filtering, all on a disc that must stay symmetric.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V in; about 3.8 V modem, 3.3 V",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "ZED-F9P",
+  "NP-F750 battery (mating)"
+ ],
+ "good_design_must": [
+  "Low-pass or notch filtering between modem and cellular antenna that attenuates 1554-1596 MHz",
+  "A pre-filter or high-linearity LNA so roughly 0 to +8 dBm of coupled 777-798 MHz does not compress the GNSS chain",
+  "Total external gain at the F9P within 17-50 dB",
+  "Symmetric ground plane around a centred patch, tall metal kept low and balanced",
+  "Cellular antenna kept at the rim with its own clearance and matching network",
+  "Modem supply that holds up during transmit bursts without disturbing the LNA or receiver rail",
+  "SIM with ESD protection and accessible at the edge",
+  "Orderly shutdown or hold-up when the battery is pulled"
+ ],
+ "traps": [
+  "Relying only on a GNSS LNA with B13/B14 rejection; it does nothing for the harmonic already at L1",
+  "Putting battery contacts and shields on one side of the patch, moving the phase centre",
+  "Switching converter harmonics in L2 or L1 beside the patch",
+  "Assuming the modem's regulatory harmonic limit is quiet enough"
+ ],
+ "left_open": [
+  "Modem model and certification route",
+  "Bluetooth controller or MCU",
+  "LNA and filter line-up",
+  "Cellular antenna type",
+  "Supply topology",
+  "Hold-up method when the pack is pulled",
+  "How the board is sealed and mounted"
+ ],
+ "arithmetic": [
+  "B13 uplink 777-787 MHz x2 = 1554-1574; B14 788-798 x2 = 1576-1596; L1 = 1575.42 MHz",
+  "A -40 dBm/MHz harmonic with 20 dB antenna isolation arrives at -60 dBm/MHz, about 54 dB above the -114 dBm/MHz thermal floor, so extra transmit filtering is essential",
+  "Average load: F9P 0.085 A x 3.3 V = 0.28 W, modem about 0.6 W, LNA/BLE/LEDs 0.3 W; 1.2 W / 0.85 = 1.4 W; 14 Wh per 10 h against roughly 30 Wh in an NP-F750 (typical capacity, not sourced)"
+ ]
+}

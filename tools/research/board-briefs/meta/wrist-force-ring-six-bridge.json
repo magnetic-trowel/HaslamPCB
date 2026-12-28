@@ -1,0 +1,69 @@
+{
+ "slug": "wrist-force-ring-six-bridge",
+ "title": "Six-bridge amplifier ring for a robot wrist force sensor",
+ "domain": "robotics",
+ "idea_id": "robotics-06",
+ "length_band": "terse",
+ "summary": "Annular six-channel strain-gauge front end with simultaneous 1 kHz sampling and CAN FD, wrapped around PWM motor cables.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ati-ia.com/products/ft/ft_models.aspx?id=Nano17",
+   "what": "Opened: 12 N range at 1/320 N resolution (about 1 part in 3840); silicon gauges give 75 times the signal of foil"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads131m08.pdf",
+   "what": "Opened: 8 simultaneous 24-bit channels; input noise 0.77 uV RMS at 1 kSPS and 1.00 uV at 2 kSPS for gains of 32 and up; 1.2 V reference, external reference possible"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "odd-outline",
+  "mixed-signal",
+  "rs485-can",
+  "thermal"
+ ],
+ "distinct_because": "Microvolt bridges are spread around an annulus whose centre is filled with PWM motor cable, so there is no quiet zone and heat must be even around the ring.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "18-24 V in, spikes to about 50 V; 3.3 V digital; quiet 3.3 V class bridge supply",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Simultaneous conversion of six channels, ratiometric to the bridge supply",
+  "Input-referred noise under 1.3 uV RMS at 1 kHz output rate including filter resistors and interference",
+  "Input filtering matched per side so 20 kHz common-mode pickup does not become differential, with anti-aliasing against the converter's own rate",
+  "Four solder pads per bridge at six positions 60 degrees apart, reachable by iron, with short differential runs",
+  "Switching converter from 24 V chosen and filtered to spare the bridges; total dissipation low and spread",
+  "Motor-cable pickup handled on physical grounds: capacitive coupling from the 48 V edges shielded or balanced, and loops standing in planes through the bore axis (gauge wires, connector, board thickness) kept small",
+  "24 V input protected against brake spikes; CAN FD transceiver with protection and selectable termination",
+  "Parts under 8 mm height limit including connector"
+ ],
+ "traps": [
+  "Linear regulator from 24 V: about 2 W in one spot of the ring",
+  "Absolute reference with a separately drifting bridge supply",
+  "Multiplexed converter that misses the simultaneous requirement",
+  "Thermocouple voltages where bridge wires meet unequal copper temperatures"
+ ],
+ "left_open": [
+  "ADC and gain",
+  "bridge voltage and whether it is pulsed or reversed",
+  "converter frequency and synchronisation",
+  "MCU",
+  "connector family and exit angle",
+  "termination",
+  "mounting holes",
+  "component sides"
+ ],
+ "arithmetic": [
+  "2 mV/V x 3.3 V = 6.6 mV; /5000 = 1.32 uV RMS; ADS131M08 typical 0.77 uV at 1 kSPS, 1.00 uV at 2 kSPS, so feasible with one stocked part (7165 at JLCPCB when checked)",
+  "Six 350 ohm bridges at 3.3 V: 57 mA, 0.19 W; at 5 V 86 mA, 0.43 W",
+  "Zero: 0.1 % of 6.6 mV = 6.6 uV over 5 C = 1.3 uV/C",
+  "Linear drop: 20.7 V x about 0.11 A = 2.3 W",
+  "Data: 6 x 24 bit x 1 kHz = 144 kbit/s plus framing, small on 2 Mbit/s CAN FD",
+  "Ring area: pi/4 x (70^2 - 32^2) = 3044 mm2 per side"
+ ],
+ "notes": "Ring dimensions and motor cable figures are the assumed customer case. The 50 V brake spike is assumed. A flat ring around the bore links almost no flux from straight axial cable, so it is not in itself a fault."
+}

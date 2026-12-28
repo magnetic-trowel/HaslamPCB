@@ -1,0 +1,72 @@
+{
+ "slug": "polar-ssb-exciter-25w-40m",
+ "title": "25 W polar SSB transmitter board for 40 m",
+ "domain": "rf-transmit",
+ "summary": "Single-band 40 m, 25 W PEP SSB transmitter using envelope restoration with a fast buck supply and a switched-mode final.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/threeme3/usdx",
+   "what": "Opened (README): 5 W polar design, IMD3 -33 dBc, 4800 phase updates/s over 800 kbit/s I2C, 32 kHz envelope PWM"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/97.307",
+   "what": "Opened: spurious emissions at least 43 dB below the fundamental below 30 MHz"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "power-buck",
+  "mixed-signal",
+  "emi-source",
+  "clock-jitter",
+  "thermal"
+ ],
+ "distinct_because": "The power converter is part of the modulator: its bandwidth, delay and ripple directly set transmitted distortion and spurs.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "11-15 V in; 0-12 V modulated; 5 V, 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "STM32G4 or RP2350 (preference)"
+ ],
+ "good_design_must": [
+  "Buck switching well above the envelope bandwidth, with a filter flat to 20 kHz into about 5 ohm and ripple attenuation shown to meet -50 dBc",
+  "Final devices with voltage margin for several times the peak drain supply and for mismatch, with fast hardware overcurrent or reflected-power shutdown",
+  "Synthesizer interface able to take 48,000 evenly timed phase updates a second",
+  "Output network and low-pass filter giving 50 dB harmonic suppression with parts rated for the RF current and voltage",
+  "Microphone front end filtered against RF and placed away from converter and final",
+  "Hardware watchdog or timeout that removes RF if the processor hangs with PTT down",
+  "Receiver port protected and isolated during transmit, relay or switch sequenced with RF off",
+  "Reverse polarity and hot-plug protection, heat path from final and converter to the lid"
+ ],
+ "traps": [
+  "Using an envelope filter only as wide as the audio",
+  "I2C clock chip updated only a few thousand times a second",
+  "Assuming the output filter removes envelope ripple sidebands",
+  "Ground current through the USB cable carrying RF or supply return"
+ ],
+ "length_band": "medium",
+ "idea_id": "rf-transmit-05",
+ "left_open": [
+  "final topology (class E, push-pull class D)",
+  "converter frequency, phases and filter order",
+  "synthesizer or direct digital phase generation",
+  "processor",
+  "T/R switch type",
+  "linearisation and monitor method",
+  "USB isolation or not"
+ ],
+ "arithmetic": [
+  "25 W / 0.85 = 29.4 W; at about 12 V envelope peak, 2.45 A; / 0.90 = 32.7 W, 2.4 A at 13.8 V, 76 % overall",
+  "Full-carrier loss about 8 W into the lid",
+  "Two-tone polar simulation run here (300/2700 Hz): delay 5 µs gives -61 dBc, 10 µs -49 dBc, 20 µs -37 dBc",
+  "Same simulation, envelope bandwidth (2nd order, no delay error): 5 kHz -41 dBc, 10 kHz -53, 20 kHz -70",
+  "Same simulation, phase updates: 4800/s -19 to -26 dBc, 16,000/s -44, 48,000/s -72",
+  "Ripple: each AM sideband is m/2; -50 dBc gives m = 0.63 %, 76 mV peak on 12 V",
+  "Class E drain peak about 3.56 x 12 V = 43 V",
+  "20 Hz at 7.2 MHz = 2.8 ppm"
+ ],
+ "notes": "The scout's published delay analysis could not be fetched; replaced with our own simulation, which shows timing is achievable and that phase update rate and envelope bandwidth matter as much. Reduced to one band because switched-mode finals and filters are band specific. Toroids are hand wound."
+}

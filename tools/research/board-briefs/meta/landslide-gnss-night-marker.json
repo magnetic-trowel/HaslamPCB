@@ -1,0 +1,76 @@
+{
+ "slug": "landslide-gnss-night-marker",
+ "title": "Landslide marker, one GNSS hour a night",
+ "domain": "gap-cellular-uwb-gnss",
+ "summary": "Solar LiFePO4 node that logs one repeatable hour of raw dual-band GNSS each night, uploads it by LTE-M and raises an immediate tilt alarm.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7474426",
+   "what": "ZED-F9P with low-cost antenna: about 2 mm horizontal and 3-4 mm vertical RMSE; 30-minute sessions detect displacements from 10 mm upwards in open sky"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf",
+   "what": "85 mA tracking, 90 mA acquisition, 130 mA peak, -40 to +85 C"
+  },
+  {
+   "url": "https://www.murata.com/-/media/webrenewal/products/sensor/pdf/datasheet/datasheet_scl3300-d01.ashx",
+   "what": "example inclinometer: 0.0055 degree per LSB, about 0.001 degree/rtHz"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "rf-cellular",
+  "battery-charging",
+  "battery-ultra-low-power",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "The product is night-to-night repeatability of a carrier-phase measurement under a winter energy budget, with an always-on alarm that may interrupt it.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "6 V panel (about 7.5 V open circuit); 2.5-3.65 V cell; 3.3 V or lower rails; antenna bias",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "u-blox ZED-F9P"
+ ],
+ "length_band": "terse",
+ "idea_id": "gap-cellular-uwb-gnss-17",
+ "good_design_must": [
+  "Hold the ZED-F9P supply (2.7 V minimum) and antenna bias through the whole LiFePO4 discharge at -20 C",
+  "Block charging below 0 C from measured cell temperature while still letting the panel feed the load",
+  "Keep modem and charger switching quiet during the GNSS hour except for a tilt alarm",
+  "Always-on tilt path in the tens to low hundreds of microamps, with wake to the controller",
+  "Surge protection on GNSS coax, LTE antenna and panel cable, with low capacitance on the RF ports",
+  "Undervoltage lockout with hysteresis and automatic restart from a flat cell",
+  "Session rationing based on state of charge and temperature, which LiFePO4 voltage alone does not show well",
+  "Current-limited antenna bias so a damaged cable does not collapse the receiver",
+  "Rigid mounting of the tilt sensor to the case fixing points"
+ ],
+ "traps": [
+  "Linear 3.3 V rail straight from a 3.2 V cell",
+  "Charging a frozen cell on a bright winter morning",
+  "Modem burst during a session, or a brownout as it transmits from a cold cell",
+  "An inclinometer run continuously at over 1 mA, which adds about 25 percent to the daily energy"
+ ],
+ "left_open": [
+  "modem, tilt sensor and controller",
+  "supply topology",
+  "storage type",
+  "connector types",
+  "how a tilt alarm is handled in mid-session",
+  "board size",
+  "debug and service interface",
+  "SIM format"
+ ],
+ "arithmetic": [
+  "Receiver: 85 mA x 3 V x 1 h = 0.26 Wh; with antenna 15 mA, warm-up and conversion about 0.33 Wh",
+  "Upload: 0.5 MB in about 1-2 min at 0.7 W = 0.02 Wh",
+  "Total about 0.37 Wh per night including sleep and low-power tilt; 42 nights = 15.5 Wh",
+  "Cell: 3.2 V x 12 Ah = 38 Wh; about 60 percent usable at -20 C = 23 Wh, so 6 weeks leaves margin",
+  "RAWX about 32 bytes x 60 signals + 16 = 1.9 kB per epoch; 240 epochs = 0.47 MB; a year = 170 MB",
+  "Recharge: 5 W panel at 1 equivalent sun hour and 70 percent = 3.5 Wh per day against 0.37 Wh",
+  "Always-on 1.2 mA inclinometer: 1.2 mA x 3.3 V x 24 h = 0.095 Wh per day"
+ ]
+}
