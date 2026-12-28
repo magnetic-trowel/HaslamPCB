@@ -2498,7 +2498,8 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
             if src is None:
                 src = {'kind': 'unknown'}
         nr.attrs['source'] = src
-    # two rails joined by a fuse or a bead each name the other upstream: the one with a connector pin, else the one that
+    # two rails joined by a fuse or a bead each name the other upstream: the one that a diode feeds and nothing on it draws from, else
+    # the one with a connector pin, else the one that
     # another way in reaches (the input's diode: J1 -> D1 -> +12V -> F1 -> +12VA), else the one whose name states its voltage
     # is where the supply enters. A USB socket comes before any
     # other connector: a programming header takes the rail as often as it gives it
@@ -2520,7 +2521,11 @@ def _rail_sources(nl: Netlist, roles: Roles, boosts=None):
 
     def root_key(n, other):
         on = [roles.parts[p.ref] for p in nl.nets[n].pins if roles.parts[p.ref].kind in ('connector', 'battery')]
-        return (any(x.subtype == 'usb' for x in on), bool(on), way_in(n, other) is not None,
+        way = way_in(n, other)
+        # n carries current only onwards where a diode feeds it and nothing on it draws: from the other side the diode blocks
+        onwards = way is not None and way.get('via') == 'diode' and all(
+            p.ref == way['ref'] or roles.parts[p.ref].kind in ('capacitor', 'test_point') or other in nl.parts[p.ref].nets for p in nl.nets[n].pins)
+        return (onwards, any(x.subtype == 'usb' for x in on), bool(on), way is not None,
                 V.net_voltage(nl.nets[n].short) is not None)
     for net, nr in sorted(roles.rails.items()):
         src = nr.attrs.get('source') or {}
